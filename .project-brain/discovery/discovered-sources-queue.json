@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T22:16:44.999Z",
+  "updated_at": "2027-01-01T22:31:47.192Z",
   "stats": {
-    "total_discovered": 25477,
-    "approved_pending_harvest": 24227,
+    "total_discovered": 25478,
+    "approved_pending_harvest": 24228,
     "harvested_count": 0,
     "rejected_count": 1250,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24213,
+      "COMMUNITY_AND_EXPERT": 24214,
       "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -551780,6 +551780,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
         "fileName": "dnscontrol-dnscontrol-learnings.md"
+      }
+    },
+    "SRC-9B4E1BE7A685": {
+      "id": "SRC-9B4E1BE7A685",
+      "url": "https://github.com/octodns/octodns/actions/workflows/release.yml",
+      "title": "https://github.com/octodns/octodns/actions/workflows/release.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T22:31:47.192Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/octodns-octodns-learnings.md",
+        "fileName": "octodns-octodns-learnings.md"
       }
     }
   }

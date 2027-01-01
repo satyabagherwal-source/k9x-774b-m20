@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source**: github ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
-> **Source Version**: `47e928a3`  
+> **Source Version**: `43e5f0ed`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T15:09:37.759Z  
+> **Timestamp**: 2027-01-01T22:31:36.522Z  
 > **Learning ID**: `learn-github-octodns-octodns`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T15:09:37.753Z  
+> **Harvest Timestamp**: 2027-01-01T22:31:36.517Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1023,381 +1023,219 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90802337` (2026-12-31)
-**Commit Message**: Fix provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone
+### Incident Patch 1: `43e5f0ed` (2027-01-01)
+**Commit Message**: Merge pull request #1598 from octodns/provenance
 
-**File**: `.changelog/e620b349f9a445a091d92eafc3180e0c.md` (added, +4/-0)
+Publish releases to PyPI from GitHub Actions with attestations
+
+**File**: `.changelog/14d486bc40ac4175be05f9670e9b5a74.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
-+type: patch
++type: none
 +---
-+Fix provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone
++Publish releases to PyPI from GitHub Actions with attestations
 ```
 
-**File**: `octodns/provider/base.py` (modified, +14/-5)
+**File**: `.github/workflows/release.yml` (added, +52/-0)
 ```diff
-@@ -228,7 +228,10 @@ def _process_desired_zone(self, desired):
-            - May modify ``desired`` directly.
-            - Must not modify records directly; ``record.copy()`` should be called,
-              the results of which can be modified, and then ``Zone.add_record()``
--             may be used with ``replace=True``.
-+             may be used with ``replace=True`` and ``lenient=True``. Without
-+             ``lenient`` the zone's sub-zone checks may reject the replacement
-+             or, with ``ignore_subzone_adds``, silently keep the original, even
-+             though the zone has already accepted that record.
-            - May call ``Zone.remove_record()`` to remove records from ``desired``.
-            - Must call :meth:`supports_warn_or_except` with information about any
-              changes that are made to have them logged or throw errors depending
-@@ -247,6 +250,8 @@ def _process_desired_zone(self, desired):
-              check that has no fallback, skip it for such records.
-         '''
- 
-+        # replacements are added with lenient=True since the zone has already
-+        # accepted the original, see above
-         for record in desired.records:
-             if not self.supports(record):
-                 msg = f'{record._type} records not supported for {record.fqdn}'
-@@ -275,7 +280,9 @@ def _process_desired_zone(self, desired):
-                             for pool in record.dynamic.pools.values():
-                                 for value in pool.data['values']:
-                                     value['status'] = 'obey'
--                            desired.add_record(record, replace=True)
-+                            desired.add_record(
-+                                record, replace=True, lenient=True
-+                            )
- 
-                     if not self.SUPPORTS_DYNAMIC_SUBNETS:
-                         subnet_rules = []
-@@ -328,14 +335,16 @@ def _process_desired_zone(self, desired):
-                                     )
-                                 del pools[pool]
- 
--                            desired.add_record(record, replace=True)
-+                            desired.add_record(
-+                                record, replace=True, lenient=True
-+                            )
-                 else:
-                     msg = f'dynamic records not supported for {record.fqdn}'
-                     fallback = 'falling back to simple record'
-                     self.supports_warn_or_except(msg, fallback, record=record)
-                     record = record.copy()
-                     record.dynamic = None
--                    desired.add_record(record, replace=True)
-+                    desired.add_record(record, replace=True, lenient=True)
-             elif (
-                 record._type == 'PTR'
-                 and len(record.values) > 1
-@@ -347,7 +356,7 @@ def _process_desired_zone(self, desired):
-                 self.supports_warn_or_except(msg, fallback, record=record)
-                 record = record.copy()
-                 record.values = [record.value]
--                desired.add_record(record, replace=True)
-+                desired.add_record(record, replace=True, lenient=True)
- 
-         record = desired.root_ns
-         if self.SUPPORTS_ROOT_NS:
+@@ -0,0 +1,52 @@
++name: Release
++# Builds and publishes to PyPI when script/release pushes a version tag. The
++# filename and the `pypi` environment have to match the project's trusted
++# publisher settings on PyPI, renaming either will break publishing.
++on:
++  push:
++    tags:
++      - 'v*'
++
++permissions:
++  contents: read
++
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - name: Setup python
++        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
++        with:
++          python-version: '3.x'
++      - name: Build
++        run: |
++          pip install build twine
++          python -m build --sdist --wheel
++          twine check --strict dist/*
++      - name: Verify the built version matches the tag
++        run: |
++          ls -l dist
++          ls dist/*-"${GITHUB_REF_NAME#v}".tar.gz
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: dist
++          path: dist/
++          if-no-files-found: error
++  # Separate from build so that only this job, which runs none of our code or
++  # build dependencies, is able to authenticate to PyPI
++  publish:
++    needs: build
++    runs-on: ubuntu-latest
++    environment: pypi
++    permissions:
++      id-token: write
++    steps:
++      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: dist
++          path: dist/
++      # Generates and uploads provenance attestations by default
++      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 ```
 
-**File**: `tests/test_octodns_provider_base.py` (modified, +105/-0)
+**File**: `script/release` (modified, +2/-17)
 ```diff
-@@ -2716,6 +2716,111 @@ def test_supports_warn_or_except_record(self):
-         )
+@@ -7,25 +7,10 @@ source "${SCRIPT_PATH}/common.sh"
  
+ set -o pipefail
  
-+class TestBaseProviderSubzoneFallbacks(TestCase):
-+    # Records at or under a configured sub-zone that were let into the zone by
-+    # its lenient setting, not their own, get fallbacks like any other record
-+
-+    class DynamicProvider(HelperProvider):
-+        SUPPORTS_DYNAMIC = True
-+        SUPPORTS_DYNAMIC_SUBNETS = False
-+        SUPPORTS_POOL_VALUE_STATUS = False
-+
-+    def _check(self, provider_class, data, warning, check):
-+        for name, ignore_subzone_adds in product(
-+            ('sub', 'www.sub'), (False, True)
-+        ):
-+            with self.subTest(
-+                name=name, ignore_subzone_adds=ignore_subzone_adds
-+            ):
-+                zone = Zone(
-+                    'unit.tests.',
-+                    ['sub'],
-+                    ignore_subzone_adds=ignore_subzone_adds,
-+                )
-+                record = Record.new(zone, name, data)
-+                # this is what sources do when the zone is lenient
-+                zone.add_record(record, lenient=True)
-+                before = record.data
-+
-+                provider = provider_class()
-+                with self.assertLogs('HelperProvider', level='WARNING') as lc:
-+                    plan = provider.plan(zone, lenient=True)
-+                self.assertTrue(
-+                    any(warning in line for line in lc.output), lc.output
-+                )
-+                self.assertEqual(1, len(plan.changes))
-+                self.assertIsInstance(plan.changes[0], Create)
-+                check(plan.changes[0].new)
-+
-+                # the source zone's record isn't touched
-+                self.assertEqual({record}, zone.records)
-+                self.assertEqual(before, record.data)
-+
-+                # strict_supports still wins
-+                provider.strict_supports = True
-+                with self.assertRaises(SupportsException):
-+                    provider.plan(zone, lenient=True)
-+
-+    def _dynamic(self, value, rule):
-+        return {
-+            'type': 'A',
-+            'ttl': 60,
-+            'value': '1.2.3.4',
-+            'dynamic': {
-+                'pools': {
-+                    'one': {'values': [value]},
-+                    'two': {'values': [{'value': '2.2.2.2'}]},
-+                },
-+                'rules': [{'pool': 'one', **rule}, {'pool': 'two'}],
-+            },
-+        }
-+
-+    def test_dynamic(self):
-+        def check(record):
-+            self.assertFalse(record.dynamic)
-+            self.assertEqual(['1.2.3.4'], record.values)
-+
-+        self._check(
-+            HelperProvider,
-+            self._dynamic({'value': '1.1.1.1'}, {'geos': ['EU']}),
-+            'dynamic records not supported',
-+            check,
-+        )
-+
-+    def test_multi_value_ptr(self):
-+        self._check(
-+            HelperProvider,
-+            {'type': 'PTR', 'ttl': 60, 'values': ['a.tests.', 'b.tests.']},
-+            'multi-value PTR records not supported',
-+            lambda record: self.assertEqual(['a.tests.'], record.values),
-+        )
-+
-+    def test_pool_status(self):
-+        def check(record):
-+            self.assertEqual(
-+                'obey', record.dynamic.pools['one'].data['values'][0]['status']
-+            )
-+
-+        self._check(
-+            self.DynamicProvider,
-+            self._dynamic(
-+                {'value': '1.1.1.1', 'status': 'up'}, {'geos': ['EU']}
-+            ),
-+            '"status" flag used in pools one',
-+            check,
-+        )
-+
-+    def test_subnet_rules(self):
-+        self._check(
-+            self.DynamicProvider,
-+            self._dynamic({'value': '1.1.1.1'}, {'subnets': ['10.1.0.0/16']}),
-+            'rule 1 contains unsupported subnet matching',
-+            lambda record: self.assertEqual(
-+                [{'pool': 'two'}], [r.data for r in record.dynamic.rules]
-+            ),
-+        )
-+
-+
- class TestBaseProviderSupportsRootNs(TestCase):
-     class Provider(BaseProvider):
-         log = getLogger('Provider')
+-PYPYRC="$HOME/.pypirc"
+-if [ ! -e "$PYPYRC" ]; then
+-    cat << EndOfMessage >&2
+-$PYPYRC does not exist, please create it with the following contents
+-
+-[pypi]
+-  username = __token__
+-  password = [secret-token-goes-here]
+-
+-EndOfMessage
+-    exit 1
+-fi
+-
+ VERSION="$(grep "^__version__" "octodns/__init__.py" | sed -e "s/.* = '//" -e "s/'$//")"
+ 
+ git tag -s "v$VERSION" -m "Release $VERSION"
+ git push origin "v$VERSION"
+ echo "Tagged and pushed v$VERSION"
+-python -m build --sdist --wheel
+-twine check dist/*$VERSION.tar.gz dist/*$VERSION*.whl
+-twine upload dist/*$VERSION.tar.gz dist/*$VERSION*.whl
+-echo "Uploaded $VERSION"
++echo "The Release workflow will build and publish $VERSION to PyPI once approved:"
++echo "  https://github.com/octodns/octodns/actions/workflows/release.yml"
 ```
 
 ---
 
-### Incident Patch 2: `d216d99f` (2026-12-30)
-**Commit Message**: Merge pull request #1590 from praffulomg/fix/auto-arpa-sub-zones
+### Incident Patch 2: `43d3d898` (2026-12-31)
+**Commit Message**: Publish releases to PyPI from GitHub Actions with attestations
 
-Fix auto_arpa failing when an arpa zone and one of its sub-zones are both configured
-
-**File**: `.changelog/4ddc8477f9d949819c0dba2aa3e69bf8.md` (added, +4/-0)
+**File**: `.changelog/14d486bc40ac4175be05f9670e9b5a74.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
-+type: patch
++type: none
 +---
-+Fix `auto_arpa` failing with `SubzoneRecordException` when an `arpa.` zone and one of its sub-zones are both configured, `PTR` records are now only added to the most specific zone
++Publish releases to PyPI from GitHub Actions with attestations
 ```
 
-**File**: `docs/auto_arpa.md` (modified, +1/-1)
+**File**: `.github/workflows/release.yml` (added, +52/-0)
 ```diff
-@@ -46,7 +46,7 @@ In order to add `PTR` records for a zone the `auto-arpa` source should be added
-     - ...
- ```
- 
--The above will add `PTR` records for any `A` records previously seen with IP addresses 10.0.0.*.
-+The above will add `PTR` records for any `A` records previously seen with IP addresses 10.0.0.*. When a more specific zone is configured as well, e.g. both `0.10.in-addr.arpa.` and `0.0.10.in-addr.arpa.`, each `PTR` record is only added to the most specific one.
- 
- ## Example
- 
-```
-
-**File**: `octodns/processor/arpa.py` (modified, +3/-2)
-```diff
-@@ -98,8 +98,9 @@ def populate(self, zone, target=False, lenient=False):
-         zone_name = zone.name
-         n = len(zone_name) + 1
-         for arpa, fqdns in self._records.items():
--            # the zone itself can be an address, when a single one is delegated
--            if arpa == zone_name or arpa.endswith(f'.{zone_name}'):
-+            # the zone itself can be an address, when a single one is delegated,
-+            # and addresses under a configured sub-zone belong to that zone
-+            if zone.owns('PTR', arpa):
-                 name = arpa[:-n]
-                 # Note: this takes a list of (priority, ttl, fqdn) tuples and returns the ordered and uniqified list of fqdns.
-                 fqdns = self._order_and_unique_fqdns(fqdns, self.max_auto_arpa)
-```
-
-**File**: `tests/test_octodns_processor_arpa.py` (modified, +36/-0)
-```diff
-@@ -449,3 +449,39 @@ def test_wildcard_below_name(self):
-         self.assertEqual(
-             ['wildcard.sub.unit.tests.', 'www.unit.tests.'], ptr.values
-         )
+@@ -0,0 +1,52 @@
++name: Release
++# Builds and publishes to PyPI when script/release pushes a version tag. The
++# filename and the `pypi` environment have to match the project's trusted
++# publisher settings on PyPI, renaming either will break publishing.
++on:
++  push:
++    tags:
++      - 'v*'
 +
-+    def test_sub_zones(self):
-+        zone = Zone('unit.tests.', [])
-+        for name, value in (
-+            ('single', '10.0.4.7'),
-+            ('sub', '10.0.2.7'),
-+            ('www', '10.0.3.7'),
-+        ):
-+            record = Record.new(
-+                zone, name, {'ttl': 32, 'type': 'A', 'value': value}
-+            )
-+            zone.add_record(record)
-+        aa = AutoArpa('auto-arpa')
-+        aa.process_source_zone(zone, [])
++permissions:
++  contents: read
 +
-+        # each address goes to the most specific zone that's configured
-+        for name, sub_zones, expected in (
-+            (
-+                '0.10.in-addr.arpa.',
-+                {'2', '7.4'},
-+                {'7.3.0.10.in-addr.arpa.': ['www.unit.tests.']},
-+            ),
-+            (
-+                '2.0.10.in-addr.arpa.',
-+                set(),
-+                {'7.2.0.10.in-addr.arpa.': ['sub.unit.tests.']},
-+            ),
-+            (
-+                '7.4.0.10.in-addr.arpa.',
-+                set(),
-+                {'7.4.0.10.in-addr.arpa.': ['single.unit.tests.']},
-+            ),
-+        ):
-+            arpa = Zone(name, sub_zones)
-+            aa.populate(arpa)
-+            self.assertEqual(expected, {r.fqdn: r.values for r in arpa.records})
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - name: Setup python
++        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
++        with:
++          python-version: '3.x'
++      - name: Build
++        run: |
++          pip install build twine
++          python -m build --sdist --wheel
++          twine check --strict dist/*
++      - name: Verify the built version matches the tag
++        run: |
++          ls -l dist
++          ls dist/*-"${GITHUB_REF_NAME#v}".tar.gz
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: dist
++          path: dist/
++          if-no-files-found: error
++  # Separate from build so that only this job, which runs none of our code or
++  # build dependencies, is able to authenticate to PyPI
++  publish:
++    needs: build
++    runs-on: ubuntu-latest
++    environment: pypi
++    permissions:
++      id-token: write
++    steps:
++      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: dist
++          path: dist/
++      # Generates and uploads provenance attestations by default
++      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 ```
 
----
-
-### Incident Patch 3: `a8ec92e9` (2026-12-30)
-**Commit Message**: Fix auto_arpa failing when an arpa zone and its sub-zone are both configured
-
-**File**: `.changelog/4ddc8477f9d949819c0dba2aa3e69bf8.md` (added, +4/-0)
+**File**: `script/release` (modified, +2/-17)
 ```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `auto_arpa` failing with `SubzoneRecordException` when an `arpa.` zone and one of its sub-zones are both configured, `PTR` records are now only added to the most specific zone
-```
-
-**File**: `docs/auto_arpa.md` (modified, +1/-1)
-```diff
-@@ -46,7 +46,7 @@ In order to add `PTR` records for a zone the `auto-arpa` source should be added
-     - ...
- ```
+@@ -7,25 +7,10 @@ source "${SCRIPT_PATH}/common.sh"
  
--The above will add `PTR` records for any `A` records previously seen with IP addresses 10.0.0.*.
-+The above will add `PTR` records for any `A` records previously seen with IP addresses 10.0.0.*. When a more specific zone is configured as well, e.g. both `0.10.in-addr.arpa.` and `0.0.10.in-addr.arpa.`, each `PTR` record is only added to the most specific one.
+ set -o pipefail
  
- ## Example
+-PYPYRC="$HOME/.pypirc"
+-if [ ! -e "$PYPYRC" ]; then
+-    cat << EndOfMessage >&2
+-$PYPYRC does not exist, please create it with the following contents
+-
+-[pypi]
+-  username = __token__
+-  password = [secret-token-goes-here]
+-
+-EndOfMessage
+-    exit 1
+-fi
+-
+ VERSION="$(grep "^__version__" "octodns/__init__.py" | sed -e "s/.* = '//" -e "s/'$//")"
  
-```
-
-**File**: `octodns/processor/arpa.py` (modified, +3/-2)
-```diff
-@@ -98,8 +98,9 @@ def populate(self, zone, target=False, lenient=False):
-         zone_name = zone.name
-         n = len(zone_name) + 1
-         for arpa, fqdns in self._records.items():
--            # the zone itself can be an address, when a single one is delegated
--            if arpa == zone_name or arpa.endswith(f'.{zone_name}'):
-+            # the zone itself can be an address, when a single one is delegated,
-+            # and addresses under a configured sub-zone belong to that zone
-+            if zone.owns('PTR', arpa):
-                 name = arpa[:-n]
-                 # Note: this takes a list of (priority, ttl, fqdn) tuples and returns the ordered and uniqified list of fqdns.
-                 fqdns = self._order_and_unique_fqdns(fqdns, self.max_auto_arpa)
-```
-
-**File**: `tests/test_octodns_processor_arpa.py` (modified, +36/-0)
-```diff
-@@ -449,3 +449,39 @@ def test_wildcard_below_name(self):
-         self.assertEqual(
-             ['wildcard.sub.unit.tests.', 'www.unit.tests.'], ptr.values
-         )
-+
-+    def test_sub_zones(self):
-+        zone = Zone('unit.tests.', [])
-+        for name, value in (
-+            ('single', '10.0.4.7'),
-+            ('sub', '10.0.2.7'),
-+            ('www', '10.0.3.7'),
-+        ):
-+            record = Record.new(
-+                zone, name, {'ttl': 32, 'type': 'A', 'value': value}
-+            )
-+            zone.add_record(record)
-+        aa = AutoArpa('auto-arpa')
-+        aa.process_source_zone(zone, [])
-+
-+        # each address goes to the most specific zone that's configured
-+        for name, sub_zones, expected in (
-+            (
-+                '0.10.in-addr.arpa.',
-+                {'2', '7.4'},
-+                {'7.3.0.10.in-addr.arpa.': ['www.unit.tests.']},
-+            ),
-+            (
-+                '2.0.10.in-addr.arpa.',
-+                set(),
-+                {'7.2.0.10.in-addr.arpa.': ['sub.unit.tests.']},
-+            ),
-+            (
-+                '7.4.0.10.in-addr.arpa.',
-+                set(),
-+                {'7.4.0.10.in-addr.arpa.': ['single.unit.tests.']},
-+            ),
-+        ):
-+            arpa = Zone(name, sub_zones)
-+            aa.populate(arpa)
-+            self.assertEqual(expected, {r.fqdn: r.values for r in arpa.records})
+ git tag -s "v$VERSION" -m "Release $VERSION"
+ git push origin "v$VERSION"
+ echo "Tagged and pushed v$VERSION"
+-python -m build --sdist --wheel
+-twine check dist/*$VERSION.tar.gz dist/*$VERSION*.whl
+-twine upload dist/*$VERSION.tar.gz dist/*$VERSION*.whl
+-echo "Uploaded $VERSION"
++echo "The Release workflow will build and publish $VERSION to PyPI once approved:"
++echo "  https://github.com/octodns/octodns/actions/workflows/release.yml"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1598** (2027-01-01): Publish releases to PyPI from GitHub Actions with attestations (@ross)
 - **PR #1592** (2026-12-31): Fix provider fallbacks for sub-zone records in lenient zones (@ross)
 - **PR #1590** (2026-12-30): Fix auto_arpa failing when an arpa zone and one of its sub-zones are both configured (@praffulomg)
 - **PR #1589** (2026-12-30): Fix YamlProvider splitting a TXT string under values into characters (@praffulomg)
 - **PR #1586** (2026-12-29): Fix update and delete thresholds being ignored when set on a zone (@zaidazmi)
 - **PR #1585** (closed): Fix zone-level `update_pcent_threshold` and `delete_pcent_threshold` being ignored when planning (@jinwovo)
-- **PR #1584** (2026-12-30): Reject empty URLFWD path and target under strict (@AadityaBhuree)
 
 ---
 
@@ -1417,24 +1255,24 @@ Fix auto_arpa failing when an arpa zone and one of its sub-zones are both config
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. provider fallbacks for unsupported record features failing, or being skipped wit
+## X. Empirical Invariant Guard in 14d486bc40ac4175be05f9670e9b5a74.md
 
 **RULE**:
-When implementing operations in `.changelog/e620b349f9a445a091d92eafc3180e0c.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/14d486bc40ac4175be05f9670e9b5a74.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `90802337`: provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43e5f0ed`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/e620b349f9a445a091d92eafc3180e0c.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/14d486bc40ac4175be05f9670e9b5a74.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
 ---
-type: patch
+type: none
 ---
-Fix provider fallbacks for unsupported record features failing, or being skipped with `ignore_subzone_adds`, for records at or under a configured sub-zone in a `lenient` zone
+Publish releases to PyPI from GitHub Actions with attestations
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1444,4 +1282,4 @@ Fix provider fallbacks for unsupported record features failing, or being skipped
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90802337` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43e5f0ed` are properly handled with clean fallback behavior.

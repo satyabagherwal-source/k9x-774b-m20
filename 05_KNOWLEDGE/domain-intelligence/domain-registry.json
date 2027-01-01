@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T22:16:46.349Z",
+  "last_updated": "2027-01-01T22:31:50.049Z",
   "total_records": 5200,
   "domains": {
     "A": {
@@ -12566,8 +12566,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "36dd62c102e53deb93b72cc0cd220025ed044ee1313d496d2a36031461ece6eb",
-      "created_at": "2027-01-01T14:04:51.414Z"
+      "content_hash": "ec0be0ca1685fdb8defe11bddc556694ea3d5da8e50ab84f042761ecdb433de7",
+      "created_at": "2027-01-01T22:31:42.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12644,8 +12644,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "d48f48e7ecd5a5bcc3ddf84ecf4e2441acafbfda50df79415c9d46e3448a49e9",
-      "created_at": "2026-12-31T20:26:45.296Z"
+      "content_hash": "e706704227c05562820af3e38b28640e8bfee6e8462aa9d5eb2d3807e5ff198c",
+      "created_at": "2027-01-01T22:31:50.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -35547,8 +35547,8 @@
       "title": "Technical Construction Intelligence: octodns/octodns Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-technical-construction-intelligence-octodns-octodns-core-invaria.md",
       "repository": "octodns/octodns",
-      "content_hash": "bd31b27da6ccc96fe21cb06542891fe70c781281515066fcbaa13ddee04031b1",
-      "created_at": "2026-12-31T15:09:40.609Z"
+      "content_hash": "ad49eb57e9147112385f40551294da73e105611bad638eced682812f3fcb937b",
+      "created_at": "2027-01-01T22:31:39.471Z"
     },
     "DOM-D-9B951EAF": {
       "record_id": "DOM-D-9B951EAF",
@@ -38052,8 +38052,8 @@
       "title": "Technical Construction Intelligence: octodns-octodns-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-octodns-octodns-learnings-technical-construction-intelligence-octodns-octodns-le.md",
       "repository": "octodns-octodns-learnings",
-      "content_hash": "6235166c6eae9713e7851dd5a2284dcc7665615ed112dec0a8e6c1e6680e3365",
-      "created_at": "2026-12-30T05:09:52.621Z"
+      "content_hash": "e51f2328c12132dcf009db1506cc3bcf5beca5e1d6de22780eee8064f70b63c6",
+      "created_at": "2027-01-01T22:31:48.244Z"
     },
     "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -64569,8 +64569,8 @@
       "title": "Research & Knowledge Intelligence: GensPI/Vidu-S3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-genspi-vidu-s3-research-knowledge-intelligence-genspi-vidu-s3-core-invariants.md",
       "repository": "GensPI/Vidu-S3",
-      "content_hash": "4fbd1c575bf6c0f21b03b1958c28fb910992c80df54225d646269b241062bb41",
-      "created_at": "2026-12-18T13:39:31.882Z"
+      "content_hash": "ad5f1ed8a73db8b090e14a18f1eba1462210773a0c049dc0f9d83a62bb485f89",
+      "created_at": "2027-01-01T22:31:29.801Z"
     },
     "DOM-D-4F59D72F": {
       "record_id": "DOM-D-4F59D72F",
@@ -64620,8 +64620,8 @@
       "title": "Research & Knowledge Intelligence: hf-genspi-vidu-s3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-genspi-vidu-s3-learnings-research-knowledge-intelligence-hf-genspi-vidu-s3-le.md",
       "repository": "hf-genspi-vidu-s3-learnings",
-      "content_hash": "4230290dc0176e0fccd673dfb506d2ae6ecd782a02a364cd6159cd4cc2cc810d",
-      "created_at": "2026-12-18T13:39:46.038Z"
+      "content_hash": "38666a4b468ea00f5f6f1eb51e5ecf1b78729f1500b8ee7611c27bc5f08e6211",
+      "created_at": "2027-01-01T22:31:46.362Z"
     },
     "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-boardui-boardui-learnings-core-invariants",

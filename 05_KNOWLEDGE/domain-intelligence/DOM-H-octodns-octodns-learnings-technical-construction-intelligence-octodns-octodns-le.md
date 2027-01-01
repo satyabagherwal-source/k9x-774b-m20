@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T05:09:52.015Z",
+  "timestamp": "2027-01-01T22:31:47.612Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-octodns-octodns-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [octodns-octodns-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T05:09:52.015Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T22:31:47.612Z`  
 > **Learning ID**: `LEARN-EVO-octodns-octodns-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source**: github ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
-> **Source Version**: `5b13e852`  
+> **Source Version**: `43e5f0ed`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T05:09:36.736Z  
+> **Timestamp**: 2027-01-01T22:31:36.522Z  
 > **Learning ID**: `learn-github-octodns-octodns`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/octodns-octodns-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/octodns/octodns](https://github.com/octodns/octodns))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T05:09:36.731Z  
+> **Harvest Timestamp**: 2027-01-01T22:31:36.517Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1051,446 +1051,219 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b13e852` (2026-12-29)
-**Commit Message**: Merge pull request #1586 from zaidazmi/fix-zone-change-thresholds
+### Incident Patch 1: `43e5f0ed` (2027-01-01)
+**Commit Message**: Merge pull request #1598 from octodns/provenance
 
-Fix update and delete thresholds being ignored when set on a zone
+Publish releases to PyPI from GitHub Actions with attestations
 
-**File**: `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md` (added, +4/-0)
+**File**: `.changelog/14d486bc40ac4175be05f9670e9b5a74.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
-+type: patch
++type: none
 +---
-+Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set on a zone, the provider's thresholds were always used
++Publish releases to PyPI from GitHub Actions with attestations
 ```
 
-**File**: `octodns/provider/base.py` (modified, +2/-0)
+**File**: `.github/workflows/release.yml` (added, +52/-0)
 ```diff
-@@ -1076,6 +1076,8 @@ def plan(self, desired, processors=[], lenient=False):
-         existing = Zone(
-             desired.name,
-             desired.sub_zones,
-+            update_pcent_threshold=desired.update_pcent_threshold,
-+            delete_pcent_threshold=desired.delete_pcent_threshold,
-             validators=desired.validators_config,
-         )
-         exists = self.populate(existing, target=True, lenient=True)
+@@ -0,0 +1,52 @@
++name: Release
++# Builds and publishes to PyPI when script/release pushes a version tag. The
++# filename and the `pypi` environment have to match the project's trusted
++# publisher settings on PyPI, renaming either will break publishing.
++on:
++  push:
++    tags:
++      - 'v*'
++
++permissions:
++  contents: read
++
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - name: Setup python
++        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
++        with:
++          python-version: '3.x'
++      - name: Build
++        run: |
++          pip install build twine
++          python -m build --sdist --wheel
++          twine check --strict dist/*
++      - name: Verify the built version matches the tag
++        run: |
++          ls -l dist
++          ls dist/*-"${GITHUB_REF_NAME#v}".tar.gz
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: dist
++          path: dist/
++          if-no-files-found: error
++  # Separate from build so that only this job, which runs none of our code or
++  # build dependencies, is able to authenticate to PyPI
++  publish:
++    needs: build
++    runs-on: ubuntu-latest
++    environment: pypi
++    permissions:
++      id-token: write
++    steps:
++      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: dist
++          path: dist/
++      # Generates and uploads provenance attestations by default
++      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 ```
 
-**File**: `tests/test_octodns_manager.py` (modified, +25/-0)
+**File**: `script/release` (modified, +2/-17)
 ```diff
-@@ -2640,6 +2640,31 @@ def test_zone_threshold(self):
-             self.assertIsNone(zone_with_defaults.update_pcent_threshold)
-             self.assertIsNone(zone_with_defaults.delete_pcent_threshold)
+@@ -7,25 +7,10 @@ source "${SCRIPT_PATH}/common.sh"
  
-+    def test_zone_threshold_sync(self):
-+        with TemporaryDirectory() as tmpdir:
-+            environ['YAML_TMP_DIR'] = tmpdir.dirname
-+
-+            manager = Manager(get_config_filename('zone-threshold.yaml'))
-+            zones = ['unit.tests.']
-+            manager.sync(dry_run=False, eligible_zones=zones)
-+
-+            # add records to the target that the source doesn't have, more
-+            # than the zone's 10% and less than the provider's 30%
-+            filename = join(tmpdir.dirname, 'unit.tests.yaml')
-+            with open(filename, 'a') as fh:
-+                for i in range(4):
-+                    fh.write(f'zz{i}:\n  type: A\n  value: 1.2.3.4\n')
-+
-+            with self.assertRaises(UnsafePlan) as ctx:
-+                manager.sync(dry_run=False, eligible_zones=zones)
-+            self.assertIn('[unit.tests.] Too many deletes', str(ctx.exception))
-+            self.assertIn('is over 10.00%', str(ctx.exception))
-+
-+            # force still gets it done
-+            self.assertEqual(
-+                4, manager.sync(dry_run=False, eligible_zones=zones, force=True)
-+            )
-+
-     def test_zone_dnssec(self):
-         with TemporaryDirectory() as tmpdir:
-             environ['YAML_TMP_DIR'] = tmpdir.dirname
-```
-
-**File**: `tests/test_octodns_provider_base.py` (modified, +54/-0)
-```diff
-@@ -215,6 +215,60 @@ def populate(self, zone, target=False, lenient=False):
-             provider.captured_zone.disabled_record_validators,
-         )
+ set -o pipefail
  
-+    def test_plan_zone_thresholds(self):
-+        def add_records(zone, count, value='1.2.3.4'):
-+            for i in range(count):
-+                data = {'ttl': 60, 'type': 'A', 'value': value}
-+                zone.add_record(Record.new(zone, f'www{i}', data), replace=True)
-+
-+        class PopulateProvider(HelperProvider):
-+            SUPPORTS_GEO = False
-+
-+            def populate(self, zone, target=False, lenient=False):
-+                add_records(zone, 10)
-+                return True
-+
-+        provider = PopulateProvider([])
-+
-+        def plan_updates(count, **thresholds):
-+            desired = Zone('unit.tests.', [], **thresholds)
-+            add_records(desired, 10)
-+            add_records(desired, count, value='5.6.7.8')
-+            return provider.plan(desired)
-+
-+        def plan_deletes(count, **thresholds):
-+            desired = Zone('unit.tests.', [], **thresholds)
-+            add_records(desired, 10 - count)
-+            return provider.plan(desired)
-+
-+        for plan, name in (
-+            (plan_updates, 'update_pcent_threshold'),
-+            (plan_deletes, 'delete_pcent_threshold'),
-+        ):
-+            for threshold, allowed, expected in (
-+                # not set on the zone, the provider's 30% applies
-+                (None, 3, '40.00% is over 30.00%'),
-+                # tighter than the provider's
-+                (0.1, 1, '20.00% is over 10.00%'),
-+                # looser than the provider's
-+                (0.5, 5, '60.00% is over 50.00%'),
-+            ):
-+                thresholds = {name: threshold}
-+                plan(allowed, **thresholds).raise_if_unsafe()
-+                with self.assertRaises(UnsafePlan) as ctx:
-+                    plan(allowed + 1, **thresholds).raise_if_unsafe()
-+                self.assertIn(expected, str(ctx.exception))
-+
-+            # 0 is a threshold too, nothing is allowed
-+            with self.assertRaises(UnsafePlan) as ctx:
-+                plan(1, **{name: 0}).raise_if_unsafe()
-+            self.assertIn('10.00% is over 0.00%', str(ctx.exception))
-+
-+        # each one is independent, the provider's is used for the other
-+        plan = plan_updates(1, delete_pcent_threshold=0.1)
-+        self.assertEqual(0.3, plan.update_pcent_threshold)
-+        self.assertEqual(0.1, plan.delete_pcent_threshold)
-+
-     def test_plan_meta(self):
-         class HasMetaProvider(HelperProvider):
-             def _plan_meta(self, *args, **kwargs):
+-PYPYRC="$HOME/.pypirc"
+-if [ ! -e "$PYPYRC" ]; then
+-    cat << EndOfMessage >&2
+-$PYPYRC does not exist, please create it with the following contents
+-
+-[pypi]
+-  username = __token__
+-  password = [secret-token-goes-here]
+-
+-EndOfMessage
+-    exit 1
+-fi
+-
+ VERSION="$(grep "^__version__" "octodns/__init__.py" | sed -e "s/.* = '//" -e "s/'$//")"
+ 
+ git tag -s "v$VERSION" -m "Release $VERSION"
+ git push origin "v$VERSION"
+ echo "Tagged and pushed v$VERSION"
+-python -m build --sdist --wheel
+-twine check dist/*$VERSION.tar.gz dist/*$VERSION*.whl
+-twine upload dist/*$VERSION.tar.gz dist/*$VERSION*.whl
+-echo "Uploaded $VERSION"
++echo "The Release workflow will build and publish $VERSION to PyPI once approved:"
++echo "  https://github.com/octodns/octodns/actions/workflows/release.yml"
 ```
 
 ---
 
-### Incident Patch 2: `024a61a4` (2026-12-29)
-**Commit Message**: Merge branch 'main' into fix-zone-change-thresholds
+### Incident Patch 2: `43d3d898` (2026-12-31)
+**Commit Message**: Publish releases to PyPI from GitHub Actions with attestations
 
-**File**: `.changelog/2a111d1521de4ae5aac4a37f63a2bf59.md` (added, +4/-0)
+**File**: `.changelog/14d486bc40ac4175be05f9670e9b5a74.md` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
 +---
-+type: patch
++type: none
 +---
-+Fix `SpfDnsLookupProcessor` ignoring SPF mechanisms and modifiers written with uppercase letters
++Publish releases to PyPI from GitHub Actions with attestations
 ```
 
-**File**: `.changelog/480d371c697e47169a252aaa21fe860e.md` (added, +4/-0)
+**File**: `.github/workflows/release.yml` (added, +52/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `MailZoneValidator` reporting SPF records that use `redirect=` as not terminating with `~all` or `-all`
+@@ -0,0 +1,52 @@
++name: Release
++# Builds and publishes to PyPI when script/release pushes a version tag. The
++# filename and the `pypi` environment have to match the project's trusted
++# publisher settings on PyPI, renaming either will break publishing.
++on:
++  push:
++    tags:
++      - 'v*'
++
++permissions:
++  contents: read
++
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++        with:
++          persist-credentials: false
++      - name: Setup python
++        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
++        with:
++          python-version: '3.x'
++      - name: Build
++        run: |
++          pip install build twine
++          python -m build --sdist --wheel
++          twine check --strict dist/*
++      - name: Verify the built version matches the tag
++        run: |
++          ls -l dist
++          ls dist/*-"${GITHUB_REF_NAME#v}".tar.gz
++      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: dist
++          path: dist/
++          if-no-files-found: error
++  # Separate from build so that only this job, which runs none of our code or
++  # build dependencies, is able to authenticate to PyPI
++  publish:
++    needs: build
++    runs-on: ubuntu-latest
++    environment: pypi
++    permissions:
++      id-token: write
++    steps:
++      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: dist
++          path: dist/
++      # Generates and uploads provenance attestations by default
++      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 ```
 
-**File**: `.changelog/b93744bdfd19411691df96c9b5e9d2f6.md` (added, +4/-0)
+**File**: `script/release` (modified, +2/-17)
 ```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `auto_arpa` not creating the `PTR` record of a zone that is a single address, e.g. `4.3.2.1.in-addr.arpa.`
-```
-
-**File**: `octodns/processor/arpa.py` (modified, +2/-1)
-```diff
-@@ -98,7 +98,8 @@ def populate(self, zone, target=False, lenient=False):
-         zone_name = zone.name
-         n = len(zone_name) + 1
-         for arpa, fqdns in self._records.items():
--            if arpa.endswith(f'.{zone_name}'):
-+            # the zone itself can be an address, when a single one is delegated
-+            if arpa == zone_name or arpa.endswith(f'.{zone_name}'):
-                 name = arpa[:-n]
-                 # Note: this takes a list of (priority, ttl, fqdn) tuples and returns the ordered and uniqified list of fqdns.
-                 fqdns = self._order_and_unique_fqdns(fqdns, self.max_auto_arpa)
-```
-
-**File**: `octodns/processor/spf.py` (modified, +2/-1)
-```diff
-@@ -101,7 +101,8 @@ def _check_dns_lookups(
-         if spf is None:
-             return lookups
+@@ -7,25 +7,10 @@ source "${SCRIPT_PATH}/common.sh"
  
--        terms = spf[len('v=spf1 ') :].split(' ')
-+        # Mechanism and modifier names are case-insensitive, https://datatracker.ietf.org/doc/html/rfc7208#section-4.6.1
-+        terms = spf[len('v=spf1 ') :].lower().split(' ')
-         has_all = any(term.lstrip('+-~?') == 'all' for term in terms)
+ set -o pipefail
  
-         for term in terms:
-```
-
-**File**: `octodns/zone/mail.py` (modified, +14/-8)
-```diff
-@@ -38,9 +38,9 @@ class MailZoneValidator(ZoneValidator):
-       or a user-supplied ``single_mx_regexes`` pattern are exempt from this
-       check.
-     - Presence of an SPF record at the apex.
--    - SPF record terminates with ~all or -all.
-+    - SPF record terminates with ~all or -all, or has a redirect= and no all.
-     - Presence of a DMARC record at _dmarc.
--    - Each sub-domain with MX has an SPF record terminating with ~all or -all.
-+    - Each sub-domain with MX has an SPF record that meets the same criteria.
+-PYPYRC="$HOME/.pypirc"
+-if [ ! -e "$PYPYRC" ]; then
+-    cat << EndOfMessage >&2
+-$PYPYRC does not exist, please create it with the following contents
+-
+-[pypi]
+-  username = __token__
+-  password = [secret-token-goes-here]
+-
+-EndOfMessage
+-    exit 1
+-fi
+-
+ VERSION="$(grep "^__version__" "octodns/__init__.py" | sed -e "s/.* = '//" -e "s/'$//")"
  
-     'no-mail' mode enforces:
- 
-@@ -128,6 +128,16 @@ def _extract_spf(self, txt_record, multi_msg):
-             )
-         return values[0], reason
- 
-+    def _is_terminated(self, spf_value):
-+        if spf_value.endswith((' -all', ' ~all')):
-+            return True
-+        # The domain that's redirected to provides the all. A redirect is
-+        # ignored when there's an all here, https://datatracker.ietf.org/doc/html/rfc7208#section-5.1
-+        terms = spf_value.split()
-+        return any(t.startswith('redirect=') for t in terms) and not any(
-+            t.lstrip('+-~?') == 'all' for t in terms
-+        )
-+
-     def _parse_dmarc_tags(self, dmarc_value):
-         if not dmarc_value:
-             return {}
-@@ -181,9 +191,7 @@ def _validate_mail(
-                     validator_id=self.id,
-                 )
-             )
--        elif not (
--            apex_spf_value.endswith(' -all') or apex_spf_value.endswith(' ~all')
--        ):
-+        elif not self._is_terminated(apex_spf_value):
-             reasons.append(
-                 ValidationReason(
-                     f'SPF record at the apex of "{zone.decoded_name}" should terminate with "~all" or "-all"',
-@@ -319,9 +327,7 @@ def _validate_subdomain(self, zone, mx_record, mode):
-                         validator_id=self.id,
-                     )
-                 )
--            elif not (
--                spf_value.endswith(' -all') or spf_value.endswith(' ~all')
--            ):
-+            elif not self._is_terminated(spf_value):
-                 reasons.append(
-                     ValidationReason(
-                         f'SPF record at "{mx_record.decoded_fqdn}" should terminate with "~all" or "-all"',
-```
-
-**File**: `tests/test_octodns_processor_arpa.py` (modified, +31/-0)
-```diff
-@@ -244,6 +244,37 @@ def test_address_boundaries(self):
-         aa.populate(arpa)
-         self.assertEqual(0, len(arpa.records))
- 
-+    def test_zone_is_address(self):
-+        zone = Zone('unit.tests.', [])
-+        for name, _type, value in (
-+            ('mail', 'A', '1.2.3.4'),
-+            ('www', 'A', '1.2.3.4'),
-+            ('other', 'A', '1.2.3.14'),
-+            ('mail', 'AAAA', '2601:642:500:e210:62f8:1dff:feb8:947a'),
-+        ):
-+            data = {'ttl': 32, 'type': _type, 'value': value}
-+            zone.add_record(Record.new(zone, name, data))
-+
-+        aa = AutoArpa('auto-arpa')
-+        aa.process_source_zone(zone, [])
-+
-+        # a single address is delegated, its PTR is at the root of the zone
-+        arpa = Zone('4.3.2.1.in-addr.arpa.', [])
-+        aa.populate(arpa)
-+        (ptr,) = arpa.records
-+        self.assertEqual('', ptr.name)
-+        self.assertEqual('4.3.2.1.in-addr.arpa.', ptr.fqdn)
-+        self.assertEqual(['mail.unit.tests.', 'www.unit.tests.'], ptr.values)
-+
-+        arpa = Zone(
-+            'a.7.4.9.8.b.e.f.f.f.d.1.8.f.2.6.0.1.2.e.0.0.5.0.2.4.6.0.1.0.6.2.ip6.arpa.',
-+            [],
-+        )
-+        aa.populate(arpa)
-+        (ptr,) = arpa.records
-+        self.assertEqual('', ptr.name)
-+        self.assertEqual(['mail.unit.tests.'], ptr.values)
-+
-     def test_single_value_A_with_space(self):
-         zone = Zone('unit.tests.', [])
- 
-```
-
-**File**: `tests/test_octodns_processor_spf.py` (modified, +48/-0)
-```diff
-@@ -444,6 +444,54 @@ def build_zone(value):
-                 processor.process_source_zone(zone, None)
-             resolver_mock.assert_called_once_with('example.com', 'TXT')
- 
-+    @patch('dns.resolver.resolve')
-+    def test_processor_ignores_case(self, resolver_mock):
-+        processor = SpfDnsLookupProcessor('test')
-+
-+        def build_zone(value):
-+            zone = Zone('unit.tests.', [])
-+            zone.add_record(
-+                Record.new(
-+                    zone, '', {'type': 'TXT', 'ttl': 86400, 'value': value}
-+                )
-+            )
-+            return zone
-+
-+        # 10 lookups is fine
-+        mechanisms = 'A MX:example.com ' * 5
-+        zone = build_zone(f'v=spf1 {mechanisms}IP4:192.0.2.0/24 -ALL')
-+        self.assertEqual(zone, processor.process_source_zone(zone, None))
-+
-+        # 11 is too many
-+        zone = build_zone(f'v=spf1 {mechanisms}Exists:example.com -ALL')
-+        with self.assertRaises(SpfDnsLookupException):
-+            processor.process_source_zone(zone, None)
-+
-+        # ptr is deprecated
-+        zone = build_zone('v=spf1 PTR ~all')
-+        with self.assertRaises(SpfValueException):
-+            processor.process_source_zone(zone, None)
-+
-+        # includes and redirects are followed
-+        txt_value_mock = MagicMock()
-+        txt_value_mock.to_text.return_value = f'"v=spf1 {mechanisms}-all"'
-+        resolver_mock.return_value = [txt_value_mock]
-+        for value in (
-+            'v=spf1 Include:example.com ~all',
-+            'v=spf1 REDIRECT=example.com',
-+        ):
-+            resolver_mock.reset_mock()
-+            zone = build_zone(value)
-+            with self.assertRaises(SpfDnsLookupException):
-+                processor.process_source_zone(zone, None)
-+            resolver_mock.assert_called_once_with('example.com', 'TXT')
-+
-+        # a redirect is ignored when there's an all
-+        resolver_mock.reset_mock()
-+        zone = build_zone('v=spf1 Redirect=example.com -ALL')
-+        self.assertEqual(zone, processor.process_source_zone(zone, None))
-+        resolver_mock.assert_not_called()
-+
-     @patch('dns.resolver.resolve')
-     def test_processor_include_with_macro(self, resolver_mock):
-         processor = SpfDnsLookupProcessor('test')
-```
-
----
-
-### Incident Patch 3: `f51b4e81` (2026-12-29)
-**Commit Message**: Merge pull request #1583 from praffulomg/fix/spf-term-case
-
-Fix SpfDnsLookupProcessor ignoring SPF terms with uppercase letters
-
-**File**: `.changelog/2a111d1521de4ae5aac4a37f63a2bf59.md` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+---
-+type: patch
-+---
-+Fix `SpfDnsLookupProcessor` ignoring SPF mechanisms and modifiers written with uppercase letters
-```
-
-**File**: `octodns/processor/spf.py` (modified, +2/-1)
-```diff
-@@ -101,7 +101,8 @@ def _check_dns_lookups(
-         if spf is None:
-             return lookups
- 
--        terms = spf[len('v=spf1 ') :].split(' ')
-+        # Mechanism and modifier names are case-insensitive, https://datatracker.ietf.org/doc/html/rfc7208#section-4.6.1
-+        terms = spf[len('v=spf1 ') :].lower().split(' ')
-         has_all = any(term.lstrip('+-~?') == 'all' for term in terms)
- 
-         for term in terms:
-```
-
-**File**: `tests/test_octodns_processor_spf.py` (modified, +48/-0)
-```diff
-@@ -444,6 +444,54 @@ def build_zone(value):
-                 processor.process_source_zone(zone, None)
-             resolver_mock.assert_called_once_with('example.com', 'TXT')
- 
-+    @patch('dns.resolver.resolve')
-+    def test_processor_ignores_case(self, resolver_mock):
-+        processor = SpfDnsLookupProcessor('test')
-+
-+        def build_zone(value):
-+            zone = Zone('unit.tests.', [])
-+            zone.add_record(
-+                Record.new(
-+                    zone, '', {'type': 'TXT', 'ttl': 86400, 'value': value}
-+                )
-+            )
-+            return zone
-+
-+        # 10 lookups is fine
-+        mechanisms = 'A MX:example.com ' * 5
-+        zone = build_zone(f'v=spf1 {mechanisms}IP4:192.0.2.0/24 -ALL')
-+        self.assertEqual(zone, processor.process_source_zone(zone, None))
-+
-+        # 11 is too many
-+        zone = build_zone(f'v=spf1 {mechanisms}Exists:example.com -ALL')
-+        with self.assertRaises(SpfDnsLookupException):
-+            processor.process_source_zone(zone, None)
-+
-+        # ptr is deprecated
-+        zone = build_zone('v=spf1 PTR ~all')
-+        with self.assertRaises(SpfValueException):
-+            processor.process_source_zone(zone, None)
-+
-+        # includes and redirects are followed
-+        txt_value_mock = MagicMock()
-+        txt_value_mock.to_text.return_value = f'"v=spf1 {mechanisms}-all"'
-+        resolver_mock.return_value = [txt_value_mock]
-+        for value in (
-+            'v=spf1 Include:example.com ~all',
-+            'v=spf1 REDIRECT=example.com',
-+        ):
-+            resolver_mock.reset_mock()
-+            zone = build_zone(value)
-+            with self.assertRaises(SpfDnsLookupException):
-+                processor.process_source_zone(zone, None)
-+            resolver_mock.assert_called_once_with('example.com', 'TXT')
-+
-+        # a redirect is ignored when there's an all
-+        resolver_mock.reset_mock()
-+        zone = build_zone('v=spf1 Redirect=example.com -ALL')
-+        self.assertEqual(zone, processor.process_source_zone(zone, None))
-+        resolver_mock.assert_not_called()
-+
-     @patch('dns.resolver.resolve')
-     def test_processor_include_with_macro(self, resolver_mock):
-         processor = SpfDnsLookupProcessor('test')
+ git tag -s "v$VERSION" -m "Release $VERSION"
+ git push origin "v$VERSION"
+ echo "Tagged and pushed v$VERSION"
+-python -m build --sdist --wheel
+-twine check dist/*$VERSION.tar.gz dist/*$VERSION*.whl
+-twine upload dist/*$VERSION.tar.gz dist/*$VERSION*.whl
+-echo "Uploaded $VERSION"
++echo "The Release workflow will build and publish $VERSION to PyPI once approved:"
++echo "  https://github.com/octodns/octodns/actions/workflows/release.yml"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1598** (2027-01-01): Publish releases to PyPI from GitHub Actions with attestations (@ross)
+- **PR #1592** (2026-12-31): Fix provider fallbacks for sub-zone records in lenient zones (@ross)
+- **PR #1590** (2026-12-30): Fix auto_arpa failing when an arpa zone and one of its sub-zones are both configured (@praffulomg)
+- **PR #1589** (2026-12-30): Fix YamlProvider splitting a TXT string under values into characters (@praffulomg)
 - **PR #1586** (2026-12-29): Fix update and delete thresholds being ignored when set on a zone (@zaidazmi)
 - **PR #1585** (closed): Fix zone-level `update_pcent_threshold` and `delete_pcent_threshold` being ignored when planning (@jinwovo)
-- **PR #1583** (2026-12-29): Fix SpfDnsLookupProcessor ignoring SPF terms with uppercase letters (@praffulomg)
-- **PR #1582** (2026-12-29): Fix auto_arpa not creating the PTR record of a zone that is a single address (@praffulomg)
-- **PR #1581** (2026-12-29): Fix MailZoneValidator reporting SPF records that use redirect= as not terminated (@praffulomg)
-- **PR #1580** (2026-12-28): Accept SSHFP algorithm 6, Ed448 (@himavanthkar)
 
 ---
 
@@ -1510,24 +1283,24 @@ Fix SpfDnsLookupProcessor ignoring SPF terms with uppercase letters
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in e5974b7b2ca247d0b0cda82366fbfac2.md
+## X. Empirical Invariant Guard in 14d486bc40ac4175be05f9670e9b5a74.md
 
 **RULE**:
-When implementing operations in `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changelog/14d486bc40ac4175be05f9670e9b5a74.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in octodns/octodns. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b13e852`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43e5f0ed`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/e5974b7b2ca247d0b0cda82366fbfac2.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changelog/14d486bc40ac4175be05f9670e9b5a74.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
 ---
-type: patch
+type: none
 ---
-Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set on a zone, the provider's thresholds were always used
+Publish releases to PyPI from GitHub Actions with attestations
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1537,7 +1310,7 @@ Fix `update_pcent_threshold` and `delete_pcent_threshold` being ignored when set
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b13e852` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43e5f0ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

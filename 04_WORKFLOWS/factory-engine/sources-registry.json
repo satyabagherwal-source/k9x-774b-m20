@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T22:15:58.499Z",
-    "lastVerified": "2027-01-01T22:15:58.499Z",
+    "lastChecked": "2027-01-01T22:31:45.572Z",
+    "lastVerified": "2027-01-01T22:31:45.572Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -280,9 +280,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T21:27:43.969Z",
+    "lastChecked": "2027-01-01T22:31:40.945Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T21:27:43.969Z"
+    "lastVerified": "2027-01-01T22:31:40.945Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1194,14 +1194,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T14:04:48.115Z",
-    "lastVerified": "2027-01-01T14:04:48.115Z",
+    "lastChecked": "2027-01-01T22:31:39.353Z",
+    "lastVerified": "2027-01-01T22:31:39.353Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "b95867333d67bdd6519c502c26bf0f7e159b20ea469aaacf9945b09bff51f9b7",
+    "contentHash": "5a4e6eb43b3050ece05bd6bc3e484ca820551d9874701a0d2fe5384718370d4c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 10,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2870,9 +2870,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-31T11:29:12.518Z",
+    "lastChecked": "2027-01-01T22:31:38.219Z",
     "revisionIdentifier": "22ceec40",
-    "lastVerified": "2026-12-31T11:29:12.518Z"
+    "lastVerified": "2027-01-01T22:31:38.219Z"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -3064,9 +3064,9 @@
   "asciinema-asciinema": {
     "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-12-30T23:03:55.387Z",
+    "lastChecked": "2027-01-01T22:31:25.693Z",
     "revisionIdentifier": "563c3a05",
-    "lastVerified": "2026-12-30T23:03:55.387Z"
+    "lastVerified": "2027-01-01T22:31:25.693Z"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
     "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -5833,14 +5833,14 @@
     "officialUrl": "https://github.com/octodns/octodns",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-31T15:09:37.753Z",
-    "lastVerified": "2026-12-31T15:09:37.753Z",
+    "lastChecked": "2027-01-01T22:31:36.517Z",
+    "lastVerified": "2027-01-01T22:31:36.517Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-octodns-octodns",
-    "contentHash": "2174b2730cae4549bc376811e73a50f8232ddc952b4a641cb25c1209be85ef10",
+    "contentHash": "9d6ae26af3ae057043ad4967639e820e709b6fcea4253d2bbf6d78cd4359376e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 9,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10071,12 +10071,12 @@
     "lastVerified": "2026-12-28T21:50:24.110Z"
   },
   "obytes-react-native-template-obytes": {
-    "name": "obytes/react-native-template-obytes",
+    "name": "react-native-template-obytes",
     "officialUrl": "https://github.com/obytes/react-native-template-obytes",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-28T21:50:32.240Z",
-    "lastVerified": "2026-12-28T21:50:32.240Z",
+    "lastChecked": "2027-01-01T22:31:30.901Z",
+    "lastVerified": "2027-01-01T22:31:30.901Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-obytes-react-native-template-obytes",
@@ -10085,7 +10085,8 @@
     "recentFixesCount": 11,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "004452dd"
   },
   "crawlcove-crawlcove-hreflang-checker": {
     "name": "CrawlCove/hreflang-checker",
@@ -16692,6 +16693,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
     "contentHash": "00c7d1d6f891d9c124d9b6f07e8b78f7f5c0ecb40fa6e529f3184192b0843875",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-genspi-vidu-s3": {
+    "name": "GensPI/Vidu-S3",
+    "officialUrl": "https://huggingface.co/GensPI/Vidu-S3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T22:31:28.208Z",
+    "lastVerified": "2027-01-01T22:31:28.208Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-genspi-vidu-s3",
+    "contentHash": "f1563a235a3073d709f9fc156026469e1bcaa60a612fbcf0cfefa3733c350609",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

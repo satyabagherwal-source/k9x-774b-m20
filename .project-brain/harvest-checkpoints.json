@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T22:15:54.481Z",
+  "last_updated": "2027-01-01T22:31:41.493Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4417,14 +4417,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "b95867333d67bdd6519c502c26bf0f7e159b20ea469aaacf9945b09bff51f9b7",
-      "verified_at": "2027-01-01T14:04:50.475Z",
+      "content_hash": "5a4e6eb43b3050ece05bd6bc3e484ca820551d9874701a0d2fe5384718370d4c",
+      "verified_at": "2027-01-01T22:31:41.493Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T14:04:50.475Z"
+      "last_updated": "2027-01-01T22:31:41.493Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -8317,14 +8317,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-octodns-octodns",
-      "content_hash": "2174b2730cae4549bc376811e73a50f8232ddc952b4a641cb25c1209be85ef10",
-      "verified_at": "2026-12-31T15:09:39.834Z",
+      "content_hash": "9d6ae26af3ae057043ad4967639e820e709b6fcea4253d2bbf6d78cd4359376e",
+      "verified_at": "2027-01-01T22:31:38.627Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T15:09:39.834Z"
+      "last_updated": "2027-01-01T22:31:38.627Z"
     },
     "Netflix/dynomite": {
       "repository": "Netflix/dynomite",
@@ -21817,14 +21817,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-genspi-vidu-s3",
-      "content_hash": "574d308436172361c47f07c5054c4c1af19940f482ef10cfe062582153d12ac0",
-      "verified_at": "2026-12-18T13:39:31.500Z",
+      "content_hash": "f1563a235a3073d709f9fc156026469e1bcaa60a612fbcf0cfefa3733c350609",
+      "verified_at": "2027-01-01T22:31:29.371Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T13:39:31.500Z"
+      "last_updated": "2027-01-01T22:31:29.371Z"
     },
     "BoardUI/boardui": {
       "repository": "BoardUI/boardui",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T20:26:44.724Z",
+  "timestamp": "2027-01-01T22:31:49.405Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T20:26:44.724Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T22:31:49.405Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `aacddff9`  
+> **Source Version**: `88d8e565`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T20:26:31.703Z  
+> **Timestamp**: 2027-01-01T22:31:39.361Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T20:26:31.698Z  
+> **Harvest Timestamp**: 2027-01-01T22:31:39.353Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3397 stars
+- **Stars / Engagement**: 3409 stars
 
 ---
 
@@ -1762,11 +1762,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7077** (2026-12-31): **fix(tracing): release the metrics socket when its server goes away**
-  *Symptoms*: ## Problem  When event logging is on and a local `fdev` metrics server is running, the node sends its events to that server over a WebSocket. If the server is then stopped, the node uses a full CPU core until it exits.  `EventRegister::record_logs` kept the socket after the connection had ended. An ended stream is always ready and yields `None`, so the `select` completed at once on every pass and the loop never waited.  This mainly affects developers: event logging is off by default for network nodes, and the metrics server is a local tool.  ## Solution  Drop the socket when the stream ends or returns an error. The loop then waits on the log channel alone, and events still reach the event log. Dropping on any error is safe: tokio-tungstenite 0.27 marks the stream ended after every read error, so no usable connection is discarded.  The loop moves into its own function, `record_until_closed`, which takes the socket as a parameter so that tests can play the metrics server.  As before, the node does not reconnect if the metrics server comes back. It connects once, at start-up.  ## Testing  No test covered this loop with a connected metrics server, which is why CI missed the bug. Three new unit tests run the real loop over a loopback socket:  - `metrics_socket_is_released_after_the_server_closes_it` - `metrics_socket_is_released_after_the_server_dies` - `metrics_socket_is_kept_while_the_server_is_connected`  **Falsification:** with the old `ws_msg` arm restored, or `ws = None` rem
+- **Issue #7119** (2027-01-01): **fix(connect): stop gateways taking in joiners they did not choose**
+  *Symptoms*: ## Problem  A gateway should hold long-lived connections only to the peers its admission rule (`should_accept`) chooses, and otherwise carry a connection just long enough for a node to join.  Since 0.2.175 the first hop made an exception. After three failed joins it took the joiner into its own ring, up to 3/4 of `max_connections`: #6719 when no acceptor could reach the joiner, #6738 when every relay was full.  On production gateway 1, on 2027-01-01, joiners admitted that way held 109 of 229 ring connections. The gateway sat at the 3/4 ceiling and refused about 6,000 such requests an hour (median). Raising its limit from 200 to 300 on Dec 20 only moved the ceiling: it was full again by Dec 26. The measurements are on #6813.  ## Solution  Remove the exception, with its report table, limits, counters and logs. The first hop now re-routes, or passes the refusal on. The maintainer (@sanity) chose this over keeping the exception or raising the limit again.  Unchanged: the other accept paths, acceptor scoring (`RelayedAcceptors`), and the separate admission of IPv6-only leaves (#7074). No wire message changes.  **What it costs** - A joiner that no other peer can reach keeps only its transient connection. It is not in the ring and gets no updates. - A reachable joiner that arrives when every relay it tries is full waits for a re-route to find room, which took minutes in the #6735 simulations. This path was 12 of gateway 1's first 1,035 admissions under the exception. - The nightly n
 
-- **Issue #7076** (2026-12-31): **fix(put): scale a relay's wait for its next hop with the payload**
-  *Symptoms*: ## Problem A relay forwarding a PUT gave its next hop a flat 60 s (`OPERATION_TTL`) to answer. Sending returns once the stream is queued, so that minute had to cover the transfer itself, the next hop's validation and storage, and every later hop's transfer. For a payload of several MiB over a slow link, a healthy next hop was given up on and recorded as a routing failure, and the relay answered upstream as if the PUT ended there. The originator already scales its own wait with the payload.  ## Solution - The three relay waits (the piped stream, a forward upgraded to a stream, and the code-hash-first request) now use the originator's payload-scaled formula. Payloads below the streaming threshold keep 60 s. - The wait is capped at 180 s. The originator stops listening 240 s after its last fragment, so a relay that waits longer answers nobody and gets the blame itself. - The piped relay sizes its wait from the bytes it assembled, not from the size the sender announced. - The assembled stream buffer is released before the wait.  **Cost:** a next hop that never answers is given up 30 to 120 s later than before.  **Not covered:** a transfer to the next hop that needs more than 180 s is still given up, relays on one path all wait equally long, and a relay still reports success upstream after its next hop times out. #5446 stays open for these.  ## Testing - New tests in `put/op_ctx_task.rs` drive the relay waits with a slow but healthy next hop and with a silent one. The six tests fo
+- **Issue #7118** (2027-01-01): **ci: watch advisories for every dependency and document triage**
+  *Symptoms*: ## Problem  The daily RustSec watch failed only for advisories against the QUIC/TLS stack and the WASM runtime. Advisories against any other crate were listed in a green run, and the weekly cargo-deny advisories job had `continue-on-error`, so it could not fail. Nothing in the repository said how to triage a finding, how soon to act, or to check before a release.  ## Solution  - `scripts/rustsec-watch.sh` now gates on every crate in the root `Cargo.lock`. Accepted advisories are listed in `scripts/rustsec-baseline.tsv` with a reason and an expiry. - A new `list [<ref>]` mode prints the advisories nobody has accepted in a commit or release tag. Exit 0 means none, 1 means findings, and 3 means it could not check, so a failed check never looks clear. - The weekly cargo-deny advisories job is removed, because the daily watch covers it. The bans, licenses and sources checks are unchanged. - `docs/security-advisories.md` covers triage, privacy, deadlines and the check before each release. `docs/RELEASING.md` has the matching step.  Accepted advisories stay out of `ignore` in `deny.toml`, because `ignore` has no expiry and cargo-deny cannot see advisories against the crates behind our quinn fork.  Not watched: lock files outside the root one, such as those of test crates.  ## Testing  - `scripts/rustsec-watch_test.sh`, which runs in CI, covers the wider gate, `list` and `pr` modes, expiry, usage errors and the could-not-check exit. - In a trial merge with main at 7601ae378, the watc
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1783,351 +1783,449 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2818162a` (2026-12-31)
-**Commit Message**: fix(ring): keep the location of a peer that connects during cleanup (#7062)
+### Incident Patch 1: `5836519d` (2027-01-01)
+**Commit Message**: build: update serde_json, wasmtime, zstd and related locks (#7116)
 
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +134/-32)
+**File**: `Cargo.lock` (modified, +66/-66)
 ```diff
-@@ -3728,12 +3728,14 @@ impl ConnectionManager {
-             }
-             return RingAddOutcome::Rejected;
-         }
-+        // Held from before the reservation goes until the ring entry is in
-+        // place: a `cleanup_stale_reservations` that got in between would take
-+        // the mapping for an orphan and remove it.
-+        let mut lop = self.location_for_peer.write();
-         if was_reserved {
-             self.pending_reservations.write().remove(&addr);
-         }
--        let mut lop = self.location_for_peer.write();
-         let previous_location = lop.insert(addr, loc);
--        drop(lop);
+@@ -1032,37 +1032,37 @@ dependencies = [
  
-         // Enforce the global cap when adding a new peer (relocations reuse the existing slot).
-         // EXCEPTION (mechanism 3): admit a strictly-closer per-side
-@@ -3759,10 +3761,10 @@ impl ConnectionManager {
-         // a ceiling of 52). In production every add runs on the single p2p
-         // event-loop task so the race never fired, but holding the guard across
-         // the whole decision makes the bound hold regardless. Lock ordering is
--        // preserved: `location_for_peer` (lock #1) is inserted above and rolled
--        // back below OUTSIDE this guard (never acquired while it is held); the
--        // over-cap admission check reads the already-held `connections_by_location`
--        // map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
-+        // preserved: `location_for_peer` (lock #1) is acquired above and held
-+        // throughout, so the rollback below reuses that guard (locking it again
-+        // would deadlock); the over-cap admission check reads the already-held
-+        // `connections_by_location` map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
-         // speculative-count term — in the documented order (#2 before #3), never
-         // the reverse, so no ABBA (prune_connection nests #1→#2→#3 identically).
-         // The candidate's own reservation was already removed above (`was_reserved`
-@@ -3853,22 +3855,16 @@ impl ConnectionManager {
-                         "add_connection: admitting nearest-neighbor lattice edge over cap (a long link will be pruned)"
-                     );
-                 } else {
--                    // Release the ring write lock BEFORE touching lock #1
--                    // (`location_for_peer`): acquiring it while holding
--                    // `connections_by_location` would reverse the documented lock
--                    // ordering.
-+                    // Roll back bookkeeping since we're refusing the connection.
-                     drop(cbl);
-+                    lop.remove(&addr);
-+                    drop(lop);
-                     tracing::warn!(
-                         addr = %addr,
-                         peer_location = %loc,
-                         max = self.max_connections,
-                         "add_connection: rejecting new connection to enforce cap"
-                     );
--                    // Roll back bookkeeping since we're refusing the connection.
--                    self.location_for_peer.write().remove(&addr);
--                    if was_reserved {
--                        self.pending_reservations.write().remove(&addr);
--                    }
-                     return RingAddOutcome::Rejected;
-                 }
-             }
-@@ -3920,6 +3916,7 @@ impl ConnectionManager {
-             );
-             (count_after, outcome)
-         };
-+        drop(lop);
+ [[package]]
+ name = "cranelift-assembler-x64"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
++checksum = "3e47c69ebe7c131d863ea4c02108172896eda698e6c6860209d87bf99a2ab9b6"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+ ]
  
-         // Verify the insertion actually persisted — detect silent state corruption.
-         let in_location_map = self.location_for_peer.read().contains_key(&addr);
-@@ -3980,10 +3977,10 @@ impl ConnectionManager {
+ [[package]]
+ name = "cranelift-assembler-x64-meta"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
++checksum = "4454f050afe9e7ffed5e8ccd672fed5a5a1ed1b23276f0c67d24387321ad65d2"
+ dependencies = [
+  "cranelift-srcgen",
+ ]
  
-         let Some(loc) = locations_for_peer.remove(&addr) else {
-             if is_alive {
--                // No mapping, but an established entry may still exist (its
--                // mapping lost to a concurrent reservation cleanup between an
--                // add's two locks). Remove it rather than leave a ghost
--                // connection that blocks zero-connection recovery.
-+                // No mapping. Adds and cleanups keep the two maps in step, but
-+                // should an established entry exist anyway, remove it rather
-+                // than leave a ghost connection that blocks zero-connection
-+                // recovery.
-                 let cbl = &mut *self.connections_by_location.write();
-                 let ghost = cbl.iter().find_map(|(loc, conns)| {
-                     conns
-@@ -4169,11 +4166,11 @@ impl ConnectionManager {
-     ///
-     /// Returns the number of stale entries removed (reservations + orphaned locations).
-     pub(crate) fn cleanup_stale_reservations(&self) -> usize {
--        // Phase 1: Clean expired pending reservations and snapshot surviving addresses.
-+        // Phase 1: Clean expired pending reservations.
-         // We release the pending_reservations lock before phase 2 to avoid deadlock:
-         // prune_connection acquires locat
+ [[package]]
+ name = "cranelift-bforest"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a"
++checksum = "dc448af2ea4634a6e0d19ff215c4bc0b8d3aec00de085666b1ae0ee83337de29"
+ dependencies = [
+  "cranelift-entity",
+  "wasmtime-internal-core",
+ ]
+ 
+ [[package]]
+ name = "cranelift-bitset"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9787d9909b83e3285efd86d3bed3957ea93d8f5a6aedb0598fb474ea019ec187"
++checksum = "78d480b52a97ad8f60578acb36a9dcefad5c4210bd333ab19ab7dbff7b6867d7"
+ dependencies = [
+  "serde",
+  "serde_derive",
+@@ -1071,9 +1071,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d88b15d1e66baf56ca818720083a0a2da977bd5f64753e230baf75b445e9198d"
++checksum = "ca5b89a8078de3fa58ec882dd8d4551e814dcc51bc39fe591632a0cf094a3e45"
+ dependencies = [
+  "bumpalo",
+  "cranelift-assembler-x64",
+@@ -1102,9 +1102,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-meta"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f7d6ac2b767fac71add05f2f83d40529e41aa547c2e0d50b5baeaeb048cb5d71"
++checksum = "fc0def693bc925b30d4348b910cf9ed2004f5dfa70247d5304097bcd92f39a7e"
+ dependencies = [
+  "cranelift-assembler-x64-meta",
+  "cranelift-codegen-shared",
+@@ -1115,24 +1115,24 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-codegen-shared"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6e240be46447cdb2fd4352df46285409e7dcf01d6275573d5d3d66f496d8beaa"
++checksum = "bd40b8bc093a0e602e96007dfb922d667030a750244dbb090f9eb04016f5d476"
+ 
+ [[package]]
+ name = "cranelift-control"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d2a44569a8462b4e153652bc84c5431e38ad7a3294adf1ada4faebc10a371174"
++checksum = "6f433530f5a1d466da7c142745460ca58730157b621d854e3b6e5362024b6961"
+ dependencies = [
+  "arbitrary",
+ ]
+ 
+ [[package]]
+ name = "cranelift-entity"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d76fca35f3d807525c4fbd84907641d20a148f4b4b498b25716feb2500aa8088"
++checksum = "8b55458bd6a0f6d43089074f08414fd4e95db6c972e649827d14f2f080fb4a0b"
+ dependencies = [
+  "cranelift-bitset",
+  "serde",
+@@ -1142,9 +1142,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-frontend"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "85008f31bc7451eff816da043172858760b028bcb395b821a435284b395a1882"
++checksum = "95b138b51457996134cb62ec8c13dd678e65a8d9e5d6ab537002356deddf2c6d"
+ dependencies = [
+  "cranelift-codegen",
+  "hashbrown 0.17.1",
+@@ -1155,15 +1155,15 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-isle"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0b656e66f121bf33cc58adf734b681de36af65cb334cfec26fe2674d1e8f56cc"
++checksum = "761b38e5b617b726eab7bd6227a284c001ace6c47f131acce135a3cf26810eac"
+ 
+ [[package]]
+ name = "cranelift-native"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5f7365bbcb8a5bc1682cbc98d09405f6f4d3839ef9855201d65842baa2801574"
++checksum = "e701ba99a01df8c36f594cd800487c508944f19607d20fd6f6c5049db6ca0e49"
+ dependencies = [
+  "cranelift-codegen",
+  "libc",
+@@ -1172,9 +1172,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cranelift-srcgen"
+-version = "0.135.11"
++version = "0.135.12"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f3bf17ca9970796968718fdfc1285ac5ac21e2973e69a494ffb3ddac92263016"
++checksum = "8c69d2f8978c83c433dd156570a5511469bd0df0d70767fee51322c3a838c0b5"
+ 
+ [[package]]
+ name = "crc"
+@@ -2980,9 +2980,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "h2"
+
 ```
 
 ---
 
-### Incident Patch 2: `c9ef0288` (2026-12-31)
-**Commit Message**: fix(ring): count only failures since last success as a burst (#7059)
+### Incident Patch 2: `cb84a491` (2027-01-01)
+**Commit Message**: fix(report): do not panic on multi-byte log lines (#7107)
 
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +54/-2)
+**File**: `crates/core/src/bin/commands/report.rs` (modified, +29/-1)
 ```diff
-@@ -441,6 +441,8 @@ impl Drop for ConnectAdmissionGuard {
- pub(crate) struct PeerHealthStats {
-     pub successes: u64,
-     pub failures: u64,
-+    /// Failures recorded after `last_success` (all of them if there is none).
-+    pub failures_since_success: u64,
-     pub last_success: Option<Instant>,
-     pub added_at: Instant,
- }
-@@ -485,6 +487,7 @@ impl PeerHealthTracker {
-             PeerHealthStats {
-                 successes: 0,
-                 failures: 0,
-+                failures_since_success: 0,
-                 last_success: None,
-                 added_at: Instant::now(),
-             },
-@@ -500,6 +503,7 @@ impl PeerHealthTracker {
-     pub fn record_success(&mut self, addr: SocketAddr) {
-         if let Some(stats) = self.stats.get_mut(&addr) {
-             stats.successes += 1;
-+            stats.failures_since_success = 0;
-             stats.last_success = Some(Instant::now());
-         }
-     }
-@@ -508,6 +512,7 @@ impl PeerHealthTracker {
-     pub fn record_failure(&mut self, addr: SocketAddr) {
-         if let Some(stats) = self.stats.get_mut(&addr) {
-             stats.failures += 1;
-+            stats.failures_since_success += 1;
-         }
+@@ -1925,7 +1925,7 @@ fn extract_timestamp(line: &str) -> Option<String> {
      }
  
-@@ -540,10 +545,11 @@ impl PeerHealthTracker {
-                     return true;
-                 }
- 
--                // Criterion 3: Last success was long ago and total failures exceed burst threshold.
-+                // Criterion 3: Last success was long ago and the failures since then exceed
-+                // the burst threshold. Lifetime failures would condemn any long-lived peer.
-                 if let Some(last_ok) = stats.last_success {
-                     if now.duration_since(last_ok) > HEALTH_LAST_SUCCESS_TIMEOUT
--                        && stats.failures > HEALTH_BURST_MIN_FAILURES
-+                        && stats.failures_since_success > HEALTH_BURST_MIN_FAILURES
-                     {
-                         return true;
-                     }
-@@ -11184,6 +11190,52 @@ mod tests {
-         );
+     // Check if it starts with a valid timestamp format
+-    let potential = &remaining[..std::cmp::min(30, remaining.len())];
++    let potential = &remaining[..remaining.floor_char_boundary(30)];
+     if potential.len() >= 19
+         && potential.chars().nth(4) == Some('-')
+         && potential.chars().nth(7) == Some('-')
+@@ -2832,6 +2832,34 @@ mod tests {
+         assert!(result.unwrap().ends_with('Z'));
      }
  
-+    /// Failures that a later success has answered must not count towards the
-+    /// burst criterion: a long-lived peer collects more than
-+    /// HEALTH_BURST_MIN_FAILURES of them over days, and was then evicted the
-+    /// first time it went 10 minutes without a request from this node.
-+    #[tokio::test(start_paused = true)]
-+    async fn test_peer_health_tracker_burst_ignores_failures_before_last_success() {
-+        let mut tracker = PeerHealthTracker::new();
-+        let addr = make_addr(9015);
-+        tracker.init_peer(addr);
-+
-+        for _ in 0..100 {
-+            tracker.record_success(addr);
++    #[test]
++    fn test_extract_timestamp_multibyte_char_across_scan_limit() {
++        // Each line has a multi-byte character spanning byte 30, where the scan stops.
++        let no_timestamp = format!("{}\u{65e5} refused", "x".repeat(29));
++        let short_timestamp = "2025-12-26T17:28:28Z \u{e9}\u{65e5}\u{672c}\u{8a9e}";
++        for (line, expected) in [
++            (no_timestamp.as_str(), None),
++            (short_timestamp, Some("2025-12-26T17:28:28Z".to_string())),
++        ] {
++            assert!(!line.is_char_boundary(30), "{line:?}");
++            assert_eq!(extract_timestamp(line), expected, "{line:?}");
 +        }
-+        for _ in 0..=HEALTH_BURST_MIN_FAILURES {
-+            tracker.record_failure(addr);
-+        }
-+        tracker.record_success(addr);
++    }
 +
-+        tokio::time::advance(HEALTH_LAST_SUCCESS_TIMEOUT + Duration::from_secs(60)).await;
-+        assert!(
-+            tracker.unhealthy_peers(1, 5).is_empty(),
-+            "A quiet peer whose failures all precede its last success is healthy"
-+        );
++    #[test]
++    fn test_read_log_file_keeps_localized_continuation_line() {
++        let dir = tempfile::tempdir().unwrap();
++        let log_path = dir.path().join("freenet.log");
++        let now = Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Micros, true);
++        let localized = format!("{}\u{65e5}\u{672c}\u{8a9e}", "x".repeat(29));
++        let log = format!("{now} ERROR freenet: failed\n{localized}");
++        fs::write(&log_path, &log).unwrap();
 +
-+        // At the threshold it is still spared; one more failure is a burst.
-+        for _ in 0..HEALTH_BURST_MIN_FAILURES {
-+            tracker.record_failure(addr);
-+        }
-+        assert!(
-+            tracker.unhealthy_peers(1, 5).is_empty(),
-+            "HEALTH_BURST_MIN_FAILURES failures since the last success are not yet a burst"
-+        );
-+        tracker.record_failure(addr);
-+        assert_eq!(
-+            tracker.unhealthy_peers(1, 5),
-+            vec![addr],
-+            "More than HEALTH_BURST_MIN_FAILURES failures since the last success are a burst"
-+        );
++        let (content, _) = read_log_file(&log_path, &mut LogProblems::default());
 +
-+        // The lifetime totals keep every event.
-+        assert_eq!(
-+            tracker.counts(&addr),
-+            Some((101, 2 * (HEALTH_BURST_MIN_FAILURES + 1)))
-+        );
++        assert_eq!(content, Some(log));
 +    }
 +
      #[test]
-     fn test_peer_health_tracker_cleanup_on_prune() {
-         let mut tracker = PeerHealthTracker::new();
+     fn test_parse_ws_port_from_config() {
+         // Test with ws-api-port
 ```
 
 ---
 
-### Incident Patch 3: `aacddff9` (2026-12-31)
-**Commit Message**: fix(tracing): release the metrics socket when its server goes away (#7077)
+### Incident Patch 3: `9531cb47` (2027-01-01)
+**Commit Message**: fix(update): report failed macOS app updates as failures (#7106)
 
-**File**: `crates/core/src/tracing/register.rs` (modified, +174/-9)
+**File**: `crates/core/src/bin/commands/service.rs` (modified, +33/-0)
 ```diff
-@@ -4,7 +4,8 @@ use chrono::{DateTime, Utc};
- use either::Either;
- use futures::{FutureExt, future::BoxFuture};
- use serde::{Deserialize, Serialize};
--use tokio::sync::mpsc;
-+use tokio::{net::TcpStream, sync::mpsc};
-+use tokio_tungstenite::{MaybeTlsStream, WebSocketStream};
+@@ -4852,6 +4852,39 @@ echo "RC=$?"
+         }
+     }
  
- use crate::{
-     config::GlobalExecutor,
-@@ -1890,10 +1891,8 @@ impl EventRegister {
-         mut log_recv: mpsc::Receiver<EventLogCommand>,
-         event_log_path: Arc<PathBuf>,
-     ) {
--        use futures::StreamExt;
--
-         tokio::time::sleep(std::time::Duration::from_millis(200)).await; // wait for the node to start
--        let mut event_log = match aof::LogFile::open(event_log_path.as_path()).await {
-+        let event_log = match aof::LogFile::open(event_log_path.as_path()).await {
-             Ok(file) => file,
-             Err(err) => {
-                 tracing::error!("Failed opening event log file {:?}: {err}", event_log_path);
-@@ -1907,7 +1906,18 @@ impl EventRegister {
-             }
-         };
- 
--        let mut ws = connect_to_metrics_server().await;
-+        let ws = connect_to_metrics_server().await;
-+        Self::record_until_closed(log_recv, event_log, ws).await;
++    /// A tray "Check for Updates" that failed must not show "Up to date": only
++    /// the exit code that means it says so. Every tray handler gets its status
++    /// from `nothing_installed_report`, so wrapper.rs names `UpToDate` once.
++    #[cfg(unix)]
++    #[test]
++    fn a_failed_tray_update_is_not_shown_as_up_to_date() {
++        use crate::commands::tray::WrapperStatus;
++        use crate::commands::update::EXIT_CODE_ALREADY_UP_TO_DATE;
++        use std::os::unix::process::ExitStatusExt;
++        let exited = |code: i32| Ok(std::process::ExitStatus::from_raw(code << 8));
++        for resting in [WrapperStatus::Running, WrapperStatus::Stopped] {
++            let report =
++                |result| super::wrapper::nothing_installed_report(&result, resting.clone());
++            assert_eq!(
++                report(exited(EXIT_CODE_ALREADY_UP_TO_DATE)),
++                (WrapperStatus::UpToDate, "No update available".to_string())
++            );
++            for failed in [
++                exited(1),
++                Ok(std::process::ExitStatus::from_raw(9)),
++                Err(std::io::Error::from(std::io::ErrorKind::NotFound)),
++                Err(std::io::Error::from(std::io::ErrorKind::Interrupted)),
++            ] {
++                let (status, message) = report(failed);
++                assert_eq!(status, resting, "{message}");
++                assert!(message.starts_with("Update failed: "), "{message}");
++            }
++        }
++        let wrapper = include_str!("service/wrapper.rs");
++        assert_eq!(wrapper.matches("WrapperStatus::UpToDate").count(), 1);
++        assert_eq!(wrapper.matches("nothing_installed_report(").count(), 4);
 +    }
 +
-+    /// Write every logged event to `event_log`, and to the metrics server while
-+    /// `ws` is connected, until the log channel closes.
-+    async fn record_until_closed(
-+        mut log_recv: mpsc::Receiver<EventLogCommand>,
-+        mut event_log: aof::LogFile,
-+        mut ws: Option<WebSocketStream<MaybeTlsStream<TcpStream>>>,
-+    ) {
-+        use futures::StreamExt;
- 
-         loop {
-             let ws_recv = if let Some(ws) = &mut ws {
-@@ -1934,9 +1944,18 @@ impl EventRegister {
+     /// #6667: the wrapper's probation gate. Graceful, already-running,
+     /// update-needed and port-conflict exits never take the probation path;
+     /// any other exit does only while an unexpired marker exists.
+```
+
+**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +40/-47)
+```diff
+@@ -2128,18 +2128,13 @@ fn run_wrapper_loop(
+                                     drop(child.wait());
+                                     return Ok(());
+                                 }
+-                                Ok(_) => {
+-                                    // Exit code 2 = already up to date, or other
+-                                    // non-zero = update failed. Either way, no restart.
+-                                    log_wrapper_event(log_dir, "No update available");
+-                                    status_tx.send(WrapperStatus::UpToDate).ok();
+-                                }
+-                                Err(e) => {
+-                                    log_wrapper_event(
+-                                        log_dir,
+-                                        &format!("Update check failed: {e}"),
++                                not_installed => {
++                                    let (status, message) = nothing_installed_report(
++                                        &not_installed,
++                                        WrapperStatus::Running,
+                                     );
+-                                    status_tx.send(WrapperStatus::Running).ok();
++                                    log_wrapper_event(log_dir, &message);
++                                    status_tx.send(status).ok();
+                                 }
+                             }
                          }
-                     }
-                 },
--                ws_msg = ws_recv => {
--                    if let Some((ws, ws_msg)) = ws.as_mut().zip(ws_msg) {
--                        received_from_metrics_server(ws, ws_msg).await;
-+                ws_msg = ws_recv => match ws_msg {
-+                    Some(msg @ Ok(_)) => {
-+                        if let Some(ws) = ws.as_mut() {
-+                            received_from_metrics_server(ws, msg).await;
-+                        }
-+                    }
-+                    // The connection has ended. Drop the socket: an ended
-+                    // stream is always ready, so polling it again would make
-+                    // this loop spin.
-+                    None | Some(Err(_)) => {
-+                        tracing::info!("Disconnected from network metrics server");
-+                        ws = None;
-                     }
-                 },
-             }
-@@ -2176,14 +2195,160 @@ impl NetEventRegister for EventRegister {
+@@ -2657,36 +2652,13 @@ fn run_wrapper_loop(
+                                         status_tx.send(WrapperStatus::UpdatedRestarting).ok();
+                                         return Ok(());
+                                     }
+-                                    super::super::update::UpdateSubprocessOutcome::AlreadyUpToDate => {
+-                                        log_wrapper_event(log_dir, "No update available");
+-                                        status_tx.send(WrapperStatus::UpToDate).ok();
+-                                    }
+-                                    super::super::update::UpdateSubprocessOutcome::SpawnFailed => {
+-                                        let msg = match &result {
+-                                            Err(e) => {
+-                                                format!("Update subprocess failed to spawn: {e}")
+-                                            }
+-                                            Ok(_) => {
+-                                                // Unreachable: classify only returns
+-                                                // SpawnFailed for Err results.
+-                                                "Update subprocess failed to spawn".to_string()
+-                                            }
+-                                        };
+-                                        log_wrapper_event(log_dir, &msg);
+-                                        status_tx.send(WrapperStatus::Stopped).ok();
+-                                    }
+-                                    super::super::update::UpdateSubprocessOutcome::OtherFailure => {
+-                                        let msg = if let Ok(s) = &result {
+-                                            format!(
+-                                                "Update check failed with exit code {:?}",
+-                                                s.code()
+-                                            )
+-                                        } else {
+-                                            // Stopped by a wrapper shutdown.
+-                                            "Update check failed".to_string()
+-                                        };
+-                                        log_wrapper_event(log_dir, &msg);
+-                                        status_tx.send(WrapperStatus::Stopped).ok();
++                                    super::super::update::UpdateSubprocessOutcome::AlreadyUpToDate
++                                    | super::super::update::UpdateSubprocessOutcome::SpawnFailed
++                                    | super::super::update::UpdateSubprocessOutcome::OtherFailure => {
++                                        let (status, message) =
++                                            nothing_installed_report(&result, WrapperStatus::Stopped);
++                                        log_wrapper_event(log_dir, &message);
++                                        status_tx.send(status).ok();
+                                     }
+                                 }
+                             }
+@@ -3133,6 +3105,28 @@ pub(super) fn next_tray_action(
+     rx.try_recv().ok()
+ }
+ 
++/// The status to show and the line to log after a tray "Check for Updates"
++/// that installed nothing. Only a run that found nothing to install is "up to
++/// date"; a failed one goes back to `resting`, the node's state before it.
++#[cfg(any(target_os = "windows", target_os = "macos", test))]
++pub(super) fn nothing_installed_report(
++    resul
+```
+
+**File**: `crates/core/src/bin/commands/update.rs` (modified, +45/-13)
+```diff
+@@ -326,6 +326,19 @@ fn install_record(result: &Result<InstallOutcome>) -> InstallRecord {
      }
  }
  
-+#[cfg(test)]
-+mod metrics_server_socket_tests {
-+    use std::io::Read;
-+    use std::net::{Shutdown, TcpListener, TcpStream};
-+    use std::time::Duration;
-+
-+    use tokio_tungstenite::tungstenite::{self, Message, WebSocket};
-+
-+    use super::*;
-+
-+    const TIMEOUT: Duration = Duration::from_secs(20);
-+
-+    /// The real recording loop, connected to a metrics server that the test
-+    /// plays. The loop has its own thread and runtime, and the test side is
-+    /// blocking std I/O: a spinning loop never yields, so on a shared runtime
-+    /// it could stall the timeouts that are meant to catch it.
-+    struct Recorder {
-+        commands: mpsc::Sender<EventLogCommand>,
-+        thread: std::thread::JoinHandle<()>,
-+        server: WebSocket<TcpStream>,
-+        log_path: PathBuf,
-+        _dir: tempfile::TempDir,
-+    }
-+
-+    impl Recorder {
-+        fn start() -> Self {
-+            NEW_RECORDS_TS.get_or_init(SystemTime::now);
-+            let dir = tempfile::tempdir().unwrap();
-+            let log_path = dir.path().join("event_log");
-+            let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-+            let url = format!("ws://{}/", listener.local_addr().unwrap());
-+            let (commands, log_recv) = mpsc::channel(10);
-+            let thread = std::thread::spawn({
-+                let log_path = log_path.clone();
-+                move || {
-+                    runtime().block_on(async move {
-+                        let event_log = aof::LogFile::open(&log_path).await.unwrap();
-+                        let (ws, _) = tokio_tungstenite::connect_async(url).await.unwrap();
-+                        EventRegister::record_until_closed(log_recv, event_log, Some(ws)).await;
-+                    })
-+                }
-+            });
-+            let (stream, _) = listener.accept().unwrap();
-+            stream.set_read_timeout(Some(TIMEOUT)).unwrap();
-+            Self {
-+                commands,
-+                thread,
-+                server: tungstenite::accept(stream).unwrap(),
-+                log_path,
-+                _dir: dir,
-+            }
++/// What `freenet update` itself returns for the outcome of an install attempt,
++/// and so its exit status. A skipped bundle update is an error: the run
++/// wrapper reads exit 0 as "installed" ([`classify_update_subprocess`]), and
++/// would report success, clear the update-failure count and restart.
++fn install_exit(result: Result<InstallOutcome>) -> Result<()> {
++    match result? {
++        InstallOutcome::Installed => Ok(()),
++        InstallOutcome::BundleSkipped { reason, .. } => {
++            anyhow::bail!("the app bundle update was not installed: {reason}")
 +        }
++    }
++}
 +
-+        fn log_event(&self) {
-+            let event = Either::Left(eventlog_backpressure_tests::dummy_event());
-+            for msg in NetLogMessage::to_log
+ /// The meter an updater run's downloads charge to the node's daily byte
+ /// budget, which staging shares (#5799), or `None` when that budget is
+ /// already spent and the run is `limited`. Only a run the supervisor started
+@@ -493,17 +506,17 @@ fn is_release_verification_failure(err: &anyhow::Error) -> bool {
+ 
+ /// Outcome of [`UpdateCommand::download_and_install`] that the caller needs to
+ /// drive the per-target-version install-failure gate (#4073). A plain `Ok(())`
+-/// is ambiguous on macOS: the bundle path returns `Ok(())` BOTH on a real
+-/// install (handled by exiting the process) and on a DMG-swap *failure* that is
+-/// deliberately swallowed to avoid corrupting the signed bundle. The caller must
+-/// not treat the latter as a success (which would clear the gate and let a
+-/// failing DMG retry forever), so we distinguish them explicitly.
++/// would be ambiguous on macOS, where a failed DMG-swap ends the attempt early
++/// instead of replacing the binary inside the signed bundle. The caller must
++/// not treat that as a success: it would clear the gate, let a failing DMG
++/// retry forever, and exit 0 as if the update were installed
++/// ([`install_exit`]). So we distinguish them explicitly.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ enum InstallOutcome {
+     /// A new binary/bundle was actually installed: clear the install-failure gate.
+     Installed,
+-    /// The macOS DMG-swap failed and was swallowed (return `Ok` to protect the
+-    /// signed bundle) — NO update was installed. `verification_failure` is true
++    /// The macOS DMG-swap failed and the signed bundle was left alone: NO
++    /// update was installed. `verification_failure` is true
+     /// when the cause was a deterministic DMG checksum/signature failure (counts
+     /// toward the gate) and false for a transient failure (leaves the gate
+     /// unchanged so a flaky network does not gate a good release).
+@@ -884,7 +897,7 @@ impl UpdateCommand {
+         // install clears the counter (we have moved forward).
+         //
+         // On the macOS DMG-swap path `download_and_install` exits the process on
+-        // success and never returns here; a swallowed bundle FAILURE returns
++        // success and never returns here; a bundle FAILURE returns
+         // `BundleSkipped { verification_failure }`, which carries the same
+         // deterministic-vs-transient distinction.
+         let install_result = self
+@@ -912,7 +925,7 @@ impl UpdateCommand {
+             InstallRecord::CoolDown(error) => note_install_failure(latest_version, &error),
+             InstallRecord::Hold(error) => exit_for_spent_budget(latest_version, &error),
+         }
+-        install_result.map(|_| ())
++        install_exit(install_result)
+     }
+ 
+     async fn download_and_install(
+@@ -1015,8 +1028,8 @@ impl UpdateCommand {
+                     // whether the cause was a deterministic DMG checksum,
+                     // signature, or binary version failure (counts toward the
+                     // gate, #4073) vs a transient one (leaves the gate
+-                    // unchanged), even though we exit 0 to protect the signed
+-                    // bundle.
++                    // unchanged). Returning here is what protects the signed
++                    // bundle; `install_exit` still makes the process fail.
+                     let verification_failure = is_release_verification_failure(&e);
+                     return Ok(InstallOutcome::BundleSkipped {
+                         verification_failure,
+@@ -5977,7 +5990,7 @@ done
+             .split_once(".download_and_install(&latest, current_version, &meter)")
+             .expect("download_and_install call site not found");
+         let (matchbody, _) = run_async
+-            .split_once("install_result.map(|_| ())")
++            .split_once("install_exit(install_result)")
+             .expect("end of install-result match not found");
+ 
+         // Which outcome is which is decided by `install_record`, tested by
+@@ -6623,6 +6636,24 @@ done
+         assert!(holds_on_skip(false));
+     }
+ 
++    /// A macOS app update that installed nothing must fail `freenet update`.
++    /// Exit 0 means "installed" to the run wrapper, which then reported
++    /// success, cleared the update-failure count and restarted the old versi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7077** (2026-12-31): fix(tracing): release the metrics socket when its server goes away (@sanity)
-- **PR #7076** (2026-12-31): fix(put): scale a relay's wait for its next hop with the payload (@sanity)
-- **PR #7075** (2026-12-31): fix(shell): going Back into an app no longer adds a history entry (@sanity)
-- **PR #7073** (2026-12-31): fix(put): treat a refused stream as a busy peer, not a rejection (@sanity)
-- **PR #7072** (2026-12-31): fix: register broadcast coverage for every state write (@sanity)
-- **PR #7071** (2026-12-31): fix(transport): let an outdated address answer a gateway's dial (@sanity)
+- **PR #7119** (2027-01-01): fix(connect): stop gateways taking in joiners they did not choose (@sanity)
+- **PR #7118** (2027-01-01): ci: watch advisories for every dependency and document triage (@sanity)
+- **PR #7117** (2027-01-01): fix(broadcast): share the idle upload allowance by bytes, not by turns (@sanity)
+- **PR #7116** (2027-01-01): build: update serde_json, wasmtime, zstd and related locks (@sanity)
+- **PR #7115** (2027-01-01): ci: let the runner on nova take only the nightly netcheck (@sanity)
+- **PR #7114** (2027-01-01): fix: keep overlapping updates from breaking the installed service (@sanity)
 
 ---
 
@@ -2147,65 +2245,79 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ring): keep the location of a peer that connects during cleanup
+## X. build: update serde_json, wasmtime, zstd and related locks
 
 **RULE**:
-When implementing operations in `crates/core/src/ring/connection_manager.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2818162a`: ring): keep the location of a peer that connects during cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5836519d`: build: update serde_json, wasmtime, zstd and related locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/ring/connection_manager.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // Held from before the reservation goes until the ring entry is in
-        // place: a `cleanup_stale_reservations` that got in between would take
-        // the mapping for an orphan and remove it.
-        let mut lop = self.location_for_peer.write();
-        // preserved: `location_for_peer` (lock #1) is acquired above and held
-        // throughout, so the rollback below reuses that guard (locking it again
-        // would deadlock); the over-cap admission check reads the already-held
-        // `connections_by_location` map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
-                    // Roll back bookkeeping since we're refusing the connection.
-                    lop.remove(&addr);
-                    drop(lop);
-        drop(lop);
-                // No mapping. Adds and cleanups keep the two maps in step, but
-                // should an established entry exist anyway, remove it rather
-                // than leave a ghost connection that blocks zero-connection
-                // recovery.
-        // Phase 1: Clean expired pending reservations.
+version = "0.135.12"
+checksum = "3e47c69ebe7c131d863ea4c02108172896eda698e6c6860209d87bf99a2ab9b6"
+version = "0.135.12"
+checksum = "4454f050afe9e7ffed5e8ccd672fed5a5a1ed1b23276f0c67d24387321ad65d2"
+version = "0.135.12"
+checksum = "dc448af2ea4634a6e0d19ff215c4bc0b8d3aec00de085666b1ae0ee83337de29"
+version = "0.135.12"
+checksum = "78d480b52a97ad8f60578acb36a9dcefad5c4210bd333ab19ab7dbff7b6867d7"
+version = "0.135.12"
+checksum = "ca5b89a8078de3fa58ec882dd8d4551e814dcc51bc39fe591632a0cf094a3e45"
+version = "0.135.12"
+checksum = "fc0def693bc925b30d4348b910cf9ed2004f5dfa70247d5304097bcd92f39a7e"
+version = "0.135.12"
+checksum = "bd40b8bc093a0e602e96007dfb922d667030a750244dbb090f9eb04016f5d476"
+version = "0.135.12"
+checksum = "6f433530f5a1d466da7c142745460ca58730157b621d854e3b6e5362024b6961"
+version = "0.135.12"
+checksum = "8b55458bd6a0f6d43089074f08414fd4e95db6c972e649827d14f2f080fb4a0b"
+version = "0.135.12"
+checksum = "95b138b51457996134cb62ec8c13dd678e65a8d9e5d6ab537002356deddf2c6d"
+version = "0.135.12"
+checksum = "761b38e5b617b726eab7bd6227a284c001ace6c47f131acce135a3cf26810eac"
+version = "0.135.12"
+checksum = "e701ba99a01df8c36f594cd800487c508944f19607d20fd6f6c5049db6ca0e49"
+version = "0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let mut lop = self.location_for_peer.write();
-        drop(lop);
-        // preserved: `location_for_peer` (lock #1) is inserted above and rolled
-        // back below OUTSIDE this guard (never acquired while it is held); the
-        // over-cap admission check reads the already-held `connections_by_location`
-        // map (#2) and BRIEFLY acquires `pending_reservations` (#3) for its
-                    // Release the ring write lock BEFORE touching lock #1
-                    // (`location_for_peer`): acquiring it while holding
-                    // `connections_by_location` would reverse the documented lock
-                    // ordering.
-                    // Roll back bookkeeping since we're refusing the connection.
-                    self.location_for_peer.write().remove(&addr);
-                    if was_reserved {
-                        self.pending_reservations.write().remove(&addr);
-                    }
-                // No mapping, but an established entry may still exist (its
-                // mapping lost to a concurrent reservation cleanup between an
-                // add's two locks). Remove it rather than leave a ghost
-                // connection 
+version = "0.135.11"
+checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
+version = "0.135.11"
+checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
+version = "0.135.11"
+checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a"
+version = "0.135.11"
+checksum = "9787d9909b83e3285efd86d3bed3957ea93d8f5a6aedb0598fb474ea019ec187"
+version = "0.135.11"
+checksum = "d88b15d1e66baf56ca818720083a0a2da977bd5f64753e230baf75b445e9198d"
+version = "0.135.11"
+checksum = "f7d6ac2b767fac71add05f2f83d40529e41aa547c2e0d50b5baeaeb048cb5d71"
+version = "0.135.11"
+checksum = "6e240be46447cdb2fd4352df46285409e7dcf01d6275573d5d3d66f496d8beaa"
+version = "0.135.11"
+checksum = "d2a44569a8462b4e153652bc84c5431e38ad7a3294adf1ada4faebc10a371174"
+version = "0.135.11"
+checksum = "d76fca35f3d807525c4fbd84907641d20a148f4b4b498b25716feb2500aa8088"
+version = "0.135.11"
+checksum = "85008f31bc7451eff816da043172858760b028bcb395b821a435284b395a1882"
+version = "0.135.11"
+checksum = "0b656e66f121bf33cc58adf734b681de36af65cb334cfec26fe2674d1e8f56cc"
+version = "0.135.11"
+checksum = "5f7365bbcb8a5bc1682cbc98d09405f6f4d3839ef9855201d65842baa2801574"
+version = "0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2818162a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5836519d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

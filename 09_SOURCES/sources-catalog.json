@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "2e00fff2",
+    "sourceVersion": "88d8e565",
     "license": "NOASSERTION",
-    "contentHash": "b95867333d67bdd6519c502c26bf0f7e159b20ea469aaacf9945b09bff51f9b7",
-    "lastHarvestedAt": "2027-01-01T14:04:50.463Z",
+    "contentHash": "5a4e6eb43b3050ece05bd6bc3e484ca820551d9874701a0d2fe5384718370d4c",
+    "lastHarvestedAt": "2027-01-01T22:31:41.482Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -5463,10 +5463,10 @@
     "repository": "octodns/octodns",
     "platform": "github",
     "sourceUrl": "https://github.com/octodns/octodns",
-    "sourceVersion": "47e928a3",
+    "sourceVersion": "43e5f0ed",
     "license": "MIT",
-    "contentHash": "2174b2730cae4549bc376811e73a50f8232ddc952b4a641cb25c1209be85ef10",
-    "lastHarvestedAt": "2026-12-31T15:09:39.824Z",
+    "contentHash": "9d6ae26af3ae057043ad4967639e820e709b6fcea4253d2bbf6d78cd4359376e",
+    "lastHarvestedAt": "2027-01-01T22:31:38.617Z",
     "learningId": "learn-github-octodns-octodns"
   },
   "netflix-dynomite": {
@@ -14415,8 +14415,8 @@
     "sourceUrl": "https://huggingface.co/GensPI/Vidu-S3",
     "sourceVersion": "hf-genspi-vidu-s3",
     "license": "Open-Source",
-    "contentHash": "574d308436172361c47f07c5054c4c1af19940f482ef10cfe062582153d12ac0",
-    "lastHarvestedAt": "2026-12-18T13:39:31.480Z",
+    "contentHash": "f1563a235a3073d709f9fc156026469e1bcaa60a612fbcf0cfefa3733c350609",
+    "lastHarvestedAt": "2027-01-01T22:31:29.359Z",
     "learningId": "learn-huggingface-genspi-vidu-s3"
   },
   "boardui-boardui": {
