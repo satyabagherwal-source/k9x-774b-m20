@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T08:16:15.234Z",
-  "total_records": 5148,
+  "last_updated": "2027-01-01T08:43:04.222Z",
+  "total_records": 5153,
   "domains": {
     "A": {
       "total": 66,
@@ -157,7 +157,7 @@
       ]
     },
     "D": {
-      "total": 1619,
+      "total": 1620,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1777,7 +1777,8 @@
         "DOM-D-7B3DCBFD",
         "domain_intelligence-research-knowledge-intelligence-riverai-org-river-1-base-core-invariants",
         "DOM-D-1E20AADC",
-        "domain_intelligence-research-knowledge-intelligence-hf-riverai-org-river-1-base-learnings-core-invar"
+        "domain_intelligence-research-knowledge-intelligence-hf-riverai-org-river-1-base-learnings-core-invar",
+        "DOM-D-63E92EC5"
       ]
     },
     "E": {
@@ -1792,7 +1793,7 @@
       ]
     },
     "F": {
-      "total": 260,
+      "total": 262,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -2053,7 +2054,9 @@
         "DOM-F-DA4D570D",
         "domain_intelligence-design-intelligence-apache-maka-core-invariants",
         "DOM-F-A342E3B7",
-        "domain_intelligence-design-intelligence-apache-maka-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-apache-maka-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-apache-pinot-core-invariants",
+        "domain_intelligence-design-intelligence-apache-pinot-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2810,7 +2813,7 @@
       ]
     },
     "H": {
-      "total": 1420,
+      "total": 1422,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4231,7 +4234,9 @@
         "DOM-H-561FDA9A",
         "domain_intelligence-technical-construction-intelligence-ista-daslab-inkling-2-mini-gsq-rco-gguf-core",
         "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-inkling-2-mini-gsq-rco-gguf-l",
-        "DOM-H-ADB7C52D"
+        "DOM-H-ADB7C52D",
+        "domain_intelligence-technical-construction-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored",
+        "domain_intelligence-technical-construction-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncenso"
       ]
     },
     "I": {
@@ -18911,8 +18916,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "db640d9747efe6eb363103d122db3b8c99600b9442f005642ab011293cb3a03d",
-      "created_at": "2027-01-01T07:26:26.360Z"
+      "content_hash": "30d8fe925613102ad151edc31edd1b2dcc3e58dc01cdb83782895ff489ddd9e8",
+      "created_at": "2027-01-01T08:38:17.252Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18971,8 +18976,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5ea17878ad1c5eaa9ad4327de89349fb5335ea5b521c50349645288901663100",
-      "created_at": "2027-01-01T06:25:04.897Z"
+      "content_hash": "134f82caa4906ddae4c2956ba0a6197251df4cd66232e2a75a0ecef8d7d8ed1f",
+      "created_at": "2027-01-01T08:43:04.222Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -94126,6 +94131,84 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-01T08:16:08.110Z"
+    },
+    "domain_intelligence-design-intelligence-apache-pinot-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-apache-pinot-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: apache/pinot Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-apache-pinot-design-intelligence-apache-pinot-core-invariants.md",
+      "repository": "apache/pinot",
+      "content_hash": "bd37e65c33486449ebabf510f8550de43ac980129d5460cf506d89313ec18508",
+      "created_at": "2027-01-01T08:38:29.204Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-technical-construction-inte.md",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "content_hash": "f7e5305cc1bc043c3029c345686ff90ad0bb23f49a28a998e5d6e9c2094ffefd",
+      "created_at": "2027-01-01T08:42:08.479Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncenso": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncenso",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-learnings-technical-constru.md",
+      "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
+      "content_hash": "fa8e1b89edd1d4bf28c44d827b33d48666d15923017b608f6e08f0b5201c9167",
+      "created_at": "2027-01-01T08:42:14.410Z"
+    },
+    "DOM-D-63E92EC5": {
+      "record_id": "DOM-D-63E92EC5",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): apache/pinot",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  \n> **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  \n> **Source Version**: `1fdf672a`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n>",
+      "content_hash": "a380392a88f1b3770c2e94c51ddb8e9a646cd80b4f42c3b296bcac8fad8f491f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  \n> **Source**: github ([https://github.com/apache/pinot] -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  \n> **Source**: github ([https://github.com/apache/pinot]",
+      "provenance": {
+        "source_uri": "project://apache-pinot/apache-pinot-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-01T08:42:15.303Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-pinot)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apache-pinot"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T08:42:57.443Z"
+    },
+    "domain_intelligence-design-intelligence-apache-pinot-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-apache-pinot-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: apache-pinot-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-apache-pinot-learnings-design-intelligence-apache-pinot-learnings-core-invariant.md",
+      "repository": "apache-pinot-learnings",
+      "content_hash": "cb5681a62f57f1061bc93a14090291fce41d75b69bb4e7794c8dc4f9d8c0c591",
+      "created_at": "2027-01-01T08:42:58.647Z"
     }
   }
 }

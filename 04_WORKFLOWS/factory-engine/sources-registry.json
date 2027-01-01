@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T08:15:27.000Z",
-    "lastVerified": "2027-01-01T08:15:27.000Z",
+    "lastChecked": "2027-01-01T08:42:12.347Z",
+    "lastVerified": "2027-01-01T08:42:12.347Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -342,12 +342,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T07:26:23.190Z",
-    "lastVerified": "2027-01-01T07:26:23.190Z",
+    "lastChecked": "2027-01-01T08:38:07.819Z",
+    "lastVerified": "2027-01-01T08:38:07.819Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "4bf159e68057d1d119b2f7a281072fed132e9a0ae1cb585e17c5fbe02bb09d3a",
+    "contentHash": "ddbae5adfc38bcbcbe2f1cc406c4a6eb8846cae33cf0dfc0e00233471b2a79fa",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -2366,9 +2366,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2027-01-01T00:42:30.692Z",
+    "lastChecked": "2027-01-01T08:37:57.851Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2027-01-01T00:42:30.692Z"
+    "lastVerified": "2027-01-01T08:37:57.851Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3128,9 +3128,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-31T01:39:04.163Z",
+    "lastChecked": "2027-01-01T08:37:55.115Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-31T01:39:04.163Z"
+    "lastVerified": "2027-01-01T08:37:55.115Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -7531,14 +7531,14 @@
     "officialUrl": "https://github.com/apache/pinot",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-30T22:33:05.050Z",
-    "lastVerified": "2026-12-30T22:33:05.050Z",
+    "lastChecked": "2027-01-01T08:38:04.802Z",
+    "lastVerified": "2027-01-01T08:38:04.802Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-pinot",
-    "contentHash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "contentHash": "0622960996cec0e629c8c3fea207a8875abb06d015f230fb83e484fd2146ce42",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9061,9 +9061,9 @@
   "nalexn-clean-architecture-swiftui": {
     "name": "clean-architecture-swiftui",
     "officialUrl": "https://github.com/nalexn/clean-architecture-swiftui",
-    "lastChecked": "2026-12-28T06:49:00.847Z",
+    "lastChecked": "2027-01-01T08:37:52.595Z",
     "revisionIdentifier": "9eca97b8",
-    "lastVerified": "2026-12-28T06:49:00.847Z"
+    "lastVerified": "2027-01-01T08:37:52.595Z"
   },
   "el4cteo-fast-anything": {
     "name": "EL4CTEO/fast-anything",
@@ -9204,8 +9204,8 @@
     "officialUrl": "https://github.com/mesamirh/MovieBox-Tui",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T08:20:38.144Z",
-    "lastVerified": "2026-12-30T08:20:38.144Z",
+    "lastChecked": "2027-01-01T08:37:47.589Z",
+    "lastVerified": "2027-01-01T08:37:47.589Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mesamirh-moviebox-tui",
@@ -15787,6 +15787,23 @@
     "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
     "contentHash": "3b16f0db9781f6b9a761eaa1039e7420704c2870ee48271cb8d9b1e3238ab7ec",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf": {
+    "name": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T08:37:50.357Z",
+    "lastVerified": "2027-01-01T08:37:50.357Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+    "contentHash": "ca8b2e5208b323ebe10a7d62d4571366b41586842825bfe882d6e873410bb481",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

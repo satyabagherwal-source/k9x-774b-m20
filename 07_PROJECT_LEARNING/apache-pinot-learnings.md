@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `d1d09dc5`  
+> **Source Version**: `1fdf672a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T22:33:05.056Z  
+> **Timestamp**: 2027-01-01T08:38:27.307Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T22:33:05.050Z  
+> **Harvest Timestamp**: 2027-01-01T08:38:04.802Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6190 stars
+- **Stars / Engagement**: 6191 stars
 
 ---
 
@@ -2012,761 +2012,498 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1d09dc5` (2026-12-30)
-**Commit Message**: Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0 (#20738)
+### Incident Patch 1: `020a25fd` (2027-01-01)
+**Commit Message**: Remove unused controller UI components and private Java helpers (#20632)
 
-Bumps [org.roaringbitmap:RoaringBitmap](https://github.com/RoaringBitmap/RoaringBitmap) from 1.7.2 to 1.8.0.
-- [Release notes](https://github.com/RoaringBitmap/RoaringBitmap/releases)
-- [Commits](https://github.com/RoaringBitmap/RoaringBitmap/compare/1.7.2...1.8.0)
-
----
-updated-dependencies:
-- dependency-name: org.roaringbitmap:RoaringBitmap
-  dependency-version: 1.8.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pom.xml` (modified, +1/-1)
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/FileUploadDownloadClient.java` (modified, +0/-13)
 ```diff
-@@ -272,7 +272,7 @@
-     <checker-qual.version>4.5.0</checker-qual.version>
-     <groovy.version>3.0.25</groovy.version>
-     <xml-apis.version>2.0.2</xml-apis.version>
--    <roaring-bitmap.version>1.7.2</roaring-bitmap.version>
-+    <roaring-bitmap.version>1.8.0</roaring-bitmap.version>
-     <prometheus.jmx-exporter.version>1.7.0</prometheus.jmx-exporter.version>
-     <prometheus.metrics.version>1.10.0</prometheus.metrics.version>
-     <fastutil.version>8.5.19</fastutil.version>
-```
-
----
-
-### Incident Patch 2: `15bbfdd7` (2026-12-30)
-**Commit Message**: Migrate pinot-sql-ddl tests from TestNG Assert to AssertJ (#20728)
-
-* Migrate pinot-sql-ddl tests from TestNG Assert to AssertJ
-
-Assertions only. TestNG stays the test framework and no test logic changes.
-
-* Use the imported assertThat in DdlCompileContextTest
-
-* Use specific AssertJ assertions in pinot-sql-ddl tests
-
-Assert on the value itself instead of a boolean computed from it, so a failure reports the actual value, and chain checks on the same subject. Exceptions use assertThatThrownBy, as in the other AssertJ tests in the repo.
-
-**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/CreateTableWithOptionsHandlerTest.java` (modified, +45/-54)
-```diff
-@@ -20,7 +20,6 @@
- 
- import java.util.ArrayList;
- import java.util.LinkedHashMap;
--import java.util.List;
- import java.util.Map;
- import javax.annotation.Nullable;
- import org.apache.pinot.spi.config.table.TableConfig;
-@@ -30,12 +29,8 @@
- import org.testng.annotations.AfterMethod;
- import org.testng.annotations.Test;
- 
--import static org.testng.Assert.assertEquals;
--import static org.testng.Assert.assertFalse;
--import static org.testng.Assert.assertNull;
--import static org.testng.Assert.assertSame;
--import static org.testng.Assert.assertTrue;
--import static org.testng.Assert.expectThrows;
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
- 
- /// Tests the [CreateTableWithOptionsHandler] extension point: the default handler rejects the
-@@ -51,29 +46,27 @@ public void restoreDefaultHandler() {
- 
-   @Test
-   public void defaultsToRejectingHandler() {
--    assertTrue(DdlCompiler.getCreateTableWithOptionsHandler() instanceof DefaultCreateTableWithOptionsHandler);
-+    assertThat(DdlCompiler.getCreateTableWithOptionsHandler()).isInstanceOf(DefaultCreateTableWithOptionsHandler.class);
+@@ -292,19 +292,6 @@ private static ClassicHttpRequest getUploadFileRequest(String method, URI uri, C
+     return requestBuilder.build();
    }
  
-   @Test
-   public void nullHandlerInstallationFailsFast() {
-     // The getters are documented never-null; a null installation must fail at the setter rather
-     // than as a confusing NPE on the next DDL compilation.
--    expectThrows(NullPointerException.class,
--        () -> DdlCompiler.setCreateTableWithOptionsHandler(null));
--    expectThrows(NullPointerException.class,
--        () -> DdlCompiler.setMaterializedViewDdlHandler(null));
-+    assertThatThrownBy(() -> DdlCompiler.setCreateTableWithOptionsHandler(null))
-+        .isInstanceOf(NullPointerException.class);
-+    assertThatThrownBy(() -> DdlCompiler.setMaterializedViewDdlHandler(null))
-+        .isInstanceOf(NullPointerException.class);
-     // The previously installed handlers survive the rejected installation.
--    assertTrue(DdlCompiler.getCreateTableWithOptionsHandler() instanceof DefaultCreateTableWithOptionsHandler);
-+    assertThat(DdlCompiler.getCreateTableWithOptionsHandler()).isInstanceOf(DefaultCreateTableWithOptionsHandler.class);
-   }
- 
-   @Test
-   public void defaultHandlerRejectsWithGuidance() {
--    DdlCompilationException e = expectThrows(DdlCompilationException.class,
--        () -> DdlCompiler.compile("CREATE TABLE trips WITH (type = 'iceberg')", DdlCompileContext.STATELESS));
--    assertTrue(e.getMessage().contains("not supported"),
--        "Expected 'not supported' in: " + e.getMessage());
--    assertTrue(e.getMessage().contains("column-list form"),
--        "Expected guidance toward the column-list form in: " + e.getMessage());
-+    assertThatThrownBy(
-+        () -> DdlCompiler.compile("CREATE TABLE trips WITH (type = 'iceberg')", DdlCompileContext.STATELESS))
-+        .isInstanceOf(DdlCompilationException.class)
-+        .hasMessageContainingAll("not supported", "column-list form");
-   }
- 
-   @Test
-@@ -90,51 +83,50 @@ public void registeredHandlerReceivesParsedStatement() {
-             + ")",
-         DdlCompileContext.STATELESS);
- 
--    assertEquals(handler._databaseName, "myDb");
--    assertEquals(handler._tableName, "trips");
--    assertTrue(handler._ifNotExists);
-+    assertThat(handler._databaseName).isEqualTo("myDb");
-+    assertThat(handler._tableName).isEqualTo("trips");
-+    assertThat(handler._ifNotExists).isTrue();
-     // Options arrive in declaration order with case-preserved keys and stringified values.
--    assertEquals(new ArrayList<>(handler._options.keySet()),
--        List.of("type", "catalog_type", "storage.region", "enable_schema_evolution"));
--    assertEquals(handler._options.get("type"), "iceberg");
--    assertEquals(handler._options.get("enable_schema_evolution"), "true");
+-  private static ClassicHttpRequest getDeleteFileRequest(String method, URI uri, ContentBody contentBody,
+-      @Nullable List<Header> headers, @Nullable List<NameValuePair> parameters) {
+-    // Build the Http entity
+-    HttpEntity entity = MultipartEntityBuilder.create().setMode(HttpMultipartMode.LEGACY)
+-        .addPart(contentBody.getFilename(), contentBody).build();
 -
--    assertSame(compiled, handler._result);
--    assertEquals(compiled.getOperation(), DdlOperation.CREATE_TABLE);
-+    assertThat(handler._options.keySet())
-+        .containsExactly("type", "catalog_type", "storage.region", "enable_schema_evolution");
-+    assertThat(handler._options)
-+        .containsEntry("type", "iceberg")
-+        .containsEntry("enable_schema_evolution", "true");
-+
-+    assertThat(compiled).isSameAs(handler._result);
-+    assertThat(compiled.getOperation()).isEqualTo(DdlOperation.CREATE_TABLE);
-   }
- 
-   @Test
-   public void unqualifiedNameYieldsNullDatabase() {
-     RecordingHandler handler = new RecordingHandler();
-     DdlCompiler.setCreateTableWithOptionsHandler(handler);
-     DdlCompiler.compile("CREATE TABLE trips WITH (type = 'iceberg')", DdlCompileContext.STATELESS);
--    assertNull(handler._databaseName);
--    assertEquals(handler._tableName, "trips");
--    assertFalse(handler._ifNotExists);
-+    assertThat(handler._databaseName).isNull();
-+    assertThat(handler._tableName).isEqualTo("trips");
-+    assertThat(handler._ifNotExists).isFalse();
-   }
- 
-   @Test
-   public void emptyOptionsRejectedBeforeHandler() {
-     RecordingHandler h
-```
-
-**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/DdlCompileContextTest.java` (modified, +13/-16)
-```diff
-@@ -20,10 +20,8 @@
- 
- import org.testng.annotations.Test;
- 
--import static org.testng.Assert.assertNotNull;
--import static org.testng.Assert.assertNull;
--import static org.testng.Assert.assertThrows;
--import static org.testng.Assert.expectThrows;
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
- 
- /// Behavioural tests for the new stateful [DdlCompiler#compile(String, DdlCompileContext)] entry point and its
-@@ -32,9 +30,10 @@ public class DdlCompileContextTest {
- 
-   @Test
-   public void statelessSingletonHasNullTableCache() {
--    assertNull(DdlCompileContext.STATELESS.tableCache(),
--        "STATELESS context must report a null TableCache so DDL paths that need one can "
--            + "produce an actionable error rather than NPE-ing inside the inferer.");
-+    assertThat(DdlCompileContext.STATELESS.tableCache())
-+        .as("STATELESS context must report a null TableCache so DDL paths that need one can "
-+            + "produce an actionable error rather than NPE-ing inside the inferer.")
-+        .isNull();
-   }
- 
-   // ----------------------------------------------------------------------------------------------
-@@ -43,19 +42,17 @@ public void statelessSingletonHasNullTableCache() {
- 
-   @Test
-   public void newEntryRejectsNullContext() {
--    DdlCompilationException ex = expectThrows(DdlCompilationException.class,
--        () -> DdlCompiler.compile("DROP TABLE foo", null));
--    org.assertj.core.api.Assertions.assertThat(ex.getMessage())
--        .contains("DdlCompileContext must not be null")
--        .contains("DdlCompileContext.STATELESS");
-+    assertThatThrownBy(() -> DdlCompiler.compile("DROP TABLE foo", null))
-+        .isInstanceOf(DdlCompilationException.class)
-+        .hasMessageContainingAll("DdlCompileContext must not be null", "DdlCompileContext.STATELESS");
-   }
- 
-   @Test
-   public void newEntryAcceptsTextualDdlWithStatelessContext() {
-     // Sanity-check that the DDL forms which never need cluster state (every form except
-     // future MV inference) still compile cleanly with the migration target STATELESS.
-     CompiledDdl compiled = DdlCompiler.compile("DROP TABLE IF EXISTS foo", DdlCompileContext.STATELESS);
--    assertNotNull(compiled);
-+    assertThat(compiled).isNotNull();
-   }
- 
-   @SuppressWarnings("deprecation")
-@@ -67,13 +64,13 @@ public void deprecatedEntryDelegatesToStatelessContext() {
-     // because CompiledDdl subclasses don't override equals().
-     CompiledDdl viaDeprecated = DdlCompiler.compile("DROP TABLE IF EXISTS foo");
-     CompiledDdl viaStateless = DdlCompiler.compile("DROP TABLE IF EXISTS foo", DdlCompileContext.STATELESS);
--    org.testng.Assert.assertEquals(viaDeprecated.getOperation(), viaStateless.getOperation());
-+    assertThat(viaDeprecated.getOperation()).isEqualTo(viaStateless.getOperation());
-   }
- 
-   @Test
-   public void newEntryRejectsEmptySql() {
-     // The original entry point's failure modes must stay reachable through the new entry.
--    assertThrows(DdlCompilationException.class,
--        () -> DdlCompiler.compile("", DdlCompileContext.STATELESS));
-+    assertThatThrownBy(() -> DdlCompiler.compile("", DdlCompileContext.STATELESS))
-+        .isInstanceOf(DdlCompilationException.class);
-   }
- }
-```
-
-**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/DdlCompilerMaterializedViewInferenceTest.java` (modified, +11/-13)
-```diff
-@@ -20,9 +20,8 @@
- 
- import org.testng.annotations.Test;
- 
--import static org.testng.Assert.assertEquals;
--import static org.testng.Assert.assertTrue;
--import static org.testng.Assert.expectThrows;
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
- 
- /// End-to-end DDL-compiler tests for the inferred-column path of `CREATE MATERIALIZED
-@@ -48,16 +47,15 @@ public class DdlCompilerMaterializedViewInferenceTest {
- 
-   @Test
-   public void missingTableCacheProducesActionableError() {
--    DdlCompilationException ex = expectThrows(DdlCompilationException.class,
--        () -> compileMv(
--            "CREATE MATERIALIZED VIEW mv"
--                + " REFRESH EVERY 1 DAY"
--                + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
--                + " AS SELECT ts FROM src", DdlCompileContext.STATELESS));
-     // The inferer's "no TableCache" path produces a guidance message that points users at
-     // either the TableCache wiring (controller bug) or the explicit column list (user bug).
--    assertTrue(ex.getMessage().contains("TableCache")
--        || ex.getMessage().contains("explicit column list"), ex.getMessage());
-+    assertThatThrownBy(() -> compileMv(
-+        "CREATE MATERIALIZED VIEW mv"
-+            + " REFRESH EVERY 1 DAY"
-+            + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
-+            + " AS SELECT ts FROM src", DdlCompileContext.STATELESS))
-+        .isInstanceOf(DdlCompilationException.class)
-+        .hasMessageFindingMatch("TableCache|explicit column list");
-   }
- 
-   // --------------------------------------------------------------------------------------------
-@@ -77,7 +75,7 @@ public void explicitColumnListBypassesInferer() {
-             + " REFRESH EVERY 1 DAY"
-             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
-             + " AS SELECT ts, carrier FROM src", DdlCompileContext.STATELESS);
--    assertEquals(c.getSchema().size(), 2);
-+    assertThat(c.getSchema().size()).isEqualTo(2);
-   }
- 
-   // --------------------------------------------------------------------------------------------
-@@ -86,7 +84,7 @@ public void explicitColumnListBypassesInferer() {
- 
-   private static CompiledCreateMaterializedView compileMv(String sql, DdlCompileContext ctx) {
-     CompiledDdl c = DdlCompiler.compile(sql, ctx);
--    assertEquals(c.getOperation(), DdlOperation.CREATE_MATERIALIZED_VIEW);
-+    assertThat(c.getOperation()).isEqualTo(DdlOperation.CREATE_MATERIALIZED_VIEW);
-     return (CompiledCreateMaterializedView) c;
-   }
- }
-```
-
-**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/DdlCompilerMaterializedViewTest.java` (modified, +199/-216)
-```diff
-@@ -24,14 +24,11 @@
- import org.apache.pinot.spi.config.table.TableType;
- import org.apache.pinot.spi.data.DateTimeFieldSpec;
- import org.apache.pinot.spi.utils.CommonConstants.MaterializedViewTask;
-+import org.assertj.core.api.AbstractThrowableAssert;
- import org.testng.annotations.Test;
- 
--import static org.testng.Assert.assertEquals;
--import static org.testng.Assert.assertFalse;
--import static org.testng.Assert.assertNotNull;
--import static org.testng.Assert.assertNull;
--import static org.testng.Assert.assertTrue;
--import static org.testng.Assert.expectThrows;
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
- 
- /// End-to-end compiler tests for `CREATE MATERIALIZED VIEW` → `(Schema, OFFLINE TableConfig)`.
-@@ -51,17 +48,17 @@ public void minimalCreateMaterializedView() {
-             + " REFRESH EVERY 1 DAY"
-             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
-             + " AS SELECT ts, carrier FROM src");
--    assertEquals(c.getOperation(), DdlOperation.CREATE_MATERIALIZED_VIEW);
--    assertEquals(c.getTableConfig().getTableType(), TableType.OFFLINE);
--    assertEquals(c.getTableConfig().getTableName(), "mv_OFFLINE");
--    assertEquals(c.getSchema().getSchemaName(), "mv");
-+    assertThat(c.getOperation()).isEqualTo(DdlOperation.CREATE_MATERIALIZED_VIEW);
-+    assertThat(c.getTableConfig().getTableType()).isEqualTo(TableType.OFFLINE);
-+    assertThat(c.getTableConfig().getTableName()).isEqualTo("mv_OFFLINE");
-+    assertThat(c.getSchema().getSchemaName()).isEqualTo("mv");
- 
--    Map<String, String> mv = materializedViewTaskConfig(c.getTableConfig());
--    assertEquals(mv.get(MaterializedViewTask.DEFINED_SQL_KEY), "SELECT ts, carrier FROM src");
--    assertEquals(mv.get(MaterializedViewPropertyRouter.SCHEDULE_KEY), "0 0 0 * * ?");
--    assertEquals(mv.get(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY), "1d");
--    assertEquals(c.getTableConfig().getValidationConfig().getTimeColumnName(), "ts");
--    assertTrue(c.getSchema().getFieldSpecFor("ts") instanceof DateTimeFieldSpec);
-+    assertThat(materializedViewTaskConfig(c.getTableConfig()))
-+        .containsEntry(MaterializedViewTask.DEFINED_SQL_KEY, "SELECT ts, carrier FROM src")
-+        .containsEntry(MaterializedViewPropertyRouter.SCHEDULE_KEY, "0 0 0 * * ?")
-+        .containsEntry(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY, "1d");
-+    assertThat(c.getTableConfig().getValidationConfig().getTimeColumnName()).isEqualTo("ts");
-+    assertThat(c.getSchema().getFieldSpecFor("ts")).isInstanceOf(DateTimeFieldSpec.class);
-   }
- 
-   /// Omitting REFRESH entirely must elide the per-table schedule. Without this contract a
-@@ -77,14 +74,14 @@ public void omittingRefreshClauseElidesScheduleKey() {
-             + ")"
-             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
-             + " AS SELECT ts, carrier FROM src");
--    Map<String, String> mv = materializedViewTaskConfig(c.getTableConfig());
-     // `definedSQL` must still be present — the AS clause is independent of REFRESH. Same for
-     // the unrelated `bucketTimePeriod`, which is owned by the PROPERTIES path.
--    assertEquals(mv.get(MaterializedViewTask.DEFINED_SQL_KEY), "SELECT ts, carrier FROM src");
--    assertEquals(mv.get(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY), "1d");
--    assertFalse(mv.containsKey(MaterializedViewPropertyRouter.SCHEDULE_KEY),
--        "Without REFRESH the schedule key must not appear; PinotTaskManager falls back to "
--            + "the cluster-wide MV task cron when the key is absent. Found: " + mv);
-+    assertThat(materializedViewTaskConfig(c.getTableConfig()))
-+        .containsEntry(MaterializedViewTask.DEFINED_SQL_KEY, "SELECT ts, carrier FROM src")
-+        .containsEntry(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY, "1d")
-+        .as("Without REFRESH the schedule key must not appear; PinotTaskManager falls back to "
-+            + "the cluster-wide MV task cron when the key is absent.")
-+        .doesNotContainKey(MaterializedViewPropertyRouter.SCHEDULE_KEY);
-   }
- 
-   @Test
-@@ -96,9 +93,9 @@ public void databaseQualifiedNamePreservedInTableConfig() {
-             + " REFRESH EVERY 1 DAY"
-             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
-             + " AS SELECT ts FROM src");
--    assertEquals(c.getDatabaseName(), "analytics");
--    assertEquals(c.getTableConfig().getTableName(), "analytics.mv_OFFLINE");
--    assertEquals(c.getSchema().getSchemaName(), "mv");
-+    assertThat(c.getDatabaseName()).isEqualTo("analytics");
-+    assertThat(c.getTableConfig().getTableName()).isEqualTo("analytics.mv_OFFLINE");
-+    assertThat(c.getSchema().getSchemaName()).isEqualTo("mv");
-   }
- 
-   @Test
-@@ -110,7 +107,7 @@ public void ifNotExistsPropagates() {
-             + " REFRESH EVERY 1 DAY"
-             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
-             + " AS SELECT ts FROM src"
-```
-
-**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/DdlCompilerTest.java` (modified, +131/-159)
-```diff
-@@ -27,14 +27,11 @@
- import org.apache.pinot.spi.data.FieldSpec.DataType;
- import org.apache.pinot.spi.data.MetricFieldSpec;
- import org.apache.pinot.spi.data.Schema;
-+import org.assertj.core.api.AbstractThrowableAssert;
- import org.testng.annotations.Test;
- 
--import static org.testng.Assert.assertEquals;
--import static org.testng.Assert.assertFalse;
--import static org.testng.Assert.assertNotNull;
--import static org.testng.Assert.assertNull;
--import static org.testng.Assert.assertTrue;
--import static org.testng.Assert.expectThrows;
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
- 
- /// End-to-end compiler tests: SQL → CompiledDdl → Schema + TableConfig.
-@@ -48,23 +45,23 @@ public class DdlCompilerTest {
-   public void offlineMinimal() {
-     CompiledCreateTable c = compileCreate(
-         "CREATE TABLE events (id INT, name STRING) TABLE_TYPE = OFFLINE");
--    assertEquals(c.getTableConfig().getTableType(), TableType.OFFLINE);
-+    assertThat(c.getTableConfig().getTableType()).isEqualTo(TableType.OFFLINE);
-     // TableConfig auto-appends the type suffix; schema name retains the bare table name.
--    assertEquals(c.getTableConfig().getTableName(), "events_OFFLINE");
--    assertEquals(c.getSchema().getSchemaName(), "events");
--    assertEquals(c.getSchema().getDimensionNames().size(), 2);
-+    assertThat(c.getTableConfig().getTableName()).isEqualTo("events_OFFLINE");
-+    assertThat(c.getSchema().getSchemaName()).isEqualTo("events");
-+    assertThat(c.getSchema().getDimensionNames()).hasSize(2);
-     // Default replication is "1" from TableConfigBuilder.
--    assertEquals(c.getTableConfig().getValidationConfig().getReplication(), "1");
-+    assertThat(c.getTableConfig().getValidationConfig().getReplication()).isEqualTo("1");
-   }
- 
-   @Test
-   public void databaseQualifiedNamePreservedInTableConfig() {
-     CompiledCreateTable c = compileCreate(
-         "CREATE TABLE analytics.events (id INT) TABLE_TYPE = OFFLINE");
--    assertEquals(c.getDatabaseName(), "analytics");
--    assertEquals(c.getTableConfig().getTableName(), "analytics.events_OFFLINE");
-+    assertThat(c.getDatabaseName()).isEqualTo("analytics");
-+    assertThat(c.getTableConfig().getTableName()).isEqualTo("analytics.events_OFFLINE");
-     // Schema name is the bare raw name; database scoping is on the table side.
--    assertEquals(c.getSchema().getSchemaName(), "events");
-+    assertThat(c.getSchema().getSchemaName()).isEqualTo("events");
-   }
- 
-   @Test
-@@ -77,32 +74,30 @@ public void columnRolesProduceCorrectFieldSpecs() {
-             + ") TABLE_TYPE = OFFLINE");
- 
-     Schema s = c.getSchema();
--    FieldSpec d1 = s.getFieldSpecFor("d1");
--    FieldSpec m1 = s.getFieldSpecFor("m1");
--    FieldSpec ts = s.getFieldSpecFor("ts");
--    assertTrue(d1 instanceof DimensionFieldSpec);
--    assertTrue(m1 instanceof MetricFieldSpec);
--    assertTrue(ts instanceof DateTimeFieldSpec);
--    // DateTimeFieldSpec normalizes the format string to "TIMESTAMP" when the column
--    // data type is TIMESTAMP, regardless of the user-supplied format. See
--    // DateTimeFieldSpec#setFormat — the format is implicit in the data type.
--    assertEquals(((DateTimeFieldSpec) ts).getFormat(), "TIMESTAMP");
--    assertEquals(((DateTimeFieldSpec) ts).getGranularity(), "1:MILLISECONDS");
-+    assertThat(s.getFieldSpecFor("d1")).isInstanceOf(DimensionFieldSpec.class);
-+    assertThat(s.getFieldSpecFor("m1")).isInstanceOf(MetricFieldSpec.class);
-+    assertThat(s.getFieldSpecFor("ts")).isInstanceOfSatisfying(DateTimeFieldSpec.class, ts -> {
-+      // DateTimeFieldSpec normalizes the format string to "TIMESTAMP" when the column
-+      // data type is TIMESTAMP, regardless of the user-supplied format. See
-+      // DateTimeFieldSpec#setFormat — the format is implicit in the data type.
-+      assertThat(ts.getFormat()).isEqualTo("TIMESTAMP");
-+      assertThat(ts.getGranularity()).isEqualTo("1:MILLISECONDS");
-+    });
-   }
- 
-   @Test
-   public void unspecifiedRoleDefaultsToDimension() {
-     CompiledCreateTable c = compileCreate(
-         "CREATE TABLE t (id INT, name STRING) TABLE_TYPE = OFFLINE");
--    assertTrue(c.getSchema().getFieldSpecFor("id") instanceof DimensionFieldSpec);
--    assertTrue(c.getSchema().getFieldSpecFor("name") instanceof DimensionFieldSpec);
-+    assertThat(c.getSchema().getFieldSpecFor("id")).isInstanceOf(DimensionFieldSpec.class);
-+    assertThat(c.getSchema().getFieldSpecFor("name")).isInstanceOf(DimensionFieldSpec.class);
-   }
- 
-   @Test
-   public void notNullSetsFieldSpecFlag() {
-     CompiledCreateTable c = compileCreate(
-         "CREATE TABLE t (id INT NOT NULL) TABLE_TYPE = OFFLINE");
--    assertTrue(c.getSchema().getFieldSpecFor("id").isNotNull());
-+    assertThat(c.getSchema().getFieldSpecFor("id").isNotNull()).isTrue();
-   }
- 
-   @Test
-@@ -122,17 +117,17 @@ public void dataTypeMappingCoversCommonTypes() {
-             + "  c_ts TIMESTAMP"
-             + ") TABLE_
-```
-
-**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/compile/MaterializedViewDdlHandlerTest.java` (modified, +33/-32)
-```diff
-@@ -27,10 +27,8 @@
- import org.testng.annotations.AfterMethod;
- import org.testng.annotations.Test;
- 
--import static org.testng.Assert.assertEquals;
--import static org.testng.Assert.assertFalse;
--import static org.testng.Assert.assertTrue;
--import static org.testng.Assert.expectThrows;
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
- 
- /// Tests the [MaterializedViewDdlHandler] extension point: a registered handler can accept a JOIN in
-@@ -56,36 +54,37 @@ public void restoreDefaultHandler() {
- 
-   @Test
-   public void defaultsToSingleSourceHandler() {
--    assertTrue(DdlCompiler.getMaterializedViewDdlHandler() instanceof DefaultMaterializedViewDdlHandler);
-+    assertThat(DdlCompiler.getMaterializedViewDdlHandler()).isInstanceOf(DefaultMaterializedViewDdlHandler.class);
-   }
- 
-   @Test
-   public void defaultHandlerRejectsJoin() {
--    DdlCompilationException e =
--        expectThrows(DdlCompilationException.class, () -> DdlCompiler.compile(JOIN_DDL));
--    assertTrue(e.getMessage().contains("JOIN"), e.getMessage());
-+    assertThatThrownBy(() -> DdlCompiler.compile(JOIN_DDL))
-+        .isInstanceOf(DdlCompilationException.class)
-+        .hasMessageContaining("JOIN");
-   }
- 
-   @Test
-   public void registeredHandlerAcceptsJoinAndRoutesToCustomTaskType() {
-     DdlCompiler.setMaterializedViewDdlHandler(new MultiSourceTestHandler());
- 
-     CompiledDdl compiled = DdlCompiler.compile(JOIN_DDL);
--    assertEquals(compiled.getOperation(), DdlOperation.CREATE_MATERIALIZED_VIEW);
-+    assertThat(compiled.getOperation()).isEqualTo(DdlOperation.CREATE_MATERIALIZED_VIEW);
-     TableConfig tableConfig = ((CompiledCreateMaterializedView) compiled).getTableConfig();
--    assertTrue(tableConfig.isMaterializedView());
-+    assertThat(tableConfig.isMaterializedView()).isTrue();
- 
-     Map<String, Map<String, String>> taskTypes = tableConfig.getTaskConfig().getTaskTypeConfigsMap();
-     /// Stamped under the handler's task type; the built-in single-stage type is absent.
--    assertTrue(taskTypes.containsKey(MultiSourceTestHandler.TASK_TYPE));
--    assertFalse(taskTypes.containsKey(MaterializedViewTask.TASK_TYPE));
+-    // Build the request
+-    ClassicRequestBuilder requestBuilder =
+-        ClassicRequestBuilder.create(method).setVersion(HttpVersion.HTTP_1_1).setUri(uri).setEntity(entity);
+-    HttpClient.addHeadersAndParameters(requestBuilder, headers, parameters);
+-    return requestBuilder.build();
+-  }
 -
--    Map<String, String> mvTaskConfig = taskTypes.get(MultiSourceTestHandler.TASK_TYPE);
--    assertEquals(mvTaskConfig.get(MaterializedViewTask.DEFINED_SQL_KEY),
--        "SELECT f.ts, d.country, SUM(f.amount) AS amount_sum"
--            + " FROM fact f JOIN dim d ON f.id = d.id GROUP BY f.ts, d.country");
--    /// bucketTimePeriod routed under the custom task type, and the consistency check passed against it.
--    assertEquals(mvTaskConfig.get(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY), "1d");
-+    assertThat(taskTypes)
-+        .containsKey(MultiSourceTestHandler.TASK_TYPE)
-+        .doesNotContainKey(MaterializedViewTask.TASK_TYPE);
-+
-+    assertThat(taskTypes.get(MultiSourceTestHandler.TASK_TYPE))
-+        .containsEntry(MaterializedViewTask.DEFINED_SQL_KEY,
-+            "SELECT f.ts, d.country, SUM(f.amount) AS amount_sum"
-+                + " FROM fact f JOIN dim d ON f.id = d.id GROUP BY f.ts, d.country")
-+        /// bucketTimePeriod routed under the custom task type, and the consistency check passed against it.
-+        .containsEntry(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY, "1d");
-   }
- 
-   @Test
-@@ -106,23 +105,25 @@ public void customTaskTypePrefixedKnobsArePreserved() {
-             + " FROM fact f JOIN dim d ON f.id = d.id GROUP BY f.ts");
-     Map<String, String> mvTaskConfig = ((CompiledCreateMaterializedView) compiled).getTableConfig()
-         .getTaskConfig().getTaskTypeConfigsMap().get(MultiSourceTestHandler.TASK_TYPE);
--    assertEquals(mvTaskConfig.get("customKnob"), "v");
--    /// Synthetic / bare-form keys remain present alongside the prefixed knob.
--    assertEquals(mvTaskConfig.get(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY), "1d");
--    assertTrue(mvTaskConfig.containsKey(MaterializedViewTask.DEFINED_SQL_KEY));
-+    assertThat(mvTaskConfig)
-+        .containsEntry("customKnob", "v")
-+        /// Synthetic / bare-form keys remain present alongside the prefixed knob.
-+        .containsEntry(MaterializedViewTask.BUCKET_TIME_PERIOD_KEY, "1d")
-+        .containsKey(MaterializedViewTask.DEFINED_SQL_KEY);
-   }
- 
-   @Test
-   public void registeredHandlerJoinWithoutExplicitColumnsRejected() {
-     DdlCompiler.setMaterializedViewDdlHandler(new MultiSourceTestHandler());
- 
-     /// Even when the handler permits a JOIN, schema inference (no column list) is single-source-only.
--    DdlCompilationException e = expectThrows(DdlCompilationException.class, () -> DdlCompiler.compile(
-+    assertThatThrownBy(() -> DdlCompiler.compile(
-         "CREATE MATERIALIZED VIEW mv"
-             + " REFRESH EVERY 1 DAY"
-             + " PROPERTIES ('timeColumnName' = 'ts', 'bucketTimePeriod' = '1d')"
--            + " AS SELECT f.ts, d.country FROM fact f JOIN dim d ON f.id = d.id"));
--    assertTrue(e.getMessage().contains("exp
+   private static ClassicHttpRequest getAddSchemaRequest(URI uri, String schemaName, File schemaFile,
+       @Nullable List<Header> headers, @Nullable List<NameValuePair> parameters) {
+     return getUploadFileRequest(HttpPost.METHOD_NAME, uri, getContentBody(schemaName, schemaFile), headers, parameters);
 ```
 
-**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/inferer/MaterializedViewSchemaInfererTest.java` (modified, +62/-76)
+**File**: `pinot-common/src/main/java/org/apache/pinot/common/utils/SqlResultComparator.java` (modified, +0/-60)
 ```diff
-@@ -30,13 +30,12 @@
- import org.apache.pinot.sql.ddl.resolved.ResolvedColumnDefinition;
- import org.testng.annotations.Test;
- 
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
-+import static org.assertj.core.api.Assertions.tuple;
- import static org.mockito.ArgumentMatchers.anyString;
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.when;
--import static org.testng.Assert.assertEquals;
--import static org.testng.Assert.assertNull;
--import static org.testng.Assert.assertTrue;
--import static org.testng.Assert.expectThrows;
- 
- 
- /// Unit tests for [MaterializedViewSchemaInferer]. The inferer is deliberately narrow:
-@@ -60,23 +59,23 @@ public void passthroughColumnTakesCalciteType() {
-     List<ResolvedColumnDefinition> cols = infer(
-         "SELECT ts, city AS region FROM src", "ts", source);
- 
--    assertEquals(cols.size(), 2);
-+    assertThat(cols).hasSize(2);
- 
--    ResolvedColumnDefinition tsCol = cols.get(0);
--    assertEquals(tsCol.getName(), "ts");
--    assertEquals(tsCol.getRole(), ColumnRole.DATETIME,
--        "The MV time column is always DATETIME / TIMESTAMP regardless of SELECT shape.");
--    assertEquals(tsCol.getDataType(), DataType.TIMESTAMP);
--    assertEquals(tsCol.getDateTimeFormat(), "1:MILLISECONDS:TIMESTAMP");
--    assertEquals(tsCol.getDateTimeGranularity(), "1:MILLISECONDS");
-+    assertThat(cols.get(0))
-+        .returns("ts", ResolvedColumnDefinition::getName)
-+        .returns(DataType.TIMESTAMP, ResolvedColumnDefinition::getDataType)
-+        .returns("1:MILLISECONDS:TIMESTAMP", ResolvedColumnDefinition::getDateTimeFormat)
-+        .returns("1:MILLISECONDS", ResolvedColumnDefinition::getDateTimeGranularity)
-+        .as("The MV time column is always DATETIME / TIMESTAMP regardless of SELECT shape.")
-+        .returns(ColumnRole.DATETIME, ResolvedColumnDefinition::getRole);
- 
-     ResolvedColumnDefinition city = cols.get(1);
--    assertEquals(city.getName(), "region", "AS alias must be the output column name");
--    assertEquals(city.getRole(), ColumnRole.DIMENSION,
--        "Non-time / non-aggregation columns default to DIMENSION.");
--    assertEquals(city.getDataType(), DataType.STRING, "Calcite-derived data type");
--    assertTrue(city.isNotNull(), "Inferred columns are NOT NULL by default.");
--    assertNull(city.getDefaultValue(), "Inferred columns have no default.");
-+    assertThat(city.getName()).as("AS alias must be the output column name").isEqualTo("region");
-+    assertThat(city.getRole()).as("Non-time / non-aggregation columns default to DIMENSION.")
-+        .isEqualTo(ColumnRole.DIMENSION);
-+    assertThat(city.getDataType()).as("Calcite-derived data type").isEqualTo(DataType.STRING);
-+    assertThat(city.isNotNull()).as("Inferred columns are NOT NULL by default.").isTrue();
-+    assertThat(city.getDefaultValue()).as("Inferred columns have no default.").isNull();
+@@ -65,13 +65,8 @@ private SqlResultComparator() {
+   private static final String FIELD_EXCEPTIONS = "exceptions";
+   private static final String FIELD_NUM_SERVERS_QUERIED = "numServersQueried";
+   private static final String FIELD_NUM_SERVERS_RESPONDED = "numServersResponded";
+-  private static final String FIELD_NUM_SEGMENTS_QUERIED = "numSegmentsQueried";
+-  private static final String FIELD_NUM_SEGMENTS_PROCESSED = "numSegmentsProcessed";
+-  private static final String FIELD_NUM_SEGMENTS_MATCHED = "numSegmentsMatched";
+   private static final String FIELD_NUM_CONSUMING_SEGMENTS_QUERIED = "numConsumingSegmentsQueried";
+   private static final String FIELD_NUM_ENTRIES_SCANNED_IN_FILTER = "numEntriesScannedInFilter";
+-  private static final String FIELD_NUM_ENTRIES_SCANNED_POST_FILTER = "numEntriesScannedPostFilter";
+-  private static final String FIELD_NUM_GROUPS_LIMIT_REACHED = "numGroupsLimitReached";
+   private static final String FIELD_MULTI_STAGE_STATS = "stageStats";
+   private static final String FIELD_MULTI_STAGE_STATS_TYPE = "type";
+   private static final String FIELD_MULTI_STAGE_STATS_CHILDREN = "children";
+@@ -348,17 +343,6 @@ public static boolean areMetadataEqual(JsonNode actual, JsonNode expected) {
+     return areNumServersQueriedEqual(actual, expected) && areNumServersRespondedEqual(actual, expected);
    }
  
-   @Test
-@@ -89,13 +88,12 @@ public void timeColumnAlwaysCanonicalTimestamp() {
-     List<ResolvedColumnDefinition> cols = infer(
-         "SELECT DaysSinceEpoch * 86400000 AS ts FROM src", "ts", source);
- 
--    assertEquals(cols.size(), 1);
--    ResolvedColumnDefinition ts = cols.get(0);
--    assertEquals(ts.getRole(), ColumnRole.DATETIME);
--    assertEquals(ts.getDataType(), DataType.TIMESTAMP);
--    assertEquals(ts.getDateTimeFormat(), "1:MILLISECONDS:TIMESTAMP");
--    assertEquals(ts.getDateTimeGranularity(), "1:MILLISECONDS");
--    assertTrue(ts.isNotNull());
-+    assertThat(cols).singleElement()
-+        .returns(ColumnRole.DATETIME, ResolvedColumnDefinition::getRole)
-+        .returns(DataType.TIMESTAMP, ResolvedColumnDefinition::getDataType)
-+        .returns("1:MILLISECONDS:TIMESTAMP", ResolvedColumnDefinition::getDateTimeFormat)
-+        .returns("1:MILLISECONDS", ResolvedColumnDefinition::getDateTimeGranularity)
-+        .returns(true, ResolvedColumnDefinition::isNotNull);
-   }
- 
-   @Test
-@@ -109,18 +107,13 @@ public void aggregationsLandAsCatalogTypes() {
-         "SELECT ts, SUM(amount) AS total, COUNT(*) AS cnt FROM src GROUP BY ts",
-         "ts", source);
- 
--    assertEquals(cols.size(), 3);
--
--    ResolvedColumnDefinition total = cols.get(1);
--    assertEquals(total.getName(), "total");
--    assertEquals(total.getRole(), ColumnRole.METRIC);
--    assertEquals(total.getDataType(), DataType.DOUBLE,
--        "SUM must land as DOUBLE per the aggregation catalog");
--
--    ResolvedColumnDefinition cnt = cols.get(2);
--    assertEquals(cnt.getName(), "cnt");
--    assertEquals(cnt.getRole(), ColumnRole.METRIC);
--    assertEquals(cnt.getDataType(), DataType.LONG, "COUNT must land as LONG per the catalog");
-+    assertThat(cols).hasSize(3)
-+        .extracting(ResolvedColumnDefinition::getName, ResolvedColumnDefinition::getRole,
-+            ResolvedColumnDefinition::getDataType)
-+        .as("SUM must land as DOUBLE and COUNT as LONG per the aggregation catalog")
-+        .endsWith(
-+            tu
-```
-
-**File**: `pinot-sql-ddl/src/test/java/org/apache/pinot/sql/ddl/integration/MaterializedViewDdlAnalyzerIntegrationTest.java` (modified, +19/-24)
-```diff
-@@ -32,13 +32,10 @@
- import org.testng.annotations.BeforeMethod;
- import org.testng.annotations.Test;
- 
-+import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.assertThatThrownBy;
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.when;
--import static org.testng.Assert.assertEquals;
--import static org.testng.Assert.assertNotNull;
--import static org.testng.Assert.assertTrue;
--import static org.testng.Assert.expectThrows;
--import static org.testng.Assert.fail;
- 
- 
- /// End-to-end test that exercises the full `CREATE MATERIALIZED VIEW` DDL pipeline against the
-@@ -122,21 +119,21 @@ public void compiledMaterializedViewDdlPassesRealAnalyzer() {
-     Map<String, String> taskConfigs = viewConfig.getTaskConfig()
-         .getConfigsForTaskType(MaterializedViewTask.TASK_TYPE);
-     String definedSql = taskConfigs.get(MaterializedViewTask.DEFINED_SQL_KEY);
--    assertNotNull(definedSql,
--        "DDL compiler must populate task.MaterializedViewTask.definedSQL — the analyzer "
--            + "rejects null/empty inputs with 'definedSQL must be specified'.");
-+    assertThat(definedSql)
-+        .as("DDL compiler must populate task.MaterializedViewTask.definedSQL — the analyzer "
-+            + "rejects null/empty inputs with 'definedSQL must be specified'.")
-+        .isNotNull();
- 
-     MaterializedViewAnalyzer.AnalysisResult result = MaterializedViewAnalyzer.analyze(
-         definedSql, viewConfig, viewSchema, taskConfigs, _stubContext);
- 
--    assertNotNull(result, "Analyzer must produce a non-null result for valid compiled DDL.");
--    assertEquals(result.getSourceTableName(), SOURCE_TABLE_RAW,
--        "Source-table resolution must yield the raw name parsed from the SELECT FROM clause.");
--    assertTrue(result.getSelectFields().contains("ts")
--            && result.getSelectFields().contains("city")
--            && result.getSelectFields().contains("cnt"),
--        "Select-field list must round-trip every column the MV schema declares; got: "
--            + result.getSelectFields());
-+    assertThat(result).as("Analyzer must produce a non-null result for valid compiled DDL.").isNotNull();
-+    assertThat(result.getSourceTableName())
-+        .as("Source-table resolution must yield the raw name parsed from the SELECT FROM clause.")
-+        .isEqualTo(SOURCE_TABLE_RAW);
-+    assertThat(result.getSelectFields())
-+        .as("Select-field list must round-trip every column the MV schema declares.")
-+        .contains("ts", "city", "cnt");
-   }
- 
-   /// Analyzer-reject path: an MV schema declares a time column (`ts`) that the SELECT
-@@ -180,13 +177,11 @@ public void compiledMaterializedViewDdlSurfacesAnalyzerRejection() {
-         .getConfigsForTaskType(MaterializedViewTask.TASK_TYPE);
-     String definedSql = taskConfigs.get(MaterializedViewTask.DEFINED_SQL_KEY);
- 
--    IllegalStateException e = expectThrows(IllegalStateException.class,
--        () -> MaterializedViewAnalyzer.analyze(definedSql, viewConfig, viewSchema, taskConfigs,
--            _stubContext));
--    if (!e.getMessage().contains("is not produced by any SELECT expression")) {
--      fail("Expected the analyzer's `validateSchemaCoveredBySelect` phrasing ('is not "
--          + "produced by any SELECT expression') to survive the compile-then-analyze hop "
--          + "unwrapped, got: " + e.getMessage());
+-  private static boolean areNumGroupsLimitReachedEqual(JsonNode actual, JsonNode expected) {
+-    boolean actualNumGroupsLimitReached = actual.get(FIELD_NUM_GROUPS_LIMIT_REACHED).asBoolean();
+-    boolean expectedNumGroupsLimitReached = expected.get(FIELD_NUM_GROUPS_LIMIT_REACHED).asBoolean();
+-    if (actualNumGroupsLimitReached != expectedNumGroupsLimitReached) {
+-      LOGGER.error("The numGroupsLimitReached don't match! Actual: {}, Expected: {}", actualNumGroupsLimitReached,
+-          expectedNumGroupsLimitReached);
+-      return false;
 -    }
-+    assertThatThrownBy(
-+        () -> MaterializedViewAnalyzer.analyze(definedSql, viewConfig, viewSchema, taskConfigs, _stubContext))
-+        .isInstanceOf(IllegalStateException.class)
-+        .as("The analyzer's `validateSchemaCoveredBySelect` phrasing must survive the compile-then-analyze "
-+            + "hop unwrapped")
-+        .hasMessageContaining("is not produced by any SELECT expression");
+-    return true;
+-  }
+-
+   private static boolean isNumConsumingSegmentsQueriedPresent(JsonNode expected) {
+     return expected.get(FIELD_NUM_CONSUMING_SEGMENTS_QUERIED) != null;
    }
- }
+@@ -374,39 +358,6 @@ private static boolean areNumConsumingSegmentsQueriedEqual(JsonNode actual, Json
+     return true;
+   }
+ 
+-  private static boolean areNumSegmentsProcessedEqual(JsonNode actual, JsonNode expected) {
+-    long actualNumSegmentsProcessed = actual.get(FIELD_NUM_SEGMENTS_PROCESSED).asLong();
+-    long expectedNumSegmentsProcessed = expected.get(FIELD_NUM_SEGMENTS_PROCESSED).asLong();
+-    if (actualNumSegmentsProcessed != expectedNumSegmentsProcessed) {
+-      LOGGER.error("The numSegmentsProcessed don't match! Actual: {}, Expected: {}", actualNumSegmentsProcessed,
+-          expectedNumSegmentsProcessed);
+-      return false;
+-    }
+-    return true;
+-  }
+-
+-  private static boolean areNumSegmentsQueriedEqual(JsonNode actual, JsonNode expected) {
+-    long actualNumSegmentsQueried = actual.get(FIELD_NUM_SEGMENTS_QUERIED).asLong();
+-    long expectedNumSegmentsQueried = expected.get(FIELD_NUM_SEGMENTS_QUERIED).asLong();
+-    if (actualNumSegmentsQueried != expectedNumSegmentsQueried) {
+-      LOGGER.error("The numSegmentsQueried don't match! Actual: {}, Expected: {}", actualNumSegmentsQueried,
+-          expectedNumSegmentsQueried);
+-      return false;
+-    }
+-    return true;
+-  }
+-
+-  private static boolean areNumSegmentsMatchedEqual(JsonNode actual, JsonNode expected) {
+-    long actualNumSegmentsMatched = actual.get(FIELD_NUM_SEGMENTS_MATCHED).asLong();
+-    long expectedNumSegmentsMatched = expected.get(FIELD_NUM_SEGMENTS_MATCHED).asLong();
+-    if (actualNumSegmentsMatched != expectedNumSegmentsMatched) {
+-      LOGGER.error("The numSegmentsMatched don't match! Actual: {}, Expected: {}", actualNumSegmentsMatched,
+-          expectedNumSegmentsMatched);
+-      return false;
+-    }
+-    return true;
+-  }
+-
+   private static boolean areNumServersRespondedEqual(JsonNode actual, JsonNode expected) {
+     long actualNumServersResponded = actual.get(FIELD_NUM_SERVERS_RESPONDED).asLong();
+     long expectedNumServersResponded = expected.get(FIELD_NUM_SERVERS_RESPONDED).asLong();
+@@ -445,17 +396,6 @@ private static boolean isNumEntriesScannedInFilterBetter(JsonNode actual, JsonNo
+     return true;
+   }
+ 
+-  private static boolean isNumEntriesScannedPostFilterBetter(JsonNode actual, JsonNode expected) {
+-    long actualNumEntriesScannedPostFilter = actual.get(FIELD_NUM_ENTRIES_SCANNED_POST_FILTER).asLong();
+-    long expectedNumEntriesScannedPostFilter = expected.get(FIELD_NUM_ENTRIES_SCANNED_POST_FILTER).asLong();
+-    if (actualNumEntriesScannedPostFilter > expectedNumEntriesScannedPostFilter) {
+-      LOGGER.error("The numEntriesScannedPostFilter is worse. Actual: {}, Expected: {}",
+-          actualNumEntriesScannedPostFilter, expectedNumEntriesScannedPostFilter);
+-      return false;
+-    }
+-    return true;
+-  }
+-
+   private static boolean isNumDocsScannedBetter(JsonNode actual, JsonNode expected) {
+     int actualNumDocsScanned = actual
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/api/resources/LLCSegmentCompletionHandlers.java` (modified, +0/-28)
+```diff
+@@ -42,7 +42,6 @@
+ import org.apache.pinot.common.metrics.ControllerMetrics;
+ import org.apache.pinot.common.protocols.SegmentCompletionProtocol;
+ import org.apache.pinot.common.utils.LLCSegmentName;
+-import org.apache.pinot.common.utils.TarCompressionUtils;
+ import org.apache.pinot.common.utils.URIUtils;
+ import org.apache.pinot.controller.api.access.AccessType;
+ import org.apache.pinot.controller.api.access.Authenticate;
+@@ -66,7 +65,6 @@
+ @Path("/")
+ public class LLCSegmentCompletionHandlers {
+   private static final Logger LOGGER = LoggerFactory.getLogger(LLCSegmentCompletionHandlers.class);
+-  private static final Object SEGMENT_UPLOAD_LOCK = new Object();
+   private static final String SCHEME = "file://";
+ 
+   @Inject
+@@ -372,32 +370,6 @@ private static File extractSegmentFromFormToLocalTempFile(FormDataMultiPart form
+     }
+   }
+ 
+-  /// Extracts the segment metadata from the local segment file. Use the untarred file temporary directory to store the
+-  /// metadata files temporarily.
+-  private static SegmentMetadataImpl extractMetadataFromLocalSegmentFile(File segmentFile)
+-      throws Exception {
+-    File tempIndexDir = org.apache.pinot.common.utils.FileUtils.concatAndValidateFile(
+-        ControllerFilePathProvider.getInstance().getUntarredFileTempDir(), segmentFile.getName(),
+-        "Invalid segment file: %s", segmentFile);
+-
+-    try {
+-      FileUtils.forceMkdir(tempIndexDir);
+-
+-      // Extract metadata.properties
+-      TarCompressionUtils.untarOneFile(segmentFile, V1Constants.MetadataKeys.METADATA_FILE_NAME,
+-          new File(tempIndexDir, V1Constants.MetadataKeys.METADATA_FILE_NAME));
+-
+-      // Extract creation.meta
+-      TarCompressionUtils.untarOneFile(segmentFile, V1Constants.SEGMENT_CREATION_META,
+-          new File(tempIndexDir, V1Constants.SEGMENT_CREATION_META));
+-
+-      // Load segment metadata
+-      return new SegmentMetadataImpl(tempIndexDir);
+-    } finally {
+-      FileUtils.deleteQuietly(tempIndexDir);
+-    }
+-  }
+-
+   /// Extracts the segment metadata from the form. Use the untarred file temporary directory to store the metadata files
+   /// temporarily.
+   private static SegmentMetadataImpl extractSegmentMetadataFromForm(FormDataMultiPart form, String segmentName)
+```
+
+**File**: `pinot-controller/src/main/java/org/apache/pinot/controller/recommender/realtime/provisioning/MemoryEstimator.java` (modified, +0/-16)
+```diff
+@@ -408,22 +408,6 @@ private SegmentZKMetadata getSegmentZKMetadata(SegmentMetadataImpl segmentMetada
+     return segmentZKMetadata;
+   }
+ 
+-  /// Given the memory required by a completed segment, this method calculates the total memory required by completed
+-  /// segments at a time for a partition.
+-  /// This calculation takes into account the number of hours the completed segments need to be retained (configured
+-  /// retention - numHoursToConsume)
+-  /// It also takes into account that a new segment will be created every numHoursToConsume hours, and so we might
+-  /// need to keep multiple completed segments in memory at a time
+-  /// @param completedSegmentSizeBytes
+-  /// @param numHoursToConsume
+-  /// @return
+-  private long calculateMemoryForCompletedSegmentsPerPartition(long completedSegmentSizeBytes, int numHoursToConsume,
+-      int retentionHours) {
+-
+-    int numSegmentsInMemory = (retentionHours + numHoursToConsume - 1) / numHoursToConsume;
+-    return completedSegmentSizeBytes * (numSegmentsInMemory - 1);
+-  }
+-
+   public String[][] getActiveMemoryPerHost() {
+     return _activeMemoryPerHost;
+   }
+```
+
+**File**: `pinot-controller/src/main/resources/app/components/Homepage/InstanceTable.tsx` (removed, +0/-72)
+```diff
+@@ -1,72 +0,0 @@
+-/**
+- * Licensed to the Apache Software Foundation (ASF) under one
+- * or more contributor license agreements.  See the NOTICE file
+- * distributed with this work for additional information
+- * regarding copyright ownership.  The ASF licenses this file
+- * to you under the Apache License, Version 2.0 (the
+- * "License"); you may not use this file except in compliance
+- * with the License.  You may obtain a copy of the License at
+- *
+- *   http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing,
+- * software distributed under the License is distributed on an
+- * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+- * KIND, either express or implied.  See the License for the
+- * specific language governing permissions and limitations
+- * under the License.
+- */
+-
+-import React, { useEffect, useState } from 'react';
+-import { TableData } from 'Models';
+-import CustomizedTables from '../Table';
+-import AppLoader from '../AppLoader';
+-import PinotMethodUtils from '../../utils/PinotMethodUtils';
+-
+-type Props = {
+-  name: string,
+-  instances: Array<String>,
+-  clusterName: string
+-};
+-
+-const InstanceTable = ({ name, instances, clusterName }: Props) => {
+-
+-  const [fetching, setFetching] = useState(true);
+-  const [tableData, setTableData] = useState<TableData>({
+-    columns: [],
+-    records: []
+-  });
+-
+-  const fetchClusterName = async () => {
+-    fetchLiveInstance(clusterName);
+-  };
+-
+-  const fetchLiveInstance = async (cluster) => {
+-    const liveInstanceArr = await PinotMethodUtils.getLiveInstance(cluster);
+-    fetchData(liveInstanceArr.data);
+-  };
+-
+-  const fetchData = async (liveInstanceArr) => {
+-    const result = await PinotMethodUtils.getInstanceData(instances, liveInstanceArr);
+-    setTableData(result);
+-    setFetching(false);
+-  };
+-
+-  useEffect(() => {
+-    fetchClusterName();
+-  }, []);
+-
+-  return (
+-    fetching ? <AppLoader /> :
+-    <CustomizedTables
+-      title={name}
+-      data={tableData}
+-      showSearchBox={true}
+-      inAccordionFormat={true}
+-      addLinks
+-      baseURL="/instance/"
+-    />
+-  );
+-};
+-
+-export default InstanceTable;
+```
+
+**File**: `pinot-controller/src/main/resources/app/components/Homepage/Operations/AddIndexingComponent.tsx` (modified, +0/-4)
+```diff
+@@ -148,10 +148,6 @@ export default function AddIndexingComponent({
+             changeHandler = {changeHandler}
+             tableDataObj = {tableDataObj}
+             columnName={columnName}/>
+-        {/* <MultiMetricComponent
+-            key={"multiMetrix"}
+-            streamConfigsObj={tableDataObj.tableIndexConfig.starTreeIndexConfigs ? {...tableDataObj.tableIndexConfig.starTreeIndexConfigs[0]} : {}}
+-            changeHandler = {changeHandler}/> */}
+       </Grid>
+     </Grid>
+   );
+```
+
+**File**: `pinot-controller/src/main/resources/app/components/Homepage/Operations/MultiMetricComponent.tsx` (removed, +0/-182)
+```diff
+@@ -1,182 +0,0 @@
+-/**
+- * Licensed to the Apache Software Foundation (ASF) under one
+- * or more contributor license agreements.  See the NOTICE file
+- * distributed with this work for additional information
+- * regarding copyright ownership.  The ASF licenses this file
+- * to you under the Apache License, Version 2.0 (the
+- * "License"); you may not use this file except in compliance
+- * with the License.  You may obtain a copy of the License at
+- *
+- *   http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing,
+- * software distributed under the License is distributed on an
+- * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+- * KIND, either express or implied.  See the License for the
+- * specific language governing permissions and limitations
+- * under the License.
+- */
+-
+-import React, { useEffect, useState } from 'react';
+-import { createStyles, FormControl, Grid, Input, InputLabel, makeStyles, MenuItem, Select, TextField, Theme, IconButton, Fab, Button, Chip} from '@material-ui/core';
+-import AddIcon from '@material-ui/icons/Add';
+-import AddCircleIcon from '@material-ui/icons/AddCircle';
+-import ClearIcon from '@material-ui/icons/Clear';
+-import DeleteIcon from '@material-ui/icons/Delete';
+-
+-const useStyles = makeStyles((theme: Theme) =>
+-  createStyles({
+-    formControl: {
+-      margin: theme.spacing(1),
+-      width: '100%'
+-    },
+-    deleteIcon:{
+-        marginTop:15,
+-        color: theme.palette.error.main
+-    },
+-    selectFormControl: {
+-      margin: theme.spacing(1),
+-      width: 170
+-    },
+-    autoCompleteControl: {
+-      '& .MuiFormControl-marginNormal': {
+-        marginTop: 0
+-      }
+-    },
+-    redColor: {
+-      color: theme.palette.error.main
+-    }
+-  })
+-);
+-
+-type Props = {
+-    changeHandler: any,
+-  streamConfigsObj: Array<any>
+-};
+-
+-export default function MultiMetricComponent({
+-    changeHandler,
+-    streamConfigsObj
+-}: Props) {
+-    const classes = useStyles();
+-    const [streamConfigObj, setStreamConfigObj] = useState(streamConfigsObj);
+-    const ITEM_HEIGHT = 48;
+-    const ITEM_PADDING_TOP = 8;
+-    const MenuProps = {
+-        PaperProps: {
+-          style: {
+-            maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+-            width: 250,
+-          },
+-        },
+-      };
+-
+-    const addButtonClick = ()=>{
+-        let data = {columnName:"",transformFunction:""};
+-        let tempStreamConfigObj = [...streamConfigObj,data];
+-        setStreamConfigObj(tempStreamConfigObj);
+-        changeHandler('transformConfigs',tempStreamConfigObj);
+-    }
+-
+-    const inputChange = (input,index, value) =>{
+-        let tempStreamConfigObj = [...streamConfigObj]
+-        tempStreamConfigObj[index][input] = value;
+-        setStreamConfigObj(tempStreamConfigObj);
+-    }
+-
+-    const updateJson = () =>{
+-        changeHandler('transformConfigs',streamConfigObj);
+-    }
+-
+-    const deleteClick = (index) =>{
+-        let tempStreamConfigObj = {...streamConfigObj};
+-        tempStreamConfigObj.splice(index,1);
+-        changeHandler('transformConfigs',tempStreamConfigObj)
+-    }
+-
+-    useEffect(() => {
+-        setStreamConfigObj(streamConfigsObj);
+-    }, [streamConfigsObj]);
+-
+-
+-  return (
+-    <Grid container spacing={2}>
+-        <h3 className="accordion-subtitle">Transform functions</h3>
+-                {
+-                    streamConfigObj.map((o,i)=>{
+-                        return(
+-                            <Grid item xs={4}>
+-                                <Grid container spacing={2}>
+-                                    <Grid item xs={5}>
+-                                        <FormControl className={classes.formControl}>
+-                                            <InputLabel htmlFor={o.columnName}>Column Name</InputLabel>
+-                                            <Input
+-                                                id={o.columnName}
+-                                                value={o.columnName}
+-                                                key={i+"keyval"}
+-                                                onChange={(e)=> inputChange("columnName",i,e.target.value)}
+-                                                onBlur={updateJson}
+-                                            />
+-                                        </FormControl>
+-                                    </Grid>
+-                                    <Grid item xs={5}>
+-                                        <FormControl className={classes.formControl}>
+-                                        <InputLabel htmlFor={i+"keymulti"}>Transform Function</InputLabel>
+-                                            {/* <Select
+-                                                labelId={o.transformFunction}
+-                                                id={o.transformFunction}
+-                                                value={i+"valuemulti"}
+-                                                onChange={(e)=>
+```
+
+**File**: `pinot-controller/src/main/resources/app/components/Homepage/Operations/RebalanceServerTenantOp.tsx` (removed, +0/-54)
+```diff
+@@ -1,54 +0,0 @@
+-/**
+- * Licensed to the Apache Software Foundation (ASF) under one
+- * or more contributor license agreements.  See the NOTICE file
+- * distributed with this work for additional information
+- * regarding copyright ownership.  The ASF licenses this file
+- * to you under the Apache License, Version 2.0 (the
+- * "License"); you may not use this file except in compliance
+- * with the License.  You may obtain a copy of the License at
+- *
+- *   http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing,
+- * software distributed under the License is distributed on an
+- * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+- * KIND, either express or implied.  See the License for the
+- * specific language governing permissions and limitations
+- * under the License.
+- */
+-
+-import React from 'react';
+-import { DialogContent, DialogContentText, makeStyles } from '@material-ui/core';
+-import Dialog from '../../CustomDialog';
+-
+-const useStyles = makeStyles((theme) => ({
+-
+-}));
+-
+-type Props = {
+-  showModal: boolean,
+-  hideModal: (event: React.MouseEvent<HTMLElement, MouseEvent>) => void
+-};
+-
+-export default function RebalanceServerTenantOp({
+-  showModal,
+-  hideModal
+-}: Props) {
+-  const classes = useStyles();
+-
+-  return (
+-    <Dialog
+-      open={showModal}
+-      handleClose={hideModal}
+-      handleSave={(e)=>{console.log('save clicked');}}
+-      title="Rebalance Server Tenant"
+-    >
+-      <DialogContent>
+-        <DialogContentText>
+-          To subscribe to this website, please enter your email address here. We will send updates
+-          occasionally.
+-        </DialogContentText>
+-      </DialogContent>
+-    </Dialog>
+-  );
+-}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20753** (2026-12-31): Bump js-yaml from 4.3.2 to 4.3.3 in /pinot-controller/src/main/resources (@dependabot[bot])
+- **PR #20745** (2026-12-31): Bump com.puppycrawl.tools:checkstyle from 14.5.0 to 14.6.0 (@dependabot[bot])
 - **PR #20738** (2026-12-30): Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0 (@dependabot[bot])
 - **PR #20730** (2026-12-29): Bump at.yawk.lz4:lz4-java from 1.16.0 to 1.17.0 (@dependabot[bot])
 - **PR #20728** (2026-12-30): Migrate pinot-sql-ddl tests from TestNG Assert to AssertJ (@suvodeep-pyne)
 - **PR #20725** (2026-12-30): Apply the query Groovy setting after broker expression overrides (@suvodeep-pyne)
-- **PR #20724** (2026-12-29): Apply the ingestion Groovy setting on every table config save (@suvodeep-pyne)
-- **PR #20723** (2026-12-30): Apply the ingestion Groovy setting to the controller's evaluator (@suvodeep-pyne)
 
 ---
 
@@ -2780,34 +2517,3 @@ Assert on the value itself instead of a boolean computed from it, so a failure r
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0
-
-**RULE**:
-When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `d1d09dc5`: Bump org.roaringbitmap:RoaringBitmap from 1.7.2 to 1.8.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```java
-// Verified production-grade fix pattern:
-    <roaring-bitmap.version>1.8.0</roaring-bitmap.version>
-```
-
-**NEGATIVE CONSTRAINT**:
-```java
-// Induced defect failure mode:
-    <roaring-bitmap.version>1.7.2</roaring-bitmap.version>
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1d09dc5` are properly handled with clean fallback behavior.

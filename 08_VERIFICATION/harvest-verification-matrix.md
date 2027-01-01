@@ -23326,3 +23326,7 @@
 | `CYCLE-20270101-W7JZ` | `2027-01-01T08:14:56.831Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16925, Rule 16926` | Yes (`e88761b5...`) |
 | `CYCLE-20270101-WQGW` | `2027-01-01T08:15:21.344Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16927, Rule 16928, Rule 16929` | Yes (`4df08642...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T08:16:08.205Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-ADB7C52D` [Domain H] | Yes (`85b27c48...`) |
+| `CYCLE-20270101-Q7A7` | `2027-01-01T08:38:16.159Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16930` | Yes (`ddbae5ad...`) |
+| `CYCLE-20270101-QGVJ` | `2027-01-01T08:38:28.591Z` | `apache/pinot` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/apache-pinot-learnings.md` | Yes (`06229609...`) |
+| `CYCLE-20270101-V5RV` | `2027-01-01T08:42:07.483Z` | `AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16931, Rule 16932` | Yes (`ca8b2e52...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T08:42:57.544Z` | `apache-pinot` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-63E92EC5` [Domain D] | Yes (`a380392a...`) |

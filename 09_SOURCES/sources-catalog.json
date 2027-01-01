@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "4263e046",
+    "sourceVersion": "4a04b70c",
     "license": "Apache-2.0",
-    "contentHash": "4bf159e68057d1d119b2f7a281072fed132e9a0ae1cb585e17c5fbe02bb09d3a",
-    "lastHarvestedAt": "2027-01-01T07:26:25.361Z",
+    "contentHash": "ddbae5adfc38bcbcbe2f1cc406c4a6eb8846cae33cf0dfc0e00233471b2a79fa",
+    "lastHarvestedAt": "2027-01-01T08:38:16.166Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "d1d09dc5",
+    "sourceVersion": "1fdf672a",
     "license": "Apache-2.0",
-    "contentHash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
-    "lastHarvestedAt": "2026-12-30T22:33:07.187Z",
+    "contentHash": "0622960996cec0e629c8c3fea207a8875abb06d015f230fb83e484fd2146ce42",
+    "lastHarvestedAt": "2027-01-01T08:38:28.599Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {
@@ -13675,8 +13675,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "7bd2812f4190fb69fa9d3085b5ef0b08965bd6aaae9cbf8bd5c1b5641bd7e715",
-    "lastHarvestedAt": "2026-12-18T02:06:09.727Z",
+    "contentHash": "ca8b2e5208b323ebe10a7d62d4571366b41586842825bfe882d6e873410bb481",
+    "lastHarvestedAt": "2027-01-01T08:42:07.490Z",
     "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf"
   },
   "hf-ai-sage-gigaam-v4": {

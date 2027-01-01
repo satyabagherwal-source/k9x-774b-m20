@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T08:15:21.363Z",
+  "last_updated": "2027-01-01T08:42:07.505Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "4bf159e68057d1d119b2f7a281072fed132e9a0ae1cb585e17c5fbe02bb09d3a",
-      "verified_at": "2027-01-01T07:26:25.373Z",
+      "content_hash": "ddbae5adfc38bcbcbe2f1cc406c4a6eb8846cae33cf0dfc0e00233471b2a79fa",
+      "verified_at": "2027-01-01T08:38:16.179Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T07:26:25.373Z"
+      "last_updated": "2027-01-01T08:38:16.179Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18007,14 +18007,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
-      "verified_at": "2026-12-30T22:33:07.199Z",
+      "content_hash": "0622960996cec0e629c8c3fea207a8875abb06d015f230fb83e484fd2146ce42",
+      "verified_at": "2027-01-01T08:38:28.612Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T22:33:07.199Z"
+      "last_updated": "2027-01-01T08:38:28.612Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",
@@ -20677,14 +20677,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
-      "content_hash": "7bd2812f4190fb69fa9d3085b5ef0b08965bd6aaae9cbf8bd5c1b5641bd7e715",
-      "verified_at": "2026-12-18T02:06:09.749Z",
+      "content_hash": "ca8b2e5208b323ebe10a7d62d4571366b41586842825bfe882d6e873410bb481",
+      "verified_at": "2027-01-01T08:42:07.504Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T02:06:09.749Z"
+      "last_updated": "2027-01-01T08:42:07.504Z"
     },
     "ai-sage/GigaAM-v4": {
       "repository": "ai-sage/GigaAM-v4",

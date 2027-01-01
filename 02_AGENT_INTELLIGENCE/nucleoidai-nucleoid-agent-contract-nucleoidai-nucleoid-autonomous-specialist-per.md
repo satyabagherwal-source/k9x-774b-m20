@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "eb688789",
+  "source_version": "4a04b70c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T18:30:22.043Z",
+  "timestamp": "2027-01-01T08:38:16.740Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `eb688789`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T18:30:22.043Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `4a04b70c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T08:38:16.740Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T18:30:19.855Z  
+> **Harvest Timestamp**: 2027-01-01T08:38:07.819Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -927,229 +927,495 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb688789` (2026-12-30)
-**Commit Message**: NUC 289 Event Rules
+### Incident Patch 1: `4a04b70c` (2027-01-01)
+**Commit Message**: Add ARC dataset for puzzle 60b61512
 
-Accepted: every hard criterion and every policy check passes, and so
-does the independent evaluation. Neither ARC- nor user-requested.
-Category: Runtime features, existing_comparable, drawn at random by a
-continuous cycle.
+The dataset annotates the puzzle's two original training pairs and its
+test pair with one world model. Two figures of color 4 each span 3 by 3
+cells with gaps, and the gaps get color 7. Each figure is one object,
+and its output state names the color of the gaps and the volume of the
+full box.
 
-The change: the statement `when CONDITION: SUITE`, an event rule. It
-carries out its suite once each time the condition turns true, while a
-standing `if` keeps applying as a law.
-- A condition that mentions $Class stands for every instance, each on
-  its own. One that already holds when the rule is stated, or when an
-  instance is created, turns true then.
-- Event rules act on settled facts, in rounds: the laws follow a change
-  first, then every condition that read something changed is tested, and
-  the first rule whose condition has turned true carries out its suite.
-  The laws follow each statement of it.
-- A suite is an action: it states no laws, and nothing that it reads or
-  writes starts it again. An error in it refuses the change that started
-  it.
-- The creation of an object, a class-level statement, and an `if` or a
-  block that stands as a rule are one change each.
-- Another `when` with the same condition replaces the suite, and r
+- arc/dataset/dataset.60b61512.json: 3 pairs with 6 instances, canvas
+  EXACT, one validation rule.
+- arc/docs/datasets/60b61512.md: the dataset's page.
+- arc/dataset.pdf: regenerated, 128 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: 60b61512 is the default puzzle.
+- arc/docs/ARC-NUC-60b61512.md: the progress record.
 
-**File**: `FEATURES.md` (modified, +29/-0)
+The dataset grammar arc/arc.ebnf already fits. The dataset needs no
+Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
+spellings of the datasets' quotes, so the round started no NUC.
+
+The scored live run of agentic with OpenCode did not pass. It
+exited with 16, the difference from the expected picture. Seven of
+ten further runs were exact matches, two differ by 2, and one gave up
+without a prediction.
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -2610,6 +2610,35 @@ offer
-   halfway goes away from zero, and `digits` goes from 0 to 100. See the
-   [root contract](nucleoid.spec.md#reactive-fixed-decimal-number-text).
+@@ -166,6 +166,7 @@ env:
+     08ed6ac7
+     23581191
+     4258a5f9
++    60b61512
  
-+## Event rules
+ defaults:
+   run:
+```
+
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "4258a5f9",
++  "puzzle_id": "60b61512",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
+```
+
+**File**: `arc/dataset/dataset.60b61512.json` (added, +257/-0)
+```diff
+@@ -0,0 +1,257 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
++  "declarations": [
++    "$Object.kind is l9100 if $Object.width is 3 and $Object.height is 3 else unknown",
++    "if $Object.kind is not l9100:\n    throw 'Object {{$Object.id}} must be one whole figure in a box of 3 by 3 cells'",
++    "if $Object.kind is l9100:\n    $Object.gap_color is 7\n    $Object.volume is $Object.width * $Object.height"
++  ],
++  "output_canvas": "EXACT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [4, 4, 4, 0, 0, 0, 0, 0, 0],
++        [4, 0, 4, 0, 0, 0, 0, 0, 0],
++        [0, 0, 4, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 4, 4, 0, 0],
++        [0, 0, 0, 0, 0, 0, 4, 4, 0],
++        [0, 0, 0, 0, 0, 4, 0, 4, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [4, 4, 4, 0, 0, 0, 0, 0, 0],
++        [4, 7, 4, 0, 0, 0, 0, 0, 0],
++        [7, 7, 4, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 4, 4, 7, 0],
++        [0, 0, 0, 0, 0, 7, 4, 4, 0],
++        [0, 0, 0, 0, 0, 4, 7, 4, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o039dd1b62f5c",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [4, 4, 4, 0, 0, 0, 0, 0, 0],
++            [4, 0, 4, 0, 0, 0, 0, 0, 0],
++            [0, 0, 4, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [4, 4, 4, 0, 0, 0, 0, 0, 0],
++            [4, 7, 4, 0, 0, 0, 0, 0, 0],
++            [7, 7, 4, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "implementation": "o039dd1b62f5c is Object(x=0, y=1, width=3, height=3, orientation=0, volume=6)",
++          "input_value": {"height":3,"id":"o039dd1b62f5c","orientation":0,"volume":6,"width":3,"x":0,"y":1},
++          "output_value": {"gap_color":7,"height":3,"id":"o039dd1b62f5c","kind":"l9100","orientation":0,"volume":9,"width":3,"x":0,"y":1}
++        },
++        {
++          "instance_name": "ob75b6effd465",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 4, 4, 0, 0],
++            [0, 0, 0, 0, 0, 0, 4, 4, 0],
++            [0, 0, 0, 0, 0, 4, 0, 4, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 4, 4, 7, 0],
++            [0, 0, 0, 0, 0, 7, 4, 4, 0],
++            [0, 0, 0, 0, 0, 4, 7, 4, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "implementation": "ob75b6effd465 is Object(x=5, y=4, width=3, height=3, orientation=0, volume=6)",
++          "input_value": {"height":3,"id":"ob75b6effd465","orientation":0,"volume":6,"width":3,"x":5,"y":4},
++          "output_value": {"gap_color":7,"height":3,"id":"ob75b6effd465","kind":"l9100","orientation":0,"volume":9,"width":3,"x":5,"y":4}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [4, 4, 4, 0, 0, 0, 0, 0, 0],
++        [0, 4, 4, 0, 0, 0, 0, 0, 0],
++        [4, 4, 4, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 4, 4, 4, 0],
++        [0, 0, 0, 0, 0, 0, 4, 0, 0],
++        [0, 0, 0, 0, 0, 0, 4, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "output_matrix": [
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [4, 4, 4, 0, 0, 0, 0, 0, 0],
++        [7, 4, 4, 0, 0, 0, 0, 0, 0],
++        [4, 4, 4, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 4, 4, 4, 0],
++        [0, 0, 0, 0, 0, 7, 4, 7, 0],
++        [0, 0, 0, 0, 0, 7, 4, 7, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o5e5e198d96c8",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [4, 4, 4, 0, 0, 
+```
+
+**File**: `arc/docs/ARC-NUC-60b61512.md` (added, +142/-0)
+```diff
+@@ -0,0 +1,142 @@
++# ARC-NUC-60b61512 -- Gaps In Square Figures Filled
 +
-+**Event rules start a fan once each time a room gets too warm**
++Progress record for ARC training puzzle `60b61512`: its instruction dataset, the
++solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/60b61512.json`](../data/training/60b61512.json) |
++| Instruction dataset | [`dataset.60b61512.json`](../dataset/dataset.60b61512.json): the puzzle's 2 original training pairs and its test pair, 6 instances, one per figure; one rule decides an object's kind from its box; committed with this record |
++| Output canvas | `EXACT` |
++| Nucleoid enhancements | None |
++| Solver changes | None applied; three are suggested, not applied: accept no override of a wrong test drawing while a turn is left, hold a drawing to its object's own cells, and refuse an empty drawing; see [Open items](#open-items) |
++| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC): the scored run did not pass, with a difference of 16; seven of ten further runs are exact matches |
++| Updated | 1-Jan-2027 |
++
++## Puzzle
++
++Each training input is a 9 by 9 grid with two figures of color 4. Each figure
++spans 3 by 3 cells and leaves one to four of them empty. In the output the
++figures stay as they are, and their empty cells get color 7, so that each has
++become a full square.
++
++`/arc-dataset` chose this puzzle by default, among the 276 training puzzles that
++were available. Its largest training matrix has the fewest cells, 81. All its
++training matrices together have 324, as many as those of several other puzzles,
++and its ID comes first.
++
++## Gestalt overview
++
++- **Whole grid.** Two patchy figures on an empty field, and in the output two
++  full squares in two colors.
++- **Figures.** Two figures that each look like a square with pieces missing.
++- **Relations.** Each figure stands for itself. Its gaps are measured by its own
++  box, and the field between the two figures stays empty.
++- **Change.** Nothing moves. The gaps are filled, and they stay visible through
++  their color.
++- **World model.** One object per figure. The whole picture as one object was
++  tried first and falls short, because the gaps are those of each figure's box,
++  not of the box around both.
++
++## Dataset
++
++The dataset holds the two original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. The
++class takes the six standard entries:
 +
 +```nuc
-+class Room
-+log = []
-+when $Room.temp > 30: $Room.temp -= 3; log.push($Room.id)
-+attic = Room(temp=28)
-+hall = Room(temp=35)
-+for room in Room: room.temp += 3
-+[log, attic.temp]
-+# return: [["hall","attic"],28]
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
++
++$Object.kind is l9100 if $Object.width is 3 and $Object.height is 3 else unknown
++
++if $Object.kind is not l9100:
++    throw 'Object {{$Object.id}} must be one whole figure in a box of 3 by 3 cells'
++
++if $Object.kind is l9100:
++    $Object.gap_color is 7
++    $Object.volume is $Object.width * $Object.height
 +```
 +
-+- [NUC 289](docs/nuc-0289.md) adds the statement `when CONDITION: SUITE`. It
-+  carries out its suite once each time the condition turns true, here for each
-+  room on its own: a fan takes 3 degrees off, and the log notes the room.
-+- `attic` has 28 degrees when it is created, and nothing happens. `hall` is too
-+  warm when it is created, so its fan starts at that moment. It takes the room
-+  from 35 to 32 degrees, which still is too warm.
-+- When both rooms get 3 degrees warmer, the fan of `attic` starts and takes it
-+  back to 28. The fan of `hall` does not start again, because `hall` has been
-+  too warm all along.
-+- A standing `if` is a law. It applies its branch again whenever something that
-+  it reads changes, the log included. With `if` in the place of `when`, the fan
-+  of `hall` would start three times. Use `if` for what always holds, and `when`
-+  for what happens. See the [root contract](nucleoid.spec.md#event-rules).
++- **Kind.** `l9100` is a whole figure. The box decides it, because all four
++  training figures have one of 3 by 3 cells.
++- **Validation.** Each object must be one whole figure, because it colors
++  everything in its box that is not its own. In the first training pair one
++  figure has a cell that touches the rest only at a corner. Described as an
++  object of its own, that cell would become a gap of the rest.
++- **Transformation.** `gap_color` is the color of the gaps, and the volume
++  becomes that of the full box. No list has to name the gaps.
++
++The [dataset's page](datasets/60b61512.md) describes it in full. The
++[dataset grammar](../arc.ebnf) already fits: all 1,919 programs of the 128
++datasets derive from it, and each of its 125 narrowings refuses at least one.
++
++The worker tried 43 descriptions of the training inputs with one thing wrong.
++The rules refuse 19 of them, and 18 still give the right picture. The other 6
++leave out `x` or `y` and give a wrong one. By its code, the workbench refuses
++such a description of a test input.
++
++## Runs
++
++| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
++| --- | --- | --- | --- | --- | --- | --- | --- |
++| `run`, scored | 1-Jan-2027 07:21 | 16 | 16 | 177.5s | 28 | 958,170 and 4,398 | $0.0219 |
++| `further1` | 1-Jan-2027 07:29 | 0 | 0, an exact match | 176.2s | 58, 1 refused | 5,217,781 and 5,371 | $0.0417 |
++| `further2` | 1-Jan-2027 07:30 | 0 | 0, an exact match | 293.9s | 111, 6 refused | 10,061,675 and 14,686 | $0.0730 |
++| `further3` | 1-Jan-2027 07:36 | 0 | 0, an exact match | 153.0s | 50, 1 refused | 1,333,912 and 5,048 | $0.0209 |
++| `further4` | 1-Jan-2027 07:37 | 0 | 0, an exact match | 127.4s | 30, 4 refused | 815,940 and 5,265 | $0.0193 |
++| `further5` | 1-Jan-2027 07:39 | 0 | 0, an exact match | 372.5s | 80, 4 refused | 2,839,879 and 10,986 | $0.0414 |
++| `further6` | 1-Jan-2027 07:43 | 0 | 0, an exact match | 161.3s | 25 | 730,370 and 4,418 | $0.0098 |
++| `further7` | 1-Jan-2027 07:46 | 2 | 2 | 243.0s | 60, 3 refused | 1,885,961 and 9,103 | $0.01
+```
+
+**File**: `arc/docs/datasets/60b61512.md` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++# Dataset 60b61512
++
++[Dataset](../../dataset/dataset.60b61512.json),
++[progress record](../ARC-NUC-60b61512.md),
++[what the datasets have in common](../../README.md#instruction-datasets)
++
++`dataset.60b61512.json` annotates the two original training pairs from
++`data\training\60b61512.json`, in order, followed by its test pair, in the
++single canonical `dataset\dataset.60b61512.json`, six figure instances in total,
++two per pair. Every input and output retains its original canvas, 9 by 9, cell
++for cell. Each input shows two figures of color 4. Each of them spans 3 by 3
++cells and leaves one to five of them empty. In the output these gaps have
++color 7, so every figure has become a full square.
++
++The whole picture falls short as an object, because the gaps are those of each
++figure's own box, not of the box around both. So each object is one whole
++figure, and nothing finer is needed. One statement decides its kind by its box,
++as in [`dataset.ff28f65a.json`](ff28f65a.md):
++
++```nuc
++$Object.kind is l9100 if $Object.width is 3 and $Object.height is 3 else unknown
++```
++
++`l9100` is a whole figure. All training figures have this box, so the pairs
++leave open what becomes of a larger or a smaller one. One `if` fills it:
++
++```nuc
++if $Object.kind is l9100:
++    $Object.gap_color is 7
++    $Object.volume is $Object.width * $Object.height
++```
++
++The volume becomes that of the full box, so no list has to name the gaps. The
++figure keeps its cells, its place and its size. `gap_color` is the color of the
++other cells alone, while `fill_color` in
++[`dataset.5582e5ca.json`](5582e5ca.md) colors the whole box. The rules create
++only `kind` and `gap_color`. Orientation is 0 in both states, because no figure
++here is a line, a corner or a chevron. The class takes the six standard
++properties, and `output_canvas` is `EXACT`, because every output keeps the size
++of its input. The rules were fixed from the training pairs before the test pair
++was read, and they annotate it unchanged.
++
++The validation rule, `if $Object.kind is not l9100:`, asks for one whole figure,
++because a figure colors everything in its box that is not its own. In the first
++training pair and in the test pair, one figure has a cell that touches the rest
++only at a corner. Described as an object of its own, that cell would be a gap to
++the rest and turn 7. The rule also refuses two figures described as one. Its
++message is the dataset's only quote.
+```
+
+---
+
+### Incident Patch 2: `f34a5fbe` (2027-01-01)
+**Commit Message**: NUC 294 Generator Arguments
+
+Accepted under the automatic acceptance rule: every hard criterion and
+every policy check passes, and the independent evaluation's overall
+decision is Accepted. Neither ARC- nor user-requested. Category:
+Language compatibility, drawn at random by a continuous cycle.
+
+The change: Python's generator argument, as in `any(r.temp > 20 for r in
+Room)`, for the five names `any`, `all`, `sum`, `min` and `max` and for
+the method `join`.
+- The only argument is an element with one or more clauses, `for NAME in
+  SOURCE`, each with any number of `if` conditions. `of` is the same as
+  `in`. The clauses work like nested loops, the first one outermost.
+- `any` and `all` are the quantifiers: they give true or false and stop
+  at the element that decides. `sum`, `min`, `max` and `join` are the
+  list methods of those names, called with the elements in order.
+- The element, the conditions and the sources are read where the call
+  stands, so they see parameters, `this` and the names of an outer
+  generator argument, which the element of a comprehension does not.
+- A function or a class of the program keeps its name: the call hands it
+  the list of the elements. A value th
+
+**File**: `FEATURES.md` (modified, +34/-0)
+```diff
+@@ -2812,6 +2812,40 @@ attic.log.push(32)
+   longer the log is. See the
+   [root contract](nucleoid.spec.md#growing-lists-and-texts).
+ 
++## Generator arguments
++
++**Totals, tests and texts about a list read like Python and stay live**
++
++```nuc
++words = ["live", "rules", "in"]
++letters = sum(word.length for word in words)
++spread = [min(word.length for word in words), max(word.length for word in words)]
++space = " "
++title = space.join(word.toUpperCase() for word in words if word.length > 2)
++short = any(word.length < 3 for word in words)
++long = all(word.length > 3 for word in words)
++assert([letters, spread, title], [11, [2, 5], "LIVE RULES"])
++assert([short, long], [true, false])
++words.pop()
++words.push("nucleoid")
++assert([letters, spread, title], [17, [4, 8], "LIVE RULES NUCLEOID"])
++assert([short, long], [false, true])
++```
++
++- [NUC 294](docs/nuc-0294.md) accepts Python's generator expressions as the
++  only argument of `any`, `all`, `sum`, `min`, `max` and of `join`. The call
++  goes through the list, leaves out what fails the `if`, and makes one value of
++  the rest.
++- When `in` leaves the list and `nucleoid` comes, all five values follow. `any`
++  and `all` give a boolean, and they stop at the first word that decides it.
++- The list may also be a class, for all of its instances, and there may be
++  several `for` clauses. The call reads everything around it, so
++  `def cost(rate): return sum(task.days * rate for task in Task)` works as in
++  Python.
++- `sum(words)` is still an error, because there is no function `sum`: write
++  `words.sum()` for a list as it is. See the
++  [root contract](nucleoid.spec.md#generator-arguments).
 +
  ## Initializing constructor parameters
  
  **Constructor parameters can assign the properties they name**
 ```
 
-**File**: `dataset/nucleoid.synth.289.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.294.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-289-0001","description":"An event rule puts milk on the shopping list each time the fridge runs out of it","code":"milk = 0\nlist = []\nwhen milk < 1: list.push(\"milk\")\nmilk = 2\nmilk = 1\nmilk = 0\nlist","return":"[\"milk\",\"milk\"]"}
-+{"id":"synth-289-0002","description":"Each car takes one space of a garage once, also after a second deck has opened","code":"class Car\nfree = 5\nwhen $Car.parked: free -= 1\nred = Car(parked=true)\nblue = Car(parked=true)\nfirst = free.value\nfree = 20\ngreen = Car(parked=true)\nred.color = \"crimson\"\n[first, free]","return":"[3,19]"}
-+{"id":"synth-289-0003","description":"A lesson starts once when the last pupil has sat down","code":"class Pupil\nlessons = 0\nann = Pupil(seated=false)\nbob = Pupil(seated=true)\nwhen all p in Pupil: p.seated: lessons += 1\nbefore = lessons.value\nann.seated = true\nbob.name = \"Bob\"\n[before, lessons]","return":"[0,1]"}
-+{"id":"synth-289-0004","description":"An event rule refuses an overloaded lift and the load stays as it was","code":"load = 300\nnote = \"ready\"\nwhen load > 600: throw \"too heavy\"\ntry: load += 400\ncatch e: note = e\n[load, note]","return":"[300,\"too heavy\"]"}
-+{"id":"synth-289-0005","description":"One falling domino starts the event rule of the next one","code":"class Domino\nlast = Domino()\nmiddle = Domino(next=last)\nfirst = Domino(next=middle)\nwhen $Domino.fallen and $Domino.next: $Domino.next.fallen = true\nfirst.fallen = true\nDomino.count(d => d.fallen)","return":"3"}
-+{"id":"synth-289-0006","description":"The suite of an event rule reads the new goal of a game right after the level has risen","code":"points = 0\nlevel = 1\ngoal = level * 100\ngoals = []\nwhen points >= goal: level += 1; goals.push(goal)\npoints = 120\npoints = 150\npoints = 230\n[level, goals]","return":"[3,[200,300]]"}
-+{"id":"synth-289-0007","description":"Two traffic lights that change together never raise the event of a double green","code":"north = false\neast = true\nclashes = 0\nwhen north and east: clashes += 1\nnorth = true\neast = false\ntogether:\n    north = false\n    east = true\ntogether:\n    north = true\n    east = false\nclashes","return":"1"}
-+{"id":"synth-289-0008","description":"Two event rules pass a printer back and forth until no job is left","code":"jobs = [\"plan\", \"map\", \"menu\"]\nbusy = false\nprinted = []\nwhen busy: busy = false\nwhen not busy and jobs.length > 0: busy = true; printed.push(jobs.shift())\n[printed, jobs]","return":"[[\"plan\",\"map\",\"menu\"],[]]"}
-+{"id":"synth-289-0009","description":"Restating an event rule with pass retires the summer watering of a garden","code":"dry = 0\nwatered = 0\nwhen dry > 3: watered += 1; dry = 0\ndry = 4\ndry = 5\nwhen dry > 3: pass\ndry = 6\n[watered, dry]","return":"[2,6]"}
-+{"id":"synth-289-0010","description":"A hypothetical invitation takes a seat only in the supposed world","code":"class Guest\nseats = 2\nwhen $Guest.invited: seats -= 1\nann = Guest(invited=false)\ntrial = suppose:\n    ann.invited = true\n    seats\n[trial, seats]","return":"[1,2]"}
-+{"id":"synth-289-0011","description":"An event rule opens one service ticket each time a machine has run a hundred hours","code":"class Machine\nclass Ticket(this.machine)\npress = Machine(hours=90)\nwhen $Machine.hours > 99: Ticket($Machine.id); $Machine.hours = 0\npress.hours += 20\npress.hours += 50\ndrill = Machine(hours=100)\npress.hours += 60\nTicket.map(t => t.machine)","return":"[\"press\",\"drill\",\"press\"]"}
-+{"id":"synth-289-0012","description":"An event rule counts how often the tide turns from falling to rising","code":"tide = 6\nturns = 0\nwhen tide > tide@previous: turns += 1\ntide = 4\ntide = 5\ntide = 7\ntide = 3\ntide = 8\nturns","return":"2"}
++{"id":"synth-294-0001","description":"sum counts the yes votes with a 1 for each one that matches, a changed vote included","code":"class Vote(this.choice)\nVote(\"yes\")\nlate = Vote(\"no\")\nVote(\"no\")\nyes = sum(1 for vote in Vote if vote.choice == \"yes\")\nearly = yes.value\nlate.choice = \"yes\"\nVote(\"yes\")\n[early, yes]","return":"[1,3]"}
++{"id":"synth-294-0002","description":"join writes the route from the names of the stops that are open","code":"class Stop(this.name, this.open)\nStop(\"Dock\", true)\nmill = Stop(\"Mill\", true)\npark = Stop(\"Park\", false)\nStop(\"Zoo\", true)\narrow = \" > \"\nroute = arrow.join(stop.name for stop in Stop if stop.open)\nmill.open = false\npark.open = true\nroute","return":"\"Dock > Park > Zoo\""}
++{"id":"synth-294-0003","description":"A function checks a book number with sum over the places of its digits","code":"def valid(digits): return sum(digits[i] * (10 - i) for i in 0..<10) % 11 == 0\nbook = [0, 3, 0, 6, 4, 0, 6, 1, 5, 2]\ntypo = [0, 3, 0, 6, 4, 0, 6, 1, 2, 5]\n[valid(book), valid(typo)]","return":"[true,false]"}
++{"id":"synth-294-0004","description":"A class-level rule with all keeps every shelf's own limit","code":"class Shelf(this.limit, this.boxes)\n$Shelf.safe = all(kilos <= $Shelf.limit for kilos in $Shelf.boxes)\nlow = Shelf(20, [12, 18])\nhigh = Shelf(10, [4, 9])\nlow.limit = 15\nhigh.boxes.push(10)\n[low.safe, high.safe]","return":"[false,true]"}
++{"id":"synth-294-0005","description":"A value may have the name of the call: max finds the warmest cell in rows that are added later and leaves out a broken sensor","code":"grid = [[18, 21], [25, 19]]\nmax = max(cell for row in grid for cell in row if cell < 60)\ngrid.push([23, 999, 27])\nmax","return":"27"}
++{"id":"synth-294-0006","description":"One join inside another writes a table with a line for each row","code":"rows = [[\"name\", \"days\"], [\"dig\", 4]]\ncomma = \",\"\nline = \"\\n\"\ntable = line.join(comma.join(cell for cell in row) for row in rows)\nrows.push([\"roof\", 7])\ntable","return":"\"name,days\\ndig,4\\nroof,7\""}
++{"id":"synth-294-0007","description":"A method asks with any whether a booking of its own room overlaps the hours it is given","code":"class Booking(this.room, this.from, this.to)\nclass Room(this.name):\n    def free(start, stop): return not any(b.from < stop and b.to > start for b in Booking if b.room == this)\nhall = Room(\"hall\")\nlab = Room(\"lab\")\nBooking(hall, 9, 11)\nBooking(lab, 10, 12)\n[hall.free(11, 12), hall.free(10, 12), lab.free(8, 10)]","return":"[true,false,true]"}
++{"id":"synth-294-0008","description":"A program's own max takes the list of the titles and returns the longest one","code":"def max(titles): return titles.maxBy(title -> title.length)\nclass Book(this.title)\nBook(\"Emma\")\nBook(\"Middlemarch\")\nlongest = max(book.title for book in Book)\nBook(\"The Count of Monte Cristo\")\nlongest","return":"\"The Count of Monte Cristo\""}
++{"id":"synth-294-0009","description":"min gives the way to the nearest stop and follows the walker, with of in place of in","code":"stops = [2, 9, 14]\nhere = 5\nnearest = min(Math.abs(stop - here) for stop of stops)\nfirst = nearest.value\nhere = 8\n[first, nearest]","return":"[3,1]"}
++{"id":"synth-294-0010","description":"suppose tells what the trip would cost at another fuel price","code":"class Leg(this.km)\nLeg(120)\nLeg(80)\nprice = 2\ncost = sum(leg.km * price for leg in Leg)\ndearer = suppose price = 3: cost\n[cost, dearer]","return":"[400,600]"}
++{"id":"synth-294-0011","description":"A rule with sum refuses the bag that makes the load too heavy","code":"class Bag(this.kilos)\nBag(8)\nBag(5)\nif sum(bag.kilos for bag in Bag) > 20: throw \"too heavy\"\ntry: Bag(9)\ncatch error: [Bag.length, error]","return":"[2,\"too heavy\"]"}
++{"id":"synth-294-0012","description":"all around sum checks the rows and the columns of a number square","code":"square = [[2, 7, 6], [9, 5, 1], [4, 3, 8]]\nrows = all(sum(cell for cell in row) == 15 for row in square)\ncolumns = all(sum(row[i] for row in square) == 15 for i in 0..<3)\nfirst = [rows.value, columns.value]\nsquare = [[7, 2, 6], [9, 5, 1], [4, 3, 8]]\n[first, rows, columns]","return":"[[true,true],true,false]"}
 ```
 
-**File**: `docs/README.md` (modified, +106/-4)
+**File**: `docs/README.md` (modified, +81/-10)
 ```diff
-@@ -189,6 +189,7 @@ records.
- - An expression statement returns its value.
- - Statements are applied in the order received; when two assign the same target, the last one holds.
- - At the top level, the rules follow each statement before the next one runs. Several assignments that have to happen at once stand in a `together:` suite; see [Simultaneous updates](#simultaneous-updates).
-+- What happens once, each time a condition turns true, is an event rule, `when CONDITION: SUITE`. It acts when the rules have followed a statement; see [Event rules](#event-rules).
- - One statement per line, or several on a line separated by `;`.
- - Every statement runs in a transaction.
+@@ -765,7 +765,9 @@ opened = suppose:
+   `ys = [7, 3]` raises
+   `TypeError("theorem below is false for x = 5.0, y = 3.0")`. Each value is
+   written as an error trace writes it, and a guard of a guarded quantifier
+-  is tested before the chain goes on.
++  is tested before the chain goes on. The call
++  `all(x < y for x in xs for y in ys)` with its
++  [generator argument](#generator-arguments) names the same two members.
+ - Nothing that the proposition does remains, whatever the verdict, and the
+   statement records no dependency. So a proved theorem changes nothing in a
+   program, and the theorem is decided each time its statement runs, not
+@@ -3035,7 +3037,7 @@ order.label
+ - The forms are `=`, `:=`, `??:=`, `&&:=` and every compound assignment. The target is a plain path whose last link is a property, rooted in a name, `$Class`, `every Class`, `all Class` or `any Class`, `this` or `self`; a variable, a destructuring pattern or a computed target such as `xs[0].p` has no receiver.
+ - The read continues as member access does, so `.a.b`, `.a[0]`, `.a()` and `.a@first` work, in every operand of the value: operators, `?:` and Python-style conditionals with their conditions, lists, objects, subscripts, lambda and function bodies and template interpolations. The innermost assignment decides, so in `o.p = (q.r = .a)` the dot reads `q.a`.
+ - The parser builds the written-out member path, so evaluation, dependencies, `why`, `affects`, graph keys, rendering and rollback are those of that path, and `why` reports `$Order.total = $Order.price*$Order.qty`.
+-- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` assignments; a statement or target that starts with `.`, apart from the [implicit targets](#implicit-targets-in-class-level-conditionals) of class-level conditionals; a dot after a name, such as `x .a`; the values of variables and destructuring declarations; and every position without a property target.
++- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error, apart from a [generator argument](#generator-arguments), as in `$Order.fee = sum(.rate * line.price for line in Line)`; `is` assignments; a statement or target that starts with `.`, apart from the [implicit targets](#implicit-targets-in-class-level-conditionals) of class-level conditionals; a dot after a name, such as `x .a`; the values of variables and destructuring declarations; and every position without a property target.
+ - Because `is` is a name and `not` a keyword, `o.p = (1 is .a)` keeps its error while `o.p = (1 is not .a)` reads `o.a`, as `(1 is not o.a)`. Without grouping, `o.p = 1 is not .a` is the three statements `o.p = 1`, `is` and `not .a`, and keeps its error.
+ - Receivers are read only in a final parse that runs after every accepted parse has failed, so every input the accepted grammar reads keeps its reading. See the authoritative [implicit receiver properties](../nucleoid.spec.md#implicit-receiver-properties) section.
  
-@@ -3150,6 +3151,8 @@ Full detail: [NUC 6](nuc-0006.md).
- ### Conditionals
+@@ -4300,7 +4302,7 @@ names
+ - [NUC 79](nuc-0079.md) lets a call argument written `.name`, or a dotted path such as `.to.city`, stand for the one-parameter function that reads that path: `Item.max(.price)` is `Item.max(item -> item.price)`. A selector is a whole argument of a parenthesized argument list, the `.NAME` pairs directly followed by `,` or `)`, in any call, method call, constructor call, `new` call or `super(...)`.
+ - Names are those member access accepts, keywords included in their canonical spelling, so `.self` reads `this`. The selector reads only its argument, exactly as the lambda would: missing steps read undefined, a declaration that reads through `null` settles to `null`, `.value` stays the snapshot read, a missing argument is `null` and extra arguments are ignored.
+ - Selectors stay live and roll back like the lambda they abbreviate. They render as written, so `why` explains `dearest = Item.max(.price)`; anonymous lambdas keep rendering as `function()`.
+-- Anything else that starts with `.`, apart from a [subscript selector](#subscript-selector-arguments), keeps its error: `f(.a + 1)`, `x = .a`, `[.a]` and `assert: .a, 1` still raise `SyntaxError("Unexpected '.'")`. A selector names at most 127 properties. See the authoritative [property selector arguments](../nucleoid.spec.md#property-selector-arguments) section.
++- Anything else that starts with `.`, apart from a [subscript selector](#subscript-selector-arguments) and the element of a [generator argument](#generator-arguments), keeps its error: `f(.a + 1)`, `x = .a`, `[.a]` and `assert: .a, 1` still raise `SyntaxError("Unexpected '.'")`. A selector names at most 127 properties. See the authoritative [property selector arguments](../nucleoid.spec.md#property-selector-arguments) section.
  
- - A conditional is a standing rule, re-evaluated when its condition or its branches change.
-+- To do something once each time a condition turns true, use an
-+  [event rule](#event-rules), `when CONDITION: SUITE`, instead.
- - To choose a value inside an expression instead of running a branch, use a
-   [conditional expression](#conditional-expressions). Separate `if` rules with
-   the same condition text replace each other; conditional expressions belong to
-@@ -3262,6 +3265,7 @@ assert(signal.output, 8)
-   and `""` are kept; see [Nullish coalescing](#nullish-coalescing).
- - `all` and `any` quantifiers test each member's condition the same way; see
-   [Quantifiers](#quantifiers).
-+- An [event rule](#event-rules) tests its condition the same way.
- - A `while` loop tests its condition the same way before every iteration; see
-   [while](#while). A repeat-until loop tests its condition the same way after
-   every iteration; see [repeat until](#repeat-until).
-@@ -3273,6 +3277,97 @@ if $Device.profile:
+ ### Subscript selector arguments
  
- - Only devices that have a profile become active.
- 
-+### Event rules
-+
-+- [NUC 289](nuc-0289.md) adds `when CONDITION: SUITE`. An event rule carries out
-+  its suite once each time its condition turns true, and not again while the
-+  condition goes on holding:
-+
-+```
-+class Loan
-+reminders = []
-+when $Loan.left < 0: $Loan.left += 7; reminders.push($Loan.id)
-+novel = Loan(left=0)
-+atlas = Loan(left=-10)
-+for loan in Loan: loan.left -= 7
-+[reminders, novel.left]
-+```
-+
-+- This is the complete `Nucleoid sends one reminder each time a loan runs late`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `[["atlas","novel"],0]`. A loan with less than 0 days
-+  left gets a reminder and seven more days. `novel` is in time when it is
-+  created. `atlas` is ten days late, so it gets its reminder at that moment. It
-+  then has -3 days left and still is late.
-+- After the week that the loop takes off, `novel` is late too and gets a
-+  reminder. `atlas` has been late all along and gets no second one.
-+- Choose the statement by what you want to say:
-+
-+| What you want to say | Write |
-+| --- | --- |
-+| This fact always follows from others. | `total = price * qty` |
-+| This always holds while a condition holds. | `if temp > 30: fan = "on" else: fan = "off"` |
-+| This happens each time a condition turns true. | `when temp > 30: alerts += 1` |
-+| Set this fact now, once. | `total := 5` |
-+| Change these facts now, all at once. | `together:` with an indented suite |
-+
-+- A rule that mentions `$Class` stands for every instance, present and future,
-+  and each instance starts it on its own. `when all Order.paid: ...` is another
-+  spelling of `when $Order.paid: ...`, while `when all o in Order: o.paid: ...`
-+  waits until all orders are paid. That is also true while there are no orders,
-+  so a rule that is stated before them needs `Order.length > 0 and` in front.
-+- A condition that holds already when the rule is stated, or when an instance is
-+  created, turns true at that moment.
-+- Event rules act when the laws have followed a change, so a condition never
-+  sees a fact that a law is about to correct. When several conditions have
-+  turned true, the rule that was stated first goes first. Its suite can start
-+  other event rules, and it can keep a later one from acting by making its
-+  condition false.
-+- They act after each statement, also in a loop, a function or a method. A
-+  function that changes two facts one after the other shows them the state in
-+  between:
-+
-+```
-+pump = false
-+valve = false
-+alarms = 0
-+when pump and not valve: alarms += 1
-+def start():
-+    pump = true
-+    valve = true
-+start()
-+alarms
-+```
-+
-+- This returns `1`, because the pump runs for a moment while the valve is shut.
-+  With the two assignments in a `together:` suite it returns `0`; see
-+  [Simultaneous updates](#simultaneous-updates). A standing `if` that changes
-+  both facts in its branch is one change too.
-+- An expression belongs to its statement, so `[Door(locked=true).open]` reads
-+  the new door before its event rules have acted. Create it in a statement of
-+  its own to read what they did.
-+- The suite is an action. `=`, `+=` and `:=` store values there 
+@@ -4421,11 +4423,77 @@ picked
+ - This is the complete `Nucleoid reads list comprehensions as ma
 ```
 
-**File**: `docs/examples.md` (modified, +33/-0)
+**File**: `docs/examples.md` (modified, +41/-0)
 ```diff
-@@ -3973,6 +3973,39 @@ label
-   unrounded numbers. See [NUC 285](nuc-0285.md) and the
-   [root contract](../nucleoid.spec.md#reactive-fixed-decimal-number-text).
+@@ -4107,6 +4107,47 @@ chat.log.push("which order is it?")
+   assistant had answered for the first time. See [NUC 292](nuc-0292.md) and the
+   [root contract](../nucleoid.spec.md#growing-lists-and-texts).
  
-+## Event rules
++## Generator arguments
 +
-+**Event rules reorder products and write a letter when the debt grows**
++**A plan lists its open tasks and adds up the long ones**
 +
 +```nuc
-+class Product
-+debt = 60
-+log = []
-+when $Product.stock < 10: $Product.stock += 5; debt += 30; log.push($Product.id)
-+when debt > 50: log.push("letter")
-+oil = Product(stock=12)
-+tea = Product(stock=2)
-+debt -= 50
-+for product in Product: product.stock -= 5
-+[log, oil.stock]
-+# return: [["letter","tea","oil","letter"],12]
++class Task(name, days, done):
++    this.name = name
++    this.days = days
++    this.done = done
++Task("dig", 4, true)
++paint = Task("paint", 2, false)
++Task("roof", 7, false)
++comma = ", "
++open = comma.join(
++    task.name
++    for task in Task
++    if not task.done
++)
++long = sum(
++    task.days
++    for task in Task
++    if not task.done
++    if task.days > 2
++)
++assert([open, long], ["paint, roof", 7])
++paint.days = 3
++assert(long, 10)
++paint.done = true
++[open, long]
++# return: ["roof",7]
 +```
 +
-+- A shop orders five more of a product, on credit, each time its stock falls
-+  below 10. Its supplier writes a letter each time the debt passes 50.
-+- The debt is 60 when the second rule is stated, so a letter is written at once.
-+- `oil` is in stock when it is created. `tea` is short, so it is ordered, and
-+  the debt rises to 90. That brings no second letter, because the debt has been
-+  above 50 all along.
-+- The shop pays 50, which starts nothing. Then it sells five of each product.
-+  `oil` falls to 7 and is ordered, and the debt passes 50 again, which brings
-+  the second letter. `tea` has been short all along, even after its order, so it
-+  is not ordered again.
-+- With `if` in the place of `when`, the log would end up with ten entries,
-+  because each rule would apply again whenever the other one had changed the log
-+  or the debt. See [NUC 289](nuc-0289.md) and the
-+  [root contract](../nucleoid.spec.md#event-rules).
++- A long call may give the element, the `for` and each `if` a line of its own,
++  as Python formatters lay it out. Both conditions of `long` must hold.
++- `comma` names the separator. A text in quotes works as well:
++  `", ".join(task.name for task in Task)`.
++- `paint` is open and takes 2 days, so it is on the list but not in the sum.
++  With 3 days it counts as long, and once it is done it leaves both.
++- `dig` is done from the start and never appears. See [NUC 294](nuc-0294.md)
++  and the [root contract](../nucleoid.spec.md#generator-arguments).
 +
  ## Initializing constructor parameters
  
@@ -1158,575 +1424,236 @@ standing `if` keeps applying as a law.
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -170,7 +170,7 @@ Created: 31-Jul-2026
- | [281](nuc-0281.md) | Interactive Fixed Clock | Accepted |
- | [283](nuc-0283.md) | Interactive JSON Diagnostics | Accepted |
- | [284](nuc-0284.md) | Interactive Bail on Error | Accepted |
--| [289](nuc-0289.md) | Event Rules | Draft |
-+| [289](nuc-0289.md) | Event Rules | Accepted |
+@@ -337,7 +337,7 @@ Created: 31-Jul-2026
+ | [266](nuc-0266.md) | Kotlin Coercion Method Aliases | Accepted |
+ | [274](nuc-0274.md) | If-Then-Else Statements and Expressions | Automatic-Accepted: independent evaluation rejected it on semantics: beside a line in the new spelling, an accepted line can silently change its meaning when a variable, property or class named `then` follows `any`, `all`, `every`, a reasoning word or a touching `*` or `+` in a condition without a colon; after `price = {base: 5}` and `then = 3`, `label = "high" if price.base*then - 1 > 60 else "low"` gives `"high"` beside `if then > 2 then ready = true` and `"low"` beside `if then > 2: ready = true` |
+ | [278](nuc-0278.md) | Lua-Style Inequality | Automatic-Accepted: independent evaluation rejected it because two of its new unit tests, in `src/lang/ast/parser/inequality/tests.rs`, pin when the second reading runs: one fixes how many times a parse reads the sequence and the other the `~=` gate of `or_lua_inequality`, so a later change to that reading has to keep both |
+-| [294](nuc-0294.md) | Generator Arguments | Draft |
++| [294](nuc-0294.md) | Generator Arguments | Accepted |
  
- ### Utility enhancement
+ ### Theorem prover
  
-@@ -639,7 +639,7 @@ Created: 31-Jul-2026
- | [286](nuc-0286.md) | Subscript Selector Arguments | Standards Track | Syntax enhancement | Accepted |
- | [287](nuc-0287.md) | Theorems Proved by Decision | Standards Track | Theorem prover | Accepted |
- | [288](nuc-0288.md) | Borrowed String Splits | Standards Track | Utility enhancement | Accepted |
--| [289](nuc-0289.md) | Event Rules | Standards Track | Runtime features | Draft |
-+| [289](nuc-0289.md) | Event Rules | Standards Track | Runtime features | Accepted |
- | [290](nuc-0290.md) | Example Statements | Standards Track | Theorem prover | Draft |
- | [291](nuc-0291.md) | List and Population Clusters | Standards Track | Utility enhancement | Draft |
+@@ -649,7 +649,7 @@ Created: 31-Jul-2026
+ | [291](nuc-0291.md) | List and Population Clusters | Standards Track | Utility enhancement | Accepted |
+ | [292](nuc-0292.md) | Growing Lists and Texts | Standards Track | Runtime features | Accepted |
+ | [293](nuc-0293.md) | Pairwise Quantifiers | Standards Track | Reasoning enhancement | Draft |
+-| [294](nuc-0294.md) | Generator Arguments | Standards Track | Language compatibility | Draft |
++| [294](nuc-0294.md) | Generator Arguments | Standards Track | Language compatibility | Accepted |
+ | [295](nuc-0295.md) | Look-Alike If Rules | Standards Track | Runtime features | Accepted |
+ | [296](nuc-0296.md) | Intermediate Results in Functions | Standards Track | Runtime features | Rejected: not backward compatible: with `def make(n)` of the lines `item = Item(n=n)` and `return item`, the lines `make(1)`, `item = Box(n=5)` and `item = Box(n=6)` leave two boxes, where the accepted revision replaces the first one, because the candidate notes at the name, and not at the object, that a call has handed it on |
  
 ```
 
-**File**: `docs/nuc-0289.md` (modified, +1297/-25)
+**File**: `docs/nuc-0294.md` (modified, +974/-21)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 289
- Title: Event Rules
+@@ -4,10 +4,11 @@
+ NUC: 294
+ Title: Generator Arguments
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Runtime features
- Created: 29-Dec-2026
-@@ -38,19 +38,23 @@ Created: 29-Dec-2026
-   as in `if`, and turns true for each instance on its own. A condition that
-   already holds when the rule is stated, or when an instance is created,
-   turns true then, so a rule that is stated after the facts acts on them too.
--- Event rules act on settled facts. After a change the laws follow first.
--  Then the conditions that read something changed are tested, one after the
--  other, and a suite runs right after the test that started it. The laws also
--  follow each statement of a suite before the next one runs.
-+- Event rules act on settled facts, in rounds. After a change the laws follow
-+  first. Then every condition that read something changed is tested, and of
-+  the rules whose condition has turned true, the one that was stated first
-+  carries out its suite. The laws follow each statement of the suite before
-+  the next one runs, and then the next round begins.
- - A suite is an action. Its statements are carried out once and state no
-   laws, and nothing that they read or write starts the suite again. Only its
-   condition does, once it has stopped holding and turns true again.
- - An error in a suite refuses the change that started it, with everything
-   that followed from it.
--- Another `when` with the same condition replaces the rule, as for `if`.
-+- Another `when` with the same condition replaces the suite, as for `if`.
-+  Where the condition holds already, the new suite waits until it turns true
-+  again.
- - `when` stays an ordinary name everywhere else. The form is accepted only at
-   the top level of a program, and every accepted program keeps its parse and
-   its behavior, standing `if` rules included.
-+- No token, keyword, error type or option is added.
+ Category: Language compatibility
+ Created: 31-Dec-2026
++Requires: 62, 68, 69, 92, 110, 206
+ ```
+ 
+ ## Abstract
+@@ -42,40 +43,47 @@ Created: 31-Dec-2026
+ - As in Python, there may be several `for` clauses, and each may have
+   conditions. They are read from left to right. `of` may stand for `in`, as in
+   every `for`.
+-- A name that the program itself binds keeps its meaning. After
++- A function or a class of the program keeps its name. After
+   `def sum(values): ...`, the call `sum(x for x in xs)` calls that function with
+   the list of the elements.
+-- Every other generator keeps its error: one in parentheses of its own, one
++- Every other generator stays an error: one in parentheses of its own, one
+   beside another argument, and one that is given to any other function.
+ - Every accepted program keeps its behavior.
++- As a Language compatibility proposal, it runs no token comparison under NUC
++  1's matrix. Every other check applies.
  
  ## Motivation
  
-@@ -66,50 +70,1318 @@ Created: 29-Dec-2026
-     payments of 5 and 7 bring an empty account to 17;
-   - with `:=` in place of `+=` they bring it to 12, but correcting a single
-     payment of 5 to 6 adds it again, so the account holds 11;
--  - with `if $Order.paid: Shipment($Order.id)`, correcting the id of a paid
--    order creates a second shipment;
-+  - with `if $Order.paid: stock -= 1`, one paid order takes a second item when
-+    the stock is set to 20, which leaves 19;
-+  - with `if $Order.paid: Shipment(order=$Order.code)`, correcting the code of
-+    a paid order creates a second shipment;
-   - with `if qty > 5: sent := total` and the law `total = qty * 10` after it,
-     `qty = 6` sets `sent` to the old total, 10, and nothing corrects it;
-   - with `if a and b: n := n + 1` and the law `b = not a` after it,
-     `a = true` counts one event, although `a and b` never holds once the
-     facts have settled.
- - Two orders are enough to make such a rule run without end, since the rule
--  of each instance reads what the other one writes. With
--  `if $Order.paid: stock -= 1`, the second paid order raises
--  `TypeError("Propagation did not settle")`. With
--  `if $Order.paid: log.push($Order.id)`, the run had used about 20 GB of
--  memory when it was stopped.
-+  of each instance reads what the other one writes:
-+  - `if $Order.paid: stock -= 1` takes three items for two orders that are
-+    created paid. When they are paid later, the second payment raises
-+    `TypeError("Propagation did not settle")`.
-+  - `if $Order.paid: log.push($Order.id)` logs `["a","b","a"]` for two orders
-+    that are created paid. When they are paid later, the list grows until the
-+    memory is full. The run was stopped at 800 MB, after three seconds.
- - The careful spelling names the condition and uses `:=`: `hot = temp > 30`,
-   then `if hot: alerts := alerts + 1`, which counts each time `temp` rises
--  above 30. It suits single assignments only, it still reads derived facts
--  before they are updated, and nothing tells the writer that it is needed.
--- Other systems have event rules under this word. A Drools rule reads
--  `when ... then`, a Modelica `when` clause is active at the instant at which
--  its condition becomes true, SQL triggers take a `WHEN` condition, and
--  MobX's `when` runs an effect once a predicate holds. They are cited from
--  memory.
-+  above 30. Nothing tells the writer that it is needed, and one sign is enough
-+  to lose it:
-+  - with `alerts += 1`, setting `alerts` back to 0 while it is hot counts one
-+    more;
-+  - with `if hot: log.push(temp)`, the values 35, 36, 20 and 40 log
-+    `[35,36,40]`, although 36 is no new event;
-+  - derived facts that are stated after the rule are still read before they
-+    are updated.
-+- Other systems have event rules under this word. They are cited from memory:
-+  - A Drools rule reads `rule ... when ... then ... end`.
-+  - The equations in a `when` clause of Modelica are active only at the
-+    instant at which its condition becomes true.
-+  - Triggers
-```
-
-**File**: `docs/nucleoid.ebnf` (modified, +110/-23)
-```diff
-@@ -165,9 +165,9 @@ block
-    'xs [1]' is a subscript, never 'xs' followed by the statement '[1]'.
-    At statement start, '{' is a block or pattern, never an object literal.
-    Destructuring, whileStmt, repeatStmt and the headers of repeatAsStmt,
--   solveStmt and optimizeStmt are tentative; other recognized statement
--   headers commit even if a later token fails to match, as repeatUntilStmt
--   commits at 'REPEAT COLON' outside a typeDeclaration. */
-+   solveStmt, optimizeStmt and whenStmt are tentative; other recognized
-+   statement headers commit even if a later token fails to match, as
-+   repeatUntilStmt commits at 'REPEAT COLON' outside a typeDeclaration. */
- statement
-     ::= destructuring
-       | whileStmt
-@@ -194,6 +194,7 @@ statement
-       | solveStmt                         /* in the solve runs (NUC 249) */
-       | optimizeStmt                      /* in the maximize runs (NUC 252) */
-       | theoremStmt                       /* in the theorem reading (NUC 287) */
-+      | whenStmt                          /* in the event reading (NUC 289) */
-       | nullishValueAssignment
-       | truthyValueAssignment
-       | valueAssignment
-@@ -460,6 +461,46 @@ optimizeStmt
- theoremStmt
-     ::= 'theorem' name COLON expression   /* Stmt::Theorem */
+ - In Python this is the usual way to state a claim or a total about a
+-  collection, and language models write it in Nucleoid too. The repository's
++  collection, and language models write it in Nucleoid too. At the accepted
++  revision each of these calls raises
++  `SyntaxError("Expected ')' but found keyword 'for'")`, and the repository's
+   MCP server, which tells models how to write Nucleoid, spends two of its hints
+-  and one entry of its guide on the form alone. At the accepted revision each of
+-  these calls raises
+-  `SyntaxError("Expected ')' but found keyword 'for'")`.
++  and one entry of its guide on the form alone.
+ - [NUC 92](nuc-0092.md) accepted Python's list comprehensions and left the
+   generators out, since a generator is lazy and reading it as a list would give
+   it another meaning. That holds for a generator that a program keeps or passes
+   to a function of its own. The calls of this proposal use the generator up
+   before they return, so nobody can tell it from a list, except that `any` and
+   `all` stop early, as the quantifiers do.
+ - For `any` and `all` there is an accepted spelling in every position. For the
+-  others there is none when the expression reads a parameter of the function
+-  around it. At the accepted revision, with
+-  `class Task(this.name, this.days)`:
++  others, the usual spellings stop working when the expression reads a parameter
++  of the function around it, because an arrow does not read that parameter. At
++  the accepted revision, with `class Task(this.name, this.days)`:
+   - `def cost(rate): return Task.sum(t => t.days * rate)` and
+     `def cost(rate): return [t.days * rate for t in Task].sum()` raise
+-    `ReferenceError("rate is not defined")` when they are called, since an arrow
+-    does not read the parameters around it;
+-  - a loop that adds `t.days * rate` to a local name returns `0`, without an
+-    error.
++    `ReferenceError("rate is not defined")` when they are called.
++  - A loop that adds `t.days * rate` to a local name returns `0`, without an
++    error. A loop that puts the products into a local list and adds that up
++    gives the right total once, but the rule `quote = cost(10)` then misses
++    every new task.
++  - Two spellings do work. One takes the parameter out of the sum, as
++    `Task.sum(t => t.days) * rate` does here, which not every expression allows.
++    The other carries the parameter through the list, as in
++    `(those t in Task, r in [rate]: true).sum(p => p.t.days * p.r)`.
  
-+/*
-+ * Event-rule contract (NUC 289):
-+ * - It is read only in the event reading of the parse-pass contract, where
-+ *   a statement begins: at the start of the input, or directly after a
-+ *   NEWLINE, ';', INDENT, DEDENT, '{', COLON, ELSE or the clause word
-+ *   'then'. Elsewhere, as in 'x = 5 when x > 3: y = 1', the tokens keep
-+ *   their accepted error. The event reading comes after every accepted run
-+ *   of every pass, the then run and the theorem reading included, and before
-+ *   the selector run of NUC 286, whose sequence holds an event reading of
-+ *   its own.
-+ * - 'when' is a NAME token, not a word token. A 'when' that the accepted
-+ *   sequence reads by itself keeps that reading, in which it is a name, also
-+ *   beside a whenStmt: the tokens from it to the next ';' outside brackets
-+ *   and blocks, or those of its logical line with the indentedBlock that
-+ *   belongs to it. So 'when = 5', 'when(x)', 'when is 5', 'when: int',
-+ *   'when any x in xs: x > 2', 'when x > 3 then y = 1', a header without
-+ *   its COLON before a block and 'when ready: fire', the NAME 'when' and the
-+ *   typeDeclaration 'ready: fire', are no whenStmt.
-+ * - The condition is read as that of an ifStmt, so a COLON inside it pairs
-+ *   with its own construct, and the header needs a COLON of its own. Like
-+ *   that of a whileStmt, it cannot end in the word 'lambda', and needs
-+ *   parentheses there, 'when (lambda): s'. No elseClause follows the suite.
-+ *   The header is tentative: where it does not parse, the tokens keep their
-+ *   accepted error.
-+ * - It stands only at the top level of a program. After a complete header
-+ *   anywhere else it raises
-+ *   SyntaxError("An event rule can stand only at the top level") at the word
-+ *   'when'. A returnStmt in its suite, apart from the bodies of functions
-+ *   there, raises SyntaxError("Cannot use 'return' inside an event rule") at
-+ *   RETURN, and an EVERY spelledClass in the condition or the suite
-+ *   SyntaxError("Use all instead of every inside when") at EVERY, when the
-+ *   suite has been read.
-+ * - It builds Stmt::When with the condition and the statements of its suite
-+ *   and renders 'when CONDITION:' with real indentation. Graph keys hold the
-+ *   condition alone, as in when(x>3), and a second rule whose condition
-+ *   renders alike when(x>3)#2.
-+ */
-+whenStmt
-+    ::= 'when' clauseExpression suite     /* Stmt::When */
+-  `def cost(rate): return sum(t.days * rate for t in Task)` would say it as a
+-  Python programmer expects.
++  `def cost(rate): return sum(t.days * rate for t in Task)` says it as a Python
++  programmer expects.
+ - Prior art:
+   - Python lets a generator expression that is the only argument of a call stand
+     without parentheses of its own, as in `sum(x * x for x in range(10))`.
+@@ -84,23 +92,968 @@ Created: 31-Dec-2026
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The cycle drew Language compatibility uniformly at
++  random over the six eligible categories (index 4, p = 1/6) and chose this
++  enhancement within it. It runs in continuous mode, where Language
++  compatibility skips the token comparison entirely
++  (`language_compatibility`). A skip is not a passing token gate. Runtime
++  applicability does not apply to this category.
++- **Optional evidence.** No hint was supplied. No usefulness rubric was frozen,
++  so advisory usefulness is unscored (`missing_rubric`), not zero. Strategy
++  learning is `not_configured`, so this revision is unattributed.
 +
- valueAssignment
-     ::= path VALUE_ASSIGN expression      /* Stmt::ValueAssign */
- 
-@@ -4054,14 +4095,34 @@ REGEX_ESCAPE
-  * input that an earlier run parses keeps its parse, also one that fails at
-  * run time, and so does every expressionInput that one parses.
-  * Only when every run above fails, the then run and the theorem reading
-- * included, and the tokens hold DOT directly followed by LBRACK, or a
-- * template whose text holds '.' with a '[' anywhere after it, the whole
-- * sequence, the then run and the theorem reading included, runs once more
-- * from a fresh parser, with the original tokens and physical-line metadata,
-- * reading the subscriptSelector of NUC 286: the selector run. Every run,
-- * restart, rewind, probe, tentative statement, range run, ISOLATED run,
-- * stage retry, then run, theorem reading and interpolation of it reads
-- * them, and no mustache group does. Its first success is the result. When
-+ * included, and the tokens hold the NAME 'when' where a statement begins,
-+ * the event reading follows. From the original tokens it first takes every
-+ * such 'when' by itself: the tokens from it to the next ';' outside brackets
-+ * and blocks, and those of its logical line with the indentedBlock that
-+ * belongs to it, each run through the whole sequ
++### Six calls and no others
++
++- These six are finished with the generator when they return, so nobody can tell
++  it from a list. Nothing has to be said about a lazy value that a program keeps.
++- A function of the program is different. It can keep
 ```
 
-**File**: `examples/scaling.rs` (modified, +16/-0)
+**File**: `docs/nucleoid.ebnf` (modified, +75/-8)
 ```diff
-@@ -30,6 +30,11 @@ fn main() {
-         &[500, 1_000, 2_000, 4_000],
-         stepped,
-     );
-+    report(
-+        "one event rule for each instance",
-+        &[500, 1_000, 2_000, 4_000],
-+        started,
-+    );
-     report(
-         "shared input of a law stated again",
-         &[500, 1_000, 2_000, 4_000],
-@@ -142,6 +147,17 @@ fn stepped(size: usize) -> Duration {
-     start.elapsed()
+@@ -560,8 +560,8 @@ truthyValueAssignment
+  *   including conditions, branches, grouping parentheses, subscripts, slice
+  *   bounds and steps, stage arguments, quantifiers, counting quantifiers,
+  *   none quantifiers, uniqueness quantifiers, definite descriptions,
+- *   plural descriptions, first and last descriptions, count descriptions
+- *   and comprehension sources,
++ *   plural descriptions, first and last descriptions, count descriptions,
++ *   comprehension sources and every part of a generatorArgument,
+  *   except inside function, lambda and arrow bodies, comprehension elements
+  *   and filters, template interpolations, the value of an inner assignment
+  *   operator and the target of an assignment operator.
+@@ -1142,8 +1142,9 @@ receiver
+  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
+  *   therefore stays an ordinary name there.
+  * - Enclosed positions additionally include grouping, lists, comprehension
+- *   parts, object values, spread sources, call/stage arguments, slice ends,
+- *   slice steps and the first expression of an assertStmt. Nested
++ *   parts, object values, spread sources, call/stage arguments, the parts of
++ *   a generatorArgument, slice ends, slice steps and the first expression of
++ *   an assertStmt. Nested
+  *   expressions stay enclosed until a statement begins. Statement-level
+  *   assignment values and the second expression of an assertStmt are not
+  *   enclosed.
+@@ -1157,9 +1158,11 @@ receiver
+  *   Other nested expressions select
+  *   their own: object values and spread sources the object-value context,
+  *   clauses the clause context, comprehension sources and interpolations
+- *   theirs, and the rest, such as grouping, list items, call and stage
+- *   arguments, slice ends and steps and comprehension elements and
+- *   filters, the ordinary context. The top level of an interpolation, a
++ *   theirs, the sources of a generatorArgument that of a comprehension
++ *   source, and the rest, such as grouping, list items, call and stage
++ *   arguments, slice ends and steps, comprehension elements and filters and
++ *   the element and conditions of a generatorArgument, the ordinary
++ *   context. The top level of an interpolation, a
+  *   comprehension source or an expressionInput is the part that keeps its
+  *   context, so '${(a if b else c)}' and '${(all v in xs: v)}' read forms
+  *   that the top level disables.
+@@ -1798,11 +1801,50 @@ sliceTail
+  *   counts as one part of its postfix chain, so a callee of 126 members
+  *   takes rows, while '.length' after them reports "Expression has too
+  *   many parts", as it does after one of the calls.
++ *
++ * Generator-argument contract (NUC 294):
++ * - It is read in every pass and every run of the parse-pass contract, only
++ *   as the first and only argument of two kinds of call: one whose callee is
++ *   the name ANY, ALL, SUM, MIN or MAX, that word directly before the
++ *   LPAREN, and one whose callee ends in the member 'join', whatever its
++ *   receiver is. A callee in parentheses of its own, after AT or after NEW,
++ *   the call of SUPER, argumentRows and a mustache group never read one.
++ * - The FOR decides. The leading argument is read as every argument is, and
++ *   the clauses are read only when FOR follows it, where the accepted
++ *   parser raised "Expected ')' but found keyword 'for'". A FOR after DOT is
++ *   a property, so 'any(r.for)' keeps its reading.
++ * - A leading argument that is a section, or an assignment that is not
++ *   inside parentheses of its own, takes no clauses and keeps that error at
++ *   its FOR. An assignment inside them builds the UnaryOp::Positional of a
++ *   grouped argument.
++ * - A leading argument that begins with DOT is an expression, never a
++ *   selector or a subscriptSelector, when a scan over balanced brackets
++ *   finds a FOR that follows no DOT before the RPAREN of the call. It then
++ *   begins with a receiverRead of the assignment around it, and never of
++ *   THIS, as the element of a comprehension does.
++ * - The source of a clause is read as that of a comprehension, so it ends
++ *   before an IF at its top level, and a Python-style conditional there
++ *   needs parentheses. A condition is an expression, so 'if a if b' holds
++ *   two of them and 'if a if b else c' one.
++ * - Only RPAREN may follow the last clause. Any other token raises "Expected
++ *   ')' but found <token>", as COMMA and SEMI do.
++ * - No part is a function body: each keeps the receivers, the item positions
++ *   and the atVariable region of an argument in its place.
++ * - It builds one Expr::Elements, the only argument of the Expr::Call, with
++ *   one ForClause per generatorClause, and renders as it is written, OF as
++ *   'in': 'sum(e for n in s if c)'.
+  */
+ call
+     ::= LPAREN arguments? RPAREN                            /* Expr::Call */
++      | LPAREN generatorArgument RPAREN                     /* Expr::Call with one Expr::Elements (NUC 294) */
+       | LPAREN ar
+```
+
+**File**: `mcp/src/docs/tests/guide.rs` (modified, +18/-0)
+```diff
+@@ -160,6 +160,24 @@ fn an_enclosing_parameter_is_out_of_reach_of_an_arrow_only() {
+     }
  }
  
-+fn started(size: usize) -> Duration {
-+    let mut runtime = population(size);
-+    runtime
-+        .run("ups = 0\nwhen $Cell.z > $Cell.x + 1: ups += 1; .seen = rate")
-+        .expect("event rule should be stated");
-+
-+    let start = Instant::now();
-+    runtime.run("rate = 2").expect("rate should reassign");
-+    start.elapsed()
++#[test]
++fn six_calls_take_a_generator_and_every_other_place_a_list() {
++    let guide = Docs::guide();
++    let runs = |code: &str| World::new(WORLD).run(code).get("error").is_none();
++    for call in ["any", "all", "sum", "min", "max", "\", \".join"] {
++        assert!(guide.contains(&format!("`{call}`")), "{call}");
++        assert!(runs(&format!("{call}(r.temp for r in Room)")), "{call}");
++    }
++    for (code, works) in [
++        ("sum(r.temp for r in Room if r.floor == 1)", true),
++        ("[r.temp for r in Room].length", true),
++        ("len(r for r in Room)", false),
++    ] {
++        assert!(guide.contains(code), "{code}");
++        assert_eq!(runs(code), works, "{code}");
++    }
 +}
 +
- fn restated(size: usize) -> Duration {
-     let mut runtime = population(size);
-     runtime
-```
-
----
-
-### Incident Patch 2: `fdf447aa` (2026-12-30)
-**Commit Message**: Add ARC dataset for puzzle 995c5fa3
-
-The dataset annotates the puzzle's four original training pairs and its
-test pair with one world model. Each input shows three gray tiles side
-by side, full or with a gap of four cells. In the output each tile
-becomes one row, in the color of its form. Each whole tile is one
-object, and two counts of its cells decide the form.
-
-- arc/dataset/dataset.995c5fa3.json: 5 pairs with 15 instances, canvas
-  FIT, one validation rule, whose message is the only quote.
-- arc/README.md: its paragraphs and the counts that go with them.
-- arc/dataset.pdf: regenerated, 99 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: 995c5fa3 is the default puzzle.
-- arc/docs/ARC-NUC-995c5fa3.md: the progress record.
-
-The dataset grammar already fits: all 1,394 programs derive from it, and
-each of its 112 narrowings refuses one. The dataset needs no Nucleoid
-enhancement. The Rejected NUC 279 already proposes the bare spellings of
-the datasets' quotes, so the round started no NUC.
-
-The scored run of agentic with OpenCode ended with exit status 0, an
-exact match. Of ten further runs eight are exact matches, and two diff
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
-```diff
-@@ -137,6 +137,7 @@ env:
-     760b3cac
-     29c11459
-     db3e9e38
-+    995c5fa3
- 
- defaults:
-   run:
-```
-
-**File**: `arc/README.md` (modified, +111/-36)
-```diff
-@@ -711,14 +711,16 @@ pairs (`points`, `holes` or `joints`). These are descriptive properties, not
- pixel matrices. So are the three counts of a block's cells in
- `dataset.27a28665.json`, `center_volume`, `corner_volume` and `square_volume`,
- the two counts of a band in `dataset.746b3537.json`, `color_count` and
--`piece_count`, and the count of squares in a figure of `dataset.239be575.json`,
--`square_count`, from which their rules select the kind, as the paragraphs on
--kinds below describe. In [the dataset grammar](arc.ebnf), a list literal in a
--constructor argument may hold a single item, as the `joints` of the first piece
--of every chain in `dataset.234bbc79.json`, or none, as the `holes` of the wall
--in `dataset.f2829549.json`.
--
--This paragraph holds for thirty-five of the 98 datasets; the next ones describe
-+`piece_count`, the count of squares in a figure of `dataset.239be575.json`,
-+`square_count`, and that of the cells in the middle of a tile of
-+`dataset.995c5fa3.json`, `center_volume`, from which their rules select the
-+kind, as the paragraphs on kinds below describe. In
-+[the dataset grammar](arc.ebnf), a list literal in a constructor argument may
-+hold a single item, as the `joints` of the first piece of every chain in
-+`dataset.234bbc79.json`, or none, as the `holes` of the wall in
-+`dataset.f2829549.json`.
-+
-+This paragraph holds for thirty-five of the 99 datasets; the next ones describe
- `dataset.27a28665.json`, `dataset.746b3537.json`, `dataset.b1948b0a.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.d511f180.json`,
- `dataset.88a62173.json`, `dataset.9dfd6313.json`, `dataset.a79310a0.json`,
-@@ -739,8 +741,8 @@ This paragraph holds for thirty-five of the 98 datasets; the next ones describe
- `dataset.68b16354.json`, `dataset.d90796e8.json`, `dataset.67a3c6ac.json`,
- `dataset.b8cdaf2b.json`, `dataset.05269061.json`, `dataset.ff28f65a.json`,
- `dataset.496994bd.json`, `dataset.bbc9ae5d.json`, `dataset.7447852a.json`,
--`dataset.760b3cac.json`, `dataset.29c11459.json` and
--`dataset.db3e9e38.json`, whose rules select the kind.
-+`dataset.760b3cac.json`, `dataset.29c11459.json`, `dataset.db3e9e38.json` and
-+`dataset.995c5fa3.json`, whose rules select the kind.
- Every class takes `kind: str = 'default'` first. The constructor starts with
- `this.kind is kind`, then assigns `x`, `y`, `width`, `height`, `orientation`,
- `volume` and any descriptive properties in parameter order. The default names
-@@ -1616,11 +1618,27 @@ $Object.kind is l8001 if $Object.width@first is 1 and $Object.volume@first is $O
- `l8001` is a vertical line, as in `dataset.bdad9b1f.json`, here also one of a
- single cell: one column, with no gap in it. The width and the volume are read
- with `@first` because the transformation changes them, and the height without it
--because no rule does. No other dataset selects its kinds by rule.
-+because no rule does.
-+
-+`dataset.995c5fa3.json`, of the same day, selects its four kinds by two counts.
-+Each of its inputs shows three tiles, and the output each as a row in the color
-+of its form:
-+
-+```nuc
-+$Object.kind is {16: l9100, 12: {0: l2228, 2: l4322, 4: l4196}[$Object.center_volume]}[$Object.volume@first]
-+```
-+
-+The rule is a table, not a condition. `l9100` is a full tile, as in
-+`dataset.93b581b8.json`. The three new codes are tiles with a gap of four cells:
-+`l2228` in the middle, `l4322` at one edge, which takes two of the four middle
-+cells, and `l4196` at two opposite sides, which leaves the middle whole. An
-+object that the table does not hold has the kind `null`, which the validation
-+rule refuses, so none is `unknown`. The volume is read with `@first` because the
-+transformation changes it. No other dataset selects its kinds by rule.
- 
- A dataset has a validation rule only when its transformation depends on an
--assumption that a correctly measured object can still break. Forty-eight of the
--98 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
-+assumption that a correctly measured object can still break. Forty-nine of the
-+99 datasets have one; `dataset.a87f7484.json` alone has two. Such a rule opens
- their `declarations` as a class-level `if` without a kind guard and throws when
- an input object breaks the assumption; only in `dataset.746b3537.json`,
- `dataset.4c4377d9.json`, `dataset.49d1d64f.json`, `dataset.88a62173.json`,
-@@ -1632,19 +1650,19 @@ an input object breaks the assumption; only in `dataset.746b3537.json`,
- `dataset.6430c8c4.json`, `dataset.f9012d9b.json`, `dataset.ea786f4a.json`,
- `dataset.aabf363d.json`, `dataset.b8cdaf2b.json`, `dataset.05269061.json`,
- `dataset.ff28f65a.json`, `dataset.760b3cac.json`, `dataset.29c11459.json`,
--`dataset.db3e9e38.json`, `dataset.99b1bc43.json`, `dataset.239be575.json`,
--`dataset.a87f7484.json`, `dataset.a740d043.json`, `dataset.d90796e8.json` and
--`dataset.2dee498d.json` does it follow the rules that settle the kind, and all
--of these but the first, the fourth, the ninth and the six before the l
-```
-
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "puzzle_id": "db3e9e38",
-+  "puzzle_id": "995c5fa3",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
-```
-
-**File**: `arc/dataset/dataset.995c5fa3.json` (added, +347/-0)
-```diff
-@@ -0,0 +1,347 @@
-+{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, center_volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.center_volume is center_volume",
-+  "declarations": [
-+    "$Object.kind is {16: l9100, 12: {0: l2228, 2: l4322, 4: l4196}[$Object.center_volume]}[$Object.volume@first]",
-+    "if $Object.kind is null or $Object.width@first is not 4:\n    throw 'Object {{$Object.id}} must be one whole tile in one of the four known forms'",
-+    "$Object.fill_color is {l9100: 2, l2228: 8, l4322: 4, l4196: 3}[$Object.kind]",
-+    "$Object.x is 0",
-+    "$Object.y is count tile in Object: tile.x@first < $Object.x@first",
-+    "$Object.width is 3",
-+    "$Object.height is 1",
-+    "$Object.orientation is 90",
-+    "$Object.volume is $Object.width"
-+  ],
-+  "output_canvas": "FIT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [5, 5, 5, 5, 0, 5, 5, 5, 5, 0, 5, 5, 5, 5],
-+        [5, 5, 5, 5, 0, 5, 0, 0, 5, 0, 0, 5, 5, 0],
-+        [5, 5, 5, 5, 0, 5, 0, 0, 5, 0, 0, 5, 5, 0],
-+        [5, 5, 5, 5, 0, 5, 5, 5, 5, 0, 5, 5, 5, 5]
-+      ],
-+      "output_matrix": [
-+        [2, 2, 2],
-+        [8, 8, 8],
-+        [3, 3, 3]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o9b19296bcfa5",
-+          "input_instance_matrix": [
-+            [5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [2, 2, 2],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o9b19296bcfa5 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=16, center_volume=4)",
-+          "input_value": {"center_volume":4,"height":4,"id":"o9b19296bcfa5","orientation":0,"volume":16,"width":4,"x":0,"y":0},
-+          "output_value": {"center_volume":4,"fill_color":2,"height":1,"id":"o9b19296bcfa5","kind":"l9100","orientation":90,"volume":3,"width":3,"x":0,"y":0}
-+        },
-+        {
-+          "instance_name": "o3a84f6f851d5",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 5, 0, 0, 5, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 5, 0, 0, 5, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 5, 5, 5, 5, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [8, 8, 8],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o3a84f6f851d5 is Object(x=5, y=0, width=4, height=4, orientation=0, volume=12, center_volume=0)",
-+          "input_value": {"center_volume":0,"height":4,"id":"o3a84f6f851d5","orientation":0,"volume":12,"width":4,"x":5,"y":0},
-+          "output_value": {"center_volume":0,"fill_color":8,"height":1,"id":"o3a84f6f851d5","kind":"l2228","orientation":90,"volume":3,"width":3,"x":0,"y":1}
-+        },
-+        {
-+          "instance_name": "o3d45c4b2fc67",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5, 5]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0],
-+            [0, 0, 0],
-+            [3, 3, 3]
-+          ],
-+          "implementation": "o3d45c4b2fc67 is Object(x=10, y=0, width=4, height=4, orientation=0, volume=12, center_volume=4)",
-+          "input_value": {"center_volume":4,"height":4,"id":"o3d45c4b2fc67","orientation":0,"volume":12,"width":4,"x":10,"y":0},
-+          "output_value": {"center_volume":4,"fill_color":3,"height":1,"id":"o3d45c4b2fc67","kind":"l4196","orientation":90,"volume":3,"width":3,"x":0,"y":2}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [5, 5, 5, 5, 0, 5, 5, 5, 5, 0, 5, 5, 5, 5],
-+        [0, 5, 5, 0, 0, 5, 5, 5, 5, 0, 5, 5, 5, 5],
-+        [0, 5, 5, 0, 0, 5, 0, 0, 5, 0, 5, 5, 5, 5],
-+        [5, 5, 5, 5, 0, 5, 0, 0, 5, 0, 5, 5, 5, 5]
-+      ],
-+      "output_matrix": [
-+        [3, 3, 3],
-+        [4, 4, 4],
-+        [2, 2, 2]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o44c23bd2adb6",
-+          "input_instance_matrix": [
-+            [5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [3, 3, 3],
-+            [0, 0, 0],
-+            [0, 0, 0]
-+          ],
-+          "implementation": "o44c23bd2adb6 is Object(x=0, y=0, width=4, height=4, orientation=0, volume=12, center_volume=4)"
-```
-
-**File**: `arc/docs/ARC-NUC-995c5fa3.md` (added, +234/-0)
-```diff
-@@ -0,0 +1,234 @@
-+# ARC-NUC-995c5fa3 -- Tile Forms Listed as Colored Rows
-+
-+Progress record for ARC training puzzle `995c5fa3`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/995c5fa3.json`](../data/training/995c5fa3.json) |
-+| Instruction dataset | [`dataset.995c5fa3.json`](../dataset/dataset.995c5fa3.json): the puzzle's 4 original training pairs and its test pair, 15 tile instances, three per pair; each tile becomes one row in the color of its form; committed with this record |
-+| Output canvas | `FIT` |
-+| Nucleoid enhancements | None requested, so no proposal strategy was selected and strategy learning did not apply; the rules use the item words of [NUC 95](../../docs/nuc-0095.md), the count description of [NUC 235](../../docs/nuc-0235.md), the `is` assignments of [NUC 93](../../docs/nuc-0093.md), the `is` and `is not` comparisons of [NUC 86](../../docs/nuc-0086.md), the `@first` anchors of [NUC 53](../../docs/nuc-0053.md) and [NUC 55](../../docs/nuc-0055.md), and the interpolated message of [NUC 187](../../docs/nuc-0187.md); no quote-free NUC was started, because the Rejected [NUC 279](../../docs/nuc-0279.md) already proposes the bare spellings of the datasets' quotes |
-+| Solver changes | None applied; one suggested, a check of the entries that the solver does not measure |
-+| Solver runs | 11 local runs of `agentic` on 30-Dec-2026 (UTC), the scored run and ten further runs: the scored run and eight further runs are exact matches, `further1` and `further3` each differ by 3 |
-+| Updated | 30-Dec-2026 |
-+
-+## Puzzle
-+
-+Each training input shows three tiles of color 5 side by side, four by four
-+cells each. A tile is full, or it has a gap of four cells: in its middle, half
-+on its left and half on its right side, or at its lower edge. The output is
-+three by three cells. Each tile, from left to right, becomes one row there, from
-+top to bottom, in the color of its form: 2 for a full tile, 8 for a gap in the
-+middle, 3 for gaps on both sides, and 4 for a gap at the lower edge.
-+
-+`/arc-dataset` chose this puzzle by default, among the 306 training puzzles
-+other than the genesis puzzle `3aa6fb7a` and those with a dataset. Its largest
-+training matrix has the fewest cells, 56, and its training matrices have 260
-+cells in all.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** An input is a strip of three equal gray tiles. The output is a
-+  small square of three colored rows. The picture becomes a list.
-+- **Figures.** The tiles, whole, in four forms. A gap matters only as what makes
-+  a form.
-+- **Relations.** Only the order of the tiles counts: left to right becomes top
-+  to bottom. No tile is compared with another.
-+- **Change.** A row of three cells replaces each tile, and the tile's form
-+  becomes the row's color. Nothing of its shape is left.
-+- **World model.** One object for each whole tile. This big-picture model was
-+  the start, and it was enough.
-+
-+## Dataset
-+
-+The dataset holds the four original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. The
-+class takes the six standard entries and one more count, `center_volume`, the
-+tile's cells that lie on no edge of its box:
-+
-+```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, center_volume: int):
-+
-+$Object.kind is {16: l9100, 12: {0: l2228, 2: l4322, 4: l4196}[$Object.center_volume]}[$Object.volume@first]
-+
-+if $Object.kind is null or $Object.width@first is not 4:
-+    throw 'Object {{$Object.id}} must be one whole tile in one of the four known forms'
-+
-+$Object.fill_color is {l9100: 2, l2228: 8, l4322: 4, l4196: 3}[$Object.kind]
-+
-+$Object.x is 0
-+
-+$Object.y is count tile in Object: tile.x@first < $Object.x@first
-+
-+$Object.width is 3
-+
-+$Object.height is 1
-+
-+$Object.orientation is 90
-+
-+$Object.volume is $Object.width
-+```
-+
-+The rules follow the user's order for a world model: the model states only an
-+object's properties, the rules decide its kind from them, and only then does the
-+kind transform the object.
-+
-+- **Kind.** A table instead of a condition, the first in the datasets. `l9100`
-+  is a full tile, as in
-+  [`dataset.93b581b8.json`](../dataset/dataset.93b581b8.json), `l2228` one with
-+  a gap in the middle, `l4322` one with a gap at an edge, and `l4196` one with
-+  gaps on two opposite sides. Any other object has the kind `null`.
-+- **Why one more count.** The six standard entries are equal for tiles that
-+  become different rows. Of 20 plain parts of a tile, the middle is the smallest
-+  whose number of cells differs in each form with a gap.
-+- **Color and row.** The kind decides only the color. The row is the number of
-+  tiles further left. All else is the same for every tile.
-+- **Validation.** Each object must be one whole tile, because the rules count
-+  the tiles.
-+- **Quotes.** One, the message of
+ #[test]
+ fn an_event_rule_acts_once_while_an_if_keeps_applying() {
+     let facts = "class Product(this.name, this.stock)\ndebt = 0";
 ```
 
 #### Recent Merged Pull Requests:
@@ -1755,48 +1682,21 @@ exact match. Of ten further runs eight are exact matches, and two diff
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 289 Event Rules
+## X. Add ARC dataset for puzzle 60b61512
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb688789`: NUC 289 Event Rules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a04b70c`: Add ARC dataset for puzzle 60b61512. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Event rules
-
-**Event rules start a fan once each time a room gets too warm**
-
-```nuc
-class Room
-log = []
-when $Room.temp > 30: $Room.temp -= 3; log.push($Room.id)
-attic = Room(temp=28)
-hall = Room(temp=35)
-for room in Room: room.temp += 3
-[log, attic.temp]
-# return: [["hall","attic"],28]
-```
-
-- [NUC 289](docs/nuc-0289.md) adds the statement `when CONDITION: SUITE`. It
-  carries out its suite once each time the condition turns true, here for each
-  room on its own: a fan takes 3 degrees off, and the log notes the room.
-- `attic` has 28 degrees when it is created, and nothing happens. `hall` is too
-  warm when it is created, so its fan starts at that moment. It takes the room
-  from 35 to 32 degrees, which still is too warm.
-- When both rooms get 3 degrees warmer, the fan of `attic` starts and takes it
-  back to 28. The fan of `hall` does not start again, because `hall` has been
-  too warm all along.
-- A standing `if` is a law. It applies its branch again whenever something that
-  it reads changes, the log included. With `if` in the place of `when`, the fan
-  of `hall` would start three times. Use `if` for what always holds, and `when`
-  for what happens. See the [root contract](n
+    60b61512
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1806,7 +1706,7 @@ for room in Room: room.temp += 3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb688789` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a04b70c` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

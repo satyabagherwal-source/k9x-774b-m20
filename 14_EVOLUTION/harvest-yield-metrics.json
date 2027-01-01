@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T08:15:21.358Z",
-  "total_cycles_completed": 21865,
-  "total_learnings_persisted": 21865,
-  "total_rules_promoted": 18305,
+  "last_updated": "2027-01-01T08:42:07.500Z",
+  "total_cycles_completed": 21868,
+  "total_learnings_persisted": 21868,
+  "total_rules_promoted": 18308,
   "history": [
-    {
-      "timestamp": "2026-12-31T14:17:25.279Z",
-      "repository": "react-native-webrtc/react-native-webrtc",
-      "learningId": "learn-github-react-native-webrtc-react-native-webrtc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T14:35:08.652Z",
-      "repository": "higurashi-ai/Haru-4B",
-      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T14:35:10.210Z",
-      "repository": "kubearmor/KubeArmor",
-      "learningId": "learn-github-kubearmor-kubearmor",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T14:35:23.523Z",
       "repository": "matrixorigin/matrixone",
@@ -1403,6 +1382,27 @@
       "repository": "momenbasel/PureMac",
       "learningId": "learn-github-momenbasel-puremac",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T08:38:16.175Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T08:38:28.608Z",
+      "repository": "apache/pinot",
+      "learningId": "learn-github-apache-pinot",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T08:42:07.500Z",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

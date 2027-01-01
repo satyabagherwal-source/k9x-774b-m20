@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T08:16:16.209Z",
+  "last_updated": "2027-01-01T08:43:05.576Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43733,
+  "total_items": 43745,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240674,8 +240674,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "4263e046",
-      "content_hash": "4bf159e68057d1d119b2f7a281072fed132e9a0ae1cb585e17c5fbe02bb09d3a",
+      "source_version": "4a04b70c",
+      "content_hash": "ddbae5adfc38bcbcbe2f1cc406c4a6eb8846cae33cf0dfc0e00233471b2a79fa",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242018,6 +242018,11 @@
           "number": 16917,
           "title": "Add ARC dataset for puzzle 4258a5f9",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16930,
+          "title": "Add ARC dataset for puzzle 60b61512",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242025,7 +242030,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T07:26:24.835Z",
+      "verified_at": "2027-01-01T08:38:15.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242079,10 +242084,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4263e046",
-      "content_hash": "b0aa66ce211b8a73789aa39fe2bd85cdd3f066fc0d7bdbc347ccf18dde51fed6",
+      "source_version": "4a04b70c",
+      "content_hash": "ccc13a9f11217792ab6c689e6ec9112a407176122ab767bab7054ed8e6ff3c29",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T07:26:27.510Z"
+      "persisted_at": "2027-01-01T08:38:18.588Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -243848,9 +243853,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1d84ad59a61acda2aef3077c21f436318add368069d1ff56aeea3707a77eaa3",
+      "content_hash": "08bc511b9030e85927cb99afc60b187fb7f79799258aaa084ffc20d365ae406e",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T06:25:05.818Z"
+      "persisted_at": "2027-01-01T08:43:05.576Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244445,10 +244450,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4263e046",
-      "content_hash": "db640d9747efe6eb363103d122db3b8c99600b9442f005642ab011293cb3a03d",
+      "source_version": "4a04b70c",
+      "content_hash": "30d8fe925613102ad151edc31edd1b2dcc3e58dc01cdb83782895ff489ddd9e8",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T07:26:26.360Z"
+      "persisted_at": "2027-01-01T08:38:17.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244470,9 +244475,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ea17878ad1c5eaa9ad4327de89349fb5335ea5b521c50349645288901663100",
+      "content_hash": "134f82caa4906ddae4c2956ba0a6197251df4cd66232e2a75a0ecef8d7d8ed1f",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T06:25:04.897Z"
+      "persisted_at": "2027-01-01T08:43:04.222Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -249488,8 +249493,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "d1d09dc5",
-      "content_hash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
+      "source_version": "1fdf672a",
+      "content_hash": "0622960996cec0e629c8c3fea207a8875abb06d015f230fb83e484fd2146ce42",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -249664,7 +249669,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T22:33:06.622Z",
+      "verified_at": "2027-01-01T08:38:27.999Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -349090,10 +349095,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "eb688789",
-      "content_hash": "9f21e12ed6aeb9325560faeb3167163d6597a7a221328eca099b80dd210c022a",
+      "source_version": "4a04b70c",
+      "content_hash": "7512609b24f3b97d82a8669a4c1a842afddef8d2784733f5de1a16d6e4e05e4a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T18:30:23.548Z"
+      "persisted_at": "2027-01-01T08:38:18.198Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -349103,9 +349108,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "66caaa311f3e438ba13242155ebc6ffbe1258d17594cd5ac8e1e1dfe6d4492db",
+      "content_hash": "03844d859adabeb50ef84a01e3ddc777b20212d1ca5ac135f5f8a6bfd17a84a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-30T08:46:28.244Z"
+      "persisted_at": "2027-01-01T08:43:05.149Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -379532,10 +379537,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4263e046",
-      "content_hash": "21112d0611e0c5b14b5ecbd5ac36184bbf234fb0840e3dd2311e23d8f30dc738",
+      "source_version": "4a04b70c",
+      "content_hash": "370b54b8653b055dd2195c5ed4126a6d993d3f497e61fb0bc56a11dd6ba4ea62",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T07:26:26.907Z"
+      "persisted_at": "2027-01-01T08:38:17.705Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -406393,16 +406398,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
-      "content_hash": "7bd2812f4190fb69fa9d3085b5ef0b08965bd6aaae9cbf8bd5c1b5641bd7e715",
+      "content_hash": "ca8b2e5208b323ebe10a7d62d4571366b41586842825bfe882d6e873410bb481",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 16931,
+          "title": "In-Place Binary Preservation Rule for Quantized Neural Containers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16932,
+          "title": "Residual Writer Layer Targeting for Representation Ablation",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T02:06:09.270Z",
+      "verified_at": "2027-01-01T08:42:06.957Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -550318,9 +550334,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "858dc1b5e41292e395dbf5a2dd1837615fc1f2149b80a06e6fe339b5ed3ea95b",
+      "content_hash": "a15103a91779d26ebcdc28a62672a4d57fa1b846f135e703d76574c4108caf62",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T06:25:05.393Z"
+      "persisted_at": "2027-01-01T08:43:04.722Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -617599,6 +617615,156 @@
       "content_hash": "57b26d74f349a7101755011af9c19d27d9dd7c7facb476e2883dca8a237ee89b",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T08:16:15.742Z"
+    },
+    "rule-16930": {
+      "learning_id": "rule-16930",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16930,
+      "title": "Add ARC dataset for puzzle 60b61512",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "4a04b70c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:38:15.623Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-60b61512": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-60b61512",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WD4J-add-arc-dataset-for-puzzle-60b61512.md",
+      "title": "Add ARC dataset for puzzle 60b61512",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f181212dd961d0aa698369b780f3106ffbce99d95a87a3f7ec215deb108d590d",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:43:03.668Z"
+    },
+    "domain_intelligence-design-intelligence-apache-pinot-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-apache-pinot-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-apache-pinot-design-intelligence-apache-pinot-core-invariants.md",
+      "title": "Design Intelligence: apache/pinot Core Invariants",
+      "repository": "apache/pinot",
+      "source_version": "1fdf672a",
+      "content_hash": "bd37e65c33486449ebabf510f8550de43ac980129d5460cf506d89313ec18508",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T08:38:29.204Z"
+    },
+    "rule-16931": {
+      "learning_id": "rule-16931",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16931,
+      "title": "In-Place Binary Preservation Rule for Quantized Neural Containers",
+      "source_url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:42:06.957Z"
+    },
+    "rule-16932": {
+      "learning_id": "rule-16932",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16932,
+      "title": "Residual Writer Layer Targeting for Representation Ablation",
+      "source_url": "https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T08:42:06.957Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-atomicchat-ternary-bonsai-2-5-27b-uncensored",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-technical-construction-inte.md",
+      "title": "Technical Construction Intelligence: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF Core Invariants",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
+      "content_hash": "f7e5305cc1bc043c3029c345686ff90ad0bb23f49a28a998e5d6e9c2094ffefd",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:42:08.479Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-atomicchat-ternary-bonsai-2-5-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-atomicchat-ternary-bonsai-2-5-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-verification-protocol-empir.md",
+      "title": "Verification Protocol: Empirical Defect Shield for AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
+      "source_version": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf",
+      "content_hash": "939f9e151e1e721697be6d007a10d4b91d18087bb9f8f0524f6665ffeb9de2a4",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T08:42:08.980Z"
+    },
+    "candidate_directive-in-place-binary-preservation-rule-for-quantized-neural-containers": {
+      "item_id": "candidate_directive-in-place-binary-preservation-rule-for-quantized-neural-containers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VAB7-in-place-binary-preservation-rule-for-quantized-neural-containers.md",
+      "title": "In-Place Binary Preservation Rule for Quantized Neural Containers",
+      "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "26f02129148740d31fd2858f7c2eaabbda753b5f234b568ca62af4f75914f4b1",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:42:13.365Z"
+    },
+    "candidate_directive-residual-writer-layer-targeting-for-representation-ablation": {
+      "item_id": "candidate_directive-residual-writer-layer-targeting-for-representation-ablation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VAB8-residual-writer-layer-targeting-for-representation-ablation.md",
+      "title": "Residual Writer Layer Targeting for Representation Ablation",
+      "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc568e5c0fa4ab81bb256e6d395561d361b83c185dc7cd99a4d0e62b71c73b4c",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:42:13.894Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncenso": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncenso",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-learnings-technical-constru.md",
+      "title": "Technical Construction Intelligence: hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings Core Invariants",
+      "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fa8e1b89edd1d4bf28c44d827b33d48666d15923017b608f6e08f0b5201c9167",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T08:42:14.410Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-atomicchat-ternary-bonsai-2": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-atomicchat-ternary-bonsai-2",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf-learnings-verification-prot.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
+      "repository": "hf-atomicchat-ternary-bonsai-2.5-27b-uncensored-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d8da4ea8e4814289d94b11a188b11f4fbad52f4e428c3446bc9d6e72d53f45a4",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T08:42:14.906Z"
+    },
+    "domain_intelligence-design-intelligence-apache-pinot-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-apache-pinot-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-apache-pinot-learnings-design-intelligence-apache-pinot-learnings-core-invariant.md",
+      "title": "Design Intelligence: apache-pinot-learnings Core Invariants",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cb5681a62f57f1061bc93a14090291fce41d75b69bb4e7794c8dc4f9d8c0c591",
+      "domain_letter": "F",
+      "persisted_at": "2027-01-01T08:42:58.647Z"
     }
   },
   "ai-builder-brain": {

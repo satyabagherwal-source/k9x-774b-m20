@@ -23359,3 +23359,7 @@ Every entry in this ledger must capture:
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `03cee3e0` | Multi-dimensional audit evidence | 2027-01-01T08:14:56.837Z |
 | `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `fb8fbc4e` | Multi-dimensional audit evidence | 2027-01-01T08:15:21.350Z |
 | `learn-dom-h-adb7c52d` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2027-01-01T08:16:08.205Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4a04b70c` | Multi-dimensional audit evidence | 2027-01-01T08:38:16.166Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `1fdf672a` | Multi-dimensional audit evidence | 2027-01-01T08:38:28.599Z |
+| `learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-01T08:42:07.490Z |
+| `learn-dom-d-63e92ec5` | `project://apache-pinot` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-pinot-learnings.md` | 2027-01-01T08:42:57.544Z |
