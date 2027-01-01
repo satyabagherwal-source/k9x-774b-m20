@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T17:57:48.229Z",
-  "total_verified_learnings": 9468,
+  "last_updated": "2027-01-01T18:17:31.051Z",
+  "total_verified_learnings": 9469,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43936,
+  "total_items": 43950,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219057,8 +219057,8 @@
       "slug": "langchain4j-langchain4j",
       "platform": "github",
       "source_url": "https://github.com/langchain4j/langchain4j",
-      "source_version": "3f5fb68b",
-      "content_hash": "a76af871e3afef465d41ab3643d3742e63a25b98c1f628bb80f3f6e3f811734f",
+      "source_version": "f67aa6ef",
+      "content_hash": "da0c7c20d100ada38d674ca6f210b259646ce8af763ca9af1378c311d7add2e9",
       "dossier_path": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
       "promoted_rules": [
@@ -219216,6 +219216,11 @@
           "number": 16740,
           "title": "ignore invalid SSE retry values in StreamableHttpMcpTransport",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17003,
+          "title": "builder option and contract test tables generated from the code",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219223,7 +219228,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T06:10:35.418Z",
+      "verified_at": "2027-01-01T18:17:13.154Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219265,10 +219270,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "repository": "langchain4j/langchain4j",
-      "source_version": "3f5fb68b",
-      "content_hash": "7b2749e4e8d2a956c861259349c3b6b9c9b017d9f6dd342e3cf79ada3a96fa0f",
+      "source_version": "f67aa6ef",
+      "content_hash": "376ea975bd1369c3925c34533ae03e18e777d4c379ef01313ed7d80060c4025c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T06:10:37.118Z"
+      "persisted_at": "2027-01-01T18:17:14.912Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j",
@@ -240719,8 +240724,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "c7495115",
-      "content_hash": "5c3aaf253746134ff6116872dd2868b60d345703ba856b9f45e79336cb1a8a84",
+      "source_version": "25b2b78c",
+      "content_hash": "d966b5ad8cdee4ccc97a4bbb63cbb3397d7e3f5f03bb9156e005a63f6a20bc22",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242108,6 +242113,11 @@
           "number": 16996,
           "title": "Add ARC dataset for puzzle ce9e57f2",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17004,
+          "title": "Add ARC dataset for puzzle 007bbfb7",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242115,7 +242125,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T17:04:49.617Z",
+      "verified_at": "2027-01-01T18:17:15.895Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242169,10 +242179,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c7495115",
-      "content_hash": "0d930b81a5df70ebb7c4cc54b21591cd1e5ec73adb8f606bc8b621e47ad38a69",
+      "source_version": "25b2b78c",
+      "content_hash": "56f92cadf5475b1b82e9737058b3f5728bd988b3034c43903dd8714b033621ed",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T17:04:52.193Z"
+      "persisted_at": "2027-01-01T18:17:18.518Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244545,10 +244555,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c7495115",
-      "content_hash": "f07c25f35b4353c79d79ea877dba8f125b0e5890709b695ba23bba7807adee50",
+      "source_version": "25b2b78c",
+      "content_hash": "2a318c12699c44f32dd2e4bbbb966992d7993f4e57928d5628de49c79fe91da9",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T17:04:51.348Z"
+      "persisted_at": "2027-01-01T18:17:17.643Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -307975,9 +307985,9 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "405c1f59efd03c5851b6e81f74ab48a66ffbbb09ff9ad15ee11c3fce077b8ade",
+      "content_hash": "f83ff6e8aa6eaeb259779b21bba3eda4ef67b69aa9606eb83dba880d024bb3ee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T06:10:50.718Z"
+      "persisted_at": "2027-01-01T18:17:30.598Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-langchain4j-langchain4j-learni",
@@ -307987,9 +307997,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for langchain4j-langchain4j-learnings",
       "repository": "langchain4j-langchain4j-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b53a3ce9e77cab8109fdecd1afb74cac16719753ed646031bb33b6428bfc228",
+      "content_hash": "6d6da091716f0dc2bd45319fa8186194ad93c7fa01cae074106821d574813158",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T06:10:51.164Z"
+      "persisted_at": "2027-01-01T18:17:31.051Z"
     },
     "learn-huggingface-fastvideo-fasth3-omni-comfy": {
       "learning_id": "learn-huggingface-fastvideo-fasth3-omni-comfy",
@@ -379732,10 +379742,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c7495115",
-      "content_hash": "cb2302c9b441f9b769b96137df777dd6309a42cd9574b6c08b3ca083893c1164",
+      "source_version": "25b2b78c",
+      "content_hash": "7f6ec798e822bd361db3b98823be3a2541980e4a44bcc6715713e95bbe007f4f",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T17:04:51.800Z"
+      "persisted_at": "2027-01-01T18:17:18.111Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -443867,7 +443877,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
       "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "58776e407e9ac78d7dc6a977b2f4b09e1bc57d4c28c8b5369178409ed84d0048",
+      "content_hash": "c83124b6ea55fc7b4180cda7209e321e93a40763ff90781cd1bd136154e4a46b",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "promoted_rules": [
@@ -443902,7 +443912,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T08:31:22.996Z",
+      "verified_at": "2027-01-01T18:16:58.502Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -444034,9 +444044,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d29651c6458d038abb61e51e17fb1545e3e8dde6ccf1156f21beaed8c7c000e6",
+      "content_hash": "3510d6c3810335669ba19f32ded59a4e27df6cd0d8703e0895662b3d3ae8d4c6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T19:56:27.293Z"
+      "persisted_at": "2027-01-01T18:17:27.947Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn",
@@ -620570,6 +620580,201 @@
       "content_hash": "3a0ca4396930e1418659b8d985185c32ab6b58654c15c0ce654c0d93dedac848",
       "domain_letter": "I",
       "persisted_at": "2027-01-01T17:57:43.318Z"
+    },
+    "learn-github-michael-a-kuykendall-shimmy": {
+      "learning_id": "learn-github-michael-a-kuykendall-shimmy",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Michael-A-Kuykendall/shimmy",
+      "repository": "Michael-A-Kuykendall/shimmy",
+      "slug": "michael-a-kuykendall-shimmy",
+      "platform": "github",
+      "source_url": "https://github.com/Michael-A-Kuykendall/shimmy",
+      "source_version": "0ece3f06",
+      "content_hash": "81e3aaedeee70fff4c62352186258edf5a3ee20a679b0e28161bca0fe48c2ca8",
+      "dossier_path": "07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 17002,
+          "title": "Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 req",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2027-01-01T18:17:00.268Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-17002": {
+      "learning_id": "rule-17002",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17002,
+      "title": "Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 req",
+      "source_url": "https://github.com/Michael-A-Kuykendall/shimmy",
+      "source_version": "0ece3f06",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T18:17:00.268Z"
+    },
+    "candidate_directive-point-homebrew-and-scoop-at-verified-2-7-0-archives-and-document-linux-arm64-req": {
+      "item_id": "candidate_directive-point-homebrew-and-scoop-at-verified-2-7-0-archives-and-document-linux-arm64-req",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EZZU-point-homebrew-and-scoop-at-verified-2-7-0-archives-and-document-linux-arm64-req.md",
+      "title": "Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 req",
+      "repository": "michael-a-kuykendall-shimmy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f67b1c082243c10e9afbe364dfc72be12ff11083a87eaed3acc3bc411737831",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:17:25.436Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-michael-a-kuykendall-shimmy-technical-construction-intelligence-michael-a-kuyken.md",
+      "title": "Technical Construction Intelligence: Michael-A-Kuykendall/shimmy Core Invariants",
+      "repository": "Michael-A-Kuykendall/shimmy",
+      "source_version": "0ece3f06",
+      "content_hash": "42948ee1e1d9f20365aa9308e91cd80f2369f39310019d3adcceeca977ed0689",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:17:01.967Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-michael-a-kuykendall-shimmy": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-michael-a-kuykendall-shimmy",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-michael-a-kuykendall-shimmy-adr-subsystem-boundary-modular-decoupling-in-michael.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in Michael-A-Kuykendall/shimmy",
+      "repository": "Michael-A-Kuykendall/shimmy",
+      "source_version": "0ece3f06",
+      "content_hash": "cc4f1df9888a612070921eaeba8a502500d78958ecac9f5e2cf143fe04acf58b",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:17:02.526Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-michael-a-kuykendall-shimmy": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-michael-a-kuykendall-shimmy",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/michael-a-kuykendall-shimmy-verification-protocol-empirical-defect-shield-for-mi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Michael-A-Kuykendall/shimmy",
+      "repository": "Michael-A-Kuykendall/shimmy",
+      "source_version": "0ece3f06",
+      "content_hash": "036a8927716175c61783e3789e8b84cacbce621ee72e90ee4ceaf3b55ad386df",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T18:17:02.972Z"
+    },
+    "rule-17003": {
+      "learning_id": "rule-17003",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17003,
+      "title": "builder option and contract test tables generated from the code",
+      "source_url": "https://github.com/langchain4j/langchain4j",
+      "source_version": "f67aa6ef",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T18:17:13.154Z"
+    },
+    "candidate_directive-builder-option-and-contract-test-tables-generated-from-the-code": {
+      "item_id": "candidate_directive-builder-option-and-contract-test-tables-generated-from-the-code",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ERGP-builder-option-and-contract-test-tables-generated-from-the-code.md",
+      "title": "builder option and contract test tables generated from the code",
+      "repository": "langchain4j/langchain4j",
+      "source_version": "f67aa6ef",
+      "content_hash": "5e574d82d877527206a44e440097f99f2eb3fb89c5960c96970e13b3f09ea501",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T18:17:14.378Z"
+    },
+    "rule-17004": {
+      "learning_id": "rule-17004",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17004,
+      "title": "Add ARC dataset for puzzle 007bbfb7",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "25b2b78c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T18:17:15.895Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-007bbfb7": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-007bbfb7",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ETL9-add-arc-dataset-for-puzzle-007bbfb7.md",
+      "title": "Add ARC dataset for puzzle 007bbfb7",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "25b2b78c",
+      "content_hash": "617db8e412bae92fd9bb363413b025ec23cde5386d1ec714c8d709916a62b680",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:17:17.135Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-learnings-core-i": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-michael-a-kuykendall-shimmy-learnings-technical-construction-intelligence-michae.md",
+      "title": "Technical Construction Intelligence: michael-a-kuykendall-shimmy-learnings Core Invariants",
+      "repository": "michael-a-kuykendall-shimmy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dbd23f2e6e1ba4f5b56397d919032045949ffcb8a73a364dd73861a7758dd357",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:17:25.945Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-michael-a-kuykendall-shimmy-learnin": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-michael-a-kuykendall-shimmy-learnin",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-michael-a-kuykendall-shimmy-learnings-adr-subsystem-boundary-modular-decoupling-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in michael-a-kuykendall-shimmy-learnings",
+      "repository": "michael-a-kuykendall-shimmy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "057bb3a8738d49e720533f735f7f475957128af9a962e9c43aa465b78b878bdf",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-01T18:17:26.393Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-michael-a-kuykendall-shimmy-le": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-michael-a-kuykendall-shimmy-le",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/michael-a-kuykendall-shimmy-learnings-verification-protocol-empirical-defect-shi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for michael-a-kuykendall-shimmy-learnings",
+      "repository": "michael-a-kuykendall-shimmy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87618d70f52bbf8566765cb274ce418cd3090d33290ca7b40f7894368e2c5dc6",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T18:17:26.794Z"
+    },
+    "candidate_directive-docs-builder-option-and-contract-test-tables-generated-from-the-code": {
+      "item_id": "candidate_directive-docs-builder-option-and-contract-test-tables-generated-from-the-code",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F3L9-docs-builder-option-and-contract-test-tables-generated-from-the-code.md",
+      "title": "Docs: builder option and contract test tables generated from the code",
+      "repository": "langchain4j-langchain4j-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6370ddf6c8c2a0e95101bfd3ac5c8de420414e89f5f5b79f6f03dae67d98724c",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T18:17:30.093Z"
     }
   },
   "ai-builder-brain": {

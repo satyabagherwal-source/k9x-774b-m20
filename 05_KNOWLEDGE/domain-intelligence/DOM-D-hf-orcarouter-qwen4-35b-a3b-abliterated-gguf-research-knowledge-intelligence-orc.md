@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
   "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T19:55:08.323Z",
+  "timestamp": "2027-01-01T18:16:59.739Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orcarouter/Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF) (Revision: `hf-orcarou`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T19:55:08.323Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T18:16:59.739Z`  
 > **Learning ID**: `learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T19:55:07.462Z  
+> **Harvest Timestamp**: 2027-01-01T18:16:57.667Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 246 likes
+- **Stars / Engagement**: 632077 downloads | 1998 likes
 
 ---
 

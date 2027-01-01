@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T17:57:46.505Z",
+  "updated_at": "2027-01-01T18:17:29.367Z",
   "stats": {
-    "total_discovered": 25407,
-    "approved_pending_harvest": 24159,
+    "total_discovered": 25417,
+    "approved_pending_harvest": 24169,
     "harvested_count": 0,
     "rejected_count": 1248,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24154,
-      "OFFICIAL_DOCUMENTATION": 723,
+      "COMMUNITY_AND_EXPERT": 24163,
+      "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 208,
@@ -550254,6 +550254,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md",
         "fileName": "mitmproxy-mitmproxy-learnings.md"
+      }
+    },
+    "SRC-67B39F5878FF": {
+      "id": "SRC-67B39F5878FF",
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-macos-arm64.tar.gz",
+      "title": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-macos-arm64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:22.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+        "fileName": "michael-a-kuykendall-shimmy-learnings.md"
+      }
+    },
+    "SRC-05AF14B11439": {
+      "id": "SRC-05AF14B11439",
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-macos-arm64.tar.gz",
+      "title": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-macos-arm64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:22.767Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+        "fileName": "michael-a-kuykendall-shimmy-learnings.md"
+      }
+    },
+    "SRC-254741E8A5CC": {
+      "id": "SRC-254741E8A5CC",
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-x86_64.tar.gz",
+      "title": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-x86_64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:23.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+        "fileName": "michael-a-kuykendall-shimmy-learnings.md"
+      }
+    },
+    "SRC-69AAE805FC7C": {
+      "id": "SRC-69AAE805FC7C",
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-x86_64.tar.gz",
+      "title": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-x86_64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:23.444Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+        "fileName": "michael-a-kuykendall-shimmy-learnings.md"
+      }
+    },
+    "SRC-648A7570A32C": {
+      "id": "SRC-648A7570A32C",
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-arm64.tar.gz",
+      "title": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-arm64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:23.737Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+        "fileName": "michael-a-kuykendall-shimmy-learnings.md"
+      }
+    },
+    "SRC-8E01E139EA63": {
+      "id": "SRC-8E01E139EA63",
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-arm64.tar.gz",
+      "title": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-arm64.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:24.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+        "fileName": "michael-a-kuykendall-shimmy-learnings.md"
+      }
+    },
+    "SRC-72164CBEC4C6": {
+      "id": "SRC-72164CBEC4C6",
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-windows-x86_64.zip",
+      "title": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-windows-x86_64.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:24.369Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+        "fileName": "michael-a-kuykendall-shimmy-learnings.md"
+      }
+    },
+    "SRC-4BF95B0A5F46": {
+      "id": "SRC-4BF95B0A5F46",
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-windows-x86_64.zip",
+      "title": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-windows-x86_64.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:24.671Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md",
+        "fileName": "michael-a-kuykendall-shimmy-learnings.md"
+      }
+    },
+    "SRC-A0AB21F7BBF3": {
+      "id": "SRC-A0AB21F7BBF3",
+      "url": "https://docs.langchain4j.dev/tutorials",
+      "title": "https://docs.langchain4j.dev/tutorials",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:29.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
+      }
+    },
+    "SRC-4B0D23F4F289": {
+      "id": "SRC-4B0D23F4F289",
+      "url": "https://fixture.example.com/",
+      "title": "https://fixture.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T18:17:29.367Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md",
+        "fileName": "langchain4j-langchain4j-learnings.md"
       }
     }
   }

@@ -23420,3 +23420,7 @@
 | `CYCLE-20270101-P85G` | `2027-01-01T17:57:22.948Z` | `google/medgemma-2-E4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | Yes (`7389939a...`) |
 | `CYCLE-20270101-PB9Y` | `2027-01-01T17:57:26.998Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17000` | Yes (`0690f3bf...`) |
 | `CYCLE-20270101-PIE0` | `2027-01-01T17:57:36.216Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17001` | Yes (`d601a9fa...`) |
+| `CYCLE-20270101-EFNC` | `2027-01-01T18:16:59.064Z` | `orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md` | Yes (`c83124b6...`) |
+| `CYCLE-20270101-EH0V` | `2027-01-01T18:17:00.847Z` | `Michael-A-Kuykendall/shimmy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17002` | Yes (`81e3aaed...`) |
+| `CYCLE-20270101-EQZX` | `2027-01-01T18:17:13.773Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17003` | Yes (`da0c7c20...`) |
+| `CYCLE-20270101-ET4A` | `2027-01-01T18:17:16.522Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17004` | Yes (`d966b5ad...`) |

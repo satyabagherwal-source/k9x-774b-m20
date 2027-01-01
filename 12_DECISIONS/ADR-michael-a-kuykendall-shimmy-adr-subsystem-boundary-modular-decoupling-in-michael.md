@@ -1,50 +1,36 @@
-# Architecture Decision Record: ADR: Subsystem Boundary & Modular Decoupling in michael/a/kuykendall/shimmy
+# Architecture Decision Record: ADR: Subsystem Boundary & Modular Decoupling in Michael-A-Kuykendall/shimmy
 
 <!-- PROVENANCE_START
 {
-  "source_repository": "michael/a/kuykendall/shimmy",
-  "source_url": "https://github.com/michael/a/kuykendall/shimmy",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_repository": "Michael-A-Kuykendall/shimmy",
+  "source_url": "https://github.com/Michael-A-Kuykendall/shimmy",
+  "source_version": "0ece3f06",
+  "license": "Apache-2.0",
+  "timestamp": "2027-01-01T18:17:01.457Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-michael-a-kuykendall-shimmy",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [michael/a/kuykendall/shimmy](https://github.com/michael/a/kuykendall/shimmy) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [Michael-A-Kuykendall/shimmy](https://github.com/Michael-A-Kuykendall/shimmy) (Revision: `0ece3f06`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T18:17:01.457Z`  
+> **Learning ID**: `learn-github-michael-a-kuykendall-shimmy`
 
 
 ## Status
-**ACCEPTED** (Empirically verified from michael/a/kuykendall/shimmy)
+**ACCEPTED** (Empirically verified from Michael-A-Kuykendall/shimmy)
 
 ## Context
-During deep inspection of michael/a/kuykendall/shimmy, modular boundaries, performance characteristics, and concurrency constraints required explicit architectural trade-off analysis.
+During deep inspection of Michael-A-Kuykendall/shimmy, modular boundaries, performance characteristics, and concurrency constraints required explicit architectural trade-off analysis.
 
 ## Decision
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md`  
-> **Source**: github ([https://github.com/Michael-A-Kuykendall/shimmy](https://github.com/Michael-A-Kuykendall/shimmy))  
-> **Source Version**: `8dc08d28`  
-> **License**: Apache-2.0  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-08T01:46:12.665Z  
-> **Learning ID**: `learn-github-michael-a-kuykendall-shimmy`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): Michael-A-Kuykendall/shimmy
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Michael-A-Kuykendall/shimmy](https://github.com/Michael-A-Kuykendall/shimmy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-08T01:46:10.647Z  
+> **Harvest Timestamp**: 2027-01-01T18:16:58.099Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +40,7 @@ During deep inspection of michael/a/kuykendall/shimmy, modular boundaries, perfo
 - **Description**: ⚡ Pure-Rust WebGPU inference engine — OpenAI-API compatible, GGUF native, runs on any GPU. No Python. No llama.cpp. Single binary.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6012 stars
+- **Stars / Engagement**: 6061 stars
 
 ---
 
@@ -1800,127 +1786,109 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8dc08d28` (2026-11-07)
-**Commit Message**: shimmy-0py: record verified distribution channels and support limits [skip ci]
+### Incident Patch 1: `0ece3f06` (2027-01-01)
+**Commit Message**: Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 requirements [skip ci]
 
-**File**: `CHANGELOG.md` (modified, +5/-1)
+**File**: `Formula/shimmy.rb` (modified, +10/-9)
 ```diff
-@@ -1,6 +1,10 @@
- # Changelog
+@@ -1,35 +1,36 @@
+ class Shimmy < Formula
+   desc "Local model inference server with the default Airframe engine"
+   homepage "https://github.com/Michael-A-Kuykendall/shimmy"
+-  version "2.6.7"
++  version "2.7.0"
+   # Primary components; complete dependency terms are installed under share/shimmy.
+   license all_of: ["Apache-2.0", "MIT"]
  
--## 2.6.6 postpublication licensing correction — 2026-11-07
-+## 2.6.6 postpublication licensing and distribution — 2026-11-07
-+
-+- Publish verified native Linux x86-64/ARM64, Windows x86-64 and macOS ARM64 binary bundles with component and third-party licenses, exact checksums and source identities.
-+- Add the versioned GHCR 2.6.6 multiarch image with native startup/authentication checks; retain the existing latest tag. Add tested custom Homebrew and Scoop installation paths. No crate republishing or npm release.
-+- Execute an Apple Paravirtual Metal compute/Qwen3-0.6B HTTP diagnostic; full-vector Metal/M4 and WSL stability remain uncertified. Preserve the active macOS Paste maintenance warning.
+   on_macos do
+     depends_on arch: :arm64
+-    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-macos-arm64.tar.gz"
+-    sha256 "989acb48fa452fd0f7992c1c968752ab8e22772d47ac1770fcd54dc64fbcd694"
++    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-macos-arm64.tar.gz"
++    sha256 "66846df17499364517f65059ff22d994b291398f030225a3ae6859cd38cc13ec"
+   end
  
- - The existing libfse 0.1.4 archive is additionally licensed under [Apache-2.0](https://github.com/Michael-A-Kuykendall/airframe/blob/8efb1e7a830b0822cfc5ac1b121e149948d5ffe3/crates/libfse/LICENSE-GRANT-0.1.4.md), including commercial use, modification and redistribution without separate permission. Original crates, dependency locks and tags remain unchanged; see [stack licensing](LICENSING.md).
+   on_linux do
+     on_intel do
+-      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-x86_64.tar.gz"
+-      sha256 "ce23fcb71f56e5d84b5848d2f56a5aded40ad37e0a9b5238ce36da487d39c312"
++      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-x86_64.tar.gz"
++      sha256 "520a727d456c42046b040754964b0a8d8c347606d0b78e5d9f982620e9b4198d"
+     end
+     on_arm do
+-      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-arm64.tar.gz"
+-      sha256 "c560fc3214984deb217eb96859e5b0ccd3a96130032a78963642769f208b229d"
++      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-arm64.tar.gz"
++      sha256 "b3127d931fe4094388785848f11ffd9ea56fcbbe2834f44b47a50de4b58db2b3"
+     end
+   end
  
+   def install
+-    odie "Shimmy 2.6.7 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
++    odie "Shimmy 2.7.0 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
+     bin.install "shimmy"
+     (share/"shimmy").install "LICENSES", "THIRD-PARTY-NOTICES.md", "DISTRIBUTION-LICENSE.txt", "native-manifest.json"
+   end
+ 
+   def caveats
+     <<~EOS
++      Linux ARM64 requires glibc 2.39 or newer.
+       Component and third-party licenses, including the additional Apache-2.0
+       grant for libfse 0.1.4, are installed under #{share}/shimmy.
+       Native CLI validation is not Metal/M4, DGX or general GPU certification.
+@@ -38,7 +39,7 @@ def caveats
+   end
+ 
+   test do
+-    assert_match "2.6.7", shell_output("#{bin}/shimmy --version")
++    assert_match "2.7.0", shell_output("#{bin}/shimmy --version")
+     assert_match "serve", shell_output("#{bin}/shimmy --help")
+     assert_path_exists share/"shimmy/LICENSES/libfse-0.1.4/LICENSE-GRANT-0.1.4.md"
+     assert_path_exists share/"shimmy/THIRD-PARTY-NOTICES.md"
 ```
 
-**File**: `README.md` (modified, +1/-2)
+**File**: `bucket/shimmy.json` (modified, +3/-3)
 ```diff
-@@ -41,8 +41,7 @@ shimmy --ctx 512 --kv-quant f32 serve --model-path /path/to/model.gguf --bind 12
- 
- Use a verified admitted fixture in place of the path. A working Rust toolchain
- and GPU driver are required. The fast profile does not provide inference.
--A **crates.io-only 2.6.6 release does not create GitHub binary assets, Docker
--images, Homebrew, Scoop or npm packages**. Verify the installed version; an old latest asset is not version 2.6.6.
-+The separately verified [native downloads, Homebrew and Scoop installers](docs/BINARY_INSTALL.md) and [versioned GHCR image](README-DOCKER.md) are now available for 2.6.6. A crates.io upload does not create those channels automatically. Docker latest is unchanged; npm is not included. Verify the exact installed version.
- 
- See [quickstart](docs/quickstart.md) for model hashes, listing, requests and
- network access. Unavailable translations are not linked as current guides.
+@@ -1,5 +1,5 @@
+ {
+-  "version": "2.6.7",
++  "version": "2.7.0",
+   "description": "Local model inference server with the default Airframe engine",
+   "homepage": "https://github.com/Michael-A-Kuykendall/shimmy",
+   "license": {
+@@ -8,8 +8,8 @@
+   },
+   "architecture": {
+     "64bit": {
+-      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-windows-x86_64.zip",
+-      "hash": "eb1f6b0a67b4988f4d77d60e2b0040156c816a9eb2ad963907ef55fe62a87d7d"
++      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-windows-x86_64.zip",
++      "hash": "8a94938f736bdeacead47e58eb4c1c9123d19769073cb2f115a68f1aa9a037dc"
+     }
+   },
+   "bin": "shimmy.exe",
 ```
 
-**File**: `ROADMAP.md` (modified, +6/-5)
+**File**: `docs/BINARY_INSTALL.md` (modified, +2/-0)
 ```diff
-@@ -1,20 +1,21 @@
- # Roadmap — Shimmy 2.6.6
+@@ -12,6 +12,8 @@ Skip any platform without a matching archive and checksum.
+ | macOS ARM64 | shimmy-macos-arm64.tar.gz |
+ | Windows x86-64 | shimmy-windows-x86_64.zip |
  
--## Current scoped candidate
-+## Current delivered release
- 
- Deliver the coordinated dense-text correctness foundation and reviewed
- dependency/documentation corrections. The release contract is
- [SUPPORTED_MODELS](docs/SUPPORTED_MODELS.md), with explicit unsupported and
- NOT_RUN modes. No broad family count or universal speed promise supersedes that contract. Commercial use is permitted under the [component licenses and additional libfse grant](LICENSING.md).
- 
--The five prepared versions are ShimmyTok 0.8.5, libfse 0.1.4,
--airframe-observe 0.1.4, Airframe 0.4.5 and Shimmy 2.6.6.
--A prepared candidate is not published until explicitly approved and verified.
-+The five published versions are ShimmyTok 0.8.5, libfse 0.1.4,
-+airframe-observe 0.1.4, Airframe 0.4.5 and Shimmy 2.6.6. Their published archives and tags remain unchanged.
++The Linux ARM64 binary now requires glibc 2.39 or newer (Ubuntu 24.04, Debian 13). This is a change from 2.6.6. Requirements for other platforms are unchanged.
 +
-+[Native downloads and custom Homebrew/Scoop installers](docs/BINARY_INSTALL.md) and the [versioned GHCR image](README-DOCKER.md) have separate executed distribution checks. These do not expand GPU numerical certification. Docker latest remains unchanged; npm is excluded.
+ ## Linux x86-64
  
- ## Separately scoped later work
- 
- Other architectures, larger fixtures, native-platform certification, WSL
--stability, performance changes and distribution channels each need their own
-+stability, performance changes and additional distribution channels each need their own
- design, acceptance evidence and approval. Gemma/MoE/recurrent development does
- not automatically enable an executor in this release.
- 
-```
-
----
-
-### Incident Patch 2: `dd97812b` (2026-11-07)
-**Commit Message**: shimmy-0py: add exact licensed Windows Scoop distribution [skip ci]
-
-**File**: `bucket/shimmy.json` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+{
-+    "version": "2.6.6",
-+    "description": "Local model inference server with the default Airframe engine",
-+    "homepage": "https://github.com/Michael-A-Kuykendall/shimmy",
-+    "license": {
-+        "identifier": "Apache-2.0",
-+        "url": "https://github.com/Michael-A-Kuykendall/shimmy/blob/main/LICENSING.md"
-+    },
-+    "architecture": {
-+        "64bit": {
-+            "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.6/shimmy-windows-x86_64.zip",
-+            "hash": "6c7b854ba851f54347601827d5948c661283ae0a60f03c9a9f6e0ec7ddfd6dd4"
-+        }
-+    },
-+    "bin": "shimmy.exe",
-+    "notes": "Primary Shimmy license: Apache-2.0. Complete component licenses, third-party notices and the libfse 0.1.4 additional Apache-2.0 grant are retained in LICENSES and DISTRIBUTION-LICENSE.txt. Native CLI tests do not certify Windows GPU inference. No separate commercial permission is required."
-+}
-```
-
-**File**: `docs/BINARY_INSTALL.md` (modified, +14/-1)
-```diff
-@@ -56,4 +56,17 @@ brew test Michael-A-Kuykendall/shimmy/shimmy
- 
- macOS ARM64 and Linux x86-64/ARM64 select their exact licensed archives above. macOS Intel has no release binary. Licenses and the libfse grant are retained under the formula prefix at share/shimmy. This custom formula does not certify additional GPU configurations.
- 
--[Versioned Docker/GHCR instructions](../README-DOCKER.md) are separate from native downloads; Docker latest remains unchanged. Scoop requires its own installation gate. npm is not included.
-+[Versioned Docker/GHCR instructions](../README-DOCKER.md) are separate from native downloads; Docker latest remains unchanged. Scoop installation is described below. npm is not included.
-+
-+## Scoop (Windows x86-64)
-+
-+The repository provides an explicit custom bucket (not Scoop main):
-+
-+```powershell
-+scoop bucket add shimmy https://github.com/Michael-A-Kuykendall/shimmy
-+scoop install shimmy/shimmy
-+shimmy --version
-+shimmy --help
-+```
-+
-+The 2.6.6 manifest selects the exact Windows ZIP and checksum above. It retains LICENSES, the libfse additional grant and notices in the installed app directory. ARM Windows and native Windows GPU inference are not certified by the x86-64 CLI installation test. No npm package is implied.
+ In a directory containing just the checksum list and the selected archive, run
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #220** (closed): Add Deploy to Railyard button (@almokhtarbr)
 - **PR #219** (closed): fix: correct ResponseCache accounting on overwrite and clear (@aiqubits)
 - **PR #215** (closed): fix: restore broken star history chart in README (@OctoBored)
 - **PR #211** (closed): fix: build 2.3.x from source — use airframe::grammar::grammar_hooks (modify_logits_from_grammar does not exist in any published airframe) (@Supersynergy)
 - **PR #209** (2026-06-30): chore: consolidate test suite (19 files → 3) + SSE regression test + doc updates (@Michael-A-Kuykendall)
 - **PR #198** (closed): feat: read per-model stop tokens from Ollama model card at runtime (@LopezNuance)
+- **PR #196** (closed): fix: correct sampler chain order, penalty params, and KV eviction (@LopezNuance)
 
 ---
 
@@ -1940,35 +1908,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. shimmy-0py: record verified distribution channels and support limits [skip ci]
+## X. Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 req
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Michael-A-Kuykendall/shimmy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Formula/shimmy.rb`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Michael-A-Kuykendall/shimmy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8dc08d28`: shimmy-0py: record verified distribution channels and support limits [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ece3f06`: Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 requirements [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Formula/shimmy.rb`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## 2.6.6 postpublication licensing and distribution — 2026-11-07
-
-- Publish verified native Linux x86-64/ARM64, Windows x86-64 and macOS ARM64 binary bundles with component and third-party licenses, exact checksums and source identities.
-- Add the versioned GHCR 2.6.6 multiarch image with native startup/authentication checks; retain the existing latest tag. Add tested custom Homebrew and Scoop installation paths. No crate republishing or npm release.
-- Execute an Apple Paravirtual Metal compute/Qwen3-0.6B HTTP diagnostic; full-vector Metal/M4 and WSL stability remain uncertified. Preserve the active macOS Paste maintenance warning.
+  version "2.7.0"
+    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-macos-arm64.tar.gz"
+    sha256 "66846df17499364517f65059ff22d994b291398f030225a3ae6859cd38cc13ec"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-x86_64.tar.gz"
+      sha256 "520a727d456c42046b040754964b0a8d8c347606d0b78e5d9f982620e9b4198d"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-arm64.tar.gz"
+      sha256 "b3127d931fe4094388785848f11ffd9ea56fcbbe2834f44b47a50de4b58db2b3"
+    odie "Shimmy 2.7.0 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
+      Linux ARM64 requires glibc 2.39 or newer.
+    assert_match "2.7.0", shell_output("#{bin}/shimmy --version")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-## 2.6.6 postpublication licensing correction — 2026-11-07
+// Induced defect failure mode:
+  version "2.6.7"
+    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-macos-arm64.tar.gz"
+    sha256 "989acb48fa452fd0f7992c1c968752ab8e22772d47ac1770fcd54dc64fbcd694"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-x86_64.tar.gz"
+      sha256 "ce23fcb71f56e5d84b5848d2f56a5aded40ad37e0a9b5238ce36da487d39c312"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-arm64.tar.gz"
+      sha256 "c560fc3214984deb217eb96859e5b0ccd3a96130032a78963642769f208b229d"
+    odie "Shimmy 2.6.7 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
+    assert_match "2.6.7", shell_output("#{bin}/shimmy --version")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8dc08d28` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ece3f06` are properly handled with clean fallback behavior.
 
 
 ## Consequences

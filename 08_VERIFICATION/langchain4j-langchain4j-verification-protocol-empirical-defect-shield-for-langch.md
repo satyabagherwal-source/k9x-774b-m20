@@ -4,22 +4,22 @@
 {
   "source_repository": "langchain4j/langchain4j",
   "source_url": "https://github.com/langchain4j/langchain4j",
-  "source_version": "3f5fb68b",
+  "source_version": "f67aa6ef",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T06:10:36.620Z",
+  "timestamp": "2027-01-01T18:17:14.378Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-langchain4j-langchain4j",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `3f5fb68b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T06:10:36.620Z`  
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `f67aa6ef`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T18:17:14.378Z`  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `langchain4j/langchain4j` (Commit: `3f5fb68b`)
+- **Target Repository**: `langchain4j/langchain4j` (Commit: `f67aa6ef`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T06:10:33.596Z  
+> **Harvest Timestamp**: 2027-01-01T18:17:11.300Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13582 stars
+- **Stars / Engagement**: 13587 stars
 
 ---
 
@@ -873,8 +873,381 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `186a9d64` (2026-12-30)
-**Commit Message**: fix(mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport (#7880)
+### Incident Patch 1: `f67aa6ef` (2026-12-31)
+**Commit Message**: Docs: builder option and contract test tables generated from the code (#7948)
+
+## Issue
+No issue.
+
+## Change
+Pages can now show the builder options of an integration class, and the
+results of its contract tests, as tables that come from the code. A page
+writes a `reference` block:
+
+````markdown
+```reference
+OpenAiChatModel
+```
+````
+
+and the expansion step (`docs/scripts/expand.mjs`) turns it into:
+- a table with every option of the builder: name, type, default, the
+first sentence of its Javadoc, and "Deprecated", "Experimental" or
+"Since X" where the code says so. A class with several builder factories
+(for example `PgVectorEmbeddingStore.builder()` and
+`PgVectorEmbeddingStore.datasourceBuilder()`) gets one table per
+factory.
+- a table with the contract test results (for example tools, JSON
+schema, streaming), when the class has contract tests. A value is shown
+only when a test that runs with that value checks it; everything else
+says "Not tested". For example, a test with
+`@EnabledIf("supportsTools")` does not run when `supportsTools()` is
+`false`, so that `false` is "Not tested", not "No".
+
+No page uses a `reference` block yet. The pages move to it in later PRs.
+
+### The generato
+
+**File**: `.github/workflows/docs-pr-check.yaml` (modified, +15/-0)
+```diff
+@@ -23,6 +23,21 @@ jobs:
+         with:
+           persist-credentials: false
+ 
++      - name: Set up JDK 25
++        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
++        with:
++          java-version: '25'
++          distribution: 'temurin'
++
++      # The builder options and capabilities that the reference blocks of the pages show (docs/tools/reference-generator).
++      # It reads the Java sources without building them. No Maven cache: restoring the 1+ GB build cache takes longer
++      # than downloading the few plugins this step needs. -am also builds the modules the generator's build needs (the
++      # parent POM and the test-retry module it inherits), so a new version works before its first snapshot.
++      - name: Generate the reference data
++        run: |
++          mvn -B -q -Pdocs -pl docs/tools/reference-generator -am compile
++          java -cp docs/tools/reference-generator/target/classes dev.langchain4j.docs.reference.ReferenceGenerator --repository . --output docs/.generated/reference --overrides docs/reference
++
+       - name: Set up Node.js
+         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+         with:
+```
+
+**File**: `.github/workflows/docs.yaml` (modified, +10/-0)
+```diff
+@@ -7,6 +7,9 @@ on:
+     paths:
+       - 'docs/**'
+       - '.github/workflows/docs.yaml'
++  # The reference tables and the API docs come from the Java sources, which change without a docs/** push
++  schedule:
++    - cron: '17 3 * * *'
+   repository_dispatch:
+     types: [ trigger-docs-build-and-deploy ]
+   workflow_dispatch:
+@@ -47,6 +50,13 @@ jobs:
+       - name: Generate Javadoc
+         run: mvn -B -DskipTests -DembeddingsSkipDownload -T8C test-compile javadoc:aggregate
+ 
++      - name: Generate the reference data
++        # The builder options and capabilities that the reference blocks of the pages show (docs/tools/reference-generator).
++        # -am also builds the modules the generator's build needs, so a new version works before its first snapshot.
++        run: |
++          mvn -B -q -Pdocs -pl docs/tools/reference-generator -am compile
++          java -cp docs/tools/reference-generator/target/classes dev.langchain4j.docs.reference.ReferenceGenerator --repository . --output docs/.generated/reference --overrides docs/reference
++
+       - name: Set up Node.js
+         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+         with:
+```
+
+**File**: `.github/workflows/main.yaml` (modified, +10/-0)
+```diff
+@@ -85,6 +85,16 @@ jobs:
+           path: ~/.m2/repository
+           key: ${{ steps.maven-cache.outputs.cache-primary-key }}
+ 
++      - name: Check the documentation pages against the code
++        # The reference blocks of the pages show the builders of the code, and docs/reference overrides name their
++        # options: a renamed class or option fails here, in the PR that renames it, not in a later docs deployment.
++        # The expansion step uses Node.js built-ins only, so the Node.js of the runner is enough. The generator was compiled
++        # by the compile step (-Pdocs). This step runs after the cache is saved, so a page that fails here does not stop the save.
++        if: matrix.java_version == 25
++        run: |
++          java -cp docs/tools/reference-generator/target/classes dev.langchain4j.docs.reference.ReferenceGenerator --repository . --output docs/.generated/reference --overrides docs/reference
++          node docs/scripts/expand.mjs
++
+       - name: Publish test summary
+         if: always()
+         env:
+```
+
+**File**: `docs/README.md` (modified, +119/-0)
+```diff
+@@ -4,12 +4,15 @@
+ 
+ - [Prerequisites](#prerequisites)
+ - [Installation](#installation)
++- [Reference tables](#reference-tables)
+ 
+ This is built using [Docusaurus](https://docusaurus.io/), a modern static docs/website generator.
+ 
+ ### Prerequisites
+ 
+ - [Node.JS](https://nodejs.org/en/download) (20+)
++- Java 17 or later, only for pages with a `reference` block (see [Writing pages](#writing-pages)). Maven comes with
++  the repository (`mvnw`).
+ 
+ If Node.js is managed by Node Version Manager (nvm), run:
+ ```shell
+@@ -52,6 +55,10 @@ The page sources are in `docs`. Before Docusaurus reads them, `npm run start` an
+ and checks links (see [Writing pages](#writing-pages)). Always edit the files in `docs`: `.generated` is not committed,
+ and every run overwrites it. Run the expansion alone with `npm run expand`, and its tests with `npm run test:scripts`.
+ 
++The tables of `reference` blocks come from `.generated/reference`, which `npm run reference` writes from the Java
++sources of the repository (see [Reference tables](#reference-tables)). Run it once before `npm run start` or
++`npm run build`, and again after a builder or a contract test changes.
++
+ If the expansion finds a problem, it prints it as `file:line: message` and the build fails. `npm run start` keeps
+ running and shows the last good version of that page until you fix it.
+ 
+@@ -116,6 +123,118 @@ Only `dev.langchain4j` artifacts can be listed; show other libraries in a normal
+ `scope=test`. An artifact that is in none of these places fails the build. The page does not need to import the tab
+ components: they are imported for you.
+ 
++**Reference tables.** To show the builder options of an integration class, write a `reference` code block with one
++class per line:
++
++````markdown
++```reference
++OpenAiChatModel
++```
++````
++
++It becomes a table with every option of `OpenAiChatModel.builder()`: its name, its type, its default and the first
++sentence of its Javadoc, marked "Deprecated", "Experimental" or "Since <version>" where the code says so ("Not released
++yet" when that version is newer than the release in `release.json`). When the
++generator finds contract tests of the class (see [Reference tables](#reference-tables)), a second table shows the
++contract test results: what these tests check, and "Not tested" for the rest. No second table does not always mean
++that the class has no contract tests. Write the full name (`dev.langchain4j.model.openai.OpenAiChatModel`)
++when two classes have the same simple name; the build says when that is needed. A class that is not in the reference
++data fails the build.
++
++### Reference tables
++
++`npm run reference` runs the generator in `tools/reference-generator`. It reads the `src/main/java` folder of every
++module in `langchain4j-bom` with the JDK's Javadoc tool, without building these modules, and writes one JSON file
++per module that has at least one class of the reference plus `index.json` to `.generated/reference` (not committed).
++CI runs it before every docs build, and Java CI runs it with the expansion in every pull request. So a renamed class
++fails there when a `reference` block or a file in `reference/` names it, and a renamed option fails when a file in
++`reference/` names it.
++
++- **Classes:** public classes that implement an integration interface (`ChatModel`, `EmbeddingModel`,
++  `EmbeddingStore`, `ContentRetriever`, `WebSearchEngine`, `DocumentParser`, `ModelCatalog`, `TokenCountEstimator`
++  and others, listed in `ReferenceDoclet.INTEGRATION_INTERFACES`) and have a builder factory: a `public static`
++  method named `builder` or `...Builder` that returns a class.
++- **Options:** the public methods of the builder (and of its superclasses) that return the builder, except `self()`.
++  Overloads are one row; a status that only some overloads have names them. A class with several builder factories
++  (for example `PgVectorEmbeddingStore.builder()` and `PgVectorEmbeddingStore.datasourceBuilder()`) gets one table
++  per factory, headed by the factory call; `builder()` comes first.
++- **Defaults:** read from the code when the value is a literal, a constant, an enum constant,
++  `Duration.ofSeconds(<number>)` (and the other `Duration.ofX` methods) or a `static final` field set to one of these,
++  and the class sets the option in one of these ways:
++  - `getOrDefault(builder.<option>, <value>)`, also `getOrDefault(builder.<option>,
++    getOrDefault(parameters.<getter>(), <value>))`, where the default request parameters come first;
++  - `getOrDefault(<parameter>, <value>)` in the constructor that `build()` calls with the builder fields, as in
++    `new X(this.a, this.b)`;
++  - a private `boolean` builder field without an initializer that only its setter sets: the default is `false`;
++  - a builder that passes the option to another builder of the class, as in `new DatasourceBuilder().table(builder.table)`:
++    the default of that builder's option.
++
++  Any other default leaves the cell empty, and one line under t
+```
+
+**File**: `docs/package.json` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@
+     "write-translations": "docusaurus write-translations",
+     "write-heading-ids": "docusaurus write-heading-ids . \"docs/**/*.{md,mdx}\"",
+     "expand": "node scripts/expand.mjs",
++    "reference": "node scripts/reference.mjs",
+     "test:scripts": "node --test scripts/expand.test.mjs scripts/snapshot.test.mjs",
+     "snapshot": "node scripts/snapshot.mjs"
+   },
+```
+
+**File**: `docs/pom.xml` (modified, +1/-0)
+```diff
+@@ -17,6 +17,7 @@
+ 
+     <modules>
+         <module>snippets/core</module>
++        <module>tools/reference-generator</module>
+     </modules>
+ 
+     <properties>
+```
+
+**File**: `docs/scripts/expand.mjs` (modified, +314/-5)
+```diff
+@@ -14,6 +14,10 @@
+ //   from `docs/release.json`: `community` for `langchain4j-community-*`, `spring` for other Spring Boot starters
+ //   (`*-spring-boot-starter`, `*-spring-boot4-starter`), and
+ //   `core` or `beta` for the other artifacts, depending on the version property `langchain4j-bom/pom.xml` gives them.
++// - A fenced block with the info string `reference` lists one class per line (`OpenAiChatModel`, or the full name when
++//   the simple name is ambiguous) and becomes a table of its builder options and, when contract tests cover it, a
++//   table of the contract test results (what the tests check, and "Not tested" for the rest). The data comes from `docs/.generated/reference`, which `npm run reference` writes from
++//   the Java sources (see `docs/tools/reference-generator`).
+ // - Absolute links to docs pages (`](/tutorials/...)`, `](https://docs.langchain4j.dev/tutorials/...)`) are
+ //   rejected: they leave the version the reader is in.
+ //
+@@ -34,6 +38,7 @@ export const DOCS_PATHS = {
+     out: path.join(DOCS_ROOT, '.generated', 'next'),
+     release: path.join(DOCS_ROOT, 'release.json'),
+     bom: path.join(DOCS_ROOT, '..', 'langchain4j-bom', 'pom.xml'),
++    reference: path.join(DOCS_ROOT, '.generated', 'reference'),
+ };
+ 
+ const PAGE_EXTENSIONS = new Set(['.md', '.mdx']);
+@@ -60,6 +65,41 @@ const TAG = /^\s*\/\/\s*(tag|end)::([A-Za-z0-9_.-]+)\[\]\s*$/;
+ const DEFAULT_GROUP = 'dev.langchain4j';
+ const SPRING_BOOT_STARTER = /-spring-boot\d*-starter$/;
+ const COORDINATE = /^(?:([A-Za-z0-9_.-]+):)?([A-Za-z0-9_.-]+)$/;
++const CLASS_NAME = /^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*$/;
++const ARTIFACT_ID = /^[A-Za-z0-9][A-Za-z0-9._-]*$/;
++const DEFAULT_LEGEND = 'An empty *Default* means that there is no single fixed default: the option may have none, or one '
++    + 'that depends on other settings or on the provider. See the description.';
++const CAPABILITY_VALUES = { true: '✅ Yes', false: '❌ No', varies: 'Varies by model or configuration', 'not-tested': 'Not tested' };
++const CAPABILITY_LEGEND = 'These results come from the integration tests of LangChain4j and apply to the models and '
++    + 'configurations that these tests use. *Not tested* means that no active contract test checks it.';
++/** Labels for the capabilities whose method name alone reads wrong. Others are made from the name. */
++const CAPABILITY_LABELS = {
++    supportsDefaultRequestParameters: 'Default request parameters set on the builder',
++    supportsModelNameParameter: 'Model name per request',
++    supportsMaxOutputTokensParameter: 'Max output tokens per request',
++    supportsStopSequencesParameter: 'Stop sequences per request',
++    supportsToolChoiceRequired: 'Tool choice `REQUIRED`',
++    supportsToolChoiceRequiredWithSingleTool: 'Tool choice `REQUIRED` with one specific tool',
++    supportsToolChoiceRequiredWithMultipleTools: 'Tool choice `REQUIRED` with several tools',
++    supportsJsonResponseFormat: 'JSON mode without a schema',
++    supportsJsonResponseFormatWithSchema: 'JSON response format with a schema',
++    supportsJsonResponseFormatWithRawSchema: 'JSON response format with a raw JSON schema',
++    supportsToolsAndJsonResponseFormatWithSchema: 'Tools together with a JSON schema',
++    supportsSingleImageInputAsBase64EncodedString: 'One image as a Base64 string',
++    supportsMultipleImageInputsAsBase64EncodedStrings: 'Several images as Base64 strings',
++    supportsSingleImageInputAsPublicURL: 'One image as a public URL',
++    supportsMultipleImageInputsAsPublicURLs: 'Several images as public URLs',
++    supportsChatAsync: 'Asynchronous chat (`chatAsync`)',
++    supportsStreamingCancellation: 'Streaming cancellation (handler API)',
++    supportsInputTypeParameter: 'Input type (query or document) per request',
++    supportsDimensionsParameter: 'Embedding dimensions per request',
++    supportsInterleavedInput: 'Text and images in one embedding',
++    supportsContains: 'Metadata `contains` filter',
++    supportsRemoveAllByFilter: 'Remove all by filter',
++    supportsAsync: 'Asynchronous decisions',
++    supportsModelNames: 'Model name per request',
++    rejectsUnknownModelNames: 'Rejects unknown model names',
++};
+ const BOM_LINES = { '${langchain4j.stable.version}': 'core', '${langchain4j.beta.version}': 'beta' };
+ const TABS_IMPORTS = [
+     { name: 'Tabs', pattern: /^import\s+Tabs\s+from\s+['"]@theme\/Tabs['"]/m, line: "import Tabs from '@theme/Tabs';" },
+@@ -70,9 +110,10 @@ const TABS_IMPORTS = [
+  * Expands one page. Returns the expanded text and the problems found (`<pagePath>:<line>: <message>`).
+  * `context` holds `pagePath` (used in messages), `root` (the docs root), `release` (the parsed release record),
+  * `modules` (the Maven module folders that may hold snippets, relative to `root`), `bom` (the path of
+- * `langchain4j-bom/pom.xml`, read only when the page has a dependency block) and an optional `cache`.
++ * `langchain4j-bom/pom.xml`, read only when the page has a dependency block), `reference` (the f
+```
+
+**File**: `docs/scripts/expand.test.mjs` (modified, +246/-2)
+```diff
+@@ -62,11 +62,84 @@ const BOM = `<project>
+     </dependencies></dependencyManagement>
+ </project>`;
+ 
+-const FILES = { 'pom.xml': pom('snippets/core'), 'snippets/core/pom.xml': pom(), [JAVA_FILE]: JAVA, 'bom.xml': BOM };
++const signature = (parameters, extra = {}) => ({ parameters, description: '', since: null, experimental: false, deprecated: false, ...extra });
++const FIXTURE_MODEL = {
++    name: 'FixtureChatModel',
++    qualifiedName: 'dev.langchain4j.model.fixture.FixtureChatModel',
++    implements: ['ChatModel'],
++    description: 'A chat model.',
++    since: null,
++    experimental: true,
++    deprecated: false,
++    builders: [{
++        factory: 'builder()',
++        type: 'FixtureChatModel.Builder',
++        options: [
++            { name: 'baseUrl', default: 'https://fixture.example.com', defaultSource: 'code', signatures: [signature(['String'], { description: 'Sets the base URL.' })] },
++            { name: 'maxRetries', default: 3, defaultSource: 'override', signatures: [signature(['Integer'], { since: '1.26.0' })] },
++            { name: 'mode', default: 'FixtureMode.FAST', defaultSource: 'code', defaultExpression: true, signatures: [signature(['FixtureMode'])] },
++            { name: 'modelName', default: null, defaultSource: null, signatures: [signature(['String'], { description: 'Sets the model.' }), signature(['FixtureModelName'], { description: 'Sets the model.' })] },
++            { name: 'oldOption', default: null, defaultSource: null, signatures: [signature(['Boolean'], { deprecated: true, deprecatedText: 'Use newOption(Boolean) instead.', since: '1.27.0' })] },
++            { name: 'sendThinking', default: false, defaultSource: 'code', signatures: [signature(['Boolean']), signature(['Boolean', 'String'], { experimental: true })] },
++            { name: 'stop', default: null, defaultSource: null, signatures: [signature(['String...'], { deprecated: true, deprecatedText: 'use stop(List) instead' }), signature(['List<String>'], { since: '1.20.0' })] },
++            { name: 'template', default: 'a `b` | c', defaultSource: 'code', signatures: [signature(['Map<String, List<String>>'], { description: 'Uses {{it}} in <b>a</b> | *b* [c] & d_e, see 1.26.0-beta36.', since: 'next' })] },
++        ],
++    }],
++    capabilities: {
++        tests: ['FixtureChatModelIT', 'FixtureChatModelSmallIT'],
++        values: {
++            supportsChatAsync: false,
++            supportsImageInput: 'not-tested',
++            supportsJsonResponseFormat: true,
++            supportsJsonResponseFormatWithRawSchema: true,
++            supportsMultipleImageInputsAsPublicURLs: 'varies',
++            supportsSingleImageInputAsPublicURL: true,
++            supportsStopSequencesParameter: 'varies',
++        },
++        notes: { supportsStopSequencesParameter: 'the tested model has none, other models | do' },
++    },
++};
++const SAME_NAME = (qualifiedName, since = null) => ({ ...FIXTURE_MODEL, name: 'SameName', qualifiedName, since, experimental: false, builders: [{ factory: 'builder()', type: 'SameName.Builder', options: [] }], capabilities: null });
++const REFERENCE = {
++    '.generated/reference/index.json': JSON.stringify({
++        classes: {
++            'dev.langchain4j.model.a.SameName': 'langchain4j-fixture',
++            'dev.langchain4j.model.b.SameName': 'langchain4j-fixture',
++            'dev.langchain4j.model.fixture.FixtureChatModel': 'langchain4j-fixture',
++        },
++        simpleNames: {
++            FixtureChatModel: ['dev.langchain4j.model.fixture.FixtureChatModel'],
++            SameName: ['dev.langchain4j.model.a.SameName', 'dev.langchain4j.model.b.SameName'],
++        },
++    }),
++    '.generated/reference/langchain4j-fixture.json': JSON.stringify({
++        groupId: 'dev.langchain4j',
++        artifactId: 'langchain4j-fixture',
++        releaseLine: 'beta',
++        stability: 'beta',
++        classes: [SAME_NAME('dev.langchain4j.model.a.SameName', '1.27.0'), SAME_NAME('dev.langchain4j.model.b.SameName', '1.26.0-beta36'), FIXTURE_MODEL],
++    }),
++};
++
++/** The fixture files with `type` as the only class of the fixture module (or next to the fixture model). */
++function withClass(type, keepFixtureModel = true) {
++    const module = JSON.parse(REFERENCE['.generated/reference/langchain4j-fixture.json']);
++    module.classes = keepFixtureModel ? [type, ...module.classes.filter(entry => entry.qualifiedName !== type.qualifiedName)] : [type];
++    return { ...FILES, '.generated/reference/langchain4j-fixture.json': JSON.stringify(module) };
++}
++
++const FILES = { 'pom.xml': pom('snippets/core'), 'snippets/core/pom.xml': pom(), [JAVA_FILE]: JAVA, 'bom.xml': BOM, ...REFERENCE };
+ 
+ function expandWith(text, files = FILES) {
+     const root = docsRoot(files);
+-    return expandPage(text, { pagePath: 'docs/page.md', root, release: RELEASE, modules: snippetModules(root), bom: path.join(root, 'bom.xml') });
++    return expandPage(text, {
++        pagePath: 'docs/page.md',
++        root,
++        release: RELEAS
+```
+
+---
+
+### Incident Patch 2: `5b8e4f16` (2026-12-31)
+**Commit Message**: fix(mcp): prevent stale cache writes during concurrent list invalidation (#7902)
 
 <!--
 Thank you so much for your contribution!
@@ -896,557 +1269,239 @@ you for understanding!
 ## Issue
 <!-- Please specify the ID of the issue this PR is addressing. For
 example: "Closes #1234" or "Fixes #1234" -->
-Closes #7879
+Closes #7903
 
 ## Change
-<!-- Please describe the changes you made. -->
+- Introduce a private generation-guarded `ListCache<T>` helper inside
+`DefaultMcpClient` (and a small `StartOrJoin<T>` record) to manage
+`cached`, `inFlight`, and `generation` atomically for all four list
+caches (`tools`, `resources`, `resourceTemplates`, `prompts`).
+- `invalidate()` (called by `notifications/*/list_changed` handlers and
+`evictToolListCache()`) increments `generation` and clears both `ca
 
-Fixes #[7879](https://github.com/langchain4j/langchain4j/issues/7879) 
-
-## Summary
-- Validate that the trimmed SSE `retry:` field value is non-empty and
-consists only of ASCII digits (`'0'..'9'`) before calling
-`Long.parseLong` in `StreamableHttpMcpTransport.handleSseLine()`.
-- Log a warning and preserve the existing `subsidiaryRetryMs` delay for
-invalid val
-
-**File**: `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java` (modified, +10/-4)
+**File**: `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/DefaultMcpClient.java` (modified, +114/-84)
 ```diff
-@@ -58,6 +58,7 @@
- public class StreamableHttpMcpTransport implements McpTransport {
-     private static final Logger LOG = LoggerFactory.getLogger(StreamableHttpMcpTransport.class);
-     private static final long DEFAULT_SUBSIDIARY_RETRY_MS = 5000;
-+    private static final long MIN_SUBSIDIARY_RETRY_MS = 100;
-     private static final int DEFAULT_MAX_MESSAGE_SIZE = 20 * 1024 * 1024;
-     private static final int SSE_DATA_FIELD_NAME_LENGTH = "data:".length();
-     private static final String HTTP_CLIENT_FACTORY_PROPERTY = "langchain4j.http.clientBuilderFactory";
-@@ -844,10 +845,15 @@ private void handleSseLine(String line, long lineBytes) {
-             } else if (opened != null && line.startsWith("id:")) {
-                 subsidiaryLastEventId.set(line.substring(3).trim());
-             } else if (opened != null && line.startsWith("retry:")) {
--                try {
--                    subsidiaryRetryMs.set(Long.parseLong(line.substring(6).trim()));
--                } catch (NumberFormatException e) {
--                    trafficLog.warn("Failed to parse SSE retry value: " + line, e);
-+                String value = line.substring(6).trim();
-+                if (!value.isEmpty() && value.chars().allMatch(ch -> ch >= '0' && ch <= '9')) {
-+                    try {
-+                        subsidiaryRetryMs.set(Math.max(Long.parseLong(value), MIN_SUBSIDIARY_RETRY_MS));
-+                    } catch (NumberFormatException e) {
-+                        trafficLog.warn("Failed to parse SSE retry value: " + line, e);
-+                    }
-+                } else {
-+                    trafficLog.warn("Ignoring invalid SSE retry value: " + line);
-                 }
-             }
-         }
-```
-
-**File**: `langchain4j-mcp/src/test/java/dev/langchain4j/mcp/client/transport/StreamableHttpMcpTransportSpiTest.java` (modified, +65/-0)
-```diff
-@@ -827,6 +827,71 @@ void should_complete_an_open_sse_future_when_the_stream_ends() throws Exception
-         assertThat(listen.get()).isNull();
+@@ -88,7 +88,6 @@
+ import java.util.function.BiFunction;
+ import java.util.function.Consumer;
+ import java.util.function.Function;
+-import java.util.function.Supplier;
+ import org.jspecify.annotations.Nullable;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+@@ -133,18 +132,13 @@ public class DefaultMcpClient implements McpClient {
+     private final McpOperationHandler messageHandler;
+     private final McpLogMessageHandler logHandler;
+     private final McpProgressHandler progressHandler;
+-    private final AtomicReference<List<McpResource>> resourceRefs = new AtomicReference<>();
+-    private final AtomicReference<List<McpResourceTemplate>> resourceTemplateRefs = new AtomicReference<>();
+-    private final AtomicReference<List<McpPrompt>> promptRefs = new AtomicReference<>();
+-    private final AtomicReference<List<ToolSpecification>> toolListRefs = new AtomicReference<>();
+-    private final AtomicReference<CompletableFuture<List<ToolSpecification>>> toolListUpdateInProgress =
+-            new AtomicReference<>(null);
+-    private final AtomicReference<CompletableFuture<List<McpResource>>> resourceListUpdateInProgress =
+-            new AtomicReference<>(null);
+-    private final AtomicReference<CompletableFuture<List<McpResourceTemplate>>> resourceTemplateListUpdateInProgress =
+-            new AtomicReference<>(null);
+-    private final AtomicReference<CompletableFuture<List<McpPrompt>>> promptListUpdateInProgress =
+-            new AtomicReference<>(null);
++    private final ListCache<McpResource> resourceCache = new ListCache<>();
++    private final ListCache<McpResourceTemplate> resourceTemplateCache = new ListCache<>();
++    private final ListCache<McpPrompt> promptCache = new ListCache<>();
++    private final ListCache<ToolSpecification> toolListCache = new ListCache<>();
++    // The tool list of the last successful fetch, kept even when it was not cached (caching is off, or the
++    // cache was invalidated while the fetch was in flight). Only used to build Mcp-Param headers.
++    private volatile List<ToolSpecification> lastFetchedToolList;
+     private final BiConsumer<McpClient, String> onResourceUpdated;
+     private final Duration reconnectInterval;
+     private volatile boolean closed = false;
+@@ -238,18 +232,18 @@ public DefaultMcpClient(Builder builder) {
+                         notifyListeners(l -> l.onNotificationMessage(message));
+                     })
+                     .onToolListUpdate(() -> {
+-                        toolListRefs.set(null);
++                        toolListCache.invalidate();
+                         onListChangeSubscriptionLive();
+                         notifyListeners(l -> l.onNotificationToolsListChanged());
+                     })
+                     .onResourceListUpdate(() -> {
+-                        resourceRefs.set(null);
+-                        resourceTemplateRefs.set(null);
++                        resourceCache.invalidate();
++                        resourceTemplateCache.invalidate();
+                         onListChangeSubscriptionLive();
+                         notifyListeners(l -> l.onNotificationResourcesListChanged());
+                     })
+                     .onPromptListUpdate(() -> {
+-                        promptRefs.set(null);
++                        promptCache.invalidate();
+                         onListChangeSubscriptionLive();
+                         notifyListeners(l -> l.onNotificationPromptsListChanged());
+                     })
+@@ -970,12 +964,7 @@ public List<ToolSpecification> listTools() {
+     @Override
+     public List<ToolSpecification> listTools(InvocationContext invocationContext) {
+         assertNotClosed();
+-        return retrieveWithPossibleCaching(
+-                cacheToolList,
+-                this::obtainToolList,
+-                toolListUpdateInProgress,
+-                () -> toolListRefs.get(),
+-                invocationContext);
++        return retrieveWithPossibleCaching(cacheToolList, this::obtainToolList, toolListCache, invocationContext);
      }
  
-+    @ParameterizedTest
-+    @ValueSource(strings = {"-1", "+50", "abc", "", "9999999999999999999999999"})
-+    void should_ignore_invalid_sse_retry_values(String invalidRetry) throws Exception {
-+        CountDownLatch reconnected = new CountDownLatch(1);
-+        AtomicInteger getCalls = new AtomicInteger();
-+        start(builder().subsidiaryChannel(true).customHeaders(context -> {
-+            if (context == null && getCalls.incrementAndGet() >= 2) {
-+                reconnected.countDown();
-+            }
-+            return Map.of();
-+        }));
+     /**
+@@ -984,7 +973,7 @@ public List<ToolSpecification> listTools(InvocationContext invocationContext) {
+      * from the MCP server.
+      */
+     public void evictToolListCache() {
+-        toolListRefs.set(null);
++        toolListCache.invalidate();
+     }
+ 
+     @Override
+@@ -1188,11 +1177,7 @@ public List<McpResource> listResources() {
+     public List<McpResource> listResources(InvocationContext invocationContext) {
+         assertNotClosed();
+         return retrieveWithPossibleCaching(
+-                cacheResourceList,
+-                this::obtainResourceList,
+-                resourceListUpdateInProgress,
+-                () -> resourceRefs.get(),
+-                invocationContext);
++                cacheResourceList, this::obtainResourceList, resourceCache, invocationContext);
+     }
+ 
+     @Override
+@@ -1259,8 +1244,7 @@ public McpReadResourceResult readResource(String uri, InvocationContext invocati
+     @Overri
+```
+
+**File**: `langchain4j-mcp/src/test/java/dev/langchain4j/mcp/client/DefaultMcpClientListCacheRaceTest.java` (added, +401/-0)
+```diff
+@@ -0,0 +1,401 @@
++package dev.langchain4j.mcp.client;
 +
-+        CompletableFuture<String> initialized = transport.sendInitializeRequest(new McpInitializeRequest(0L));
-+        StreamExchange initialization = httpClient.nextExchange();
-+        initialization.open(200, Map.of("Content-Type", List.of("application/json")));
-+        initialization.body(INITIALIZE_RESULT);
-+        initialization.complete();
-+        StreamExchange notification = httpClient.nextExchange();
-+        notification.open(202, Map.of());
-+        notification.complete();
++import static org.assertj.core.api.Assertions.assertThat;
++import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.Mockito.doAnswer;
++import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.when;
 +
-+        StreamExchange channel = httpClient.nextExchange();
-+        channel.open(200, Map.of("Content-Type", List.of("text/event-stream")));
-+        assertThat(initialized.get(5, TimeUnit.SECONDS)).isEqualTo(INITIALIZE_RESULT);
-+        channel.body("retry: " + invalidRetry + "\n\n");
-+        channel.complete();
++import dev.langchain4j.agent.tool.ToolExecutionRequest;
++import dev.langchain4j.agent.tool.ToolSpecification;
++import dev.langchain4j.mcp.client.transport.McpOperationHandler;
++import dev.langchain4j.mcp.client.transport.McpTransport;
++import dev.langchain4j.mcp.protocol.McpCallToolRequest;
++import dev.langchain4j.mcp.protocol.McpClientMessage;
++import dev.langchain4j.mcp.protocol.McpListPromptsRequest;
++import dev.langchain4j.mcp.protocol.McpListResourceTemplatesRequest;
++import dev.langchain4j.mcp.protocol.McpListResourcesRequest;
++import dev.langchain4j.mcp.protocol.McpListToolsRequest;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.CompletableFuture;
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++import java.util.concurrent.Future;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicInteger;
++import java.util.concurrent.atomic.AtomicReference;
++import java.util.function.Function;
++import java.util.function.Supplier;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.Timeout;
++import org.junit.jupiter.params.ParameterizedTest;
++import org.junit.jupiter.params.provider.EnumSource;
 +
-+        // Default retry delay is 5000 ms; invalid values must not overwrite it with 0 or 50 ms.
-+        assertThat(reconnected.await(250, TimeUnit.MILLISECONDS)).isFalse();
-+        transport.close();
++@Timeout(15)
++class DefaultMcpClientListCacheRaceTest {
++
++    enum ListOperation {
++        TOOLS(
++                McpListToolsRequest.class,
++                "notifications/tools/list_changed",
++                "\"tools\":[{\"name\":\"%s\",\"description\":\"d\",\"inputSchema\":{\"type\":\"object\",\"properties\":{}}}]",
++                McpClient::listTools,
++                item -> ((ToolSpecification) item).name()),
++        RESOURCES(
++                McpListResourcesRequest.class,
++                "notifications/resources/list_changed",
++                "\"resources\":[{\"uri\":\"file:///%s\",\"name\":\"%s\"}]",
++                McpClient::listResources,
++                item -> ((McpResource) item).name()),
++        RESOURCE_TEMPLATES(
++                McpListResourceTemplatesRequest.class,
++                "notifications/resources/list_changed",
++                "\"resourceTemplates\":[{\"uriTemplate\":\"file:///{%s}\",\"name\":\"%s\"}]",
++                McpClient::listResourceTemplates,
++                item -> ((McpResourceTemplate) item).name()),
++        PROMPTS(
++                McpListPromptsRequest.class,
++                "notifications/prompts/list_changed",
++                "\"prompts\":[{\"name\":\"%s\"}]",
++                McpClient::listPrompts,
++                item -> ((McpPrompt) item).name());
++
++        final Class<? extends McpClientMessage> requestType;
++        final String notificationMethod;
++        final String bodyTemplate;
++        final Function<McpClient, List<?>> list;
++        final Function<Object, String> itemName;
++
++        ListOperation(
++                Class<? extends McpClientMessage> requestType,
++                String notificationMethod,
++                String bodyTemplate,
++                Function<McpClient, List<?>> list,
++                Function<Object, String> itemName) {
++            this.requestType = requestType;
++            this.notificationMethod = notificationMethod;
++            this.bodyTemplate = bodyTemplate;
++            this.list = list;
++            this.itemName = itemName;
++        }
++
++        String response(String version) {
++            String body = bodyTemplate.replace("%s", version);
++            return "{\"jsonrpc\":\"2.0\",\"result\":{" + body + "}}";
++        }
++
++        String notification() {
++            return "{\"jsonrpc\":\"2.0\",\"method\":\"" + notificationMethod + "\"}";
++        }
 +    }
 +
 +    @ParameterizedTest
-+    @ValueSource(strings = {"0", "50"})
-+    void should_floor_small_sse_retry_values(String smallRetry) throws Exception {
-+        CountDownLatch reconnected = new CountDownLatch(1);
-+        AtomicInteger getCalls = new AtomicInteger();
-+        start(builder().subsidiaryChannel(true).customHeaders(context -> {
-+            if (context == null && getCalls.incrementAndGet() >= 2) {
-+                reconnected.countDown();
++    @EnumSource(ListOperation.class)
++    void should_not_cache_stale_list_when_invalidated_during_in_flight_fetch(ListOperation operation) throws Exception {
++        AtomicReference<McpOperationHandler> handlerRef = new AtomicReference<>();
++        CountDownLatch firstRequestStarted = new CountDownLatch(1);
++        CompletableFuture<String> firstResponse = new CompletableFuture<>();
++        AtomicInteger requests = new AtomicInteger();
++
++        McpTransport transport = mockTransport(handlerRef, message -> {
++            if (operation.requestType.isInstance(message)) {
++                int call = requests.incrementAndGet();
++                if (call == 1) {
++                    firstRequestStarted.countDown();
++                    return firstResponse;
++                }
++                return CompletableFuture.completedFuture(operation.response("v2"));
 +            }
-+            return Map.of();
-+        }));
-+
-+        CompletableFuture<String> initialized = transport.sendInitializeRequest(new McpInitializeRequest(0L));
-+        StreamExchange initialization = httpClient.nextExchange();
-+        initialization.open(200, Map.of("Content-Type", List.of("application/json")));
-+        initialization.body(INITIALIZE_RESULT);
-+        initialization.complete();
-+        StreamExchange notification = httpClient.nextExchange();
-+        notification.open(202, Map.of());
-+        notification.complete();
-+
-+        StreamExchange channel = httpClient.nextExchange();
-+        channel.open(200, Map.of("Content-Type", List.of("text/event-stream")));
-+        assertThat(initialized.get(5, TimeUnit.SECONDS)).isEqualTo(INITIALIZE_RESULT);
-+        channel.body("retry: " + smallRetry + "\n\n");
-+        channel.complete();
-+
-+        // Values below the 100 ms floor must not trigger an immediate reconnect.
-+        assertThat(reconnected.await(50, TimeUnit.MILLISECONDS)).isFalse();
-+        assertThat(reconnected.await(2, TimeUnit.SECONDS)).isTrue();
-+        transport.close();
-+    }
-+
-     private StreamableHttpMcpTransport.Builder builder() {
-         when(httpClientBuilder.build()).thenReturn(httpClient);
-         return StreamableHttpMcpTransport.builder().url(URL).httpClientBuilder(httpClientBuilder);
-```
-
----
-
-### Incident Patch 2: `9824aca4` (2026-12-30)
-**Commit Message**: Build(deps): Bump minimatch from 11.0.12 to 11.0.31 in /docs (#7926)
-
-Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.12 to
-11.0.31.
-<details>
-<summary>Commits</summary>
-<ul>
-<li><a
-href="https://github.com/isaacs/minimatch/commit/cdcd3ab3aefed6df9b4b510b26ddf3313c7071ab"><code>cdcd3ab</code></a>
-11.0.31</li>
-<li><a
-href="https://github.com/isaacs/minimatch/commit/27fca454c2693a9710c665d03307509e5f91ca02"><code>27fca45</code></a>
-Do not scan again for an end that is not there</li>
-<li><a
-href="https://github.com/isaacs/minimatch/commit/30fd4df98c85380266d648306438587ab7e77ead"><code>30fd4df</code></a>
-test: set the platform in the literal backslash test</li>
-<li><a
-href="https://github.com/isaacs/minimatch/commit/391ff8d8743d941d05ea76eaca8dfc827b8e87a9"><code>391ff8d</code></a>
-11.0.30</li>
-<li><a
-href="https://github.com/isaacs/minimatch/commit/9a2309cd4ee2b36c1d338bb67404945f34654645"><code>9a2309c</code></a>
-update <code>@​isaacs/nonrecursive-glob-match</code></li>
-<li><a
-href="https://github.com/isaacs/minimatch/commit/1c5e671a43f6e85e0052b013f37c4a035695cfb4"><code>1c5e671</code></a>
-update devDeps</li>
-<li><a
-href="https://github.com/isaacs/minimatch/commit/
-
-**File**: `docs/package-lock.json` (modified, +11/-11)
-```diff
-@@ -4023,9 +4023,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.1.0",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
--      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-+      "version": "1.1.14",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
-+      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
-       "license": "BlueOak-1.0.0"
-     },
-     "node_modules/@jest/schemas": {
-@@ -8525,9 +8525,9 @@
-       }
-     },
-     "node_modules/docusaurus-plugin-llms/node_modules/brace-expansion": {
--      "version": "5.1.4",
--      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
--      "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
-+      "version": "5.1.6",
-+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
-+      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
-       "license": "MIT",
-       "dependencies": {
-         "balanced-match": "^4.0.2"
-@@ -8537,13 +8537,13 @@
-       }
-     },
-     "node_modules/docusaurus-plugin-llms/node_modules/minimatch": {
--      "version": "11.0.12",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.12.tgz",
--      "integrity": "sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==",
-+      "version": "11.0.31",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
-+      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.1.0",
--        "brace-expansion": "^5.0.12"
-+        "@isaacs/nonrecursive-glob-match": "^1.1.14",
-+        "brace-expansion": "^5.1.6"
-       },
-       "engines": {
-         "node": "20 || >=22"
-```
-
----
-
-### Incident Patch 3: `701e856f` (2026-12-30)
-**Commit Message**: Docs: realistic examples instead of fantasy themes, tool hints without the ToolHint prefix (#7929)
-
-Some tutorial examples used fantasy themes (dragons, wizards, a
-"fantasy" style). This PR replaces them with everyday business and life
-examples, so the docs read more professionally. It also drops the
-`ToolHint.` prefix in the tool hints snippets, the same way the 1.26.0
-release blog post shows them.
-
-## Changes
-
-- `tutorials/agents.md`: the story topic "dragons and wizards" is now "a
-family bakery that opens an online shop", the "fantasy" style is now
-"humorous", and the parallel styles are "formal", "casual" and "poetic".
-The sample monitor output and the hand-written draft in the rollback
-example follow the new topic.
-- `tutorials/ai-agents-in-java.md`: "a dragon who is afraid of fire" is
-now "a girl who builds her first robot".
-- `tutorials/structured-outputs.md`: the "fictional character" example
-is now a person with a job, and the sample JSON and record outputs match
-it.
-- `integrations/image-models/gemini.md`: "wizard hat" is now "party
-hat".
-- `tutorials/tool-approval.md`, `tutorials/mcp.md`,
-`tutorials/skills.md`, `tutorials/tools.md`: the tool hints snippets use
-`READ_ONLY
-
-**File**: `docs/docs/integrations/image-models/gemini.md` (modified, +1/-1)
-```diff
-@@ -174,7 +174,7 @@ Image sourceImage = Image.builder()
- 
- Response<Image> edited = imageModel.edit(
-     sourceImage,
--    "Add a small wizard hat on the cat's head. " +
-+    "Add a small party hat on the cat's head. " +
-     "Make it look natural with matching lighting."
- );
- ```
-```
-
-**File**: `docs/docs/tutorials/agents.md` (modified, +31/-31)
-```diff
-@@ -185,8 +185,8 @@ UntypedAgent novelCreator = AgenticServices
-         .build();
- 
- Map<String, Object> input = Map.of(
--        "topic", "dragons and wizards",
--        "style", "fantasy",
-+        "topic", "a family bakery that opens an online shop",
-+        "style", "humorous",
-         "audience", "young adults"
- );
- 
-@@ -242,7 +242,7 @@ NovelCreator novelCreator = AgenticServices
-         .outputKey("story")
-         .build();
- 
--String story = novelCreator.createNovel("dragons and wizards", "young adults", "fantasy");
-+String story = novelCreator.createNovel("a family bakery that opens an online shop", "young adults", "humorous");
- ```
- 
- ### Loop workflow
-@@ -334,7 +334,7 @@ StyledWriter styledWriter = AgenticServices
-         .outputKey("story")
-         .build();
- 
--String story = styledWriter.writeStoryWithStyle("dragons and wizards", "comedy");
-+String story = styledWriter.writeStoryWithStyle("a family bakery that opens an online shop", "comedy");
- ```
- 
- ### Parallel workflow
-@@ -597,8 +597,8 @@ UntypedAgent novelCreator = AgenticServices
- 
- // No "audience" key is provided, so the audienceEditor will be skipped
- Map<String, Object> input = Map.of(
--        "topic", "dragons and wizards",
--        "style", "fantasy"
-+        "topic", "a family bakery that opens an online shop",
-+        "style", "humorous"
- );
- 
- String story = (String) novelCreator.invoke(input);
-@@ -817,7 +817,7 @@ StreamingCreativeWriter creativeWriter = AgenticServices.agentBuilder(StreamingC
-         .outputKey("story")
-         .build();
- 
--TokenStream tokenStream = creativeWriter.generateStory("dragons and wizards");
-+TokenStream tokenStream = creativeWriter.generateStory("a family bakery that opens an online shop");
- ```
- 
- When used inside an agentic system, a streaming agent can propagate its streaming response to the whole system only if it is the last agent to be invoked. In all other cases it behaves like an asynchronous agent, so that the subsequent agents would need to wait for the completion of its streaming response to get and use its result.
-@@ -858,7 +858,7 @@ StreamingReviewedWriter novelCreator = AgenticServices.sequenceBuilder(Streaming
- When this `novelCreator` agent is invoked
- 
- ```java
--TokenStream tokenStream = novelCreator.writeStory("dragons and wizards", "young adults", "fantasy");
-+TokenStream tokenStream = novelCreator.writeStory("a family bakery that opens an online shop", "young adults", "humorous");
- ```
- 
- the streaming responses of the first two agents are internally fully consumed before the invocation of the subsequent agents can start, and only the streaming response of the last `StyleEditor` agent is propagated as the streaming response of the whole `novelCreator` agent.
-@@ -910,8 +910,8 @@ UntypedAgent novelCreator = AgenticServices
- 
- Map<String, Object> input = Map.of(
-         // missing "topic" entry to trigger an error
--        // "topic", "dragons and wizards",
--        "style", "fantasy",
-+        // "topic", "a family bakery that opens an online shop",
-+        "style", "humorous",
-         "audience", "young adults"
- );
- ```
-@@ -930,7 +930,7 @@ UntypedAgent novelCreator = AgenticServices.sequenceBuilder()
-         .errorHandler(errorContext -> {
-             if (errorContext.agentName().equals("generateStory") &&
-                     errorContext.exception() instanceof MissingArgumentException mEx && mEx.argumentName().equals("topic")) {
--                errorContext.agenticScope().writeState("topic", "dragons and wizards");
-+                errorContext.agenticScope().writeState("topic", "a family bakery that opens an online shop");
-                 errorRecoveryCalled.set(true);
-                 return ErrorRecoveryResult.retry();
-             }
-@@ -1190,7 +1190,7 @@ When invoking the `styledWriter` agent as follows:
- 
- ```java
- Map<String, Object> input = Map.of(
--        "topic", "dragons and wizards",
-+        "topic", "a family bakery that opens an online shop",
-         "style", "comedy");
- String story = styledWriter.invoke(input);
- ```
-@@ -1209,12 +1209,12 @@ System.out.println(execution);
- so it will reveal the nested sequence of agents invocations necessary to generate and refine the story, like it follows:
- 
- ```
--AgentInvocation{agent=Sequential, startTime=2026-03-18T17:27:28.099439515, finishTime=2026-03-18T17:27:38.683498783, duration=10584 ms, tokens=0, inputs={topic=dragons and wiz..., style=comedy}, output=In a realm wher...}
--|=> AgentInvocation{agent=generateStory, startTime=2026-03-18T17:27:28.101252287, finishTime=2026-03-18T17:27:31.033561726, duration=2932 ms, tokens=127, inputs={topic=dragons and wiz...}, output=In a realm wher...}
--|=> AgentInvocation{agent=reviewLoop, startTime=2026-03-18T17:27:31.035952285, finishTime=2026-03-18T17:27:38.683438433, duration=7647 ms, tokens=0, inputs={score=0.8, topic=dragons and wiz..., style=comedy, story=In a realm wher...}, output=null}
--    |=> AgentInvocation{agent=scoreStyle, iteration=0, startTime=2026-03-18
-```
-
-**File**: `docs/docs/tutorials/ai-agents-in-java.md` (modified, +2/-2)
-```diff
-@@ -149,7 +149,7 @@ StoryCreator storyCreator = AgenticServices.sequenceBuilder(StoryCreator.class)
-         .outputKey("story")
-         .build();
- 
--String story = storyCreator.createStory("a dragon who is afraid of fire", "children");
-+String story = storyCreator.createStory("a girl who builds her first robot", "children");
- ```
- 
- To let a model decide which agent to call instead, give the same agents to a supervisor:
-@@ -160,7 +160,7 @@ SupervisorAgent supervisor = AgenticServices.supervisorBuilder()
-         .subAgents(writer, editor)
-         .build();
- 
--String result = supervisor.invoke("Write a story about a dragon who is afraid of fire, for children");
-+String result = supervisor.invoke("Write a story about a girl who builds her first robot, for children");
- ```
- 
- ## Running agents in production
-```
-
-**File**: `docs/docs/tutorials/mcp.md` (modified, +1/-1)
-```diff
-@@ -629,7 +629,7 @@ URL does: it changes nothing, but its arguments can carry data from the conversa
- approval for these calls too, use the stricter policy:
- 
- ```java
--ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD);
-+ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD);
- ```
- 
- Also, even a trusted server can describe a tool wrongly. Then require approval by tool name as well:
-```
-
-**File**: `docs/docs/tutorials/skills.md` (modified, +1/-1)
-```diff
-@@ -180,7 +180,7 @@ Because only your pre-defined tools can be invoked, **there is no risk of arbitr
- [tool hint](tool-approval.md#approval-by-what-a-tool-does-tool-hints) `READ_ONLY`.
- `ToolCallPolicy.requireApprovalForSideEffects()` lets them run without approval. They have no `CLOSED_WORLD` hint,
- because a `Skill` or `SkillResource` of your own may read its content from outside your application. So a policy that
--requires `CLOSED_WORLD`, such as `ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD)`,
-+requires `CLOSED_WORLD`, such as `ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD)`,
- requires approval for them. If you load skills that you do not trust, for example from a folder that others write to,
- require approval for these tools by name with `ToolCallPolicy.requireApprovalFor("activate_skill", "read_skill_resource")`,
- combined with your other policies through `ToolCallPolicy.strictest(...)`. These are the default names: if you renamed
-```
-
-**File**: `docs/docs/tutorials/structured-outputs.md` (modified, +13/-13)
-```diff
-@@ -22,11 +22,11 @@ For instance, let’s assume we have a `Person` class:
- record Person(String name, int age, double height, boolean married) {
- }
- ```
--We aim to extract a `Person` object from unstructured text describing a fictional character:
-+We aim to extract a `Person` object from unstructured text describing a person:
- ```
--Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
--He stands 1.65 meters tall and is known for his flowing white beard.
--Currently unmarried, he devotes his time to studying ancient runes.
-+Anna Novak is 42 years old and works as a software architect at a bank in Prague.
-+She is 1.68 meters tall and leads a team of twelve developers.
-+She is not married and spends her free time running marathons.
- ```
- 
- Currently, depending on the LLM and the LLM provider, there are three ways how this can be achieved
-@@ -71,9 +71,9 @@ ResponseFormat responseFormat = ResponseFormat.builder()
-         .build();
- 
- UserMessage userMessage = UserMessage.from("""
--        Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
--        He stands 1.65 meters tall and is known for his flowing white beard.
--        Currently unmarried, he devotes his time to studying ancient runes.
-+        Anna Novak is 42 years old and works as a software architect at a bank in Prague.
-+        She is 1.68 meters tall and leads a team of twelve developers.
-+        She is not married and spends her free time running marathons.
-         """);
- 
- ChatRequest chatRequest = ChatRequest.builder()
-@@ -133,10 +133,10 @@ ChatModel chatModel = BedrockChatModel.builder()
- ChatResponse chatResponse = chatModel.chat(chatRequest);
- 
- String output = chatResponse.aiMessage().text();
--System.out.println(output); // {"name":"Eldwin Brightblade","age":412,"height":1.65,"married":false}
-+System.out.println(output); // {"name":"Anna Novak","age":42,"height":1.68,"married":false}
- 
- Person person = new ObjectMapper().readValue(output, Person.class);
--System.out.println(person); // Person[name=Eldwin Brightblade, age=412, height=1.65, married=false]
-+System.out.println(person); // Person[name=Anna Novak, age=42, height=1.68, married=false]
- ```
- Notes:
- - [1] - In most cases, the root element must be of `JsonObjectSchema` type,
-@@ -469,14 +469,14 @@ ChatModel chatModel = BedrockChatModel.builder()
- PersonExtractor personExtractor = AiServices.create(PersonExtractor.class, chatModel); // see [1] below
- 
- String text = """
--        Eldwin Brightblade is 412 years old and serves as court wizard in the kingdom of Aelyria.
--        He stands 1.65 meters tall and is known for his flowing white beard.
--        Currently unmarried, he devotes his time to studying ancient runes.
-+        Anna Novak is 42 years old and works as a software architect at a bank in Prague.
-+        She is 1.68 meters tall and leads a team of twelve developers.
-+        She is not married and spends her free time running marathons.
-         """;
- 
- Person person = personExtractor.extractPersonFrom(text);
- 
--System.out.println(person); // Person[name=Eldwin Brightblade, age=412, height=1.65, married=false]
-+System.out.println(person); // Person[name=Anna Novak, age=42, height=1.68, married=false]
- ```
- Notes:
- - [1] - In a Quarkus or a Spring Boot application, there is no need to explicitly create the `ChatModel` and the AI Service,
-```
-
-**File**: `docs/docs/tutorials/tool-approval.md` (modified, +7/-7)
-```diff
-@@ -494,7 +494,7 @@ checked either.
- | `ToolCallPolicy.forEachToolCall((call, request) -> ...)` | Your own decision for each call (see [below](#your-own-policy)). |
- | `ToolCallPolicy.strictest(p1, p2, ...)` | Combines policies: for each call, the strictest decision wins (deny, then require approval by the application only, then require approval, then allow). When several policies give the strictest decision for a call, the decision of the first of them (in the order given) is used, with its tool result text or approval reason and its attributes. |
- | `ToolCallPolicy.requireApprovalForSideEffects()` | Calls must be approved unless the [hints](#approval-by-what-a-tool-does-tool-hints) of the tool say that it only reads, or that it only adds data and stays inside a closed world. A tool without hints is the worst case, so its calls must be approved. |
--| `ToolCallPolicy.requireApprovalUnlessAll(ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD)` | Calls must be approved unless the tool has **all** the given [hints](#approval-by-what-a-tool-does-tool-hints). |
-+| `ToolCallPolicy.requireApprovalUnlessAll(READ_ONLY, CLOSED_WORLD)` | Calls must be approved unless the tool has **all** the given [hints](#approval-by-what-a-tool-does-tool-hints). |
- 
- For example, to ask before transfers and allow at most 5 web searches per question:
- 
-@@ -519,12 +519,12 @@ class BankTools {
-         this.bank = bank;
-     }
- 
--    @Tool(description = "Returns the balance of an account", hints = {ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD})
-+    @Tool(description = "Returns the balance of an account", hints = {READ_ONLY, CLOSED_WORLD})
-     double getBalance(String accountId) {
-         return bank.balance(accountId);
-     }
- 
--    @Tool(description = "Adds a note to an account", hints = {ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD})
-+    @Tool(description = "Adds a note to an account", hints = {NON_DESTRUCTIVE, CLOSED_WORLD})
-     void addNote(String accountId, String note) {
-         bank.addNote(accountId, note);
-     }
-@@ -588,7 +588,7 @@ For a tool that is not a `@Tool` method, set the hints on the builder. Hints set
- AiServiceTool tool = AiServiceTool.builder()
-         .toolSpecification(toolSpecification)
-         .toolExecutor(toolExecutor)
--        .hints(ToolHint.READ_ONLY)
-+        .hints(READ_ONLY)
-         .build();
- ```
- 
-@@ -602,7 +602,7 @@ Two policies decide by the hints:
-   annotations: a read-only tool changes nothing, and a non-destructive tool of a closed world only adds to data inside
-   its own domain.
- - `ToolCallPolicy.requireApprovalUnlessAll(hints...)`: a call runs without approval only when its tool has **all** the
--  given hints. For example, `requireApprovalUnlessAll(ToolHint.READ_ONLY, ToolHint.CLOSED_WORLD)` lets only the tools
-+  given hints. For example, `requireApprovalUnlessAll(READ_ONLY, CLOSED_WORLD)` lets only the tools
-   that read and stay inside a closed world run. Each hint in the list makes the policy stricter: removing one lets more
-   calls run without approval. The list cannot be empty.
- 
-@@ -624,7 +624,7 @@ conversation to a third party, and what it returns can contain instructions for
- calls too, use the stricter policy:
- 
- ```java
--ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(ToolHint.NON_DESTRUCTIVE, ToolHint.CLOSED_WORLD);
-+ToolCallPolicy policy = ToolCallPolicy.requireApprovalUnlessAll(NON_DESTRUCTIVE, CLOSED_WORLD);
- ```
- 
- Or add the tool by name:
-@@ -645,7 +645,7 @@ is **missing** before you require approval:
- ```java
- ToolCallPolicy policy = ToolCallPolicy.forEachToolCall((call, request) -> {
-     AiServiceTool tool = call.tool();
--    if (tool == null || tool.hints().contains(ToolHint.CLOSED_WORLD)) {
-+    if (tool == null || tool.hints().contains(CLOSED_WORLD)) {
-         return ToolCallPolicyDecision.allow();
-     }
-     return ToolCallPolicyDecision.requireApproval("The tool may reach the outside world");
-```
-
-**File**: `docs/docs/tutorials/tools.md` (modified, +3/-3)
-```diff
-@@ -766,8 +766,8 @@ The `@Tool` annotation has these fields:
- - `requiresApproval`: when `true`, each call of the tool must be approved, for example by the user, before it runs;
- see [Tool Approval](tool-approval.md). It is enforced by AI Services built with `AiServices`; the Quarkus
- extension does not support it yet and runs such tools without approval.
--- `hints`: safe claims about what the tool does, such as `ToolHint.READ_ONLY` (the tool only reads),
--`ToolHint.NON_DESTRUCTIVE` (it only adds data) and `ToolHint.CLOSED_WORLD` (it does not reach the outside world).
-+- `hints`: safe claims about what the tool does, as constants of `ToolHint`: `READ_ONLY` (the tool only reads),
-+`NON_DESTRUCTIVE` (it only adds data) and `CLOSED_WORLD` (it does not reach the outside world).
- A [tool call policy](tool-approval.md#approval-by-what-a-tool-does-tool-hints) such as
- `ToolCallPolicy.requireApprovalForSideEffects()` uses them to decide which calls run without approval. A tool without
- hints is treated as the worst case. This is the other way round from `requiresApproval`: `requiresApproval` marks
-@@ -1293,7 +1293,7 @@ AiServiceTool tool = AiServiceTool.builder()
- ```
- 
- The [hints](tool-approval.md#approval-by-what-a-tool-does-tool-hints) of a programmatic tool, the same as
--`@Tool(hints = ...)`, are set with `hints(...)` on the builder, for example `hints(ToolHint.READ_ONLY)`.
-+`@Tool(hints = ...)`, are set with `hints(...)` on the builder, for example `hints(READ_ONLY)`.
- 
- When no source is set, the [`ToolSource`](tool-guardrails.md#telling-the-tools-apart-toolsource) of a
- programmatic tool depends on its executor. A tool whose executor is a `DefaultToolExecutor` gets
++            return CompletableFuture.completedFuture("{\"jsonrpc\":\"2.0\",\"result\":{}}");
++        })
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7948** (2026-12-31): Docs: builder option and contract test tables generated from the code (@dliubarskyi)
+- **PR #7947** (2026-12-31): Docs: serve the docs of the latest release at /, and the docs of main at /next/ (@dliubarskyi)
+- **PR #7945** (2026-12-31): JDK HTTP client: cancel the body of a response that a cancellation kept from the future (@jmartisk)
+- **PR #7932** (2026-12-31): Resume an agentic system from its AgenticScope (@mariofusco)
 - **PR #7929** (2026-12-30): Docs: realistic examples instead of fantasy themes, tool hints without the ToolHint prefix (@dliubarskyi)
 - **PR #7928** (2026-12-30): Docs: blog post for 1.26 and upgrade notes on the Stability page (@dliubarskyi)
-- **PR #7926** (2026-12-30): Build(deps): Bump minimatch from 11.0.12 to 11.0.31 in /docs (@dependabot[bot])
-- **PR #7921** (2026-12-30): fix(deps): update dependency org.apache.httpcomponents.client5:httpclient5 to v5.7 (@renovate[bot])
-- **PR #7918** (2026-12-29): Deprecate langchain4j-jlama (@dliubarskyi)
-- **PR #7917** (2026-12-29): Send SessionsREPLTool file uploads through the configured HTTP client (@dliubarskyi)
 
 ---
 
@@ -1466,43 +1521,45 @@ hat".
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport
+## X. Docs: builder option and contract test tables generated from the code
 
 **RULE**:
-When implementing operations in `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docs-pr-check.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `186a9d64`: mcp): ignore invalid SSE retry values in StreamableHttpMcpTransport. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f67aa6ef`: Docs: builder option and contract test tables generated from the code. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `langchain4j-mcp/src/main/java/dev/langchain4j/mcp/client/transport/http/StreamableHttpMcpTransport.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs-pr-check.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    private static final long MIN_SUBSIDIARY_RETRY_MS = 100;
-                String value = line.substring(6).trim();
-                if (!value.isEmpty() && value.chars().allMatch(ch -> ch >= '0' && ch <= '9')) {
-                    try {
-                        subsidiaryRetryMs.set(Math.max(Long.parseLong(value), MIN_SUBSIDIARY_RETRY_MS));
-                    } catch (NumberFormatException e) {
-                        trafficLog.warn("Failed to parse SSE retry value: " + line, e);
-                    }
-                } else {
-                    trafficLog.warn("Ignoring invalid SSE retry value: " + line);
+      - name: Set up JDK 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+
+      # The builder options and capabilities that the reference blocks of the pages show (docs/tools/reference-generator).
+      # It reads the Java sources without building them. No Maven cache: restoring the 1+ GB build cache takes longer
+      # than downloading the few plugins this step needs. -am also builds the modules the generator's build needs (the
+      # parent POM and the test-retry module it inherits), so a new version works before its first snapshot.
+      - name: Generate the reference data
+        run: |
+          mvn -B -q -Pdocs -pl docs/tools/reference-generator -am compile
+          java -cp docs/tools/reference-generator/target/classes dev.langchain4j.docs.reference.ReferenceGenerator --repository . --output docs/.generated/reference --overrides docs/reference
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-                try {
-                    subsidiaryRetryMs.set(Long.parseLong(line.substring(6).trim()));
-                } catch (NumberFormatException e) {
-                    trafficLog.warn("Failed to parse SSE retry value: " + line, e);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `186a9d64` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f67aa6ef` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

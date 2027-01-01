@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T17:57:36.238Z",
+  "last_updated": "2027-01-01T18:17:16.544Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "5c3aaf253746134ff6116872dd2868b60d345703ba856b9f45e79336cb1a8a84",
-      "verified_at": "2027-01-01T17:04:50.261Z",
+      "content_hash": "d966b5ad8cdee4ccc97a4bbb63cbb3397d7e3f5f03bb9156e005a63f6a20bc22",
+      "verified_at": "2027-01-01T18:17:16.543Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T17:04:50.261Z"
+      "last_updated": "2027-01-01T18:17:16.543Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4552,14 +4552,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-michael-a-kuykendall-shimmy",
-      "content_hash": "8e3a6872ae91976c15cdc66aada67d472402c256d45d7ad938c61a0673242270",
-      "verified_at": "2026-11-13T09:31:25.221Z",
+      "content_hash": "81e3aaedeee70fff4c62352186258edf5a3ee20a679b0e28161bca0fe48c2ca8",
+      "verified_at": "2027-01-01T18:17:00.867Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-13T09:31:25.221Z"
+      "last_updated": "2027-01-01T18:17:00.867Z"
     },
     "infinitered/reactotron": {
       "repository": "infinitered/reactotron",
@@ -11077,14 +11077,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "a76af871e3afef465d41ab3643d3742e63a25b98c1f628bb80f3f6e3f811734f",
-      "verified_at": "2026-12-31T06:10:36.050Z",
+      "content_hash": "da0c7c20d100ada38d674ca6f210b259646ce8af763ca9af1378c311d7add2e9",
+      "verified_at": "2027-01-01T18:17:13.792Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T06:10:36.050Z"
+      "last_updated": "2027-01-01T18:17:13.792Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -21382,14 +21382,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "58776e407e9ac78d7dc6a977b2f4b09e1bc57d4c28c8b5369178409ed84d0048",
-      "verified_at": "2026-12-18T08:31:23.479Z",
+      "content_hash": "c83124b6ea55fc7b4180cda7209e321e93a40763ff90781cd1bd136154e4a46b",
+      "verified_at": "2027-01-01T18:16:59.084Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T08:31:23.479Z"
+      "last_updated": "2027-01-01T18:16:59.084Z"
     },
     "OpenUncensored/Qwen4-35B-A3B-Uncensored": {
       "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",

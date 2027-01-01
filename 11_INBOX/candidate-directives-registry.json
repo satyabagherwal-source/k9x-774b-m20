@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T17:57:47.222Z",
+  "last_updated": "2027-01-01T18:17:30.093Z",
   "directives": [
     {
       "id": "CD-001",
@@ -214474,6 +214474,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4A9450-include-required-har-content-fields-for-.md",
       "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-EZZU",
+      "directive_title": "Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 req",
+      "source_repo": "michael-a-kuykendall-shimmy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EZZU-point-homebrew-and-scoop-at-verified-2-7-0-archives-and-document-linux-arm64-req.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ERGP",
+      "directive_title": "builder option and contract test tables generated from the code",
+      "source_repo": "langchain4j/langchain4j",
+      "source_commit": "f67aa6ef",
+      "staged_file": "11_INBOX/candidate-directives/CD-ERGP-builder-option-and-contract-test-tables-generated-from-the-code.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ETL9",
+      "directive_title": "Add ARC dataset for puzzle 007bbfb7",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "25b2b78c",
+      "staged_file": "11_INBOX/candidate-directives/CD-ETL9-add-arc-dataset-for-puzzle-007bbfb7.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-CC48B0",
+      "directive_title": "Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 req",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "michael-a-kuykendall-shimmy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CC48B0-point-homebrew-and-scoop-at-verified-2-7.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-F3L9",
+      "directive_title": "Docs: builder option and contract test tables generated from the code",
+      "source_repo": "langchain4j-langchain4j-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F3L9-docs-builder-option-and-contract-test-tables-generated-from-the-code.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
     }
   ]
 }

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-A1RN",
-    "timestamp": "2026-12-30T16:46:15.155Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "710e4dffc211c5d7fb06852f4771353739f544536095002785b94aa7bcf27dd8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-A2E1",
-    "timestamp": "2026-12-30T16:46:15.961Z",
-    "repository": "DefGuard/defguard",
-    "learningId": "learn-github-defguard-defguard",
-    "contentHash": "b71c231ecd9ce90bb163a5a9e9527a0d954ab4c0b7b1a3af3791bf236762a7c5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-74R9",
-    "timestamp": "2026-12-30T17:11:58.677Z",
-    "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-    "contentHash": "909c1e913dcea21b4c0bc4572651030affaa5fb9235384c5aa8f6b8b2281f293",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-7HMA",
-    "timestamp": "2026-12-30T17:12:15.346Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "fd14dbb8afc560501077a5889ccda3eb298985c7d5d7ac7555bd8684b92faa71",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-7IHM",
     "timestamp": "2026-12-30T17:12:16.474Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7430,66 @@
     "repository": "mitmproxy/mitmproxy",
     "learningId": "learn-github-mitmproxy-mitmproxy",
     "contentHash": "d601a9fa6181d21489dda5f96a4629d1ebede7a7bc74bc20c8d3b280498155a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-EFNC",
+    "timestamp": "2027-01-01T18:16:59.064Z",
+    "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+    "contentHash": "c83124b6ea55fc7b4180cda7209e321e93a40763ff90781cd1bd136154e4a46b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-EH0V",
+    "timestamp": "2027-01-01T18:17:00.847Z",
+    "repository": "Michael-A-Kuykendall/shimmy",
+    "learningId": "learn-github-michael-a-kuykendall-shimmy",
+    "contentHash": "81e3aaedeee70fff4c62352186258edf5a3ee20a679b0e28161bca0fe48c2ca8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-EQZX",
+    "timestamp": "2027-01-01T18:17:13.773Z",
+    "repository": "langchain4j/langchain4j",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "da0c7c20d100ada38d674ca6f210b259646ce8af763ca9af1378c311d7add2e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-ET4A",
+    "timestamp": "2027-01-01T18:17:16.522Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "d966b5ad8cdee4ccc97a4bbb63cbb3397d7e3f5f03bb9156e005a63f6a20bc22",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

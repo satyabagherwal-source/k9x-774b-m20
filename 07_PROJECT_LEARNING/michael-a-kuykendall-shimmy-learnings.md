@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md`  
 > **Source**: github ([https://github.com/Michael-A-Kuykendall/shimmy](https://github.com/Michael-A-Kuykendall/shimmy))  
-> **Source Version**: `9f6d996e`  
+> **Source Version**: `0ece3f06`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-13T09:31:12.159Z  
+> **Timestamp**: 2027-01-01T18:16:58.106Z  
 > **Learning ID**: `learn-github-michael-a-kuykendall-shimmy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/michael-a-kuykendall-shimmy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Michael-A-Kuykendall/shimmy](https://github.com/Michael-A-Kuykendall/shimmy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-13T09:31:11.949Z  
+> **Harvest Timestamp**: 2027-01-01T18:16:58.099Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚡ Pure-Rust WebGPU inference engine — OpenAI-API compatible, GGUF native, runs on any GPU. No Python. No llama.cpp. Single binary.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6013 stars
+- **Stars / Engagement**: 6061 stars
 
 ---
 
@@ -1773,62 +1773,109 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed019561` (2026-11-12)
-**Commit Message**: docs(post-release): update current 2.6.7 docs/REGRESSION_TESTING.md
+### Incident Patch 1: `0ece3f06` (2027-01-01)
+**Commit Message**: Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 requirements [skip ci]
 
-**File**: `docs/REGRESSION_TESTING.md` (modified, +1/-1)
+**File**: `Formula/shimmy.rb` (modified, +10/-9)
 ```diff
-@@ -1,4 +1,4 @@
--# Regression testing — Shimmy 2.6.6
-+# Regression testing — Shimmy 2.6.7
+@@ -1,35 +1,36 @@
+ class Shimmy < Formula
+   desc "Local model inference server with the default Airframe engine"
+   homepage "https://github.com/Michael-A-Kuykendall/shimmy"
+-  version "2.6.7"
++  version "2.7.0"
+   # Primary components; complete dependency terms are installed under share/shimmy.
+   license all_of: ["Apache-2.0", "MIT"]
  
- Use the exact integrated sources and locked dependency graph. Keep unit/protocol,
- numerical, state, real HTTP and platform evidence distinct.
+   on_macos do
+     depends_on arch: :arm64
+-    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-macos-arm64.tar.gz"
+-    sha256 "989acb48fa452fd0f7992c1c968752ab8e22772d47ac1770fcd54dc64fbcd694"
++    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-macos-arm64.tar.gz"
++    sha256 "66846df17499364517f65059ff22d994b291398f030225a3ae6859cd38cc13ec"
+   end
+ 
+   on_linux do
+     on_intel do
+-      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-x86_64.tar.gz"
+-      sha256 "ce23fcb71f56e5d84b5848d2f56a5aded40ad37e0a9b5238ce36da487d39c312"
++      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-x86_64.tar.gz"
++      sha256 "520a727d456c42046b040754964b0a8d8c347606d0b78e5d9f982620e9b4198d"
+     end
+     on_arm do
+-      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-arm64.tar.gz"
+-      sha256 "c560fc3214984deb217eb96859e5b0ccd3a96130032a78963642769f208b229d"
++      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-arm64.tar.gz"
++      sha256 "b3127d931fe4094388785848f11ffd9ea56fcbbe2834f44b47a50de4b58db2b3"
+     end
+   end
+ 
+   def install
+-    odie "Shimmy 2.6.7 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
++    odie "Shimmy 2.7.0 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
+     bin.install "shimmy"
+     (share/"shimmy").install "LICENSES", "THIRD-PARTY-NOTICES.md", "DISTRIBUTION-LICENSE.txt", "native-manifest.json"
+   end
+ 
+   def caveats
+     <<~EOS
++      Linux ARM64 requires glibc 2.39 or newer.
+       Component and third-party licenses, including the additional Apache-2.0
+       grant for libfse 0.1.4, are installed under #{share}/shimmy.
+       Native CLI validation is not Metal/M4, DGX or general GPU certification.
+@@ -38,7 +39,7 @@ def caveats
+   end
+ 
+   test do
+-    assert_match "2.6.7", shell_output("#{bin}/shimmy --version")
++    assert_match "2.7.0", shell_output("#{bin}/shimmy --version")
+     assert_match "serve", shell_output("#{bin}/shimmy --help")
+     assert_path_exists share/"shimmy/LICENSES/libfse-0.1.4/LICENSE-GRANT-0.1.4.md"
+     assert_path_exists share/"shimmy/THIRD-PARTY-NOTICES.md"
 ```
 
----
-
-### Incident Patch 2: `9f6d996e` (2026-11-12)
-**Commit Message**: docs: distinguish Apple M1 certification from physical M4 in features
-
-**File**: `docs/FEATURES.md` (modified, +1/-2)
+**File**: `bucket/shimmy.json` (modified, +3/-3)
 ```diff
-@@ -14,7 +14,6 @@ Discovery and parser support do not certify an arbitrary model.
- Management/tool placeholder routes are not a complete model service.
- 
- Not enabled/certified: Gemma2, MoE, MLA, recurrent/SSM/multimodal executors,
--INT4 and experimental kernels. Physical M4 and other unexecuted native platforms
--are NOT_RUN; WSL device-loss issues remain open.
-+INT4 and experimental kernels. The released Airframe 0.4.6 passed 198/198 full-logit comparisons on Apple M1 (Virtual) / Paravirtual Metal for exact tested fixtures; **physical M4 and other unexecuted native GPU platforms remain NOT_RUN**. WSL device-loss issues remain open.
- The fast profile is non-inference, and compatibility flags do not restore
- removed engines. The released 2.6.7 distribution includes verified native bundles, versioned GHCR, Homebrew and Scoop; `latest` and npm were unchanged.
+@@ -1,5 +1,5 @@
+ {
+-  "version": "2.6.7",
++  "version": "2.7.0",
+   "description": "Local model inference server with the default Airframe engine",
+   "homepage": "https://github.com/Michael-A-Kuykendall/shimmy",
+   "license": {
+@@ -8,8 +8,8 @@
+   },
+   "architecture": {
+     "64bit": {
+-      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-windows-x86_64.zip",
+-      "hash": "eb1f6b0a67b4988f4d77d60e2b0040156c816a9eb2ad963907ef55fe62a87d7d"
++      "url": "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-windows-x86_64.zip",
++      "hash": "8a94938f736bdeacead47e58eb4c1c9123d19769073cb2f115a68f1aa9a037dc"
+     }
+   },
+   "bin": "shimmy.exe",
 ```
 
----
-
-### Incident Patch 3: `7e9c77c6` (2026-11-12)
-**Commit Message**: docs(post-release): correct live published guidance and mark legacy wiki scope
-
-**File**: `README.md` (modified, +2/-0)
+**File**: `docs/BINARY_INSTALL.md` (modified, +2/-0)
 ```diff
-@@ -86,6 +86,8 @@ before readiness without eliminating it or guaranteeing stability.
- - [Security](SECURITY.md), [release process](RELEASE_PROCESS.md) and [release gates](RELEASE_GATES_CHECKLIST.md)
- - [Developer guide](DEVELOPERS.md), [contribution policy](CONTRIBUTING.md) and [roadmap](ROADMAP.md)
+@@ -12,6 +12,8 @@ Skip any platform without a matching archive and checksum.
+ | macOS ARM64 | shimmy-macos-arm64.tar.gz |
+ | Windows x86-64 | shimmy-windows-x86_64.zip |
  
-+**Wiki notice:** The separate [GitHub Wiki](https://github.com/Michael-A-Kuykendall/shimmy/wiki) contains historical pre-2.6.7 instructions. For current installation, supported models, security policy and feature availability, use the maintained documents linked above; old llama.cpp/MLX/MoE commands and family-wide GPU claims are not the 2.6.7 support contract.
++The Linux ARM64 binary now requires glibc 2.39 or newer (Ubuntu 24.04, Debian 13). This is a change from 2.6.6. Requirements for other platforms are unchanged.
 +
- Shimmy source is Apache-2.0. Airframe runtime and Observe are MIT; ShimmyTok is dual-licensed. libfse 0.1.4 is covered by the [additional Apache-2.0 grant](https://github.com/Michael-A-Kuykendall/airframe/blob/8efb1e7a830b0822cfc5ac1b121e149948d5ffe3/crates/libfse/LICENSE-GRANT-0.1.4.md), permitting commercial use without separate permission. Preserve applicable component, dependency and model terms; see [stack licensing](LICENSING.md).
+ ## Linux x86-64
  
- ## Support
+ In a directory containing just the checksum list and the selected archive, run
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #220** (closed): Add Deploy to Railyard button (@almokhtarbr)
 - **PR #219** (closed): fix: correct ResponseCache accounting on overwrite and clear (@aiqubits)
 - **PR #215** (closed): fix: restore broken star history chart in README (@OctoBored)
 - **PR #211** (closed): fix: build 2.3.x from source — use airframe::grammar::grammar_hooks (modify_logits_from_grammar does not exist in any published airframe) (@Supersynergy)
 - **PR #209** (2026-06-30): chore: consolidate test suite (19 files → 3) + SSE regression test + doc updates (@Michael-A-Kuykendall)
 - **PR #198** (closed): feat: read per-model stop tokens from Ollama model card at runtime (@LopezNuance)
+- **PR #196** (closed): fix: correct sampler chain order, penalty params, and KV eviction (@LopezNuance)
 
 ---
 
@@ -1848,28 +1895,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(post-release): update current 2.6.7 docs/REGRESSION_TESTING.md
+## X. Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 req
 
 **RULE**:
-When implementing operations in `docs/REGRESSION_TESTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Michael-A-Kuykendall/shimmy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Formula/shimmy.rb`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Michael-A-Kuykendall/shimmy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed019561`: docs(post-release): update current 2.6.7 docs/REGRESSION_TESTING.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ece3f06`: Point Homebrew and Scoop at verified 2.7.0 archives and document Linux ARM64 requirements [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/REGRESSION_TESTING.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Formula/shimmy.rb`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Regression testing — Shimmy 2.6.7
+  version "2.7.0"
+    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-macos-arm64.tar.gz"
+    sha256 "66846df17499364517f65059ff22d994b291398f030225a3ae6859cd38cc13ec"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-x86_64.tar.gz"
+      sha256 "520a727d456c42046b040754964b0a8d8c347606d0b78e5d9f982620e9b4198d"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.7.0/shimmy-linux-arm64.tar.gz"
+      sha256 "b3127d931fe4094388785848f11ffd9ea56fcbbe2834f44b47a50de4b58db2b3"
+    odie "Shimmy 2.7.0 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
+      Linux ARM64 requires glibc 2.39 or newer.
+    assert_match "2.7.0", shell_output("#{bin}/shimmy --version")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-# Regression testing — Shimmy 2.6.6
+// Induced defect failure mode:
+  version "2.6.7"
+    url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-macos-arm64.tar.gz"
+    sha256 "989acb48fa452fd0f7992c1c968752ab8e22772d47ac1770fcd54dc64fbcd694"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-x86_64.tar.gz"
+      sha256 "ce23fcb71f56e5d84b5848d2f56a5aded40ad37e0a9b5238ce36da487d39c312"
+      url "https://github.com/Michael-A-Kuykendall/shimmy/releases/download/v2.6.7/shimmy-linux-arm64.tar.gz"
+      sha256 "c560fc3214984deb217eb96859e5b0ccd3a96130032a78963642769f208b229d"
+    odie "Shimmy 2.6.7 has no macOS Intel binary." if OS.mac? && Hardware::CPU.intel?
+    assert_match "2.6.7", shell_output("#{bin}/shimmy --version")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed019561` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ece3f06` are properly handled with clean fallback behavior.

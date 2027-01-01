@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T17:57:36.232Z",
-  "total_cycles_completed": 21948,
-  "total_learnings_persisted": 21948,
-  "total_rules_promoted": 18377,
+  "last_updated": "2027-01-01T18:17:16.539Z",
+  "total_cycles_completed": 21952,
+  "total_learnings_persisted": 21952,
+  "total_rules_promoted": 18380,
   "history": [
-    {
-      "timestamp": "2026-12-31T22:54:13.797Z",
-      "repository": "MobileNativeFoundation/Store",
-      "learningId": "learn-github-mobilenativefoundation-store",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T23:13:47.816Z",
-      "repository": "AngelSlim/Hy4-flash-GGUF",
-      "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T23:30:12.831Z",
-      "repository": "apple/DepthPro2",
-      "learningId": "learn-huggingface-apple-depthpro2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T23:30:16.607Z",
-      "repository": "agent-of-empires/agent-of-empires",
-      "learningId": "learn-github-agent-of-empires-agent-of-empires",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T23:30:30.949Z",
       "repository": "apache/shardingsphere",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-01T17:57:36.232Z",
       "repository": "mitmproxy/mitmproxy",
       "learningId": "learn-github-mitmproxy-mitmproxy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T18:16:59.080Z",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T18:17:00.863Z",
+      "repository": "Michael-A-Kuykendall/shimmy",
+      "learningId": "learn-github-michael-a-kuykendall-shimmy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T18:17:13.788Z",
+      "repository": "langchain4j/langchain4j",
+      "learningId": "learn-github-langchain4j-langchain4j",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T18:17:16.539Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

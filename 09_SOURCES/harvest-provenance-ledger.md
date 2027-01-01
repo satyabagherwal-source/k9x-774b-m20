@@ -23453,3 +23453,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-medgemma-2-e4b-it` | `https://huggingface.co/google/medgemma-2-E4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2027-01-01T17:57:22.955Z |
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `d0e62e5d` | Multi-dimensional audit evidence | 2027-01-01T17:57:27.006Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `42bdf41b` | Multi-dimensional audit evidence | 2027-01-01T17:57:36.223Z |
+| `learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2027-01-01T18:16:59.071Z |
+| `learn-github-michael-a-kuykendall-shimmy` | `https://github.com/Michael-A-Kuykendall/shimmy` | `0ece3f06` | Multi-dimensional audit evidence | 2027-01-01T18:17:00.855Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `f67aa6ef` | Multi-dimensional audit evidence | 2027-01-01T18:17:13.780Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `25b2b78c` | Multi-dimensional audit evidence | 2027-01-01T18:17:16.530Z |

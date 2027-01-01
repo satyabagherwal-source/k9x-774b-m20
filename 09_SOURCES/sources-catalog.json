@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "c7495115",
+    "sourceVersion": "25b2b78c",
     "license": "Apache-2.0",
-    "contentHash": "5c3aaf253746134ff6116872dd2868b60d345703ba856b9f45e79336cb1a8a84",
-    "lastHarvestedAt": "2027-01-01T17:04:50.248Z",
+    "contentHash": "d966b5ad8cdee4ccc97a4bbb63cbb3397d7e3f5f03bb9156e005a63f6a20bc22",
+    "lastHarvestedAt": "2027-01-01T18:17:16.530Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2953,10 +2953,10 @@
     "repository": "Michael-A-Kuykendall/shimmy",
     "platform": "github",
     "sourceUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "sourceVersion": "9f6d996e",
+    "sourceVersion": "0ece3f06",
     "license": "Apache-2.0",
-    "contentHash": "8e3a6872ae91976c15cdc66aada67d472402c256d45d7ad938c61a0673242270",
-    "lastHarvestedAt": "2026-11-13T09:31:25.190Z",
+    "contentHash": "81e3aaedeee70fff4c62352186258edf5a3ee20a679b0e28161bca0fe48c2ca8",
+    "lastHarvestedAt": "2027-01-01T18:17:00.855Z",
     "learningId": "learn-github-michael-a-kuykendall-shimmy"
   },
   "infinitered-reactotron": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "3f5fb68b",
+    "sourceVersion": "f67aa6ef",
     "license": "Apache-2.0",
-    "contentHash": "a76af871e3afef465d41ab3643d3742e63a25b98c1f628bb80f3f6e3f811734f",
-    "lastHarvestedAt": "2026-12-31T06:10:36.037Z",
+    "contentHash": "da0c7c20d100ada38d674ca6f210b259646ce8af763ca9af1378c311d7add2e9",
+    "lastHarvestedAt": "2027-01-01T18:17:13.780Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -14145,8 +14145,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "58776e407e9ac78d7dc6a977b2f4b09e1bc57d4c28c8b5369178409ed84d0048",
-    "lastHarvestedAt": "2026-12-18T08:31:23.468Z",
+    "contentHash": "c83124b6ea55fc7b4180cda7209e321e93a40763ff90781cd1bd136154e4a46b",
+    "lastHarvestedAt": "2027-01-01T18:16:59.071Z",
     "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf"
   },
   "hf-openuncensored-qwen4-35b-a3b-uncensored": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T17:57:47.760Z",
-  "total_records": 5185,
+  "last_updated": "2027-01-01T18:17:30.598Z",
+  "total_records": 5187,
   "domains": {
     "A": {
       "total": 66,
@@ -2823,7 +2823,7 @@
       ]
     },
     "H": {
-      "total": 1433,
+      "total": 1435,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4257,7 +4257,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-sliderforthewin-looped-qwen3-8-27b-learni",
         "DOM-H-8F14326C",
         "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-learnings-core-invarian"
+        "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-learnings-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-learnings-core-i"
       ]
     },
     "I": {
@@ -13646,8 +13648,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "7b2749e4e8d2a956c861259349c3b6b9c9b017d9f6dd342e3cf79ada3a96fa0f",
-      "created_at": "2026-12-31T06:10:37.118Z"
+      "content_hash": "376ea975bd1369c3925c34533ae03e18e777d4c379ef01313ed7d80060c4025c",
+      "created_at": "2027-01-01T18:17:14.912Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -18948,8 +18950,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f07c25f35b4353c79d79ea877dba8f125b0e5890709b695ba23bba7807adee50",
-      "created_at": "2027-01-01T17:04:51.348Z"
+      "content_hash": "2a318c12699c44f32dd2e4bbbb966992d7993f4e57928d5628de49c79fe91da9",
+      "created_at": "2027-01-01T18:17:17.643Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -31727,8 +31729,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "405c1f59efd03c5851b6e81f74ab48a66ffbbb09ff9ad15ee11c3fce077b8ade",
-      "created_at": "2026-12-31T06:10:50.718Z"
+      "content_hash": "f83ff6e8aa6eaeb259779b21bba3eda4ef67b69aa9606eb83dba880d024bb3ee",
+      "created_at": "2027-01-01T18:17:30.598Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -59484,8 +59486,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-research-knowledge-intelligence-orc.md",
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-      "content_hash": "8283d4d0fb4719f369802ad9ba510c22b4659e170dff6a9628c07a0b203744c7",
-      "created_at": "2026-12-04T19:55:08.324Z"
+      "content_hash": "4b52a40b31a22e2f96dfc25cd8a57bde2a6ef4d53531d38e0332667db4ef298f",
+      "created_at": "2027-01-01T18:16:59.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-qwen4-35b-a3b-uncensored-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-qwen4-35b-a3b-uncensored-core-inv",
@@ -59595,8 +59597,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
-      "content_hash": "d29651c6458d038abb61e51e17fb1545e3e8dde6ccf1156f21beaed8c7c000e6",
-      "created_at": "2026-12-04T19:56:27.293Z"
+      "content_hash": "3510d6c3810335669ba19f32ded59a4e27df6cd0d8703e0895662b3d3ae8d4c6",
+      "created_at": "2027-01-01T18:17:27.947Z"
     },
     "DOM-D-88688CB6": {
       "record_id": "DOM-D-88688CB6",
@@ -94827,6 +94829,24 @@
       "repository": "falkordb-falkordb-learnings",
       "content_hash": "3a0ca4396930e1418659b8d985185c32ab6b58654c15c0ce654c0d93dedac848",
       "created_at": "2027-01-01T17:57:43.318Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Michael-A-Kuykendall/shimmy Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-michael-a-kuykendall-shimmy-technical-construction-intelligence-michael-a-kuyken.md",
+      "repository": "Michael-A-Kuykendall/shimmy",
+      "content_hash": "42948ee1e1d9f20365aa9308e91cd80f2369f39310019d3adcceeca977ed0689",
+      "created_at": "2027-01-01T18:17:01.967Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-learnings-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-learnings-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: michael-a-kuykendall-shimmy-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-michael-a-kuykendall-shimmy-learnings-technical-construction-intelligence-michae.md",
+      "repository": "michael-a-kuykendall-shimmy-learnings",
+      "content_hash": "dbd23f2e6e1ba4f5b56397d919032045949ffcb8a73a364dd73861a7758dd357",
+      "created_at": "2027-01-01T18:17:25.945Z"
     }
   }
 }
