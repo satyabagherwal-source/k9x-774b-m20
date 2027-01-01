@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "c439c1d1",
+    "sourceVersion": "c8672f5a",
     "license": "Apache-2.0",
-    "contentHash": "1fa41912e48f3171583264d85993b13aeafecf581a24fdb976ef517a0cced5a0",
-    "lastHarvestedAt": "2026-12-31T16:26:16.144Z",
+    "contentHash": "e4e7b20f92f499293b4bf885ee61c212cac4c8497498d1ca07e43cbbb91f9889",
+    "lastHarvestedAt": "2027-01-01T00:22:59.519Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "cfc46817",
+    "sourceVersion": "9158ef13",
     "license": "MIT",
-    "contentHash": "73631a7869e046ff192b2da1696bc4603d471412ee14db8ded7b1917c781033f",
-    "lastHarvestedAt": "2026-12-24T23:29:51.868Z",
+    "contentHash": "f9d9321f650e732f3b392b4e231fd4f6e2aa4fa13b2b1185b99cd5b8f7db1875",
+    "lastHarvestedAt": "2027-01-01T00:22:56.411Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -13115,8 +13115,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
     "sourceVersion": "hf-unsloth-inkling-2-mini-gguf",
     "license": "Open-Source",
-    "contentHash": "969814e337da5cb84673e5cc77acb0e706cd9667613f236a0bf6ad42e0e1af64",
-    "lastHarvestedAt": "2026-12-17T18:42:33.361Z",
+    "contentHash": "ba4969be126da160bc794c0a4de5d3c385feb69e25d1770d9676468af53d18fc",
+    "lastHarvestedAt": "2027-01-01T00:22:47.524Z",
     "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf"
   },
   "dosco-deeporg": {

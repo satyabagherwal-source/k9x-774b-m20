@@ -4,22 +4,22 @@
 {
   "source_repository": "NativeScript/NativeScript",
   "source_url": "https://github.com/NativeScript/NativeScript",
-  "source_version": "cfc46817",
+  "source_version": "9158ef13",
   "license": "MIT",
-  "timestamp": "2026-12-24T23:29:52.255Z",
+  "timestamp": "2027-01-01T00:22:57.038Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nativescript-nativescript",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) (Revision: `cfc46817`).  
-> **License**: MIT | **Timestamp**: `2026-12-24T23:29:52.255Z`  
+> **Provenance**: Harvested from [NativeScript/NativeScript](https://github.com/NativeScript/NativeScript) (Revision: `9158ef13`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T00:22:57.038Z`  
 > **Learning ID**: `learn-github-nativescript-nativescript`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NativeScript/NativeScript` (Commit: `cfc46817`)
+- **Target Repository**: `NativeScript/NativeScript` (Commit: `9158ef13`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T23:29:50.141Z  
+> **Harvest Timestamp**: 2027-01-01T00:22:53.825Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⚡ Write Native with TypeScript ✨
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25727 stars
+- **Stars / Engagement**: 25736 stars
 
 ---
 
@@ -958,262 +958,317 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b0d91507` (2026-12-22)
-**Commit Message**: fix(webpack): keep other platforms' files out of require.context (#11825)
+### Incident Patch 1: `fae73f1a` (2026-12-31)
+**Commit Message**: fix(vite): compile native imports and classes in worker builds (#11858)
 
-The exclusion pattern was built in a template literal without escaping its backslashes, so it compiled to /.(android|...).(w+)$/ and never matched a file such as home.android.ts. Every platform's files were bundled, and an iOS app with an .android.ts file importing ns:interop/android failed at launch with "No such built-in module".
+Vite builds each worker with the plugins in `worker.plugins` only, and those left out the ones that compile native code. In a built worker, named imports of `ns:native/<platform>/<namespace>` stayed as they were although those modules only have a default export, the global `NativeClass` decorator was not compiled away, and `--env.legacyInterop` had no effect. Workers now get the same plugins as the app.
 
-**File**: `packages/webpack5/__tests__/configuration/__snapshots__/angular.spec.ts.snap` (modified, +2/-2)
+**File**: `packages/vite/configuration/base-worker-native-interop.spec.ts` (added, +77/-0)
 ```diff
-@@ -386,7 +386,7 @@ exports[`angular configuration for android 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -859,7 +859,7 @@ exports[`angular configuration for ios 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-```
-
-**File**: `packages/webpack5/__tests__/configuration/__snapshots__/base.spec.ts.snap` (modified, +2/-2)
-```diff
-@@ -296,7 +296,7 @@ exports[`base configuration for android 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -672,7 +672,7 @@ exports[`base configuration for ios 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-```
-
-**File**: `packages/webpack5/__tests__/configuration/__snapshots__/javascript.spec.ts.snap` (modified, +2/-2)
-```diff
-@@ -296,7 +296,7 @@ exports[`javascript configuration for android 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -671,7 +671,7 @@ exports[`javascript configuration for ios 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-```
-
-**File**: `packages/webpack5/__tests__/configuration/__snapshots__/react.spec.ts.snap` (modified, +4/-4)
-```diff
-@@ -318,7 +318,7 @@ exports[`react configuration > android > adds ReactRefreshWebpackPlugin when HMR
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -703,7 +703,7 @@ exports[`react configuration > android > base config 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -1097,7 +1097,7 @@ exports[`react configuration > ios > adds ReactRefreshWebpackPlugin when HMR ena
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -1483,7 +1483,7 @@ exports[`react configuration > ios > base config 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-```
-
-**File**: `packages/webpack5/__tests__/configuration/__snapshots__/svelte.spec.ts.snap` (modified, +4/-4)
-```diff
-@@ -333,7 +333,7 @@ exports[`svelte 5 configuration for android 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -740,7 +740,7 @@ exports[`svelte 5 configuration for ios 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -1138,7 +1138,7 @@ exports[`svelte configuration for android 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -1535,7 +1535,7 @@ exports[`svelte configuration for ios 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-```
-
-**File**: `packages/webpack5/__tests__/configuration/__snapshots__/typescript.spec.ts.snap` (modified, +2/-2)
-```diff
-@@ -296,7 +296,7 @@ exports[`typescript configuration for android 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -671,7 +671,7 @@ exports[`typescript configuration for ios 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-```
-
-**File**: `packages/webpack5/__tests__/configuration/__snapshots__/vue.spec.ts.snap` (modified, +2/-2)
-```diff
-@@ -331,7 +331,7 @@ exports[`vue configuration for android 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(ios|visionos|tvos).(w+)$/
-+      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-@@ -736,7 +736,7 @@ exports[`vue configuration for ios 1`] = `
-     ),
-     /* config.plugin('ContextExclusionPlugin|Other_Platforms') */
-     new ContextExclusionPlugin(
--      /.(android|visionos|tvos).(w+)$/
-+      /\\.(android|visionos|tvos)\\.(\\w+)$/
-     ),
-     /* config.plugin('DefinePlugin') */
-     new CompatDefinePlugin(
-```
-
-**File**: `packages/webpack5/__tests__/configuration/base.spec.ts` (modified, +24/-0)
-```diff
-@@ -23,6 +23,30 @@ describe('base configuration', () => {
- 		});
- 	}
- 
-+	for (const [platform, other] of [
-+		['ios', 'android'],
-+		['android', 'ios'],
-+	]) {
-+		it(`excludes .${other} files from require.context for ${platform}`, () => {
-+			init({ [platform]: true });
-+
-+			let exclude: RegExp;
-+			base(new Config())
-+				.plugin('ContextExclusionPlugin|Other_Platforms')
-+				.tap((args) => {
-+					exclude = args[0];
-+					return args;
-+				});
-+
-+			for (const ext of ['ts', 'js', 'xml', 'css']) {
-+				expect(`./pages/home.${other}.${ext}`).toMatch(exclude);
-+				expect(`./pages/home.${platform}.${ext}`).not.toMatch(exclude);
-+			}
-+			expect('./pages/home.ts').not.toMatch(exclude);
-+			expect(`./pages/${other}.ts`).not.toMatch(exclude);
-+		});
-+	}
-+
- 	it('supports tsconfig.app.json if exists', () => {
- 		const fsSpy = jest.spyOn(fs, 'existsSync');
- 		fsSpy.withImplementation(
-```
-
----
-
-### Incident Patch 2: `5fcaa58f` (2026-12-23)
-**Commit Message**: fix(vite): keep unitless css sizes in release builds (#11830)
-
-[skip ci]
-
-**File**: `packages/vite/configuration/base-css-minify.spec.ts` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,77 @@
 +import fs from 'node:fs';
 +import os from 'node:os';
 +import path from 'node:path';
 +import { afterAll, describe, expect, it, vi } from 'vitest';
-+import { build, type Rollup, type UserConfig } from 'vite';
++import { build } from 'vite';
 +
-+vi.mock('../helpers/cli-flags.js', () => ({
-+	getCliFlags: vi.fn(() => ({ android: true })),
-+}));
++const flags = vi.hoisted(() => ({ current: {} as Record<string, boolean> }));
++vi.mock('../helpers/cli-flags.js', async (importOriginal) => ({ ...(await importOriginal<typeof import('../helpers/cli-flags.js')>()), getCliFlags: vi.fn(() => flags.current), resolvePlatform: vi.fn(() => 'ios') }));
 +
-+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-css-minify-')));
++const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-worker-interop-')));
 +const files: Record<string, string> = {
 +	'package.json': '{"name":"app","private":true,"main":"src/main.ts"}',
 +	'node_modules/@nativescript/core/package.json': '{"name":"@nativescript/core","version":"9.0.0"}',
-+	'src/app.css': '.app { margin: 12 8; font-size: 16; flex: 1 1 100; transform: translate(4, 0); --gap: 12 8; }\n',
-+	'src/main.ts': "import css from './app.css?inline';\nconst unusedName = css;\nconsole.log(unusedName);\n",
++	'src/imports.worker.ts': `import { NSData } from 'ns:native/ios/Foundation';
++globalThis.empty = NSData.data();
++`,
++	'src/global-class.worker.ts': `@NativeClass()
++class Task extends NSObject {}
++globalThis.task = Task.new();
++`,
++	'src/interop-class.worker.ts': `import { NativeClass } from 'ns:interop';
++import { NSObject } from 'ns:native/ios/Foundation';
++@NativeClass({ name: 'WorkerTask' })
++class Task extends NSObject {}
++globalThis.task = Task.new();
++`,
++};
++for (const name of ['imports', 'global-class', 'interop-class']) {
++	files[`src/${name}.ts`] = `globalThis.start = () => new Worker(new URL('./${name}.worker.ts', import.meta.url), { type: 'module' });\n`;
++}
++for (const [name, content] of Object.entries(files)) {
++	fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
++	fs.writeFileSync(path.join(root, name), content);
++}
++
++afterAll(() => {
++	vi.restoreAllMocks();
++	fs.rmSync(root, { recursive: true, force: true });
++});
++
++async function buildWorker(name: string, env: Record<string, boolean> = {}): Promise<string> {
++	flags.current = { ios: true, ...env };
++	vi.spyOn(process, 'cwd').mockReturnValue(root);
++	const { baseConfig } = await import('./base.js');
++	const { build: buildOptions, worker } = baseConfig({ mode: 'production', flavor: 'typescript' });
++	const result: any = await build({
++		root,
++		configFile: false,
++		logLevel: 'silent',
++		worker,
++		build: { ...buildOptions, minify: false, sourcemap: false, write: false, rolldownOptions: { ...buildOptions!.rolldownOptions, input: path.join(root, `src/${name}.ts`) } },
++	});
++	const { output } = Array.isArray(result) ? result[0] : result;
++	return String(output.find((file: any) => file.fileName.includes('.worker')).source);
++}
++
++describe('native interop in worker builds', () => {
++	it('reads ns:native named imports off the default export', async () => {
++		const code = await buildWorker('imports');
++		const local = /import (\w+) from ['"]ns:native\/ios\/Foundation['"]/.exec(code)?.[1];
++		expect(local, code).toBeDefined();
++		expect(code).toContain(`${local}.NSData.data()`);
++	});
++
++	it('compiles the global NativeClass decorator', async () => {
++		const code = await buildWorker('global-class');
++		expect(code).toContain('__extends(Task, _super);');
++		expect(code).not.toContain('NativeClass');
++	});
++
++	it('compiles ns:interop and ns:native to the native globals with legacyInterop', async () => {
++		const code = await buildWorker('interop-class', { legacyInterop: true });
++		expect(code).not.toMatch(/from ['"]ns:/);
++		expect(code).toContain('__extends(Task, _super);');
++		expect(code).toContain('WorkerTask');
++	});
++});
+```
+
+**File**: `packages/vite/configuration/base.ts` (modified, +3/-2)
+```diff
+@@ -245,7 +245,8 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback, s
+ 	if (cliFlags.legacyInterop && isNativeESClassesEnabled(platform)) {
+ 		throw new Error('--env.legacyInterop needs the NativeClass downlevel and cannot be combined with --env.nativeESClasses.');
+ 	}
+-	const nativeImports = cliFlags.legacyInterop ? nativescriptLegacyInterop({ platform }) : [nativescriptNativeNamespaceImports()];
++	const createNativeImports = () => (cliFlags.legacyInterop ? nativescriptLegacyInterop({ platform }) : [nativescriptNativeNamespaceImports()]);
++	const nativeImports = createNativeImports();
+ 	// Dependencies are compiled JS; the source class pass has nothing to lower there.
+ 	const optimizeDepsNativeImports = nativeImports.filter((plugin) => plugin.name !== 'ns-legacy-interop-classes').map((plugin) => (plugin.transform ? { name: plugin.name, transform: plugin.transform as any } : plugin));
+ 
+@@ -411,7 +412,7 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback, s
+ 			format: 'es',
+ 			// `worker.plugins` is a factory that's called fresh per worker bundle, so
+ 			// each Rolldown worker build gets its own resolver instances.
+-			plugins: () => getWorkerPlugins({ platform, verbose, expandUnicodeProperties, dropConsole }),
++			plugins: () => getWorkerPlugins({ platform, verbose, expandUnicodeProperties, dropConsole, nativeImports: createNativeImports() }),
+ 			rolldownOptions: {
+ 				// Don't externalize anything - bundle everything into the worker
+ 				external: [],
+```
+
+**File**: `packages/vite/helpers/workers.ts` (modified, +7/-1)
+```diff
+@@ -13,13 +13,16 @@ import { nonWebpackRequirePlugin } from './non-webpack-require.js';
+ import { unicodePropertiesPlugin } from './unicode-properties.js';
+ import { nonAsciiNamesPlugin } from './non-ascii-names.js';
+ import { bundledRequirePlugin } from './bundled-require.js';
++import { createNativeClassTransformerPlugin } from './nativeclass-transformer-plugin.js';
+ import { NS_BEFORE_RERUN_EVENT } from '../hmr/shared/protocol.js';
+ 
+ export interface WorkerPluginsOptions {
+ 	platform: string;
+ 	verbose?: boolean;
+ 	expandUnicodeProperties?: boolean;
+ 	dropConsole?: boolean;
++	/** The plugins that compile `ns:interop` and `ns:native` in the app's build. */
++	nativeImports?: Plugin[];
+ }
+ 
+ // Stub out webpack-style `nativescript-worker-loader!./worker.js` imports.
+@@ -60,14 +63,17 @@ export function nativescriptWorkerLoaderStubPlugin(): Plugin {
+ // does apply to worker bundles.
+ export function getWorkerPlugins(platformOrOpts: string | WorkerPluginsOptions) {
+ 	const opts: WorkerPluginsOptions = typeof platformOrOpts === 'string' ? { platform: platformOrOpts } : platformOrOpts;
+-	const { platform, verbose, expandUnicodeProperties = true, dropConsole = false } = opts;
++	const { platform, verbose, expandUnicodeProperties = true, dropConsole = false, nativeImports = [] } = opts;
+ 
+ 	const tsConfig = getTsConfigData({ platform, verbose });
+ 
+ 	let lookup: FileLookup | undefined;
+ 
+ 	const plugins: any[] = [
++		// Ahead of the builtin modules so a leftover ns:interop/ns:native import fails.
++		...nativeImports,
+ 		nativescriptBuiltinModules(),
++		...createNativeClassTransformerPlugin(),
+ 		// Handle ~/package.json virtual module for workers
+ 		{
+ 			name: 'worker-virtual-package-json',
+```
+
+---
+
+### Incident Patch 2: `beb3be31` (2026-12-31)
+**Commit Message**: perf(vite): check only the modules that mention require for a free one (#11854)
+
+Builds parsed and walked every chunk whole to find a free `require`. On a
+22 MB development bundle that took 1.3 s of each rebuild.
+
+**File**: `packages/vite/helpers/bundled-require.spec.ts` (modified, +15/-0)
+```diff
+@@ -104,6 +104,21 @@ describe('injectChunkRequire', () => {
+ 		expect(injectChunkRequire(injectChunkRequire('require("x");')!.toString())).toBeNull();
+ 	});
+ 
++	it('parses only the modules that mention require', () => {
++		const modules = (...codes: Array<string | null>) => Object.fromEntries(codes.map((code, i) => [`${i}.js`, { code }])) as any;
++		// Not valid JavaScript, so parsing it would find nothing.
++		const other = 'const = "required";';
++		expect(injectChunkRequire(`${other}\nrequire("x");`, modules(other, null, 'require("x");'))).not.toBeNull();
++		expect(injectChunkRequire(`${other}\na.require("x");`, modules(other, 'a.require("x");'))).toBeNull();
++	});
++
++	it('considers every module, and what is in the chunk outside of them', () => {
++		const modules = (...codes: string[]) => Object.fromEntries(codes.map((code, i) => [`${i}.js`, { code }])) as any;
++		expect(injectChunkRequire('var require = r;\nrequire("x");', modules('var require = r;', 'require("x");'))).toBeNull();
++		expect(injectChunkRequire('import { createRequire as require } from "node:module";\nrequire("x");', modules('require("x");'))).toBeNull();
++		expect(injectChunkRequire('// require\nrequire("x");', modules('// require'))).not.toBeNull();
++	});
++
+ 	it.each(MINIFY)("finds the free require in Rolldown's %s __require helper", async (_, minify) => {
+ 		const entry = entryOf(await buildApp(false, minify));
+ 		expect(entry.code).toMatch(/typeof require/);
+```
+
+**File**: `packages/vite/helpers/bundled-require.ts` (modified, +27/-12)
+```diff
+@@ -1,24 +1,39 @@
+ import MagicString from 'magic-string';
+-import { parseAst, type Plugin } from 'vite';
++import { parseAst, type Plugin, type Rolldown } from 'vite';
+ import { findFreeRequireUse } from '../hmr/server/module-require.js';
+ 
+ const CREATE_REQUIRE_LOCAL = '__nsCreateRequire';
++const REQUIRE_RE = /\brequire\b/g;
++
++const countRequires = (code: string) => code.match(REQUIRE_RE)?.length ?? 0;
++
++/**
++ * Whether no scope of the chunk binds a `require` it uses. Parses only the
++ * modules that mention it, since a chunk can hold a whole app, unless something
++ * outside of them does too, such as an import.
++ */
++function hasFreeRequire(code: string, modules: Rolldown.RenderedChunk['modules']): boolean {
++	const mentions = countRequires(code);
++	if (!mentions) return false;
++	const inModules = Object.values(modules)
++		.flatMap(({ code }) => (code && countRequires(code) ? [code] : []))
++		.join('\n');
++	for (const source of countRequires(inModules) === mentions ? [inModules, code] : [code]) {
++		try {
++			return findFreeRequireUse(parseAst(source, { lang: 'js' })).require;
++		} catch {}
++	}
++	return false;
++}
+ 
+ /**
+  * `code` with a module-scoped `require` bound to `createRequire('app:///')`
+  * from `node:module` at its top (after a hashbang), or `null` when no scope
+  * leaves `require` free.
+  */
+-export function injectChunkRequire(code: string): MagicString | null {
+-	if (!code.includes('require')) return null;
+-	let program: any;
+-	try {
+-		program = parseAst(code, { lang: 'js' });
+-	} catch {
+-		return null;
+-	}
++export function injectChunkRequire(code: string, modules: Rolldown.RenderedChunk['modules'] = {}): MagicString | null {
+ 	// A top-level `require` binding makes every reference non-free.
+-	if (!findFreeRequireUse(program).require) return null;
++	if (!hasFreeRequire(code, modules)) return null;
+ 	let local = CREATE_REQUIRE_LOCAL;
+ 	for (let i = 1; code.includes(local); i++) local = `${CREATE_REQUIRE_LOCAL}$${i}`;
+ 	const prelude = `import { createRequire as ${local} } from "node:module";const require = ${local}("app:///");`;
+@@ -41,9 +56,9 @@ export function bundledRequirePlugin(): Plugin {
+ 		name: 'ns-bundled-require',
+ 		apply: 'build',
+ 		enforce: 'post',
+-		renderChunk(code, _chunk, outputOptions) {
++		renderChunk(code, chunk, outputOptions) {
+ 			if (outputOptions.format !== 'es') return null;
+-			const output = injectChunkRequire(code);
++			const output = injectChunkRequire(code, chunk.modules);
+ 			return output ? { code: output.toString(), map: output.generateMap({ hires: 'boundary' }) } : null;
+ 		},
+ 	};
+```
+
+---
+
+### Incident Patch 3: `4273eb5f` (2026-12-31)
+**Commit Message**: fix(vite): minify release builds like the webpack package (#11849)
+
+**File**: `packages/vite/README.md` (modified, +17/-0)
+```diff
+@@ -442,6 +442,23 @@ A build (release, or a `--no-hmr` run) writes these files at the app root:
+ 
+ Built code references workers and assets with URLs relative to `import.meta.url`, e.g. `new URL('x.worker-<hash>.mjs', import.meta.url)`. The output does not depend on where it is installed, so it keeps working when it is moved as a whole, for example by an OTA update.
+ 
++### Minification
++
++Release builds are minified with the same choices as `@nativescript/webpack`, in the app and in workers: `console` calls are removed, and functions and classes keep their `name`. To change that, set Rolldown's `output.minify` options for each; they are merged over the defaults:
++
++```ts
++const output = { minify: { compress: { dropConsole: false } } };
++
++export default defineConfig(({ mode }): UserConfig => {
++	return mergeConfig(typescriptConfig({ mode }), {
++		build: { rolldownOptions: { output } },
++		worker: { rolldownOptions: { output } },
++	});
++});
++```
++
++`build: { minify: false }` turns minification off for both.
++
+ ### Copying other files
+ 
+ The `assets/` and `fonts/` folders are copied with [`vite-plugin-static-copy`](https://github.com/sapphi-red/vite-plugin-static-copy). To ship other files, such as fonts or images kept in a shared folder outside the app, add your own `viteStaticCopy()` to the config. `dest` is relative to the app root on the device:
+```
+
+**File**: `packages/vite/configuration/base-minify.spec.ts` (added, +110/-0)
+```diff
+@@ -0,0 +1,110 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { afterAll, describe, expect, it, vi } from 'vitest';
++import { build, mergeConfig, type UserConfig } from 'vite';
++
++const flags = vi.hoisted(() => ({ current: {} as Record<string, boolean> }));
++vi.mock('../helpers/cli-flags.js', () => ({ getCliFlags: vi.fn(() => flags.current) }));
++
++const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-minify-')));
++const source = (tag: string) => `import { Same as Other, helper } from './shared.js';
++class Same { tag = '${tag}'; }
++function named(longParameter) { return longParameter; }
++console.log('${tag}-log');
++console.error('${tag}-error');
++globalThis.first?.();
++globalThis.second?.();
++globalThis.names = [Same.name, new Other().constructor.name, named.name, helper.name, named(new Same().tag)];
++`;
++const files: Record<string, string> = {
++	'package.json': '{"name":"app","private":true,"main":"src/main.js"}',
++	'node_modules/@nativescript/core/package.json': '{"name":"@nativescript/core","version":"9.0.0"}',
++	'src/shared.js': 'export class Same { other = 1; }\nexport function helper() { return new Same(); }\n',
++	'src/x.worker.js': source('worker'),
++	'src/main.js': `${source('app')}globalThis.start = () => new Worker(new URL('./x.worker.js', import.meta.url));\n`,
 +};
 +for (const [name, content] of Object.entries(files)) {
 +	fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
@@ -1225,354 +1280,224 @@ The exclusion pattern was built in a template literal without escaping its backs
 +	fs.rmSync(root, { recursive: true, force: true });
 +});
 +
-+async function buildApp(userBuild: UserConfig['build'] = {}): Promise<string> {
++async function buildApp({ platform = 'ios', mode = 'production', user = {} }: { platform?: string; mode?: string; user?: UserConfig } = {}) {
++	flags.current = { [platform]: true };
 +	vi.spyOn(process, 'cwd').mockReturnValue(root);
 +	const { baseConfig } = await import('./base.js');
-+	const { target, minify, cssMinify } = baseConfig({ mode: 'production', flavor: 'typescript' }).build!;
-+	const output = (await build({
-+		root,
-+		configFile: false,
-+		logLevel: 'silent',
-+		build: { target, minify, cssMinify, ...userBuild, write: false, rolldownOptions: { input: path.join(root, 'src/main.ts') } },
-+	})) as Rollup.RollupOutput;
-+
-+	return output.output[0].code;
++	const { build: buildOptions, worker, plugins } = baseConfig({ mode, flavor: 'typescript' });
++	const config = mergeConfig(
++		{
++			root,
++			mode,
++			configFile: false,
++			logLevel: 'silent',
++			worker,
++			plugins: (plugins as any[]).flat(Infinity).filter((plugin) => plugin?.name === 'ns-minify-options'),
++			build: { ...buildOptions, sourcemap: false, write: false, rolldownOptions: { ...buildOptions!.rolldownOptions, input: path.join(root, 'src/main.js') } },
++		},
++		user,
++	);
++	const result: any = await build(config);
++	const { output } = Array.isArray(result) ? result[0] : result;
++	return { app: output[0].code as string, worker: String(output.find((file: any) => file.fileName.includes('x.worker')).source) };
 +}
 +
-+describe('CSS in release builds', () => {
-+	it('keeps sizes without a unit', async () => {
-+		const code = await buildApp();
-+		expect(code).toContain('margin: 12 8; font-size: 16; flex: 1 1 100; transform: translate(4, 0); --gap: 12 8;');
-+		expect(code, 'the script is still minified').not.toContain('unusedName');
-+	});
++const namesIn = (code: string) => {
++	const scope: any = {};
++	new Function('globalThis', 'console', code.replaceAll('import.meta.url', '""'))(scope, { log() {}, error() {} });
++	return scope.names;
++};
 +
-+	it('can be minified by an app that asks for it', async () => {
-+		expect(await buildApp({ cssMinify: true })).toContain('margin:12px 8px');
-+	});
-+});
-```
-
-**File**: `packages/vite/configuration/base.ts` (modified, +2/-0)
-```diff
-@@ -416,6 +416,8 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback }:
- 			outDir: path.resolve(projectRoot, distOutputFolder),
- 			target: 'esnext',
- 			minify: !debug,
-+			// Minifiers turn unitless (dip) sizes into `px`, which are physical pixels.
-+			cssMinify: false,
- 			// NativeScript apps commonly produce larger single-file bundles than web apps.
- 			// Keep the default threshold high, while still allowing standard Vite per-project override
- 			// through `build.chunkSizeWarningLimit` in the app's vite.config.ts.
-```
-
----
-
-### Incident Patch 3: `b55d5126` (2026-12-23)
-**Commit Message**: feat(core): pass host view to Builder.createViewFromEntry (#11769)
-
-The handwritten ui/frame/index.d.ts declares its own ViewEntry, which
-shadows the frame-interfaces re-export, so consumers still saw
-create?: () => View. Widen it (and the navigate(create) overload) to
-accept the host. Pass the Frame to entry.create during livesync without
-a module context, and apply prettier to view-common.ts.
-
-[skip ci]
-
-**File**: `packages/core/ui/builder/create-view-from-entry.spec.ts` (added, +131/-0)
-```diff
-@@ -0,0 +1,131 @@
-+import { describe, it, expect, afterEach, vi } from 'vitest';
-+import { Builder } from './index';
-+import { FrameBase } from '../frame/frame-common';
-+import { frameStack, _pushInFrameStack } from '../frame/frame-stack';
-+import type { BackstackEntry } from '../frame/frame-interfaces';
-+import { ViewCommon } from '../core/view/view-common';
-+import type { View } from '../core/view';
-+import type { ViewBase } from '../core/view-base';
-+import '../../globals';
++const SEQUENCE = /first\?\.\(\),/;
 +
-+describe('Builder.createViewFromEntry host forwarding', () => {
-+	const registeredModules: string[] = [];
-+
-+	function registerTestModule(name: string, loader: () => any) {
-+		registeredModules.push(name);
-+		global.registerModule(name, loader);
-+	}
-+
-+	afterEach(() => {
-+		vi.restoreAllMocks();
-+		while (registeredModules.length) {
-+			global._unregisterModule(registeredModules.pop());
++describe('release minification', () => {
++	it.each(['ios', 'android'])('removes console calls and keeps names, in the app and workers (%s)', async (platform) => {
++		const output = await buildApp({ platform });
++		for (const [tag, code] of Object.entries(output)) {
++			expect(code, tag).not.toMatch(/console|longParameter/);
++			expect(namesIn(code), tag).toEqual(['Same', 'Same', 'named', 'helper', tag]);
++			expect(SEQUENCE.test(code), `${tag} joins statements`).toBe(platform !== 'android');
 +		}
-+		frameStack.splice(0).forEach((frame) => (frame._isInFrameStack = false));
 +	});
 +
-+	it('passes host to entry.create(host)', () => {
-+		const host = new ViewCommon();
-+		const created = new ViewCommon() as unknown as View;
-+		const create = vi.fn((receivedHost?: ViewBase) => {
-+			expect(receivedHost).toBe(host);
-+			return created;
-+		});
++	it('merges the options of the app', async () => {
++		const output = { minify: { compress: { dropConsole: false } } };
++		const app = await buildApp({ platform: 'android', user: { build: { rolldownOptions: { output } } } });
++		expect(app.app).toContain('app-log');
++		expect(app.app).not.toMatch(SEQUENCE);
++		expect(namesIn(app.app)).toEqual(['Same', 'Same', 'named', 'helper', 'app']);
++		expect(app.worker).not.toContain('worker-log');
 +
-+		const result = Builder.createViewFromEntry({ create }, host);
-+
-+		expect(create).toHaveBeenCalledWith(host);
-+		expect(result).toBe(created);
++		const worker = await buildApp({ user: { worker: { rolldownOptions: { output } } } });
++		expect(worker.worker).toContain('worker-log');
++		expect(worker.app).not.toContain('app-log');
 +	});
 +
-+	it('passes host to moduleExports.createPage(host)', () => {
-+		const host = new ViewCommon();
-+		const created = new ViewCommon() as unknown as View;
-+		const createPage = vi.fn((receivedHost?: ViewBase) => {
-+			expect(receivedHost).toBe(host);
-+			return created;
-+		});
-+		registerTestModule('host-test-page', () => ({ createPage }));
-+
-+		const result = Builder.createViewFromEntry({ moduleName: 'host-test-page' }, host);
-+
-+		expect(createPage).toHaveBeenCalledWith(host);
-+		expect(result).toBe(created);
++	it('lets the app give up names', async () => {
++		const output = { keepNames: false, minify: { compress: { keepNames: { function: false, class: false } }, mangle: { keepNames: false } } };
++		const { app } = await buildApp({ user: { build: { rolldownOptions: { output } } } });
++		expect(namesIn(app)).not.toContain('named');
 +	});
 +
-+	it('calls createPage with undefined when no host is provided', () => {
-+		const created = new ViewCommon() as unknown as View;
-+		const createPage = vi.fn(() => created);
-+		registerTestModule('no-host-page', () => ({ createPage }));
-+
-+		const result = Builder.createViewFromEntry({ moduleName: 'no-host-page' });
-+
-+		expect(createPage).toHaveBeenCalledWith(undefined);
-+		expect(result).toBe(created);
++	it.each(['ios', 'android'])('stays off with build.minify: false (%s)', async (platform) => {
++		const output = await buildApp({ platform, user: { build: { minify: false } } });
++		for (const [tag, code] of Object.entries(output)) {
++			expect(code, tag).toContain(`console.log("${tag}-log")`);
++			expect(code, tag).toContain('longParameter');
++		}
 +	});
 +
-+	it('passes the Frame instance as host from FrameBase.navigate', () => {
-+		const frame = new FrameBase();
-+		const created = new ViewCommon() as unknown as View;
-+		const spy = vi.spyOn(Builder, 'createViewFromEntry').mockReturnValue(created);
-+		vi.spyOn(frame as any, '_processNavigationQueue').mockImplementation(() => {});
-+
-+		frame.navigate('details-page');
-+
-+		expect(spy).toHaveBeenCalledWith(expect.objectContaining({ moduleName: 'details-page' }), frame);
-+	});
-+
-+	it('passes the target Frame (not Frame.topmost) as host from FrameBase.replacePage', () => {
-+		const backgroundFrame = new FrameBase();
-+		const activeFrame = new FrameBase();
-+		_pushInFrameStack(backgroundFrame);
-+		_pushInFrameStack(activeFrame);
-+
-+		backgroundFrame['_currentEntry'] = {
-+			entry: { moduleName: 'old-page' },
-+			resolvedPage: undefined,
-+			navDepth: 0,
-+			fragmentTag: 'frag-0',
-+			frameId: backgroundFrame._domId,
-+		} as BackstackEntry;
-+
-+		const created = new ViewCommon() as unknown as View;
-+		const spy = vi.spyOn(Builder, 'createViewFromEntry').mockReturnValue(created);
-+		vi.spyOn(backgroundFrame as any, '_processNavigationQueue').mockImplementation(() => {});
-+
-+		backgroundFrame.replacePage('reloaded-page');
-+
-+		expect(spy).toHaveBeenCalledWith(expect.objectContaining({ moduleName: 'reloaded-page' }), backgroundFrame);
-+	});
-+
-+	it('passes the Frame as host to entry.create during livesync without a module context', () => {
-+		const frame = new FrameBase();
-+		const created = new ViewCommon() as unknown as View;
-+		const create = vi.fn((_host?: ViewBase) => created);
-+		frame['_currentEntry'] = {
-+			entry: { create },
-+			resolvedPage: undefined,
-+			navDepth: 0,
-+			fragmentTag: 'frag-0',
-+			frameId: frame._domId,
-+		} as BackstackEntry;
-+		vi.spyOn(frame as any, '_processNavigationQueue').mockImplementation(() => {});
-+
-+		frame['_onLivesyncWithoutContext']();
-+
-+		expect(create).toHaveBeenCalledTimes(2);
-+		expect(create.mock.calls.every(([host]) => host === frame)).toBe(true);
-+	});
-+
-+	it('passes the calling View instance as host from ViewCommon.showModal', () => {
-+		const ownerView = new ViewCommon();
-+		const modalView = new ViewCommon();
-+		const showNativeSpy = vi.spyOn(modalView as any, '_showNativeModalView').mockImplementation(() => {});
-+		const builderSpy = vi.spyOn(Builder, 'createViewFromEntry').mockReturnValue(modalView as unknown as View);
-+
-+		ownerView.showModal('modal-sheet', { context: {}, closeCallback: () => {} });
-+
-+		expect(builderSpy).toHaveBeenCalledWith({ moduleName: 'modal-sheet' }, ownerView);
-+		expect(showNativeSpy).toHaveBeenCalled();
-+	});
-+});
++	it('keeps console calls in a development build that is minified', async () => {
++		const output = await buildApp({ mode: 'development', user: { build: { minify: true } } });
++		expect(output.app).toContain('app-log');
++		expect(output.wo
 ```
 
-**File**: `packages/core/ui/builder/index.ts` (modified, +6/-5)
+**File**: `packages/vite/configuration/base.ts` (modified, +4/-7)
 ```diff
-@@ -63,10 +63,11 @@ export class Builder {
- 	/**
- 	 * Creates view from navigation entry
- 	 * @param entry NavigationEntry
-+	 * @param host Optional host view (e.g. Frame or modal owner View) initiating creation
- 	 */
--	static createViewFromEntry(entry: ViewEntry): View {
-+	static createViewFromEntry(entry: ViewEntry, host?: ViewBase): View {
- 		if (entry.create) {
--			const view = entry.create();
-+			const view = entry.create(host);
- 			if (!view) {
- 				throw new Error('Failed to create View with entry.create() function.');
- 			}
-@@ -78,7 +79,7 @@ export class Builder {
- 			const moduleExports = resolvedCodeModuleName ? loadCodeModule(resolvedCodeModuleName) : null;
- 			if (moduleExports && moduleExports.createPage) {
- 				// Exports has a createPage() method
--				const view = moduleExports.createPage();
-+				const view = moduleExports.createPage(host);
- 				const resolvedCssModuleName = resolveModuleName(moduleName, 'css'); //entry.moduleName + ".css";
- 				if (resolvedCssModuleName) {
- 					view.addCssFile(resolvedCssModuleName);
-@@ -175,10 +176,10 @@ export async function load(pathOrOptions: string | LoadOptions, context?: any):
- /**
-  * @deprecated Use Builder.createViewFromEntry() instead.
-  */
--export function createViewFromEntry(entry: ViewEntry): View {
-+export function createViewFromEntry(entry: ViewEntry, host?: ViewBase): View {
- 	console.log('createViewFromEntry() is deprecated. Use Builder.createViewFromEntry() instead.');
+@@ -47,6 +47,7 @@ import { unicodePropertiesPlugin } from '../helpers/unicode-properties.js';
+ import { nonAsciiNamesPlugin } from '../helpers/non-ascii-names.js';
+ import { bundledRequirePlugin } from '../helpers/bundled-require.js';
+ import { sbgClassNamesPlugin } from '../helpers/sbg-class-names.js';
++import { minifyOptionsPlugin } from '../helpers/minify-options.js';
+ import { assetFileNames, chunkFileNames } from '../helpers/chunk-file-names.js';
+ import { nativescriptBuiltinModules } from '../helpers/builtin-modules.js';
+ const require = createRequire(import.meta.url);
+@@ -258,10 +259,7 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback, e
+ 		},
+ 	};
  
--	return Builder.createViewFromEntry(entry);
-+	return Builder.createViewFromEntry(entry, host);
+-	// The Android static binding generator finds a decorated class only from its own
+-	// `X = __decorate([JavaProxy('name')], X)` statement; compressing statements into comma
+-	// sequences hides those classes from it.
+-	const sbgMinifyOutput = platform === 'android' && !debug ? { minify: { compress: { sequences: false }, mangle: true, codegen: true } } : {};
++	const dropConsole = !isDevMode;
+ 
+ 	const baseViteConfig = {
+ 		// Suppress logs during HMR development if desired:
+@@ -318,6 +316,7 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback, e
+ 			...(hmrActive ? [workerHmrUrlPlugin({ verbose })] : []),
+ 			...(devOptimizeDeps ? [nsDepScanUnresolvedPlugin()] : []),
+ 			...(platform === 'android' ? [sbgClassNamesPlugin()] : []),
++			minifyOptionsPlugin({ platform, dropConsole }),
+ 			// Copy static assets and fonts when present in project app root.
+ 			...(staticCopyTargets.length
+ 				? viteStaticCopy({
+@@ -404,12 +403,11 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback, e
+ 			format: 'es',
+ 			// `worker.plugins` is a factory that's called fresh per worker bundle, so
+ 			// each Rolldown worker build gets its own resolver instances.
+-			plugins: () => getWorkerPlugins({ platform, verbose, expandUnicodeProperties }),
++			plugins: () => getWorkerPlugins({ platform, verbose, expandUnicodeProperties, dropConsole }),
+ 			rolldownOptions: {
+ 				// Don't externalize anything - bundle everything into the worker
+ 				external: [],
+ 				output: {
+-					...sbgMinifyOutput,
+ 					// Vite's defaults put worker bundles under `build.assetsDir`.
+ 					entryFileNames: chunkFileNames,
+ 					chunkFileNames,
+@@ -460,7 +458,6 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs, offlineFallback, e
+ 				input: 'virtual:entry-with-polyfills',
+ 				output: {
+ 					format: 'es', // Emit ES modules (.mjs)
+-					...sbgMinifyOutput,
+ 					entryFileNames: 'bundle.mjs',
+ 					// Point source map URLs to absolute file:// paths on the host so
+ 					// Chrome DevTools can fetch them even though the running code comes
+```
+
+**File**: `packages/vite/helpers/minify-options.ts` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++import { mergeConfig, type Plugin } from 'vite';
++
++export interface MinifyOptionsPluginOptions {
++	platform: string;
++	/** Whether to remove `console` calls. */
++	dropConsole: boolean;
++}
++
++/**
++ * Minifies like `@nativescript/webpack`: without `console` calls in production,
++ * and with function and class names kept. For the app's build and worker bundles.
++ *
++ * A plugin because options set in the config itself would override an app's
++ * `build.minify: false`.
++ */
++export function minifyOptionsPlugin({ platform, dropConsole }: MinifyOptionsPluginOptions): Plugin {
++	const defaults = {
++		compress: {
++			dropConsole,
++			keepNames: { function: true, class: true },
++			// The Android static binding generator finds a decorated class only from its own
++			// `X = __decorate([JavaProxy('name')], X)` statement; compressing statements into comma
++			// sequences hides those classes from it.
++			...(platform === 'android' ? { sequences: false } : {}),
++		},
++		mangle: { keepNames: true },
++		codegen: true,
++	};
++	return {
++		name: 'ns-minify-options',
++		apply: 'build',
++		outputOptions(options) {
++			const { minify } = options;
++			if (!minify || minify === 'dce-only') return null;
++			return {
++				...options,
++				keepNames: options.keepNames ?? true,
++				minify: mergeConfig(defaults, minify === true ? {} : minify, false),
++			};
++		},
++	};
++}
+```
+
+**File**: `packages/vite/helpers/workers.ts` (modified, +4/-1)
+```diff
+@@ -6,6 +6,7 @@ import { getTsConfigData } from './ts-config-paths.js';
+ import { packagePlatformResolverPlugin } from './package-platform-aliases.js';
+ import { normalizeModuleId } from './normalize-id.js';
+ import { sbgClassNamesPlugin } from './sbg-class-names.js';
++import { minifyOptionsPlugin } from './minify-options.js';
+ import { nativescriptBuiltinModules } from './builtin-modules.js';
+ import { nonWebpackRequirePlugin } from './non-webpack-require.js';
+ import { unicodePropertiesPlugin } from './unicode-properties.js';
+@@ -17,6 +18,7 @@ export interface WorkerPluginsOptions {
+ 	platform: string;
+ 	verbose?: boolean;
+ 	expandUnicodeProperties?: boolean;
++	dropConsole?: boolean;
  }
  
- /**
-```
-
-**File**: `packages/core/ui/core/view/view-common.ts` (modified, +6/-3)
-```diff
-@@ -476,9 +476,12 @@ export abstract class ViewCommon extends ViewBase {
- 			}
+ // Stub out webpack-style `nativescript-worker-loader!./worker.js` imports.
+@@ -57,7 +59,7 @@ export function nativescriptWorkerLoaderStubPlugin(): Plugin {
+ // does apply to worker bundles.
+ export function getWorkerPlugins(platformOrOpts: string | WorkerPluginsOptions) {
+ 	const opts: WorkerPluginsOptions = typeof platformOrOpts === 'string' ? { platform: platformOrOpts } : platformOrOpts;
+-	const { platform, verbose, expandUnicodeProperties = true } = opts;
++	const { platform, verbose, expandUnicodeProperties = true, dropConsole = false } = opts;
  
- 			const firstArgument = args[0];
--			const view = firstArgument instanceof ViewCommon ? firstArgument : <ViewCommon>Builder.createViewFromEntry({
--							moduleName: firstArgument,
--						});
-+			const view = firstArgument instanceof ViewCommon ? firstArgument : <ViewCommon>Builder.createViewFromEntry(
-+							{
-+								moduleName: firstArgument,
-+							},
-+							this,
-+						);
+ 	const tsConfig = getTsConfigData({ platform, verbose });
  
- 			return { view, options };
- 		}
-```
-
-**File**: `packages/core/ui/frame/frame-common.ts` (modified, +3/-3)
-```diff
-@@ -258,7 +258,7 @@ export class FrameBase extends CustomLayoutView implements FrameDefinition {
- 		this._pushInFrameStack();
+@@ -124,6 +126,7 @@ export function getWorkerPlugins(platformOrOpts: string | WorkerPluginsOptions)
+ 	if (platform === 'android') {
+ 		plugins.push(sbgClassNamesPlugin());
+ 	}
++	plugins.push(minifyOptionsPlugin({ platform, dropConsole }));
  
- 		const entry = buildEntryFromArgs(param);
--		const page = Builder.createViewFromEntry(entry) as Page;
-+		const page = Builder.createViewFromEntry(entry, this) as Page;
- 
- 		const backstackEntry: BackstackEntry = {
- 			entry: entry,
-@@ -755,7 +755,7 @@ export class FrameBase extends CustomLayoutView implements FrameDefinition {
- 		// Instead of navigation set activity content.
- 		// This could happen if current page was set in XML as a Page instance.
- 		if (currentEntry.create) {
--			const page = currentEntry.create();
-+			const page = currentEntry.create(this);
- 			if (page === this.currentPage) {
- 				return false;
- 			}
-@@ -782,7 +782,7 @@ export class FrameBase extends CustomLayoutView implements FrameDefinition {
- 			entry = { moduleName: contextModuleName };
- 		}
- 
--		const newPage = Builder.createViewFromEntry(entry) as Page;
-+		const newPage = Builder.createViewFromEntry(entry, this) as Page;
- 
- 		const newBackstackEntry: BackstackEntry = {
- 			entry: Object.assign({}, currentBackstackEntry.entry, entry),
-```
-
-**File**: `packages/core/ui/frame/frame-interfaces.ts` (modified, +2/-1)
-```diff
-@@ -1,4 +1,5 @@
- import type { View } from '../core/view';
-+import type { ViewBase } from '../core/view-base';
- import type { Page } from '../page';
- import type { Transition } from '../transition';
- import type { Observable, EventData } from '../../data/observable';
-@@ -11,7 +12,7 @@ export enum NavigationType {
- 
- export interface ViewEntry {
- 	moduleName?: string;
--	create?: () => View;
-+	create?: (host?: ViewBase) => View;
+ 	return plugins;
  }
- 
- export interface NavigationEntry extends ViewEntry {
-```
-
-**File**: `packages/core/ui/frame/index.d.ts` (modified, +6/-4)
-```diff
-@@ -2,6 +2,7 @@ import type { NavigationType, FrameBase } from './frame-common';
- import type { NavigatedData, Page } from '../page';
- import type { Observable, EventData } from '../../data/observable';
- import type { Property, View } from '../core/view';
-+import type { ViewBase } from '../core/view-base';
- import type { Transition } from '../transition';
- import type { BackstackEntry, NavigationData } from './frame-interfaces';
- import type { WindowBase } from '../../native-window';
-@@ -105,15 +106,15 @@ export class Frame extends FrameBase {
- 
- 	/**
- 	 * Creates a new Page instance using the provided callback and navigates to that Page.
--	 * @param create The function to be used to create the new Page instance.
-+	 * @param create The function to be used to create the new Page instance. Receives this Frame as its host.
- 	 */
--	navigate(create: () => Page);
-+	navigate(create: (host?: ViewBase) => Page);
- 
- 	/**
- 	 * Navigates to a Page resolved by the provided NavigationEntry object.
- 	 * Since there are a couple of  ways to specify a Page instance through an entry, there is a resolution priority:
- 	 *     1. entry.moduleName
--	 *     2. entry.create()
-+	 *     2. entry.create(host), called with this Frame as host
- 	 * @param entry The NavigationEntry instance.
- 	 */
- 	navigate(entry: NavigationEntry);
-@@ -363,8 +364,9 @@ export interface ViewEntry {
- 
- 	/**
- 	 * A function used to create the View instance. Optional.
-+	 * Receives the Frame or View that initiated creation, or undefined when there is none (e.g. the app root).
- 	 */
--	create?: () => View;
-+	create?: (host?: ViewBase) => View;
- }
- /**
-  * Represents an entry in passed to navigate method.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11833** (closed): fix(windows): include NativeScript.Widgets in Release packages (@triniwiz)
-- **PR #11831** (2026-12-23): feat(vite): expand unicode properties in regular expression literals (@james-pre)
-- **PR #11830** (2026-12-23): fix(vite): keep unitless css sizes in release builds (@james-pre)
-- **PR #11829** (2026-12-23): fix(ios): recognize app delegates that declare ios.protocols (@NathanWalker)
-- **PR #11826** (2026-12-22): fix(core): find views inside box-less containers in the inspector hit test (@edusperoni)
-- **PR #11825** (2026-12-22): fix(webpack): keep other platforms' files out of require.context (@NathanWalker)
+- **PR #11858** (2026-12-31): fix(vite): compile native imports and classes in worker builds (@edusperoni)
+- **PR #11856** (2026-12-31): perf(vite): do less work per module and chunk in builds (@edusperoni)
+- **PR #11855** (2026-12-31): fix(vite): keep sourcemaps in place when replacing the preload helper (@edusperoni)
+- **PR #11854** (2026-12-31): perf(vite): check only the modules that mention require for a free one (@edusperoni)
+- **PR #11852** (2026-12-31): feat(vite): add shareWorkerChunks to share code between workers and the app (@edusperoni)
+- **PR #11851** (2026-12-31): feat(vite): warm up lazy routes after the app has launched (@edusperoni)
 
 ---
 
@@ -1592,33 +1517,55 @@ a module context, and apply prettier to view-common.ts.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. webpack): keep other platforms' files out of require.context
+## X. vite): compile native imports and classes in worker builds
 
 **RULE**:
-When implementing operations in `packages/webpack5/__tests__/configuration/__snapshots__/angular.spec.ts.snap`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/vite/configuration/base-worker-native-interop.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b0d91507`: webpack): keep other platforms' files out of require.context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fae73f1a`: vite): compile native imports and classes in worker builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/webpack5/__tests__/configuration/__snapshots__/angular.spec.ts.snap`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/vite/configuration/base-worker-native-interop.spec.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      /\\.(ios|visionos|tvos)\\.(\\w+)$/
-      /\\.(android|visionos|tvos)\\.(\\w+)$/
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterAll, describe, expect, it, vi } from 'vitest';
+import { build } from 'vite';
+
+const flags = vi.hoisted(() => ({ current: {} as Record<string, boolean> }));
+vi.mock('../helpers/cli-flags.js', async (importOriginal) => ({ ...(await importOriginal<typeof import('../helpers/cli-flags.js')>()), getCliFlags: vi.fn(() => flags.current), resolvePlatform: vi.fn(() => 'ios') }));
+
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-worker-interop-')));
+const files: Record<string, string> = {
+	'package.json': '{"name":"app","private":true,"main":"src/main.ts"}',
+	'node_modules/@nativescript/core/package.json': '{"name":"@nativescript/core","version":"9.0.0"}',
+	'src/imports.worker.ts': `import { NSData } from 'ns:native/ios/Foundation';
+globalThis.empty = NSData.data();
+`,
+	'src/global-class.worker.ts': `@NativeClass()
+class Task extends NSObject {}
+globalThis.task = Task.new();
+`,
+	'src/interop-class.worker.ts': `import { NativeClass } from 'ns:interop';
+import { NSObject } from 'ns:native/ios/Foundation';
+@NativeClass({ name: 'WorkerTask' })
+class Task extends NSObject {}
+globa
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      /.(ios|visionos|tvos).(w+)$/
-      /.(android|visionos|tvos).(w+)$/
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b0d91507` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fae73f1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

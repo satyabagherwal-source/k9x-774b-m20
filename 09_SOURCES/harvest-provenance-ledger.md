@@ -23250,3 +23250,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-inkling-2-mini` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini` | `hf-thinkin` | Multi-dimensional audit evidence | 2027-01-01T00:04:12.112Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `1d6732f6` | Multi-dimensional audit evidence | 2027-01-01T00:04:24.076Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `c19b3c05` | Multi-dimensional audit evidence | 2027-01-01T00:04:30.754Z |
+| `learn-huggingface-unsloth-inkling-2-mini-gguf` | `https://huggingface.co/unsloth/Inkling-2-Mini-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2027-01-01T00:22:47.524Z |
+| `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `9158ef13` | Multi-dimensional audit evidence | 2027-01-01T00:22:56.411Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `c8672f5a` | Multi-dimensional audit evidence | 2027-01-01T00:22:59.519Z |

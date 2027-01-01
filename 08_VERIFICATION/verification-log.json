@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261229-EIWD",
-    "timestamp": "2026-12-29T23:05:58.573Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "66ddeaf2a394d69b614bba5c161e17ffba0b4ce287d39d2ec1576abcffc361da",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-EQRX",
-    "timestamp": "2026-12-29T23:06:08.781Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "dde9425041587d549ca9ab0de8dee5acd8849d201d94615cac7daf7be073356e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261229-WRF0",
-    "timestamp": "2026-12-29T23:20:09.420Z",
-    "repository": "avajs/ava",
-    "learningId": "learn-github-avajs-ava",
-    "contentHash": "75786b796df2db907cb471bb05034e7ca87efb7f7620b95a56a57f46a61d01d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261229-C1CO",
     "timestamp": "2026-12-29T23:32:02.136Z",
     "repository": "software-mansion/react-native-screens",
@@ -7490,6 +7445,51 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "066466355874442ea78761fa7b043cbe13a02f71dc540e815243c5f1a1174fd9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-10IL",
+    "timestamp": "2027-01-01T00:22:47.517Z",
+    "repository": "unsloth/Inkling-2-Mini-GGUF",
+    "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf",
+    "contentHash": "ba4969be126da160bc794c0a4de5d3c385feb69e25d1770d9676468af53d18fc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-17DG",
+    "timestamp": "2027-01-01T00:22:56.404Z",
+    "repository": "NativeScript/NativeScript",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "f9d9321f650e732f3b392b4e231fd4f6e2aa4fa13b2b1185b99cd5b8f7db1875",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-19RS",
+    "timestamp": "2027-01-01T00:22:59.512Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "e4e7b20f92f499293b4bf885ee61c212cac4c8497498d1ca07e43cbbb91f9889",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

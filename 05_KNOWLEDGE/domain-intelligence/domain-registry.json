@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T00:04:40.890Z",
+  "last_updated": "2027-01-01T00:23:11.988Z",
   "total_records": 5133,
   "domains": {
     "A": {
@@ -11237,10 +11237,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "e05cf5fa3100ea2610ff5bb0fb8c4c3fe35f58f895094db15c72bf5c5ac0c492",
-      "created_at": "2026-12-31T20:10:34.430Z"
+      "content_hash": "c82eee51521571b854555bc3252fa31c4f8cc42df8935dd2d60bf53ba356b57d",
+      "created_at": "2027-01-01T00:23:00.684Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -26655,8 +26655,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "4008d86ce5a8903cf94b81c0882a7b714a92252067147ca8ab1b92f62e5ec31b",
-      "created_at": "2026-12-31T16:27:06.958Z"
+      "content_hash": "fdd3fb16891c14e2841bd29c5234da17009029c5b90ecfc3b068f69ca48ff8c4",
+      "created_at": "2027-01-01T00:23:11.988Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -39628,8 +39628,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Inkling-2-Mini-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-inkling-2-mini-gguf-research-knowledge-intelligence-unsloth-inkling-2.md",
       "repository": "unsloth/Inkling-2-Mini-GGUF",
-      "content_hash": "3a418eb430131702da4b0018d48a17bee354216dc10bf1e7efbf098eed0f5c72",
-      "created_at": "2026-12-17T18:42:33.799Z"
+      "content_hash": "0b6340cc85c97b2cfaa0de7e5a28797e990093ecd6906ecb03447c6a3051d557",
+      "created_at": "2027-01-01T00:22:48.274Z"
     },
     "DOM-D-0EAB1E60": {
       "record_id": "DOM-D-0EAB1E60",
@@ -39679,8 +39679,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-inkling-2-mini-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-inkling-2-mini-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-inkling-2-mini-gguf-learnings",
-      "content_hash": "b575a6f62976c8c099a8c9350610cedb782472e0ae1f975bc88a42342771a406",
-      "created_at": "2026-12-17T18:42:59.462Z"
+      "content_hash": "11500886e6951735afe095205ac86af1dd00e83cc954c0eaac5bc618f278a535",
+      "created_at": "2027-01-01T00:23:05.284Z"
     },
     "domain_intelligence-research-knowledge-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-skyhook-io-radar-core-invariants",
@@ -42396,8 +42396,8 @@
       "title": "Technical Construction Intelligence: NativeScript/NativeScript Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-technical-construction-intelligence-nativescript-nativ.md",
       "repository": "NativeScript/NativeScript",
-      "content_hash": "02a71cc0dc7e14337e53073203e79144b3dd9927c753cfb5fd50693c860203ad",
-      "created_at": "2026-12-24T23:29:52.633Z"
+      "content_hash": "9d4415bc8ef7f77b2e4a202f21fdbbc33b2e0d7ba0725e0ba977e17e13188bc5",
+      "created_at": "2027-01-01T00:22:57.557Z"
     },
     "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nativescript-nativescript-learnings-core-inv",
@@ -42405,8 +42405,8 @@
       "title": "Technical Construction Intelligence: nativescript-nativescript-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativescript-nativescript-learnings-technical-construction-intelligence-nativesc.md",
       "repository": "nativescript-nativescript-learnings",
-      "content_hash": "521956c3338bcc2e4d2cb91a0103504a2e5672fb31657139b81762b882f9efb4",
-      "created_at": "2026-12-24T23:30:07.219Z"
+      "content_hash": "aea2d35489fbc7e023d105789928484481b7f868dee504824edf1488bf37a7e6",
+      "created_at": "2027-01-01T00:23:08.436Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-minimax-h3-core-invariants",

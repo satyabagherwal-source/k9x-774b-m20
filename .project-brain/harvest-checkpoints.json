@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T00:04:30.765Z",
+  "last_updated": "2027-01-01T00:22:59.533Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2527,14 +2527,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "9d18ad2046ac019ca6794db3b03e3ff2b04e787a35b189b6c0e84d49b76d87c9",
-      "verified_at": "2026-12-31T20:10:33.573Z",
+      "content_hash": "e4e7b20f92f499293b4bf885ee61c212cac4c8497498d1ca07e43cbbb91f9889",
+      "verified_at": "2027-01-01T00:22:59.532Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T20:10:33.573Z"
+      "last_updated": "2027-01-01T00:22:59.532Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -11227,14 +11227,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativescript-nativescript",
-      "content_hash": "73631a7869e046ff192b2da1696bc4603d471412ee14db8ded7b1917c781033f",
-      "verified_at": "2026-12-24T23:29:51.876Z",
+      "content_hash": "f9d9321f650e732f3b392b4e231fd4f6e2aa4fa13b2b1185b99cd5b8f7db1875",
+      "verified_at": "2027-01-01T00:22:56.424Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T23:29:51.876Z"
+      "last_updated": "2027-01-01T00:22:56.424Z"
     },
     "oramasearch/orama": {
       "repository": "oramasearch/orama",
@@ -19762,14 +19762,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-      "content_hash": "969814e337da5cb84673e5cc77acb0e706cd9667613f236a0bf6ad42e0e1af64",
-      "verified_at": "2026-12-17T18:42:33.380Z",
+      "content_hash": "ba4969be126da160bc794c0a4de5d3c385feb69e25d1770d9676468af53d18fc",
+      "verified_at": "2027-01-01T00:22:47.538Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:42:33.380Z"
+      "last_updated": "2027-01-01T00:22:47.538Z"
     },
     "dosco/deeporg": {
       "repository": "dosco/deeporg",

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
   "source_version": "hf-unsloth-inkling-2-mini-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T18:42:33.796Z",
+  "timestamp": "2027-01-01T00:22:48.272Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-unsloth-inkling-2-mini-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (Revision: `hf-unsloth`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T18:42:33.796Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T00:22:48.272Z`  
 > **Learning ID**: `learn-huggingface-unsloth-inkling-2-mini-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-unsloth-inkling-2-mini-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/unsloth/Inkling-2-Mini-GGUF](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:42:32.097Z  
+> **Harvest Timestamp**: 2027-01-01T00:22:46.140Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9758751 downloads | 2318 likes
+- **Stars / Engagement**: 9010462 downloads | 2360 likes
 
 ---
 
