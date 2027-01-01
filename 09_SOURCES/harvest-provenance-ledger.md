@@ -23424,3 +23424,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-alesha-pro-looped-qwen3-8-flash-next` | `https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next` | `hf-alesha-` | Multi-dimensional audit evidence | 2027-01-01T15:06:20.498Z |
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `54b31e9b` | Multi-dimensional audit evidence | 2027-01-01T15:06:23.525Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `9ff0b032` | Multi-dimensional audit evidence | 2027-01-01T15:06:35.705Z |
+| `learn-huggingface-caveman-so-caveling-2-mini` | `https://huggingface.co/caveman-so/caveling-2-mini` | `hf-caveman` | Multi-dimensional audit evidence | 2027-01-01T15:27:43.697Z |
+| `learn-github-ducaale-xh` | `https://github.com/ducaale/xh` | `4f62f2a0` | Multi-dimensional audit evidence | 2027-01-01T15:27:45.438Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `632fa8cc` | Multi-dimensional audit evidence | 2027-01-01T15:28:01.027Z |

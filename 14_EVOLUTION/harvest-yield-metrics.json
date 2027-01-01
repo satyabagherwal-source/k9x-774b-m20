@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T15:06:35.712Z",
-  "total_cycles_completed": 21919,
-  "total_learnings_persisted": 21919,
-  "total_rules_promoted": 18358,
+  "last_updated": "2027-01-01T15:28:01.034Z",
+  "total_cycles_completed": 21922,
+  "total_learnings_persisted": 21922,
+  "total_rules_promoted": 18359,
   "history": [
-    {
-      "timestamp": "2026-12-31T20:10:31.843Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T20:10:33.570Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T20:12:06.063Z",
-      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-      "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T20:26:20.231Z",
       "repository": "akhaliq/MiniMax-H3-Image-Character-Swap",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T15:06:35.712Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T15:27:43.704Z",
+      "repository": "caveman-so/caveling-2-mini",
+      "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T15:27:45.581Z",
+      "repository": "ducaale/xh",
+      "learningId": "learn-github-ducaale-xh",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T15:28:01.034Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

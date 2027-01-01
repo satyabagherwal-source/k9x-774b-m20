@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T15:06:39.724Z",
-    "lastVerified": "2027-01-01T15:06:39.724Z",
+    "lastChecked": "2027-01-01T15:28:05.435Z",
+    "lastVerified": "2027-01-01T15:28:05.435Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -179,22 +179,21 @@
     "revisionIdentifier": "e324d79e"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T14:04:49.714Z",
-    "lastVerified": "2027-01-01T14:04:49.714Z",
+    "lastChecked": "2027-01-01T15:27:58.881Z",
+    "lastVerified": "2027-01-01T15:27:58.881Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "bd5933e2af6a3a8d0528b37830b6eb841008ec08ec8cfc321e1d7d46174a8a8f",
+    "contentHash": "c4fdb017f593763955304474ab0f453fa4311fea8d899945b0b1cb6d7c87cb40",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "db77dec4"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -953,23 +952,23 @@
   "influxdata-influxdb": {
     "name": "influxdb",
     "officialUrl": "https://github.com/influxdata/influxdb",
-    "lastChecked": "2026-12-31T03:26:21.934Z",
+    "lastChecked": "2027-01-01T15:27:52.408Z",
     "revisionIdentifier": "185688a5",
-    "lastVerified": "2026-12-31T03:26:21.934Z"
+    "lastVerified": "2027-01-01T15:27:52.408Z"
   },
   "ducaale-xh": {
     "name": "ducaale/xh",
     "officialUrl": "https://github.com/ducaale/xh",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T15:27:00.253Z",
-    "lastVerified": "2026-12-30T15:27:00.253Z",
+    "lastChecked": "2027-01-01T15:27:44.118Z",
+    "lastVerified": "2027-01-01T15:27:44.118Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ducaale-xh",
-    "contentHash": "40f40b856f81fdf326651248531b973a6e47e2e0165b38f6d32fa05d94f0b171",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "ae92129ddf740df04088101b46d742e51cafac7043ec75e8f0d313868582bf1c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1514,9 +1513,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2027-01-01T05:35:16.486Z",
+    "lastChecked": "2027-01-01T15:27:49.981Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2027-01-01T05:35:16.486Z"
+    "lastVerified": "2027-01-01T15:27:49.981Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -4217,9 +4216,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-31T06:40:20.442Z",
+    "lastChecked": "2027-01-01T15:27:47.639Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-31T06:40:20.442Z"
+    "lastVerified": "2027-01-01T15:27:47.639Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -9577,9 +9576,9 @@
   "nsh07-tomato": {
     "name": "Tomato",
     "officialUrl": "https://github.com/nsh07/Tomato",
-    "lastChecked": "2026-12-28T14:36:13.669Z",
+    "lastChecked": "2027-01-01T15:27:45.348Z",
     "revisionIdentifier": "c37d88af",
-    "lastVerified": "2026-12-28T14:36:13.669Z"
+    "lastVerified": "2027-01-01T15:27:45.348Z"
   },
   "booltools-booltools-seo-crawler": {
     "name": "booltools-seo-crawler",
@@ -16195,6 +16194,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
     "contentHash": "f97c80598326bbe7167e6f8dfffc7f5264dd7e5a85bee06ff9f34af5b93cf76b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-caveman-so-caveling-2-mini": {
+    "name": "caveman-so/caveling-2-mini",
+    "officialUrl": "https://huggingface.co/caveman-so/caveling-2-mini",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T15:27:42.481Z",
+    "lastVerified": "2027-01-01T15:27:42.481Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+    "contentHash": "8f87c797fe5c8f583f7ef94be0d632869234c2da531e23b403995b04c43a503d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

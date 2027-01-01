@@ -23391,3 +23391,6 @@
 | `CYCLE-20270101-L9L7` | `2027-01-01T15:06:20.491Z` | `alesha-pro/Looped-Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md` | Yes (`f97c8059...`) |
 | `CYCLE-20270101-LBX9` | `2027-01-01T15:06:23.518Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16981` | Yes (`229c86d6...`) |
 | `CYCLE-20270101-LLBM` | `2027-01-01T15:06:35.698Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16982` | Yes (`acfefa8b...`) |
+| `CYCLE-20270101-CRPO` | `2027-01-01T15:27:43.692Z` | `caveman-so/caveling-2-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md` | Yes (`8f87c797...`) |
+| `CYCLE-20270101-CT20` | `2027-01-01T15:27:45.432Z` | `ducaale/xh` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ducaale-xh-learnings.md` | Yes (`ae92129d...`) |
+| `CYCLE-20270101-D531` | `2027-01-01T15:28:01.021Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16983` | Yes (`c4fdb017...`) |

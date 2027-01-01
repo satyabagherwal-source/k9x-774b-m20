@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T06:05:33.617Z",
+  "timestamp": "2027-01-01T15:28:10.456Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-caveman-so-caveling-2-mini-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-caveman-so-caveling-2-mini-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T06:05:33.617Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:28:10.456Z`  
 > **Learning ID**: `LEARN-EVO-hf-caveman-so-caveling-2-mini-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-caveman-s`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T06:05:13.178Z  
+> **Timestamp**: 2027-01-01T15:27:42.625Z  
 > **Learning ID**: `learn-huggingface-caveman-so-caveling-2-mini`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/caveman-so/caveling-2-mini](https://huggingface.co/caveman-so/caveling-2-mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:05:13.025Z  
+> **Harvest Timestamp**: 2027-01-01T15:27:42.481Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3714 downloads | 363 likes
+- **Stars / Engagement**: 3252 downloads | 364 likes
 
 ---
 

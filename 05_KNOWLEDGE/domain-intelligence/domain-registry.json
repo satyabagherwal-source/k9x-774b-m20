@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T15:06:44.247Z",
+  "last_updated": "2027-01-01T15:28:14.765Z",
   "total_records": 5179,
   "domains": {
     "A": {
@@ -15236,8 +15236,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "a8c281ee16e79344ee9670abb9e81a9d141886a5938d94fbd6cf242c83553a4c",
-      "created_at": "2026-12-31T15:29:33.107Z"
+      "content_hash": "627cda9e728277d24df03f25f3670f58c48e2837fd066a8914a97a4dbf17fba4",
+      "created_at": "2027-01-01T15:28:01.999Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15305,8 +15305,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "67633b6c6609522c088c221c8d5228bdadab524d1f168a482571b8cfeb137216",
-      "created_at": "2026-12-31T15:29:46.821Z"
+      "content_hash": "8fd98329ea5e64c02a1efb1d3767f3707682ecabf57d5f1e1f723d2aa2bf0131",
+      "created_at": "2027-01-01T15:28:14.765Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -56305,8 +56305,8 @@
       "title": "Research & Knowledge Intelligence: caveman-so/caveling-2-mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-research-knowledge-intelligence-caveman-so-cavelin.md",
       "repository": "caveman-so/caveling-2-mini",
-      "content_hash": "978043c0b1e299ff61db0fdc207644f870d0a3a9871bb08636eb49f562ac2ef2",
-      "created_at": "2026-12-18T06:05:14.652Z"
+      "content_hash": "527098f3b2527463a5ab620d21a9d24da1a53bd67bb37ab8352378d78f21465d",
+      "created_at": "2027-01-01T15:27:44.216Z"
     },
     "DOM-D-C2595308": {
       "record_id": "DOM-D-C2595308",
@@ -56356,8 +56356,8 @@
       "title": "Research & Knowledge Intelligence: hf-caveman-so-caveling-2-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-learnings-research-knowledge-intelligence-hf-cavem.md",
       "repository": "hf-caveman-so-caveling-2-mini-learnings",
-      "content_hash": "cbdab63b5c03e8d7294065f3bde0512db987a094d63006b3bc16f62b1920ce2e",
-      "created_at": "2026-12-18T06:05:33.812Z"
+      "content_hash": "9fe34c02bbebcd5ea032665dd4a20a9dd896cbb8a7cb325657ea09b679acc106",
+      "created_at": "2027-01-01T15:28:10.647Z"
     },
     "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-el4cteo-fast-anything-core-invariants",
@@ -61764,8 +61764,8 @@
       "title": "Technical Construction Intelligence: ducaale/xh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-technical-construction-intelligence-ducaale-xh-core-invariants.md",
       "repository": "ducaale/xh",
-      "content_hash": "e388d3b5c972380de0575fc82514751d15e6e601a6e49fa565253e11d7e010bc",
-      "created_at": "2026-12-30T15:27:04.131Z"
+      "content_hash": "dc477ad353554609bab91a447bb234baebaa6a6c06eec0ef43fa63128428deea",
+      "created_at": "2027-01-01T15:27:46.640Z"
     },
     "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ducaale-xh-learnings-core-invariants",
@@ -61773,8 +61773,8 @@
       "title": "Technical Construction Intelligence: ducaale-xh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ducaale-xh-learnings-technical-construction-intelligence-ducaale-xh-learnings-co.md",
       "repository": "ducaale-xh-learnings",
-      "content_hash": "af0870d6f0f5ee098be931e47247c8ea1268a1c913f54aaeb472dfd334aeabc7",
-      "created_at": "2026-12-30T15:27:25.461Z"
+      "content_hash": "f51acf179a89da6ed1c28390f8a00696fec5d1ba762911f22212d93d42d04dc9",
+      "created_at": "2027-01-01T15:28:09.199Z"
     },
     "DOM-H-8FC914EE": {
       "record_id": "DOM-H-8FC914EE",

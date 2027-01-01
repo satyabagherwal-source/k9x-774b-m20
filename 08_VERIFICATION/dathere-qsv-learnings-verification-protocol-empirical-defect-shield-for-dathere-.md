@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T15:29:45.997Z",
+  "timestamp": "2027-01-01T15:28:14.135Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T15:29:45.997Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:28:14.135Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `db77dec4`  
+> **Source Version**: `632fa8cc`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T15:29:29.527Z  
+> **Timestamp**: 2027-01-01T15:27:58.887Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T15:29:29.519Z  
+> **Harvest Timestamp**: 2027-01-01T15:27:58.881Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3942 stars
+- **Stars / Engagement**: 3943 stars
 
 ---
 
@@ -2249,251 +2249,246 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `db77dec4` (2026-12-31)
-**Commit Message**: fix(tojsonl): keep each column's type when column names repeat (#5293)
+### Incident Patch 1: `632fa8cc` (2027-01-01)
+**Commit Message**: fix(json): keep the rows of every array a --jaq filter returns (#5291)
 
-* fix(tojsonl): keep each column's type when column names repeat
+* fix(json): keep the rows of every array a --jaq filter returns
 
-The inferred types were kept in a map keyed by column name but read by
-position. A repeated name left fewer types than columns, so the columns after
-it got the type of a later one, and the last ones had none and were written as
-null. A text column could get a number's type and be written without quotes,
-which isn't valid JSON.
-
-infer_schema_from_stats now returns one entry per column. schema still collects
-them into a map, so its output doesn't change. Columns that share a name aren't
-read as booleans, because the value list used for that is kept by name.
+A filter such as `.pages[].items` returns one array per page. Only the
+first array was converted to CSV, and the rows of the others were dropped
+without an error. Join the arrays instead.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): cite #5293
+* docs(changelog): add PR number
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(tojsonl): note the boolean change and fix the duplicate-name warning
+* feat(json): say how to skip values a --jaq filter returns that can't become rows
 
-The warning said duplicate names collapse onto a single key. That is true of
-schema, but tojsonl writes both keys.
+Also mention results with both arrays and objects in the changelog.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
----------
+* test(json): run each failing --jaq command only once
 
-Co-authored-by: fearlessbearman <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Co-aut
+json_jaq_not_an_object ran the same command through assert_err and then
+output_stderr, which scripts/double-run-check.py rejects. Use
+stderr_on_error, which checks the exit status and stderr of a single run.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(json): regenerate help and MCP skill for the --jaq note
+
+The --jaq USAGE text changed, and CI checks that the files generated
+from it are up to date.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---
+
+**File**: `.claude/skills/qsv/qsv-json.json` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+       {
+         "flag": "--jaq",
+         "type": "string",
+-        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV"
++        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add \"// empty\" to skip nulls, e.g. '.pages[].items // empty'"
+       },
+       {
+         "flag": "--output",
+```
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -152,6 +152,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `split --chunks` on an indexed CSV no longer fails with "invalid record index" when the rows fill fewer chunks than requested (e.g. 10 rows in 6 chunks). It could stop before writing every row: 1,000 rows in 300 chunks left some of them out. It now writes the same files as without an index ([#5232](https://github.com/dathere/qsv/pull/5232)).
- - `stats --weight --percentiles` no longer returns the value one rank too high when a percentile falls exactly on a cumulative-weight boundary. Float rounding made the target slightly too large (`0.07 × 100` is `7.000000000000001`), so with unit weights on 1..100, p7, p14, p28, p55 and p56 returned 8, 15, 29, 56 and 57. The target is now the smaller of `p / 100 × total` and `p × total / 100`, which is exact for integer weights, and p100 is the total weight itself. With fractional weights a percentile on an exact boundary can still land one rank late, because the running sum of the weights rounds too ([#5226](https://github.com/dathere/qsv/pull/5226), fixes [#5225](https://github.com/dathere/qsv/issues/5225)).
- - `cat rowskey` now stops before writing a record with non-empty fields beyond its own file’s header. It used to silently discard those values. Use `--flexible` to keep that behavior. Extra empty fields are still ignored, short records are padded, and `--no-headers` keeps every field ([#5220](https://github.com/dathere/qsv/pull/5220)).
-+- `tojsonl`: if two columns had the same name, the columns after them got each other's types and the last ones were written as `null`, with exit code 0. A text column could also get a number's type and be written without quotes (`"note":first`), which isn't valid JSON. Every column now keeps its own type and values. Columns that share a name are no longer converted to booleans ([#5293](https://github.com/dathere/qsv/pull/5293)).
- - `tojsonl` no longer turns a two-value text column into booleans when one value is `1`, `t`, `true`, `y` or `yes`. Any other text was treated like an empty value, so `1`/`pending` became `true`/`false` and `pending` was lost. An empty value still counts as false, but literal text such as `NULL` or `N/A` no longer does: `1`/`NULL` and `y`/`NA` columns, which used to become booleans, now stay strings ([#5233](https://github.com/dathere/qsv/pull/5233)).
- - `tojsonl` writes `00` in an integer column as `0`. It was written as is, which isn't valid JSON ([#5233](https://github.com/dathere/qsv/pull/5233)).
- - `rename --pairwise` no longer renames columns by position when it can't use the pairs. With `id,dob` as headers, `--pairwise ID,birthdate` relabeled both columns instead of reporting that there is no `ID` column. It is now an error when none of the old names exist, or when the number of names is odd. If only some are missing, the rest are still renamed, and a warning lists the ones that were skipped. Quoted names that contain commas now work too, e.g. `--pairwise '"Name, full",name'` ([#5246](https://github.com/dathere/qsv/pull/5246)).
+@@ -107,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
++- `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
+ - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
 ```
 
-**File**: `src/cmd/schema.rs` (modified, +14/-12)
+**File**: `docs/help/json.md` (modified, +1/-1)
 ```diff
-@@ -237,7 +237,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     // build schema for each field by their inferred type, min/max value/length, and unique values
-     let mut properties_map: Map<String, Value> =
-         match infer_schema_from_stats(&args, &input_filename, false, true) {
--            Ok(map) => map,
-+            Ok(fields) => fields.into_iter().collect(),
-             Err(e) => {
-                 return fail_clierror!(
-                     "Failed to infer schema via stats and frequency from {input_filename}: {e}"
-@@ -310,8 +310,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     Ok(())
- }
+@@ -168,7 +168,7 @@ qsv json --help
  
--/// Builds JSON MAP object that corresponds to the "properties" object of JSON Schema (Draft
--/// 2020-12) by looking at CSV value stats Supported JSON Schema validation vocabularies:
-+/// Builds the entries of the "properties" object of JSON Schema (Draft 2020-12), one per CSV column
-+/// and in column order, by looking at CSV value stats. Columns that share a name each get an entry.
-+/// Supported JSON Schema validation vocabularies:
- ///  * type
- ///    - "null", "boolean", "number", "integer", or "string", with built-in support for date/datetime
- ///      as "string" with "format" constraint (<https://json-schema.org/draft/2020-12/json-schema-validation#section-7.3.1>)
-@@ -326,13 +327,14 @@ pub fn infer_schema_from_stats(
-     input_filename: &str,
-     quiet: bool,
-     infer_unicode_lengths: bool,
--) -> CliResult<Map<String, Value>> {
-+) -> CliResult<Vec<(String, Value)>> {
-     // invoke cmd::stats
-     let (csv_fields, csv_stats) = util::get_stats_records(args, StatsMode::Schema)?;
+ | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
+ |--------|------|-------------|--------|
+-| &nbsp;`‑‑jaq`&nbsp; | string | Filter JSON data using jaq syntax (<https://github.com/01mf02/jaq>), which is identical to the popular JSON command-line tool - jq. <https://jqlang.github.io/jq/> Note that the filter is applied BEFORE converting JSON to CSV |  |
++| &nbsp;`‑‑jaq`&nbsp; | string | Filter JSON data using jaq syntax (<https://github.com/01mf02/jaq>), which is identical to the popular JSON command-line tool - jq. <https://jqlang.github.io/jq/> Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add "// empty" to skip nulls, e.g. '.pages[].items // empty' |  |
+ | &nbsp;`‑s,`<br>`‑‑select`&nbsp; | string | Select, reorder or drop columns for output. Otherwise, all the columns will be output in the same order as the first object's keys in the JSON data. See 'qsv select --help' for the full syntax. Note however that &lt;cols&gt; NEED to be a comma-delimited list of column NAMES and NOT column INDICES. | `1-` |
  
-     // Name-keyed outputs (this command's JSON Schema `properties`, and tojsonl's JSON
-     // objects — both reach here via this shared fn) cannot represent two columns sharing a
--    // name: the duplicates silently collapse onto a single key. Warn (once per duplicated
-+    // name: schema keeps only the last one, and tojsonl writes both keys, of which most JSON
-+    // parsers keep only the last. Warn (once per duplicated
-     // name) so the result isn't trusted blindly. Only meaningful when headers are in use
-     // (with --no-headers the "names" are the first data row).
-     if !quiet && !args.flag_no_headers {
-@@ -348,8 +350,8 @@ pub fn infer_schema_from_stats(
-         }
-         if !dupes.is_empty() {
-             wwarn!(
--                "Duplicate column name(s) detected ({}). Name-keyed output collapses them onto a \
--                 single key, so the result is unreliable for these columns.",
-+                "Duplicate column name(s) detected ({}). Name-keyed output can't tell them apart, \
-+                 so the result is unreliable for these columns.",
-                 dupes.join(", ")
-             );
-         }
-@@ -386,8 +388,8 @@ pub fn infer_schema_from_stats(
-     };
-     let unicode_lengths = unicode_length_bounds(args, &unicode_columns)?;
+ <a name="common-options"></a>
+```
+
+**File**: `src/cmd/json.rs` (modified, +40/-9)
+```diff
+@@ -134,6 +134,9 @@ json options:
+                            which is identical to the popular JSON command-line tool - jq.
+                            https://jqlang.github.io/jq/
+                            Note that the filter is applied BEFORE converting JSON to CSV
++                           The filter has to return objects or arrays of objects. If it returns
++                           several, all of them become rows. Add "// empty" to skip nulls,
++                           e.g. '.pages[].items // empty'
+     -s, --select <cols>    Select, reorder or drop columns for output.
+                            Otherwise, all the columns will be output in the same order as
+                            the first object's keys in the JSON data.
+@@ -283,17 +286,45 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             serde_json::Value::Array(jaq_values)
+         };
  
--    // map holds "properties" object of json schema
--    let mut properties_map: Map<String, Value> = Map::with_capacity(csv_fields.len());
-+    // the entries of the "properties" object of the json schema, one per column
-+    let mut properties: Vec<(String, Value)> = Vec::with_capacity(csv_fields.len());
- 
-     // amortize memory allocations
-     let mut field_map: Map<String, Value> = Map::with_capacity(10);
-@@ -398,7 +400,7 @@ pub fn infer_schema_from_stats(
-     let mut col_null_count;
-     let empty_string = String::new();
- 
--    // generate definition for each CSV column/field and add to properties_map
-+    // generate definition for each CSV column/field and add to properties
-     for (i, csv_field) in csv_fields.iter().enumerate() {
-         // convert csv header to string
-         header_string = convert_to_string(csv_field)?;
-@@ -632,10 +634,10 @@ pub fn infer_schema_from_stats(
-         }
- 
-         // add current field definition to properties map
--        properties_map.insert(header_string, Value::Object(field_map.clone()));
-+        properties.push((header_string, Value::Object(field_map.clone())));
+-        // If the result is an array wrapping another array, unwrap it.
+-        // This allows the user to filter with '.data' for {"data": [...]} instead of not being able
+-        // to use '.data'. Both '.data' and '.data[]' should work with this implementation.
+-        value = if jaq_value
++        // Unwrap arrays nested in the result, so that both '.data' and '.data[]' work for
++        // {"data": [...]}. A filter can also return several arrays (e.g. '.pages[].items'),
++        // so join all of them instead of only keeping the first one.
++        value = match jaq_value {
++            Value::Array(items) if items.iter().any(Value::is_array) => {
++                let mut rows = Vec::with_capacity(items.len());
++                for item in items {
++                    match item {
++                        Value::Array(nested) => rows.extend(nested),
++                        other => rows.push(other),
++                    }
++                }
++                Value::Array(rows)
++            },
++            other => other,
++        };
++
++        // Only objects can become rows, so say what to do about anything else
++        if let Some(other) = value
+             .as_array()
+-            .is_some_and(|arr| arr.first().is_some_and(serde_json::Value::is_array))
++            .and_then(|rows| rows.iter().find(|row| !row.is_object()))
+         {
+-            jaq_value.as_array().unwrap().first().unwrap().to_owned()
+-        } else {
+-            jaq_value
+-        };
++            let kind = match other {
++                Value::Null => "null",
++                Value::Bool(_) => "a boolean",
++                Value::Number(_) => "a number",
++                Value::String(_) => "a string",
++                _ => "an array nested too deeply",
++            };
++            let hint = if other.is_null() {
++                " Add `// empty` to skip nulls, e.g. `.pages[].items // empty`."
++            } else {
++                ""
++            };
++            return fail_clierror!(
++                "The --jaq filter returned {kind}, but only objects and arrays of objects can be \
++                 converted to CSV.{hint}"
++            );
++        }
      }
  
--    Ok(properties_map)
-+    Ok(properties)
- }
- 
- /// (min, max) length in characters of each column in `columns`, keyed by column index.
+     if value.is_null() {
 ```
 
-**File**: `src/cmd/tojsonl.rs` (modified, +14/-5)
+**File**: `tests/test_json.rs` (modified, +77/-0)
 ```diff
-@@ -49,6 +49,7 @@ Common options:
- "#;
- 
- use std::{
-+    collections::HashSet,
-     fmt::Write,
-     fs::File,
-     io::{self, BufWriter, Write as IoWrite},
-@@ -61,7 +62,7 @@ use rayon::{
-     prelude::IntoParallelRefIterator,
- };
- use serde::Deserialize;
--use serde_json::{Map, Value};
-+use serde_json::Value;
- use strum_macros::EnumString;
- 
- use super::schema::infer_schema_from_stats;
-@@ -166,9 +167,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         flag_output:          None,
-     };
-     // build schema for each field by their inferred type, min/max value/length, and unique values
--    let properties_map: Map<String, Value> =
-+    let fields =
-         match infer_schema_from_stats(&schema_args, &input_filename, args.flag_quiet, false) {
--            Ok(map) => map,
-+            Ok(fields) => fields,
-             Err(e) => {
-                 return fail_clierror!("Failed to infer field types: {e}");
-             },
-@@ -205,9 +206,17 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- 
-     let mut lowercase_buffer = String::new();
- 
-+    // columns that share a name also share an enum, so it can't tell if they're boolean
-+    let mut seen = HashSet::with_capacity(fields.len());
-+    let duplicate_names: HashSet<&str> = fields
-+        .iter()
-+        .map(|(name, _)| name.as_str())
-+        .filter(|name| !seen.insert(*name))
-+        .collect();
-+
-     // create a vec lookup about inferred field data types
-     let mut field_type_vec: Vec<JsonlType> = Vec::with_capacity(headers.len());
--    for (_field_name, field_def) in &properties_map {
-+    for (field_name, field_def) in &fields {
-         let Some(field_map) = field_def.as_object() else {
-             return fail!("Cannot create field map");
-         };
-@@ -216,7 +225,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- 
-         // log::debug!("prelim_type: {prelim_type} field_values_enum: {field_values_enum:?}");
- 
--        if !no_boolean {
-+        if !no_boolean && !duplicate_names.contains(field_name.as_str()) {
-             // check if a field has a boolean data type
-             // by checking its enum constraint
-             if let Some(domain) = field_values_enum
-```
-
-**File**: `tests/test_tojsonl.rs` (modified, +26/-1)
-```diff
-@@ -828,7 +828,7 @@ fn tojsonl_4410_legacy_cache_missing_field_key() {
- #[test]
- #[serial]
- fn tojsonl_duplicate_headers_warns() {
--    // Duplicate column names collapse into a single JSON key; warn the user.
-+    // Most JSON parsers keep only one of the duplicate keys; warn the user.
-     let wrk = Workdir::new("tojsonl_duplicate_headers_warns");
-     wrk.create(
-         "in.csv",
-@@ -857,6 +857,31 @@ fn tojsonl_duplicate_headers_warns() {
-     );
+@@ -301,6 +301,83 @@ fn json_nested() {
+     assert_eq!(got, expected);
  }
  
 +#[test]
-+fn tojsonl_duplicate_headers_keep_types_and_values() {
-+    // types were looked up by position in a map keyed by name, so after a duplicate name each
-+    // column got the type of a later one (`"note":first`) and the last columns were written as null
-+    let wrk = Workdir::new("tojsonl_duplicate_headers_keep_types_and_values");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["id", "note", "note", "n", "city"],
-+            svec!["1", "x", "true", "5", "Halifax"],
-+            svec!["2", "y", "false", "6", "Dartmouth"],
-+            svec!["3", "z", "true", "7", ""],
-+        ],
++#[serial]
++// a --jaq filter can return more than one array, and the rows of all of them are kept
++fn json_jaq_several_arrays() {
++    let wrk = Workdir::new("json_jaq_several_arrays");
++    wrk.create_from_string(
++        "data.json",
++        r#"{"pages":[{"items":[]},{"items":[{"id":1},{"id":2}]},{"items":[{"id":3}]}],"last":{"id":4}}"#,
 +    );
 +
-+    let mut cmd = wrk.command("tojsonl");
-+    cmd.arg("in.csv");
++    for (filter, expected) in [
++        (".pages[].items", vec!["id", "1", "2", "3"]),
++        ("[.pages[].items]", vec!["id", "1", "2", "3"]),
++        (".pages[].items, .last", vec!["id", "1", "2", "3", "4"]),
++        (".last, .pages[].items", vec!["id", "4", "1", "2", "3"]),
++    ] {
++        let mut cmd = wrk.command("json");
++        cmd.arg("data.json").args(["--jaq", filter]);
 +
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    let expected = r#"{"id":1,"note":"x","note":"true","n":5,"city":"Halifax"}
-+{"id":2,"note":"y","note":"false","n":6,"city":"Dartmouth"}
-+{"id":3,"note":"z","note":"true","n":7,"city":null}"#;
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        let expected: Vec<Vec<String>> = expected.iter().map(|v| svec![*v]).collect();
++        assert_eq!(got, expected, "filter: {filter}");
++    }
++}
++
++#[test]
++#[serial]
++// objects next to an array become rows too, and add their own columns
++fn json_jaq_arrays_and_objects() {
++    let wrk = Workdir::new("json_jaq_arrays_and_objects");
++    wrk.create_from_string("data.json", r#"[[{"id":1},{"id":2}],{"page":1,"total":2}]"#);
++
++    let mut cmd = wrk.command("json");
++    cmd.arg("data.json").args(["--jaq", "."]);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    let expected = vec![
++        svec!["id", "page", "total"],
++        svec!["1", "", ""],
++        svec!["2", "", ""],
++        svec!["", "1", "2"],
++    ];
 +    assert_eq!(got, expected);
++
++    let mut cmd = wrk.command("json");
++    cmd.arg("data.json").args(["--jaq", ".[0]"]);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got, vec![svec!["id"], svec!["1"], svec!["2"]]);
++}
++
++#[test]
++#[serial]
++// a value that can't become a row is refused with an error that says how to skip nulls
++fn json_jaq_not_an_object() {
++    let wrk = Workdir::new("json_jaq_not_an_object");
++    wrk.create_from_string(
++        "data.json",
++        r#"{"pages":[{"items":[{"id":1}]},{"error":"timeout"},{"items":[{"id":3}]}]}"#,
++    );
++
++    let mut cmd = wrk.command("json");
++    cmd.arg("data.json").args(["--jaq", ".pages[].items"]);
++    let got = wrk.stderr_on_error(&mut cmd);
++    assert!(got.contains("The --jaq filter returned null"), "{got}");
++    assert!(got.contains(".pages[].items // empty"), "{got}");
++
++    let mut cmd = wrk.command("json");
++    cmd.arg("data.json")
++        .args(["--jaq", ".pages[].items // empty"]);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got, vec![svec!["id"], svec!["1"], svec!["3"]]);
++
++    let mut cmd = wrk.command("json");
++    cmd.arg("data.json").args(["--jaq", ".pages[].items[]?.id"]);
++    let got = wrk.stderr_on_error(&mut cmd);
++    assert!(got.contains("The --jaq filter returned a number"), "{got}");
 +}
 +
  #[test]
- fn tojsonl_stdin_default_delimiter_env() {
-     // piped stdin is copied to a temp `stdin.csv`; its made-up extension must not force a
+ #[serial]
+ // nested objects are flattened with a `.` separator into `parent.child` columns
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
+- **PR #5291** (2027-01-01): fix(json): keep the rows of every array a --jaq filter returns (@AyazAI)
 - **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
 - **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
 - **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
 - **PR #5286** (2026-12-30): fix(viz): keep keyboard focus out of the closed data drawer (@zzylos)
-- **PR #5284** (2026-12-30): fix(viz): name the data drawer and table for screen readers (@zzylos)
 
 ---
 
@@ -2513,31 +2508,31 @@ Co-aut
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tojsonl): keep each column's type when column names repeat
+## X. json): keep the rows of every array a --jaq filter returns
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-json.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `db77dec4`: tojsonl): keep each column's type when column names repeat. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `632fa8cc`: json): keep the rows of every array a --jaq filter returns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-json.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `tojsonl`: if two columns had the same name, the columns after them got each other's types and the last ones were written as `null`, with exit code 0. A text column could also get a number's type and be written without quotes (`"note":first`), which isn't valid JSON. Every column now keeps its own type and values. Columns that share a name are no longer converted to booleans ([#5293](https://github.com/dathere/qsv/pull/5293)).
+        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add \"// empty\" to skip nulls, e.g. '.pages[].items // empty'"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `db77dec4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `632fa8cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

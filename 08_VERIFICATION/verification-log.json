@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-WK5K",
-    "timestamp": "2026-12-30T14:15:47.720Z",
-    "repository": "authelia/authelia",
-    "learningId": "learn-github-authelia-authelia",
-    "contentHash": "81a9c483001f8ef5296ab97a7acd5ee67c7e6e1dc380dd078d5a95233ff3f8ab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-WN4K",
-    "timestamp": "2026-12-30T14:15:51.572Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "5aae9131c6c79b0617a99e930fbc5551e021600f626de879db23617ef54fb9f8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-WN5V",
-    "timestamp": "2026-12-30T14:15:51.619Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c7a3b3f2ef34d1e68ac520e0eb1b1c0cc32656519b80a3e21fcba6da4827a868",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-VC45",
     "timestamp": "2026-12-30T14:42:50.261Z",
     "repository": "storybookjs/storybook",
@@ -7490,6 +7445,51 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "acfefa8be1cf54f992b50d27c4614557cffd123516f4cabbf219091dc9319137",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-CRPO",
+    "timestamp": "2027-01-01T15:27:43.692Z",
+    "repository": "caveman-so/caveling-2-mini",
+    "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+    "contentHash": "8f87c797fe5c8f583f7ef94be0d632869234c2da531e23b403995b04c43a503d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-CT20",
+    "timestamp": "2027-01-01T15:27:45.432Z",
+    "repository": "ducaale/xh",
+    "learningId": "learn-github-ducaale-xh",
+    "contentHash": "ae92129ddf740df04088101b46d742e51cafac7043ec75e8f0d313868582bf1c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-D531",
+    "timestamp": "2027-01-01T15:28:01.021Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "c4fdb017f593763955304474ab0f453fa4311fea8d899945b0b1cb6d7c87cb40",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

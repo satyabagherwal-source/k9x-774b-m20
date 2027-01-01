@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T15:06:43.864Z",
+  "last_updated": "2027-01-01T15:28:14.329Z",
   "directives": [
     {
       "id": "CD-001",
@@ -214053,6 +214053,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F9E8E9-retries-for-qa-script.md",
       "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-DAXB",
+      "directive_title": "bump version to v0.26.4",
+      "source_repo": "ducaale-xh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DAXB-bump-version-to-v0-26-4.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-D5GT",
+      "directive_title": "keep the rows of every array a --jaq filter returns",
+      "source_repo": "dathere/qsv",
+      "source_commit": "632fa8cc",
+      "staged_file": "11_INBOX/candidate-directives/CD-D5GT-keep-the-rows-of-every-array-a-jaq-filter-returns.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-30C9E1",
+      "directive_title": "bump version to v0.26.4",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ducaale-xh",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-30C9E1-bump-version-to-v0-26-4.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-DFCN",
+      "directive_title": "json): keep the rows of every array a --jaq filter returns",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DFCN-json-keep-the-rows-of-every-array-a-jaq-filter-returns.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
     }
   ]
 }

@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "db77dec4",
+    "sourceVersion": "632fa8cc",
     "license": "NOASSERTION",
-    "contentHash": "bd5933e2af6a3a8d0528b37830b6eb841008ec08ec8cfc321e1d7d46174a8a8f",
-    "lastHarvestedAt": "2026-12-31T15:29:32.028Z",
+    "contentHash": "c4fdb017f593763955304474ab0f453fa4311fea8d899945b0b1cb6d7c87cb40",
+    "lastHarvestedAt": "2027-01-01T15:28:01.027Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2383,10 +2383,10 @@
     "repository": "ducaale/xh",
     "platform": "github",
     "sourceUrl": "https://github.com/ducaale/xh",
-    "sourceVersion": "769913cd",
+    "sourceVersion": "4f62f2a0",
     "license": "MIT",
-    "contentHash": "40f40b856f81fdf326651248531b973a6e47e2e0165b38f6d32fa05d94f0b171",
-    "lastHarvestedAt": "2026-12-30T15:27:03.008Z",
+    "contentHash": "ae92129ddf740df04088101b46d742e51cafac7043ec75e8f0d313868582bf1c",
+    "lastHarvestedAt": "2027-01-01T15:27:45.438Z",
     "learningId": "learn-github-ducaale-xh"
   },
   "nervjs-taro": {
@@ -13935,8 +13935,8 @@
     "sourceUrl": "https://huggingface.co/caveman-so/caveling-2-mini",
     "sourceVersion": "hf-caveman-so-caveling-2-mini",
     "license": "Open-Source",
-    "contentHash": "045636f2c4bc41fbe61cbba0467ada3112204bb894b56a491cae33526eb898c4",
-    "lastHarvestedAt": "2026-12-18T06:05:14.247Z",
+    "contentHash": "8f87c797fe5c8f583f7ef94be0d632869234c2da531e23b403995b04c43a503d",
+    "lastHarvestedAt": "2027-01-01T15:27:43.697Z",
     "learningId": "learn-huggingface-caveman-so-caveling-2-mini"
   },
   "librechat-ai-librechat": {

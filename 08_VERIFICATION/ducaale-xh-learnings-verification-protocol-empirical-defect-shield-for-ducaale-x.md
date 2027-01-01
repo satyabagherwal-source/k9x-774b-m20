@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T15:27:24.719Z",
+  "timestamp": "2027-01-01T15:28:08.383Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ducaale-xh-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ducaale-xh-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T15:27:24.719Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:28:08.383Z`  
 > **Learning ID**: `LEARN-EVO-ducaale-xh-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source**: github ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
-> **Source Version**: `769913cd`  
+> **Source Version**: `4f62f2a0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T15:27:00.261Z  
+> **Timestamp**: 2027-01-01T15:27:44.124Z  
 > **Learning ID**: `learn-github-ducaale-xh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ducaale-xh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ducaale/xh](https://github.com/ducaale/xh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T15:27:00.253Z  
+> **Harvest Timestamp**: 2027-01-01T15:27:44.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Friendly and fast tool for sending HTTP requests
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 8340 stars
+- **Stars / Engagement**: 8343 stars
 
 ---
 
@@ -2479,63 +2479,246 @@ pub(crate) fn create_hyperlink(text: &str, url: &str) -> String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `769913cd` (2026-12-28)
-**Commit Message**: Merge pull request #540 from ducaale/test-timeout
+### Incident Patch 1: `4f62f2a0` (2026-12-31)
+**Commit Message**: bump version to v0.26.4
 
-Set test threads to 1 in cargo-cross
-
-**File**: `.github/workflows/ci.yaml` (modified, +2/-2)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -40,11 +40,11 @@ jobs:
-           - target: aarch64-unknown-linux-musl
-             os: ubuntu-latest
-             use-cross: true
--            flags: -- --test-threads=4
-+            flags: -- --test-threads=1
-           - target: arm-unknown-linux-gnueabihf
-             os: ubuntu-latest
-             use-cross: true
--            flags: -- --test-threads=4
-+            flags: -- --test-threads=1
-     steps:
-       - uses: actions/checkout@v4
+@@ -1,4 +1,4 @@
+-## Unreleased
++## [0.26.4] - 2026-12-31
+ ### Security fixes
+ - Upgrade rustls to v0.23.48 to prefer post-quantum key exchange, see #532 (@ducaale)
+ - Upgrade ruzstd to v0.9, see #530 (@ducaale)
+```
+
+**File**: `Cargo.lock` (modified, +1/-1)
+```diff
+@@ -3439,7 +3439,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
+ 
+ [[package]]
+ name = "xh"
+-version = "0.26.3"
++version = "0.26.4"
+ dependencies = [
+  "anyhow",
+  "assert_cmd",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "xh"
+-version = "0.26.3"
++version = "0.26.4"
+ authors = ["ducaale <sharaf.13@hotmail.com>"]
+ edition = "2024"
+ rust-version = "1.88.0"
+```
+
+**File**: `completions/xh.nu` (modified, +1/-1)
+```diff
+@@ -145,7 +145,7 @@ module completions {
+     --no-generate
+     --no-help
+     --version(-V)             # Print version
+-    raw_method_or_url: string # The request URL, preceded by an optional HTTP method
++    raw_method_or_url?: string # The request URL, preceded by an optional HTTP method
+     ...raw_rest_args: string  # Optional key-value pairs to be included in the request.
+   ]
  
 ```
 
-**File**: `.github/workflows/release.yaml` (modified, +2/-2)
+**File**: `doc/xh.1` (modified, +1/-1)
 ```diff
-@@ -33,11 +33,11 @@ jobs:
-           - target: aarch64-unknown-linux-musl
-             os: ubuntu-latest
-             use-cross: true
--            flags: -- --test-threads=4
-+            flags: -- --test-threads=1
-           - target: arm-unknown-linux-gnueabihf
-             os: ubuntu-latest
-             use-cross: true
--            flags: -- --test-threads=4
-+            flags: -- --test-threads=1
-     steps:
-       - uses: actions/checkout@v4
+@@ -1,4 +1,4 @@
+-.TH XH 1 2026-10-21 0.26.3 "User Commands"
++.TH XH 1 2026-12-31 0.26.4 "User Commands"
  
+ .SH NAME
+ xh \- Friendly and fast tool for sending HTTP requests
 ```
 
 ---
 
-### Incident Patch 2: `331a7b1b` (2026-12-28)
-**Commit Message**: fixed nushell expecting URL after --generate
+### Incident Patch 2: `2a843ef6` (2026-12-31)
+**Commit Message**: update cargo.lock
 
-**File**: `src/generation.rs` (modified, +2/-0)
+**File**: `Cargo.lock` (modified, +161/-149)
 ```diff
-@@ -39,6 +39,8 @@ complete -c {bin_name} -n 'string match -qr "@" -- (commandline -ct)' -kxa "(__{
-             stdout.write_all(&buf).unwrap();
-         }
-         Generate::CompleteNushell => {
-+            // --generate doesn't require URL although nushell expects it to be always needed
-+            app = app.mut_arg("raw_method_or_url", |b| b.required(false));
-             clap_complete::generate(Nushell, &mut app, bin_name, &mut io::stdout());
-         }
-         Generate::CompletePowershell => {
+@@ -8,6 +8,12 @@ version = "2.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+ 
++[[package]]
++name = "adler32furious"
++version = "0.1.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "50728490b66730cd4c31f60e94bcc7e28cbbecd088a0896fa4356eae549dbcaf"
++
+ [[package]]
+ name = "aho-corasick"
+ version = "1.1.5"
+@@ -181,9 +187,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "bitflags"
+-version = "2.13.2"
++version = "2.13.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
++checksum = "c2d47281998f4d2ec3a63acf067df95af90e24463102b0e318f2bc3a979722cf"
+ 
+ [[package]]
+ name = "block-buffer"
+@@ -250,9 +256,9 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ 
+ [[package]]
+ name = "cc"
+-version = "1.15.0"
++version = "1.16.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915"
++checksum = "7739e4728d64ba8d226aaa7b43327ae0f9c96845bd55e846e2611132900b3be4"
+ dependencies = [
+  "find-msvc-tools",
+  "jobserver",
+@@ -345,7 +351,7 @@ dependencies = [
+  "heck",
+  "proc-macro2",
+  "quote",
+- "syn 3.0.10",
++ "syn 3.0.14",
+ ]
+ 
+ [[package]]
+@@ -406,9 +412,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "cookie_store"
+-version = "0.22.0"
++version = "0.22.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3fc4bff745c9b4c7fb1e97b25d13153da2bc7796260141df62378998d070207f"
++checksum = "15b2c103cf610ec6cae3da84a766285b42fd16aad564758459e6ecf128c75206"
+ dependencies = [
+  "cookie",
+  "document-features",
+@@ -439,6 +445,12 @@ version = "0.8.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
+ 
++[[package]]
++name = "core_detect"
++version = "1.0.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
++
+ [[package]]
+ name = "cpubits"
+ version = "0.1.1"
+@@ -490,9 +502,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "crypto-common"
+-version = "0.1.6"
++version = "0.1.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
++checksum = "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+ dependencies = [
+  "generic-array",
+  "typenum",
+@@ -558,7 +570,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+ dependencies = [
+  "block-buffer 0.10.4",
+- "crypto-common 0.1.6",
++ "crypto-common 0.1.7",
+ ]
+ 
+ [[package]]
+@@ -616,7 +628,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn 3.0.10",
++ "syn 3.0.14",
+ ]
+ 
+ [[package]]
+@@ -650,9 +662,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ed25519-compact"
+-version = "2.6.1"
++version = "2.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9547879431a90e352a35863a54416d92898a787b9af09e6ae2e09a96bd78be80"
++checksum = "635a2c55660028df17abb43c09bcf7b7e04cad40f7cd4c6faf2f5edc8b0b7843"
+ dependencies = [
+  "getrandom 0.4.4",
+ ]
+@@ -684,11 +696,16 @@ checksum = "34aa73646ffb006b8f5147f3dc182bd4bcb190227ce861fc4a4844bf8e3cb2c0"
+ 
+ [[package]]
+ name = "encoding_rs"
+-version = "0.8.35"
++version = "0.8.44"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3"
++checksum = "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
+ dependencies = [
+  "cfg-if",
++ "core_detect",
++ "multiversion_no_op",
++ "rustversion",
++ "scopeguard",
++ "simdutf8",
+ ]
+ 
+ [[package]]
+@@ -769,12 +786,13 @@ checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
+ 
+ [[package]]
+ name = "flate2"
+-version = "1.1.11"
++version = "1.2.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
++checksum = "975a0ab832310b6b56696e262b2e54af2f39ef6bdf51a5b82a2f559d5e3986c7"
+ dependencies = [
+  "crc32fast",
+  "miniz_oxide",
++ "sirocco",
+  "zlib-rs",
+ ]
+ 
+@@ -823,21 +841,6 @@ dependencies = [
+  "percent-encoding",
+ ]
+ 
+-[[package]]
+-name = "futures"
+-version = "0.3.34"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9a31d2a3fbaaeb2af2368bbdd904aa8e812d3c04a1ee10d3171f52d556e5d0a3"
+-dependencies = [
+- "futures-channel",
+- "futures-core",
+- "futures-executor",
+- "futures-io",
+- "futures-sink",
+- "futures-task",
+- "futures-util",
+-]
+-
+ [[package]]
+ name = "futures-channel"
+ version = "0.3.34"
+@@ -854,34 +857,12 @@ version = "0.3.34"
+ source = "registry+h
 ```
 
 #### Recent Merged Pull Requests:
@@ -2564,33 +2747,31 @@ Set test threads to 1 in cargo-cross
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ci.yaml
+## X. bump version to v0.26.4
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ducaale/xh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `769913cd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f62f2a0`: bump version to v0.26.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            flags: -- --test-threads=1
-            flags: -- --test-threads=1
+## [0.26.4] - 2026-12-31
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            flags: -- --test-threads=4
-            flags: -- --test-threads=4
+## Unreleased
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `769913cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f62f2a0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
