@@ -23340,3 +23340,9 @@
 | `CYCLE-20270101-HWGQ` | `2027-01-01T09:27:48.122Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16944` | Yes (`d465390c...`) |
 | `CYCLE-20270101-JWY0` | `2027-01-01T09:29:22.056Z` | `XingChen-AGI/Xing4.1-Preview-NVFP4` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16945, Rule 16946, Rule 16947` | Yes (`72e5b7cf...`) |
 | `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T09:29:57.456Z` | `kividbio-kividb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-2253C389` [Domain L] | Yes (`10325a04...`) |
+| `CYCLE-20270101-3GIK` | `2027-01-01T09:44:33.885Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16948` | Yes (`4b7acd9e...`) |
+| `CYCLE-20270101-3HPY` | `2027-01-01T09:44:35.446Z` | `stencil-hq/tern` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16949` | Yes (`06a6489b...`) |
+| `CYCLE-20270101-3IO0` | `2027-01-01T09:44:36.672Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16950` | Yes (`7e64bac3...`) |
+| `CYCLE-20270101-3M7X` | `2027-01-01T09:44:41.277Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16951` | Yes (`43f3f63a...`) |
+| `CYCLE-20270101-4C8I` | `2027-01-01T09:45:14.994Z` | `ccore/Inkling-2-Mini-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | Yes (`2e012686...`) |
+| `CYCLE-2027-01-01-PROJ-EVOLVE` | `2027-01-01T09:45:53.990Z` | `tableproapp-tablepro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-EDB4EA88` [Domain K] | Yes (`5a87022f...`) |

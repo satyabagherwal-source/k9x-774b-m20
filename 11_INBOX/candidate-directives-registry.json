@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T09:30:01.080Z",
+  "last_updated": "2027-01-01T09:45:55.181Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107883,14 +107883,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-BJZN",
+      "id": "CD-3MJI",
       "directive_title": "Feedback & Evolution Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "source_repo": "oracle-devrel/oracle-ai-developer-hub",
-      "source_commit": "b93959d2",
-      "staged_file": "11_INBOX/candidate-directives/CD-BJZN-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
+      "source_commit": "8cb11d1a",
+      "staged_file": "11_INBOX/candidate-directives/CD-3MJI-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
-      "date_staged": "2026-12-21",
+      "date_staged": "2027-01-01",
       "domain_letter": "M"
     },
     {
@@ -213425,6 +213425,61 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E901C0-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-578S",
+      "directive_title": "test(core-oracle): queue the lock wait test's sessions in a fixed order",
+      "source_repo": "tableproapp-tablepro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-578S-test-core-oracle-queue-the-lock-wait-test-s-sessions-in-a-fixed-order.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-3I4F",
+      "directive_title": "built the app once on the stack at launch",
+      "source_repo": "stencil-hq/tern",
+      "source_commit": "f7fd42be",
+      "staged_file": "11_INBOX/candidate-directives/CD-3I4F-built-the-app-once-on-the-stack-at-launch.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3J2I",
+      "directive_title": "Add a failures demo with a check, and GitOps cases for who reverts an edit",
+      "source_repo": "skyhook-io/radar",
+      "source_commit": "e660de3d",
+      "staged_file": "11_INBOX/candidate-directives/CD-3J2I-add-a-failures-demo-with-a-check-and-gitops-cases-for-who-reverts-an-edit.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3MJI",
+      "directive_title": "docs(quickstart): start Codespaces from a personal fork instead of the org repos",
+      "source_repo": "oracle-devrel/oracle-ai-developer-hub",
+      "source_commit": "8cb11d1a",
+      "staged_file": "11_INBOX/candidate-directives/CD-3MJI-docs-quickstart-start-codespaces-from-a-personal-fork-instead-of-the-org-repos.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-4FGO",
+      "directive_title": "tern): built the app once on the stack at launch",
+      "source_repo": "stencil-hq-tern-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4FGO-tern-built-the-app-once-on-the-stack-at-launch.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
     }
   ]
 }

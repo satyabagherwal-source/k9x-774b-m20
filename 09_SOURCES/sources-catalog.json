@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "ca5ac073",
+    "sourceVersion": "e660de3d",
     "license": "Apache-2.0",
-    "contentHash": "0f1e7ca5130b6abc50d5c08a06124ea8b17ca920064c7d02425af31e9f653e55",
-    "lastHarvestedAt": "2026-12-31T02:33:59.502Z",
+    "contentHash": "7e64bac34b699bb56a5e22ce087de7f5fac2f40062d70b3dc00f1666829204f2",
+    "lastHarvestedAt": "2027-01-01T09:44:36.679Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -8043,10 +8043,10 @@
     "repository": "TableProApp/TablePro",
     "platform": "github",
     "sourceUrl": "https://github.com/TableProApp/TablePro",
-    "sourceVersion": "e4aa1338",
+    "sourceVersion": "f3d95625",
     "license": "AGPL-3.0",
-    "contentHash": "14092792fff5741ef3f59f207d37f70102436895ed672edbe926fa90e51704af",
-    "lastHarvestedAt": "2026-12-28T07:33:08.658Z",
+    "contentHash": "4b7acd9e20bf0b3d0e3ec5f64680a4015a01790f0e683720a1cf85e982770908",
+    "lastHarvestedAt": "2027-01-01T09:44:33.890Z",
     "learningId": "learn-github-tableproapp-tablepro"
   },
   "twostraws-controlroom": {
@@ -13613,10 +13613,10 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "platform": "github",
     "sourceUrl": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-    "sourceVersion": "47aef70e",
+    "sourceVersion": "8cb11d1a",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
-    "lastHarvestedAt": "2026-12-29T10:40:58.422Z",
+    "contentHash": "43f3f63a7cd8dd084c4e35f1b931ef33e74d1a3c09b387318f4f14972833a522",
+    "lastHarvestedAt": "2027-01-01T09:44:41.283Z",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub"
   },
   "hf-inclusionai-ming-image-0.2-design": {
@@ -13725,8 +13725,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder",
     "sourceVersion": "hf-ccore-inkling-2-mini-3d-coder",
     "license": "Open-Source",
-    "contentHash": "5fc5a89c485da1f5d81ef4d0d55c7321a503323e3f8339e0a90728d57f0ec435",
-    "lastHarvestedAt": "2026-12-18T02:55:12.654Z",
+    "contentHash": "2e012686a02739ea50352f4f3fb1a77a8839e9101d152f1427fd93771138f305",
+    "lastHarvestedAt": "2027-01-01T09:45:14.999Z",
     "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder"
   },
   "hf-sliderforthewin-looped-qwen3.8-27b": {
@@ -15263,10 +15263,10 @@
     "repository": "stencil-hq/tern",
     "platform": "github",
     "sourceUrl": "https://github.com/stencil-hq/tern",
-    "sourceVersion": "8f0e950f",
+    "sourceVersion": "f7fd42be",
     "license": "MIT",
-    "contentHash": "3a3ae553ada7ab0e21a5010a74f2bfd69d39779c4682378170afb15cb9af5d5e",
-    "lastHarvestedAt": "2026-12-30T09:39:55.554Z",
+    "contentHash": "06a6489b5a17bee69a1182688ba03eb07c0dea6040fe72afbc846c58f4d5f80e",
+    "lastHarvestedAt": "2027-01-01T09:44:35.452Z",
     "learningId": "learn-github-stencil-hq-tern"
   },
   "hf-huggingfaceswarms-smolswarm-9b": {

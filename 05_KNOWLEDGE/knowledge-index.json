@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T09:30:01.979Z",
+  "last_updated": "2027-01-01T09:45:56.111Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43781,
+  "total_items": 43788,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239968,10 +239968,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "3e7e36d6",
-      "content_hash": "40dff0d467959b533b60391c7635e5d66459bf8468a1567fab2b698be31a50ec",
+      "source_version": "e660de3d",
+      "content_hash": "b4a7b9e5659a7ff328441f098b7ba2894bb1b29203bcd09e8856abf7c284ff9e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T18:27:54.433Z"
+      "persisted_at": "2027-01-01T09:44:37.783Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -239980,10 +239980,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "3e7e36d6",
-      "content_hash": "2076a1b0c12ef956985a67bf3309076adb8f5574dacb269a664c9446e0bb07c7",
+      "source_version": "e660de3d",
+      "content_hash": "d4a793b7690e0b0e339277b15a955f0316ad8eda6ec2d5093b5468e8152d2f36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T18:27:55.393Z"
+      "persisted_at": "2027-01-01T09:44:38.188Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -270421,8 +270421,8 @@
       "slug": "tableproapp-tablepro",
       "platform": "github",
       "source_url": "https://github.com/TableProApp/TablePro",
-      "source_version": "e4aa1338",
-      "content_hash": "14092792fff5741ef3f59f207d37f70102436895ed672edbe926fa90e51704af",
+      "source_version": "f3d95625",
+      "content_hash": "4b7acd9e20bf0b3d0e3ec5f64680a4015a01790f0e683720a1cf85e982770908",
       "dossier_path": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "promoted_rules": [
@@ -270500,6 +270500,11 @@
           "number": 16250,
           "title": "show uptime and lock waits in Server Processes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16948,
+          "title": "test(core-oracle): queue the lock wait test's sessions in a fixed order",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270507,7 +270512,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T07:33:07.965Z",
+      "verified_at": "2027-01-01T09:44:33.380Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270561,10 +270566,10 @@
       "relative_path": "08_VERIFICATION/tableproapp-tablepro-verification-protocol-empirical-defect-shield-for-tableproa.md",
       "title": "Verification Protocol: Empirical Defect Shield for TableProApp/TablePro",
       "repository": "TableProApp/TablePro",
-      "source_version": "e4aa1338",
-      "content_hash": "73000c608c49402cd02a8d43debf63310e836e7b8b00386ebb95c5485bc5ada5",
+      "source_version": "f3d95625",
+      "content_hash": "39812880b8d61e4bffbefe9248781f99ed5eca85de797001a8373f14d6a0543e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:33:10.409Z"
+      "persisted_at": "2027-01-01T09:44:35.819Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea",
@@ -270610,9 +270615,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tableproapp-tablepro-learnings",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "520be9102f8ed1688b733caa180ce213826e77e2cdb6a024c918924f8c7096ff",
+      "content_hash": "0743d1eed7e32c4ee0443c36f4e27cab030496dc8c067435244ce06b1f20ce33",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T07:33:27.865Z"
+      "persisted_at": "2027-01-01T09:45:56.111Z"
     },
     "learn-github-jarvis322-macos-sysdata": {
       "learning_id": "learn-github-jarvis322-macos-sysdata",
@@ -329024,10 +329029,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-technical-construction-intelligence-tableproapp-tablepro-co.md",
       "title": "Technical Construction Intelligence: TableProApp/TablePro Core Invariants",
       "repository": "TableProApp/TablePro",
-      "source_version": "9929fc96",
-      "content_hash": "6326e3b6ac51cf52284c8a5068eb420298b20d802fcaab6c4e90f61e7d541b30",
+      "source_version": "f3d95625",
+      "content_hash": "17e49f353dee439b527774c51c2b205cbe0864d7624ebc9c6d3cbbcf1f4ca162",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T13:00:11.446Z"
+      "persisted_at": "2027-01-01T09:44:35.230Z"
     },
     "rule-9437": {
       "learning_id": "rule-9437",
@@ -329177,9 +329182,9 @@
       "title": "Technical Construction Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "c0ccf69facc45da93d9823257b415a12a58c1af465188251b10b19ec9952601a",
+      "content_hash": "eba04bb5e3361a8606454f3a23ee30295d885a0efc568ef8ccda5ad35933c8da",
       "domain_letter": "H",
-      "persisted_at": "2026-12-21T13:00:26.210Z"
+      "persisted_at": "2027-01-01T09:45:55.646Z"
     },
     "rule-9441": {
       "learning_id": "rule-9441",
@@ -389785,8 +389790,8 @@
       "slug": "oracle-devrel-oracle-ai-developer-hub",
       "platform": "github",
       "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "47aef70e",
-      "content_hash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
+      "source_version": "8cb11d1a",
+      "content_hash": "43f3f63a7cd8dd084c4e35f1b931ef33e74d1a3c09b387318f4f14972833a522",
       "dossier_path": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oracle-devrel-oracle-ai-developer-hub-learnings.md",
       "promoted_rules": [
@@ -389829,6 +389834,11 @@
           "number": 16417,
           "title": "align the sample with the Oracle VecDB SDK",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16951,
+          "title": "docs(quickstart): start Codespaces from a personal fork instead of the org repos",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -389836,7 +389846,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T10:40:57.788Z",
+      "verified_at": "2027-01-01T09:44:40.846Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -389887,13 +389897,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oracle-devrel-oracle-ai-develo",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/oracle-devrel-oracle-ai-developer-hub-learnings-verification-protocol-empirical-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for oracle-devrel-oracle-ai-developer-hub-learnings",
-      "repository": "oracle-devrel-oracle-ai-developer-hub-learnings",
-      "source_version": "HEAD",
-      "content_hash": "7f2c9b2a7274fea51f7aa7739f215c97b82255df8344f4828b23e90b32ca13ea",
+      "relative_path": "08_VERIFICATION/oracle-devrel-oracle-ai-developer-hub-verification-protocol-empirical-defect-shi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for oracle-devrel/oracle-ai-developer-hub",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "8cb11d1a",
+      "content_hash": "7da8e051470090b4f4b6c9a7e2783c3fa9ef902b513e1d4c561c4af9b4ca7a05",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T10:41:13.100Z"
+      "persisted_at": "2027-01-01T09:44:42.587Z"
     },
     "rule-10842": {
       "learning_id": "rule-10842",
@@ -411448,7 +411458,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder",
       "source_version": "hf-ccore-inkling-2-mini-3d-coder",
-      "content_hash": "5fc5a89c485da1f5d81ef4d0d55c7321a503323e3f8339e0a90728d57f0ec435",
+      "content_hash": "2e012686a02739ea50352f4f3fb1a77a8839e9101d152f1427fd93771138f305",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -411457,7 +411467,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T02:55:12.094Z",
+      "verified_at": "2027-01-01T09:45:14.523Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -411474,9 +411484,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Inkling-2-Mini-3D-Coder Core Invariants",
       "repository": "ccore/Inkling-2-Mini-3D-Coder",
       "source_version": "hf-ccore-inkling-2-mini-3d-coder",
-      "content_hash": "e066bd80365cfce178f999a00c9acb043887832b80ef562efdcf17790eb50a20",
+      "content_hash": "87b9261823bd71a3af9c0f309718d44d740cc3f216d6c6d89642bc604414ebb0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T02:55:13.122Z"
+      "persisted_at": "2027-01-01T09:45:15.404Z"
     },
     "rule-11423": {
       "learning_id": "rule-11423",
@@ -411576,9 +411586,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-inkling-2-mini-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "e46127f8ccf997f57e71cdff1757b8c75705584398a8ee4fe36eaa5d23d627f1",
+      "content_hash": "f62f65a301b73cdaaa68598e17af4230220372581749e844f30c794d1fc965dd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T02:55:31.582Z"
+      "persisted_at": "2027-01-01T09:45:20.890Z"
     },
     "candidate_directive-promql-only-skip-histogram-buckets-for-operations-known-not-to-need-them": {
       "item_id": "candidate_directive-promql-only-skip-histogram-buckets-for-operations-known-not-to-need-them",
@@ -445885,13 +445895,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BJZN-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3MJI-feedback-evolution-intelligence-oracle-devrel-oracle-ai-developer-hub-core-invar.md",
       "title": "Feedback & Evolution Intelligence: oracle-devrel/oracle-ai-developer-hub Core Invariants",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "source_version": "b93959d2",
-      "content_hash": "5cbdd896b9924e8147076c4a8fdd229931a4c0cfd78dd76f5a44bfd5ed34f176",
+      "source_version": "8cb11d1a",
+      "content_hash": "01d1b6cbd345536d15d7ee93d2900d2d24e634c1155d8a9a37734c2e094e2901",
       "domain_letter": "M",
-      "persisted_at": "2026-12-21T23:18:18.198Z"
+      "persisted_at": "2027-01-01T09:44:42.058Z"
     },
     "candidate_directive-policy-compute-retry-gc-in-superseded-policy-leak-test": {
       "item_id": "candidate_directive-policy-compute-retry-gc-in-superseded-policy-leak-test",
@@ -560356,8 +560366,8 @@
       "slug": "stencil-hq-tern",
       "platform": "github",
       "source_url": "https://github.com/stencil-hq/tern",
-      "source_version": "8f0e950f",
-      "content_hash": "3a3ae553ada7ab0e21a5010a74f2bfd69d39779c4682378170afb15cb9af5d5e",
+      "source_version": "f7fd42be",
+      "content_hash": "06a6489b5a17bee69a1182688ba03eb07c0dea6040fe72afbc846c58f4d5f80e",
       "dossier_path": "07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/stencil-hq-tern-learnings.md",
       "promoted_rules": [
@@ -560375,6 +560385,11 @@
           "number": 16602,
           "title": "fix(webview): tried the linux web sandbox off the ui thread",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16949,
+          "title": "built the app once on the stack at launch",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -560382,7 +560397,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T09:39:54.925Z",
+      "verified_at": "2027-01-01T09:44:34.733Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -560410,10 +560425,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-architecture-intelligence-stencil-hq-tern-core-invariants.md",
       "title": "Architecture Intelligence: stencil-hq/tern Core Invariants",
       "repository": "stencil-hq/tern",
-      "source_version": "8f0e950f",
-      "content_hash": "4927152c241b13f152a9ae55ab690e48ca23fad0dd30a3c941f1c1d21c0870b0",
+      "source_version": "f7fd42be",
+      "content_hash": "6c346f4cfc4ceb094f5aa028893e67574f3016fd9e0cfe3b6f50f6fdbe59fd97",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T09:39:56.596Z"
+      "persisted_at": "2027-01-01T09:44:36.670Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern",
@@ -560435,9 +560450,9 @@
       "title": "Architecture Intelligence: stencil-hq-tern-learnings Core Invariants",
       "repository": "stencil-hq-tern-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9029bd249e95c3a0c5d9d9c6d7337cd7207282245a28cca9f2ccab4d55e7849",
+      "content_hash": "4e0446adfd613564f2b5d37c8b8a1b117f90156308fb245c0e5b805920cc40e0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T09:40:06.801Z"
+      "persisted_at": "2027-01-01T09:45:19.602Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-stencil-hq-tern-learnings",
@@ -560447,9 +560462,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for stencil-hq-tern-learnings",
       "repository": "stencil-hq-tern-learnings",
       "source_version": "HEAD",
-      "content_hash": "190bf6589522d7103f1a927e0602f6b13d8f5f8e591b4a2120a55aced32bc984",
+      "content_hash": "0d56510dd9052c4b58a6dd3c7384f6ffb6f2d442a31bca98d5f06827a0b73b1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T09:40:07.278Z"
+      "persisted_at": "2027-01-01T09:45:20.043Z"
     },
     "rule-15348": {
       "learning_id": "rule-15348",
@@ -618288,6 +618303,96 @@
       "content_hash": "d4afc25237af0d96c3dafad8596364bd92b98f62d7d21cb45efc6eddbfcf99a2",
       "domain_letter": "H",
       "persisted_at": "2027-01-01T09:29:28.651Z"
+    },
+    "rule-16948": {
+      "learning_id": "rule-16948",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16948,
+      "title": "test(core-oracle): queue the lock wait test's sessions in a fixed order",
+      "source_url": "https://github.com/TableProApp/TablePro",
+      "source_version": "f3d95625",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T09:44:33.380Z"
+    },
+    "rule-16949": {
+      "learning_id": "rule-16949",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16949,
+      "title": "built the app once on the stack at launch",
+      "source_url": "https://github.com/stencil-hq/tern",
+      "source_version": "f7fd42be",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T09:44:34.733Z"
+    },
+    "candidate_directive-add-a-failures-demo-with-a-check-and-gitops-cases-for-who-reverts-an-edit": {
+      "item_id": "candidate_directive-add-a-failures-demo-with-a-check-and-gitops-cases-for-who-reverts-an-edit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3J2I-add-a-failures-demo-with-a-check-and-gitops-cases-for-who-reverts-an-edit.md",
+      "title": "Add a failures demo with a check, and GitOps cases for who reverts an edit",
+      "repository": "skyhook-io/radar",
+      "source_version": "e660de3d",
+      "content_hash": "0fb593d46db6a706529e3203c87fe699455e61b458d7ac86e6a80a414b5c8316",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T09:44:37.196Z"
+    },
+    "rule-16951": {
+      "learning_id": "rule-16951",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16951,
+      "title": "docs(quickstart): start Codespaces from a personal fork instead of the org repos",
+      "source_url": "https://github.com/oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "8cb11d1a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T09:44:40.846Z"
+    },
+    "candidate_directive-docs-quickstart-start-codespaces-from-a-personal-fork-instead-of-the-org-repos": {
+      "item_id": "candidate_directive-docs-quickstart-start-codespaces-from-a-personal-fork-instead-of-the-org-repos",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3MJI-docs-quickstart-start-codespaces-from-a-personal-fork-instead-of-the-org-repos.md",
+      "title": "docs(quickstart): start Codespaces from a personal fork instead of the org repos",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "source_version": "8cb11d1a",
+      "content_hash": "2a2744811d0a8f5b810baffd1f110b182158b793560f7f99daf8370f5618c4d8",
+      "domain_letter": "M",
+      "persisted_at": "2027-01-01T09:44:41.695Z"
+    },
+    "candidate_directive-tern-built-the-app-once-on-the-stack-at-launch": {
+      "item_id": "candidate_directive-tern-built-the-app-once-on-the-stack-at-launch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4FGO-tern-built-the-app-once-on-the-stack-at-launch.md",
+      "title": "tern): built the app once on the stack at launch",
+      "repository": "stencil-hq-tern-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6aea2e9ade13dd26dc6d3eccd4147fd8e2657ba6f2b3b25cc765734360509620",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T09:45:19.177Z"
+    },
+    "candidate_directive-test-core-oracle-queue-the-lock-wait-test-s-sessions-in-a-fixed-order": {
+      "item_id": "candidate_directive-test-core-oracle-queue-the-lock-wait-test-s-sessions-in-a-fixed-order",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-578S-test-core-oracle-queue-the-lock-wait-test-s-sessions-in-a-fixed-order.md",
+      "title": "test(core-oracle): queue the lock wait test's sessions in a fixed order",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5794673427604155b379daaa0541d27aa25303b6c6c9e09b6dfe73aed73119fe",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T09:45:55.181Z"
     }
   },
   "ai-builder-brain": {

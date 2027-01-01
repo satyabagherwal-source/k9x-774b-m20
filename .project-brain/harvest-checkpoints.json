@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T09:29:22.070Z",
+  "last_updated": "2027-01-01T09:45:15.009Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5212,14 +5212,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "0f1e7ca5130b6abc50d5c08a06124ea8b17ca920064c7d02425af31e9f653e55",
-      "verified_at": "2026-12-31T02:33:59.517Z",
+      "content_hash": "7e64bac34b699bb56a5e22ce087de7f5fac2f40062d70b3dc00f1666829204f2",
+      "verified_at": "2027-01-01T09:44:36.691Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T02:33:59.517Z"
+      "last_updated": "2027-01-01T09:44:36.691Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -12097,14 +12097,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tableproapp-tablepro",
-      "content_hash": "14092792fff5741ef3f59f207d37f70102436895ed672edbe926fa90e51704af",
-      "verified_at": "2026-12-28T07:33:08.671Z",
+      "content_hash": "4b7acd9e20bf0b3d0e3ec5f64680a4015a01790f0e683720a1cf85e982770908",
+      "verified_at": "2027-01-01T09:44:33.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-28T07:33:08.671Z"
+      "last_updated": "2027-01-01T09:44:33.899Z"
     },
     "twostraws/ControlRoom": {
       "repository": "twostraws/ControlRoom",
@@ -20557,14 +20557,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "content_hash": "228d4877abd0029f5c2db92086045c2606cf1c6cc3b4abccf122e95534cfad98",
-      "verified_at": "2026-12-29T10:40:58.435Z",
+      "content_hash": "43f3f63a7cd8dd084c4e35f1b931ef33e74d1a3c09b387318f4f14972833a522",
+      "verified_at": "2027-01-01T09:44:41.293Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T10:40:58.435Z"
+      "last_updated": "2027-01-01T09:44:41.293Z"
     },
     "inclusionAI/Ming-Image-0.2-Design": {
       "repository": "inclusionAI/Ming-Image-0.2-Design",
@@ -20752,14 +20752,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "content_hash": "5fc5a89c485da1f5d81ef4d0d55c7321a503323e3f8339e0a90728d57f0ec435",
-      "verified_at": "2026-12-18T02:55:12.678Z",
+      "content_hash": "2e012686a02739ea50352f4f3fb1a77a8839e9101d152f1427fd93771138f305",
+      "verified_at": "2027-01-01T09:45:15.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T02:55:12.678Z"
+      "last_updated": "2027-01-01T09:45:15.009Z"
     },
     "sliderforthewin/Looped-Qwen3.8-27B": {
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
@@ -23107,14 +23107,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-stencil-hq-tern",
-      "content_hash": "3a3ae553ada7ab0e21a5010a74f2bfd69d39779c4682378170afb15cb9af5d5e",
-      "verified_at": "2026-12-30T09:39:55.568Z",
+      "content_hash": "06a6489b5a17bee69a1182688ba03eb07c0dea6040fe72afbc846c58f4d5f80e",
+      "verified_at": "2027-01-01T09:44:35.463Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T09:39:55.568Z"
+      "last_updated": "2027-01-01T09:44:35.463Z"
     },
     "HuggingFaceSwarms/SmolSwarm-9B": {
       "repository": "HuggingFaceSwarms/SmolSwarm-9B",

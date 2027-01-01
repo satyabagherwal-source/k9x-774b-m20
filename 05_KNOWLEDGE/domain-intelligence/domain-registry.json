@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T09:30:01.533Z",
-  "total_records": 5161,
+  "last_updated": "2027-01-01T09:45:55.646Z",
+  "total_records": 5162,
   "domains": {
     "A": {
       "total": 66,
@@ -4680,7 +4680,7 @@
       ]
     },
     "K": {
-      "total": 441,
+      "total": 442,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5122,7 +5122,8 @@
         "domain_intelligence-quality-verification-intelligence-karmada-io-karmada-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-learnings-core-invariants",
         "DOM-K-B20F1360",
-        "DOM-K-CA60B1CF"
+        "DOM-K-CA60B1CF",
+        "DOM-K-EDB4EA88"
       ]
     },
     "L": {
@@ -18084,8 +18085,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "0af6c529be9856537bcb6a774c8ab343e7b64c591e480917d9c2075aafeeb579",
-      "created_at": "2026-12-31T02:34:00.627Z"
+      "content_hash": "b4a7b9e5659a7ff328441f098b7ba2894bb1b29203bcd09e8856abf7c284ff9e",
+      "created_at": "2027-01-01T09:44:37.783Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -36996,8 +36997,8 @@
       "title": "Technical Construction Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-technical-construction-intelligence-tableproapp-tablepro-co.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "6326e3b6ac51cf52284c8a5068eb420298b20d802fcaab6c4e90f61e7d541b30",
-      "created_at": "2026-12-21T13:00:11.446Z"
+      "content_hash": "17e49f353dee439b527774c51c2b205cbe0864d7624ebc9c6d3cbbcf1f4ca162",
+      "created_at": "2027-01-01T09:44:35.230Z"
     },
     "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-core-invariants",
@@ -37057,8 +37058,8 @@
       "title": "Technical Construction Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-learnings-technical-construction-intelligence-tableproapp-t.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "c0ccf69facc45da93d9823257b415a12a58c1af465188251b10b19ec9952601a",
-      "created_at": "2026-12-21T13:00:26.210Z"
+      "content_hash": "eba04bb5e3361a8606454f3a23ee30295d885a0efc568ef8ccda5ad35933c8da",
+      "created_at": "2027-01-01T09:45:55.646Z"
     },
     "DOM-D-9D38D4A5": {
       "record_id": "DOM-D-9D38D4A5",
@@ -53721,8 +53722,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Inkling-2-Mini-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-research-knowledge-intelligence-ccore-inkling-2.md",
       "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "content_hash": "e066bd80365cfce178f999a00c9acb043887832b80ef562efdcf17790eb50a20",
-      "created_at": "2026-12-18T02:55:13.122Z"
+      "content_hash": "87b9261823bd71a3af9c0f309718d44d740cc3f216d6c6d89642bc604414ebb0",
+      "created_at": "2027-01-01T09:45:15.404Z"
     },
     "DOM-D-B65D5B75": {
       "record_id": "DOM-D-B65D5B75",
@@ -53772,8 +53773,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-inkling-2-mini-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
-      "content_hash": "e46127f8ccf997f57e71cdff1757b8c75705584398a8ee4fe36eaa5d23d627f1",
-      "created_at": "2026-12-18T02:55:31.582Z"
+      "content_hash": "f62f65a301b73cdaaa68598e17af4230220372581749e844f30c794d1fc965dd",
+      "created_at": "2027-01-01T09:45:20.890Z"
     },
     "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -83281,8 +83282,8 @@
       "title": "Architecture Intelligence: stencil-hq/tern Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-architecture-intelligence-stencil-hq-tern-core-invariants.md",
       "repository": "stencil-hq/tern",
-      "content_hash": "4927152c241b13f152a9ae55ab690e48ca23fad0dd30a3c941f1c1d21c0870b0",
-      "created_at": "2026-12-30T09:39:56.596Z"
+      "content_hash": "6c346f4cfc4ceb094f5aa028893e67574f3016fd9e0cfe3b6f50f6fdbe59fd97",
+      "created_at": "2027-01-01T09:44:36.670Z"
     },
     "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-stencil-hq-tern-learnings-core-invariants",
@@ -83290,8 +83291,8 @@
       "title": "Architecture Intelligence: stencil-hq-tern-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-stencil-hq-tern-learnings-architecture-intelligence-stencil-hq-tern-learnings-co.md",
       "repository": "stencil-hq-tern-learnings",
-      "content_hash": "d9029bd249e95c3a0c5d9d9c6d7337cd7207282245a28cca9f2ccab4d55e7849",
-      "created_at": "2026-12-30T09:40:06.801Z"
+      "content_hash": "4e0446adfd613564f2b5d37c8b8a1b117f90156308fb245c0e5b805920cc40e0",
+      "created_at": "2027-01-01T09:45:19.602Z"
     },
     "DOM-D-A98CA79D": {
       "record_id": "DOM-D-A98CA79D",
@@ -94397,6 +94398,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-01T09:29:57.380Z"
+    },
+    "DOM-K-EDB4EA88": {
+      "record_id": "DOM-K-EDB4EA88",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(core-oracle): queue the lock wait test's sessions in a fixed order",
+      "content": "When implementing operations in `core/crates/drivers/oracle/tests/integration/activity.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "5a87022f08906acef48b7c5f2fe1ba89d15b7f19d342666048df153d846f76a5",
+      "summary": "Prevents defects observed in production commit `3ef4fdc0`: test(core-oracle): queue the lock wait test's sessions in a fixed order. Unvalida -> When implementing operations in `core/crates/drivers/oracle/tests/integration/activity.rs`, engineers MUST enforce rigorous boundary validat",
+      "provenance": {
+        "source_uri": "project://tableproapp-tablepro/tableproapp-tablepro-learnings.md",
+        "source_version": "f3d95625",
+        "observed_at": "2027-01-01T09:44:32.086Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tableproapp-tablepro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tableproapp-tablepro"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T09:45:53.914Z"
     }
   }
 }

@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T09:29:22.066Z",
-  "total_cycles_completed": 21874,
-  "total_learnings_persisted": 21874,
-  "total_rules_promoted": 18323,
+  "last_updated": "2027-01-01T09:45:15.006Z",
+  "total_cycles_completed": 21879,
+  "total_learnings_persisted": 21879,
+  "total_rules_promoted": 18327,
   "history": [
-    {
-      "timestamp": "2026-12-31T15:09:39.831Z",
-      "repository": "octodns/octodns",
-      "learningId": "learn-github-octodns-octodns",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T15:09:43.953Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T15:29:15.375Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T15:29:26.520Z",
-      "repository": "Checkmarx/kics",
-      "learningId": "learn-github-checkmarx-kics",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T15:29:32.036Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T15:47:11.956Z",
       "repository": "yvgude/lean-ctx",
@@ -1403,6 +1368,41 @@
       "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
       "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:44:33.896Z",
+      "repository": "TableProApp/TablePro",
+      "learningId": "learn-github-tableproapp-tablepro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:44:35.459Z",
+      "repository": "stencil-hq/tern",
+      "learningId": "learn-github-stencil-hq-tern",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:44:36.687Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:44:41.290Z",
+      "repository": "oracle-devrel/oracle-ai-developer-hub",
+      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T09:45:15.006Z",
+      "repository": "ccore/Inkling-2-Mini-3D-Coder",
+      "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

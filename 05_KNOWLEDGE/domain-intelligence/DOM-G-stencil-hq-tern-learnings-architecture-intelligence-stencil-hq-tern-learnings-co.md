@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T09:40:06.030Z",
+  "timestamp": "2027-01-01T09:45:19.013Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-stencil-hq-tern-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [stencil-hq-tern-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T09:40:06.030Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T09:45:19.013Z`  
 > **Learning ID**: `LEARN-EVO-stencil-hq-tern-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from stencil-hq-tern-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/stencil-hq-tern-learnings.md`  
 > **Source**: github ([https://github.com/stencil-hq/tern](https://github.com/stencil-hq/tern))  
-> **Source Version**: `8f0e950f`  
+> **Source Version**: `f7fd42be`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T09:39:52.902Z  
+> **Timestamp**: 2027-01-01T09:44:33.088Z  
 > **Learning ID**: `learn-github-stencil-hq-tern`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/stencil-hq-tern-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/stencil-hq/tern](https://github.com/stencil-hq/tern))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T09:39:52.894Z  
+> **Harvest Timestamp**: 2027-01-01T09:44:27.071Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⌥ Terminal with the workspace wired in. Built by Stencil Labs.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 3577 stars
+- **Stars / Engagement**: 3673 stars
 
 ---
 
@@ -345,6 +345,8 @@ enum Msg {
 	Request(Request),
 	/// Take (`true`) or release the lease.
 	Lease(bool),
+	/// End the voice call of the window that let go of her.
+	DropVoice,
 	/// The agent's child has frames.
 	Poke,
 	/// End.
@@ -455,6 +457,11 @@ impl Worker {
 		let _ = self.tx.send(Msg::Request(request));
 	}
 
+	/// Her window let go of her: ends its voice call, if any, unreported.
+	pub fn drop_voice(&self) {
+		let _ = self.tx.send(Msg::DropVoice);
+	}
+
 	/// The replies queued since the last call, oldest first.
 	pub fn take(&self) -> Vec<Reply> {
 		self.outbox.lock().replies.drain(..).collect()
@@ -528,6 +535,7 @@ impl Runner {
 			match message {
 				Ok(Msg::Stop) | Err(RecvTimeoutError::Disconnected) => return,
 				Ok(Msg::Request(request)) => self.request(request),
+				Ok(Msg::DropVoice) => self.agent.voice_drop(),
 				Ok(Msg::Lease(held)) => {
 					self.leased = held;
 					if held {
@@ -581,6 +589,10 @@ impl Runner {
 				self.applied = seq;
 				self.push_schedule();
 			},
+			Request::VoiceConnect { call, sdp_offer, voice } => {
+				self.agent.voice_connect(call, &sdp_offer, &voice);
+			},
+			Request::VoiceStop => self.agent.voice_stop(),
 		}
 	}
 
@@ -611,24 +623,7 @@ impl Runner {
 		if !self.pending.is_empty() && self.flush_at.is_none() {
 			self.flush_at = Some(now + FLUSH);
 		}
-		let changed = state != self.outbox.lock().state;
-		if changed || self.flush_at.is_some_and(|at| now >= at) {
-			self.flush_at = None;
-			let events = mem::take(&mut self.pending);
-			self.outbox.lock().queue(events, state);
-			self.wake.wake();
-		}
-	}
-
-	/// Queues the schedule as it stands.
-	fn push_schedule(&self) {
-		let snapshot = self.schedule.snapshot();
-		self
-			.outbox
-			.lock()
-			.replies
-			.push_back(Reply::Schedule { snapshot, applied: self.applied });
-		self.w
+		let changed = state != self.outbox.lock().sta
 ```
 
 ### Core Architecture Module: `app/tern-clawdi/src/render/cells.rs`
@@ -2194,11 +2189,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1892** (2026-12-29): **Reopened: Cmd-W should close the focused pane, then the tab, then the window**
-  *Symptoms*: **NOTE:** reopen of #992 as it was closed without a fix and I don't have permission to reopen a closed issue. Bug still present in the most recent release.   ### Problem  `Cmd-W` always closes the whole tab, even when focus is on a single pane. For example, clicking a link opens an issue in a new pane; that pane is focused, but pressing `Cmd-W` closes the entire tab and all of its panes instead of closing just the pane I am looking at.  This breaks the macOS convention of `Cmd-W` closing the focused thing — pane, then tab, then window — and makes it easy to lose sibling panes by accident.  ### Expected behavior  - `Cmd-W` closes the focused pane. - If it is the last pane in the tab, closes the tab. - If it is the last tab in the window, closes the window.  ### Steps to reproduce  1. Split a tab into two panes. 2. Focus one pane (blue focus bar at the top). 3. Press `Cmd-W`.  Actual: the whole tab closes.  ### Environment  - Tern 1.0.4 (9f6b5a5) - macOS 27.4, arm64
+- **Issue #2119** (2026-12-31): **TERN_CONFIG_DIR is not honored for cache/ACP directories on Windows**
+  *Symptoms*: ### Summary  On Windows, setting `TERN_CONFIG_DIR` only relocates part of Tern's writable data. `settings.json` and state files (`state.json`, `daemon.state`, `panes/`, `files.json`, `window-launch.json`) do move to `$TERN_CONFIG_DIR`, but the cache directory and installed ACP agents remain under `%LOCALAPPDATA%\Tern`.  This contradicts the documented behavior that setting `TERN_CONFIG_DIR` moves both `<config>` and `<state>`, and breaks portable/relocated setups (for example Scoop's `extras/tern.json`, which sets `TERN_CONFIG_DIR` + `persist: data`).  ### Environment  - Tern 1.0.7 (`e66a2e0`) - Windows x64 (build 10.0.26300) - `TERN_CONFIG_DIR` set to a dedicated directory  ### Steps to reproduce  1. Set the user environment variable `TERN_CONFIG_DIR` to an empty directory. 2. Start Tern and use it briefly (terminal, files, ACP agent, image/blob). 3. Compare `$TERN_CONFIG_DIR` with `%LOCALAPPDATA%\Tern`.  ### Actual behavior  Files written under `$TERN_CONFIG_DIR`:  - `settings.json` - `state.json`, `daemon.state`, `daemon.state.push` - `panes/`, `files.json`, `window-launch.json` - `hosts`, `known_hosts`, `host_key_v2`, `plugins/`  Files still written/read under `%LOCALAPPDATA%\Tern`:  - `blobs/` — new blob cache files are written there while Tern is running - `acp/registry.json` - `carly/runs.json` - `agents/` — installed Claude/Codex ACP adapters (~863 MB) - `grammars/`, `shaders/`, `page-stills-v1/`, etc.  ### Expected behavior  Per `docs/src/concepts/packages.md` ("Dire
 
-- **Issue #1812** (2026-12-29): **macOS: SVGs, Mermaid diagrams and UI icons render blank on Intel HD 530**
-  *Symptoms*: I first noticed blank diagrams in omp replies. Then I noticed the tab close button (×), the effort ring to the left of the model name and the dropdown arrow were missing too. The text still renders.  I see this on macOS 15.8.3 (x86_64, Intel HD Graphics 530, Metal) in stock 1.0.6 (`d6485d8`) and my build of main (`5dfe810df`). The diagrams worked in 1.0.1 (`5803524`) and went blank in 1.0.2 (`2d7f515`). I’m not sure when the icons disappeared.  ## Steps to reproduce  You don’t need omp. Extract `tern-repro.zip` and open the files in Tern:  1. Compare `chart.svg` with `control.png`. Both should show three green bars and an orange circle. The PNG does, but the SVG shows only the transparency grid. 2. Open `flow.mmd` in diagram mode. Instead of two nodes and an arrow, I get an empty rectangle.  For the icons, run this from the checkout root and look at the tab and model selector:  ```sh STENCIL_FIXTURE_ROOT="$PWD/app/tern" tern shot omp-composer-idle --out ./shots --flat --theme light --size 960x540 ```  ## What I found  This fails on 1.0.6, main and `555f8abfc` with `path at (3, 3) + 4: alpha 0 vs 255`:  ```sh cargo test -p stencil-gfx --test it glyphs_and_curved_paths_match_coverage_reference -- --nocapture ```  At `555f8abfc`, reverting only `lib/gfx/src/shaders/prim.wgsl` to its parent’s version (`78b7adc72`) made the test pass. Unlike #736 (fixed by #1410), the window opens normally here.  ## Local workaround  On 1.0.6 I moved the retained path case (`kind == 10u`) ahead of
+- **Issue #2118** (2026-12-31): **Bug: Files pane moves the wrong folder when dragging a parent label in a compact path**
+  *Symptoms*: @roboomp Please triage this as a high-priority file operations bug. Dragging a **parent** folder by its name in a compact row silently moves its **child** instead. This changes the directory structure on disk, not just the tree display.  ### Reproduce  1. With **Settings → General → Files → Compact folders** enabled, create a disposable tree:    ```text    engineering/      checks/      formulas/      to-sort/        mech4502/          sample.txt    ``` 2. Open the Files pane and expand `engineering` and `to-sort` until the single row `to-sort / mech4502` appears. It can be collapsed or expanded. 3. Press directly on the **`to-sort` text**, left of the slash, and drag it onto the center of `formulas`. Perform a move. 4. On a fresh copy, repeat from the **`mech4502` text** as a control.  | Drag start | Expected path under `engineering/` | Actual path | | --- | --- | --- | | `to-sort` | `formulas/to-sort/mech4502/sample.txt` | `formulas/mech4502/sample.txt`, leaving `to-sort/` empty | | `mech4502` | `formulas/mech4502/sample.txt` | Correct — same as above |  Please resolve the drag source from the segment where the pointer went down. Dragging the child should keep its current behavior.  ### Reproduction evidence  Windows 11 x64, Tern 1.0.7 (`e66a2e0`). Reproduced in an isolated `tern serve` session with real temporary directories, no preselection and no custom plugins. In a 1280×800 viewport with a 360 px Files pane, `tern ctl tree` showed two distinct `span.seg` hitboxes: `to-
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2215,847 +2210,121 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b7e9a86d` (2026-12-29)
-**Commit Message**: Merge PR #1882: fix(webview): tried the linux web sandbox off the ui thread
+### Incident Patch 1: `fb1e1d79` (2026-12-31)
+**Commit Message**: perf(tern): built the app once on the stack at launch
 
-# Conflicts:
-#	app/tern/CHANGELOG.md
+- Two branches each reserved room for the whole app, which overflowed a test's stack.
+- Follows up on #2066.
 
-**File**: `app/tern/CHANGELOG.md` (modified, +1/-0)
+**File**: `app/tern/src/view/world.rs` (modified, +6/-5)
 ```diff
-@@ -36,6 +36,7 @@ versions (`src/changelog.rs`).
- - With MSAA on in Settings › Advanced › Rendering, windows could freeze for several seconds as they opened, above all after an update
- - Turning on MSAA or changing its level in Settings › Advanced › Rendering could freeze Tern for several seconds when it draws with OpenGL
- - On Linux and Windows, Tern could freeze when its window changed size while a slow graphics driver was still showing a frame
-+- Opening the first browser block could freeze Tern on Linux for several seconds on a busy machine
- 
- #### omp & agent chats
- 
-```
-
-**File**: `lib/platform/src/android/host.rs` (modified, +6/-0)
-```diff
-@@ -1029,6 +1029,12 @@ impl Host {
- 		false
+@@ -1991,13 +1991,14 @@ pub fn boot(args: &[String], mode: Mode) -> Result<Tern, String> {
+ 	if !headless {
+ 		session.remote_only();
  	}
- 
-+	/// Always `true`: a web view is made at once.
-+	#[cfg(feature = "webview")]
-+	pub const fn webviews_ready(&self) -> bool {
-+		true
-+	}
-+
- 	/// Always `false`: no web view shows.
- 	#[cfg(feature = "webview")]
- 	pub const fn webview_transforms(&self) -> bool {
-```
-
-**File**: `lib/platform/src/ios/host.rs` (modified, +6/-0)
-```diff
-@@ -915,6 +915,12 @@ impl Host {
- 		true
- 	}
- 
-+	/// Always `true`: a web view is made at once.
-+	#[cfg(feature = "webview")]
-+	pub const fn webviews_ready(&self) -> bool {
-+		true
-+	}
-+
- 	/// Whether a web view can show transformed: yes (a layer transform).
- 	#[cfg(feature = "webview")]
- 	pub const fn webview_transforms(&self) -> bool {
-```
-
-**File**: `lib/platform/src/linux/host.rs` (modified, +10/-0)
-```diff
-@@ -914,6 +914,16 @@ impl Host {
- 		Window { win: shared.server.open(shared, &options, Box::new(app)) }
- 	}
- 
-+	/// Whether [`create_webview`](Self::create_webview) can make a page
-+	/// without waiting for the engine's sandbox to be tried, which takes a
-+	/// child process. The first call starts the trial on a worker; every
-+	/// window gets an [`App::wake`](crate::App::wake) once it is done.
-+	#[cfg(feature = "webview")]
-+	pub fn webviews_ready(&self) -> bool {
-+		let waker = Arc::clone(&self.win.shared.waker);
-+		crate::webengine::engine::ready(move || waker.send(Message::WebReady))
-+	}
-+
- 	/// Embeds a web view loading `url` (nothing while empty) at `rect`
- 	/// (points), above the app's content and the views made before, its
- 	/// cookies, storage and caches kept in `store`: a persistent store's
-```
-
-**File**: `lib/platform/src/linux/shared.rs` (modified, +10/-0)
-```diff
-@@ -175,6 +175,10 @@ pub enum Message {
- 	/// An `ABHost` background thread heard something (`agent::drain`).
- 	#[cfg(feature = "webview")]
- 	WebHost,
-+	/// Web views can be made now
-+	/// ([`Host::webviews_ready`](crate::Host::webviews_ready)).
-+	#[cfg(feature = "webview")]
-+	WebReady,
- }
- 
- /// Wakes the event loop from any thread with [`Message`]s.
-@@ -584,6 +588,12 @@ impl Shared {
- 				},
- 				#[cfg(feature = "webview")]
- 				Message::WebHost => crate::webengine::agent::drain(),
-+				#[cfg(feature = "webview")]
-+				Message::WebReady => {
-+					for win in self.all_windows() {
-+						win.wake();
-+					}
-+				},
- 			}
- 		}
- 	}
-```
-
-**File**: `lib/platform/src/mac/host.rs` (modified, +6/-0)
-```diff
-@@ -1464,6 +1464,12 @@ impl Host {
- 		true
- 	}
- 
-+	/// Always `true`: a web view is made at once.
-+	#[cfg(feature = "webview")]
-+	pub const fn webviews_ready(&self) -> bool {
-+		true
-+	}
-+
- 	/// Whether a web view can show transformed
- 	/// ([`WebViewLook::transform`]): yes, through its container's layer
- 	/// transform.
-```
-
-**File**: `lib/platform/src/web/host.rs` (modified, +6/-0)
-```diff
-@@ -481,6 +481,12 @@ impl Host {
- 		true
- 	}
- 
-+	/// Always `true`: a web view is made at once.
-+	#[cfg(feature = "webview")]
-+	pub const fn webviews_ready(&self) -> bool {
-+		true
-+	}
-+
- 	/// Whether a web view can show transformed: yes (`matrix3d`).
- 	#[cfg(feature = "webview")]
- 	pub const fn webview_transforms(&self) -> bool {
-```
-
-**File**: `lib/platform/src/webengine/engine.rs` (modified, +72/-6)
-```diff
-@@ -10,7 +10,9 @@
- //!
- //! On Linux web processes run in WebKit's bubblewrap sandbox where `bwrap`
- //! runs, else without it ([`settle_sandbox`]); ABKit tries `bwrap` itself
--//! (its builds before the sandbox have none).
-+//! (its builds before the sandbox have none). Trying it waits for a child
-+//! process, seconds on a busy machine or a cold disk, so a worker tries it
-+//! before the first page loads an engine ([`ready`]).
- //!
- //! On macOS a page may instead be a block of an `ABHost` process
- //! ([`super::agent`], `STENCIL_WEBKIT=agent`): the same [`Page`] to its
-@@ -19,13 +21,17 @@
- //! On Linux `STENCIL_WEBKIT=wpe` or `=gtk` picks one engine (no fallback),
- //! for comparing them and for systems where one misbehaves.
- 
-+#[cfg(target_os = "linux")]
-+use std::sync::{LazyLock, Once};
- use std::{
- 	ffi::{CStr, c_int, c_void},
- 	path::PathBuf,
- 	sync::OnceLock,
- };
- 
- use stencil_input::Held;
-+#[cfg(target_os = "linux")]
-+use stencil_thread::{Qos, blocking};
- 
- #[cfg(any(target_os = "macos", windows, target_os = "linux"))]
- use super::agent;
-@@ -384,15 +390,54 @@ static ENGINE: OnceLock<Result<Engine, String>> = OnceLock::new();
- #[cfg(target_os = "linux")]
- const NO_SANDBOX: &str = "WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS";
- 
-+/// Whether WebKit's bubblewrap sandbox runs here ([`sandbox_runs`]), tried
-+/// once per process.
-+#[cfg(target_os = "linux")]
-+static SANDBOX: LazyLock<bool> = LazyLock::new(sandbox_runs);
-+
-+/// Whether a page can be made without waiting for bubblewrap's trial run.
-+///
-+/// The first call has a worker make it ([`sandbox_runs`]), which calls `wake`
-+/// when done. [`settle_sandbox`] then has its answer, and ABKit, which makes
-+/// the same run on the main thread with its first page whatever is known
-+/// here, finds `bwrap` loaded from disk.
-+#[cfg(target_os = "linux")]
-+pub fn ready(wake: impl FnOnce() + Send + 'static) -> bool {
-+	static STARTED: Once = Once::new();
-+	!sandboxed() || tried(&SANDBOX, &STARTED, wake)
-+}
-+
-+/// Whether `trial` has its answer. The first call (`started`) runs it on a
-+/// thread of its own, which calls `wake` once it is done; only when the OS
-+/// refuses that thread does the caller wait for it.
-+#[cfg(target_os = "linux")]
-+fn tried(
-+	trial: &'static LazyLock<bool>,
-+	started: &Once,
-+	wake: impl FnOnce() + Send + 'static,
-+) -> bool {
-+	started.call_once(|| {
-+		let run = move || {
-+			LazyLock::force(trial);
-+			wake();
-+		};
-+		if let Err(error) = blocking::run_long("web-sandbox", Qos::User, run) {
-+			tracing::warn!(%error, "no thread to try the web sandbox on");
-+			LazyLock::force(trial);
-+		}
-+	});
-+	LazyLock::get(trial).is_some()
-+}
-+
- /// Turns WebKit's bubblewrap sandbox off ([`NO_SANDBOX`]) where it cannot
- /// run ([`sandbox_runs`]), once, before the system's WPE WebKit or
--/// WebKitGTK opens (ABKit tries `bwrap` itself, so it is not tried here
--/// for ABKit). A value the user set stays.
-+/// WebKitGTK opens (ABKit decides by its own trial). A value the user set
-+/// stays.
- #[cfg(target_os = "linux")]
- pub fn settle_sandbox() {
--	static SETTLED: std::sync::Once = std::sync::Once::new();
-+	static SETTLED: Once = Once::new();
- 	SETTLED.call_once(|| {
--		if std::env::var_os(NO_SANDBOX).is_none() && !sandbox_runs() {
-+		if std::env::var_os(NO_SANDBOX).is_none() && !*SANDBOX {
- 			tracing::warn!("bubblewrap cannot run here; web pages run without WebKit's sandbox");
- 			// SAFETY: once, on the main thread (which loads the engine),
- 			// before a sandboxing engine starts; the app's threads read the
-@@ -413,7 +458,7 @@ const NO_GL_SINK: &str = "WEBKIT_GST_DISABLE_GL_SINK";
- /// stays.
- #[cfg(target_os = "linux")]
- fn settle_video_sink() {
--	static SETTLED: std::sync::Once = std::sync::Once::new();
-+	static SETTLED: Once = Once::new();
- 	SETTLED.call_once(|| {
- 		if std::env::var_os(NO_GL_SINK).is_none()
- 			&& std::path::Path::new("/proc/driver/nvidia/version").exists()
-@@ -1087,6 +1132,27 @@ impl Page {
- mod tests {
- 	use super::*;
- 
-+	/// A trial that takes long (a cold disk, a busy machine) never holds up
-+	/// the thread asking, and wakes it when it ends.
-+	#[cfg(target_os = "linux")]
-+	#[test]
-+	fn a_slow_sandbox_trial_never_blocks_its_caller() {
-+		type Gate = (flume::Sender<()>, flume::Receiver<()>);
-+		static GATE: LazyLock<Gate> = LazyLock::new(|| flume::bounded(1));
-+		static TRIAL: LazyLock<bool> = LazyLock::new(|| {
-+			let ended = GATE.1.recv_timeout(std::time::Duration::from_secs(10));
-+			ended.expect("the thread asking waits for the trial");
-+			true
-+		});
-+		let started = Once::new();
-+		let (woke, woken) = flume::bounded(1);
-+		assert!(!tried(&TRIAL, &started, move || woke.send(()).unwrap()));
-+		assert!(!tried(&TRIAL, &started, || panic!("a second trial")), "still under way");
-+		GATE.0.send(()).unwrap();
-+		woken.recv().unwrap();
-+		assert!(tried(&TRIAL, &started, || panic!("a second trial")));
-+	}
-+
- 	#[test]
- 	fn distinct_store_names_never_share_a_directory_and_plain_ones_keep_theirs() {
- 		let dir = |name| sto
-```
-
----
-
-### Incident Patch 2: `f31ff78c` (2026-12-29)
-**Commit Message**: Merge PR #1876: fix(gfx): built OpenGL MSAA pipelines off the UI thread
-
-# Conflicts:
-#	app/tern/CHANGELOG.md
-#	lib/gfx/src/renderer.rs
-
-**File**: `app/tern/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -34,6 +34,7 @@ versions (`src/changelog.rs`).
- - A window could freeze for seconds when very many animated labels or indicators showed in one place
- - Chats and surfaces that give an element `display: contents` or `inline` could freeze the window or miss updates inside it
- - With MSAA on in Settings › Advanced › Rendering, windows could freeze for several seconds as they opened, above all after an update
-+- Turning on MSAA or changing its level in Settings › Advanced › Rendering could freeze Tern for several seconds when it draws with OpenGL
- 
- #### omp & agent chats
- 
-```
-
-**File**: `lib/gfx/src/renderer.rs` (modified, +52/-28)
-```diff
-@@ -1199,8 +1199,9 @@ impl WindowMsaa {
- 		}
- 		let (tx, rx) = flume::bounded(1);
- 		self.building = Some(rx);
-+		let device_use = crate::DeviceUse::begin();
- 		let (gpu, direct, wake) = (gpu.clone(), self.direct, Arc::clone(&self.wake));
--		stencil_thread::pool(stencil_thread::Qos::Utility).spawn(move || {
-+		let build = move || {
- 			// The window closed before this ran.
- 			if tx.is_disconnected() || gpu.lost() {
- 				return;
-@@ -1221,6 +1222,11 @@ impl WindowMsaa {
- 			if tx.send((direct, raster)).is_ok() {
- 				wake();
- 			}
-+		};
-+		stencil_thread::pool(stencil_thread::Qos::Utility).spawn(move || {
-+			// `build` drops its device handle, maybe the last, as it returns.
-+			build();
-+			drop(device_use);
- 		});
- 		None
- 	}
-@@ -3627,12 +3633,11 @@ impl Renderer {
- 			}
- 			return (wanted, None);
- 		}
--		// OpenGL links on the thread it draws with, so its frames would wait
--		// for the new pipelines either way.
-+		// Also on OpenGL, whose device links on its own thread: a frame held
-+		// up there is skipped (`Surface::buffer_free`), while this thread
-+		// would wait for every link.
- 		#[cfg(native)]
--		if !gpu.device.info().api.is_gl()
--			&& let Some(window) = self.window_msaa.get_mut()
--		{
-+		if let Some(window) = self.window_msaa.get_mut() {
- 			let raster = window.request(gpu, wanted);
- 			return (if raster.is_some() { wanted } else { current }, raster);
- 		}
-@@ -3646,8 +3651,8 @@ impl Renderer {
- 	/// next frame (cached layer rasters hold the old edges); an unchanged call
- 	/// is free, so drivers call it every frame. A window keeps its sample
- 	/// count (one, as it opens) until the pipelines of a new one are built,
--	/// except to switch MSAA off, or on OpenGL. It also takes the fragment
--	/// canvas cache policy ([`RenderOptions::fragment_retain_bytes`],
-+	/// except to switch MSAA off. It also takes the fragment canvas cache
-+	/// policy ([`RenderOptions::fragment_retain_bytes`],
- 	/// [`RenderOptions::fragment_retain_age`],
- 	/// [`RenderOptions::planner_lanes`]).
- 	pub fn set_options(&mut self, gpu: &Gpu, options: &RenderOptions) {
-@@ -5704,10 +5709,29 @@ mod tests {
- 	#[cfg(native)]
- 	#[test]
- 	fn a_window_keeps_drawing_until_the_pipelines_of_a_new_sample_count_land() {
-+		draws_until_msaa_lands(&Gpu::new().unwrap());
-+	}
-+
-+	/// OpenGL links on its device's thread: the UI thread must not wait for
-+	/// it either.
-+	#[cfg(target_os = "linux")]
-+	#[test]
-+	fn an_opengl_window_keeps_drawing_until_the_pipelines_of_a_new_sample_count_land() {
-+		let options = crate::GpuOptions { prefer: Some(gpu::Api::OpenGl), ..Default::default() };
-+		let gpu = Gpu::with_options(options).unwrap();
-+		// Systems without an OpenGL driver draw with Vulkan, tested above.
-+		if gpu.api().is_gl() {
-+			draws_until_msaa_lands(&gpu);
-+		}
-+	}
-+
-+	/// Changes the sample count of a window that drew while no pipeline can
-+	/// build: it goes on drawing with the old one until the new one lands.
-+	#[cfg(native)]
-+	fn draws_until_msaa_lands(gpu: &Gpu) {
- 		const PATIENCE: std::time::Duration = std::time::Duration::from_secs(60);
--		let gpu = Gpu::new().unwrap();
--		let samples = supported_samples(&gpu, 4);
--		if samples == 1 || gpu.device.info().api.is_gl() {
-+		let samples = supported_samples(gpu, 4);
-+		if samples == 1 {
- 			return;
- 		}
- 		let window = |gpu: &Gpu| {
-@@ -5718,15 +5742,15 @@ mod tests {
- 			});
- 			(renderer, woken)
- 		};
--		let (mut renderer, woken) = window(&gpu);
--		let (mut other, other_woken) = window(&gpu);
--		let (mut opening, opening_woken) = window(&gpu);
-+		let (mut renderer, woken) = window(gpu);
-+		let (mut other, other_woken) = window(gpu);
-+		let (mut opening, opening_woken) = window(gpu);
- 		let mut scene = Scene::new(Rgba8::TRANSPARENT);
- 		scene.fill(Rect::new(0.0, 0.0, 8.0, 8.0), Radii::ZERO, &Paint::Solid(Rgba::WHITE));
- 		let draw = |renderer: &mut Renderer| {
- 			let target = renderer.offscreen_target(&gpu.device, [8, 8], TARGET_FORMAT);
- 			renderer.draw_frame(
--				&gpu,
-+				gpu,
- 				Placement { size: [8, 8], origin: None, format: TARGET_FORMAT, opaque: Some(true) },
- 				&scene,
- 				&mut NoGlyphs,
-@@ -5736,7 +5760,7 @@ mod tests {
- 				Encoding::Here,
- 			);
- 			let drawn = renderer.drawn.take().expect("the frame drew");
--			renderer.submit_frame(&gpu, &target, drawn, None, None);
-+			renderer.submit_frame(gpu, &target, drawn, None, None);
- 			renderer.end_window_frame();
- 			assert_eq!(gpu.device.read_texture(&target, [3, 3, 1, 1]), [255; 4]);
- 		};
-@@ -5757,24 +5781,24 @@ mod tests {
- 				let _ = gate.recv();
- 			});
- 		}
--		renderer.set_options(&gpu, &on);
-+		renderer.set_options(gpu, &on);
- 		assert_eq!(renderer.samples(), 1, "a frame waited for MSAA");
- 		draw(&mut renderer);
- 		let first = building(&renderer);
--		renderer.set_options(&gpu, &off);
--		renderer.set_options(&gpu, &on);
-+		renderer.set_options(gpu, &off);
-+		renderer.set_options(gpu, &on);
- 		assert!(building(&renderer).same_channel(&first), "a second build beside the first");
- 		draw(&mut renderer);
- 		assert
-```
-
----
-
-### Incident Patch 3: `557b504e` (2026-12-29)
-**Commit Message**: fix(plugins): kept a slow disk from freezing windows in tern.kv
-
-- Window plugin VMs ran a stat, and a read after a change, of kv.json on the UI thread for every tern.kv call; a file open the OS held up froze the window for as long as it took.
-- Workers now do all file access for window VMs: a get waits up to 50 ms for a look at the file, then answers from the last map read, or raises after 1 s when there is none.
-- Window sets queue their key instead of a whole map, and the worker applies it to the file as it is then, so a set made during a stall keeps other processes' keys.
-- Took a written file's stamp before its rename, so another process's file is never paired with this one's map.
-
-**File**: `app/tern-plugins/src/api/kv.rs` (modified, +293/-184)
-```diff
-@@ -1,291 +1,400 @@
- //! `tern.kv.get(key)` / `tern.kv.set(key, value?)`: JSON values in
- //! `<data>/kv.json`, rewritten atomically (temp file + rename) on every set.
- //!
--//! Both halves of a plugin, and every window, share one file: each VM keeps
--//! the map it last saw with the file's stamp and reads the file again when
--//! the stamp changed, so a set never writes back another VM's stale copy.
--//! An absent file is an empty store. Other I/O errors and invalid JSON raise
-+//! Both halves of a plugin, and every window, share one file, often from
-+//! different processes: readers keep the map they last saw with the file's
-+//! stamp and read the file again when the stamp changed, and a set applies its
-+//! key to the file as it is then, so it never writes back a stale copy. An
-+//! absent file is an empty store. Other I/O errors and invalid JSON raise
- //! without replacing the last successful cache or allowing a set to write.
- //!
--//! Window VMs ([`Context::Window`]) run on the UI thread, where `rename(2)` on
--//! APFS can block for seconds under I/O or snapshot pressure: their writes
--//! update an in-process pending overlay immediately (so subsequent reads in
--//! the same or another VM see the new value at once) and coalesce onto a
--//! per-file background writer (`Qos::Utility`). Host VMs ([`Context::Host`])
--//! run on worker threads and write synchronously.
-+//! Host VMs ([`Context::Host`]) run on worker threads and do all of this
-+//! synchronously. Window VMs ([`Context::Window`]) run on the UI thread, where
-+//! any file call, even a `stat`, can block for seconds (a virus scanner's
-+//! filter, a sleeping disk, APFS snapshots). They never touch the file: a
-+//! [`Store`] reads and writes it on workers. A `get` waits for the worker's
-+//! look at the file, but no longer than [`WARM_WAIT`] before it answers from
-+//! the last map read. A `set` queues its key and returns; gets see it at once.
- 
- use std::{
--	cell::RefMut,
--	fs,
-+	error::Error,
-+	fs, io,
- 	path::{Path, PathBuf},
- 	rc::Rc,
- 	sync::{
- 		Arc, LazyLock,
- 		atomic::{AtomicU64, Ordering},
- 	},
--	time::SystemTime,
-+	time::{Duration, SystemTime},
- };
- 
- use mlua::{Lua, Table, Value};
- use parking_lot::{Condvar, Mutex};
- use serde_json::{Map, Value as Json};
- use stencil_hash::HashMap;
-+use stencil_thread::{Qos, blocking};
- 
- use super::json::{from_json, to_json};
- use crate::vm::{Context, State};
- 
- #[cfg(test)]
- mod tests;
- 
--/// Per-file background writer state shared by every VM in this process
--/// addressing the same `kv.json`.
-+/// How long a window VM waits for a look at the file before it answers from
-+/// the last map read. A disk that works answers within a fraction of this.
-+const WARM_WAIT: Duration = Duration::from_millis(50);
-+
-+/// How long it waits when no read has succeeded yet, so there is no map to
-+/// answer from and the call raises instead.
-+const COLD_WAIT: Duration = Duration::from_secs(1);
-+
-+/// Why the file could not be read or written; shared by every call it fails.
-+type Failure = Arc<dyn Error + Send + Sync>;
-+
-+fn failure(error: impl Error + Send + Sync + 'static) -> Failure {
-+	Arc::new(error)
-+}
-+
-+fn raise(failure: Failure) -> mlua::Error {
-+	mlua::Error::ExternalError(failure)
-+}
-+
-+/// What a [`Store`]'s worker is doing.
-+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-+enum Job {
-+	/// Nothing: no worker runs.
-+	#[default]
-+	Idle,
-+	/// Looking at the file for a window VM that waits for it.
-+	Reading,
-+	/// The same, but the wait ran out: calls stop waiting until it is done.
-+	Late,
-+	/// Writing queued edits.
-+	Writing,
-+}
-+
-+/// What a [`Store`]'s lock guards; never held during file I/O.
- #[derive(Default)]
--struct WriterState {
--	/// Latest map waiting to be flushed to disk, or currently being written.
--	/// `Some` means in-process readers see this map rather than a stale file
--	/// on disk.
--	pending:    Option<Map<String, Json>>,
--	/// Monotonic generation bumped on every queued write, so the worker knows
--	/// whether a newer write arrived while it was writing to disk.
--	generation: u64,
--	/// Whether a background flush worker is currently active for this file.
--	running:    bool,
-+struct StoreState {
-+	job:     Job,
-+	/// The file as a worker last read or wrote it; `None` before that.
-+	cache:   Option<Cache>,
-+	/// Why the last read failed, if it did.
-+	failure: Option<Failure>,
-+	/// Values set since the worker last took them, by key; null deletes.
-+	queued:  Map<String, Json>,
-+	/// The edits being written, visible to gets until the file holds them.
-+	writing: Arc<Map<String, Json>>,
- }
- 
--/// Coordinates coalesced background writes for one `kv.json` path.
--struct Writer {
--	path:  PathBuf,
--	state: Mutex<WriterState>,
--	idle:  Condvar,
-+/// One `kv.json` as this process's window VMs see it, read and written on
-+/// workers. Host VMs in the same process see its unwritten edits too.
-+struct Store {
-+	path:    PathBuf,
-+	state:   Mutex<StoreState>,
-+	/// Signalled when `job` changes.
-+	
-```
-
-**File**: `app/tern-plugins/src/api/kv/tests.rs` (modified, +170/-35)
-```diff
-@@ -1,4 +1,9 @@
--use std::{error::Error, fs, path::PathBuf};
-+use std::{
-+	error::Error,
-+	fs,
-+	path::{Path, PathBuf},
-+	time::{Duration, Instant},
-+};
- 
- use mlua::{Function, Table};
- 
-@@ -13,28 +18,37 @@ struct Store {
- 	set:  Function,
- }
- 
-+/// A plugin's `context` half, its package and data under `tmp`.
-+fn vm(tmp: &Path, context: Context) -> Vm {
-+	Vm::new(Setup {
-+		context,
-+		owner: Owner {
-+			id: "kv-test".into(),
-+			name: "KV Test".into(),
-+			dir: tmp.to_owned(),
-+			..Owner::default()
-+		},
-+		profile: Profile::Plugin,
-+		data: tmp.join("data"),
-+		wake: stencil_thread::Wake::Noop,
-+		clock: crate::clock::Clock::default(),
-+	})
-+	.unwrap()
-+}
-+
- impl Store {
- 	fn new() -> Self {
-+		Self::of(Context::Host)
-+	}
-+
-+	fn of(context: Context) -> Self {
- 		let tmp = tempfile::tempdir().unwrap();
--		let data = tmp.path().join("data");
--		let vm = Vm::new(Setup {
--			context: Context::Host,
--			owner:   Owner {
--				id: "kv-test".into(),
--				name: "KV Test".into(),
--				dir: tmp.path().to_owned(),
--				..Owner::default()
--			},
--			profile: Profile::Plugin,
--			data:    data.clone(),
--			wake:    stencil_thread::Wake::Noop,
--			clock:   crate::clock::Clock::default(),
--		})
--		.unwrap();
-+		let path = tmp.path().join("data/kv.json");
-+		let vm = vm(tmp.path(), context);
- 		let kv: Table = vm.api().get("kv").unwrap();
- 		let get = kv.get("get").unwrap();
- 		let set = kv.get("set").unwrap();
--		Self { _tmp: tmp, _vm: vm, path: data.join("kv.json"), get, set }
-+		Self { _tmp: tmp, _vm: vm, path, get, set }
- 	}
- 
- 	fn seed(&self) {
-@@ -43,6 +57,16 @@ impl Store {
- 	}
- }
- 
-+/// The string under `key` once a get finds `wanted`: a window VM answers from
-+/// its last read when a loaded machine is slow to look at the file.
-+fn eventually(store: &Store, key: &str, wanted: &str) {
-+	let deadline = Instant::now() + Duration::from_secs(10);
-+	while store.get.call::<Option<String>>(key).unwrap().as_deref() != Some(wanted) {
-+		assert!(Instant::now() < deadline, "`{key}` never became {wanted:?}");
-+		super::flush(store.path.parent().unwrap());
-+	}
-+}
-+
- fn external(error: &mlua::Error) -> &(dyn Error + 'static) {
- 	match error {
- 		mlua::Error::CallbackError { cause, .. } => external(cause),
-@@ -187,24 +211,8 @@ fn rename_failures_remove_each_temporary_file() {
- fn window_vm_writes_are_visible_immediately_and_coalesce_to_disk() {
- 	let tmp = tempfile::tempdir().unwrap();
- 	let data = tmp.path().join("data");
--	let make_vm = |context| {
--		Vm::new(Setup {
--			context,
--			owner: Owner {
--				id: "kv-window-test".into(),
--				name: "KV Window Test".into(),
--				dir: tmp.path().to_owned(),
--				..Owner::default()
--			},
--			profile: Profile::Plugin,
--			data: data.clone(),
--			wake: stencil_thread::Wake::Noop,
--			clock: crate::clock::Clock::default(),
--		})
--		.unwrap()
+-	let mut app = if headless {
+-		Tern::new(session)
+-	} else {
++	if !headless {
+ 		// Waits for the thread above, and picks the store if that never ran.
+ 		stencil_secrets::boot(mode);
+-		Tern::unrendered(session, installed)
 -	};
--	let window = make_vm(Context::Window);
--	let host = make_vm(Context::Host);
-+	let window = vm(tmp.path(), Context::Window);
-+	let host = vm(tmp.path(), Context::Host);
- 	let w_kv: Table = window.api().get("kv").unwrap();
- 	let w_get: Function = w_kv.get("get").unwrap();
- 	let w_set: Function = w_kv.get("set").unwrap();
-@@ -221,3 +229,130 @@ fn window_vm_writes_are_visible_immediately_and_coalesce_to_disk() {
- 		serde_json::from_slice(&fs::read(data.join("kv.json")).unwrap()).unwrap();
- 	assert_eq!(saved, serde_json::json!({"n": 20}));
- }
-+
-+#[test]
-+fn window_vm_sees_and_keeps_another_process_writes() {
-+	let store = Store::of(Context::Window);
-+	assert_eq!(store.get.call::<Option<String>>("theirs").unwrap(), None);
-+	for theirs in ["first", "second one"] {
-+		fs::write(&store.path, serde_json::json!({ "theirs": theirs }).to_string()).unwrap();
-+		eventually(&store, "theirs", theirs);
 +	}
-+	store.set.call::<()>(("mine", 1)).unwrap();
-+	super::flush(store.path.parent().unwrap());
-+	let saved: serde_json::Value = serde_json::from_slice(&fs::read(&store.path).unwrap()).unwrap();
-+	assert_eq!(saved, serde_json::json!({"theirs": "second one", "mine": 1}));
-+}
-+
-+#[test]
-+fn window_vm_raises_on_a_corrupt_store_and_recovers() {
-+	let store = Store::of(Context::Window);
-+	let corrupt = b"{not JSON";
-+	fs::write(&store.path, corrupt).unwrap();
-+	for _ in 0..2 {
-+		let error = store.get.call::<Option<String>>("key").unwrap_err();
-+		assert!(external(&error).is::<serde_json::Error>());
-+		let error = store.set.call::<()>(("key", true)).unwrap_err();
-+		assert!(external(&error).is::<serde_json::Error>());
++	let mut app = Tern::unrendered(session, installed);
++	if headless {
++		app.render();
 +	}
-+	super::flush(store.path.parent().unwrap());
-+	assert_eq!(fs::read(&store.path).unwrap(), corrupt);
-+	fs::write(&store.path, br#"{"key":"repaired"}"#).unwrap();
-+	// The look at the repaired file may outlast one call's wait.
-+	let _ = store.get.call::<Option<String>>("key");
-+	super::flush(store.path.parent().unwrap());
-+	eventually(&store, "key", "repaired");
-+}
-+
-+/// A `kv.json` whose reads block, as on a disk that stopped answering: a FIFO
-+/// nobody writes to.
-+#[cfg(unix)]
-+struct Stall {
-+	answer:   flume::Sender<()>,
-+	answered: std::threa
+ 	// The view built: the kit, its fonts and the plugins loaded.
+ 	stencil_window::perf::launch_mark("ui");
+ 	// Offscreen frames have no desktop behind them to show through (nor do
 ```
 
-**File**: `app/tern-plugins/src/vm.rs` (modified, +2/-1)
+---
+
+### Incident Patch 2: `084b8571` (2026-12-31)
+**Commit Message**: fix(daemon): said why blame is missing on an older host
+
+- Named the refusal of a blame apart from a failed one, so the Git block can show it.
+- Follows up on #1953.
+
+**File**: `app/tern/src/daemon/client/git_link.rs` (modified, +3/-1)
 ```diff
-@@ -491,7 +491,8 @@ pub(crate) struct State {
- 	/// The plugin's children this VM's processes join, and the VM's serial
- 	/// among the plugin's VMs ([`Vm::join`]).
- 	children: RefCell<(Children, u64)>,
--	/// `kv.json` as this VM last read or wrote it.
-+	/// `kv.json` as this host VM last read or wrote it; window VMs share a
-+	/// copy per process (`api::kv`).
- 	pub(crate) kv: RefCell<crate::api::kv::Cache>,
+@@ -164,7 +164,9 @@ fn early_refusal(host: &str, job: &Job) -> Option<Event> {
+ 		Job::MergeConflict { .. } => {
+ 			failed("merge conflict", &tr!("daemon.client_git_link.resolve_conflicts_there"))
+ 		},
+-		Job::Blame { .. } => failed("blame", &tr!("daemon.client_git_link.show_blame_there")),
++		Job::Blame { .. } => {
++			failed("blame unsupported", &tr!("daemon.client_git_link.show_blame_there"))
++		},
+ 		Job::Batch { .. } => {
+ 			failed("range", &tr!("daemon.client_git_link.show_picked_commits_there"))
+ 		},
+```
+
+---
+
+### Incident Patch 3: `f7fd42be` (2026-12-31)
+**Commit Message**: test(ui): covered a range over the text around an inline block
+
+- Its text lies in a paragraph of its own: the search for spans leaves the one around it and comes back.
+
+**File**: `lib/ui/src/input/tests.rs` (modified, +37/-0)
+```diff
+@@ -3766,6 +3766,43 @@ fn a_drag_selection_follows_its_endpoints_when_paragraphs_trade_places() {
+ 	assert_eq!(selection_text(&app.ui), "rst\nsec");
  }
  
-```
-
-**File**: `app/tern-plugins/types/tern.d.luau` (modified, +2/-0)
-```diff
-@@ -3182,6 +3182,8 @@ declare tern: {
- 	--- VM reads the file again when it changed on disk, so gets see other VMs' sets.
- 	--- A missing store is empty. Read/invalid-JSON errors raise, retain the last
- 	--- successful cache and retry on the next call; errors never overwrite it.
-+	--- The window half never waits long for the disk: a get answers from the last read when the file
-+	--- takes over 50 ms (raising after 1 s if there is none), and a set is written in the background.
- 	kv: {
- 		--- The value stored under `key`, or nil.
- 		get: (key: string) -> any,
-```
-
-**File**: `app/tern/CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -29,6 +29,8 @@ versions (`src/changelog.rs`).
- 
- ### Fixed
- 
-+- A plugin reading its saved values while the disk was slow to answer could freeze the window
++/// A chip's text sits in a paragraph of its own inside the one around it: a
++/// range over both covers what each of its texts covers alone.
++#[test]
++fn a_range_covers_the_text_before_in_and_after_an_inline_block() {
++	let mut app = app();
++	let body = app.ui.body();
++	let p = el(&mut app, body, Tag::P);
++	let mut texts = vec![app.ui.append_text(p, "one ")];
++	for word in ["two", "three"] {
++		let chip = el(&mut app, p, Tag::Span);
++		app.ui.set_style(chip, "display:inline-block");
++		texts.push(app.ui.append_text(chip, word));
++		let bold = el(&mut app, p, Tag::B);
++		texts.push(app.ui.append_text(bold, " and "));
++	}
++	let below = el(&mut app, body, Tag::P);
++	texts.push(app.ui.append_text(below, "below"));
++	app.ui.update(0.0);
++	let ends = |app: &App, text: NodeId| {
++		[0, app.ui.text_content(text).len()].map(|at| TextPos::new(&app.ui, text, at))
++	};
++	let covered = |rects: &[crate::gfx::Rect]| rects.iter().map(|r| r.w).sum::<f32>();
++	let each: f32 = texts
++		.iter()
++		.map(|&text| {
++			let [from, to] = ends(&app, text);
++			covered(&app.ui.text_rects(from, to))
++		})
++		.sum();
++	let [from, _] = ends(&app, texts[0]);
++	let [_, to] = ends(&app, texts[texts.len() - 1]);
++	let whole = app.ui.text_rects(from, to);
++	assert!((covered(&whole) - each).abs() < 0.5, "{whole:?} covers {each}");
++	app.ui.select_text(from, to);
++	assert!((covered(&selection_rects(&app.ui)) - each).abs() < 0.5);
++}
 +
- #### omp & agent chats
- 
- - omp's questions rise out of the composer like approvals and secret prompts, instead of a tinted card at the end of the chat (needs the latest omp)
-```
-
-**File**: `docs/src/guides/io.md` (modified, +12/-3)
-```diff
-@@ -23,8 +23,9 @@ end)
- | Budget per call | 2 s of Lua time. | 50 ms of Lua time (4 ms in chrome formatters and `available`). |
- | Callback `cx` | None. | A fresh window `cx`. |
- 
--`tern.fs` and `tern.kv` are synchronous: the call returns when the disk does.
--That time is native, so it doesn't count against the calling handler's Lua
-+`tern.fs`, and `tern.kv` in the host half, are synchronous: the call returns
-+when the disk does. (The window half's `tern.kv` [doesn't wait for a slow
-+disk](#storage-ternkv).) That time is native, so it doesn't count against the calling handler's Lua
- budget, only against its wall limit of ten budgets; in the window half it is
- still the UI thread's, and the window draws nothing meanwhile. Reading a
- small config file is fine; walking a tree, reading a large file or touching
-@@ -79,12 +80,20 @@ in memory and reads the file again whenever it changed on disk (its
- modification time or length differs), so a `get` sees what any half last
- set, and a `set` updates the current file rather than writing back a stale
- copy. Two VMs setting at the same moment still race: the later rename wins.
-+
-+In the window half, workers read and write the file so a slow disk never
-+freezes the window. A `get` normally sees the file as it is; when looking at it
-+takes over 50 ms, it answers from the last read instead, and later calls catch
-+up. A `set` returns at once, and that window's process sees the new value from
-+then on; a write that fails afterwards is logged, not raised.
-+
- The store is meant for small state: every `set` serializes all of it.
- 
- An absent file is an empty store. Read failures and invalid JSON raise an
- error instead of returning missing keys or overwriting the file. A failed
- reload preserves the last successful cache and retries on the next call.
--Failed writes remove their temporary files.
-+If the window half's first read takes over a second, the call raises `timed
-+out`. Failed writes remove their temporary files.
- 
- ## Secrets: `tern.secrets`
- 
-```
-
-**File**: `docs/src/reference/api-shared.md` (modified, +6/-1)
-```diff
-@@ -375,14 +375,19 @@ cannot be read or contains invalid JSON; these failures do not silently
- return `nil` or overwrite it. The last successfully loaded cache is retained,
- but is not served as a successful fallback: the next call retries loading.
- `set` also raises the JSON conversion errors listed under [JSON](#json), and
--`tern.kv.set: <io error>` when the file cannot be written.
-+`tern.kv.set: <io error>` when the file cannot be written (in the host half;
-+the window half writes in the background and logs the failure).
- 
- Both halves and every window's window half share the one file. Each VM
- keeps the map in memory and reads `kv.json` again when its modification
- time or length changed, so `get` sees other VMs' writes and `set` changes
- the current map instead of writing back a stale copy. Simultaneous sets
- from two VMs race; the last rename wins.
- 
-+The window half never waits long for the disk: `get` answers from the last read
-+when looking at the file takes over 50 ms, and raises `timed out` when the
-+first read takes over a second.
-+
- ```lua
- local runs = (tern.kv.get("runs") or 0) + 1
- tern.kv.set("runs", runs)
-```
-
-**File**: `docs/src/reference/errors.md` (modified, +2/-1)
-```diff
-@@ -153,7 +153,8 @@ Raised by `tern` members; the member pages give each in context.
- | ``tern.secrets.get: bad name `<name>` …``, ``tern.secrets.set: bad name `<name>` …`` | `tern.secrets.get`, `set` (the awaitable fails) | The name doesn't match `[a-z0-9][a-z0-9._-]{0,63}` |
- | `tern.secrets.set: the value is <n> bytes, more than 65536` | `tern.secrets.set` (the awaitable fails) | The value is over 64 KiB |
- | `tern.secrets.get: <store error>`, `tern.secrets.set: <store error>` | `tern.secrets.get`, `set` (the awaitable fails) | The system keychain is unavailable or locked and the user refused to unlock it |
--| `tern.kv.set: <io error>` | `tern.kv.set` | `kv.json` cannot be written |
-+| `tern.kv.set: <io error>` | `tern.kv.set` in the host half | `kv.json` cannot be written |
-+| `timed out` | `tern.kv.get`, `set` in the window half | The first read of `kv.json` took over a second |
- | `tern.fs.<verb> <path>: <io error>` | `tern.fs.read`, `write`, `list`, `mkdir`, `remove` | The operation failed |
- | `tern.process.run: argv is empty` | `tern.process.run` | |
- | `tern.process.run <program>: <io error>` | `tern.process.run` | The program could not start (not found, not executable) |
+ #[test]
+ fn detaching_an_endpoint_clears_the_selection_even_if_the_subtree_returns() {
+ 	let (mut app, first, second) = paragraphs_app();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1950** (2026-12-29): fix(plugins): kept repeated requires off the disk (@roboomp)
-- **PR #1949** (2026-12-29): perf(tern-surface): kept thought chain rescans linear (@roboomp)
-- **PR #1942** (2026-12-29): fix(ui): ignored content-visibility on elements without a box (@roboomp)
-- **PR #1930** (2026-12-29): fix(ui): checked each promotion candidate once per assessment (@roboomp)
-- **PR #1919** (2026-12-29): perf(ui): indexed scope roots for scoped sheet changes (@roboomp)
-- **PR #1896** (2026-12-29): fix(av): closed players without waiting for their workers (@roboomp)
+- **PR #2126** (2026-12-31): feat(sessions): make quit confirmation optional when programs keep running (@jon-hotaisle)
+- **PR #2125** (2026-12-31): feat(plugins): exposed the foreground program of terminal panes (@roboomp)
+- **PR #2122** (2026-12-31): fix(daemon): freed retired pane screens off the pane lock (@roboomp)
+- **PR #2121** (2026-12-31): fix(acp): kept adapters and chat history in TERN_CONFIG_DIR (@roboomp)
+- **PR #2120** (2026-12-31): fix(files): dragged the pressed folder of a compact row (@roboomp)
+- **PR #2117** (2026-12-31): fix(files): kept restored text nobody was asked about (@Xytronix)
 
 ---
 
@@ -3075,31 +2344,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge: fix(webview): tried the linux web sandbox off the ui thread
+## X. tern): built the app once on the stack at launch
 
 **RULE**:
-When implementing operations in `app/tern/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stencil-hq/tern. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/tern/src/view/world.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in stencil-hq/tern. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b7e9a86d`: Merge: fix(webview): tried the linux web sandbox off the ui thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb1e1d79`: tern): built the app once on the stack at launch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/tern/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/tern/src/view/world.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Opening the first browser block could freeze Tern on Linux for several seconds on a busy machine
+	if !headless {
+	}
+	let mut app = Tern::unrendered(session, installed);
+	if headless {
+		app.render();
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	let mut app = if headless {
+		Tern::new(session)
+	} else {
+		Tern::unrendered(session, installed)
+	};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b7e9a86d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb1e1d79` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

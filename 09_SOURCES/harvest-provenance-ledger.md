@@ -23373,3 +23373,9 @@ Every entry in this ledger must capture:
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `e216a00e` | Multi-dimensional audit evidence | 2027-01-01T09:27:48.127Z |
 | `learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4` | `https://huggingface.co/XingChen-AGI/Xing4.1-Preview-NVFP4` | `hf-xingche` | Multi-dimensional audit evidence | 2027-01-01T09:29:22.061Z |
 | `learn-dom-l-2253c389` | `project://kividbio-kividb` | `e216a00e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kividbio-kividb-learnings.md` | 2027-01-01T09:29:57.456Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `f3d95625` | Multi-dimensional audit evidence | 2027-01-01T09:44:33.890Z |
+| `learn-github-stencil-hq-tern` | `https://github.com/stencil-hq/tern` | `f7fd42be` | Multi-dimensional audit evidence | 2027-01-01T09:44:35.452Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `e660de3d` | Multi-dimensional audit evidence | 2027-01-01T09:44:36.679Z |
+| `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `8cb11d1a` | Multi-dimensional audit evidence | 2027-01-01T09:44:41.283Z |
+| `learn-huggingface-ccore-inkling-2-mini-3d-coder` | `https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder` | `hf-ccore-i` | Multi-dimensional audit evidence | 2027-01-01T09:45:14.999Z |
+| `learn-dom-k-edb4ea88` | `project://tableproapp-tablepro` | `f3d95625` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md` | 2027-01-01T09:45:53.990Z |

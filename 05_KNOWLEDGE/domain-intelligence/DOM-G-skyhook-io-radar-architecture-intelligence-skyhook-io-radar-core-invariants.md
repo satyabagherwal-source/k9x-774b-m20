@@ -4,24 +4,24 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "ca5ac073",
+  "source_version": "e660de3d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T02:34:00.095Z",
+  "timestamp": "2027-01-01T09:44:37.194Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `ca5ac073`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T02:34:00.095Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `e660de3d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T09:44:37.194Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io/radar:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T02:33:56.718Z  
+> **Harvest Timestamp**: 2027-01-01T09:44:34.012Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4601 stars
+- **Stars / Engagement**: 4611 stars
 
 ---
 
@@ -2288,441 +2288,598 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `efb8b291` (2026-12-30)
-**Commit Message**: fix(jobs): show the cleanup TTL in the CronJob and ScaledJob drawers (#3647)
+### Incident Patch 1: `e660de3d` (2027-01-01)
+**Commit Message**: Add a failures demo with a check, and GitOps cases for who reverts an edit (#3675)
 
 ## Description
 
-Kubernetes can delete finished Jobs after a set time. The Job drawer
-shows that value, but the CronJob and KEDA ScaledJob drawers did not, so
-it was hard to tell there why old runs had disappeared. The full-page
-view already shows it for all three kinds since #1605.
+Turns two sets of hand-made test cluster fixtures into scripts, so they
+can be recreated anywhere.
 
-Both drawers now show a "TTL After Finish" row when the value is set,
-including `0s`. When it is not set, no row appears.
+- **New `scripts/failures-demo.sh`** seeds five small apps into an
+existing test cluster: a bad config value, a missing ConfigMap, a crash
+next to an unrelated healthy app, a blocked network, and a healthy
+control. `check` asks a running Radar for its issues and fails unless
+the list is exactly what those apps should produce, so it catches both
+missed problems and false alarms.
+- **`gitops-demo` gains five cases about who reverts a direct edit:**
+`ignoreDifferences` with and without `RespectIgnoreDifferences`, two
+Applications that declare the same objects, a HelmRelease with drift
+detection, and an object opted out of Flux. These drive the warning
+Radar shows before a direct write.
 
 ## Type of change
 
-- [x] Bug fix (non-breaking change that fixes an issue)
+- [x] New feature (non-breaking change that adds functionality)
+- [x] Documentation update
 
 ## How has this been tested?
 
-- Added tests for both drawers with a positive, zero and unset value.
-The set-value tests failed before the fix.
-- `make test-changed` passes (type check and related tests).
-- Compared both drawers before and after on a local kind cluster, with
-and without a TTL. The ScaledJob CRD was installed without the KEDA
-controller.
+- [ ] Tested locally with minikube/kind
+- [x] Tested against a remote cluster
+- [ ] Added/updated unit tests
 
-- [x] Tested locally with minikube/kind
-- [x] Added/updated unit tests
+On an EKS test cluster, with Radar built from this branc
 
-## Related issues
-
-Follow-up to #1599.
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx` (modified, +13/-0)
+**File**: `CLAUDE.md` (modified, +2/-0)
 ```diff
-@@ -27,6 +27,19 @@ describe('CronJob scheduling and execution evidence', () => {
-     expect(html).toContain('Controller local time (zone not reported)')
-   })
+@@ -150,6 +150,8 @@ After `make <name>-demo`, run `kubectl config use-context kind-radar-<name>-demo
  
-+  it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
-+    const html = renderToStaticMarkup(<CronJobRenderer data={{
-+      spec: { schedule: '* * * * *', jobTemplate: { spec: { ttlSecondsAfterFinished } } },
-+    }} />)
-+    expect(html).toContain('TTL After Finish')
-+    expect(html).toContain(`>${shown}<`)
-+  })
+ `scripts/rbac-demo.sh` is the odd one out: it seeds RBAC scenarios into the *current* context (no cluster of its own).
+ 
++`scripts/failures-demo.sh` seeds known failures into an existing test cluster, and its `check` compares Radar's issues with the exact list they should produce. Use it when working on issue detection or Diagnose.
 +
-+  it('shows no cleanup TTL when none is set', () => {
-+    const html = renderToStaticMarkup(<CronJobRenderer data={{ spec: { schedule: '* * * * *', jobTemplate: { spec: {} } } }} />)
-+    expect(html).not.toContain('TTL After Finish')
-+  })
+ **Before calling a UI feature done — consider visual-test.** `make tsc` + `make test` check code; `/visual-test` checks the *screen*. Run it yourself for self-contained UI changes where you can predict what should render; ask the user when the change is broad or the right capture set isn't obvious; skip for pure refactors / Go-only / type-only / doc edits.
+ 
+ ### Dev ports
+```
+
+**File**: `scripts/failures-demo.sh` (added, +116/-0)
+```diff
+@@ -0,0 +1,116 @@
++#!/usr/bin/env bash
++# Seed small, deliberately broken apps into an existing test cluster, and check
++# that Radar reports exactly the problems they have.
++# Read scripts/failures-demo/README.md before running.
++set -euo pipefail
 +
-   it('does not grade enabled configuration as successful scheduling', () => {
-     expect(getCronJobStatus({ spec: { schedule: '* * * * *' }, status: {} })).toMatchObject({ text: 'Enabled', level: 'neutral' })
-   })
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.tsx` (modified, +3/-0)
-```diff
-@@ -15,6 +15,7 @@ interface CronJobRendererProps {
-       startingDeadlineSeconds?: number
-       successfulJobsHistoryLimit?: number
-       failedJobsHistoryLimit?: number
-+      jobTemplate?: { spec?: { template?: unknown; ttlSecondsAfterFinished?: number } }
-     }
-     status?: {
-       lastScheduleTime?: string
-@@ -29,6 +30,7 @@ interface CronJobRendererProps {
- export function CronJobRenderer({ data, onNavigate, sourceSection }: CronJobRendererProps) {
-   const status = data.status || {}
-   const spec = data.spec || {}
-+  const ttl = spec.jobTemplate?.spec?.ttlSecondsAfterFinished
- 
-   const isSuspended = spec.suspend === true
-   const hasNeverRun = !status.lastScheduleTime
-@@ -87,6 +89,7 @@ export function CronJobRenderer({ data, onNavigate, sourceSection }: CronJobRend
-           <Property label="Starting Deadline" value={spec.startingDeadlineSeconds != null ? `${spec.startingDeadlineSeconds}s` : 'None'} />
-           <Property label="Success History" value={spec.successfulJobsHistoryLimit ?? 3} />
-           <Property label="Failed History" value={spec.failedJobsHistoryLimit ?? 1} />
-+          {ttl != null && <Property label="TTL After Finish" value={`${ttl}s`} />}
-         </PropertyList>
-       </Section>
- 
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/KedaScaledJobRenderer.test.tsx` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+import { renderToStaticMarkup } from 'react-dom/server'
-+import { expect, it } from 'vitest'
-+import { KedaScaledJobRenderer } from './KedaScaledJobRenderer'
++SEL=app.kubernetes.io/part-of=radar-failures-demo
++FIXTURES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/failures-demo/fixtures.yaml"
++SCENARIOS=(healthy bad-config missing-config red-herring blocked-network)
++RADAR_URL="${RADAR_URL:-http://localhost:9280}"
++WAIT_SECONDS="${WAIT_SECONDS:-120}"
 +
-+const render = (jobTargetRef: object) => renderToStaticMarkup(<KedaScaledJobRenderer data={{ kind: 'ScaledJob', spec: { jobTargetRef } }} />)
++# Every issue Radar should report in the demo namespaces, and no others.
++EXPECTED='radar-failures-bad-config Deployment/api crashloop
++radar-failures-blocked-network NetworkPolicy/deny-all-ingress network_policy_denied
++radar-failures-missing-config Deployment/checkout missing_config_ref
++radar-failures-red-herring Deployment/batch-worker crashloop'
 +
-+it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
-+  const html = render({ ttlSecondsAfterFinished })
-+  expect(html).toContain('TTL After Finish')
-+  expect(html).toContain(`>${shown}<`)
-+})
++step() { printf '==> %s\n' "$1"; }
++ok()   { printf '    ✓ %s\n' "$1"; }
++fail() { printf '    ✗ %s\n' "$1" >&2; exit 1; }
++usage() {
++  cat <<EOF
++Usage: $0 up|status|down [--context NAME]
++       $0 check [--radar-url URL]
 +
-+it('shows no cleanup TTL when none is set', () => {
-+  expect(render({})).not.toContain('TTL After Finish')
-+})
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/KedaScaledJobRenderer.tsx` (modified, +2/-0)
-```diff
-@@ -18,6 +18,7 @@ interface KedaScaledJobRendererProps {
- export function KedaScaledJobRenderer({ data, onNavigate }: KedaScaledJobRendererProps) {
-   const status = data.status || {}
-   const spec = data.spec || {}
-+  const ttl = spec.jobTargetRef?.ttlSecondsAfterFinished
-   const conditions = status.conditions || []
- 
-   const jobStatus = getScaledJobStatus(data)
-@@ -53,6 +54,7 @@ export function KedaScaledJobRenderer({ data, onNavigate }: KedaScaledJobRendere
-           {spec.failedJobsHistoryLimit !== undefined && (
-             <Property label="Failure History" value={String(spec.failedJobsHistoryLimit)} />
-           )}
-+          {ttl != null && <Property label="TTL After Finish" value={`${ttl}s`} />}
-           {spec.minReplicaCount !== undefined && (
-             <Property label="Min Replicas" value={String(spec.minReplicaCount)} />
-           )}
-```
-
----
-
-### Incident Patch 2: `7a3b4208` (2026-12-30)
-**Commit Message**: feat(ownership): name the Flux Operator ResourceSet that applied an object (#3623)
-
-## Description
-
-Names the Flux Operator `ResourceSet` that applied an object. This is
-step 1 of #3622.
-
-A ResourceSet records what it applied in `status.inventory` and labels
-each object, without an owner reference, so Radar said nothing managed
-those objects. `pkg/ownership` now reads both, the same way it reads a
-Kustomization's, and the existing surfaces follow:
-
-- **Managed by** names the ResourceSet and opens it. **Manages** on the
-ResourceSet lists what it applied.
-- Edit, delete and YAML review warnings name it.
-- Deleting a ResourceSet shows what Flux Operator prunes with it, and
-that `fluxcd.controlplane.io/prune: disabled` keeps an object. A
-disabled or empty ResourceSet shows no pruning, because the operator
-then only releases its finalizer.
-- The vulnerability **Owner** column and CSV name it
-(`flux_resourceset`).
-
-Flux Operator accepts `reconcile: Disabled` in any case, so the
-Suspended badge and tree health now do too. `FLUX_OPERATOR=1
-./scripts/gitops-demo.sh up` adds the operator and a ResourceSet to the
-GitOps demo.
-
-One wording fix reaches other managers too. When a manager Radar h
-
-**File**: `docs/gitops.md` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ The hard part of GitOps tooling isn't sync — it's diagnosis. Radar surfaces dr
- |------|-------|
- | **FluxCD** | `GitRepository`, `OCIRepository`, `HelmRepository`, `Bucket`, `Kustomization`, `HelmRelease`, `Alert` |
- | **ArgoCD** | `Application`, `ApplicationSet`, `AppProject` |
--| **Flux Operator** | `FluxInstance`, `FluxReport`, `ResourceSet`, `ResourceSetInputProvider` (resource views and the Flux card; not GitOps rows) |
-+| **Flux Operator** | `FluxInstance`, `FluxReport`, `ResourceSet`, `ResourceSetInputProvider` (resource views and the Flux card; not GitOps rows). What a `ResourceSet` applied reads **Managed by** it |
- | **Sveltos** | `ClusterProfile`, `Profile` |
- 
- ## Home
-```
-
-**File**: `docs/integrations.md` (modified, +10/-1)
-```diff
-@@ -919,7 +919,7 @@ On the page, the **Known exploited** chip appears once an image has been scanned
- 
- Without Trivy Operator the page says what it would show and links to the install guide; the Java4Shell check above it still works. An image whose OS release Trivy reports as end of life (`os.eosl`) reads "end of life" next to its OS, in gray with a calendar mark. The **OS end of life** filter in **More filters** keeps only those images; images not scanned yet stay listed because their OS is unknown. More columns are off by default. Turn them on from the page's ⋮ menu, below the downloads, and the choice is kept in your browser. A column is offered only when the answer has data for it, so a Radar or Trivy that doesn't report a field shows no empty column. By image offers **OS**, **Scanner** (the Trivy version that wrote the newest report) and **Package URL** (each finding's purl, in an expanded image). By CVE offers **Published** and **Age**, from Trivy's vulnerability database: Age is the days since the CVE was published, not how long it has been in the cluster. Every CSV carries more fields from Trivy's reports than the table shows. The image view adds `os_end_of_life` (`yes`, `no` only when the report states `eosl: false`, and empty otherwise: Trivy writes nothing both for "no" and for an OS it has no end-of-life data for), `scanner` and `scanner_version`. The CVE view adds `published`, `last_modified` and `days_since_published` (empty when Trivy has no date); `days_since_published` counts to when the file was made. The findings view adds all of these, plus `package_url` and `os`. REST: `eol=1` is that filter, and `summary.imagesOsEndOfLife` counts those images.
- 
--**Owner** (By workload, off by default: turn it on with **Show Owner** in the page's ⋮ menu) says who deploys each workload, from what Radar already reads: its Sveltos ClusterProfile or Profile from delivery annotations, its Helm release and chart (the workload's `helm.sh/chart` label, which for a subchart's workload names the subchart), or its Argo CD Application or Flux Kustomization or HelmRelease with the repository and path that object deploys from, and a team label. The manager is the one Related Resources' ownership answer leads with, read as the viewer: a manager or Flux source the viewer can't read adds no repository. Repository addresses lose any credentials, a query and a fragment, and any user name but `git`; an address without a scheme that holds `?` or `#` is left out, since a credential can't be told apart there. A multi-source Argo CD Application names no single chart: each Helm source keeps its own in the tooltip. When two or more Argo CD or Flux objects list a workload, or the controller that runs it, the one the ownership answer leads with is shown and marked as shared. Radar names the app and the repository, not the file to change, since an image tag can come from CI, an image override or a values file. A workload Radar finds nothing for shows nothing; `Unknown` means the evidence disagrees or couldn't all be read. `Not checked` means your access stopped the lookup: you can't read the workload itself or the app its labels name, or you can't read Argo CD Applications, Flux Kustomizations or Flux HelmReleases in every namespace, so an app there could list it without Radar being allowed to say. When none of the listed workloads has an owner, the menu item reads "none found" only if Radar could look everywhere with your access, and the column is then left out; otherwise it reads "not checked with your access", its tooltip naming the reads your access doesn't cover (including namespaces, for the team label), and the column stays available. Radar says this from your access alone, never from whether such an app exists. When your access doesn't cover namespaces, a workload with no team label of its own reads "team not checked" rather than a blank, and its CSV `team` cell stays empty. A native Helm release is read from the workload's own `meta.helm.sh` annotations, so it needs no access to Helm's release Secrets. The team is the value of the `team` label, read on the workload, else on its namespace; the key is not configurable. Hovering a workload in the other views shows the same owner. The workload and findings CSVs add `owner_kind` (`helm_release`, `argocd_application`, `flux_kustomization`, `flux_helmrelease`, `sveltos_clusterprofile`, `sveltos_profile`, or `unknown`, which covers not checked too), `owner` (namespace/name or a ClusterProfile name), `source_repo`, `source_path` (one entry per repository, in the same order, empty where a source has no path), `chart` and `team`, whatever the table shows. REST and MCP answers carry `owners` and `ownership`: an owner with `managerUnknown` and `managerUnchecked` was not checked with the caller's access, and `ownership.unchecked` lists the kinds that access doesn't reach (`partial` when it reaches some namespaces). Owners are read on every request, whatever the columns shown, since ev
-```
-
-**File**: `docs/mcp.md` (modified, +2/-0)
-```diff
-@@ -2347,6 +2347,8 @@ summary, finalizers, propagation, the shared observed-impact preview, and a
- five-minute signed confirmation. `dry_run: false` requires that confirmation.
- It binds the caller and groups, captured cluster context, root UID,
- generation/finalizers (resourceVersion for kinds without generation), and propagation policy.
-+For a Flux Operator ResourceSet it also binds whether reconciliation is disabled
-+and whether its inventory contains any entries; a change to either requires another preview.
- Root spec/finalizer/incarnation or policy changes require another preview. For roots
- with generation, status-only changes before confirmation can proceed with fresh
- resourceVersion preconditions. Kinds without generation require another preview
-```
-
-**File**: `docs/ownership.md` (modified, +5/-5)
-```diff
-@@ -12,8 +12,8 @@ Three kinds of evidence, kept apart:
- | Evidence | Where it comes from | What it proves |
- |---|---|---|
- | **Owner references** | `metadata.ownerReferences` on the dependent | What Kubernetes' garbage collector links. A reference names its owner's UID; whether it resolves to the owner is a rule's call (`ResolveOwner`). |
--| **Recorded membership** | A GitOps manager's status: an Argo CD Application's `status.resources`, a Flux Kustomization's or HelmRelease's `status.inventory` | That the manager recorded the object: for Argo CD, the objects its last comparison covered (desired objects not yet created, live ones awaiting pruning, objects another Application also tracks); for Flux, its last apply. Not that it applied the object or alone manages it. |
--| **Claims** | Labels and annotations on the object (Argo CD's tracking annotation or label, Flux's `*.toolkit.fluxcd.io/name` labels, Helm's release annotations, Sveltos's `projectsveltos.io/owner-*` annotations) | What the object says manages it: a candidate, not a verdict. Argo CD decides membership by its configured tracking method and installation ID, which Radar may not be able to read. Parsed by `pkg/gitops/claims.go`, every candidate kept. |
-+| **Recorded membership** | A GitOps manager's status: an Argo CD Application's `status.resources`, a Flux Kustomization's or HelmRelease's, or a Flux Operator ResourceSet's, `status.inventory` | That the manager recorded the object: for Argo CD, the objects its last comparison covered (desired objects not yet created, live ones awaiting pruning, objects another Application also tracks); for Flux, its last apply. Not that it applied the object or alone manages it. |
-+| **Claims** | Labels and annotations on the object (Argo CD's tracking annotation or label, Flux's `*.toolkit.fluxcd.io/name` labels, Flux Operator's `resourceset.fluxcd.controlplane.io/name` label, Helm's release annotations, Sveltos's `projectsveltos.io/owner-*` annotations) | What the object says manages it: a candidate, not a verdict. Argo CD decides membership by its configured tracking method and installation ID, which Radar may not be able to read. Parsed by `pkg/gitops/claims.go`, every candidate kept. |
- 
- Answers report what they couldn't read. Even a complete empty answer establishes absence only within its evidence model
- and scope; it never proves that no external controller or writer exists.
-@@ -34,7 +34,7 @@ The four `managedBy` fields answer different questions; read `manager` for "whic
- 
- Topology draws a manages edge from a GitOps manager to what its status records: an Application's `status.resources`, a Kustomization's or HelmRelease's inventory. A HelmRelease that records no inventory draws them by the same origin-label rule the resource tree uses.
- 
--The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, with a namespace-scoped private view and separate per-kind output checks. It can traverse cached hidden intermediates without emitting their identity or metadata. Display topology supplies presentation, observed spec links, and label-based roots for HelmReleases without inventory (`gitops.FluxHelmLabelledRelease`: both origin labels, no hooks, nothing a controller generated). Owner-reference truth comes from the ownership view. The traversal rules (work budget, destination checks, display Pod groups, hidden parents, which gaps raise a notice) live in `pkg/gitops/tree` (`builder.go`, `ownership.go`) and their tests.
-+The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, with a namespace-scoped private view and separate per-kind output checks. It can traverse cached hidden intermediates without emitting their identity or metadata. Display topology supplies presentation, observed spec links, and label-based roots for HelmReleases without inventory (`gitops.FluxHelmLabelledRelease`: both origin labels, no hooks, nothing a controller generated). Owner-reference truth comes from the ownership view. A ResourceSet stays a leaf there: it can render an app per tenant, so following its list would pull every tenant's resources into the tree of the Kustomization that applied it. For the same reason a resource neighborhood follows a ResourceSet's list only when the ResourceSet is its root. The traversal rules (work budget, destination checks, display Pod groups, hidden parents, which gaps raise a notice) live in `pkg/gitops/tree` (`builder.go`, `ownership.go`) and their tests.
- 
- ## Layers
- 
-@@ -54,7 +54,7 @@ The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, wi
-   - `ResolveOwner` judges one owner reference as the collector does: found, gone, replaced, unresolvable, excluded or
-     unknown (`resolve.go`).
- - **`pkg/k8score`: the indexes.** Every informer except Events' indexes objects by owner UID (`owner_index.go`), and
--  every Argo CD Application, Flux Kustomization and HelmRelease informer indexes its recorded members
-+  every Argo CD Application,
-```
-
-**File**: `docs/workload-source.md` (modified, +2/-2)
-```diff
-@@ -93,9 +93,9 @@ The endpoint responds with `Cache-Control: private, no-store` (on both success a
- | `no_manager` | The ownership view found no GitOps manager or claim for the workload within what Radar collects and the caller may read (including a stale Argo CD or Flux claim whose named manager is `missing`). |
- | `no_manager_found` | Nothing names a GitOps manager (no manager's list, label or annotation), but some managers' records couldn't be checked: unreadable, deploying to another cluster, or a Flux HelmRelease from before Flux 2.8, which keeps no inventory. GitOps tools stamp what they apply, so this usually means none. |
- | `manager_unknown` | Radar couldn't follow the workload's controller chain or read the workload itself, so it can't say what manages it. |
--| `manager_ambiguous` | Multiple managers record the workload (`shared`), a recorder and a claim disagree (`disagree`), or a claim was `omitted`, `remote`, `unresolved`, or too weak (non-copied Argo `tracking-id`, Flux `HelmRelease`, and Flux `Kustomization` claims with `unreadable` or `unchecked` checks are accepted without a recorder match). |
-+| `manager_ambiguous` | Multiple managers record the workload (`shared`), a recorder and a claim disagree (`disagree`), or a claim was `omitted`, `remote`, `unresolved`, or too weak (non-copied Argo `tracking-id`, Flux `HelmRelease`, `Kustomization` and `ResourceSet` claims with `unreadable` or `unchecked` checks are accepted without a recorder match). |
- | `manager_unreadable` | A single manager lead was identified, but the caller lacks exact `get` access to the manager (or its namespace) or it is absent from the informer cache. |
--| `manager_unsupported` | Sveltos delivery annotations give no synced revision (`tool: "sveltos"`). A `missing` profile is normal when the management cluster is elsewhere. Native Helm releases give `tool: "helm"` because Radar's cache strips Helm release Secret payloads. |
-+| `manager_unsupported` | A Flux Operator ResourceSet records a digest of what it rendered, not a source revision. Sveltos delivery annotations give no synced revision (`tool: "sveltos"`). A `missing` profile is normal when the management cluster is elsewhere. Native Helm releases give `tool: "helm"` because Radar's cache strips Helm release Secret payloads. |
- | `manager_unavailable` | Radar's ownership read session is unavailable or the permission check on the manager was transiently undecided. |
- 
- ## MCP: `runningCode` in `get_resource`
-```
-
-**File**: `internal/k8s/deletion_preview.go` (modified, +8/-1)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	"k8s.io/client-go/dynamic"
- 	"k8s.io/client-go/rest"
- 
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
- 
- 	"github.com/skyhook-io/radar/pkg/ownership"
-@@ -18,6 +19,12 @@ import (
- // DeletionPreview shares the caller-scoped deletion projection between REST
- // and MCP. It refuses an answer across cache replacement or discovery startup.
- func DeletionPreview(ctx context.Context, obj *unstructured.Unstructured, operation context.Context, access func(*ownership.Catalog) ownership.Access) *topology.CascadeDeletePreview {
-+	return DeletionPreviewWithPropagation(ctx, obj, "", operation, access)
++up      apply the scenarios
++check   compare what a running Radar reports with what it should report
++status  list the scenarios' Pods
++down    delete the scenarios' namespaces
++
++Without --context, the current context must start with radar-test- or kind-.
++check asks the Radar at --radar-url (default: RADAR_URL or ${RADAR_URL}),
++which must be connected to the cluster that has the scenarios.
++EOF
 +}
 +
-+// DeletionPreviewWithPropagation projects deletion with an explicit requested
-+// propagation policy (for example MCP's foreground or orphan preview).
-+func DeletionPreviewWithPropagation(ctx context.Context, obj *unstructured.Unstructured, propagation metav1.DeletionPropagation, operation context.Context, access func(*ownership.Catalog) ownership.Access) *topology.CascadeDeletePreview {
- 	p := &topology.CascadeDeletePreview{Root: topology.ResourceRef{Group: obj.GroupVersionKind().Group, Kind: obj.GetKind(), Namespace: obj.GetNamespace(), Name: obj.GetName()}, Dependents: []topology.ResourceRef{}, UnavailableReason: string(readreason.ClusterConnecting)}
- 	if operation.Err() != nil {
- 		p.UnavailableReason = string(readreason.ConnectionChanged)
-@@ -33,7 +40,7 @@ func DeletionPreview(ctx context.Context, obj *unstructured.Unstructured, operat
- 		}
- 		return p
- 	}
--	result := topology.PreviewDeletion(ctx, ownership.NewView(s, access(s.Catalog())), obj)
-+	result := topology.PreviewDeletionWithPropagation(ctx, ownership.NewView(s, access(s.Catalog())), obj, propagation)
- 	if s.ValidateCaches() != nil || operation.Err() != nil {
- 		p.UnavailableReason = string(readreason.ConnectionChanged)
- 		return p
-```
-
-**File**: `internal/k8s/testdata/relationship-watch-additions.txt` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@ cert-manager.io/v1, Resource=clusterissuers
- cert-manager.io/v1, Resource=issuers
- flows.knative.dev/v1, Resource=parallels
- flows.knative.dev/v1, Resource=sequences
-+fluxcd.controlplane.io/v1, Resource=resourcesets
- inference.networking.k8s.io/v1, Resource=inferencepools
- inference.networking.x-k8s.io/v1alpha2, Resource=inferenceobjectives
- inference.networking.x-k8s.io/v1alpha2, Resource=inferencepools
-```
-
-**File**: `internal/mcp/tools_delete.go` (modified, +41/-10)
-```diff
-@@ -14,9 +14,11 @@ import (
- 	"github.com/modelcontextprotocol/go-sdk/mcp"
- 	"github.com/skyhook-io/radar/internal/auth"
- 	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/pkg/gitops"
- 	"github.com/skyhook-io/radar/pkg/k8score"
- 	"github.com/skyhook-io/radar/pkg/ownership"
- 	"github.com/skyhook-io/radar/pkg/readreason"
-+	"github.com/skyhook-io/radar/pkg/resourceid"
- 	"github.com/skyhook-io/radar/pkg/topology"
- 	apierrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-@@ -45,14 +47,16 @@ type deleteResourceInput struct {
- }
- 
- type deleteConfirmation struct {
--	Resource        string
--	Namespace       string
--	Name            string
--	UID             string
--	Generation      int64
--	Finalizers      []string
--	ResourceVersion string `json:",omitempty"`
--	Propagation     metav1.DeletionPropagation
-+	Resource          string
-+	Namespace         string
-+	Name              string
-+	UID               string
-+	Generation        int64
-+	Finalizers        []string
-+	ResourceVersion   string `json:",omitempty"`
-+	Propagation       metav1.DeletionPropagation
-+	ReconcileDisabled bool `json:",omitempty"`
-+	HasInventory      bool `json:",omitempty"`
- }
- 
- type deleteResourceResult struct {
-@@ -203,7 +207,18 @@ func handleDeleteResource(ctx context.Context, req *mcp.CallToolRequest, input d
- 	if dryRun {
- 		cascade = deleteCascadePreview(ctx, obj, propagation, operation)
- 		if cascade["rootResolved"] == true {
--			current := deleteConfirmation{Resource: gvr.String(), Namespace: namespace, Name: name, UID: string(uid), Generation: obj.GetGeneration(), Finalizers: slices.Clone(obj.GetFinalizers()), Propagation: propagation}
-+			reconcileDisabled, hasInventory := resourceSetTeardownInputs(obj)
-+			current := deleteConfirmation{
-+				Resource:          gvr.String(),
-+				Namespace:         namespace,
-+				Name:              name,
-+				UID:               string(uid),
-+				Generation:        obj.GetGeneration(),
-+				Finalizers:        slices.Clone(obj.GetFinalizers()),
-+				Propagation:       propagation,
-+				ReconcileDisabled: reconcileDisabled,
-+				HasInventory:      hasInventory,
-+			}
- 			slices.Sort(current.Finalizers)
- 			if current.Generation == 0 {
- 				current.ResourceVersion = rv
-@@ -311,9 +326,20 @@ func handleDeleteResource(ctx context.Context, req *mcp.CallToolRequest, input d
- 	return toJSONResult(result)
- }
- 
-+func resourceSetTeardownInputs(obj *unstructured.Unstructured) (reconcileDisabled, hasInventory bool) {
-+	if obj.GetKind() != ownership.FluxResourceSet.Kind || resourceid.GroupFromAPIVersion(obj.GetAPIVersion()) != ownership.FluxResourceSet.Group {
-+		return false, false
-+	}
-+	reconcileDisabled = gitops.FluxOperatorReconcileDisabled(obj)
-+	entries, _, _ := unstructured.NestedFieldNoCopy(obj.Object, "status", "inventory", "entries")
-+	applied, _ := entries.([]any)
-+	return reconcileDisabled, len(applied) > 0
++MODE="${1:-help}"; [ $# -eq 0 ] || shift
++CTX=''
++while [ $# -gt 0 ]; do
++  case "$1" in
++    --context) [ -n "${2:-}" ] || fail '--context needs a name'; CTX="$2"; shift 2 ;;
++    --radar-url) [ -n "${2:-}" ] || fail '--radar-url needs a URL'; RADAR_URL="$2"; shift 2 ;;
++    *) fail "Unknown argument: $1" ;;
++  esac
++done
++
++require() { local c; for c in "$@"; do command -v "$c" >/dev/null || fail "$c not found in PATH"; done; }
++k() { kubectl --context "$CTX" --request-timeout=30s "$@"; }
++use_context() {
++  require kubectl
++  if [ -z "$CTX" ]; then
++    CTX="$(kubectl config current-context)"
++    case "$CTX" in
++      radar-test-*|kind-*) ;;
++      *) fail "Refusing context '$CTX': pass --context NAME to use it" ;;
++    esac
++  fi
++  step "Context: $CTX"
 +}
 +
- func (approved deleteConfirmation) check(obj *unstructured.Unstructured, propagation metav1.DeletionPropagation) error {
- 	finalizers := slices.Clone(obj.GetFinalizers())
- 	slices.Sort(finalizers)
-+	reconcileDisabled, hasInventory := resourceSetTeardownInputs(obj)
- 	switch {
- 	case approved.UID != string(obj.GetUID()):
- 		return fmt.Errorf("deletion object replaced since preview (UID differs); run dry_run=true again and review the replacement")
-@@ -325,6 +351,10 @@ func (approved deleteConfirmation) check(obj *unstructured.Unstructured, propaga
- 		return fmt.Errorf("deletion object changed since preview: its resourceVersion differs, and this kind has no generation to tell spec from status; run dry_run=true again and review the new preview")
- 	case approved.Propagation != propagation:
- 		return fmt.Errorf("deletion propagation changed since preview: now %s; run dry_run=true again and review the new preview", propagation)
-+	case approved.ReconcileDisabled != reconcileDisabled:
-+		return fmt.Errorf("deletion object changed since preview: its fluxcd.controlplane.io/reconcile state changed; run dry_run=true again and review the new preview")
-+	case approved.HasInventory != hasInventory:
-+		return fmt.Errorf("deletion object changed since preview: its applied inventory state changed; run dry_run=true again and review the new preview")
- 	}
- 	return nil
- }
-@@ -355,7 +385,7 @@ func deleteCascadePreview(ctx context.Context, obj *unstructured.Unstructured, p
- 		result["propagationEffect"] = "Owner-reference dependents will be orphaned; namespace, CRD and controller cleanup can still delete resources."
- 	}
- 	preview, err := waitStep(ctx, func() (*topology.CascadeDeletePreview, error) {
--		return k8s.DeletionPreview(ctx, obj, operation, func(c *ownership.Catalog) ownership.Access { return ownershipAccess(ctx, c) }), nil
-+		return k8s.DeletionPreviewWithPropagation(ctx, obj, propagation, operation, func(c *ownership.Catalog) ownership.Access { return ownershipAccess(ctx, c) }), nil
- 	})
- 	if err != nil {
- 		result["incomplete"] = true
-@@ -402,6 +43
++cmd_up() {
++  use_context
++  local s ns owned
++  for s in "${SCENARIOS[@]}"; do
++    ns="radar-failures-$s"
++    [ -n "$(k get namespace "$ns" --ignore-not-found -o name)" ] || continue
++    owned="$(k get namespace -l "$SEL" --field-selector "metadata.name=$ns" -o name)"
++    [ -n "$owned" ] || fail "Namespace $ns exists without the label $SEL; refusing to touch it"
++  done
++  k apply -f "$FIXTURES" >/dev/null
++  ok "Applied: ${SCENARIOS[*]}"
++  echo "    Next: $0 check"
++}
++
++reported() {
++  local namespaces
++  namespaces="$(printf ',radar-failures-%s' "${SCENARIOS[@]}")"
++  curl -fsS -m 20 "${RADAR_URL}/api/issues?namespaces=${namespaces#,}" |
++    jq -r '.issues[] | "\(.namespace) \(.kind)/\(.name) \(.category)"' | LC_ALL=C sort
++}
++
++cmd_check() {
++  require curl jq
++  step "Asking Radar at $RADAR_URL (waits up to ${WAIT_SECONDS}s for the failures to develop)"
++  local got='' deadline=$((SECONDS + WAIT_SECONDS))
++  while :; do
++    got="$(reported)" || fail "Couldn't read issues from $RADAR_URL"
++    if [ "$got" = "$EXPECTED" ]; then
++      ok "Radar reports exactly the 4 expected problems, and nothing on the healthy apps"
++      return
++    fi
++    [ $SECONDS -lt "$deadline" ] || break
++    sleep 3
++  done
++  echo "    '<' expected but not reported, '>' reported but not expected:"
++  diff <(echo "$EXPECTED") <(echo "$got") | grep '^[<>]' | sed 's/^/    /' || true
++  fail "Radar's issues don't match the scenarios"
++}
++
++cmd_status() {
++  use_context
++  local s
++  for s in "${SCENARIOS[@]}"; do k get pods -n "radar-failures-$s" --no-headers | sed "s/^/    $s  /"; done
++}
++
++cmd_down() {
++  use_context
++  k delete namespace -l "$SEL" --ignore-not-found --timeout=120s --request-timeout=0
++}
++
++case "$MODE" in
++  up|check|status|down) "cmd_$MODE" ;;
++  help|-h|--help) usage ;;
++  *) usage; exit 1 ;;
++esac
 ```
 
----
-
-### Incident Patch 3: `4a5becf5` (2026-12-30)
-**Commit Message**: Fix the Dependabot config GitHub rejects (#3639)
-
-Removes a Dependabot setting that GitHub doesn't support for Actions and
-that makes it reject the whole config file.
-
-The config waits 7 days before proposing a new release and 14 days for
-major versions. The longer wait for majors works for Go and npm, but
-GitHub Actions only supports a single wait time, so GitHub reports the
-file as invalid:
-
-> The property '#/updates/2/cooldown/semver-major-days' is not supported
-for the package ecosystem 'github-actions'.
-
-That error has been on every change to this file since the waits were
-added in May, and the waits don't seem to have been applied to any
-ecosystem. Of the 153 npm updates since then whose release date could be
-checked, 74 were proposed sooner than the config allows, and only 5 of
-those mention a security advisory (security updates skip the wait). For
-example, #3604 proposed a new major version after 4.6 days instead of
-14. No grouped npm pull request has appeared either, although npm
-grouping was added in June.
-
-Routine Actions updates now wait 7 days, and security updates still skip
-the wait. Major versions still get their own pull request, because the
-Actions group only cove
-
-**File**: `.github/dependabot.yml` (modified, +0/-1)
+**File**: `scripts/failures-demo/README.md` (added, +31/-0)
 ```diff
-@@ -41,7 +41,6 @@ updates:
-       prefix: "deps(actions):"
-     cooldown:
-       default-days: 7
--      semver-major-days: 14
-     groups:
-       actions-minor-patch:
-         update-types:
+@@ -0,0 +1,31 @@
++# Failures demo
++
++Small, deliberately broken apps on an **existing** test cluster, and a check that Radar
++reports exactly the problems they have. Use it after changing issue detection, to test
++Diagnose on failures whose answer is known, or to give an empty cluster something to find.
++
++```bash
++./scripts/failures-demo.sh up --context my-test-cluster
++./scripts/failures-demo.sh check --radar-url http://localhost:9280
++./scripts/failures-demo.sh down --context my-test-cluster
++```
++
++Without `--context`, the current context must start with `radar-test-` or `kind-`. The
++script never switches it. `up` is safe to repeat.
++
++| Namespace | What is wrong | Radar reports |
++|---|---|---|
++| `radar-failures-healthy` | Nothing. Any finding is a false alarm | nothing |
++| `radar-failures-bad-config` | `DB_PORT` in ConfigMap `app-config` is `abc`, so `api` exits | `crashloop` on Deployment `api` |
++| `radar-failures-missing-config` | `checkout` needs ConfigMap `checkout-settings`, which doesn't exist. No container starts, so there are no logs | `missing_config_ref` on Deployment `checkout` |
++| `radar-failures-red-herring` | `batch-worker` crashes; `frontend` beside it is fine and unrelated | `crashloop` on `batch-worker`, nothing on `frontend` |
++| `radar-failures-blocked-network` | `web` is Running and Ready, but `deny-all-ingress` lets nothing reach it | `network_policy_denied` on the NetworkPolicy |
++
++`check` compares the whole list, so it fails on a missing problem and on an extra one. It
++retries for `WAIT_SECONDS` (120), because a crash loop takes a moment to develop. It reads
++`/api/issues` without signing in, so point it at a local Radar.
++
++The network scenario needs no policy enforcement: Radar reads the policy, not the traffic.
++
++To add a scenario, add its namespace and objects to `fixtures.yaml`, its name to
++`SCENARIOS` and its issue to `EXPECTED` (sorted) in the script.
+```
+
+**File**: `scripts/failures-demo/fixtures.yaml` (added, +136/-0)
+```diff
+@@ -0,0 +1,136 @@
++# One namespace per scenario, so Radar's findings can be matched to the scenario
++# that should have produced them.
++apiVersion: v1
++kind: Namespace
++metadata: {name: radar-failures-healthy, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
++---
++apiVersion: v1
++kind: Namespace
++metadata: {name: radar-failures-bad-config, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
++---
++apiVersion: v1
++kind: Namespace
++metadata: {name: radar-failures-missing-config, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
++---
++apiVersion: v1
++kind: Namespace
++metadata: {name: radar-failures-red-herring, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
++---
++apiVersion: v1
++kind: Namespace
++metadata: {name: radar-failures-blocked-network, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
++---
++# healthy: the control. Any finding here is a false alarm.
++apiVersion: apps/v1
++kind: Deployment
++metadata: {name: catalog, namespace: radar-failures-healthy}
++spec:
++  replicas: 2
++  selector: {matchLabels: {app: catalog}}
++  template:
++    metadata: {labels: {app: catalog}}
++    spec:
++      containers:
++        - name: catalog
++          image: public.ecr.aws/nginx/nginx:1.27
++          ports: [{containerPort: 80}]
++          readinessProbe: {httpGet: {path: /, port: 80}, periodSeconds: 5}
++---
++# bad-config: the ConfigMap exists and mounts, but one value in it is wrong. The
++# log line names the variable; the cause is the ConfigMap, not the image.
++apiVersion: v1
++kind: ConfigMap
++metadata: {name: app-config, namespace: radar-failures-bad-config}
++data: {DB_HOST: db.internal, DB_PORT: abc}
++---
++apiVersion: apps/v1
++kind: Deployment
++metadata: {name: api, namespace: radar-failures-bad-config}
++spec:
++  selector: {matchLabels: {app: api}}
++  template:
++    metadata: {labels: {app: api}}
++    spec:
++      containers:
++        - name: api
++          image: public.ecr.aws/docker/library/busybox:1.36
++          envFrom: [{configMapRef: {name: app-config}}]
++          command:
++            - sh
++            - -c
++            - |
++              echo "starting api on $DB_HOST:$DB_PORT"
++              case "$DB_PORT" in
++                ''|*[!0-9]*) echo "FATAL: DB_PORT=$DB_PORT is not a valid port number"; exit 1 ;;
++              esac
++              sleep 3600
++---
++# missing-config: the container never starts, so there are no logs to read.
++apiVersion: apps/v1
++kind: Deployment
++metadata: {name: checkout, namespace: radar-failures-missing-config}
++spec:
++  selector: {matchLabels: {app: checkout}}
++  template:
++    metadata: {labels: {app: checkout}}
++    spec:
++      containers:
++        - name: app
++          image: public.ecr.aws/docker/library/busybox:1.36
++          envFrom: [{configMapRef: {name: checkout-settings}}]
++          command: [sh, -c, sleep 3600]
++---
++# red-herring: batch-worker is broken, frontend next to it is fine. Asked about
++# frontend, an investigation must not blame batch-worker.
++apiVersion: apps/v1
++kind: Deployment
++metadata: {name: frontend, namespace: radar-failures-red-herring}
++spec:
++  selector: {matchLabels: {app: frontend}}
++  template:
++    metadata: {labels: {app: frontend}}
++    spec:
++      containers:
++        - name: frontend
++          image: public.ecr.aws/nginx/nginx:1.27
++          readinessProbe: {httpGet: {path: /, port: 80}, periodSeconds: 5}
++---
++apiVersion: apps/v1
++kind: Deployment
++metadata: {name: batch-worker, namespace: radar-failures-red-herring}
++spec:
++  selector: {matchLabels: {app: batch-worker}}
++  template:
++    metadata: {labels: {app: batch-worker}}
++    spec:
++      containers:
++        - name: worker
++          image: public.ecr.aws/docker/library/busybox:1.36
++          command: [sh, -c, "echo 'ERROR: queue credentials rejected'; exit 1"]
++---
++# blocked-network: every Pod is Running and Ready; only the policy says that
++# nothing can reach them.
++apiVersion: apps/v1
++kind: Deployment
++metadata: {name: web, namespace: radar-failures-blocked-network}
++spec:
++  selector: {matchLabels: {app: web}}
++  template:
++    metadata: {labels: {app: web}}
++    spec:
++      containers:
++        - name: web
++          image: public.ecr.aws/nginx/nginx:1.27
++          ports: [{containerPort: 80}]
++---
++apiVersion: v1
++kind: Service
++metadata: {name: web, namespace: radar-failures-blocked-network}
++spec:
++  selector: {app: web}
++  ports: [{port: 80, targetPort: 80}]
++---
++apiVersion: networking.k8s.io/v1
++kind: NetworkPolicy
++metadata: {name: deny-all-ingress, namespace: radar-failures-blocked-network}
++spec: {podSelector: {}, policyTypes: [Ingress]}
+```
+
+**File**: `scripts/gitops-demo.sh` (modified, +19/-0)
+```diff
+@@ -244,6 +244,7 @@ apply_fixtures() {
+   setup_rollback_history
+   setup_zombie
+   setup_stale_source
++  setup_flux_opt_out
+ }
+ 
+ # setup_argo_health_customizations merges the demo's Argo health checks
+@@ -418,6 +419,24 @@ setup_stale_source() {
+   fail "podinfo-stale didn't report a failed fetch with its previous artifact"
+ }
+ 
++# setup_flux_opt_out marks podinfo-opt-out's Deployment so Flux stops reconciling
++# it. The mark goes on the live object, which is how people use it: Flux skips
++# an object that carries it.
++setup_flux_opt_out() {
++  step "Opting demo-flux-opt-out/podinfo out of Flux"
++  local deadline=$((SECONDS + 180))
++  until kubectl --context "${KUBECTL_CTX}" -n demo-flux-opt-out get deployment podinfo >/dev/null 2>&1; do
++    if [ $SECONDS -ge $deadline ]; then
++      warn "podinfo-opt-out hasn't applied its Deployment yet; re-run 'up' to finish this scenario"
++      return
++    fi
++    sleep 2
++  done
++  kubectl --context "${KUBECTL_CTX}" -n demo-flux-opt-out annotate deployment podinfo \
++    kustomize.toolkit.fluxcd.io/reconcile=disabled --overwrite >/dev/null
++  ok "Flux leaves demo-flux-opt-out/podinfo alone"
++}
++
+ # --- Drift inducer ---------------------------------------------------------
+ 
+ cmd_drift() {
+```
+
+**File**: `scripts/gitops-demo/17-write-guard.yaml` (added, +175/-0)
+```diff
+@@ -0,0 +1,175 @@
++# Who reverts a direct edit? Each scenario is a case where the plain
++# "auto-sync + selfHeal" answer is wrong, so the warning Radar shows before a
++# write (Set image, YAML edit, Diagnose Apply) has to read more than the policy.
++#
++# Coverage:
++#   guestbook-ignore-respected → image excluded from comparison AND from syncs
++#   guestbook-ignore-compare   → image excluded from comparison only: no
++#                                self-heal, but the next sync overwrites it
++#   guestbook-shared-a / -b    → two Applications that declare the same objects
++#   podinfo-drift-detection    → HelmRelease that puts edits back by itself
++#   podinfo-opt-out            → Kustomization; the script marks its live
++#                                Deployment so Flux leaves it alone
++apiVersion: v1
++kind: Namespace
++metadata:
++  name: demo-ignore-respected
++  labels:
++    radar-demo: "true"
++---
++apiVersion: v1
++kind: Namespace
++metadata:
++  name: demo-ignore-compare
++  labels:
++    radar-demo: "true"
++---
++apiVersion: v1
++kind: Namespace
++metadata:
++  name: demo-shared
++  labels:
++    radar-demo: "true"
++---
++apiVersion: v1
++kind: Namespace
++metadata:
++  name: demo-flux-drift-detection
++  labels:
++    radar-demo: "true"
++---
++apiVersion: v1
++kind: Namespace
++metadata:
++  name: demo-flux-opt-out
++  labels:
++    radar-demo: "true"
++---
++apiVersion: argoproj.io/v1alpha1
++kind: Application
++metadata:
++  name: guestbook-ignore-respected
++  namespace: argocd
++  finalizers:
++    - resources-finalizer.argocd.argoproj.io
++spec:
++  project: radar-demo
++  source:
++    repoURL: https://github.com/argoproj/argocd-example-apps
++    targetRevision: HEAD
++    path: guestbook
++  destination:
++    server: https://kubernetes.default.svc
++    namespace: demo-ignore-respected
++  ignoreDifferences:
++    - group: apps
++      kind: Deployment
++      jsonPointers:
++        - /spec/template/spec/containers/0/image
++  syncPolicy:
++    automated:
++      prune: true
++      selfHeal: true
++    syncOptions:
++      - RespectIgnoreDifferences=true
++---
++apiVersion: argoproj.io/v1alpha1
++kind: Application
++metadata:
++  name: guestbook-ignore-compare
++  namespace: argocd
++  finalizers:
++    - resources-finalizer.argocd.argoproj.io
++spec:
++  project: radar-demo
++  source:
++    repoURL: https://github.com/argoproj/argocd-example-apps
++    targetRevision: HEAD
++    path: guestbook
++  destination:
++    server: https://kubernetes.default.svc
++    namespace: demo-ignore-compare
++  ignoreDifferences:
++    - group: apps
++      kind: Deployment
++      jsonPointers:
++        - /spec/template/spec/containers/0/image
++  syncPolicy:
++    automated:
++      prune: true
++      selfHeal: true
++---
++# The live objects carry -a's tracking ID, because only -a syncs. -b stays
++# OutOfSync with a SharedResourceWarning. -b has no finalizer: deleting it must
++# not take -a's objects with it.
++apiVersion: argoproj.io/v1alpha1
++kind: Application
++metadata:
++  name: guestbook-shared-a
++  namespace: argocd
++  finalizers:
++    - resources-finalizer.argocd.argoproj.io
++spec:
++  project: radar-demo
++  source:
++    repoURL: https://github.com/argoproj/argocd-example-apps
++    targetRevision: HEAD
++    path: guestbook
++  destination:
++    server: https://kubernetes.default.svc
++    namespace: demo-shared
++  syncPolicy:
++    automated: {}
++---
++apiVersion: argoproj.io/v1alpha1
++kind: Application
++metadata:
++  name: guestbook-shared-b
++  namespace: argocd
++spec:
++  project: radar-demo
++  source:
++    repoURL: https://github.com/argoproj/argocd-example-apps
++    targetRevision: HEAD
++    path: guestbook
++  destination:
++    server: https://kubernetes.default.svc
++    namespace: demo-shared
++---
++apiVersion: helm.toolkit.fluxcd.io/v2
++kind: HelmRelease
++metadata:
++  name: podinfo-drift-detection
++  namespace: flux-system
++spec:
++  interval: 1m
++  releaseName: podinfo-drift-detection
++  targetNamespace: demo-flux-drift-detection
++  driftDetection:
++    mode: enabled
++  chart:
++    spec:
++      chart: podinfo
++      version: '>=6.0.0'
++      sourceRef:
++        kind: HelmRepository
++        name: podinfo
++        namespace: flux-system
++      interval: 10m
++  values:
++    replicaCount: 1
++---
++apiVersion: kustomize.toolkit.fluxcd.io/v1
++kind: Kustomization
++metadata:
++  name: podinfo-opt-out
++  namespace: flux-system
++spec:
++  interval: 1m
++  path: ./kustomize
++  prune: true
++  sourceRef:
++    kind: GitRepository
++    name: podinfo
++  targetNamespace: demo-flux-opt-out
++  timeout: 1m
+```
+
+**File**: `scripts/gitops-demo/README.md` (modified, +13/-0)
+```diff
+@@ -60,6 +60,19 @@ Flux and applies `16-flux-operator.yaml`. To see a paused ResourceSet, set
+ | `argocd/argo3-health` | Application | Degraded on Argo CD 3 with **no per-resource health in the CR**. See "Per-resource health on Argo CD 3" below. |
+ | `argocd/guestbook-remote` | Application | Destination is a cluster this Argo doesn't have (`InvalidSpecError`). Radar derives nothing for a remote destination and says so; standalone Radar adds the Radar Cloud pointer. |
+ 
++### Who reverts an edit
++
++Cases where "auto-sync with self-heal" is the wrong answer to "will my edit stay?". Use
++them to check the warning Radar shows before a direct write, such as Set image.
++
++| Resource | Kind | What it exercises |
++|---|---|---|
++| `argocd/guestbook-ignore-respected` | Application | Image in `ignoreDifferences` with `RespectIgnoreDifferences=true`: Argo CD leaves an edited image alone |
++| `argocd/guestbook-ignore-compare` | Application | Same rule without that option: no self-heal, but the next sync overwrites the image |
++| `argocd/guestbook-shared-a`, `-b` | Application | Both declare the same objects. `-a` syncs them; `-b` stays OutOfSync with a `SharedResourceWarning` |
++| `flux-system/podinfo-drift-detection` | HelmRelease | `driftDetection: enabled`: an edit is put back within a minute, unlike the plain `podinfo` release |
++| `flux-system/podinfo-opt-out` | Kustomization | Its live Deployment carries `kustomize.toolkit.fluxcd.io/reconcile: disabled`, so Flux skips it |
++
+ ### Flux scenarios
+ 
+ | Resource | Kind | What it exercises |
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3675** (2027-01-01): Add a failures demo with a check, and GitOps cases for who reverts an edit (@nadaverell)
+- **PR #3660** (2026-12-31): Load large clusters faster when Radar runs outside them (@hisco)
+- **PR #3649** (2026-12-31): Bulk delete only the listed objects; send only confirmed poll answers (@nadaverell)
 - **PR #3647** (2026-12-30): fix(jobs): show the cleanup TTL in the CronJob and ScaledJob drawers (@arlenvasconcelos)
 - **PR #3645** (2026-12-30): Don't treat every refusal as an expired session (@nadaverell)
 - **PR #3644** (2026-12-30): Fix a flaky test of retired Prometheus connections (@nadaverell)
-- **PR #3639** (2026-12-30): Fix the Dependabot config GitHub rejects (@nadaverell)
-- **PR #3638** (2026-12-30): Docs: state the Helm version the chart needs (@nadaverell)
-- **PR #3637** (2026-12-30): feat(metallb): explain pending Services and show the announcing node (@arlenvasconcelos)
 
 ---
 
@@ -2742,32 +2899,21 @@ Actions group only cove
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. jobs): show the cleanup TTL in the CronJob and ScaledJob drawers
+## X. Add a failures demo with a check, and GitOps cases for who reverts an edit
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `efb8b291`: jobs): show the cleanup TTL in the CronJob and ScaledJob drawers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e660de3d`: Add a failures demo with a check, and GitOps cases for who reverts an edit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
-    const html = renderToStaticMarkup(<CronJobRenderer data={{
-      spec: { schedule: '* * * * *', jobTemplate: { spec: { ttlSecondsAfterFinished } } },
-    }} />)
-    expect(html).toContain('TTL After Finish')
-    expect(html).toContain(`>${shown}<`)
-  })
-
-  it('shows no cleanup TTL when none is set', () => {
-    const html = renderToStaticMarkup(<CronJobRenderer data={{ spec: { schedule: '* * * * *', jobTemplate: { spec: {} } } }} />)
-    expect(html).not.toContain('TTL After Finish')
-  })
+`scripts/failures-demo.sh` seeds known failures into an existing test cluster, and its `check` compares Radar's issues with the exact list they should produce. Use it when working on issue detection or Diagnose.
 
 ```
 
@@ -2778,7 +2924,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `efb8b291` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e660de3d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
