@@ -23395,3 +23395,6 @@ Every entry in this ledger must capture:
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `7bce957f` | Multi-dimensional audit evidence | 2027-01-01T11:23:02.974Z |
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `13c3e344` | Multi-dimensional audit evidence | 2027-01-01T11:23:11.487Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `b929ced7` | Multi-dimensional audit evidence | 2027-01-01T11:23:16.161Z |
+| `learn-github-babysor-unithroat` | `https://github.com/babysor/UniThroat` | `5ea3ebe1` | Multi-dimensional audit evidence | 2027-01-01T11:40:37.737Z |
+| `learn-huggingface-baidu-unlimited-svg` | `https://huggingface.co/baidu/Unlimited-SVG` | `hf-baidu-u` | Multi-dimensional audit evidence | 2027-01-01T11:40:38.498Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `ba638148` | Multi-dimensional audit evidence | 2027-01-01T11:40:55.380Z |

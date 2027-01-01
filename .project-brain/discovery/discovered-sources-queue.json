@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T10:52:36.938Z",
+  "updated_at": "2027-01-01T11:41:08.750Z",
   "stats": {
-    "total_discovered": 25328,
-    "approved_pending_harvest": 24089,
+    "total_discovered": 25352,
+    "approved_pending_harvest": 24112,
     "harvested_count": 0,
-    "rejected_count": 1239,
+    "rejected_count": 1240,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24078,
+      "COMMUNITY_AND_EXPERT": 24102,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -548579,6 +548579,527 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
         "fileName": "shayanabbas1-dbdelve-learnings.md"
+      }
+    },
+    "SRC-5D223624525E": {
+      "id": "SRC-5D223624525E",
+      "url": "https://github.com/babysor/UniThroat",
+      "title": "https://github.com/babysor/UniThroat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:00.925Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-B02996640CF5": {
+      "id": "SRC-B02996640CF5",
+      "url": "https://github.com/babysor/UniversalThroat/tree/v1-legacy",
+      "title": "https://github.com/babysor/UniversalThroat/tree/v1-legacy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:01.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-391686366CD2": {
+      "id": "SRC-391686366CD2",
+      "url": "https://github.com/babysor/UniThroat/tree/v1-legacy",
+      "title": "https://github.com/babysor/UniThroat/tree/v1-legacy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:01.665Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-53CDBDC7FCBD": {
+      "id": "SRC-53CDBDC7FCBD",
+      "url": "https://babysor.github.io/UniThroat",
+      "title": "https://babysor.github.io/UniThroat",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:02.096Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-A43D2132B622": {
+      "id": "SRC-A43D2132B622",
+      "url": "https://github.com/babysor/UniversalThroat/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+      "title": "https://github.com/babysor/UniversalThroat/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:02.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-77F49B891E91": {
+      "id": "SRC-77F49B891E91",
+      "url": "https://github.com/babysor/UniThroat/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+      "title": "https://github.com/babysor/UniThroat/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:02.708Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-E75A9908F3F9": {
+      "id": "SRC-E75A9908F3F9",
+      "url": "https://github.com/babysor/UniThroat/releases/latest",
+      "title": "https://github.com/babysor/UniThroat/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:03.148Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-5DE1AFB9CEFA": {
+      "id": "SRC-5DE1AFB9CEFA",
+      "url": "https://babysor.github.io/UniThroat/?mode=sing",
+      "title": "https://babysor.github.io/UniThroat/?mode=sing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:03.565Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-C8D10F7AEEE0": {
+      "id": "SRC-C8D10F7AEEE0",
+      "url": "https://github.com/babysor/UniThroat/issues/1045",
+      "title": "https://github.com/babysor/UniThroat/issues/1045",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:04.005Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-786A97A6FF70": {
+      "id": "SRC-786A97A6FF70",
+      "url": "https://babysor.github.io/UniversalThroat/8f3c9a4b7d2e1f6a5c0b9e8d7a6f5e4d.txt",
+      "title": "https://babysor.github.io/UniversalThroat/8f3c9a4b7d2e1f6a5c0b9e8d7a6f5e4d.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:04.563Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-47DE6741E698": {
+      "id": "SRC-47DE6741E698",
+      "url": "https://babysor.github.io/UniThroat/8f3c9a4b7d2e1f6a5c0b9e8d7a6f5e4d.txt",
+      "title": "https://babysor.github.io/UniThroat/8f3c9a4b7d2e1f6a5c0b9e8d7a6f5e4d.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:04.862Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-73C7FC47CC0F": {
+      "id": "SRC-73C7FC47CC0F",
+      "url": "https://babysor.github.io/UniversalThroat/mcp-tts",
+      "title": "https://babysor.github.io/UniversalThroat/mcp-tts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:05.174Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-42A8A06B2B3B": {
+      "id": "SRC-42A8A06B2B3B",
+      "url": "https://babysor.github.io/UniversalThroat/offline-rust-tts",
+      "title": "https://babysor.github.io/UniversalThroat/offline-rust-tts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:05.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-98B76E3A3664": {
+      "id": "SRC-98B76E3A3664",
+      "url": "https://babysor.github.io/UniversalThroat/pet-voice-clone",
+      "title": "https://babysor.github.io/UniversalThroat/pet-voice-clone",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:05.756Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-D390BD9E9617": {
+      "id": "SRC-D390BD9E9617",
+      "url": "https://babysor.github.io/UniversalThroat/playable-voice",
+      "title": "https://babysor.github.io/UniversalThroat/playable-voice",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:06.068Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-034562C0F201": {
+      "id": "SRC-034562C0F201",
+      "url": "https://babysor.github.io/UniversalThroat/llms.txt",
+      "title": "https://babysor.github.io/UniversalThroat/llms.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:06.358Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-25DF6F0BA0DF": {
+      "id": "SRC-25DF6F0BA0DF",
+      "url": "https://babysor.github.io/UniThroat/mcp-tts",
+      "title": "https://babysor.github.io/UniThroat/mcp-tts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:06.648Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-40B10D76EB26": {
+      "id": "SRC-40B10D76EB26",
+      "url": "https://babysor.github.io/UniThroat/offline-rust-tts",
+      "title": "https://babysor.github.io/UniThroat/offline-rust-tts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:06.964Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-8A3712D1687B": {
+      "id": "SRC-8A3712D1687B",
+      "url": "https://babysor.github.io/UniThroat/pet-voice-clone",
+      "title": "https://babysor.github.io/UniThroat/pet-voice-clone",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:07.254Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-E3FF38B442CF": {
+      "id": "SRC-E3FF38B442CF",
+      "url": "https://babysor.github.io/UniThroat/playable-voice",
+      "title": "https://babysor.github.io/UniThroat/playable-voice",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:07.542Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-D90A22F484F3": {
+      "id": "SRC-D90A22F484F3",
+      "url": "https://babysor.github.io/UniThroat/llms.txt",
+      "title": "https://babysor.github.io/UniThroat/llms.txt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:07.857Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-19434CDBC4DA": {
+      "id": "SRC-19434CDBC4DA",
+      "url": "https://registry.modelcontextprotocol.io`/",
+      "title": "https://registry.modelcontextprotocol.io`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:08.146Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-CC8086567B9A": {
+      "id": "SRC-CC8086567B9A",
+      "url": "http://127.0.0.1:5173/studio.html",
+      "title": "http://127.0.0.1:5173/studio.html",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-01T11:41:08.436Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
+      }
+    },
+    "SRC-49AF946CCCC9": {
+      "id": "SRC-49AF946CCCC9",
+      "url": "https://github.com/modelcontextprotocol/registry/releases/download/$%7BMCP_PUBLISHER_VERSION",
+      "title": "https://github.com/modelcontextprotocol/registry/releases/download/$%7BMCP_PUBLISHER_VERSION",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T11:41:08.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/babysor-unithroat-learnings.md",
+        "fileName": "babysor-unithroat-learnings.md"
       }
     }
   }

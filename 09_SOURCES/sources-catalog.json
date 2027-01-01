@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "51311a57",
+    "sourceVersion": "ba638148",
     "license": "Apache-2.0",
-    "contentHash": "cfa92270197f3c99c9bb481d0aadfed100618a918e8cda5b0587183c90bf44e6",
-    "lastHarvestedAt": "2027-01-01T10:05:14.898Z",
+    "contentHash": "029896da30c856a1cf34a0941e70f9269672b63a85c4a5a96a97202fe7705161",
+    "lastHarvestedAt": "2027-01-01T11:40:55.380Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -13795,8 +13795,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-SVG",
     "sourceVersion": "hf-baidu-unlimited-svg",
     "license": "Open-Source",
-    "contentHash": "acb43b593e08c96cdf46da3fb1d77c9f2a34ba5a26de41367f7a2af5be3183d2",
-    "lastHarvestedAt": "2026-12-18T04:03:45.757Z",
+    "contentHash": "25d7d1c3ff46622e6160f5d747951ebc6899c64a594fced4f496e8a0a59b23cb",
+    "lastHarvestedAt": "2027-01-01T11:40:38.498Z",
     "learningId": "learn-huggingface-baidu-unlimited-svg"
   },
   "hf-harness-hub-inkling-2-mini-pi-adapted": {
@@ -15908,5 +15908,15 @@
     "contentHash": "324dccb15fd2a505fdec958a7a0e74b59374b112541381bfb5039b35fd98edf5",
     "lastHarvestedAt": "2027-01-01T00:56:55.001Z",
     "learningId": "learn-huggingface-riverai-org-river-1-base"
+  },
+  "babysor-unithroat": {
+    "repository": "babysor/UniThroat",
+    "platform": "github",
+    "sourceUrl": "https://github.com/babysor/UniThroat",
+    "sourceVersion": "5ea3ebe1",
+    "license": "MIT",
+    "contentHash": "3cccc595380592a055b6df477d19631dc032c16d291a825ce9ed1b4039a6ec4f",
+    "lastHarvestedAt": "2027-01-01T11:40:37.737Z",
+    "learningId": "learn-github-babysor-unithroat"
   }
 }

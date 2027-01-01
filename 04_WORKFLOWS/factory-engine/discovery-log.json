@@ -25552,5 +25552,20 @@
     "downloads": 0,
     "qualityScore": 1780,
     "discoveredAt": "2027-01-01T00:54:40.049Z"
+  },
+  {
+    "name": "UniThroat",
+    "fullName": "babysor/UniThroat",
+    "url": "https://github.com/babysor/UniThroat",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "A voice you can play — real-time 3D physical vocal tract in Rust & WASM.",
+    "stars": 36849,
+    "forks": 5122,
+    "openIssues": 11,
+    "language": "Rust",
+    "qualityScore": 20233,
+    "verifiedOrg": false,
+    "discoveredAt": "2027-01-01T11:37:09.474Z"
   }
 ]

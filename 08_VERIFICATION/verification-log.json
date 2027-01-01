@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-LT7Z",
-    "timestamp": "2026-12-30T11:19:28.559Z",
-    "repository": "WuKongIM/WuKongIM",
-    "learningId": "learn-github-wukongim-wukongim",
-    "contentHash": "a838ee3850006afd58fd7f79b0cd40fe6261f388b010b92565f2bd3fd3fe6a31",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-LVNG",
-    "timestamp": "2026-12-30T11:19:31.708Z",
-    "repository": "ornith-ai/Ornith-1.5-122B",
-    "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
-    "contentHash": "9dbb15c78e5bca4f8fd61f8b9be6b99aa015cc2962ff4a67d6495156c2d299f2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-M1QU",
-    "timestamp": "2026-12-30T11:19:39.606Z",
-    "repository": "kubai087/kubai-icons",
-    "learningId": "learn-github-kubai087-kubai-icons",
-    "contentHash": "b2a8519ea6dc59eac7bbc35bd7a4559e65e0f0bdc9d5b326d52d02408b6081b5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-M7R9",
     "timestamp": "2026-12-30T11:19:47.397Z",
     "repository": "rqlite/rqlite",
@@ -7490,6 +7445,51 @@
     "repository": "Mintplex-Labs/anything-llm",
     "learningId": "learn-github-mintplex-labs-anything-llm",
     "contentHash": "995e39a1e4997267f16bf3265c4009fdaa82c57ffa31b862b456ac3f63376ff7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-8PUQ",
+    "timestamp": "2027-01-01T11:40:37.730Z",
+    "repository": "babysor/UniThroat",
+    "learningId": "learn-github-babysor-unithroat",
+    "contentHash": "3cccc595380592a055b6df477d19631dc032c16d291a825ce9ed1b4039a6ec4f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-8QFV",
+    "timestamp": "2027-01-01T11:40:38.491Z",
+    "repository": "baidu/Unlimited-SVG",
+    "learningId": "learn-huggingface-baidu-unlimited-svg",
+    "contentHash": "25d7d1c3ff46622e6160f5d747951ebc6899c64a594fced4f496e8a0a59b23cb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-93GT",
+    "timestamp": "2027-01-01T11:40:55.373Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "029896da30c856a1cf34a0941e70f9269672b63a85c4a5a96a97202fe7705161",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

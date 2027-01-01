@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T11:23:16.174Z",
+  "last_updated": "2027-01-01T11:40:55.394Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "cfa92270197f3c99c9bb481d0aadfed100618a918e8cda5b0587183c90bf44e6",
-      "verified_at": "2027-01-01T10:05:14.908Z",
+      "content_hash": "029896da30c856a1cf34a0941e70f9269672b63a85c4a5a96a97202fe7705161",
+      "verified_at": "2027-01-01T11:40:55.393Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T10:05:14.908Z"
+      "last_updated": "2027-01-01T11:40:55.393Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -20857,14 +20857,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-unlimited-svg",
-      "content_hash": "acb43b593e08c96cdf46da3fb1d77c9f2a34ba5a26de41367f7a2af5be3183d2",
-      "verified_at": "2026-12-18T04:03:45.780Z",
+      "content_hash": "25d7d1c3ff46622e6160f5d747951ebc6899c64a594fced4f496e8a0a59b23cb",
+      "verified_at": "2027-01-01T11:40:38.511Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T04:03:45.780Z"
+      "last_updated": "2027-01-01T11:40:38.511Z"
     },
     "harness-hub/Inkling-2-Mini-pi-adapted": {
       "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
@@ -24060,6 +24060,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2027-01-01T00:56:55.013Z"
+    },
+    "babysor/UniThroat": {
+      "repository": "babysor/UniThroat",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-babysor-unithroat",
+      "content_hash": "3cccc595380592a055b6df477d19631dc032c16d291a825ce9ed1b4039a6ec4f",
+      "verified_at": "2027-01-01T11:40:37.751Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2027-01-01T11:40:37.751Z"
     }
   },
   "repos": {

@@ -6368,3 +6368,7 @@ https://huggingface.co/Agnes-AI/Agnes-3.1-Flash
 # --- Automatically Discovered by AI Scout Engine [2027-01-01T00:56:48.003Z] ---
 # [HUGGINGFACE-AI-MODELS] riverai-org/River-1-Base (1780 score) - Verified Hugging Face Model: riverai-org/River-1-Base (178 likes, 0 downloads)
 https://huggingface.co/riverai-org/River-1-Base
+
+# --- Automatically Discovered by AI Scout Engine [2027-01-01T11:40:28.931Z] ---
+# [AI-AGENTS] babysor/UniThroat (20233 score) - A voice you can play — real-time 3D physical vocal tract in Rust & WASM.
+https://github.com/babysor/UniThroat

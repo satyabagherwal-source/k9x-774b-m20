@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T11:23:25.924Z",
-  "total_records": 5169,
+  "last_updated": "2027-01-01T11:41:15.172Z",
+  "total_records": 5171,
   "domains": {
     "A": {
       "total": 66,
@@ -1782,14 +1782,16 @@
       ]
     },
     "E": {
-      "total": 6,
+      "total": 8,
       "record_ids": [
         "DOM-E-D288C96D",
         "DOM-E-5B37AC18",
         "DOM-E-DB6AB3E1",
         "DOM-E-2813242A",
         "domain_intelligence-creative-intelligence-babysor-universalthroat-core-invariants",
-        "domain_intelligence-creative-intelligence-babysor-universalthroat-learnings-core-invariants"
+        "domain_intelligence-creative-intelligence-babysor-universalthroat-learnings-core-invariants",
+        "domain_intelligence-creative-intelligence-babysor-unithroat-core-invariants",
+        "domain_intelligence-creative-intelligence-babysor-unithroat-learnings-core-invariants"
       ]
     },
     "F": {
@@ -18932,8 +18934,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a2ddc8248ad8958c0b8a3b087cf7d1d0655324cd5d437589f958a52af4964129",
-      "created_at": "2027-01-01T10:05:16.515Z"
+      "content_hash": "a99942d5472b58f4fe465620a0ce4d462ca4e3c7575d62fcd76b8013681eead1",
+      "created_at": "2027-01-01T11:40:56.496Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18992,8 +18994,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "6e04899861c2368cfe3baf00f807178199d0db53a82cbb6bc288be43a33a43a8",
-      "created_at": "2027-01-01T10:06:44.363Z"
+      "content_hash": "940108c9954b3aa2bb907618610702744dcc13316e223934380917c93b4b2802",
+      "created_at": "2027-01-01T11:41:15.172Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -54501,8 +54503,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-SVG Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-svg-research-knowledge-intelligence-baidu-unlimited-svg-core-.md",
       "repository": "baidu/Unlimited-SVG",
-      "content_hash": "be9f5d47829db27595acc69ff07b8585634aa4e65ee309e1c30e3a763bf92ff3",
-      "created_at": "2026-12-18T04:03:46.315Z"
+      "content_hash": "d73bfbe5101da3d382dce27447e188a90d5ee922e978458e98ba182a0a2319f1",
+      "created_at": "2027-01-01T11:40:39.130Z"
     },
     "DOM-D-76B1EA89": {
       "record_id": "DOM-D-76B1EA89",
@@ -54552,8 +54554,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-svg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-svg-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-svg-learnings",
-      "content_hash": "6751c7dbb9646c6f7b2d96433d397bbc169bab037714a9a4e99475e360176b14",
-      "created_at": "2026-12-18T04:04:07.310Z"
+      "content_hash": "cedf08dd8918500eebb579c38c92975ce404169fe75a6fc65cbd0e1fa12f5066",
+      "created_at": "2027-01-01T11:41:11.700Z"
     },
     "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",
@@ -94601,6 +94603,24 @@
       "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
       "content_hash": "44f9a94b935ba40a4bb1a15926fe7adff82214d1f909ef9f99e32aaf86f756e9",
       "created_at": "2027-01-01T10:33:38.623Z"
+    },
+    "domain_intelligence-creative-intelligence-babysor-unithroat-core-invariants": {
+      "record_id": "domain_intelligence-creative-intelligence-babysor-unithroat-core-invariants",
+      "domain_letter": "E",
+      "title": "Creative Intelligence: babysor/UniThroat Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-E-babysor-unithroat-creative-intelligence-babysor-unithroat-core-invariants.md",
+      "repository": "babysor/UniThroat",
+      "content_hash": "4404e3e84999e9282d978575af4dc1bfb1f3131c79ac8d36a5ac9c01d5423c91",
+      "created_at": "2027-01-01T11:40:38.931Z"
+    },
+    "domain_intelligence-creative-intelligence-babysor-unithroat-learnings-core-invariants": {
+      "record_id": "domain_intelligence-creative-intelligence-babysor-unithroat-learnings-core-invariants",
+      "domain_letter": "E",
+      "title": "Creative Intelligence: babysor-unithroat-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-E-babysor-unithroat-learnings-creative-intelligence-babysor-unithroat-learnings-co.md",
+      "repository": "babysor-unithroat-learnings",
+      "content_hash": "98cc012b84b08bac596e08beed0b3fc287526a168001bc3e6e4fe94fb727f1e0",
+      "created_at": "2027-01-01T11:41:10.117Z"
     }
   }
 }

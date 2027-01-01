@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T11:23:26.868Z",
+  "last_updated": "2027-01-01T11:41:16.414Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -773,9 +773,9 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-01T10:06:41.950Z",
+      "processed_at": "2027-01-01T11:41:12.249Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "tableproapp-tablepro-learnings.md": {
       "processed_at": "2027-01-01T09:45:53.990Z",
@@ -4168,7 +4168,7 @@
       "staged_for_review": 1
     },
     "hf-baidu-unlimited-svg-learnings.md": {
-      "processed_at": "2026-12-18T04:04:06.774Z",
+      "processed_at": "2027-01-01T11:41:11.002Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5576,9 +5576,14 @@
       "processed_at": "2027-01-01T00:57:48.654Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "babysor-unithroat-learnings.md": {
+      "processed_at": "2027-01-01T11:41:00.765Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15294,
+  "total_dossiers_evaluated": 15297,
   "total_canonical_promoted": 1331,
-  "total_staged_for_review": 11321
+  "total_staged_for_review": 11323
 }

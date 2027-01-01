@@ -23362,3 +23362,6 @@
 | `CYCLE-20270101-M3ZS` | `2027-01-01T11:23:02.968Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16965` | Yes (`6a9514d3...`) |
 | `CYCLE-20270101-MAK9` | `2027-01-01T11:23:11.481Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16966` | Yes (`136e7aae...`) |
 | `CYCLE-20270101-ME63` | `2027-01-01T11:23:16.155Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16967` | Yes (`995e39a1...`) |
+| `CYCLE-20270101-8PUQ` | `2027-01-01T11:40:37.730Z` | `babysor/UniThroat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16968` | Yes (`3cccc595...`) |
+| `CYCLE-20270101-8QFV` | `2027-01-01T11:40:38.491Z` | `baidu/Unlimited-SVG` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | Yes (`25d7d1c3...`) |
+| `CYCLE-20270101-93GT` | `2027-01-01T11:40:55.373Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16969` | Yes (`029896da...`) |

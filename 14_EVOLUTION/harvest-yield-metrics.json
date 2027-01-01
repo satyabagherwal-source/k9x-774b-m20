@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T11:23:16.169Z",
-  "total_cycles_completed": 21892,
-  "total_learnings_persisted": 21892,
-  "total_rules_promoted": 18343,
+  "last_updated": "2027-01-01T11:40:55.389Z",
+  "total_cycles_completed": 21895,
+  "total_learnings_persisted": 21895,
+  "total_rules_promoted": 18345,
   "history": [
-    {
-      "timestamp": "2026-12-31T17:15:02.490Z",
-      "repository": "maxwell-model/Maxwell-V1-Flash",
-      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T17:15:20.799Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T17:32:03.532Z",
-      "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-      "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T17:32:20.970Z",
       "repository": "risingwavelabs/risingwave",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T11:23:16.169Z",
       "repository": "Mintplex-Labs/anything-llm",
       "learningId": "learn-github-mintplex-labs-anything-llm",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T11:40:37.747Z",
+      "repository": "babysor/UniThroat",
+      "learningId": "learn-github-babysor-unithroat",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T11:40:38.507Z",
+      "repository": "baidu/Unlimited-SVG",
+      "learningId": "learn-huggingface-baidu-unlimited-svg",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T11:40:55.389Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

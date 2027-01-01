@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T11:23:20.696Z",
-    "lastVerified": "2027-01-01T11:23:20.696Z",
+    "lastChecked": "2027-01-01T11:41:00.363Z",
+    "lastVerified": "2027-01-01T11:41:00.363Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -161,12 +161,12 @@
     "lastVerified": "2027-01-01T09:26:11.862Z"
   },
   "meilisearch-meilisearch": {
-    "name": "meilisearch/meilisearch",
+    "name": "meilisearch",
     "officialUrl": "https://github.com/meilisearch/meilisearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T00:31:37.811Z",
-    "lastVerified": "2026-12-31T00:31:37.811Z",
+    "lastChecked": "2027-01-01T11:40:47.137Z",
+    "lastVerified": "2027-01-01T11:40:47.137Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meilisearch-meilisearch",
@@ -175,7 +175,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e324d79e"
   },
   "dathere-qsv": {
     "name": "qsv",
@@ -341,13 +342,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T10:04:03.140Z",
-    "lastVerified": "2027-01-01T10:04:03.140Z",
+    "lastChecked": "2027-01-01T11:40:52.885Z",
+    "lastVerified": "2027-01-01T11:40:52.885Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "cfa92270197f3c99c9bb481d0aadfed100618a918e8cda5b0587183c90bf44e6",
-    "promotedRulesCount": 3,
+    "contentHash": "029896da30c856a1cf34a0941e70f9269672b63a85c4a5a96a97202fe7705161",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -666,8 +667,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T02:55:54.622Z",
-    "lastVerified": "2027-01-01T02:55:54.622Z",
+    "lastChecked": "2027-01-01T11:40:44.611Z",
+    "lastVerified": "2027-01-01T11:40:44.611Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -3629,12 +3630,12 @@
     "lastVerified": "2026-12-31T04:03:10.635Z"
   },
   "dosco-graphjin": {
-    "name": "dosco/deeporg",
+    "name": "graphjin",
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T04:03:17.895Z",
-    "lastVerified": "2026-12-31T04:03:17.895Z",
+    "lastChecked": "2027-01-01T11:40:42.142Z",
+    "lastVerified": "2027-01-01T11:40:42.142Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
@@ -3643,7 +3644,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "818114de"
   },
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
@@ -9352,9 +9354,9 @@
   "apppear-chartview": {
     "name": "ChartView",
     "officialUrl": "https://github.com/AppPear/ChartView",
-    "lastChecked": "2026-12-28T09:36:00.586Z",
+    "lastChecked": "2027-01-01T11:40:40.690Z",
     "revisionIdentifier": "df0b2641",
-    "lastVerified": "2026-12-28T09:36:00.586Z"
+    "lastVerified": "2027-01-01T11:40:40.690Z"
   },
   "stencil-hq-tern": {
     "name": "stencil-hq/tern",
@@ -15937,6 +15939,40 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-unlimited-svg": {
+    "name": "baidu/Unlimited-SVG",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-SVG",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T11:40:37.194Z",
+    "lastVerified": "2027-01-01T11:40:37.194Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-svg",
+    "contentHash": "25d7d1c3ff46622e6160f5d747951ebc6899c64a594fced4f496e8a0a59b23cb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "babysor-unithroat": {
+    "name": "babysor/UniThroat",
+    "officialUrl": "https://github.com/babysor/UniThroat",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2027-01-01T11:40:33.294Z",
+    "lastVerified": "2027-01-01T11:40:33.294Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-babysor-unithroat",
+    "contentHash": "3cccc595380592a055b6df477d19631dc032c16d291a825ce9ed1b4039a6ec4f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 9,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }
