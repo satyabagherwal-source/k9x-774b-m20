@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
   "source_version": "hf-openuncensored-inkling-2-mini-uncensored",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T01:34:48.631Z",
+  "timestamp": "2027-01-01T07:55:19.141Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [OpenUncensored/Inkling-2-Mini-Uncensored](https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored) (Revision: `hf-openunc`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T01:34:48.631Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T07:55:19.141Z`  
 > **Learning ID**: `learn-huggingface-openuncensored-inkling-2-mini-uncensored`
 
 
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored](https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T01:34:46.907Z  
+> **Harvest Timestamp**: 2027-01-01T07:55:17.628Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `OpenUncensored/Inkling-2-Mini-Uncensored`
-- **Description**: image-text-to-text
+- **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10565 downloads | 241 likes
+- **Stars / Engagement**: 4504 downloads | 246 likes
 
 ---
 

@@ -13645,8 +13645,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
     "sourceVersion": "hf-openuncensored-inkling-2-mini-uncensored",
     "license": "Open-Source",
-    "contentHash": "7e8b972aec8e655ec6a31da1af1bb40590f4510aa7f4bdb8faa73abe6d875081",
-    "lastHarvestedAt": "2026-12-18T01:34:48.182Z",
+    "contentHash": "6d22a160892a7d5ba23d33d368ccf55a386e9603902df08830740f574370ac2a",
+    "lastHarvestedAt": "2027-01-01T07:55:18.711Z",
     "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored"
   },
   "hf-ai-sage-gigachat4-37b-a4b": {
@@ -14203,10 +14203,10 @@
     "repository": "NeuralNomadsAI/CodeNomad",
     "platform": "github",
     "sourceUrl": "https://github.com/NeuralNomadsAI/CodeNomad",
-    "sourceVersion": "9b5f0bdc",
+    "sourceVersion": "26586131",
     "license": "MIT",
-    "contentHash": "7a268dd1c2ca3c53c9635f5692dbdaf231fca0f4d0645756e9ecf8c6a16690b3",
-    "lastHarvestedAt": "2026-12-30T07:45:04.327Z",
+    "contentHash": "bc079a48d3d230729dec76ac3003f579ecdbfaa19275cb4da47b9d9d0d4e6d53",
+    "lastHarvestedAt": "2027-01-01T07:55:21.682Z",
     "learningId": "learn-github-neuralnomadsai-codenomad"
   },
   "hf-black-forest-labs-flung-8b": {

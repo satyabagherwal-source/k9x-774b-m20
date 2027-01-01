@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T07:33:21.962Z",
+  "timestamp": "2027-01-01T07:55:30.981Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-neuralnomadsai-codenomad-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [neuralnomadsai-codenomad-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T07:33:21.962Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T07:55:30.981Z`  
 > **Learning ID**: `LEARN-EVO-neuralnomadsai-codenomad-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from neuralnomadsai-codenomad-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `2e67b257`  
+> **Source Version**: `26586131`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T07:33:00.862Z  
+> **Timestamp**: 2027-01-01T07:55:19.968Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T07:33:00.691Z  
+> **Harvest Timestamp**: 2027-01-01T07:55:19.963Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Native Rust OpenCode Client for Developers
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2741 stars
+- **Stars / Engagement**: 2750 stars
 
 ---
 
@@ -121,7 +121,7 @@ impl LifecycleRequest {
 }
 
 pub(super) fn request_id_valid(id: &str) -> bool {
-    !id.is_empty() && id == id.trim() && id.encode_utf16().count() <= 128
+    !id.is_empty() && id == id.trim() && crate::within_utf16_units(id, 128)
 }
 
 pub fn request_id() -> Result<String> {
@@ -243,7 +243,7 @@ impl Backend {
         request.validate()?;
         if !valid_id(&self.workspace)
             || !panel_id(&target.mission)
-            || target.mission.encode_utf16().count() > 100
+            || !crate::within_utf16_units(&target.mission, 100)
         {
             return Err("invalid Mission control target".into());
         }
@@ -359,7 +359,7 @@ mod tests {
         };
         for (expected, revision) in [(3, 8), (5, 11)] {
             let request = LifecycleRequest::new(LifecycleAction::Start, expected, false).unwrap();
-            let body = json!({"mi
+            let body = jso
 ```
 
 ### Core Architecture Module: `crates/codenomad-client/src/stream/catalogue/queue.rs`
@@ -656,6 +656,7 @@ impl PlatformWebView {
         let allowed_sidecar_scope = config
             .allowed_path_prefix
             .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
+        let site_preview = config.kind == ViewKind::WebPreview && allowed_sidecar_scope.is_none();
 
         let cookies: Vec<Retained<NSHTTPCookie>> = config
             .initial_cookies
@@ -665,10 +666,6 @@ impl PlatformWebView {
 
         let inner = Rc::new(RefCell::new(Inner {
             kind: config.kind,
-            #[cfg(target_os = "macos")]
-            direct: config.kind == ViewKind::WebPreview
-                && !config.restricted
-                && allowed_sidecar_scope.is_none(),
             disposed: false,
             allow_next_offline_load: false,
             allowed_sidecar_scope,
@@ -697,12 +694,10 @@ impl PlatformWebView {
                 .unwrap_or_default(),
             #[cfg(target_os = "ios")]
             restricted: config.restricted,
-            #[cfg(target_os = "ios")]
             relay_prefix: None,
-            #[cfg(target_os = "ios")]
             logical_origin: None,
             #[cfg(target_os = "ios")]
-            popup: None,
+            sheets: Vec::new(),
             #[cfg(target_os = "ios")]
             opener: std::rc::Weak::new(),
             wake,
@@ -725,8 +720,7 @@ impl PlatformWebView {
                 wk_config.userContentController().addUserScript(&script);
             }
             // Ordinary links stay in the view; a popup shares this configuration.
-            #[cfg(target_os = "ios")]
-            if config.kind == ViewKind::WebPreview {
+            if site_preview {
                 let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
                     mtm.alloc(),
                     &NSString::from_str(include_str!("../page_js/tab.js")),
@@ -746,16 +740,6 @@ impl PlatformWebView {
                         false,
                         &world,
                     );
-                wk_config.userContentController().addUserScript(&script);
-            }
-            #[cfg(target_os = "macos")]
-            if inner.borrow().direct {
-                let script = WKUserScript::initWithSource_injectionTime_forMainFrameOnly(
-                    mtm.alloc(),
-                    &NSString::from_str(include_str!("../webkit-popup.js")),
-                    WKUserScriptInjectionTime::AtDocumentStart,
-                    false,
-                );
                 wk_config.userContentController().addUserScript(&script);
             }
             let prefs = wk_config.preferences();
@@ -779,6 +763,14 @@ impl PlatformWebView {
         let delegate = RuneWebViewDelegate::new(Rc::downgrade(&inner), mtm);
         unsafe {
             webview.setHidden(true);
+            #[cfg(target_os = "ios")]
+            if config.kind == ViewKind::WebPreview {
+                // Rune supplies the usable area. Applying the drawing window's
+                // safe area again can scroll the first row above the viewport.
+                let scroll: Retained<objc2::runtime::AnyObject> =
+                    objc2::msg_send![&*webview, scrollView];
+                let _: () = objc2::msg_send![&*scroll, setContentInsetAdjustmentBehavior: 2isize];
+            }
             #[cfg(target_os = "macos")]
             if config.initial_mobile.is_some() {
                 webview
@@ -827,15 +819,17 @@ impl PlatformWebView {
                                 None
                             } else {
                                 guard.pending_initial_url.take()
-          
+                            }
+                        });
+                        if let Some(url) = url_to_load {
+                            let _ = load_url_on_webview(&webview_ref, &url);
+                     
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/linux_impl/lifecycle.rs`
 ```
 //! Linux X11/GTK host window and `WebKitGTK` lifecycle, geometry, profile, visibility, and teardown.
-use super::{
-    Inner, PlatformWebView, X11Host, popup, pump_glib_nonblocking, signals::connect_signals,
-};
+use super::{Inner, PlatformWebView, X11Host, pump_glib_nonblocking, signals::connect_signals};
 use crate::{
     Bounds, CreateConfig, ParentWindow, ViewKind, Wake, WebViewError, WebViewEvent, extract_origin,
 };
@@ -951,8 +945,14 @@ impl PlatformWebView {
                 &[],
                 &[],
             ));
-            if !config.restricted && config.allowed_path_prefix.is_none() {
-                popup::install_feature_fallback(&webview, &manager);
+            if config.allowed_path_prefix.is_none() {
+                manager.add_script(&UserScript::new(
+                    include_str!("../page_js/tab.js"),
+                    UserContentInjectedFrames::TopFrame,
+                    UserScriptInjectionTime::Start,
+                    &[],
+                    &[],
+                ));
             }
         }
         // Remote previews behave like local ones; only offline documents stay locked down.
@@ -984,14 +984,10 @@ impl PlatformWebView {
         let allowed_sidecar_scope = config
             .allowed_path_prefix
             .and_then(|prefix| initial_origin.clone().map(|origin| (origin, prefix)));
-        let direct = config.kind == ViewKind::WebPreview
-            && !config.restricted
-            && allowed_sidecar_scope.is_none();
 
         let inner = Rc::new(RefCell::new(Inner {
             kind: config.kind,
             restricted: locked,
-            direct,
             disposed: false,
             allow_next_offline_load: false,
             load_failed: false,
@@ -1000,6 +996,8 @@ impl PlatformWebView {
             popup_pump: Rc::default(),
             allowed_sidecar_scope,
             current_origin: initial_origin,
+            relay_prefix: None,
+            logical_origin: None,
             pending_initial_url: Some(config.initial_url.clone()),
             cookies_pending: config.initial_cookies.len(),
             last_bounds: None,
@@ -1009,7 +1007,7 @@ impl PlatformWebView {
             wake,
         }));
 
-        connect_signals(&inner, &web_context, &webview, !config.restricted);
+        connect_signals(&inner, &web_context, &webview);
 
         if config.initial_cookies.is_empty() {
             if let Ok(mut guard) = inner.try_borrow_mut() {
@@ -1063,9 +1061,7 @@ impl PlatformWebView {
 
         Ok(Self {
             mobile: config.initial_mobile,
-            inner,
-            webview: Some(webview),
-            x11: Some(X1
+          
 ```
 
 ### Core Architecture Module: `crates/codenomad-desktop-webview/src/windows_impl/lifecycle.rs`
@@ -1721,6 +1717,7 @@ export function needsOwnedWindowsWorker(argv, platform = process.platform) {
     || argv.includes('--web-mobile-more-actions')
     || argv.includes('--web-mobile')
     || argv.includes('--web-keyboard-viewport')
+    || argv.includes('--web-outline-restore')
     || argv.includes('--web-mobile-drawers')
     || argv.includes('--web-subsessions')
 }
@@ -2042,11 +2039,11 @@ pub(super) fn start_with_catalog(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4021** (2026-12-29): **[Bug]: Reloading a session moved to an unopened workspace fails**
+  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.2  ### OpenCode Version  2.6.7  ### Operating System & Version  Windows 11 x64  ### Issue Summary  After an agent successfully moves a session to another folder using OpenCode’s native session.move, CodeNomad cannot reload the session when the destination folder is not open as a CodeNomad workspace. The OpenCode session and its transcript remain intact.  ### Steps to Reproduce  1. Open folder A as a CodeNomad workspace and start a session. 2. Ask the agent to move the session to folder B, a separate Git repository that is not open as a CodeNomad workspace. 3. The agent calls tools.opencode.session.move({ directory: "B" }), and the call returns successfully. 4. Confirm with GET /api/session/<session-id> that location.directory is now folder B, and that the transcript contains a location-switched event. 5. In CodeNomad, try to reload or open the moved session from workspace A. 6. CodeNomad displays “Unable to reload session”.  ### Expected Behavior  CodeNomad should process the session-move event, remove the session from the old workspace, and reload it in the destination workspace. If the destination is not open, CodeNomad should offer a manual Open workspace / Choose folder action.  ### Logs & Screenshots  CodeNomad displays “Unable to reload session”, even though the OpenCode API confirms that the move succeeded and the session remains accessible through the API. <img width="958" height="515" alt="image" src="https://github.c
+
 - **Issue #3947** (2026-12-27): **[Bug]: Internal browser preview floats over chat and clips its content**
   *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.2  ### OpenCode Version  2.6.3 (running daemon 2.6.7)  ### Operating System & Version  Windows 11 x64  ### Issue Summary   Internal browser preview floats over chat and clips its content  ### Steps to Reproduce  1. Open a session in CodeNomad desktop. 2. In the Files panel, select index.html and open the internal browser preview. 3. Observe the preview area and the game canvas inside it.  ### Expected Behavior  - Preview is docked in the preview pane (or can be resized/maximised), and the chat stays readable. - Game UI and sprites stay inside the preview viewport without overlapping or being clipped.  ### Logs & Screenshots  <img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/e2c4749a-7752-4688-973a-f9dfe5e28b48" />  [index.html](https://github.com/user-attachments/files/36897082/index.html)  ### Additional Context  - Client: Rune (desktop, preferences window) - UI source: bundled - Server OS: Windows 11 Pro (10.0.26200) x64
-
-- **Issue #3857** (2026-12-26): **[Bug]: Failed worktree move leaves session's Send and worktree controls disabled until full UI restart**
-  *Symptoms*: ### App Variant  Rune  ### CodeNomad Version  2.1.1  ### OpenCode Version  2.6.7  ### Operating System & Version  Ubuntu 24.04  ### Issue Summary  After a failed worktree creation/placement operation, the affected session's Send and worktree controls remain visibly disabled. History still loads and other sessions work normally. Fully exiting and reopening the UI restores functionality.  ### Steps to Reproduce  The original failure has not been reproduced deterministically and has only happened once across the creation of 50+ worktrees since the release of 2.1.0.  My setup is CodeNomad running on a remote server but the same network. Remote and UI were both 2.1.1 when this happened. I did not take any mutating action on the remote server after this happened.  Observed sequence:  1. Open an existing, idle session attached to the default workspace. 2. Create a worktree for the session and attempt to switch the conversation to it. 3. The operation fails or appears to hang. The server logs an HTTP 502 during worktree placement. 4. Return to the affected session:    - History loads.    - Send is visibly disabled, including when attempting to submit a prompt.    - The worktree selector is visibly disabled.    - No persistent spinner or explanatory tooltip is displayed.    - Other sessions continue working normally. 5. Switching sessions or reopening the UI without fully terminating its process does not resolve the restriction. 6. Completely exit the UI and reopen it. 7. The session 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2063,510 +2060,1518 @@ pub(super) fn start_with_catalog(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b97398ff` (2026-12-27)
-**Commit Message**: fix(preview): suppress macOS file chooser after agent activation (#3969)
+### Incident Patch 1: `38e8035a` (2026-12-31)
+**Commit Message**: fix(chat): sync touch message actions on first frame and fix shell copy test (#4162)
 
-Mirror Linux's `agent_activation` guard on macOS so agent clicks that
-trigger `input.click()` immediately or after a delay no longer open
-`NSOpenPanel` or steal composer focus (follow-up to #3964), while
-preserving manual file choosing and #3944 `keep_keyboard`. Installs an
-`NSEvent` local monitor on `WebPreview` views and popups that disarms
-only on physical clicks inside the visible view or key presses with
-focus inside the view, without adding any security limit or modifying
-`Cargo.toml`/`Cargo.lock`.
+Fixes the two CI test regressions introduced by #4037 (run 52864668521
+on `f4ecf30128`). I threaded synchronous `cx.touch_controls()` through
+message, queue, overlay, and part action paths (plus `hold_frame`
+stamps) and gated overflow trigger sizing on `layout::touch_sizes()` so
+touch transitions apply on the first frame without shifting scroll by +6
+px or resizing desktop triggers. I also updated
+`audit_chat_shell_progress_stays_overwritten_on_completion_and_copies_raw`
+to exercise desktop hover copy (`touch = false` with `pointer_move`) and
+added a first-frame touch sync regression test.
 
-Verified with `rustfmt --edition 2024 --check`, `node
-scripts/check-structure.mjs`, and `git diff --check`; combined pre-merge
-build check and Intel macOS VM test pending.
+Verified with `card_chrome_tests` (10/10),
+`deferred_reader_sync_checks_connection_and_preserves_consumption_frame_gestures_and_out_of_page_scroll`
+(1/1), `cargo fmt --all -- --check`, `git diff --check`, `node
+scripts/check-structure.mjs`, and `rune-style-policy` (all exit 0).
 
-**File**: `crates/codenomad-desktop-webview/src/apple_impl.rs` (modified, +5/-0)
+**File**: `crates/rune-theme-codenomad/src/transcript/actions.rs` (modified, +1/-1)
 ```diff
-@@ -77,6 +77,9 @@ struct Inner {
-     /// The file chooser last shown, to dismiss with the view.
-     #[cfg(target_os = "macos")]
-     file_panel: Option<objc2::rc::Weak<objc2_app_kit::NSOpenPanel>>,
-+    /// An agent activated the page since the person last did: its file chooser stays shut.
-+    #[cfg(target_os = "macos")]
-+    agent_activation: Rc<std::cell::Cell<bool>>,
-     /// The page's sign-in window, one at a time.
-     #[cfg(target_os = "ios")]
-     popup: Option<PlatformWebView>,
-@@ -143,6 +146,8 @@ pub(crate) struct PlatformWebView {
-     // Strong reference kept alive because `WKWebView`'s delegate properties are weak.
-     _delegate: Option<Retained<RuneWebViewDelegate>>,
-     #[cfg(target_os = "macos")]
-+    input_monitor: Option<file_panel::InputMonitor>,
-+    #[cfg(target_os = "macos")]
-     popup_window: Option<Retained<objc2_app_kit::NSWindow>>,
-     #[cfg(target_os = "macos")]
-     parked_parent: RefCell<Option<objc2::rc::Weak<objc2_app_kit::NSView>>>,
+@@ -155,7 +155,7 @@ pub fn busy_menu_trigger(
+     description: &str,
+     touch: bool,
+ ) -> crate::action_menu::MenuTrigger {
+-    let trigger = if touch {
++    let trigger = if crate::layout::touch_sizes(touch) {
+         crate::action_menu::MenuTrigger::toolbar(label, true)
+     } else {
+         crate::action_menu::MenuTrigger::compact(label)
 ```
 
-**File**: `crates/codenomad-desktop-webview/src/apple_impl/file_panel.rs` (modified, +76/-8)
+**File**: `packages/rune-app/src/chat/message_actions.rs` (modified, +1/-1)
 ```diff
-@@ -2,15 +2,82 @@
- use super::{Inner, WKWebView, delegate::RuneWebViewDelegate};
- use crate::ViewKind;
- use block2::{Block, RcBlock};
--use objc2::{DefinedClass, MainThreadOnly, msg_send, rc::Retained};
--use objc2_app_kit::{NSModalResponse, NSModalResponseOK, NSOpenPanel};
--use objc2_foundation::{NSArray, NSURL};
-+use objc2::{DefinedClass, MainThreadOnly, class, msg_send, rc::Retained, runtime::AnyObject};
-+use objc2_app_kit::{
-+    NSEvent, NSEventMask, NSEventType, NSModalResponse, NSModalResponseOK, NSOpenPanel, NSView,
-+};
-+use objc2_foundation::{MainThreadMarker, NSArray, NSURL};
- use objc2_web_kit::WKOpenPanelParameters;
- use std::{
-     cell::{Cell, RefCell},
--    ptr,
-+    ptr::{self, NonNull},
-+    rc::Rc,
+@@ -30,7 +30,7 @@ pub(crate) use forks::Forks;
+ pub(crate) use menu::error_overlay;
+ pub(super) use menu::{
+     PartActions, actions_with_id, overlays, part_menu_open, queued_actions, queued_actions_open,
+-    resize_queue_focus, restore, touch_actions,
++    resize_queue_focus, restore, touch_input,
  };
+ pub(crate) use pruning::refresh_after_session_prune;
+ pub(in crate::chat) use pruning::{
+```
+
+**File**: `packages/rune-app/src/chat/message_actions/menu.rs` (modified, +31/-20)
+```diff
+@@ -19,7 +19,8 @@ use rune_theme_codenomad::{
+ use std::rc::Rc;
  
-+/// Hands the chooser back to the person at their first click or key aimed at the view. Agent
-+/// steps call the view directly, so `NSApplication` never shows them to this monitor.
-+pub(super) struct InputMonitor(Retained<AnyObject>);
-+
-+impl InputMonitor {
-+    pub(super) fn new(view: &WKWebView, agent: Rc<Cell<bool>>) -> Option<Self> {
-+        let mtm = view.mtm();
-+        let view = objc2::rc::Weak::new(view);
-+        let handler = RcBlock::new(move |event: NonNull<NSEvent>| -> *mut NSEvent {
-+            // SAFETY: AppKit passes a live event to the handler.
-+            let input = unsafe { event.as_ref() };
-+            if agent.get() && view.load().is_some_and(|view| aims_at(&view, input, mtm)) {
-+                agent.set(false);
-+            }
-+            event.as_ptr()
-+        });
-+        let mask = NSEventMask::LeftMouseDown
-+            | NSEventMask::RightMouseDown
-+            | NSEventMask::OtherMouseDown
-+            | NSEventMask::KeyDown;
-+        // Sent by hand, like the sheet below.
-+        // SAFETY: the block matches `NSEvent *(^)(NSEvent *)` and returns the event it was given.
-+        let monitor: Option<Retained<AnyObject>> = unsafe {
-+            msg_send![
-+                class!(NSEvent),
-+                addLocalMonitorForEventsMatchingMask: mask,
-+                handler: &*handler
-+            ]
-+        };
-+        monitor.map(Self)
+ mod parts;
+-pub(in crate::chat) use parts::{PartActions, part_menu_open, touch_actions};
++use parts::touch_actions;
++pub(in crate::chat) use parts::{PartActions, part_menu_open, touch_input};
+ 
+ fn at(s: &mut State) -> Option<&mut action_menu::State<State>> {
+     Some(&mut s.transcript_display.messages.menu)
+@@ -96,7 +97,7 @@ impl ReturnFocus {
+     fn restore(self, s: &State, tx: &mut Tx) {
+         let key = match self {
+             Self::Control(key) => key,
+-            Self::Message { segment, .. } if is_narrow(s) => {
++            Self::Message { segment, .. } if is_narrow(s, touch_actions(s)) => {
+                 format!("message-actions-{segment}:trigger")
+             }
+             Self::Message { action, segment } => format!("{action}-message-{segment}"),
+@@ -405,9 +406,10 @@ fn controls(
+     s: &State,
+     target: Target,
+     actions: Vec<ActionEntry>,
++    touch: bool,
+ ) -> Option<(Rc<Menu<State>>, Option<&'static str>)> {
+     if actions.is_empty()
+-        || (!touch_actions(s)
++        || (!touch_input(s, touch)
+             && matches!(actions.as_slice(), [entry] if matches!(entry.kind, ActionKind::Copy)))
+     {
+         return None;
+@@ -468,9 +470,10 @@ fn parts(
+     (menu, busy): (Rc<Menu<State>>, Option<&str>),
+     touch: bool,
+ ) -> (El, Option<El>) {
++    let large = rune_theme_codenomad::layout::touch_sizes(touch_input(s, touch));
+     let trigger = match busy {
+-        Some(running) => transcript::busy_menu_trigger(&menu.label, t(running), touch),
+-        None if touch => MenuTrigger::toolbar(&menu.label, true),
++        Some(running) => transcript::busy_menu_trigger(&menu.label, t(running), large),
++        None if large => MenuTrigger::toolbar(&menu.label, true),
+         None => MenuTrigger::compact(&menu.label),
+     };
+     action_menu::view(
+@@ -482,18 +485,18 @@ fn parts(
+     )
+ }
+ 
+-fn is_narrow(s: &State) -> bool {
+-    touch_actions(s)
++fn is_narrow(s: &State, touch: bool) -> bool {
++    touch_input(s, touch)
+         || !transcript::inline_actions_fit(s.tool_diff_preferences.history_bounds.get()[2])
+ }
+ 
+ fn queue_is_narrow(s: &State) -> bool {
+     !transcript::queued_inline_actions_fit(s.tool_diff_preferences.history_width())
+ }
+ 
+-fn open_entries(s: &State, target: &Target) -> Option<Vec<ActionEntry>> {
++fn open_entries(s: &State, target: &Target, touch: bool) -> Option<Vec<ActionEntry>> {
+     match target {
+-        Target::Message { id, segment } if is_narrow(s) => {
++        Target::Message { id, segment } if is_narrow(s, touch) => {
+             Some(entries_with_id(s, lookup(s, id)?, segment))
+         }
+         Target::Queued(id) => Some(queued_entries(s, queue::pending_row(s, id)?)),
+@@ -505,11 +508,11 @@ pub(in crate::chat) fn queued_actions_open(s: &State, id: &str) -> bool {
+     matches!(&s.transcript_display.messages.open_menu, Some(Target::Queued(open)) if open == id)
+ }
+ 
+-pub(in crate::chat) fn queued_actions(s: &State, item: &QueuedPrompt) -> Vec<El> {
++pub(in crate::chat) fn queued_actions(s: &State, item: &QueuedPrompt, touch: bool) -> Vec<El> {
+     let entries = queued_entries(s, item);
+     if queue_is_narrow(s) || queued_actions_open(s, &item.id) {
+-        if let Some(menu) = controls(s, Target::Queued(item.id.clone()), entries) {
+-            return vec![parts(s, menu, touch_actions(s)).0];
++        if let Some(menu) = controls(s, Target::Queued(item.id.clone()), entries, touch) {
++            return vec![parts(s, menu, touch).0];
+         }
+         return Vec::new();
+     }
+@@ -538,17 +541,23 @@ pub(in crate::chat) fn resize_queue_focus(s: &State, from: f32, to: f32, tx: &mu
+     tx.return_focus(target, tx.focus_visible());
+ }
+ 
+-pub(in crate::chat) fn actions_with_id(s: &State, message: &Message, scope_id: &str) -> Vec<El> {
+-    if is_narrow(s) {
++pub(in crate::chat) fn actions_with_id(
++    s: &State,
++    message: &Message,
++    scope_id: &str,
++    touch: bool,
++) -> Vec<El> {
++    if is_narrow(s, touch) {
+         if let Some(menu) = controls(
+             s,
+             Target::Message {
+                 id: message.id.clone(),
+                 segment: scope_id.to_owned(),
+             },
+             entries_with_id(s, message, scope_id),
++            touch,
+         ) {
+-            return vec![parts(s, menu, touch_actions(s)).0];
++            return vec![parts(s, menu, touch).0];
+         }
+         return entries_with_id(s, message, scope_id)
+             .into_iter()
+@@ -561,15 +570,15 @@ pub(in crate::chat) fn actions_with_id(s: &State, message: &Message, scope_id: &
+         .collect()
+ }
+ 
+-pub(in crate::chat) fn overlays(s: &State, layers: &mut Vec<El>) {
++pub(in crate::chat) fn overlays(s: &State, layers: &mut Vec<El>, touch: bool) {
+     let owner = &s.transcript_display.messages;
+     if matches!(owner.open_menu, Some(Target::Part(_))) {
+         layers.push(transcript::part_menu_host());
+     }
+     if let Some(target) = &owner.open_menu
+-   
+```
+
+**File**: `packages/rune-app/src/chat/message_actions/menu/parts.rs` (modified, +12/-3)
+```diff
+@@ -12,8 +12,17 @@ use rune_theme_codenomad::{
+ };
+ use std::rc::Rc;
+ 
+-pub(in crate::chat) fn touch_actions(s: &State) -> bool {
+-    s.shell.touch() || cfg!(any(mobile, target_os = "ios"))
++pub(in crate::chat) fn touch_input(s: &State, touch: bool) -> bool {
++    let _ = s;
++    #[cfg(test)]
++    if s.shell.touch_override {
++        return true;
 +    }
++    touch || cfg!(any(mobile, target_os = "ios"))
 +}
 +
-+impl Drop for InputMonitor {
-+    fn drop(&mut self) {
-+        // SAFETY: the token of a monitor added above, removed only here.
-+        unsafe { NSEvent::removeMonitor(&self.0) };
++pub(super) fn touch_actions(s: &State) -> bool {
++    touch_input(s, s.shell.touch())
+ }
+ 
+ pub(in crate::chat) fn part_menu_open(s: &State, key: &str) -> bool {
+@@ -36,7 +45,7 @@ impl<'a> PartActions<'a> {
+         Self {
+             key,
+             overflow: tools::reveal_header_actions_global(s, touch),
+-            touch_only: touch || touch_actions(s),
++            touch_only: touch_input(s, touch),
+             busy: None,
+             single_copy: None,
+             buttons: Vec::new(),
+```
+
+**File**: `packages/rune-app/src/chat/queue/view.rs` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ pub(in crate::chat) fn message(s: &State, item: &QueuedPrompt, touch: bool) -> E
+         t("messageItem.speaker.you"),
+         timestamp.as_deref(),
+         badge,
+-        message_actions::queued_actions(s, item),
++        message_actions::queued_actions(s, item, touch),
+         reveal,
+     );
+     let mut view = transcript::message_card(id.clone(), true, header);
+```
+
+**File**: `packages/rune-app/src/chat/reasoning.rs` (modified, +1/-0)
+```diff
+@@ -557,6 +557,7 @@ fn reasoning_card(
+             agent_meta,
+             reveal_actions,
+             super::tools::reveal_header_actions_global(s, touch),
++            message_actions::touch_input(s, touch),
+             message_actions::part_menu_open(s, fragment)
+                 .then(|| s.tool_diff_preferences.history_width().to_bits()),
+         ),
+```
+
+**File**: `packages/rune-app/src/chat/tools/render/card_chrome_tests.rs` (modified, +47/-1)
+```diff
+@@ -243,7 +243,7 @@ fn audit_chat_shell_progress_stays_overwritten_on_completion_and_copies_raw() {
+             let crate::content::Part::Tool(tool) = &s.messages[0].parts[0] else {
+                 panic!("missing shell")
+             };
+-            super::view(s, "step", tool, true)
++            super::view(s, "step", tool, false)
+         },
+         (960.0, 720.0),
+         Env::new(false, 1.0),
+@@ -263,6 +263,7 @@ fn audit_chat_shell_progress_stays_overwritten_on_completion_and_copies_raw() {
+     rt.update(|s, _| s.messages[0] = row("completed").into());
+     rt.frame(0.02);
+     let (x, y) = rt.find("copy-tool-step:3:cmd-output").unwrap();
++    rt.pointer_move(x, y);
+     rt.pointer_down(x, y);
+     rt.pointer_up(x, y);
+     rt.frame(0.02);
+@@ -517,3 +518,48 @@ fn input_json_header_toggles_and_copies_with_wrap_control() {
+             .is_some()
+     );
+ }
++
++#[test]
++fn message_actions_follow_touch_controls_on_the_first_frame() {
++    let mut s = init();
++    s.phase = Phase::Ready;
++    s.messages.push(
++        crate::Message {
++            usage: None,
++            id: "m1".into(),
++            role: "assistant".into(),
++            completed: true,
++            body: "Hello".into(),
++            parts: vec![],
++        }
++        .into(),
++    );
++    let mut rt = Runtime::new(
++        s,
++        |s, cx| with_locale("en", || crate::view(s, cx)),
++        (960.0, 720.0),
++        Env::new(false, 1.0),
++    );
++    rt.poll = Some(crate::poll);
++    for _ in 0..4 {
++        rt.frame(0.02);
 +    }
++    assert!(rt.find("copy-message-m1").is_some());
++    assert!(rt.find("message-actions-m1:trigger").is_none());
++
++    rt.set_touch_controls(true);
++    rt.frame(0.02);
++    assert!(
++        rt.find("message-actions-m1:trigger").is_some(),
++        "touch overflow trigger must appear on the first frame after switching to touch"
++    );
++    assert!(rt.find("copy-message-m1").is_none());
++
++    rt.set_touch_controls(false);
++    rt.frame(0.02);
++    assert!(
++        rt.find("copy-message-m1").is_some(),
++        "inline copy action must return on the first frame after switching to pointer"
++    );
++    assert!(rt.find("message-actions-m1:trigger").is_none());
++}
+```
+
+**File**: `packages/rune-app/src/chat/tools/render/chrome.rs` (modified, +1/-2)
+```diff
+@@ -38,8 +38,7 @@ fn tool_header_focused(s: &State, key: &str) -> bool {
+ }
+ 
+ pub(in crate::chat) fn reveal_header_actions_global(s: &State, touch: bool) -> bool {
+-    touch
+-        || message_actions::touch_actions(s)
++    message_actions::touch_input(s, touch)
+         || s.shell.has_floating()
+         || crate::breakpoints::is_narrow_viewport(s.shell.width())
+ }
+```
+
+---
+
+### Incident Patch 2: `f4ecf301` (2026-12-30)
+**Commit Message**: fix(chat): align Thinking headers and tool statuses in the transcript (#4037)
+
+Aligns Thinking and tool-call headers across the transcript and keeps status and running actions usable across desktop, narrow, touch, floating, and RTL layouts.
+
+Why:
+- Tool status and duration columns shifted across rows with different action counts and could overlap hover actions in compact locales.
+- Title-only Thinking headers misaligned against expandable rows or displayed a disabled chevron, and grouped Thinking headers placed step counts before duration.
+- Touch, narrow, and floating layouts needed compact part actions without hiding status text or running background controls.
+
+What users see:
+- Tool rows reserve a cached fixed-width inline-end status slot on wide desktop so status and duration align across rows; hovering or focusing swaps the full status block for right-aligned action buttons while keeping clicks on status/duration/empty slot space expanding the row and preserving native/web accessibility.
+- Running tools and running shell groups keep the background action visible outside hover and overflow menus in all layouts.
+- Touch, narrow, and floating layouts size status naturally beside 
+
+**File**: `crates/rune-theme-codenomad/src/disclosure.rs` (modified, +0/-5)
+```diff
+@@ -458,11 +458,6 @@ impl<S: 'static> DisclosureHeader<S> {
+         self
+     }
+ 
+-    pub(crate) fn maybe_chevron(mut self, chevron: Option<El>) -> Self {
+-        self.chevron = chevron;
+-        self
+-    }
+-
+     pub(crate) fn child(mut self, child: El) -> Self {
+         self.children.push(child);
+         self
+```
+
+**File**: `crates/rune-theme-codenomad/src/tool_card.rs` (modified, +90/-15)
+```diff
+@@ -54,9 +54,23 @@ fn tool_lines(lines: usize) -> f32 {
+     lines as f32 * 1.4 * tokens(dark()).number("font-size-xs").px()
+ }
+ 
+-/// Tool call header matching Solid `.tool-call-header`: chevron, tool name, detail, status/duration,
+-/// optional pinned actions (e.g. background while running), and right-side actions revealed on hover
+-/// or keyboard focus on desktop (always visible on touch).
++pub fn timed_status(status: El, duration: Option<String>) -> El {
++    transcript::duration_row(status.grow(1.0).shrink().min_w(0.0), duration, Space::Xs)
 +}
 +
-+/// A click inside the view, or a key while it holds the keyboard: typing elsewhere in the
-+/// window says nothing about the page.
-+fn aims_at(view: &WKWebView, event: &NSEvent, mtm: MainThreadMarker) -> bool {
-+    let Some(window) = view.window() else {
-+        return false;
++/// Tool call header: chevron, tool name/detail, right-side status/duration, optional pinned
++/// running actions (e.g. background), and row actions.
++///
++/// On wide desktop (`!persistent_actions`), status sits inside the disclosure trigger in a
++/// fixed-width inline-end slot so rows align at rest (keeping status/duration clickable and part
++/// of the toggle's accessible name, with a spacer reserving room for any `pinned_actions` on its
++/// inline-start side). Pinned and hover/focus actions render in a single out-of-flow sibling
++/// overlay pinned to all edges so RTL mirrors `.pr(row_pr)` and `.justify_end()` to the inline-end
++/// edge. Hovering or focusing swaps the entire status block (icon, label, timer) for the action
++/// buttons inside that same slot, never overlapping the title or any pinned running action. When
++/// `pinned_actions` is set without `actions`, an empty `slot_width` spacer keeps pinned actions
++/// clear of the status slot. On narrow/touch/floating layouts (`persistent_actions`), status sizes
++/// naturally inside the toggle trigger beside pinned actions and the persistent overflow menu.
+ #[allow(clippy::too_many_arguments)]
+ pub fn tool_header<S: 'static>(
+     toggle_key: String,
+@@ -68,29 +82,90 @@ pub fn tool_header<S: 'static>(
+     pinned_actions: Vec<El>,
+     actions: Vec<El>,
+     reveal_actions: bool,
++    persistent_actions: bool,
+     press: impl Fn(&mut S) + 'static,
+ ) -> El {
+     let t = tokens(dark());
+-    crate::disclosure::DisclosureHeader::new(expanded)
++    let row_pr = t.space(Space::Md).px();
++    let trigger_gap = t.space(Space::Xs).px();
++    let action_gap = t.space(Space::Xxs).px();
++    let header = crate::disclosure::DisclosureHeader::new(expanded)
+         .key(toggle_key)
+         .min_h(HEADER_BAR_MIN_HEIGHT)
+         .py(t.space(Space::Xs).px())
+-        .pr(t.space(Space::Sm).px())
+         .hover(crate::disclosure::HoverFill::None)
+         .chevron(crate::disclosure::transcript_chevron(expanded))
+         .child(transcript::part_header_text(tool_type, detail))
+-        .child(status)
+-        .row_pr(t.space(Space::Md).px())
++        .row_pr(row_pr)
+         .row_hover(crate::disclosure::HoverFill::Overlay)
+         .instant_hover(true)
+-        .trailing(pinned_actions)
+-        .hover_actions_keyed(
+-            actions_key,
+-            actions,
+-            t.space(Space::Xxs).px(),
+-            reveal_actions,
+-        )
+-        .on_toggle(press)
++        .on_toggle(press);
++
++    if persistent_actions {
++        return header
++            .pr(t.space(Space::Sm).px())
++            .child(status)
++            .trailing(pinned_actions)
++            .hover_actions_keyed(actions_key, actions, action_gap, true)
++            .build();
++    }
++
++    let has_pinned = !pinned_actions.is_empty();
++    let has_actions = !actions.is_empty();
++    let btn_w = t.length(crate::Length::IconButton).px();
++    let buttons_width = |count: usize| -> f32 {
++        if count == 0 {
++            0.0
++        } else {
++            count as f32 * btn_w + count.saturating_sub(1) as f32 * action_gap
++        }
 +    };
-+    if event.window(mtm).as_deref() != Some(&*window) {
-+        return false;
++    let pinned_width = buttons_width(pinned_actions.len());
++    let actions_width = buttons_width(actions.len());
++    let slot_width = transcript::tool_status_width().max(actions_width);
++    let mut status_slot = row()
++        .w(slot_width)
++        .items_center()
++        .child(status.grow(1.0).shrink().min_w(0.0));
++    if has_actions {
++        status_slot = status_slot
++            .motion(rune::Spring::NONE)
++            .group_opacity(if reveal_actions { 0.0 } else { 1.0 }, 0.0);
 +    }
-+    if event.r#type() == NSEventType::KeyDown {
-+        window.firstResponder().is_some_and(|responder| {
-+            responder
-+                .downcast_ref::<NSView>()
-+                .is_some_and(|v| v.isDescendantOf(view))
-+        })
-+    } else {
-+        !view.isHiddenOrHasHiddenAncestor()
-+            && view.mouse_inRect(
-+                view.convertPoint_fromView(event.locationInWindow(), None),
-+                view.bounds(),
-+            )
-+    }
++    let overlay = (has_pinned || has_actions).then(|| {
++        let mut layer = row()
++            .pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0))
++            .pr(row_pr)
++            .items_center()
++            .justify_end()
++            .gap(trigger_gap);
++        if has_pinned {
++            layer = layer.child(
++                row()
++                    .items_center()
++                    .gap(action_gap)
++                    .children(pinned_actions),
++            );
++        }
++        let actions_slot = if has_actions {
++            row()
++                .key(actions_key)
++                .w(slot_width)
++                .items_center()
++                .justify_end()
++                .gap(action_gap)
++                .motion(rune::Spring::NONE)
++                .group_opacity(if reveal_ac
+```
+
+**File**: `crates/rune-theme-codenomad/src/tool_card_tests.rs` (modified, +343/-0)
+```diff
+@@ -1,6 +1,349 @@
+ use super::*;
+ use rune::{Env, Runtime};
+ 
++struct Counters {
++    locale: &'static str,
++    toggles: usize,
++    actions: usize,
++    pinned: usize,
 +}
 +
- /// WebKit raises an exception for a completion handler released unanswered: dropping this
- /// cancels.
- struct Reply(Cell<Option<RcBlock<dyn Fn(*mut NSArray<NSURL>)>>>);
-@@ -53,10 +120,11 @@ impl RuneWebViewDelegate {
-         let Some(inner) = self.ivars().inner.upgrade() else {
-             return;
-         };
--        if !inner
--            .try_borrow()
--            .is_ok_and(|g| !g.disposed && g.kind != ViewKind::OfflineHtml)
--        {
-+        // A site can ask for a file well after its click handler returned: an agent's click
-+        // stays the last word until the person's next one.
-+        if !inner.try_borrow().is_ok_and(|g| {
-+            !g.disposed && g.kind != ViewKind::OfflineHtml && !g.agent_activation.get()
-+        }) {
-             return;
-         }
-         cancel_file_panel(&inner);
-```
-
-**File**: `crates/codenomad-desktop-webview/src/apple_impl/lifecycle.rs` (modified, +16/-0)
-```diff
-@@ -81,6 +81,8 @@ impl PlatformWebView {
-             popups: Vec::new(),
-             #[cfg(target_os = "macos")]
-             file_panel: None,
-+            #[cfg(target_os = "macos")]
-+            agent_activation: Rc::default(),
-             #[cfg(target_os = "ios")]
-             shows_page: false,
-             #[cfg(target_os = "ios")]
-@@ -243,7 +245,20 @@ impl PlatformWebView {
-             guard.push_event(WebViewEvent::Ready);
-         }
- 
-+        // Only a preview takes agent steps.
-+        #[cfg(target_os = "macos")]
-+        let input_monitor = (config.kind == ViewKind::WebPreview)
-+            .then(|| {
-+                super::file_panel::InputMonitor::new(
-+                    &webview,
-+                    inner.borrow().agent_activation.clone(),
-+                )
-+            })
-+            .flatten();
++fn click<S: 'static>(rt: &mut Runtime<S>, x: f32, y: f32) {
++    rt.pointer_down(x, y);
++    rt.pointer_up(x, y);
++    rt.frame(0.02);
++}
 +
-         Ok(Self {
-+            #[cfg(target_os = "macos")]
-+            input_monitor,
-             #[cfg(target_os = "macos")]
-             mobile: config.initial_mobile,
-             observed_location: ObservedLocation::default(),
-@@ -437,6 +452,7 @@ impl PlatformWebView {
-                 .unwrap_or_default();
-             drop(popups);
-             super::file_panel::cancel_file_panel(&self.inner);
-+            self.input_monitor = None;
-         }
-         #[cfg(target_os = "ios")]
-         {
++#[test]
++fn tool_actions_replace_full_status_slot_without_overlap_across_locales() {
++    for locale in ["en", "ja", "de", "he"] {
++        let rtl = locale == "he";
++        let mut rt = Runtime::new(
++            Counters {
++                locale,
++                toggles: 0,
++                actions: 0,
++                pinned: 0,
++            },
++            |s: &Counters, _| {
++                let rtl = s.locale == "he";
++                crate::catalogue::with_locale(s.locale, || {
++                    col()
++                        .w_full()
++                        .dir(if rtl {
++                            rune::Direction::Rtl
++                        } else {
++                            rune::Direction::Ltr
++                        })
++                        .children((0..=4).map(|count| {
++                            let status = transcript::tool_status(
++                                transcript::ToolStatus::Completed,
++                                "Completed",
++                            )
++                            .key(format!("status-{count}"));
++                            let actions = (0..count)
++                                .map(|i| {
++                                    transcript::copy_action("Copy", |s: &mut Counters, _| {
++                                        s.actions += 1;
++                                    })
++                                    .key(format!("copy-{count}-{i}"))
++                                })
++                                .collect();
++                            tool_header(
++                                format!("toggle-{count}"),
++                                format!("actions-{count}"),
++                                "read",
++                                Some("a long file name that must yield space to the status"),
++                                false,
++                                timed_status(status, (count > 0).then(|| "12s".into())),
++                                Vec::new(),
++                                actions,
++                                count > 0,
++                                false,
++                                |s: &mut Counters| s.toggles += 1,
++                            )
++                        }))
++                        .child(tool_header(
++                            "toggle-rest".into(),
++                            "actions-rest".into(),
++                            "read",
++                            Some("rest row with hidden action"),
++                            false,
++                            timed_status(
++                                transcript::tool_status(
++                                    transcript::ToolStatus::Completed,
++                                    "Completed",
++                                )
++                                .key("status-rest"),
++                                Some("12s".into()),
++                            ),
++                            Vec::new(),
++                            vec![
++                                transcript::copy_action("Copy", |s: &mut Counters, _| {
++                                    s.actions += 1;
++                                })
++                                .key("copy-rest-0"),
++                            ],
++                            false,
++                            false,
++                            |s: &mut Counters| s.toggles += 1,
++                        ))
++                        .child(tool_header(
++                            "toggle-run".into(),
++                            "actions-run".into(),
++                            "bash",
++                            Some("cargo test --workspace"),
++                            false,
++                            timed_status(
++                                transcript::tool_status(transcript::ToolStatus::Running, "Running")
++                                    .key("status-run"),
++                                Some("19s".into()),
++                            ),
++                            vec![
++                                transcript::background_button("Background", |s: &mut Counters| {
++                                    s.pinned += 1;
++                                })
++                                .key("pinned-bg"),
++                            ],
++                            (0..3)
++                                .map(|i| {
++                                    transcript::copy_action("Copy", |s: &mut Counters, _| {
++                                        s.actions += 1;
++                                    })
++                                    .key(format!("copy-run-{i}"))
++                               
 ```
 
-**File**: `crates/codenomad-desktop-webview/src/apple_impl/page.rs` (modified, +11/-1)
+**File**: `crates/rune-theme-codenomad/src/transcript/actions.rs` (modified, +25/-4)
 ```diff
-@@ -60,6 +60,8 @@ impl PlatformWebView {
-         if state.disposed || state.kind != ViewKind::WebPreview {
-             return Err(WebViewError::RuntimeInitFailed);
-         }
-+        #[cfg(target_os = "macos")]
-+        let activation = state.agent_activation.clone();
-         drop(state);
-         let view = self
-             .webview
-@@ -96,7 +98,15 @@ impl PlatformWebView {
-             callback
-         };
-         #[cfg(target_os = "macos")]
--        let op = crate::webkit_pointer::dispatch(view, op)?;
-+        let op = {
-+            // Already validated above: every activating step is a pointer or a call.
-+            let armed = crate::webkit_pointer::activates(&op) && !activation.replace(true);
-+            crate::webkit_pointer::dispatch(view, op).inspect_err(|_| {
-+                if armed {
-+                    activation.set(false);
-+                }
-+            })?
+@@ -13,6 +13,16 @@ use crate::{
+ use rune::{El, Icon, Tx, text};
+ use std::rc::Rc;
+ 
++const PART_MENUS: rune::OverlayTarget = rune::OverlayTarget::new("transcript-part-menus");
++
++pub fn part_menu_host() -> El {
++    crate::shell::cover(rune::el().key("part-menu-host")).overlay_target(PART_MENUS)
++}
++
++pub fn part_menu(trigger: El, surface: El) -> El {
++    trigger.portal(PART_MENUS, surface)
++}
++
+ fn bare_action_with_template<S: 'static>(
+     glyph: &'static Icon,
+     label: &str,
+@@ -140,10 +150,17 @@ pub fn prune_action<S: 'static>(
+     )
+ }
+ 
+-pub fn busy_menu_trigger(label: &str, description: &str) -> crate::action_menu::MenuTrigger {
+-    crate::action_menu::MenuTrigger::compact(label)
+-        .glyph(&LOADER)
+-        .description(description)
++pub fn busy_menu_trigger(
++    label: &str,
++    description: &str,
++    touch: bool,
++) -> crate::action_menu::MenuTrigger {
++    let trigger = if touch {
++        crate::action_menu::MenuTrigger::toolbar(label, true)
++    } else {
++        crate::action_menu::MenuTrigger::compact(label)
++    };
++    trigger.glyph(&LOADER).description(description)
+ }
+ 
+ /// Modal error alert dialog for failed message actions with accessible `alertdialog` role,
+@@ -281,6 +298,10 @@ pub fn arguments_button<S: 'static>(
+     }
+ }
+ 
++pub fn arguments_menu_icon() -> El {
++    crate::action_menu::item_icon(&ARROW_RIGHT_SQUARE)
++}
++
+ pub fn goto_session_button<S: 'static>(
+     label: &str,
+     disabled: bool,
+```
+
+**File**: `crates/rune-theme-codenomad/src/transcript/mod.rs` (modified, +10/-7)
+```diff
+@@ -11,9 +11,9 @@ mod tool_parts;
+ mod typography;
+ 
+ pub use actions::{
+-    QueuedActionIcon, arguments_button, background_button, busy_menu_trigger, copy_action,
+-    delete_button, diff_mode_button, error_dialog, fork_action, goto_session_button, prune_action,
+-    revert_action, speak_action, wrap_button,
++    QueuedActionIcon, arguments_button, arguments_menu_icon, background_button, busy_menu_trigger,
++    copy_action, delete_button, diff_mode_button, error_dialog, fork_action, goto_session_button,
++    part_menu, part_menu_host, prune_action, revert_action, speak_action, wrap_button,
+ };
+ pub use messages::{
+     assistant_content_card, message_block, message_card, message_header,
+@@ -27,10 +27,13 @@ pub use sections::{
+     code_block_frame, diff_frame, group_header_with_actions, io_section_label, nested_tool_header,
+     patch_file_card,
+ };
++pub(crate) use tool_parts::tool_status_width;
+ pub use tool_parts::{
+-    TodoStatus, ToolStatus, reasoning_card, reasoning_group_parts, reasoning_header,
+-    technical_group, technical_group_parts, todo_empty, todo_item, todo_list, tool_card,
+-    tool_card_framed, tool_status,
++    TodoStatus, ToolStatus, reasoning_card, reasoning_group_parts, technical_group,
++    technical_group_parts, todo_empty, todo_item, todo_list, tool_card, tool_card_framed,
++    tool_status,
+ };
+ pub(crate) use typography::part_header_text;
+-pub use typography::{duration_row, part_header_title, reasoning_text, system_text};
++pub use typography::{
++    duration_row, part_header_title, reasoning_text, reasoning_title, system_text,
++};
+```
+
+**File**: `crates/rune-theme-codenomad/src/transcript/sections.rs` (modified, +9/-4)
+```diff
+@@ -2,7 +2,7 @@ use super::{
+     tool_parts::{ToolStatus, tool_status},
+     typography::{
+         HEADER_BAR_MIN_HEIGHT, duration_font, header_label_font, header_mono, header_title_font,
+-        header_type_font,
++        header_type_font, reasoning_model_font,
+     },
+ };
+ use crate::{
+@@ -111,7 +111,7 @@ pub fn group_header_with_actions<S: 'static>(
+         .filter(|m| !m.is_empty())
+         .map(|meta| {
+             text(format!("· {meta}"))
+-                .font(header_title_font())
++                .font(reasoning_model_font())
+                 .color(t.color("text-muted"))
+                 .truncate()
+                 .shrink()
+@@ -127,18 +127,23 @@ pub fn group_header_with_actions<S: 'static>(
+             .font(duration_font())
+             .color(t.color("text-muted"))
+     });
++    let chevron = if disabled {
++        rune::el().size(12.0, 12.0).a11y_hidden()
++    } else {
++        crate::disclosure::transcript_chevron(expanded)
++    };
+     crate::disclosure::DisclosureHeader::new(expanded)
+         .key(toggle_key)
+         .disabled(disabled)
+         .min_h(HEADER_BAR_MIN_HEIGHT)
+         .py(t.space(Space::Xs).px())
+         .pr(t.space(Space::Sm).px())
+         .hover(crate::disclosure::HoverFill::None)
+-        .chevron(crate::disclosure::transcript_chevron(expanded))
++        .chevron(chevron)
+         .maybe_child(spinner)
+-        .maybe_child(agent_meta)
+         .maybe_child(label_el)
+         .maybe_child(detail)
++        .maybe_child(agent_meta)
+         .children(meta_els)
+         .row_pr(t.space(Space::Md).px())
+         .row_hover(crate::disclosure::HoverFill::Overlay)
+```
+
+**File**: `crates/rune-theme-codenomad/src/transcript/tool_parts.rs` (modified, +64/-64)
+```diff
+@@ -1,11 +1,10 @@
+ use super::{
+     icons::{CHECK, CHECK_CIRCLE, CIRCLE_ELLIPSIS, LOADER, MINUS_CIRCLE, PAUSE_CIRCLE, X_CIRCLE},
+-    typography::{
+-        HEADER_BAR_MIN_HEIGHT, header_title_font, header_type_font, reasoning_model_font,
+-    },
++    typography::{duration_font, header_title_font},
+ };
+-use crate::{Space, TextRole, layout::dark, shell::icons as shell_icons, tokens};
+-use rune::{El, TextStyle, col, icon, row, text};
++use crate::{Space, TextRole, catalogue, layout::dark, shell::icons as shell_icons, tokens};
++use rune::{El, Family, TextStyle, col, icon, row, text};
++use std::{cell::RefCell, collections::HashMap};
+ 
+ const STATUS_ICON_SIZE: f32 = 12.0;
+ const TODO_ICON_SIZE: f32 = 16.0;
+@@ -31,20 +30,71 @@ pub enum TodoStatus {
+ pub fn tool_status(status: ToolStatus, label: &str) -> El {
+     let t = tokens(dark());
+     let (glyph, color) = match status {
+-        ToolStatus::Completed => (Some(&CHECK), t.color("status-success")),
+-        ToolStatus::Running => (Some(&LOADER), t.color("status-warning")),
+-        ToolStatus::Error => (Some(&X_CIRCLE), t.color("status-error")),
+-        ToolStatus::Pending => (Some(&shell_icons::HOURGLASS), t.color("text-secondary")),
+-        ToolStatus::Unknown => (None, t.color("text-secondary")),
++        ToolStatus::Completed => (&CHECK, t.color("status-success")),
++        ToolStatus::Running => (&LOADER, t.color("status-warning")),
++        ToolStatus::Error => (&X_CIRCLE, t.color("status-error")),
++        ToolStatus::Pending => (&shell_icons::HOURGLASS, t.color("text-secondary")),
++        ToolStatus::Unknown => (&CIRCLE_ELLIPSIS, t.color("text-secondary")),
+     };
+-    let mut style = t.text(TextRole::Small);
+-    style.weight = t.number("font-weight-medium").px();
+     row()
+         .items_center()
+         .gap(t.space(Space::Xs).px())
+         .role("status")
+-        .children(glyph.map(|g| icon(g, STATUS_ICON_SIZE).color(color).a11y_hidden()))
+-        .child(text(label).font(style).color(color))
++        .child(icon(glyph, STATUS_ICON_SIZE).color(color).a11y_hidden())
++        .child(text(label).font(status_font()).color(color))
++}
++
++fn status_font() -> TextStyle {
++    let t = tokens(dark());
++    t.with_weight(t.text(TextRole::Small), "font-weight-medium")
++}
++
++/// Cached width reserving the status icon, widest translated status, and localized `999m 59s`.
++pub(crate) fn tool_status_width() -> f32 {
++    thread_local! {
++        static CACHE: RefCell<HashMap<(&'static str, u32, u32, Family, u32, u32, Family, u32), f32>> =
++            RefCell::new(HashMap::new());
++    }
++    let locale = catalogue::render_locale(|| "en");
++    let style = status_font();
++    let dur_style = duration_font();
++    let xs = tokens(dark()).space(Space::Xs).px();
++    let key = (
++        locale,
++        style.size.to_bits(),
++        style.weight.to_bits(),
++        style.family,
++        dur_style.size.to_bits(),
++        dur_style.weight.to_bits(),
++        dur_style.family,
++        xs.to_bits(),
++    );
++    CACHE.with(|cache| {
++        if let Some(&width) = cache.borrow().get(&key) {
++            return width;
++        }
++        let max_label = [
++            "toolCall.status.completed",
++            "toolCall.status.running",
++            "toolCall.status.error",
++            "toolCall.status.pending",
++            "toolCall.status.unknown",
++        ]
++        .into_iter()
++        .filter_map(|key| catalogue::message(locale, key))
++        .map(|value| rune::text::advance(value, style))
++        .fold(0.0, f32::max);
++        let unit = |key, count| {
++            let digits = crate::usage::numbers::plain(locale, count, 1);
++            catalogue::format(locale, key, &[("count", &digits)])
 +        };
-         let (script, callback) = if let crate::PageOp::History { capture } = op {
-             // SAFETY: live main-thread WKWebView. Retain the items for identity comparison.
-             let items = unsafe {
-```
-
-**File**: `crates/codenomad-desktop-webview/src/apple_impl/popup.rs` (modified, +5/-0)
-```diff
-@@ -42,6 +42,7 @@ fn build_popup_view(
-         events: VecDeque::new(),
-         popups: Vec::new(),
-         file_panel: None,
-+        agent_activation: Rc::default(),
-         wake,
-     }));
-     let delegate = RuneWebViewDelegate::with_role(Rc::downgrade(&state), mtm, true);
-@@ -71,7 +72,11 @@ fn build_popup_view(
-     if let Ok(mut guard) = state.try_borrow_mut() {
-         guard.push_event(WebViewEvent::Ready);
-     }
-+    // The agent drives popups too: each is a tab of its own.
-+    let input_monitor =
-+        super::file_panel::InputMonitor::new(&child, state.borrow().agent_activation.clone());
-     let host = PlatformWebView {
-+        input_monitor,
-         mobile: None,
-         history: RefCell::default(),
-         observed_location: ObservedLocation::default(),
-```
-
-**File**: `crates/codenomad-desktop-webview/src/webkit_pointer.rs` (modified, +2/-1)
-```diff
-@@ -40,7 +40,8 @@ pub(crate) fn dispatch(view: &platform::View, op: PageOp) -> Result<PageOp, WebV
-     Ok(PageOp::Checkpoint)
++        let minutes = unit("toolCall.duration.minutes", 999);
++        let seconds = unit("toolCall.duration.seconds", 59);
++        let timer = rune::text::advance(&format!("{minutes} {seconds}"), dur_style);
++        let width = STATUS_ICON_SIZE + xs + max_label.ceil() + xs + timer.ceil();
++        cache.borrow_mut().insert(key, width);
++        width
++    })
  }
  
--#[cfg(target_os = "linux")]
-+/// The steps after which a page's file chooser is the agent's, not the person's.
-+#[cfg(any(target_os = "linux", target_os = "macos"))]
- pub(crate) fn activates(op: &PageOp) -> bool {
-     matches!(op, PageOp::Pointer(e) if e.kind == "mousePressed" && e.button == Some("left"))
-         || matches!(
+ /// Borderless tool container with a single bordered `surface-code` inset body, matching Solid `.tool-call`.
+@@ -98,56 +148,6 @@ pub fn tool_card_framed(header: El, body: Option<El>, diagnostics: Option<El>) -
+     card.children(diagnostics)
+ }
+ 
+-/// Reasoning card header matching Solid `.message-reasoning-header`: chevron, muted type label,
+-/// primary truncated title + duration + optional inline muted agent/model metadata, and borderless
+-/// right-side actions (Copy / Delete) revealed on hover or keyboard focus on desktop.
+-#[allow(clippy::too_many_arguments)]
+-pub fn reasoning_header<S: 'static>(
+-    toggle_key: String,
+-    type_label: &str,
+-    title_el: El,
+-    agent_meta: Option<&str>,
+-    actions: Vec<El>,
+-    reveal_actions: bool,
+-    expanded: bool,
+-    disabled: bool,
+-    press: impl Fn(&mut S) + 'static,
+-) -> El {
+-    let t = tokens(dark());
+-    let type_el = 
+```
+
+**File**: `crates/rune-theme-codenomad/src/transcript/typography.rs` (modified, +6/-2)
+```diff
+@@ -76,17 +76,21 @@ fn duration_text(label: String) -> El {
+ }
+ 
+ /// Status indicator paired with an optional muted duration caption in tool headers.
+-pub fn duration_row(status: El, label: Option<String>) -> El {
++pub fn duration_row(status: El, label: Option<String>, gap: Space) -> El {
+     let t = tokens(dark());
+     row()
+         .items_center()
+         .shrink()
+         .min_w(0.0)
+-        .gap(t.space(Space::Sm).px())
++        .gap(t.space(gap).px())
+         .child(status)
+         .children(label.map(duration_text))
+ }
+ 
++pub fn reasoning_title(title: El, duration: Option<String>) -> El {
++    duration_row(title, duration.map(|label| format!("· {label}")), Space::Sm)
++}
++
+ /// Primary title styling for reasoning and group headers matching Solid `.message-part-header-title`.
+ pub fn part_header_title(el: El) -> El {
+     let t = tokens(dark());
 ```
 
 ---
 
-### Incident Patch 2: `e2fb0624` (2026-12-28)
-**Commit Message**: fix(ci): resolve #3961 style policy violation and #3965 test setup failures (#3973)
+### Incident Patch 3: `f294cfb1` (2026-12-31)
+**Commit Message**: fix(missions): avoid workflow rebuild on selection, mark inspected tasks seen, wrap header, and restore focus (#4164)
 
-## What and why
-Fixes the four `dev` CI failures from `#3961` and `#3965` (run
-`52180963282`):
-- Rename `preview::bridge::Site::origin` to `Site::logical_origin` so
-`rune-style-policy` passes without adding an exception.
-- Wait for the initial host status in
-`settings::opencode::remote_tests::preferences::open` so
-`opencode-server-trigger` is mounted before switching servers.
-- Call `settings.web.poll_stats` inside
-`settings::web_tests::websearch_key`'s step helper so provider discovery
-runs.
+What & why:
+Fixes the 4 follow-up items from the post-#4133 nodal workflow review:
+stop rebuilding the DAG layout on selection changes, mark completed
+non-retired tasks seen when inspected in the workflow drawer (including
+expanded sub-Missions), wrap workflow header controls on narrow
+viewports, and restore focus to `mission-reader-mode-1` when returning
+from a full task page.
 
-## Verification
-- `rustfmt --edition 2024 --check`, `node scripts/check-structure.mjs`,
-`git diff --check`: passed
-- `cargo +1.99.1 run --locked -p rune-style-policy` (worktree CWD): exit
-0
-- `cargo +1.99.1 test --locked -p codenomad-rune-app --bin
-codenomad-rune settings::opencode::remote_tests::preferences`: 3 passed,
-0 failed
-- `cargo +1.99.1 test --locked -p codenomad-rune-app --bin
-codenomad-rune settings::web_tests::websearch_key`: 1 passed, 0 failed
-- `cargo +1.99.1 check --locked --target aarch64-linux-android -p
-codenomad-rune-app`: exit 0
+Verification:
+`rustfmt --edition 2024 --check`, `check-structure.mjs`,
+`check-dev-docs.mjs`, `git diff --check`, and two blind static reviews
+(zero blockers). Pre-merge `cargo check` runs via `check-lot.ps1`.
 
-**File**: `packages/rune-app/src/preview/bridge.rs` (modified, +1/-1)
+**File**: `crates/rune-theme-codenomad/src/missions/workflow/chrome.rs` (modified, +39/-9)
 ```diff
-@@ -190,7 +190,7 @@ impl Site {
- 
-     /// The origin the relayed content stands for.
-     #[cfg(mobile)]
--    pub(super) fn origin(&self) -> &str {
-+    pub(super) fn logical_origin(&self) -> &str {
-         &self.origin
+@@ -123,15 +123,45 @@ pub fn workflow_header<S: 'static>(
+         header = header.child(trail);
      }
  
+-    let controls = row()
+-        .full_width()
+-        .min_w(0.0)
+-        .center_y()
+-        .gap(t.space(Space::Xs).px())
+-        .children(leading_controls)
+-        .child(row().remaining().min_w(0.0))
+-        .children(trailing_controls);
+-    header = header.child(controls);
++    let leading: Vec<El> = leading_controls.into_iter().collect();
++    let trailing: Vec<El> = trailing_controls.into_iter().collect();
++    if !leading.is_empty() || !trailing.is_empty() {
++        let mut controls = row()
++            .key("mission-workflow-controls")
++            .full_width()
++            .min_w(0.0)
++            .flex_wrap()
++            .center_y()
++            .gap(t.space(Space::Xs).px());
++        controls = if leading.is_empty() {
++            controls.justify_end()
++        } else {
++            controls.justify_between()
++        };
++        if !leading.is_empty() {
++            controls = controls.child(
++                row()
++                    .shrink()
++                    .min_w(0.0)
++                    .center_y()
++                    .flex_wrap()
++                    .gap(t.space(Space::Xs).px())
++                    .children(leading),
++            );
++        }
++        if !trailing.is_empty() {
++            controls = controls.child(
++                row()
++                    .shrink()
++                    .min_w(0.0)
++                    .center_y()
++                    .flex_wrap()
++                    .gap(t.space(Space::Xs).px())
++                    .children(trailing),
++            );
++        }
++        header = header.child(controls);
++    }
+ 
+     if let Some(note) = plan_note.map(str::trim).filter(|s| !s.is_empty()) {
+         header = header.child(
 ```
 
-**File**: `packages/rune-app/src/preview/mobile.rs` (modified, +1/-1)
+**File**: `crates/rune-theme-codenomad/src/missions/workflow/tests.rs` (modified, +133/-0)
 ```diff
-@@ -131,7 +131,7 @@ impl PlatformHost {
-             let site = self.document.site.as_ref();
-             view.set_popup_site_origin(
-                 site.map(bridge::Site::grant),
--                site.map(bridge::Site::origin),
-+                site.map(bridge::Site::logical_origin),
-             );
+@@ -287,18 +287,21 @@ fn workflow_canvas_activates_nodes_loop_steps_and_sub_mission_actions() {
+     rt.pointer_up(rx, ry);
+     rt.frame(0.0);
+     assert_eq!(rt.state.activated_steps, vec!["step-r1"]);
++    assert!(rt.state.selected_nodes.is_empty());
+ 
+     let (ex, ey) = find_key(&mut rt, "workflow-sub-expand-sub-1");
+     rt.pointer_down(ex, ey);
+     rt.pointer_up(ex, ey);
+     rt.frame(0.0);
+     assert_eq!(rt.state.expanded, vec!["sub-1"]);
++    assert!(rt.state.selected_nodes.is_empty());
+ 
+     let (ox, oy) = find_key(&mut rt, "workflow-sub-open-sub-1");
+     rt.pointer_down(ox, oy);
+     rt.pointer_up(ox, oy);
+     rt.frame(0.0);
+     assert_eq!(rt.state.opened, vec!["sub-1"]);
++    assert!(rt.state.selected_nodes.is_empty());
+ 
+     rt.update(|s, tx| {
+         s.scene = sample_scene(true);
+@@ -312,6 +315,7 @@ fn workflow_canvas_activates_nodes_loop_steps_and_sub_mission_actions() {
+     rt.pointer_up(cx, cy);
+     rt.frame(0.0);
+     assert_eq!(rt.state.collapsed, vec!["sub-1"]);
++    assert!(rt.state.selected_nodes.is_empty());
+ 
+     rt.update(|_, tx| tx.focus("workflow-loop-step-step-r1", true));
+     rt.frame(0.0);
+@@ -321,6 +325,7 @@ fn workflow_canvas_activates_nodes_loop_steps_and_sub_mission_actions() {
+     });
+     rt.frame(0.0);
+     assert_eq!(rt.state.activated_steps, vec!["step-r1", "step-r1"]);
++    assert!(rt.state.selected_nodes.is_empty());
+ 
+     let (tx_pos, ty_pos) = find_key(
+         &mut rt,
+@@ -346,6 +351,19 @@ fn workflow_canvas_activates_nodes_loop_steps_and_sub_mission_actions() {
+     rt.frame(0.0);
+     assert_eq!(rt.state.selected_nodes, vec![Some("task-a".into()), None]);
+     assert_eq!(rt.state.graph.selected_node(), None);
++
++    rt.update(|s, _| s.graph.select_node(Some("loop-1")));
++    rt.frame(0.0);
++    let (r2x, r2y) = find_key(&mut rt, "workflow-loop-step-step-r2");
++    rt.pointer_down(r2x, r2y);
++    rt.pointer_up(r2x, r2y);
++    rt.frame(0.0);
++    assert_eq!(
++        rt.state.activated_steps,
++        vec!["step-r1", "step-r1", "step-r2"]
++    );
++    assert_eq!(rt.state.selected_nodes, vec![Some("task-a".into()), None]);
++    assert_eq!(rt.state.graph.selected_node(), Some("loop-1"));
+ }
+ 
+ #[test]
+@@ -711,3 +729,118 @@ fn workflow_shell_and_header_handle_wide_narrow_drawer_breadcrumbs_and_plan_note
+     assert!(closed_rt.find("mission-workflow-shell").is_some());
+     assert!(closed_rt.find("mission-workflow-split-handle").is_none());
+ }
++
++#[test]
++fn workflow_header_wraps_controls_on_narrow_viewport_and_keeps_single_row_when_wide() {
++    fn build(s: &App, width: f32) -> rune::El {
++        let cam_labels = WorkflowCameraLabels {
++            toolbar: "Caméra".into(),
++            zoom_out: "Dézoomer".into(),
++            zoom_in: "Zoomer".into(),
++            fit: "Ajuster".into(),
++            box_zoom: "Zone".into(),
++        };
++        let header = workflow_header(
++            &[],
++            None,
++            [workflow_loop_switch(
++                "Boucles",
++                ["Repliées", "Dépliées"],
++                0,
++                "fr",
++                |_: &mut App, _, _| {},
++            )],
++            [workflow_camera_bar(
++                &cam_labels,
++                s.graph.zoom_percent(),
++                s.graph.box_zoom_mode(),
++                |s: &mut App, tx| s.graph.zoom_out(tx),
++                |s: &mut App, tx| s.graph.zoom_in(tx),
++                |s: &mut App, tx| s.graph.fit_graph(tx),
++                |s: &mut App, _| {
++                    s.graph.toggle_box_zoom_mode();
++                },
++            )],
++            |_: &mut App, _, _| {},
++        );
++        rune::col().w(width).full_height().child(header)
++    }
++
++    let mut narrow = Runtime::new(
++        App::default(),
++        |s, _| build(s, 280.0),
++        (280.0, 640.0),
++        Env::new(true, 1.0),
++    );
++    narrow.frame(0.0);
++    let (loop_x, loop_y) = find_key(&mut narrow, "mission-workflow-loop-mode");
++    let (_, cam_y) = find_key(&mut narrow, "mission-workflow-camera-bar");
++    assert!(
++        cam_y > loop_y + 12.0,
++        "expected camera bar below loop switch on narrow viewport: loop_y={loop_y}, cam_y={cam_y}"
++    );
++    assert!(loop_x > 0.0 && loop_x < 280.0);
++    for key in [
++        "workflow-zoom-out",
++        "workflow-zoom-in",
++        "workflow-zoom-fit",
++        "workflow-box-zoom",
++    ] {
++        let (x, _) = find_key(&mut narrow, key);
++        assert!(x > 0.0 && x < 280.0, "{key} clipped at x={x}");
++    }
++
++    let mut wide = Runtime::new(
++        App::default(),
++        |s, _| build(s, 1100.0),
++        (1100.0, 640.0),
++        Env::new(true, 1.0),
++    );
++    wide.frame(0.0);
++    let (w_loop_x, w_loop_y) = find_key(&mut wide, "mission-workflow-loop-mode");
++    let (w_cam_x, w_cam_y) = find_key(&mut wide, "mission-workflow-camera-bar");
++    assert!(
++        (w_cam_y - w_loop_y).abs() < 4.0,
++        "expected single row on wide viewport: loop_y={w_loop_y}, cam_y={w_cam_y}"
++    );
++    as
+```
+
+**File**: `packages/rune-app/src/missions/directory/selection.rs` (modified, +22/-7)
+```diff
+@@ -388,17 +388,32 @@ impl Panel {
+         task_id: &str,
+         task_key: &str,
+     ) {
+-        if let Some(snap) = &self.detail.snapshot
+-            && snap.header.root.id == mission_id
+-            && let Some(task) = snap.tasks.find_by_id_or_key(task_id, task_key)
+-            && !task.retired()
+-            && task.status == TaskStatus::Completed
+-        {
+-            self.record_task_seen(Acknowledgement::Task {
++        let ack = self
++            .detail
++            .snapshot
++            .as_ref()
++            .filter(|snap| snap.header.root.id == mission_id)
++            .or_else(|| self.reader.workflow.sub_snapshot(mission_id))
++            .and_then(|snap| snap.tasks.find_by_id_or_key(task_id, task_key))
++            .filter(|task| !task.retired() && task.status == TaskStatus::Completed)
++            .map(|task| Acknowledgement::Task {
+                 mission: mission_id.into(),
+                 task: task.id.clone(),
+                 at: task.updated_at(),
+             });
++        if let Some(ack) = ack {
++            self.record_task_seen(ack);
++        }
++    }
++
++    pub(in crate::missions) fn acknowledge_workflow_selection(&mut self) {
++        if let Some((mission_id, task_key)) = self
++            .reader
++            .workflow
++            .selected_task()
++            .map(|(mid, key)| (mid.to_owned(), key.to_owned()))
++        {
++            self.acknowledge_task(&mission_id, "", &task_key);
          }
      }
-```
-
-**File**: `packages/rune-app/src/settings/opencode/remote_tests/preferences.rs` (modified, +2/-1)
-```diff
-@@ -126,7 +126,7 @@ async fn open() -> (Arc<Remote>, rune::Runtime<Harness>) {
-             {"id": "b", "name": "Oldbox", "baseUrl": "http://oldbox.test"}
-         ]),
-     );
--    let rt = rune::Runtime::new(
-+    let mut rt = rune::Runtime::new(
-         Harness {
-             status: Status::default(),
-             logging: logging::Logging::default(),
-@@ -138,6 +138,7 @@ async fn open() -> (Arc<Remote>, rune::Runtime<Harness>) {
-         (920.0, 1600.0),
-         rune::Env::new(false, 1.0),
-     );
-+    pump_until(&mut rt, |h, _| h.status.value.is_some()).await;
-     (remote, rt)
- }
  
 ```
 
-**File**: `packages/rune-app/src/settings/web_tests/websearch_key.rs` (modified, +5/-1)
+**File**: `packages/rune-app/src/missions/reader/graph_view.rs` (modified, +3/-2)
 ```diff
-@@ -70,10 +70,14 @@ fn a_host_without_saved_servers_still_opens_the_web_search_key_field() {
-     rt.state.settings.shared.borrow_mut().provider_target =
-         Some(Target::fixture(backend, "owned", None));
-     let step = |rt: &mut rune::Runtime<State>| {
--        rt.update(|s, _| {
-+        rt.update(|s, tx| {
-             let mut prefs = s.settings.shared.borrow_mut();
-             let _ = prefs.poll();
-             let _ = s.settings.web.poll(&mut prefs, &s.wake, true);
-+            let _ = s
-+                .settings
-+                .web
-+                .poll_stats(&mut prefs, &s.wake, true, 0.0, tx);
-         });
-         rt.frame(0.02);
-         std::thread::sleep(Duration::from_millis(15));
+@@ -66,6 +66,7 @@ pub(super) fn mode_switch<S: 'static>(
+                             panel.sync_workflow_now();
+                             panel.wake();
+                             tx.instant();
++                            tx.focus("mission-reader-mode-1", tx.focus_visible());
+                         }
+                     },
+                 )
+@@ -209,8 +210,8 @@ pub(super) fn graph_body<S: 'static>(
+                 p.detail.snapshot = Some(snap);
+                 if changed {
+                     p.reader.clear_disclosures();
++                    p.acknowledge_workflow_selection();
+                 }
+-                p.sync_workflow_now();
+                 p.wake();
+                 tx.instant();
+             }
+@@ -254,8 +255,8 @@ pub(super) fn graph_body<S: 'static>(
+                 p.detail.snapshot = Some(snap);
+                 if changed {
+                     p.reader.clear_disclosures();
++                    p.acknowledge_workflow_selection();
+                 }
+-                p.sync_workflow_now();
+                 p.wake();
+                 tx.instant();
+             }
 ```
 
----
-
-### Incident Patch 3: `0e71bd58` (2026-12-27)
-**Commit Message**: fix(ui): reorder tabs with a finger, without arrows in Customize (#3959)
-
-A finger now reorders project tabs and right-panel tabs, which only a
-mouse could do. The up and down arrows of **Customize right panel** are
-gone: Status sections already move by their grip in Status itself.
-
-- **All tabs fit:** a swipe moves the tab.
-- **The strip scrolls:** a swipe still scrolls it; hold a tab, then drag
-it. Android and iOS give a short vibration when the tab is picked up.
-- **Hold and release a project tab:** opens its Rename menu, now when
-the finger lifts.
-
-**Platforms:** Android, iOS, Web and computers with a touch screen.
-Nothing changes with a mouse; the Up and Down keys still work in
-Customize.
-
-**Verified:** rustfmt, structure, semgrep, jscpd. In a windowless run
-with simulated touch, on both strips: swipe with and without overflow,
-hold then drag, scrolling at the edge, menu on release, and a normal tap
-afterwards. Not tried on a real phone.
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/de.json` (modified, +0/-4)
+**File**: `packages/rune-app/src/missions/reader/tests/node_view.rs` (modified, +238/-2)
 ```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "Die Datei hat ungespeicherte Änderungen. Das Aktualisieren verwirft Ihre Bearbeitungen. Fortfahren?",
-   "instanceShell.rightPanel.actions.save": "Speichern",
-   "instanceShell.rightPanel.customize.dragToReorder": "Ziehen zum Neuordnen.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Statusabschnitt {label} nach unten verschieben",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Statusabschnitt {label} nach oben verschieben",
--  "instanceShell.rightPanel.customize.moveTabDown": "Tab {label} nach unten verschieben",
--  "instanceShell.rightPanel.customize.moveTabUp": "Tab {label} nach oben verschieben",
-   "instanceShell.rightPanel.customize.reset": "Zurücksetzen",
-   "instanceShell.rightPanel.customize.tabs": "Tabs",
-   "instanceShell.rightPanel.customize.title": "Rechtes Panel anpassen",
+@@ -1,7 +1,11 @@
+ use super::{header_with, header_with_reports, spawn_http, task_and_report, text_reply};
+ use crate::{
+     files::test_http::wait,
+-    missions::{directory::Panel, reader::ReaderTarget},
++    missions::{
++        directory::Panel,
++        reader::ReaderTarget,
++        task_seen::{Acknowledgement, TaskSeen},
++    },
+     platform::reads::Reads,
+     test_ui::find_node,
+ };
+@@ -10,7 +14,7 @@ use codenomad_client::{
+     missions::{Status, Summary},
+ };
+ use rune::{Env, Key, KeyEvent, Mods, Runtime};
+-use rune_theme_codenomad::missions::workflow::workflow_node_key;
++use rune_theme_codenomad::missions::workflow::{WorkflowNodeKind, workflow_node_key};
+ use serde_json::json;
+ use std::sync::{
+     Arc,
+@@ -450,3 +454,235 @@ fn sub_mission_expands_inline_and_navigates_with_breadcrumbs() {
+         assert_eq!(rt.state.selected.as_deref(), Some("msn_child"));
+     });
+ }
++
++#[test]
++fn workflow_selection_skips_rebuild_acknowledges_completed_tasks_and_returns_focus() {
++    crate::platform::block_on(async {
++        let backend = spawn_http(|_| (404, json!({}))).await;
++        let mut panel = Panel::new(
++            backend,
++            Some("project".into()),
++            Reads::default(),
++            Arc::new(|| {}),
++        );
++        let mk = |id: &str,
++                  key: &str,
++                  title: &str,
++                  status: &str,
++                  retired: bool,
++                  blocked_by: &[&str],
++                  stage: Option<&str>,
++                  round: Option<u32>,
++                  order: usize,
++                  updated_at: u64,
++                  outstanding: bool| {
++            let mut val = json!({
++                "id": id,
++                "key": key,
++                "title": title,
++                "role": "specialist",
++                "status": status,
++                "retired": retired,
++                "blockedBy": blocked_by,
++                "order": order,
++                "createdAt": 1,
++                "updatedAt": updated_at,
++                "dependents": 0,
++                "reportCount": 0,
++                "outstandingExecution": outstanding
++            });
++            if let Some(s) = stage {
++                val["stage"] = json!(s);
++            }
++            if let Some(r) = round {
++                val["round"] = json!(r);
++            }
++            serde_json::from_value(val).unwrap()
++        };
++        let done = mk(
++            "tsk_done",
++            "done",
++            "Done task",
++            "completed",
++            false,
++            &[],
++            None,
++            None,
++            0,
++            10,
++            false,
++        );
++        let fail = mk(
++            "tsk_fail",
++            "fail",
++            "Failed task",
++            "failed",
++            false,
++            &["done"],
++            None,
++            None,
++            1,
++            11,
++            false,
++        );
++        let ret = mk(
++            "tsk_ret",
++            "ret",
++            "Retired task",
++            "completed",
++            true,
++            &["fail"],
++            None,
++            None,
++            2,
++            12,
++            false,
++        );
++        let l1 = mk(
++            "tsk_l1",
++            "l1",
++            "Rev 1",
++            "completed",
++            false,
++            &["ret"],
++            Some("review"),
++            Some(1),
++            3,
++            13,
++            false,
++        );
++        let l2 = mk(
++            "tsk_l2",
++            "l2",
++            "Rev 2",
++            "dispatching",
++            false,
++            &["ret"],
++            Some("review"),
++            Some(2),
++            4,
++            14,
++            true,
++        );
++
++        panel.detail.observe("msn_1", 5);
++        panel.detail.snapshot = Some(header_with(
++            "msn_1",
++            5,
++            json!({}),
++            vec![done, fail, ret, l1, l2],
++        ));
++        panel.selected = Some("msn_1".into());
++        panel.reader.open_overview("msn_1".into());
++        let mut rt = runtime(panel);
++        rt.frame(0.0);
++
++        press(&mut rt, "mission-reader-mode-1");
++        rt.update(|p, tx| {
++            crate::strings::with_locale("en", || {
++                p.sync_workflow_now();
++                p.reader.workflow.graph_mut().fit_graph(tx);
++            });
++        });
++        crate::strings::with_locale("en", || {
++            for _ in 0..4 {
++                rt.frame(1.0 / 60.0);
++            }
++        });
++        let initial_rebuilds = rt.state.reader.workflow.scene_rebuilds;
++        assert!(initial_rebuilds >= 1);
++
++        let loop_row_selected = |p: &Panel, step_id: &str| {
++            p.reader.workflow.cached_scene.nodes.iter().find_map(|n| {
++                if let WorkflowNodeKind::CollapsedLoop { rows, .. } = &n.kind {
++                    rows.iter()
++                        .find(|r| r.step_id == step_id)
++                     
 ```
 
-**File**: `crates/rune-theme-codenomad/assets/catalogues/en.json` (modified, +0/-4)
+**File**: `packages/rune-app/src/missions/reader/workflow/drawer.rs` (modified, +0/-2)
 ```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "File has unsaved changes. Refresh will discard your edits. Continue?",
-   "instanceShell.rightPanel.actions.save": "Save",
-   "instanceShell.rightPanel.customize.dragToReorder": "Drag to reorder.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Move {label} status section down",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Move {label} status section up",
--  "instanceShell.rightPanel.customize.moveTabDown": "Move {label} tab down",
--  "instanceShell.rightPanel.customize.moveTabUp": "Move {label} tab up",
-   "instanceShell.rightPanel.customize.reset": "Reset",
-   "instanceShell.rightPanel.customize.tabs": "Tabs",
-   "instanceShell.rightPanel.customize.title": "Customize right panel",
+@@ -39,7 +39,6 @@ pub(in crate::missions::reader) fn render_drawer<S: 'static>(
+         if let Some(p) = close_owner.get(s) {
+             p.reader.workflow.close_drawer();
+             p.reader.clear_disclosures();
+-            p.sync_workflow_now();
+             p.wake();
+             tx.instant();
+         }
+@@ -273,7 +272,6 @@ pub(in crate::missions::reader) fn render_drawer<S: 'static>(
+                             p.reader.workflow.graph_mut().select_node(None);
+                             p.reader.clear_disclosures();
+                             p.acknowledge_task(&mid, &tid, &key);
+-                            p.sync_workflow_now();
+                             p.wake();
+                             tx.instant();
+                         }
 ```
 
-**File**: `crates/rune-theme-codenomad/assets/catalogues/es.json` (modified, +0/-4)
+**File**: `packages/rune-app/src/missions/reader/workflow/mod.rs` (modified, +55/-9)
 ```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "El archivo tiene cambios sin guardar. Actualizar discardará tus ediciones. ¿Continuar?",
-   "instanceShell.rightPanel.actions.save": "Guardar",
-   "instanceShell.rightPanel.customize.dragToReorder": "Arrastra para reordenar.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Bajar sección de estado {label}",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Subir sección de estado {label}",
--  "instanceShell.rightPanel.customize.moveTabDown": "Bajar pestaña {label}",
--  "instanceShell.rightPanel.customize.moveTabUp": "Subir pestaña {label}",
-   "instanceShell.rightPanel.customize.reset": "Restablecer",
-   "instanceShell.rightPanel.customize.tabs": "Pestañas",
-   "instanceShell.rightPanel.customize.title": "Personalizar panel derecho",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/fr.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "Le fichier a des modifications non enregistrées. Actualiser supprimera vos modifications. Continuer ?",
-   "instanceShell.rightPanel.actions.save": "Enregistrer",
-   "instanceShell.rightPanel.customize.dragToReorder": "Faites glisser pour réordonner.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Descendre la section de statut {label}",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Monter la section de statut {label}",
--  "instanceShell.rightPanel.customize.moveTabDown": "Descendre l'onglet {label}",
--  "instanceShell.rightPanel.customize.moveTabUp": "Monter l'onglet {label}",
-   "instanceShell.rightPanel.customize.reset": "Réinitialiser",
-   "instanceShell.rightPanel.customize.tabs": "Onglets",
-   "instanceShell.rightPanel.customize.title": "Personnaliser le panneau droit",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/he.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "לקובץ יש שינויים שלא נשמרו. רענון יבטל את העריכות שלך. להמשיך?",
-   "instanceShell.rightPanel.actions.save": "שמור",
-   "instanceShell.rightPanel.customize.dragToReorder": "גררו כדי לסדר מחדש.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "העברת מקטע הסטטוס {label} למטה",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "העברת מקטע הסטטוס {label} למעלה",
--  "instanceShell.rightPanel.customize.moveTabDown": "העברת הכרטיסייה {label} למטה",
--  "instanceShell.rightPanel.customize.moveTabUp": "העברת הכרטיסייה {label} למעלה",
-   "instanceShell.rightPanel.customize.reset": "איפוס",
-   "instanceShell.rightPanel.customize.tabs": "כרטיסיות",
-   "instanceShell.rightPanel.customize.title": "התאמת הלוח הימני",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/ja.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "ファイルには未保存の変更があります。更新すると編集が破棄されます。続行しますか？",
-   "instanceShell.rightPanel.actions.save": "保存",
-   "instanceShell.rightPanel.customize.dragToReorder": "ドラッグして並べ替えます。",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "{label} ステータスセクションを下へ移動",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "{label} ステータスセクションを上へ移動",
--  "instanceShell.rightPanel.customize.moveTabDown": "{label} タブを下へ移動",
--  "instanceShell.rightPanel.customize.moveTabUp": "{label} タブを上へ移動",
-   "instanceShell.rightPanel.customize.reset": "リセット",
-   "instanceShell.rightPanel.customize.tabs": "タブ",
-   "instanceShell.rightPanel.customize.title": "右パネルをカスタマイズ",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/ne.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "फाइलमा बचत नगरिएका परिवर्तनहरू छन्। रिफ्रेस गर्दा तपाईंका सम्पादनहरू हराउनेछन्। जारी राख्ने?",
-   "instanceShell.rightPanel.actions.save": "बचत",
-   "instanceShell.rightPanel.customize.dragToReorder": "पुनःक्रमबद्ध गर्न तान्नुहोस्।",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "{label} स्थिति खण्ड तल सार्नुहोस्",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "{label} स्थिति खण्ड माथि सार्नुहोस्",
--  "instanceShell.rightPanel.customize.moveTabDown": "{label} ट्याब तल सार्नुहोस्",
--  "instanceShell.rightPanel.customize.moveTabUp": "{label} ट्याब माथि सार्नुहोस्",
-   "instanceShell.rightPanel.customize.reset": "रिसेट गर्नुहोस्",
-   "instanceShell.rightPanel.customize.tabs": "ट्याबहरू",
-   "instanceShell.rightPanel.customize.title": "दायाँ प्यानल अनुकूलन गर्नुहोस्",
-```
-
-**File**: `crates/rune-theme-codenomad/assets/catalogues/pt-BR.json` (modified, +0/-4)
-```diff
-@@ -805,10 +805,6 @@
-   "instanceShell.rightPanel.actions.refreshDirty.message": "O arquivo tem alterações não salvas. Atualizar vai descartar suas edições. Continuar?",
-   "instanceShell.rightPanel.actions.save": "Salvar",
-   "instanceShell.rightPanel.customize.dragToReorder": "Arraste para reordenar.",
--  "instanceShell.rightPanel.customize.moveStatusSectionDown": "Mover a seção de status {label} para baixo",
--  "instanceShell.rightPanel.customize.moveStatusSectionUp": "Mover a seção de status {label} para cima",
--  "instanceShell.rightPanel.customize.moveTabDown": "Mover a aba {label} para baixo",
--  "instanceShell.rightPanel.customize.moveTabUp": "Mover a aba {label} para cima",
-   "instanceShell.rightPanel.customize.reset": "Redefinir",
-   "instanceShell.rightPanel.customize.tabs": "Abas",
-   "instanceShell.rightPanel.customize.title": "Personalizar painel direito",
+@@ -80,11 +80,14 @@ pub(crate) struct WorkflowState {
+     pub(super) expanded_subs: HashSet<String>,
+     sub_missions: HashMap<String, SubMissionEntry>,
+     project_id: Option<String>,
++    root_id: Option<String>,
+     pub(super) cached_scene: WorkflowScene,
+     pub(super) synced_sig: Option<u64>,
+     pub(super) pending_fit: bool,
+     sub_generation: u64,
+     clock: u64,
++    #[cfg(test)]
++    pub(crate) scene_rebuilds: usize,
+ }
+ 
+ impl Default for WorkflowState {
+@@ -97,11 +100,14 @@ impl Default for WorkflowState {
+             expanded_subs: HashSet::new(),
+             sub_missions: HashMap::new(),
+             project_id: None,
++            root_id: None,
+             cached_scene: WorkflowScene::default(),
+             synced_sig: None,
+             pending_fit: true,
+             sub_generation: 0,
+             clock: 0,
++            #[cfg(test)]
++            scene_rebuilds: 0,
+         }
+     }
+ }
+@@ -111,12 +117,47 @@ impl WorkflowState {
+         &mut self.graph
+     }
+ 
+-    pub(super) fn sub_snapshot(&self, mission_id: &str) -> Option<&Snapshot> {
++    pub(in crate::missions) fn sub_snapshot(&self, mission_id: &str) -> Option<&Snapshot> {
+         self.sub_missions
+             .get(mission_id)
+             .and_then(|entry| entry.snapshot.as_ref())
+     }
+ 
++    pub(in crate::missions) fn selected_task(&self) -> Option<(&str, &str)> {
++        match self.selection.as_ref()? {
++            WorkflowSelection::Task {
++                mission_id,
++                task_key,
++            } => Some((mission_id.as_str(), task_key.as_str())),
++            WorkflowSelection::SubMission {
++                mission_id,
++                step_key,
++                ..
++            } => Some((mission_id.as_str(), step_key.as_str())),
++            WorkflowSelection::Root | WorkflowSelection::Loop { .. } => None,
++        }
++    }
++
++    fn selected_step_id(&self) -> Option<String> {
++        let (mission_id, key) = self.selected_task()?;
++        if self.root_id.as_deref() == Some(mission_id) {
++            Some(scene::step_node_id("", key))
++        } else {
++            Some(format!("sub:{mission_id}:step:{key}"))
++        }
++    }
++
++    fn update_loop_row_selection(&mut self) {
++        let target = self.selected_step_id();
++        for node in &mut self.cached_scene.nodes {
++            if let WorkflowNodeKind::CollapsedLoop { rows, .. } = &mut node.kind {
++                for row in rows {
++                    row.selected = target.as_deref() == Some(row.step_id.as_str());
++                }
++            }
++        }
++    }
++
+     pub(super) fn set_mode(&mut self, mode: WorkflowViewMode) {
+         if self.mode != mode {
+             self.mode = mode;
+@@ -132,7 +173,7 @@ impl WorkflowState {
+ 
+     pub(super) fn set_selection(&mut self, selection: Option<WorkflowSelection>) {
+         self.selection = selection;
+-        self.synced_sig = None;
++        self.update_loop_row_selection();
+     }
+ 
+     fn expand_child(&mut self, child_id: &str, root_id: &str) {
+@@ -200,13 +241,14 @@ impl WorkflowState {
+     pub(super) fn close_drawer(&mut self) {
+         self.selection = None;
+         self.graph.select_node(None);
+-        self.synced_sig = None;
++        self.update_loop_row_selection();
+     }
+ 
+     pub(super) fn reset_for_mission(&mut self) {
+         self.cancel_flights();
+         self.selection = None;
+         self.expanded_subs.clear();
++        self.root_id = None;
+         self.graph.select_node(None);
+         self.synced_sig = None;
+         self.pending_fit = true;
+@@ -292,21 +334,21 @@ impl WorkflowState {
+         self.graph.select_node(None);
+         let changed = self.selection != next;
+         self.selection = next;
+-        self.synced_sig = None;
++        self.update_loop_row_selection();
+         changed
+     }
+ 
+     pub(super) fn select_node_id(&mut self, id: Option<String>, root_snapshot: &Snapshot) -> bool {
+         let Some(node_id) = id else {
+             let changed = self.selection.is_some();
+             self.selection = None;
+-            self.synced_sig = None;
++            self.update_loop_row_selection();
+             return changed;
+         };
+         let prev = self.selection.clone();
+         if node_id == "root" {
+             self.selection = Some(WorkflowSelection::Root);
+-            self.synced_sig = None;
++            self.update_loop_row_selection();
+             return self.selection != prev;
+         }
+         let (mid, rest) = self.resolve_scope(&node_id, root_snapshot);
+@@ -318,7 +360,7 @@ impl WorkflowState {
+                 mission_id: mid.to_owned(),
+                 stage: stage.to_owned(),
+             });
+-            self.synced_sig = None;
++            self.update_loop_row_selection();
+         } else if let Some(key) = rest.strip_prefix("step:")
+             && let Some(task) = snap.tasks.find_by_key(key)
+         {
+@@ -334,7 +376,7 @@ impl WorkflowState {
+                     task_key: task.key.clone(),
+                 })
+       
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3983** (2026-12-28): Keep site popups from taking the keyboard behind another tab (@pascalandr)
-- **PR #3980** (2026-12-28): fix(macos): draw a hidden preview on demand without taking the keyboard (@pascalandr)
-- **PR #3979** (2026-12-28): fix(chat): refresh virtual rows when tool action visibility changes (@pascalandr)
-- **PR #3978** (2026-12-28): fix(android): pause hidden previews and capture the current page on demand (@pascalandr)
-- **PR #3977** (2026-12-28): fix(missions): keep root pause and stop interruptions across failures and restarts (@pascalandr)
-- **PR #3976** (2026-12-28): fix(ios): capture the hidden preview document outside its window (@pascalandr)
+- **PR #4188** (2027-01-01): docs(dev): align guides with Mission resume, compact tabs and previews (@pascalandr)
+- **PR #4186** (2027-01-01): chore(rune): bump Rune to upstream cf7e7263b8 (@pascalandr)
+- **PR #4185** (2027-01-01): fix(previews): let a local site accept its own page's requests (@pascalandr)
+- **PR #4184** (2027-01-01): feat(missions): export workflow graph as Mermaid text and standalone SVG (@pascalandr)
+- **PR #4183** (2026-12-31): test(missions): rename node_view::press helper to satisfy rune-style-policy (@pascalandr)
+- **PR #4182** (2026-12-31): feat(missions): edit upcoming steps and prompt coordinator from workflow drawer (@pascalandr)
 
 ---
 
@@ -2586,35 +3591,31 @@ afterwards. Not tried on a real phone.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preview): suppress macOS file chooser after agent activation
+## X. chat): sync touch message actions on first frame and fix shell copy test
 
 **RULE**:
-When implementing operations in `crates/codenomad-desktop-webview/src/apple_impl.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/rune-theme-codenomad/src/transcript/actions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b97398ff`: preview): suppress macOS file chooser after agent activation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `38e8035a`: chat): sync touch message actions on first frame and fix shell copy test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/codenomad-desktop-webview/src/apple_impl.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/rune-theme-codenomad/src/transcript/actions.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// An agent activated the page since the person last did: its file chooser stays shut.
-    #[cfg(target_os = "macos")]
-    agent_activation: Rc<std::cell::Cell<bool>>,
-    input_monitor: Option<file_panel::InputMonitor>,
-    #[cfg(target_os = "macos")]
+    let trigger = if crate::layout::touch_sizes(touch) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    let trigger = if touch {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b97398ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `38e8035a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

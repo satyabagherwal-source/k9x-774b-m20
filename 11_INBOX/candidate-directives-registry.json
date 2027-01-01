@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T07:43:13.622Z",
+  "last_updated": "2027-01-01T07:55:34.395Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-P0F2",
+      "id": "CD-7AM2",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-P0F2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7AM2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
@@ -213096,6 +213096,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-01",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-7143",
+      "directive_title": "sync touch message actions on first frame and fix shell copy test",
+      "source_repo": "NeuralNomadsAI/CodeNomad",
+      "source_commit": "26586131",
+      "staged_file": "11_INBOX/candidate-directives/CD-7143-sync-touch-message-actions-on-first-frame-and-fix-shell-copy-test.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-7843",
+      "directive_title": "chat): sync touch message actions on first frame and fix shell copy test",
+      "source_repo": "neuralnomadsai-codenomad-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7843-chat-sync-touch-message-actions-on-first-frame-and-fix-shell-copy-test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-FAD5A4",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FAD5A4-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-01"
     }
   ]
 }

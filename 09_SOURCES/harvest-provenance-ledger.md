@@ -23353,3 +23353,5 @@ Every entry in this ledger must capture:
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `f07ac750` | Multi-dimensional audit evidence | 2027-01-01T07:42:51.469Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `f0fca1ce` | Multi-dimensional audit evidence | 2027-01-01T07:42:59.466Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `b2f4f973` | Multi-dimensional audit evidence | 2027-01-01T07:43:03.467Z |
+| `learn-huggingface-openuncensored-inkling-2-mini-uncensored` | `https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2027-01-01T07:55:18.711Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `26586131` | Multi-dimensional audit evidence | 2027-01-01T07:55:21.682Z |

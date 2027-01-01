@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T07:43:14.163Z",
+  "last_updated": "2027-01-01T07:55:34.819Z",
   "total_records": 5145,
   "domains": {
     "A": {
@@ -50516,8 +50516,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Inkling-2-Mini-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-inkling-2-mini-uncensored-research-knowledge-intelligence-open.md",
       "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
-      "content_hash": "592db17697aee55c4833868850ffde44c5db21fd7c15bdaf54a74143bb815b07",
-      "created_at": "2026-12-18T01:34:48.633Z"
+      "content_hash": "c9288c89e3ec5a5d2c6ecdd67fae747185a20f0b5c97f40b5d1cf75106ec1d52",
+      "created_at": "2027-01-01T07:55:19.142Z"
     },
     "DOM-D-3686F390": {
       "record_id": "DOM-D-3686F390",
@@ -50567,8 +50567,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-inkling-2-mini-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-inkling-2-mini-uncensored-learnings-research-knowledge-intelli.md",
       "repository": "hf-openuncensored-inkling-2-mini-uncensored-learnings",
-      "content_hash": "0ad5a96cadd2bfa49d280d38b5ad705799b41d2948c5e3c6a7cea8d1c572193a",
-      "created_at": "2026-12-18T01:35:11.401Z"
+      "content_hash": "9cc3343283c92425f99a09093fd705239ddf5deeba96769d2a95a1859caf95e4",
+      "created_at": "2027-01-01T07:55:32.873Z"
     },
     "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-core-invariants",
@@ -62807,8 +62807,8 @@
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "content_hash": "14359a5fa47954190c8b7261aff2553f8a251854cf190a1827e1ac1795eb002c",
-      "created_at": "2026-12-28T07:33:04.514Z"
+      "content_hash": "1e477367e67c2b99a5b5295bbff05ab339cb16f28fec7a377235b60e674fd5e2",
+      "created_at": "2027-01-01T07:55:22.537Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
@@ -62825,8 +62825,8 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-learnings-architecture-intelligence-neuralnomadsai-code.md",
       "repository": "neuralnomadsai-codenomad-learnings",
-      "content_hash": "da2dad38bfbb225fc470c2ac3d9be451cd30c50998bf3e080e52b182dce51ba8",
-      "created_at": "2026-12-28T07:33:22.782Z"
+      "content_hash": "006b11c85a373f4fbad7b5581a1ba695de97f8cdd79dcc4d3bb280e81c9a6619",
+      "created_at": "2027-01-01T07:55:31.587Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -86241,8 +86241,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0640d2a33c904018451559854a438623174338bc6f9993d0a71347fcab3ed5c3",
-      "created_at": "2027-01-01T03:57:24.946Z"
+      "content_hash": "c67807d3719258e09f0b8281dc319ac21bfff31994281a46654173b62ee219f4",
+      "created_at": "2027-01-01T07:55:34.819Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

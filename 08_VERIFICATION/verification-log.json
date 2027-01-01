@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-BXDE",
-    "timestamp": "2026-12-30T07:27:50.450Z",
-    "repository": "RecursiveSI/flint",
-    "learningId": "learn-huggingface-recursivesi-flint",
-    "contentHash": "87cafe0b14d93fa544af9defaf1c2e8b3aa6ac66e2909ffd3b207c946b8fdee1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-BZ5P",
-    "timestamp": "2026-12-30T07:27:52.765Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "2c2eebbdf385b4a5d8a0fb77f5f3dad65c11dfbd2e2d9405ac6c591280694b25",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-C3I8",
     "timestamp": "2026-12-30T07:27:58.400Z",
     "repository": "erkamyaman/unslop-anything",
@@ -7490,6 +7460,36 @@
     "repository": "tickernelz/opencode-mem",
     "learningId": "learn-github-tickernelz-opencode-mem",
     "contentHash": "6ecab8a3d9fb706c156de95324a2e38f817a9cbb4b03a049e65f0bc8eb664800",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-6YIA",
+    "timestamp": "2027-01-01T07:55:18.706Z",
+    "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
+    "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
+    "contentHash": "6d22a160892a7d5ba23d33d368ccf55a386e9603902df08830740f574370ac2a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-70ST",
+    "timestamp": "2027-01-01T07:55:21.677Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "bc079a48d3d230729dec76ac3003f579ecdbfaa19275cb4da47b9d9d0d4e6d53",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

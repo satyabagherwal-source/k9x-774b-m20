@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T07:43:14.680Z",
+  "last_updated": "2027-01-01T07:55:35.196Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43708,
+  "total_items": 43711,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bffd314adccc48fde8f269e3dceec400a9fb4783deee8ded0b6e50a1014b9277",
+      "content_hash": "b8ed4142481e3e41c380258b96e05c34eb590da0f5df0d29bd31fe5d6230c533",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T03:57:25.397Z"
+      "persisted_at": "2027-01-01T07:55:35.196Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -394155,7 +394155,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenUncensored/Inkling-2-Mini-Uncensored",
       "source_version": "hf-openuncensored-inkling-2-mini-uncensored",
-      "content_hash": "7e8b972aec8e655ec6a31da1af1bb40590f4510aa7f4bdb8faa73abe6d875081",
+      "content_hash": "6d22a160892a7d5ba23d33d368ccf55a386e9603902df08830740f574370ac2a",
       "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-inkling-2-mini-uncensored-learnings.md",
       "promoted_rules": [],
@@ -394164,7 +394164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T01:34:47.637Z",
+      "verified_at": "2027-01-01T07:55:18.209Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -394181,9 +394181,9 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/Inkling-2-Mini-Uncensored Core Invariants",
       "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
       "source_version": "hf-openuncensored-inkling-2-mini-uncensored",
-      "content_hash": "592db17697aee55c4833868850ffde44c5db21fd7c15bdaf54a74143bb815b07",
+      "content_hash": "c9288c89e3ec5a5d2c6ecdd67fae747185a20f0b5c97f40b5d1cf75106ec1d52",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T01:34:48.633Z"
+      "persisted_at": "2027-01-01T07:55:19.142Z"
     },
     "candidate_directive-update-security-md-to-let-reporters-to-create-ghsas-instead": {
       "item_id": "candidate_directive-update-security-md-to-let-reporters-to-create-ghsas-instead",
@@ -394231,9 +394231,9 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-inkling-2-mini-uncensored-learnings Core Invariants",
       "repository": "hf-openuncensored-inkling-2-mini-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ad5a96cadd2bfa49d280d38b5ad705799b41d2948c5e3c6a7cea8d1c572193a",
+      "content_hash": "9cc3343283c92425f99a09093fd705239ddf5deeba96769d2a95a1859caf95e4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T01:35:11.401Z"
+      "persisted_at": "2027-01-01T07:55:32.873Z"
     },
     "candidate_directive-deps-bump-polars-readstat-rs-to-0-27-1-rebased-fork": {
       "item_id": "candidate_directive-deps-bump-polars-readstat-rs-to-0-27-1-rebased-fork",
@@ -446918,8 +446918,8 @@
       "slug": "neuralnomadsai-codenomad",
       "platform": "github",
       "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-      "source_version": "9b5f0bdc",
-      "content_hash": "7a268dd1c2ca3c53c9635f5692dbdaf231fca0f4d0645756e9ecf8c6a16690b3",
+      "source_version": "26586131",
+      "content_hash": "bc079a48d3d230729dec76ac3003f579ecdbfaa19275cb4da47b9d9d0d4e6d53",
       "dossier_path": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md",
       "promoted_rules": [
@@ -446987,6 +446987,11 @@
           "number": 16581,
           "title": "reuse exceeds_units in chat renderers and drop tool name lowercase al",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16921,
+          "title": "sync touch message actions on first frame and fix shell copy test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -446994,7 +446999,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T07:45:03.676Z",
+      "verified_at": "2027-01-01T07:55:21.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -456826,10 +456831,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "2e67b257",
-      "content_hash": "14359a5fa47954190c8b7261aff2553f8a251854cf190a1827e1ac1795eb002c",
+      "source_version": "26586131",
+      "content_hash": "1e477367e67c2b99a5b5295bbff05ab339cb16f28fec7a377235b60e674fd5e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T07:33:04.514Z"
+      "persisted_at": "2027-01-01T07:55:22.537Z"
     },
     "learn-github-addy0-com-free-open-technical-seo-crawler": {
       "learning_id": "learn-github-addy0-com-free-open-technical-seo-crawler",
@@ -456970,9 +456975,9 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "da2dad38bfbb225fc470c2ac3d9be451cd30c50998bf3e080e52b182dce51ba8",
+      "content_hash": "006b11c85a373f4fbad7b5581a1ba695de97f8cdd79dcc4d3bb280e81c9a6619",
       "domain_letter": "G",
-      "persisted_at": "2026-12-28T07:33:22.782Z"
+      "persisted_at": "2027-01-01T07:55:31.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuralnomadsai-codenomad-learn",
@@ -456982,9 +456987,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuralnomadsai-codenomad-learnings",
       "repository": "neuralnomadsai-codenomad-learnings",
       "source_version": "HEAD",
-      "content_hash": "0df13b0682d934cdccd242bff7b4032621da54689e68a256a4141894372fca4f",
+      "content_hash": "ece3c578b821e10b5490e558f578799b9327ffb830548e9a19abc50b7fb71603",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:45:19.631Z"
+      "persisted_at": "2027-01-01T07:55:31.985Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "item_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",
@@ -466863,10 +466868,10 @@
       "relative_path": "08_VERIFICATION/neuralnomadsai-codenomad-verification-protocol-empirical-defect-shield-for-neura.md",
       "title": "Verification Protocol: Empirical Defect Shield for NeuralNomadsAI/CodeNomad",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "source_version": "9b5f0bdc",
-      "content_hash": "9f6064982a5fcf0454717ead7f5e4749a2b8f416233dc50eb5e1950918a4526e",
+      "source_version": "26586131",
+      "content_hash": "69d6083e560cc59c20b704d8669df6f673d78b52a39c5f516c8889cd08270ece",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T07:45:05.945Z"
+      "persisted_at": "2027-01-01T07:55:23.034Z"
     },
     "rule-12869": {
       "learning_id": "rule-12869",
@@ -574028,9 +574033,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0640d2a33c904018451559854a438623174338bc6f9993d0a71347fcab3ed5c3",
+      "content_hash": "c67807d3719258e09f0b8281dc319ac21bfff31994281a46654173b62ee219f4",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T03:57:24.946Z"
+      "persisted_at": "2027-01-01T07:55:34.819Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -606674,13 +606679,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P0F2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7AM2-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4d6fe42a2002b817fa2845ac3e49a49238f0fe855591d35d7d7b23a11b6f6f8",
+      "content_hash": "966928c705bd3759307390902aacc59cb620dfb6a0ad78cb895a04f862ba7155",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T03:57:24.447Z"
+      "persisted_at": "2027-01-01T07:55:34.395Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -617235,6 +617240,44 @@
       "content_hash": "a853c41d7059134e7b10106b3434242e21043a191427c5b58ba42277dcdb0fb8",
       "domain_letter": "I",
       "persisted_at": "2027-01-01T07:43:13.622Z"
+    },
+    "rule-16921": {
+      "learning_id": "rule-16921",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16921,
+      "title": "sync touch message actions on first frame and fix shell copy test",
+      "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
+      "source_version": "26586131",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T07:55:21.253Z"
+    },
+    "candidate_directive-sync-touch-message-actions-on-first-frame-and-fix-shell-copy-test": {
+      "item_id": "candidate_directive-sync-touch-message-actions-on-first-frame-and-fix-shell-copy-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7143-sync-touch-message-actions-on-first-frame-and-fix-shell-copy-test.md",
+      "title": "sync touch message actions on first frame and fix shell copy test",
+      "repository": "NeuralNomadsAI/CodeNomad",
+      "source_version": "26586131",
+      "content_hash": "369d1e6afa0145a1cf9ef695ce59f31b0e63eef5e50b669efe4662b7f0a862cd",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T07:55:22.085Z"
+    },
+    "candidate_directive-chat-sync-touch-message-actions-on-first-frame-and-fix-shell-copy-test": {
+      "item_id": "candidate_directive-chat-sync-touch-message-actions-on-first-frame-and-fix-shell-copy-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7843-chat-sync-touch-message-actions-on-first-frame-and-fix-shell-copy-test.md",
+      "title": "chat): sync touch message actions on first frame and fix shell copy test",
+      "repository": "neuralnomadsai-codenomad-learnings",
+      "source_version": "HEAD",
+      "content_hash": "35121fc379befc09ae6b5aa6222e952e66c29c18292727c622df99dde469b802",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T07:55:31.156Z"
     }
   },
   "ai-builder-brain": {
