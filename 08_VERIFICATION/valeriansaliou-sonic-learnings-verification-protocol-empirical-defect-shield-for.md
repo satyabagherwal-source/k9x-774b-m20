@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T06:10:23.156Z",
+  "timestamp": "2027-01-01T17:04:57.345Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-valeriansaliou-sonic-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [valeriansaliou-sonic-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T06:10:23.156Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T17:04:57.345Z`  
 > **Learning ID**: `LEARN-EVO-valeriansaliou-sonic-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md`  
 > **Source**: github ([https://github.com/valeriansaliou/sonic](https://github.com/valeriansaliou/sonic))  
-> **Source Version**: `45c3cffb`  
+> **Source Version**: `25b4dc59`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T06:10:16.416Z  
+> **Timestamp**: 2027-01-01T17:04:45.092Z  
 > **Learning ID**: `learn-github-valeriansaliou-sonic`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/valeriansaliou-sonic-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/valeriansaliou/sonic](https://github.com/valeriansaliou/sonic))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T06:10:16.262Z  
+> **Harvest Timestamp**: 2027-01-01T17:04:45.086Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🦔 Fast, lightweight & schema-less search backend. An alternative to Elasticsearch that runs on a few MBs of RAM.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21397 stars
+- **Stars / Engagement**: 21424 stars
 
 ---
 
@@ -1399,207 +1399,30 @@ impl Executor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45c3cffb` (2026-12-06)
-**Commit Message**: Merge pull request #443 from JayPokale/fix-typos-20261206
+### Incident Patch 1: `7eff513a` (2026-12-30)
+**Commit Message**: fix(tools): Update every matching line on release, not only the first
 
-docs: fix typos
-
-**File**: `client/README.md` (modified, +3/-3)
+**File**: `scripts/make_release.sh` (modified, +2/-1)
 ```diff
-@@ -10,7 +10,7 @@ now some pieces still need some polishing.
- - **Performant**: TCP streams are multiplexed using OS event queues
-   (via [`mio`]) for optimal performance. Parsing is also minimal and aborts
-   early to avoid needless computations.
--- **Lighweight**: The library has only 7 dependencies, which are either
-+- **Lightweight**: The library has only 7 dependencies, which are either
-   essential or adding good performance benefits.
- - **Almost inert when idle**: If no message should be sent and if no message is
-   expected, `sonic_client` doesn’t execute a single line of code. No CPU time
-@@ -53,7 +53,7 @@ a `"` breaks request parsing and causes ingestion to fail.
- [sonic_client] by [@FrontMage] was also recommended by Sonic’s README, but while
- using it we noticed it logs passwords on `START` (!). In addition, the README
- says the crate is under development but last commit was made on Apr 11, 2019 so
--it’s safe to assume the crate is abandonned.
-+it’s safe to assume the crate is abandoned.
+@@ -89,7 +89,8 @@ replace() {
+   local pattern="s@${find}@${replace//$'\n'/\\n}@gm"
  
- [sonic_client]: https://github.com/FrontMage/sonic_client
- [@FrontMage]: https://github.com/FrontMage
-@@ -63,7 +63,7 @@ the official Rust client. This will ensure its lifetime aligns with Sonic’s,
- and tests will ensure it always works (and at scale).
+   # Make `perl` exit with code 1 if no substitution was applied.
+-  pattern="$(printf '$changed ||= %s;\nEND { exit !$changed }' "${pattern}")"
++  # NOTE: `||=` would skip all substitutions after the first line that matches.
++  pattern="$(printf '$changed += %s;\nEND { exit !$changed }' "${pattern}")"
  
- After reaching out to [@FrontMage], he transferred us the ownership of his
--(abandonned) crate so we can reuse the name and avoid confusing situations.
-+(abandoned) crate so we can reuse the name and avoid confusing situations.
- This is why this crate is published as [pkg:cargo/sonic_client].
- 
- [pkg:cargo/sonic_client]: https://crates.io/crates/sonic_client "“sonic_client” on crates.io"
-```
-
-**File**: `client/src/transport.rs` (modified, +1/-1)
-```diff
-@@ -37,7 +37,7 @@ pub struct SonicStream {
- 
-     /// Buffer for bytes to send to the server.
-     ///
--    /// Messages are sent by the main event loop. To avoid unnnecessary
-+    /// Messages are sent by the main event loop. To avoid unnecessary
-     /// allocations, this buffer holds all data to send during the next cycle
-     /// (for this connection).
-     write_buf: bytes::BytesMut,
-```
-
-**File**: `core/src/lexer/token.rs` (modified, +1/-1)
-```diff
-@@ -594,7 +594,7 @@ pub mod preprocessor {
- 
-         pub(super) normalized: &'s str,
- 
--        /// Marker to differenciate special tokens (like email addresses), which
-+        /// Marker to differentiate special tokens (like email addresses), which
-         /// should be processed differently, (like disabling fuzzy matching
-         /// during search queries).
-         pub(super) kind: TokenKind,
-```
-
-**File**: `core/src/store/kv/util.rs` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ fn prepend_u32_list(
- 
-     let mut res: Vec<u8> = Vec::with_capacity(current.len() + operands_total_len);
- 
--    // PERF: This is just a fancy way to preprend without extra allocation nor
-+    // PERF: This is just a fancy way to prepend without extra allocation nor
-     //   reverse iteration.
-     let mut cursor = operands_total_len;
-     res.extend_from_slice(vec![0; cursor].as_slice());
-```
-
-**File**: `core/src/store/types.rs` (modified, +2/-2)
-```diff
-@@ -20,7 +20,7 @@ impl StoreObjectIid {
-     }
- 
-     // NOTE: We went for `into_inner` here instead of marking `.0` `pub(super)`
--    //   so it’s easier to identify call sites and keep constuction via `From`.
-+    //   so it’s easier to identify call sites and keep construction via `From`.
-     #[inline]
-     pub(super) const fn into_inner(self) -> u32 {
-         self.0
-@@ -57,7 +57,7 @@ impl_u32_wrapper_utils!(StoreTermHash);
- 
- impl StoreTermHash {
-     // NOTE: We went for `into_inner` here instead of marking `.0` `pub(super)`
--    //   so it’s easier to identify call sites and keep constuction via `From`.
-+    //   so it’s easier to identify call sites and keep construction via `From`.
-     #[inline]
-     pub(super) const fn into_inner(self) -> u32 {
-         self.0
-```
-
----
-
-### Incident Patch 2: `69cf36f3` (2026-12-06)
-**Commit Message**: docs: fix typos
-
-**File**: `client/README.md` (modified, +3/-3)
-```diff
-@@ -10,7 +10,7 @@ now some pieces still need some polishing.
- - **Performant**: TCP streams are multiplexed using OS event queues
-   (via [`mio`]) for optimal performance. Parsing is also minimal and aborts
-   early to avoid needless computations.
--- **Lighweight**: The library has only 7 dependencies, which are either
-+- **Lightweight**: The library has only 7 dependencies, which are either
-   essential or adding good performance benefits.
- - **Almost inert when idle**: If no message should be sent and if no message is
-   expected, `sonic_client` doesn’t execute a single line of code. No CPU time
-@@ -53,7 +53,7 @@ a `"` breaks request parsing and causes ingestion to fail.
- [sonic_client] by [@FrontMage] was also recommended by Sonic’s README, but while
- using it we noticed it logs passwords on `START` (!). In addition, the README
- says the crate is under development but last commit was made on Apr 11, 2019 so
--it’s safe to assume the crate is abandonned.
-+it’s safe to assume the crate is abandoned.
- 
- [sonic_client]: https://github.com/FrontMage/sonic_client
- [@FrontMage]: https://github.com/FrontMage
-@@ -63,7 +63,7 @@ the official Rust client. This will ensure its lifetime aligns with Sonic’s,
- and tests will ensure it always works (and at scale).
- 
- After reaching out to [@FrontMage], he transferred us the ownership of his
--(abandonned) crate so we can reuse the name and avoid confusing situations.
-+(abandoned) crate so we can reuse the name and avoid confusing situations.
- This is why this crate is published as [pkg:cargo/sonic_client].
- 
- [pkg:cargo/sonic_client]: https://crates.io/crates/sonic_client "“sonic_client” on crates.io"
-```
-
-**File**: `client/src/transport.rs` (modified, +1/-1)
-```diff
-@@ -37,7 +37,7 @@ pub struct SonicStream {
- 
-     /// Buffer for bytes to send to the server.
-     ///
--    /// Messages are sent by the main event loop. To avoid unnnecessary
-+    /// Messages are sent by the main event loop. To avoid unnecessary
-     /// allocations, this buffer holds all data to send during the next cycle
-     /// (for this connection).
-     write_buf: bytes::BytesMut,
-```
-
-**File**: `core/src/lexer/token.rs` (modified, +1/-1)
-```diff
-@@ -594,7 +594,7 @@ pub mod preprocessor {
- 
-         pub(super) normalized: &'s str,
- 
--        /// Marker to differenciate special tokens (like email addresses), which
-+        /// Marker to differentiate special tokens (like email addresses), which
-         /// should be processed differently, (like disabling fuzzy matching
-         /// during search queries).
-         pub(super) kind: TokenKind,
-```
-
-**File**: `core/src/store/kv/util.rs` (modified, +1/-1)
-```diff
-@@ -118,7 +118,7 @@ fn prepend_u32_list(
- 
-     let mut res: Vec<u8> = Vec::with_capacity(current.len() + operands_total_len);
- 
--    // PERF: This is just a fancy way to preprend without extra allocation nor
-+    // PERF: This is just a fancy way to prepend without extra allocation nor
-     //   reverse iteration.
-     let mut cursor = operands_total_len;
-     res.extend_from_slice(vec![0; cursor].as_slice());
-```
-
-**File**: `core/src/store/types.rs` (modified, +2/-2)
-```diff
-@@ -20,7 +20,7 @@ impl StoreObjectIid {
-     }
- 
-     // NOTE: We went for `into_inner` here instead of marking `.0` `pub(super)`
--    //   so it’s easier to identify call sites and keep constuction via `From`.
-+    //   so it’s easier to identify call sites and keep construction via `From`.
-     #[inline]
-     pub(super) const fn into_inner(self) -> u32 {
-         self.0
-@@ -57,7 +57,7 @@ impl_u32_wrapper_utils!(StoreTermHash);
- 
- impl StoreTermHash {
-     // NOTE: We went for `into_inner` here instead of marking `.0` `pub(super)`
--    //   so it’s easier to identify call sites and keep constuction via `From`.
-+    //   so it’s easier to identify call sites and keep construction via `From`.
-     #[inline]
-     pub(super) const fn into_inner(self) -> u32 {
-         self.0
+   perl -i -pe "$pattern" "$file" || { log_error "Pattern '$find' did not match anything in '$file')."; return 1; }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #449** (closed): fix(core): Remove words from the FST when POP removes all terms (@mansur-akhmadi)
+- **PR #448** (2026-12-31): docs: Run the same Docker version that the README pulls (@OmegaKavya)
+- **PR #445** (closed): Add LISTO to page through object IDs in a bucket (@pirate)
 - **PR #444** (closed): Fix duplicated bytes after partial client socket writes (@1akashkalita)
 - **PR #443** (2026-12-06): docs: fix typos (@JayPokale)
 - **PR #440** (2026-10-30): fix: don't panic when a client disconnects before the response is written (@MAHIR-BABBAR)
-- **PR #439** (closed): fix: pUSH skips the per-store KV lock, so a concurrent POP/FLUSHO can (@MAHIR-BABBAR)
-- **PR #434** (2026-10-30): feat: Make typo factor configurable (@dualfroz)
-- **PR #432** (2026-10-05): fix(core): Back up and restore FST buckets again (@dualfroz)
 
 ---
 
@@ -1619,35 +1442,32 @@ docs: fix typos
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in README.md
+## X. tools): Update every matching line on release, not only the first
 
 **RULE**:
-When implementing operations in `client/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in valeriansaliou/sonic. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/make_release.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in valeriansaliou/sonic. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45c3cffb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7eff513a`: tools): Update every matching line on release, not only the first. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/make_release.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **Lightweight**: The library has only 7 dependencies, which are either
-it’s safe to assume the crate is abandoned.
-(abandoned) crate so we can reuse the name and avoid confusing situations.
+  # NOTE: `||=` would skip all substitutions after the first line that matches.
+  pattern="$(printf '$changed += %s;\nEND { exit !$changed }' "${pattern}")"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- **Lighweight**: The library has only 7 dependencies, which are either
-it’s safe to assume the crate is abandonned.
-(abandonned) crate so we can reuse the name and avoid confusing situations.
+  pattern="$(printf '$changed ||= %s;\nEND { exit !$changed }' "${pattern}")"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45c3cffb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7eff513a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

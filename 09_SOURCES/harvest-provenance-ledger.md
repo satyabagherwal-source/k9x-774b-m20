@@ -23442,3 +23442,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-medgemma-2-26b-a4b-it` | `https://huggingface.co/google/medgemma-2-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2027-01-01T16:44:37.121Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `b840c7f7` | Multi-dimensional audit evidence | 2027-01-01T16:44:49.789Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `9e55debc` | Multi-dimensional audit evidence | 2027-01-01T16:44:52.539Z |
+| `learn-huggingface-qwen-qwen4-35b-a3b` | `https://huggingface.co/Qwen/Qwen4-35B-A3B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2027-01-01T17:04:32.995Z |
+| `learn-github-valeriansaliou-sonic` | `https://github.com/valeriansaliou/sonic` | `25b4dc59` | Multi-dimensional audit evidence | 2027-01-01T17:04:47.531Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c7495115` | Multi-dimensional audit evidence | 2027-01-01T17:04:50.248Z |

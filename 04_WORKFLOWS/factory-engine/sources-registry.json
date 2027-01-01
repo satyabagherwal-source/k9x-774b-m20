@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T16:44:56.670Z",
-    "lastVerified": "2027-01-01T16:44:56.670Z",
+    "lastChecked": "2027-01-01T17:04:55.176Z",
+    "lastVerified": "2027-01-01T17:04:55.176Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -341,12 +341,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T15:59:08.333Z",
-    "lastVerified": "2027-01-01T15:59:08.333Z",
+    "lastChecked": "2027-01-01T17:04:47.679Z",
+    "lastVerified": "2027-01-01T17:04:47.679Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "4bc014fd188d05856faa61fe7c1e0f22e4441d9545d339859418e353b220e48a",
+    "contentHash": "5c3aaf253746134ff6116872dd2868b60d345703ba856b9f45e79336cb1a8a84",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1467,18 +1467,28 @@
     "lastVerified": "2027-01-01T15:06:26.814Z"
   },
   "valeriansaliou-sonic": {
-    "name": "sonic",
+    "name": "valeriansaliou/sonic",
     "officialUrl": "https://github.com/valeriansaliou/sonic",
-    "lastChecked": "2026-12-31T05:01:28.858Z",
-    "revisionIdentifier": "45c3cffb",
-    "lastVerified": "2026-12-31T05:01:28.858Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2027-01-01T17:04:45.086Z",
+    "lastVerified": "2027-01-01T17:04:45.086Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-valeriansaliou-sonic",
+    "contentHash": "b5204a469434641fea55b5786ae890227217918e28f8f06512ad8ace005e3bb0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "googleworkspace-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/googleworkspace/cli",
-    "lastChecked": "2026-12-30T17:37:33.475Z",
+    "lastChecked": "2027-01-01T17:04:29.123Z",
     "revisionIdentifier": "a03c82b8",
-    "lastVerified": "2026-12-30T17:37:33.475Z"
+    "lastVerified": "2027-01-01T17:04:29.123Z"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -2029,9 +2039,9 @@
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
-    "lastChecked": "2027-01-01T07:07:54.877Z",
+    "lastChecked": "2027-01-01T17:04:39.090Z",
     "revisionIdentifier": "de08ba54",
-    "lastVerified": "2027-01-01T07:07:54.877Z"
+    "lastVerified": "2027-01-01T17:04:39.090Z"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -4588,9 +4598,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-31T08:45:01.759Z",
+    "lastChecked": "2027-01-01T17:04:36.609Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-31T08:45:01.759Z"
+    "lastVerified": "2027-01-01T17:04:36.609Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -9679,9 +9689,9 @@
   "productdevbook-port-killer": {
     "name": "port-killer",
     "officialUrl": "https://github.com/productdevbook/port-killer",
-    "lastChecked": "2026-12-28T16:34:07.313Z",
+    "lastChecked": "2027-01-01T17:04:34.612Z",
     "revisionIdentifier": "2209b0fd",
-    "lastVerified": "2026-12-28T16:34:07.313Z"
+    "lastVerified": "2027-01-01T17:04:34.612Z"
   },
   "lokoe-mehdi-scouter": {
     "name": "scouter",
@@ -16295,6 +16305,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
     "contentHash": "f8947d1d15e2ebeb34774d07e72473ca03a9ec827d38cee4f8fc6fb37610a030",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen4-35b-a3b": {
+    "name": "Qwen/Qwen4-35B-A3B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T17:04:31.651Z",
+    "lastVerified": "2027-01-01T17:04:31.651Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
+    "contentHash": "52668e36c21bac33886ebb5aa1c603be7c407a9f408e0df7a7002b433d46cd19",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

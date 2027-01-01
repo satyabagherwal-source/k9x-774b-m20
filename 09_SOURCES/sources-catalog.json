@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "5c072b92",
+    "sourceVersion": "c7495115",
     "license": "Apache-2.0",
-    "contentHash": "4bc014fd188d05856faa61fe7c1e0f22e4441d9545d339859418e353b220e48a",
-    "lastHarvestedAt": "2027-01-01T15:59:10.358Z",
+    "contentHash": "5c3aaf253746134ff6116872dd2868b60d345703ba856b9f45e79336cb1a8a84",
+    "lastHarvestedAt": "2027-01-01T17:04:50.248Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7203,10 +7203,10 @@
     "repository": "valeriansaliou/sonic",
     "platform": "github",
     "sourceUrl": "https://github.com/valeriansaliou/sonic",
-    "sourceVersion": "45c3cffb",
+    "sourceVersion": "25b4dc59",
     "license": "MPL-2.0",
-    "contentHash": "3fab10e2dde93077f1de93dfa269510f3ff2073825abe7952319a048fddc3ab1",
-    "lastHarvestedAt": "2026-12-07T06:10:17.766Z",
+    "contentHash": "b5204a469434641fea55b5786ae890227217918e28f8f06512ad8ace005e3bb0",
+    "lastHarvestedAt": "2027-01-01T17:04:47.531Z",
     "learningId": "learn-github-valeriansaliou-sonic"
   },
   "bgreenwell-doxx": {
@@ -14085,8 +14085,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
     "sourceVersion": "hf-qwen-qwen4-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "9f85ed33cf221dc049fb75a5f9ad164c73823bfccca7425f44f7696c66804b70",
-    "lastHarvestedAt": "2026-12-18T07:19:25.823Z",
+    "contentHash": "52668e36c21bac33886ebb5aa1c603be7c407a9f408e0df7a7002b433d46cd19",
+    "lastHarvestedAt": "2027-01-01T17:04:32.995Z",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b"
   },
   "hf-unsloth-qwen4-35b-a3b-gguf": {

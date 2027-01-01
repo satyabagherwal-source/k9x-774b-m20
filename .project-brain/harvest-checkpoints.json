@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T16:44:52.548Z",
+  "last_updated": "2027-01-01T17:04:50.262Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "4bc014fd188d05856faa61fe7c1e0f22e4441d9545d339859418e353b220e48a",
-      "verified_at": "2027-01-01T15:59:10.367Z",
+      "content_hash": "5c3aaf253746134ff6116872dd2868b60d345703ba856b9f45e79336cb1a8a84",
+      "verified_at": "2027-01-01T17:04:50.261Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T15:59:10.367Z"
+      "last_updated": "2027-01-01T17:04:50.261Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10852,14 +10852,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-valeriansaliou-sonic",
-      "content_hash": "3fab10e2dde93077f1de93dfa269510f3ff2073825abe7952319a048fddc3ab1",
-      "verified_at": "2026-12-07T06:10:17.778Z",
+      "content_hash": "b5204a469434641fea55b5786ae890227217918e28f8f06512ad8ace005e3bb0",
+      "verified_at": "2027-01-01T17:04:47.544Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T06:10:17.778Z"
+      "last_updated": "2027-01-01T17:04:47.544Z"
     },
     "bgreenwell/doxx": {
       "repository": "bgreenwell/doxx",
@@ -21292,14 +21292,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen4-35b-a3b",
-      "content_hash": "9f85ed33cf221dc049fb75a5f9ad164c73823bfccca7425f44f7696c66804b70",
-      "verified_at": "2026-12-18T07:19:25.841Z",
+      "content_hash": "52668e36c21bac33886ebb5aa1c603be7c407a9f408e0df7a7002b433d46cd19",
+      "verified_at": "2027-01-01T17:04:33.009Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T07:19:25.841Z"
+      "last_updated": "2027-01-01T17:04:33.009Z"
     },
     "unsloth/Qwen4-35B-A3B-GGUF": {
       "repository": "unsloth/Qwen4-35B-A3B-GGUF",
