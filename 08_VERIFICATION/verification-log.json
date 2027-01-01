@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-YV36",
-    "timestamp": "2026-12-30T01:13:45.954Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "fb01902faf50c0daff5af1da7fa8e4087db6f6a963e5a907ceb4a7d46073b9d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-YVU1",
-    "timestamp": "2026-12-30T01:13:46.921Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "57472675d3db610d9449bdbd0328f3a214ad4890b3ef02e474eb24f216262d6c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-KRAO",
-    "timestamp": "2026-12-30T01:30:47.472Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "197a1aaed8cb8e75fa3175dfbf4931e24f3aefeb41ea37538eef17ab8595f378",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-KV3C",
     "timestamp": "2026-12-30T01:30:52.392Z",
     "repository": "makecindy/cindy",
@@ -7490,6 +7445,51 @@
     "repository": "zeromicro/go-zero",
     "learningId": "learn-github-zeromicro-go-zero",
     "contentHash": "5ffde45b158e6c5812023b6954e75e1e2f091af63f2b2809c707d38e9e94ac7c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-TTEL",
+    "timestamp": "2027-01-01T02:09:10.173Z",
+    "repository": "inclusionAI/LingSante-3.1-flash",
+    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
+    "contentHash": "9e9af458163bf3d64e44d59ed35551e5e790b87daa2f775322c7a84b3d65424f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-U78M",
+    "timestamp": "2027-01-01T02:09:28.102Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "2c98031b75d9ef84b0a18b409f9a76f18b986e8ba98fc35ec4f49f653e6a6ccb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-U7FB",
+    "timestamp": "2027-01-01T02:09:28.343Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "9e04290eefb2d6dd5c971774cb26b35cd93f6c04783dffad5859a137418cb1fb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

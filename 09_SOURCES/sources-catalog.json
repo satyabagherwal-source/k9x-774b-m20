@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "39a937a2",
+    "sourceVersion": "57c5dacc",
     "license": "Apache-2.0",
-    "contentHash": "6a428589bfaf17c1b78389d5973ad767c83684df18e40b72f99e30746ff5783b",
-    "lastHarvestedAt": "2026-12-31T23:49:08.534Z",
+    "contentHash": "9e04290eefb2d6dd5c971774cb26b35cd93f6c04783dffad5859a137418cb1fb",
+    "lastHarvestedAt": "2027-01-01T02:09:28.350Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "252eec47",
+    "sourceVersion": "a1d0853a",
     "license": "NOASSERTION",
-    "contentHash": "361dd4a956e0df3022ee15b6e98d42293a94e0c2ff2673edad061008e3c4b151",
-    "lastHarvestedAt": "2026-12-30T15:08:15.269Z",
+    "contentHash": "2c98031b75d9ef84b0a18b409f9a76f18b986e8ba98fc35ec4f49f653e6a6ccb",
+    "lastHarvestedAt": "2027-01-01T02:09:28.170Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -13255,8 +13255,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-flash",
     "license": "Open-Source",
-    "contentHash": "1f9861de838fe8cc97dc868be572f02a87a635f77204ce4cc0b23c300e22a38c",
-    "lastHarvestedAt": "2026-12-17T20:12:37.420Z",
+    "contentHash": "9e9af458163bf3d64e44d59ed35551e5e790b87daa2f775322c7a84b3d65424f",
+    "lastHarvestedAt": "2027-01-01T02:09:10.180Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash"
   },
   "fei-craft-ds-bot": {

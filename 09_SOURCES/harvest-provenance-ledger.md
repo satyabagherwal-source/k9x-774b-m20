@@ -23276,3 +23276,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-4b-instruct-2507` | `https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2027-01-01T01:53:02.234Z |
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `1b8ffe78` | Multi-dimensional audit evidence | 2027-01-01T01:53:05.568Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `735b5b1e` | Multi-dimensional audit evidence | 2027-01-01T01:53:12.555Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-flash` | `https://huggingface.co/inclusionAI/LingSante-3.1-flash` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-01T02:09:10.180Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `a1d0853a` | Multi-dimensional audit evidence | 2027-01-01T02:09:28.170Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `57c5dacc` | Multi-dimensional audit evidence | 2027-01-01T02:09:28.350Z |

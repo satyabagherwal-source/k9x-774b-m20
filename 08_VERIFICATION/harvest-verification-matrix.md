@@ -23243,3 +23243,6 @@
 | `CYCLE-20270101-92J7` | `2027-01-01T01:53:02.227Z` | `Qwen/Qwen3-4B-Instruct-2507` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-instruct-2507-learnings.md` | Yes (`053d1dc1...`) |
 | `CYCLE-20270101-953R` | `2027-01-01T01:53:05.559Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16871` | Yes (`bbbaef7f...`) |
 | `CYCLE-20270101-9AHW` | `2027-01-01T01:53:12.548Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16872` | Yes (`5ffde45b...`) |
+| `CYCLE-20270101-TTEL` | `2027-01-01T02:09:10.173Z` | `inclusionAI/LingSante-3.1-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md` | Yes (`9e9af458...`) |
+| `CYCLE-20270101-U78M` | `2027-01-01T02:09:28.102Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16873` | Yes (`2c98031b...`) |
+| `CYCLE-20270101-U7FB` | `2027-01-01T02:09:28.343Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16874` | Yes (`9e04290e...`) |

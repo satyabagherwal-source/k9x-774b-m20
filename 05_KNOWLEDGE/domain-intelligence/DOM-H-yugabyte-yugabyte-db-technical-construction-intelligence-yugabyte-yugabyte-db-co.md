@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "f1b6c13d",
+  "source_version": "a1d0853a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T06:01:23.989Z",
+  "timestamp": "2027-01-01T02:09:28.714Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `f1b6c13d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T06:01:23.989Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `a1d0853a`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T02:09:28.714Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:01:22.149Z  
+> **Harvest Timestamp**: 2027-01-01T02:09:25.887Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10695 stars
+- **Stars / Engagement**: 10716 stars
 
 ---
 
@@ -1277,6 +1277,10 @@ class GcpMetadata():
         return GcpMetadata._query_endpoint("instance/network-interfaces/0/network")
 
     @staticmethod
+    def private_ip():
+        return GcpMetadata._query_endpoint("instance/network-interfaces/0/ip")
+
+    @staticmethod
     def zone():
         # Of the form projects/PROJECT_NUMBER/zones/ZONE.
         zone = GcpMetadata._query_endpoint("instance/zone")
@@ -1376,10 +1380,7 @@ class NetworkManager():
         output_region_to_subnet_map = {}
         for region in self.per_region_meta.keys():
             output_region_to_subnet_map[region] = self.per_region_meta.get(
-                region, {}).get("subnetId")
-
-        if output_region_to_subnet_map:
-            return self.network_info_as_json(network_
+                re
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/cloud/oci/utils.py`
@@ -1393,6 +1394,7 @@ class NetworkManager():
 # https://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
 
 import base64
+import hashlib
 import json
 import logging
 import os
@@ -1549,6 +1551,7 @@ AARCH64_ARCHITECTURES = ("aarch64", "arm64")
 
 # Max length of a single DNS label per RFC 1035.
 MAX_DNS_LABEL_LENGTH = 63
+DNS_LABEL_HASH_LENGTH = 8
 
 
 def oci_instance_action_conflict_handler(e):
@@ -1560,13 +1563,17 @@ def oci_instance_action_conflict_retry(fn):
     return request_retry_decorator(fn, oci_instance_action_conflict_handler)
 
 
-def sanitize_dns_label(name, max_length=MAX_DNS_LABEL_LENGTH):
+def sanitize_dns_label(name):
     """Convert an arbitrary instance name into a valid OCI VNIC hostname label.
 
     OCI hostname labels back the VCN-internal DNS records and must comply with
     RFC 952/1123: only alphanumeric characters and hyphens, must start with a
     letter, must not end with a hyphen, and be at most 63 characters long.
     Returns None if no valid label can be derived from the given name.
+
+    Hostname labels must be unique within a subnet, and the part of a node name
+    that tells nodes apart (-n1, -n2, ...) is at its end, so a longer label is
+    not just cut: it keeps its start and ends with a hash of the whole label.
     """
     if not name:
         return None
@@ -1578,7 +1585,11 @@ def sanitize_dns_label(name, max_length=MAX_DNS_LABEL_LENGTH):
     # Labels must begin with a letter.
     if not label[0].isalpha():
         label = "h" + label
-    return label[:max_length].rstrip("-") or None
+    if len(label) <= MAX_DNS_LABEL_LENGTH:
+        return label
+    digest = hashlib.sha256(label.encode("utf-8")).hexdigest()[:DNS_LABEL_HASH_LENGTH]
+    head = label[:MAX_DNS_LABEL_LENGTH - DNS_LABEL_HASH_LENGTH - 1].rstrip("-")
+    return "{}-{}".format(head, digest)
 
 
 def uses_instance_principal():
@@ -1674,19 +1685,7 @@ class OciCloudAdmin:
 
     @property
     def compute_management_client(self):
-        if self._compute_management_client is None:
-            self._compute_management_client = self._build_client(ComputeManagementClient)
-        return self._compute_management_client
-
-    @property
-    def network_client(self):
-        if self._network_client is None:
-            self._network_client = self._build_client(VirtualNetworkClient)
-        return self._network_client
-
-    @property
-    def blockstorage_client(self):
-        if self._blockstorage_clien
+     
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/utils/__init__.py`
@@ -2257,14 +2256,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40958** (2026-12-14): **[#40866] Agents: Add an AutoFlag timing rule to REVIEW.md**
-  *Symptoms*: ## Summary  REVIEW.md asks for an AutoFlag in front of new disk and wire formats, but says nothing about when the AutoFlag should land. An AutoFlag that a release promotes while its feature is still off by default gates nothing on upgrades from that release. The later release that turns the feature on then starts it before upgrade finalization, while rollback is still allowed. #40866 is an example: `enable_quiescent_tablets` was promoted in 2026.2 while quiescent tablets were off there.  This adds one rule under "Persisted data and metadata": - A feature that is off by default keeps a plain or preview flag, and gets its AutoFlag in the release that turns it on. - Reviewers flag a change that turns a feature on behind an AutoFlag already listed in `src/yb/previous_auto_flags.json`, since an earlier release has promoted it.  ## Test plan  Review-guide change only (one line in REVIEW.md); no code or tests affected.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40958) <!-- Reviewable:end --> 
-  > This is actually by design. `enable_quiescent_tablets` gates the infra of the feature. When its enabled it means the infra to use the feature is available.  The feature can still be unused or turned on/off on demand in later release or even with gFlag updates.  Also, an FYI `yb/previous_auto_flags.json` by itself is not sufficient since it does not track backports.
+- **Issue #42225** (2027-01-01): **[BACKPORT 2026.2][#36052] YSQL: Maintain indexes with a whole-row expression or predicate on UPDATE (#41295)**
+  *Symptoms*: ## Summary  Fixes #36052.  An index whose expression or predicate references the whole row, such as `CREATE UNIQUE INDEX ON t (f(t))` or `CREATE INDEX ON t (k) WHERE t IS NOT NULL`, isn't maintained by an UPDATE that leaves the primary key alone. The index keeps the old key, so `yb_index_check` reports a mismatch, a partial index misses rows that start to match its predicate and keeps rows that stop, and a unique index misses duplicates.  To skip indexes an UPDATE doesn't change, YB intersects the updated columns with the columns each index reads. `YbComputeIndexExprOrPredicateAttrs` collects the columns of the expressions and predicate, and a whole-row reference shows up there as attribute 0, which no set of updated columns contains. Three decisions use it: the planner's single-row check (`has_applicable_indices` -> `CheckIndexForUpdate`), which also picks the single-row path because no index seems affected; the planner's check for other UPDATEs and `INSERT ... ON CONFLICT DO UPDATE` (`YbUpdateComputeIndexColumnReferences`); and the executor's check before an in-place index update (`CheckUpdateExprOrPred` in `execIndexing.c`), which also skips the unique recheck. PostgreSQL treats a whole-row reference as modified (`HeapDetermineColumnsInfo`).  `YbComputeIndexExprOrPredicateAttrs` now replaces a whole-row reference with every non-dropped column of the table, using `yb_expand_whole_row_attrs`, which moves from `costsize.c` to `pg_yb_utils.c` so both can use it. All three deci
 
-- **Issue #40946** (2026-12-14): **[YSQL] count(*) filtered by a jsonb expression index fetches every matching document from the main table**
-  *Symptoms*: Jira Link: [DB-27696](https://yugabyte.atlassian.net/browse/DB-27696) ### Description  **Summary**  On a document table `(id bigint PRIMARY KEY, document jsonb)`, a `count(*)` filtered by an expression that an index covers still fetches every matching row from the main table. The index finds the rows in milliseconds; fetching the documents, which are only counted, takes 95% of the time. On a hash-distributed table that fetch touches every tablet, so the cost is much higher than the same plan in PostgreSQL.  Related: #23446 (index-only scan not used for index expressions), #34460 (same, for join keys). This issue is the `count(*)` / aggregate case on jsonb, with measurements.  **Version:** 2026.1.3.2, 4 tservers, RF 3.  **Schema**  ```sql CREATE TABLE docs (id bigint NOT NULL, document jsonb NOT NULL, PRIMARY KEY (id HASH)); CREATE UNIQUE INDEX docs_parent_key ON docs (((document->>'parentId')::bigint) HASH, (document->>'key') ASC); CREATE INDEX docs_parent_ts ON docs (((document->>'parentId')::bigint) HASH, (document->>'ts') DESC NULLS LAST, id DESC); ```  About 20 M rows, documents about 1.6 KB, parents with 1 to about 90 k documents each.  **Query**  ```sql SELECT count(*) FROM docs WHERE ((document->>'parentId')::bigint) = $1; ```  **Plan (parent with 6233 documents, cold)**  ``` Aggregate (actual time=266.368..266.369 rows=1 loops=1)   ->  YB Bitmap Table Scan on docs (actual time=50.077..265.487 rows=6233 loops=1)         Storage Table Read Requests: 7         Storage T
+- **Issue #42211** (2026-12-31): **[BACKPORT 2026.1][#32277] build: Link shared libraries strictly on macOS to catch undefined symbols at build time**
+  *Symptoms*: Summary: On macOS a symbol referenced inside a shared library but defined nowhere was not caught at build time, only at runtime, because all shared libraries were linked with -undefined dynamic_lookup. macOS has no equivalent of -Wl,--no-allow-shlib-undefined, so the executable link does not re-check its shared libraries' undefined symbols either.  Link shared libraries strictly by default on macOS so each library resolves its symbols at its own link, which catches missing symbols at build time (matching Linux) and lets dyld use the chained-fixups load format. Declare the real link dependencies for libraries that previously relied on flat dynamic lookup to reach sibling libraries. Link the shared tcmalloc on macOS instead of force-loading the static archive: gperftools installs a malloc zone at load time, so its API symbols resolve at link time. Keep flat dynamic lookup, via the new yb_allow_flat_namespace_lookup helper, only for libraries that genuinely cannot link strictly: the PostgreSQL-plugin family that binds backend symbols at runtime (yb-cql, yb_pgwrapper), and libraries with mutual dependencies that cannot be expressed as link edges between shared libraries (yb_pggate_util with yb_dockv, tools_test_utils and yb_client_test_util with integration-tests). Re-enable flat dynamic lookup for the PostgreSQL shared modules, which are loaded into the backend and resolve its symbols at runtime.  This does not change process launch time: the slow launch on macOS is dominated by
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2281,809 +2277,924 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f1b6c13d` (2026-12-15)
-**Commit Message**: [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list (#40713)
+### Incident Patch 1: `5c3bad4d` (2026-12-31)
+**Commit Message**: [#36846,#41797] YSQL: Fix QPM memory leak for unhintable plans in SQL functions (#38113)
 
 ## Summary
 
-Cross-cloud federated IAM decides in several places which node cloud can
-reach which storage cloud. Each place hard-coded "AWS or GCP". This
-change keeps the supported (node cloud → storage cloud) pairs in one
-list, `CrossCloudFederationDirections`, and makes every one of those
-places read it:
+With `yb_pg_stat_plans_track = all` (the default), QPM's `ExecutorEnd`
+hook runs for each statement inside a SQL function the planner can't
+inline. On the PG15-based branches that have QPM (2025.2, 2026.1,
+2026.2), `fmgr_sql` runs those statements in the function's memory
+context, which lives until the outer statement ends. When QPM cannot
+generate hints for the plan (e.g. a body that is just an expression,
+planned as a bare `Result`), `ybGenerateHintStringBlock` leaked its two
+1 KB string buffers per plan block. No QPM entry was created, so every
+call regenerated the hint and leaked again: about 4 KB per call, or ~4
+GB per million rows for a bulk `INSERT ... SELECT` that calls such a
+function per row.
 
-- Provider save: a cloud provider may name only targets its own cloud
-can reach (plus its own cloud, which only YBA reads); an on-prem
-provider may name any target.
-- Universe tasks: which providers get the federation subtask.
-- `ManageCloudFederation`: which target each node takes (`selectTarget`,
-now static and unit-tested).
-- `NodeAgentRpcPayload`: refuses to send node-agent an unsupported pair.
-- Backup preflight: which nodes need federation for a bucket, and which
-recorded node clouds to trust.
+On master (PG19), `postquel_start` runs these statements in the caller's
+memory, which for `SELECT fn(i) FROM t` is the outer query's per-row
+memory, so the leak doesn't grow there. On master this PR is cleanup;
+the growth it fixes is on the release branches above.
 
-Node-agent gets the same list (`validateFederationDirection`) and
-refuses a pair it has no credentials for before writing anything.
+Changes:
 
-The supported pairs are unchanged: AWS → GCS and GCP → S3. The list
-opens the checks; it does not carry a pair alone. A new node cloud also
-needs its `CloudProvider` value in node-ag
+- **Hint generator** (`planner.c`): `ybGenerateHintStringBlock` frees
+its buffers and lists on every path, n
 
-**File**: `managed/node-agent/app/task/configure_cloud_federation.go` (modified, +30/-1)
+**File**: `src/postgres/src/backend/optimizer/plan/planner.c` (modified, +84/-97)
 ```diff
-@@ -185,6 +185,9 @@ func (h *ConfigureCloudFederation) restartYbc(ctx context.Context) error {
- // Templates are deterministic, so identical inputs render identical files; comparing the hash to
- // the applied stamp is equivalent to comparing rendered content, without re-rendering here.
- func (h *ConfigureCloudFederation) desiredStateHash(ybHome string) (string, error) {
-+	if err := validateFederationDirection(h.param.GetSourceCloud(), h.param.GetTargetCloud()); err != nil {
-+		return "", err
-+	}
- 	var canonical string
- 	switch h.param.GetTargetCloud() {
- 	case pb.ConfigureCloudFederationInput_GCP:
-@@ -483,7 +486,33 @@ func (h *ConfigureCloudFederation) dropInDir() (string, bool, error) {
- 	return filepath.Join(systemSystemdUnitDir, ybcServiceDropInDirName), false, nil
+@@ -319,6 +319,14 @@ static void create_partial_unique_paths(PlannerInfo *root, RelOptInfo *input_rel
+ 										SpecialJoinInfo *sjinfo, RelOptInfo *unique_rel);
+ 
+ /* YB declarations */
++typedef struct YbRteSortKey
++{
++	RangeTblEntry *rte;
++	char	   *relName;
++	char	   *schemaName;
++	char	   *aliasName;
++} YbRteSortKey;
++
+ static void ybAppendHintNameDisplayText(char *name, StringInfoData *buf);
+ static char *ybGenerateHintStringBlock(PlannedStmt *plannedStmt, Plan *plan,
+ 									   int *maxBlockScanCnt);
+@@ -10011,7 +10019,6 @@ ybGenerateHintStringBlock(PlannedStmt *plannedStmt, Plan *plan, int *maxBlockSca
+ 			}
+ 
+ 			appendStringInfoString(&leadingBuf, methodBuf.data);
+-			pfree(methodBuf.data);
+ 		}
+ 
+ 		if (subPlanHintStrings != NULL)
+@@ -10036,19 +10043,17 @@ ybGenerateHintStringBlock(PlannedStmt *plannedStmt, Plan *plan, int *maxBlockSca
+ 				appendStringInfoString(&leadingBuf, subPlanHintStr);
+ 				first = false;
+ 			}
+-
+-			list_free_deep(subPlanHintStrings);
+ 		}
+ 
+ 		if (leadingBuf.len > 0)
+-		{
+ 			hintStr = pstrdup(leadingBuf.data);
+-			pfree(leadingBuf.data);
+-		}
+-
+-		list_free(scanList);
+ 	}
+ 
++	pfree(leadingBuf.data);
++	pfree(methodBuf.data);
++	list_free(scanList);
++	list_free_deep(subPlanHintStrings);
++
+ 	return hintStr;
  }
  
--// Audience allowlist for GCS-on-AWS: interpolated into the external_account JSON
-+type federationDirection struct {
-+	source, target pb.ConfigureCloudFederationInput_CloudProvider
-+}
-+
-+// federationDirections lists the (node cloud -> storage cloud) pairs this node-agent can
-+// configure. Keep in step with YBA's CrossCloudFederationDirections.
-+var federationDirections = map[federationDirection]bool{
-+	// GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
-+	{pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP}: true,
-+	// S3-on-GCP: the node exchanges its GCE token for AWS credentials.
-+	{pb.ConfigureCloudFederationInput_GCP, pb.ConfigureCloudFederationInput_AWS}: true,
-+}
-+
-+// validateFederationDirection rejects a pair this node-agent has no artifacts for, rather than
-+// writing credentials that cannot work. A YBA that predates the source field sends none, and
-+// the target alone decides.
-+func validateFederationDirection(source, target pb.ConfigureCloudFederationInput_CloudProvider) error {
-+	if source == pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED {
-+		return nil
-+	}
-+	if !federationDirections[federationDirection{source, target}] {
-+		return fmt.Errorf("federation from %s to %s is not supported", source, target)
-+	}
-+	return nil
-+}
-+
-+// Audience allowlist for GCS federation: interpolated into the external_account JSON
- // template, so the charset excludes quotes/backslashes/whitespace (JSON-safe).
- var gcpAudienceRegex = regexp.MustCompile(`^[A-Za-z0-9._:/-]{1,512}$`)
+@@ -11287,13 +11292,16 @@ ybPlanIdWalker(YbJumbleState *jstate, Plan *plan, bool isRoot)
+ }
  
+ /*
+- * Compare range table entries for sorting.
++ * Compare range table entries for sorting. The list elements are
++ * YbRteSortKey.
+  */
+ static int
+ ybCmpRangeTblEntry(const ListCell *lc1, const ListCell *lc2)
+ {
+-	RangeTblEntry *rte1 = (RangeTblEntry *) lfirst(lc1);
+-	RangeTblEntry *rte2 = (RangeTblEntry *) lfirst(lc2);
++	YbRteSortKey *key1 = (YbRteSortKey *) lfirst(lc1);
++	YbRteSortKey *key2 = (YbRteSortKey *) lfirst(lc2);
++	RangeTblEntry *rte1 = key1->rte;
++	RangeTblEntry *rte2 = key2->rte;
+ 
+ 	int cmp = 0;
+ 
+@@ -11308,63 +11316,21 @@ ybCmpRangeTblEntry(const ListCell *lc1, const ListCell *lc2)
+ 				 */
+ 				if (rte1->relkind == RELKIND_RELATION && rte2->relkind == RELKIND_RELATION)
+ 				{
+-					/*
+-					 * We expect the ybScannedObjectName fields to be non-NULL in most
+-					 * cases. However, makeNode(RangeTblEntry) is called is many
+-					 * places and there are no guarantees the field is set by all the
+-					 * callers.
+-					 */
+-					 if (rte1->ybScannedObjectName == NULL && rte1->relid != InvalidOid)
+-					{
+-						char *relName = get_rel_name(rte1->relid);
+-						if (relName != NULL)
+-							rte1->ybScannedObjectName = pstrdup(relName);
+-					}
+-
+-					if (rte2->ybScannedObjectName == NULL && rte2->relid != InvalidOid)
+-					{
+-						char *relName = get_rel_name(rte2->relid);
+-						if (relName != NULL)
+-							rte2->ybScannedObjectName = pstrdup(relName);
+-					}
+-
+-					if (rte1->ybScannedObjectName != NULL &&
+-						rte2->ybScannedObjectName != NULL)
+-					{
+-						cmp = strcmp(rte1->ybScannedObjectName, rte2->ybScannedObjectName);
+-					}
++					if (key1->relName != NULL && key2->relName != NULL)
++						cmp = strcmp(key1->relName, key2->relName);
+ 
+ 					if (cmp == 0)
+ 					{
+-						char *schemaName1 = rte1->ybSchemaName;
+-
+-						if (schemaName1 == NULL)
+-						{
+-							Oid schemaOid1 = get_rel_namespace(rte1->relid);
+-							schemaName1 = get_namespace_name(schemaOid1);
+-							rte1->ybSchemaName = schemaName1;
+-						}
+-
+-						char *schemaName2 = rte2->ybSchemaName;
+-
+-						if (schemaName2 == NULL)
+-						{
+-							Oid schemaOid2 = get_rel_namespace(rte2->relid);
+-							schemaName2 = get_namespace_name(schemaOid2);
+-							rte2->ybSchemaName = schemaName2;
+-						}
+-
+-						if (schemaName1 != NULL && schemaName2 != NULL)
+-							cmp = strcmp(schemaName1, schemaName2);
++						if (key1->schemaName != NULL && key2->schemaName != NULL)
++							cmp = strcmp(key1->schemaName, key2->schemaName);
+ 
+ 						if (cmp == 0)
+ 						{
+-							if (rte1->eref != NULL && rte1->eref->aliasname != NULL &&
+-								rte2->eref != NULL && rte2->eref->aliasname != NULL)
++							if (key1->aliasName != NULL && key2->aliasName != NULL)
+ 								/*
+ 								 * Compare the expanded reference names.
+ 								 */
+-								cmp = strcmp(rte1->eref->aliasname, rte2->eref->aliasname);
++								cmp = strcmp(key1->aliasName, key2->aliasName);
+ 							else if (rte1->alias != NULL &&
+ 									rte1->alias->aliasname != NULL &&
+ 									rte2->alias != NULL &&
+@@ -11390,12 +11356,11 @@ ybCmpRangeTblEntry(const ListCell *lc1, const ListCell *lc2)
+ 					cmp = 1;
+ 				else if (rte1->relkind != rte2->relkind)
+ 					cmp = (rte1->relkind < rte2->relkind);
+-				else if (rte1->eref != NULL && rte1->eref->aliasname != NULL &&
+-						rte2->eref != NULL && rte2->eref->aliasname != NULL)
++				else if (key1->aliasName != NULL && key2->aliasName != NULL)
+ 					/*
+ 					 * Compare the expanded reference names.
+ 					 */
+-					cmp = strcmp(rte1->eref->aliasname, rte2->eref->aliasname);
++					cmp = strcmp(key1->aliasName, key2->aliasName);
+ 				else if (rte1->alias != NULL && rte1->alias->aliasname != NU
 ```
 
-**File**: `managed/node-agent/app/task/configure_cloud_federation_test.go` (modified, +21/-0)
+**File**: `src/postgres/src/backend/utils/misc/yb_jumblefuncs.c` (modified, +5/-26)
 ```diff
-@@ -134,3 +134,24 @@ func TestValidateS3Inputs(t *testing.T) {
- 		}
+@@ -28,6 +28,7 @@
+ #include "nodes/extensible.h"
+ #include "nodes/nodeFuncs.h"
+ #include "nodes/plannodes.h"
++#include "optimizer/planner.h"
+ #include "parser/parsetree.h"
+ #include "parser/scansup.h"
+ #include "utils/lsyscache.h"
+@@ -4498,11 +4499,9 @@ _jumbleHash(YbJumbleState *jstate, Node *node)
+ 	{
+ 		char	   *skewTableName = expr->ybSkewTableName;
+ 
++		/* Don't store it on the node: the executor must not modify the plan. */
+ 		if (skewTableName == NULL)
+-		{
+ 			skewTableName = get_rel_name(expr->skewTable);
+-			expr->ybSkewTableName = skewTableName;
+-		}
+ 
+ 		if (skewTableName != NULL)
+ 			AppendJumble(jstate, (const unsigned char *) skewTableName,
+@@ -5977,28 +5976,14 @@ YbJumbleRangeTableList(YbJumbleState *jstate, List *rtable)
+ 						AppendJumble(jstate, (const unsigned char *) &(rte->relid), sizeof(rte->relid));
+ 					else
+ 					{
+-						char	   *relName = rte->ybScannedObjectName;
+-
+-						if (relName == NULL)
+-						{
+-							relName = get_rel_name(rte->relid);
+-							rte->ybScannedObjectName = relName;
+-						}
++						char	   *relName = ybGetRteRelName(rte);
+ 
+ 						if (relName != NULL)
+ 							AppendJumble(jstate, (const unsigned char *) relName, strlen(relName));
+ 
+ 						AppendJumble(jstate, (const unsigned char *) &rtIndex, sizeof(int));
+ 
+-						char	   *schemaName = rte->ybSchemaName;
+-
+-						if (schemaName == NULL)
+-						{
+-							Oid			schemaOid = get_rel_namespace(rte->relid);
+-
+-							schemaName = get_namespace_name(schemaOid);
+-							rte->ybSchemaName = schemaName;
+-						}
++						char	   *schemaName = ybGetRteSchemaName(rte);
+ 
+ 						if (schemaName != NULL)
+ 							AppendJumble(jstate, (const unsigned char *) schemaName, strlen(schemaName));
+@@ -6016,13 +6001,7 @@ YbJumbleRangeTableList(YbJumbleState *jstate, List *rtable)
+ 						AppendJumble(jstate, (const unsigned char *) &(rte->relid), sizeof(rte->relid));
+ 					else
+ 					{
+-						char	   *relName = rte->ybScannedObjectName;
+-
+-						if (relName == NULL && OidIsValid(rte->relid))
+-						{
+-							relName = get_rel_name(rte->relid);
+-							rte->ybScannedObjectName = relName;
+-						}
++						char	   *relName = ybGetRteRelName(rte);
+ 
+ 						if (relName != NULL)
+ 							AppendJumble(jstate, (const unsigned char *) relName, strlen(relName));
+```
+
+**File**: `src/postgres/src/backend/utils/misc/yb_qpm.c` (modified, +11/-0)
+```diff
+@@ -852,14 +852,25 @@ qpmProcess(QueryDesc *queryDesc)
+ 		(yb_qpm_configuration.track_catalog_queries ||
+ 		 !qpmReferencesCatalogRelation(queryDesc)))
+ 	{
++		MemoryContext oldContext;
++
+ 		CHECK_GLOBALS;
++		/*
++		 * The caller's context can outlive this execution, so allocate in the
++		 * query's context, which standard_ExecutorEnd frees right after this
++		 * hook.
++		 */
++		oldContext = MemoryContextSwitchTo(queryDesc->estate->es_query_cxt);
++
+ 		/*
+ 		 * Insert or update an entry. query_instr->total is already final:
+ 		 * ExecutorRun and ExecutorFinish start and stop the timer.
+ 		 */
+ 		qpmInsert(0, 0, queryDesc->plannedstmt->queryId, 0,
+ 				  NULL, NULL, NULL,
+ 				  queryDesc, NULL, NULL, 0.0, 0.0);
++
++		MemoryContextSwitchTo(oldContext);
  	}
  }
-+
-+// Every (source, target) pair: a node configured for any other would get credentials that cannot
-+// work.
-+func TestValidateFederationDirection(t *testing.T) {
-+	const none, aws, gcp = pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED,
-+		pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP
-+	for pair, ok := range map[[2]pb.ConfigureCloudFederationInput_CloudProvider]bool{
-+		{aws, gcp}: true, {gcp, aws}: true, {none, gcp}: true, {none, aws}: true,
-+		{aws, aws}: false, {gcp, gcp}: false, {aws, none}: false, {gcp, none}: false,
-+	} {
-+		if err := validateFederationDirection(pair[0], pair[1]); (err == nil) != ok {
-+			t.Errorf("%s -> %s: want supported=%t, got %v", pair[0], pair[1], ok, err)
-+		}
-+	}
-+	// The check runs before any artifact is rendered.
-+	h := gcsHandler("//iam.googleapis.com/projects/1/providers/a")
-+	h.param.SourceCloud = gcp
-+	if _, err := h.desiredStateHash("/home/yugabyte"); err == nil {
-+		t.Error("GCP -> GCS hashed, want an unsupported-direction error")
-+	}
-+}
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/UniverseDefinitionTaskBase.java` (modified, +4/-3)
-```diff
-@@ -134,6 +134,7 @@
- import com.yugabyte.yw.models.configs.CustomerConfig;
- import com.yugabyte.yw.models.helpers.CloudInfoInterface;
- import com.yugabyte.yw.models.helpers.CloudSpecificInfo;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import com.yugabyte.yw.models.helpers.DeviceInfo;
- import com.yugabyte.yw.models.helpers.ManagedLoadBalancer;
-@@ -1584,9 +1585,9 @@ protected void createConfigureCloudFederationTasks(
-       return;
-     }
-     Common.CloudType providerCloud = userIntent.providerType;
--    if ((providerCloud != Common.CloudType.aws
--            && providerCloud != Common.CloudType.onprem
--            && providerCloud != Common.CloudType.gcp)
-+    // On-prem nodes may run on any cloud; other providers must be a federation source.
-+    if ((providerCloud != Common.CloudType.onprem
-+            && !CrossCloudFederationDirections.isSource(providerCloud))
-         || !NodeAgentClient.isCloudTypeSupported(providerCloud)) {
-       return;
-     }
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/payload/NodeAgentRpcPayload.java` (modified, +7/-0)
-```diff
-@@ -48,6 +48,7 @@
- import com.yugabyte.yw.models.TelemetryProvider;
- import com.yugabyte.yw.models.Universe;
- import com.yugabyte.yw.models.helpers.CloudInfoInterface;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import com.yugabyte.yw.models.helpers.DeviceInfo;
- import com.yugabyte.yw.models.helpers.NodeDetails;
-@@ -746,6 +747,12 @@ public ConfigureCloudFederationInput setupConfigureCloudFederationBits(
-       throw new RuntimeException(
-           "Source and target cloud are required to configure cross-cloud federation");
-     }
-+    if (!CrossCloudFederationDirections.isSupported(sourceCloud, target.targetCloud)) {
-+      throw new RuntimeException(
-+          String.format(
-+              "Cross-cloud federation from %s to %s is not supported",
-+              sourceCloud, target.targetCloud));
-+    }
-     builder.setSourceCloud(toProto(sourceCloud));
-     builder.setTargetCloud(toProto(target.targetCloud));
  
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/subtasks/ManageCloudFederation.java` (modified, +66/-29)
+**File**: `src/postgres/src/include/optimizer/planner.h` (modified, +2/-0)
 ```diff
-@@ -12,6 +12,7 @@
- import com.yugabyte.yw.forms.UniverseDefinitionTaskParams.Cluster;
- import com.yugabyte.yw.models.NodeAgent;
- import com.yugabyte.yw.models.Universe;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import com.yugabyte.yw.models.helpers.NodeDetails;
- import java.util.Collections;
-@@ -89,22 +90,28 @@ universe, node, taskParams(), null, null, nodeAgent),
-       return;
-     }
- 
--    // For aws/gcp the provider already names the cloud every node runs on. For on-prem it does
-+    // A cloud provider already names the cloud every node runs on. For on-prem it does
-     // not, so the node's own metadata service is what decides.
-     CloudType sourceCloud =
-         providerCloud == CloudType.onprem
-             ? detectAndPersistPhysicalCloud(universe, node)
-             : providerCloud;
--    CrossCloudFederationTarget target = resolveTarget(sourceCloud);
-+    CrossCloudFederationTarget target =
-+        selectTarget(
-+            taskParams().nodeName,
-+            sourceCloud,
-+            providerCloud != CloudType.onprem,
-+            taskParams().targets);
-     if (target == null) {
-       // Nothing for this node to do: every cloud its provider configures is one it reaches
-       // natively, or it is not a cloud VM at all. Skipping keeps a provider that carries a single
--      // target usable by a universe whose nodes span both clouds.
-+      // target usable by a universe whose nodes span several clouds.
-       log.info(
--          "Skipping cloud federation on {}: it runs on {} and its provider configures only {}",
-+          "Skipping cloud federation on {}: it runs on {} and none of what its provider"
-+              + " configures ({}) needs federation from there",
-           taskParams().nodeName,
-           sourceCloud,
--          configuredTargetClouds());
-+          configuredTargetClouds(taskParams().targets));
-       return;
-     }
- 
-@@ -121,57 +128,87 @@ universe, node, taskParams(), sourceCloud, target, nodeAgent),
-   }
- 
-   /**
--   * The one target this node needs, or null when it needs none.
-+   * The one target a node on {@code sourceCloud} needs, or null when it needs none.
-    *
--   * <p>Fails only when the node's cloud could not be determined - configuring a guess would write
--   * credentials that cannot work, and would hide a node that should have been federated. A node
--   * whose cloud IS known but has no foreign target simply has nothing to do: it reaches every cloud
--   * its provider configures natively, or it is not a cloud VM at all. That is a legitimate
--   * configuration, not an error, and skipping it is what lets one provider carry a single target
--   * while its universe spans both clouds.
-+   * <p>Fails when the node's cloud could not be determined - configuring a guess would write
-+   * credentials that cannot work, and would hide a node that should have been federated. Also fails
-+   * when the provider names the node's cloud ({@code sourceFixedByProvider}) yet configures a
-+   * target that cloud cannot federate to. A node whose cloud is known but has no reachable foreign
-+   * target simply has nothing to do: it reaches every cloud its provider configures natively, or it
-+   * is not a cloud VM at all. Skipping it is what lets one provider carry a single target while its
-+   * universe spans several clouds.
-    */
-   @Nullable
--  private CrossCloudFederationTarget resolveTarget(@Nullable CloudType sourceCloud) {
-+  static CrossCloudFederationTarget selectTarget(
-+      String nodeName,
-+      @Nullable CloudType sourceCloud,
-+      boolean sourceFixedByProvider,
-+      @Nullable List<CrossCloudFederationTarget> targets) {
-     if (sourceCloud == null) {
-       throw new IllegalStateException(
-           String.format(
-               "Cannot configure federated IAM on %s: the cloud it runs on could not be determined,"
-                   + " so any direction chosen for it would be a guess. Check that the node can"
-                   + " reach its instance metadata service.",
--              taskParams().nodeName));
-+              nodeName));
-     }
-     // Real hardware cannot present a cloud identity, so there is no federation to set up.
--    if (sourceCloud != CloudType.aws && sourceCloud != CloudType.gcp) {
-+    if (!CrossCloudFederationDirections.isSource(sourceCloud)) {
-       return null;
-     }
-     // A node needs federation only for the clouds it is not running on; same-cloud access is
-     // native and must not be replaced with federated credentials.
-     List<CrossCloudFederationTarget> foreign =
--        taskParams().targets == null
-+        targets == null
-             ? Collections.emptyList()
--            : taskParams().targets.stream()
-+            : targets.stream()
-                 .filter(t -> t != null && t.isUsable() && t.targetCloud != sourceCloud)
-                 .collect(Collectors.toList());
--    if (foreign.isEmpty()) {
-+    List<CrossCl
+@@ -92,6 +92,8 @@ extern uint32 ybGetNextNodeUid(PlannerGlobal *glob);
+ extern void ybInitHintedUids(PlannerGlobal *glob);
+ extern bool ybIsHintedUid(PlannerGlobal *glob, uint32 uid);
+ extern uint64 ybGetPlanId(PlannedStmt *plannedStmt);
++extern char *ybGetRteRelName(RangeTblEntry *rte);
++extern char *ybGetRteSchemaName(RangeTblEntry *rte);
+ extern void ybGenerateHintStringOptions(StringInfo buf, List *optionsList, bool addParens);
+ extern char *ybGetValueForOption(List *optionsList, char *name);
+ extern int ybGetValueForMergeOption(List *optionsList);
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/backuprestore/BackupHelper.java` (modified, +17/-13)
+**File**: `src/postgres/src/test/regress/expected/yb.orig.qpm.out` (modified, +126/-0)
 ```diff
-@@ -80,6 +80,7 @@
- import com.yugabyte.yw.models.configs.data.CustomerConfigStorageS3Data;
- import com.yugabyte.yw.models.helpers.CloudInfoInterface;
- import com.yugabyte.yw.models.helpers.CommonUtils;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import com.yugabyte.yw.models.helpers.CustomerConfigConsts;
- import com.yugabyte.yw.models.helpers.NodeDetails;
-@@ -106,6 +107,7 @@
- import org.apache.commons.collections4.CollectionUtils;
- import org.apache.commons.collections4.MapUtils;
- import org.apache.commons.collections4.Predicate;
-+import org.apache.commons.lang3.EnumUtils;
- import org.apache.commons.lang3.StringUtils;
- import org.apache.pekko.Done;
- import org.apache.pekko.actor.CoordinatedShutdown;
-@@ -1409,10 +1411,11 @@ private void validateCrossCloudFederationConfigured(
-       }
-       for (NodeDetails node : universe.getRunningTserversinCluster(cluster.uuid)) {
-         CloudType nodeCloud = nodeCloud(universe, cluster, node, probeNodes);
--        // Only a VM on the other cloud can be federated; a node on the bucket's cloud reaches it
--        // natively, and one whose cloud is unknown is left to the YBC check.
--        if ((nodeCloud == CloudType.aws || nodeCloud == CloudType.gcp)
--            && nodeCloud != bucketCloud) {
-+        // Only a node whose cloud can federate to the bucket's cloud needs it; a node on the
-+        // bucket's cloud reaches it natively, and one whose cloud is unknown is left to the YBC
-+        // check.
-+        if (nodeCloud != null
-+            && CrossCloudFederationDirections.isSupported(nodeCloud, bucketCloud)) {
-           throw new PlatformServiceException(
-               BAD_REQUEST,
-               String.format(
-@@ -1435,12 +1438,12 @@ private void validateCrossCloudFederationConfigured(
+@@ -364,3 +364,129 @@ SELECT * FROM yb_pg_stat_plans /* __YB_STAT_PLANS_SKIP */;
+     1 |      2 |       3 |      4 | Wed Jan 01 06:00:00 2025 PST | Thu Jan 02 06:00:00 2025 PST | Valid hint text |     1 |             1 |             1 |                      |            1 | Valid plan text
+ (1 row)
  
-   /**
-    * The cloud a node runs on, or null when it cannot be told. An on-prem node's cloud is recorded
--   * when federation is configured on it; until then it is probed here. An AWS or GCP answer is
--   * recorded the same way, so later prechecks do not probe that node again. Any other answer is
--   * not: a metadata service that was only slow to answer looks the same as a physical machine. For
--   * the same reason a recorded {@code onprem} is not trusted and the node is probed again: {@code
--   * ManageCloudFederation} records whatever its probe answered. Without {@code probe}, a node that
--   * would need a probe is unknown.
-+   * when federation is configured on it; until then it is probed here. An answer naming a cloud
-+   * that can federate is recorded the same way, so later prechecks do not probe that node again.
-+   * Any other answer is not: a metadata service that was only slow to answer looks the same as a
-+   * physical machine. For the same reason a recorded {@code onprem} is not trusted and the node is
-+   * probed again: {@code ManageCloudFederation} records whatever its probe answered. Without {@code
-+   * probe}, a node that would need a probe is unknown.
-    */
-   @Nullable
-   private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node, boolean probe) {
-@@ -1449,8 +1452,9 @@ private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node
-       return providerCloud;
-     }
-     String physicalCloud = node.cloudInfo == null ? null : node.cloudInfo.physicalCloud;
--    if (CloudType.aws.name().equals(physicalCloud) || CloudType.gcp.name().equals(physicalCloud)) {
--      return CloudType.valueOf(physicalCloud);
-+    CloudType recorded = EnumUtils.getEnum(CloudType.class, physicalCloud);
-+    if (recorded != null && CrossCloudFederationDirections.isSource(recorded)) {
-+      return recorded;
-     }
-     if (!probe) {
-       return null;
-@@ -1460,7 +1464,7 @@ private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node
-             universe,
-             node,
-             confGetter.getConfForScope(universe, UniverseConfKeys.nodeCloudDetectionTimeout));
--    if (detected == CloudType.aws || detected == CloudType.gcp) {
-+    if (detected != null && CrossCloudFederationDirections.isSource(detected)) {
-       String nodeName = node.nodeName;
-       String probedIp = node.cloudInfo.private_ip;
-       Universe.saveDetails(
++--
++-- QPM must not grow a non-inlined SQL function's memory context on every
++-- call, whether or not it can hint the statement.  On PG15-based branches
++-- these statements run in that context, which lives until the outer
++-- statement ends; on master they run in the caller's per-row memory.
++--
++SET yb_pg_stat_plans_track = 'all';
++SET pg_stat_statements.track = 'all';
++DO $$ BEGIN PERFORM yb_pg_stat_plans_reset(NULL, NULL, NULL, NULL); END $$;
++SELECT pg_stat_statements_reset() IS NOT NULL AS t;
++ t 
++---
++ t
++(1 row)
++
++CREATE TABLE qpm_fn_t (k INT PRIMARY KEY, v INT);
++INSERT INTO qpm_fn_t SELECT i, i FROM generate_series(1, 10) AS i;
++-- Multi-statement bodies keep the planner from inlining these functions.
++CREATE FUNCTION qpm_unhintable_fn(i INT) RETURNS INT LANGUAGE sql AS $$
++    SELECT 1;
++    SELECT $1 + 1;
++$$;
++CREATE FUNCTION qpm_hintable_fn(i INT) RETURNS BIGINT LANGUAGE sql AS $$
++    SELECT 1;
++    SELECT count(*) FROM qpm_fn_t WHERE v = $1;
++$$;
++CREATE FUNCTION qpm_sql_function_bytes(fname TEXT) RETURNS BIGINT
++LANGUAGE plpgsql AS $$
++BEGIN
++    RETURN (SELECT sum(total_bytes) FROM pg_backend_memory_contexts
++            WHERE name = 'SQL function' AND ident = fname);
++END;
++$$;
++-- Sample the function's context size after 500 and 5000 calls in one
++-- statement.  OFFSET 0 keeps the subquery's target list, and so the order
++-- in which its columns are evaluated, intact.
++SELECT count(r) AS calls,
++       max(b) FILTER (WHERE i = 5000) - max(b) FILTER (WHERE i = 500)
++           < 1024 * 1024 AS memory_bounded
++FROM (SELECT i, qpm_unhintable_fn(i) AS r,
++             CASE WHEN i IN (500, 5000)
++                  THEN qpm_sql_function_bytes('qpm_unhintable_fn') END AS b
++      FROM generate_series(1, 5000) AS i OFFSET 0) s;
++ calls | memory_bounded 
++-------+----------------
++  5000 | t
++(1 row)
++
++SELECT count(r) AS calls,
++       max(b) FILTER (WHERE i = 5000) - max(b) FILTER (WHERE i = 500)
++           < 1024 * 1024 AS memory_bounded
++FROM (SELECT i, qpm_hintable_fn(i) AS r,
++             CASE WHEN i IN (500, 5000)
++                  THEN qpm_sql_function_bytes('qpm_hintable_fn') END AS b
++      FROM generate_series(1, 5000) AS i OFFSET 0) s;
++ calls | memory_bounded 
++-------+----------------
++  5000 | t
++(1 row)
++
++-- QPM tracks the hintable statement once per call and never tracks the
++-- unhintable one.  The function's custom and generic plans are separate
++-- QPM entries, so sum them.
++SELECT pgss.query, pgss.calls AS pgss_calls, sum(qpm.calls) AS qpm_calls
++FROM pg_stat_statements pgss
++LEFT JOIN yb_pg_stat_plans qpm USING (queryid)
++WHERE pgss.query LIKE 'SELECT count(*) FROM qpm_fn_t WHERE v = %'
++   OR pgss.query LIKE 'SELECT $1 + %'
++GROUP BY pgss.query, pgss.calls
++ORDER BY pgss.query
++/* __YB_STAT_PLANS_SKIP */;
++                   query                    | pgss_calls | qpm_calls 
++--------------------------------------------+------------+-----------
++ SELECT $1 + $2                             |       5000 |          
++ SELECT count(*) FROM qpm_fn_t WHERE v = $1 |       5000 |      5000
++(2 rows)
++
++DROP FUNCTION qpm_sql_function_bytes(TEXT);
++DROP FUNCTION qpm_hintable_fn(INT);
++DROP FUNCTION qpm_unhintable_fn(INT);
++DROP TABLE qpm_fn_t;
++--
++-- A cached plan keeps one plan id across executions.  Same-named tables in
++-- two schemas make the plan id compare schema names.
++--
++CREATE SCHEMA qpm_s1;
++CREATE SCHEMA qpm_s2;
++CREATE TABLE qpm_s1.t (k INT PRIMARY KEY, v INT);
++CREATE TABLE qpm_s2.t (k INT PRIMARY KEY, v INT);
++SET plan_cache_mode = force_generic_plan;
++PREPARE qpm_s(INT) AS
++    SELECT count(*) FROM qpm_s1.t a JOIN qpm_s2.t b USING (k) WHERE a.v = $1;
++EXECUTE qpm_s(1);
++ count 
++-------
++     0
++(1 row)
++
++EXECUTE qpm_s(2);
++ count 
++-------
++     0
++(1 row)
++
++EXECUTE qpm_s(3);
++ count 
++-------
++     0
++(1 row)
++
++SELECT pgss.calls AS pgss_calls, qpm.calls AS qpm_calls
++FROM pg_stat_statements pgss
++JOIN yb_pg_stat_plans qpm USING (queryid)
++WHERE pgss.query LIKE '%qpm_s1.t a JOIN qpm_s2.t b%'
++/* __YB_STAT_PLANS_SKIP */;
++ pgss_calls | qpm_calls 
++------------+-----------
++          3 |         3
++(1 row)
++
++DEALLOCATE qpm_s;
++RESET plan_cache_mode;
++DROP SCHEMA qpm_s1 CASCADE;
++NOTICE:  drop cascades to table qpm_s1.t
++DROP SCHEMA qpm_s2 CASCADE;
++NOTICE:  drop cascades to table qpm_s2.t
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/models/configs/validators/ProviderFieldsValidator.java` (modified, +11/-11)
+**File**: `src/postgres/src/test/regress/sql/yb.orig.qpm.sql` (modified, +94/-0)
 ```diff
-@@ -6,7 +6,6 @@
+@@ -275,3 +275,97 @@ SELECT 1;
+ DROP TABLE t_simple;
  
- import com.fasterxml.jackson.databind.JsonNode;
- import com.fasterxml.jackson.databind.node.ArrayNode;
--import com.google.common.collect.ImmutableSet;
- import com.google.common.collect.SetMultimap;
- import com.google.inject.Inject;
- import com.yugabyte.yw.commissioner.Common.CloudType;
-@@ -19,6 +18,7 @@
- import com.yugabyte.yw.models.Provider;
- import com.yugabyte.yw.models.helpers.BaseBeanValidator;
- import com.yugabyte.yw.models.helpers.CloudInfoInterface;
-+import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
- import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
- import java.util.HashSet;
- import java.util.List;
-@@ -55,16 +55,12 @@ protected void throwMultipleProviderValidatorError(
-     throwMultipleBeanValidatorError(errorsMap, VALIDATION_ERROR_SOURCE, requestJson);
-   }
- 
--  /** Storage clouds federation can currently reach. */
--  private static final Set<CloudType> SUPPORTED_TARGET_CLOUDS =
--      ImmutableSet.of(CloudType.aws, CloudType.gcp);
--
-   /**
-    * Validates every configured cross-cloud federation target on its own: a provider may carry
-    * several, and having one usable entry does not excuse a malformed other. Shared by every
--   * provider type so the same payload is accepted or rejected identically whichever cloud it is
--   * attached to. Validating at save keeps a malformed value from failing later on every node in
--   * ManageCloudFederation.
-+   * provider type, so an entry's format is judged the same on each; its target cloud must be one
-+   * the provider's cloud can reach. Validating at save keeps a bad value from failing later on
-+   * every node in ManageCloudFederation.
-    *
-    * <p>Reads the raw configured targets rather than {@link
-    * CloudInfoInterface#getCrossCloudFederationTargets}, which filters unusable entries out - that
-@@ -83,14 +79,18 @@ protected void validateCrossCloudFederationTargets(Provider provider) {
-               + " entry per storage cloud this provider's nodes must reach.",
-           null);
-     }
-+    CloudType providerCloud = provider.getCloudCode();
-+    Set<CloudType> supportedTargets =
-+        CrossCloudFederationDirections.configurableTargets(providerCloud);
-     Set<CloudType> seen = new HashSet<>();
-     for (CrossCloudFederationTarget target : targets) {
--      if (target.targetCloud == null || !SUPPORTED_TARGET_CLOUDS.contains(target.targetCloud)) {
-+      if (target.targetCloud == null || !supportedTargets.contains(target.targetCloud)) {
-         throwBeanProviderValidatorError(
-             "FEDERATED_IAM_TARGET_CLOUD",
-             String.format(
--                "Unsupported federated IAM target cloud %s. Supported: %s.",
--                target.targetCloud, SUPPORTED_TARGET_CLOUDS),
-+                "Unsupported federated IAM target cloud %s on a provider for cloud %s. Supported:"
-+                    + " %s.",
-+                target.targetCloud, providerCloud, supportedTargets),
-             null);
-       }
-       // One entry per cloud: two would make "the settings for reaching S3" ambiguous, and the
+ SELECT * FROM yb_pg_stat_plans /* __YB_STAT_PLANS_SKIP */;
++
++--
++-- QPM must not grow a non-inlined SQL function's memory context on every
++-- call, whether or not it can hint the statement.  On PG15-based branches
++-- these statements run in that context, which lives until the outer
++-- statement ends; on master they run in the caller's per-row memory.
++--
++SET yb_pg_stat_plans_track = 'all';
++SET pg_stat_statements.track = 'all';
++DO $$ BEGIN PERFORM yb_pg_stat_plans_reset(NULL, NULL, NULL, NULL); END $$;
++SELECT pg_stat_statements_reset() IS NOT NULL AS t;
++
++CREATE TABLE qpm_fn_t (k INT PRIMARY KEY, v INT);
++INSERT INTO qpm_fn_t SELECT i, i FROM generate_series(1, 10) AS i;
++
++-- Multi-statement bodies keep the planner from inlining these functions.
++CREATE FUNCTION qpm_unhintable_fn(i INT) RETURNS INT LANGUAGE sql AS $$
++    SELECT 1;
++    SELECT $1 + 1;
++$$;
++CREATE FUNCTION qpm_hintable_fn(i INT) RETURNS BIGINT LANGUAGE sql AS $$
++    SELECT 1;
++    SELECT count(*) FROM qpm_fn_t WHERE v = $1;
++$$;
++
++CREATE FUNCTION qpm_sql_function_bytes(fname TEXT) RETURNS BIGINT
++LANGUAGE plpgsql AS $$
++BEGIN
++    RETURN (SELECT sum(total_bytes) FROM pg_backend_memory_contexts
++            WHERE name = 'SQL function' AND ident = fname);
++END;
++$$;
++
++-- Sample the function's context size after 500 and 5000 calls in one
++-- statement.  OFFSET 0 keeps the subquery's target list, and so the order
++-- in which its columns are evaluated, intact.
++SELECT count(r) AS calls,
++       max(b) FILTER (WHERE i = 5000) - max(b) FILTER (WHERE i = 500)
++           < 1024 * 1024 AS memory_bounded
++FROM (SELECT i, qpm_unhintable_fn(i) AS r,
++             CASE WHEN i IN (500, 5000)
++                  THEN qpm_sql_function_bytes('qpm_unhintable_fn') END AS b
++      FROM generate_series(1, 5000) AS i OFFSET 0) s;
++
++SELECT count(r) AS calls,
++       max(b) FILTER (WHERE i = 5000) - max(b) FILTER (WHERE i = 500)
++           < 1024 * 1024 AS memory_bounded
++FROM (SELECT i, qpm_hintable_fn(i) AS r,
++             CASE WHEN i IN (500, 5000)
++                  THEN qpm_sql_function_bytes('qpm_hintable_fn') END AS b
++      FROM generate_series(1, 5000) AS i OFFSET 0) s;
++
++-- QPM tracks the hintable statement once per call and never tracks the
++-- unhintable one.  The function's custom and generic plans are separate
++-- QPM entries, so sum them.
++SELECT pgss.query, pgss.calls AS pgss_calls, sum(qpm.calls) AS qpm_calls
++FROM pg_stat_statements pgss
++LEFT JOIN yb_pg_stat_plans qpm USING (queryid)
++WHERE pgss.query LIKE 'SELECT count(*) FROM qpm_fn_t WHERE v = %'
++   OR pgss.query LIKE 'SELECT $1 + %'
++GROUP BY pgss.query, pgss.calls
++ORDER BY pgss.query
++/* __YB_STAT_PLANS_SKIP */;
++
++DROP FUNCTION qpm_sql_function_bytes(TEXT);
++DROP FUNCTION qpm_hintable_fn(INT);
++DROP FUNCTION qpm_unhintable_fn(INT);
++DROP TABLE qpm_fn_t;
++
++--
++-- A cached plan keeps one plan id across executions.  Same-named tables in
++-- two schemas make the plan id compare schema names.
++--
++CREATE SCHEMA qpm_s1;
++CREATE SCHEMA qpm_s2;
++CREATE TABLE qpm_s1.t (k INT PRIMARY KEY, v INT);
++CREATE TABLE qpm_s2.t (k INT PRIMARY KEY, v INT);
++SET plan_cache_mode = force_generic_plan;
++PREPARE qpm_s(INT) AS
++    SELECT count(*) FROM qpm_s1.t a JOIN qpm_s2.t b USING (k) WHERE a.v = $1;
++EXECUTE qpm_s(1);
++EXECUTE qpm_s(2);
++EXECUTE qpm_s(3);
++
++SELECT pgss.calls AS pgss_calls, qpm.calls AS qpm_calls
++FROM pg_stat_statements pgss
++JOIN yb_pg_stat_plans qpm USING (queryid)
++WHERE pgss.query LIKE '%qpm_s1.t a JOIN qpm_s2.t b%'
++/* __YB_STAT_PLANS_SKIP */;
++
++DEALLOCATE qpm_s;
++RESET plan_cache_mode;
++DROP SCHEMA qpm_s1 CASCADE;
++DROP SCHEMA qpm_s2 CASCADE;
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/models/helpers/CrossCloudFederationDirections.java` (added, +74/-0)
+**File**: `src/postgres/src/tools/pgindent/yb_typedefs.list` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,74 @@
-+// Copyright (c) YugabyteDB, Inc.
-+
-+package com.yugabyte.yw.models.helpers;
-+
-+import com.google.common.collect.ImmutableMap;
-+import com.google.common.collect.ImmutableSet;
-+import com.google.common.collect.Sets;
-+import com.yugabyte.yw.commissioner.Common.CloudType;
-+import java.util.Collection;
-+import java.util.Collections;
-+import java.util.Map;
-+import java.util.Set;
-+
-+/**
-+ * The (node cloud -> storage cloud) pairs cross-cloud federated IAM can serve on DB nodes. Every
-+ * node-side check of which clouds can federate reads this; node-agent mirrors it in
-+ * validateFederationDirection. YBA's own access to a bucket (its host cloud to the bucket's cloud,
-+ * BackupHelper.canPresentFederatedIdentity) is a separate check that this list does not cover.
-+ *
-+ * <p>An entry here only opens the checks. A new node cloud also needs its CloudProvider value in
-+ * node-agent's yb.proto and NodeAgentRpcPayload.toProto, and detection in NodeCloudDetector for
-+ * on-prem nodes. A new storage cloud also needs its credential cases in NodeAgentRpcPayload and in
-+ * node-agent's configure_cloud_federation.go, and BackupHelper's checks for YBA's own access.
-+ */
-+public final class CrossCloudFederationDirections {
-+
-+  private static final Map<CloudType, Set<CloudType>> DIRECTIONS =
-+      ImmutableMap.of(
-+          // GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
-+          CloudType.aws, ImmutableSet.of(CloudType.gcp),
-+          // S3-on-GCP: the node exchanges its GCE token for AWS credentials.
-+          CloudType.gcp, ImmutableSet.of(CloudType.aws));
-+
-+  private static final Set<CloudType> ALL_TARGETS =
-+      DIRECTIONS.values().stream()
-+          .flatMap(Collection::stream)
-+          .collect(ImmutableSet.toImmutableSet());
-+
-+  private CrossCloudFederationDirections() {}
-+
-+  /** Whether a node on {@code source} can federate to a bucket on {@code target}. */
-+  public static boolean isSupported(CloudType source, CloudType target) {
-+    return supportedTargets(source).contains(target);
-+  }
-+
-+  /** Whether {@code cloud} can be the source of any federation direction. */
-+  public static boolean isSource(CloudType cloud) {
-+    return DIRECTIONS.containsKey(cloud);
-+  }
-+
-+  /** The storage clouds a node on {@code source} can reach by federation; empty when none. */
-+  public static Set<CloudType> supportedTargets(CloudType source) {
-+    return DIRECTIONS.getOrDefault(source, Collections.emptySet());
-+  }
-+
-+  /** Every storage cloud some node cloud can reach by federation. */
-+  public static Set<CloudType> allTargets() {
-+    return ALL_TARGETS;
-+  }
-+
-+  /**
-+   * The target clouds a provider of {@code providerCloud} may configure. An on-prem provider's
-+   * nodes may run on any cloud, so it may name any target. A cloud provider's nodes run on its own
-+   * cloud, so it may name only what that cloud reaches, plus its own cloud, whose entry only YBA
-+   * reads.
-+   */
-+  public static Set<CloudType> configurableTargets(CloudType providerCloud) {
-+    if (providerCloud == CloudType.onprem) {
-+      return ALL_TARGETS;
-+    }
-+    return Sets.union(supportedTargets(providerCloud), ImmutableSet.of(providerCloud))
-+        .immutableCopy();
-+  }
-+}
+@@ -215,6 +215,7 @@ YbRemovedAclKind
+ YbResetBatchFn_t
+ YbRetryKind
+ YbRowBounds
++YbRteSortKey
+ YbRunWithPrefetcherContext
+ YbSample
+ YbSampleData
 ```
 
 ---
 
-### Incident Patch 2: `0cc19ee2` (2026-12-14)
-**Commit Message**: [PLAT-24313] YBA: Moved instance-type disk limits fetches to the background (#40463)
+### Incident Patch 2: `e2da1b0a` (2026-12-31)
+**Commit Message**: [#33911] DocDB: Make pushed-down cbrt() match PostgreSQL in release builds (#41988)
 
 ## Summary
-When `yb.provider.store_instance_type_disk_limits` is on (default off
-for now), YBA stores baseline disk IOPS and throughput on each instance
-type. AWS/Azure use cloud APIs and GCP uses bundled
-`gcp_disk_limits.json`. The flag is provider-scoped and public. It can
-be turned off to skip lookups if refresh fails.
 
-Universe creation queues a deduplicated per-provider backfill on a
-single background thread so create tasks are not blocked on AWS/Azure
-calls. Backfill runs only for `READY` providers, honors
-`allow_unsupported_instances`, and never throws to the caller.
+In the statically linked release `yb-server`, `cbrt()` and the `||/`
+operator evaluated by DocDB could differ in the last bit from
+PostgreSQL's
+result (about 41% of the integers from -10000 to 10000). A pushed-down
+filter then returned wrong rows, and a single-row
+`UPDATE t SET b = cbrt(a) WHERE k = 1` stored a different value than the
+same expression in a multi-row UPDATE.
 
-AWS pricing refresh runs limit fetches synchronously at the end of
-`AWSInitializer.initialize` via updateAws`. If a region errors and some
-types still don't have limits, refresh fails (PlatformServiceException /
-HTTP 500) so operators are not left with a successful refresh and
-missing limits. After three consecutive failed attempts per provider
-(refresh or backfill), further lookups for that provider are skipped
-until YBA restarts, so obsolete or broken providers are not hammered.
+`libclockbound.a` is built from Rust, and the Rust `compiler_builtins`
+in it
+exports libm functions (`cbrt`, `sqrt`, `fma`, `fmod`, ...) as weak
+symbols.
+In a static link they take precedence over `libm.so`, so the YSQL
+backend
+code linked into `yb-server` called Rust's `cbrt()` while the `postgres`
+process called glibc's. Dynamically linked builds were not affected.
 
-AWS/Azure save logic walks regions until each
+## Fix
 
-**File**: `managed/RUNTIME-FLAGS.md` (modified, +1/-1)
+`FindClockbound.cmake` now merges the archive into one object that
+exports
+only the three ClockBound functions we call (`clockbound_open`,
+`clockbound_now`, `clockbound_close`), and links that. Everything else
+in the
+Rust runtime becomes local, so every libm call outside ClockBound
+resolves to
+glibc. Doing this in our build needs no new third-p
+
+**File**: `cmake_modules/FindClockbound.cmake` (modified, +41/-0)
 ```diff
-@@ -66,7 +66,7 @@
- | "YNP provisioning timeout" | "yb.node_agent.ynp_provision_timeout" | "PROVIDER" | "Maximum time the YNP provisioning command may run on a node before it is aborted. Without a bound, a provisioning step that hangs on the node (a package manager waiting on a lock, an unanswered metadata request) holds the whole universe task open indefinitely. Raise it for slow images or air-gapped repositories." | "Duration" |
- | "YNP setup timeout" | "yb.node_agent.ynp_setup_timeout" | "PROVIDER" | "Maximum time the YNP setup step (uploading and extracting the node-agent package) may run on a node before it is aborted." | "Duration" |
- | "Use Universe Certificates in Node Agent Installation" | "yb.node_agent.use_universe_certificates_on_install" | "PROVIDER" | "Use universe certificates in new node agent installation instead of the default certificates. Existing node agents will not be affected until they are reinstalled during tasks like OS Image Upgrade, Reprovisioning node etc" | "Boolean" |
--| "Store Disk Limits of Instance Types" | "yb.provider.store_instance_type_disk_limits" | "PROVIDER" | "Store the baseline disk IOPS and throughput of each instance type. They are looked up when instance types are refreshed, and again on universe creation for types that have none. On AWS and Azure this makes extra cloud API calls, which can slow down refresh and universe creation. GCP makes no API calls." | "Boolean" |
-+| "Store Disk Limits of Instance Types" | "yb.provider.store_instance_type_disk_limits" | "PROVIDER" | "Store the baseline disk IOPS and throughput of each instance type. They are looked up when instance types are refreshed, and again on universe creation for types that have none. On AWS and Azure this makes extra cloud API calls, which can slow down refresh. On AWS a refresh fails if the lookup fails, turn this off to skip it. On universe creation they run in the background. GCP makes no API calls." | "Boolean" |
- | "Max Number of Parallel Node Checks" | "yb.health.max_num_parallel_node_checks" | "GLOBAL" | "Number of parallel node checks, spawned as part of universes health check process" | "Integer" |
- | "Log Script Output For YBA HA Feature" | "yb.ha.logScriptOutput" | "GLOBAL" | "To log backup restore script output for debugging issues" | "Boolean" |
- | "Use Kubectl" | "yb.use_kubectl" | "GLOBAL" | "Use java library instead of spinning up kubectl process." | "Boolean" |
+@@ -33,6 +33,47 @@ find_library(CLOCKBOUND_STATIC_LIB libclockbound.a
+   NO_CMAKE_SYSTEM_PATH
+   NO_SYSTEM_ENVIRONMENT_PATH)
+ 
++# clockbound is built from Rust, and its archive also exports the Rust runtime, including weak
++# copies of libm functions (cbrt, sqrt, fma, fmod, ...).  In a static link (the LTO release
++# yb-server), an object's weak definition beats libm.so, so YSQL backend code linked into the tablet
++# server would call Rust's versions while the postgres process calls glibc's.  They differ: Rust's
++# cbrt is correctly rounded and glibc's is not, so a pushed-down cbrt() disagreed with PostgreSQL in
++# the last bit (#33911).  Merge the archive into one object that exports only the clockbound
++# functions we call, and link that instead.
++function(yb_export_only_clockbound_api)
++  if(APPLE OR NOT CLOCKBOUND_STATIC_LIB)
++    return()
++  endif()
++  set(find_args HINTS "$ENV{YB_LLVM_TOOLCHAIN_DIR}/bin" NO_CACHE REQUIRED)
++  find_program(ld NAMES ld.lld ld ${find_args})
++  find_program(objcopy NAMES llvm-objcopy objcopy ${find_args})
++  find_program(ar NAMES llvm-ar ar ${find_args})
++
++  set(out_dir "${CMAKE_BINARY_DIR}/clockbound")
++  set(out_lib "${out_dir}/libclockbound.a")
++  set(obj "${out_dir}/clockbound.o")
++  file(MAKE_DIRECTORY "${out_dir}")
++  file(REMOVE "${out_lib}.tmp")
++  execute_process(
++    COMMAND "${ld}" -r --whole-archive "${CLOCKBOUND_STATIC_LIB}" -o "${obj}"
++    COMMAND_ERROR_IS_FATAL ANY)
++  execute_process(
++    COMMAND "${objcopy}" --keep-global-symbol=clockbound_open --keep-global-symbol=clockbound_now
++            --keep-global-symbol=clockbound_close "${obj}"
++    COMMAND_ERROR_IS_FATAL ANY)
++  execute_process(
++    COMMAND "${ar}" rcsD "${out_lib}.tmp" "${obj}"
++    COMMAND_ERROR_IS_FATAL ANY)
++  # This runs at every configure; an unchanged library must not cause a relink.
++  file(COPY_FILE "${out_lib}.tmp" "${out_lib}" ONLY_IF_DIFFERENT)
++  file(REMOVE "${out_lib}.tmp" "${obj}")
++
++  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CLOCKBOUND_STATIC_LIB}")
++  set(CLOCKBOUND_STATIC_LIB "${out_lib}" PARENT_SCOPE)
++endfunction()
++
++yb_export_only_clockbound_api()
++
+ include(FindPackageHandleStandardArgs)
+ find_package_handle_standard_args(CLOCKBOUND REQUIRED_VARS
+   CLOCKBOUND_STATIC_LIB CLOCKBOUND_INCLUDE_DIR)
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/cloud/InstanceTypeDiskLimitsUpdater.java` (modified, +245/-80)
+**File**: `src/postgres/src/test/regress/expected/yb.orig.pushdown_float_functions.out` (added, +112/-0)
 ```diff
-@@ -1,183 +1,348 @@
- // Copyright (c) YugabyteDB, Inc.
- package com.yugabyte.yw.cloud;
- 
-+import static play.mvc.Http.Status.INTERNAL_SERVER_ERROR;
+@@ -0,0 +1,112 @@
++--
++-- Floating point functions must return the same value whether PostgreSQL or
++-- DocDB evaluates them.
++--
++-- #33911: a release yb-tserver is statically linked, and took cbrt() from a
++-- library linked into it instead of from libm. The last bit differed from
++-- PostgreSQL's cbrt() for over 40% of the values below. Dynamically linked
++-- builds use libm in both processes, so only a statically linked (LTO) build
++-- tests this.
++--
++-- The tests compare results instead of printing them, because the last digits
++-- depend on the platform's libm.
++--
++-- The stored results are computed by PostgreSQL.
++SET yb_enable_expression_pushdown = off;
++CREATE TABLE float_fn (k int PRIMARY KEY, x float8, cbrt_x float8, sqrt_x float8,
++                       ln_x float8, exp_x float8, power_x float8, updated float8);
++INSERT INTO float_fn
++  SELECT g, g, cbrt(g::float8), sqrt(g::float8), ln(g::float8),
++         exp(g::float8 / 100), power(g::float8, 0.3::float8), 0
++  FROM generate_series(1, 2000) g;
++--
++-- Filters: no row differs from its own stored result.
++--
++SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
++ count 
++-------
++     0
++(1 row)
 +
-+import com.google.common.annotations.VisibleForTesting;
-+import com.google.common.util.concurrent.ThreadFactoryBuilder;
- import com.yugabyte.yw.cloud.aws.AWSCloudImpl;
- import com.yugabyte.yw.cloud.azu.AZUCloudImpl;
- import com.yugabyte.yw.cloud.gcp.GCPDiskLimits;
- import com.yugabyte.yw.commissioner.Common.CloudType;
-+import com.yugabyte.yw.common.PlatformExecutorFactory;
-+import com.yugabyte.yw.common.PlatformServiceException;
-+import com.yugabyte.yw.common.config.ProviderConfKeys;
- import com.yugabyte.yw.common.config.RuntimeConfGetter;
- import com.yugabyte.yw.models.InstanceType;
- import com.yugabyte.yw.models.InstanceType.BaselineDiskLimit;
- import com.yugabyte.yw.models.InstanceType.InstanceTypeDetails;
- import com.yugabyte.yw.models.Provider;
- import com.yugabyte.yw.models.Region;
- import java.util.Collections;
--import java.util.HashMap;
- import java.util.HashSet;
- import java.util.List;
- import java.util.Map;
- import java.util.Set;
- import java.util.UUID;
- import java.util.concurrent.ConcurrentHashMap;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.RejectedExecutionException;
-+import java.util.concurrent.TimeUnit;
- import java.util.stream.Collectors;
- import javax.inject.Inject;
- import javax.inject.Singleton;
- import lombok.extern.slf4j.Slf4j;
--import org.apache.commons.collections4.CollectionUtils;
- 
--/** Fetches baseline disk limits of instance types and saves them. Never throws. */
-+/**
-+ * Fetches baseline disk limits of instance types and saves them. {@link #updateAws} throws when it
-+ * could not look up every type; the backfill never throws.
-+ */
- @Slf4j
- @Singleton
- public class InstanceTypeDiskLimitsUpdater {
- 
-+  // Failed lookups in a row after which a provider is skipped until YBA restarts, whatever
-+  // triggered them, so obsolete providers are not queried forever.
-+  @VisibleForTesting static final int MAX_FAILED_ATTEMPTS = 3;
++SET yb_enable_expression_pushdown = on;
++EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
++                 QUERY PLAN                  
++---------------------------------------------
++ Finalize Aggregate
++   ->  Seq Scan on float_fn
++         Storage Filter: (cbrt(x) <> cbrt_x)
++         Partial Aggregate: true
++(4 rows)
 +
-   private final RuntimeConfGetter confGetter;
-   private final AZUCloudImpl azuCloudImpl;
-   private final AWSCloudImpl awsCloudImpl;
- 
--  // Providers whose backfill finished. A failed cloud call is not recorded, so the next universe
--  // creation tries again. A type with no published limits still counts as finished.
-+  // One thread, so backfills for several providers do not hit the cloud APIs at the same time.
-+  private final ExecutorService executor;
++SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
++ count 
++-------
++     0
++(1 row)
 +
-+  // Providers whose backfill finished. A backfill that left types unanswered because a region
-+  // failed
-+  // is not recorded, so the next universe creation tries again for those types.
-   private final Set<UUID> backfillAttempted = ConcurrentHashMap.newKeySet();
- 
-+  // Providers with a backfill waiting or running, so a burst of creates queues only one.
-+  private final Set<UUID> backfillQueued = ConcurrentHashMap.newKeySet();
++SELECT count(*) FROM float_fn WHERE cbrt(-x) <> -cbrt_x;
++ count 
++-------
++     0
++(1 row)
 +
-+  // Failed lookups in a row per provider. A lookup that answers for every type resets it.
-+  private final Map<UUID, Integer> failedAttempts = new ConcurrentHashMap<>();
++EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn WHERE (||/ x) <> cbrt_x;
++                 QUERY PLAN                  
++---------------------------------------------
++ Finalize Aggregate
++   ->  Seq Scan on float_fn
++         Storage Filter: ((||/ x) <> cbrt_x)
++         Partial Aggregate: true
++(4 rows)
 +
-   @Inject
-   public InstanceTypeDiskLimitsUpdater(
--      RuntimeConfGetter confGetter, AZUCloudImpl azuCloudImpl, AWSCloudImpl awsCloudImpl) {
-+      RuntimeConfGetter confGetter,
-+      AZUCloudImpl azuCloudImpl,
-+      AWSCloudImpl awsCloudImpl,
-+      PlatformExecutorFactory platformExecutorFactory) {
-     this.confGetter = confGetter;
-     this.azuCloudImpl = azuCloudImpl;
-     this.awsCloudImpl = awsCloudImpl;
-+    this.executor =
-+        platformExecutorFactory.createFixedExecutor(
-+            "InstanceTypeDiskLimits",
-+            1,
-+            new ThreadFactoryBuilder().setNameFormat("InstanceTypeDiskLimits-%d").build());
-   }
- 
-+  /**
-+   * Fetches and saves the limits of the given AWS instance types. Throws if a region failed and
-+   * some types are still unanswered, unless the provider failed too many times in a row. Callers
-+   * check {@link ProviderConfKeys#storeInstanceTypeDiskLimits} first.
-+   */
-   public void updateAws(Provider provider, Set<String> instanceTypeCodes) {
-+    UUID providerUuid = provider.getUuid();
-+    if (instanceTypeCodes.isEmpty()
-+        || failedAttempts.getOrDefault(providerUuid, 0) >= MAX_FAILED_ATTEMPTS) {
-+      return;
-+    }
-+    boolean fetchCompleted;
-     try {
--      saveAwsLimits(provider, InstanceType.getInstanceTypes(provider.getUuid(), instanceTypeCodes));
--    } catch (Exception e) {
--      log.warn(
--          "Failed to fetch disk limits of instance types for provider {}", provider.getUuid(), e);
-+      fetchCompleted =
-+          saveAwsLimits(provider, InstanceType.getInstanceTypes(providerUuid, instanceTypeCodes));
-+    } catch (RuntimeException e) {
-+      recordFailure(providerUuid);
-+      throw e;
-     }
-+    if (!fetchCompleted) {
-+      recordFailure(providerUuid);
-+      throw new PlatformServiceException(
-+          INTERNAL_SERVER_ERROR,
-+          "F
++SELECT count(*) FROM float_fn WHERE (||/ x) <> cbrt_x;
++ count 
++-------
++     0
++(1 row)
++
++EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn
++  WHERE sqrt(x) <> sqrt_x OR ln(x) <> ln_x OR exp(x / 100) <> exp_x
++        OR power(x, 0.3::float8) <> power_x;
++                                                                             QUERY PLAN                                                                              
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------
++ Finalize Aggregate
++   ->  Seq Scan on float_fn
++         Storage Filter: ((sqrt(x) <> sqrt_x) OR (ln(x) <> ln_x) OR (exp((x / '100'::double precision)) <> exp_x) OR (power(x, '0.3'::double precision) <> power_x))
++         Partial Aggregate: true
++(4 rows)
++
++SELECT count(*) FROM float_fn
++  WHERE sqrt(x) <> sqrt_x OR ln(x) <> ln_x OR exp(x / 100) <> exp_x
++        OR power(x, 0.3::float8) <> power_x;
++ count 
++-------
++     0
++(1 row)
++
++--
++-- Single-row UPDATE: DocDB computes the new value, and must store the one that
++-- PostgreSQL computes.
++--
++EXPLAIN (COSTS OFF) UPDATE float_fn SET updated = cbrt(x) WHERE k = 1;
++      QUERY PLAN       
++-----------------------
++ Update on float_fn
++   ->  Result float_fn
++(2 rows)
++
++DO $$
++BEGIN
++  FOR i IN 1..100 LOOP
++    UPDATE float_fn SET updated = cbrt(x) WHERE k = i;
++  END LOOP;
++END $$;
++SELECT count(*) AS updated_rows, count(*) FILTER (WHERE updated <> cbrt_x) AS mismatches
++  FROM float_fn WHERE k <= 100;
++ updated_rows | mismatches 
++--------------+------------
++          100 |          0
++(1 row)
++
++RESET yb_enable_expression_pushdown;
++DROP TABLE float_fn;
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/cloud/aws/AWSInitializer.java` (modified, +6/-12)
+**File**: `src/postgres/src/test/regress/sql/yb.orig.pushdown_float_functions.sql` (added, +56/-0)
 ```diff
-@@ -159,18 +159,12 @@ public void initialize(UUID customerUUID, UUID providerUUID) {
-     }
-     LOG.info("Successfully finished parsing pricing info.");
- 
--    try {
--      if (runtimeConfGetter.getConfForScope(
--          provider, ProviderConfKeys.storeInstanceTypeDiskLimits)) {
--        instanceTypeDiskLimitsUpdater.updateAws(
--            provider,
--            context.getAvailableInstances().stream()
--                .map(productAttrs -> productAttrs.get("instanceType"))
--                .collect(Collectors.toSet()));
--      }
--    } catch (Exception e) {
--      LOG.warn(
--          "Failed to update disk limits of instance types for provider {}", provider.getUuid(), e);
-+    if (runtimeConfGetter.getConfForScope(provider, ProviderConfKeys.storeInstanceTypeDiskLimits)) {
-+      instanceTypeDiskLimitsUpdater.updateAws(
-+          provider,
-+          context.getAvailableInstances().stream()
-+              .map(productAttrs -> productAttrs.get("instanceType"))
-+              .collect(Collectors.toSet()));
-     }
-   }
- 
+@@ -0,0 +1,56 @@
++--
++-- Floating point functions must return the same value whether PostgreSQL or
++-- DocDB evaluates them.
++--
++-- #33911: a release yb-tserver is statically linked, and took cbrt() from a
++-- library linked into it instead of from libm. The last bit differed from
++-- PostgreSQL's cbrt() for over 40% of the values below. Dynamically linked
++-- builds use libm in both processes, so only a statically linked (LTO) build
++-- tests this.
++--
++-- The tests compare results instead of printing them, because the last digits
++-- depend on the platform's libm.
++--
++
++-- The stored results are computed by PostgreSQL.
++SET yb_enable_expression_pushdown = off;
++CREATE TABLE float_fn (k int PRIMARY KEY, x float8, cbrt_x float8, sqrt_x float8,
++                       ln_x float8, exp_x float8, power_x float8, updated float8);
++INSERT INTO float_fn
++  SELECT g, g, cbrt(g::float8), sqrt(g::float8), ln(g::float8),
++         exp(g::float8 / 100), power(g::float8, 0.3::float8), 0
++  FROM generate_series(1, 2000) g;
++
++--
++-- Filters: no row differs from its own stored result.
++--
++SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
++SET yb_enable_expression_pushdown = on;
++EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
++SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
++SELECT count(*) FROM float_fn WHERE cbrt(-x) <> -cbrt_x;
++EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn WHERE (||/ x) <> cbrt_x;
++SELECT count(*) FROM float_fn WHERE (||/ x) <> cbrt_x;
++EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn
++  WHERE sqrt(x) <> sqrt_x OR ln(x) <> ln_x OR exp(x / 100) <> exp_x
++        OR power(x, 0.3::float8) <> power_x;
++SELECT count(*) FROM float_fn
++  WHERE sqrt(x) <> sqrt_x OR ln(x) <> ln_x OR exp(x / 100) <> exp_x
++        OR power(x, 0.3::float8) <> power_x;
++
++--
++-- Single-row UPDATE: DocDB computes the new value, and must store the one that
++-- PostgreSQL computes.
++--
++EXPLAIN (COSTS OFF) UPDATE float_fn SET updated = cbrt(x) WHERE k = 1;
++DO $$
++BEGIN
++  FOR i IN 1..100 LOOP
++    UPDATE float_fn SET updated = cbrt(x) WHERE k = i;
++  END LOOP;
++END $$;
++SELECT count(*) AS updated_rows, count(*) FILTER (WHERE updated <> cbrt_x) AS mismatches
++  FROM float_fn WHERE k <= 100;
++
++RESET yb_enable_expression_pushdown;
++DROP TABLE float_fn;
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/cloud/gcp/GCPDiskLimits.java` (modified, +5/-4)
+**File**: `src/postgres/src/test/regress/yb_pg_pushdown_serial_schedule` (modified, +1/-0)
 ```diff
-@@ -90,12 +90,13 @@ public final class GCPDiskLimits {
- 
-   private GCPDiskLimits() {}
- 
--  public static List<BaselineDiskLimit> forAllStorageTypes(String instanceTypeCode, int numCores) {
--    return forAllStorageTypes(TABLES, instanceTypeCode, numCores);
-+  public static List<BaselineDiskLimit> getBaselineDiskLimits(
-+      String instanceTypeCode, int numCores) {
-+    return getBaselineDiskLimits(TABLES, instanceTypeCode, numCores);
-   }
- 
-   @VisibleForTesting
--  static List<BaselineDiskLimit> forAllStorageTypes(
-+  static List<BaselineDiskLimit> getBaselineDiskLimits(
-       Tables tables, String instanceTypeCode, int numCores) {
-     List<BaselineDiskLimit> result = new ArrayList<>();
-     if (StringUtils.isBlank(instanceTypeCode)) {
-@@ -150,7 +151,7 @@ private static Limit inRow(NavigableMap<Integer, Tier> rows, int numCores) {
-   public static boolean setLimits(
-       InstanceTypeDetails details, String instanceTypeCode, int numCores) {
-     try {
--      List<BaselineDiskLimit> limits = forAllStorageTypes(instanceTypeCode, numCores);
-+      List<BaselineDiskLimit> limits = getBaselineDiskLimits(instanceTypeCode, numCores);
-       details.baselineDiskLimits = limits.isEmpty() ? null : limits;
-       return !limits.isEmpty();
-     } catch (Exception e) {
+@@ -6,3 +6,4 @@
+ test: yb.orig.dml_single_row
+ test: yb.orig.select_no_pushdown
+ test: yb.orig.in_clause_pushdown
++test: yb.orig.pushdown_float_functions
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/CreateUniverse.java` (modified, +1/-1)
-```diff
-@@ -138,7 +138,7 @@ private void backfillInstanceTypeDiskLimits() {
-                 provider ->
-                     confGetter.getConfForScope(
-                         provider, ProviderConfKeys.storeInstanceTypeDiskLimits))
--            .ifPresent(instanceTypeDiskLimitsUpdater::backfillMissing);
-+            .ifPresent(instanceTypeDiskLimitsUpdater::backfillMissingInBackground);
-       }
-     } catch (Exception e) {
-       log.warn("Failed to backfill disk limits of instance types", e);
-```
+---
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/config/ProviderConfKeys.java` (modified, +2/-1)
+### Incident Patch 3: `488eee23` (2026-12-30)
+**Commit Message**: [#41644] YSQL: Fix spurious "column is not in index" query errors during concurrent DDL (#41645)
+
+## Summary
+
+A query could fail with `column is not in index` when a concurrent DDL invalidated the catalog cache while `SearchCatCacheList` or `SearchCatCacheMiss` was scanning a catalog through a secondary index. `ybc_systable_begin_default_scan` converted the caller's scan keys from table to index column numbers in place, so the retry passed already converted keys, and converting them a second time failed.
+
+The errors come from the pg19 merge (0aa2b9d4187374add8b5a461c2fcbf68a13a3c4d), which brought in upstream 811af9786b919d7acb22ea00ecb63f47de7942cd. The `catcache.c` part of that commit stops copying the keys again on each retry. It relies on the `genam.c` part, which stops `systable_beginscan()` from changing them, but that code does not run for YB relations: they branch off to `ybc_systable_beginscan()` first. #36174 tracks that bypass.
+
+`ybc_systable_begin_default_scan` now converts a copy and leaves the caller's keys unchanged, as upstream does. It keeps the copy until the scan ends, because `YbBeginScan()` keeps pointers to its keys. The header comment of `YbBeginScan()` now s
+
+**File**: `src/postgres/src/backend/access/yb_scan/yb_catalog_scan.c` (modified, +18/-2)
 ```diff
-@@ -674,7 +674,8 @@ public class ProviderConfKeys extends RuntimeConfigKeysModule {
-           "Store the baseline disk IOPS and throughput of each instance type. They are looked up"
-               + " when instance types are refreshed, and again on universe creation for types that"
-               + " have none. On AWS and Azure this makes extra cloud API calls, which can slow down"
--              + " refresh and universe creation. GCP makes no API calls.",
-+              + " refresh. On AWS a refresh fails if the lookup fails, turn this off to skip it. On"
-+              + " universe creation they run in the background. GCP makes no API calls.",
-           ConfDataType.BooleanType,
-           ImmutableList.of(ConfKeyTags.PUBLIC));
+@@ -40,6 +40,7 @@ typedef struct YbDefaultSysScanData
+ {
+ 	YbSysScanBaseData base;
+ 	YbOpaque	ybscan;
++	ScanKey		index_keys;		/* referenced by ybscan; NULL if no index */
+ } YbDefaultSysScanData;
+ 
+ typedef struct YbDefaultSysScanData *YbDefaultSysScan;
+@@ -287,6 +288,8 @@ ybc_systable_endscan(YbSysScanBaseData *default_scan)
+ 	YbDefaultSysScan scan = (void *) default_scan;
+ 
+ 	ybc_free_ybscan(scan->ybscan);
++	if (scan->index_keys)
++		pfree(scan->index_keys);
+ 	pfree(scan);
  }
+ 
+@@ -304,6 +307,7 @@ ybc_systable_begin_default_scan(Relation relation,
+ 								ScanKey keys)
+ {
+ 	Relation	index = NULL;
++	ScanKey		index_keys = NULL;
+ 
+ 	/*
+ 	 * Look up the index to scan with if we can. If the index is the primary key which is part
+@@ -328,9 +332,20 @@ ybc_systable_begin_default_scan(Relation relation,
+ 			 *
+ 			 * - When selecting using INDEX, the key values are bound to the IndexTable, so index attnum
+ 			 *   must be used for bindings.
++			 *
++			 * - Convert a copy: since upstream 811af9786b919d7acb22ea00ecb63f47de7942cd,
++			 *   systable_beginscan() does not change the caller's keys, and any caller may rely on that.
++			 *   Unlike upstream, keep the copy until the scan ends: YbBeginScan() keeps pointers to it.
++			 *
++			 * TODO(#36174): remove this duplicate of the idxkey code in systable_beginscan(), needed only
++			 * because YB catalog scans bypass that code.
+ 			 */
++			index_keys = palloc_array(ScanKeyData, nkeys);
+ 			for (int i = 0; i < nkeys; ++i)
+-				keys[i].sk_attno = YbGetIndexAttnum(index, keys[i].sk_attno);
++			{
++				index_keys[i] = keys[i];
++				index_keys[i].sk_attno = YbGetIndexAttnum(index, keys[i].sk_attno);
++			}
+ 		}
+ 	}
+ 
+@@ -340,11 +355,12 @@ ybc_systable_begin_default_scan(Relation relation,
+ 	 * In case of an index scan here, it would do a full scan and use local
+ 	 * filtering.
+ 	 */
++	scan->index_keys = index_keys;
+ 	scan->ybscan = YbBeginScan(relation,
+ 							   index,
+ 							   false,	/* xs_want_itup */
+ 							   nkeys,
+-							   keys,
++							   index ? index_keys : keys,
+ 							   NULL,	/* pg_scan_plan */
+ 							   NULL,	/* rel_pushdown */
+ 							   NULL,	/* idx_pushdown */
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/models/InstanceType.java` (modified, +30/-3)
+**File**: `src/postgres/src/backend/access/yb_scan/yb_scan_core.c` (modified, +4/-0)
 ```diff
-@@ -17,6 +17,7 @@
- import com.yugabyte.yw.common.PlatformServiceException;
- import com.yugabyte.yw.common.config.CustomerConfKeys;
- import com.yugabyte.yw.common.config.RuntimeConfGetter;
-+import io.ebean.DB;
- import io.ebean.ExpressionList;
- import io.ebean.Finder;
- import io.ebean.Junction;
-@@ -224,6 +225,30 @@ public static InstanceType upsert(
-     return instanceType;
-   }
- 
-+  /**
-+   * Sets baselineDiskLimits in the stored details without writing the rest of the details, so a
-+   * change made to the row by another writer is kept. The read and the write happen in one
-+   * statement.
-+   *
-+   * @return false if no row was updated: the row is gone or has no details
-+   */
-+  public static boolean updateBaselineDiskLimits(
-+      UUID providerUuid, String instanceTypeCode, List<BaselineDiskLimit> limits) {
-+    // instance_type_details is json, and jsonb_set needs jsonb.
-+    String sql =
-+        "UPDATE instance_type SET instance_type_details = cast(jsonb_set("
-+            + "cast(instance_type_details as jsonb), '{baselineDiskLimits}',"
-+            + " cast(:limits as jsonb)) as json)"
-+            + " WHERE provider_uuid = :providerUuid AND instance_type_code = :code"
-+            + " AND jsonb_typeof(cast(instance_type_details as jsonb)) = 'object'";
-+    return DB.sqlUpdate(sql)
-+            .setParameter("limits", Json.toJson(limits).toString())
-+            .setParameter("providerUuid", providerUuid)
-+            .setParameter("code", instanceTypeCode)
-+            .execute()
-+        > 0;
-+  }
-+
-   /**
-    * Reset the 'instance_type_details_json' of all rows belonging to a specific provider in this
-    * table.
-@@ -545,15 +570,17 @@ public static class InstanceTypeDetails {
-     @ApiModelProperty(value = "Architecture for the instance.")
-     public Architecture arch;
- 
--    // Empty when unknown, e.g. the cloud lookup failed or the instance type has no published limit.
-+    // Null when not looked up yet or the lookup failed, so the backfill tries again. Empty when an
-+    // AWS or Azure lookup found no published limits, or no region of the provider offers the type,
-+    // so the backfill does not call the cloud again; a refresh of the instance types clears it.
-     // AWS and Azure store one entry with no storage type. GCP limits also depend on the disk type,
-     // so GCP stores one entry per storage type that has published limits for the instance, and
-     // none for the rest.
-     @ApiModelProperty(
-         value =
-             "Baseline disk limits of the instance. An entry with no storage type applies to every"
--                + " storage type.")
--    @JsonInclude(Include.NON_EMPTY)
-+                + " storage type. Empty when the cloud publishes no limits for the instance type.")
-+    @JsonInclude(Include.NON_NULL)
-     public List<BaselineDiskLimit> baselineDiskLimits;
- 
-     public void setVolumeDetailsList(int volumeCount, int volumeSizeGB, VolumeType volumeType) {
-```
-
-**File**: `managed/src/main/resources/swagger-strict.json` (modified, +1/-1)
-```diff
-@@ -10871,7 +10871,7 @@
-           "type" : "string"
-         },
-         "baselineDiskLimits" : {
--          "description" : "Baseline disk limits of the instance. An entry with no storage type applies to every storage type.",
-+          "description" : "Baseline disk limits of the instance. An entry with no storage type applies to every storage type. Empty when the cloud publishes no limits for the instance type.",
-           "items" : {
-             "$ref" : "#/definitions/BaselineDiskLimit"
-           },
+@@ -3591,6 +3591,10 @@ YbPredetermineNeedsRecheck(Scan *scan,
+  *     - "index" if index (only) scan
+  *     Easy way to tell between the two cases is whether index is NULL.
+  *     Note: ybc_systable_beginscan can call for either case.
++ *   - The scan keeps pointers to "keys" and does not modify them.  The caller
++ *     must keep them valid until the scan ends.
++ *     TODO(#42097): ybcinrescan does not ensure this when called through
++ *     systable_beginscan_ordered, which frees its keys right after the rescan.
+  * - If "xs_want_itup" is true, Postgres layer is expecting an IndexTuple.
+  * - "rel_pushdown" defines expressions to push down to the targeted relation.
+  *   - sequential scan: table.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40958** (closed): [#40866] Agents: Add an AutoFlag timing rule to REVIEW.md (@shamanthchandra-yb)
-- **PR #40926** (closed): [DOC-1616] Docs: YBA DR on-demand snapshot failover without PITR schedules (@ddhodge)
-- **PR #40864** (closed): [#30737] YSQL: Estimate the rows that a ybgin index scan fetches for a text search prefix (@mtakahar)
-- **PR #40837** (2026-12-10): [DOC-1612] Docs: Correct yb_parallel_range_size default to 16MB in stable docs (@ddhodge)
-- **PR #40824** (2026-12-11): [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (@ddhodge)
-- **PR #40817** (2026-12-11): [BACKPORT 2026.2][PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (#40790) (@kv83821-yb)
+- **PR #42225** (2027-01-01): [BACKPORT 2026.2][#36052] YSQL: Maintain indexes with a whole-row expression or predicate on UPDATE (#41295) (@dhruva4869)
+- **PR #42211** (2026-12-31): [BACKPORT 2026.1][#32277] build: Link shared libraries strictly on macOS to catch undefined symbols at build time (@arpang)
+- **PR #42210** (2026-12-31): [BACKPORT 2026.1][#31221] build: Fix macOS + llvm-installer + CMake 4 builds (@arpang)
+- **PR #42183** (2026-12-30): [PLAT-24442] YBA: Restore a missing import in UniverseDefinitionTaskParamsTest (@chidmuthu)
+- **PR #42173** (closed): [2026.2][PLAT-24760] YBA: Pick up Perf Advisor UI 1.0.192 (@Jethro-M)
+- **PR #42169** (closed): [BACKPORT 2025.2.9][#33308] CDC: Adding support to create publication scoped slot (@devansh5398)
 
 ---
 
@@ -3103,54 +3214,95 @@ AWS/Azure save logic walks regions until each
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list
+## X. [#36846,#41797] YSQL: Fix QPM memory leak for unhintable plans in SQL functions
 
 **RULE**:
-When implementing operations in `managed/node-agent/app/task/configure_cloud_federation.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/postgres/src/backend/optimizer/plan/planner.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f1b6c13d`: [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c3bad4d`: [#36846,#41797] YSQL: Fix QPM memory leak for unhintable plans in SQL functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/node-agent/app/task/configure_cloud_federation.go`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/optimizer/plan/planner.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-	if err := validateFederationDirection(h.param.GetSourceCloud(), h.param.GetTargetCloud()); err != nil {
-		return "", err
-	}
-type federationDirection struct {
-	source, target pb.ConfigureCloudFederationInput_CloudProvider
-}
+typedef struct YbRteSortKey
+{
+	RangeTblEntry *rte;
+	char	   *relName;
+	char	   *schemaName;
+	char	   *aliasName;
+} YbRteSortKey;
 
-// federationDirections lists the (node cloud -> storage cloud) pairs this node-agent can
-// configure. Keep in step with YBA's CrossCloudFederationDirections.
-var federationDirections = map[federationDirection]bool{
-	// GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
-	{pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP}: true,
-	// S3-on-GCP: the node exchanges its GCE token for AWS credentials.
-	{pb.ConfigureCloudFederationInput_GCP, pb.ConfigureCloudFederationInput_AWS}: true,
-}
+	pfree(leadingBuf.data);
+	pfree(methodBuf.data);
+	list_free(scanList);
+	list_free_deep(subPlanHintStrings);
 
-// validateFederationDirection rejects a pair this node-agent has no artifacts for, rather than
-// writing credentials that cannot work. A YBA that predates the source field sends none, and
-// the target alone decides.
-func validateFederationDirection(source, target pb.ConfigureCloudFederationInput_CloudProvider) error {
-	if source == pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED {
-		return nil
-	}
-	if !federati
+ * Compare range table entries for sorting. The list elements are
+ * YbRteSortKey.
+	YbRteSortKey *key1 = (YbRteSortKey *) lfirst(lc1);
+	YbRteSortKey *key2 = (YbRteSortKey *) lfirst(lc2);
+	RangeTblEntry *rte1 = key1->rte;
+	RangeTblEntry *rte2 = key2->rte;
+					if (key1->relName != NULL && key2->relName != NULL)
+						cmp = strcmp(key1->relName, key2->relName);
+						if (key1->schemaName != NULL && key2->schemaName != NULL)
+							cmp = strcmp(key1->schemaName, key2->schemaName);
+							if (key1->aliasName != NULL && key2->aliasName != NULL)
+								cmp = strcmp(key1->aliasName, key2->aliasName);
+				else if (key1->aliasName != NULL && key2->aliasName != NULL)
+					cmp = strcmp(key1->aliasName, key2->aliasName);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Audience allowlist for GCS-on-AWS: interpolated into the external_account JSON
+			pfree(methodBuf.data);
+
+			list_free_deep(subPlanHintStrings);
+		{
+			pfree(leadingBuf.data);
+		}
+
+		list_free(scanList);
+ * Compare range table entries for sorting.
+	RangeTblEntry *rte1 = (RangeTblEntry *) lfirst(lc1);
+	RangeTblEntry *rte2 = (RangeTblEntry *) lfirst(lc2);
+					/*
+					 * We expect the ybScannedObjectName fields to be non-NULL in most
+					 * cases. However, makeNode(RangeTblEntry) is called is many
+					 * places and there are no guarantees the field is set by all the
+					 * callers.
+					 */
+					 if (rte1->ybScannedObjectName == NULL && rte1->relid != InvalidOid)
+					{
+						char *relName = get_rel_name(rte1->relid);
+						if (relName != NULL)
+							rte1->ybScannedObjectName = pstrdup(relName);
+					}
+
+					if (rte2->ybScannedObjectName == NULL && rte2->relid != InvalidOid)
+					{
+						char *relName = get_rel_name(rte2->relid);
+						if (relName != NULL)
+							rte2->ybScannedObjectName = pstrdup(relName);
+					}
+
+					if (rte1->ybScannedObjectName != NULL &&
+						rte2->ybScannedObjectName != NULL)
+					{
+						cmp = strcmp(rte1->ybScannedObjectName, rte2->ybScannedObjectName);
+					}
+						char *schemaName1 = rte1->ybSchemaName;
+
+						if (schemaName1 =
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f1b6c13d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c3bad4d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

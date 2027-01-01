@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T01:53:27.341Z",
+  "last_updated": "2027-01-01T02:09:40.517Z",
   "total_records": 5136,
   "domains": {
     "A": {
@@ -18899,8 +18899,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "df35e8270eda2f219be668c1b33453e671254ab178ffad68cec0caa934d6d1da",
-      "created_at": "2026-12-31T23:49:09.451Z"
+      "content_hash": "9c155ba22e107c97dbc983f05f58645db120fb4d25080de3f1f683d955fb8239",
+      "created_at": "2027-01-01T02:09:29.393Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18959,8 +18959,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5d4e642b21b0d3c315da4a8f2e4b4948f4b02b0436ebd57845a9cbe4f29ef415",
-      "created_at": "2026-12-31T22:39:38.710Z"
+      "content_hash": "011a5d4bd93534d7d0c8d62cfd4db1252159523da2ad1fee68e527bf04e1a23d",
+      "created_at": "2027-01-01T02:09:40.517Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -43254,8 +43254,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-flash-research-knowledge-intelligence-inclusionai-l.md",
       "repository": "inclusionAI/LingSante-3.1-flash",
-      "content_hash": "523f6c011c2ae22f59ce80a6a1e96b0fb6a27e8a98a3bae29dfdffb8e07dedfb",
-      "created_at": "2026-12-17T20:12:38.019Z"
+      "content_hash": "5b18f17a00c296a326b03ce150ffd44eadd04c5daaa07accbaafdc456bb2a285",
+      "created_at": "2027-01-01T02:09:10.668Z"
     },
     "DOM-D-ED1762B4": {
       "record_id": "DOM-D-ED1762B4",
@@ -43305,8 +43305,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-inclusionai-lingsante-3.1-flash-learnings",
-      "content_hash": "d63b824b6b3764f40af7e31817b4ee21d1a7a5daab370dae92a38a79a42f22e5",
-      "created_at": "2026-12-17T20:12:55.393Z"
+      "content_hash": "38260758af7de836994fb3dc7dcd233761fd481202b25df35c86d25b5435e4dc",
+      "created_at": "2027-01-01T02:09:34.291Z"
     },
     "domain_intelligence-content-information-intelligence-daveebbelaar-bama-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-daveebbelaar-bama-learnings-core-invariants",
@@ -47040,8 +47040,8 @@
       "title": "Technical Construction Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yugabyte-yugabyte-db-technical-construction-intelligence-yugabyte-yugabyte-db-co.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "4db37f712283ad8ac32d501e3f6f0451865fe60856a59d4701c8cb5756894942",
-      "created_at": "2026-12-15T06:01:24.260Z"
+      "content_hash": "f66414d820889586458d4771c14eeeceee224898f2b107b59acdc0ac1c5aa454",
+      "created_at": "2027-01-01T02:09:29.286Z"
     },
     "domain_intelligence-technical-construction-intelligence-atomicchat-inkling-2-mini-uncensored-gguf-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-atomicchat-inkling-2-mini-uncensored-gguf-co",
@@ -47135,8 +47135,8 @@
       "title": "Technical Construction Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yugabyte-yugabyte-db-learnings-technical-construction-intelligence-yugabyte-yuga.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "b7a4eda5e8e7b6e3e7d6c3cd2400a7f44e41f2c9e2718db82a3bdfbbf178bf9d",
-      "created_at": "2026-12-15T06:01:30.547Z"
+      "content_hash": "58600cde3e04e4956293fab69702f506551d7c0192badb7136cdaf37b04db7fe",
+      "created_at": "2027-01-01T02:09:36.956Z"
     },
     "domain_intelligence-technical-construction-intelligence-ratatui-ratatui-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ratatui-ratatui-core-invariants",

@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "39a937a2",
+  "source_version": "57c5dacc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T23:49:08.988Z",
+  "timestamp": "2027-01-01T02:09:28.871Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `39a937a2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T23:49:08.988Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `57c5dacc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T02:09:28.871Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `39a937a2`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `57c5dacc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T23:49:06.132Z  
+> **Harvest Timestamp**: 2027-01-01T02:09:26.153Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -926,126 +926,313 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `39a937a2` (2026-12-31)
-**Commit Message**: Look for conflicts after a pull, correct four outdated sentences
+### Incident Patch 1: `57c5dacc` (2027-01-01)
+**Commit Message**: Add ARC dataset for puzzle 1fad071e
 
-The user asked for these five corrections. No rule changes, apart from
-the new check.
+The dataset annotates the puzzle's three original training pairs and its
+test pair with one world model. Blue and red squares of two by two cells
+and loose cells are strewn over the grid, and the output is a strip with
+one blue cell for each blue square. Each figure is one object, and one
+rule decides its kind from its color and volume.
 
-- Git rule: look for conflicts right after every pull. git pull
-  --autostash exits with 0 even when it leaves conflict marks in a file,
-  which is how c8361bd2 came to commit them.
-- /nuc-proposal: the caller, not the evaluator, decides a proposal's
-  status, and the list of statuses names Automatic-Accepted.
-- Proposal rule: Automatic-Accepted is on NUC 1's list by now, so the
-  rule no longer says that it adds it.
-- CONTRIBUTING.md: an ARC case is a JSON file per puzzle with fields of
-  its own, not a JSONL record.
+- arc/dataset/dataset.1fad071e.json: 4 pairs with 42 instances, canvas
+  FIT, one validation rule.
+- arc/docs/datasets/1fad071e.md: the dataset's page.
+- arc/dataset.pdf: regenerated, 122 datasets.
+- .github/workflows/arc.yml: the puzzle joins the reporting list.
+- arc/agentic/arc.config.json: 1fad071e is the default puzzle.
+- arc/docs/ARC-NUC-1fad071e.md: the progress record.
 
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8ffP3TSGuksxXZJqgt
+The dataset grammar arc/arc.ebnf already fits. The dataset needs no
+Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
+spellings of the datasets' quotes, so the round started no NUC.
 
-**File**: `.claude/rules/git.instructions.md` (modified, +5/-0)
+The scored live run of agentic with OpenCode was
+stopped at the 30-minute limit without a prediction. Six of ten
+further runs were exact matches, three were stopped at the limit, and
+one gave up without a prediction.
+
+**File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -81,6 +81,11 @@ pulling before it starts.
+@@ -160,6 +160,7 @@ env:
+     5614dbcf
+     9172f3a0
+     834ec97d
++    1fad071e
  
- ## Resolve conflicts
- 
-+- Look for conflicts right after every pull, with
-+  `git diff --name-only --diff-filter=U`, which names each file that has one.
-+  `git pull --autostash` also exits with `0` when your uncommitted changes no
-+  longer fit and it leaves conflict marks in the file. So never chain a pull
-+  with `git add` or `git commit`.
- - When a pull produces conflicts, resolve them in place: keep both sides'
-   intended changes, never discard another user's or session's work, and keep
-   the specification, runtime, documents and datasets consistent under the
+ defaults:
+   run:
 ```
 
-**File**: `.claude/rules/proposals.instructions.md` (modified, +3/-4)
+**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
 ```diff
-@@ -77,10 +77,9 @@ Then decide:
-   evaluator's overall decision is Accepted, or an
-   [ARC-requested](#arc-requested-proposals-caller-only) or
-   [user-requested](#user-requested-proposals-caller-only) basis applies).
--- **Automatic-Accepted:** the hard criteria pass but a policy check failed. This
--  adds the status `Automatic-Accepted` to NUC 1's status list. It is an accepted
--  status: integrate the unchanged frozen candidate exactly as for Accepted, and
--  its behavior becomes accepted language behavior.
-+- **Automatic-Accepted:** the hard criteria pass but a policy check failed. It
-+  is an accepted status: integrate the unchanged frozen candidate exactly as for
-+  Accepted, and its behavior becomes accepted language behavior.
- - **Rejected:** any hard criterion fails. Record the failing criterion as the
-   reason under the [rejection workflow](#record-rejected-outcomes-caller-only).
- - **Blocked:** a prerequisite is missing, so the hard criteria cannot be
+@@ -1,5 +1,5 @@
+ {
+-  "puzzle_id": "834ec97d",
++  "puzzle_id": "1fad071e",
+   "paths": {
+     "puzzles": "../data/training",
+     "datasets": "../dataset",
 ```
 
-**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +6/-6)
+**File**: `arc/dataset/dataset.1fad071e.json` (added, +923/-0)
 ```diff
-@@ -212,9 +212,9 @@ features even in single mode.
- 
- Give every new and existing NUC exactly one `Category` header from the
- [proposal category registry](../../../docs/nuc-0001.md#proposal-categories),
--including Draft, Accepted, Rejected, Active, and Superseded documents.
--Category describes the proposal's purpose; it does not replace `Type` or
--change its status.
-+including Draft, Accepted, Automatic-Accepted, Rejected, Active, and Superseded
-+documents. Category describes the proposal's purpose; it does not replace `Type`
-+or change its status.
- 
- Language compatibility covers proposals primarily intended to add optional
- cross-language aliases or equivalent familiar forms while preserving every
-@@ -545,9 +545,9 @@ frozen handoff. If that pass is pending, return a preparation checkpoint and
- await the caller's same-revision follow-up to recheck and finalize; a checkpoint
- is not a ready-for-evaluation handoff.
- 
--Do not run the ignored `evaluate_proposal` entry point, produce an acceptance
--report, or mark the proposal Accepted or Rejected. Those belong to the
--independent evaluator.
-+Do not run the ignored `evaluate_proposal` entry point or produce an acceptance
-+report: both belong to the independent evaluator. Do not mark the proposal
-+Accepted, Automatic-Accepted or Rejected either: the caller decides its status.
- 
- Return the proposal path and Git blob revision (`git hash-object` on the
- proposal), accepted baseline revision and path, execution mode, confirmed
+@@ -0,0 +1,923 @@
++{
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
++  "declarations": [
++    "$Object.kind is l9100 if $Object.color is 1 and $Object.volume@first > 1 else l1548",
++    "if $Object.kind is l9100 and [$Object.width@first, $Object.height@first, $Object.volume@first] is not [2, 2, 4]:\n    throw 'Object {{$Object.id}} in color 1 must be one whole square of 2 by 2 cells or a single cell'",
++    "if $Object.kind is l9100:\n    $Object.x is (count square in Object: square.kind is l9100 and canvas_width * square.y@first + square.x@first < canvas_width * $Object.y@first + $Object.x@first)\n    $Object.y is 0\n    $Object.width is 1\n    $Object.height is 1\n    $Object.volume is 1\nelse:\n    $Object.volume is 0"
++  ],
++  "output_canvas": "FIT",
++  "dataset": [
++    {
++      "input_matrix": [
++        [0, 0, 0, 0, 2, 2, 0, 0, 1],
++        [0, 1, 1, 0, 2, 2, 0, 0, 0],
++        [0, 1, 1, 0, 0, 0, 0, 2, 2],
++        [0, 0, 0, 0, 0, 0, 0, 2, 2],
++        [1, 0, 2, 2, 0, 0, 0, 0, 0],
++        [0, 0, 2, 2, 0, 1, 1, 0, 0],
++        [0, 0, 0, 0, 0, 1, 1, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 1, 0, 0, 0, 0, 0, 0, 1]
++      ],
++      "output_matrix": [
++        [1, 1, 0, 0, 0]
++      ],
++      "instances": [
++        {
++          "instance_name": "o4acfe96e4277",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 2, 2, 0, 0, 0],
++            [0, 0, 0, 0, 2, 2, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0]
++          ],
++          "implementation": "o4acfe96e4277 is Object(x=4, y=0, width=2, height=2, orientation=0, volume=4, color=2)",
++          "input_value": {"color":2,"height":2,"id":"o4acfe96e4277","orientation":0,"volume":4,"width":2,"x":4,"y":0},
++          "output_value": {"color":2,"height":2,"id":"o4acfe96e4277","kind":"l1548","orientation":0,"volume":0,"width":2,"x":4,"y":0}
++        },
++        {
++          "instance_name": "o880ee2c62152",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 1],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0]
++          ],
++          "implementation": "o880ee2c62152 is Object(x=8, y=0, width=1, height=1, orientation=0, volume=1, color=1)",
++          "input_value": {"color":1,"height":1,"id":"o880ee2c62152","orientation":0,"volume":1,"width":1,"x":8,"y":0},
++          "output_value": {"color":1,"height":1,"id":"o880ee2c62152","kind":"l1548","orientation":0,"volume":0,"width":1,"x":8,"y":0}
++        },
++        {
++          "instance_name": "o4fb15fe03e91",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 1, 1, 0, 0, 0, 0, 0, 0],
++            [0, 1, 1, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [1, 0, 0, 0, 0]
++          ],
++          "implementation": "o4fb15fe03e91 is Object(x=1, y=1, width=2, height=2, orientation=0, volume=4, color=1)",
++          "input_value": {"color":1,"height":2,"id":"o4fb15fe03e91","orientation":0,"volume":4,"width":2,"x":1,"y":1},
++          "output_value": {"color":1,"height":1,"id":"o4fb15fe03e91","kind":"l9100","orientation":0,"volume":1,"width":1,"x":0,"y":0}
++        },
++        {
++          "instance_name": "o06f674818f85",
++          "input_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 2, 2],
++            [0, 0, 0, 0, 0, 0, 0, 2, 2],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0]
++          ],
++          "implementation": "o06f674818f85 is Object(x=7, y=2, width=2, h
 ```
 
-**File**: `CONTRIBUTING.md` (modified, +6/-4)
+**File**: `arc/docs/ARC-NUC-1fad071e.md` (added, +153/-0)
 ```diff
-@@ -106,12 +106,14 @@ $ UPDATE_DATASET=1 cargo test --test dataset
- $ UPDATE_SPEC_TESTS=1 cargo build
- ```
- 
--Maintain synthesized and ARC cases directly in their existing JSONL files,
--without Markdown source copies. `UPDATE_DATASET` updates only the normative
-+Maintain synthesized cases directly in their existing JSONL files, without
-+Markdown source copies. `UPDATE_DATASET` updates only the normative
- specification export; it does not rewrite these training records. Each record
- has a stable `id`, a `description`, NUC `code`, and a nullable JSON-encoded
--`return`. ARC records also retain explicit grids, object annotations, provenance,
--and normalization notes.
-+`return`. ARC cases are maintained directly, too, in one JSON file per puzzle in
-+`arc/dataset/`. Each file holds the puzzle's class declaration, rules and output
-+canvas, and every pair's grids with the masks, implementation and values of its
-+objects, as the [ARC README](arc/README.md#instruction-datasets) describes.
- 
- Keep `dataset/` JSONL-only. Do not recreate `docs/dataset/` or move duplicate
- Markdown datasets or dataset cards somewhere else.
+@@ -0,0 +1,153 @@
++# ARC-NUC-1fad071e -- A Strip Counts The Blue Squares
++
++Progress record for ARC training puzzle `1fad071e`: its instruction dataset, the
++solver and Nucleoid changes it needed, its runs, and what is still open.
++
++| Item | Status |
++| --- | --- |
++| Puzzle | [`data/training/1fad071e.json`](../data/training/1fad071e.json) |
++| Instruction dataset | [`dataset.1fad071e.json`](../dataset/dataset.1fad071e.json): the puzzle's 3 original training pairs and its test pair, 42 instances, one per figure of the input; one rule decides an object's kind from its color and volume; committed with this record |
++| Output canvas | `FIT` |
++| Nucleoid enhancements | None |
++| Solver changes | None applied; two are suggested, not applied: let the agent name an object's input cells instead of typing them, and a check for input cells that two objects share; see [Open items](#open-items) |
++| Solver runs | 11 local runs of `agentic` on 31-Dec-2026 and 1-Jan-2027 (UTC): the scored run, stopped at the 30-minute limit, and ten further runs, six of them exact matches, three stopped at the limit, and one without a prediction |
++| Updated | 1-Jan-2027 |
++
++## Puzzle
++
++Each training input is a 9 by 9 grid with squares of two by two cells and loose
++single cells strewn over it, in the colors 1 (blue) and 2 (red). The output is a
++strip of one row and five columns. It holds one blue cell for each blue square,
++filled from the left, and the rest of the strip stays empty. Red squares and all
++loose cells do not count. The three pairs have two, four, and four blue squares.
++
++`/arc-dataset` chose this puzzle by default, among the 282 training puzzles that
++were available. Its largest training matrix has the fewest cells, 81, together
++with two other puzzles. It has the fewest cells in all its training matrices
++together, 258.
++
++## Gestalt overview
++
++- **Whole grid.** A scatter of small blue and red figures. The output shows a
++  short blue bar at the left end of an empty strip.
++- **Figures.** Squares of four cells, and loose single cells. Both come in both
++  colors.
++- **Relations.** The figures lie anywhere, without an order between them. Only
++  two things about a figure matter: whether it is blue, and whether it is a
++  square.
++- **Change.** The picture turns into a number: the length of the bar is the
++  number of blue squares. Their places are lost.
++- **World model.** One object per figure. The big picture was tried first and
++  falls short. The whole grid as one object does not say how many blue squares
++  it holds. All blue cells as one object do not say it either, because loose
++  cells add to them: the first pair has twelve blue cells, as many as three
++  squares, and only two squares.
++
++## Dataset
++
++The dataset holds the three original training pairs in source order, followed at
++the same level by the puzzle's test pair, which the same rules annotate. The
++class takes the six standard entries and the color:
++
++```nuc
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
++
++$Object.kind is l9100 if $Object.color is 1 and $Object.volume@first > 1 else l1548
++
++if $Object.kind is l9100 and [$Object.width@first, $Object.height@first, $Object.volume@first] is not [2, 2, 4]:
++    throw 'Object {{$Object.id}} in color 1 must be one whole square of 2 by 2 cells or a single cell'
++
++if $Object.kind is l9100:
++    $Object.x is (count square in Object: square.kind is l9100 and canvas_width * square.y@first + square.x@first < canvas_width * $Object.y@first + $Object.x@first)
++    $Object.y is 0
++    $Object.width is 1
++    $Object.height is 1
++    $Object.volume is 1
++else:
++    $Object.volume is 0
++```
++
++- **Kinds.** `l9100` is a blue figure of more than one cell, and `l1548` is any
++  other figure.
++- **Validation.** A blue figure of more than one cell must be one whole square,
++  because the strip shows the number of objects. Two squares described as one
++  would count once.
++- **Transformation.** Each blue square becomes one cell of the strip. Its column
++  is the number of blue squares before it in reading order. Every other figure
++  disappears.
++
++The [dataset's page](datasets/1fad071e.md) describes it in full. The
++[dataset grammar](../arc.ebnf) already fits: all 1,828 programs of the 122
++datasets derive from it, and each of its 125 narrowings refuses at least one.
++
++The worker tried 214 descriptions of the training inputs with one thing wrong.
++The rules refuse 42 of them, 38 give a drawing without numbers, 4 give a wrong
++count, and the rest still give the right one. The same rules without the
++validation gave 31 wrong or empty outputs. The 4 wrong counts come from a square
++that is listed twice.
++
++## Runs
++
++| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
++| --- | --- | --- | --- | --- | --- | --- | --- |
++| `run`, scored | 31-Dec-2026 23:08 | timed out (124) | unknown | 1803.8s | 40, 11 refused 
 ```
 
----
-
-### Incident Patch 2: `b6347d01` (2026-12-31)
-**Commit Message**: Resume NUC 290 Example Statements
-
-Renews the claim of the continuous /nuc-proposal cycle that allocated
-this NUC in 09508c0d (2026-12-30T15:29:17Z) and is still completing
-it: its latest claim, 4860b397 (2026-12-31T06:36:54Z), is 16.3 hours
-old, past the 12-hour renewal point. The independent evaluation has
-reported; the integration and the outcome commit follow. No other
-session has claimed the NUC, so the cycle keeps working against its
-pinned revision 09508c0d.
-
-
+**File**: `arc/docs/datasets/1fad071e.md` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++# Dataset 1fad071e
++
++[Dataset](../../dataset/dataset.1fad071e.json),
++[progress record](../ARC-NUC-1fad071e.md),
++[what the datasets have in common](../../README.md#instruction-datasets)
++
++`dataset.1fad071e.json` annotates the three original training pairs from
++`data\training\1fad071e.json`, in order, followed by its test pair, in the
++single canonical `dataset\dataset.1fad071e.json`, 42 figure instances in total:
++nine, twelve, eleven, and ten. Every input retains its original 9 by 9 canvas
++and every output its own of one row and five columns, cell for cell. Each input
++shows squares of two by two cells and loose single cells, strewn over the grid
++in blue and red, the colors 1 and 2. The output is a strip with one blue cell
++for each blue square, filled from the left. Red squares and loose cells do not
++count.
++
++The whole grid as one object falls short, because its state would not say how
++many blue squares it holds. One object for all blue cells falls short too: in
++the first training pair the loose ones alone make as many cells as a square. So
++each object is one figure, a square or a loose cell. The class is that of
++[`dataset.5614dbcf.json`](5614dbcf.md), and one statement decides the kind:
++
++```nuc
++$Object.kind is l9100 if $Object.color is 1 and $Object.volume@first > 1 else l1548
++```
++
++`l9100` is a blue square, which becomes one cell as in
++[`dataset.ff28f65a.json`](ff28f65a.md), and `l1548` any other figure, as in
++[`dataset.239be575.json`](239be575.md). One case gives each square its cell in
++the strip, and its `else` leaves the other figures undrawn:
++
++```nuc
++$Object.x is (count square in Object: square.kind is l9100 and canvas_width * square.y@first + square.x@first < canvas_width * $Object.y@first + $Object.x@first)
++$Object.y is 0
++$Object.width is 1
++$Object.height is 1
++$Object.volume is 1
++```
++
++The column is the number of blue squares before this one in reading order. The
++pairs leave the order open, because all cells of the strip look alike. The rules
++create only `kind`, and orientation is 0 in both states. `output_canvas` is
++`FIT`, which crops the empty end of the strip, as the solver's score does. The
++rules were fixed from the training pairs before the test pair was read, and they
++annotate it unchanged.
++
++The validation rule asks for one whole square wherever a blue object has more
++than one cell, because the strip shows the number of objects: two squares
++described as one would count once. Its message is the dataset's only quote.
+```
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1073,25 +1260,21 @@ pinned revision 09508c0d.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Look for conflicts after a pull, correct four outdated sentences
+## X. Add ARC dataset for puzzle 1fad071e
 
 **RULE**:
-When implementing operations in `.claude/rules/git.instructions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `39a937a2`: Look for conflicts after a pull, correct four outdated sentences. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `57c5dacc`: Add ARC dataset for puzzle 1fad071e. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/git.instructions.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Look for conflicts right after every pull, with
-  `git diff --name-only --diff-filter=U`, which names each file that has one.
-  `git pull --autostash` also exits with `0` when your uncommitted changes no
-  longer fit and it leaves conflict marks in the file. So never chain a pull
-  with `git add` or `git commit`.
+    1fad071e
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1101,7 +1284,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `39a937a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `57c5dacc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

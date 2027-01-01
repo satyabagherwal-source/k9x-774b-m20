@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T01:53:28.196Z",
+  "last_updated": "2027-01-01T02:09:41.803Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-31T22:39:35.497Z",
+      "processed_at": "2027-01-01T02:09:37.919Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -823,7 +823,7 @@
       "staged_for_review": 1
     },
     "yugabyte-yugabyte-db-learnings.md": {
-      "processed_at": "2026-12-30T15:08:22.431Z",
+      "processed_at": "2027-01-01T02:09:34.796Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3753,7 +3753,7 @@
       "staged_for_review": 0
     },
     "hf-inclusionai-lingsante-3.1-flash-learnings.md": {
-      "processed_at": "2026-12-17T20:12:54.833Z",
+      "processed_at": "2027-01-01T02:09:33.669Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15201,
+  "total_dossiers_evaluated": 15204,
   "total_canonical_promoted": 1321,
-  "total_staged_for_review": 11264
+  "total_staged_for_review": 11266
 }
