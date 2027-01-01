@@ -7243,10 +7243,10 @@
     "repository": "SeaQL/sea-orm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeaQL/sea-orm",
-    "sourceVersion": "47e203ab",
+    "sourceVersion": "ff431236",
     "license": "Apache-2.0",
-    "contentHash": "738ccfe4e39598eec0e6a844c304e0f2dd3e87b0b527060b781b13418b6d9a70",
-    "lastHarvestedAt": "2026-12-31T05:21:09.974Z",
+    "contentHash": "799bbca7596988a73a004b7f0b393bf4476aea020cb5a728942b707e32e46cee",
+    "lastHarvestedAt": "2027-01-01T17:20:24.876Z",
     "learningId": "learn-github-seaql-sea-orm"
   },
   "mobilenativefoundation-store": {
@@ -14095,8 +14095,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
     "sourceVersion": "hf-unsloth-qwen4-35b-a3b-gguf",
     "license": "Open-Source",
-    "contentHash": "01e79527590203ebe5e174e5eefac1f2b8b977cbfa52ec1427c56e3d071cda89",
-    "lastHarvestedAt": "2026-12-18T07:34:10.943Z",
+    "contentHash": "a0ae064455a67d201bdd17465ce57a3296dd914cf40b3ca17ccdf6866ca3d58a",
+    "lastHarvestedAt": "2027-01-01T17:20:10.434Z",
     "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf"
   },
   "ink-q-agy-fast": {

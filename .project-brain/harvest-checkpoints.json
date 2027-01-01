@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T17:04:50.262Z",
+  "last_updated": "2027-01-01T17:20:24.887Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10912,14 +10912,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seaql-sea-orm",
-      "content_hash": "738ccfe4e39598eec0e6a844c304e0f2dd3e87b0b527060b781b13418b6d9a70",
-      "verified_at": "2026-12-31T05:21:09.984Z",
+      "content_hash": "799bbca7596988a73a004b7f0b393bf4476aea020cb5a728942b707e32e46cee",
+      "verified_at": "2027-01-01T17:20:24.886Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T05:21:09.984Z"
+      "last_updated": "2027-01-01T17:20:24.886Z"
     },
     "MobileNativeFoundation/Store": {
       "repository": "MobileNativeFoundation/Store",
@@ -21307,14 +21307,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
-      "content_hash": "01e79527590203ebe5e174e5eefac1f2b8b977cbfa52ec1427c56e3d071cda89",
-      "verified_at": "2026-12-18T07:34:10.968Z",
+      "content_hash": "a0ae064455a67d201bdd17465ce57a3296dd914cf40b3ca17ccdf6866ca3d58a",
+      "verified_at": "2027-01-01T17:20:10.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T07:34:10.968Z"
+      "last_updated": "2027-01-01T17:20:10.445Z"
     },
     "INK-Q/agy-fast": {
       "repository": "INK-Q/agy-fast",

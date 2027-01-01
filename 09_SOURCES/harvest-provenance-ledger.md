@@ -23445,3 +23445,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen4-35b-a3b` | `https://huggingface.co/Qwen/Qwen4-35B-A3B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2027-01-01T17:04:32.995Z |
 | `learn-github-valeriansaliou-sonic` | `https://github.com/valeriansaliou/sonic` | `25b4dc59` | Multi-dimensional audit evidence | 2027-01-01T17:04:47.531Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c7495115` | Multi-dimensional audit evidence | 2027-01-01T17:04:50.248Z |
+| `learn-huggingface-unsloth-qwen4-35b-a3b-gguf` | `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2027-01-01T17:20:10.434Z |
+| `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `ff431236` | Multi-dimensional audit evidence | 2027-01-01T17:20:24.876Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T17:05:02.903Z",
+  "last_updated": "2027-01-01T17:20:34.476Z",
   "total_verified_learnings": 9468,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43923,
+  "total_items": 43925,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5534b630e52e962ee6c969c9488d1f3eb764b5407c35cbfa4be6499754fb6a32",
+      "content_hash": "883807cf0221f6bc59d582267d063df092d44515d14c1cd6ca3ccd1d6855d403",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T22:03:03.801Z"
+      "persisted_at": "2027-01-01T17:20:34.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -285739,8 +285739,8 @@
       "slug": "seaql-sea-orm",
       "platform": "github",
       "source_url": "https://github.com/SeaQL/sea-orm",
-      "source_version": "47e203ab",
-      "content_hash": "738ccfe4e39598eec0e6a844c304e0f2dd3e87b0b527060b781b13418b6d9a70",
+      "source_version": "ff431236",
+      "content_hash": "799bbca7596988a73a004b7f0b393bf4476aea020cb5a728942b707e32e46cee",
       "dossier_path": "07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
       "promoted_rules": [
@@ -285793,6 +285793,11 @@
           "number": 16735,
           "title": "allow the cpufeatures build script in cargo-deny",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16997,
+          "title": "Bind loader keys as one JSON array on SQLite",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285800,7 +285805,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T05:21:09.477Z",
+      "verified_at": "2027-01-01T17:20:24.345Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285842,10 +285847,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "repository": "SeaQL/sea-orm",
-      "source_version": "47e203ab",
-      "content_hash": "e37954f4223d8e6b589f6cf3208bdc62a5ce3b841e86bcf2848cfe4d11093b3b",
+      "source_version": "ff431236",
+      "content_hash": "f2ec02efc439cae71c832fdbf2b4551cbfdbee8bf8860548cc72dd244cca36d6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T05:21:10.758Z"
+      "persisted_at": "2027-01-01T17:20:25.702Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm",
@@ -285854,10 +285859,10 @@
       "relative_path": "08_VERIFICATION/seaql-sea-orm-verification-protocol-empirical-defect-shield-for-seaql-sea-orm.md",
       "title": "Verification Protocol: Empirical Defect Shield for SeaQL/sea-orm",
       "repository": "SeaQL/sea-orm",
-      "source_version": "47e203ab",
-      "content_hash": "31efa2d713c250fec809ddbab3b74e4cad597198506ec957224e11e60b5ef76d",
+      "source_version": "ff431236",
+      "content_hash": "d6328bfa6b50430d767cadb44836ce17c64eb06e7ff6b7c8426a8d3cee093528",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:21:11.099Z"
+      "persisted_at": "2027-01-01T17:20:26.058Z"
     },
     "rule-8772": {
       "learning_id": "rule-8772",
@@ -285905,9 +285910,9 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "repository": "seaql-sea-orm-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc2f1cd478ede3ae2eb238232160605abcdf419ea779e7883e1cd7e51286d2b8",
+      "content_hash": "1d021a345e03b57944f34481135c97800d4bc3dd5b911a47b0b7c0dfcda980dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T05:21:53.145Z"
+      "persisted_at": "2027-01-01T17:20:31.456Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm-learnings",
@@ -285917,9 +285922,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seaql-sea-orm-learnings",
       "repository": "seaql-sea-orm-learnings",
       "source_version": "HEAD",
-      "content_hash": "de36e8c7e9fdcf63d175559451a2297f5cad60714acaf5a647e696e6746abed3",
+      "content_hash": "2b16127d1e41d96fdb29d6ece16037e4efeaaaa22edab7f8365d337d39f4a7e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:21:53.535Z"
+      "persisted_at": "2027-01-01T17:20:31.806Z"
     },
     "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer": {
       "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
@@ -301276,9 +301281,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb354cf63c065e05d04e1d421ca6e8044b444e8c16e5a9c9a75f8602439884ef",
+      "content_hash": "eb8d41cf9033c9af62886f90662ea66ff54c6a32049b3753ee3c8d277213fa6a",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T22:03:03.177Z"
+      "persisted_at": "2027-01-01T17:20:33.809Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -439249,7 +439254,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
       "source_version": "hf-unsloth-qwen4-35b-a3b-gguf",
-      "content_hash": "01e79527590203ebe5e174e5eefac1f2b8b977cbfa52ec1427c56e3d071cda89",
+      "content_hash": "a0ae064455a67d201bdd17465ce57a3296dd914cf40b3ca17ccdf6866ca3d58a",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md",
       "promoted_rules": [],
@@ -439258,7 +439263,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T07:34:10.375Z",
+      "verified_at": "2027-01-01T17:20:09.987Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -439275,9 +439280,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen4-35B-A3B-GGUF Core Invariants",
       "repository": "unsloth/Qwen4-35B-A3B-GGUF",
       "source_version": "hf-unsloth-qwen4-35b-a3b-gguf",
-      "content_hash": "192ec15c10e37ed00b9e5d630756604a2fed576f79522a5dba5d2df0b81c5d21",
+      "content_hash": "d705b1e3ce8ff7782e3ae1dbdbde2b966b7860808be0c4b222934750cdc5f56c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T07:34:11.431Z"
+      "persisted_at": "2027-01-01T17:20:10.859Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv",
@@ -439287,9 +439292,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen4-35b-a3b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen4-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1637db13f131e1b2eed01ebff01396d98532816b62a71d06184d29d80d21150a",
+      "content_hash": "482c986b4b21f9f41554265f08ce27b868f30307d473de16eacdf7bae8e25dff",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T07:34:30.773Z"
+      "persisted_at": "2027-01-01T17:20:29.703Z"
     },
     "rule-12159": {
       "learning_id": "rule-12159",
@@ -477712,9 +477717,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f65e3571520fcc7e33175b3e800a6590227f5ba61330349c2301e63e980f2524",
+      "content_hash": "b6e5745ff3361d047c9fe848cd1e4a14a90a012d6ad15ba57376db7ee4bd7ba6",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T22:03:03.503Z"
+      "persisted_at": "2027-01-01T17:20:34.156Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -608502,13 +608507,13 @@
       "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1ATZ-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-DV90-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "title": "triage-bot: Fix crash on inline comments without a user.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8d39648dcd765f8b26df8d9e74b1518029c49e6542142e410123eed85e51274",
+      "content_hash": "b438f1843b6ba51e36b536f6860b4d8b8a297fd1ea0a32852aee33291b55c012",
       "domain_letter": "A",
-      "persisted_at": "2026-12-31T22:03:02.808Z"
+      "persisted_at": "2027-01-01T17:20:33.396Z"
     },
     "rule-16669": {
       "learning_id": "rule-16669",
@@ -620379,6 +620384,32 @@
       "content_hash": "00f765c44516739c9273d034968c39598591e291d9df18ddfcda46282a45e2fa",
       "domain_letter": "J",
       "persisted_at": "2027-01-01T17:04:58.114Z"
+    },
+    "rule-16997": {
+      "learning_id": "rule-16997",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16997,
+      "title": "Bind loader keys as one JSON array on SQLite",
+      "source_url": "https://github.com/SeaQL/sea-orm",
+      "source_version": "ff431236",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T17:20:24.345Z"
+    },
+    "candidate_directive-bind-loader-keys-as-one-json-array-on-sqlite": {
+      "item_id": "candidate_directive-bind-loader-keys-as-one-json-array-on-sqlite",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DTGF-bind-loader-keys-as-one-json-array-on-sqlite.md",
+      "title": "Bind loader keys as one JSON array on SQLite",
+      "repository": "seaql-sea-orm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "667af3321034e158b5d7637d55d54040cfb3e95953bcdd134139b29edfd07b01",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T17:20:31.071Z"
     }
   },
   "ai-builder-brain": {

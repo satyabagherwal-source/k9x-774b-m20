@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T17:05:02.057Z",
+  "last_updated": "2027-01-01T17:20:33.809Z",
   "total_records": 5183,
   "domains": {
     "A": {
@@ -27504,8 +27504,8 @@
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "repository": "SeaQL/sea-orm",
-      "content_hash": "e37954f4223d8e6b589f6cf3208bdc62a5ce3b841e86bcf2848cfe4d11093b3b",
-      "created_at": "2026-12-31T05:21:10.758Z"
+      "content_hash": "f2ec02efc439cae71c832fdbf2b4551cbfdbee8bf8860548cc72dd244cca36d6",
+      "created_at": "2027-01-01T17:20:25.702Z"
     },
     "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants",
@@ -27513,8 +27513,8 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-learnings-architecture-intelligence-seaql-sea-orm-learnings-core-i.md",
       "repository": "seaql-sea-orm-learnings",
-      "content_hash": "dc2f1cd478ede3ae2eb238232160605abcdf419ea779e7883e1cd7e51286d2b8",
-      "created_at": "2026-12-31T05:21:53.145Z"
+      "content_hash": "1d021a345e03b57944f34481135c97800d4bc3dd5b911a47b0b7c0dfcda980dc",
+      "created_at": "2027-01-01T17:20:31.456Z"
     },
     "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants",
@@ -30170,8 +30170,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "eb354cf63c065e05d04e1d421ca6e8044b444e8c16e5a9c9a75f8602439884ef",
-      "created_at": "2026-12-31T22:03:03.177Z"
+      "content_hash": "eb8d41cf9033c9af62886f90662ea66ff54c6a32049b3753ee3c8d277213fa6a",
+      "created_at": "2027-01-01T17:20:33.809Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -58405,8 +58405,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen4-35B-A3B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen4-35b-a3b-gguf-research-knowledge-intelligence-unsloth-qwen4-35b-.md",
       "repository": "unsloth/Qwen4-35B-A3B-GGUF",
-      "content_hash": "192ec15c10e37ed00b9e5d630756604a2fed576f79522a5dba5d2df0b81c5d21",
-      "created_at": "2026-12-18T07:34:11.431Z"
+      "content_hash": "d705b1e3ce8ff7782e3ae1dbdbde2b966b7860808be0c4b222934750cdc5f56c",
+      "created_at": "2027-01-01T17:20:10.859Z"
     },
     "DOM-D-38037C28": {
       "record_id": "DOM-D-38037C28",
@@ -58456,8 +58456,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen4-35b-a3b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen4-35b-a3b-gguf-learnings-research-knowledge-intelligence-hf-unslo.md",
       "repository": "hf-unsloth-qwen4-35b-a3b-gguf-learnings",
-      "content_hash": "1637db13f131e1b2eed01ebff01396d98532816b62a71d06184d29d80d21150a",
-      "created_at": "2026-12-18T07:34:30.773Z"
+      "content_hash": "482c986b4b21f9f41554265f08ce27b868f30307d473de16eacdf7bae8e25dff",
+      "created_at": "2027-01-01T17:20:29.703Z"
     },
     "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants",

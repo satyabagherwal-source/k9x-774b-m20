@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-01T16:15:01.659Z",
-    "lastVerified": "2027-01-01T16:15:01.659Z",
+    "lastChecked": "2027-01-01T17:20:21.833Z",
+    "lastVerified": "2027-01-01T17:20:21.833Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T17:04:55.176Z",
-    "lastVerified": "2027-01-01T17:04:55.176Z",
+    "lastChecked": "2027-01-01T17:20:28.909Z",
+    "lastVerified": "2027-01-01T17:20:28.909Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1533,14 +1533,14 @@
     "officialUrl": "https://github.com/SeaQL/sea-orm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T05:21:07.932Z",
-    "lastVerified": "2026-12-31T05:21:07.932Z",
+    "lastChecked": "2027-01-01T17:20:22.788Z",
+    "lastVerified": "2027-01-01T17:20:22.788Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seaql-sea-orm",
-    "contentHash": "738ccfe4e39598eec0e6a844c304e0f2dd3e87b0b527060b781b13418b6d9a70",
+    "contentHash": "799bbca7596988a73a004b7f0b393bf4476aea020cb5a728942b707e32e46cee",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1618,12 +1618,12 @@
     "lastVerified": "2026-12-31T05:39:02.669Z"
   },
   "cachix-devenv": {
-    "name": "cachix/devenv",
+    "name": "devenv",
     "officialUrl": "https://github.com/cachix/devenv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T17:57:29.692Z",
-    "lastVerified": "2026-12-30T17:57:29.692Z",
+    "lastChecked": "2027-01-01T17:20:06.862Z",
+    "lastVerified": "2027-01-01T17:20:06.862Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cachix-devenv",
@@ -1632,7 +1632,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f1c52ba4"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
     "name": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -2112,9 +2113,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2027-01-01T07:26:14.644Z",
+    "lastChecked": "2027-01-01T17:20:16.876Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2027-01-01T07:26:14.644Z"
+    "lastVerified": "2027-01-01T17:20:16.876Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase/oceanbase",
@@ -4663,9 +4664,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-31T09:12:08.373Z",
+    "lastChecked": "2027-01-01T17:20:14.353Z",
     "revisionIdentifier": "3d1c0e64",
-    "lastVerified": "2026-12-31T09:12:08.373Z"
+    "lastVerified": "2027-01-01T17:20:14.353Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -9720,9 +9721,9 @@
   "buresdv-cork": {
     "name": "Cork",
     "officialUrl": "https://github.com/buresdv/Cork",
-    "lastChecked": "2026-12-28T16:57:09.294Z",
+    "lastChecked": "2027-01-01T17:20:12.041Z",
     "revisionIdentifier": "a67a3e2a",
-    "lastVerified": "2026-12-28T16:57:09.294Z"
+    "lastVerified": "2027-01-01T17:20:12.041Z"
   },
   "crawlseo-crawlseo": {
     "name": "crawlseo",
@@ -16322,6 +16323,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
     "contentHash": "52668e36c21bac33886ebb5aa1c603be7c407a9f408e0df7a7002b433d46cd19",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-qwen4-35b-a3b-gguf": {
+    "name": "unsloth/Qwen4-35B-A3B-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T17:20:09.370Z",
+    "lastVerified": "2027-01-01T17:20:09.370Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+    "contentHash": "a0ae064455a67d201bdd17465ce57a3296dd914cf40b3ca17ccdf6866ca3d58a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

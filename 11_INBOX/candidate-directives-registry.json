@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T17:05:01.543Z",
+  "last_updated": "2027-01-01T17:20:33.396Z",
   "directives": [
     {
       "id": "CD-001",
@@ -207673,14 +207673,14 @@
       "staged_date": "2026-12-30"
     },
     {
-      "id": "CD-1ATZ",
+      "id": "CD-DV90",
       "directive_title": "triage-bot: Fix crash on inline comments without a user.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1ATZ-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DV90-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-31",
+      "date_staged": "2027-01-01",
       "domain_letter": "A"
     },
     {
@@ -214362,6 +214362,35 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DAB0A3-add-arc-dataset-for-puzzle-ce9e57f2.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-DTGF",
+      "directive_title": "Bind loader keys as one JSON array on SQLite",
+      "source_repo": "seaql-sea-orm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DTGF-bind-loader-keys-as-one-json-array-on-sqlite.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F7ECF4",
+      "directive_title": "Bind loader keys as one JSON array on SQLite",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "seaql-sea-orm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F7ECF4-bind-loader-keys-as-one-json-array-on-sq.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-1A0464",
+      "directive_title": "triage-bot: Fix crash on inline comments without a user.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1A0464-triage-bot-fix-crash-on-inline-comments-.md",
       "staged_date": "2027-01-01"
     }
   ]

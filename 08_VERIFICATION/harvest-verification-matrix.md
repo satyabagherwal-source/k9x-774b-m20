@@ -23412,3 +23412,5 @@
 | `CYCLE-20270101-TA70` | `2027-01-01T17:04:32.988Z` | `Qwen/Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | Yes (`52668e36...`) |
 | `CYCLE-20270101-TLER` | `2027-01-01T17:04:47.523Z` | `valeriansaliou/sonic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16995` | Yes (`b5204a46...`) |
 | `CYCLE-20270101-TNI9` | `2027-01-01T17:04:50.241Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16996` | Yes (`5c3aaf25...`) |
+| `CYCLE-20270101-DDIZ` | `2027-01-01T17:20:10.427Z` | `unsloth/Qwen4-35B-A3B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md` | Yes (`a0ae0644...`) |
+| `CYCLE-20270101-DOO5` | `2027-01-01T17:20:24.869Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16997` | Yes (`799bbca7...`) |

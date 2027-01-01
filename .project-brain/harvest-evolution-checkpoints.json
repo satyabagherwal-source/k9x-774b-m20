@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T17:05:03.303Z",
+  "last_updated": "2027-01-01T17:20:34.771Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-31T22:03:01.656Z",
+      "processed_at": "2027-01-01T17:20:32.180Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3208,7 +3208,7 @@
       "staged_for_review": 1
     },
     "seaql-sea-orm-learnings.md": {
-      "processed_at": "2026-12-31T05:21:51.853Z",
+      "processed_at": "2027-01-01T17:20:30.138Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4358,7 +4358,7 @@
       "staged_for_review": 1
     },
     "hf-unsloth-qwen4-35b-a3b-gguf-learnings.md": {
-      "processed_at": "2026-12-18T07:34:30.207Z",
+      "processed_at": "2027-01-01T17:20:29.157Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5598,7 +5598,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15345,
+  "total_dossiers_evaluated": 15348,
   "total_canonical_promoted": 1333,
-  "total_staged_for_review": 11354
+  "total_staged_for_review": 11356
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T05:21:52.488Z",
+  "timestamp": "2027-01-01T17:20:30.850Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-seaql-sea-orm-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [seaql-sea-orm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T05:21:52.488Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T17:20:30.850Z`  
 > **Learning ID**: `LEARN-EVO-seaql-sea-orm-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from seaql-sea-orm-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/seaql-sea-orm-learnings.md`  
 > **Source**: github ([https://github.com/SeaQL/sea-orm](https://github.com/SeaQL/sea-orm))  
-> **Source Version**: `47e203ab`  
+> **Source Version**: `ff431236`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T05:21:07.937Z  
+> **Timestamp**: 2027-01-01T17:20:22.793Z  
 > **Learning ID**: `learn-github-seaql-sea-orm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seaql-sea-orm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SeaQL/sea-orm](https://github.com/SeaQL/sea-orm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T05:21:07.932Z  
+> **Harvest Timestamp**: 2027-01-01T17:20:22.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🐚 A powerful relational ORM for Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10066 stars
+- **Stars / Engagement**: 10067 stars
 
 ---
 
@@ -513,10 +513,11 @@ impl BackgroundWorker<DownloadWorkerArgs> for DownloadWorker {
 - **Issue #3292** (2026-12-30): **Refactor macros**
   *Symptoms*: 
 
-- **Issue #3290** (2026-12-27): **Send the transaction modes with BEGIN on Postgres**
-  *Symptoms*: `begin_with_config` on Postgres sends `BEGIN` and then a separate `SET TRANSACTION ...`, so every transaction with an isolation level or access mode pays for an extra round trip. Postgres accepts the modes in `BEGIN` itself, e.g. `BEGIN ISOLATION LEVEL SERIALIZABLE READ ONLY`, so this sends one statement.  Nested transactions are savepoints, which take no modes. They still use `SET TRANSACTION`, as before.  Begin and rollback of a serializable transaction went from 0.73 ms to 0.59 ms on a local database, the same as a plain `begin`. Over a network the difference is one full round trip.  A new unit test checks the generated SQL, no database needed. The behaviour doesn't change.  I used AI tools while working on this PR. 
+- **Issue #3291** (2027-01-01): **Bind loader keys as one JSON array on SQLite**
+  *Symptoms*: Part of #3269, for SQLite and single-column keys. Follows #3289, which did this for Postgres.  The loaders bind one parameter per parent key, so on SQLite `load_many` fails with `too many SQL variables` once there are more than 32766 keys. With the new `sqlite-use-json-each-for-3_38` feature, the keys are bound as one JSON array instead: `IN (SELECT +"value" FROM json_each(?))`, as suggested in the issue.  The feature is off by default and enables `with-json`. SQLite's JSON functions are built in since 3.38, but were a compile-time option before that. Without the feature, nothing changes and the limit still applies.  Only integer and string keys use the array. These keep the `IN` list, so they still have the limit:  - composite keys - other types, such as UUIDs, dates and enums - integers above `i64::MAX`, which `json_each` returns as REAL - strings containing NUL, which SQLite can cut short  If any key in a load can't go in the array, the whole load uses `IN`. All keys are checked before any are deduplicated or encoded.  The unit test checks the generated SQL and the bound values. The feature is also in `tests-features` and in the `cargo test --lib --features rbac` CI step, so CI covers both paths. The SQLite tests pass for both `sea-orm` and `sea-orm-sync`, and so do the unit tests without the feature. I also ran a 40000-key load on SQLite with the feature on, which passes; that test isn't in the PR. I didn't run the MySQL or Postgres tests. MySQL still has the limit.  I sy
   **Post-Mortem & Fix Analysis**:
-  > Thanks!
+  > Thanks for the review. All three are done:  1. `json_each` is now behind a new `sqlite-use-json-each-for-3_38` feature, off by default. It enables `with-json`. 2. All keys are checked before deduplicating or building the array, so one that can't be encoded falls back to `IN` straight away. 3. I removed the 40,000-key test. The unit test now uses `build()` and asserts the SQL and the bound values.  I also added the feature to `tests-features` and to the `cargo test --lib --features rbac` CI step, so both paths are tested. 
+  > One more thing: we can check both the arity and encodability directly with `keys.iter().all(...)` to avoid allocating the intermediate `Vec<&Value>`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -533,28 +534,333 @@ impl BackgroundWorker<DownloadWorkerArgs> for DownloadWorker {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47e203ab` (2026-12-30)
-**Commit Message**: CI: allow the cpufeatures build script in cargo-deny
+### Incident Patch 1: `ff431236` (2027-01-01)
+**Commit Message**: Bind loader keys as one JSON array on SQLite (#3291)
 
-**File**: `deny.toml` (modified, +1/-0)
+**File**: `.github/workflows/rust.yml` (modified, +1/-1)
 ```diff
-@@ -19,6 +19,7 @@ allow-build-scripts = [
-     { crate = "async-io" },
-     { crate = "bigdecimal" },
-     { crate = "borsh" },
-+    { crate = "cpufeatures" },
-     { crate = "crossbeam-utils" },
-     { crate = "crunchy" },
-     { crate = "generic-array" },
+@@ -210,7 +210,7 @@ jobs:
+       - uses: mozilla-actions/sccache-action@v0.0.9
+       - run: cargo test --workspace --no-run
+       - run: cargo test --workspace
+-      - run: cargo test --lib --features rbac
++      - run: cargo test --lib --features rbac,sqlite-use-json-each-for-3_38
+       - run: cargo test --lib --features entity-registry -- registry
+ 
+   cli-test:
+```
+
+**File**: `Cargo.toml` (modified, +2/-0)
+```diff
+@@ -173,6 +173,7 @@ sea-orm-internal = []
+ seaography = ["sea-orm-macros/seaography"]
+ serde = ["dep:serde", "serde/derive", "uuid?/serde"]
+ sqlite-no-row-value-before-3_15 = []
++sqlite-use-json-each-for-3_38 = ["with-json"]
+ sqlite-use-returning-for-3_35 = []
+ sqlx-all = ["sqlx-mysql", "sqlx-postgres", "sqlx-sqlite"]
+ sqlx-dep = ["sqlx", "sqlx-core"]
+@@ -203,6 +204,7 @@ tests-features = [
+     "postgres-array",
+     "rbac",
+     "schema-sync",
++    "sqlite-use-json-each-for-3_38",
+     "with-arrow",
+     "with-bigdecimal",
+     "with-jiff",
+```
+
+**File**: `sea-orm-sync/Cargo.toml` (modified, +2/-0)
+```diff
+@@ -146,6 +146,7 @@ sea-orm-internal = []
+ seaography = ["sea-orm-macros/seaography"]
+ serde = ["dep:serde", "serde/derive", "uuid?/serde"]
+ sqlite-no-row-value-before-3_15 = []
++sqlite-use-json-each-for-3_38 = ["with-json"]
+ sqlite-use-returning-for-3_35 = []
+ sqlx-dep = []
+ sqlx-mysql = []
+@@ -158,6 +159,7 @@ tests-features = [
+     "default",
+     "rbac",
+     "schema-sync",
++    "sqlite-use-json-each-for-3_38",
+     "with-arrow",
+     "with-bigdecimal",
+     "with-ipnetwork",
+```
+
+**File**: `sea-orm-sync/src/query/loader.rs` (modified, +110/-0)
+```diff
+@@ -514,10 +514,69 @@ where
+     if matches!(db_backend, DbBackend::Postgres) {
+         prepare_condition_with_save_as::<Model>(table, from, to, keys)
+     } else {
++        #[cfg(feature = "sqlite-use-json-each-for-3_38")]
++        if let (DbBackend::Sqlite, Identity::Unary(to_col)) = (db_backend, to) {
++            use sea_query::{Func, Query};
++
++            if let Some(array) = json_array(keys) {
++                // An `IN` list has no affinity, but a subquery keeps its column's.
++                // The unary `+` drops it: https://www.sqlite.org/datatype3.html#affinity_of_expressions
++                let values = Query::select()
++                    .expr(Expr::cust(r#"+"value""#))
++                    .from_function(Func::cust("json_each").arg(array), "json_each")
++                    .take();
++                return Ok(Expr::col(table_column(table, to_col))
++                    .in_subquery(values)
++                    .into());
++            }
++        }
+         column_tuple_in_condition_by_qualifier(table, to, keys, db_backend)
+     }
+ }
+ 
++/// Encode single-column keys as a JSON array for SQLite's `json_each`.
++/// NULL keys are left out, since they match no row.
++///
++/// Returns `None` if a key wouldn't come back as the same SQLite value. Integers above
++/// `i64::MAX` become REAL, and strings can be cut at NUL.
++#[cfg(feature = "sqlite-use-json-each-for-3_38")]
++fn json_array(keys: &[ValueTuple]) -> Option<String> {
++    use itertools::Itertools;
++    use sea_query::{Value, sea_value_to_json_value};
++
++    // Check every key first, so that falling back to `IN` costs no hashing or encoding
++    let encodable = keys.iter().all(|key| match key {
++        ValueTuple::One(value) => match value {
++            Value::TinyInt(_)
++            | Value::SmallInt(_)
++            | Value::Int(_)
++            | Value::BigInt(_)
++            | Value::TinyUnsigned(_)
++            | Value::SmallUnsigned(_)
++            | Value::Unsigned(_) => true,
++            Value::BigUnsigned(Some(v)) => i64::try_from(*v).is_ok(),
++            Value::String(Some(v)) => !v.contains('\0'),
++            value => !value.is_some(),
++        },
++        _ => false,
++    });
++    if !encodable {
++        return None;
++    }
++
++    let array = keys
++        .iter()
++        .filter_map(|key| match key {
++            ValueTuple::One(value) if value.is_some() => Some(value),
++            _ => None,
++        })
++        .unique()
++        .map(sea_value_to_json_value)
++        .collect();
++
++    Some(serde_json::Value::Array(array).to_string())
++}
++
+ struct DirectRelation {
+     from_col: Identity,
+     to_col: Identity,
+@@ -2618,6 +2677,57 @@ mod tests {
+         );
+     }
+ 
++    #[cfg(feature = "sqlite-use-json-each-for-3_38")]
++    #[test]
++    fn test_prepare_condition_sqlite() {
++        use super::prepare_condition;
++        use crate::{DbBackend, IntoIdentity, tests_cfg::cake};
++        use sea_query::{IntoIden, Query, SqliteQueryBuilder, Value, ValueTuple};
++
++        fn build(keys: impl IntoIterator<Item = Value>) -> (String, Vec<Value>) {
++            let keys: Vec<_> = keys.into_iter().map(ValueTuple::One).collect();
++            let condition = prepare_condition::<cake::Model>(
++                &"child".into_iden(),
++                &cake::Column::Id.into_identity(),
++                &"key".into_identity(),
++                &keys,
++                DbBackend::Sqlite,
++            )
++            .unwrap();
++            let (sql, values) = Query::select()
++                .cond_where(condition)
++                .build(SqliteQueryBuilder);
++            let sql = sql.strip_prefix(r#"SELECT  WHERE "#).unwrap().to_owned();
++            (sql, values.0)
++        }
++
++        // One bound value, however many keys there are
++        let json_each = r#""child"."key" IN (SELECT +"value" FROM json_each(?) AS "json_each")"#;
++        for (keys, array) in [
++            (
++                [Some(1), None, Some(2), Some(1)].map(Value::Int).to_vec(),
++                "[1,2]",
++            ),
++            (vec!["a".into(), "b\"".into()], r#"["a","b\""]"#),
++            (vec![(i64::MAX as u64).into()], "[9223372036854775807]"),
++            (vec![Value::Int(None)], "[]"),
++        ] {
++            assert_eq!(build(keys), (json_each.to_owned(), vec![array.into()]));
++        }
++
++        // One key that can't be encoded puts the whole load back on `IN`
++        for keys in [
++            [1.5.into(), 2.5.into()],
++            [1u64.into(), u64::MAX.into()],
++            ["a".into(), "a\0b".into()],
++        ] {
++            assert_eq!(
++                build(keys.clone()),
++                (r#""child"."key" IN (?, ?)"#.to_owned(), keys.to_vec())
++            );
++        }
++    }
++
+     #[test]
+     fn test_assemble_vectors() {
+         use super::assemble_vectors;
+```
+
+**File**: `src/query/loader.rs` (modified, +110/-0)
+```diff
+@@ -546,10 +546,69 @@ where
+     if matches!(db_backend, DbBackend::Postgres) {
+         prepare_condition_with_save_as::<Model>(table, from, to, keys)
+     } else {
++        #[cfg(feature = "sqlite-use-json-each-for-3_38")]
++        if let (DbBackend::Sqlite, Identity::Unary(to_col)) = (db_backend, to) {
++            use sea_query::{Func, Query};
++
++            if let Some(array) = json_array(keys) {
++                // An `IN` list has no affinity, but a subquery keeps its column's.
++                // The unary `+` drops it: https://www.sqlite.org/datatype3.html#affinity_of_expressions
++                let values = Query::select()
++                    .expr(Expr::cust(r#"+"value""#))
++                    .from_function(Func::cust("json_each").arg(array), "json_each")
++                    .take();
++                return Ok(Expr::col(table_column(table, to_col))
++                    .in_subquery(values)
++                    .into());
++            }
++        }
+         column_tuple_in_condition_by_qualifier(table, to, keys, db_backend)
+     }
+ }
+ 
++/// Encode single-column keys as a JSON array for SQLite's `json_each`.
++/// NULL keys are left out, since they match no row.
++///
++/// Returns `None` if a key wouldn't come back as the same SQLite value. Integers above
++/// `i64::MAX` become REAL, and strings can be cut at NUL.
++#[cfg(feature = "sqlite-use-json-each-for-3_38")]
++fn json_array(keys: &[ValueTuple]) -> Option<String> {
++    use itertools::Itertools;
++    use sea_query::{Value, sea_value_to_json_value};
++
++    // Check every key first, so that falling back to `IN` costs no hashing or encoding
++    let encodable = keys.iter().all(|key| match key {
++        ValueTuple::One(value) => match value {
++            Value::TinyInt(_)
++            | Value::SmallInt(_)
++            | Value::Int(_)
++            | Value::BigInt(_)
++            | Value::TinyUnsigned(_)
++            | Value::SmallUnsigned(_)
++            | Value::Unsigned(_) => true,
++            Value::BigUnsigned(Some(v)) => i64::try_from(*v).is_ok(),
++            Value::String(Some(v)) => !v.contains('\0'),
++            value => !value.is_some(),
++        },
++        _ => false,
++    });
++    if !encodable {
++        return None;
++    }
++
++    let array = keys
++        .iter()
++        .filter_map(|key| match key {
++            ValueTuple::One(value) if value.is_some() => Some(value),
++            _ => None,
++        })
++        .unique()
++        .map(sea_value_to_json_value)
++        .collect();
++
++    Some(serde_json::Value::Array(array).to_string())
++}
++
+ struct DirectRelation {
+     from_col: Identity,
+     to_col: Identity,
+@@ -2705,6 +2764,57 @@ mod tests {
+         );
+     }
+ 
++    #[cfg(feature = "sqlite-use-json-each-for-3_38")]
++    #[test]
++    fn test_prepare_condition_sqlite() {
++        use super::prepare_condition;
++        use crate::{DbBackend, IntoIdentity, tests_cfg::cake};
++        use sea_query::{IntoIden, Query, SqliteQueryBuilder, Value, ValueTuple};
++
++        fn build(keys: impl IntoIterator<Item = Value>) -> (String, Vec<Value>) {
++            let keys: Vec<_> = keys.into_iter().map(ValueTuple::One).collect();
++            let condition = prepare_condition::<cake::Model>(
++                &"child".into_iden(),
++                &cake::Column::Id.into_identity(),
++                &"key".into_identity(),
++                &keys,
++                DbBackend::Sqlite,
++            )
++            .unwrap();
++            let (sql, values) = Query::select()
++                .cond_where(condition)
++                .build(SqliteQueryBuilder);
++            let sql = sql.strip_prefix(r#"SELECT  WHERE "#).unwrap().to_owned();
++            (sql, values.0)
++        }
++
++        // One bound value, however many keys there are
++        let json_each = r#""child"."key" IN (SELECT +"value" FROM json_each(?) AS "json_each")"#;
++        for (keys, array) in [
++            (
++                [Some(1), None, Some(2), Some(1)].map(Value::Int).to_vec(),
++                "[1,2]",
++            ),
++            (vec!["a".into(), "b\"".into()], r#"["a","b\""]"#),
++            (vec![(i64::MAX as u64).into()], "[9223372036854775807]"),
++            (vec![Value::Int(None)], "[]"),
++        ] {
++            assert_eq!(build(keys), (json_each.to_owned(), vec![array.into()]));
++        }
++
++        // One key that can't be encoded puts the whole load back on `IN`
++        for keys in [
++            [1.5.into(), 2.5.into()],
++            [1u64.into(), u64::MAX.into()],
++            ["a".into(), "a\0b".into()],
++        ] {
++            assert_eq!(
++                build(keys.clone()),
++                (r#""child"."key" IN (?, ?)"#.to_owned(), keys.to_vec())
++            );
++        }
++    }
++
+     #[test]
+     fn test_assemble_vectors() {
+         use super::assemble_vectors;
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #3292** (2026-12-30): Refactor macros (@Huliiiiii)
+- **PR #3291** (2027-01-01): Bind loader keys as one JSON array on SQLite (@Devanshgoel-123)
 - **PR #3290** (2026-12-27): Send the transaction modes with BEGIN on Postgres (@patrick-immometrica)
 - **PR #3289** (2026-12-28): Bind loader keys as one array on Postgres (@patrick-immometrica)
 - **PR #3288** (2026-12-27): Cast the NULL of unset columns in insert_many (@patrick-immometrica)
 - **PR #3287** (2026-12-28): Report a conflict from TryInsert::exec_with_returning (@patrick-immometrica)
-- **PR #3282** (closed): Keep every unique key of a column in generated entities (@vjuux)
 
 ---
 
@@ -574,31 +880,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CI: allow the cpufeatures build script in cargo-deny
+## X. Bind loader keys as one JSON array on SQLite
 
 **RULE**:
-When implementing operations in `deny.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeaQL/sea-orm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/rust.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeaQL/sea-orm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47e203ab`: CI: allow the cpufeatures build script in cargo-deny. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff431236`: Bind loader keys as one JSON array on SQLite. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `deny.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    { crate = "cpufeatures" },
+      - run: cargo test --lib --features rbac,sqlite-use-json-each-for-3_38
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - run: cargo test --lib --features rbac
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47e203ab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff431236` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
