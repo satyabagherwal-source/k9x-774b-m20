@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T10:33:42.554Z",
+  "last_updated": "2027-01-01T10:52:37.418Z",
   "directives": [
     {
       "id": "CD-001",
@@ -213608,6 +213608,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D25C3D-empirical-invariant-guard-in-lowpowermod.md",
       "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-FDO7",
+      "directive_title": "serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold th",
+      "source_repo": "rtk-ai/rtk",
+      "source_commit": "33b7d8bb",
+      "staged_file": "11_INBOX/candidate-directives/CD-FDO7-serve-tail-lines-from-pipes-proc-sys-and-rotating-logs-and-hold-th.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-FLVD",
+      "directive_title": "keep the row panel where it was scrolled when the row changes",
+      "source_repo": "ShayanAbbas1/dbdelve",
+      "source_commit": "53d9dc1f",
+      "staged_file": "11_INBOX/candidate-directives/CD-FLVD-keep-the-row-panel-where-it-was-scrolled-when-the-row-changes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-IWT6",
+      "directive_title": "read): serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold th",
+      "source_repo": "rtk-ai-rtk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IWT6-read-serve-tail-lines-from-pipes-proc-sys-and-rotating-logs-and-hold-th.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-IZE1",
+      "directive_title": "grid): keep the row panel where it was scrolled when the row changes",
+      "source_repo": "shayanabbas1-dbdelve-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IZE1-grid-keep-the-row-panel-where-it-was-scrolled-when-the-row-changes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "I"
     }
   ]
 }

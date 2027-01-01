@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-QGLW",
-    "timestamp": "2026-12-30T10:27:06.260Z",
-    "repository": "sheprd-labs/sheprd",
-    "learningId": "learn-github-sheprd-labs-sheprd",
-    "contentHash": "6e3eafbba80d4c72edd9fc7dc33cb88b3fdd8d2ded317d2a9b467adf94f56d4c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-QKB2",
-    "timestamp": "2026-12-30T10:27:11.054Z",
-    "repository": "pierridotite/mobile-agent-testers",
-    "learningId": "learn-github-pierridotite-mobile-agent-testers",
-    "contentHash": "c144168797dec6e64c1db079aa1c7ca3490fe04f45998373aac3bf4015941fa0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-QP65",
-    "timestamp": "2026-12-30T10:27:17.357Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "f30abad3b5d1ee3c57f6a522d7a9352e87f3a88852656e594b11458187bbc226",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-HLC4",
     "timestamp": "2026-12-30T10:48:12.100Z",
     "repository": "KRAFTON/Raon-1-mini-preview",
@@ -7492,6 +7447,51 @@
     "contentHash": "eadfb8bf067d5cb828e1d8f28912792aa1b6d6804717ae6b395ca3b6b81fa211",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-FDD7",
+    "timestamp": "2027-01-01T10:49:48.907Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "27aa6874111c96314db754b491b339e6e01e31394f68f2d425004f1094f60893",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-FLJZ",
+    "timestamp": "2027-01-01T10:49:59.519Z",
+    "repository": "ShayanAbbas1/dbdelve",
+    "learningId": "learn-github-shayanabbas1-dbdelve",
+    "contentHash": "2b4a107ff1f979f458fe7ad425c0b7db91a8dec134242d0b0f747b1346d4fcb9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-ITJV",
+    "timestamp": "2027-01-01T10:52:29.851Z",
+    "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+    "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+    "contentHash": "f6dad4529a4c9992b58f86fe0c4a186a115cac320c3b2e30ef6a030ce5c198cb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

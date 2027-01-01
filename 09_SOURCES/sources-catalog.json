@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "71ee8894",
+    "sourceVersion": "33b7d8bb",
     "license": "Apache-2.0",
-    "contentHash": "53a8454132fb6277884fec5df09c26ca62327435ca2df46e69e88ab973effd48",
-    "lastHarvestedAt": "2026-12-28T11:46:19.903Z",
+    "contentHash": "27aa6874111c96314db754b491b339e6e01e31394f68f2d425004f1094f60893",
+    "lastHarvestedAt": "2027-01-01T10:49:48.912Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {
@@ -13755,8 +13755,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
     "sourceVersion": "hf-mistralai-mistral-multimodal-embed-1b",
     "license": "Open-Source",
-    "contentHash": "18e1bee09963f2f4259857c1f79309c49a87686c0ab72d6b3f8e5c4a03c2263d",
-    "lastHarvestedAt": "2026-12-18T03:37:19.516Z",
+    "contentHash": "f6dad4529a4c9992b58f86fe0c4a186a115cac320c3b2e30ef6a030ce5c198cb",
+    "lastHarvestedAt": "2027-01-01T10:52:29.856Z",
     "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b"
   },
   "hf-poseljacob-inkling-2-mini-tweet-v5": {
@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "e94cdfdd",
+    "sourceVersion": "53d9dc1f",
     "license": "GPL-3.0",
-    "contentHash": "6969260bc0affe554bf5aef22f112c41dff1ba8b12e873d0098fab7ce7b24659",
-    "lastHarvestedAt": "2026-12-31T00:03:53.668Z",
+    "contentHash": "2b4a107ff1f979f458fe7ad425c0b7db91a8dec134242d0b0f747b1346d4fcb9",
+    "lastHarvestedAt": "2027-01-01T10:49:59.524Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {

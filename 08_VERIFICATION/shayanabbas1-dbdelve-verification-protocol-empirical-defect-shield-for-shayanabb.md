@@ -4,22 +4,22 @@
 {
   "source_repository": "ShayanAbbas1/dbdelve",
   "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-  "source_version": "e94cdfdd",
+  "source_version": "53d9dc1f",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-31T00:03:54.183Z",
+  "timestamp": "2027-01-01T10:49:59.930Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-shayanabbas1-dbdelve",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `e94cdfdd`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-31T00:03:54.183Z`  
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `53d9dc1f`).  
+> **License**: GPL-3.0 | **Timestamp**: `2027-01-01T10:49:59.930Z`  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ShayanAbbas1/dbdelve` (Commit: `e94cdfdd`)
+- **Target Repository**: `ShayanAbbas1/dbdelve` (Commit: `53d9dc1f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T00:03:51.540Z  
+> **Harvest Timestamp**: 2027-01-01T10:49:57.731Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3055 stars
+- **Stars / Engagement**: 3079 stars
 
 ---
 
@@ -2633,1057 +2633,275 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abcbbe9c` (2026-12-30)
-**Commit Message**: fix(mysql): load the first table preview before scanning foreign keys (#606)
+### Incident Patch 1: `88f3f1bf` (2026-12-31)
+**Commit Message**: fix(grid): keep the row panel where it was scrolled when the row changes (#602)
 
-Refs #317.
+Closes #601.
 
-A small table can wait behind a server-wide foreign key lookup because
-both reads use the same session. For built-in MySQL and MariaDB, let the
-first page finish before starting the separate structure read. Keep
-refreshes with existing keys on their usual path. A refused preview
-still loads structure, and a delayed response checks the original
-profile, generation and tab before starting the read.
+## What changes
 
-## Verification
+The row panel stays where you scrolled it when you move to another row,
+by key or by a click on any of its cells. One field can be compared down
+a wide table without scrolling back to it for every row.
 
-- The new scheduling assertion failed on 2075c09 and passed with the
-change. It exercises a MySQL profile over SQLite and checks that a
-refresh with existing metadata stays on the original path.
-- Two live runs on MariaDB 11.8.9 returned all three seeded orders. The
-server trace showed the preview before the structure queries. Both the
-outgoing link on orders and the incoming link on accounts were present.
-The existing routine test passed too.
-- Independent review identified the stale-key case on reconnect. The
-revised guard passed review.
+It still follows the active cell when:
 
-Those results are from the earlier Linux verification build with shared
-DuckDB 2.0.0. Its bundled catalog assertion differed identically before
-a
+- the active cell's field is in view in the panel, as before;
+- you move to another column in the same row;
+- you switch tabs or reopen the panel.
 
-**File**: `src/db/target.rs` (modified, +6/-0)
+## Why
+
+The panel scrolled to the active cell's field on every move. It now
+checks first whether that field was still on screen
+(`scroller::in_view`). If you had scrolled it away and the row changed,
+the panel is left alone.
+
+## Before
+
+![Before: each row change throws the panel back to
+order_no](https://raw.githubusercontent.com/benewicaksono/dbdelve/57ab66768d976cd76f5abd08a2df459df7f9941c/row-panel/before.gif)
+
+## After
+
+![After: the panel stays on the same fields from row to
+row](https://raw.githubusercontent.com/benewicaksono/dbdelve/57ab66768d976cd76f5abd08a2df459df7f9941c/row-panel/after.gif)
+
+## Testing
+
+On Windows 11:
+
+- `cargo fmt --check` and `cargo clippy --all-targets -- -D w
+
+**File**: `src/scroller.rs` (modified, +15/-0)
 ```diff
-@@ -71,6 +71,12 @@ impl Target {
-         }
-     }
- 
-+    /// Incoming foreign keys can scan the whole server's KEY_COLUMN_USAGE
-+    /// on the same session the preview needs, even for a one-row table.
-+    pub fn previews_before_structure(self) -> bool {
-+        self.driver == Driver::BuiltIn && matches!(self.engine, Engine::MySql | Engine::MariaDb)
-+    }
-+
-     /// Whether `self`, a tile, is the one `current` was picked under: a built-in
-     /// tile is its engine alone, a plugin's tile is the plugin whatever dialect
-     /// the form picked under it.
-```
-
-**File**: `src/session.rs` (modified, +17/-0)
-```diff
-@@ -363,6 +363,23 @@ fn explorer_opens_on(
+@@ -81,6 +81,21 @@ pub fn scroll_to(id: &'static str, scope: impl Into<String>, ix: usize, cx: &mut
+         .scroll_to_item(ix + OVERLAY_CHILDREN);
  }
  
- impl Profile {
-+    /// A refresh can forget the request while retaining the previous
-+    /// structure. Only defer a first read, never a replacement for old keys.
-+    pub(crate) fn structure_after_preview(&self, id: u64) -> bool {
-+        self.config.target().previews_before_structure()
-+            && !self.session.structure_requests.contains_key(&id)
-+            && self.session.objects.iter().any(|tab| {
-+                tab.id == id
-+                    && matches!(
-+                        tab.body,
-+                        ObjectBody::Relation {
-+                            structure: StructureState::Loading,
-+                            ..
-+                        }
-+                    )
-+            })
-+    }
-+
-     /// Directional navigation must not dismiss an unanswered question
-     /// or replace an action waiting for an edit to finish.
-     pub(crate) fn has_pending_prompt(&self) -> bool {
-```
-
-**File**: `src/workspace/e2e.rs` (modified, +101/-11)
-```diff
-@@ -205,9 +205,20 @@ fn sqlite_profile(id: &str, name: &str, extra: &str) -> String {
- /// Opens `main.<table>` of the profile in front as a relation tab, brings it
- /// forward and settles; the tab's id.
- fn open_own_table(workspace: &Entity<Workspace>, cx: &mut VisualTestContext, table: &str) -> u64 {
--    let id = workspace.update_in(cx, |workspace, window, cx| {
-+    let id = begin_table_preview(workspace, cx, "main", table);
-+    settle(cx);
-+    id
++/// Whether any of the item [`scroll_to`] would bring into view was on screen in
++/// the last frame drawn. `false` for a pane not drawn yet.
++pub fn in_view(id: &'static str, scope: impl Into<String>, ix: usize, cx: &mut App) -> bool {
++    let key: Key = (id, scope.into());
++    let Some(handle) = cx.default_global::<Registry>().handles.get(&key) else {
++        return false;
++    };
++    let (view, scrolled) = (handle.bounds(), handle.offset().y);
++    handle
++        .bounds_for_item(ix + OVERLAY_CHILDREN)
++        .is_some_and(|item| {
++            item.bottom() + scrolled > view.top() && item.top() + scrolled < view.bottom()
++        })
 +}
 +
-+fn begin_table_preview(
-+    workspace: &Entity<Workspace>,
-+    cx: &mut VisualTestContext,
-+    schema: &str,
-+    table: &str,
-+) -> u64 {
-+    workspace.update_in(cx, |workspace, window, cx| {
-         let opened = crate::session::OpenedObject::Relation {
--            schema: "main".into(),
-+            schema: schema.into(),
-             name: table.into(),
-             kind: Default::default(),
-             filter: String::new(),
-@@ -218,9 +229,7 @@ fn open_own_table(workspace: &Entity<Workspace>, cx: &mut VisualTestContext, tab
-             .expect("the relation opens");
-         workspace.activate_tab(Tab::Object(id), window, cx);
-         id
--    });
--    settle(cx);
--    id
-+    })
- }
- 
- /// The grid of relation tab `id` of the profile in front.
-@@ -4434,9 +4443,7 @@ fn a_routines_definition_copies_from_its_menu_and_from_its_tab(cx: &mut TestAppC
-     });
- }
- 
--/// Opens the seed's `dbdelve_dev.account_label` from the catalog read over the
--/// connection `variable` names, and hands `check` its tab in front.
--fn on_the_seeds_routine_tab(
-+fn on_the_seed(
-     cx: &mut TestAppContext,
-     engine: &str,
-     variable: &str,
-@@ -4477,6 +4484,20 @@ fn on_the_seeds_routine_tab(
-             workspace.load_catalog("live", generation, cx);
-         });
-         settle(cx);
-+        check(&workspace, cx);
-+        quit(workspace, cx);
-+    });
-+}
-+
-+/// Opens the seed's `dbdelve_dev.account_label` from the catalog read over the
-+/// connection `variable` names, and hands `check` its tab in front.
-+fn on_the_seeds_routine_tab(
-+    cx: &mut TestAppContext,
-+    engine: &str,
-+    variable: &str,
-+    check: impl FnOnce(&Entity<Workspace>, &mut VisualTestContext),
-+) {
-+    on_the_seed(cx, engine, variable, |workspace, cx| {
-         let target = workspace.read_with(cx, |workspace, _| {
-             let CatalogState::Loaded(catalog, _) = &workspace.profile().unwrap().catalog else {
-                 panic!("the catalog is read");
-@@ -4500,8 +4521,53 @@ fn on_the_seeds_routine_tab(
-             })
-         });
-         settle(cx);
--        check(&workspace, cx);
--        quit(workspace, cx);
-+        check(workspace, cx);
-+    });
-+}
-+
-+#[gpui::test]
-+#[ignore = "requires the repository development database configured through dbdelve_MARIADB_URL"]
-+fn live_a_mariadb_preview_loads_rows_then_both_directions_of_keys(cx: &mut TestAppContext) {
-+    on_the_seed(cx, "mariadb", "dbdelve_MARIADB_URL", |workspace, cx| {
-+        let id = begin_table_preview(workspace, cx, "dbdelve_dev", "orders");
-+        workspace.read_with(cx, |workspace, _| {
-+            let session = &workspace.profile().unwrap().session;
-+            assert!(session.running(Tab::Object(id)));
-+            assert!(!session.structure_requests.contains_key(&id));
-+        });
-+        settle(cx);
-+        let grid = relation_grid(workspace, cx, id);
-+        let mut accounts = first_column(&grid, cx);
-+        accounts.sort();
-+        assert_eq!(accounts, ["1", "1", "2"]);
-+        let parent = begin_table_preview(workspace, cx, "dbdelve_dev", "accounts");
-+        settle(cx);
-+        workspace.read_with(cx, |workspace, _| {
-+            let session = &workspace.profile().unwrap().session;
-+            let loaded = |id| {
-+                let tab = session.objects.iter().find(|tab| tab.id == id).unwrap();
-+                let ObjectBody::Relation {
-+                    structure: crate::StructureState::Loaded(structure),
-+                    ..
-+                } = &tab.body
-+                else {
-+                    panic!("the structure should follow the preview");
-+                };
-+                structure
-+            };
-+            assert!(
-+                loaded(id)
-+                    .foreign_keys
-+                    .iter()
-+                    .any(|key| key.referenced_table == "accounts" && key.column == "account_id")
-+            );
-+            assert!(
-+                loaded(parent)
-+                    .referenced_by
-+                    .iter()
-+                    .any(|key| key.table == "orders" && key.column == "account_id")
-+            );
-+        });
-     });
- }
- 
-@@ -5643,7 +5709,7 @@ fn a_raw_filter_offers_its_own_databases_enum_values(cx: &mut TestAppContext) {
-             let Tab::Object(id) = workspace.profile().unwrap().session.active else {
-                 panic!("the table's tab is in front");
-             };
--            workspace.load_structure(id, "main".into(), "tickets".into(), cx);
-+            workspace.load_structure(id, cx);
-            
+ pub fn smooth_for(
+     id: &'static str,
+     scope: impl Into<String>,
 ```
 
-**File**: `src/workspace/filters.rs` (modified, +3/-4)
+**File**: `src/views.rs` (modified, +25/-8)
 ```diff
-@@ -40,14 +40,13 @@ impl Workspace {
-             self.refresh_roles(cx);
-             return;
-         }
--        if let Some((schema, relation)) = self
-+        if self
-             .profile()
-             .and_then(|profile| profile.session.objects.iter().find(|tab| tab.id == id))
-             // A routine has no structure to ask for.
--            .filter(|tab| !matches!(tab.body, ObjectBody::Routine(_)))
--            .map(|tab| (tab.schema.clone(), tab.name.clone()))
-+            .is_some_and(|tab| !matches!(tab.body, ObjectBody::Routine(_)))
-         {
--            self.load_structure(id, schema, relation, cx);
-+            self.load_structure(id, cx);
-         }
-         if let Some(ObjectBody::Relation { count, stale, .. }) = self
-             .profile_mut()
-```
-
-**File**: `src/workspace/objects.rs` (modified, +34/-22)
-```diff
-@@ -362,7 +362,6 @@ impl Workspace {
-             self.begin_connect(index, cx);
-             return;
-         }
--        let (schema, relation) = (tab.schema.clone(), tab.name.clone());
-         let (query, stale, sent) = match &tab.body {
-             ObjectBody::Relation {
-                 query,
-@@ -376,7 +375,7 @@ impl Workspace {
-                     .profile()
-                     .is_some_and(|profile| profile.session.structure_requests.contains_key(&id));
-                 if !asked || matches!(structure, StructureState::Failed(_)) {
--                    self.load_structure(id, schema, relation, cx);
-+                    self.load_structure(id, cx);
-                 }
-                 return;
-             }
-@@ -397,7 +396,7 @@ impl Workspace {
-                     && (!asked || matches!(open.definition, DdlText::Failed(_)))
-                 {
-                     let (name, kind) = (open.routine.name.clone(), open.routine.kind);
--                    self.load_routine(id, schema, name, kind, cx);
-+                    self.load_routine(id, tab.schema.clone(), name, kind, cx);
-                 }
-                 return;
-             }
-@@ -421,8 +420,21 @@ impl Workspace {
-             return;
-         }
+@@ -68,7 +68,7 @@ use crate::{
+     palette::Command,
+     result_grid,
+     result_grid::{NewValue, ResultGrid},
+-    scroller::{SmoothScrollable, scroll_to, smooth_for, smooth_scoped},
++    scroller::{SmoothScrollable, in_view, scroll_to, smooth_for, smooth_scoped},
+     selectable::SelectableStyledText,
+     session::{
+         Conflict, EditMode, Explained, FileBinding, ObjectBody, ObjectTab, OpenRoutine, Profile,
+@@ -123,11 +123,16 @@ pub struct RowPanel {
+     /// value typed out of the filter's reach does not take the focused input
+     /// off screen with it.
+     pub typing: Option<usize>,
+-    /// The tab and grid cell the panel last scrolled to, so it scrolls once
+-    /// per click or arrow key and then leaves the panel to the wheel. Cleared
+-    /// whenever the panel is folded or off screen, so reopening it scrolls
+-    /// again.
++    /// The tab and grid cell the panel last followed, so it scrolls at most
++    /// once per click or arrow key and then leaves the panel to the wheel. It
++    /// stays put on a move to another row once the user has scrolled the
++    /// cell's field away. Cleared whenever the panel is folded or off screen,
++    /// so reopening it scrolls again.
+     pub revealed: std::cell::RefCell<Option<(String, usize, usize)>>,
++    /// Where the last frame drew that cell's field among the panel's, `None`
++    /// if the filter left it out. The filter matches values, so the next row
++    /// may have it elsewhere.
++    pub revealed_at: std::cell::Cell<Option<usize>>,
+     /// The maps of the selected row's spatial fields, built before the frame
+     /// by `sync_row_panel_maps`.
+     pub maps: Option<RowMaps>,
+@@ -3910,11 +3915,22 @@ fn render_row_inspector(
+         .collect();
  
--        self.load_structure(id, schema, relation, cx);
-+        let defer = self
-+            .profile()
-+            .is_some_and(|p| p.structure_after_preview(id));
-+        if !defer {
-+            self.load_structure(id, cx);
-+        }
-         self.requery_relation(id, |_, _, _, _| true, cx);
-+        // A refused preview has no completion to start the read.
-+        if defer
-+            && self
-+                .profile()
-+                .is_some_and(|p| !p.session.running(Tab::Object(id)))
-+        {
-+            self.load_structure(id, cx);
-+        }
-     }
- 
-     /// Run a relation tab's statement again, after `change` has had its say
-@@ -1688,14 +1700,14 @@ impl Workspace {
-         .detach();
-     }
- 
--    pub(crate) fn load_structure(
--        &mut self,
--        id: u64,
--        schema: String,
--        relation: String,
--        cx: &mut Context<Self>,
--    ) {
--        let Some(profile) = self.profile_mut() else {
-+    pub(crate) fn load_structure(&mut self, id: u64, cx: &mut Context<Self>) {
-+        if let Some(index) = self.active {
-+            self.load_structure_on(index, id, cx);
-+        }
-+    }
-+
-+    pub(super) fn load_structure_on(&mut self, index: usize, id: u64, cx: &mut Context<Self>) {
-+        let Some(profile) = self.profiles.get_mut(index) else {
-             return;
-         };
-         let routed = profile.connection_for(Tab::Object(id));
-@@ -1704,17 +1716,16 @@ impl Workspace {
-         }
-         // On a retry, defer the current page exactly as on its first load.
-         // The completion handler will resume it once, even after a failure.
--        if let Some(ObjectBody::Relation {
-+        let Some(tab) = profile.session.objects.iter_mut().find(|tab| tab.id == id) else {
-+            return;
-+        };
-+        let (schema, relation) = (tab.schema.clone(), tab.name.clone());
-+        if let ObjectBody::Relation {
-             structure,
-             offset,
-             sort,
-             ..
--        }) = profile
--            .session
--            .objects
--            .iter_mut()
--            .find(|tab| tab.id == id)
--            .map(|tab| &mut tab.body)
-+        } = &mut tab.body
-             && page_needs_structure(profile.config.target(), structure, *offset, sort)
-         {
-             *structure = StructureState::Loading;
-@@ -1730,9 +1741,10 @@ impl Workspace {
-         let key = (schema.clone(), relation.clone());
-         // Taken before the read, so an answer from before a refresh lands in
-         // the cache that refresh left behind.
--        let tab = profile.session.objects.iter().find(|tab| tab.id == id);
--        let database = tab.and_then(|tab| tab.database.as_deref());
--        let columns = profile.session.completion_columns.of(database);
-+        let columns = profile
-+            .session
-+            .completion_columns
-+            .of(tab.database.as_deref());
-         let structure_task = self.run_routed(
-             &profile_id,
-             generation,
-```
-
-**File**: `src/workspace/queries.rs` (modified, +10/-0)
-```diff
-@@ -4111,6 +4111,16 @@ impl Workspace {
-                             profile.session.drop_apply_review_of(tab);
-                         }
-                     }
-+                    // Tab numbers are local to a profile. The user can
-+                    // switch connections while the first page is in flight.
-+                    if !lost
-+                        && let Tab::Object(object) = tab
-+                        && let Some(index) = workspace.profiles.iter().position(|p| {
-+                            p.id == id && p.generation == generation && p.structure_after_preview(object)
-+                        })
-+                    {
-+                        workspace.load_structure_on(index, object, cx);
-+                    }
-                     // The other side of the pair in `load_structure`: a run
-                     // replaces the whole delegate, so a fresh grid has to be
-                     // marked again from the structure the tab already holds.
-```
-
----
-
-### Incident Patch 2: `1d66c42d` (2026-12-29)
-**Commit Message**: fix(editor): keep enum completion out of existing values and dollar-quoted text (#582)
-
-Follow-up to #505. In these examples, `|` marks the caret.
-
-- `UPDATE tickets SET status = | DEFAULT` used to offer a second value.
-Look past whitespace and comments before offering a literal. This also
-covers parameters, subqueries and calls such as `LEFT(...)`, while
-keeping completion before a real `LEFT JOIN`, an `IS` predicate, or a
-`::type` cast in dialects that support it.
-- `UPDATE tickets SET note = $$old status = | here$$` could offer to
-insert an enum into the text. Recognize matching dollar-quote delimiters
-on the dialects that support them. Apostrophes inside the text no longer
-affect later statements. Routine bodies introduced by `DO`, `DO
-LANGUAGE` or `AS` retain name completion even with intervening comments.
-Reuse the scanned text when identifying routine bodies so large `INSERT`
-statements with dollar-quoted values stay responsive.
-- `SELECT * FROM tickets() t WHERE t.status = |` could show the choices
-from the table `tickets`. A function with that name can return different
-columns. Skip the table’s enum, column and foreign key lookups,
-including when the function takes argumen
-
-**File**: `docs/agents/session.md` (modified, +9/-4)
-```diff
-@@ -1748,7 +1748,9 @@ included, and in an `IN` list. They are offered before a quote is typed, and
- there alone nothing typed is a question, because the list is short and the user
- would otherwise have to know the column is an enum to ask for it. They lead the
- columns and keywords, which stay. Before a quote the edit ends at the caret, so
--they are offered only where nothing follows it directly. Straight behind a
-+the next token must leave room for the value. Skip comments and check for
-+a boundary or a following clause, since even a space can precede a value
-+already there (`SET status =  DEFAULT`). Straight behind a
- list's parenthesis or comma typing opens nothing until the next keystroke:
- Enter breaks the line there, and an open menu would take it. Show Completions
- (`ctrl-space`) asks outright and is offered them there too. The decisions behind
-@@ -1764,7 +1766,9 @@ them:
-   relation. A relation not in the catalog, one written with a database that is
-   not the columns' own, a CTE or one whose columns have not landed may be the
-   one that has it, and two that have it may not hold the same values; each of
--  those offers nothing. So does a source whose alias renames its columns, and a
-+  those offers nothing. A table function can return different columns from a
-+  table of the same name, so it too offers nothing, as does a source whose
-+  alias renames its columns. The same holds for a
-   name an outer query has too where the two differ in case or quotes: the
-   engines fold differently. So does a name without its schema where the table
-   meant may not be shown: the table filter hides one so called, or the bar is on
-@@ -1777,8 +1781,9 @@ them:
-   (`E'…'`, `r'…'`, `q'[…]'`), `"…"` where that is a string, `#` where that opens
-   a comment, and nested block comments, with a quoted name read whole. Or on
-   MySQL a `'it\'s'` or a `"it's"` earlier in the statement turns the rest of it
--  inside out. A quote inside a `$$…$$` body still does: the text in one is
--  completed as SQL.
-+  inside out. Dollar-quoted strings end at the identical delimiter. A body
-+  introduced by `DO` or `AS` retains name completion, but its contents cannot
-+  supply an enum value site or a table to the surrounding statement.
- - **What is typed inside a literal is matched as it stands** (`Query::literal`).
-   The palette's `$`, `!`, `^` and `'` are characters of a value there, and read
-   as operators they hide the value being typed.
-```
-
-**File**: `src/completion.rs` (modified, +889/-114)
-```diff
-@@ -617,8 +617,9 @@ impl SchemaCompletions {
-         let ctes = ctes(&code);
-         // A CTE hides the table it shares a name with, and has none of its
-         // keys.
--        let sources = sources(&reach(&code))
-+        let sources = sources(&spelled_out(&reach(&code, self.engine)), self.engine)
-             .into_iter()
-+            .filter(|source| !source.unknown_columns)
-             .filter(|source| {
-                 source.schema.is_some()
-                     || !ctes
-@@ -729,11 +730,14 @@ impl SchemaCompletions {
-         // Without the word being typed, which `FROM o` would otherwise bind
-         // as a relation called `o` and cost `orders` its alias.
-         let rest = code(&format!("{} {}", around.head, around.tail), self.engine);
--        let taken = bindings(&rest)
-+        let taken = sources(&rest, self.engine)
-             .into_iter()
--            .map(|(binding, _)| binding)
-+            .flat_map(|source| std::iter::once(source.relation).chain(source.alias))
-             .collect::<Vec<_>>();
--        let here = sources(&reach(&code(around.head, self.engine)));
-+        let here = sources(
-+            &reach(&code(around.head, self.engine), self.engine),
-+            self.engine,
-+        );
-         // A relation the statement already reaches into by name keeps it:
-         // `SELECT orders.id FROM orders o` no longer has an `orders`.
-         let words = tokens(&rest);
-@@ -801,21 +805,34 @@ impl SchemaCompletions {
-         scope: Option<&(String, String)>,
-         wanted: &mut Vec<(String, String)>,
-     ) -> Vec<Candidate> {
--        let Around {
--            statement, before, ..
--        } = *around;
-+        let before = around.before;
-         if let Some(qualifier) = qualifier {
-             // `x.` — `x` is an alias if the statement bound one, otherwise the
-             // relation or schema it looks like. An alias wins: a query that
-             // says `FROM orders o` has made `o` mean something here, and a
-             // table elsewhere in the database called `o` has not.
--            let relation = bindings(statement)
--                .into_iter()
--                .find(|(binding, _)| binding.eq_ignore_ascii_case(qualifier))
--                .map(|(_, relation)| relation)
--                .unwrap_or_else(|| qualifier.to_string());
--
--            let columns = self.columns_of(&relation, wanted);
-+            let sources = around.column_sources(self.engine);
-+            let bound = sources
-+                .iter()
-+                .find(|source| {
-+                    source
-+                        .alias
-+                        .as_deref()
-+                        .unwrap_or(&source.relation)
-+                        .eq_ignore_ascii_case(qualifier)
-+                })
-+                .or_else(|| {
-+                    sources
-+                        .iter()
-+                        .find(|source| source.relation.eq_ignore_ascii_case(qualifier))
-+                });
-+            let relation = match bound {
-+                // The alias still hides a real table or schema of that name.
-+                Some(source) if source.unknown_columns => return Vec::new(),
-+                Some(source) => source.relation.as_str(),
-+                None => qualifier,
-+            };
-+            let columns = self.columns_of(relation, wanted);
-             if !columns.is_empty() {
-                 return columns;
-             }
-@@ -844,9 +861,11 @@ impl SchemaCompletions {
-             .map(|scope| self.columns_in(scope, wanted))
-             .unwrap_or_default();
-         candidates.extend(
--            bindings(statement)
-+            around
-+                .column_sources(self.engine)
-                 .into_iter()
--                .map(|(_, relation)| relation)
-+                .filter(|source| !source.unknown_columns)
-+                .map(|source| source.relation)
-                 .fold(Vec::new(), |mut relations, relation| {
-                     if !relations.iter().any(|held| held == &relation) {
-                         relations.push(relation);
-@@ -920,7 +939,7 @@ impl SchemaCompletions {
-         // Read with a literal in the gap, as it will be: without one, or with
-         // its quote still open, the statement may end anywhere.
-         let filled = format!("{}''{}", &sql[..gap.start], &sql[gap.end..]);
--        let statement = sql::Buffer::parse(&filled)
-+        let statement = sql::Buffer::for_completion(self.engine, &filled)
-             .statement_at(gap.start)
-             .filter(|range| range.start <= gap.start && range.end >= gap.start + 2)
-             .unwrap_or(0..filled.len());
-@@ -955,11 +974,11 @@ impl SchemaCompletions {
-     ) -> Option<Vec<String>> {
-         let whole = format!("{head} {tail}");
-         let ctes = ctes(&whole);
--        let mut levels = scopes(head, tail)
-+        let mut levels = scopes(head, tail, self.engine)
-             .iter()
-             .map(|query| {
-                 let query = spelled_out(query);
--        
-```
-
-**File**: `src/db/spec.rs` (modified, +120/-0)
-```diff
-@@ -685,6 +685,126 @@ impl SqlSpec {
-         builtins: &[],
-     };
- 
-+    /// Snowflake only accepts the untagged form. On the other dialects a
-+    /// dollar sign can be part of an ordinary name or a parameter instead.
-+    pub fn dollar_quotes(&self, tagged: bool) -> bool {
-+        match self.parser_dialect {
-+            ParserDialect::PostgreSql | ParserDialect::DuckDb | ParserDialect::ClickHouse => true,
-+            ParserDialect::Snowflake => !tagged,
+     let reveal = active.map(|(row, col)| (scope.to_owned(), row, col));
+-    if *row_panel.revealed.borrow() != reveal {
+-        if let Some(ix) = active.and_then(|(_, col)| fields.iter().position(|(c, _)| *c == col)) {
++    let at = active.and_then(|(_, col)| fields.iter().position(|(c, _)| *c == col));
++    let last = row_panel.revealed.replace(reveal.clone());
++    let last_at = row_panel.revealed_at.replace(at);
++    if last != reveal {
++        // Another row, whichever column, with the last cell's field scrolled
++        // out of view: the user is reading other fields, and going from row
++        // to row to compare them.
++        let reading = match (&last, active) {
++            (Some((tab, from, _)), Some((to, _))) if tab == scope && *from != to => {
++                last_at.is_some_and(|ix| !in_view("row-inspector", scope, ix, cx))
++            }
 +            _ => false,
-+        }
-+    }
-+
-+    /// Whether this word can introduce a query's output format or settings.
-+    pub fn query_option(&self, word: &str) -> bool {
-+        matches!(self.parser_dialect, ParserDialect::ClickHouse)
-+            && (word.eq_ignore_ascii_case("format") || word.eq_ignore_ascii_case("settings"))
-+    }
-+
-+    /// Remaining words required for a dialect-specific clause that can
-+    /// follow an expression. A lone ON or LOCK is not enough.
-+    pub fn following_clause(&self, first: &str) -> Option<&'static [&'static str]> {
-+        if !matches!(self.parser_dialect, ParserDialect::MySql) {
-+            return None;
-+        }
-+        if first.eq_ignore_ascii_case("straight_join") {
-+            Some(&[])
-+        } else if first.eq_ignore_ascii_case("on") {
-+            Some(&["duplicate", "key", "update"])
-+        } else if first.eq_ignore_ascii_case("lock") {
-+            Some(&["in", "share", "mode"])
-+        } else {
-+            None
-+        }
-+    }
-+
-+    /// Whether PARTITION (...) selects partitions before a table alias.
-+    pub fn partition_selection(&self) -> bool {
-+        matches!(self.parser_dialect, ParserDialect::MySql)
-+    }
-+
-+    /// Whether square brackets quote an identifier.
-+    pub fn bracketed_names(&self) -> bool {
-+        matches!(
-+            self.parser_dialect,
-+            ParserDialect::MsSql | ParserDialect::Sqlite
-+        )
-+    }
-+
-+    /// Whether an expression can be followed by a `::type` cast.
-+    pub fn postfix_cast(&self) -> bool {
-+        matches!(
-+            self.parser_dialect,
-+            ParserDialect::PostgreSql
-+                | ParserDialect::DuckDb
-+                | ParserDialect::Snowflake
-+                | ParserDialect::ClickHouse
-+                | ParserDialect::Databricks
-+        )
-+    }
-+
-+    /// SQL Server allows a single table hint without WITH. Read from
-+    /// just after the opening parenthesis in comment-free SQL.
-+    pub fn bare_table_hint(&self, rest: &str) -> bool {
-+        if !matches!(self.parser_dialect, ParserDialect::MsSql) {
-+            return false;
-+        }
-+        let rest = rest.trim_start();
-+        let Some(end) = rest.find(|c: char| !c.is_ascii_alphabetic()) else {
-+            return false;
 +        };
-+        let (word, tail) = rest.split_at(end);
-+        if !tail.trim_start().starts_with(')') {
-+            return false;
-+        }
-+        [
-+            "nolock",
-+            "readuncommitted",
-+            "updlock",
-+            "repeatableread",
-+            "serializable",
-+            "readcommitted",
-+            "tablock",
-+            "tablockx",
-+            "paglock",
-+            "rowlock",
-+            "nowait",
-+            "readpast",
-+            "xlock",
-+            "snapshot",
-+            "noexpand",
-+            "holdlock",
-+        ]
-+        .iter()
-+        .any(|hint| word.eq_ignore_ascii_case(hint))
-+    }
-+
-+    /// Whether QUALIFY can introduce a filter on the result of a window function.
-+    pub fn qualify_clause(&self) -> bool {
-+        matches!(
-+            self.parser_dialect,
-+            ParserDialect::DuckDb
-+                | ParserDialect::Snowflake
-+                | ParserDialect::Databricks
-+                | ParserDialect::ClickHouse
-+        )
-+    }
-+
-+    /// MySQL and MariaDB read `--1` as two minus signs, even though
-+    /// `-- 1` starts a comment.
-+    pub fn opens_line_comment(&self, bytes: &[u8]) -> bool {
-+        match bytes {
-+            [b'-', b'-', rest @ ..] => {
-+                !matches!(self.parser_dialect, ParserDialect::MySql)
-+                    || rest
-+                        .first()
-+                        .is_none_or(|c| c.is_ascii_whitespace() || c.is_ascii_control())
-+            }
-+            [b'#', ..] => self.hash_comments,
-+            _ => false,
-+        }
-+    }
-+
-     /// The word that opens a transaction around a generated multi-statement
-     /// batch, or `None` where one submission is already atomic.
-     pub fn transaction_opening(&self) -> Option<&'static str> {
-```
-
-**File**: `src/sql.rs` (modified, +146/-25)
-```diff
-@@ -66,6 +66,29 @@ impl Buffer {
++        if !reading && let Some(ix) = at {
+             scroll_to("row-inspector", scope, ix, cx);
          }
+-        row_panel.revealed.replace(reveal);
      }
  
-+    /// Completion needs each query's aliases, even inside a block or
-+    /// procedure that must run as one unit. Keep GO boundaries and mask
-+    /// bracketed names just as the execution parser does.
-+    pub(crate) fn for_completion(engine: Engine, sql: &str) -> Self {
-+        if !batches_on(engine) {
-+            return Self::parse(sql);
-+        }
-+        let mut statements = Vec::new();
-+        for batch in batches(sql) {
-+            let (_, masked) = tsql_masked(&sql[batch.clone()]);
-+            // Keep boundaries the grammar finds without a semicolon. It
-+            // can also group a whole BEGIN ... END block, so look inside
-+            // each range for separators outside names, strings and comments.
-+            for range in statements_in(&masked) {
-+                let (queries, _) = unread_pieces(&masked, range);
-+                for query in queries {
-+                    statements.push(batch.start + query.start..batch.start + query.end);
-+                }
-+            }
-+        }
-+        Self { statements }
-+    }
-+
-     /// T-SQL is read a batch at a time, the way the server reads it: `GO`
-     /// lines are hard boundaries that are never part of a statement, `[names]`
-     /// are quoted, a routine's body runs to the end of its batch, and a
-@@ -205,7 +228,7 @@ pub(crate) fn split_reads(
- ) -> Vec<Range<usize>> {
-     let reads_alone = |batch: &str| {
-         plain_read(engine, batch)
--            && !tsql_scan(batch).0.iter().any(|word| {
-+            && !tsql_scan(batch).words.iter().any(|word| {
-                 let word = &batch[word.clone()];
-                 word.starts_with('#') || word.starts_with('@') && !word.starts_with("@@")
-             })
-@@ -2918,15 +2941,39 @@ fn statements_in(sql: &str) -> Vec<Range<usize>> {
-         .unwrap_or_default()
- }
- 
--/// The bare words of T-SQL text, and where its `[bracketed]` names are: what is
--/// left once strings, quoted names and comments are stepped over, so a `GO`, a
--/// `BEGIN` or an `END` inside one of those is not read as a keyword.
--///
--/// ponytail: block comments are read flat. T-SQL nests them, so an `END`
--/// after the inner `*/` of `/* /* */ END */` counts; nobody has written one.
--fn tsql_scan(text: &str) -> (Vec<Range<usize>>, Vec<Range<usize>>) {
-+/// Past the closing delimiter of the block comment at `open`, if complete.
-+pub(crate) fn block_comment_end(sql: &str, open: usize, nests: bool) -> Option<usize> {
-+    let bytes = sql.as_bytes();
-+    let (mut index, mut depth) = (open + 2, 1);
-+    while depth > 0 {
-+        index += match bytes.get(index..index + 2)? {
-+            b"*/" => {
-+                depth -= 1;
-+                2
-+            }
-+            b"/*" if nests => {
-+                depth += 1;
-+                2
-+            }
-+            _ => 1,
-+        };
-+    }
-+    Some(index)
-+}
-+
-+#[derive(Default)]
-+struct TsqlScan {
-+    words: Vec<Range<usize>>,
-+    brackets: Vec<Range<usize>>,
-+    nested_comments: Vec<Range<usize>>,
-+    unfinished_nested: Option<Range<usize>>,
-+}
-+
-+/// Only bare words can be GO, BEGIN or END. Keep the spans the grammar
-+/// needs help with so that punctuation inside them stays out of the SQL.
-+fn tsql_scan(text: &str) -> TsqlScan {
-     let is_word = |c: char| c.is_alphanumeric() || matches!(c, '_' | '@' | '#' | '$');
--    let (mut words, mut brackets) = (Vec::new(), Vec::new());
-+    let mut scan = TsqlScan::default();
-     let mut index = 0;
-     while let Some(c) = text[index..].chars().next() {
-         let rest = &text[index..];
-@@ -2943,28 +2990,39 @@ fn tsql_scan(text: &str) -> (Vec<Range<usize>>, Vec<Range<usize>>) {
-                         None => break end = rest.len(),
-                     }
-                 }
--                brackets.push(index..index + end);
-+                scan.brackets.push(index..index + end);
-                 end
-             }
-             '-' if rest.starts_with("--") => rest.find('\n').unwrap_or(rest.len()),
--            '/' if rest.starts_with("/*") => rest[2..].find("*/").map_or(rest.len(), |end| end + 4),
-+            '/' if rest.starts_with("/*") => {
-+                let close = block_comment_end(text, index, true);
-+                let end = close.unwrap_or(text.len());
-+                if text[index + 2..end].contains("/*") {
-+                    if close.is_some() {
-+                        scan.nested_comments.push(index..end);
-+                    } else {
-+                        scan.unfinished_nested = Some(index + 2..end);
-+                    }
-+                }
-+                end - index
-+            }
-             c if is_word(c) => {
-                 let len = rest.find(|c| !is_word(c)).unwrap_or(rest.len());
--                words.push(index..index + len);
-+                scan.words.push(index..index + len);
-                 len
-             }
-             c => c.len_utf8(),
-         };
-     }
--    (words, brackets)
-+    scan
- }
- 
- /// SQL Ser
+     // The inputs in the order they are drawn, each with its place among the
+@@ -4108,6 +4124,7 @@ fn render_row_inspector(
+                             _ => None,
+                         };
+                         div()
++                            .debug_selector(move || format!("row-field-{col_ix}"))
+                             .group(group)
+                             .flex()
+                             .flex_col()
 ```
 
-**File**: `src/workspace/e2e.rs` (modified, +50/-0)
+**File**: `src/workspace/e2e.rs` (modified, +1/-0)
 ```diff
-@@ -5383,6 +5383,56 @@ fn the_editor_offers_an_enum_columns_values_and_tab_writes_one(cx: &mut TestAppC
-     });
- }
+@@ -34,6 +34,7 @@ use crate::{
  
-+#[gpui::test]
-+fn enum_completion_leaves_existing_values_and_dollar_quoted_text_alone(cx: &mut TestAppContext) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_duckdb_seeded(cx, "", "mode = \"full\"", ENUM_SEED, "");
-+        new_query_here(&workspace, cx, None, None);
-+        let editor = query_tab(&workspace, cx, |tab, _, _| tab.editor.clone());
-+        cx.simulate_input("UPDATE tickets SET status");
-+        settle(cx);
-+        cx.simulate_input(" = ");
-+        settle(cx);
-+        assert_eq!(open_menu(&editor, cx)[..2], ["'draft'", "'it''s live'"]);
-+
-+        cx.simulate_input("DEFAULT");
-+        settle(cx);
-+        // Move past DEFAULT and its preceding space, then type before both.
-+        cx.simulate_keystrokes("escape left left left left left left left left");
-+        cx.simulate_input(" ");
-+        settle(cx);
-+        assert!(open_menu(&editor, cx).is_empty());
-+        assert_eq!(
-+            buffer(&workspace, cx),
-+            "UPDATE tickets SET status =  DEFAULT"
-+        );
-+
-+        cx.simulate_keystrokes("secondary-a");
-+        cx.simulate_input("SELECT * FROM tickets WHERE $$old status = ");
-+        settle(cx);
-+        assert!(open_menu(&editor, cx).is_empty());
-+        cx.simulate_input("here$$ IS NOT NULL AND status = ");
-+        settle(cx);
-+        assert_eq!(open_menu(&editor, cx)[..2], ["'draft'", "'it''s live'"]);
-+
-+        // A later join still leaves room for the earlier one's condition.
-+        cx.simulate_keystrokes("escape secondary-a");
-+        cx.simulate_input(" ANTI JOIN other b ON true");
-+        settle(cx);
-+        cx.simulate_keystrokes("escape secondary-a left");
-+        cx.simulate_input("SELECT * FROM tickets t JOIN other o ON t.status = ");
-+        settle(cx);
-+        assert_eq!(open_menu(&editor, cx)[..2], ["'draft'", "'it''s live'"]);
-+        cx.simulate_keystrokes("tab");
-+        settle(cx);
-+        assert_eq!(
-+            buffer(&workspace, cx),
-+            "SELECT * FROM tickets t JOIN other o ON t.status = 'draft' ANTI JOIN other b ON true"
-+        );
-+        quit(workspace, cx);
-+    });
-+}
-+
- #[gpui::test]
- fn enter_behind_an_enum_lists_parenthesis_or_comma_breaks_the_line(cx: &mut TestAppContext) {
-     store::tests::with_home(|| {
+ mod boolean;
+ mod nested_projects;
++mod row_panel;
+ 
+ /// What `main` sets up before the window opens, minus the menu bar and the
+ /// panic log, which the test platform has no use for.
 ```
 
----
-
-### Incident Patch 3: `e19842e6` (2026-12-30)
-**Commit Message**: fix(grid): keep status bar items from overlapping in a narrow window (#585)
-
-With the sidebar hidden, the connection's path kept its full width while
-everything else on the status bar ran out of room. The buttons on the
-right then spilled over the paging controls, so the text was unreadable
-and Next page could not be clicked.
-
-- The path now gives way first, down to its status dot, and hovering
-either shows the full text.
-- Buttons that still don't fit are cut at their own side of the bar
-instead of drawn over the paging controls. Export is the last to go.
-- Beside results, each side of the paging controls keeps the same room,
-enough for its own controls, so they stay centred. That also means a
-long path is shortened a little before the bar is completely full. On a
-wide window nothing changes.
-
-#514 already fixed part of what the reporter saw on 0.9.0, by shortening
-the row and timing readout. This is what was left on `main`.
-
-Fixes #541.
-
-**Before** (900 px wide, sidebar hidden)
-
-![Import drawn over the row limit, and TSV over the page
-number](https://raw.githubusercontent.com/King-witcher/pgdelve/9174a528efc483a5946835244860bf11b775a9a7/status-bar-before.png)
-
-**After**
-
-![The sa
-
-**File**: `src/workspace/e2e.rs` (modified, +50/-0)
+**File**: `src/workspace/e2e/row_panel.rs` (added, +99/-0)
 ```diff
-@@ -43410,6 +43410,56 @@ fn the_staged_edit_buttons_are_drawn_whole_in_a_narrow_window(cx: &mut TestAppCo
-     });
- }
- 
-+/// The buttons at the right end of the bar do not reach over the paging
-+/// controls when the window is narrow or the connection's path is long: Next
-+/// page still answers a click, and the path gives way before a button is cut.
-+/// With nothing else on the bar the path keeps its width.
+@@ -0,0 +1,99 @@
++use super::*;
++
++/// The panel follows the cell the ring is on until the user scrolls that
++/// cell's field away. Going from row to row then leaves the panel where it is,
++/// so one field can be compared across rows; a move to another column still
++/// brings that column's field into view.
 +#[gpui::test]
-+fn the_export_buttons_leave_the_paging_controls_clear_in_a_narrow_window(cx: &mut TestAppContext) {
++fn the_row_panel_stays_where_it_was_scrolled_when_the_row_changes(cx: &mut TestAppContext) {
++    use gpui::{point, px};
++
 +    store::tests::with_home(|| {
++        let columns: Vec<String> = (0..60).map(|at| format!("{at} as c{at}")).collect();
++        let columns = columns.join(", ");
 +        let (workspace, cx) = launch_on_sqlite_holding(
 +            cx,
-+            "create table birds (id integer primary key, name text not null); \
-+             with recursive ids(id) as (select 1 union all select id + 1 from ids where id < 5000) \
-+             insert into birds select id, 'wren' from ids;",
++            &format!("create table wide as select {columns} union all select {columns};"),
 +        );
-+        let path = [1920., 1000.].map(|width| {
-+            resize_to(&workspace, cx, width, true);
-+            let path = cx.debug_bounds("status-connection");
-+            path.expect("the path is drawn").size.width
-+        });
-+        assert_eq!(path[0], path[1], "the path is cut beside an empty bar");
++        cx.simulate_resize(gpui::size(px(1200.), px(800.)));
++        let id = open_own_table(&workspace, cx, "wide");
++        let grid = relation_grid(&workspace, cx, id);
++        focus_grid(&grid, cx);
++        ring_on(&grid, cx, 0, 0);
++        let top = |cx: &mut VisualTestContext| cx.debug_bounds("row-field-0").unwrap().top();
 +
-+        let id = open_own_table(&workspace, cx, "birds");
-+        for (page, (width, hidden, whole)) in [
-+            (700., true, &["export-results"][..]),
-+            (860., false, &["export-results"]),
-+            (1000., true, &["import-rows", "export-results"]),
-+        ]
-+        .into_iter()
-+        .enumerate()
-+        {
-+            resize_to(&workspace, cx, width, hidden);
-+            click_selector(cx, "next-page");
-+            assert_eq!(
-+                relation_view(&workspace, cx, id).3,
-+                (page + 1) * 1_000,
-+                "Next page is covered at {width}px, sidebar hidden {hidden}"
-+            );
-+            let side = cx.debug_bounds("status-right").expect("the side is drawn");
-+            for item in whole {
-+                let bounds = cx.debug_bounds(item).expect("the button is drawn");
-+                assert_eq!(
-+                    bounds.intersect(&side),
-+                    bounds,
-+                    "{item} is cut off at {width}px, sidebar hidden {hidden}"
-+                );
-+            }
-+        }
++        let opened = top(cx);
++        press(cx, "down");
++        assert_eq!(ring_of(&grid, cx), Some((1, 0)));
++        assert_eq!(top(cx), opened, "its field is in view already");
++
++        let position = cx.debug_bounds("row-field-0").unwrap().center();
++        cx.simulate_mouse_move(position, None, gpui::Modifiers::default());
++        cx.simulate_event(gpui::ScrollWheelEvent {
++            position,
++            delta: gpui::ScrollDelta::Pixels(point(px(0.), px(-900.))),
++            ..Default::default()
++        });
++        settle(cx);
++        let scrolled = top(cx);
++        assert_eq!(scrolled, opened - px(900.));
++
++        press(cx, "up");
++        assert_eq!(ring_of(&grid, cx), Some((0, 0)));
++        assert_eq!(top(cx), scrolled, "a key to another row");
++        ring_on(&grid, cx, 1, 0);
++        assert_eq!(top(cx), scrolled, "a click on another row");
++
++        press(cx, "right");
++        assert_eq!(ring_of(&grid, cx), Some((1, 1)));
++        assert!(top(cx) > scrolled, "another column's field is followed");
 +        quit(workspace, cx);
 +    });
 +}
 +
- #[gpui::test]
- fn a_cell_put_back_while_its_row_is_saving_stays_staged_after_the_save(cx: &mut TestAppContext) {
-     use crate::result_grid::NewValue;
++/// The filter matches values too, so the same column can be in another place
++/// in the next row. Where it was drawn is what says whether it was in view.
++#[gpui::test]
++fn the_row_panel_follows_a_field_the_filter_puts_elsewhere_in_the_next_row(
++    cx: &mut TestAppContext,
++) {
++    use gpui::px;
++
++    store::tests::with_home(|| {
++        let row = |rest: &str| {
++            let values: Vec<String> = (0..59).map(|at| format!("'{rest}' as c{at}")).collect();
++            format!("select {}, 'match' as c59", values.join(", "))
++        };
++        let (workspace, cx) = launch_on_sqlite_holding(
++            cx,
++            &format!(
++                "create table wide as {} union all {};",
++                row("other"),
++                row("match")
++            ),
++        );
++        cx.simulate_resize(gpui::size(px(1200.), px(800.)));
++        let id = open_own_table(&workspace, cx, "wide");
++        let grid = relation_grid(&workspace, cx, id);
++        focus_grid(&grid, cx);
++        ring_on(&grid, cx, 0, 59);
++        cx.update(|window, cx| {
++            let search = workspace.read(cx).row_panel.search.focus_handle(cx);
++            search.focus(window, cx);
++        });
++        cx.simulate_input("match");
++        settle(cx);
++        assert!(cx.debug_bounds("row-field-0").is_none(), "filtered out");
++        focus_grid(&grid, cx);
++
++        press(cx, "down");
++        assert_eq!(ring_of(&grid, cx), Some((1, 59)));
++        assert!(
++            cx.debug_bounds("row-field-0").is_some(),
++            "every field matches"
++        );
++        let field = cx.debug_bounds("row-field-59").unwrap();
++        assert!(field.bottom() <= px(800.), "its field is followed");
++        quit(workspace, cx);
++    });
++}
 ```
 
-**File**: `src/workspace/mod.rs` (modified, +39/-2)
+**File**: `src/workspace/mod.rs` (modified, +1/-0)
 ```diff
-@@ -2778,13 +2778,22 @@ impl Render for Workspace {
-         // status line in green shouts about being connected, which is the
-         // least interesting thing dbdelve can tell you.
-         let status_group = div()
-+            .id("status-connection")
-             .flex()
-             .items_center()
-             .gap(px(layout::SPACE_SM))
-             .min_w_0()
-+            // On the dot too, which is all that is left of it in a narrow bar.
-+            .tooltip({
-+                let full = status.clone();
-+                move |window, cx| {
-+                    gpui_component::tooltip::Tooltip::new(full.clone()).build(window, cx)
-+                }
-+            })
-             .child(ui::status_dot(t, &profile.state))
-             .child(
-                 div()
-+                    .debug_selector(|| "status-connection".into())
-                     .min_w_0()
-                     .overflow_hidden()
-                     .text_ellipsis()
-@@ -2801,7 +2810,20 @@ impl Render for Workspace {
-                 )
-             });
-         let (sidebar_status, inline_status) = if self.sidebar_hidden {
--            (None, Some(status_group))
-+            // Connected, it only says where the connection points, so it gives
-+            // way before the controls do, down to its dot: the ratio is large
-+            // because flex shrinks everything at once, by weight. Any other
-+            // state is news, and has Reconnect to keep in reach.
-+            let connected = matches!(profile.state, ProfileState::Connected(_));
-+            (
-+                None,
-+                Some(
-+                    status_group
-+                        .min_w(px(layout::SPACE_SM))
-+                        .overflow_hidden()
-+                        .when(connected, |group| group.flex_shrink(1000.)),
-+                ),
-+            )
-         } else {
-             (Some(status_group), None)
-         };
-@@ -2936,6 +2958,16 @@ impl Render for Workspace {
-                 .children(export_status)
-         });
- 
-+        // What each side of the paging controls keeps while the connection's
-+        // path has width left to give: room for Tx and Sort on the left, and for
-+        // Import, the format and Export on the right. The same for both, so the
-+        // paging stays centred between them, and nothing while neither side has
-+        // more than Tx to show.
-+        let side = if has_results || paging.is_some() || structure_copies.is_some() {
-+            px(layout::chrome(300.))
-+        } else {
-+            px(0.)
-+        };
-         let status_bar = bar_has_content.then(|| {
-             div()
-                 .debug_selector(|| "status-bar".into())
-@@ -2962,6 +2994,7 @@ impl Render for Workspace {
-                     div()
-                         .debug_selector(|| "status-left".into())
-                         .flex_1()
-+                        .flex_basis(side)
-                         .min_w_0()
-                         .overflow_hidden()
-                         .flex()
-@@ -2985,15 +3018,19 @@ impl Render for Workspace {
-                 // it sits at the middle of the bar whatever either holds.
-                 .children(paging)
-                 // One right-hand cluster taking the other half of that
--                // space, so the readout stays against the edge.
-+                // space, so the readout stays against the edge. It clips from
-+                // its left, so Export is the last to go.
-                 //
-                 // Each control appears only when it does something. A pair
-                 // of buttons that do nothing is a pair to read past --
-                 // see `apply_edits` for its `cmd+s` binding.
-                 .child(
-                     div()
-+                        .debug_selector(|| "status-right".into())
-                         .flex_1()
-+                        .flex_basis(side)
-                         .min_w_0()
-+                        .overflow_hidden()
-                         .justify_end()
-                         .flex()
-                         .items_center()
+@@ -827,6 +827,7 @@ impl Workspace {
+                 focus_input: false,
+                 typing: None,
+                 revealed: Default::default(),
++                revealed_at: Default::default(),
+                 maps: None,
+             },
+             plan_copied: false,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #618** (2026-12-31): perf(grid): restore hidden columns in one pass on wide results (@ShayanAbbas1)
+- **PR #617** (2026-12-31): perf(sqlite): read strict table names once per diagram schema (@ShayanAbbas1)
+- **PR #614** (2026-12-31): docs(release): add Scoop installation instructions for Windows (@ShayanAbbas1)
+- **PR #613** (2026-12-31): feat(explorer): show a table's comment when hovering it in the sidebar (@King-witcher)
 - **PR #610** (2026-12-30): feat(connections): offer one automatic reconnect after a lost session (@ShayanAbbas1)
 - **PR #606** (2026-12-30): fix(mysql): load the first table preview before scanning foreign keys (@ShayanAbbas1)
-- **PR #605** (2026-12-30): test(grid): copy the last column using an idle horizontal scrollbar (@ShayanAbbas1)
-- **PR #604** (2026-12-30): feat(connections): nest projects inside projects (@benewicaksono)
-- **PR #600** (2026-12-30): feat(explorer): prepare table maintenance from the explorer (@ShayanAbbas1)
-- **PR #599** (2026-12-30): feat(db): inspect server status and operational variables (@ShayanAbbas1)
 
 ---
 
@@ -3703,25 +2921,34 @@ number](https://raw.githubusercontent.com/King-witcher/pgdelve/9174a528efc483a59
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mysql): load the first table preview before scanning foreign keys
+## X. grid): keep the row panel where it was scrolled when the row changes
 
 **RULE**:
-When implementing operations in `src/db/target.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/scroller.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abcbbe9c`: mysql): load the first table preview before scanning foreign keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `88f3f1bf`: grid): keep the row panel where it was scrolled when the row changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/target.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/scroller.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Incoming foreign keys can scan the whole server's KEY_COLUMN_USAGE
-    /// on the same session the preview needs, even for a one-row table.
-    pub fn previews_before_structure(self) -> bool {
-        self.driver == Driver::BuiltIn && matches!(self.engine, Engine::MySql | Engine::MariaDb)
-    }
+/// Whether any of the item [`scroll_to`] would bring into view was on screen in
+/// the last frame drawn. `false` for a pane not drawn yet.
+pub fn in_view(id: &'static str, scope: impl Into<String>, ix: usize, cx: &mut App) -> bool {
+    let key: Key = (id, scope.into());
+    let Some(handle) = cx.default_global::<Registry>().handles.get(&key) else {
+        return false;
+    };
+    let (view, scrolled) = (handle.bounds(), handle.offset().y);
+    handle
+        .bounds_for_item(ix + OVERLAY_CHILDREN)
+        .is_some_and(|item| {
+            item.bottom() + scrolled > view.top() && item.top() + scrolled < view.bottom()
+        })
+}
 
 ```
 
@@ -3732,7 +2959,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abcbbe9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `88f3f1bf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

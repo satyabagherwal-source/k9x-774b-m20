@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T10:33:43.121Z",
+  "last_updated": "2027-01-01T10:52:37.816Z",
   "total_records": 5169,
   "domains": {
     "A": {
@@ -27286,8 +27286,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "8186d97fa74750c43d406f61c5c95a23c37956c38f633fdd5f97da24ac8d4812",
-      "created_at": "2026-12-28T11:46:20.659Z"
+      "content_hash": "e4678567e6c765c2aa52d67848a5673ec2922afcc97926487b8fe077b73e05a5",
+      "created_at": "2027-01-01T10:49:49.670Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -27295,8 +27295,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "03d610960a34a2f9a6df659b09e530cd871a9482a794a1c0309f59e9fe4c1048",
-      "created_at": "2026-12-28T11:49:54.860Z"
+      "content_hash": "e052ff6588dd1f0da9590b31e6a6a5e9d3165f30d484aacbc223aab63bee1019",
+      "created_at": "2027-01-01T10:52:34.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -54180,8 +54180,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-research-knowledge-intelligence-mistral.md",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
-      "content_hash": "6fb987dc8801849cc3fdd1be9fedcb4f5c8ff656fcfaf1984d9702a6f7a2dd78",
-      "created_at": "2026-12-18T03:37:19.857Z"
+      "content_hash": "b863fae6fd269968105322de1cca688857911645b8a1bb1043ac5c3d27fcbd1c",
+      "created_at": "2027-01-01T10:52:30.238Z"
     },
     "DOM-D-83164F17": {
       "record_id": "DOM-D-83164F17",
@@ -54231,8 +54231,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
-      "content_hash": "6538f852e8bf3c5ea09ae2631369c40e5bcb62efa533da2e25022c2e1002e1e3",
-      "created_at": "2026-12-18T03:37:41.380Z"
+      "content_hash": "a3cac9d8603d2e372044fa2d02c0f9e5c53e4dd15f725801b2dc99859d65ca12",
+      "created_at": "2027-01-01T10:52:35.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants",
@@ -72749,8 +72749,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "bbac27c84a7455cdc926e22b5c8bd492e5bc997a5066b3ae3c64595e5b230f68",
-      "created_at": "2026-12-31T00:03:54.660Z"
+      "content_hash": "0aa3f2b9514d76649bd5b23539be62e0fc87810281a8b7a02a0b0ca08ce18e5a",
+      "created_at": "2027-01-01T10:50:00.279Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -72758,8 +72758,8 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
       "repository": "shayanabbas1-dbdelve-learnings",
-      "content_hash": "74e7df72b2c0668f40046cad000213073d3ed6b81a3dff8a128917f453b48d2a",
-      "created_at": "2026-12-31T00:04:04.128Z"
+      "content_hash": "9b9beaebc5b30afc1cf18f127bec05b101ca06448af9fbeb14a39f5bfabdd9d8",
+      "created_at": "2027-01-01T10:52:37.816Z"
     },
     "DOM-H-77E79456": {
       "record_id": "DOM-H-77E79456",

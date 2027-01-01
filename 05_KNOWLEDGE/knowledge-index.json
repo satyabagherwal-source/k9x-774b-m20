@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T10:33:43.629Z",
+  "last_updated": "2027-01-01T10:52:38.220Z",
   "total_verified_learnings": 9464,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43818,
+  "total_items": 43824,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -284299,8 +284299,8 @@
       "slug": "rtk-ai-rtk",
       "platform": "github",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "71ee8894",
-      "content_hash": "53a8454132fb6277884fec5df09c26ca62327435ca2df46e69e88ab973effd48",
+      "source_version": "33b7d8bb",
+      "content_hash": "27aa6874111c96314db754b491b339e6e01e31394f68f2d425004f1094f60893",
       "dossier_path": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "promoted_rules": [
@@ -284423,6 +284423,11 @@
           "number": 16274,
           "title": "use then_some in cache_hit_ratio",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16963,
+          "title": "serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold th",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284430,7 +284435,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T11:46:19.438Z",
+      "verified_at": "2027-01-01T10:49:48.376Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284472,10 +284477,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "repository": "rtk-ai/rtk",
-      "source_version": "71ee8894",
-      "content_hash": "8186d97fa74750c43d406f61c5c95a23c37956c38f633fdd5f97da24ac8d4812",
+      "source_version": "33b7d8bb",
+      "content_hash": "e4678567e6c765c2aa52d67848a5673ec2922afcc97926487b8fe077b73e05a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T11:46:20.659Z"
+      "persisted_at": "2027-01-01T10:49:49.670Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk",
@@ -284484,10 +284489,10 @@
       "relative_path": "08_VERIFICATION/rtk-ai-rtk-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk.md",
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai/rtk",
       "repository": "rtk-ai/rtk",
-      "source_version": "71ee8894",
-      "content_hash": "d04e42349b05305dcfa55a90aa79f6a756b07bd0931751002cec98633c127c52",
+      "source_version": "33b7d8bb",
+      "content_hash": "97927d6d918d8149fb97db2c37b8c236564f45027524ee6ab40fc3486a2ed201",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T11:46:20.986Z"
+      "persisted_at": "2027-01-01T10:49:50.067Z"
     },
     "rule-8761": {
       "learning_id": "rule-8761",
@@ -284523,9 +284528,9 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "03d610960a34a2f9a6df659b09e530cd871a9482a794a1c0309f59e9fe4c1048",
+      "content_hash": "e052ff6588dd1f0da9590b31e6a6a5e9d3165f30d484aacbc223aab63bee1019",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T11:49:54.860Z"
+      "persisted_at": "2027-01-01T10:52:34.502Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings",
@@ -284535,9 +284540,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai-rtk-learnings",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaa75f9f8867039be21eefee5e0d00afd4214eda9574cad7cc77649074203c47",
+      "content_hash": "afaca87cd3c3655a4eac77beef2d105b153f0046d3487eaf36c4697e654683a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-28T11:49:55.194Z"
+      "persisted_at": "2027-01-01T10:52:34.907Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -412930,7 +412935,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
       "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "18e1bee09963f2f4259857c1f79309c49a87686c0ab72d6b3f8e5c4a03c2263d",
+      "content_hash": "f6dad4529a4c9992b58f86fe0c4a186a115cac320c3b2e30ef6a030ce5c198cb",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
       "promoted_rules": [],
@@ -412939,7 +412944,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T03:37:19.083Z",
+      "verified_at": "2027-01-01T10:52:29.403Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -412956,9 +412961,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
       "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "6fb987dc8801849cc3fdd1be9fedcb4f5c8ff656fcfaf1984d9702a6f7a2dd78",
+      "content_hash": "b863fae6fd269968105322de1cca688857911645b8a1bb1043ac5c3d27fcbd1c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T03:37:19.857Z"
+      "persisted_at": "2027-01-01T10:52:30.238Z"
     },
     "rule-11460": {
       "learning_id": "rule-11460",
@@ -413020,9 +413025,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
       "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6538f852e8bf3c5ea09ae2631369c40e5bcb62efa533da2e25022c2e1002e1e3",
+      "content_hash": "a3cac9d8603d2e372044fa2d02c0f9e5c53e4dd15f725801b2dc99859d65ca12",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T03:37:41.380Z"
+      "persisted_at": "2027-01-01T10:52:35.754Z"
     },
     "rule-11462": {
       "learning_id": "rule-11462",
@@ -499871,8 +499876,8 @@
       "slug": "shayanabbas1-dbdelve",
       "platform": "github",
       "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-      "source_version": "e94cdfdd",
-      "content_hash": "6969260bc0affe554bf5aef22f112c41dff1ba8b12e873d0098fab7ce7b24659",
+      "source_version": "53d9dc1f",
+      "content_hash": "2b4a107ff1f979f458fe7ad425c0b7db91a8dec134242d0b0f747b1346d4fcb9",
       "dossier_path": "07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
       "promoted_rules": [
@@ -499950,6 +499955,11 @@
           "number": 16706,
           "title": "load the first table preview before scanning foreign keys",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16964,
+          "title": "keep the row panel where it was scrolled when the row changes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -499957,7 +499967,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T00:03:53.109Z",
+      "verified_at": "2027-01-01T10:49:58.984Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -500011,10 +500021,10 @@
       "relative_path": "08_VERIFICATION/shayanabbas1-dbdelve-verification-protocol-empirical-defect-shield-for-shayanabb.md",
       "title": "Verification Protocol: Empirical Defect Shield for ShayanAbbas1/dbdelve",
       "repository": "ShayanAbbas1/dbdelve",
-      "source_version": "e94cdfdd",
-      "content_hash": "8f628ee33d542cba1317d637a8c84de0804b5affb46d92a13b7a42eaca002aae",
+      "source_version": "53d9dc1f",
+      "content_hash": "283fbe1ec0ef897f59215caafd016f7f1e8d838a73560b3046c356e32d940e3b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T00:03:55.162Z"
+      "persisted_at": "2027-01-01T10:50:00.729Z"
     },
     "candidate_directive-release-start-on-windows-machines-with-a-pre-14-40-c-runtime": {
       "item_id": "candidate_directive-release-start-on-windows-machines-with-a-pre-14-40-c-runtime",
@@ -500048,9 +500058,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shayanabbas1-dbdelve-learnings",
       "repository": "shayanabbas1-dbdelve-learnings",
       "source_version": "HEAD",
-      "content_hash": "140077094719e77c56bfeea3fe8e3a802f1e5b8f4b58bc4e793d640edfb90d82",
+      "content_hash": "71e208544324365c53e40ff2403506876ae4ce3cbc97d26ed8ac7383bffa2498",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T00:04:04.586Z"
+      "persisted_at": "2027-01-01T10:52:38.220Z"
     },
     "rule-13740": {
       "learning_id": "rule-13740",
@@ -508002,10 +508012,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "repository": "ShayanAbbas1/dbdelve",
-      "source_version": "e94cdfdd",
-      "content_hash": "bbac27c84a7455cdc926e22b5c8bd492e5bc997a5066b3ae3c64595e5b230f68",
+      "source_version": "53d9dc1f",
+      "content_hash": "0aa3f2b9514d76649bd5b23539be62e0fc87810281a8b7a02a0b0ca08ce18e5a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-31T00:03:54.660Z"
+      "persisted_at": "2027-01-01T10:50:00.279Z"
     },
     "candidate_directive-grid-open-each-new-result-as-a-table-and-toggle-table-json-from-the-keyboar": {
       "item_id": "candidate_directive-grid-open-each-new-result-as-a-table-and-toggle-table-json-from-the-keyboar",
@@ -508027,9 +508037,9 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "repository": "shayanabbas1-dbdelve-learnings",
       "source_version": "HEAD",
-      "content_hash": "74e7df72b2c0668f40046cad000213073d3ed6b81a3dff8a128917f453b48d2a",
+      "content_hash": "9b9beaebc5b30afc1cf18f127bec05b101ca06448af9fbeb14a39f5bfabdd9d8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-31T00:04:04.128Z"
+      "persisted_at": "2027-01-01T10:52:37.816Z"
     },
     "rule-13935": {
       "learning_id": "rule-13935",
@@ -618832,6 +618842,82 @@
       "content_hash": "052bd913c80cc71157371a79c362b6694922b010d6adcbb69f5aa881599a428c",
       "domain_letter": "K",
       "persisted_at": "2027-01-01T10:33:39.154Z"
+    },
+    "rule-16963": {
+      "learning_id": "rule-16963",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16963,
+      "title": "serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold th",
+      "source_url": "https://github.com/rtk-ai/rtk",
+      "source_version": "33b7d8bb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:49:48.376Z"
+    },
+    "candidate_directive-serve-tail-lines-from-pipes-proc-sys-and-rotating-logs-and-hold-th": {
+      "item_id": "candidate_directive-serve-tail-lines-from-pipes-proc-sys-and-rotating-logs-and-hold-th",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FDO7-serve-tail-lines-from-pipes-proc-sys-and-rotating-logs-and-hold-th.md",
+      "title": "serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold th",
+      "repository": "rtk-ai/rtk",
+      "source_version": "33b7d8bb",
+      "content_hash": "ce1b0a4334d42ed2cc3f919f8deb6c0ad1b99eb26a71d7e8c26d886f7c167727",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T10:49:49.305Z"
+    },
+    "rule-16964": {
+      "learning_id": "rule-16964",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16964,
+      "title": "keep the row panel where it was scrolled when the row changes",
+      "source_url": "https://github.com/ShayanAbbas1/dbdelve",
+      "source_version": "53d9dc1f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T10:49:58.984Z"
+    },
+    "candidate_directive-keep-the-row-panel-where-it-was-scrolled-when-the-row-changes": {
+      "item_id": "candidate_directive-keep-the-row-panel-where-it-was-scrolled-when-the-row-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FLVD-keep-the-row-panel-where-it-was-scrolled-when-the-row-changes.md",
+      "title": "keep the row panel where it was scrolled when the row changes",
+      "repository": "ShayanAbbas1/dbdelve",
+      "source_version": "53d9dc1f",
+      "content_hash": "4eb12b48e9806971cf4f3c4f1bc83fa45d9ec66e5dd10fbba1eb857c868f8d41",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T10:49:59.930Z"
+    },
+    "candidate_directive-read-serve-tail-lines-from-pipes-proc-sys-and-rotating-logs-and-hold-th": {
+      "item_id": "candidate_directive-read-serve-tail-lines-from-pipes-proc-sys-and-rotating-logs-and-hold-th",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IWT6-read-serve-tail-lines-from-pipes-proc-sys-and-rotating-logs-and-hold-th.md",
+      "title": "read): serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold th",
+      "repository": "rtk-ai-rtk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f56f73457b0e0acb6616805fe813f220f24908699481054f0b06e2e3ccdd7ee6",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-01T10:52:34.075Z"
+    },
+    "candidate_directive-grid-keep-the-row-panel-where-it-was-scrolled-when-the-row-changes": {
+      "item_id": "candidate_directive-grid-keep-the-row-panel-where-it-was-scrolled-when-the-row-changes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IZE1-grid-keep-the-row-panel-where-it-was-scrolled-when-the-row-changes.md",
+      "title": "grid): keep the row panel where it was scrolled when the row changes",
+      "repository": "shayanabbas1-dbdelve-learnings",
+      "source_version": "HEAD",
+      "content_hash": "295da376461968c9dce3cd6b029f9277520427cee8fe3704396448d9feccf5d5",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-01T10:52:37.418Z"
     }
   },
   "ai-builder-brain": {

@@ -98,30 +98,29 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T10:32:46.598Z",
-    "lastVerified": "2027-01-01T10:32:46.598Z",
+    "lastChecked": "2027-01-01T10:52:33.174Z",
+    "lastVerified": "2027-01-01T10:52:33.174Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
-    "name": "rtk",
+    "name": "rtk-ai/rtk",
     "officialUrl": "https://github.com/rtk-ai/rtk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-30T10:48:04.658Z",
-    "lastVerified": "2026-12-30T10:48:04.658Z",
+    "lastChecked": "2027-01-01T10:49:45.418Z",
+    "lastVerified": "2027-01-01T10:49:45.418Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rtk-ai-rtk",
-    "contentHash": "53a8454132fb6277884fec5df09c26ca62327435ca2df46e69e88ab973effd48",
+    "contentHash": "27aa6874111c96314db754b491b339e6e01e31394f68f2d425004f1094f60893",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "71ee8894"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-convaiinnovations-laya": {
     "name": "convaiinnovations/laya",
@@ -183,8 +182,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T09:26:16.965Z",
-    "lastVerified": "2027-01-01T09:26:16.965Z",
+    "lastChecked": "2027-01-01T10:49:56.070Z",
+    "lastVerified": "2027-01-01T10:49:56.070Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -520,9 +519,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2027-01-01T02:26:42.736Z",
+    "lastChecked": "2027-01-01T10:49:51.200Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2027-01-01T02:26:42.736Z"
+    "lastVerified": "2027-01-01T10:49:51.200Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -3509,12 +3508,12 @@
     "lastVerified": "2026-12-31T03:26:15.019Z"
   },
   "peerdb-io-peerdb": {
-    "name": "PeerDB-io/peerdb",
+    "name": "peerdb",
     "officialUrl": "https://github.com/PeerDB-io/peerdb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T03:26:20.625Z",
-    "lastVerified": "2026-12-31T03:26:20.625Z",
+    "lastChecked": "2027-01-01T10:49:48.605Z",
+    "lastVerified": "2027-01-01T10:49:48.605Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-peerdb-io-peerdb",
@@ -3523,7 +3522,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7ee12442"
   },
   "featureform-featureform": {
     "name": "featureform",
@@ -7883,14 +7883,14 @@
     "officialUrl": "https://github.com/ShayanAbbas1/dbdelve",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T00:03:51.540Z",
-    "lastVerified": "2026-12-31T00:03:51.540Z",
+    "lastChecked": "2027-01-01T10:49:57.731Z",
+    "lastVerified": "2027-01-01T10:49:57.731Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "6969260bc0affe554bf5aef22f112c41dff1ba8b12e873d0098fab7ce7b24659",
+    "contentHash": "2b4a107ff1f979f458fe7ad425c0b7db91a8dec134242d0b0f747b1346d4fcb9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9262,9 +9262,9 @@
   "alin23-lunar": {
     "name": "Lunar",
     "officialUrl": "https://github.com/alin23/Lunar",
-    "lastChecked": "2026-12-28T08:39:25.590Z",
+    "lastChecked": "2027-01-01T10:49:46.052Z",
     "revisionIdentifier": "06950e25",
-    "lastVerified": "2026-12-28T08:39:25.590Z"
+    "lastVerified": "2027-01-01T10:49:46.052Z"
   },
   "albert-weasker-niubigeo": {
     "name": "Albert-Weasker/niubigeo",
@@ -15901,6 +15901,23 @@
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
     "contentHash": "eadfb8bf067d5cb828e1d8f28912792aa1b6d6804717ae6b395ca3b6b81fa211",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-mistralai-mistral-multimodal-embed-1b": {
+    "name": "mistralai/Mistral-Multimodal-Embed-1B",
+    "officialUrl": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-01T10:49:43.993Z",
+    "lastVerified": "2027-01-01T10:49:43.993Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+    "contentHash": "f6dad4529a4c9992b58f86fe0c4a186a115cac320c3b2e30ef6a030ce5c198cb",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

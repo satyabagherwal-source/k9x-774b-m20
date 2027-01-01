@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T10:32:49.171Z",
+  "updated_at": "2027-01-01T10:52:36.938Z",
   "stats": {
-    "total_discovered": 25326,
-    "approved_pending_harvest": 24087,
+    "total_discovered": 25328,
+    "approved_pending_harvest": 24089,
     "harvested_count": 0,
     "rejected_count": 1239,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24076,
+      "COMMUNITY_AND_EXPERT": 24078,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -548535,6 +548535,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sheprd-labs-sheprd-learnings.md",
         "fileName": "sheprd-labs-sheprd-learnings.md"
+      }
+    },
+    "SRC-C486F2E42AFB": {
+      "id": "SRC-C486F2E42AFB",
+      "url": "https://raw.githubusercontent.com/benewicaksono/dbdelve/57ab66768d976cd76f5abd08a2df459df7f9941c/row-panel/before.gif",
+      "title": "https://raw.githubusercontent.com/benewicaksono/dbdelve/57ab66768d976cd76f5abd08a2df459df7f9941c/row-panel/before.gif",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T10:52:36.646Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
+      }
+    },
+    "SRC-8CD9FC80538C": {
+      "id": "SRC-8CD9FC80538C",
+      "url": "https://raw.githubusercontent.com/benewicaksono/dbdelve/57ab66768d976cd76f5abd08a2df459df7f9941c/row-panel/after.gif",
+      "title": "https://raw.githubusercontent.com/benewicaksono/dbdelve/57ab66768d976cd76f5abd08a2df459df7f9941c/row-panel/after.gif",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T10:52:36.938Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md",
+        "fileName": "shayanabbas1-dbdelve-learnings.md"
       }
     }
   }

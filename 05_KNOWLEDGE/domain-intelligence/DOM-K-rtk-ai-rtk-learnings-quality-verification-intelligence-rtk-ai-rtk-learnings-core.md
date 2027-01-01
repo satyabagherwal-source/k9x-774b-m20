@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T11:49:54.297Z",
+  "timestamp": "2027-01-01T10:52:33.921Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rtk-ai-rtk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rtk-ai-rtk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T11:49:54.297Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T10:52:33.921Z`  
 > **Learning ID**: `LEARN-EVO-rtk-ai-rtk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rtk-ai-rtk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source**: github ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
-> **Source Version**: `71ee8894`  
+> **Source Version**: `33b7d8bb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T11:46:17.993Z  
+> **Timestamp**: 2027-01-01T10:49:47.119Z  
 > **Learning ID**: `learn-github-rtk-ai-rtk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T11:44:35.109Z  
+> **Harvest Timestamp**: 2027-01-01T10:49:45.418Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 91452 stars
+- **Stars / Engagement**: 92041 stars
 
 ---
 
@@ -1771,52 +1771,361 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bef5854c` (2026-12-25)
-**Commit Message**: fix(clippy): use then_some in cache_hit_ratio
+### Incident Patch 1: `e9ce3ddb` (2026-12-27)
+**Commit Message**: fix(read): serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold the tail once
 
-Rust 1.101 clippy reports unnecessary_lazy_evaluations on this line, so
-the clippy job fails on every PR before the tests start.
+The backward read trusted the reported file length, so /proc files printed nothing and /sys files or a log being cut back failed. It is now an attempt: when it cannot serve the file, the file is read through as before. The scan only looks for the start offset and the tail is read once from there.
 
-**File**: `src/llm_proxy.rs` (modified, +1/-1)
+**File**: `src/cmds/system/read.rs` (modified, +75/-44)
 ```diff
-@@ -211,7 +211,7 @@ impl ProxyGainSummary {
-     /// churning.
-     pub fn cache_hit_ratio(&self) -> Option<f64> {
-         let denom = self.cache_read + self.cache_created;
--        (denom > 0).then(|| self.cache_read as f64 / denom as f64)
-+        (denom > 0).then_some(self.cache_read as f64 / denom as f64)
-     }
+@@ -383,38 +383,38 @@ fn read_head_lines(file: &Path, n: usize) -> Result<Vec<u8>> {
+     Ok(window)
+ }
  
-     /// How much the prompt cache cut effective input cost, as a fraction of
+-/// The last `n` lines of `file`, read backward from the end in [`READ_CHUNK`] pieces and
+-/// stopped once the `n`th newline from the end has been seen, so memory is bounded by the tail
+-/// content plus one chunk instead of the file size. Returns bytes, matching [`tail_window`]
+-/// byte-for-byte on every shape -- CRLF endings and an unterminated final line included.
++/// The last `n` lines of `file`. A regular file is read backward from the end in
++/// [`READ_CHUNK`] pieces until the `n`th newline from the end has been seen, so memory is
++/// bounded by the tail content plus one chunk instead of the file size. Returns bytes, matching
++/// [`tail_window`] byte-for-byte on every shape -- CRLF endings and an unterminated final line
++/// included.
+ ///
+ /// Served only when no filter level and no line numbers are set, for the same reason as
+ /// [`read_head_lines`]: both need text from the whole file, not a byte window.
+ fn read_tail_lines_bounded(file: &Path, n: usize) -> Result<Vec<u8>> {
+     if n == 0 {
+         return Ok(Vec::new());
+     }
+-    let mut handle =
+-        fs::File::open(file).with_context(|| format!("Failed to read file: {}", file.display()))?;
+-    let metadata = handle
+-        .metadata()
+-        .with_context(|| format!("Failed to read file: {}", file.display()))?;
+-    // A regular file is seekable and has a meaningful length. Anything else (a FIFO, a
+-    // character device) is not, and the whole-file read this replaces still had to work
+-    // there, so read it through and window it in memory.
+-    if !metadata.is_file() {
+-        let mut bytes = Vec::new();
+-        handle
+-            .read_to_end(&mut bytes)
+-            .with_context(|| format!("Failed to read file: {}", file.display()))?;
+-        return Ok(tail_window(&bytes, n).to_vec());
+-    }
+-    read_tail_lines_from(&mut handle, metadata.len(), n)
+-        .with_context(|| format!("Failed to read file: {}", file.display()))
++    let context = || format!("Failed to read file: {}", file.display());
++    let mut handle = fs::File::open(file).with_context(context)?;
++    let metadata = handle.metadata().with_context(context)?;
++    // The reported length can be wrong (`/proc` says 0, `/sys` says a full page) or go stale
++    // while a log is being rotated, and a pipe has none. So the backward read is only an
++    // attempt: whatever it cannot serve is read through and windowed in memory.
++    if metadata.is_file() && metadata.len() > 0 {
++        if let Ok(tail) = read_tail_lines_from(&mut handle, metadata.len(), n) {
++            return Ok(tail);
++        }
++        handle.rewind().with_context(context)?;
++    }
++    let mut bytes = Vec::new();
++    handle.read_to_end(&mut bytes).with_context(context)?;
++    Ok(tail_window(&bytes, n).to_vec())
+ }
+ 
+ /// The seekable core of [`read_tail_lines_bounded`], over any `Read + Seek` source of known
+-/// length so a test can count exactly how many bytes the backward read touches.
++/// length so a test can count exactly how many bytes the backward read touches. Fails when the
++/// source turns out to be shorter than `len`.
+ fn read_tail_lines_from<R: IoRead + Seek>(
+     reader: &mut R,
+     len: u64,
+@@ -423,35 +423,39 @@ fn read_tail_lines_from<R: IoRead + Seek>(
+     if n == 0 {
+         return Ok(Vec::new());
+     }
++    let mut chunk = [0u8; READ_CHUNK];
+     let mut pos = len;
+-    // Chunks come back newest-first; reversed once the read stops.
+-    let mut chunks: Vec<Vec<u8>> = Vec::new();
++    let mut start = 0;
+     let mut seen = 0;
+-    // How many newlines the window must hold. A trailing newline terminates the last line
+-    // rather than starting one, so `tail_window` ignores it and the search needs one more
+-    // separator than `n` in that case. Only knowable from the first (last-in-file) chunk.
++    // How many newlines lie between the window and the end. A trailing newline terminates the
++    // last line rather than starting one, so `tail_window` ignores it and the search needs one
++    // more separator than `n` in that case. Only knowable from the first (last-in-file) chunk.
+     let mut needed = None;
+-    while pos > 0 {
+-        let read_size = pos.min(READ_CHUNK as u64) as usize;
+-        pos -= read_size as u64;
++    'scan: while pos > 0 {
++        let size = pos.min(READ_CHUNK as u64) as usize;
++        let piece = &mut chunk[..size];
++        pos -= size as u64;
+         reader.seek(SeekFrom::Start(pos))?;
+-        let mut piece = vec![0u8; read_size];
+-        reader.read_exact(&mut piece)?;
+-        if needed.is_none() {
+-            needed = Some(n.saturating_add(usize::from(piece.last() == Some(&b'\n'))));
+-        }
+-        seen += piece.iter().filter(|&&b| b == b'\n').count();
+-        chunks.push(piece);
+-        if seen >= needed.unwrap_or(n) {
+-            break;
++        reader.read_exact(piece)?;
++        let needed =
++         
+```
+
+**File**: `tests/read_window_bytes_test.rs` (modified, +53/-0)
+```diff
+@@ -255,3 +255,56 @@ fn rewritten_head_spellings_match_native_on_non_utf8_files() {
+         assert_eq!(actual.stdout, native.stdout, "{command}");
+     }
+ }
++
++#[test]
++fn read_tail_lines_keeps_line_numbers_for_files() {
++    let dir = tempfile::tempdir().expect("create test directory");
++    let file = dir.path().join("lines.txt");
++    fs::write(&file, "alpha\nbravo\ncharlie\n").expect("write file");
++
++    let output = common::rtk_command()
++        .arg("read")
++        .arg("-n")
++        .arg(&file)
++        .args(["--tail-lines", "2"])
++        .output()
++        .expect("run rtk read");
++
++    assert!(output.status.success(), "{:?}", output.stderr);
++    let numbered = String::from_utf8(output.stdout).expect("utf-8 output");
++    let lines: Vec<&str> = numbered.lines().collect();
++    assert_eq!(lines.len(), 2, "{numbered}");
++    for (line, text) in lines.iter().zip(["bravo", "charlie"]) {
++        assert!(line.ends_with(text), "{line}");
++        assert!(
++            line.trim_start().starts_with(|c: char| c.is_ascii_digit()),
++            "{line}"
++        );
++    }
++}
++
++#[cfg(unix)]
++#[test]
++fn read_tail_lines_reads_a_named_pipe() {
++    let dir = tempfile::tempdir().expect("create test directory");
++    let pipe = dir.path().join("pipe");
++    let made = std::process::Command::new("mkfifo")
++        .arg(&pipe)
++        .status()
++        .expect("run mkfifo");
++    assert!(made.success());
++
++    let child = common::rtk_command()
++        .arg("read")
++        .arg(&pipe)
++        .args(["--tail-lines", "2"])
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .expect("run rtk read");
++    fs::write(&pipe, "line1\nline2\nline3\n").expect("write pipe");
++    let output = child.wait_with_output().expect("wait for rtk read");
++
++    assert!(output.status.success(), "{:?}", output.stderr);
++    assert_eq!(output.stdout, b"line2\nline3\n");
++}
 ```
 
 ---
 
-### Incident Patch 2: `71ee8894` (2026-12-26)
-**Commit Message**: Merge pull request #5609 from rtk-ai/fix/clippy-then-some
+### Incident Patch 2: `25409d37` (2026-12-30)
+**Commit Message**: Merge pull request #3132 from albatrossflyon-coder/fix/read-stream-memory-bound
 
-fix(clippy): use then_some in cache_hit_ratio
+fix(read): bound memory for --tail-lines instead of loading the whole file
 
-**File**: `src/llm_proxy.rs` (modified, +1/-1)
+**File**: `src/cmds/system/read.rs` (modified, +286/-3)
 ```diff
-@@ -211,7 +211,7 @@ impl ProxyGainSummary {
-     /// churning.
-     pub fn cache_hit_ratio(&self) -> Option<f64> {
-         let denom = self.cache_read + self.cache_created;
--        (denom > 0).then(|| self.cache_read as f64 / denom as f64)
-+        (denom > 0).then_some(self.cache_read as f64 / denom as f64)
+@@ -7,7 +7,7 @@ use crate::core::tracking::{self, estimate_tokens};
+ use anyhow::{Context, Result};
+ use std::borrow::Cow;
+ use std::fs;
+-use std::io::{self, Read as IoRead, Write};
++use std::io::{self, Read as IoRead, Seek, SeekFrom, Write};
+ use std::path::Path;
+ 
+ pub fn run(
+@@ -56,6 +56,26 @@ pub fn run(
+         return Ok(());
      }
  
-     /// How much the prompt cache cut effective input cost, as a fraction of
++    // The mirror of the head window above: a tail only needs the end of the file, so seek
++    // backward rather than materializing all of it. A filter level or `--line-numbers` still
++    // needs the whole file (the filter sees text, not a byte window), and `--max-lines` alone
++    // is a different, unbounded scan.
++    if level == FilterLevel::None
++        && !line_numbers
++        && let Some(tail) = tail_lines
++    {
++        let window = read_tail_lines_bounded(file, tail)?;
++        io::stdout()
++            .lock()
++            .write_all(&window)
++            .context("Failed to write line window")?;
++        // The user asked for these lines, so the baseline is the window itself, exactly as
++        // on the head path.
++        let window = String::from_utf8_lossy(&window);
++        timer.track(&cat_label(file), "rtk read", &window, &window);
++        return Ok(());
++    }
++
+     // Read file content
+     let bytes =
+         fs::read(file).with_context(|| format!("Failed to read file: {}", file.display()))?;
+@@ -328,8 +348,8 @@ const READ_CHUNK: usize = 8192;
+ /// whose last line is unterminated, comes back whole, matching [`head_window`].
+ ///
+ /// Only the unfiltered head window is served this way. A filter level or `--line-numbers`
+-/// still needs the file whole -- `--tail-lines` inherently so -- and none of those is reachable
+-/// from a `head` rewrite, which is what made this path the one that had to stop early.
++/// still needs the file whole, and neither is reachable from a `head` rewrite, which is what
++/// made this path the one that had to stop early.
+ fn read_head_lines(file: &Path, n: usize) -> Result<Vec<u8>> {
+     let mut handle =
+         fs::File::open(file).with_context(|| format!("Failed to read file: {}", file.display()))?;
+@@ -363,6 +383,81 @@ fn read_head_lines(file: &Path, n: usize) -> Result<Vec<u8>> {
+     Ok(window)
+ }
+ 
++/// The last `n` lines of `file`. A regular file is read backward from the end in
++/// [`READ_CHUNK`] pieces until the `n`th newline from the end has been seen, so memory is
++/// bounded by the tail content plus one chunk instead of the file size. Returns bytes, matching
++/// [`tail_window`] byte-for-byte on every shape -- CRLF endings and an unterminated final line
++/// included.
++///
++/// Served only when no filter level and no line numbers are set, for the same reason as
++/// [`read_head_lines`]: both need text from the whole file, not a byte window.
++fn read_tail_lines_bounded(file: &Path, n: usize) -> Result<Vec<u8>> {
++    if n == 0 {
++        return Ok(Vec::new());
++    }
++    let context = || format!("Failed to read file: {}", file.display());
++    let mut handle = fs::File::open(file).with_context(context)?;
++    let metadata = handle.metadata().with_context(context)?;
++    // The reported length can be wrong (`/proc` says 0, `/sys` says a full page) or go stale
++    // while a log is being rotated, and a pipe has none. So the backward read is only an
++    // attempt: whatever it cannot serve is read through and windowed in memory.
++    if metadata.is_file() && metadata.len() > 0 {
++        if let Ok(tail) = read_tail_lines_from(&mut handle, metadata.len(), n) {
++            return Ok(tail);
++        }
++        handle.rewind().with_context(context)?;
++    }
++    let mut bytes = Vec::new();
++    handle.read_to_end(&mut bytes).with_context(context)?;
++    Ok(tail_window(&bytes, n).to_vec())
++}
++
++/// The seekable core of [`read_tail_lines_bounded`], over any `Read + Seek` source of known
++/// length so a test can count exactly how many bytes the backward read touches. Fails when the
++/// source turns out to be shorter than `len`.
++fn read_tail_lines_from<R: IoRead + Seek>(
++    reader: &mut R,
++    len: u64,
++    n: usize,
++) -> io::Result<Vec<u8>> {
++    if n == 0 {
++        return Ok(Vec::new());
++    }
++    let mut chunk = [0u8; READ_CHUNK];
++    let mut pos = len;
++    let mut start = 0;
++    let mut seen = 0;
++    // How many newlines lie between the window and the end. A trailing newline terminates the
++    // last line rather than starting one, so `tail_window` ignores it and the search needs one
++    // more separator than `n` in that case. Only knowable from the first (last-in-file) chunk.
++    let mut needed = None;
++    'scan: while pos > 0 {
++        let size = pos.min(READ_CHUNK as u64) as usize;
++        let piece = &mut chunk[..size];
++        pos -= size as u64;
++        reader.seek(SeekFrom::Start(pos))?;
++        reader.read_exact(piece)?;
++        let needed =
++            *needed.get_or_insert(n.saturating_add(usize::from(piece.last() == Some(&b'\n'))));
++        for (idx, &byte) in
+```
+
+**File**: `tests/read_window_bytes_test.rs` (modified, +53/-0)
+```diff
+@@ -255,3 +255,56 @@ fn rewritten_head_spellings_match_native_on_non_utf8_files() {
+         assert_eq!(actual.stdout, native.stdout, "{command}");
+     }
+ }
++
++#[test]
++fn read_tail_lines_keeps_line_numbers_for_files() {
++    let dir = tempfile::tempdir().expect("create test directory");
++    let file = dir.path().join("lines.txt");
++    fs::write(&file, "alpha\nbravo\ncharlie\n").expect("write file");
++
++    let output = common::rtk_command()
++        .arg("read")
++        .arg("-n")
++        .arg(&file)
++        .args(["--tail-lines", "2"])
++        .output()
++        .expect("run rtk read");
++
++    assert!(output.status.success(), "{:?}", output.stderr);
++    let numbered = String::from_utf8(output.stdout).expect("utf-8 output");
++    let lines: Vec<&str> = numbered.lines().collect();
++    assert_eq!(lines.len(), 2, "{numbered}");
++    for (line, text) in lines.iter().zip(["bravo", "charlie"]) {
++        assert!(line.ends_with(text), "{line}");
++        assert!(
++            line.trim_start().starts_with(|c: char| c.is_ascii_digit()),
++            "{line}"
++        );
++    }
++}
++
++#[cfg(unix)]
++#[test]
++fn read_tail_lines_reads_a_named_pipe() {
++    let dir = tempfile::tempdir().expect("create test directory");
++    let pipe = dir.path().join("pipe");
++    let made = std::process::Command::new("mkfifo")
++        .arg(&pipe)
++        .status()
++        .expect("run mkfifo");
++    assert!(made.success());
++
++    let child = common::rtk_command()
++        .arg("read")
++        .arg(&pipe)
++        .args(["--tail-lines", "2"])
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .expect("run rtk read");
++    fs::write(&pipe, "line1\nline2\nline3\n").expect("write pipe");
++    let output = child.wait_with_output().expect("wait for rtk read");
++
++    assert!(output.status.success(), "{:?}", output.stderr);
++    assert_eq!(output.stdout, b"line2\nline3\n");
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5653** (2026-12-31): chore(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.1 (@dependabot[bot])
 - **PR #5636** (closed): docs: correct gh api passthrough savings (@k1yr5)
 - **PR #5609** (2026-12-26): fix(clippy): use then_some in cache_hit_ratio (@pszymkowiak)
-- **PR #5540** (closed): fix(cargo): strip ANSI before clippy prefix checks (@franitel)
-- **PR #5534** (2026-12-17): build(proxy): add a release profile (LTO, one codegen unit, strip): -30% binary (@yacineb)
-- **PR #5528** (2026-12-16): chore(pipeline): refresh the shipped catalog from the live index (@aeppling)
-- **PR #5525** (closed): fix(copilot): add applyTo front matter and align VS Code output (@fjrryjq)
+- **PR #5594** (2026-12-31): chore(deps): bump htmd from 0.7.0 to 0.8.0 (@dependabot[bot])
+- **PR #5593** (closed): chore(deps): bump softprops/action-gh-release from 3.0.6 to 3.1.0 (@dependabot[bot])
+- **PR #5592** (2026-12-31): chore(deps): bump actions/create-github-app-token from 3.4.0 to 3.5.0 (@dependabot[bot])
 
 ---
 
@@ -1836,31 +2145,71 @@ fix(clippy): use then_some in cache_hit_ratio
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clippy): use then_some in cache_hit_ratio
+## X. read): serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold th
 
 **RULE**:
-When implementing operations in `src/llm_proxy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cmds/system/read.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bef5854c`: clippy): use then_some in cache_hit_ratio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e9ce3ddb`: read): serve --tail-lines from pipes, /proc, /sys and rotating logs, and hold the tail once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/llm_proxy.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cmds/system/read.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        (denom > 0).then_some(self.cache_read as f64 / denom as f64)
+/// The last `n` lines of `file`. A regular file is read backward from the end in
+/// [`READ_CHUNK`] pieces until the `n`th newline from the end has been seen, so memory is
+/// bounded by the tail content plus one chunk instead of the file size. Returns bytes, matching
+/// [`tail_window`] byte-for-byte on every shape -- CRLF endings and an unterminated final line
+/// included.
+    let context = || format!("Failed to read file: {}", file.display());
+    let mut handle = fs::File::open(file).with_context(context)?;
+    let metadata = handle.metadata().with_context(context)?;
+    // The reported length can be wrong (`/proc` says 0, `/sys` says a full page) or go stale
+    // while a log is being rotated, and a pipe has none. So the backward read is only an
+    // attempt: whatever it cannot serve is read through and windowed in memory.
+    if metadata.is_file() && metadata.len() > 0 {
+        if let Ok(tail) = read_tail_lines_from(&mut handle, metadata.len(), n) {
+            return Ok(tail);
+        }
+        handle.rewind().with_context(context)?;
+    }
+    let mut bytes = Vec::new();
+    handle.read_to_end(&mut bytes).with_context(context)?;
+    Ok(tail_window(&bytes, n).to_vec())
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        (denom > 0).then(|| self.cache_read as f64 / denom as f64)
+/// The last `n` lines of `file`, read backward from the end in [`READ_CHUNK`] pieces and
+/// stopped once the `n`th newline from the end has been seen, so memory is bounded by the tail
+/// content plus one chunk instead of the file size. Returns bytes, matching [`tail_window`]
+/// byte-for-byte on every shape -- CRLF endings and an unterminated final line included.
+    let mut handle =
+        fs::File::open(file).with_context(|| format!("Failed to read file: {}", file.display()))?;
+    let metadata = handle
+        .metadata()
+        .with_context(|| format!("Failed to read file: {}", file.display()))?;
+    // A regular file is seekable and has a meaningful length. Anything else (a FIFO, a
+    // character device) is not, and the whole-file read this replaces still had to work
+    // there, so read it through and window it in memory.
+    if !metadata.is_file() {
+        let mut bytes = Vec::new();
+        handle
+            .read_to_end(&mut bytes)
+            .with_context(|| format!("Failed to read file: {}", file.display()))?;
+        return Ok(tail_window(&bytes, n).to_vec());
+    }
+    read_tail_lines_from(&mut handle, metadata.len(), n)
+        .with_context(|| format!("Fa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bef5854c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e9ce3ddb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

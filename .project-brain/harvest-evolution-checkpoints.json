@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T10:33:44.068Z",
+  "last_updated": "2027-01-01T10:52:38.582Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-31T22:03:01.656Z",
@@ -208,7 +208,7 @@
       "staged_for_review": 1
     },
     "rtk-ai-rtk-learnings.md": {
-      "processed_at": "2026-12-28T11:49:53.817Z",
+      "processed_at": "2027-01-01T10:52:33.443Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4148,7 +4148,7 @@
       "staged_for_review": 0
     },
     "hf-mistralai-mistral-multimodal-embed-1b-learnings.md": {
-      "processed_at": "2026-12-18T03:37:41.012Z",
+      "processed_at": "2027-01-01T10:52:35.296Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4788,7 +4788,7 @@
       "staged_for_review": 0
     },
     "shayanabbas1-dbdelve-learnings.md": {
-      "processed_at": "2026-12-31T00:04:02.032Z",
+      "processed_at": "2027-01-01T10:52:36.251Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5578,7 +5578,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15288,
+  "total_dossiers_evaluated": 15291,
   "total_canonical_promoted": 1331,
-  "total_staged_for_review": 11317
+  "total_staged_for_review": 11319
 }

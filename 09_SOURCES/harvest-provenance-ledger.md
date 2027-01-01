@@ -23388,3 +23388,6 @@ Every entry in this ledger must capture:
 | `learn-github-sheprd-labs-sheprd` | `https://github.com/sheprd-labs/sheprd` | `8b9a6323` | Multi-dimensional audit evidence | 2027-01-01T10:31:45.248Z |
 | `learn-huggingface-ibm-granite-granite-docling-v2-2b` | `https://huggingface.co/ibm-granite/granite-docling-v2-2b` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2027-01-01T10:32:41.291Z |
 | `learn-dom-f-43214507` | `project://hf-ibm-granite-granite-docling-v2-2b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | 2027-01-01T10:33:36.110Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `33b7d8bb` | Multi-dimensional audit evidence | 2027-01-01T10:49:48.912Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `53d9dc1f` | Multi-dimensional audit evidence | 2027-01-01T10:49:59.524Z |
+| `learn-huggingface-mistralai-mistral-multimodal-embed-1b` | `https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B` | `hf-mistral` | Multi-dimensional audit evidence | 2027-01-01T10:52:29.856Z |
