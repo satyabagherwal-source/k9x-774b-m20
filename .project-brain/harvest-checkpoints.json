@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T17:20:24.887Z",
+  "last_updated": "2027-01-01T17:35:47.355Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3682,14 +3682,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "d9781a8217e14a8d14afaa8905a2e38615df09993e62e567027d7fa0ef3c4480",
-      "verified_at": "2027-01-01T16:29:49.667Z",
+      "content_hash": "55b8372790e6d4fd468929c9e41a2c538f7be0b6ee660fb4adebe551e0a6e8a7",
+      "verified_at": "2027-01-01T17:35:47.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T16:29:49.667Z"
+      "last_updated": "2027-01-01T17:35:47.354Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4372,14 +4372,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-watchexec-watchexec",
-      "content_hash": "1393a7e282ec2d0688f2e289d314ca1e847e8fd23ac0652ec7369259b02f438c",
-      "verified_at": "2026-12-30T18:12:22.667Z",
+      "content_hash": "2f875c597a401572eee31ab266b8cb3c41efc3e9999929bc1125230481885cbf",
+      "verified_at": "2027-01-01T17:35:33.072Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T18:12:22.667Z"
+      "last_updated": "2027-01-01T17:35:33.072Z"
     },
     "streetwriters/notesnook": {
       "repository": "streetwriters/notesnook",
@@ -21337,14 +21337,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-      "content_hash": "e3de369d1cc5ce6fa65221fa941726556401f7c622f98fbe51917efdc494dbca",
-      "verified_at": "2026-12-18T07:48:18.899Z",
+      "content_hash": "1713f56853ae59b6e821b359abb84b90d56440ddc6eb75ce7733c7e647b71491",
+      "verified_at": "2027-01-01T17:35:29.429Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T07:48:18.899Z"
+      "last_updated": "2027-01-01T17:35:29.429Z"
     },
     "rosenpass/rosenpass": {
       "repository": "rosenpass/rosenpass",

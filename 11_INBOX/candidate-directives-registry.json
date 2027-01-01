@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T17:20:33.396Z",
+  "last_updated": "2027-01-01T17:35:58.694Z",
   "directives": [
     {
       "id": "CD-001",
@@ -214391,6 +214391,48 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1A0464-triage-bot-fix-crash-on-inline-comments-.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-X5UH",
+      "directive_title": "go through the path once when matching ancestors",
+      "source_repo": "watchexec/watchexec",
+      "source_commit": "53ec2560",
+      "staged_file": "11_INBOX/candidate-directives/CD-X5UH-go-through-the-path-once-when-matching-ancestors.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XP7P",
+      "directive_title": "schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XP7P-schema-tojsonl-infer-types-with-qsv_statscache_mode-none.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-XKXV",
+      "directive_title": "ignore-files): go through the path once when matching ancestors",
+      "source_repo": "watchexec-watchexec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XKXV-ignore-files-go-through-the-path-once-when-matching-ancestors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-769F33",
+      "directive_title": "schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dathere-qsv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-769F33-schema-tojsonl-infer-types-with-qsv-stat.md",
       "staged_date": "2027-01-01"
     }
   ]

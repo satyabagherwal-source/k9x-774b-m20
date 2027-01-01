@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "6ce1349c",
+  "source_version": "0a0cbd30",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-30T20:15:18.496Z",
+  "timestamp": "2027-01-01T17:35:47.863Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `6ce1349c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-30T20:15:18.496Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `0a0cbd30`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T17:35:47.863Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T20:15:15.953Z  
+> **Harvest Timestamp**: 2027-01-01T17:35:45.096Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2238,766 +2238,301 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ce1349c` (2026-12-30)
-**Commit Message**: fix(viz): name the data drawer and table for screen readers (#5284)
+### Incident Patch 1: `0a0cbd30` (2027-01-01)
+**Commit Message**: fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (#5292)
 
-* fix(viz): name the data drawer and table for screen readers
+* fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none
 
-Reuse the localized row-count title for the drawer and the accessible table that DataTables creates around its scrollable header and body. Check both names through WebDriver and refresh the viewer in the published examples.
+Both commands get their column types from the stats. With "none" they got no
+stats at all, so tojsonl wrote every value as null and schema wrote a schema
+with no columns, both with exit code 0.
 
-Refs #4593, section 2. Implementation and testing by OpenAI Codex (GPT-6).
+Compute the stats in that mode too, without using the cache: the input goes to
+`qsv stats` through stdin, so it leaves no files beside it, and the result is
+read from the temp file.
 
-* docs: cite #5284 in the drawer accessibility changelog entry
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* fix(viz): put the localized title on the table that contains the data rows
+* docs(changelog): cite #5292
 
-In scroll mode the outer table can report no rows, while header and footer copies count as additional tables. Keep the row count, column headers and current sort on the native data table after each redraw and sizing pass.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Refs #4593
+* fix(schema): read a snappy symlink with QSV_STATSCACHE_MODE=none
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -185,6 +185,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp` result fixes from Polars b520bc6 ([#5263](https://github.com/dathere/qsv/pull/5263)):
-   - Casting a float to `DECIMAL` rounds its exact value, so the last digit is no longer sometimes off by one: `CAST(71.47265 AS DECIMAL(18,4))` on a CSV column is `71.4727`, not `71.4726`. A float such as 2.675, stored as slightly less, now rounds down to `2.67` ([pola-rs/polars#30085](https://github.com/pola-rs/polars/pull/30085)).
-   - `TRY_CAST` to `TIMESTAMP` reads text that ends in `+00:00` instead of returning NULL ([pola-rs/polars#31862](https://github.com/pola-rs/polars/pull/31862)).
-+- `viz smart`: screen readers can identify the data drawer and its table by the title shown above the rows, including whether the data is a preview ([#4593](https://github.com/dathere/qsv/issues/4593), [#5284](https://github.com/dathere/qsv/pull/5284)).
- - `viz smart` data drawers expose one set of column controls to assistive technology. The scrolling table retains its column headings ([#4593](https://github.com/dathere/qsv/issues/4593)).
- - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
- - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
-```
+A symlink like data.csv.sz can point to a file without the .sz extension. The
+input was only decompressed if the target had the extension, so schema failed
+with "stream did not contain valid UTF-8". Go by the given path instead, as the
+rest of qsv does.
 
-**File**: `examples/viz/pitt311data.html` (modified, +33/-0)
-```diff
-@@ -2259,7 +2259,9 @@ <h2>unique_id</h2>
-       var bar = document.createElement("div");
-       bar.className = "qsv-data-drawer-bar";
-       var title = document.createElement("span");
-+      title.id = "qsv-data-title";
-       title.textContent = "Data — first 50,000 of 946,735 rows (preview)";
-+      drawer.setAttribute("aria-labelledby", title.id);
-       var close = document.createElement("a");
-       close.href = "#";
-       close.textContent = "✕";
-@@ -2527,6 +2529,37 @@ <h2>unique_id</h2>
-           }
-         }] }] }
-       });
-+      // With scrollX, DataTables makes the wrapper a table and its three tables
-+      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
-+      // native table with the rows instead. Its sizing header has the column titles.
-+      var scroller = table.closest('.dt-scroll[role="table"]');
-+      if (scroller) {
-+        scroller.removeAttribute("role");
-+        table.removeAttribute("role");
-+        // The copied page-range description makes the header and footer tables
-+        // show up in screen readers too. Keep it only on the data table.
-+        var info = scroller.getAttribute("aria-describedby");
-+        if (info) {
-+          scroller.removeAttribute("aria-describedby");
-+          table.setAttribute("aria-describedby", info);
-+          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
-+            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
-+          });
-+        }
-+        // ColumnControl sorts from the visible header. Keep aria-sort on its
-+        // counterpart in the data table, which DataTables replaces on resize.
-+        dt.on("draw column-sizing", function () {
-+          var order = dt.order()[0];
-+          var row = table.tHead && table.tHead.rows[0];
-+          if (!order || !row) return;
-+          var visible = dt.column(order[0]).header();
-+          var copy = visible && row.cells[visible.cellIndex];
-+          if (!copy || copy === visible) return;
-+          visible.removeAttribute("aria-sort");
-+          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
-+        });
-+      }
-+      table.setAttribute("aria-labelledby", title.id);
-       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
-       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
-       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
-```
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `examples/viz/smart-brazil-lpg-4-semanas.html` (modified, +33/-0)
-```diff
-@@ -2057,7 +2057,9 @@ <h2>Bandeira</h2>
-       var bar = document.createElement("div");
-       bar.className = "qsv-data-drawer-bar";
-       var title = document.createElement("span");
-+      title.id = "qsv-data-title";
-       title.textContent = "Dados — todas as 12,732 linhas";
-+      drawer.setAttribute("aria-labelledby", title.id);
-       var close = document.createElement("a");
-       close.href = "#";
-       close.textContent = "✕";
-@@ -2323,6 +2325,37 @@ <h2>Bandeira</h2>
-           }
-         }] }] }
-       });
-+      // With scrollX, DataTables makes the wrapper a table and its three tables
-+      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
-+      // native table with the rows instead. Its sizing header has the column titles.
-+      var scroller = table.closest('.dt-scroll[role="table"]');
-+      if (scroller) {
-+        scroller.removeAttribute("role");
-+        table.removeAttribute("role");
-+        // The copied page-range description makes the header and footer tables
-+        // show up in screen readers too. Keep it only on the data table.
-+        var info = scroller.getAttribute("aria-describedby");
-+        if (info) {
-+          scroller.removeAttribute("aria-describedby");
-+          table.setAttribute("aria-describedby", info);
-+          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
-+            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
-+          });
-+        }
-+        // ColumnControl sorts from the visible header. Keep aria-sort on its
-+        // counterpart in the data table, which DataTables replaces on resize.
-+        dt.on("draw column-sizing", function () {
-+          var order = dt.order()[0];
-+          var row = table.tHead && table.tHead.rows[0];
-+          if (!order || !row) return;
-+          var visible = dt.column(order[0]).header();
-+          var copy = visible && row.cells[visible.cellIndex];
-+          if (!copy || copy === visible) return;
-+          visible.removeAttribute("aria-sort");
-+          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
-+        });
-+      }
-+      table.setAttribute("aria-labelledby", title.id);
-       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
-       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
-       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
-```
+* fix(schema, tojsonl): skip a sniffed preamble with QSV_STATSCACHE_MODE=none
 
-**File**: `examples/viz/smart-colombia-calidad-aire.html` (modified, +33/-0)
-```diff
-@@ -2458,7 +2458,9 @@ <h2>Tipo de Estación</h2>
-       var bar = document.createElement("div");
-       bar.className = "qsv-data-drawer-bar";
-       var title = document.createElement("span");
-+      title.id = "qsv-data-title";
-       title.textContent = "Datos — 8,842 filas en total";
-+      drawer.setAttribute("aria-labelledby", title.id);
-       var close = document.createElement("a");
-       close.href = "#";
-       close.textContent = "✕";
-@@ -2724,6 +2726,37 @@ <h2>Tipo de Estación</h2>
-           }
-         }] }] }
-       });
-+      // With scrollX, DataTables makes the wrapper a table and its three tables
-+      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
-+      // native table with the rows instead. Its sizing header has the column titles.
-+      var scroller = table.closest('.dt-scroll[role="table"]');
-+      if (scroller) {
-+        scroller.removeAttribute("role");
-+        table.removeAttribute("role");
-+        // The copied page-range description makes the header and footer tables
-+        // show up in screen readers too. Keep it only on the data table.
-+        var info = scroller.getAttribute("aria-describedby");
-+        if (info) {
-+          scroller.removeAttribute("aria-describedby");
-+          table.setAttribute("aria-describedby", info);
-+          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
-+            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
-+          });
-+        }
-+        // ColumnControl sorts from the visible header. Keep aria-sort on its
-+        // counterpart in the data table, which DataTables replaces on resize.
-+        dt.on("draw column-sizing", function () {
-+          var order = dt.order()[0];
-+          var row = table.tHead && table.tHead.rows[0];
-+          if (!order || !row) return;
-+          var visible = dt.column(order[0]).header();
-+          var copy = visible && row.cells[visible.cellIndex];
-+          if (!copy || copy === visible) return;
-+          visible.removeAttribute("aria-sort");
-+          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
-+        });
-+      }
-+      table.setAttribute("aria-labelledby", title.id);
-       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
-       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
-       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
-```
-
-**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +33/-0)
-```diff
-@@ -1766,7 +1766,9 @@ <h2>ValidDate</h2>
-       var bar = document.createElement("div");
-       bar.className = "qsv-data-drawer-bar";
-       var title = document.createElement("span");
-+      title.id = "qsv-data-title";
-       title.textContent = "Data — first 500 of 50,013 rows (preview)";
-+      drawer.setAttribute("aria-labelledby", title.id);
-       var close = document.createElement("a");
-       close.href = "#";
-       close.textContent = "✕";
-@@ -2034,6 +2036,37 @@ <h2>ValidDate</h2>
-           }
-         }] }] }
-       });
-+      // With scrollX, DataTables makes the wrapper a table and its three tables
-+      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
-+      // native table with the rows instead. Its sizing header has the column titles.
-+      var scroller = table.closest('.dt-scroll[role="table"]');
-+      if (scroller) {
-+        scroller.removeAttribute("role");
-+        table.removeAttribute("role");
-+        // The copied page-range description makes the header and footer tables
-+        // show up in screen readers too. Keep it only on the data table.
-+        var info = scroller.getAttribute("aria-describedby");
-+        if (info) {
-+          scroller.removeAttribute("aria-describedby");
-+          table.setAttribute("aria-describedby", info);
-+          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
-+            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
-+          });
-+        }
-+        // ColumnControl sorts from the visible header. Keep aria-sort on its
-+        // counterpart in the data table, which DataTables replaces on resize.
-+        dt.on("draw column-sizing", function () {
-+          var order = dt.order()[0];
-+          var row = table.tHead && table.tHead.rows[0];
-+          if (!order || !row) return;
-+          var visible = dt.column(order[0]).header();
-+          var copy = visible && row.cells[visible.cellIndex];
-+          if (!copy || copy === visible) return;
-+          visible.removeAttribute("aria-sort");
-+          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
-+        });
-+      }
-+      table.setAttribute("aria-labelledby", title.id);
-       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
-       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
-       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
-```
-
-**File**: `examples/viz/smart_boston_311_2025.html` (modified, +33/-0)
-```diff
-@@ -2423,7 +2423,9 @@ <h2>source</h2>
-       var bar = document.createElement("div");
-       bar.className = "qsv-data-drawer-bar";
-       var title = document.createElement("span");
-+      title.id = "qsv-data-title";
-       title.textContent = "Data — first 50,000 of 267,187 rows (preview)";
-+      drawer.setAttribute("aria-labelledby", title.id);
-       var close = document.createElement("a");
-       close.href = "#";
-       close.textContent = "✕";
-@@ -2691,6 +2693,37 @@ <h2>source</h2>
-           }
-         }] }] }
-       });
-+      // With scrollX, DataTables makes the wrapper a table and its three tables
-+      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
-+      // native table with the rows instead. Its sizing header has the column titles.
-+      var scroller = table.closest('.dt-scroll[role="table"]');
-+      if (scroller) {
-+        scroller.removeAttribute("role");
-+        table.removeAttribute("role");
-+        // The copied page-range description makes the header and footer tables
-+        // show up in screen readers too. Keep it only on the data table.
-+        var info = scroller.getAttribute("aria-describedby");
-+        if (info) {
-+          scroller.removeAttribute("aria-describedby");
-+          table.setAttribute("aria-describedby", info);
-+          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
-+            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
-+          });
-+        }
-+        // ColumnControl sorts from the visible header. Keep aria-sort on its
-+        // counterpart in the data table, which DataTables replaces on resize.
-+        dt.on("draw column-sizing", function () {
-+          var order = dt.order()[0];
-+          var row = table.tHead && table.tHead.rows[0];
-+          if (!order || !row) return;
-+          var visible = dt.column(order[0]).header();
-+          var copy = visible && row.cells[visible.cellIndex];
-+          if (!copy || copy === visible) return;
-+          visible.removeAttribute("aria-sort");
-+          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
-+        });
-+      }
-+      table.setAttribute("aria-labelledby", title.id);
-       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
-       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
-       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
-```
-
-**File**: `examples/viz/smart_cms_medicare.html` (modified, +33/-0)
-```diff
-@@ -1439,7 +1439,9 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
-       var bar = document.createElement("div");
-       bar.className = "qsv-data-drawer-bar";
-       var title = document.createElement("span");
-+      title.id = "qsv-data-title";
-       title.textContent = "Data — first 500 of 30,007 rows (preview)";
-+      drawer.setAttribute("aria-labelledby", title.id);
-       var close = document.createElement("a");
-       close.href = "#";
-       close.textContent = "✕";
-@@ -1707,6 +1709,37 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
-           }
-         }] }] }
-       });
-+      // With scrollX, DataTables makes the wrapper a table and its three tables
-+      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
-+      // native table with the rows instead. Its sizing header has the column titles.
-+      var scroller = table.closest('.dt-scroll[role="table"]');
-+      if (scroller) {
-+        scroller.removeAttribute("role");
-+        table.removeAttribute("role");
-+        // The copied page-range description makes the header and footer tables
-+        // show up in screen readers too. Keep it only on the data table.
-+        var info = scroller.getAttribute("aria-describedby");
-+        if (info) {
-+          scroller.removeAttribute("aria-describedby");
-+          table.setAttribute("aria-describedby", info);
-+          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
-+            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
-+          });
-+        }
-+        // ColumnControl sorts from the visible header. Keep aria-sort on its
-+        // counterpart in the data table, which DataTables replaces on resize.
-+        dt.on("draw column-sizing", function () {
-+          var order = dt.order()[0];
-+          var row = table.tHead && table.tHead.rows[0];
-+          if (!order || !row) return;
-+          var visible = dt.column(order[0]).header();
-+          var copy = visible && row.cells[visible.cellIndex];
-+          if (!copy || copy === visible) return;
-+          visible.removeAttribute("aria-sort");
-+          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
-+        });
-+      }
-+      table.setAttribute("aria-labelledby", title.id);
-       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
-       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
-       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
-```
-
-**File**: `examples/viz/smart_cpdb.html` (modified, +33/-0)
-```diff
-@@ -1479,7 +1479,9 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
-       var bar = document.createElement("div");
-       bar.className = "qsv-data-drawer-bar";
-       var title = document.createElement("span");
-+      title.id = "qsv-data-title";
-       title.textContent = "Data — first 500 of 12,587 rows (preview)";
-+      drawer.setAttribute("aria-labelledby", title.id);
-       var close = document.createElement("a");
-       close.href = "#";
-       close.textContent = "✕";
-@@ -1747,6 +1749,37 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
-           }
-         }] }] }
-       });
-+      // With scrollX, DataTables makes the wrapper a table and its three tables
-+      // presentational. Firefox exposes the wrapper as a 0-row table. Name the
-+      // native table with the rows instead. Its sizing header has the column titles.
-+      var scroller = table.closest('.dt-scroll[role="table"]');
-+      if (scroller) {
-+        scroller.removeAttribute("role");
-+        table.removeAttribute("role");
-+        // The copied page-range description makes the header and footer tables
-+        // show up in screen readers too. Keep it only on the data table.
-+        var info = scroller.getAttribute("aria-describedby");
-+        if (info) {
-+          scroller.removeAttribute("aria-describedby");
-+          table.setAttribute("aria-describedby", info);
-+          scroller.querySelectorAll('table[role="none"][aria-describedby]').forEach(function (copy) {
-+            if (copy.getAttribute("aria-describedby") === info) copy.removeAttribute("aria-describedby");
-+          });
-+        }
-+        // ColumnControl sorts from the visible header. Keep aria-sort on its
-+        // counterpart in the data table, which DataTables replaces on resize.
-+        dt.on("draw column-sizing", function () {
-+          var order = dt.order()[0];
-+          var row = table.tHead && table.tHead.rows[0];
-+          if (!order || !row) return;
-+          var visible = dt.column(order[0]).header();
-+          var copy = visible && row.cells[visible.cellIndex];
-+          if (!copy || copy === visible) return;
-+          visible.removeAttribute("aria-sort");
-+          copy.setAttribute("aria-sort", order[1] === "asc" ? "ascending" : "descending");
-+        });
-+      }
-+      table.setAttribute("aria-labelledby", title.id);
-       // Row selection, "os" idiom: plain click replaces the selection (and clicking the only
-       // selected row clears it), ctrl/cmd-click toggles one row, shift-click extends a range.
-       // Delegated from the table so it keeps working as deferRender recycles row nodes, and
-```
-
----
-
-### Incident Patch 2: `2c362135` (2026-12-30)
-**Commit Message**: fix(viz): keep keyboard focus out of the closed data drawer (#5286)
-
-* fix(viz): keep keyboard focus out of the closed data drawer
-
-Keep the mounted drawer inert until it opens and again as soon as it closes. Wait for the visible drawer in the browser helper and check that closing restores focus to the trigger. Refresh the published viewers.
-
-Fixes #5285. Implementation and testing by OpenAI Codex (GPT-6).
-
-* docs: cite #5286 in the drawer focus changelog entry
+The stats child reads the input through stdin in this mode, and stdin is
+never sniffed, so wi
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -109,6 +109,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -107,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
-+- `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
- - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
- - `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
- - `extsort`: CSV mode (`--select`) put a value after longer values that start with it (`Anna` before `Ann`), and ran multiple sort columns together, so its output could differ from `sort`'s, `sortcheck` could reject it, and `dedup --sorted` could fail with "Input not sorted!". With an up-to-date stats cache, an already sorted column came out in the right order, so the same command could give two results. A line break in a sort column made it fail with "Failed to retrieve position" after writing part of the output. It now sorts column by column in the same byte order as `sort`. See Breaking Changes for the row order. ([#5282](https://github.com/dathere/qsv/pull/5282))
-```
-
-**File**: `examples/viz/pitt311data.html` (modified, +7/-1)
-```diff
-@@ -2189,6 +2189,7 @@ <h2>unique_id</h2>
-   function show(drawer) {
-     // covers a load-time ask that went unheard, and picks up any change since the last open
-     askViewport();
-+    drawer.inert = false;
-     drawer.classList.add("open");
-     document.body.classList.add("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-@@ -2219,6 +2220,7 @@ <h2>unique_id</h2>
-       var cols = JSON.parse(colsEl.textContent);
-       var drawer = document.createElement("aside");
-       drawer.id = "qsv-data-drawer";
-+      drawer.inert = true;
-       drawer.setAttribute("tabindex", "-1");
-       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
-       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
-@@ -2659,7 +2661,11 @@ <h2>unique_id</h2>
-   };
-   window.qsvCloseData = function () {
-     var drawer = document.getElementById("qsv-data-drawer");
--    if (drawer) drawer.classList.remove("open");
-+    if (drawer) {
-+      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
-+      drawer.inert = true;
-+      drawer.classList.remove("open");
-+    }
-     document.body.classList.remove("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-     // return focus to the Explore/Preview link in the metadata table — the top of the
-```
-
-**File**: `examples/viz/smart-brazil-lpg-4-semanas.html` (modified, +7/-1)
-```diff
-@@ -1987,6 +1987,7 @@ <h2>Bandeira</h2>
-   function show(drawer) {
-     // covers a load-time ask that went unheard, and picks up any change since the last open
-     askViewport();
-+    drawer.inert = false;
-     drawer.classList.add("open");
-     document.body.classList.add("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-@@ -2017,6 +2018,7 @@ <h2>Bandeira</h2>
-       var cols = JSON.parse(colsEl.textContent);
-       var drawer = document.createElement("aside");
-       drawer.id = "qsv-data-drawer";
-+      drawer.inert = true;
-       drawer.setAttribute("tabindex", "-1");
-       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
-       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
-@@ -2455,7 +2457,11 @@ <h2>Bandeira</h2>
-   };
-   window.qsvCloseData = function () {
-     var drawer = document.getElementById("qsv-data-drawer");
--    if (drawer) drawer.classList.remove("open");
-+    if (drawer) {
-+      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
-+      drawer.inert = true;
-+      drawer.classList.remove("open");
-+    }
-     document.body.classList.remove("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-     // return focus to the Explore/Preview link in the metadata table — the top of the
-```
-
-**File**: `examples/viz/smart-colombia-calidad-aire.html` (modified, +7/-1)
-```diff
-@@ -2388,6 +2388,7 @@ <h2>Tipo de Estación</h2>
-   function show(drawer) {
-     // covers a load-time ask that went unheard, and picks up any change since the last open
-     askViewport();
-+    drawer.inert = false;
-     drawer.classList.add("open");
-     document.body.classList.add("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-@@ -2418,6 +2419,7 @@ <h2>Tipo de Estación</h2>
-       var cols = JSON.parse(colsEl.textContent);
-       var drawer = document.createElement("aside");
-       drawer.id = "qsv-data-drawer";
-+      drawer.inert = true;
-       drawer.setAttribute("tabindex", "-1");
-       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
-       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
-@@ -2856,7 +2858,11 @@ <h2>Tipo de Estación</h2>
-   };
-   window.qsvCloseData = function () {
-     var drawer = document.getElementById("qsv-data-drawer");
--    if (drawer) drawer.classList.remove("open");
-+    if (drawer) {
-+      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
-+      drawer.inert = true;
-+      drawer.classList.remove("open");
-+    }
-     document.body.classList.remove("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-     // return focus to the Explore/Preview link in the metadata table — the top of the
-```
-
-**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +7/-1)
-```diff
-@@ -1696,6 +1696,7 @@ <h2>ValidDate</h2>
-   function show(drawer) {
-     // covers a load-time ask that went unheard, and picks up any change since the last open
-     askViewport();
-+    drawer.inert = false;
-     drawer.classList.add("open");
-     document.body.classList.add("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-@@ -1726,6 +1727,7 @@ <h2>ValidDate</h2>
-       var cols = JSON.parse(colsEl.textContent);
-       var drawer = document.createElement("aside");
-       drawer.id = "qsv-data-drawer";
-+      drawer.inert = true;
-       drawer.setAttribute("tabindex", "-1");
-       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
-       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
-@@ -2166,7 +2168,11 @@ <h2>ValidDate</h2>
-   };
-   window.qsvCloseData = function () {
-     var drawer = document.getElementById("qsv-data-drawer");
--    if (drawer) drawer.classList.remove("open");
-+    if (drawer) {
-+      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
-+      drawer.inert = true;
-+      drawer.classList.remove("open");
-+    }
-     document.body.classList.remove("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-     // return focus to the Explore/Preview link in the metadata table — the top of the
-```
-
-**File**: `examples/viz/smart_boston_311_2025.html` (modified, +7/-1)
-```diff
-@@ -2353,6 +2353,7 @@ <h2>source</h2>
-   function show(drawer) {
-     // covers a load-time ask that went unheard, and picks up any change since the last open
-     askViewport();
-+    drawer.inert = false;
-     drawer.classList.add("open");
-     document.body.classList.add("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-@@ -2383,6 +2384,7 @@ <h2>source</h2>
-       var cols = JSON.parse(colsEl.textContent);
-       var drawer = document.createElement("aside");
-       drawer.id = "qsv-data-drawer";
-+      drawer.inert = true;
-       drawer.setAttribute("tabindex", "-1");
-       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
-       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
-@@ -2823,7 +2825,11 @@ <h2>source</h2>
-   };
-   window.qsvCloseData = function () {
-     var drawer = document.getElementById("qsv-data-drawer");
--    if (drawer) drawer.classList.remove("open");
-+    if (drawer) {
-+      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
-+      drawer.inert = true;
-+      drawer.classList.remove("open");
-+    }
-     document.body.classList.remove("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-     // return focus to the Explore/Preview link in the metadata table — the top of the
-```
-
-**File**: `examples/viz/smart_cms_medicare.html` (modified, +7/-1)
-```diff
-@@ -1369,6 +1369,7 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
-   function show(drawer) {
-     // covers a load-time ask that went unheard, and picks up any change since the last open
-     askViewport();
-+    drawer.inert = false;
-     drawer.classList.add("open");
-     document.body.classList.add("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-@@ -1399,6 +1400,7 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
-       var cols = JSON.parse(colsEl.textContent);
-       var drawer = document.createElement("aside");
-       drawer.id = "qsv-data-drawer";
-+      drawer.inert = true;
-       drawer.setAttribute("tabindex", "-1");
-       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
-       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
-@@ -1839,7 +1841,11 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
-   };
-   window.qsvCloseData = function () {
-     var drawer = document.getElementById("qsv-data-drawer");
--    if (drawer) drawer.classList.remove("open");
-+    if (drawer) {
-+      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
-+      drawer.inert = true;
-+      drawer.classList.remove("open");
-+    }
-     document.body.classList.remove("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-     // return focus to the Explore/Preview link in the metadata table — the top of the
-```
-
-**File**: `examples/viz/smart_cpdb.html` (modified, +7/-1)
-```diff
-@@ -1409,6 +1409,7 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
-   function show(drawer) {
-     // covers a load-time ask that went unheard, and picks up any change since the last open
-     askViewport();
-+    drawer.inert = false;
-     drawer.classList.add("open");
-     document.body.classList.add("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-@@ -1439,6 +1440,7 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
-       var cols = JSON.parse(colsEl.textContent);
-       var drawer = document.createElement("aside");
-       drawer.id = "qsv-data-drawer";
-+      drawer.inert = true;
-       drawer.setAttribute("tabindex", "-1");
-       // resize grip on the top edge: drag to make the drawer taller/shorter. The height rides
-       // the --qsv-data-h CSS var so the body margin and the fixed logo/theme widgets follow.
-@@ -1879,7 +1881,11 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
-   };
-   window.qsvCloseData = function () {
-     var drawer = document.getElementById("qsv-data-drawer");
--    if (drawer) drawer.classList.remove("open");
-+    if (drawer) {
-+      // Sliding offscreen alone leaves the controls in the tab order and accessibility tree.
-+      drawer.inert = true;
-+      drawer.classList.remove("open");
-+    }
-     document.body.classList.remove("qsv-data-open");
-     window.dispatchEvent(new Event("resize"));
-     // return focus to the Explore/Preview link in the metadata table — the top of the
-```
-
----
-
-### Incident Patch 3: `83503370` (2026-12-30)
-**Commit Message**: fix(frequency): list every column of an indexed CSV with no data rows (#5289)
-
-* fix(frequency): list every column of an indexed CSV with no data rows
-
-With an index, a CSV with only a header row returned no frequency tables, so
-the output had no rows and --json had an empty "fields". Use the sequential
-path when there are no rows to split into chunks, so the output is the same
-as without an index.
-
-* docs: add PR number to CHANGELOG entry
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -125,6 +125,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `apply operations currencytonum` no longer drops the sign of a negative amount when the `-` or `(` starts the cell, or is separated from the number by at most a currency symbol and spaces. In the default mode, `-$5.00`, `(£5)`, `$(5.00)` and `USD -$5.00` came out as `5.00` instead of `-5.00`; `--formatstr strict` was not affected. A bare `(5.00)` now becomes `-5.00` too. Other hyphens and parentheses, as in `pre-tax $5` and `(Refund) $5`, are still not treated as a sign ([#5254](https://github.com/dathere/qsv/pull/5254)).
- - `searchset --json` reports the real `total_matches` without `--flag`. It was always `0` unless `--flag` was also given. With an index, `--flag` and `--invert-match` together also reported `0`, and now give the same count as without an index ([#5257](https://github.com/dathere/qsv/pull/5257)).
- - `search` and `searchset` on an indexed CSV with no data rows give the same output and exit code as without an index. They used to write nothing, not even the header row or the `--json` output, and return exit code 0 instead of 1 for no match ([#5259](https://github.com/dathere/qsv/pull/5259)).
-+- `frequency` on an indexed CSV with no data rows lists every column, as it does without an index. It used to write only the header row, and `--json` gave an empty `fields` with a non-zero `fieldcount`. Scripts that relied on the empty output now get one `<ALL_UNIQUE>` row per column ([#5289](https://github.com/dathere/qsv/pull/5289)).
- - `sample` no longer crashes when the sample size is too large to allocate memory for, such as `1e30`, and returns all the rows instead. This affected `--stratified`, `--varopt`, `--mergeable-reservoir`, and the default method without an index ([#5271](https://github.com/dathere/qsv/pull/5271)).
- - `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
- - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
-```
-
-**File**: `src/cmd/frequency.rs` (modified, +5/-5)
-```diff
-@@ -3427,15 +3427,15 @@ impl Args {
-         idx: &Indexed<fs::File, fs::File>,
-         rconfig: &Config,
-     ) -> CliResult<(Headers, FTables, Option<WeightedFTables>)> {
--        let mut rdr = rconfig.reader()?;
--        let (headers, sel, weight_col_idx, candidates) = self.sel_headers(&mut rdr)?;
--
-         let idx_count = idx.count() as usize;
-         if idx_count == 0 {
--            finalize_unique_columns(&candidates, &[])?;
--            return Ok((headers, vec![], None));
-+            // no rows to split into chunks, but every column still needs a table
-+            return self.sequential_ftables();
-         }
+ ### Fixed
  
-+        let mut rdr = rconfig.reader()?;
-+        let (headers, sel, weight_col_idx, candidates) = self.sel_headers(&mut rdr)?;
++- `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
+ - `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
+ - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+ - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
+```
+
+**File**: `src/util/stats_cache.rs` (modified, +68/-33)
+```diff
+@@ -4,7 +4,7 @@ use std::{
+     env,
+     fs::File,
+     io::{self, BufRead, BufReader},
+-    path::Path,
++    path::{Path, PathBuf},
+     str,
+ };
+ 
+@@ -18,7 +18,10 @@ use super::{
+ use crate::{
+     CliError, CliResult,
+     cmd::stats::{STATSDATA_TYPES_MAP, StatsData},
+-    config::{Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format},
++    config::{
++        Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format,
++        is_snappy_extension,
++    },
+ };
+ 
+ const DEFAULT_STATSCACHE_MODE: &str = "auto";
+@@ -598,8 +601,12 @@ pub fn get_stats_records_flexible(
+         );
+     }
+ 
++    // Schema mode's callers (`schema` and `tojsonl`) can't infer types without stats, so with
++    // "none" compute them anyway, but without reading, writing or removing any cache file.
++    let bypass_cache = env_mode == "none" && requested_mode == StatsMode::Schema;
 +
-         let njobs = util::njobs(self.flag_jobs);
+     if requested_mode == StatsMode::None
+-        || env_mode == "none"
++        || (env_mode == "none" && !bypass_cache)
+         || args.arg_input.is_none()
+         || args.arg_input.as_ref() == Some(&"-".to_string())
+         // safety: we know that by this point, args.arg_input is not None as
+@@ -760,7 +767,7 @@ pub fn get_stats_records_flexible(
+     let mut csv_stats: Vec<StatsData> = Vec::with_capacity(csv_fields.len());
  
-         // Retain freed jemalloc pages for the duration of this parallel,
+     // if stats_data file exists and is current, use it
+-    if stats_data_current && !args.flag_force {
++    if stats_data_current && !args.flag_force && !bypass_cache {
+         let statsdatajson_rdr =
+             BufReader::with_capacity(DEFAULT_RDR_BUFFER_CAPACITY, File::open(statsdata_path)?);
+ 
+@@ -854,7 +861,12 @@ pub fn get_stats_records_flexible(
+ 
+         let statsdatajson_path = &canonical_input_path.with_extension("stats.csv.data.jsonl");
+ 
+-        let input = stats_args.arg_input.unwrap_or_else(|| "-".to_string());
++        // `stats` leaves its cache files beside the file it reads, but not when it reads stdin
++        let input = if bypass_cache {
++            "-".to_string()
++        } else {
++            stats_args.arg_input.unwrap_or_else(|| "-".to_string())
++        };
+ 
+         // for the date-inferring modes (Schema/ProfileSchema), default an unspecified
+         // whitelist to "sniff" so date/datetime columns are auto-detected rather than left as
+@@ -977,6 +989,22 @@ pub fn get_stats_records_flexible(
+         } else {
+             stats_cmd.args(stats_args_vec);
+         }
++        // keeps a decompressed input around until the child has read it
++        let stdin_tmpdir;
++        if bypass_cache {
++            // like `Config`, go by the given path: a symlink's target can have another extension
++            let stdin_path = if is_snappy_extension(Path::new(input_path)) {
++                stdin_tmpdir = tempfile::tempdir()?;
++                PathBuf::from(super::decompress_snappy_file(
++                    &canonical_input_path,
++                    &stdin_tmpdir,
++                )?)
++            } else {
++                canonical_input_path.clone()
++            };
++            // stdin is never sniffed, so start past any preamble that `QSV_SNIFF_PREAMBLE` finds
++            stats_cmd.stdin(rconfig.open_past_preamble(&stdin_path)?);
++        }
+         let stats_output = stats_cmd.output()?;
+         let status = stats_output.status;
+         if !status.success() {
+@@ -1012,38 +1040,45 @@ pub fn get_stats_records_flexible(
+ 
+         // sync the canonical stats cache pair BEFORE writing the JSONL beside it, so the JSONL is
+         // not older than the sidecar `stats_jsonl_predates_stats_cache` compares it against
+-        let canonical_synced =
+-            sync_stats_cache_to_canonical(Path::new(input_path), &canonical_input_path);
++        let canonical_synced = bypass_cache
++            || sync_stats_cache_to_canonical(Path::new(input_path), &canonical_input_path);
+ 
+         // create a stats data jsonl from the output of the stats command
+         // stats command always writes comma-delimited CSV to tempfile,
+         // so b',' is correct here regardless of the original input delimiter
+-        let statsdatajson_rdr: Box<dyn BufRead> = match csv_to_jsonl(
+-            &tempfile_path,
+-            &STATSDATA_TYPES_MAP,
+-            statsdatajson_path,
+-            b',',
+-            &canonical_input_path,
+-        ) {
+-            Ok(()) => Box::new(BufReader::with_capacity(
+-                DEFAULT_RDR_BUFFER_CAPACITY,
+-                File::open(statsdatajson_path)?,
+-            )),
+-            // This process may not write to the input's directory (read-only directory or mount):
+-            // the stats are still in the child's --output tempfile, so use them for this
+-            // run without a cache instead of failing the caller (#5214).
+-            Err(e) => {
+-                if !super::is_write_denied(&e, statsdatajson_path) {
+-                    return Err(e);
+-                }
+-                log::warn!(
+-                 
 ```
 
-**File**: `tests/test_frequency.rs` (modified, +45/-0)
+**File**: `tests/test_schema.rs` (modified, +86/-0)
 ```diff
-@@ -9631,3 +9631,48 @@ fn frequency_jsonl_in_read_only_input_directory_is_an_error() {
-     assert!(!output.status.success());
+@@ -1445,3 +1445,89 @@ fn schema_read_only_input_directory() {
+     assert!(!file_output.status.success());
      assert_eq!(leftovers, ["data.csv"]);
  }
 +
 +#[test]
-+fn frequency_indexed_no_data_rows() {
-+    // regression: with an index, a CSV with only a header row lost every column, unlike the
-+    // same run without an index
-+    let wrk = Workdir::new("frequency_indexed_no_data_rows");
-+    wrk.create("in.csv", vec![svec!["h1", "h2"]]);
-+
-+    let run = |extra: &[&str]| {
-+        let mut cmd = wrk.command("frequency");
-+        cmd.args(["in.csv", "--jobs", "4"]).args(extra);
-+        let o = wrk.output(&mut cmd);
-+        assert_eq!(o.status.code(), Some(0));
-+        String::from_utf8(o.stdout).unwrap()
++fn schema_statscache_mode_none() {
++    // QSV_STATSCACHE_MODE=none wrote a schema without any columns
++    let wrk = Workdir::new("schema_statscache_mode_none");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["id", "name", "date"],
++            svec!["1", "Ann", "2024-01-31"],
++            svec!["2", "", "2024-02-29"],
++        ],
++    );
++    let schema = |mode: &str| -> String {
++        let mut cmd = wrk.command("schema");
++        cmd.env("QSV_STATSCACHE_MODE", mode)
++            .args(["--stdout", "in.csv"]);
++        wrk.stdout_on_success(&mut cmd)
 +    };
 +
-+    for indexed in [false, true] {
-+        if indexed {
-+            let mut cmd = wrk.command("index");
-+            cmd.arg("in.csv");
-+            wrk.assert_success(&mut cmd);
-+        }
-+
-+        assert_eq!(
-+            run(&[]),
-+            "field,value,count,percentage,rank\nh1,<ALL_UNIQUE>,0,100,0\nh2,<ALL_UNIQUE>,0,100,0\n",
-+            "indexed: {indexed}"
-+        );
-+        // the weight column itself is left out
-+        assert_eq!(
-+            run(&["--weight", "h2"]),
-+            "field,value,count,percentage,rank\nh1,<ALL_UNIQUE>,0,100,0\n",
-+            "indexed: {indexed}"
-+        );
-+
-+        let json: serde_json::Value = serde_json::from_str(&run(&["--json"])).unwrap();
-+        assert_eq!(json["fieldcount"], 2, "indexed: {indexed}");
-+        let fields = json["fields"].as_array().unwrap();
-+        let names: Vec<_> = fields
-+            .iter()
-+            .map(|f| f["field"].as_str().unwrap())
-+            .collect();
-+        assert_eq!(names, ["h1", "h2"], "indexed: {indexed}");
++    let without_cache = schema("none");
++    // no stats cache is left beside the input
++    for artifact in [
++        "in.stats.csv",
++        "in.stats.csv.json",
++        "in.stats.csv.data.jsonl",
++    ] {
++        assert!(!wrk.path(artifact).exists(), "{artifact} was created");
 +    }
++    assert_eq!(without_cache, schema("auto"));
++
++    // an existing cache is neither used, changed nor removed
++    let jsonl = wrk.path("in.stats.csv.data.jsonl");
++    std::fs::write(&jsonl, "not a stats cache").unwrap();
++    assert_eq!(without_cache, schema("none"));
++    assert_eq!(
++        std::fs::read_to_string(&jsonl).unwrap(),
++        "not a stats cache"
++    );
++}
++
++#[test]
++#[cfg(unix)]
++fn schema_statscache_mode_none_snappy_symlink() {
++    // the symlink has the .sz extension, but its target does not
++    let wrk = Workdir::new("schema_statscache_mode_none_snappy_symlink");
++    wrk.create("in.csv", vec![svec!["id", "name"], svec!["1", "Ann"]]);
++    let mut cmd = wrk.command("snappy");
++    cmd.args(["compress", "in.csv", "--output", "blob"]);
++    wrk.assert_success(&mut cmd);
++    std::os::unix::fs::symlink(wrk.path("blob"), wrk.path("link.csv.sz")).unwrap();
++
++    let schema = |mode: &str| -> String {
++        let mut cmd = wrk.command("schema");
++        cmd.env("QSV_STATSCACHE_MODE", mode)
++            .args(["--stdout", "link.csv.sz"]);
++        wrk.stdout_on_success(&mut cmd)
++    };
++    assert_eq!(schema("none"), schema("auto"));
++}
++
++#[test]
++fn schema_statscache_mode_none_sniff_preamble() {
++    // the stats child reads stdin, which is never sniffed, so it read the preamble as data
++    let wrk = Workdir::new("schema_statscache_mode_none_sniff_preamble");
++    wrk.create_from_string(
++        "in.csv",
++        "Report title\nGenerated today\n\nid,name\n1,Ann\n2,Bob\n3,Cy\n",
++    );
++    let run = |command: &str, mode: &str| -> String {
++        let mut cmd = wrk.command(command);
++        cmd.env("QSV_SNIFF_PREAMBLE", "1")
++            .env("QSV_STATSCACHE_MODE", mode);
++        if command == "schema" {
++            cmd.arg("--stdout");
++        }
++        cmd.arg("in.csv");
++        wrk.stdout_on_success(&mut cmd)
++    };
++
++    assert_eq!(
++        run("tojsonl", "none"),
++        "{\"id\":1,\"name\":\"Ann\"}\n{\"id\":2,\"name\":\"Bob\"}\n{\"id\":3,\"name\":\"Cy\"}"
++    );
++    assert_eq!(run("schema", "none"), run("schema", "auto"));
++}
+```
+
+**File**: `tests/test_tojsonl.rs` (modified, +24/-0)
+```diff
+@@ -909,3 +909,27 @@ fn tojsonl_stdin_default_delimiter_env() {
+         r#"{"a":1,"b":2}"#
+     );
+ }
++
++#[test]
++fn tojsonl_statscache_mode_none() {
++    // QSV_STATSCACHE_MODE=none left every column without a type, so every value was written as null
++    let wrk = Workdir::new("tojsonl_statscache_mode_none");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["id", "name", "ok"],
++            svec!["1", "Ann", "true"],
++            svec!["2", "", "false"],
++            svec!["3", "Bob", "true"],
++        ],
++    );
++
++    let mut cmd = wrk.command("tojsonl");
++    cmd.env("QSV_STATSCACHE_MODE", "none").arg("in.csv");
++
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let expected = r#"{"id":1,"name":"Ann","ok":true}
++{"id":2,"name":null,"ok":false}
++{"id":3,"name":"Bob","ok":true}"#;
++    assert_eq!(got, expected);
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
+- **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
+- **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
+- **PR #5292** (2027-01-01): fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (@fearlessbearman)
+- **PR #5291** (2027-01-01): fix(json): keep the rows of every array a --jaq filter returns (@AyazAI)
 - **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
-- **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
-- **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
-- **PR #5286** (2026-12-30): fix(viz): keep keyboard focus out of the closed data drawer (@zzylos)
-- **PR #5284** (2026-12-30): fix(viz): name the data drawer and table for screen readers (@zzylos)
-- **PR #5283** (2026-12-30): fix(partition, split): refuse to overwrite the input file (@prygw)
 
 ---
 
@@ -3017,13 +2552,13 @@ as without an index.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. viz): name the data drawer and table for screen readers
+## X. schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ce1349c`: viz): name the data drawer and table for screen readers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a0cbd30`: schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3031,7 +2566,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `viz smart`: screen readers can identify the data drawer and its table by the title shown above the rows, including whether the data is a preview ([#4593](https://github.com/dathere/qsv/issues/4593), [#5284](https://github.com/dathere/qsv/pull/5284)).
+- `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3041,7 +2576,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ce1349c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a0cbd30` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

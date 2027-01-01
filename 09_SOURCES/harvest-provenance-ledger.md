@@ -23447,3 +23447,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c7495115` | Multi-dimensional audit evidence | 2027-01-01T17:04:50.248Z |
 | `learn-huggingface-unsloth-qwen4-35b-a3b-gguf` | `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2027-01-01T17:20:10.434Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `ff431236` | Multi-dimensional audit evidence | 2027-01-01T17:20:24.876Z |
+| `learn-huggingface-qwen-qwen4-35b-a3b-fp8` | `https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2027-01-01T17:35:29.416Z |
+| `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `53ec2560` | Multi-dimensional audit evidence | 2027-01-01T17:35:33.056Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0a0cbd30` | Multi-dimensional audit evidence | 2027-01-01T17:35:47.342Z |

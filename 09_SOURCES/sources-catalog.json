@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "74c8e5f0",
+    "sourceVersion": "0a0cbd30",
     "license": "NOASSERTION",
-    "contentHash": "d9781a8217e14a8d14afaa8905a2e38615df09993e62e567027d7fa0ef3c4480",
-    "lastHarvestedAt": "2027-01-01T16:29:49.657Z",
+    "contentHash": "55b8372790e6d4fd468929c9e41a2c538f7be0b6ee660fb4adebe551e0a6e8a7",
+    "lastHarvestedAt": "2027-01-01T17:35:47.342Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2823,10 +2823,10 @@
     "repository": "watchexec/watchexec",
     "platform": "github",
     "sourceUrl": "https://github.com/watchexec/watchexec",
-    "sourceVersion": "2c6b4631",
+    "sourceVersion": "53ec2560",
     "license": "Apache-2.0",
-    "contentHash": "1393a7e282ec2d0688f2e289d314ca1e847e8fd23ac0652ec7369259b02f438c",
-    "lastHarvestedAt": "2026-12-30T18:12:22.655Z",
+    "contentHash": "2f875c597a401572eee31ab266b8cb3c41efc3e9999929bc1125230481885cbf",
+    "lastHarvestedAt": "2027-01-01T17:35:33.056Z",
     "learningId": "learn-github-watchexec-watchexec"
   },
   "streetwriters-notesnook": {
@@ -14115,8 +14115,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
     "sourceVersion": "hf-qwen-qwen4-35b-a3b-fp8",
     "license": "Open-Source",
-    "contentHash": "e3de369d1cc5ce6fa65221fa941726556401f7c622f98fbe51917efdc494dbca",
-    "lastHarvestedAt": "2026-12-18T07:48:18.877Z",
+    "contentHash": "1713f56853ae59b6e821b359abb84b90d56440ddc6eb75ce7733c7e647b71491",
+    "lastHarvestedAt": "2027-01-01T17:35:29.416Z",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8"
   },
   "rosenpass-rosenpass": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source**: github ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
-> **Source Version**: `2c6b4631`  
+> **Source Version**: `53ec2560`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T18:12:20.378Z  
+> **Timestamp**: 2027-01-01T17:35:30.602Z  
 > **Learning ID**: `learn-github-watchexec-watchexec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/watchexec-watchexec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/watchexec/watchexec](https://github.com/watchexec/watchexec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T18:12:20.373Z  
+> **Harvest Timestamp**: 2027-01-01T17:35:30.595Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Executes commands in response to file modifications
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7444 stars
+- **Stars / Engagement**: 7451 stars
 
 ---
 
@@ -1212,482 +1212,283 @@ impl GitInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `82125dad` (2026-12-29)
-**Commit Message**: fix(lib): don't lose FSEvents events when the pathset changes just after a file is created
+### Incident Patch 1: `53ec2560` (2027-01-01)
+**Commit Message**: perf(ignore-files): go through the path once when matching ancestors (#1272)
 
-A path waiting to be looked at counted as one that had failed, so changing the pathset meanwhile replaced the watcher. The new one starts from now, and loses what the previous one had yet to deliver.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `crates/lib/CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/ignore-files/src/filter.rs` (modified, +86/-16)
 ```diff
-@@ -8,6 +8,7 @@
- - Add `Config::fs_every_event` to limit the memory that large bursts of changes take, when it only matters that something changed.
- - Fix: report files created in a new directory before it's watched, and files changed while the initial watches are being added, on platforms where each directory is watched separately.
- - Fix: skip a path which we aren't allowed to watch without recreating the watcher, and try it again when its permissions change.
-+- Fix: keep the `FSEvents` watcher when the pathset changes while a new file is still being looked at, instead of losing pending events.
- ## v8.5.1 (2026-12-28)
- - Fix: ignore path events without a file event kind when reporting environment variables.
- - Fix: keep the `FSEvents` watcher when the pathset changes, preserving pending events on roots which stay watched ([#1185](https://github.com/watchexec/watchexec/issues/1185))
-```
-
-**File**: `crates/lib/src/sources/fs.rs` (modified, +8/-4)
-```diff
-@@ -136,14 +136,14 @@ const fn recursion_strategy(kind: notify::WatcherKind) -> RecursionStrategy {
- const fn strategy_requires_recreation(
- 	strategy: RecursionStrategy,
- 	roots_changed: bool,
--	needs_retry: bool,
-+	needs_new_watcher: bool,
- ) -> bool {
- 	match strategy {
- 		RecursionStrategy::PerDirectory => false,
- 		// Keep the watcher when the roots change: a new one would start from now, and lose the
- 		// events that the previous one had yet to deliver for the roots which stay.
--		RecursionStrategy::RecursiveRoots => needs_retry,
--		RecursionStrategy::NotifyOwned => roots_changed || needs_retry,
-+		RecursionStrategy::RecursiveRoots => needs_new_watcher,
-+		RecursionStrategy::NotifyOwned => roots_changed || needs_new_watcher,
- 	}
- }
+@@ -449,25 +449,29 @@ impl IgnoreFilter {
+ 	#[must_use]
+ 	pub fn match_path_or_ancestors(&self, path: &Path, is_dir: bool) -> Match<'_> {
+ 		let path = simplify_path(path);
+-		let ancestors = path
+-			.strip_prefix(&self.origin)
+-			.ok()
+-			.map(|_| {
+-				path.ancestors()
+-					.skip(1)
+-					.take_while(|ancestor| ancestor.starts_with(&self.origin))
+-					.collect::<Vec<_>>()
+-			})
+-			.unwrap_or_default();
++		let Ok(in_origin) = path.strip_prefix(&self.origin) else {
++			return self.match_path_in_scopes(&path, is_dir, false);
++		};
++		let origin_level = in_origin.components().count();
  
-@@ -422,10 +422,14 @@ impl WorkerState {
- 			self.retained_generations.clear();
+-		for ancestor in ancestors.into_iter().rev() {
+-			if let Match::Ignore(glob) = self.match_path_in_scopes(ancestor, true, false) {
+-				trace!(?path, ?ancestor, ?glob, "ancestor is ignored");
+-				return Match::Ignore(glob);
++		let scopes: Vec<_> = path
++			.ancestors()
++			.enumerate()
++			.skip(1)
++			.filter_map(|(level, folder)| Some((level, self.scopes.get(folder)?)))
++			.chain([(origin_level, &self.global)])
++			.map(|(level, scope)| (level, scope, relative_with_slashes(&scope.base, &path)))
++			.collect();
++
++		for level in (1..=origin_level).rev() {
++			let matched = match_at_level(&scopes, level, true);
++			if matched.is_ignore() {
++				trace!(?path, level, ?matched, "ancestor is ignored");
++				return matched;
+ 			}
  		}
- 		let needs_retry = self.recursor.as_ref().map_or(false, Recursor::needs_retry);
-+		let needs_new_watcher = self
-+			.recursor
-+			.as_ref()
-+			.map_or(false, Recursor::needs_new_watcher);
- 		let recreate = self.applied.is_none()
- 			|| watcher_changed
- 			|| options_changed
--			|| strategy_requires_recreation(strategy, roots_changed, needs_retry);
-+			|| strategy_requires_recreation(strategy, roots_changed, needs_new_watcher);
  
- 		self.applied = Some(AppliedConfig {
- 			pathset: normalized_pathset,
-```
-
-**File**: `crates/lib/src/sources/fs/recursor.rs` (modified, +22/-1)
-```diff
-@@ -474,10 +474,17 @@ impl Recursor {
+-		self.match_path_in_scopes(&path, is_dir, false)
++		match_at_level(&scopes, 0, is_dir)
  	}
  
- 	pub(super) fn needs_retry(&self) -> bool {
-+		self.needs_new_watcher() || !self.retry_candidates.is_empty()
-+	}
+ 	/// Check a particular folder path against the ignore set.
+@@ -497,6 +501,25 @@ impl IgnoreFilter {
+ 	}
+ }
+ 
++/// Match the ancestor which is `level` folders above a path.
++///
++/// The scopes are in order of precedence. Each is with its own level, and the path relative to it.
++fn match_at_level<'a>(
++	scopes: &[(usize, &'a Scope, Vec<u8>)],
++	level: usize,
++	is_dir: bool,
++) -> Match<'a> {
++	scopes
++		.iter()
++		.filter(|(scope_level, ..)| *scope_level > level)
++		.map(|(_, scope, path)| {
++			let ancestor = path.rsplitn(level + 1, |byte| *byte == b'/').last();
++			scope.matched(ancestor.unwrap_or_default(), is_dir)
++		})
++		.find(|matched| !matched.is_none())
++		.unwrap_or(Match::None)
++}
 +
-+	/// Whether something failed that a new watcher could fix, if the backend can't be kept.
-+	///
-+	/// This leaves out candidates. They're also in `retry_candidates` while they're queued, and
-+	/// aren't registered with the backends that this matters to, which only watch the roots.
-+	pub(super) fn needs_new_watcher(&self) -> bool {
- 		// Coverage which is still queued hasn't failed, and doesn't need a new watcher.
- 		(self.coverage_pending && !self.coverage_work_pending)
- 			|| !self.retry_roots.is_empty()
--			|| !self.retry_candidates.is_empty()
- 			|| !self.replay_desired.is_empty()
- 			|| self.resource_latched
- 	}
-@@ -4266,6 +4273,20 @@ mod tests {
- 		assert!(!recursor.needs_retry());
- 	}
+ async fn read_file(file: &IgnoreFile) -> Result<Vec<u8>, Error> {
+ 	trace!(?file, "reading ignore file");
+ 	read(&file.path).await.map_err(|err| Error::Read {
+@@ -538,7 +561,54 @@ fn prefix(path: &Path) -> PathBuf {
  
+ #[cfg(test)]
+ mod tests {
+-	use super::IgnoreFilter;
++	use super::{IgnoreFilter, Match};
++
 +	#[test]
-+	fn fsevents_a_queued_candidate_does_not_need_a_new_watcher() {
-+		let (mut recursor, _backend, scanner) =
-+			fixture_with_backend_kind(notify::WatcherKind::Fsevent);
-+		directory(&scanner, "/root");
-+		recursor.reconcile(&[WatchedPath::recursive("/root")], filter([]));
-+		drain(&mut recursor);
++	fn matches_like_checking_each_ancestor_from_the_top() {
++		let origin = std::env::current_dir().unwrap().join("origin");
++		let mut filter = IgnoreFilter::empty(&origin);
++		filter.add_globs(&["*.log", "/c", "b/a"], None).unwrap();
++		for (folder, globs) in [
++			("..", &["origin/b/y", "*.up"][..]),
++			("", &["target/", "!kept.log", "a/b/c"]),
++			("a", &["/x", "!/y", "c/"]),
++			("a/b", &["!x", "/c/y"]),
++		] {
++			let folder = origin.join(folder);
++			filter.add_globs(globs, Some(&folder)).unwrap();
++		}
 +
-+		// The pathset can change before the new file has been looked at.
-+		recursor.topology_create("/root/file".into());
-+		assert!(recursor.has_work());
-+		assert!(!recursor.needs_new_watcher());
++		let names = [
++			"a", "b", "c", "x", "y", "target", "kept.log", "f.log", "f.up",
++		];
++		let mut paths = vec![origin.with_file_name("f.up"), origin.clone()];
++		let mut parents = vec![origin.clone()];
++		for _ in 0..4 {
++			parents = parents
++				.iter()
++				.flat_map(|parent| names.map(|name| parent.join(name)))
++				.collect();
++			paths.extend_from_slice(&parents);
++		}
++
++		for path in &paths {
++			for is_dir in [false, true] {
++				let mut ancestors: Vec<_> = path.ancestors().skip(1).collect();
++				ancestors.retain(|ancestor| ancestor.starts_with(&origin));
++				let expected = ancestors
++					.into_iter()
++					.rev()
++					.map(|ancestor| filter.match_path_in_scopes(ancestor, true, false))
++					.find(Match::is_ignore)
++					.unwrap_or_else(|| filter.match_path_in_scopes(path, is_dir, false));
++				assert_eq!(
++					filter.match_path_or_ancestors(path, is_dir),
++					expected,
++					"{path:?}"
++				);
++			}
++		}
 +	}
-+
- 	#[test]
- 	fn fsevents_a_failed_removal_rebuilds_the_backend() {
- 		let (mut recursor, backend, scanner) =
+ 
+ 	#[tokio::test]
+ 	async fn handle_relative_paths() {
 ```
 
 ---
 
-### Incident Patch 2: `be6862c5` (2026-12-29)
-**Commit Message**: fix(cli): don't run again for changes that a run already covers (#1266)
+### Incident Patch 2: `0899ee95` (2027-01-01)
+**Commit Message**: perf(ignore-files): go through the path once when matching ancestors
 
-**File**: `crates/cli/src/config.rs` (modified, +133/-51)
+**File**: `crates/ignore-files/src/filter.rs` (modified, +86/-16)
 ```diff
-@@ -7,7 +7,7 @@ use std::{
- 	fs::File,
- 	io::{IsTerminal, Write},
- 	iter::once,
--	mem::take,
-+	mem::{replace, take},
- 	path::Path,
- 	process::{ExitCode, Stdio},
- 	sync::{
-@@ -319,9 +319,10 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 			.collect(),
- 	);
+@@ -449,25 +449,29 @@ impl IgnoreFilter {
+ 	#[must_use]
+ 	pub fn match_path_or_ancestors(&self, path: &Path, is_dir: bool) -> Match<'_> {
+ 		let path = simplify_path(path);
+-		let ancestors = path
+-			.strip_prefix(&self.origin)
+-			.ok()
+-			.map(|_| {
+-				path.ancestors()
+-					.skip(1)
+-					.take_while(|ancestor| ancestor.starts_with(&self.origin))
+-					.collect::<Vec<_>>()
+-			})
+-			.unwrap_or_default();
++		let Ok(in_origin) = path.strip_prefix(&self.origin) else {
++			return self.match_path_in_scopes(&path, is_dir, false);
++		};
++		let origin_level = in_origin.components().count();
  
--	let queued = Arc::new(AtomicBool::new(false));
--	// In the queue mode, events that no run has been told about yet.
--	let untold = Arc::new(Mutex::new(Vec::<Event>::new()));
-+	let changes = Arc::new(Mutex::new(Changes::default()));
-+	// Only in the modes where every change leads to a run, and if runs are told about them.
-+	let keep_events = matches!(on_busy, OnBusyUpdate::Queue | OnBusyUpdate::Restart)
-+		&& !matches!(emit_events_to, EmitEvents::None);
- 	let quit_again = Arc::new(AtomicU8::new(0));
- 	let paused = Arc::new(AtomicBool::new(false));
- 	let should_quit = Arc::new(AtomicBool::new(false));
-@@ -332,8 +333,7 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 		let add_envs = add_envs.clone();
- 		let command = command.clone();
- 		let state = state.clone();
--		let queued = queued.clone();
--		let untold = untold.clone();
-+		let changes = changes.clone();
- 		let quit_again = quit_again.clone();
- 		let paused = paused.clone();
- 		let should_quit = should_quit.clone();
-@@ -346,7 +346,6 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
+-		for ancestor in ancestors.into_iter().rev() {
+-			if let Match::Ignore(glob) = self.match_path_in_scopes(ancestor, true, false) {
+-				trace!(?path, ?ancestor, ?glob, "ancestor is ignored");
+-				return Match::Ignore(glob);
++		let scopes: Vec<_> = path
++			.ancestors()
++			.enumerate()
++			.skip(1)
++			.filter_map(|(level, folder)| Some((level, self.scopes.get(folder)?)))
++			.chain([(origin_level, &self.global)])
++			.map(|(level, scope)| (level, scope, relative_with_slashes(&scope.base, &path)))
++			.collect();
++
++		for level in (1..=origin_level).rev() {
++			let matched = match_at_level(&scopes, level, true);
++			if matched.is_ignore() {
++				trace!(?path, level, ?matched, "ancestor is ignored");
++				return matched;
+ 			}
+ 		}
  
- 				let add_envs = add_envs.clone();
- 				let command = command.clone();
--				let queued = queued.clone();
- 				let quit_again = quit_again.clone();
- 				let paused = paused.clone();
- 				let should_quit = should_quit.clone();
-@@ -358,13 +357,13 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 				let events = action.events.clone();
- 				job.set_spawn_hook({
- 					let state = state.clone();
--					let untold = untold.clone();
-+					let changes = changes.clone();
- 					let initial_display = initial_display.clone();
- 					move |command, _| {
- 						let add_envs = add_envs.clone();
- 						let state = state.clone();
--						// A queued run stands for every action since the last one started.
--						let untold = take(&mut *untold.lock().unwrap());
-+						// A run stands for every action since the last one started.
-+						let untold = changes.lock().unwrap().starts();
- 						let events = if untold.is_empty() {
- 							events.clone()
- 						} else {
-@@ -677,9 +676,10 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 				show_events();
- 				state.rerun_timer.cancel();
+-		self.match_path_in_scopes(&path, is_dir, false)
++		match_at_level(&scopes, 0, is_dir)
+ 	}
  
--				if matches!(on_busy, OnBusyUpdate::Queue) {
--					untold.lock().unwrap().extend(action.events.iter().cloned());
--				}
-+				changes
-+					.lock()
-+					.unwrap()
-+					.add(if keep_events { &action.events } else { &[] });
- 
- 				if let Some(delay) = delay_run {
- 					trace!("delaying run by sleeping inside the job");
-@@ -695,15 +695,23 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 					let job = job.clone();
- 					let should_quit = should_quit.clone();
- 					let state = state.clone();
-+					let changes = changes.clone();
- 					move |context| {
- 						let job = job.clone();
-+						let changes = changes.clone();
- 						let should_quit = should_quit.clone();
- 						let state = state.clone();
- 						let is_running = matches!(context.current, CommandState::Running { .. });
- 						Box::new(async move {
- 							let innerjob = job.clone();
- 							let should_quit = should_quit.clone();
- 							let state = state.clone();
-+							let starts_another = !is_running
-+								|| matches!(on_busy, OnBusyUpdate::Queue | OnBusyUpdate::Restart);
-+							if starts_another && !changes.lock().unwrap().need_a_run() {
-+								debug!("a run that started since, or is about to, covers this");
-+								return;
-+							}
- 							if is_running {
- 								trace!(?on_busy, "job is running, decide what to do");
- 								match on_busy {
-@@ -720,7 +728,9 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 										job.run({
- 											let should_quit = should_quit.clone();
- 											let state = state.clone();
-+											let changes = changes.clone();
- 											move |context| {
-+												changes.lock().unwrap().tried_to_start();
- 												clear_screen(true);
- 												setup_process(
- 													innerjob.clone(),
-@@ -742,7 +752,9 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 										job.run({
- 											let should_quit = should_quit.clone();
- 											let state = state.clone();
-+											let changes = changes.clone();
- 											move |context| {
-+												changes.lock().unwrap().tried_to_start();
- 												clear_screen(true);
- 												setup_process(
- 													innerjob.clone(),
-@@ -758,44 +770,37 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 									}
- 									OnBusyUpdate::Queue => {
- 										let job = job.clone();
--										let already_queued =
--											queued.fetch_or(true, Ordering::SeqCst);
--										if already_queued {
--											debug!("next
-```
-
-**File**: `crates/cli/tests/queue.rs` (modified, +38/-0)
-```diff
-@@ -52,3 +52,41 @@ async fn a_queued_run_is_told_about_every_change_since_the_last() {
- 		.collect();
- 	assert_eq!(told, BTreeSet::from(["one", "two", "three"]));
+ 	/// Check a particular folder path against the ignore set.
+@@ -497,6 +501,25 @@ impl IgnoreFilter {
+ 	}
  }
-+
-+#[tokio::test]
-+async fn changes_during_a_slow_restart_lead_to_one_run() {
-+	let dir = tempfile::tempdir().unwrap();
-+	let watched = dir.path().join("watched");
-+	let log = dir.path().join("log");
-+	fs::create_dir(&watched).unwrap();
-+	let _child = Command::new(env!("CARGO_BIN_EXE_watchexec"))
-+		.current_dir(dir.path())
-+		.args(["--restart", "--emit-events-to=file"])
-+		.args(["--watch", "watched", "-n", "--", "sh", "-c"])
-+		.arg(
-+			"trap 'sleep 1; exit' TERM; echo start >>log; cat $WATCHEXEC_EVENTS_FILE >>log; \
-+			for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do sleep 0.1; done; echo end >>log",
-+		)
-+		.stderr(fs::File::create(dir.path().join("stderr")).unwrap())
-+		.kill_on_drop(true)
-+		.spawn()
-+		.unwrap();
-+	wait_for(&log, "start", 1).await;
-+
-+	// While the first run is stopping, and far enough apart to be separate actions.
-+	for name in ["one", "two", "three"] {
-+		fs::write(watched.join(name), "").unwrap();
-+		sleep(Duration::from_millis(150)).await;
-+	}
-+
-+	let log = wait_for(&log, "end", 1).await;
-+	let told: BTreeSet<_> = log
-+		.lines()
-+		.filter_map(|line| line.rsplit_once("/watched/"))
-+		.map(|(_, name)| name)
-+		.collect();
-+	assert_eq!(told, BTreeSet::from(["one", "two", "three"]));
-+	// Including runs that are stopped before they write anything.
-+	let stderr = fs::read_to_string(dir.path().join("stderr")).unwrap();
-+	assert_eq!(stderr.matches("[Running: ").count(), 2, "{stderr}");
+ 
++/// Match the ancestor which is `level` folders above a path.
++///
++/// The scopes are in order of precedence. Each is with its own level, and the path relative to it.
++fn match_at_level<'a>(
++	scopes: &[(usize, &'a Scope, Vec<u8>)],
++	level: usize,
++	is_dir: bool,
++) -> Match<'a> {
++	scopes
++		.iter()
++		.filter(|(scope_level, ..)| *scope_level > level)
++		.map(|(_, scope, path)| {
++			let ancestor = path.rsplitn(level + 1, |byte| *byte == b'/').last();
++			scope.matched(ancestor.unwrap_or_default(), is_dir)
++		})
++		.find(|matched| !matched.is_none())
++		.unwrap_or(Match::None)
 +}
-```
-
----
-
-### Incident Patch 3: `a1383808` (2026-12-29)
-**Commit Message**: fix(cli): don't run again for changes that a run already covers
-
-With --restart, changes that arrived while the command was being stopped each
-restarted it again, even though the next run had started after all of them. Those
-runs were killed and repeated for nothing, and told about the last changes only,
-so the others could be lost.
-
-Start one run for all the changes before it, tell it about each, and only start
-another for changes since. The queue mode already did so for a running command.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `crates/cli/src/config.rs` (modified, +133/-51)
-```diff
-@@ -7,7 +7,7 @@ use std::{
- 	fs::File,
- 	io::{IsTerminal, Write},
- 	iter::once,
--	mem::take,
-+	mem::{replace, take},
- 	path::Path,
- 	process::{ExitCode, Stdio},
- 	sync::{
-@@ -319,9 +319,10 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 			.collect(),
- 	);
- 
--	let queued = Arc::new(AtomicBool::new(false));
--	// In the queue mode, events that no run has been told about yet.
--	let untold = Arc::new(Mutex::new(Vec::<Event>::new()));
-+	let changes = Arc::new(Mutex::new(Changes::default()));
-+	// Only in the modes where every change leads to a run, and if runs are told about them.
-+	let keep_events = matches!(on_busy, OnBusyUpdate::Queue | OnBusyUpdate::Restart)
-+		&& !matches!(emit_events_to, EmitEvents::None);
- 	let quit_again = Arc::new(AtomicU8::new(0));
- 	let paused = Arc::new(AtomicBool::new(false));
- 	let should_quit = Arc::new(AtomicBool::new(false));
-@@ -332,8 +333,7 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 		let add_envs = add_envs.clone();
- 		let command = command.clone();
- 		let state = state.clone();
--		let queued = queued.clone();
--		let untold = untold.clone();
-+		let changes = changes.clone();
- 		let quit_again = quit_again.clone();
- 		let paused = paused.clone();
- 		let should_quit = should_quit.clone();
-@@ -346,7 +346,6 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 
- 				let add_envs = add_envs.clone();
- 				let command = command.clone();
--				let queued = queued.clone();
- 				let quit_again = quit_again.clone();
- 				let paused = paused.clone();
- 				let should_quit = should_quit.clone();
-@@ -358,13 +357,13 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 				let events = action.events.clone();
- 				job.set_spawn_hook({
- 					let state = state.clone();
--					let untold = untold.clone();
-+					let changes = changes.clone();
- 					let initial_display = initial_display.clone();
- 					move |command, _| {
- 						let add_envs = add_envs.clone();
- 						let state = state.clone();
--						// A queued run stands for every action since the last one started.
--						let untold = take(&mut *untold.lock().unwrap());
-+						// A run stands for every action since the last one started.
-+						let untold = changes.lock().unwrap().starts();
- 						let events = if untold.is_empty() {
- 							events.clone()
- 						} else {
-@@ -677,9 +676,10 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 				show_events();
- 				state.rerun_timer.cancel();
- 
--				if matches!(on_busy, OnBusyUpdate::Queue) {
--					untold.lock().unwrap().extend(action.events.iter().cloned());
--				}
-+				changes
-+					.lock()
-+					.unwrap()
-+					.add(if keep_events { &action.events } else { &[] });
- 
- 				if let Some(delay) = delay_run {
- 					trace!("delaying run by sleeping inside the job");
-@@ -695,15 +695,23 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 					let job = job.clone();
- 					let should_quit = should_quit.clone();
- 					let state = state.clone();
-+					let changes = changes.clone();
- 					move |context| {
- 						let job = job.clone();
-+						let changes = changes.clone();
- 						let should_quit = should_quit.clone();
- 						let state = state.clone();
- 						let is_running = matches!(context.current, CommandState::Running { .. });
- 						Box::new(async move {
- 							let innerjob = job.clone();
- 							let should_quit = should_quit.clone();
- 							let state = state.clone();
-+							let starts_another = !is_running
-+								|| matches!(on_busy, OnBusyUpdate::Queue | OnBusyUpdate::Restart);
-+							if starts_another && !changes.lock().unwrap().need_a_run() {
-+								debug!("a run that started since, or is about to, covers this");
-+								return;
-+							}
- 							if is_running {
- 								trace!(?on_busy, "job is running, decide what to do");
- 								match on_busy {
-@@ -720,7 +728,9 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 										job.run({
- 											let should_quit = should_quit.clone();
- 											let state = state.clone();
-+											let changes = changes.clone();
- 											move |context| {
-+												changes.lock().unwrap().tried_to_start();
- 												clear_screen(true);
- 												setup_process(
- 													innerjob.clone(),
-@@ -742,7 +752,9 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 										job.run({
- 											let should_quit = should_quit.clone();
- 											let state = state.clone();
-+											let changes = changes.clone();
- 											move |context| {
-+												changes.lock().unwrap().tried_to_start();
- 												clear_screen(true);
- 												setup_process(
- 													innerjob.clone(),
-@@ -758,44 +770,37 @@ pub fn make_config(args: &Args, state: &State) -> Result<Config> {
- 									}
- 									OnBusyUpdate::Queue => {
- 										let job = job.clone();
--										let already_queued =
--											queued.fetch_or(true, Ordering::SeqCst);
--										if already_queued {
--											debug!("next
-```
-
-**File**: `crates/cli/tests/queue.rs` (modified, +38/-0)
-```diff
-@@ -52,3 +52,41 @@ async fn a_queued_run_is_told_about_every_change_since_the_last() {
- 		.collect();
- 	assert_eq!(told, BTreeSet::from(["one", "two", "three"]));
- }
 +
-+#[tokio::test]
-+async fn changes_during_a_slow_restart_lead_to_one_run() {
-+	let dir = tempfile::tempdir().unwrap();
-+	let watched = dir.path().join("watched");
-+	let log = dir.path().join("log");
-+	fs::create_dir(&watched).unwrap();
-+	let _child = Command::new(env!("CARGO_BIN_EXE_watchexec"))
-+		.current_dir(dir.path())
-+		.args(["--restart", "--emit-events-to=file"])
-+		.args(["--watch", "watched", "-n", "--", "sh", "-c"])
-+		.arg(
-+			"trap 'sleep 1; exit' TERM; echo start >>log; cat $WATCHEXEC_EVENTS_FILE >>log; \
-+			for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do sleep 0.1; done; echo end >>log",
-+		)
-+		.stderr(fs::File::create(dir.path().join("stderr")).unwrap())
-+		.kill_on_drop(true)
-+		.spawn()
-+		.unwrap();
-+	wait_for(&log, "start", 1).await;
+ async fn read_file(file: &IgnoreFile) -> Result<Vec<u8>, Error> {
+ 	trace!(?file, "reading ignore file");
+ 	read(&file.path).await.map_err(|err| Error::Read {
+@@ -538,7 +561,54 @@ fn prefix(path: &Path) -> PathBuf {
+ 
+ #[cfg(test)]
+ mod tests {
+-	use super::IgnoreFilter;
++	use super::{IgnoreFilter, Match};
 +
-+	// While the first run is stopping, and far enough apart to be separate actions.
-+	for name in ["one", "two", "three"] {
-+		fs::write(watched.join(name), "").unwrap();
-+		sleep(Duration::from_millis(150)).await;
++	#[test]
++	fn matches_like_checking_each_ancestor_from_the_top() {
++		let origin = std::env::current_dir().unwrap().join("origin");
++		let mut filter = IgnoreFilter::empty(&origin);
++		filter.add_globs(&["*.log", "/c", "b/a"], None).unwrap();
++		for (folder, globs) in [
++			("..", &["origin/b/y", "*.up"][..]),
++			("", &["target/", "!kept.log", "a/b/c"]),
++			("a", &["/x", "!/y", "c/"]),
++			("a/b", &["!x", "/c/y"]),
++		] {
++			let folder = origin.join(folder);
++			filter.add_globs(globs, Some(&folder)).unwrap();
++		}
++
++		let names = [
++			"a", "b", "c", "x", "y", "target", "kept.log", "f.log", "f.up",
++		];
++		let mut paths = vec![origin.with_file_name("f.up"), origin.clone()];
++		let mut parents = vec![origin.clone()];
++		for _ in 0..4 {
++			parents = parents
++				.iter()
++				.flat_map(|parent| names.map(|name| parent.join(name)))
++				.collect();
++			paths.extend_from_slice(&parents);
++		}
++
++		for path in &paths {
++			for is_dir in [false, true] {
++				let mut ancestors: Vec<_> = path.ancestors().skip(1).collect();
++				ancestors.retain(|ancestor| ancestor.starts_with(&origin));
++				let expected = ancestors
++					.into_iter()
++					.rev()
++					.map(|ancestor| filter.match_path_in_scopes(ancestor, true, false))
++					.find(Match::is_ignore)
++					.unwrap_or_else(|| filter.match_path_in_scopes(path, is_dir, false));
++				assert_eq!(
++					filter.match_path_or_ancestors(path, is_dir),
++					expected,
++					"{path:?}"
++				);
++			}
++		}
 +	}
-+
-+	let log = wait_for(&log, "end", 1).await;
-+	let told: BTreeSet<_> = log
-+		.lines()
-+		.filter_map(|line| line.rsplit_once("/watched/"))
-+		.map(|(_, name)| name)
-+		.collect();
-+	assert_eq!(told, BTreeSet::from(["one", "two", "three"]));
-+	// Including runs that are stopped before they write anything.
-+	let stderr = fs::read_to_string(dir.path().join("stderr")).unwrap();
-+	assert_eq!(stderr.matches("[Running: ").count(), 2, "{stderr}");
-+}
+ 
+ 	#[tokio::test]
+ 	async fn handle_relative_paths() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1272** (2027-01-01): perf(ignore-files): go through the path once when matching ancestors (@ErickJ3)
 - **PR #1271** (2026-12-30): fix(bosion): find git info in linked worktrees and submodules (@Sprayer115)
 - **PR #1270** (2026-12-30): feat(ignore-files): read the ignore files of Mercurial, Bazaar, Darcs, and Fossil (@passcod)
 - **PR #1269** (2026-12-30): fix(supervisor): wait for the whole process group when stopping a command (@passcod)
 - **PR #1268** (2026-12-30): feat(ignore-files): read ignore files with gix-ignore, like Git does (@passcod)
 - **PR #1267** (2026-12-30): fix(ignore-files): find all ignore files (@passcod)
-- **PR #1266** (2026-12-29): fix(cli): don't run again for changes that a run already covers (@passcod)
 
 ---
 
@@ -1707,28 +1508,75 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lib): don't lose FSEvents events when the pathset changes just after a file is c
+## X. ignore-files): go through the path once when matching ancestors
 
 **RULE**:
-When implementing operations in `crates/lib/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ignore-files/src/filter.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in watchexec/watchexec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `82125dad`: lib): don't lose FSEvents events when the pathset changes just after a file is created. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `53ec2560`: ignore-files): go through the path once when matching ancestors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/lib/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ignore-files/src/filter.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fix: keep the `FSEvents` watcher when the pathset changes while a new file is still being looked at, instead of losing pending events.
+		let Ok(in_origin) = path.strip_prefix(&self.origin) else {
+			return self.match_path_in_scopes(&path, is_dir, false);
+		};
+		let origin_level = in_origin.components().count();
+		let scopes: Vec<_> = path
+			.ancestors()
+			.enumerate()
+			.skip(1)
+			.filter_map(|(level, folder)| Some((level, self.scopes.get(folder)?)))
+			.chain([(origin_level, &self.global)])
+			.map(|(level, scope)| (level, scope, relative_with_slashes(&scope.base, &path)))
+			.collect();
+
+		for level in (1..=origin_level).rev() {
+			let matched = match_at_level(&scopes, level, true);
+			if matched.is_ignore() {
+				trace!(?path, level, ?matched, "ancestor is ignored");
+				return matched;
+		match_at_level(&scopes, 0, is_dir)
+/// Match the ancestor which is `level` folders above a path.
+///
+/// The scopes are in order of precedence. Each is with its own level, and the path relative to it.
+fn match_at_level<'a>(
+	scopes: &[(usize, &'a Scope, Vec<u8>)],
+	level: usize,
+	is_dir: bool,
+) -> Match<'a> {
+	scopes
+		.iter()
+		.filter(|(scope_level, ..)| *scope_level > level)
+		.map(|(_, scope, path)| {
+			let ancestor = path.rsplitn(level + 1, |byte| *byte == b'/').last();
+			scope.matched(ancestor.unwrap_or_default(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		let ancestors = path
+			.strip_prefix(&self.origin)
+			.ok()
+			.map(|_| {
+				path.ancestors()
+					.skip(1)
+					.take_while(|ancestor| ancestor.starts_with(&self.origin))
+					.collect::<Vec<_>>()
+			})
+			.unwrap_or_default();
+		for ancestor in ancestors.into_iter().rev() {
+			if let Match::Ignore(glob) = self.match_path_in_scopes(ancestor, true, false) {
+				trace!(?path, ?ancestor, ?glob, "ancestor is ignored");
+				return Match::Ignore(glob);
+		self.match_path_in_scopes(&path, is_dir, false)
+	use super::IgnoreFilter;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `82125dad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `53ec2560` are properly handled with clean fallback behavior.

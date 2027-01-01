@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T17:20:33.809Z",
+  "last_updated": "2027-01-01T17:35:59.178Z",
   "total_records": 5183,
   "domains": {
     "A": {
@@ -10971,8 +10971,8 @@
       "title": "Content & Information Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-content-information-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "ea452304486b6012a54306dfabeb0d535bb4ac2f2f2f9a2cdfefbbcb6a967dd9",
-      "created_at": "2026-12-30T20:15:18.881Z"
+      "content_hash": "ede8595add0a2e66c6fc26d0fa20039639fa621702ff40c4aad42a85db59e583",
+      "created_at": "2027-01-01T17:35:48.400Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -10989,8 +10989,8 @@
       "title": "Content & Information Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-learnings-content-information-intelligence-dathere-qsv-learnings-cor.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "f5f94cc0ce48df2712b8a3bcc37feeed0efc492b451e3b49cbcada9a2b4d884f",
-      "created_at": "2026-12-29T02:03:56.142Z"
+      "content_hash": "e1e9246f3bf5719ca9685909a6f9cb00bf380974530ea077d8541c1e6ceb25a3",
+      "created_at": "2027-01-01T17:35:59.178Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -40706,8 +40706,8 @@
       "title": "Architecture Intelligence: watchexec/watchexec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-architecture-intelligence-watchexec-watchexec-core-invariant.md",
       "repository": "watchexec/watchexec",
-      "content_hash": "1281ce2dec422de95305410d13eb74544817831d3e1f644a234d503d591e55b3",
-      "created_at": "2026-12-30T18:12:23.671Z"
+      "content_hash": "dee5f93a78f94e28deeac7c5b2790ca0b3d82ac93881dcd2dc5743ae43d262f3",
+      "created_at": "2027-01-01T17:35:34.123Z"
     },
     "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-watchexec-watchexec-learnings-core-invariants",
@@ -40715,8 +40715,8 @@
       "title": "Architecture Intelligence: watchexec-watchexec-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-watchexec-watchexec-learnings-architecture-intelligence-watchexec-watchexec-lear.md",
       "repository": "watchexec-watchexec-learnings",
-      "content_hash": "3362b2717c6368fa149a27dc2e48d7f588a2cdcaa7bd7968810783dbc14f97b2",
-      "created_at": "2026-12-30T18:12:33.116Z"
+      "content_hash": "8a4bada9d4ab501c10972c7f3b98c3331d5ff2a7702a0f7fabd2226d2fe74a94",
+      "created_at": "2027-01-01T17:35:53.700Z"
     },
     "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-fabio-rovai-open-ontologies-core-invariants",
@@ -58639,8 +58639,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen4-35B-A3B-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-fp8-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8.md",
       "repository": "Qwen/Qwen4-35B-A3B-FP8",
-      "content_hash": "4bf27ac0f38374395427918367e6956a88483fbe4b5895554db43f0c178274b3",
-      "created_at": "2026-12-18T07:48:19.386Z"
+      "content_hash": "a0e0eb736ba305f364632ce3bb43b6f28acb02a3febb1ee698a198f30443227b",
+      "created_at": "2027-01-01T17:35:29.953Z"
     },
     "DOM-D-6D928793": {
       "record_id": "DOM-D-6D928793",
@@ -58690,8 +58690,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen4-35b-a3b-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-fp8-learnings-research-knowledge-intelligence-hf-qwen-qwen.md",
       "repository": "hf-qwen-qwen4-35b-a3b-fp8-learnings",
-      "content_hash": "01aaafb2e3d51b4150caa58562a3706c026cc77ae4b21e501ee7aab61fdb3b46",
-      "created_at": "2026-12-18T07:48:38.446Z"
+      "content_hash": "4ae9673e9bc9dab1c87aae8948c27808d87615f402588c26e1fbc4d005bf84cf",
+      "created_at": "2027-01-01T17:35:55.249Z"
     },
     "DOM-H-039105B2": {
       "record_id": "DOM-H-039105B2",

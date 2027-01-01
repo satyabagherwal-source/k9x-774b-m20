@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T15:28:14.135Z",
+  "timestamp": "2027-01-01T17:35:58.480Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T15:28:14.135Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T17:35:58.480Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `632fa8cc`  
+> **Source Version**: `0a0cbd30`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T15:27:58.887Z  
+> **Timestamp**: 2027-01-01T17:35:45.107Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T15:27:58.881Z  
+> **Harvest Timestamp**: 2027-01-01T17:35:45.096Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2249,56 +2249,38 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `632fa8cc` (2027-01-01)
-**Commit Message**: fix(json): keep the rows of every array a --jaq filter returns (#5291)
+### Incident Patch 1: `0a0cbd30` (2027-01-01)
+**Commit Message**: fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (#5292)
 
-* fix(json): keep the rows of every array a --jaq filter returns
+* fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none
 
-A filter such as `.pages[].items` returns one array per page. Only the
-first array was converted to CSV, and the rows of the others were dropped
-without an error. Join the arrays instead.
+Both commands get their column types from the stats. With "none" they got no
+stats at all, so tojsonl wrote every value as null and schema wrote a schema
+with no columns, both with exit code 0.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add PR number
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* feat(json): say how to skip values a --jaq filter returns that can't become rows
-
-Also mention results with both arrays and objects in the changelog.
+Compute the stats in that mode too, without using the cache: the input goes to
+`qsv stats` through stdin, so it leaves no files beside it, and the result is
+read from the temp file.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* test(json): run each failing --jaq command only once
-
-json_jaq_not_an_object ran the same command through assert_err and then
-output_stderr, which scripts/double-run-check.py rejects. Use
-stderr_on_error, which checks the exit status and stderr of a single run.
+* docs(changelog): cite #5292
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(json): regenerate help and MCP skill for the --jaq note
+* fix(schema): read a snappy symlink with QSV_STATSCACHE_MODE=none
 
-The --jaq USAGE text changed, and CI checks that the files generated
-from it are up to date.
+A symlink like data.csv.sz can point to a file without the .sz extension. The
+input was only decompressed if the target had the extension, so schema failed
+with "stream did not contain valid UTF-8". Go by the given path instead, as the
+rest of qsv does.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
----
+* fix(schema, tojsonl): skip a sniffed preamble with QSV_STATSCACHE_MODE=none
 
-**File**: `.claude/skills/qsv/qsv-json.json` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@
-       {
-         "flag": "--jaq",
-         "type": "string",
--        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV"
-+        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add \"// empty\" to skip nulls, e.g. '.pages[].items // empty'"
-       },
-       {
-         "flag": "--output",
-```
+The stats child reads the input through stdin in this mode, and stdin is
+never sniffed, so wi
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -2306,189 +2288,262 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
  
  ### Fixed
  
-+- `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
- - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
++- `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
+ - `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
+ - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+ - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
 ```
 
-**File**: `docs/help/json.md` (modified, +1/-1)
+**File**: `src/util/stats_cache.rs` (modified, +68/-33)
 ```diff
-@@ -168,7 +168,7 @@ qsv json --help
+@@ -4,7 +4,7 @@ use std::{
+     env,
+     fs::File,
+     io::{self, BufRead, BufReader},
+-    path::Path,
++    path::{Path, PathBuf},
+     str,
+ };
  
- | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
- |--------|------|-------------|--------|
--| &nbsp;`‑‑jaq`&nbsp; | string | Filter JSON data using jaq syntax (<https://github.com/01mf02/jaq>), which is identical to the popular JSON command-line tool - jq. <https://jqlang.github.io/jq/> Note that the filter is applied BEFORE converting JSON to CSV |  |
-+| &nbsp;`‑‑jaq`&nbsp; | string | Filter JSON data using jaq syntax (<https://github.com/01mf02/jaq>), which is identical to the popular JSON command-line tool - jq. <https://jqlang.github.io/jq/> Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add "// empty" to skip nulls, e.g. '.pages[].items // empty' |  |
- | &nbsp;`‑s,`<br>`‑‑select`&nbsp; | string | Select, reorder or drop columns for output. Otherwise, all the columns will be output in the same order as the first object's keys in the JSON data. See 'qsv select --help' for the full syntax. Note however that &lt;cols&gt; NEED to be a comma-delimited list of column NAMES and NOT column INDICES. | `1-` |
+@@ -18,7 +18,10 @@ use super::{
+ use crate::{
+     CliError, CliResult,
+     cmd::stats::{STATSDATA_TYPES_MAP, StatsData},
+-    config::{Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format},
++    config::{
++        Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format,
++        is_snappy_extension,
++    },
+ };
  
- <a name="common-options"></a>
-```
-
-**File**: `src/cmd/json.rs` (modified, +40/-9)
-```diff
-@@ -134,6 +134,9 @@ json options:
-                            which is identical to the popular JSON command-line tool - jq.
-                            https://jqlang.github.io/jq/
-                            Note that the filter is applied BEFORE converting JSON to CSV
-+                           The filter has to return objects or arrays of objects. If it returns
-+                           several, all of them become rows. Add "// empty" to skip nulls,
-+                           e.g. '.pages[].items // empty'
-     -s, --select <cols>    Select, reorder or drop columns for output.
-                            Otherwise, all the columns will be output in the same order as
-                            the first object's keys in the JSON data.
-@@ -283,17 +286,45 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             serde_json::Value::Array(jaq_values)
-         };
- 
--        // If the result is an array wrapping another array, unwrap it.
--        // This allows the user to filter with '.data' for {"data": [...]} instead of not being able
--        // to use '.data'. Both '.data' and '.data[]' should work with this implementation.
--        value = if jaq_value
-+        // Unwrap arrays nested in the result, so that both '.data' and '.data[]' work for
-+        // {"data": [...]}. A filter can also return several arrays (e.g. '.pages[].items'),
-+        // so join all of them instead of only keeping the first one.
-+        value = match jaq_value {
-+            Value::Array(items) if items.iter().any(Value::is_array) => {
-+                let mut rows = Vec::with_capacity(items.len());
-+                for item in items {
-+                    match item {
-+                        Value::Array(nested) => rows.extend(nested),
-+                        other => rows.push(other),
-+                    }
-+                }
-+                Value::Array(rows)
-+            },
-+            other => other,
-+        };
-+
-+        // Only objects can become rows, so say what to do about anything else
-+        if let Some(other) = value
-             .as_array()
--            .is_some_and(|arr| arr.first().is_some_and(serde_json::Value::is_array))
-+            .and_then(|rows| rows.iter().find(|row| !row.is_object()))
-         {
--            jaq_value.as_array().unwrap().first().unwrap().to_owned()
--        } else {
--            jaq_value
--        };
-+            let kind = match other {
-+                Value::Null => "null",
-+                Value::Bool(_) => "a boolean",
-+                Value::Number(_) => "a number",
-+                Value::String(_) => "a string",
-+                _ => "an array nested too deeply",
-+            };
-+            let hint = if other.is_null() {
-+                " Add `// empty` to skip nulls, e.g. `.pages[].items // empty`."
-+            } else {
-+                ""
-+            };
-+            return fail_clierror!(
-+                "The --jaq filter returned {kind}, but only objects and arrays of objects can be \
-+                 converted to CSV.{hint}"
-+            );
-+        }
+ const DEFAULT_STATSCACHE_MODE: &str = "auto";
+@@ -598,8 +601,12 @@ pub fn get_stats_records_flexible(
+         );
      }
  
-     if value.is_null() {
++    // Schema mode's callers (`schema` and `tojsonl`) can't infer types without stats, so with
++    // "none" compute them anyway, but without reading, writing or removing any cache file.
++    let bypass_cache = env_mode == "none" && requested_mode == StatsMode::Schema;
++
+     if requested_mode == StatsMode::None
+-        || env_mode == "none"
++        || (env_mode == "none" && !bypass_cache)
+         || args.arg_input.is_none()
+         || args.arg_input.as_ref() == Some(&"-".to_string())
+         // safety: we know that by this point, args.arg_input is not None as
+@@ -760,7 +767,7 @@ pub fn get_stats_records_flexible(
+     let mut csv_stats: Vec<StatsData> = Vec::with_capacity(csv_fields.len());
+ 
+     // if stats_data file exists and is current, use it
+-    if stats_data_current && !args.flag_force {
++    if stats_data_current && !args.flag_force && !bypass_cache {
+         let statsdatajson_rdr =
+             BufReader::with_capacity(DEFAULT_RDR_BUFFER_CAPACITY, File::open(statsdata_path)?);
+ 
+@@ -854,7 +861,12 @@ pub fn get_stats_records_flexible(
+ 
+         let statsdatajson_path = &canonical_input_path.with_extension("stats.csv.data.jsonl");
+ 
+-        let input = stats_args.arg_input.unwrap_or_else(|| "-".to_string());
++        // `stats` leaves its cache files beside the file it reads, but not when it reads stdin
++        let input = if bypass_cache {
++            "-".to_string()
++        } else {
++            stats_args.arg_input.unwrap_or_else(|| "-".to_string())
++        };
+ 
+         // for the date-inferring modes (Schema/ProfileSchema), default an unspecified
+         // whitelist to "sniff" so date/datetime columns are auto-detected rather than left as
+@@ -977,6 +989,22 @@ pub fn get_stats_records_flexible(
+         } else {
+             stats_cmd.args(stats_args_vec);
+         }
++        // keeps a decompressed input around until the child has read it
++        let stdin_tmpdir;
++        if bypass_cache {
++            // like `Config`, go by the given path: a symlink's target can have another extension
++            let stdin_path = if is_snappy_extension(Path::new(input_path)) {
++                stdin_tmpdir = tempfile::tempdir()?;
++                PathBuf::from(super::decompress_snappy_file(
++                    &canonical_input_path,
++                    &stdin_tmpdir,
++                )?)
++            } else {
++                canonical_input_path.clone()
++            };
++            // stdin is never sniffed, so start past any preamble that `QSV_SNIFF_PREAMBLE` finds
++            stats_cmd.stdin(rconfig.open_past_preamble(&stdin_path)?);
++        }
+         let stats_output = stats_cmd.output()?;
+         let status = stats_output.status;
+         if !status.success() {
+@@ -1012,38 +1040,45 @@ pub fn get_stats_records_flexible(
+ 
+         // sync the canonical stats cache pair BEFORE writing the JSONL beside it, so the JSONL is
+         // not older than the sidecar `stats_jsonl_predates_stats_cache` compares it against
+-        let canonical_synced =
+-            sync_stats_cache_to_canonical(Path::new(input_path), &canonical_input_path);
++        let canonical_synced = bypass_cache
++            || sync_stats_cache_to_canonical(Path::new(input_path), &canonical_input_path);
+ 
+         // create a stats data jsonl from the output of the stats command
+         // stats command always writes comma-delimited CSV to tempfile,
+         // so b',' is correct here regardless of the original input delimiter
+-        let statsdatajson_rdr: Box<dyn BufRead> = match csv_to_jsonl(
+-            &tempfile_path,
+-            &STATSDATA_TYPES_MAP,
+-            statsdatajson_path,
+-            b',',
+-            &canonical_input_path,
+-        ) {
+-            Ok(()) => Box::new(BufReader::with_capacity(
+-                DEFAULT_RDR_BUFFER_CAPACITY,
+-                File::open(statsdatajson_path)?,
+-            )),
+-            // This process may not write to the input's directory (read-only directory or mount):
+-            // the stats are still in the child's --output tempfile, so use them for this
+-            // run without a cache instead of failing the caller (#5214).
+-            Err(e) => {
+-                if !super::is_write_denied(&e, statsdatajson_path) {
+-                    return Err(e);
+-                }
+-                log::warn!(
+-                 
 ```
 
-**File**: `tests/test_json.rs` (modified, +77/-0)
+**File**: `tests/test_schema.rs` (modified, +86/-0)
 ```diff
-@@ -301,6 +301,83 @@ fn json_nested() {
-     assert_eq!(got, expected);
+@@ -1445,3 +1445,89 @@ fn schema_read_only_input_directory() {
+     assert!(!file_output.status.success());
+     assert_eq!(leftovers, ["data.csv"]);
  }
- 
-+#[test]
-+#[serial]
-+// a --jaq filter can return more than one array, and the rows of all of them are kept
-+fn json_jaq_several_arrays() {
-+    let wrk = Workdir::new("json_jaq_several_arrays");
-+    wrk.create_from_string(
-+        "data.json",
-+        r#"{"pages":[{"items":[]},{"items":[{"id":1},{"id":2}]},{"items":[{"id":3}]}],"last":{"id":4}}"#,
-+    );
 +
-+    for (filter, expected) in [
-+        (".pages[].items", vec!["id", "1", "2", "3"]),
-+        ("[.pages[].items]", vec!["id", "1", "2", "3"]),
-+        (".pages[].items, .last", vec!["id", "1", "2", "3", "4"]),
-+        (".last, .pages[].items", vec!["id", "4", "1", "2", "3"]),
++#[test]
++fn schema_statscache_mode_none() {
++    // QSV_STATSCACHE_MODE=none wrote a schema without any columns
++    let wrk = Workdir::new("schema_statscache_mode_none");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["id", "name", "date"],
++            svec!["1", "Ann", "2024-01-31"],
++            svec!["2", "", "2024-02-29"],
++        ],
++    );
++    let schema = |mode: &str| -> String {
++        let mut cmd = wrk.command("schema");
++        cmd.env("QSV_STATSCACHE_MODE", mode)
++            .args(["--stdout", "in.csv"]);
++        wrk.stdout_on_success(&mut cmd)
++    };
++
++    let without_cache = schema("none");
++    // no stats cache is left beside the input
++    for artifact in [
++        "in.stats.csv",
++        "in.stats.csv.json",
++        "in.stats.csv.data.jsonl",
 +    ] {
-+        let mut cmd = wrk.command("json");
-+        cmd.arg("data.json").args(["--jaq", filter]);
-+
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        let expected: Vec<Vec<String>> = expected.iter().map(|v| svec![*v]).collect();
-+        assert_eq!(got, expected, "filter: {filter}");
++        assert!(!wrk.path(artifact).exists(), "{artifact} was created");
 +    }
++    assert_eq!(without_cache, schema("auto"));
++
++    // an existing cache is neither used, changed nor removed
++    let jsonl = wrk.path("in.stats.csv.data.jsonl");
++    std::fs::write(&jsonl, "not a stats cache").unwrap();
++    assert_eq!(without_cache, schema("none"));
++    assert_eq!(
++        std::fs::read_to_string(&jsonl).unwrap(),
++        "not a stats cache"
++    );
 +}
 +
 +#[test]
-+#[serial]
-+// objects next to an array become rows too, and add their own columns
-+fn json_jaq_arrays_and_objects() {
-+    let wrk = Workdir::new("json_jaq_arrays_and_objects");
-+    wrk.create_from_string("data.json", r#"[[{"id":1},{"id":2}],{"page":1,"total":2}]"#);
++#[cfg(unix)]
++fn schema_statscache_mode_none_snappy_symlink() {
++    // the symlink has the .sz extension, but its target does not
++    let wrk = Workdir::new("schema_statscache_mode_none_snappy_symlink");
++    wrk.create("in.csv", vec![svec!["id", "name"], svec!["1", "Ann"]]);
++    let mut cmd = wrk.command("snappy");
++    cmd.args(["compress", "in.csv", "--output", "blob"]);
++    wrk.assert_success(&mut cmd);
++    std::os::unix::fs::symlink(wrk.path("blob"), wrk.path("link.csv.sz")).unwrap();
 +
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json").args(["--jaq", "."]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    let expected = vec![
-+        svec!["id", "page", "total"],
-+        svec!["1", "", ""],
-+        svec!["2", "", ""],
-+        svec!["", "1", "2"],
-+    ];
-+    assert_eq!(got, expected);
-+
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json").args(["--jaq", ".[0]"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["id"], svec!["1"], svec!["2"]]);
++    let schema = |mode: &str| -> String {
++        let mut cmd = wrk.command("schema");
++        cmd.env("QSV_STATSCACHE_MODE", mode)
++            .args(["--stdout", "link.csv.sz"]);
++        wrk.stdout_on_success(&mut cmd)
++    };
++    assert_eq!(schema("none"), schema("auto"));
 +}
 +
 +#[test]
-+#[serial]
-+// a value that can't become a row is refused with an error that says how to skip nulls
-+fn json_jaq_not_an_object() {
-+    let wrk = Workdir::new("json_jaq_not_an_object");
++fn schema_statscache_mode_none_sniff_preamble() {
++    // the stats child reads stdin, which is never sniffed, so it read the preamble as data
++    let wrk = Workdir::new("schema_statscache_mode_none_sniff_preamble");
 +    wrk.create_from_string(
-+        "data.json",
-+        r#"{"pages":[{"items":[{"id":1}]},{"error":"timeout"},{"items":[{"id":3}]}]}"#,
++        "in.csv",
++        "Report title\nGenerated today\n\nid,name\n1,Ann\n2,Bob\n3,Cy\n",
++    );
++    let run = |command: &str, mode: &str| -> String {
++        let mut cmd = wrk.command(command);
++        cmd.env("QSV_SNIFF_PREAMBLE", "1")
++            .env("QSV_STATSCACHE_MODE", mode);
++        if command == "schema" {
++            cmd.arg("--stdout");
++        }
++        cmd.arg("in.csv");
++        wrk.stdout_on_success(&mut cmd)
++    };
++
++    assert_eq!(
++        run("tojsonl", "none"),
++        "{\"id\":1,\"name\":\"Ann\"}\n{\"id\":2,\"name\":\"Bob\"}\n{\"id\":3,\"name\":\"Cy\"}"
++    );
++    assert_eq!(run("schema", "none"), run("schema", "auto"));
++}
+```
+
+**File**: `tests/test_tojsonl.rs` (modified, +24/-0)
+```diff
+@@ -909,3 +909,27 @@ fn tojsonl_stdin_default_delimiter_env() {
+         r#"{"a":1,"b":2}"#
+     );
+ }
++
++#[test]
++fn tojsonl_statscache_mode_none() {
++    // QSV_STATSCACHE_MODE=none left every column without a type, so every value was written as null
++    let wrk = Workdir::new("tojsonl_statscache_mode_none");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["id", "name", "ok"],
++            svec!["1", "Ann", "true"],
++            svec!["2", "", "false"],
++            svec!["3", "Bob", "true"],
++        ],
 +    );
 +
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json").args(["--jaq", ".pages[].items"]);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(got.contains("The --jaq filter returned null"), "{got}");
-+    assert!(got.contains(".pages[].items // empty"), "{got}");
++    let mut cmd = wrk.command("tojsonl");
++    cmd.env("QSV_STATSCACHE_MODE", "none").arg("in.csv");
 +
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json")
-+        .args(["--jaq", ".pages[].items // empty"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["id"], svec!["1"], svec!["3"]]);
-+
-+    let mut cmd = wrk.command("json");
-+    cmd.arg("data.json").args(["--jaq", ".pages[].items[]?.id"]);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(got.contains("The --jaq filter returned a number"), "{got}");
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let expected = r#"{"id":1,"name":"Ann","ok":true}
++{"id":2,"name":null,"ok":false}
++{"id":3,"name":"Bob","ok":true}"#;
++    assert_eq!(got, expected);
 +}
-+
- #[test]
- #[serial]
- // nested objects are flattened with a `.` separator into `parent.child` columns
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
+- **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
 - **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
+- **PR #5292** (2027-01-01): fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (@fearlessbearman)
 - **PR #5291** (2027-01-01): fix(json): keep the rows of every array a --jaq filter returns (@AyazAI)
 - **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
-- **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
-- **PR #5287** (2026-12-30): feat(writestat): read value labels and number types from standard JSON Schemas (@jqnatividad)
-- **PR #5286** (2026-12-30): fix(viz): keep keyboard focus out of the closed data drawer (@zzylos)
 
 ---
 
@@ -2508,31 +2563,31 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. json): keep the rows of every array a --jaq filter returns
+## X. schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-json.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `632fa8cc`: json): keep the rows of every array a --jaq filter returns. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a0cbd30`: schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-json.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV The filter has to return objects or arrays of objects. If it returns several, all of them become rows. Add \"// empty\" to skip nulls, e.g. '.pages[].items // empty'"
+- `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Filter JSON data using jaq syntax (https://github.com/01mf02/jaq), which is identical to the popular JSON command-line tool - jq. https://jqlang.github.io/jq/ Note that the filter is applied BEFORE converting JSON to CSV"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `632fa8cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a0cbd30` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

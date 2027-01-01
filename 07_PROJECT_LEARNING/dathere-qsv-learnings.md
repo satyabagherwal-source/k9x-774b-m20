@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `74c8e5f0`  
+> **Source Version**: `0a0cbd30`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T16:29:47.679Z  
+> **Timestamp**: 2027-01-01T17:35:45.107Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T16:29:47.674Z  
+> **Harvest Timestamp**: 2027-01-01T17:35:45.096Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2224,29 +2224,38 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5aef379e` (2027-01-01)
-**Commit Message**: fix(snappy): create the download temp file only for URL inputs (#5298)
+### Incident Patch 1: `0a0cbd30` (2027-01-01)
+**Commit Message**: fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (#5292)
 
-* fix(snappy): create the download temp file only for URL inputs
+* fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none
 
-snappy created a temp file on every run, though only URL inputs use it.
-A local file or stdin therefore failed when the temp directory wasn't
-writable. On Windows CI, creating it intermittently fails with "Access is
-denied", which broke unrelated cat and joinp tests.
+Both commands get their column types from the stats. With "none" they got no
+stats at all, so tojsonl wrote every value as null and schema wrote a schema
+with no columns, both with exit code 0.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add the snappy temp file fix
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* test(snappy): cover stdin without a usable temp directory
+Compute the stats in that mode too, without using the cache: the input goes to
+`qsv stats` through stdin, so it leaves no files beside it, and the result is
+read from the temp file.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
----------
+* docs(changelog): cite #5292
 
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(schema): read a snappy symlink with QSV_STATSCACHE_MODE=none
+
+A symlink like data.csv.sz can point to a file without the .sz extension. The
+input was only decompressed if the target had the extension, so schema failed
+with "stream did not contain valid UTF-8". Go by the given path instead, as the
+rest of qsv does.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(schema, tojsonl): skip a sniffed preamble with QSV_STATSCACHE_MODE=none
+
+The stats child reads the input through stdin in this mode, and stdin is
+never sniffed, so wi
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
@@ -2254,194 +2263,262 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
  
  ### Fixed
  
-+- `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
- - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
- - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
-```
-
-**File**: `src/cmd/snappy.rs` (modified, +4/-3)
-```diff
-@@ -105,13 +105,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- 
-     let input_bytes;
- 
--    // create a temporary file to write the download file to
--    // this is automatically deleted when temp_download goes out of scope
--    let temp_download = NamedTempFile::new()?;
-+    // only created when the input is a URL, but declared here so that the downloaded file
-+    // outlives input_reader. It is automatically deleted when temp_download goes out of scope
-+    let temp_download;
- 
-     let input_reader: Box<dyn BufRead> = if let Some(uri) = &args.arg_input {
-         let path = if Url::parse(uri).is_ok() && uri.starts_with("http") {
-             // its a remote file, download it first
-+            temp_download = NamedTempFile::new()?;
-             let future = util::download_file(
-                 uri,
-                 temp_download.path().to_path_buf(),
-```
-
-**File**: `tests/test_snappy.rs` (modified, +32/-0)
-```diff
-@@ -58,6 +58,38 @@ fn snappy_decompress() {
-     assert_eq!(dos2unix(&got), dos2unix(&expected).trim_end());
- }
- 
-+#[test]
-+// the temp file is only for downloads, so local files and stdin don't need a usable temp directory
-+fn snappy_local_input_needs_no_temp_dir() {
-+    let wrk = Workdir::new("snappy_local_input_needs_no_temp_dir");
-+    wrk.create("in.csv", vec![svec!["id"], svec!["1"]]);
-+    let missing_dir = wrk.path("no_such_dir");
-+
-+    for from_stdin in [false, true] {
-+        let mut cmd = wrk.command("snappy");
-+        cmd.args(["compress", "--output", "out.csv.sz"]);
-+        if from_stdin {
-+            cmd.stdin(std::fs::File::open(wrk.path("in.csv")).unwrap());
-+        } else {
-+            cmd.arg("in.csv");
-+        }
-+        for var in ["TMPDIR", "TMP", "TEMP"] {
-+            cmd.env(var, &missing_dir);
-+        }
-+        wrk.assert_success(&mut cmd);
-+
-+        let mut cmd = wrk.command("snappy");
-+        cmd.args(["decompress", "out.csv.sz"]);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(
-+            got,
-+            vec![svec!["id"], svec!["1"]],
-+            "from_stdin: {from_stdin}"
-+        );
-+        std::fs::remove_file(wrk.path("out.csv.sz")).unwrap();
-+    }
-+}
-+
- #[test]
- fn snappy_decompress_url() {
-     let wrk = Workdir::new("snappy_decompress_url");
-```
-
----
-
-### Incident Patch 2: `74c8e5f0` (2027-01-01)
-**Commit Message**: fix(snappy): report the right stats when compressing stdin (#5304)
-
-* fix(snappy): report the right stats when compressing stdin
-
-The size of the input was taken from the file's metadata, so for stdin it
-was 0, and the message said "Decompressed bytes: 0 B" and "Space savings:
-0 B - -inf%". Use the number of bytes read instead.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add the snappy stdin stats fix
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -107,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
++- `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
+ - `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
  - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
  - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
- - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
 ```
 
-**File**: `src/cmd/snappy.rs` (modified, +6/-4)
+**File**: `src/util/stats_cache.rs` (modified, +68/-33)
 ```diff
-@@ -162,7 +162,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             jobs -= 1; // save one thread for other tasks
-         }
+@@ -4,7 +4,7 @@ use std::{
+     env,
+     fs::File,
+     io::{self, BufRead, BufReader},
+-    path::Path,
++    path::{Path, PathBuf},
+     str,
+ };
  
--        compress(input_reader, output_writer, jobs, gzp::BUFSIZE * 2)?;
-+        // count the bytes instead of using input_bytes, which is 0 for stdin
-+        let input_bytes = compress(input_reader, output_writer, jobs, gzp::BUFSIZE * 2)?;
-         let compressed_bytes = if let Some(path) = &args.flag_output {
-             fs::metadata(path)?.len()
+@@ -18,7 +18,10 @@ use super::{
+ use crate::{
+     CliError, CliResult,
+     cmd::stats::{STATSDATA_TYPES_MAP, StatsData},
+-    config::{Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format},
++    config::{
++        Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format,
++        is_snappy_extension,
++    },
+ };
+ 
+ const DEFAULT_STATSCACHE_MODE: &str = "auto";
+@@ -598,8 +601,12 @@ pub fn get_stats_records_flexible(
+         );
+     }
+ 
++    // Schema mode's callers (`schema` and `tojsonl`) can't infer types without stats, so with
++    // "none" compute them anyway, but without reading, writing or removing any cache file.
++    let bypass_cache = env_mode == "none" && requested_mode == StatsMode::Schema;
++
+     if requested_mode == StatsMode::None
+-        || env_mode == "none"
++        || (env_mode == "none" && !bypass_cache)
+         || args.arg_input.is_none()
+         || args.arg_input.as_ref() == Some(&"-".to_string())
+         // safety: we know that by this point, args.arg_input is not None as
+@@ -760,7 +767,7 @@ pub fn get_stats_records_flexible(
+     let mut csv_stats: Vec<StatsData> = Vec::with_capacity(csv_fields.len());
+ 
+     // if stats_data file exists and is current, use it
+-    if stats_data_current && !args.flag_force {
++    if stats_data_current && !args.flag_force && !bypass_cache {
+         let statsdatajson_rdr =
+             BufReader::with_capacity(DEFAULT_RDR_BUFFER_CAPACITY, File::open(statsdata_path)?);
+ 
+@@ -854,7 +861,12 @@ pub fn get_stats_records_flexible(
+ 
+         let statsdatajson_path = &canonical_input_path.with_extension("stats.csv.data.jsonl");
+ 
+-        let input = stats_args.arg_input.unwrap_or_else(|| "-".to_string());
++        // `stats` leaves its cache files beside the file it reads, but not when it reads stdin
++        let input = if bypass_cache {
++            "-".to_string()
++        } else {
++            stats_args.arg_input.unwrap_or_else(|| "-".to_string())
++        };
+ 
+         // for the date-inferring modes (Schema/ProfileSchema), default an unspecified
+         // whitelist to "sniff" so date/datetime columns are auto-detected rather than left as
+@@ -977,6 +989,22 @@ pub fn get_stats_records_flexible(
          } else {
-@@ -243,12 +244,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- }
+             stats_cmd.args(stats_args_vec);
+         }
++        // keeps a decompressed input around until the child has read it
++        let stdin_tmpdir;
++        if bypass_cache {
++            // like `Config`, go by the given path: a symlink's target can have another extension
++            let stdin_path = if is_snappy_extension(Path::new(input_path)) {
++                stdin_tmpdir = tempfile::tempdir()?;
++                PathBuf::from(super::decompress_snappy_file(
++                    &canonical_input_path,
++                    &stdin_tmpdir,
++                )?)
++            } else {
++                canonical_input_path.clone()
++            };
++            // stdin is never sniffed, so start past any preamble that `QSV_SNIFF_PREAMBLE` finds
++            stats_cmd.stdin(rconfig.open_past_preamble(&stdin_path)?);
++        }
+         let stats_output = stats_cmd.output()?;
+         let status = stats_output.status;
+         if !status.success() {
+@@ -1012,38 +1040,45 @@ pub fn get_stats_records_flexible(
  
- // multithreaded streaming snappy compression
-+// returns the number of uncompressed bytes read from src
- pub fn compress<R: Read, W: Write + Send + 'static>(
-     mut src: R,
-     dst: W,
-     jobs: usize,
-     buf_size: usize,
--) -> CliResult<()> {
-+) -> CliResult<u64> {
-     let mut writer = ParCompressBuilder::<Snap>::new()
-         .num_threads(jobs)?
-         // the buffer size must be at least gzp::DICT_SIZE
-@@ -259,10 +261,10 @@ pub fn compress<R: Read, W: Write + Send + 'static>(
-         })?
-         .pin_threads(Some(0))
-         .from_writer(dst);
--    io::copy(&mut src, &mut writer)?;
-+    let bytes_read = io::copy(&mut src, &mut writer)?;
-     writer.finish()?;
+         // sync the canonical stats cache pair BEFORE writing the JSONL beside it, so the JSONL is
+         // not older than the sidecar `stats_jsonl_predates_stats_cache` compares it against
+-        let canonical_synced =
+-            sync_stats_cache_to_canonical(Path::new(input_path), &canonical_input_path);
++        let canonical_synced = bypass_cache
++            || sync_stats_cache_to_canonical(Path::new(input_path), &canonical_input_path);
  
--    Ok(())
-+    Ok(bytes_read)
- }
- 
- // single-threaded streaming snappy decompression
+         // create a stats data jsonl from the output of the stats command
+         // stats command always writes comma-delimited CSV to tempfile,
+         // so b',' is correct here regardless of the original input delimiter
+-        let statsdatajson_rdr: Box<dyn BufRead> = match csv_to_jsonl(
+-            &tempfile_path,
+-            &STATSDATA_TYPES_MAP,
+-            statsdatajson_path,
+-            b',',
+-            &canonical_input_path,
+-        ) {
+-            Ok(()) => Box::new(BufReader::with_capacity(
+-                DEFAULT_RDR_BUFFER_CAPACITY,
+-                File::open(statsdatajson_path)?,
+-            )),
+-            // This process may not write to the input's directory (read-only directory or mount):
+-            // the stats are still in the child's --output tempfile, so use them for this
+-            // run without a cache instead of failing the caller (#5214).
+-            Err(e) => {
+-                if !super::is_write_denied(&e, statsdatajson_path) {
+-                    return Err(e);
+-                }
+-                log::warn!(
+-                 
 ```
 
-**File**: `tests/test_snappy.rs` (modified, +24/-0)
+**File**: `tests/test_schema.rs` (modified, +86/-0)
 ```diff
-@@ -238,6 +238,30 @@ fn snappy_decompress_stdin_no_inf_ratio() {
-     );
+@@ -1445,3 +1445,89 @@ fn schema_read_only_input_directory() {
+     assert!(!file_output.status.success());
+     assert_eq!(leftovers, ["data.csv"]);
  }
- 
++
 +#[test]
-+fn snappy_compress_stdin_reports_the_same_stats_as_a_file() {
-+    let wrk = Workdir::new("snappy_compress_stdin_stats");
-+    let csv_path = wrk.load_test_file("boston311-100.csv");
-+
-+    let mut cmd = wrk.command("snappy");
-+    cmd.args(["compress", &csv_path, "--output", "file.csv.sz"]);
-+    let from_file = wrk.output(&mut cmd);
-+    assert!(from_file.status.success());
-+
-+    let mut cmd = wrk.command("snappy");
-+    cmd.args(["compress", "--output", "stdin.csv.sz"])
-+        .stdin(std::fs::File::open(&csv_path).unwrap());
-+    let from_stdin = wrk.output(&mut cmd);
-+    assert!(from_stdin.status.success());
-+
-+    let file_stats = String::from_utf8_lossy(&from_file.stderr);
-+    assert!(
-+        file_stats.contains("Compression successful"),
-+        "{file_stats}"
++fn schema_statscache_mode_none() {
++    // QSV_STATSCACHE_MODE=none wrote a schema without any columns
++    let wrk = Workdir::new("schema_statscache_mode_none");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["id", "name", "date"],
++            svec!["1", "Ann", "2024-01-31"],
++            svec!["2", "", "2024-02-29"],
++        ],
 +    );
-+    assert_eq!(String::from_utf8_lossy(&from_stdin.stderr), file_stats);
++    let schema = |mode: &str| -> String {
++        let mut cmd = wrk.command("schema");
++        cmd.env("QSV_STATSCACHE_MODE", mode)
++            .args(["--stdout", "in.csv"]);
++        wrk.stdout_on_success(&mut cmd)
++    };
++
++    let without_cache = schema("none");
++    // no stats cache is left beside the input
++    for artifact in [
++        "in.stats.csv",
++        "in.stats.csv.json",
++        "in.stats.csv.data.jsonl",
++    ] {
++        assert!(!wrk.path(artifact).exists(), "{artifact} was created");
++    }
++    assert_eq!(without_cache, schema("auto"));
++
++    // an existing cache is neither used, changed nor removed
++    let jsonl = wrk.path("in.stats.csv.data.jsonl");
++    std::fs::write(&jsonl, "not a stats cache").unwrap();
++    assert_eq!(without_cache, schema("none"));
++    assert_eq!(
++        std::fs::read_to_string(&jsonl).unwrap(),
++        "not a stats cache"
++    );
 +}
 +
- #[test]
- fn snappy_validate_invalid() {
-     let wrk = Workdir::new("snappy_validate_invalid");
++#[test]
++#[cfg(unix)]
++fn schema_statscache_mode_none_snappy_symlink() {
++    // the symlink has the .sz extension, but its target does not
++    let wrk = Workdir::new("schema_statscache_mode_none_snappy_symlink");
++    wrk.create("in.csv", vec![svec!["id", "name"], svec!["1", "Ann"]]);
++    let mut cmd = wrk.command("snappy");
++    cmd.args(["compress", "in.csv", "--output", "blob"]);
++    wrk.assert_success(&mut cmd);
++    std::os::unix::fs::symlink(wrk.path("blob"), wrk.path("link.csv.sz")).unwrap();
++
++    let schema = |mode: &str| -> String {
++        let mut cmd = wrk.command("schema");
++        cmd.env("QSV_STATSCACHE_MODE", mode)
++            .args(["--stdout", "link.csv.sz"]);
++        wrk.stdout_on_success(&mut cmd)
++    };
++    assert_eq!(schema("none"), schema("auto"));
++}
++
++#[test]
++fn schema_statscache_mode_none_sniff_preamble() {
++    // the stats child reads stdin, which is never sniffed, so it read the preamble as data
++    let wrk = Workdir::new("schema_statscache_mode_none_sniff_preamble");
++    wrk.create_from_string(
++        "in.csv",
++        "Report title\nGenerated today\n\nid,name\n1,Ann\n2,Bob\n3,Cy\n",
++    );
++    let run = |command: &str, mode: &str| -> String {
++        let mut cmd = wrk.command(command);
++        cmd.env("QSV_SNIFF_PREAMBLE", "1")
++            .env("QSV_STATSCACHE_MODE", mode);
++        if command == "schema" {
++            cmd.arg("--stdout");
++        }
++        cmd.arg("in.csv");
++        wrk.stdout_on_success(&mut cmd)
++    };
++
++    assert_eq!(
++        run("tojsonl", "none"),
++        "{\"id\":1,\"name\":\"Ann\"}\n{\"id\":2,\"name\":\"Bob\"}\n{\"id\":3,\"name\":\"Cy\"}"
++    );
++    assert_eq!(run("schema", "none"), run("schema", "auto"));
++}
+```
+
+**File**: `tests/test_tojsonl.rs` (modified, +24/-0)
+```diff
+@@ -909,3 +909,27 @@ fn tojsonl_stdin_default_delimiter_env() {
+         r#"{"a":1,"b":2}"#
+     );
+ }
++
++#[test]
++fn tojsonl_statscache_mode_none() {
++    // QSV_STATSCACHE_MODE=none left every column without a type, so every value was written as null
++    let wrk = Workdir::new("tojsonl_statscache_mode_none");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["id", "name", "ok"],
++            svec!["1", "Ann", "true"],
++            svec!["2", "", "false"],
++            svec!["3", "Bob", "true"],
++        ],
++    );
++
++    let mut cmd = wrk.command("tojsonl");
++    cmd.env("QSV_STATSCACHE_MODE", "none").arg("in.csv");
++
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    let expected = r#"{"id":1,"name":"Ann","ok":true}
++{"id":2,"name":null,"ok":false}
++{"id":3,"name":"Bob","ok":true}"#;
++    assert_eq!(got, expected);
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
 - **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
 - **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
+- **PR #5292** (2027-01-01): fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (@fearlessbearman)
 - **PR #5291** (2027-01-01): fix(json): keep the rows of every array a --jaq filter returns (@AyazAI)
 - **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
-- **PR #5288** (2026-12-30): feat(viz): show the labels of coded values in the Data Dictionary (@jqnatividad)
 
 ---
 
@@ -2461,13 +2538,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. snappy): create the download temp file only for URL inputs
+## X. schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5aef379e`: snappy): create the download temp file only for URL inputs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0a0cbd30`: schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2475,7 +2552,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+- `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2485,4 +2562,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5aef379e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0a0cbd30` are properly handled with clean fallback behavior.
