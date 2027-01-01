@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-KV3C",
-    "timestamp": "2026-12-30T01:30:52.392Z",
-    "repository": "makecindy/cindy",
-    "learningId": "learn-github-makecindy-cindy",
-    "contentHash": "e2fe6e9a9356c137e1360246a8b59974897136c53d9b5abc58ba1447805fb00a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-KXE1",
-    "timestamp": "2026-12-30T01:30:55.369Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "439fcb6825290f54dd60defaac2bb2550a8e9e72be378f852f8f0d9ee113dd8c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-KXVA",
-    "timestamp": "2026-12-30T01:30:55.990Z",
-    "repository": "sigstore/cosign",
-    "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "465600065aeaaa32024d78e66fabbbb16caac1a743eff8d64e26b4a38a3c948d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-L1OG",
-    "timestamp": "2026-12-30T01:31:00.928Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "43fb75283fee78ed5e953170ada98f8e636fd5b87711daa5e9ef2a77b7ab80ec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-3U1J",
-    "timestamp": "2026-12-30T01:45:37.495Z",
-    "repository": "zed-industries/zed",
-    "learningId": "learn-github-zed-industries-zed",
-    "contentHash": "7d540b731c10dc88251b8eb128c8367a09a8adb09bf7cfab67c1da89cb1d900a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-3XBR",
     "timestamp": "2026-12-30T01:45:41.751Z",
     "repository": "fastapi/fastapi",
@@ -7490,6 +7415,81 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "9e04290eefb2d6dd5c971774cb26b35cd93f6c04783dffad5859a137418cb1fb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-G8TY",
+    "timestamp": "2027-01-01T02:26:36.598Z",
+    "repository": "TenStrip/10Eros-Max",
+    "learningId": "learn-huggingface-tenstrip-10eros-max",
+    "contentHash": "2a2e4aff0dd8fd21223b136948388c465aabafac5456587f17fa4953915e8a8d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-GEXT",
+    "timestamp": "2027-01-01T02:26:44.513Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "f8e01657cd99356de908c8d97969a02daa15ecf561a838957b5e3c34b1788d34",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-GG8S",
+    "timestamp": "2027-01-01T02:26:46.204Z",
+    "repository": "msasikanth/twine",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "0eab4bd58214480340c60579d33e17db043816761569508ad07191f9e4e82b98",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-GNN1",
+    "timestamp": "2027-01-01T02:26:55.789Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "dca23b2c0860b8f1df846e7f5184c6ecb75172033a9626b265b691bdf1a44b2b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-GNW0",
+    "timestamp": "2027-01-01T02:26:56.112Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "3773dd06366a687783d892e278100c49511a3b00029816b71482042c6895e3f3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

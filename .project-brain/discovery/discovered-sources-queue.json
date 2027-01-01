@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T01:53:21.305Z",
+  "updated_at": "2027-01-01T02:27:05.897Z",
   "stats": {
-    "total_discovered": 25256,
-    "approved_pending_harvest": 24030,
+    "total_discovered": 25257,
+    "approved_pending_harvest": 24031,
     "harvested_count": 0,
     "rejected_count": 1226,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24006,
+      "COMMUNITY_AND_EXPERT": 24007,
       "OFFICIAL_DOCUMENTATION": 723,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -547086,6 +547086,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
         "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-7AA742E5507E": {
+      "id": "SRC-7AA742E5507E",
+      "url": "https://github.com/user-attachments/assets/f2ebad56-dd7d-4a9b-a250-3f1d53548f8a",
+      "title": "https://github.com/user-attachments/assets/f2ebad56-dd7d-4a9b-a250-3f1d53548f8a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-01T02:27:05.897Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
+        "fileName": "msasikanth-twine-learnings.md"
       }
     }
   }

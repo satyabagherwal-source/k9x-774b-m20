@@ -23279,3 +23279,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-lingsante-3-1-flash` | `https://huggingface.co/inclusionAI/LingSante-3.1-flash` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-01T02:09:10.180Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `a1d0853a` | Multi-dimensional audit evidence | 2027-01-01T02:09:28.170Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `57c5dacc` | Multi-dimensional audit evidence | 2027-01-01T02:09:28.350Z |
+| `learn-huggingface-tenstrip-10eros-max` | `https://huggingface.co/TenStrip/10Eros-Max` | `hf-tenstri` | Multi-dimensional audit evidence | 2027-01-01T02:26:36.605Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `fc5a8566` | Multi-dimensional audit evidence | 2027-01-01T02:26:44.520Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `e07e516d` | Multi-dimensional audit evidence | 2027-01-01T02:26:46.211Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `c1d27758` | Multi-dimensional audit evidence | 2027-01-01T02:26:55.796Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `7b63d0ee` | Multi-dimensional audit evidence | 2027-01-01T02:26:56.119Z |

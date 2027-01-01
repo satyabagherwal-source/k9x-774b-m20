@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "3508c3d4",
+    "sourceVersion": "7b63d0ee",
     "license": "MIT",
-    "contentHash": "2d83739743757286d65156afddebe664215beda12ea37fe2cb784f5d3d406b54",
-    "lastHarvestedAt": "2027-01-01T01:17:09.109Z",
+    "contentHash": "3773dd06366a687783d892e278100c49511a3b00029816b71482042c6895e3f3",
+    "lastHarvestedAt": "2027-01-01T02:26:56.119Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "bd64fcd2",
+    "sourceVersion": "c1d27758",
     "license": "Apache-2.0",
-    "contentHash": "316e1c4a542b02d06345af4ff4f16c734264c8c0f3b26f5737de2fc39f72a8ec",
-    "lastHarvestedAt": "2026-12-30T15:27:16.513Z",
+    "contentHash": "dca23b2c0860b8f1df846e7f5184c6ecb75172033a9626b265b691bdf1a44b2b",
+    "lastHarvestedAt": "2027-01-01T02:26:55.796Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "a9021780",
+    "sourceVersion": "fc5a8566",
     "license": "MIT",
-    "contentHash": "4bd9afd56d3ac80d2cd6e35db1dcacb3c82325ba69630b1b15454dc5aefc0368",
-    "lastHarvestedAt": "2026-12-28T02:00:28.414Z",
+    "contentHash": "f8e01657cd99356de908c8d97969a02daa15ecf561a838957b5e3c34b1788d34",
+    "lastHarvestedAt": "2027-01-01T02:26:44.520Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -7653,10 +7653,10 @@
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "f7e400f3",
+    "sourceVersion": "e07e516d",
     "license": "GPL-3.0",
-    "contentHash": "dffb505065850d78d4f0d73a7afe650b54812c21b96d3433ab13be219aebda2f",
-    "lastHarvestedAt": "2026-12-28T00:42:08.435Z",
+    "contentHash": "0eab4bd58214480340c60579d33e17db043816761569508ad07191f9e4e82b98",
+    "lastHarvestedAt": "2027-01-01T02:26:46.211Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {
@@ -13275,8 +13275,8 @@
     "sourceUrl": "https://huggingface.co/TenStrip/10Eros-Max",
     "sourceVersion": "hf-tenstrip-10eros-max",
     "license": "Open-Source",
-    "contentHash": "053b51e173420b047848f4625d535e28dac2fecb2c2be913e09b3d5ddf5cee6b",
-    "lastHarvestedAt": "2026-12-17T20:24:52.905Z",
+    "contentHash": "2a2e4aff0dd8fd21223b136948388c465aabafac5456587f17fa4953915e8a8d",
+    "lastHarvestedAt": "2027-01-01T02:26:36.605Z",
     "learningId": "learn-huggingface-tenstrip-10eros-max"
   },
   "hf-inclusionai-ling-3.2-air": {

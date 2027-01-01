@@ -4,24 +4,24 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "87e90a46",
+  "source_version": "c1d27758",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-10T03:33:52.058Z",
+  "timestamp": "2027-01-01T02:26:56.451Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `87e90a46`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-10T03:33:52.058Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `c1d27758`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T02:26:56.451Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GreptimeTeam/greptimedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:33:49.963Z  
+> **Harvest Timestamp**: 2027-01-01T02:26:54.492Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6883 stars
+- **Stars / Engagement**: 6938 stars
 
 ---
 
@@ -71,11 +71,15 @@ pub mod tables;
 
 use std::sync::{Arc, Weak};
 
+use common_error::ext::BoxedError;
 #[cfg(feature = "enterprise")]
 use common_meta::key::TableMetadataManagerRef;
-use common_query::logical_plan::is_lossless_substrait_type;
+use common_query::logical_plan::{is_lossless_substrait_type, is_substrait_encodable_expr};
+use common_recordbatch::SendableRecordBatchStream;
+use common_recordbatch::adapter::AsyncRecordBatchStreamAdapter;
 use datafusion::common::DFSchema;
 use datafusion::common::tree_node::{TreeNode, TreeNodeRecursion};
+use datafusion::error::DataFusionError;
 use datafusion::logical_expr::ExprSchemable;
 use datafusion::physical_plan::ExecutionPlan;
 use datatypes::schema::SchemaRef;
@@ -84,13 +88,37 @@ use store_api::storage::ScanRequest;
 
 use crate::CatalogManager;
 use crate::error::{
-    GetInformationExtensionSnafu, ProjectSchemaSnafu, Result, UpgradeWeakCatalogManagerRefSnafu,
+    Error, GetInformationExtensionSnafu, ProjectSchemaSnafu, Result,
+    UpgradeWeakCatalogManagerRefSnafu,
 };
 use crate::information_schema::{
     DatanodeInspectKind, DatanodeInspectRequest, InformationExtensionRef,
+    QueryOptionValueProviderRef,
 };
 use crate::kvbackend::KvBackendCatalogManager;
 use crate::system_schema::semantic_graph::EntityGraphProviderRef;
+
+/// Preserves Metasrv read errors across the DataFusion stream boundary.
+pub(crate) fn map_stream_error(error: Error) -> DataFusionError {
+    use common_meta::error::Error as MetaError;
+
+    match error {
+        Error::ListSchemas { .. }
+        | Error::ListTables { .. }
+        | Error::ListNodes { .. }
+        | Error::ListProcedures { .. }
+        | Error::ListRegionStats { .. }
+        | Error::ListFlowStats { .. }
+        | Error::ListFlows { .. }
+        | Error::GetTableCache { .. }
+        | Error::GetViewCache { .. }
+        | Error::TableMetadataManager {
+            source: MetaError::GetCache { .. } | MetaError::GetKvCache { .. },
+            ..
+        } => DataFusionError::External(Box::new(BoxedError::new(error))),
+        _ => error.into(),
+    }
+}
 
 /// Adapts incremental system-table output, including one schema-bearing batch for an empty scan.
 pub(crate) fn record_batch_stream(
@@ -104,7 +132,7 @@ pub(crate) fn record_batch_stream(
     let stream = async_stream::try_stream!({
         let mut batches = std::pin::pin!(batches);
         let mut emitted = false;
-        while let Some(batch) = batches.try_next().await? {
+        while let Some(batch) = batches.try_next().await.map_err(map_stream_error)? {
             if batch.num_rows() > 0 {
                 emitted = true;
                 yield batch.into_df_record_batch();
@@ -126,6 +154,29 @@ pub(crate) fn projected_schema(schema: &SchemaRef, request: &ScanRequest) -> Res
     }
 }
 
+/// Opens a projected datanode inspection stream on first poll.
+pub(crate) fn inspect_stream(
+    catalog_manager: &Weak<dyn CatalogManager>,
+    kind: DatanodeInspectKind,
+    schema: &SchemaRef,
+    request: ScanRequest,
+) -> Result<SendableRecordBatchStream> {
+    let projected = projected_schema(schema, &request)?;
+    let extension = information_extension(catalog_manager)?;
+    let request = inspect_request(kind, schema, request)?;
+    let future = async move {
+        extension
+            .inspect_datanode(request)
+            .await
+            .map_err(BoxedError::new)
+            .context(common_recordbatch::error::ExternalSnafu)
+    };
+    Ok(Box::pin(AsyncRecordBatchStreamAdapter::new(
+        projected,
+        Box::pin(future),
+    )))
+}
+
 /// Builds a datanode inspection plan with the requested output schema.
 pub(crate) fn inspect_plan(
     catalog_manager: &Weak<dyn CatalogManager>,
@@ -141,7 +192,8 @@ pub(crate) fn inspect_plan(
 }
 
 /// System table predicates are inexact: the frontend keeps a residual filter. Dropping
-/// an unsafe remote filter preserves correctness only if no remote limit truncates it.
+/// a filter the remote side cannot evaluate or encode preserves correctness only if no
+/// remote limit truncates the residual result.
 pub(crate) fn inspect_request(
     kind: DatanodeInspectKind,
     schema: &SchemaRef,
@@ -153,9 +205,10 @@ pub(crate) fn inspect_request(
     scan.filters.retain(|filter| {
         let mut supported = true;
         let visited = filter.apply(|expr| {
-            if !expr
-                .get_type(&schema)
-                .is_ok_and(|data_type| is_lossless_substrait_type(&data_type))
+            if !is_substrait_encodable_expr(expr)
+                || !expr
+                    .get_type(&schema)
+                    .is_ok_and(|data_type| is_lossless_substrait_type(&data_type))
             {
                 supported = false;
                 return Ok(TreeNodeRecursion::Stop);
@@ -184,6 +237,18 @@ pub fn entity_graph_provider(
         .as_any()
         .downcast_ref::<KvBackendCatalogManager>()
         .and_then(|manager| manager.entity_graph_provider()))
+}
+
+/// Returns the `query.*` option resolver, or `None` before the frontend injects
+/// it; `information_schema.session_variables` then omits those options.
+pub fn query_option_value_provider(
+    catalog_manager: &Weak<dyn CatalogManager>,
+) -> Option<QueryOptionValueProviderRef> {
+    catalog_manager
+        .upgrade()?
+        .as_any()
+        .downcast_ref::<KvBackendCatalogManager>()?
+        .query_option_value_provider()
 }
 
 /// Try to get the `[InformationExtension]` from `[CatalogManager]` weak reference.
@@ -218,6 +283,47 @@ pub fn table_meta_manager(
         .map(|manager| manager.table_metadata_manager_ref().clone()))
 }
 
+#[cfg(test)]
+mod tests {
+    use common_error::ext::{BoxedError, ErrorExt, RetryHint};
+    use common_error::mock::MockError;
+    use common_error::status_code::StatusCode;
+    use common_recordbatch::adapter::RecordBatchStreamAdapter;
+    use datatypes::schema::Schema;
+    use futures::StreamExt;
+    use snafu::IntoError;
+
+    use super::*;
+    use crate::error::{
+        GetTableCacheSnafu, GetViewCacheSnafu, ListFlowsSnafu, ListSchemasSnafu, ListTablesSnafu,
+        PartitionManagerNotFoundSnafu, TableMetadataManagerSnafu,
+    };
+
+    #[tokio::test]
+    async fn test_catalog_stream_error() {
+        let source = || {
+            BoxedError::new(
+                MockError::new(StatusCode::StorageUnavailable)
+                    .with_retry_hint(RetryHint::Retryable),
+            )
+        };
+        let metadata = || common_meta::error::ExternalSnafu.into_error(source());
+        for error in [
+            GetTableCacheSnafu.into_error(metadata()),
+            GetViewCacheSnafu.into_error(metadata()),
+            TableMetadataManagerSnafu.into_error(common_meta::error::Error::GetKvCache {
+                error: metadata().into(),
+            }),
+            ListFlowsSnafu { catalog: "c" }.into_error(source()),
+            ListSchemasSnafu { catalog: "c" }.into_error(source()),
+            ListTablesSnafu {
+                catalog: "c",
+                schema: "s",
+            }
+            .into_error(source()),
+        ] {
+            let error = poll_stream_error(error).await;
+        
 ```
 
 ### Core Architecture Module: `src/catalog/src/system_schema/utils/tables.rs`
@@ -1199,6 +1305,20 @@ pub(crate) fn max_row_group_uncompressed_size(metadata: &ParquetMetaData) -> u64
         .unwrap_or(0)
 }
 
+#[cfg(unix)]
+pub(crate) fn profiler_guard_builder() -> pprof::ProfilerGuardBuilder {
+    let builder = pprof::ProfilerGuardBuilder::default().frequency(99);
+    // `pprof` provides the blocklist only on these architectures.
+    #[cfg(any(
+        target_arch = "x86_64",
+        target_arch = "aarch64",
+        target_arch = "riscv64",
+        target_arch = "loongarch64"
+    ))]
+    let builder = builder.blocklist(&["libc", "libgcc", "pthread", "vdso"]);
+    builder
+}
+
 #[cfg(feature = "dev-tools")]
 pub(crate) fn load_local_parquet_metadata(path: &Path) -> error::Result<ParquetMetaData> {
     let file = File::open(path).context(error::FileIoSnafu)?;
@@ -1527,10 +1647,13 @@ mod tests {
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use std::future::Future;
 use std::hash::Hash;
+use std::time::Duration;
 
 use dashmap::DashMap;
 use dashmap::mapref::entry::Entry;
+use tokio::sync::broadcast;
 use tokio::sync::mpsc::{self, Receiver, Sender};
 
 /// Registers worker senders by key, without owning workers or their execution.
@@ -1607,6 +1730,79 @@ impl<K: Eq + Hash, T> WorkerRegistry<K, T> {
         }
     }
 
+    /// Enqueues an item, retrying with the original payload if a worker retires.
+    /// The callback starts the worker synchronously so cancellation cannot strand its receiver.
+    ///
+    /// # Panics
+    ///
+    /// Panics when creating or replacing a worker if `capacity` is zero or exceeds
+    /// [`tokio::sync::Semaphore::MAX_PERMITS`].
+    pub async fn submit(
+        &self,
+        key: &K,
+        capacity: usize,
+        mut item: T,
+        mut start: impl FnMut(Sender<T>, Receiver<T>),
+    ) where
+        K: Clone,
+    {
+        loop {
+            let (tx, rx) = self.get_or_create(key.clone(), capacity).await;
+            if let Some(rx) = rx {
+                start(tx.clone(), rx);
+            }
+            match tx.send(item).await {
+                Ok(()) => return,
+                Err(err) => item = err.0,
+            }
+        }
+    }
+
+    /// Executes one batch at a time, taking up to the channel capacity without
+    /// waiting for more items. Submissions during execution form the next batch.
+    ///
+    /// Signal shutdown after stopping submissions. A signal or a closed
+    /// shutdown channel closes admission and drains accepted sends, including
+    /// outstanding permits, without interrupting an executing batch.
+    ///
+    /// On idle expiry, reserving the whole channel excludes both queued items
+    /// and outstanding send permits. Close it while holding the reservation so
+    /// a replacement can never execute alongside a draining worker.
+    pub async fn run_serial_worker<F, Fut>(
+        &self,
+        key: K,
+        tx: Sender<T>,
+        mut rx: Receiver<T>,
+        idle_timeout: Duration,
+        mut shutdown: broadcast::Receiver<()>,
+        mut execute: F,
+    ) where
+        F: FnMut(Vec<T>) -> Fut,
+        Fut: Future<Output = ()>,
+    {
+        let capacity = tx.max_capacity();
+        loop {
+            let mut batch = Vec::new();
+            tokio::select! {
+                biased;
+                _ = shutdown.recv(), if !rx.is_closed() => rx.close(),
+                count = rx.recv_many(&mut batch, capacity) => {
+                    if count == 0 {
+                        break;
+                    }
+                    execute(batch).await;
+                }
+                _ = tokio::time::sleep(idle_timeout), if !rx.is_closed() => {
+                    if let Ok(_reservation) = tx.try_reserve_many(capacity) {
+                        rx.close();
+                        break;
+                    }
+                }
+            }
+        }
+        self.remove_if_same(&key, &tx).await;
+    }
+
     /// Removes the key only if it still points to this worker's channel.
     pub async fn remove_if_same(&self, key: &K, tx: &Sender<T>) -> bool {
         self.workers
@@ -1628,10 +1824,28 @@ impl<K: Eq + Hash, T> WorkerRegistry<K, T> {
 mod tests {
     use std::sync::Arc;
     use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::time::Duration;
 
-    use tokio::sync::{Barrier, mpsc};
+    use tokio::sync::{Barrier, broadcast, mpsc};
 
     use crate::worker_registry::WorkerRegistry;
+
+    #[tokio::test]
+    async fn test_submit_retries_after_blocked_send_loses_receiver() {
+        let workers = WorkerRegistry::new();
+        let (old, receiver) = workers.get_or_create(1, 1).await;
+        old.send(1).await.unwrap();
+        let mut replacement = None;
+        {
+            let send = workers.submit(&1, 1, 2, |_, rx| replacement = Some(rx));
+            tokio::pin!(send);
+            assert!(futures::poll!(&mut send).is_pending());
+            drop(receiver);
+            send.await;
+        }
+        assert_eq!(replacement.unwrap().recv().await, Some(2));
+        assert!(!workers.remove_if_same(&1, &old).await);
+    }
 
     #[tokio::test]
     async fn test_live_lookup_uses_read_lock() {
@@ -1689,83 +1903,7 @@ mod tests {
         assert!(registry.get(&"table").await.is_none());
         // Closed entries remain accounted until replacement or explicit removal.
         assert_eq!(1, registry.len().await);
-        let (second, _receiver) = mpsc::channel(1);
-        registry
-            .get_or_insert_with("table", || second.clone())
-            .await;
-        assert!(!registry.remove_if_same(&"table", &first).await);
-        assert!(registry.get(&"table").await.unwrap().same_channel(&second));
-        assert_eq!(1, registry.len().await);
-        assert!(registry.remove_if_same(&"table", &second).await);
-    }
-
-    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    async fn test_concurrent_lookup_initializes_once() {
-        let registry = Arc::new(WorkerRegistry::<_, ()>::new());
-        let barrier = Arc::new(Barrier::new(3));
-        let count = Arc::new(AtomicUsize::new(0));
-        let mut tasks = Vec::new();
-        for _ in 0..2 {
-            let registry = registry.clone();
-            let barrier = barrier.clone();
-            let count = count.clone();
-            tasks.push(tokio::spawn(async move {
-                barrier.wait().await;
-                let mut receiver = None;
-                let tx = registry
-                    .get_or_insert_with(1, || {
-                        count.fetch_add(1, Ordering::Relaxed);
-                        let (tx, rx) = mpsc::channel(1);
-                        receiver = Some(rx);
-                        tx
-                    })
-                    .await;
-                // Keep the newly created receiver alive while both lookups run.
-                barrier.wait().await;
-                (tx, receiver)
-            }));
-        }
-        barrier.wait().await;
-        barrier.wait().await;
-        let first = tasks.remove(0).await.unwrap();
-        let second = tasks.remove(0).await.unwrap();
-        assert!(first.0.same_channel(&second.0));
-        assert_eq!(1, count.load(Ordering::Relaxed));
-        assert_eq!(1, registry.len().await);
-    }
-    #[tokio::test]
-    async fn test_channel_creation_replacement_and_cleanup() {
-        let registry = WorkerRegistry::<_, usize>::new();
-        let (first, receiver) = registry.get_or_create(1, 2).await;
-        let mut receiver = receiver.unwrap();
-        let (reused, absent) = registry.get_or_create(1, 3).await;
-        assert!(absent.is_none());
-        assert!(first.same_channel(&reused));
-        assert_eq!(2, reused.max_capacity());
-        first.send(7).await.unwrap();
-        assert_eq!(Some(7), receiver.recv().await);
-        receiver.close();
-        let (replacement, receiver) = registry.get_or_create(1, 3).await;
-        assert!(receiver.is_some());
-        assert_eq!(3, replacement.max_capacity());
-        assert!(!first.same_channel(&replacement));
-        assert!(!registry.remove_if_same(&1, &first).await);
-        assert!(registry.get(&1).await.unwrap().same_channel(&replacement));
-        assert!(registry.remove_if_same(&1, &replacement).await);
-    }
-
-    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    async fn test_concurrent_channel_creation_returns_one_receiver() {
-        let registry = Arc::new(WorkerRegistry::<_, ()>::new());
-        let barrier = Arc::new(Barrier::new(3));
-        let mut tasks = Vec::new();
-        for _ in 0..2 {
-            let registry = registry.clone();
-            let barrier = barrier.clone();
-            tasks.push(tokio::spawn(async move {
-                barrier.wait().await;
-                let channel = registry.get_or_create(1, 2).await;
-                
+        let (second, _receiver) = mpsc::chann
 ```
 
 
@@ -1774,11 +1912,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11074** (2026-12-09): **test(mito2): run the stale manifest commit test against a second leader**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue. Follows #10234.  ## What's changed and what's your intention?  ### Problem  A conditional manifest delta can be created again after checkpoint cleanup deletes it, so a late write can land on a version that another writer already committed. A commit that can be late lists the checkpoints after it writes and treats one at or above its version as a conflict. `test_stale_commit_on_deleted_delta_name_conflicts` covers this with two engines. But its second engine only committed no-op actions through the manifest manager: it never took the region over and acknowledged no rows. The commit that ends staging also runs this check, and no test exercised it on a deleted name.  ### Change  In the mito2 engine tests:  - **New holder:** in `test_stale_commit_on_deleted_delta_name_conflicts`, the new holder commits the held version with the empty edit of a catchup, and a Leader lease then promotes it. It writes rows, acknowledged in the default durable mode, that stay in the WAL. Two no-op manifest commits follow. The catchup starts no checkpoint, so the second commit's checkpoint is the one that deletes the held version's name. The test asserts that the name exists before these commits and is gone after them. - **Before release:** the test checks the new holder's rows against a table of the expected rows, in any scan order. The rows a
+- **Issue #12022** (2026-12-31): **chore: bump DataFusion for faster planning on wide tables [Backport release/v1.4]**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Backport of #12021, #11846 and #11841 to `release/v1.4`.  ## What's changed and what's your intention?  ### Problem  `release/v1.4` pins an older DataFusion fork revision than `main`, so #12021 does not cherry-pick. Moving to the revision in #12021 also brings the two DataFusion fixes from #11846 and #11841.  ### Change  Bump the DataFusion fork from `3b867ce54` to [`f457a1e26`](https://github.com/GreptimeTeam/datafusion/commit/f457a1e2620a818d908c3e8a61b243754637ccaf). The functional differences between the two revisions are:  - GreptimeTeam/datafusion#54 (#12021): index `DFSchema` field names, so decoding a plan on a wide table is no longer quadratic in the table width. - GreptimeTeam/datafusion#45 (#11846): `percentile_cont` merges every partial state in a batch. - GreptimeTeam/datafusion#48 (#11841): `SELECT DISTINCT` accepts `ORDER BY` on a projected expression.  The `clippy.toml` entries come from #12021. The tests of #11846 and #11841 are included.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | `percentile_cont` on a group that spans regions | Could drop the values of a region | Uses all values | | `SELECT DISTINCT j.a.b AS v FROM t ORDER BY j.a.b` | Planning error | Sorts by `v` | | `SELECT DISTINCT random() AS r FROM t ORDER BY random()` | Sort evaluates a separate call | Sort reuses `r` |  ### Verific
 
-- **Issue #11070** (2026-12-09): **test(sqlness): cover sketch DDL rejection in the default build**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion    ## What's changed and what's your intention?  ### Problem  The default build has no SQLness case for the sketch declarations in #11031.  ### Change  Exercise `CREATE TABLE` separately for HLL, KLL, MG and `index.sketch.time_window`. Record the parser error for each index and the unknown-option error for the window.  ### Verification  The standalone `create_sketch` SQLness case passed on the default build.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.    - [ ] I have written the necessary rustdoc comments. - [x] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge 
+- **Issue #12021** (2026-12-31): **chore: bump DataFusion for faster planning on wide tables**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue.  ## What's changed and what's your intention?  ### Problem  `DFSchema` name lookups scan every field. Decoding the plan of a region request does one lookup per column of the table, so the cost is quadratic in the table width even when the query projects a few columns.  ### Change  - Bump the DataFusion fork from `362f2b84c` to [`f457a1e26`](https://github.com/GreptimeTeam/datafusion/commit/f457a1e2620a818d908c3e8a61b243754637ccaf). It adds one commit, GreptimeTeam/datafusion#54, a backport of apache/datafusion#26630 that indexes field names in schemas with more than 8 fields. - Add `DFSchema` to `ignore-interior-mutability` in `clippy.toml`. It now holds a `OnceLock`, so `mutable_key_type` fires where `Expr` is a hash key. `Hash` and `Eq` do not read the index. `src/flow` has its own `clippy.toml`, which replaces the root one, so the entry is in both.  Median time of `from_substrait_plan` for a projection over an empty table, measured in the DataFusion fork on an Apple M4 Max, two runs each:  | Table columns | Projected columns | `362f2b84c` | With the backport | |---:|---:|---:|---:| | 24 | 4 | 21.9 / 23.5 µs | 18.8 / 21.0 µs | | 1,900 | 4 | 8.6 / 8.3 ms | 0.49 / 0.46 ms | | 9,640 | 4 | 202 / 201 ms | 2.6 / 2.5 ms | | 9,640 | 1,900 | 218 / 217 ms | 4.0 / 4.0 ms |  ### Verification  - `cargo clippy --workspace --all-ta
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1795,1716 +1933,1272 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cc28e3a2` (2026-12-09)
-**Commit Message**: fix: compare stored names exactly when altering or selecting objects (#10995)
+### Incident Patch 1: `7de95c77` (2026-12-31)
+**Commit Message**: fix(meta): clean up what dropped tables leave (#11982)
 
-* fix: compare stored names exactly when altering or selecting objects
+* fix(meta): clean up what dropped tables leave
 
-MODIFY COLUMN ... SET/DROP DEFAULT sent the identifier's rendered form
-(including its delimiters) as the column name, so a request for "X" was
-compared against a stored name that also carried the delimiters; with both
-columns present the wrong one was altered, and otherwise the request was
-rejected as not found. Send the identifier's value instead, as the adjacent
-index operations already do.
+DROP TABLE can't tell whether the regions are gone. A datanode answers before
+it has deleted the files, and answers success for a region that it hasn't
+opened. After a crash in between, the files and the WAL entries of the regions
+stayed for good.
 
-The CLI selected a database case-insensitively and deduplicated/resumed by
-lowercased name, so "Prod" and "prod" could select or overwrite each other.
-Compare exactly and report near-miss candidates in the error.
+DROP TABLE now records a physical mito or metric table before it changes the
+metadata. DroppedTableGc deletes whatever is left of the recorded tables 10 to
+20 minutes later, on the leader metasrv and in standalone mode, and deletes the
+record last.
 
-DDL canonicalisation folded unquoted identifiers with to_lowercase() while the
-query normaliser used to_ascii_lowercase(); for an unquoted non-ASCII spelling
-the two disagreed. Route both through the same function so a name is stored the
-way it will be looked up.
+A metric physical table that logical tables use is rejected before anything
+changes, since a datanode doesn't refuse to drop regions that it hasn't opened.
 
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* fix(cli): keep legacy import checkpoints and schema selection working
+* fix(meta): tell a dropped table from a live one by its name
 
-Deriving the resume path from the exact-cased schema nam
+A drop that fails halfway can move the name of a table but not its info, so
+the cleanup now keeps a recorded table only if its name still belongs to it,
+and deletes the name only if it does.
 
-**File**: `src/cli/src/data.rs` (modified, +151/-1)
+The cleanup runs one table at a time and isn't retried within a round, so a
+datanode that is down can't keep the cleanup of other tables fro
+
+**File**: `config/config.md` (modified, +3/-3)
 ```diff
-@@ -28,12 +28,14 @@ use client::DEFAULT_CATALOG_NAME;
- use common_error::ext::BoxedError;
- use common_telemetry::error;
- 
-+use common_telemetry::warn;
-+
- use crate::Tool;
- use crate::data::export::ExportCommand;
- use crate::data::export_v2::ExportV2Command;
- use crate::data::import::ImportCommand;
- use crate::data::import_v2::ImportV2Command;
--use crate::error::Result;
-+use crate::error::{Result, SchemaNotFoundSnafu};
- 
- pub(crate) const COPY_PATH_PLACEHOLDER: &str = "<PATH/TO/FILES>";
- 
-@@ -82,3 +84,151 @@ fn collect_schema_job_results(
-     }
-     Ok(())
- }
-+
-+/// Resolves a user-requested schema name against the names the target stores.
-+///
-+/// An exact stored name wins silently. Otherwise a *unique* case-insensitive
-+/// match is accepted for compatibility with the pre-exact CLI and returned with
-+/// the warning to log, which names both spellings. Several such matches are
-+/// ambiguous: they are returned as candidates for the caller's "not found"
-+/// error, so no work starts on a guess. `legacy_equal` is the comparator the
-+/// calling surface used before schema names became exact.
-+pub(crate) fn resolve_requested_schema<'a, F>(
-+    schema: &str,
-+    available: &'a [String],
-+    legacy_equal: F,
-+) -> std::result::Result<(&'a String, Option<String>), Vec<String>>
-+where
-+    F: Fn(&str, &str) -> bool,
-+{
-+    if let Some(name) = available.iter().find(|name| name.as_str() == schema) {
-+        return Ok((name, None));
-+    }
-+
-+    let mut legacy_matches = available
-+        .iter()
-+        .filter(|name| legacy_equal(name.as_str(), schema));
-+    let Some(name) = legacy_matches.next() else {
-+        return Err(Vec::new());
-+    };
-+    let mut candidates = vec![name.clone()];
-+    candidates.extend(legacy_matches.cloned());
-+    if candidates.len() > 1 {
-+        return Err(candidates);
-+    }
-+
-+    Ok((
-+        name,
-+        Some(format!(
-+            "Schema '{schema}' not found; using the stored schema '{name}' (legacy case-insensitive match)",
-+        )),
-+    ))
-+}
-+
-+/// Returns the schema in `available` that `schema` refers to, warning when the
-+/// reference came from the legacy case-insensitive match. Nothing is folded for
-+/// identity: the returned name is always the stored spelling.
-+pub(crate) fn select_schema<'a>(
-+    catalog: &str,
-+    schema: &str,
-+    available: &'a [String],
-+) -> Result<&'a String> {
-+    match resolve_requested_schema(schema, available, |stored, requested| {
-+        stored.to_lowercase() == requested.to_lowercase()
-+    }) {
-+        Ok((name, legacy_warning)) => {
-+            if let Some(warning) = legacy_warning {
-+                warn!("{warning}");
-+            }
-+            Ok(name)
-+        }
-+        Err(candidates) => SchemaNotFoundSnafu {
-+            catalog,
-+            schema,
-+            candidates,
-+        }
-+        .fail(),
-+    }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    /// The comparator the v1 CLI used while it folded schema names.
-+    fn legacy_case_comparator(stored: &str, requested: &str) -> bool {
-+        stored.to_lowercase() == requested.to_lowercase()
-+    }
-+
-+    #[test]
-+    fn test_select_schema_matches_exactly() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+
-+        assert_eq!(
-+            "Prod",
-+            select_schema("greptime", "Prod", &available).unwrap()
-+        );
-+        assert_eq!(
-+            "prod",
-+            select_schema("greptime", "prod", &available).unwrap()
-+        );
-+    }
-+
-+    #[test]
-+    fn test_resolve_requested_schema_prefers_the_exact_name_without_warning() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+
-+        let (name, warning) =
-+            resolve_requested_schema("Prod", &available, legacy_case_comparator).unwrap();
-+
-+        assert_eq!("Prod", name);
-+        assert_eq!(None, warning);
-+    }
-+
-+    #[test]
-+    fn test_resolve_requested_schema_accepts_a_unique_legacy_match_with_warning() {
-+        let available = vec!["prod".to_string()];
-+
-+        let (name, warning) =
-+            resolve_requested_schema("PROD", &available, legacy_case_comparator).unwrap();
-+
-+        assert_eq!("prod", name);
-+        let warning = warning.expect("a legacy match must be reported");
-+        assert!(warning.contains("PROD"), "{warning}");
-+        assert!(warning.contains("'prod'"), "{warning}");
-+    }
-+
-+    #[test]
-+    fn test_resolve_requested_schema_rejects_an_ambiguous_legacy_match() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+
-+        let candidates =
-+            resolve_requested_schema("PROD", &available, legacy_case_comparator).unwrap_err();
-+
-+        assert_eq!(vec!["Prod".to_string(), "prod".to_string()], candidates);
-+    }
-+
-+    #[test]
-+    fn test_select_schema_errors_on_an_ambiguous_legacy_match() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+
-+        let error = select_schema("greptime", "PROD", &available)
-+            .
+@@ -136,7 +136,7 @@
+ | `wal.flush_interval` | String | `100ms` | The interval of flushing buffered entries to the object store, at least `10ms`, defaults to `100ms`.<br/>Each non-empty timer-triggered flush creates one object, and a batch that reaches `max_batch_bytes` is flushed immediately, so the batch seals on size only when the admitted bytes reach `max_batch_bytes` before the next timer tick; otherwise it seals on the timer, or in `durable` mode earlier, see `durable_batch_wait`.<br/>When writes are sparse, a shorter interval lowers the acknowledgement latency of `durable` appends and raises the number of object requests: timer-triggered sealing creates at most one object per interval per node, and in `enqueued` mode the backlog thresholds can seal earlier. An `enqueued` append does not wait for its batch to seal once it is admitted, but the backlog thresholds can delay admission.<br/>**It's only used when the provider is `experimental_object_store`**. |
+ | `wal.durable_batch_wait` | String | `6250us` | How long after its first append a batch may seal in `durable` mode, ahead of `flush_interval`, defaults to `6250us`.<br/>It must be greater than 0 and at most `flush_interval`. At `flush_interval` no batch seals early, whatever `durable_batch_wait_adaptive` says.<br/>A batch seals early only while the creates in flight and the sealed batches not indexed yet are each fewer than `max_in_flight_creates`, and only if neither its size nor the timer seals it first. Sealing early can raise the throughput of writers that wait for each acknowledgement, and it can create more objects, so more object requests.<br/>**It's only used when the provider is `experimental_object_store` and `ack_mode` is `durable`**. |
+ | `wal.durable_batch_wait_adaptive` | Bool | `true` | Whether tests at run time decide if batches may seal after `durable_batch_wait`, defaults to `true`.<br/>- `true`: the WAL compares the rate of appended bytes with and without early sealing in short tests. Batches may seal early during about half of each test. Each comparison uses two rates: both leave out the 100 ms with the most bytes on each side, and one also caps other large bursts, so they can differ from the total bytes per second. Early sealing switches on only after a test in which the same rate was more than 1.15 times as high with it in three comparisons, and then stays on for 8 to 64 seconds until the next test.<br/>- `false`: batches may seal after `durable_batch_wait` at any time, within the limits described there, whether or not that raises the throughput.<br/>The gauge `greptime_logstore_object_store_wal_early_seal_allowed` counts the WALs that currently allow batches to seal early, and `greptime_logstore_object_store_wal_early_seal_testing` the WALs that are running a test.<br/>**It's only used when the provider is `experimental_object_store` and `ack_mode` is `durable`**. |
+-| `wal.compress_segments` | Bool | `true` | Whether the segments of WAL objects are compressed with LZ4, defaults to `true`.<br/>- `true`: objects are written in format version 2, and a segment of 8 KiB to 16 MiB is compressed if that leaves at most 85% of its length. The first start already writes an object of version 2. From then on, versions without this option do not open the WAL, even if nothing else was written.<br/>- `false`: objects are written in format version 1, uncompressed. Of the versions without this option, v1.4.0 pre-releases from v1.4.0-beta.1 on and nightly builds from v1.4.0-nightly-20261012 on read it. Releases up to v1.3.3 do not run with this provider.<br/>Objects of both format versions are read whatever this says.<br/>Set it to `false` from the first start of an upgraded datanode while a datanode of a version without this option may still read its WAL.<br/>To go back to a version without this option:<br/>1. Stop the instance cleanly and restart it with `false`. The log line `Opened object store WAL under <path> at epoch <epoch>, start object <sequence>` names the path of the WAL and the first object of version 1. The path is relative to the root of the storage that holds the WAL: its `root` option, or `data_home` for local files. A listing of the path without that root shows no objects, which does not mean that none are left.<br/>2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.<br/>3. Stop the instance and check every object that is left
 ```
 
-**File**: `src/cli/src/data/export.rs` (modified, +6/-12)
+**File**: `config/datanode.example.toml` (modified, +1/-1)
 ```diff
-@@ -31,11 +31,11 @@ use crate::data::schema_export::append_schema_ddl;
- use crate::data::storage_export::{
-     AzblobBackend, FsBackend, GcsBackend, OssBackend, S3Backend, StorageExport, StorageType,
- };
--use crate::data::{COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database};
--use crate::database::{DatabaseClient, parse_proxy_opts};
--use crate::error::{
--    EmptyResultSnafu, Error, OpenDalSnafu, OutputDirNotSetSnafu, Result, SchemaNotFoundSnafu,
-+use crate::data::{
-+    COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database, select_schema,
- };
-+use crate::database::{DatabaseClient, parse_proxy_opts};
-+use crate::error::{EmptyResultSnafu, Error, OpenDalSnafu, OutputDirNotSetSnafu, Result};
- use crate::{Tool, database};
+@@ -280,7 +280,7 @@ overwrite_entry_start_id = false
+ ## 2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.
+ ## 3. Stop the instance and check every object that is left, also those above the start object, since an upload from before a crash can arrive late. Bytes 8 and 9 of an object, counted from 0, are its format version: `00 01` or `00 02`. If one is `00 02`, start the newer version with `false` again and repeat from step 2.
+ ## 4. Remove this option if the older version starts with `--strict`, which rejects it, and start the older version.
+-## A region that is never released keeps its objects for good, for example one whose table was dropped during a crash (#9577). No flush reaches it, so the older version cannot open this WAL.
++## A region that is never released keeps its objects for good, for example one whose database was dropped during a crash, or whose table was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
+ ## **It's only used when the provider is `experimental_object_store`**.
+ #+ compress_segments = true
  
- type TableReference = (String, String, String);
-@@ -219,14 +219,8 @@ impl Export {
-         };
- 
-         // Check if the schema exists
--        db_names
--            .into_iter()
--            .find(|db_name| db_name.to_lowercase() == schema.to_lowercase())
--            .map(|name| vec![name])
--            .context(SchemaNotFoundSnafu {
--                catalog: &self.catalog,
--                schema,
--            })
-+        let name = select_schema(&self.catalog, schema, &db_names)?;
-+        Ok(vec![name.clone()])
-     }
- 
-     /// Iterate over all db names.
 ```
 
-**File**: `src/cli/src/data/export_v2/command.rs` (modified, +492/-65)
+**File**: `config/metasrv.example.toml` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,7 @@ use std::time::Duration;
- use async_trait::async_trait;
- use clap::{Parser, Subcommand};
- use common_error::ext::BoxedError;
--use common_telemetry::info;
-+use common_telemetry::{info, warn};
- use serde_json::Value;
- use snafu::ResultExt;
+@@ -433,7 +433,7 @@ interval = "10m"
  
-@@ -31,16 +31,17 @@ use crate::data::export_v2::coordinator::{ExportDataOptions, export_data};
- use crate::data::export_v2::error::{
-     ChunkTimeWindowRequiresBoundsSnafu, DatabaseSnafu, IoSnafu, ManifestVersionMismatchSnafu,
-     MetricExportRequiresParquetSnafu, Result, ResumeConfigMismatchSnafu,
--    SchemaOnlyArgsNotAllowedSnafu, SchemaOnlyModeMismatchSnafu, SnapshotVerifyFailedSnafu,
--    UnexpectedValueTypeSnafu,
-+    SchemaOnlyArgsNotAllowedSnafu, SchemaOnlyModeMismatchSnafu, SchemaPathCollisionSnafu,
-+    SnapshotVerifyFailedSnafu, UnexpectedValueTypeSnafu,
- };
- use crate::data::export_v2::extractor::SchemaExtractor;
- use crate::data::export_v2::manifest::{
-     ChunkMeta, ChunkStatus, DataFormat, MANIFEST_FILE, MANIFEST_VERSION, Manifest, TimeRange,
- };
--use crate::data::export_v2::schema::{DDL_DIR, SCHEMA_DIR, SCHEMAS_FILE};
--use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema};
-+use crate::data::export_v2::schema::{DDL_DIR, SCHEMA_DIR, SCHEMAS_FILE, SchemaSnapshot};
-+use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema, encode_path_segment};
- use crate::data::progress::{ProgressMode, build_progress_reporter};
-+use crate::data::resolve_requested_schema;
- use crate::data::schema_export::append_schema_ddl;
- use crate::data::snapshot_storage::{
-     OpenDalStorage, SnapshotStorage, validate_snapshot_uri, validate_uri,
-@@ -486,76 +487,96 @@ impl ExportCreate {
-         // 1. Check if snapshot exists
-         let exists = self.storage.exists().await?;
- 
--        if exists {
--            if self.config.force {
--                info!("Deleting existing snapshot (--force)");
--                self.storage.delete_snapshot().await?;
--            } else {
--                // Resume mode - read existing manifest
--                let mut manifest = self.storage.read_manifest().await?;
--
--                // Check version compatibility
--                if manifest.validate_layout().is_err() {
--                    return ManifestVersionMismatchSnafu {
--                        expected: MANIFEST_VERSION,
--                        found: manifest.version,
--                    }
--                    .fail();
--                }
-+        if exists && !self.config.force {
-+            // Resume mode - read existing manifest
-+            let mut manifest = self.storage.read_manifest().await?;
- 
--                validate_resume_config(&manifest, &self.config)?;
--                if manifest.is_packed() {
--                    require_metric_export_format(manifest.format)?;
--                    self.database_client
--                        .require_packed_export()
--                        .await
--                        .context(DatabaseSnafu)?;
-+            // Check version compatibility
-+            if manifest.validate_layout().is_err() {
-+                return ManifestVersionMismatchSnafu {
-+                    expected: MANIFEST_VERSION,
-+                    found: manifest.version,
-                 }
-+                .fail();
-+            }
- 
--                info!(
--                    "Resuming existing snapshot: {} (completed: {}/{} chunks)",
--                    manifest.snapshot_id,
--                    manifest.completed_count(),
--                    manifest.chunks.len()
--                );
-+            validate_resume_config(&manifest, &self.config)?;
-+            if manifest.is_packed() {
-+                require_metric_export_format(manifest.format)?;
-+                self.database_client
-+                    .require_packed_export()
-+                    .await
-+                    .context(DatabaseSnafu)?;
-+            }
- 
--                if manifest.is_complete() {
--                    info!("Snapshot is already complete");
--                    return Ok(());
--                }
-+            info!(
-+                "Resuming existing snapshot: {} (completed: {}/{} chunks)",
-+                manifest.snapshot_id,
-+                manifest.completed_count(),
-+                manifest.chunks.len()
-+            );
- 
--                if manifest.schema_only {
--                    return Ok(());
--                }
-+            if manifest.is_complete() {
-+                info!("Snapshot is already complete");
-+                return Ok(());
-+            }
- 
--                let progress = build_progress_reporter(self.config.progress);
--                export_data(
--                    self.storage.as_ref(),
--                    &self.database_client,
--                    &mut manifest,
--                    ExportDataOptions {
--                        snapshot_uri: &self.config.snapshot_uri,
--                        storage_config: &self.config.storage_config,
--                        parallelism: self.config.parallelism,
-
+ [gc]
+ ## Whether GC is enabled. Default to false. Need to be the same with datanode's `mito.gc.enable`
+-## If set to false, no GC will be performed
++## If set to false, GC only deletes what is left of dropped tables
+ enable = false
+ ## Cooldown period between GC operations on the same region.
+ gc_cooldown_period = "5m"
 ```
 
-**File**: `src/cli/src/data/export_v2/error.rs` (modified, +15/-1)
+**File**: `config/standalone.example.toml` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,8 @@ use common_macro::stack_trace_debug;
- use object_store::error::retry_hint_from_opendal_error;
- use snafu::{Location, Snafu};
+@@ -507,7 +507,7 @@ overwrite_entry_start_id = false
+ ## 2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.
+ ## 3. Stop the instance and check every object that is left, also those above the start object, since an upload from before a crash can arrive late. Bytes 8 and 9 of an object, counted from 0, are its format version: `00 01` or `00 02`. If one is `00 02`, start the newer version with `false` again and repeat from step 2.
+ ## 4. Remove this option if the older version starts with `--strict`, which rejects it, and start the older version.
+-## A region that is never released keeps its objects for good, for example one whose table was dropped during a crash (#9577). No flush reaches it, so the older version cannot open this WAL.
++## A region that is never released keeps its objects for good, for example one whose database was dropped during a crash, or whose table was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
+ ## **It's only used when the provider is `experimental_object_store`**.
+ #+ compress_segments = true
  
-+use crate::error::schema_candidates_hint;
-+
- #[derive(Snafu)]
- #[snafu(visibility(pub))]
- #[stack_trace_debug]
-@@ -38,6 +40,13 @@ pub enum Error {
-         location: Location,
-     },
- 
-+    #[snafu(display("Schema paths collide: {}", details))]
-+    SchemaPathCollision {
-+        details: String,
-+        #[snafu(implicit)]
-+        location: Location,
-+    },
-+
-     #[snafu(display("Unsupported storage scheme: {}", scheme))]
-     UnsupportedScheme {
-         scheme: String,
-@@ -167,10 +176,14 @@ pub enum Error {
-         location: Location,
-     },
- 
--    #[snafu(display("Schema '{}' not found in catalog '{}'", schema, catalog))]
-+    #[snafu(display(
-+        "Schema '{schema}' not found in catalog '{catalog}'{}",
-+        schema_candidates_hint(candidates)
-+    ))]
-     SchemaNotFound {
-         catalog: String,
-         schema: String,
-+        candidates: Vec<String>,
-         #[snafu(implicit)]
-         location: Location,
-     },
-@@ -219,6 +232,7 @@ impl ErrorExt for Error {
-         match self {
-             Error::MetricExportRequiresParquet { .. }
-             | Error::InvalidUri { .. }
-+            | Error::SchemaPathCollision { .. }
-             | Error::UnsupportedScheme { .. }
-             | Error::SchemaOnlyModeMismatch { .. }
-             | Error::ResumeConfigMismatch { .. }
 ```
 
-**File**: `src/cli/src/data/export_v2/extractor.rs` (modified, +63/-19)
+**File**: `src/cmd/src/standalone.rs` (modified, +13/-1)
 ```diff
-@@ -18,13 +18,15 @@
- 
- use std::collections::{HashMap, HashSet};
- 
-+use common_telemetry::warn;
- use serde_json::Value;
- use snafu::ResultExt;
- 
- use crate::data::export_v2::error::{
-     DatabaseSnafu, EmptyResultSnafu, Result, SchemaNotFoundSnafu, UnexpectedValueTypeSnafu,
- };
- use crate::data::export_v2::schema::{SchemaDefinition, SchemaSnapshot};
-+use crate::data::resolve_requested_schema;
- use crate::data::sql::escape_sql_literal;
- use crate::database::DatabaseClient;
- 
-@@ -86,7 +88,7 @@ impl<'a> SchemaExtractor<'a> {
-     /// Validates that all specified schemas exist.
-     async fn validate_schemas(&self, schemas: &[String]) -> Result<Vec<String>> {
-         let all_schemas = self.get_all_schemas().await?;
--        dedupe_canonicalized_schemas(schemas, &all_schemas, self.catalog)
-+        select_schemas(schemas, &all_schemas, self.catalog)
-     }
- 
-     /// Extracts schema (database) definition.
-@@ -103,6 +105,7 @@ impl<'a> SchemaExtractor<'a> {
-             return SchemaNotFoundSnafu {
-                 catalog: self.catalog,
-                 schema,
-+                candidates: Vec::new(),
-             }
-             .fail();
-         }
-@@ -180,25 +183,38 @@ fn parse_quoted_option_line(line: &str) -> Option<(String, String)> {
-     Some((key.to_string(), value.to_string()))
- }
- 
--fn dedupe_canonicalized_schemas(
-+fn select_schemas(
-     requested: &[String],
-     available: &[String],
-     catalog: &str,
- ) -> Result<Vec<String>> {
--    let mut canonicalized = Vec::new();
-+    let mut selected = Vec::new();
-     let mut seen = HashSet::new();
- 
-     for schema in requested {
--        let Some(canonical) = available.iter().find(|s| s.eq_ignore_ascii_case(schema)) else {
--            return SchemaNotFoundSnafu { catalog, schema }.fail();
--        };
--
--        if seen.insert(canonical.to_ascii_lowercase()) {
--            canonicalized.push(canonical.clone());
-+        match resolve_requested_schema(schema, available, |stored, requested| {
-+            stored.eq_ignore_ascii_case(requested)
-+        }) {
-+            Ok((name, legacy_warning)) => {
-+                if let Some(warning) = legacy_warning {
-+                    warn!("{warning}");
-+                }
-+                if seen.insert(name.clone()) {
-+                    selected.push(name.clone());
-+                }
-+            }
-+            Err(candidates) => {
-+                return SchemaNotFoundSnafu {
-+                    catalog,
-+                    schema,
-+                    candidates,
-+                }
-+                .fail();
-+            }
-         }
-     }
- 
--    Ok(canonicalized)
-+    Ok(selected)
- }
- 
- #[cfg(test)]
-@@ -238,17 +254,45 @@ mod tests {
-     }
- 
-     #[test]
--    fn test_dedupe_canonicalized_schemas() {
--        let available = vec!["public".to_string(), "test_db".to_string()];
--        let requested = vec![
--            "PUBLIC".to_string(),
--            "public".to_string(),
--            "Test_Db".to_string(),
-+    fn test_select_schemas_matches_exactly() {
-+        let available = vec![
-+            "Prod".to_string(),
-+            "prod".to_string(),
-+            "test_db".to_string(),
-         ];
-+        let requested = vec!["prod".to_string(), "Prod".to_string(), "prod".to_string()];
-+
-+        let selected =
-+            select_schemas(&requested, &available, "greptime").expect("schemas should be selected");
-+
-+        assert_eq!(selected, vec!["prod", "Prod"]);
-+    }
-+
-+    #[test]
-+    fn test_select_schemas_accepts_a_unique_legacy_match() {
-+        let available = vec![
-+            "Prod".to_string(),
-+            "prod".to_string(),
-+            "test_db".to_string(),
-+        ];
-+        let requested = vec!["Test_DB".to_string()];
-+
-+        let selected = select_schemas(&requested, &available, "greptime")
-+            .expect("a unique legacy match is accepted");
-+
-+        assert_eq!(selected, vec!["test_db"]);
-+    }
-+
-+    #[test]
-+    fn test_select_schemas_rejects_an_ambiguous_legacy_match() {
-+        let available = vec!["Prod".to_string(), "prod".to_string()];
-+        let requested = vec!["PROD".to_string()];
- 
--        let canonicalized = dedupe_canonicalized_schemas(&requested, &available, "greptime")
--            .expect("schemas should be canonicalized");
-+        let error = select_schemas(&requested, &available, "greptime")
-+            .expect_err("an ambiguous match must not be guessed")
-+            .to_string();
- 
--        assert_eq!(canonicalized, vec!["public", "test_db"]);
-+        assert!(error.contains("PROD"), "{error}");
-+        assert!(error.contains("Prod, prod"), "{error}");
-     }
- }
-```
-
-**File**: `src/cli/src/data/import.rs` (modified, +7/-11)
-```diff
-@@ -21,13 +21,15 @@ use clap::{Parser, ValueEnum};
- use common_catalog::consts::DEFAULT_SCHEMA_NAME;
- use common_error::ext::BoxedError;
- use common_telemetry::{info, warn};
--use snafu::{OptionExt, ResultExt, ensure};
-+use snafu::{ResultExt, ensure};
- use tokio::sync::Semaphore;
- use tokio::time::Instant;
- 
--use crate::data::{COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database};
-+use crate::data::{
-+    COPY_PATH_PLACEHOLDER, collect_schema_job_results, default_database, select_schema,
-+};
- use crate::database::{DatabaseClient, parse_proxy_opts};
--use crate::error::{Error, FileIoSnafu, InvalidArgumentsSnafu, Result, SchemaNotFoundSnafu};
-+use crate::error::{Error, FileIoSnafu, InvalidArgumentsSnafu, Result};
- use crate::{Tool, database};
- 
- #[derive(Debug, Default, Clone, ValueEnum)]
-@@ -196,14 +198,8 @@ impl Import {
-         };
- 
-         // Check if the schema exists
--        db_names
--            .into_iter()
--            .find(|db_name| db_name.to_lowercase() == schema.to_lowercase())
--            .map(|name| vec![name])
--            .context(SchemaNotFoundSnafu {
--                catalog: &self.catalog,
--                schema,
--            })
-+        let name = select_schema(&self.catalog, schema, &db_names)?;
-+        Ok(vec![name.clone()])
-     }
- 
-     // Get all database names in the input directory.
-```
-
-**File**: `src/cli/src/data/import_v2/command.rs` (modified, +392/-44)
-```diff
-@@ -21,7 +21,7 @@ use std::time::Duration;
- use async_trait::async_trait;
- use clap::Parser;
- use common_error::ext::BoxedError;
--use common_telemetry::info;
-+use common_telemetry::{info, warn};
- use snafu::{OptionExt, ResultExt};
- 
- use crate::Tool;
-@@ -38,9 +38,10 @@ use crate::data::import_v2::error::{
-     SnapshotStorageSnafu,
- };
- use crate::data::import_v2::executor::{DdlExecutor, DdlStatement};
--use crate::data::import_v2::state::{ImportTaskKey, default_state_path};
-+use crate::data::import_v2::state::{ImportTaskKey, default_state_path, legacy_default_state_path};
- use crate::data::path::{data_dir_for_schema_chunk, ddl_path_for_schema};
- use crate::data::progress::{ProgressMode, build_progress_reporter};
-+use crate::data::resolve_requested_schema;
- use crate::data::snapshot_storage::{OpenDalStorage, SnapshotStorage, validate_uri};
- use crate::database::{DatabaseClient, parse_proxy_opts};
- 
-@@ -153,24 +154,42 @@ impl ImportV2Command {
-     }
- }
- 
--/// Resolves the import resume state file path. When `override_path` is set it is
--/// used verbatim; otherwise the stable default under `~/.greptime/import_state`
--/// is derived from the import identity.
--fn resolve_state_path(
-+/// Checkpoint paths an import may find.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+struct StatePaths {
-+    /// The checkpoint this run reads or creates.
-+    path: PathBuf,
-+    /// The default path the folding CLI derived, when it differs. Only set for
-+    /// default-path imports: `--state-path` selects a file.
-+    legacy_path: Option<PathBuf>,
-+}
-+
-+/// Resolves the import resume state file paths. When `override_path` is set it
-+/// selects the file verbatim and no legacy candidate is considered; otherwise
-+/// the stable default under `~/.greptime/import_state` is derived from the
-+/// import identity, and so is the legacy default so that a checkpoint written
-+/// by the folding CLI can be refused instead of missed.
-+fn resolve_state_paths(
-     override_path: Option<&Path>,
-     snapshot_id: &str,
-     target_addr: &str,
-     catalog: &str,
-     schemas: &[String],
--) -> Result<PathBuf> {
-+) -> Result<StatePaths> {
-     if let Some(path) = override_path {
--        return Ok(path.to_path_buf());
-+        return Ok(StatePaths {
-+            path: path.to_path_buf(),
-+            legacy_path: None,
-+        });
-     }
--    default_state_path(snapshot_id, target_addr, catalog, schemas).context(
-+    let path = default_state_path(snapshot_id, target_addr, catalog, schemas).context(
-         ImportStatePathUnavailableSnafu {
-             snapshot_id: snapshot_id.to_string(),
-         },
--    )
-+    )?;
-+    let legacy_path = legacy_default_state_path(snapshot_id, target_addr, catalog, schemas)
-+        .filter(|legacy| *legacy != path);
-+    Ok(StatePaths { path, legacy_path })
- }
- 
- fn parse_task_parallelism(value: &str) -> std::result::Result<usize, String> {
-@@ -296,7 +315,7 @@ impl Import {
-         };
- 
-         let mut resume_session = if !data_tasks.is_empty() {
--            let state_path = resolve_state_path(
-+            let state_paths = resolve_state_paths(
-                 self.state_path.as_deref(),
-                 &manifest.snapshot_id.to_string(),
-                 self.database_client.addr(),
-@@ -309,7 +328,8 @@ impl Import {
-                     target_addr: self.database_client.addr().to_string(),
-                     catalog: self.catalog.clone(),
-                     schemas: schemas_to_import.clone(),
--                    state_path,
-+                    state_path: state_paths.path,
-+                    legacy_state_path: state_paths.legacy_path,
-                     tasks: data_tasks,
-                     task_parallelism: self.task_parallelism,
-                 })
-@@ -564,27 +584,32 @@ fn canonicalize_schema_filter(
-     filter: &[String],
-     manifest_schemas: &[String],
- ) -> Result<Vec<String>> {
--    let mut canonicalized = Vec::new();
-+    let mut selected = Vec::new();
-     let mut seen = HashSet::new();
- 
-     for schema in filter {
--        let canonical = manifest_schemas
--            .iter()
--            .find(|candidate| candidate.eq_ignore_ascii_case(schema))
--            .cloned()
--            .ok_or_else(|| {
--                SchemaNotInSnapshotSnafu {
-+        match resolve_requested_schema(schema, manifest_schemas, |stored, requested| {
-+            stored.eq_ignore_ascii_case(requested)
-+        }) {
-+            Ok((name, legacy_warning)) => {
-+                if let Some(warning) = legacy_warning {
-+                    warn!("{warning}");
-+                }
-+                if seen.insert(name.clone()) {
-+                    selected.push(name.clone());
-+                }
-+            }
-+            Err(candidates) => {
-+                return SchemaNotInSnapshotSnafu {
-                     schema: schema.clone(),
-+                    candidates,
-                 }
--                .build()
--            })?;
--
--        if seen.insert(canonical.to_ascii_lowercase()) {
--            canon
-```
-
-**File**: `src/cli/src/data/import_v2/coordinator.rs` (modified, +39/-1)
-```diff
-@@ -20,10 +20,12 @@ use async_trait::async_trait;
- use common_telemetry::{info, warn};
- use futures::StreamExt;
- use futures::stream::FuturesUnordered;
-+use snafu::ResultExt;
- 
- use crate::data::export_v2::manifest::{ChunkMeta, ChunkStatus};
- use crate::data::import_v2::error::{
--    Error, ImportStateDdlIncompleteSnafu, ImportStateMismatchSnafu, Result,
-+    Error, ImportStateDdlIncompleteSnafu, ImportStateIoSnafu, ImportStateMismatchSnafu,
-+    LegacyCheckpointSnafu, Result,
- };
- use crate::data::import_v2::state::{
-     ImportState, ImportStateLockGuard, ImportTaskKey, ImportTaskStatus, canonical_schema_selection,
-@@ -45,6 +47,9 @@ pub(crate) struct ImportResumeConfig {
-     pub(crate) catalog: String,
-     pub(crate) schemas: Vec<String>,
-     pub(crate) state_path: PathBuf,
-+    /// Default checkpoint path the folding CLI derived, set only for
-+    /// default-path imports and only when it differs from `state_path`.
-+    pub(crate) legacy_state_path: Option<PathBuf>,
-     pub(crate) tasks: Vec<ImportTaskKey>,
-     /// Number of data tasks to run concurrently. `1` preserves serial behavior.
-     pub(crate) task_parallelism: usize,
-@@ -54,6 +59,9 @@ pub(crate) struct ImportResumeSession {
-     config: ImportResumeConfig,
-     state: ImportState,
-     lock: ImportStateLockGuard,
-+    /// Held so a concurrent old CLI cannot start on the legacy default path
-+    /// while this restore runs. The legacy checkpoint itself is never adopted.
-+    _legacy_lock: Option<ImportStateLockGuard>,
- }
- 
- impl ImportResumeSession {
-@@ -102,6 +110,17 @@ pub(crate) async fn prepare_import_resume(
-     // status lookups use linear `find()` and only ever see the first match.
-     validate_config_tasks(&config)?;
- 
-+    // Refuse a legacy checkpoint before creating fresh state or executing any
-+    // DDL/COPY. Its identity folds the schema selection, so a restore that is
-+    // interrupted under the old CLI is not found under the exact path and would
-+    // otherwise restart and re-copy already-committed chunks. This format
-+    // carries no table identity, so a folded match can never be adopted - the
-+    // checkpoint must be finished by the CLI that wrote it.
-+    let legacy_lock = match &config.legacy_state_path {
-+        Some(path) => Some(acquire_legacy_checkpoint(path)?),
-+        None => None,
-+    };
-+
-     let lock = try_acquire_import_state_lock(&config.state_path)?;
-     let state = match load_import_state(&config.state_path).await? {
-         Some(loaded) => {
-@@ -130,9 +149,26 @@ pub(crate) async fn prepare_import_resume(
-         config,
-         state,
-         lock,
-+        _legacy_lock: legacy_lock,
-     })
- }
- 
-+/// Takes the legacy checkpoint's lock and refuses to continue if anything is
-+/// there, including when both the exact and the legacy file exist: one is not
-+/// picked over the other. The lock is taken first so a concurrent old-CLI
-+/// restore surfaces as lock contention instead of a missing file, and any I/O
-+/// error except not-found is surfaced rather than read as "fresh".
-+fn acquire_legacy_checkpoint(path: &Path) -> Result<ImportStateLockGuard> {
-+    let lock = try_acquire_import_state_lock(path)?;
-+    match std::fs::symlink_metadata(path) {
-+        Ok(_) => LegacyCheckpointSnafu.fail(),
-+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(lock),
-+        Err(source) => Err(source).context(ImportStateIoSnafu {
-+            path: path.display().to_string(),
-+        }),
-+    }
-+}
-+
- #[cfg(test)]
- pub(crate) async fn import_with_resume_session<E>(
-     session: ImportResumeSession,
-@@ -157,6 +193,7 @@ where
-         config,
-         mut state,
-         lock,
-+        ..
-     } = session;
- 
-     // The state machine requires DDL to be explicitly marked completed before
-@@ -624,6 +661,7 @@ mod tests {
-             catalog: "greptime".to_string(),
-             schemas: vec!["public".to_string(), "analytics".to_string()],
-             state_path: path,
-+            legacy_state_path: None,
-             tasks,
-             task_parallelism,
-         }
-```
-
----
-
-### Incident Patch 2: `fe38f5f4` (2026-12-09)
-**Commit Message**: fix(meta): use byte ranges for RDS key prefixes (#11068)
-
-* fix(meta): use byte ranges for RDS key prefixes
-
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* test(meta): cover unbounded KV prefixes
-
-Verify that an empty prefix returns the full key range and that an all-0xff prefix returns only its matching binary keys.
-
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* refactor(meta): share RDS range templates
-
-Move the identical range classification, parameter binding, and template selection into the common RDS module. Keep the backend-specific SQL and metric labels unchanged.
-
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* docs(meta): clarify election prefix bounds
-
-Document the non-empty UTF-8 prefix contract and the fixed slash-terminated suffix on production candidate roots.
-
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* docs(meta): align MySQL election parameter comments
-
-Use the same positional notation as the neighboring lease queries. Keep the MySQL placeholders and bind order unchanged.
-
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* test(meta): pin RDS range classifications
-
-Cover the five metric labels without a database, including a shortened prefix end and reversed b
-
-**File**: `src/common/meta/src/election/rds/mysql.rs` (modified, +20/-4)
-```diff
-@@ -37,6 +37,7 @@ use crate::error::{
-     MySqlExecutionSnafu, Result, SerializeToJsonSnafu, SqlExecutionTimeoutSnafu, UnexpectedSnafu,
- };
- use crate::key::{CANDIDATES_ROOT, ELECTION_KEY};
-+use crate::util;
- 
- /// Builds a [`Query`] from a dynamic SQL template.
- ///
-@@ -81,7 +82,8 @@ struct ElectionSqlSet {
-     // SQL to get all values with expire time with the given key prefix.
-     //
-     // Parameters:
--    // `$1`: key prefix like 'prefix%'
-+    // `$1`: key prefix (inclusive)
-+    // `$2`: prefix end key (exclusive)
-     //
-     // Returns:
-     // column 0: value,
-@@ -154,7 +156,7 @@ impl<'a> ElectionSqlFactory<'a> {
- 
-     fn get_value_with_lease_by_prefix_sql(&self) -> String {
-         format!(
--            r#"SELECT v, DATE_FORMAT(NOW(4), '%Y-%m-%d %T.%f') FROM `{}` WHERE k LIKE ?"#,
-+            r#"SELECT v, DATE_FORMAT(NOW(4), '%Y-%m-%d %T.%f') FROM `{}` WHERE k >= ? AND k < ?"#,
-             self.table_name
-         )
-     }
-@@ -733,13 +735,20 @@ impl MySqlElection {
-     }
- 
-     /// Returns all values and expire time with the given key prefix. Also returns the current time.
-+    ///
-+    /// The prefix must be non-empty. Since UTF-8 contains no `0xff` bytes,
-+    /// the end key is finite. Candidate roots include the `/`-terminated
-+    /// [`CANDIDATES_ROOT`].
-     async fn get_value_with_lease_by_prefix(
-         &self,
-         key_prefix: &str,
-         executor: &mut Executor<'_>,
-     ) -> Result<(Vec<(String, Timestamp)>, Timestamp)> {
--        let key_prefix = format!("{}%", key_prefix).as_bytes().to_vec();
--        let query = template_query(&self.sql_set.get_value_with_lease_by_prefix).bind(key_prefix);
-+        let key_prefix = key_prefix.as_bytes();
-+        let range_end = util::get_prefix_end_key(key_prefix);
-+        let query = template_query(&self.sql_set.get_value_with_lease_by_prefix)
-+            .bind(key_prefix)
-+            .bind(range_end);
-         let res = executor
-             .query(query, &self.sql_set.get_value_with_lease_by_prefix)
+@@ -37,7 +37,9 @@ use common_meta::ddl::flow_meta::FlowMetadataAllocator;
+ use common_meta::ddl::table_meta::TableMetadataAllocator;
+ use common_meta::ddl::{DdlContext, NoopRegionFailureDetectorControl};
+ use common_meta::ddl_manager::{DdlManager, DdlManagerConfiguratorRef, DdlManagerRef};
++use common_meta::dropped_table_gc::DroppedTableGc;
+ use common_meta::key::flow::FlowMetadataManager;
++use common_meta::key::runtime_switch::RuntimeSwitchManager;
+ use common_meta::key::{TableMetadataManager, TableMetadataManagerRef};
+ use common_meta::kv_backend::{ClosableKvBackendRef, KvBackendRef};
+ use common_meta::node_manager::{FlownodeRef, NodeManagerRef};
+@@ -224,6 +226,7 @@ pub struct Instance {
+     frontend: Frontend,
+     flownode: FlownodeInstance,
+     procedure_manager: ProcedureManagerRef,
++    dropped_table_gc: DroppedTableGc,
+     leader_services_controller: Box<dyn StandaloneLeaderServicesController>,
+     leader_services_context: LeaderServicesContext,
+     /// Closed last on shutdown, see [ClosableKvBackend](common_meta::kv_backend::ClosableKvBackend).
+@@ -262,6 +265,7 @@ impl BuiltinApp for Instance {
+         self.leader_services_controller
+             .start(self.leader_services_context.clone())
              .await?;
-@@ -1120,6 +1129,13 @@ mod tests {
-                 .unwrap();
-         }
++        self.dropped_table_gc.start();
  
-+        // The old `LIKE 'test_key%'` predicate also matched this key.
-+        let res = mysql_election
-+            .put_value_with_lease("test-key_0", &value, 10, &mut executor)
-+            .await
-+            .unwrap();
-+        assert!(res);
-+
-         let key_prefix = "test_key".to_string();
-         let (res, _) = mysql_election
-             .get_value_with_lease_by_prefix(&key_prefix, &mut executor)
-```
-
-**File**: `src/common/meta/src/election/rds/postgres.rs` (modified, +21/-4)
-```diff
-@@ -36,6 +36,7 @@ use crate::error::{
-     UnexpectedSnafu,
- };
- use crate::key::{CANDIDATES_ROOT, ELECTION_KEY};
-+use crate::util;
- 
- struct ElectionSqlFactory<'a> {
-     lock_id: u64,
-@@ -72,7 +73,8 @@ struct ElectionSqlSet {
-     // SQL to get all values with expire time with the given key prefix.
-     //
-     // Parameters:
--    // `$1`: key prefix like 'prefix%'
-+    // `$1`: key prefix (inclusive)
-+    // `$2`: prefix end key (exclusive)
-     //
-     // Returns:
-     // column 0: value,
-@@ -166,7 +168,7 @@ impl<'a> ElectionSqlFactory<'a> {
-     fn get_value_with_lease_by_prefix_sql(&self) -> String {
-         let table = self.table_ident();
-         format!(
--            r#"SELECT v, TO_CHAR(CURRENT_TIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.MS') FROM {table} WHERE k LIKE $1"#,
-+            r#"SELECT v, TO_CHAR(CURRENT_TIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.MS') FROM {table} WHERE k >= $1 AND k < $2"#,
-             table = table
-         )
-     }
-@@ -562,17 +564,25 @@ impl PgElection {
-     }
- 
-     /// Returns all values and expire time with the given key prefix. Also returns the current time.
-+    ///
-+    /// The prefix must be non-empty. Since UTF-8 contains no `0xff` bytes,
-+    /// the end key is finite. Candidate roots include the `/`-terminated
-+    /// [`CANDIDATES_ROOT`].
-     async fn get_value_with_lease_by_prefix(
-         &self,
-         key_prefix: &str,
-     ) -> Result<(Vec<(String, Timestamp)>, Timestamp)> {
--        let key_prefix = format!("{}%", key_prefix).as_bytes().to_vec();
-+        let key_prefix = key_prefix.as_bytes();
-+        let range_end = util::get_prefix_end_key(key_prefix);
-         self.maybe_init_client().await?;
-         let res = self
-             .pg_client
-             .read()
+         plugins::start_frontend_plugins(&self.frontend.instance)
              .await
--            .query(&self.sql_set.get_value_with_lease_by_prefix, &[&key_prefix])
-+            .query(
-+                &self.sql_set.get_value_with_lease_by_prefix,
-+                &[&key_prefix, &range_end],
-+            )
+@@ -298,6 +302,7 @@ impl BuiltinApp for Instance {
+                 .context(error::ShutdownFrontendSnafu),
+         );
+ 
++        self.dropped_table_gc.stop();
+         record_shutdown_error(
+             self.leader_services_controller
+                 .stop(
+@@ -734,9 +739,15 @@ impl StartCommand {
+             .register_loaders()
+             .context(error::InitDdlManagerSnafu)?;
+ 
++        let ddl_manager = Arc::new(ddl_manager);
++        let dropped_table_gc = DroppedTableGc::new(
++            ddl_manager.clone(),
++            Arc::new(RuntimeSwitchManager::new(kv_backend.clone())),
++        );
++
+         let procedure_executor = creator
+             .procedure_executor_creator
+-            .create(Arc::new(ddl_manager), procedure_manager.clone())
++            .create(ddl_manager, procedure_manager.clone())
              .await?;
  
-         let mut values_with_leases = vec![];
-@@ -955,6 +965,13 @@ mod tests {
-                 .unwrap();
-         }
- 
-+        // The old `LIKE 'test_key%'` predicate also matched this key.
-+        let res = pg_election
-+            .put_value_with_lease("test-key_0", &value, candidate_lease_ttl)
-+            .await
-+            .unwrap();
-+        assert!(res);
-+
-         let key_prefix = "test_key".to_string();
-         let (res, _) = pg_election
-             .get_value_with_lease_by_prefix(&key_prefix)
+         let fe_instance = FrontendBuilder::new(
+@@ -798,6 +809,7 @@ impl StartCommand {
+             frontend,
+             flownode,
+             procedure_manager,
++            dropped_table_gc,
+             leader_services_controller: creator.leader_services_controller,
+             leader_services_context,
+             metadata_kv_backend,
 ```
 
-**File**: `src/common/meta/src/kv_backend/rds.rs` (modified, +103/-0)
+**File**: `src/common/meta/AGENTS.md` (modified, +7/-0)
 ```diff
-@@ -21,6 +21,7 @@ use std::time::Duration;
- 
- use backon::{BackoffBuilder, ExponentialBuilder};
- use common_telemetry::{debug, info};
-+use strum::AsRefStr;
- 
- use crate::error::{Error, RdsTransactionRetryFailedSnafu, Result, UnexpectedSnafu};
- use crate::kv_backend::txn::{
-@@ -55,6 +56,84 @@ pub use mysql::MySqlStore;
- 
- const RDS_STORE_TXN_RETRY_COUNT: usize = 3;
- 
-+const EMPTY: &[u8] = &[0];
-+
-+/// Type of range template.
-+#[derive(Debug, Clone, Copy, AsRefStr)]
-+enum RangeTemplateType {
-+    Point,
-+    Range,
-+    Full,
-+    LeftBounded,
-+    // Kept distinct for metrics; the SQL uses the same byte bounds as Range.
-+    Prefix,
-+}
-+
-+impl RangeTemplateType {
-+    /// Builds the parameters using the bounds defined by [RangeRequest].
-+    fn build_params(&self, key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
-+        match self {
-+            RangeTemplateType::Point | RangeTemplateType::LeftBounded => vec![key],
-+            RangeTemplateType::Range | RangeTemplateType::Prefix => vec![key, range_end],
-+            RangeTemplateType::Full => vec![],
-+        }
-+    }
-+}
-+
-+/// Templates for range request.
-+#[derive(Debug, Clone)]
-+struct RangeTemplate {
-+    point: String,
-+    range: String,
-+    full: String,
-+    left_bounded: String,
-+}
-+
-+impl RangeTemplate {
-+    /// Gets the template for the given type.
-+    fn get(&self, typ: RangeTemplateType) -> &str {
-+        match typ {
-+            RangeTemplateType::Point => &self.point,
-+            RangeTemplateType::Range | RangeTemplateType::Prefix => &self.range,
-+            RangeTemplateType::Full => &self.full,
-+            RangeTemplateType::LeftBounded => &self.left_bounded,
-+        }
-+    }
-+
-+    /// Adds limit to the template.
-+    fn with_limit(template: &str, limit: i64) -> String {
-+        if limit == 0 {
-+            return format!("{};", template);
-+        }
-+        format!("{} LIMIT {};", template, limit)
-+    }
-+}
-+
-+fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
-+    match (start.split_last(), end.split_last()) {
-+        (Some((start_last, start_prefix)), Some((end_last, end_prefix))) => {
-+            start_last.checked_add(1) == Some(*end_last) && start_prefix == end_prefix
-+        }
-+        _ => false,
-+    }
-+}
-+
-+/// Determine the template type for range request.
-+fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
-+    match (key, range_end) {
-+        (_, &[]) => RangeTemplateType::Point,
-+        (EMPTY, EMPTY) => RangeTemplateType::Full,
-+        (_, EMPTY) => RangeTemplateType::LeftBounded,
-+        (start, end) => {
-+            if is_prefix_range(start, end) {
-+                RangeTemplateType::Prefix
-+            } else {
-+                RangeTemplateType::Range
-+            }
-+        }
-+    }
-+}
-+
- /// Maximum keys or key-value pairs per statement, read once on first use.
- /// `GREPTIME_RDS_BATCH_SIZE` accepts 1..=65_535; other values use 65_535.
- /// Each backend additionally caps writes by its bind-parameter limit.
-@@ -692,4 +771,28 @@ mod tests {
-             assert_eq!(parse_batch_size(value), expected, "{value:?}");
-         }
-     }
-+
-+    #[test]
-+    fn test_range_bounds_preserve_metric_labels() {
-+        let cases: &[(&[u8], &[u8], &str)] = &[
-+            (b"key", b"", "Point"),
-+            (b"\0", b"\0", "Full"),
-+            (b"key", b"\0", "LeftBounded"),
-+            (b"", b"\0", "LeftBounded"),
-+            (b"\xff\xff", b"\0", "LeftBounded"),
-+            (b"prefix/", b"prefix0", "Prefix"),
-+            (b"a", b"z", "Range"),
-+            (b"a\xff", b"b", "Range"),
-+            // A last byte of 0xff must not wrap to zero for reversed bounds.
-+            (b"a\xff", b"a\0", "Range"),
-+        ];
-+
-+        for &(key, range_end, expected) in cases {
-+            assert_eq!(
-+                range_template(key, range_end).as_ref(),
-+                expected,
-+                "key={key:?}, range_end={range_end:?}"
-+            );
-+        }
-+    }
- }
+@@ -36,6 +36,13 @@ and durable DDL procedures. Metasrv process and service wiring live in
+   Replays must finish cache invalidation even after table-name keys are gone;
+   physical-region removal follows the logical phase. Keep the legacy single-table
+   executor readable for in-flight procedures from older versions.
++- The answer of a datanode to a drop doesn't prove that the region is gone: it deletes the files in
++  the background, and reports success for a region that isn't open. So `DROP TABLE` writes a record
++  with `DroppedTableManager::record` before it changes the metadata of a mito or metric physical
++  table that it drops for good, and `src/common/meta/src/dropped_table_gc.rs` deletes what is left,
++  on the metasrv leader and in standalone, whatever `gc.enable` says. The cleanup finds the regions
++  from the record alone, and skips a table that still exists or can be restored. A drop with a
++  retention deletes the record of an earlier failed drop.
+ - Marker-style table options that no region consumes (`greptime.semantic.*`,
+   `repartition.column.hint`) go through `AnnotationFamily` in
+   `src/table/src/requests.rs` — classification, validation, logical-table
 ```
 
-**File**: `src/common/meta/src/kv_backend/rds/mysql.rs` (modified, +14/-98)
+**File**: `src/common/meta/src/ddl.rs` (modified, +1/-0)
 ```diff
-@@ -22,7 +22,6 @@ use snafu::{OptionExt, ResultExt};
- use sqlx::mysql::MySqlRow;
- use sqlx::pool::Pool;
- use sqlx::{AssertSqlSafe, MySql, MySqlPool, Row, Transaction as MySqlTransaction};
--use strum::AsRefStr;
- 
- use crate::error::{
-     CreateMySqlPoolSnafu, MySqlExecutionSnafu, MySqlTransactionSnafu, Result, UnexpectedSnafu,
-@@ -31,8 +30,8 @@ use crate::kv_backend::ClosableKvBackendRef;
- use crate::kv_backend::rds::{
-     Executor, ExecutorFactory, ExecutorImpl, KvQueryExecutor, RDS_BATCH_SIZE,
-     RDS_STORE_OP_BATCH_DELETE, RDS_STORE_OP_BATCH_GET, RDS_STORE_OP_BATCH_PUT,
--    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RdsStore,
--    Transaction, ensure_rustls_crypto_provider_installed,
-+    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RangeTemplate,
-+    RdsStore, Transaction, ensure_rustls_crypto_provider_installed, range_template,
- };
- use crate::rpc::KeyValue;
- use crate::rpc::store::{
-@@ -69,95 +68,6 @@ fn key_value_from_row(row: MySqlRow) -> KeyValue {
-     }
- }
- 
--const EMPTY: &[u8] = &[0];
--
--/// Type of range template.
--#[derive(Debug, Clone, Copy, AsRefStr)]
--enum RangeTemplateType {
--    Point,
--    Range,
--    Full,
--    LeftBounded,
--    Prefix,
--}
--
--/// Builds params for the given range template type.
--impl RangeTemplateType {
--    /// Builds the parameters for the given range template type.
--    /// You can check out the conventions at [RangeRequest]
--    fn build_params(&self, mut key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
--        match self {
--            RangeTemplateType::Point => vec![key],
--            RangeTemplateType::Range => vec![key, range_end],
--            RangeTemplateType::Full => vec![],
--            RangeTemplateType::LeftBounded => vec![key],
--            RangeTemplateType::Prefix => {
--                key.push(b'%');
--                vec![key]
--            }
--        }
--    }
--}
--
--/// Templates for range request.
--#[derive(Debug, Clone)]
--struct RangeTemplate {
--    point: String,
--    range: String,
--    full: String,
--    left_bounded: String,
--    prefix: String,
--}
--
--impl RangeTemplate {
--    /// Gets the template for the given type.
--    fn get(&self, typ: RangeTemplateType) -> &str {
--        match typ {
--            RangeTemplateType::Point => &self.point,
--            RangeTemplateType::Range => &self.range,
--            RangeTemplateType::Full => &self.full,
--            RangeTemplateType::LeftBounded => &self.left_bounded,
--            RangeTemplateType::Prefix => &self.prefix,
--        }
--    }
--
--    /// Adds limit to the template.
--    fn with_limit(template: &str, limit: i64) -> String {
--        if limit == 0 {
--            return format!("{};", template);
--        }
--        format!("{} LIMIT {};", template, limit)
--    }
--}
--
--fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
--    if start.len() != end.len() {
--        return false;
--    }
--    let l = start.len();
--    let same_prefix = start[0..l - 1] == end[0..l - 1];
--    if let (Some(rhs), Some(lhs)) = (start.last(), end.last()) {
--        return same_prefix && (*rhs + 1) == *lhs;
--    }
--    false
--}
--
--/// Determine the template type for range request.
--fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
--    match (key, range_end) {
--        (_, &[]) => RangeTemplateType::Point,
--        (EMPTY, EMPTY) => RangeTemplateType::Full,
--        (_, EMPTY) => RangeTemplateType::LeftBounded,
--        (start, end) => {
--            if is_prefix_range(start, end) {
--                RangeTemplateType::Prefix
--            } else {
--                RangeTemplateType::Range
--            }
--        }
--    }
--}
--
- /// Generate in placeholders for MySQL.
- fn mysql_generate_in_placeholders(from: usize, to: usize) -> Vec<String> {
-     (from..=to).map(|_| "?".to_string()).collect()
-@@ -193,14 +103,12 @@ impl<'a> MySqlTemplateFactory<'a> {
-                 range: format!("SELECT k, v FROM `{table_name}` WHERE k >= ? AND k < ? ORDER BY k"),
-                 full: format!("SELECT k, v FROM `{table_name}` ORDER BY k"),
-                 left_bounded: format!("SELECT k, v FROM `{table_name}` WHERE k >= ? ORDER BY k"),
--                prefix: format!("SELECT k, v FROM `{table_name}` WHERE k LIKE ? ORDER BY k"),
-             },
-             delete_template: RangeTemplate {
-                 point: format!("DELETE FROM `{table_name}` WHERE k = ?;"),
-                 range: format!("DELETE FROM `{table_name}` WHERE k >= ? AND k < ?;"),
-                 full: format!("DELETE FROM `{table_name}`"),
-                 left_bounded: format!("DELETE FROM `{table_name}` WHERE k >= ?;"),
--                prefix: format!("DELETE FROM `{table_name}` WHERE k LIKE ?;"),
-             },
-         }
-     }
-@@ -796,10 +704,11 @@ mod tests {
-         prepare_kv_with_prefix, test_kv_batch_delete_with_prefix,
-         test_kv_batch_get_concurrent_updates, test_kv_batch_get_with_prefix,
-         test_kv_compare_and_put_with_prefix, test_
+@@ -34,6 +34,7 @@ pub mod allocator;
+ pub mod alter_database;
+ pub mod alter_logical_tables;
+ pub mod alter_table;
++pub(crate) mod clean_up_dropped_table;
+ pub mod comment_on;
+ pub mod create_database;
+ pub mod create_flow;
 ```
 
-**File**: `src/common/meta/src/kv_backend/rds/postgres.rs` (modified, +14/-98)
+**File**: `src/common/meta/src/ddl/clean_up_dropped_table.rs` (added, +159/-0)
 ```diff
-@@ -27,7 +27,6 @@ use rustls::server::ParsedCertificate;
- use rustls::{DigitallySignedStruct, Error as TlsError, SignatureScheme};
- use rustls_pemfile::{certs, private_key};
- use snafu::ResultExt;
--use strum::AsRefStr;
- use tokio_postgres::types::ToSql;
- use tokio_postgres::{IsolationLevel, NoTls, Row};
- use tokio_postgres_rustls::MakeRustlsConnect;
-@@ -40,8 +39,8 @@ use crate::kv_backend::ClosableKvBackendRef;
- use crate::kv_backend::rds::{
-     Executor, ExecutorFactory, ExecutorImpl, KvQueryExecutor, RDS_BATCH_SIZE,
-     RDS_STORE_OP_BATCH_DELETE, RDS_STORE_OP_BATCH_GET, RDS_STORE_OP_BATCH_PUT,
--    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RdsStore,
--    Transaction, ensure_rustls_crypto_provider_installed,
-+    RDS_STORE_OP_RANGE_DELETE, RDS_STORE_OP_RANGE_QUERY, RDS_STORE_TXN_RETRY_COUNT, RangeTemplate,
-+    RdsStore, Transaction, ensure_rustls_crypto_provider_installed, range_template,
- };
- use crate::rpc::KeyValue;
- use crate::rpc::store::{
-@@ -99,95 +98,6 @@ fn key_value_from_row(r: Row) -> KeyValue {
-     }
- }
- 
--const EMPTY: &[u8] = &[0];
--
--/// Type of range template.
--#[derive(Debug, Clone, Copy, AsRefStr)]
--enum RangeTemplateType {
--    Point,
--    Range,
--    Full,
--    LeftBounded,
--    Prefix,
--}
--
--/// Builds params for the given range template type.
--impl RangeTemplateType {
--    /// Builds the parameters for the given range template type.
--    /// You can check out the conventions at [RangeRequest]
--    fn build_params(&self, mut key: Vec<u8>, range_end: Vec<u8>) -> Vec<Vec<u8>> {
--        match self {
--            RangeTemplateType::Point => vec![key],
--            RangeTemplateType::Range => vec![key, range_end],
--            RangeTemplateType::Full => vec![],
--            RangeTemplateType::LeftBounded => vec![key],
--            RangeTemplateType::Prefix => {
--                key.push(b'%');
--                vec![key]
--            }
--        }
--    }
--}
--
--/// Templates for range request.
--#[derive(Debug, Clone)]
--struct RangeTemplate {
--    point: String,
--    range: String,
--    full: String,
--    left_bounded: String,
--    prefix: String,
--}
--
--impl RangeTemplate {
--    /// Gets the template for the given type.
--    fn get(&self, typ: RangeTemplateType) -> &str {
--        match typ {
--            RangeTemplateType::Point => &self.point,
--            RangeTemplateType::Range => &self.range,
--            RangeTemplateType::Full => &self.full,
--            RangeTemplateType::LeftBounded => &self.left_bounded,
--            RangeTemplateType::Prefix => &self.prefix,
--        }
--    }
--
--    /// Adds limit to the template.
--    fn with_limit(template: &str, limit: i64) -> String {
--        if limit == 0 {
--            return format!("{};", template);
--        }
--        format!("{} LIMIT {};", template, limit)
--    }
--}
--
--fn is_prefix_range(start: &[u8], end: &[u8]) -> bool {
--    if start.len() != end.len() {
--        return false;
--    }
--    let l = start.len();
--    let same_prefix = start[0..l - 1] == end[0..l - 1];
--    if let (Some(rhs), Some(lhs)) = (start.last(), end.last()) {
--        return same_prefix && (*rhs + 1) == *lhs;
--    }
--    false
--}
--
--/// Determine the template type for range request.
--fn range_template(key: &[u8], range_end: &[u8]) -> RangeTemplateType {
--    match (key, range_end) {
--        (_, &[]) => RangeTemplateType::Point,
--        (EMPTY, EMPTY) => RangeTemplateType::Full,
--        (_, EMPTY) => RangeTemplateType::LeftBounded,
--        (start, end) => {
--            if is_prefix_range(start, end) {
--                RangeTemplateType::Prefix
--            } else {
--                RangeTemplateType::Range
--            }
--        }
--    }
--}
--
- /// Generate in placeholders for PostgreSQL.
- fn pg_generate_in_placeholders(from: usize, to: usize) -> Vec<String> {
-     (from..=to).map(|i| format!("${}", i)).collect()
-@@ -225,14 +135,12 @@ impl<'a> PgSqlTemplateFactory<'a> {
-                 ),
-                 full: format!("SELECT k, v FROM {table_ident} ORDER BY k"),
-                 left_bounded: format!("SELECT k, v FROM {table_ident} WHERE k >= $1 ORDER BY k"),
--                prefix: format!("SELECT k, v FROM {table_ident} WHERE k LIKE $1 ORDER BY k"),
-             },
-             delete_template: RangeTemplate {
-                 point: format!("DELETE FROM {table_ident} WHERE k = $1 RETURNING k,v;"),
-                 range: format!("DELETE FROM {table_ident} WHERE k >= $1 AND k < $2 RETURNING k,v;"),
-                 full: format!("DELETE FROM {table_ident} RETURNING k,v"),
-                 left_bounded: format!("DELETE FROM {table_ident} WHERE k >= $1 RETURNING k,v;"),
--                prefix: format!("DELETE FROM {table_ident} WHERE k LIKE $1 RETURNING k,v;"),
-             },
-         }
-     }
-@@ -1030,10 +938,11 @@ mod tests {
-         prepare_kv_with_prefix, test_kv_batch_delete_with_prefix,
-         test_kv_batch_get_concurrent_updates, test_kv_batch_get_with_prefix,
-         test_kv_compare_and_put_with_prefi
-```
-
-**File**: `src/common/meta/src/kv_backend/test.rs` (modified, +60/-0)
-```diff
-@@ -180,6 +180,26 @@ pub async fn test_simple_kv_range(kvbackend: &impl KvBackend) {
-         let full_query = RangeRequest::new().with_range(vec![0], vec![0]);
-         let response = kvbackend.range(full_query).await.unwrap();
-         assert_eq!(response.kvs.len(), 4);
+@@ -0,0 +1,159 @@
++// Copyright 2023 Greptime Team
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+        let empty_prefix = RangeRequest::new().with_prefix(b"".as_slice());
-+        assert_eq!(kvbackend.range(empty_prefix).await.unwrap(), response);
++use async_trait::async_trait;
++use common_procedure::error::{FromJsonSnafu, ToJsonSnafu};
++use common_procedure::{
++    Context as ProcedureContext, Error as ProcedureError, LockKey, Procedure,
++    Result as ProcedureResult, Status,
++};
++use common_telemetry::info;
++use serde::{Deserialize, Serialize};
++use snafu::ResultExt;
++use table::metadata::TableId;
++
++use crate::ddl::DdlContext;
++use crate::ddl::drop_table::executor::DropTableExecutor;
++use crate::ddl::utils::convert_region_routes_to_detecting_regions;
++use crate::error::Result;
++use crate::key::dropped_table::DroppedTableValue;
++use crate::lock_key::{CatalogLock, SchemaLock, TableLock};
++
++/// Deletes everything that a table recorded by
++/// [`DroppedTableManager::record`](crate::key::dropped_table::DroppedTableManager::record) left.
++///
++/// It has a single step, which starts over from the record every time. The record is deleted last, so
++/// the next round of the GC tries again if anything fails.
++pub(crate) struct CleanUpDroppedTableProcedure {
++    context: DdlContext,
++    data: CleanUpDroppedTableData,
++}
++
++#[derive(Debug, Serialize, Deserialize)]
++struct CleanUpDroppedTableData {
++    catalog: String,
++    schema: String,
++    table_id: TableId,
++    /// Leaves the table alone if it was dropped later, in milliseconds since the Unix epoch.
++    dropped_before: i64,
++}
++
++impl CleanUpDroppedTableProcedure {
++    pub(crate) const TYPE_NAME: &'static str = "metasrv-procedure::CleanUpDroppedTable";
++
++    pub(crate) fn new(table: DroppedTableValue, dropped_before: i64, context: DdlContext) -> Self {
++        Self {
++            context,
++            data: CleanUpDroppedTableData {
++                catalog: table.table_name.catalog_name,
++                schema: table.table_name.schema_name,
++                table_id: table.table_id,
++                dropped_before,
++            },
++        }
 +    }
-+    {
-+        // A prefix made entirely of 0xff bytes has no finite upper bound.
-+        let prefixed_key = b"\xff\xffsuffix";
-+        kvbackend
-+            .put(
-+                PutRequest::new()
-+                    .with_key(prefixed_key.as_slice())
-+                    .with_value("value"),
++
++    pub(crate) fn from_json(json: &str, context: DdlContext) -> ProcedureResult<Self> {
++        let data = serde_json::from_str(json).context(FromJsonSnafu)?;
++        Ok(Self { context, data })
++    }
++
++    async fn clean_up(&self) -> Result<()> {
++        let table_id = self.data.table_id;
++        let table_metadata_manager = &self.context.table_metadata_manager;
++        let dropped_table_manager = table_metadata_manager.dropped_table_manager();
++        let Some(mut table) = dropped_table_manager.get(table_id).await? else {
++            return Ok(());
++        };
++        // The table may have been dropped again while this procedure waited for the lock.
++        if table.dropped_at >= self.data.dropped_before {
++            return Ok(());
++        }
++        if table_metadata_manager
++            .is_dropped_table_kept(table_id)
++            .await?
++        {
++            return dropped_table_manager.delete(table_id).await;
++        }
++
++        // Nothing can restore the table from here on.
++        table_metadata_manager
++            .delete_dropped_table_metadata(&table)
++            .await?;
++
++        let executor = DropTableExecutor::new(table.table_name.clone(), table_id, false);
++        executor.invalidate_table_cache(&self.context).await?;
++
++        let region_routes = &mut table.table_route.region_routes;
++        table_metadata_manager
++            .table_route_manager()
++            .table_route_storage()
++            .remap_region_routes(region_routes)
++            .await?;
++        // Regions that the failed drop left open refuse the cleanup.
++        executor
++            .on_drop_regions(
++                &self.context.node_manager,
++                &self.context.leader_region_registry,
++                region_routes,
++                false,
++                true,
++                false,
 +            )
-+            .await
-+            .unwrap();
-+        let prefix_query = RangeRequest::new().with_prefix(b"\xff\xff".as_slice());
-+        let response = kvbackend.range(prefix_query).await.unwrap();
-+        assert_eq!(response.kvs.len(), 1);
-+        assert_eq!(response.kvs[0].key(), prefixed_key);
-+        kvbackend.delete(prefixed_key, false).await.unwrap();
-     }
-     {
-         let point_query = RangeRequest::new().with_range(b"key11".to_vec(), vec![]);
-@@ -279,6 +299,46 @@ pub async fn test_kv_range_with_prefix(kv_backend: &impl KvBackend, prefix: Vec<
-     assert_eq!(b"val1", resp.kvs[0].value());
- }
- 
-+#[cfg(all(test, any(feature = "pg_kvbackend", feature = "mysql_kvbackend")))]
-+pub(crate) async fn test_kv_prefix_treats_wildcard_bytes_literally(kv_backend: &impl KvBackend) {
-+    let prefix = b"source_%\\/";
-+    let matching_key = b"source_%\\/value";
-+    // Interpreting the prefix as LIKE syntax would also match this key.
-+    let other_key = b"sourceX/value";
-+    let upper_bound_key = b"source_%\\0";
-+    for key in [matching_key.as_slice(), other_key, upper_bound_key] {
-+        kv_backend
-+            .put(PutRequest::new().with_key(key).with_value("value"))
-+            .await
-+            .unwrap();
-+    }
-+
-+    let read = kv_backend
-+        .range(RangeRequest::new().with_prefix(prefix.as_slice()))
-+        .await
-+        .unwrap();
-+    assert_eq!(read.kvs.len(), 1);
-+    assert_eq!(read.kvs[0].key(), matching_key);
-+
-+    let deleted = kv_backend
-+        .delete_range(
-+            DeleteRangeRequest::new()
-+                .with_prefix(prefix.as_slice())
-+                .with_prev_kv(),
-+        )
-+        .await
-+        .unwrap();
-+    assert_eq!(deleted.deleted, 1);
-+    assert_eq!(deleted.prev_kvs, read.kvs);
-+    assert!(kv_backend.get(matching_key).await.unwrap().is_none());
-+    for key in [other_key.as_slice(), upper_bound_key] {
-+        assert!(
-+            kv_backend.delete(key, true).await.unwrap().is_some(),
-+            "prefix delete removed {key:?}"
++            .await?;
++        executor
++            .on_cleanup_regions_offline(
++                &self.context.node_manager,
++                &self.context.leader_region_registry,
++                region_routes,
++                &table.region_info,
++            )
++            .await?;
++        self.context
++            .deregister_failure_detectors(convert_region_routes_to_detecting_regions(region_routes))
++            .await;
++        dropped_table_manager.delete(table_id).await?;
++        info!(
++            "Cleaned up dropped table {}, table_id: {table_id}",
++            table.table_name
 +        );
-+    }
-+}
-+
- pub async fn test_kv_range_2(kv_backend: &impl KvBackend) {
-     test_kv_range_2_with_prefix(kv_backend, vec![]).await;
- }
++    
 ```
 
 ---
 
-### Incident Patch 3: `deab0f15` (2026-12-09)
-**Commit Message**: test: build expected expressions with the stored column name (#11005)
+### Incident Patch 2: `bf443b4d` (2026-12-31)
+**Commit Message**: fix(meta): clean up what dropped databases leave (#11990)
 
-* test: build expected expressions with the stored column name
+* fix(meta): clean up what dropped databases leave
 
-Three tests built their expected expressions with col(<schema name>), which
-re-parses the name as an unquoted SQL identifier. Every fixture used lowercase
-columns, where the two constructors agree, so the tests could not discriminate
-correct name handling from the second normalisation the production code was
-just fixed for. Use ident() instead, and add a mixed-case dotted column (Tag.X)
-to each so the assertion fails if the name is folded or split.
+DROP DATABASE now records every physical table before it deletes the metadata,
+like DROP TABLE, so the files and the WAL entries of regions that aren't open,
+or whose datanode stops, are deleted too.
 
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* test(flow): cover a dotted time index in the filter generator
+* fix(meta): clean up a dropped table that a failed restore left a marker of
 
-The Tag.X case in time_window.rs built its own predicate, so a generator that
-folded the name would still pass it. Drive the production generator in state.rs
-instead and assert the reference is exactly Tag.X with no relation qualifier;
-with col() it degrades to a qualified reference whose name is only x.
+A restore that fails halfway can leave the drop marker without the table info.
+DROP DATABASE deletes only the live metadata, so the cleanup took such a table
+for one that can be restored and dropped its record.
 
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* test: drop unreachable cases and move the dotted time index to its unit
+* refactor(meta): list the drop markers of a table in one place
 
-- ssts.rs: inspect_request only sees the fixed, all-lowercase inspection sch
+The failure test of DROP DATABASE also checks that the table is not recorded.
 
-**File**: `src/catalog/src/system_schema/information_schema/ssts.rs` (modified, +2/-2)
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+**File**: `config/config.md` (modified, +2/-2)
 ```diff
-@@ -289,7 +289,7 @@ mod tests {
-     fn test_inspect_request_keeps_unsafe_filters_on_frontend() {
-         use datafusion::arrow::datatypes::{DataType, TimeUnit};
-         use datafusion::logical_expr::expr::Cast;
--        use datafusion::logical_expr::{Expr, col, lit};
-+        use datafusion::logical_expr::{Expr, col, ident, lit};
- 
-         for (kind, schema) in [
-             (
-@@ -303,7 +303,7 @@ mod tests {
-                 PuffinIndexMetaEntry::schema(),
-             ),
-         ] {
--            let safe = col(&schema.column_schemas()[0].name).is_not_null();
-+            let safe = ident(&schema.column_schemas()[0].name).is_not_null();
-             let scan = ScanRequest {
-                 projection: Some(vec![0]),
-                 filters: vec![safe.clone()],
+@@ -136,7 +136,7 @@
+ | `wal.flush_interval` | String | `100ms` | The interval of flushing buffered entries to the object store, at least `10ms`, defaults to `100ms`.<br/>Each non-empty timer-triggered flush creates one object, and a batch that reaches `max_batch_bytes` is flushed immediately, so the batch seals on size only when the admitted bytes reach `max_batch_bytes` before the next timer tick; otherwise it seals on the timer, or in `durable` mode earlier, see `durable_batch_wait`.<br/>When writes are sparse, a shorter interval lowers the acknowledgement latency of `durable` appends and raises the number of object requests: timer-triggered sealing creates at most one object per interval per node, and in `enqueued` mode the backlog thresholds can seal earlier. An `enqueued` append does not wait for its batch to seal once it is admitted, but the backlog thresholds can delay admission.<br/>**It's only used when the provider is `experimental_object_store`**. |
+ | `wal.durable_batch_wait` | String | `6250us` | How long after its first append a batch may seal in `durable` mode, ahead of `flush_interval`, defaults to `6250us`.<br/>It must be greater than 0 and at most `flush_interval`. At `flush_interval` no batch seals early, whatever `durable_batch_wait_adaptive` says.<br/>A batch seals early only while the creates in flight and the sealed batches not indexed yet are each fewer than `max_in_flight_creates`, and only if neither its size nor the timer seals it first. Sealing early can raise the throughput of writers that wait for each acknowledgement, and it can create more objects, so more object requests.<br/>**It's only used when the provider is `experimental_object_store` and `ack_mode` is `durable`**. |
+ | `wal.durable_batch_wait_adaptive` | Bool | `true` | Whether tests at run time decide if batches may seal after `durable_batch_wait`, defaults to `true`.<br/>- `true`: the WAL compares the rate of appended bytes with and without early sealing in short tests. Batches may seal early during about half of each test. Each comparison uses two rates: both leave out the 100 ms with the most bytes on each side, and one also caps other large bursts, so they can differ from the total bytes per second. Early sealing switches on only after a test in which the same rate was more than 1.15 times as high with it in three comparisons, and then stays on for 8 to 64 seconds until the next test.<br/>- `false`: batches may seal after `durable_batch_wait` at any time, within the limits described there, whether or not that raises the throughput.<br/>The gauge `greptime_logstore_object_store_wal_early_seal_allowed` counts the WALs that currently allow batches to seal early, and `greptime_logstore_object_store_wal_early_seal_testing` the WALs that are running a test.<br/>**It's only used when the provider is `experimental_object_store` and `ack_mode` is `durable`**. |
+-| `wal.compress_segments` | Bool | `true` | Whether the segments of WAL objects are compressed with LZ4, defaults to `true`.<br/>- `true`: objects are written in format version 2, and a segment of 8 KiB to 16 MiB is compressed if that leaves at most 85% of its length. The first start already writes an object of version 2. From then on, versions without this option do not open the WAL, even if nothing else was written.<br/>- `false`: objects are written in format version 1, uncompressed. Of the versions without this option, v1.4.0 pre-releases from v1.4.0-beta.1 on and nightly builds from v1.4.0-nightly-20261012 on read it. Releases up to v1.3.3 do not run with this provider.<br/>Objects of both format versions are read whatever this says.<br/>Set it to `false` from the first start of an upgraded datanode while a datanode of a version without this option may still read its WAL.<br/>To go back to a version without this option:<br/>1. Stop the instance cleanly and restart it with `false`. The log line `Opened object store WAL under <path> at epoch <epoch>, start object <sequence>` names the path of the WAL and the first object of version 1. The path is relative to the root of the storage that holds the WAL: its `root` option, or `data_home` for local files. A listing of the path without that root shows no objects, which does not mean that none are left.<br/>2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.<br/>3. Stop the instance and check every object that is left
 ```
 
-**File**: `src/flow/src/batching_mode/state.rs` (modified, +29/-0)
+**File**: `config/datanode.example.toml` (modified, +1/-1)
 ```diff
-@@ -1176,6 +1176,35 @@ mod test {
-                 .map(|e| unparser.expr_to_sql(e).unwrap().to_string());
-             assert_eq!(expected_filter_expr, to_sql.as_deref());
+@@ -280,7 +280,7 @@ overwrite_entry_start_id = false
+ ## 2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.
+ ## 3. Stop the instance and check every object that is left, also those above the start object, since an upload from before a crash can arrive late. Bytes 8 and 9 of an object, counted from 0, are its format version: `00 01` or `00 02`. If one is `00 02`, start the newer version with `false` again and repeat from step 2.
+ ## 4. Remove this option if the older version starts with `--strict`, which rejects it, and start the older version.
+-## A region that is never released keeps its objects for good, for example one whose database was dropped during a crash, or whose table was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
++## A region that is never released keeps its objects for good, for example one whose table or database was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
+ ## **It's only used when the provider is `experimental_object_store`**.
+ #+ compress_segments = true
+ 
+```
+
+**File**: `config/standalone.example.toml` (modified, +1/-1)
+```diff
+@@ -508,7 +508,7 @@ overwrite_entry_start_id = false
+ ## 2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.
+ ## 3. Stop the instance and check every object that is left, also those above the start object, since an upload from before a crash can arrive late. Bytes 8 and 9 of an object, counted from 0, are its format version: `00 01` or `00 02`. If one is `00 02`, start the newer version with `false` again and repeat from step 2.
+ ## 4. Remove this option if the older version starts with `--strict`, which rejects it, and start the older version.
+-## A region that is never released keeps its objects for good, for example one whose database was dropped during a crash, or whose table was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
++## A region that is never released keeps its objects for good, for example one whose table or database was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
+ ## **It's only used when the provider is `experimental_object_store`**.
+ #+ compress_segments = true
+ 
+```
+
+**File**: `src/common/meta/AGENTS.md` (modified, +7/-6)
+```diff
+@@ -37,12 +37,13 @@ and durable DDL procedures. Metasrv process and service wiring live in
+   physical-region removal follows the logical phase. Keep the legacy single-table
+   executor readable for in-flight procedures from older versions.
+ - The answer of a datanode to a drop doesn't prove that the region is gone: it deletes the files in
+-  the background, and reports success for a region that isn't open. So `DROP TABLE` writes a record
+-  with `DroppedTableManager::record` before it changes the metadata of a mito or metric physical
+-  table that it drops for good, and `src/common/meta/src/dropped_table_gc.rs` deletes what is left,
+-  on the metasrv leader and in standalone, whatever `gc.enable` says. The cleanup finds the regions
+-  from the record alone, and skips a table that still exists or can be restored. A drop with a
+-  retention deletes the record of an earlier failed drop.
++  the background, and reports success for a region that isn't open. So `DROP TABLE` and `DROP
++  DATABASE` write a record with `DroppedTableManager::record` before they change the metadata of a
++  mito or metric physical table that they drop for good, and
++  `src/common/meta/src/dropped_table_gc.rs` deletes what is left, on the metasrv leader and in
++  standalone, whatever `gc.enable` says. The cleanup finds the regions from the record alone, and
++  skips a table that still exists or can be restored. A drop with a retention deletes the record of
++  an earlier failed drop.
+ - Marker-style table options that no region consumes (`greptime.semantic.*`,
+   `repartition.column.hint`) go through `AnnotationFamily` in
+   `src/table/src/requests.rs` — classification, validation, logical-table
+```
+
+**File**: `src/common/meta/src/cache_invalidator.rs` (modified, +2/-9)
+```diff
+@@ -29,9 +29,7 @@ use crate::key::table_name::TableNameKey;
+ use crate::key::table_route::TableRouteKey;
+ use crate::key::tombstone::to_tombstone_key;
+ use crate::key::view_info::ViewInfoKey;
+-use crate::key::{
+-    MetadataKey, drop_generation_key, dropped_at_key, purging_key, retention_expires_at_key,
+-};
++use crate::key::{MetadataKey, tombstone_marker_keys};
+ 
+ /// KvBackend cache invalidator
+ #[async_trait::async_trait]
+@@ -107,12 +105,7 @@ where
+                     let key = ViewInfoKey::new(*table_id);
+                     self.invalidate_key(&key.to_bytes()).await;
+ 
+-                    for key in [
+-                        dropped_at_key(*table_id),
+-                        retention_expires_at_key(*table_id),
+-                        drop_generation_key(*table_id),
+-                        purging_key(*table_id),
+-                    ] {
++                    for key in tombstone_marker_keys(*table_id) {
+                         self.invalidate_key(&to_tombstone_key(&key)).await;
+                     }
+                 }
+```
+
+**File**: `src/common/meta/src/ddl/drop_database/executor.rs` (modified, +63/-2)
+```diff
+@@ -25,7 +25,7 @@ use crate::ddl::DdlContext;
+ use crate::ddl::drop_database::cursor::DropDatabaseCursor;
+ use crate::ddl::drop_database::{DropDatabaseContext, DropTableTarget, State};
+ use crate::ddl::drop_table::executor::DropTableExecutor;
+-use crate::ddl::utils::get_region_wal_options;
++use crate::ddl::utils::get_region_wal_options_for_drop;
+ use crate::error::{self, Result};
+ use crate::instruction::CacheIdent;
+ use crate::key::table_route::TableRouteValue;
+@@ -118,13 +118,30 @@ impl State for DropDatabaseExecutor {
+         );
+ 
+         // Deletes topic-region mapping if dropping physical table
+-        let region_wal_options = get_region_wal_options(
++        let region_wal_options = get_region_wal_options_for_drop(
+             &ddl_ctx.table_metadata_manager,
+             &table_route_value,
+             self.physical_table_id,
+         )
+         .await?;
+ 
++        let table_metadata_manager = &ddl_ctx.table_metadata_manager;
++        // A retry may not find the table info any more. It must keep the record of the first attempt.
++        if self.target == DropTableTarget::Physical
++            && let Some(table_info) = table_metadata_manager
++                .table_info_manager()
++                .get(self.table_id)
++                .await?
++        {
++            table_metadata_manager
++                .dropped_table_manager()
++                .record(
++                    &table_info.table_info,
++                    &self.physical_region_routes,
++                    &region_wal_options,
++                )
++                .await?;
++        }
+         executor
+             .on_destroy_metadata(ddl_ctx, &table_route_value, &region_wal_options)
+             .await?;
+@@ -277,6 +294,9 @@ mod tests {
+             let cursor = state.as_any().downcast_ref::<DropDatabaseCursor>().unwrap();
+             assert_eq!(cursor.target, DropTableTarget::Physical);
          }
++        let dropped_table_manager = ddl_context.table_metadata_manager.dropped_table_manager();
++        let record = dropped_table_manager.get(physical_table_id).await.unwrap();
++        assert!(record.is_some());
+         // Execute again
+         let mut ctx = DropDatabaseContext {
+             catalog: DEFAULT_CATALOG_NAME.to_string(),
+@@ -296,6 +316,44 @@ mod tests {
+         assert!(!status.need_persist());
+         let cursor = state.as_any().downcast_ref::<DropDatabaseCursor>().unwrap();
+         assert_eq!(cursor.target, DropTableTarget::Physical);
++        let kept = dropped_table_manager.get(physical_table_id).await.unwrap();
++        assert_eq!(kept, record);
++    }
 +
-+        // `col()` would parse `Tag.X` into the qualified column `tag."x"`.
-+        let mut dirty = DirtyTimeWindows::default();
-+        dirty.add_window(Timestamp::new_second(0), Some(Timestamp::new_second(300)));
-+        let filter_expr = dirty
-+            .gen_filter_exprs(
-+                "Tag.X",
-+                None,
-+                chrono::Duration::seconds(5 * 60),
-+                dirty.max_filter_num_per_query,
-+                0,
-+                None,
-+            )
-+            .unwrap()
-+            .unwrap()
-+            .expr;
-+
-+        let mut columns = std::collections::HashSet::new();
-+        datafusion_expr::utils::expr_to_columns(&filter_expr, &mut columns).unwrap();
-+        let columns = columns.into_iter().collect::<Vec<_>>();
-+        assert_eq!(1, columns.len(), "{columns:?}");
-+        assert_eq!("Tag.X", columns[0].name);
-+        assert_eq!(None, columns[0].relation);
-+
-+        let unparser = datafusion::sql::unparser::Unparser::default();
-+        assert_eq!(
-+            r#"(("Tag.X" >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND ("Tag.X" < CAST('1970-01-01 00:05:00' AS TIMESTAMP)))"#,
-+            unparser.expr_to_sql(&filter_expr).unwrap().to_string()
++    #[tokio::test]
++    async fn test_next_keeps_metadata_if_table_is_not_recorded() {
++        let ddl_context = new_ddl_context(Arc::new(MockDatanodeManager::new(NaiveDatanodeHandler)));
++        let table_id = create_physical_table(&ddl_context, "phy").await;
++        let region_without_leader = RegionRoute {
++            region: Region::new_test(RegionId::new(table_id, 0)),
++            ..Default::default()
++        };
++        let mut state = DropDatabaseExecutor::new(
++            table_id,
++            table_id,
++            TableName::new(DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME, "phy"),
++            vec![region_without_leader],
++            DropTableTarget::Physical,
 +        );
++        let mut ctx = DropDatabaseContext {
++            catalog: DEFAULT_CATALOG_NAME.to_string(),
++            schema: DEFAULT_SCHEMA_NAME.to_string(),
++            drop_if_exists: false,
++            tables: None,
++            retrying: false,
++        };
++        let err = state.next(&ddl_context, &mut ctx).await.unwrap_err();
++
++        assert!(matches!(err, Error::NoLeader { .. }), "{err:?}");
++        let table_metadata_manager = &ddl_context.table_metadata_manager;
++        let record = table_metadata_manager
++            .dropped_table_manager()
++            .get(table_id)
++            .await
++            .unwrap();
++        assert!(record.is_none());
++        let table_info_manager = table_metadata_manager.table_info_manager();
++        assert!(table_info_manager.get(table_id).await.unwrap().is_some());
      }
- 
-     #[test]
-```
-
-**File**: `src/flow/src/batching_mode/time_window.rs` (modified, +62/-3)
-```diff
-@@ -844,10 +844,59 @@ mod test {
  
      #[tokio::test]
-     async fn test_plan_time_window_lower_bound() {
--        use datafusion_expr::{col, lit};
-+        use common_catalog::consts::{DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME};
-+        use common_recordbatch::RecordBatch;
-+        use datafusion_expr::{ident, lit};
-+        use datatypes::prelude::ConcreteDataType;
-+        use datatypes::schema::{ColumnSchema, Schema};
-+        use table::test_util::MemTable;
-+
-         let query_engine = create_test_query_engine();
-         let ctx = QueryContext::arc();
- 
-+        // `col()` would re-parse `Tag.X` as the qualified column `tag."x"`.
-+        query_engine
-+            .engine_state()
-+            .catalog_manager()
-+            .as_any()
-+            .downcast_ref::<catalog::memory::MemoryCatalogManager>()
-+            .unwrap()
-+            .register_table_sync(catalog::RegisterTableRequest {
-+                catalog: DEFAULT_CATALOG_NAME.to_string(),
-+                schema: DEFAULT_SCHEMA_NAME.to_string(),
-+                table_name: "quoted_ts".to_string(),
-+                table_id: 4099,
-+                table: {
-+                    let columns: Vec<datatypes::vectors::VectorRef> = vec![
-+                        Arc::new(datatypes::vectors::UInt32Vector::from_vec(vec![1, 2, 3])),
-+                        Arc::new(datatypes::vectors::TimestampMillisecondVector::from_vec(
-+                            vec![1, 2, 3],
-+                        )),
-+                    ];
-+                    MemTable::table(
-+                        "quoted_ts",
-+                        RecordBatch::new(
-+                            Arc::new(Schema::new(vec![
-+                                ColumnSchema::new(
-+                                    "number",
-+                                    ConcreteDataType::uint32_datatype(),
-+                                    false,
-+                                ),
-+                                ColumnSchema::new(
-+                                    "Tag.X",
-+                                    ConcreteDataType::timestamp_millisecond_datatype(),
-+                                    false,
-+                                )
-+                                .with_time_index(true),
-+                            ])),
-+                            columns,
-+                        )
-+                        .unwrap(),
-+                    )
-+                },
-+            })
-+            .unwrap();
-+
-         let testcases = [
-             // same alias is not same column
-             (
-@@ -999,6 +1048,16 @@ mod test {
-                 ),
-                 "SELECT sum(cte.number), cte.number, date_bin('5 minutes', cte.ts) AS time_window, cte.bucket_name FROM (SELECT numbers_with_ts.number, numbers_with_ts.ts, CASE WHEN (numbers_with_ts.number < 5) THEN 'bucket_0_5' WHEN (numbers_with_ts.number >= 5) THEN 'bucket_5_inf' END AS bucket_name FROM numbers_with_ts WHERE ((ts >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND (ts <= CAST('1970-01-01 00:05:00' AS TIMESTAMP)))) AS cte GROUP BY cte.number, date_bin('5 minutes', cte.ts), cte.bucket_name",
-             ),
-+            (
-+                r#"SELECT date_bin('5 minutes', "Tag.X") AS time_window FROM quoted_ts GROUP BY time_window;"#,
-+                Timestamp::new(23, TimeUnit::Millisecond),
-+                (
-+                    "Tag.X".to_string(),
-+                    Some(Timestamp::new(0, TimeUnit::Millisecond)),
-+                    Some(Timestamp::new(300000, TimeUnit::Millisecond)),
-+                ),
-+                r#"SELECT date_bin('5 minutes', quoted_ts."Tag.X") AS time_window FROM quoted_ts WHERE (("Tag.X" >= CAST('1970-01-01 00:00:00' AS TIMESTAMP)) AND ("Tag.X" <= CAST('1970-01-01 00:05:00' AS TIMESTAMP))) GROUP BY date_bin('5 minutes', quoted_ts."Tag.X")"#,
-+            ),
-         ];
- 
-         for (sql, current, expected, expected_unparsed) in testcases {
-@@ -1024,9 +1083,9 @@ mod test {
-                 };
-                 let lower = to_df_literal(lower);
-                 let upper = to_df_literal(upper.unwrap());
--                let expr = col(&col_name)
-+                let expr = ident(&col_name)
-                     .gt_eq(lit(lower))
--                    .and(col(&col_name).lt_eq(lit(upper)));
-+                    .and(ident(&col_name).lt_eq(lit(upper)));
-                 let mut add_filter = AddFilterRewriter::new(expr);
-                 let plan = plan.rewrite(&mut add_filter).unwrap().data;
-                 df_plan_to_sql(&plan).unwrap()
+@@ -350,6 +408,9 @@ mod tests {
+         assert!(!status.need_persist());
+         let cursor = state.as_any().downcast_ref::<DropDatabaseCursor>().unwrap();
+         assert_eq!(cursor.target, DropTableTarget::Logical);
++        // The regions belong to the physical table.
++        let dropped_table_manager = ddl_context.table_metadata_manager.dropped_table_manager();
++        assert!(dropped_table_manager.table_ids().await.unwrap().is_empty());
+         // Checks table info
+         ddl_context
+             .table_metadata_manager
 ```
 
-**File**: `src/mito2/src/read/range_cache.rs` (modified, +12/-1)
+**File**: `src/common/meta/src/ddl/drop_table/metadata.rs` (modified, +11/-21)
 ```diff
-@@ -472,7 +472,7 @@ mod tests {
-     use common_time::timestamp::TimeUnit;
-     use datafusion::physical_plan::metrics::ExecutionPlanMetricsSet;
-     use datafusion_common::ScalarValue;
--    use datafusion_expr::{Between, Expr, col, lit};
-+    use datafusion_expr::{Between, Expr, col, ident, lit};
-     use smallvec::smallvec;
-     use store_api::storage::{FileId, RegionId};
+@@ -20,7 +20,7 @@ use store_api::metric_engine_consts::METRIC_ENGINE_NAME;
+ use table::metadata::TableInfo;
  
-@@ -1144,6 +1144,17 @@ mod tests {
+ use crate::ddl::drop_table::DropTableProcedure;
+-use crate::ddl::utils::extract_region_wal_options;
++use crate::ddl::utils::get_region_wal_options_for_drop;
+ #[cfg(feature = "enterprise")]
+ use crate::ddl::utils::is_metric_engine_logical_table;
+ use crate::error::{self, Result};
+@@ -82,34 +82,24 @@ impl DropTableProcedure {
+             physical_table_id == self.data.table_id(),
+         );
+ 
++        let physical_table_route = TableRouteValue::Physical(physical_table_route_value);
+         if physical_table_id == self.data.table_id() {
+             let engine = &table_info_value.table_info.meta.engine;
+             // rollback only if dropping the metric physical table fails
+             self.data.allow_rollback = engine.as_str() == METRIC_ENGINE_NAME;
+ 
+             // Deletes topic-region mapping if dropping physical table
+-            let datanode_table_values = self
+-                .context
+-                .table_metadata_manager
+-                .datanode_table_manager()
+-                .regions(physical_table_id, &physical_table_route_value)
+-                .await?;
+-            self.data.region_wal_options = if datanode_table_values.is_empty() {
+-                // The rollback of an earlier drop that failed halfway left them in the tombstones. An
+-                // entry has the options of every region, so any entry that is left is enough.
+-                self.context
+-                    .table_metadata_manager
+-                    .dropped_region_wal_options(
+-                        physical_table_id,
+-                        &TableRouteValue::Physical(physical_table_route_value.clone()),
+-                    )
+-                    .await?
+-            } else {
+-                extract_region_wal_options(&datanode_table_values)?
+-            };
++            self.data.region_wal_options = get_region_wal_options_for_drop(
++                &self.context.table_metadata_manager,
++                &physical_table_route,
++                physical_table_id,
++            )
++            .await?;
          }
-     }
  
-+    #[test]
-+    fn test_implied_time_range_dotted_mixed_case_column() {
-+        // `col()` would split `Tag.X` into the qualified column `tag."x"`.
-+        let expr = ident("Tag.X").gt_eq(ts_lit(1000));
-+
-+        assert_eq!(
-+            Some(TimestampRange::from_start(ms_ts(1000))),
-+            implied_time_range_from_exprs("Tag.X", TimeUnit::Millisecond, &[&expr])
-+        );
-+    }
-+
-     #[test]
-     fn test_selector_after_merge_changes_fingerprint() {
-         let ordinary = test_scan_fingerprint(
+-        self.data.physical_region_routes = physical_table_route_value.region_routes;
++        self.data.physical_region_routes = physical_table_route
++            .into_physical_table_route()
++            .region_routes;
+         self.data.physical_table_id = Some(physical_table_id);
+ 
+         Ok(table_info_value.table_info)
 ```
 
-**File**: `src/mito2/src/read/series_scan/prepared/tests.rs` (modified, +3/-3)
+**File**: `src/common/meta/src/ddl/utils.rs` (modified, +24/-0)
 ```diff
-@@ -21,7 +21,7 @@ use api::v1::region::build_index_request;
- use api::v1::value::ValueData;
- use api::v1::{ColumnDataType, ColumnSchema, Rows};
- use datafusion::physical_plan::metrics::ExecutionPlanMetricsSet;
--use datafusion_expr::{col, lit};
-+use datafusion_expr::{col, ident, lit};
+@@ -231,6 +231,30 @@ pub async fn get_region_wal_options(
+     Ok(region_wal_options)
+ }
+ 
++/// Gets the WAL options of a table that is about to be dropped. They are in the tombstones if the
++/// rollback of an earlier drop failed before it restored any datanode entry. An entry has the options
++/// of every region, so any entry that is left is enough.
++pub(crate) async fn get_region_wal_options_for_drop(
++    table_metadata_manager: &TableMetadataManager,
++    table_route_value: &TableRouteValue,
++    physical_table_id: TableId,
++) -> Result<RegionWalOptions> {
++    let TableRouteValue::Physical(table_route) = table_route_value else {
++        return Ok(RegionWalOptions::new());
++    };
++    let datanode_table_values = table_metadata_manager
++        .datanode_table_manager()
++        .regions(physical_table_id, table_route)
++        .await?;
++    if datanode_table_values.is_empty() {
++        table_metadata_manager
++            .dropped_region_wal_options(physical_table_id, table_route_value)
++            .await
++    } else {
++        extract_region_wal_options(&datanode_table_values)
++    }
++}
++
+ /// Extracts region wal options from [DatanodeTableValue]s.
+ pub fn extract_region_wal_options(
+     datanode_table_values: &Vec<DatanodeTableValue>,
+```
+
+---
+
+### Incident Patch 3: `c7c34acd` (2026-12-31)
+**Commit Message**: fix(mito2): refuse unappliable rows before the WAL append (#11827)
+
+* test(mito2): show refused writes reaching the WAL
+
+A put or bulk insert with the largest timestamp, or with a malformed sparse
+primary key, is refused but already appended to the WAL. These tests check
+that the last entry id does not move for a refused write.
+
+They fail until the next commit.
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* fix(mito2): refuse unappliable rows before the WAL append
+
+A write with the largest timestamp, or with a malformed sparse primary key,
+was refused only when the memtable applied it, after its WAL append. The
+client got an error, but the write was durable and failed again at every
+replay.
+
+Check both before the WAL append: the time index in the region worker, and
+the sparse keys where the request is built. The sparse key check moves
+there from the memtable conversion; replay runs it on each entry instead,
+as the WAL can hold such writes from older releases. Each distinct key is
+still checked once per batch.
+
+Refs #8809
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* test(mito2): cover the sparse key check of deletes
+
+A delete with a malformed sparse primary key is refused befo
+
+**File**: `src/mito2/benches/bench_sparse_write.rs` (modified, +9/-3)
+```diff
+@@ -12,7 +12,8 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-//! Measures the sparse row and bulk conversion paths used by ingestion and WAL replay.
++//! Measures the sparse row and bulk conversion paths used by ingestion and WAL replay, with the
++//! check of encoded keys that writes run before the WAL append.
+ //! Input preparation, TSID calculation, protocol decoding, and I/O are excluded.
+ 
+ use std::hint::black_box;
+@@ -33,6 +34,7 @@ use datatypes::schema::ColumnSchema;
+ use mito_codec::key_values::KeyValues;
+ use mito_codec::row_converter::{self, CompositeValues, PrimaryKeyCodec, SparsePrimaryKeyCodec};
+ use mito2::memtable::bulk::part::{self, BulkPart, BulkPartConverter};
++use mito2::request::{check_sparse_key_column, check_sparse_rows};
+ use mito2::sst::{self, FlatSchemaOptions};
+ use store_api::codec::PrimaryKeyEncoding;
+ use store_api::metadata::{ColumnMetadata, RegionMetadataBuilder, RegionMetadataRef};
+@@ -343,7 +345,9 @@ fn bench_sparse_write(c: &mut Criterion) {
+                 b.iter_batched(
+                     new_converter,
+                     |mut converter| {
+-                        converter.append_key_values(black_box(&rows)).unwrap();
++                        let rows = black_box(&rows);
++                        check_sparse_rows(rows.mutation.rows.as_ref().unwrap()).unwrap();
++                        converter.append_key_values(rows).unwrap();
+                         black_box(converter.convert().unwrap())
+                     },
+                     // A wide-label batch can own tens of MiB; do not retain many outputs.
+@@ -353,7 +357,9 @@ fn bench_sparse_write(c: &mut Criterion) {
+ 
+             for (input, dictionary) in [("bulk_binary", false), ("bulk_dictionary", true)] {
+                 let part = build_bulk(&keys, dictionary);
+-                let convert = |part| {
++                let convert = |part: BulkPart| {
++                    let batch = check_sparse_key_column(part.batch.clone()).unwrap();
++                    let part = BulkPart { batch, ..part };
+                     part::convert_bulk_part(part, &metadata, codec.clone(), schema.clone(), true)
+                         .unwrap()
+                         .unwrap()
+```
+
+**File**: `src/mito2/src/engine/basic_test.rs` (modified, +5/-4)
+```diff
+@@ -873,15 +873,16 @@ async fn test_sparse_delete_rejects_invalid_time_index() {
+     let RegionRequest::Put(put) = sparse_metric_put(key, 0, None) else {
+         unreachable!()
+     };
++    // The encoded primary key stays first, as a sparse write must have it there.
++    let mut misplaced_ts = put.rows.clone();
++    misplaced_ts.schema.swap(1, 2);
++    misplaced_ts.rows[0].values.swap(1, 2);
+     let mut rows = put.rows;
+     rows.schema.truncate(2);
+     rows.rows[0].values.truncate(2);
+ 
+-    let mut null_ts = rows.clone();
++    let mut null_ts = rows;
+     null_ts.rows[0].values[1].value_data = None;
+-    let mut misplaced_ts = rows;
+-    misplaced_ts.schema.swap(0, 1);
+-    misplaced_ts.rows[0].values.swap(0, 1);
+     for (rows, reason) in [
+         (null_ts, "column ts is not null but input has null"),
+         (misplaced_ts, "time index column ts in the second column"),
+```
+
+**File**: `src/mito2/src/engine/bulk_insert_validation_test.rs` (modified, +172/-4)
+```diff
+@@ -29,8 +29,8 @@ use datatypes::arrow::datatypes::{Field, Int64Type, Schema};
  use datatypes::prelude::ConcreteDataType;
- use datatypes::series::SeriesOrdering;
- use datatypes::series::raw::RawSeriesChunk;
-@@ -829,7 +829,7 @@ async fn raw_merge_requires_scan_range_to_satisfy_residuals() {
-     let (_env, engine, region) = fixture().await;
-     build(&engine, &region).await;
-     let metadata = region.version().metadata.clone();
--    let time = col(&metadata.time_index_column().column_schema.name);
-+    let time = ident(&metadata.time_index_column().column_schema.name);
-     let range_start = Timestamp::new_millisecond(1000);
-     let range_end = Timestamp::new_millisecond(3000);
-     let timestamp = |value| lit(ScalarValue::TimestampMillisecond(Some(value), None));
-@@ -840,7 +840,7 @@ async fn raw_merge_requires_scan_range_to_satisfy_residuals() {
-         .iter()
-         .find(|column| column.semantic_type == api::v1::SemanticType::Field)
+ use store_api::region_engine::RegionEngine;
+ use store_api::region_request::{
+-    AlterKind, ModifyColumnType, RegionAlterRequest, RegionBulkInsertsRequest, RegionPutRequest,
+-    RegionRequest,
++    AlterKind, ModifyColumnType, RegionAlterRequest, RegionBulkInsertsRequest, RegionDeleteRequest,
++    RegionPutRequest, RegionRequest,
+ };
+ use store_api::storage::{RegionId, ScanRequest};
+ 
+@@ -82,6 +82,11 @@ fn bulk_insert(region_id: RegionId, columns: Vec<(Field, ArrayRef)>) -> RegionBu
+     }
+ }
+ 
++fn last_entry_id(engine: &MitoEngine, region_id: RegionId) -> u64 {
++    let region = engine.find_region(region_id).unwrap();
++    region.version_control.current().last_entry_id
++}
++
+ async fn scan_num_rows(engine: &MitoEngine, region_id: RegionId) -> usize {
+     let stream = engine
+         .scan_to_stream(region_id, ScanRequest::default())
+@@ -93,9 +98,14 @@ async fn scan_num_rows(engine: &MitoEngine, region_id: RegionId) -> usize {
+ 
+ #[tokio::test]
+ async fn test_encoded_sparse_keys_reject_whole_batch_and_replay() {
++    use api::v1::bulk_wal_entry::Body;
+     use api::v1::value::ValueData;
+-    use api::v1::{ColumnDataType, WriteHint};
++    use api::v1::{BulkWalEntry, ColumnDataType, Mutation, OpType, WalEntry, WriteHint};
+     use mito_codec::row_converter::SparsePrimaryKeyCodec;
++    use store_api::logstore::provider::Provider;
++
++    use crate::test_util::LogStoreImpl;
++    use crate::wal::Wal;
+ 
+     for bulk in [false, true] {
+         let mut env = TestEnv::new().await;
+@@ -165,15 +175,94 @@ async fn test_encoded_sparse_keys_reject_whole_batch_and_replay() {
+                 })
+             }
+         };
++        let entry_id_before_refused = last_entry_id(&engine, region_id);
+         let error = engine
+             .handle_request(region_id, request(&malformed))
+             .await
+             .unwrap_err();
+         assert_eq!(StatusCode::InvalidArguments, error.status_code());
+         assert_eq!(0, scan_num_rows(&engine, region_id).await);
+-        // Byte validation follows WAL append; replay must also discard the malformed batch.
++        assert_eq!(
++            entry_id_before_refused,
++            last_entry_id(&engine, region_id),
++            "bulk: {bulk}, the malformed batch reached the WAL"
++        );
++        if let RegionRequest::Put(put) = request(&malformed) {
++            let error = engine
++                .handle_request(
++                    region_id,
++                    RegionRequest::Delete(RegionDeleteRequest {
++                        rows: put.rows,
++                        hint: put.hint,
++                        partition_expr_version: None,
++                    }),
++                )
++                .await
++                .unwrap_err();
++            assert_eq!(StatusCode::InvalidArguments, error.status_code());
++            assert_eq!(
++                entry_id_before_refused,
++                last_entry_id(&engine, region_id),
++                "the malformed delete reached the WAL"
++            );
++        }
++
++        // A release that checked the keys after the WAL append left such writes in the WAL. The
++        // replay doesn't apply them, but publishes their sequences.
++        let version = engine
++            .find_region(region_id)
++            .unwrap()
++            .version_control
++            .current();
++        let sequence = version.committed_sequence + 1;
++        let entry = match request(&malformed) {
++            RegionRequest::BulkInserts(bulk) => WalEntry {
++                mutations: vec![],
++                bulk_entries: vec![BulkWalEntry {
++                    sequence,
++                    max_ts: 1000,
++                    min_ts: 0,
++                    timestamp_index: 2,
++                    body: Some(Body::ArrowIpc(bulk.raw_data)),
++                }],
++            },
++            RegionRequest::Put(put) => WalEntry {
++                mutations: vec![Mutation {
++                    op_type: OpType::Put as i32,
++                    sequence,
++                    rows: Some(put.rows),
++                    write_hint: put.hint,
++                }],
++                bulk_entries: vec![],
++            },
++            _ => unreachable!(),
++        };
++        let LogStoreImpl::RaftEngine(log_store) = env.get_log_store().unwrap() else {
++            unreachable!()
++        };
++        let wal = Wal::new(log_store);
++        let mut writer = wal.writer();
++        writer
++            .add_entry(
++                region_id,
++                version.last_entry_id + 1,
++                &entry,
++                &Provider::raft_engine_provider(region_id.as_u64()),
++            )
++            .unwrap();
++        writer.write_to_wal().await.unwrap();
+         reopen_region(&engine, region_id, table_dir.clone(), true, options.clone()).await;
+         assert_eq!(0, scan_num_rows(&engine, region_id).await);
++        let replayed 
+```
+
+**File**: `src/mito2/src/engine/skip_wal_test.rs` (modified, +0/-40)
+```diff
+@@ -17,7 +17,6 @@ use std::sync::Arc;
+ use std::time::Duration;
+ 
+ use api::v1::Rows;
+-use api::v1::value::ValueData;
+ use common_error::ext::ErrorExt;
+ use common_wal::options::{WAL_OPTIONS_KEY, WalOptions};
+ use rstest::rstest;
+@@ -1102,42 +1101,3 @@ async fn test_close_request_skip_wal_during_flush(#[case] new_skip_wal: bool) {
+     .unwrap();
+     assert_eq!(actual, expected);
+ }
+-
+-/// A skip-WAL write that installs no row leaves the region without skip-WAL rows, so its
+-/// downgrade does not report rows that do not exist.
+-#[tokio::test]
+-async fn test_skip_wal_write_that_installs_nothing_leaves_no_skip_wal_rows() {
+-    let mut env = TestEnv::with_prefix("skip-wal-write-installs-nothing").await;
+-    let engine = env.create_engine(MitoConfig::default()).await;
+-    let region_id = RegionId::new(1, 1);
+-    let request = CreateRequestBuilder::new().build();
+-    let schema = rows_schema(&request);
+-    engine
+-        .handle_request(region_id, RegionRequest::Create(request))
+-        .await
+-        .unwrap();
+-    // No time partition can hold this timestamp, so the write fails before it installs a row.
+-    let mut rows = build_rows(0, 1);
+-    rows[0].values[2].value_data = Some(ValueData::TimestampMillisecondValue(i64::MAX));
+-    let put = RegionPutRequest {
+-        skip_wal: true,
+-        rows: Rows { schema, rows },
+-        hint: None,
+-        partition_expr_version: None,
+-    };
+-    let error = engine
+-        .handle_request(region_id, RegionRequest::Put(put))
+-        .await
+-        .unwrap_err();
+-    assert!(format!("{error:?}").contains("out of range"), "{error:?}");
+-
+-    assert!(
+-        engine
+-            .get_region(region_id)
+-            .unwrap()
+-            .version()
+-            .memtables
+-            .is_empty()
+-    );
+-    assert!(!engine.has_skip_wal_writes(region_id));
+-}
+```
+
+**File**: `src/mito2/src/engine/wal_replay_test.rs` (modified, +209/-2)
+```diff
+@@ -597,9 +597,76 @@ async fn test_replay_keeps_acknowledged_row_after_time_window_grows() {
+     assert_eq!(vec!["acked"], stored_tags(&engine, region_id).await);
+ }
+ 
++/// A time index filled from a default of the largest timestamp is refused before the WAL append
++/// too.
++#[tokio::test]
++async fn test_largest_default_time_index_is_refused_before_wal() {
++    use datatypes::schema::ColumnDefaultConstraint;
++
++    let mut env = TestEnv::new().await;
++    let engine = env.create_engine(MitoConfig::default()).await;
++    let region_id = RegionId::new(1, 1);
++    let mut request = CreateRequestBuilder::new()
++        .with_ts_type(ConcreteDataType::timestamp_nanosecond_datatype())
++        .build();
++    let mut schema = rows_schema(&request);
++    let time_index = request
++        .column_metadatas
++        .iter_mut()
++        .find(|column| column.semantic_type == SemanticType::Timestamp)
++        .unwrap();
++    time_index.column_schema = time_index
++        .column_schema
++        .clone()
++        .with_default_constraint(Some(ColumnDefaultConstraint::Value(
++            datatypes::value::Value::Timestamp(common_time::Timestamp::new_nanosecond(i64::MAX)),
++        )))
++        .unwrap();
++    engine
++        .handle_request(region_id, RegionRequest::Create(request))
++        .await
++        .unwrap();
++
++    schema.retain(|column| column.semantic_type != SemanticType::Timestamp as i32);
++    let entry_id_before_refused = engine
++        .find_region(region_id)
++        .unwrap()
++        .version_control
++        .current()
++        .last_entry_id;
++    let error = engine
++        .handle_request(
++            region_id,
++            RegionRequest::Put(RegionPutRequest {
++                rows: Rows {
++                    schema,
++                    rows: vec![row(vec![
++                        ValueData::StringValue("a".to_string()),
++                        ValueData::F64Value(1.0),
++                    ])],
++                },
++                hint: None,
++                skip_wal: false,
++                partition_expr_version: None,
++            }),
++        )
++        .await
++        .unwrap_err();
++    assert_eq!(StatusCode::InvalidArguments, error.status_code());
++    assert!(format!("{error:?}").contains("out of range"), "{error:?}");
++    assert_eq!(
++        entry_id_before_refused,
++        engine
++            .find_region(region_id)
++            .unwrap()
++            .version_control
++            .current()
++            .last_entry_id
++    );
++}
++
+ /// Rows are readable up to both ends of the time index, whose partitions are cut there. The
+-/// largest timestamp is refused, but its write is in the WAL already and must not stop the region
+-/// from opening.
++/// largest timestamp is refused before the WAL append, so a replay never meets it.
+ #[rstest::rstest]
+ #[tokio::test]
+ async fn test_rows_at_time_index_limits_survive_restart(#[values(false, true)] flat_format: bool) {
+@@ -632,12 +699,22 @@ async fn test_rows_at_time_index_limits_survive_restart(#[values(false, true)] f
+         .await
          .unwrap();
--    let field_filter = col(&field.column_schema.name).gt(lit(0.0f64));
-+    let field_filter = ident(&field.column_schema.name).gt(lit(0.0f64));
-     for (scan_start, residuals, covered) in [
-         (
-             range_start,
+     assert_eq!(rows.len(), written.affected_rows);
++    let last_entry_id = |engine: &MitoEngine| {
++        let region = engine.find_region(region_id).unwrap();
++        region.version_control.current().last_entry_id
++    };
++    let entry_id_before_refused = last_entry_id(&engine);
+     for refused in [&[("max", i64::MAX)][..], &[("one", 1), ("max", i64::MAX)]] {
+         let error = engine
+             .handle_request(region_id, put(&schema, refused))
+             .await
+             .unwrap_err();
+         assert_eq!(StatusCode::InvalidArguments, error.status_code());
++        assert_eq!(
++            entry_id_before_refused,
++            last_entry_id(&engine),
++            "a refused write reached the WAL: {error:?}"
++        );
+     }
+     let expected = ["max-1", "min", "min+1", "zero"];
+     assert_eq!(expected, stored_tags(&engine, region_id).await[..]);
+@@ -669,3 +746,133 @@ async fn test_rows_at_time_index_limits_survive_restart(#[values(false, true)] f
+         .unwrap();
+     assert_eq!(expected, stored_tags(&engine, region_id).await[..]);
+ }
++
++/// A legacy `Datetime` time index of the largest value is refused before the WAL append, like
++/// the timestamp types.
++#[tokio::test]
++async fn test_largest_datetime_time_index_is_refused_before_wal() {
++    let mut env = TestEnv::new().await;
++    let engine = env.create_engine(MitoConfig::default()).await;
++    let region_id = RegionId::new(1, 1);
++    let request = CreateRequestBuilder::new()
++        .with_ts_type(ConcreteDataType::timestamp_microsecond_datatype())
++        .build();
++    let mut schema = rows_schema(&request);
++    engine
++        .handle_request(region_id, RegionRequest::Create(request))
++        .await
++        .unwrap();
++    let time_index = schema
++        .iter_mut()
++        .find(|column| column.semantic_type == SemanticType::Timestamp as i32)
++        .unwrap();
++    time_index.datatype = Colu
+```
+
+**File**: `src/mito2/src/memtable/bulk/part.rs` (modified, +215/-125)
+```diff
+@@ -31,21 +31,22 @@ use datafusion_common::pruning::PruningStatistics;
+ use datafusion_expr::utils::expr_to_columns;
+ use datatypes::arrow;
+ use datatypes::arrow::array::{
+-    Array, ArrayData, ArrayRef, BinaryArray, BooleanArray, DictionaryArray, MAX_INLINE_VIEW_LEN,
+-    OffsetSizeTrait, StringDictionaryBuilder, TimestampMicrosecondArray, TimestampMillisecondArray,
+-    TimestampNanosecondArray, TimestampSecondArray, UInt8Array, UInt32Array, UInt64Array,
++    Array, ArrayBuilder, ArrayData, ArrayRef, BinaryArray, BinaryBuilder, BooleanArray,
++    DictionaryArray, MAX_INLINE_VIEW_LEN, OffsetSizeTrait, StringDictionaryBuilder,
++    TimestampMicrosecondArray, TimestampMillisecondArray, TimestampNanosecondArray,
++    TimestampSecondArray, UInt8Array, UInt32Array, UInt64Array,
+ };
+ use datatypes::arrow::compute::{SortColumn, SortOptions, concat_batches};
+ use datatypes::arrow::datatypes::{
+     DataType as ArrowDataType, Field, Schema, SchemaRef, TimeUnit, UInt32Type,
+ };
++use datatypes::arrow::error::ArrowError;
+ use datatypes::data_type::DataType;
+ use datatypes::extension::json::align_schema_with_json_array;
+ use datatypes::prelude::{MutableVector, Vector};
+ use datatypes::value::ValueRef;
+ use datatypes::vectors::Helper;
+ use mito_codec::key_values::{KeyValue, KeyValues};
+-use mito_codec::row_converter::sparse::SparsePrimaryKeyValidator;
+ use mito_codec::row_converter::{PrimaryKeyCodec, SortField, build_primary_key_codec_with_fields};
+ use parquet::arrow::ArrowWriter;
+ use parquet::basic::{Compression, ZstdLevel};
+@@ -146,12 +147,12 @@ impl TryFrom<&BulkPart> for BulkWalEntry {
+                 body: Some(Body::ArrowIpc(ipc.clone())),
+             })
+         } else {
++            // Admission hands sparse keys on as a dictionary, which the encoder can't write.
++            let batch = decode_sparse_key_dictionary(&value.batch)?;
+             let mut encoder = FlightEncoder::default();
+-            let schema_bytes = encoder
+-                .encode_schema(value.batch.schema().as_ref())
+-                .data_header;
++            let schema_bytes = encoder.encode_schema(batch.schema().as_ref()).data_header;
+             let [rb_data] = encoder
+-                .encode(FlightMessage::RecordBatch(value.batch.clone()))
++                .encode(FlightMessage::RecordBatch(batch))
+                 .try_into()
+                 .map_err(|_| {
+                     error::UnsupportedOperationSnafu {
+@@ -174,6 +175,39 @@ impl TryFrom<&BulkPart> for BulkWalEntry {
+     }
+ }
+ 
++/// Returns `batch` with a dictionary encoded sparse primary key column cast to binary.
++fn decode_sparse_key_dictionary(batch: &RecordBatch) -> Result<RecordBatch> {
++    let schema = batch.schema();
++    let Some((index, field)) = schema.column_with_name(PRIMARY_KEY_COLUMN_NAME) else {
++        return Ok(batch.clone());
++    };
++    let ArrowDataType::Dictionary(_, value) = field.data_type() else {
++        return Ok(batch.clone());
++    };
++    let keys = arrow::compute::cast(batch.column(index), value).context(ComputeArrowSnafu)?;
++    replace_column(batch, index, keys)
++}
++
++/// Returns `batch` with the column at `index` replaced by `column`, whose type the field takes.
++pub(crate) fn replace_column(
++    batch: &RecordBatch,
++    index: usize,
++    column: ArrayRef,
++) -> Result<RecordBatch> {
++    let schema = batch.schema();
++    let mut fields = schema.fields().to_vec();
++    fields[index] = Arc::new(
++        fields[index]
++            .as_ref()
++            .clone()
++            .with_data_type(column.data_type().clone()),
++    );
++    let mut columns = batch.columns().to_vec();
++    columns[index] = column;
++    let schema = Arc::new(Schema::new_with_metadata(fields, schema.metadata().clone()));
++    RecordBatch::try_new(schema, columns).context(NewRecordBatchSnafu)
++}
++
+ impl BulkPart {
+     pub(crate) fn schema(&self) -> SchemaRef {
+         self.batch.schema()
+@@ -877,6 +911,79 @@ impl PrimaryKeyColumnBuilder {
+     }
+ }
+ 
++/// Builds the dictionary of encoded sparse primary keys. A key is looked up by its table id and
++/// TSID and then compared in full, so a repeated key is not hashed in full. The output equals
++/// [PrimaryKeyArrayBuilder]'s for the same keys.
++#[derive(Default)]
++struct SparseKeyArrayBuilder {
++    /// Index of the first key with each table id and TSID.
++    first_by_series: hashbrown::HashMap<Option<(u32, u64)>, u32>,
++    /// Indices of the keys that differ from the first key with the same ids.
++    others: hashbrown::HashMap<Vec<u8>, u32>,
++    values: BinaryBuilder,
++    indices: Vec<u32>,
++}
++
++impl SparseKeyArrayBuilder {
++    fn append(&mut self, key: &[u8]) -> std::result::Result<(), ArrowError> {
++        let next =
++            u32::try_from(self.values.len()).map_err(|_| ArrowError::DictionaryKeyOverflowError)?;
++        let series = mito_codec::row_converter::sparse::read_prevalidated_series_ids(key);
++        let mut index = *self.first_by_series.entry(series).or_insert(next);
++        if index !
+```
+
+**File**: `src/mito2/src/memtable/time_partition.rs` (modified, +8/-2)
+```diff
+@@ -660,9 +660,8 @@ impl TimePartitions {
+         min: Timestamp,
+         max: Timestamp,
+     ) -> Result<(Vec<&'a TimePartition>, Vec<Timestamp>)> {
+-        // No partition holds the largest timestamp, so its row would be filtered out.
+         ensure!(
+-            max.value() < i64::MAX,
++            fits_time_partition(max.value()),
+             InvalidRequestSnafu {
+                 region_id: self.metadata.region_id,
+                 reason: format!("Timestamp out of range: {max:?}"),
+@@ -841,6 +840,13 @@ impl TimePartitions {
+     }
+ }
+ 
++/// Returns whether a time partition can hold the time index `value`. Partitions are cut at both
++/// ends of the time index and their end is exclusive, so none holds the largest value. Writes check
++/// this before the WAL append, so the replay of an accepted write never fails on it.
++pub(crate) fn fits_time_partition(value: i64) -> bool {
++    value < i64::MAX
++}
++
+ /// Computes the start timestamp of the partition for `ts`.
+ fn partition_start_timestamp(ts: Timestamp, bucket: Duration) -> Option<Timestamp> {
+     PartTimeRange::containing(ts, bucket).map(|range| range.min_timestamp)
+```
+
+**File**: `src/mito2/src/region/opener.rs` (modified, +29/-2)
+```diff
+@@ -74,7 +74,7 @@ use crate::region::{
+     StorageStatsSnapshot,
+ };
+ use crate::region_write_ctx::{RegionWriteCtx, WriteSource};
+-use crate::request::OptionOutputTx;
++use crate::request::{OptionOutputTx, check_sparse_key_column, check_sparse_rows};
+ use crate::schedule::scheduler::SchedulerRef;
+ use crate::sst::FormatType;
+ use crate::sst::file::{FileFormat, FileHandle};
+@@ -1096,16 +1096,28 @@ pub(crate) async fn replay_entry(
+         WriteSource::WalReplay,
+     );
+     let region_metadata = region_write_ctx.version().metadata.clone();
++    // Writes check their sparse keys before the WAL append, so an entry written before that check
++    // existed may hold a malformed key. Such a write is not applied.
+     for mut mutation in entry.mutations {
++        let mut sparse_keys = Ok(());
+         if let Some(rows) = &mut mutation.rows {
+             let encoding = infer_primary_key_encoding_from_hint(mutation.write_hint.as_ref());
+             normalize_replayed_rows(region_id, &region_metadata, rows, encoding)?;
++            if encoding == PrimaryKeyEncoding::Sparse {
++                sparse_keys = check_sparse_rows(rows);
++            }
+         }
+-        rows_replayed += mutation
++        let num_rows = mutation
+             .rows
+             .as_ref()
+             .map(|rows| rows.rows.len())
+             .unwrap_or(0);
++        rows_replayed += num_rows;
++        if let Err(err) = sparse_keys {
++            log_rejected_replay(region_id, last_entry_id, &err);
++            region_write_ctx.skip_rejected(mutation.sequence, num_rows);
++            continue;
++        }
+         region_write_ctx.push_mutation(
+             mutation.op_type,
+             mutation.rows,
+@@ -1129,6 +1141,14 @@ pub(crate) async fn replay_entry(
+         rows_replayed += part.num_rows();
+         // During replay, we should adopt the sequence from WAL.
+         let bulk_sequence_from_wal = part.sequence;
++        match check_sparse_key_column(part.batch.clone()) {
++            Ok(batch) => part.batch = batch,
++            Err(err) => {
++                log_rejected_replay(region_id, last_entry_id, &err);
++                region_write_ctx.skip_rejected(bulk_sequence_from_wal, part.num_rows());
++                continue;
++            }
++        }
+         ensure!(
+             region_write_ctx.push_bulk(
+                 OptionOutputTx::none(),
+@@ -1151,6 +1171,13 @@ pub(crate) async fn replay_entry(
+     Ok(rows_replayed)
+ }
+ 
++fn log_rejected_replay(region_id: RegionId, entry_id: EntryId, err: &error::Error) {
++    error!(
++        err; "Skipped a replayed write that fails its checks, region: {}, entry id: {}",
++        region_id, entry_id
++    );
++}
++
+ /// Gives each column of a replayed mutation that `KeyValues` decodes the protobuf type of the
+ /// region column it is read as; the WAL column type is never converted. Columns that `KeyValues`
+ /// doesn't decode are left as they are. A list or struct value that can't be decoded with the
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11074** (2026-12-09): test(mito2): run the stale manifest commit test against a second leader (@fengjiachun)
-- **PR #11070** (2026-12-09): test(sqlness): cover sketch DDL rejection in the default build (@WenyXu)
-- **PR #11068** (2026-12-09): fix(meta): use byte ranges for RDS key prefixes (@v0y4g3r)
-- **PR #11065** (2026-12-09): test(promql): share the native integration setup and drop a subsumed prefix test (@killme2008)
-- **PR #11063** (2026-12-09): fix(mito2): drop a catchup whose caller gave up before it makes the region writable (@fengjiachun)
-- **PR #11056** (2026-12-09): fix(query): reject invalid PromQL lookback values, default non-positive ones like Prometheus (@boaz2026)
+- **PR #12022** (2026-12-31): chore: bump DataFusion for faster planning on wide tables [Backport release/v1.4] (@killme2008)
+- **PR #12021** (2026-12-31): chore: bump DataFusion for faster planning on wide tables (@killme2008)
+- **PR #12013** (2026-12-31): feat(admin): clear selected caches across datanodes (@WenyXu)
+- **PR #12012** (2026-12-31): fix(mito2): let external writers batch Narthex series decisions (@v0y4g3r)
+- **PR #12010** (2026-12-31): perf(table): limit scan key lookups to the projected prefix (@evenyag)
+- **PR #12009** (2026-12-31): fix(meta-srv): count only submitted failover migrations toward the timeout [Backport release/v1.4] (@killme2008)
 
 ---
 
@@ -3518,67 +3212,6 @@ Signed-off-by: discord9 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. compare stored names exactly when altering or selecting objects
-
-**RULE**:
-When implementing operations in `src/cli/src/data.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `cc28e3a2`: compare stored names exactly when altering or selecting objects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/src/data.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-use common_telemetry::warn;
-
-use crate::error::{Result, SchemaNotFoundSnafu};
-
-/// Resolves a user-requested schema name against the names the target stores.
-///
-/// An exact stored name wins silently. Otherwise a *unique* case-insensitive
-/// match is accepted for compatibility with the pre-exact CLI and returned with
-/// the warning to log, which names both spellings. Several such matches are
-/// ambiguous: they are returned as candidates for the caller's "not found"
-/// error, so no work starts on a guess. `legacy_equal` is the comparator the
-/// calling surface used before schema names became exact.
-pub(crate) fn resolve_requested_schema<'a, F>(
-    schema: &str,
-    available: &'a [String],
-    legacy_equal: F,
-) -> std::result::Result<(&'a String, Option<String>), Vec<String>>
-where
-    F: Fn(&str, &str) -> bool,
-{
-    if let Some(name) = available.iter().find(|name| name.as_str() == schema) {
-        return Ok((name, None));
-    }
-
-    let mut legacy_matches = available
-        .iter()
-        .filter(|name| legacy_equal(name.as_str(), schema));
-    let Some(name) = legacy_matches.next() else {
-        return Err(Vec::new());
-    };
-    let mut candidates = vec![name.clone()
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-use crate::error::Result;
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cc28e3a2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

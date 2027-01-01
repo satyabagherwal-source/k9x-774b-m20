@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `bd64fcd2`  
+> **Source Version**: `c1d27758`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T15:27:14.045Z  
+> **Timestamp**: 2027-01-01T02:26:54.502Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T15:27:14.038Z  
+> **Harvest Timestamp**: 2027-01-01T02:26:54.492Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6935 stars
+- **Stars / Engagement**: 6938 stars
 
 ---
 
@@ -57,11 +57,15 @@ pub mod tables;
 
 use std::sync::{Arc, Weak};
 
+use common_error::ext::BoxedError;
 #[cfg(feature = "enterprise")]
 use common_meta::key::TableMetadataManagerRef;
 use common_query::logical_plan::{is_lossless_substrait_type, is_substrait_encodable_expr};
+use common_recordbatch::SendableRecordBatchStream;
+use common_recordbatch::adapter::AsyncRecordBatchStreamAdapter;
 use datafusion::common::DFSchema;
 use datafusion::common::tree_node::{TreeNode, TreeNodeRecursion};
+use datafusion::error::DataFusionError;
 use datafusion::logical_expr::ExprSchemable;
 use datafusion::physical_plan::ExecutionPlan;
 use datatypes::schema::SchemaRef;
@@ -70,7 +74,8 @@ use store_api::storage::ScanRequest;
 
 use crate::CatalogManager;
 use crate::error::{
-    GetInformationExtensionSnafu, ProjectSchemaSnafu, Result, UpgradeWeakCatalogManagerRefSnafu,
+    Error, GetInformationExtensionSnafu, ProjectSchemaSnafu, Result,
+    UpgradeWeakCatalogManagerRefSnafu,
 };
 use crate::information_schema::{
     DatanodeInspectKind, DatanodeInspectRequest, InformationExtensionRef,
@@ -78,6 +83,28 @@ use crate::information_schema::{
 };
 use crate::kvbackend::KvBackendCatalogManager;
 use crate::system_schema::semantic_graph::EntityGraphProviderRef;
+
+/// Preserves Metasrv read errors across the DataFusion stream boundary.
+pub(crate) fn map_stream_error(error: Error) -> DataFusionError {
+    use common_meta::error::Error as MetaError;
+
+    match error {
+        Error::ListSchemas { .. }
+        | Error::ListTables { .. }
+        | Error::ListNodes { .. }
+        | Error::ListProcedures { .. }
+        | Error::ListRegionStats { .. }
+        | Error::ListFlowStats { .. }
+        | Error::ListFlows { .. }
+        | Error::GetTableCache { .. }
+        | Error::GetViewCache { .. }
+        | Error::TableMetadataManager {
+            source: MetaError::GetCache { .. } | MetaError::GetKvCache { .. },
+            ..
+        } => DataFusionError::External(Box::new(BoxedError::new(error))),
+        _ => error.into(),
+    }
+}
 
 /// Adapts incremental system-table output, including one schema-bearing batch for an empty scan.
 pub(crate) fn record_batch_stream(
@@ -91,7 +118,7 @@ pub(crate) fn record_batch_stream(
     let stream = async_stream::try_stream!({
         let mut batches = std::pin::pin!(batches);
         let mut emitted = false;
-        while let Some(batch) = batches.try_next().await? {
+        while let Some(batch) = batches.try_next().await.map_err(map_stream_error)? {
             if batch.num_rows() > 0 {
                 emitted = true;
                 yield batch.into_df_record_batch();
@@ -111,6 +138,29 @@ pub(crate) fn projected_schema(schema: &SchemaRef, request: &ScanRequest) -> Res
     } else {
         Ok(schema.clone())
     }
+}
+
+/// Opens a projected datanode inspection stream on first poll.
+pub(crate) fn inspect_stream(
+    catalog_manager: &Weak<dyn CatalogManager>,
+    kind: DatanodeInspectKind,
+    schema: &SchemaRef,
+    request: ScanRequest,
+) -> Result<SendableRecordBatchStream> {
+    let projected = projected_schema(schema, &request)?;
+    let extension = information_extension(catalog_manager)?;
+    let request = inspect_request(kind, schema, request)?;
+    let future = async move {
+        extension
+            .inspect_datanode(request)
+            .await
+            .map_err(BoxedError::new)
+            .context(common_recordbatch::error::ExternalSnafu)
+    };
+    Ok(Box::pin(AsyncRecordBatchStreamAdapter::new(
+        projected,
+        Box::pin(future),
+    )))
 }
 
 /// Builds a datanode inspection plan with the requested output schema.
@@ -219,6 +269,47 @@ pub fn table_meta_manager(
         .map(|manager| manager.table_metadata_manager_ref().clone()))
 }
 
+#[cfg(test)]
+mod tests {
+    use common_error::ext::{BoxedError, ErrorExt, RetryHint};
+    use common_error::mock::MockError;
+    use common_error::status_code::StatusCode;
+    use common_recordbatch::adapter::RecordBatchStreamAdapter;
+    use datatypes::schema::Schema;
+    use futures::StreamExt;
+    use snafu::IntoError;
+
+    use super::*;
+    use crate::error::{
+        GetTableCacheSnafu, GetViewCacheSnafu, ListFlowsSnafu, ListSchemasSnafu, ListTablesSnafu,
+        PartitionManagerNotFoundSnafu, TableMetadataManagerSnafu,
+    };
+
+    #[tokio::test]
+    async fn test_catalog_stream_error() {
+        let source = || {
+            BoxedError::new(
+                MockError::new(StatusCode::StorageUnavailable)
+                    .with_retry_hint(RetryHint::Retryable),
+            )
+        };
+        let metadata = || common_meta::error::ExternalSnafu.into_error(source());
+        for error in [
+            GetTableCacheSnafu.into_error(metadata()),
+            GetViewCacheSnafu.into_error(metadata()),
+            TableMetadataManagerSnafu.into_error(common_meta::error::Error::GetKvCache {
+                error: metadata().into(),
+            }),
+            ListFlowsSnafu { catalog: "c" }.into_error(source()),
+            ListSchemasSnafu { catalog: "c" }.into_error(source()),
+            ListTablesSnafu {
+                catalog: "c",
+                schema: "s",
+            }
+            .into_error(source()),
+        ] {
+            let error = poll_stream_error(error).await;
+        
 ```
 
 ### Core Architecture Module: `src/catalog/src/system_schema/utils/tables.rs`
@@ -1807,11 +1898,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11944** (2026-12-30): **refactor(mito2): extract RegionContext into its own module**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Follow-up to #11507. This is the base for #11943.  ## What's changed and what's your intention?  ### Problem  `ManifestContext` already shares region state and shutdown signals with background tasks. Its name only describes the manifest, and its implementation sits alongside `MitoRegion` in `region.rs`.  ### Change  - Rename `ManifestContext` and its reference alias to `RegionContext` and `RegionContextRef`. - Rename `manifest_ctx` handles to `region_ctx` in Mito2 and its tests. - Move the implementation to `region/context.rs` and re-export the types from the region module.  ### Non-goals  This PR keeps the existing manifest access and publication rules. #11943 encapsulates publication and fixes two error reporting cases.  ### Verification  - `git diff --check`, package formatting, license headers and enterprise license checks passed. - The `mito2` library tests and package Clippy passed with the `enterprise` feature enabled. - No references to `ManifestContext` or `manifest_ctx` remain in Mito2.  ### Why this approach  Separating the rename and module move lets reviewers inspect the publication changes in #11943 without the file move obscuring the diff.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [x] I have written the necessary rustdoc comments. - [ ] I have added the necessary u
+- **Issue #12022** (2026-12-31): **chore: bump DataFusion for faster planning on wide tables [Backport release/v1.4]**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Backport of #12021, #11846 and #11841 to `release/v1.4`.  ## What's changed and what's your intention?  ### Problem  `release/v1.4` pins an older DataFusion fork revision than `main`, so #12021 does not cherry-pick. Moving to the revision in #12021 also brings the two DataFusion fixes from #11846 and #11841.  ### Change  Bump the DataFusion fork from `3b867ce54` to [`f457a1e26`](https://github.com/GreptimeTeam/datafusion/commit/f457a1e2620a818d908c3e8a61b243754637ccaf). The functional differences between the two revisions are:  - GreptimeTeam/datafusion#54 (#12021): index `DFSchema` field names, so decoding a plan on a wide table is no longer quadratic in the table width. - GreptimeTeam/datafusion#45 (#11846): `percentile_cont` merges every partial state in a batch. - GreptimeTeam/datafusion#48 (#11841): `SELECT DISTINCT` accepts `ORDER BY` on a projected expression.  The `clippy.toml` entries come from #12021. The tests of #11846 and #11841 are included.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | `percentile_cont` on a group that spans regions | Could drop the values of a region | Uses all values | | `SELECT DISTINCT j.a.b AS v FROM t ORDER BY j.a.b` | Planning error | Sorts by `v` | | `SELECT DISTINCT random() AS r FROM t ORDER BY random()` | Sort evaluates a separate call | Sort reuses `r` |  ### Verific
 
-- **Issue #11942** (2026-12-30): **perf(mito2): stop building per-tag codecs for memtable scans [Backport release/v1.4]**
-  *Symptoms*: Backport of #11928 to release/v1.4.  --- Original PR: #11928 Merged by: @killme2008
+- **Issue #12021** (2026-12-31): **chore: bump DataFusion for faster planning on wide tables**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue.  ## What's changed and what's your intention?  ### Problem  `DFSchema` name lookups scan every field. Decoding the plan of a region request does one lookup per column of the table, so the cost is quadratic in the table width even when the query projects a few columns.  ### Change  - Bump the DataFusion fork from `362f2b84c` to [`f457a1e26`](https://github.com/GreptimeTeam/datafusion/commit/f457a1e2620a818d908c3e8a61b243754637ccaf). It adds one commit, GreptimeTeam/datafusion#54, a backport of apache/datafusion#26630 that indexes field names in schemas with more than 8 fields. - Add `DFSchema` to `ignore-interior-mutability` in `clippy.toml`. It now holds a `OnceLock`, so `mutable_key_type` fires where `Expr` is a hash key. `Hash` and `Eq` do not read the index. `src/flow` has its own `clippy.toml`, which replaces the root one, so the entry is in both.  Median time of `from_substrait_plan` for a projection over an empty table, measured in the DataFusion fork on an Apple M4 Max, two runs each:  | Table columns | Projected columns | `362f2b84c` | With the backport | |---:|---:|---:|---:| | 24 | 4 | 21.9 / 23.5 µs | 18.8 / 21.0 µs | | 1,900 | 4 | 8.6 / 8.3 ms | 0.49 / 0.46 ms | | 9,640 | 4 | 202 / 201 ms | 2.6 / 2.5 ms | | 9,640 | 1,900 | 218 / 217 ms | 4.0 / 4.0 ms |  ### Verification  - `cargo clippy --workspace --all-ta
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1828,1154 +1919,1272 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c889c76a` (2026-12-30)
-**Commit Message**: fix(meta): stop RDS election leaders before their lease expires (#11831)
+### Incident Patch 1: `7de95c77` (2026-12-31)
+**Commit Message**: fix(meta): clean up what dropped tables leave (#11982)
 
-* fix(meta): stop RDS election leaders before their lease expires
+* fix(meta): clean up what dropped tables leave
 
-A PostgreSQL candidate took over as soon as it acquired the advisory
-lock, which happens when the previous leader's session ends and can be
-before that leader's lease expires. A PostgreSQL or MySQL leader that
-could not reach the database kept acting as the leader until its next
-campaign round failed, up to half a TTL plus the execution timeout after
-its last renewal, past the lease expiry.
+DROP TABLE can't tell whether the regions are gone. A datanode answers before
+it has deleted the files, and answers success for a region that it hasn't
+opened. After a crash in between, the files and the WAL entries of the regions
+stayed for good.
 
-A leader now has a local deadline: the send time of its last successful
-lease write plus the TTL, minus a small margin. is_leader() returns false
-once the deadline passes, and campaign() announces the step-down at the
-deadline even while a campaign round is blocked on the database. A PostgreSQL
-candidate that acquires the lock waits for another node's unexpired
-lease before it takes over.
+DROP TABLE now records a physical mito or metric table before it changes the
+metadata. DroppedTableGc deletes whatever is left of the recorded tables 10 to
+20 minutes later, on the leader metasrv and in standalone mode, and deletes the
+record last.
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+A metric physical table that logical tables use is rejected before anything
+changes, since a datanode doesn't refuse to drop regions that it hasn't opened.
 
-* fix(meta): change the RDS leader flag only on the campaign task
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-is_leader() announced the step-down from request threads. Its flag
-change and event send are not atomic, so a renewal on the campaign task
-could slip betwe
+* fix(meta): tell a dropped table from a live one by its name
 
-**File**: `src/common/meta/src/election/rds.rs` (modified, +190/-0)
+A drop that fails halfway can move the name of a table but not its info, so
+the cleanup now keeps a recorded table only if its name still belongs to it,
+and deletes the name only if it does.
+
+The cleanup runs one table at a time and isn't retried within a round, so a
+datanode that is down can't keep the cleanup of other tables fro
+
+**File**: `config/config.md` (modified, +3/-3)
 ```diff
-@@ -17,9 +17,16 @@ pub mod mysql;
- #[cfg(feature = "pg_kvbackend")]
- pub mod postgres;
+@@ -136,7 +136,7 @@
+ | `wal.flush_interval` | String | `100ms` | The interval of flushing buffered entries to the object store, at least `10ms`, defaults to `100ms`.<br/>Each non-empty timer-triggered flush creates one object, and a batch that reaches `max_batch_bytes` is flushed immediately, so the batch seals on size only when the admitted bytes reach `max_batch_bytes` before the next timer tick; otherwise it seals on the timer, or in `durable` mode earlier, see `durable_batch_wait`.<br/>When writes are sparse, a shorter interval lowers the acknowledgement latency of `durable` appends and raises the number of object requests: timer-triggered sealing creates at most one object per interval per node, and in `enqueued` mode the backlog thresholds can seal earlier. An `enqueued` append does not wait for its batch to seal once it is admitted, but the backlog thresholds can delay admission.<br/>**It's only used when the provider is `experimental_object_store`**. |
+ | `wal.durable_batch_wait` | String | `6250us` | How long after its first append a batch may seal in `durable` mode, ahead of `flush_interval`, defaults to `6250us`.<br/>It must be greater than 0 and at most `flush_interval`. At `flush_interval` no batch seals early, whatever `durable_batch_wait_adaptive` says.<br/>A batch seals early only while the creates in flight and the sealed batches not indexed yet are each fewer than `max_in_flight_creates`, and only if neither its size nor the timer seals it first. Sealing early can raise the throughput of writers that wait for each acknowledgement, and it can create more objects, so more object requests.<br/>**It's only used when the provider is `experimental_object_store` and `ack_mode` is `durable`**. |
+ | `wal.durable_batch_wait_adaptive` | Bool | `true` | Whether tests at run time decide if batches may seal after `durable_batch_wait`, defaults to `true`.<br/>- `true`: the WAL compares the rate of appended bytes with and without early sealing in short tests. Batches may seal early during about half of each test. Each comparison uses two rates: both leave out the 100 ms with the most bytes on each side, and one also caps other large bursts, so they can differ from the total bytes per second. Early sealing switches on only after a test in which the same rate was more than 1.15 times as high with it in three comparisons, and then stays on for 8 to 64 seconds until the next test.<br/>- `false`: batches may seal after `durable_batch_wait` at any time, within the limits described there, whether or not that raises the throughput.<br/>The gauge `greptime_logstore_object_store_wal_early_seal_allowed` counts the WALs that currently allow batches to seal early, and `greptime_logstore_object_store_wal_early_seal_testing` the WALs that are running a test.<br/>**It's only used when the provider is `experimental_object_store` and `ack_mode` is `durable`**. |
+-| `wal.compress_segments` | Bool | `true` | Whether the segments of WAL objects are compressed with LZ4, defaults to `true`.<br/>- `true`: objects are written in format version 2, and a segment of 8 KiB to 16 MiB is compressed if that leaves at most 85% of its length. The first start already writes an object of version 2. From then on, versions without this option do not open the WAL, even if nothing else was written.<br/>- `false`: objects are written in format version 1, uncompressed. Of the versions without this option, v1.4.0 pre-releases from v1.4.0-beta.1 on and nightly builds from v1.4.0-nightly-20261012 on read it. Releases up to v1.3.3 do not run with this provider.<br/>Objects of both format versions are read whatever this says.<br/>Set it to `false` from the first start of an upgraded datanode while a datanode of a version without this option may still read its WAL.<br/>To go back to a version without this option:<br/>1. Stop the instance cleanly and restart it with `false`. The log line `Opened object store WAL under <path> at epoch <epoch>, start object <sequence>` names the path of the WAL and the first object of version 1. The path is relative to the root of the storage that holds the WAL: its `root` option, or `data_home` for local files. A listing of the path without that root shows no objects, which does not mean that none are left.<br/>2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.<br/>3. Stop the instance and check every object that is left
+```
+
+**File**: `config/datanode.example.toml` (modified, +1/-1)
+```diff
+@@ -280,7 +280,7 @@ overwrite_entry_start_id = false
+ ## 2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.
+ ## 3. Stop the instance and check every object that is left, also those above the start object, since an upload from before a crash can arrive late. Bytes 8 and 9 of an object, counted from 0, are its format version: `00 01` or `00 02`. If one is `00 02`, start the newer version with `false` again and repeat from step 2.
+ ## 4. Remove this option if the older version starts with `--strict`, which rejects it, and start the older version.
+-## A region that is never released keeps its objects for good, for example one whose table was dropped during a crash (#9577). No flush reaches it, so the older version cannot open this WAL.
++## A region that is never released keeps its objects for good, for example one whose database was dropped during a crash, or whose table was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
+ ## **It's only used when the provider is `experimental_object_store`**.
+ #+ compress_segments = true
  
-+use std::convert::Infallible;
-+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-+use std::time::Duration;
-+
-+use common_telemetry::warn;
- use common_time::Timestamp;
- use itertools::Itertools;
- use snafu::OptionExt;
-+use tokio::sync::Notify;
-+use tokio::time::Instant;
+```
+
+**File**: `config/metasrv.example.toml` (modified, +1/-1)
+```diff
+@@ -433,7 +433,7 @@ interval = "10m"
  
- use crate::election::LeaderKey;
- use crate::error::{Result, UnexpectedSnafu};
-@@ -88,3 +95,186 @@ struct Lease {
-     // `origin` is the original value of the lease, used for CAS.
-     origin: String,
- }
+ [gc]
+ ## Whether GC is enabled. Default to false. Need to be the same with datanode's `mito.gc.enable`
+-## If set to false, no GC will be performed
++## If set to false, GC only deletes what is left of dropped tables
+ enable = false
+ ## Cooldown period between GC operations on the same region.
+ gc_cooldown_period = "5m"
+```
+
+**File**: `config/standalone.example.toml` (modified, +1/-1)
+```diff
+@@ -507,7 +507,7 @@ overwrite_entry_start_id = false
+ ## 2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.
+ ## 3. Stop the instance and check every object that is left, also those above the start object, since an upload from before a crash can arrive late. Bytes 8 and 9 of an object, counted from 0, are its format version: `00 01` or `00 02`. If one is `00 02`, start the newer version with `false` again and repeat from step 2.
+ ## 4. Remove this option if the older version starts with `--strict`, which rejects it, and start the older version.
+-## A region that is never released keeps its objects for good, for example one whose table was dropped during a crash (#9577). No flush reaches it, so the older version cannot open this WAL.
++## A region that is never released keeps its objects for good, for example one whose database was dropped during a crash, or whose table was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
+ ## **It's only used when the provider is `experimental_object_store`**.
+ #+ compress_segments = true
+ 
+```
+
+**File**: `src/cmd/src/standalone.rs` (modified, +13/-1)
+```diff
+@@ -37,7 +37,9 @@ use common_meta::ddl::flow_meta::FlowMetadataAllocator;
+ use common_meta::ddl::table_meta::TableMetadataAllocator;
+ use common_meta::ddl::{DdlContext, NoopRegionFailureDetectorControl};
+ use common_meta::ddl_manager::{DdlManager, DdlManagerConfiguratorRef, DdlManagerRef};
++use common_meta::dropped_table_gc::DroppedTableGc;
+ use common_meta::key::flow::FlowMetadataManager;
++use common_meta::key::runtime_switch::RuntimeSwitchManager;
+ use common_meta::key::{TableMetadataManager, TableMetadataManagerRef};
+ use common_meta::kv_backend::{ClosableKvBackendRef, KvBackendRef};
+ use common_meta::node_manager::{FlownodeRef, NodeManagerRef};
+@@ -224,6 +226,7 @@ pub struct Instance {
+     frontend: Frontend,
+     flownode: FlownodeInstance,
+     procedure_manager: ProcedureManagerRef,
++    dropped_table_gc: DroppedTableGc,
+     leader_services_controller: Box<dyn StandaloneLeaderServicesController>,
+     leader_services_context: LeaderServicesContext,
+     /// Closed last on shutdown, see [ClosableKvBackend](common_meta::kv_backend::ClosableKvBackend).
+@@ -262,6 +265,7 @@ impl BuiltinApp for Instance {
+         self.leader_services_controller
+             .start(self.leader_services_context.clone())
+             .await?;
++        self.dropped_table_gc.start();
+ 
+         plugins::start_frontend_plugins(&self.frontend.instance)
+             .await
+@@ -298,6 +302,7 @@ impl BuiltinApp for Instance {
+                 .context(error::ShutdownFrontendSnafu),
+         );
+ 
++        self.dropped_table_gc.stop();
+         record_shutdown_error(
+             self.leader_services_controller
+                 .stop(
+@@ -734,9 +739,15 @@ impl StartCommand {
+             .register_loaders()
+             .context(error::InitDdlManagerSnafu)?;
+ 
++        let ddl_manager = Arc::new(ddl_manager);
++        let dropped_table_gc = DroppedTableGc::new(
++            ddl_manager.clone(),
++            Arc::new(RuntimeSwitchManager::new(kv_backend.clone())),
++        );
 +
-+/// Taken off the leader deadline to cover the truncated expire time stored in the
-+/// database and the clock rate difference between this node and the database.
-+const LEADER_DEADLINE_MARGIN: Duration = Duration::from_millis(100);
+         let procedure_executor = creator
+             .procedure_executor_creator
+-            .create(Arc::new(ddl_manager), procedure_manager.clone())
++            .create(ddl_manager, procedure_manager.clone())
+             .await?;
+ 
+         let fe_instance = FrontendBuilder::new(
+@@ -798,6 +809,7 @@ impl StartCommand {
+             frontend,
+             flownode,
+             procedure_manager,
++            dropped_table_gc,
+             leader_services_controller: creator.leader_services_controller,
+             leader_services_context,
+             metadata_kv_backend,
+```
+
+**File**: `src/common/meta/AGENTS.md` (modified, +7/-0)
+```diff
+@@ -36,6 +36,13 @@ and durable DDL procedures. Metasrv process and service wiring live in
+   Replays must finish cache invalidation even after table-name keys are gone;
+   physical-region removal follows the logical phase. Keep the legacy single-table
+   executor readable for in-flight procedures from older versions.
++- The answer of a datanode to a drop doesn't prove that the region is gone: it deletes the files in
++  the background, and reports success for a region that isn't open. So `DROP TABLE` writes a record
++  with `DroppedTableManager::record` before it changes the metadata of a mito or metric physical
++  table that it drops for good, and `src/common/meta/src/dropped_table_gc.rs` deletes what is left,
++  on the metasrv leader and in standalone, whatever `gc.enable` says. The cleanup finds the regions
++  from the record alone, and skips a table that still exists or can be restored. A drop with a
++  retention deletes the record of an earlier failed drop.
+ - Marker-style table options that no region consumes (`greptime.semantic.*`,
+   `repartition.column.hint`) go through `AnnotationFamily` in
+   `src/table/src/requests.rs` — classification, validation, logical-table
+```
+
+**File**: `src/common/meta/src/ddl.rs` (modified, +1/-0)
+```diff
+@@ -34,6 +34,7 @@ pub mod allocator;
+ pub mod alter_database;
+ pub mod alter_logical_tables;
+ pub mod alter_table;
++pub(crate) mod clean_up_dropped_table;
+ pub mod comment_on;
+ pub mod create_database;
+ pub mod create_flow;
+```
+
+**File**: `src/common/meta/src/ddl/clean_up_dropped_table.rs` (added, +159/-0)
+```diff
+@@ -0,0 +1,159 @@
++// Copyright 2023 Greptime Team
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+/// The latest time this node may act as the leader without another successful lease write.
++use async_trait::async_trait;
++use common_procedure::error::{FromJsonSnafu, ToJsonSnafu};
++use common_procedure::{
++    Context as ProcedureContext, Error as ProcedureError, LockKey, Procedure,
++    Result as ProcedureResult, Status,
++};
++use common_telemetry::info;
++use serde::{Deserialize, Serialize};
++use snafu::ResultExt;
++use table::metadata::TableId;
++
++use crate::ddl::DdlContext;
++use crate::ddl::drop_table::executor::DropTableExecutor;
++use crate::ddl::utils::convert_region_routes_to_detecting_regions;
++use crate::error::Result;
++use crate::key::dropped_table::DroppedTableValue;
++use crate::lock_key::{CatalogLock, SchemaLock, TableLock};
++
++/// Deletes everything that a table recorded by
++/// [`DroppedTableManager::record`](crate::key::dropped_table::DroppedTableManager::record) left.
 +///
-+/// The database computes the expire time of a lease from its own clock when it runs the
-+/// write, which is no earlier than when this node sent it. Counting from the send time ends
-+/// the deadline before another candidate can see the lease expire and take over, even
-+/// while this node cannot reach the database to learn that.
-+///
-+/// The leader flag and leader change events are written only by the campaign task: the
-+/// campaign rounds, [watch_leader_deadline] polled next to them, and `reset_campaign` after
-+/// them. Readers use [LeaderDeadline::holds], which has no side effects.
-+///
-+/// A renewal sent before the deadline and finished after it continues the term: the write
-+/// compares against the previous lease value, so no other candidate took over meanwhile.
-+/// Readers see `holds` return false until the renewal is recorded, and subscribers may or
-+/// may not see a `StepDown` and `Elected` pair for that interval.
-+struct LeaderDeadline {
-+    base: Instant,
-+    /// Nanoseconds after `base`.
-+    deadline: AtomicU64,
-+    renewed: Notify,
++/// It has a single step, which starts over from the record every time. The record is deleted last, so
++/// the next round of the GC tries again if anything fails.
++pub(crate) struct CleanUpDroppedTableProcedure {
++    context: DdlContext,
++    data: CleanUpDroppedTableData,
 +}
 +
-+impl LeaderDeadline {
-+    fn new() -> Self {
++#[derive(Debug, Serialize, Deserialize)]
++struct CleanUpDroppedTableData {
++    catalog: String,
++    schema: String,
++    table_id: TableId,
++    /// Leaves the table alone if it was dropped later, in milliseconds since the Unix epoch.
++    dropped_before: i64,
++}
++
++impl CleanUpDroppedTableProcedure {
++    pub(crate) const TYPE_NAME: &'static str = "metasrv-procedure::CleanUpDroppedTable";
++
++    pub(crate) fn new(table: DroppedTableValue, dropped_before: i64, context: DdlContext) -> Self {
 +        Self {
-+            base: Instant::now(),
-+            deadline: AtomicU64::new(0),
-+            renewed: Notify::new(),
++            context,
++            data: CleanUpDroppedTableData {
++                catalog: table.table_name.catalog_name,
++                schema: table.table_name.schema_name,
++                table_id: table.table_id,
++                dropped_before,
++            },
 +        }
 +    }
 +
-+    /// Returns whether this node may act as the leader.
-+    fn holds(&self, is_leader: &AtomicBool) -> bool {
-+        is_leader.load(Ordering::Acquire) && !self.expired()
++    pub(crate) fn from_json(json: &str, context: DdlContext) -> ProcedureResult<Self> {
++        let data = serde_json::from_str(json).context(FromJsonSnafu)?;
++        Ok(Self { context, data })
 +    }
 +
-+    /// Moves the deadline after a lease write sent at `sent_at` with `lease_ttl_secs`
-+    /// succeeded, and calls `elect` if this node is not the leader yet.
-+    ///
-+    /// Returns false for a write that finished after its own deadline. Such a write elects
-+    /// nobody, since the lease may expire before this node could act on it, and the caller
-+    /// must leave the campaign for [late_lease_write_backoff].
-+    #[must_use]
-+    fn record_lease_write(
-+        &self,
-+        sent_at: Instant,
-+        lease_ttl_secs: u64,
-+        is_leader: &AtomicBool,
-+        elect: impl FnOnce(),
-+    ) -> bool {
-+        let deadline = (sent_at.saturating_duration_since(self.base)
-+            + Duration::from_secs(lease_ttl_secs))
-+        .saturating_sub(LEADER_DEADLINE_MARGIN);
-+        self.deadline
-+            .store(deadline.as_nanos() as u64, Ordering::Release);
-+        // The watcher runs on this task, so it sees the flag `elect` sets below.
-+        self.renewed.notify_one();
-+        if self.expired() {
-+            warn!("The lease write finished after the leader deadline");
-+            return false;
++    async fn clean_up(&self) -> Result<()> {
++        let table_id = self.data.table_id;
++        let table_metadata_manager = &self.context.table_metadata_manager;
++        let dropped_table_manager = table_metadata_manager.dropped_table_manager();
++        let Some(mut table) = dropped_table_manager.get(table_id).await? else {
++            return Ok(());
++        };
++        // The table may have been dropped again while this procedure waited for the lock.
++        if table.dropped_at >= self.data.dropped_before {
++            return Ok(());
 +        }
-+        if !is_leader.load(Ordering::Acquire) {
-+            elect();
++        if table_metadata_manager
++            .is_dropped_table_kept(table_id)
++            .await?
++        {
++            return dropped_table_manager.delete(table_id).await;
 +        }
-+        true
-+    }
 +
-+    fn expired(&self) -> bool {
-+        self.base.elapsed().as_nanos() as u64 >= self.deadline.load(Ordering::Acquire)
-+    }
++        // Nothing can restore the table from here on.
++        table_metadata_manager
++            .delete_dropped_table_metadata(&table)
++            .await?;
 +
-+    fn remaining(&self) -> Duration {
-+        Duration::from_nanos(self.deadline.load(Ordering::Acquire))
-+            .saturating_sub(self.base.elapsed())
-+    }
-+}
++        let executor = DropTableExecutor::new(table.table_name.clone(), table_id, false);
++        executor.invalidate_table_cache(&self.context).await?;
 +
-+/// How long a node stays out of the campaign after a late lease write. Its last lease
-+/// expires within one TTL, and the other candidates, polling every half TTL, get at least
-+/// two rounds after that.
-+///
-+/// A node whose writes keep finishing late never acts as the leader, but its valid lease
-+/// (and the PostgreSQL lock) would keep a healthy candidate from taking over.
-+fn late_lease_write_backoff(meta_lease_ttl: Duration) -> Duration {
-+    meta_lease_ttl * 2
-+}
-+
-+/// Calls `step_down` when the leader deadline passes, even while the campaign round is
-+/// blocked on the database. Must be polled by the campaign task, next to the campaign rounds.
-+async fn watch_leader_deadline(
-+    deadline: &LeaderDeadline,
-+    is_leader: &AtomicBool,
-+    step_down: impl Fn(),
-+) -> Infallible {
-+    loop {
-+        let renewed = deadline.renewed.notified();
-+        if !is_leader.load(Ordering::Acquire) {
-+            renewed.await;
-+            continue;
-+        }
-+        if deadline.expired() {
-+            warn!("Leader lease was not renewed before the local 
-```
-
-**File**: `src/common/meta/src/election/rds/mysql.rs` (modified, +302/-54)
-```diff
-@@ -16,17 +16,20 @@ use std::sync::Arc;
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::time::Duration;
- 
--use common_telemetry::{error, info, warn};
-+use common_telemetry::{info, warn};
- use common_time::Timestamp;
- use snafu::{OptionExt, ResultExt, ensure};
- use sqlx::mysql::{MySqlArguments, MySqlDatabaseError, MySqlRow};
- use sqlx::pool::PoolConnection;
- use sqlx::query::Query;
- use sqlx::{AssertSqlSafe, Connection, MySql, MySqlConnection, MySqlPool, MySqlTransaction, Row};
- use tokio::sync::{Mutex, MutexGuard, broadcast};
--use tokio::time::MissedTickBehavior;
-+use tokio::time::{Instant, MissedTickBehavior};
- 
--use crate::election::rds::{LEASE_SEP, Lease, RdsLeaderKey, parse_value_and_expire_time};
-+use crate::election::rds::{
-+    LEASE_SEP, LeaderDeadline, Lease, RdsLeaderKey, late_lease_write_backoff,
-+    parse_value_and_expire_time, watch_leader_deadline,
-+};
- use crate::election::{
-     Election, ElectionRef, LeaderChangeMessage, LeaderValue, MetasrvNodeInfo, listen_leader_change,
-     send_leader_change_and_set_flags,
-@@ -536,6 +539,7 @@ pub struct MySqlElection {
-     leader_value: String,
-     client: Mutex<ElectionMysqlClient>,
-     is_leader: AtomicBool,
-+    leader_deadline: LeaderDeadline,
-     leader_infancy: AtomicBool,
-     leader_watcher: broadcast::Sender<LeaderChangeMessage>,
-     store_key_prefix: String,
-@@ -560,6 +564,7 @@ impl MySqlElection {
-             leader_value,
-             client: Mutex::new(client),
-             is_leader: AtomicBool::new(false),
-+            leader_deadline: LeaderDeadline::new(),
-             leader_infancy: AtomicBool::new(false),
-             leader_watcher: tx,
-             store_key_prefix,
-@@ -587,7 +592,7 @@ impl Election for MySqlElection {
-     type Leader = LeaderValue;
- 
-     fn is_leader(&self) -> bool {
--        self.is_leader.load(Ordering::Relaxed)
-+        self.leader_deadline.holds(&self.is_leader)
-     }
- 
-     fn in_leader_infancy(&self) -> bool {
-@@ -684,27 +689,27 @@ impl Election for MySqlElection {
-     }
- 
-     async fn campaign(&self) -> Result<()> {
--        let mut keep_alive_interval = tokio::time::interval(self.meta_lease_ttl / 2);
--        keep_alive_interval.set_missed_tick_behavior(MissedTickBehavior::Delay);
--        loop {
--            self.do_campaign().await?;
--            keep_alive_interval.tick().await;
-+        tokio::select! {
-+            result = self.campaign_rounds() => result,
-+            never = watch_leader_deadline(
-+                &self.leader_deadline,
-+                &self.is_leader,
-+                || self.notify_step_down(),
-+            ) => match never {},
-         }
-     }
- 
-     async fn reset_campaign(&self) {
-         info!("Resetting campaign");
-         if self.is_leader.load(Ordering::Relaxed) {
--            if let Err(err) = self.step_down_without_lock().await {
--                error!(err; "Failed to step down without lock");
--            }
-+            self.notify_step_down();
-             info!("Step down without lock successfully, due to reset campaign");
-         }
-         self.client.lock().await.reset_client();
-     }
- 
-     async fn leader(&self) -> Result<Self::Leader> {
--        if self.is_leader.load(Ordering::Relaxed) {
-+        if self.is_leader() {
-             Ok(self.leader_value.as_bytes().into())
-         } else {
-             let key = self.election_key();
-@@ -713,6 +718,12 @@ impl Election for MySqlElection {
-             let mut executor = Executor::Default(client);
-             if let Some(lease) = self.get_value_with_lease(&key, &mut executor).await? {
-                 ensure!(lease.expire_time > lease.current, ElectionNoLeaderSnafu);
-+                // Our own lease outlives our local deadline; we cannot serve as the leader
-+                // unless we were elected while reading it.
-+                ensure!(
-+                    lease.leader_value != self.leader_value || self.is_leader(),
-+                    ElectionNoLeaderSnafu
-+                );
-                 Ok(lease.leader_value.as_bytes().into())
-             } else {
-                 ElectionNoLeaderSnafu.fail()
-@@ -730,6 +741,15 @@ impl Election for MySqlElection {
- }
- 
- impl MySqlElection {
-+    async fn campaign_rounds(&self) -> Result<()> {
-+        let mut keep_alive_interval = tokio::time::interval(self.meta_lease_ttl / 2);
-+        keep_alive_interval.set_missed_tick_behavior(MissedTickBehavior::Delay);
-+        loop {
-+            self.do_campaign().await?;
-+            keep_alive_interval.tick().await;
-+        }
-+    }
-+
-     /// Returns value, expire time and current time.
-     async fn get_value_with_lease(
-         &self,
-@@ -876,41 +896,47 @@ impl MySqlElection {
-                 .await?
-         };
- 
--        let is_leader = self.is_leader();
-+        // Reads the flag, not `is_leader()`: a leader past its local deadline renews or
-+        // steps down by the lease below.
-+        let is_leader = self.is_leader.load(Ordering::Acquire);
-         // If current leader value is
-```
-
-**File**: `src/common/meta/src/election/rds/postgres.rs` (modified, +493/-108)
-```diff
-@@ -21,11 +21,14 @@ use common_time::Timestamp;
- use deadpool_postgres::{Manager, Pool};
- use snafu::{OptionExt, ResultExt, ensure};
- use tokio::sync::{RwLock, broadcast};
--use tokio::time::MissedTickBehavior;
-+use tokio::time::{Instant, MissedTickBehavior};
- use tokio_postgres::Row;
- use tokio_postgres::types::ToSql;
- 
--use crate::election::rds::{LEASE_SEP, Lease, RdsLeaderKey, parse_value_and_expire_time};
-+use crate::election::rds::{
-+    LEASE_SEP, LeaderDeadline, Lease, RdsLeaderKey, late_lease_write_backoff,
-+    parse_value_and_expire_time, watch_leader_deadline,
-+};
- use crate::election::{
-     Election, ElectionRef, LeaderChangeMessage, LeaderValue, MetasrvNodeInfo, listen_leader_change,
-     send_leader_change_and_set_flags,
-@@ -239,13 +242,24 @@ impl ElectionPgClient {
-     }
- 
-     async fn reset_client(&mut self) -> Result<()> {
-+        self.close_session();
-+        self.maybe_init_client().await
-+    }
-+
-+    fn session(&self) -> Result<&deadpool::managed::Object<Manager>> {
-+        self.current.as_ref().context(UnexpectedSnafu {
-+            err_msg: "The PostgreSQL election session is closed",
-+        })
-+    }
-+
-+    /// Ends the session, which releases its advisory locks.
-+    fn close_session(&mut self) {
-         if let Some(client) = self.current.take() {
-             // Remove the connection from deadpool and drop it,
-             // forcing TCP close and backend termination.
-             let inner = deadpool::managed::Object::<deadpool_postgres::Manager>::take(client);
-             drop(inner);
-         }
--        self.maybe_init_client().await
-     }
- 
-     async fn maybe_init_client(&mut self) -> Result<()> {
-@@ -263,44 +277,35 @@ impl ElectionPgClient {
-         Ok(())
-     }
- 
--    /// Returns the result of the query.
--    ///
--    /// # Panics
--    /// if `current` is `None`.
-+    /// Fails if no session is open: another task may close it between its own
-+    /// `maybe_init_client` and this call.
-     async fn execute(&self, sql: &str, params: &[&(dyn ToSql + Sync)]) -> Result<u64> {
--        let result = tokio::time::timeout(
--            self.execution_timeout,
--            self.current.as_ref().unwrap().execute(sql, params),
--        )
--        .await
--        .map_err(|_| {
--            SqlExecutionTimeoutSnafu {
--                sql: sql.to_string(),
--                duration: self.execution_timeout,
--            }
--            .build()
--        })?;
-+        let result =
-+            tokio::time::timeout(self.execution_timeout, self.session()?.execute(sql, params))
-+                .await
-+                .map_err(|_| {
-+                    SqlExecutionTimeoutSnafu {
-+                        sql: sql.to_string(),
-+                        duration: self.execution_timeout,
-+                    }
-+                    .build()
-+                })?;
- 
-         result.context(PostgresExecutionSnafu { sql })
-     }
- 
--    /// Returns the result of the query.
--    ///
--    /// # Panics
--    /// if `current` is `None`.
-+    /// Fails if no session is open, see [Self::execute].
-     async fn query(&self, sql: &str, params: &[&(dyn ToSql + Sync)]) -> Result<Vec<Row>> {
--        let result = tokio::time::timeout(
--            self.execution_timeout,
--            self.current.as_ref().unwrap().query(sql, params),
--        )
--        .await
--        .map_err(|_| {
--            SqlExecutionTimeoutSnafu {
--                sql: sql.to_string(),
--                duration: self.execution_timeout,
--            }
--            .build()
--        })?;
-+        let result =
-+            tokio::time::timeout(self.execution_timeout, self.session()?.query(sql, params))
-+                .await
-+                .map_err(|_| {
-+                    SqlExecutionTimeoutSnafu {
-+                        sql: sql.to_string(),
-+                        duration: self.execution_timeout,
-+                    }
-+                    .build()
-+                })?;
- 
-         result.context(PostgresExecutionSnafu { sql })
-     }
-@@ -311,6 +316,7 @@ pub struct PgElection {
-     leader_value: String,
-     pg_client: RwLock<ElectionPgClient>,
-     is_leader: AtomicBool,
-+    leader_deadline: LeaderDeadline,
-     leader_infancy: AtomicBool,
-     leader_watcher: broadcast::Sender<LeaderChangeMessage>,
-     store_key_prefix: String,
-@@ -351,6 +357,7 @@ impl PgElection {
-             leader_value,
-             pg_client: RwLock::new(pg_client),
-             is_leader: AtomicBool::new(false),
-+            leader_deadline: LeaderDeadline::new(),
-             leader_infancy: AtomicBool::new(false),
-             leader_watcher: tx,
-             store_key_prefix,
-@@ -378,7 +385,7 @@ impl Election for PgElection {
-     type Leader = LeaderValue;
- 
-     fn is_leader(&self) -> bool {
--        self.is_leader.load(Ordering::Relaxed)
-+        self.leader_deadline.holds(&self.is_leader)
-     }
- 
-     fn in_leader_infancy(&self) -> bool {
-@@ -446,6 +453,58 @@ impl Election for PgElection {
-         Ok(valid_candidates)
-     }
- 
-+   
++        let region_routes = &mut table.table_route.region_routes;
++        table_metadata_manager
++            .table_route_manager()
++            .table_route_storage()
++            .remap_region_routes(region_routes)
++            .await?;
++        // Regions that the failed drop left open refuse the cleanup.
++        executor
++            .on_drop_regions(
++                &self.context.node_manager,
++                &self.context.leader_region_registry,
++                region_routes,
++                false,
++                true,
++                false,
++            )
++            .await?;
++        executor
++            .on_cleanup_regions_offline(
++                &self.context.node_manager,
++                &self.context.leader_region_registry,
++                region_routes,
++                &table.region_info,
++            )
++            .await?;
++        self.context
++            .deregister_failure_detectors(convert_region_routes_to_detecting_regions(region_routes))
++            .await;
++        dropped_table_manager.delete(table_id).await?;
++        info!(
++            "Cleaned up dropped table {}, table_id: {table_id}",
++            table.table_name
++        );
++    
 ```
 
 ---
 
-### Incident Patch 2: `30adb780` (2026-12-30)
-**Commit Message**: build: trim proc-macro/build deps, dev debuginfo, and Send/Sync checks (#11899)
+### Incident Patch 2: `bf443b4d` (2026-12-31)
+**Commit Message**: fix(meta): clean up what dropped databases leave (#11990)
 
-* build(common-macro): drop greptime-proto and once_cell from proc-macro deps
+* fix(meta): clean up what dropped databases leave
 
-Replace greptime-proto enum references in ToRow/IntoRow/Schema derives with wire-frozen local discriminants and move greptime-proto to dev-dependencies, reducing common-macro normal host dependencies from 94 crates to 4. Add discriminant parity tests against greptime-proto.
+DROP DATABASE now records every physical table before it deletes the metadata,
+like DROP TABLE, so the files and the WAL entries of regions that aren't open,
+or whose datanode stops, are deleted too.
 
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* build(common-version): remove git2 and cargo-manifest build-dependencies
+* fix(meta): clean up a dropped table that a failed restore left a marker of
 
-Rewrite src/common/version/build.rs with std and the git CLI, removing libgit2-sys (31s C build), git2, and cargo-manifest from build-dependencies and Cargo.lock.
+A restore that fails halfway can leave the drop marker without the table info.
+DROP DATABASE deletes only the live metadata, so the cleanup took such a table
+for one that can be restored and dropped its record.
 
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-* build(deps): remove test/mock dependency leaks and trim derive_more features
+* refactor(meta): list the drop markers of a table in one place
 
-Move mockall (index) and common-test-util (puffin) to dev-dependencies, gate #[mockall::automock] and MockFileAccessor under #[cfg(test)], remove testing feature leaks from mito2/common-meta/cli normal dependencies, make mito2's dotenv optional under feature test, and narrow workspace derive_more features from full to [debug, display, eq].
+The failure test of DROP DATABASE also checks that the table is not recorded.
 
-Signed-of
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +0/-41)
+---------
+
+Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+
+**File**: `config/config.md` (modified, +2/-2)
 ```diff
-@@ -1472,17 +1472,6 @@ dependencies = [
-  "rustix 1.0.7",
- ]
- 
--[[package]]
--name = "cargo-manifest"
--version = "0.19.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a1d8af896b707212cd0e99c112a78c9497dd32994192a463ed2f7419d29bd8c6"
--dependencies = [
-- "serde",
-- "thiserror 2.0.21",
-- "toml 0.8.23",
--]
--
- [[package]]
- name = "cast"
- version = "0.3.0"
-@@ -2455,7 +2444,6 @@ name = "common-macro"
- version = "1.4.0-beta.1"
- dependencies = [
-  "greptime-proto",
-- "once_cell",
-  "proc-macro2",
-  "quote",
-  "syn 2.0.117",
-@@ -2854,9 +2842,7 @@ dependencies = [
- name = "common-version"
- version = "1.4.0-beta.1"
- dependencies = [
-- "cargo-manifest",
-  "const_format",
-- "git2",
-  "serde",
- ]
- 
-@@ -6031,19 +6017,6 @@ dependencies = [
-  "stable_deref_trait",
- ]
- 
--[[package]]
--name = "git2"
--version = "0.20.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7b88256088d75a56f8ecfa070513a775dd9107f6530ef14919dac831af9cfe2b"
--dependencies = [
-- "bitflags 2.12.1",
-- "libc",
-- "libgit2-sys",
-- "log",
-- "url",
--]
--
- [[package]]
- name = "glob"
- version = "0.3.2"
-@@ -7919,18 +7892,6 @@ dependencies = [
-  "cc",
- ]
- 
--[[package]]
--name = "libgit2-sys"
--version = "0.18.3+1.9.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c9b3acc4b91781bb0b3386669d325163746af5f6e4f73e6d2d630e09a35f3487"
--dependencies = [
-- "cc",
-- "libc",
-- "libz-sys",
-- "pkg-config",
--]
--
- [[package]]
- name = "libloading"
- version = "0.8.8"
-@@ -8006,7 +7967,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "8b70e7a7df205e92a1a4cd9aaae7898dac0aa555503cc0a649494d0d60e7651d"
- dependencies = [
-  "cc",
-- "libc",
-  "pkg-config",
-  "vcpkg",
- ]
-@@ -15562,7 +15522,6 @@ version = "0.8.23"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "dc1beb996b9d83529a9e75c17a1686767d148d70663143c7854d8b4a09ced362"
- dependencies = [
-- "indexmap 2.14.2",
-  "serde",
-  "serde_spanned",
-  "toml_datetime",
+@@ -136,7 +136,7 @@
+ | `wal.flush_interval` | String | `100ms` | The interval of flushing buffered entries to the object store, at least `10ms`, defaults to `100ms`.<br/>Each non-empty timer-triggered flush creates one object, and a batch that reaches `max_batch_bytes` is flushed immediately, so the batch seals on size only when the admitted bytes reach `max_batch_bytes` before the next timer tick; otherwise it seals on the timer, or in `durable` mode earlier, see `durable_batch_wait`.<br/>When writes are sparse, a shorter interval lowers the acknowledgement latency of `durable` appends and raises the number of object requests: timer-triggered sealing creates at most one object per interval per node, and in `enqueued` mode the backlog thresholds can seal earlier. An `enqueued` append does not wait for its batch to seal once it is admitted, but the backlog thresholds can delay admission.<br/>**It's only used when the provider is `experimental_object_store`**. |
+ | `wal.durable_batch_wait` | String | `6250us` | How long after its first append a batch may seal in `durable` mode, ahead of `flush_interval`, defaults to `6250us`.<br/>It must be greater than 0 and at most `flush_interval`. At `flush_interval` no batch seals early, whatever `durable_batch_wait_adaptive` says.<br/>A batch seals early only while the creates in flight and the sealed batches not indexed yet are each fewer than `max_in_flight_creates`, and only if neither its size nor the timer seals it first. Sealing early can raise the throughput of writers that wait for each acknowledgement, and it can create more objects, so more object requests.<br/>**It's only used when the provider is `experimental_object_store` and `ack_mode` is `durable`**. |
+ | `wal.durable_batch_wait_adaptive` | Bool | `true` | Whether tests at run time decide if batches may seal after `durable_batch_wait`, defaults to `true`.<br/>- `true`: the WAL compares the rate of appended bytes with and without early sealing in short tests. Batches may seal early during about half of each test. Each comparison uses two rates: both leave out the 100 ms with the most bytes on each side, and one also caps other large bursts, so they can differ from the total bytes per second. Early sealing switches on only after a test in which the same rate was more than 1.15 times as high with it in three comparisons, and then stays on for 8 to 64 seconds until the next test.<br/>- `false`: batches may seal after `durable_batch_wait` at any time, within the limits described there, whether or not that raises the throughput.<br/>The gauge `greptime_logstore_object_store_wal_early_seal_allowed` counts the WALs that currently allow batches to seal early, and `greptime_logstore_object_store_wal_early_seal_testing` the WALs that are running a test.<br/>**It's only used when the provider is `experimental_object_store` and `ack_mode` is `durable`**. |
+-| `wal.compress_segments` | Bool | `true` | Whether the segments of WAL objects are compressed with LZ4, defaults to `true`.<br/>- `true`: objects are written in format version 2, and a segment of 8 KiB to 16 MiB is compressed if that leaves at most 85% of its length. The first start already writes an object of version 2. From then on, versions without this option do not open the WAL, even if nothing else was written.<br/>- `false`: objects are written in format version 1, uncompressed. Of the versions without this option, v1.4.0 pre-releases from v1.4.0-beta.1 on and nightly builds from v1.4.0-nightly-20261012 on read it. Releases up to v1.3.3 do not run with this provider.<br/>Objects of both format versions are read whatever this says.<br/>Set it to `false` from the first start of an upgraded datanode while a datanode of a version without this option may still read its WAL.<br/>To go back to a version without this option:<br/>1. Stop the instance cleanly and restart it with `false`. The log line `Opened object store WAL under <path> at epoch <epoch>, start object <sequence>` names the path of the WAL and the first object of version 1. The path is relative to the root of the storage that holds the WAL: its `root` option, or `data_home` for local files. A listing of the path without that root shows no objects, which does not mean that none are left.<br/>2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.<br/>3. Stop the instance and check every object that is left
 ```
 
-**File**: `Cargo.toml` (modified, +11/-1)
+**File**: `config/datanode.example.toml` (modified, +1/-1)
 ```diff
-@@ -168,7 +168,7 @@ datasketches = { git = "https://github.com/WenyXu/datasketches-rust.git", rev =
- deadpool = "0.12"
- deadpool-postgres = "0.14"
- derive_builder = "0.20"
--derive_more = { version = "2.1", features = ["full"] }
-+derive_more = { version = "2.1", features = ["debug", "display", "eq"] }
- dotenv = "0.15"
- either = "1.15"
- etcd-client = { version = "0.17", features = [
-@@ -459,6 +459,16 @@ pprof = { git = "https://github.com/tikv/pprof-rs", rev = "01cff82dbe6fe110a707b
- # includes the fix. See GreptimeTeam/jemalloc#1.
- tikv-jemalloc-sys = { git = "https://github.com/GreptimeTeam/jemallocator", rev = "e254a7eaf13a9ede04953ddefd173b5303018530" }
- 
-+[profile.dev]
-+# Keep file and line numbers in backtraces while cutting DWARF size, disk usage,
-+# and debug link times substantially. Override with CARGO_PROFILE_DEV_DEBUG=2 when
-+# full variable-level DWARF is needed for gdb/lldb.
-+debug = "line-tables-only"
-+
-+[profile.dev.package."*"]
-+# Omit debug info for third-party dependencies in dev builds.
-+debug = 0
-+
- [profile.release]
- debug = 1
+@@ -280,7 +280,7 @@ overwrite_entry_start_id = false
+ ## 2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.
+ ## 3. Stop the instance and check every object that is left, also those above the start object, since an upload from before a crash can arrive late. Bytes 8 and 9 of an object, counted from 0, are its format version: `00 01` or `00 02`. If one is `00 02`, start the newer version with `false` again and repeat from step 2.
+ ## 4. Remove this option if the older version starts with `--strict`, which rejects it, and start the older version.
+-## A region that is never released keeps its objects for good, for example one whose database was dropped during a crash, or whose table was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
++## A region that is never released keeps its objects for good, for example one whose table or database was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
+ ## **It's only used when the provider is `experimental_object_store`**.
+ #+ compress_segments = true
  
 ```
 
-**File**: `docs/style-guide.md` (modified, +7/-0)
+**File**: `config/standalone.example.toml` (modified, +1/-1)
 ```diff
-@@ -134,3 +134,10 @@ error!(e; "Failed to do something");
- - Avoid manual `unsafe impl Send` or `unsafe impl Sync`. Prefer expressing the
-   required bounds in trait declarations or redesigning ownership so Rust can
-   derive the auto traits safely.
-+- Narrow compile-time exception: explicit `unsafe impl Send` / `unsafe impl Sync`
-+  is permitted on large non-generic error enums (via `#[stack_trace_debug]`) or
-+  high-fanout hub types when `-Zself-profile` shows repeated `rustc` auto-trait
-+  obligation traversal is a material compile-time bottleneck. Each such impl
-+  must include a `SAFETY` comment and an accompanying compile-time `const`
-+  assertion that exhaustively destructures every field and variant (no `..` or
-+  `_` wildcards) and checks the corresponding `Send` / `Sync` bounds.
-```
-
-**File**: `src/cli/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ async-trait.workspace = true
- base64.workspace = true
- chrono.workspace = true
- clap.workspace = true
--client = { workspace = true, features = ["testing"] }
-+client.workspace = true
- common-base.workspace = true
- common-catalog.workspace = true
- common-datasource.workspace = true
-```
-
-**File**: `src/common/error/src/ext.rs` (modified, +23/-0)
-```diff
-@@ -231,6 +231,29 @@ pub trait ErrorExt: StackError {
-     }
- }
- 
-+/// Error stack trait implemented by `#[common_macro::stack_trace_debug]`.
-+///
-+/// Non-generic error enums annotated with `#[stack_trace_debug]` must have all
-+/// variant fields implement `Send + Sync`, even if a field attempts to shadow
-+/// internal macro identifiers:
-+///
-+/// ```compile_fail,E0277
-+/// use std::any::Any;
-+/// use std::rc::Rc;
-+///
-+/// use common_macro::stack_trace_debug;
-+/// use snafu::Snafu;
-+///
-+/// #[derive(Snafu)]
-+/// #[stack_trace_debug]
-+/// enum NonSendError {
-+///     #[snafu(display("example"))]
-+///     Shadowing {
-+///         __assert_send_sync: fn(&dyn Any),
-+///         data: Rc<()>,
-+///     },
-+/// }
-+/// ```
- pub trait StackError: std::error::Error {
-     fn debug_fmt(&self, layer: usize, buf: &mut Vec<String>);
+@@ -508,7 +508,7 @@ overwrite_entry_start_id = false
+ ## 2. Flush every table, also those the server writes itself, such as `greptime_private.events`, and keep writing until every object below the start object is deleted. The objects are `<path>/objects/<sequence>.wal` under that root. An upload that a crash cut off can still arrive. If it lands below the start object, the running instance does not delete it: when an object stays there although every table is flushed, restart once more with `false` and repeat this step. If it lands above, a few writes fail with `was written by the earlier epoch` in `durable` mode and succeed on retry, and in `enqueued` mode the WAL stops with that error until the next restart.
+ ## 3. Stop the instance and check every object that is left, also those above the start object, since an upload from before a crash can arrive late. Bytes 8 and 9 of an object, counted from 0, are its format version: `00 01` or `00 02`. If one is `00 02`, start the newer version with `false` again and repeat from step 2.
+ ## 4. Remove this option if the older version starts with `--strict`, which rejects it, and start the older version.
+-## A region that is never released keeps its objects for good, for example one whose database was dropped during a crash, or whose table was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
++## A region that is never released keeps its objects for good, for example one whose table or database was dropped during a crash by an earlier version (#9577). No flush reaches it, so the older version cannot open this WAL.
+ ## **It's only used when the provider is `experimental_object_store`**.
+ #+ compress_segments = true
  
 ```
 
-**File**: `src/common/macro/Cargo.toml` (modified, +1/-2)
+**File**: `src/common/meta/AGENTS.md` (modified, +7/-6)
 ```diff
-@@ -11,8 +11,6 @@ proc-macro = true
- workspace = true
- 
- [dependencies]
--greptime-proto.workspace = true
--once_cell.workspace = true
- proc-macro2 = "1.0.66"
- quote = "1.0"
- syn = { version = "2.0", features = [
-@@ -21,3 +19,4 @@ syn = { version = "2.0", features = [
- ] }
- 
- [dev-dependencies]
-+greptime-proto.workspace = true
+@@ -37,12 +37,13 @@ and durable DDL procedures. Metasrv process and service wiring live in
+   physical-region removal follows the logical phase. Keep the legacy single-table
+   executor readable for in-flight procedures from older versions.
+ - The answer of a datanode to a drop doesn't prove that the region is gone: it deletes the files in
+-  the background, and reports success for a region that isn't open. So `DROP TABLE` writes a record
+-  with `DroppedTableManager::record` before it changes the metadata of a mito or metric physical
+-  table that it drops for good, and `src/common/meta/src/dropped_table_gc.rs` deletes what is left,
+-  on the metasrv leader and in standalone, whatever `gc.enable` says. The cleanup finds the regions
+-  from the record alone, and skips a table that still exists or can be restored. A drop with a
+-  retention deletes the record of an earlier failed drop.
++  the background, and reports success for a region that isn't open. So `DROP TABLE` and `DROP
++  DATABASE` write a record with `DroppedTableManager::record` before they change the metadata of a
++  mito or metric physical table that they drop for good, and
++  `src/common/meta/src/dropped_table_gc.rs` deletes what is left, on the metasrv leader and in
++  standalone, whatever `gc.enable` says. The cleanup finds the regions from the record alone, and
++  skips a table that still exists or can be restored. A drop with a retention deletes the record of
++  an earlier failed drop.
+ - Marker-style table options that no region consumes (`greptime.semantic.*`,
+   `repartition.column.hint`) go through `AnnotationFamily` in
+   `src/table/src/requests.rs` — classification, validation, logical-table
 ```
 
-**File**: `src/common/macro/src/row/attribute.rs` (modified, +7/-22)
+**File**: `src/common/meta/src/cache_invalidator.rs` (modified, +2/-9)
 ```diff
-@@ -12,9 +12,6 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -29,9 +29,7 @@ use crate::key::table_name::TableNameKey;
+ use crate::key::table_route::TableRouteKey;
+ use crate::key::tombstone::to_tombstone_key;
+ use crate::key::view_info::ViewInfoKey;
+-use crate::key::{
+-    MetadataKey, drop_generation_key, dropped_at_key, purging_key, retention_expires_at_key,
+-};
++use crate::key::{MetadataKey, tombstone_marker_keys};
  
--use std::collections::HashMap;
--
--use once_cell::sync::Lazy;
- use syn::meta::ParseNestedMeta;
- use syn::spanned::Spanned;
- use syn::{Attribute, LitStr, Meta, Result};
-@@ -63,18 +60,6 @@ pub(crate) fn parse_column_attribute(attr: &Attribute) -> Result<ColumnAttribute
-     }
- }
+ /// KvBackend cache invalidator
+ #[async_trait::async_trait]
+@@ -107,12 +105,7 @@ where
+                     let key = ViewInfoKey::new(*table_id);
+                     self.invalidate_key(&key.to_bytes()).await;
  
--type ParseColumnAttributeField = fn(&ParseNestedMeta, &mut ColumnAttribute) -> Result<()>;
--
--static PARSE_COLUMN_ATTRIBUTE_FIELDS: Lazy<HashMap<&str, ParseColumnAttributeField>> =
--    Lazy::new(|| {
--        HashMap::from([
--            (META_KEY_NAME, parse_name_field as _),
--            (META_KEY_DATATYPE, parse_datatype_field as _),
--            (META_KEY_SEMANTIC, parse_semantic_field as _),
--            (META_KEY_SKIP, parse_skip_field as _),
--        ])
--    });
--
- fn parse_name_field(meta: &ParseNestedMeta<'_>, attribute: &mut ColumnAttribute) -> Result<()> {
-     let value = meta.value()?;
-     let s: LitStr = value.parse()?;
-@@ -116,11 +101,11 @@ fn parse_column_attribute_field(
-     let Some(ident) = meta.path.get_ident() else {
-         return Err(meta.error(format!("expected `{META_KEY_COL}({META_KEY_NAME} = \"...\", {META_KEY_DATATYPE} = \"...\", {META_KEY_SEMANTIC} = \"...\")`")));
-     };
--    let Some(parse_column_attribute) =
--        PARSE_COLUMN_ATTRIBUTE_FIELDS.get(ident.to_string().as_str())
--    else {
--        return Err(meta.error(format!("unexpected attribute: {ident}")));
--    };
--
--    parse_column_attribute(meta, attribute)
-+    match ident.to_string().as_str() {
-+        META_KEY_NAME => parse_name_field(meta, attribute),
-+        META_KEY_DATATYPE => parse_datatype_field(meta, attribute),
-+        META_KEY_SEMANTIC => parse_semantic_field(meta, attribute),
-+        META_KEY_SKIP => parse_skip_field(meta, attribute),
-+        _ => Err(meta.error(format!("unexpected attribute: {ident}"))),
+-                    for key in [
+-                        dropped_at_key(*table_id),
+-                        retention_expires_at_key(*table_id),
+-                        drop_generation_key(*table_id),
+-                        purging_key(*table_id),
+-                    ] {
++                    for key in tombstone_marker_keys(*table_id) {
+                         self.invalidate_key(&to_tombstone_key(&key)).await;
+                     }
+                 }
+```
+
+**File**: `src/common/meta/src/ddl/drop_database/executor.rs` (modified, +63/-2)
+```diff
+@@ -25,7 +25,7 @@ use crate::ddl::DdlContext;
+ use crate::ddl::drop_database::cursor::DropDatabaseCursor;
+ use crate::ddl::drop_database::{DropDatabaseContext, DropTableTarget, State};
+ use crate::ddl::drop_table::executor::DropTableExecutor;
+-use crate::ddl::utils::get_region_wal_options;
++use crate::ddl::utils::get_region_wal_options_for_drop;
+ use crate::error::{self, Result};
+ use crate::instruction::CacheIdent;
+ use crate::key::table_route::TableRouteValue;
+@@ -118,13 +118,30 @@ impl State for DropDatabaseExecutor {
+         );
+ 
+         // Deletes topic-region mapping if dropping physical table
+-        let region_wal_options = get_region_wal_options(
++        let region_wal_options = get_region_wal_options_for_drop(
+             &ddl_ctx.table_metadata_manager,
+             &table_route_value,
+             self.physical_table_id,
+         )
+         .await?;
+ 
++        let table_metadata_manager = &ddl_ctx.table_metadata_manager;
++        // A retry may not find the table info any more. It must keep the record of the first attempt.
++        if self.target == DropTableTarget::Physical
++            && let Some(table_info) = table_metadata_manager
++                .table_info_manager()
++                .get(self.table_id)
++                .await?
++        {
++            table_metadata_manager
++                .dropped_table_manager()
++                .record(
++                    &table_info.table_info,
++                    &self.physical_region_routes,
++                    &region_wal_options,
++                )
++                .await?;
++        }
+         executor
+             .on_destroy_metadata(ddl_ctx, &table_route_value, &region_wal_options)
+             .await?;
+@@ -277,6 +294,9 @@ mod tests {
+             let cursor = state.as_any().downcast_ref::<DropDatabaseCursor>().unwrap();
+             assert_eq!(cursor.target, DropTableTarget::Physical);
+         }
++        let dropped_table_manager = ddl_context.table_metadata_manager.dropped_table_manager();
++        let record = dropped_table_manager.get(physical_table_id).await.unwrap();
++        assert!(record.is_some());
+         // Execute again
+         let mut ctx = DropDatabaseContext {
+             catalog: DEFAULT_CATALOG_NAME.to_string(),
+@@ -296,6 +316,44 @@ mod tests {
+         assert!(!status.need_persist());
+         let cursor = state.as_any().downcast_ref::<DropDatabaseCursor>().unwrap();
+         assert_eq!(cursor.target, DropTableTarget::Physical);
++        let kept = dropped_table_manager.get(physical_table_id).await.unwrap();
++        assert_eq!(kept, record);
 +    }
- }
++
++    #[tokio::test]
++    async fn test_next_keeps_metadata_if_table_is_not_recorded() {
++        let ddl_context = new_ddl_context(Arc::new(MockDatanodeManager::new(NaiveDatanodeHandler)));
++        let table_id = create_physical_table(&ddl_context, "phy").await;
++        let region_without_leader = RegionRoute {
++            region: Region::new_test(RegionId::new(table_id, 0)),
++            ..Default::default()
++        };
++        let mut state = DropDatabaseExecutor::new(
++            table_id,
++            table_id,
++            TableName::new(DEFAULT_CATALOG_NAME, DEFAULT_SCHEMA_NAME, "phy"),
++            vec![region_without_leader],
++            DropTableTarget::Physical,
++        );
++        let mut ctx = DropDatabaseContext {
++            catalog: DEFAULT_CATALOG_NAME.to_string(),
++            schema: DEFAULT_SCHEMA_NAME.to_string(),
++            drop_if_exists: false,
++            tables: None,
++            retrying: false,
++        };
++        let err = state.next(&ddl_context, &mut ctx).await.unwrap_err();
++
++        assert!(matches!(err, Error::NoLeader { .. }), "{err:?}");
++        let table_metadata_manager = &ddl_context.table_metadata_manager;
++        let record = table_metadata_manager
++            .dropped_table_manager()
++            .get(table_id)
++            .await
++            .unwrap();
++        assert!(record.is_none());
++        let table_info_manager = table_metadata_manager.table_info_manager();
++        assert!(table_info_manager.get(table_id).await.unwrap().is_some());
+     }
+ 
+     #[tokio::test]
+@@ -350,6 +408,9 @@ mod tests {
+         assert!(!status.need_persist());
+         let cursor = state.as_any().downcast_ref::<DropDatabaseCursor>().unwrap();
+         assert_eq!(cursor.target, DropTableTarget::Logical);
++        // The regions belong to the physical table.
++        let dropped_table_manager = ddl_context.table_metadata_manager.dropped_table_manager();
++        assert!(dropped_table_manager.table_ids().await.unwrap().is_empty());
+         // Checks table info
+         ddl_context
+             .table_metadata_manager
 ```
 
-**File**: `src/common/macro/src/row/schema.rs` (modified, +8/-116)
+**File**: `src/common/meta/src/ddl/drop_table/metadata.rs` (modified, +11/-21)
 ```diff
-@@ -12,16 +12,14 @@
+@@ -20,7 +20,7 @@ use store_api::metric_engine_consts::METRIC_ENGINE_NAME;
+ use table::metadata::TableInfo;
+ 
+ use crate::ddl::drop_table::DropTableProcedure;
+-use crate::ddl::utils::extract_region_wal_options;
++use crate::ddl::utils::get_region_wal_options_for_drop;
+ #[cfg(feature = "enterprise")]
+ use crate::ddl::utils::is_metric_engine_logical_table;
+ use crate::error::{self, Result};
+@@ -82,34 +82,24 @@ impl DropTableProcedure {
+             physical_table_id == self.data.table_id(),
+         );
+ 
++        let physical_table_route = TableRouteValue::Physical(physical_table_route_value);
+         if physical_table_id == self.data.table_id() {
+             let engine = &table_info_value.table_info.meta.engine;
+             // rollback only if dropping the metric physical table fails
+             self.data.allow_rollback = engine.as_str() == METRIC_ENGINE_NAME;
+ 
+             // Deletes topic-region mapping if dropping physical table
+-            let datanode_table_values = self
+-                .context
+-                .table_metadata_manager
+-                .datanode_table_manager()
+-                .regions(physical_table_id, &physical_table_route_value)
+-                .await?;
+-            self.data.region_wal_options = if datanode_table_values.is_empty() {
+-                // The rollback of an earlier drop that failed halfway left them in the tombstones. An
+-                // entry has the options of every region, so any entry that is left is enough.
+-                self.context
+-                    .table_metadata_manager
+-                    .dropped_region_wal_options(
+-                        physical_table_id,
+-                        &TableRouteValue::Physical(physical_table_route_value.clone()),
+-                    )
+-                    .await?
+-            } else {
+-                extract_region_wal_options(&datanode_table_values)?
+-            };
++            self.data.region_wal_options = get_region_wal_options_for_drop(
++                &self.context.table_metadata_manager,
++                &physical_table_route,
++                physical_table_id,
++            )
++            .await?;
+         }
+ 
+-        self.data.physical_region_routes = physical_table_route_value.region_routes;
++        self.data.physical_region_routes = physical_table_route
++            .into_physical_table_route()
++            .region_routes;
+         self.data.physical_table_id = Some(physical_table_id);
+ 
+         Ok(table_info_value.table_info)
+```
+
+**File**: `src/common/meta/src/ddl/utils.rs` (modified, +24/-0)
+```diff
+@@ -231,6 +231,30 @@ pub async fn get_region_wal_options(
+     Ok(region_wal_options)
+ }
+ 
++/// Gets the WAL options of a table that is about to be dropped. They are in the tombstones if the
++/// rollback of an earlier drop failed before it restored any datanode entry. An entry has the options
++/// of every region, so any entry that is left is enough.
++pub(crate) async fn get_region_wal_options_for_drop(
++    table_metadata_manager: &TableMetadataManager,
++    table_route_value: &TableRouteValue,
++    physical_table_id: TableId,
++) -> Result<RegionWalOptions> {
++    let TableRouteValue::Physical(table_route) = table_route_value else {
++        return Ok(RegionWalOptions::new());
++    };
++    let datanode_table_values = table_metadata_manager
++        .datanode_table_manager()
++        .regions(physical_table_id, table_route)
++        .await?;
++    if datanode_table_values.is_empty() {
++        table_metadata_manager
++            .dropped_region_wal_options(physical_table_id, table_route_value)
++            .await
++    } else {
++        extract_region_wal_options(&datanode_table_values)
++    }
++}
++
+ /// Extracts region wal options from [DatanodeTableValue]s.
+ pub fn extract_region_wal_options(
+     datanode_table_values: &Vec<DatanodeTableValue>,
+```
+
+---
+
+### Incident Patch 3: `c7c34acd` (2026-12-31)
+**Commit Message**: fix(mito2): refuse unappliable rows before the WAL append (#11827)
+
+* test(mito2): show refused writes reaching the WAL
+
+A put or bulk insert with the largest timestamp, or with a malformed sparse
+primary key, is refused but already appended to the WAL. These tests check
+that the last entry id does not move for a refused write.
+
+They fail until the next commit.
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* fix(mito2): refuse unappliable rows before the WAL append
+
+A write with the largest timestamp, or with a malformed sparse primary key,
+was refused only when the memtable applied it, after its WAL append. The
+client got an error, but the write was durable and failed again at every
+replay.
+
+Check both before the WAL append: the time index in the region worker, and
+the sparse keys where the request is built. The sparse key check moves
+there from the memtable conversion; replay runs it on each entry instead,
+as the WAL can hold such writes from older releases. Each distinct key is
+still checked once per batch.
+
+Refs #8809
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* test(mito2): cover the sparse key check of deletes
+
+A delete with a malformed sparse primary key is refused befo
+
+**File**: `src/mito2/benches/bench_sparse_write.rs` (modified, +9/-3)
+```diff
+@@ -12,7 +12,8 @@
  // See the License for the specific language governing permissions and
  // limitations under the License.
  
--use greptime_proto::v1::ColumnDataTypeExtension;
--use greptime_proto::v1::column_data_type_extension::TypeExt;
- use proc_macro2::{Span, TokenStream as TokenStream2};
- use quote::quote;
- use syn::spanned::Spanned;
- use syn::{DeriveInput, Result};
+-//! Measures the sparse row and bulk conversion paths used by ingestion and WAL replay.
++//! Measures the sparse row and bulk conversion paths used by ingestion and WAL replay, with the
++//! check of encoded keys that writes run before the WAL append.
+ //! Input preparation, TSID calculation, protocol decoding, and I/O are excluded.
  
- use crate::row::utils::{
--    ColumnDataTypeWithExtension, ParsedField, convert_semantic_type_to_proto_semantic_type,
--    extract_struct_fields, get_column_data_type, parse_fields_from_fields_named,
-+    ColumnDataTypeExtension, ColumnDataTypeWithExtension, JSON_TYPE_EXTENSION_JSON_BINARY,
-+    ParsedField, extract_struct_fields, get_column_data_type, parse_fields_from_fields_named,
+ use std::hint::black_box;
+@@ -33,6 +34,7 @@ use datatypes::schema::ColumnSchema;
+ use mito_codec::key_values::KeyValues;
+ use mito_codec::row_converter::{self, CompositeValues, PrimaryKeyCodec, SparsePrimaryKeyCodec};
+ use mito2::memtable::bulk::part::{self, BulkPart, BulkPartConverter};
++use mito2::request::{check_sparse_key_column, check_sparse_rows};
+ use mito2::sst::{self, FlatSchemaOptions};
+ use store_api::codec::PrimaryKeyEncoding;
+ use store_api::metadata::{ColumnMetadata, RegionMetadataBuilder, RegionMetadataRef};
+@@ -343,7 +345,9 @@ fn bench_sparse_write(c: &mut Criterion) {
+                 b.iter_batched(
+                     new_converter,
+                     |mut converter| {
+-                        converter.append_key_values(black_box(&rows)).unwrap();
++                        let rows = black_box(&rows);
++                        check_sparse_rows(rows.mutation.rows.as_ref().unwrap()).unwrap();
++                        converter.append_key_values(rows).unwrap();
+                         black_box(converter.convert().unwrap())
+                     },
+                     // A wide-label batch can own tens of MiB; do not retain many outputs.
+@@ -353,7 +357,9 @@ fn bench_sparse_write(c: &mut Criterion) {
+ 
+             for (input, dictionary) in [("bulk_binary", false), ("bulk_dictionary", true)] {
+                 let part = build_bulk(&keys, dictionary);
+-                let convert = |part| {
++                let convert = |part: BulkPart| {
++                    let batch = check_sparse_key_column(part.batch.clone()).unwrap();
++                    let part = BulkPart { batch, ..part };
+                     part::convert_bulk_part(part, &metadata, codec.clone(), schema.clone(), true)
+                         .unwrap()
+                         .unwrap()
+```
+
+**File**: `src/mito2/src/engine/basic_test.rs` (modified, +5/-4)
+```diff
+@@ -873,15 +873,16 @@ async fn test_sparse_delete_rejects_invalid_time_index() {
+     let RegionRequest::Put(put) = sparse_metric_put(key, 0, None) else {
+         unreachable!()
+     };
++    // The encoded primary key stays first, as a sparse write must have it there.
++    let mut misplaced_ts = put.rows.clone();
++    misplaced_ts.schema.swap(1, 2);
++    misplaced_ts.rows[0].values.swap(1, 2);
+     let mut rows = put.rows;
+     rows.schema.truncate(2);
+     rows.rows[0].values.truncate(2);
+ 
+-    let mut null_ts = rows.clone();
++    let mut null_ts = rows;
+     null_ts.rows[0].values[1].value_data = None;
+-    let mut misplaced_ts = rows;
+-    misplaced_ts.schema.swap(0, 1);
+-    misplaced_ts.rows[0].values.swap(0, 1);
+     for (rows, reason) in [
+         (null_ts, "column ts is not null but input has null"),
+         (misplaced_ts, "time index column ts in the second column"),
+```
+
+**File**: `src/mito2/src/engine/bulk_insert_validation_test.rs` (modified, +172/-4)
+```diff
+@@ -29,8 +29,8 @@ use datatypes::arrow::datatypes::{Field, Int64Type, Schema};
+ use datatypes::prelude::ConcreteDataType;
+ use store_api::region_engine::RegionEngine;
+ use store_api::region_request::{
+-    AlterKind, ModifyColumnType, RegionAlterRequest, RegionBulkInsertsRequest, RegionPutRequest,
+-    RegionRequest,
++    AlterKind, ModifyColumnType, RegionAlterRequest, RegionBulkInsertsRequest, RegionDeleteRequest,
++    RegionPutRequest, RegionRequest,
  };
- use crate::row::{META_KEY_COL, META_KEY_DATATYPE};
+ use store_api::storage::{RegionId, ScanRequest};
  
-@@ -67,10 +65,10 @@ fn impl_schema_method(fields: &[ParsedField<'_>]) -> Result<TokenStream2> {
-             let name = syn::LitStr::new(&name, ident.span());
-             let column_data_type =
-                 syn::LitInt::new(&(data_type as i32).to_string(), ident.span());
--            let semantic_type_val = convert_semantic_type_to_proto_semantic_type(column_attribute.semantic_type) as i32;
-+            let semantic_type_val = column_attribute.semantic_type as i32;
-             let semantic_type = syn::LitInt::new(&semantic_type_val.to_string(), ident.span());
-             let extension = match extension {
--                Some(ext) => column_data_type_extension_to_tokens(&ext, ident.span()),
-+                Some(ext) => column_data_type_extension_to_tokens(ext, ident.span()),
-                 None => quote! { None },
-             };
- 
-@@ -94,123 +92,17 @@ fn impl_schema_method(fields: &[ParsedField<'_>]) -> Result<TokenStream2> {
+@@ -82,6 +82,11 @@ fn bulk_insert(region_id: RegionId, columns: Vec<(Field, ArrayRef)>) -> RegionBu
+     }
  }
  
- fn column_data_type_extension_to_tokens(
--    extension: &ColumnDataTypeExtension,
-+    extension: ColumnDataTypeExtension,
-     span: Span,
- ) -> TokenStream2 {
--    match extension.type_ext.as_ref() {
--        Some(TypeExt::DecimalType(ext)) => {
--            let precision = syn::LitInt::new(&ext.precision.to_string(), span);
--            let scale = syn::LitInt::new(&ext.scale.to_string(), span);
--            quote! {
--                Some(ColumnDataTypeExtension {
--                    type_ext: Some(TypeExt::DecimalType(DecimalTypeExtension {
--                        precision: #precision,
--                        scale: #scale,
--                    })),
--                })
--            }
--        }
--        Some(TypeExt::JsonType(ext)) => {
--            let json_type = syn::LitInt::new(&ext.to_string(), span);
-+    match extension {
-+        ColumnDataTypeExtension::JsonBinary => {
-+            let json_type = syn::LitInt::new(&JSON_TYPE_EXTENSION_JSON_BINARY.to_string(), span);
-             quote! {
-                 Some(ColumnDataTypeExtension {
-                     type_ext: Some(TypeExt::JsonType(#json_type)),
++fn last_entry_id(engine: &MitoEngine, region_id: RegionId) -> u64 {
++    let region = engine.find_region(region_id).unwrap();
++    region.version_control.current().last_entry_id
++}
++
+ async fn scan_num_rows(engine: &MitoEngine, region_id: RegionId) -> usize {
+     let stream = engine
+         .scan_to_stream(region_id, ScanRequest::default())
+@@ -93,9 +98,14 @@ async fn scan_num_rows(engine: &MitoEngine, region_id: RegionId) -> usize {
+ 
+ #[tokio::test]
+ async fn test_encoded_sparse_keys_reject_whole_batch_and_replay() {
++    use api::v1::bulk_wal_entry::Body;
+     use api::v1::value::ValueData;
+-    use api::v1::{ColumnDataType, WriteHint};
++    use api::v1::{BulkWalEntry, ColumnDataType, Mutation, OpType, WalEntry, WriteHint};
+     use mito_codec::row_converter::SparsePrimaryKeyCodec;
++    use store_api::logstore::provider::Provider;
++
++    use crate::test_util::LogStoreImpl;
++    use crate::wal::Wal;
+ 
+     for bulk in [false, true] {
+         let mut env = TestEnv::new().await;
+@@ -165,15 +175,94 @@ async fn test_encoded_sparse_keys_reject_whole_batch_and_replay() {
                  })
              }
-         }
--        Some(TypeExt::VectorType(ext)) => {
--            let dim = syn::LitInt::new(&ext.dim.to_string(), span);
--            quote! {
--                Some(ColumnDataTypeExtension {
--                    type_ext: Some(TypeExt::VectorType(VectorTypeExtension { dim: #dim })),
--                })
--            }
--        }
--        Some(TypeExt::ListType(ext)) => {
--            let datatype = syn::LitInt::new(&ext.datatype.to_string(), span);
--            let datatype_extension = ext
--                .datatype_extension
--                .as_deref()
--                .map(|ext| column_data_type_extension_to_tokens(ext, span))
--                .unwrap_or_else(|| quote! { None });
--            quote! {
--                Some(ColumnDataTypeExtension {
--                    type_ext: Some(TypeExt::ListType(Box::new(ListTypeExtension {
--                        datatype: #datatype,
--                        datatype_extension: #datatype_extension,
--                    }))),
--                })
--            }
--        }
--        Some(TypeExt::StructType(ext)) => {
--            let fields = ext.fields.iter().map(|field| {
--                let field_name = &field.name;
--                let datatype = syn::LitInt::new(&field.datatype.to_string(), span);
--                let datatype_extension = field
--                    .datatype_extension
--                    .as_ref()
--                    .map(|ext| column_data_type_extension_to_tokens(ext, span))
--                    .unwrap_or_else(|| quote! { None });
--                quote! {
--                    greptime_proto::v1::StructField {
--                        name: #field_name.to_string(),
--                        datatype: #datatype,
--                        datatype_extension: #datatype_extension,
--                    }
--                }
--            });
--            quote! {
--                Some(ColumnDataTypeExtension {
--                    type_ext: Some(TypeExt::StructType(StructTypeExtension {
--                        fields: vec![#(#fields),*],
--          
+         };
++        let entry_id_before_refused = last_entry_id(&engine, region_id);
+         let error = engine
+             .handle_request(region_id, request(&malformed))
+             .await
+             .unwrap_err();
+         assert_eq!(StatusCode::InvalidArguments, error.status_code());
+         assert_eq!(0, scan_num_rows(&engine, region_id).await);
+-        // Byte validation follows WAL append; replay must also discard the malformed batch.
++        assert_eq!(
++            entry_id_before_refused,
++            last_entry_id(&engine, region_id),
++            "bulk: {bulk}, the malformed batch reached the WAL"
++        );
++        if let RegionRequest::Put(put) = request(&malformed) {
++            let error = engine
++                .handle_request(
++                    region_id,
++                    RegionRequest::Delete(RegionDeleteRequest {
++                        rows: put.rows,
++                        hint: put.hint,
++                        partition_expr_version: None,
++                    }),
++                )
++                .await
++                .unwrap_err();
++            assert_eq!(StatusCode::InvalidArguments, error.status_code());
++            assert_eq!(
++                entry_id_before_refused,
++                last_entry_id(&engine, region_id),
++                "the malformed delete reached the WAL"
++            );
++        }
++
++        // A release that checked the keys after the WAL append left such writes in the WAL. The
++        // replay doesn't apply them, but publishes their sequences.
++        let version = engine
++            .find_region(region_id)
++            .unwrap()
++            .version_control
++            .current();
++        let sequence = version.committed_sequence + 1;
++        let entry = match request(&malformed) {
++            RegionRequest::BulkInserts(bulk) => WalEntry {
++                mutations: vec![],
++                bulk_entries: vec![BulkWalEntry {
++                    sequence,
++                    max_ts: 1000,
++                    min_ts: 0,
++                    timestamp_index: 2,
++                    body: Some(Body::ArrowIpc(bulk.raw_data)),
++                }],
++            },
++            RegionRequest::Put(put) => WalEntry {
++                mutations: vec![Mutation {
++                    op_type: OpType::Put as i32,
++                    sequence,
++                    rows: Some(put.rows),
++                    write_hint: put.hint,
++                }],
++                bulk_entries: vec![],
++            },
++            _ => unreachable!(),
++        };
++        let LogStoreImpl::RaftEngine(log_store) = env.get_log_store().unwrap() else {
++            unreachable!()
++        };
++        let wal = Wal::new(log_store);
++        let mut writer = wal.writer();
++        writer
++            .add_entry(
++                region_id,
++                version.last_entry_id + 1,
++                &entry,
++                &Provider::raft_engine_provider(region_id.as_u64()),
++            )
++            .unwrap();
++        writer.write_to_wal().await.unwrap();
+         reopen_region(&engine, region_id, table_dir.clone(), true, options.clone()).await;
+         assert_eq!(0, scan_num_rows(&engine, region_id).await);
++        let replayed 
 ```
 
----
-
-### Incident Patch 3: `130cdc1a` (2026-12-30)
-**Commit Message**: ci: require the DataFusion pin to live on a merged fork branch (#10327)
-
-* ci: require the DataFusion pin to live on a merged fork branch
-
-The pin in this PR was `cc5534492`, the head of GreptimeTeam/datafusion#37's PR
-branch rather than a commit on `greptimedb-55.1-thin-fork`. Nothing enforced
-that, so bumping to the branch head silently dropped #37 and GT's
-`partition_pruning_cast` regression came back.
-
-Add `scripts/check-datafusion-pin.sh` and a job in `check-git-deps.yml` that
-fails when the pinned revision is not an ancestor of an allowed branch. The
-branch is configured per workflow through `DATAFUSION_ALLOWED_BRANCHES`, so a
-branch that has to pin somewhere else changes the value instead of the check.
-
-The job runs on `main` and `release/v*` whenever `Cargo.toml` or the script
-changes. It fails closed on ambiguity: several different pins, an unreachable
-API, or a commit that has diverged from the branch all fail.
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* ci: parse DataFusion pins as TOML and isolate the ancestry check
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* ci: recognize equivalent DataFusion URLs only in Cargo dependency tables
-
-Signed-off-by: discord9 <[REDACT
-
-**File**: `.github/actions/github-script-tests/action.yml` (modified, +3/-0)
+**File**: `src/mito2/src/engine/skip_wal_test.rs` (modified, +0/-40)
 ```diff
-@@ -57,3 +57,6 @@ runs:
-         python3 tests/perf/test_ci_runner_scripts.py
-         python3 tests/perf/test_agent_observability_summary.py
-         python3 tests/perf/test_tracesbench_summary.py
-+    - name: Run DataFusion pin check tests
-+      shell: bash
-+      run: python3 scripts/check-datafusion-pin-test.py
+@@ -17,7 +17,6 @@ use std::sync::Arc;
+ use std::time::Duration;
+ 
+ use api::v1::Rows;
+-use api::v1::value::ValueData;
+ use common_error::ext::ErrorExt;
+ use common_wal::options::{WAL_OPTIONS_KEY, WalOptions};
+ use rstest::rstest;
+@@ -1102,42 +1101,3 @@ async fn test_close_request_skip_wal_during_flush(#[case] new_skip_wal: bool) {
+     .unwrap();
+     assert_eq!(actual, expected);
+ }
+-
+-/// A skip-WAL write that installs no row leaves the region without skip-WAL rows, so its
+-/// downgrade does not report rows that do not exist.
+-#[tokio::test]
+-async fn test_skip_wal_write_that_installs_nothing_leaves_no_skip_wal_rows() {
+-    let mut env = TestEnv::with_prefix("skip-wal-write-installs-nothing").await;
+-    let engine = env.create_engine(MitoConfig::default()).await;
+-    let region_id = RegionId::new(1, 1);
+-    let request = CreateRequestBuilder::new().build();
+-    let schema = rows_schema(&request);
+-    engine
+-        .handle_request(region_id, RegionRequest::Create(request))
+-        .await
+-        .unwrap();
+-    // No time partition can hold this timestamp, so the write fails before it installs a row.
+-    let mut rows = build_rows(0, 1);
+-    rows[0].values[2].value_data = Some(ValueData::TimestampMillisecondValue(i64::MAX));
+-    let put = RegionPutRequest {
+-        skip_wal: true,
+-        rows: Rows { schema, rows },
+-        hint: None,
+-        partition_expr_version: None,
+-    };
+-    let error = engine
+-        .handle_request(region_id, RegionRequest::Put(put))
+-        .await
+-        .unwrap_err();
+-    assert!(format!("{error:?}").contains("out of range"), "{error:?}");
+-
+-    assert!(
+-        engine
+-            .get_region(region_id)
+-            .unwrap()
+-            .version()
+-            .memtables
+-            .is_empty()
+-    );
+-    assert!(!engine.has_skip_wal_writes(region_id));
+-}
 ```
 
-**File**: `.github/workflows/check-datafusion-pin.yml` (added, +33/-0)
+**File**: `src/mito2/src/engine/wal_replay_test.rs` (modified, +209/-2)
 ```diff
-@@ -0,0 +1,33 @@
-+name: Check DataFusion Pin
+@@ -597,9 +597,76 @@ async fn test_replay_keeps_acknowledged_row_after_time_window_grows() {
+     assert_eq!(vec!["acked"], stored_tags(&engine, region_id).await);
+ }
+ 
++/// A time index filled from a default of the largest timestamp is refused before the WAL append
++/// too.
++#[tokio::test]
++async fn test_largest_default_time_index_is_refused_before_wal() {
++    use datatypes::schema::ColumnDefaultConstraint;
 +
-+on:
-+    pull_request:
-+        types: [opened, synchronize, reopened, ready_for_review]
-+        branches: [main, 'release/v*']
-+        paths:
-+            - 'Cargo.toml'
-+            - 'scripts/check-datafusion-pin.py'
-+    push:
-+        branches: [main, 'release/v*']
-+        paths:
-+            - 'Cargo.toml'
-+            - 'scripts/check-datafusion-pin.py'
++    let mut env = TestEnv::new().await;
++    let engine = env.create_engine(MitoConfig::default()).await;
++    let region_id = RegionId::new(1, 1);
++    let mut request = CreateRequestBuilder::new()
++        .with_ts_type(ConcreteDataType::timestamp_nanosecond_datatype())
++        .build();
++    let mut schema = rows_schema(&request);
++    let time_index = request
++        .column_metadatas
++        .iter_mut()
++        .find(|column| column.semantic_type == SemanticType::Timestamp)
++        .unwrap();
++    time_index.column_schema = time_index
++        .column_schema
++        .clone()
++        .with_default_constraint(Some(ColumnDefaultConstraint::Value(
++            datatypes::value::Value::Timestamp(common_time::Timestamp::new_nanosecond(i64::MAX)),
++        )))
++        .unwrap();
++    engine
++        .handle_request(region_id, RegionRequest::Create(request))
++        .await
++        .unwrap();
 +
-+permissions:
-+    contents: read
-+
-+jobs:
-+    check-datafusion-pin:
-+        if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
-+        runs-on: ubuntu-latest
-+
-+        steps:
-+            - name: Checkout repository
-+              uses: actions/checkout@v6
-+              with:
-+                  persist-credentials: false
-+
-+            - name: Check the DataFusion pin is on an allowed fork branch
-+              env:
-+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+              run: python3 scripts/check-datafusion-pin.py Cargo.toml
-```
-
-**File**: `scripts/check-datafusion-pin-test.py` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+# Copyright 2023 Greptime Team
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+
-+import importlib.util
-+import io
-+import json
-+import os
-+import tempfile
-+import textwrap
-+import unittest
-+from pathlib import Path
-+from unittest import mock
-+
-+SCRIPT_PATH = Path(__file__).resolve().parent / "check-datafusion-pin.py"
-+
-+spec = importlib.util.spec_from_file_location("check_datafusion_pin", SCRIPT_PATH)
-+checker = importlib.util.module_from_spec(spec)
-+spec.loader.exec_module(checker)
-+
-+REV = "cc5534492d5408831395609cdafb6520c7d514b7"
-+OTHER_REV = "1a30dcbfc215923ed8de0e80d8d9dbe1fc7917b6"
-+FORK = "https://github.com/GreptimeTeam/datafusion"
-+FORK_GIT = f"{FORK}.git"
-+PATCH = "[patch.crates-io]\ndatafusion = "
-+TOPIC_PIN = f'{{ git = "{FORK_GIT}", branch = "topic" }}'
-+
-+
-+def run_cli(source, fetch="ahead", env=None):
-+    with tempfile.TemporaryDirectory() as temp_dir:
-+        path = Path(temp_dir) / "Cargo.toml"
-+        path.write_text(textwrap.dedent(source).lstrip(), encoding="utf-8")
-+        stdout, stderr = io.StringIO(), io.StringIO()
-+        environ = {"DATAFUSION_ALLOWED_BRANCHES": "", "DATAFUSION_REPO": "", "GITHUB_TOKEN": ""}
-+        environ.update(env or {})
-+        with mock.patch.dict(os.environ, environ):
-+            if callable(fetch):
-+                patcher = mock.patch.object(checker, "fetch_compare_status", side_effect=fetch)
-+            else:
-+                patcher = mock.patch.object(checker, "fetch_compare_status", return_value=fetch)
-+            with patcher as mocked, mock.patch("sys.stdout", stdout), mock.patch("sys.stderr", stderr):
-+                code = checker.main([str(path)])
-+        return code, stdout.getvalue(), stderr.getvalue(), mocked
-+
-+
-+PIN_ERROR_CASES = [
-+    ("missing-rev", PATCH + f'{{ git = "{FORK_GIT}" }}', "patch.crates-io.datafusion: missing `rev`"),
-+    ("short-rev", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV[:12]}" }}', "patch.crates-io.datafusion: `rev` must be a full 40-character commit hash"),
-+    ("branch-only", PATCH + TOPIC_PIN, "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("branch-https-port", PATCH + '{ git = "https://github.com:443/GreptimeTeam/datafusion.git", branch = "topic" }', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("branch-ssh", PATCH + '{ git = "ssh://git@github.com/GreptimeTeam/datafusion.git", branch = "topic" }', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("branch-dot-segment", PATCH + '{ git = "https://github.com/GreptimeTeam/./datafusion.git", branch = "topic" }', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("branch-trailing-space", PATCH + '{ git = "https://github.com/GreptimeTeam/datafusion.git ", branch = "topic" }', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("tag", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV}", tag = "v1" }}', "patch.crates-io.datafusion: `tag` pins are not allowed"),
-+    ("mixed-revisions", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV}" }}\ndatafusion-common = {{ git = "{FORK}", rev = "{OTHER_REV}" }}', "2 different revisions are pinned"),
-+    ("workspace-dependencies", f"[workspace.dependencies]\ndatafusion = {TOPIC_PIN}", "workspace.dependencies.datafusion: `branch` pins are not allowed"),
-+    ("patch-table", f'[patch.crates-io.datafusion]\ngit = "{FORK_GIT}"\nbranch = "topic"', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("replace-table", f'[replace]\n"datafusion:55.1.0" = {TOPIC_PIN}', "replace.datafusion:55.1.0: `branch` pins are not allowed"),
-+]
-+
-+VALID_CASES = [
-+    ("inline-patch", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV}" }}', "PASS", True),
-+    ("mixed-case-sha", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV.upper()}" }}\ndatafusion-common = {{ git = "{FORK}", rev = "{REV}" }}', "PASS", True),
-+    ("multiline-patch", f'[patch.crates-io.datafusion]\ngit = "{FORK}"\nrev = "{REV}"', "PASS", True),
-+    ("metadata-ignored", f'[workspace.metadata.example]\ndatafusion = {{ git = "{FORK_GIT}" }}', "nothing to check", False),
-+    ("metadata-with-pin", PATCH + f'{{ git = "{FORK}", rev = "{REV}" }}\n[workspace.metadata.example]\ndatafusion = {TOPIC_PIN}', "PASS", True),
-+    ("no-fork", f'[patch.crates-io]\nsubstrait = {{ git = "https://github.com/GreptimeTeam/substrait-rs.git", rev = "{OTHER_REV}" }}', "nothing to check", False),
-+]
-+
-+
-+class PinTest(unittest.TestCase):
-+    def test_invalid_pins_fail_with_diagnostics_an
-```
-
-**File**: `scripts/check-datafusion-pin.py` (added, +243/-0)
-```diff
-@@ -0,0 +1,243 @@
-+# Copyright 2023 Greptime Team
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+
-+"""Verify DataFusion fork pins point at a full commit on an allowed branch.
-+
-+Usage: python3 scripts/check-datafusion-pin.py [Cargo.toml]
-+Requires Python 3.11+ (tomllib).
-+
-+Environment:
-+    DATAFUSION_ALLOWED_BRANCHES  comma/space separated allowed branch names
-+    DATAFUSION_REPO              GitHub owner/repo of the DataFusion fork
-+    GITHUB_TOKEN                 token for the GitHub compare API; without it
-+                                 the local `gh` CLI is used
-+"""
-+
-+import json
-+import os
-+import posixpath
-+import re
-+import shutil
-+import subprocess
-+import sys
-+import tomllib
-+import urllib.error
-+import urllib.parse
-+import urllib.request
-+
-+DEFAULT_REPO = "GreptimeTeam/datafusion"
-+DEFAULT_ALLOWED_BRANCHES = "greptimedb-55.1-thin-fork"
-+FULL_REV = re.compile(r"[0-9a-fA-F]{40}")
-+PASS_STATUSES = frozenset({"ahead", "identical"})
-+
-+
-+class PinError(ValueError):
-+    pass
-+
-+
-+class CompareError(RuntimeError):
-+    pass
-+
-+
-+def is_fork_url(url, repo):
-+    try:
-+        parsed = urllib.parse.urlsplit(url.strip())
-+    except ValueError:
-+        return False
-+    hostname = (parsed.hostname or "").lower()
-+    path = posixpath.normpath(urllib.parse.unquote(parsed.path)).lower()
-+    if path.endswith(".git"):
-+        path = path[: -len(".git")]
-+    return hostname == "github.com" and path == f"/{repo}".lower()
-+
-+
-+def dependency_tables(manifest):
-+    workspace = manifest.get("workspace")
-+    if isinstance(workspace, dict):
-+        entries = workspace.get("dependencies")
-+        if isinstance(entries, dict):
-+            yield "workspace.dependencies", entries
-+
-+    patches = manifest.get("patch")
-+    if isinstance(patches, dict):
-+        for source, entries in patches.items():
-+            if isinstance(entries, dict):
-+                yield f"patch.{source}", entries
-+
-+    replace = manifest.get("replace")
-+    if isinstance(replace, dict):
-+        yield "replace", replace
-+
-+
-+def check_fork_pins(manifest, repo):
-+    errors = []
-+    revisions = set()
-+    found = False
-+    for table, entries in dependency_tables(manifest):
-+        for name, spec in entries.items():
-+            if not isinstance(spec, dict):
-+                continue
-+            git = spec.get("git")
-+            if not isinstance(git, str) or not is_fork_url(git, repo):
-+                continue
-+            found = True
-+            location = f"{table}.{name}"
-+            if spec.get("branch") is not None:
-+                errors.append(f"{location}: `branch` pins are not allowed; pin a full commit `rev`")
-+            if spec.get("tag") is not None:
-+                errors.append(f"{location}: `tag` pins are not allowed; pin a full commit `rev`")
-+            rev = spec.get("rev")
-+            if rev is None:
-+                errors.append(f"{location}: missing `rev`")
-+            elif not isinstance(rev, str) or not FULL_REV.fullmatch(rev):
-+                errors.append(f"{location}: `rev` must be a full 40-character commit hash, got {rev!r}")
-+            else:
-+                revisions.add(rev.lower())
-+    if not found:
-+        return None
-+    if errors:
-+        raise PinError("\n".join(errors))
-+    if len(revisions) != 1:
-+        details = "\n".join(f"  {rev}" for rev in sorted(revisions))
-+        raise PinError(
-+            f"{len(revisions)} different revisions are pinned:\n{details}\n"
-+            "All DataFusion pins must move together."
++    schema.retain(|column| column.semantic_type != SemanticType::Timestamp as i32);
++    let entry_id_before_refused = engine
++        .find_region(region_id)
++        .unwrap()
++        .version_control
++        .current()
++        .last_entry_id;
++    let error = engine
++        .handle_request(
++            region_id,
++            RegionRequest::Put(RegionPutRequest {
++                rows: Rows {
++                    schema,
++                    rows: vec![row(vec![
++                        ValueData::StringValue("a".to_string()),
++                        ValueData::F64Value(1.0),
++                    ])],
++                },
++                hint: None,
++                skip_wal: false,
++                partition_expr_version: None,
++            }),
 +        )
-+    return revisions.pop()
++        .await
++        .unwrap_err();
++    assert_eq!(StatusCode::InvalidArguments, error.status_code());
++    assert!(format!("{error:?}").contains("out of range"), "{error:?}");
++    assert_eq!(
++        entry_id_before_refused,
++        engine
++            .find_region(region_id)
++            .unwrap()
++            .version_control
++            .current()
++            .last_entry_id
++    );
++}
 +
+ /// Rows are readable up to both ends of the time index, whose partitions are cut there. The
+-/// largest timestamp is refused, but its write is in the WAL already and must not stop the region
+-/// from opening.
++/// largest timestamp is refused before the WAL append, so a replay never meets it.
+ #[rstest::rstest]
+ #[tokio::test]
+ async fn test_rows_at_time_index_limits_survive_restart(#[values(false, true)] flat_format: bool) {
+@@ -632,12 +699,22 @@ async fn test_rows_at_time_index_limits_survive_restart(#[values(false, true)] f
+         .await
+         .unwrap();
+     assert_eq!(rows.len(), written.affected_rows);
++    let last_entry_id = |engine: &MitoEngine| {
++        let region = engine.find_region(region_id).unwrap();
++        region.version_control.current().last_entry_id
++    };
++    let entry_id_before_refused = last_entry_id(&engine);
+     for refused in [&[("max", i64::MAX)][..], &[("one", 1), ("max", i64::MAX)]] {
+         let error = engine
+             .handle_request(region_id, put(&schema, refused))
+             .await
+             .unwrap_err();
+         assert_eq!(StatusCode::InvalidArguments, error.status_code());
++        assert_eq!(
++            entry_id_before_refused,
++            last_entry_id(&engine),
++            "a refused write reached the WAL: {error:?}"
++        );
+     }
+     let expected = ["max-1", "min", "min+1", "zero"];
+     assert_eq!(expected, stored_tags(&engine, region_id).await[..]);
+@@ -669,3 +746,133 @@ async fn test_rows_at_time_index_limits_survive_restart(#[values(false, true)] f
+         .unwrap();
+     assert_eq!(expected, stored_tags(&engine, region_id).await[..]);
+ }
 +
-+def parse_allowed_branches(raw):
-+    value = (raw or "").strip() or DEFAULT_ALLOWED_BRANCHES
-+    branches = tuple(branch for branch in re.split(r"[,\s]+", value) if branch)
-+    if not branches:
-+        raise PinError("no allowed DataFusion branches configured")
-+    return branches
++/// A legacy `Datetime` time index of the largest value is refused before the WAL append, like
++/// the timestamp types.
++#[tokio::test]
++async fn test_largest_datetime_time_index_is_refused_before_wal() {
++    let mut env = TestEnv::new().await;
++    let engine = env.create_engine(MitoConfig::default()).await;
++    let region_id = RegionId::new(1, 1);
++    let request = CreateRequestBuilder::new()
++        .with_ts_type(ConcreteDataType::timestamp_microsecond_datatype())
++        .build();
++    let mut schema = rows_schema(&request);
++    engine
++        .handle_request(region_id, RegionRequest::Create(request))
++        .await
++        .unwrap();
++    let time_index = schema
++        .iter_mut()
++        .find(|column| column.semantic_type == SemanticType::Timestamp as i32)
++        .unwrap();
++    time_index.datatype = Colu
+```
+
+**File**: `src/mito2/src/memtable/bulk/part.rs` (modified, +215/-125)
+```diff
+@@ -31,21 +31,22 @@ use datafusion_common::pruning::PruningStatistics;
+ use datafusion_expr::utils::expr_to_columns;
+ use datatypes::arrow;
+ use datatypes::arrow::array::{
+-    Array, ArrayData, ArrayRef, BinaryArray, BooleanArray, DictionaryArray, MAX_INLINE_VIEW_LEN,
+-    OffsetSizeTrait, StringDictionaryBuilder, TimestampMicrosecondArray, TimestampMillisecondArray,
+-    TimestampNanosecondArray, TimestampSecondArray, UInt8Array, UInt32Array, UInt64Array,
++    Array, ArrayBuilder, ArrayData, ArrayRef, BinaryArray, BinaryBuilder, BooleanArray,
++    DictionaryArray, MAX_INLINE_VIEW_LEN, OffsetSizeTrait, StringDictionaryBuilder,
++    TimestampMicrosecondArray, TimestampMillisecondArray, TimestampNanosecondArray,
++    TimestampSecondArray, UInt8Array, UInt32Array, UInt64Array,
+ };
+ use datatypes::arrow::compute::{SortColumn, SortOptions, concat_batches};
+ use datatypes::arrow::datatypes::{
+     DataType as ArrowDataType, Field, Schema, SchemaRef, TimeUnit, UInt32Type,
+ };
++use datatypes::arrow::error::ArrowError;
+ use datatypes::data_type::DataType;
+ use datatypes::extension::json::align_schema_with_json_array;
+ use datatypes::prelude::{MutableVector, Vector};
+ use datatypes::value::ValueRef;
+ use datatypes::vectors::Helper;
+ use mito_codec::key_values::{KeyValue, KeyValues};
+-use mito_codec::row_converter::sparse::SparsePrimaryKeyValidator;
+ use mito_codec::row_converter::{PrimaryKeyCodec, SortField, build_primary_key_codec_with_fields};
+ use parquet::arrow::ArrowWriter;
+ use parquet::basic::{Compression, ZstdLevel};
+@@ -146,12 +147,12 @@ impl TryFrom<&BulkPart> for BulkWalEntry {
+                 body: Some(Body::ArrowIpc(ipc.clone())),
+             })
+         } else {
++            // Admission hands sparse keys on as a dictionary, which the encoder can't write.
++            let batch = decode_sparse_key_dictionary(&value.batch)?;
+             let mut encoder = FlightEncoder::default();
+-            let schema_bytes = encoder
+-                .encode_schema(value.batch.schema().as_ref())
+-                .data_header;
++            let schema_bytes = encoder.encode_schema(batch.schema().as_ref()).data_header;
+             let [rb_data] = encoder
+-                .encode(FlightMessage::RecordBatch(value.batch.clone()))
++                .encode(FlightMessage::RecordBatch(batch))
+                 .try_into()
+                 .map_err(|_| {
+                     error::UnsupportedOperationSnafu {
+@@ -174,6 +175,39 @@ impl TryFrom<&BulkPart> for BulkWalEntry {
+     }
+ }
+ 
++/// Returns `batch` with a dictionary encoded sparse primary key column cast to binary.
++fn decode_sparse_key_dictionary(batch: &RecordBatch) -> Result<RecordBatch> {
++    let schema = batch.schema();
++    let Some((index, field)) = schema.column_with_name(PRIMARY_KEY_COLUMN_NAME) else {
++        return Ok(batch.clone());
++    };
++    let ArrowDataType::Dictionary(_, value) = field.data_type() else {
++        return Ok(batch.clone());
++    };
++    let keys = arrow::compute::cast(batch.column(index), value).context(ComputeArrowSnafu)?;
++    replace_column(batch, index, keys)
++}
 +
++/// Returns `batch` with the column at `index` replaced by `column`, whose type the field takes.
++pub(crate) fn replace_column(
++    batch: &RecordBatch,
++    index: usize,
++    column: ArrayRef,
++) -> Result<RecordBatch> {
++    let schema = batch.schema();
++    let mut fields = schema.fields().to_vec();
++    fields[index] = Arc::new(
++        fields[index]
++            .as_ref()
++            .clone()
++            .with_data_type(column.data_type().clone()),
++    );
++    let mut columns = batch.columns().to_vec();
++    columns[index] = column;
++    let schema = Arc::new(Schema::new_with_metadata(fields, schema.metadata().clone()));
++    RecordBatch::try_new(schema, columns).context(NewRecordBatchSnafu)
++}
 +
-+def compare_api_path(repo, rev, branch):
-+    return (
-+        f"repos/{repo}/compare/"
-+        f"{urllib.parse.quote(rev, safe='')}...{urllib.parse.quote(branch, safe='')}"
-+    )
+ impl BulkPart {
+     pub(crate) fn schema(&self) -> SchemaRef {
+         self.batch.schema()
+@@ -877,6 +911,79 @@ impl PrimaryKeyColumnBuilder {
+     }
+ }
+ 
++/// Builds the dictionary of encoded sparse primary keys. A key is looked up by its table id and
++/// TSID and then compared in full, so a repeated key is not hashed in full. The output equals
++/// [PrimaryKeyArrayBuilder]'s for the same keys.
++#[derive(Default)]
++struct SparseKeyArrayBuilder {
++    /// Index of the first key with each table id and TSID.
++    first_by_series: hashbrown::HashMap<Option<(u32, u64)>, u32>,
++    /// Indices of the keys that differ from the first key with the same ids.
++    others: hashbrown::HashMap<Vec<u8>, u32>,
++    values: BinaryBuilder,
++    indices: Vec<u32>,
++}
 +
++impl SparseKeyArrayBuilder {
++    fn append(&mut self, key: &[u8]) -> std::result::Result<(), ArrowError> {
++        let next =
++            u32::try_from(self.values.len()).map_err(|_| ArrowError::DictionaryKeyOverflowError)?;
++        let series = mito_codec::row_converter::sparse::read_prevalidated_series_ids(key);
++        let mut index = *self.first_by_series.entry(series).or_insert(next);
++        if index !
+```
+
+**File**: `src/mito2/src/memtable/time_partition.rs` (modified, +8/-2)
+```diff
+@@ -660,9 +660,8 @@ impl TimePartitions {
+         min: Timestamp,
+         max: Timestamp,
+     ) -> Result<(Vec<&'a TimePartition>, Vec<Timestamp>)> {
+-        // No partition holds the largest timestamp, so its row would be filtered out.
+         ensure!(
+-            max.value() < i64::MAX,
++            fits_time_partition(max.value()),
+             InvalidRequestSnafu {
+                 region_id: self.metadata.region_id,
+                 reason: format!("Timestamp out of range: {max:?}"),
+@@ -841,6 +840,13 @@ impl TimePartitions {
+     }
+ }
+ 
++/// Returns whether a time partition can hold the time index `value`. Partitions are cut at both
++/// ends of the time index and their end is exclusive, so none holds the largest value. Writes check
++/// this before the WAL append, so the replay of an accepted write never fails on it.
++pub(crate) fn fits_time_partition(value: i64) -> bool {
++    value < i64::MAX
++}
 +
-+def parse_compare_status(body):
-+    try:
-+        data = json.loads(body)
-+    except json.JSONDecodeError as error:
-+        raise CompareError(f"invalid compare response: {error}") from error
-+    status = data.get("status") if isinstance(data, dict) else None
-+    if isinstance(status, str) and status:
-+        return status
-+    message = data.get("message", "no status in response") if isinstance(data, dict) else "no status in
+ /// Computes the start timestamp of the partition for `ts`.
+ fn partition_start_timestamp(ts: Timestamp, bucket: Duration) -> Option<Timestamp> {
+     PartTimeRange::containing(ts, bucket).map(|range| range.min_timestamp)
+```
+
+**File**: `src/mito2/src/region/opener.rs` (modified, +29/-2)
+```diff
+@@ -74,7 +74,7 @@ use crate::region::{
+     StorageStatsSnapshot,
+ };
+ use crate::region_write_ctx::{RegionWriteCtx, WriteSource};
+-use crate::request::OptionOutputTx;
++use crate::request::{OptionOutputTx, check_sparse_key_column, check_sparse_rows};
+ use crate::schedule::scheduler::SchedulerRef;
+ use crate::sst::FormatType;
+ use crate::sst::file::{FileFormat, FileHandle};
+@@ -1096,16 +1096,28 @@ pub(crate) async fn replay_entry(
+         WriteSource::WalReplay,
+     );
+     let region_metadata = region_write_ctx.version().metadata.clone();
++    // Writes check their sparse keys before the WAL append, so an entry written before that check
++    // existed may hold a malformed key. Such a write is not applied.
+     for mut mutation in entry.mutations {
++        let mut sparse_keys = Ok(());
+         if let Some(rows) = &mut mutation.rows {
+             let encoding = infer_primary_key_encoding_from_hint(mutation.write_hint.as_ref());
+             normalize_replayed_rows(region_id, &region_metadata, rows, encoding)?;
++            if encoding == PrimaryKeyEncoding::Sparse {
++                sparse_keys = check_sparse_rows(rows);
++            }
+         }
+-        rows_replayed += mutation
++        let num_rows = mutation
+             .rows
+             .as_ref()
+             .map(|rows| rows.rows.len())
+             .unwrap_or(0);
++        rows_replayed += num_rows;
++        if let Err(err) = sparse_keys {
++            log_rejected_replay(region_id, last_entry_id, &err);
++            region_write_ctx.skip_rejected(mutation.sequence, num_rows);
++            continue;
++        }
+         region_write_ctx.push_mutation(
+             mutation.op_type,
+             mutation.rows,
+@@ -1129,6 +1141,14 @@ pub(crate) async fn replay_entry(
+         rows_replayed += part.num_rows();
+         // During replay, we should adopt the sequence from WAL.
+         let bulk_sequence_from_wal = part.sequence;
++        match check_sparse_key_column(part.batch.clone()) {
++            Ok(batch) => part.batch = batch,
++            Err(err) => {
++                log_rejected_replay(region_id, last_entry_id, &err);
++                region_write_ctx.skip_rejected(bulk_sequence_from_wal, part.num_rows());
++                continue;
++            }
++        }
+         ensure!(
+             region_write_ctx.push_bulk(
+                 OptionOutputTx::none(),
+@@ -1151,6 +1171,13 @@ pub(crate) async fn replay_entry(
+     Ok(rows_replayed)
+ }
+ 
++fn log_rejected_replay(region_id: RegionId, entry_id: EntryId, err: &error::Error) {
++    error!(
++        err; "Skipped a replayed write that fails its checks, region: {}, entry id: {}",
++        region_id, entry_id
++    );
++}
++
+ /// Gives each column of a replayed mutation that `KeyValues` decodes the protobuf type of the
+ /// region column it is read as; the WAL column type is never converted. Columns that `KeyValues`
+ /// doesn't decode are left as they are. A list or struct value that can't be decoded with the
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11944** (2026-12-30): refactor(mito2): extract RegionContext into its own module (@WenyXu)
-- **PR #11942** (2026-12-30): perf(mito2): stop building per-tag codecs for memtable scans [Backport release/v1.4] (@killme2008)
-- **PR #11938** (2026-12-30): perf(table): build the scan schema once per table (@killme2008)
-- **PR #11933** (2026-12-30): refactor(servers): share submit and flush dispatch between pending-row batchers (@killme2008)
-- **PR #11929** (2026-12-30): fix(frontend): share Flow delivery and rate-limit queue drop logs (@WenyXu)
-- **PR #11928** (2026-12-30): perf(mito2): stop building per-tag codecs for memtable scans (@killme2008)
+- **PR #12022** (2026-12-31): chore: bump DataFusion for faster planning on wide tables [Backport release/v1.4] (@killme2008)
+- **PR #12021** (2026-12-31): chore: bump DataFusion for faster planning on wide tables (@killme2008)
+- **PR #12013** (2026-12-31): feat(admin): clear selected caches across datanodes (@WenyXu)
+- **PR #12012** (2026-12-31): fix(mito2): let external writers batch Narthex series decisions (@v0y4g3r)
+- **PR #12010** (2026-12-31): perf(table): limit scan key lookups to the projected prefix (@evenyag)
+- **PR #12009** (2026-12-31): fix(meta-srv): count only submitted failover migrations toward the timeout [Backport release/v1.4] (@killme2008)
 
 ---
 
@@ -2989,57 +3198,3 @@ Signed-off-by: discord9 <[REDACT
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. meta): stop RDS election leaders before their lease expires
-
-**RULE**:
-When implementing operations in `src/common/meta/src/election/rds.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `c889c76a`: meta): stop RDS election leaders before their lease expires. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/meta/src/election/rds.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-use std::convert::Infallible;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::time::Duration;
-
-use common_telemetry::warn;
-use tokio::sync::Notify;
-use tokio::time::Instant;
-
-/// Taken off the leader deadline to cover the truncated expire time stored in the
-/// database and the clock rate difference between this node and the database.
-const LEADER_DEADLINE_MARGIN: Duration = Duration::from_millis(100);
-
-/// The latest time this node may act as the leader without another successful lease write.
-///
-/// The database computes the expire time of a lease from its own clock when it runs the
-/// write, which is no earlier than when this node sent it. Counting from the send time ends
-/// the deadline before another candidate can see the lease expire and take over, even
-/// while this node cannot reach the database to learn that.
-///
-/// The leader flag and leader change events are written only by the campaign task: the
-/// campaign rounds, [watch_leader_deadline] polled next to them, and `reset_campaign` after
-/// them. Readers use [LeaderDeadline::holds], which has no side effects.
-///
-/// A renewal sent before the deadline and finished after it continues the term: the 
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c889c76a` are properly handled with clean fallback behavior.

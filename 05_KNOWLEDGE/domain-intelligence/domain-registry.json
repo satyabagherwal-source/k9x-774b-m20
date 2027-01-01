@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T02:09:40.517Z",
+  "last_updated": "2027-01-01T02:27:07.252Z",
   "total_records": 5136,
   "domains": {
     "A": {
@@ -21414,8 +21414,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "128abad46987ce0671972d79a58bc4826756ffce12fd377fe016d1e6bbfc4d6e",
-      "created_at": "2027-01-01T01:17:10.260Z"
+      "content_hash": "9beccedd102b25464247a7f0f0b939436e2a702a0643aef13f1abc96ff421d1a",
+      "created_at": "2027-01-01T02:26:57.239Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -26835,8 +26835,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "ba7f73198669b9efde9365495efe5234b5d85a48a578a2884980dfb9762915df",
-      "created_at": "2026-12-28T02:00:29.430Z"
+      "content_hash": "0fd07e629868059a79d7cec7177e9eb784ea9ab3a203da4f6900dd9449e2c883",
+      "created_at": "2027-01-01T02:26:45.853Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -26844,8 +26844,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "29eee9759c674b6f45c21cd7661ce8c0bda6a107f26a33fbe997ef5377d7f221",
-      "created_at": "2026-12-28T02:00:44.966Z"
+      "content_hash": "0b5f91868d5ce3c9c272cf62366b8db0a254af62dc45c65eeb73ba87b698604e",
+      "created_at": "2027-01-01T02:27:03.414Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -43359,8 +43359,8 @@
       "title": "Research & Knowledge Intelligence: TenStrip/10Eros-Max Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tenstrip-10eros-max-research-knowledge-intelligence-tenstrip-10eros-max-core-.md",
       "repository": "TenStrip/10Eros-Max",
-      "content_hash": "7a6b1d107399519d56a357f4fca8359ed9c2224ab3f837ce7f79d430532ea240",
-      "created_at": "2026-12-17T20:24:53.343Z"
+      "content_hash": "6f6791350c313ad84936c92c8611bdf9c7ff4d2fa2698dbf5c9b8ae296bd2738",
+      "created_at": "2027-01-01T02:26:37.250Z"
     },
     "DOM-D-864519D2": {
       "record_id": "DOM-D-864519D2",
@@ -43410,8 +43410,8 @@
       "title": "Research & Knowledge Intelligence: hf-tenstrip-10eros-max-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tenstrip-10eros-max-learnings-research-knowledge-intelligence-hf-tenstrip-10e.md",
       "repository": "hf-tenstrip-10eros-max-learnings",
-      "content_hash": "f523c006e5983f3c08b215c45cbd5a0abf7f7d84cb4afcfc32687be2483290d3",
-      "created_at": "2026-12-17T20:25:52.125Z"
+      "content_hash": "fd1bb2249392ef3032dfb39a03c161a6a8a83ea01d9e20d045bc7dbbea96613d",
+      "created_at": "2027-01-01T02:27:04.980Z"
     },
     "domain_intelligence-content-information-intelligence-skyzh-mini-lsm-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-skyzh-mini-lsm-core-invariants",
@@ -46491,8 +46491,8 @@
       "title": "Search & Distribution Intelligence: msasikanth/twine Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-search-distribution-intelligence-msasikanth-twine-core-invarian.md",
       "repository": "msasikanth/twine",
-      "content_hash": "e3a6022960bfde49a7ce09327a1b50efac37f8a4b978f47bb5660e83e4672020",
-      "created_at": "2026-12-28T00:42:09.582Z"
+      "content_hash": "19bad9343c715d153c66bc2ae8876426a953d9670702b447fd8c2e85a6fb5888",
+      "created_at": "2027-01-01T02:26:47.361Z"
     },
     "DOM-D-95A94518": {
       "record_id": "DOM-D-95A94518",
@@ -46551,8 +46551,8 @@
       "title": "Search & Distribution Intelligence: msasikanth-twine-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-msasikanth-twine-learnings-search-distribution-intelligence-msasikanth-twine-lea.md",
       "repository": "msasikanth-twine-learnings",
-      "content_hash": "821619fd9f5e91a3d2744eb818e9049222d17191d85b6fa684829305f8cb4a59",
-      "created_at": "2026-12-28T00:42:26.920Z"
+      "content_hash": "9ae6d99e52e574bdd370bddafa2b56c40d87c9ad13dc6fe97426889ce494da4d",
+      "created_at": "2027-01-01T02:27:07.252Z"
     },
     "DOM-D-615F4579": {
       "record_id": "DOM-D-615F4579",
@@ -53678,8 +53678,8 @@
       "title": "Content & Information Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-greptimeteam-greptimedb-content-information-intelligence-greptimeteam-greptimedb.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "f52f8d755e7667e8757fa5700d31f245e20596414d8195bff6c2fd1e9515e78a",
-      "created_at": "2026-12-10T03:33:52.424Z"
+      "content_hash": "2af412034223207356c171e473a8af63e0428587f4ca8cfac96c543c0c7ad9b7",
+      "created_at": "2027-01-01T02:26:56.454Z"
     },
     "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian": {
       "record_id": "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian",

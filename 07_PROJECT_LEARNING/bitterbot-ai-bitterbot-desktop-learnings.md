@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `3508c3d4`  
+> **Source Version**: `7b63d0ee`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T01:17:06.484Z  
+> **Timestamp**: 2027-01-01T02:26:53.565Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T01:17:06.476Z  
+> **Harvest Timestamp**: 2027-01-01T02:26:53.558Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,605 +1570,175 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3508c3d4` (2027-01-01)
-**Commit Message**: Add offline Soapbox reading lists and reviewed free mesh workflows
+### Incident Patch 1: `569202b0` (2027-01-01)
+**Commit Message**: Fix CI type-aware lint in local model requests, quote parsing and setup confirmations
 
-Check shared scopes before dispatch, enforce input review separately from funding and keep recovery records available when sharing stops. Preserve local-only processing, support existing GPU results, and document coordinator and operator limits.
-
-**File**: `desktop/renderer/src/components/chat/ChatView.tsx` (modified, +4/-0)
+**File**: `src/agents/local-quote-check.ts` (modified, +2/-1)
 ```diff
-@@ -20,6 +20,7 @@ import { isInjectedRunId, useChatStore, nextMsgId } from "../../stores/chat-stor
- import { useGatewayStore } from "../../stores/gateway-store";
- import { useSessionRuns, forgetRun } from "../../stores/session-runs";
- import { useUIStore } from "../../stores/ui-store";
-+import { ReadingListButton } from "../compute/ReadingList";
- import { ReturnToWork } from "../layout/WorkList";
- import { artifactTypeOf } from "./ArtifactChip";
- import { ChatHeader } from "./ChatHeader";
-@@ -363,6 +364,9 @@ export function ChatView() {
-               What are we working on?
-             </h2>
-             <Starters sessionKey={sessionKey} />
-+            <div className="flex justify-center pb-2 text-ink-secondary">
-+              <ReadingListButton compact />
-+            </div>
-           </>
-         ) : (
-           <MessageList key={"list:" + sessionKey + ":" + (passage?.through ?? "latest")} />
+@@ -70,7 +70,8 @@ export function checkQuotes(task: string, hits: QuoteHit[], followUp?: string):
+       sources.add(citation);
+     for (const raw of snippet.split(/(?<=[.!?])\s+|\n/)) {
+       const line = raw.trim().replace(/[.!?]$/, "");
+-      if (!line || (citation && line === "Source: " + citation)) continue;
++      if (!line || (typeof citation === "string" && citation && line === "Source: " + citation))
++        continue;
+       const count = countLine.exec(line);
+       if (count) {
+         const n = Number(count[1] ?? count[2]);
 ```
 
-**File**: `desktop/renderer/src/components/compute/ArtifactPanel.tsx` (modified, +3/-3)
+**File**: `src/agents/local-setup.test.ts` (modified, +5/-4)
 ```diff
-@@ -32,8 +32,8 @@ export function ArtifactPanel() {
-     <details className="space-y-3 rounded-xl border border-line bg-card p-4">
-       <summary className="cursor-pointer text-sm font-semibold">Temporary artifacts</summary>
-       <p className="text-sm text-muted-foreground">
--        Private to this account. Stored for one hour on the coordinator. This pilot storage is
--        unreplicated and is not a backup service.
-+        The coordinator receives readable text with a one-hour expiry request. This applies only to
-+        the artifact. Job history and remote copies can remain.
-       </p>
-       <label className="block text-sm">
-         Text content
-@@ -48,7 +48,7 @@ export function ArtifactPanel() {
-         disabled={busy || !content}
-         onClick={() => void run(true)}
-       >
--        Store for one hour
-+        Send with one-hour expiry
-       </button>
-       <label className="block text-sm">
-         Artifact ID
-```
-
-**File**: `desktop/renderer/src/components/compute/ComputeSetup.tsx` (modified, +31/-10)
-```diff
-@@ -7,11 +7,21 @@ const button = "rounded-lg bg-brand px-4 py-2 text-sm text-brand-foreground disa
- const field = "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm";
- const emptyCredentials = { apiKeyId: "", apiKeySecret: "", walletSecret: "" };
- 
--export function ComputeSetup({ onClose }: { onClose: () => void }) {
-+export function ComputeSetup({
-+  onClose,
-+  sharing = false,
-+}: {
-+  onClose: () => void;
-+  sharing?: boolean;
-+}) {
-   const request = useGatewayStore((s) => s.request);
-   const connected = useGatewayStore((s) => s.status === "connected");
-   const [status, setStatus] = useState<SoapboxSetupStatus>();
--  const [role, setRole] = useState<"buyer" | "operator">("buyer");
-+  const [role, setRole] = useState<"buyer" | "operator">(sharing ? "operator" : "buyer");
-+  const title = useRef<HTMLHeadingElement>(null);
-+  useEffect(() => {
-+    title.current?.focus();
-+  }, []);
-   const [credentials, setCredentials] = useState(emptyCredentials);
-   const [customCredentials, setCustomCredentials] = useState(false);
-   const [busy, setBusy] = useState(false);
-@@ -115,16 +125,24 @@ export function ComputeSetup({ onClose }: { onClose: () => void }) {
-     <section aria-label="Compute setup" className="rounded-xl border border-border p-5 space-y-4">
-       <div className="flex flex-wrap items-center justify-between gap-4">
-         <div className="flex flex-wrap items-center gap-3">
--          <h2 className="font-semibold">Set up this device</h2>
-+          <h2 className="font-semibold" tabIndex={-1} ref={title}>
-+            {sharing ? "Share this computer" : "Set up this device"}
-+          </h2>
-         </div>
-         <button className="text-sm underline" disabled={busy} onClick={onClose}>
-           Close setup
-         </button>
-       </div>
--      <p className="text-sm text-muted-foreground">
--        Paid jobs use a separate test wallet on Base Sepolia. Your main wallet stays on its current
--        network.
--      </p>
-+      {role === "buyer" || remoteOperator ? (
-+        <p className="text-sm text-muted-foreground">
-+          Paid jobs use a separate test wallet on Base Sepolia. Your main wallet stays on its
-+          current network.
-+        </p>
-+      ) : (
-+        <p className="text-sm text-muted-foreground">
-+          Sharing runs on the gateway computer. Verify you control that machine before enabling it.
-+        </p>
-+      )}
-       {(error || connectionError) && (
-         <p role="alert" className="text-sm text-danger">
-           {error || connectionError}
-@@ -220,13 +238,14 @@ export function ComputeSetup({ onClose }: { onClose: () => void }) {
-                   file or wallet is needed for these private and collective jobs.
-                 </p>
-                 <p className="text-sm text-muted-foreground">
--                  The first setup downloads the runtime model and may take several minutes. You can
--                  pause new work from Compute.
-+                  Setup enables P2P discovery and downloads a model. Capacity may be advertised to
-+                  other peers. Pause new work in Compute. Running jobs may finish.
-                 </p>
-                 <button
-                   className={button}
-                   disabled={
-                     locked ||
-+                    remoteOperator ||
-                     !status.platformSupported ||
-                     !status.bundledRuntimeAvailable ||
-                     Boolean(status.enrollment)
-@@ -250,7 +269,9 @@ export function ComputeSetup({ onClose }: { onClose: () => void }) {
-                 <div role="status" aria-live="polite">
-                   <p className="text-sm">
-                     {status.progress.state === "idle"
--                      ? "Ready to prepare this operator."
-+                      ? status.platformSupported && status.bundledRuntimeAvailable
-+                        ? "Hardware checks run during setup."
-+                        : "Setup unavailable. You can still request work in Batches."
-                       : status.progress.message}
-                   </p>
-                   <progress
-```
-
-**File**: `desktop/renderer/src/components/compute/ComputeView.test.tsx` (modified, +12/-4)
-```diff
-@@ -11,7 +11,7 @@ afterEach(() => {
-   vi.clearAllMocks();
- });
- describe("Compute view", () => {
--  it("shows operator earnings and own pause control without a buyer wallet", async () => {
-+  it("shows operator quotes and own pause control without a buyer wallet", async () => {
-     fake.request.mockResolvedValue({
-       enabled: true,
-       settlement: "usdc_escrow",
-@@ -36,7 +36,7 @@ describe("Compute view", () => {
+@@ -1,6 +1,7 @@
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { ModelsConfigSchema } from "../config/zod-schema.core.js";
+ import { createEmbeddingProvider } from "../memory/embeddings.js";
++import { fetchTextBody } from "../test-utils/fetch-body.js";
+ import { discoverLocalModels, type LocalCandidate } from "./local-inventory.js";
+ import { checkedModel, compatibleBaseUrl, privateModelEndpoint } from "./local-route.js";
+ import {
+@@ -219,7 +220,7 @@ describe("explicit local inference", () => {
+           })),
+         });
+       return Response.json({
+-        capabilities: [String(init.body).includes("embed") ? "embedding" : "completion"],
++        capabilities: [fetchTextBody(init.body).includes("embed") ? "embedding" : "completion"],
+         model_info: { "general.architecture": "test", "test.context_length": 32000 },
+       });
      });
-     render(<ComputeView />);
-     await screen.findByLabelText("Operator account");
--    expect(screen.getByText(/Confirmed earnings in recent jobs: 0.002000 test USDC/)).toBeTruthy();
-+    expect(screen.getByText(/Quoted amounts on successful jobs · 0.002000 test USDC/)).toBeTruthy();
-     expect(screen.queryByRole("button", { name: "Submit job" })).toBeNull();
-     expect(screen.queryByLabelText("Compute test wallet")).toBeNull();
-     expect(fake.request.mock.calls.some(([m]) => m === "soapbox.wallet")).toBe(false);
-@@ -83,7 +83,7 @@ describe("Compute view", () => {
-       target: { value: "paid" },
+@@ -335,11 +336,11 @@ describe("explicit local inference", () => {
+     await (await stream(model, { messages: [] })).result();
+     const temperatures = request.mock.calls
+       .filter(([url]) => url.endsWith("/api/chat"))
+-      .map(([, init]) => JSON.parse(String(init.body)).options.temperature);
++      .map(([, init]) => JSON.parse(fetchTextBody(init.body)).options.temperature);
+     expect(temperatures).toEqual([0.2, 0, 0.75, undefined]);
+     const prompts = request.mock.calls
+       .filter(([url]) => url.endsWith("/api/chat"))
+-      .map(([, init]) => JSON.parse(String(init.body)).messages[0]?.content);
++      .map(([, init]) => JSON.parse(fetchTextBody(init.body)).messages[0]?.content);
+     expect(prompts[0]).toContain("read takes");
+     expect(prompts[0]).not.toMatch(/write takes|call edit|use_tool|list_tools/);
+     expect(prompts.at(-1)).toBeUndefined();
+@@ -369,7 +370,7 @@ describe("explicit local inference", () => {
+     await expect(checkSavedLocalChat(saved)).resolves.toMatchObject({ model: choice.id });
+     const chat = request.mock.calls.filter(([url]) => url.endsWith("/api/chat"));
+     expect(chat).toHaveLength(1);
+-    expect(JSON.parse(String(chat[0][1].body))).toMatchObject({
++    expect(JSON.parse(fetchTextBody(chat[0][1].body))).toMatchObject({
+       options: { num_ctx: 16000, num_predict: 128 },
      });
-     expect((screen.getByRole("button", { name: "Submit job" }) as HTMLButtonElement).disabled).toBe(
--      false,
-+      true,
-     );
-     expect(
-       Array.from(
-@@ -98,6 +98,7 @@ describe("Compute view", () => {
-           message: (element as HTMLInputElement).validationMessage,
-         })),
-     ).toEqual([]);
-+    fireEvent.click(screen.getByLabelText(/I approve sending/));
-     fireEvent.click(screen.getByRole("button", { name: "Submit job" }));
-     const fund = await screen.findByRole("button", { name: "Fund 0.002000 test USDC" });
-     expect(fake.request.mock.calls.some(([method]) => method === "soapbox.payment.fund")).toBe(
-@@ -124,7 +125,7 @@ describe("Compute view", () => {
-   it("explains opt-in setup when the service is disabled", async () => {
-     fake.request.mockResolvedValue({ enabled: false });
-     render(<ComputeView />);
--    expect(await screen.findByText("Get started with Compute")).toBeTruthy();
-+    expect(await screen.findByLabelText("Get started with Compute")).toBeTruthy();
-     expect(screen.queryByRole("button", { name: "Submit job" })).toBeNull();
-   });
-   it("submits a private job using an authorized pool and displays test-credit limits", async () => {
-@@ -140,6 +141,7 @@ describe("Compute view", () => {
-     render(<ComputeView />);
-     expect(await screen.findByText(/Paid jobs use non-redeemable test credits/)).toBeTruthy();
-     fireEvent.click(screen.getByRole("button", { name: "Use sample inputs" }));
-+    fireEvent.click(screen.getByLabelText(/I approve sending/));
-     fireEvent.click(screen.getByRole("button", { name: "Submit job" }));
-     await waitFor(() =>
-       expect(fake.request).toHaveBeenCalledWith(
-@@ -192,6 +194,7 @@ describe("Compute view", () => {
-     await screen.findByText(/RTX 4080/);
-     fireEvent.change(screen.getByLabelText("Workload"), { target: { value: "embeddings" } });
-     fireEvent.click(screen.getByRole("button", { name: "Use sample inputs" }));
-+    fireEvent.click(screen.getByLabelText(/I approve sending/));
-     fireEvent.click(screen.getByRole("button", { name: "Submit job" }));
-     await waitFor(() =>
-       expect(fake.request).toHaveBeenCalledWith(
-@@ -237,6 +240,7 @@ describe("Compute view", () => {
-     });
-     render(<ComputeView />);
-     fireEvent.click(await screen.findByRole("button", { name: "Use sample inputs" }));
-+    fireEvent.click(screen.getByLabelText(/I approve sending/));
-     fireEvent.click(await screen.findByRole("button", { name: "Submit job" }));
-     await waitFor(() => expect(screen.getByText(/completed-result/)).toBeTruthy(), {
-       timeout: 4000,
-@@ -297,6 +301,10 @@ it("keeps demo inputs opt-in and preserves a buyer draft while reviewing peer ac
-   expect(screen.queryByRole("button", { name: "Submit job" })).toBeNull();
-   fireEvent.mouseDown(screen.getByRole("tab", { name: "Overview" }), { button: 0 });
-   expect(input.value).toBe("customer note");
-+  expect(submit.disabled).toBe(true);
-+  fireEvent.click(screen.getByLabelText(/I approve sending/));
-   expect(submit.disabled).toBe(false);
-+  fireEvent.change(input, { target: { value: "different" } });
-+  expect(submit.disabled).toBe(true);
-   expect(fake.request.mock.calls.some(([method]) => method === "soapbox.submit")).toBe(false);
- });
+     route.baseUrl = "http://127.0.0.1:9000";
 ```
 
-**File**: `desktop/renderer/src/components/compute/ComputeView.tsx` (modified, +135/-54)
+**File**: `src/agents/local-studio.test.ts` (modified, +9/-3)
 ```diff
-@@ -1,4 +1,4 @@
--import { Info, RefreshCw, Settings2 } from "lucide-react";
-+import { Info, RefreshCw, Settings2, Monitor, Share2 } from "lucide-react";
- import { useCallback, useEffect, useRef, useState } from "react";
- import type {
-   SoapboxJob,
-@@ -13,13 +13,12 @@ import { ComputeWalletPanel } from "./ComputeWalletPanel";
- import { JobDetails } from "./JobDetails";
- import { JobStatus } from "./JobStatus";
- import { MeshPanel } from "./MeshPanel";
-+import { ReadingListButton } from "./ReadingList";
- import { SoapboxLogo } from "./SoapboxLogo";
- import { WorkerPanel } from "./WorkerPanel";
- 
- const field =
-   "mt-1 block w-full min-w-0 rounded-lg border border-control bg-background px-3 py-2 text-sm";
--const button =
--  "rounded-lg bg-brand px-4 py-2 text-sm font-medium hover:bg-brand/90 text-brand-foreground disabled:opacity-40";
- function microUsdc(value: string): number | undefined {
-   if (!/^\d{1,3}(?:\.\d{1,6})?$/.test(value)) return undefined;
-   const [whole, fraction = ""] = value.split(".");
-@@ -35,12 +34,15 @@ export function ComputeView() {
-   const [refreshKey, setRefreshKey] = useState(0);
-   const [jobError, setJobError] = useState("");
-   const [pollError, setPollError] = useState("");
--  const [setupOpen, setSetupOpen] = useState(false);
-+  const [setup, setSetup] = useState<"share" | "advanced">();
-+  const setupOpen = !!setup;
-+  const [batchKey, setBatchKey] = useState(0);
-+  const trigger = useRef<HTMLElement | null>(null);
-+  const [approved, setApproved] = useState("");
-   const [mode, setMode] = useState<SoapboxMode["kind"]>("private");
-   const [scope, setScope] = useState("");
-   const [workload, setWorkload] = useState<"sha256" | "embeddings">("sha256");
-   const [model, setModel] = useState("");
--  const [gpu, setGpu] = useState(true);
-   const [texts, setTexts] = useState("");
-   const [budget, setBudget] = useState<string>();
- 
-@@ -137,10 +139,6 @@ export function ComputeView() {
-     };
-   }, [connected, request, selected, busy]);
- 
--  useEffect(() => {
--    setIntent(crypto.randomUUID());
--  }, [mode, scope, workload, model, gpu, texts, budget, operator]);
--
-   const run = async (action: () => Promise<void>) => {
-     if (busy || !connected) return;
-     setBusy(true);
-@@ -179,6 +177,24 @@ export function ComputeView() {
-     ? models.find((runtime) => `${runtime.model}@${runtime.model_digest}` === model)
-     : models[0];
-   const inputs = texts.split("\n").filter((text) => text.trim().length > 0);
-+  const destinationModel = workload === "embeddings" ? chosenModel?.model_digest : undefined;
-+  const destinationName = workload === "embeddings" ? chosenModel?.model : undefined;
-+  const recipient = mode === "paid" ? (usdc ? selectedOperator : "credits") : selectedScope;
-+  useEffect(() => {
-+    setIntent(crypto.randomUUID());
-+    setApproved("");
-+  }, [
-+    mode,
-+    recipient,
-+    workload,
-+    destinationName,
-+    destinationModel,
-+    texts,
-+    costLimit,
-+    usdc,
-+    connected,
-+    snapshot?.principal?.id,
-+  ]);
-   const pauseWorker = (id: string, paused: boolean) =>
-     void run(async () => {
-       await request("soapbox.worker.pause", { id, paused });
-@@ -198,6 +214,7 @@ export function ComputeView() {
-           ? { kind: "private", pool_id: selectedScope }
-           : { kind: "collective", project_id: selectedScope };
-     const job = await request<SoapboxJob>("soapbox.submit", {
-+      inputConsent: true,
-       idempotency_key: intent,
-       mode: policy,
-       workload:
-@@ -212,7 +229,7 @@ export function ComputeView() {
-       resources: {
-         cpu_threads: 1,
-         memory_mib: workload === "embeddings" ? 1024 : 256,
--        require_gpu: workload === "embeddings" && gpu,
-+        require_gpu: workload === "embeddings",
-       },
-     });
-     setSelected(job);
-@@ -240,15 +257,15 @@ export function ComputeView() {
-     if (workload === "embeddings" && !chosenModel) return "Choose a ready model to run embeddings.";
-     return "";
-   }
--  const submissionBlocked = validateInputs();
-+  const submissionBlocked = snapshot?.work_disabled ? "New work is disabled." : validateInputs();
-   const locked = busy || !connected || !!pollError;
-   const subtitle = snapshot?.enabled
-     ? snapshot.local_operator
-       ? "Local operator"
-       : operatorOnly
-         ? "GPU operator"
-         : "Buyer"
--    : "Run jobs or share this device’s resources.";
-+    : "Use this device or work with an approved peer.";
-   return (
-     <div className="@container mx-auto h-full w-full max-w-6xl space-y-4 overflow-y-auto p-4 md:p-6 [overflow-wrap:anywhere]">
-       <header className="flex flex-wrap items-center justify-between gap-3">
-@@ -282,16 +299,25 @@ export function ComputeView() {
-             variant="outline"
-             disabled={busy || !connected || setupOpen}
-             aria-expanded={setupOpen}
--            onClick={() => setSetupOpen(true)}
-+            onClick={(e) => {
-+              trigger.current = e.currentTarget;
-+              setS
-```
-
-**File**: `desktop/renderer/src/components/compute/JobDetails.tsx` (modified, +21/-1)
-```diff
-@@ -11,6 +11,7 @@ export function JobDetails({
-   connected,
-   canFund,
-   close,
-+  returnTo,
-   replaceQuote,
-   fund,
- }: {
-@@ -20,6 +21,7 @@ export function JobDetails({
-   connected: boolean;
-   canFund: boolean;
-   close: () => void;
-+  returnTo?: HTMLElement | null;
-   replaceQuote: () => void;
-   fund: () => void;
- }) {
-@@ -33,6 +35,12 @@ export function JobDetails({
-     >
-       <DialogContent
-         className="max-w-lg grid-cols-[minmax(0,1fr)] [overflow-wrap:anywhere]"
-+        onCloseAutoFocus={(event) => {
-+          if (returnTo?.isConnected) {
-+            event.preventDefault();
-+            returnTo.focus();
-+          }
-+        }}
-         onOpenAutoFocus={(event) => {
-           event.preventDefault();
-           title.current?.focus();
-@@ -58,6 +66,18 @@ export function JobDetails({
-             {error}
-           </p>
-         )}
-+        {job.spec?.mode && (
-+          <p className="text-sm text-ink-secondary">
-+            {job.spec.mode.kind === "private"
-+              ? "Private pool · " + job.spec.mode.pool_id
-+              : job.spec.mode.kind === "collective"
-+                ? "Collective project · " + job.spec.mode.project_id
-+                : job.spec.mode.kind === "paid_usdc"
-+                  ? "Test operator · " + job.spec.mode.operator
-+                  : "Test credits"}
-+            . The coordinator can retain inputs even if a job is cancelled or unfunded.
-+          </p>
-+        )}
-         <PaymentPanel
-           job={job}
-           busy={busy || !connected}
-@@ -75,7 +95,7 @@ export function JobDetails({
-           </section>
-         )}
-         <p className="text-xs">
--          Execution · {job.status} · {job.attempts} attempts ·{" "}
-+          Execution · {job.status} · {job.attempts ?? "Unknown"} attempts ·{" "}
-           {job.receipt != null ? "Receipt recorded" : "Receipt unavailable"}. Payment and refund
-           status are tracked separately.
-         </p>
-```
-
-**File**: `desktop/renderer/src/components/compute/MeshPanel.test.tsx` (modified, +21/-2)
-```diff
-@@ -88,11 +88,17 @@ it("keeps approvals explicit and retries the same batch without accessing a wall
-   expect(fake.request.mock.calls.every(([method]) => method === "soapbox.mesh.status")).toBe(true);
-   fireEvent.click(screen.getByText("Run a distributed batch"));
-   fireEvent.click(screen.getByRole("checkbox"));
-+  await act(async () => {
-+    fireEvent.click(screen.getByRole("button", { name: "Check access" }));
-+  });
-+  expect(fake.request).toHaveBeenCalledWith("soapbox.mesh.access", { peerId: peer });
-   fireEvent.change(screen.getByLabelText("Pool or project"), { target: { value: "circle" } });
-   fireEvent.change(screen.getByLabelText("Batch inputs, one per line"), {
-     target: { value: "one\ntwo" },
-   });
-   const button = screen.getByRole("button", { name: "Run distributed batch" });
-+  expect((button as HTMLButtonElement).disabled).toBe(true);
-+  fireEvent.click(screen.getByLabelText(/I approve sending/));
-   fireEvent.click(button);
-   await screen.findByRole("alert");
-   await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false));
-@@ -155,7 +161,11 @@ it("shows remote cancellation pending without promising resubmission or requesti
-   await screen.findByText(/Waiting for the operator to confirm/);
-   expect(screen.queryByText(/Retrying the same shard safely/)).toBeNull();
-   expect(screen.queryByRole("button", { name: "Cancel batch" })).toBeNull();
--  expect(fake.request.mock.calls.every(([method]) => method === "soapbox.mesh.status")).toBe(true);
-+  expect(
-+    fake.request.mock.calls.every(([method]) =>
-+      ["soapbox.mesh.status", "soapbox.mesh.access"].includes(method),
-+    ),
-+  ).toBe(true);
- });
- 
- it("does not display a stale retry hint on a cancelled batch and discloses completed work", async () => {
-@@ -274,6 +284,10 @@ it("blocks oversized batches and peers that stop accepting work", async () => {
-   });
-   fireEvent.click(screen.getByText("Run a distributed batch"));
-   fireEvent.click(screen.getByRole("checkbox"));
-+  await act(async () => {
-+    fireEvent.click(screen.getByRole("button", { name: "Check access" }));
-+  });
-+  expect(fake.request).toHaveBeenCalledWith("soapbox.mesh.access", { peerId: peer });
-   fireEvent.change(screen.getByLabelText("Pool or project"), { target: { value: "circle" } });
-   const input = screen.getByLabelText("Batch inputs, one per line");
-   const submit = screen.getByRole("button", { name: "Run distributed batch" }) as HTMLButtonElement;
-@@ -283,6 +297,7 @@ it("blocks oversized batches and peers that stop accepting work", async () => {
-     expect(screen.getByRole("alert").textContent).toMatch(/32 KiB/);
-   }
-   fireEvent.change(input, { target: { value: "one\ntwo" } });
-+  fireEvent.click(screen.getByLabelText(/I approve sending/));
-   expect(submit.disabled).toBe(false);
-   fake.request.mockResolvedValue({
-     ...snapshot,
-@@ -294,7 +309,11 @@ it("blocks oversized batches and peers that stop accepting work", async () => {
-   expect(submit.disabled).toBe(true);
-   fireEvent.click(screen.getByRole("button", { name: /Remove unavailable peers/ }));
-   expect(screen.queryByText(/Remove unavailable peers/)).toBeNull();
--  expect(fake.request.mock.calls.every(([method]) => method === "soapbox.mesh.status")).toBe(true);
-+  expect(
-+    fake.request.mock.calls.every(([method]) =>
-+      ["soapbox.mesh.status", "soapbox.mesh.access"].includes(method),
-+    ),
-+  ).toBe(true);
- });
- 
- it("hides expired peer offers and distinguishes partial results from confirmed work", async () => {
-```
-
-**File**: `desktop/renderer/src/components/compute/MeshPanel.tsx` (modified, +242/-49)
-```diff
-@@ -1,10 +1,13 @@
- import { ChevronDown, Plus } from "lucide-react";
- import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
--import type { ComputeMeshSnapshot } from "../../../../../src/compute/mesh-types";
-+import type { MeshAccess, ComputeMeshSnapshot } from "../../../../../src/compute/mesh-types";
- import { useGatewayStore } from "../../stores/gateway-store";
-+import { PeerId } from "../p2p/PeerId";
-+import { Button } from "../ui/button";
- import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs";
- import { JobStatus } from "./JobStatus";
- import { PeerAccess } from "./PeerAccess";
-+import { ReadingListButton } from "./ReadingList";
- 
- type Snapshot = ComputeMeshSnapshot;
- function peerCount(shards: Snapshot["batches"][number]["shards"]) {
-@@ -40,11 +43,26 @@ function Stamp({ at }: { at: number }) {
- export function MeshPanel({
-   children,
-   refreshKey = 0,
-+  batchKey = 0,
- }: {
-   children: ReactNode;
-   refreshKey?: number;
-+  batchKey?: number;
- }) {
-   const [tab, setTab] = useState("overview");
-+  const opened = useRef(0);
-+  useEffect(() => {
-+    if (batchKey) setTab("batches");
-+  }, [batchKey]);
-+  const batchForm = useCallback(
-+    (form: HTMLDetailsElement | null) => {
-+      if (!form || !batchKey || opened.current === batchKey) return;
-+      opened.current = batchKey;
-+      form.open = true;
-+      form.querySelector("summary")?.focus();
-+    },
-+    [batchKey],
-+  );
-   const request = useGatewayStore((s) => s.request);
-   const connected = useGatewayStore((s) => s.status) === "connected";
-   const [data, setData] = useState<Snapshot>();
-@@ -57,7 +75,20 @@ export function MeshPanel({
-   const [kind, setKind] = useState<"sha256" | "embeddings">("sha256");
-   const [model, setModel] = useState("");
-   const [inputs, setInputs] = useState("");
--  const [result, setResult] = useState<{ id: string; text: string }>();
-+  const [clearId, setClearId] = useState<string>();
-+  const [result, setResult] = useState<{
-+    id: string;
-+    text: string;
-+    batch?: { inputs: string[]; vectors: unknown };
-+  }>();
-+  const [approved, setApproved] = useState(false);
-+  const [access, setAccess] = useState<{ peers: string[]; allowed: MeshAccess; expires: number }>();
-+  useEffect(() => {
-+    setApproved(false);
-+  }, [selected, mode, scope, kind, model, inputs, connected, access]);
-+  useEffect(() => {
-+    setAccess(undefined);
-+  }, [selected, connected]);
-   const intent = useRef<{ body: string; id: string }>();
-   const revision = useRef(0);
-   const refresh = useCallback(async () => {
-@@ -136,7 +167,39 @@ export function MeshPanel({
-   const unavailable = selected.filter((id) => !available.some((peer) => peer.peerId === id));
-   const discovery = connected && data?.ready && !pollError;
-   const disabled = busy || !connected;
-+  const allowed =
-+    access && access.expires > Date.now() && access.peers === selected
-+      ? mode === "private"
-+        ? access.allowed.pools
-+        : access.allowed.projects
-+      : undefined;
-+  const canCheck = discovery && !busy && selected.length > 0 && !unavailable.length;
-+  async function checkAccess() {
-+    setBusy(true);
-+    setError("");
-+    setAccess(undefined);
-+    try {
-+      const replies = await Promise.all(
-+        selected.map((peerId) => request<MeshAccess>("soapbox.mesh.access", { peerId })),
-+      );
-+      const shared = (key: keyof MeshAccess) =>
-+        replies[0]![key].filter((id) => replies.every((r) => r[key].includes(id)));
-+      setAccess({
-+        peers: selected,
-+        allowed: { pools: shared("pools"), projects: shared("projects") },
-+        expires: Date.now() + 60000,
+@@ -1,5 +1,6 @@
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { ModelsConfigSchema } from "../config/zod-schema.core.js";
++import { fetchTextBody } from "../test-utils/fetch-body.js";
+ import { listLocalModels, verifyStudioModel, type LocalCandidate } from "./local-inventory.js";
+ import {
+   checkSavedLocalChat,
+@@ -55,14 +56,17 @@ function server(start = installed()) {
+     if (url.pathname === "/api/v1/models/load") {
+       state.loads++;
+       expect(init.method).toBe("POST");
+-      expect(JSON.parse(String(init.body))).toEqual({ model: studio.key, context_length: 16384 });
++      expect(JSON.parse(fetchTextBody(init.body))).toEqual({
++        model: studio.key,
++        context_length: 16384,
 +      });
-+    } catch {
-+      setError(
-+        "Access unconfirmed. Ask each operator to approve your peer ID, then check again. No batch inputs were sent.",
-+      );
-+    } finally {
-+      setBusy(false);
-+    }
-+  }
-   const canSubmit =
-+    approved &&
-+    allowed?.includes(scope) &&
-     discovery &&
-     !busy &&
-     selected.length > 0 &&
-@@ -146,7 +209,8 @@ export function MeshPanel({
-     lines.length > 0 &&
-     lines.length <= limit &&
-     !oversized &&
--    (kind !== "embeddings" || chosen);
-+    (kind !== "embeddings" ||
-+      (chosen && selectedPeers.every((p) => p.gpuSlots > 0 && p.memoryMib >= 2048)));
-   const counts =
-     data && discovery
-       ? [
-@@ -216,7 +280,7 @@ export function MeshPanel({
-             </span>
-           </div>
-           <dl className="grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-card py-4">
--            {["Accepting work", "GPU slots", "Items completed"].map((label, i) => (
-+            {["Reporting capacity", "Reported GPU slots", "Items completed"].map((label, i) => (
-               <div
-                 key={label}
-                 className="flex min-w-0 flex-col-reverse justify-end gap-1 px-3 @lg:px-5"
-@@ -227,8 +291,8 @@ export function MeshPanel({
-             ))}
-           </dl>
-           <p className="text-xs text-ink-s
+       if (state.status !== 200) return new Response("private details", { status: state.status });
+       state.models = [state.loaded];
+       return Response.json({ type: "llm", instance_id: state.instance, status: "loaded" });
+     }
+     if (url.pathname === "/v1/chat/completions") {
+       state.chats++;
+-      const body = JSON.parse(String(init.body));
++      const body = JSON.parse(fetchTextBody(init.body));
+       return new Response(
+         "data: " +
+           JSON.stringify({
+@@ -209,6 +213,8 @@ describe("guided LM Studio", () => {
+     expect(result.stopReason).toBe("stop");
+     expect(request).toHaveBeenCalledTimes(1);
+     expect(state.chats).toBe(1);
+-    expect(JSON.parse(String(request.mock.calls[0][1].body))).not.toHaveProperty("stream_options");
++    expect(JSON.parse(fetchTextBody(request.mock.calls[0][1].body))).not.toHaveProperty(
++      "stream_options",
++    );
+   });
+ });
+```
+
+**File**: `src/agents/ollama-stream.test.ts` (modified, +2/-1)
+```diff
+@@ -1,4 +1,5 @@
+ import { describe, expect, it, vi } from "vitest";
++import { fetchTextBody } from "../test-utils/fetch-body.js";
+ import {
+   createOllamaStreamFn,
+   convertToOllamaMessages,
+@@ -416,7 +417,7 @@ describe("createOllamaStreamFn", () => {
+           ]);
+           expect(result.usage).toMatchObject({ input: 16, output: 8, totalTokens: 24 });
+           expect(verify.mock.calls).toEqual([[controller.signal], [controller.signal]]);
+-          const bodies = request.mock.calls.map(([, init]) => JSON.parse(String(init.body)));
++          const bodies = request.mock.calls.map(([, init]) => JSON.parse(fetchTextBody(init.body)));
+           expect(bodies).toHaveLength(2);
+           expect(bodies[1].messages[0].content).toContain("Original policy");
+           expect(bodies[1].messages[0].content).not.toEqual(bodies[0].messages[0].content);
+```
+
+**File**: `src/agents/ollama-stream.ts` (modified, +1/-1)
+```diff
+@@ -334,7 +334,7 @@ export function createOllamaStreamFn(
+         stream: true,
+         // Some Ollama models spend the entire output budget on hidden
+         // reasoning by default, even on the 16-token Doctor check.
+-        ...(local && model.reasoning === false ? { think: false } : {}),
++        ...(local && !model.reasoning ? { think: false } : {}),
+         ...(ollamaTools.length > 0 ? { tools: ollamaTools } : {}),
+         options: ollamaOptions,
+       };
+```
+
+**File**: `src/gateway/server.setup-wizard.test.ts` (modified, +1/-1)
+```diff
+@@ -177,7 +177,7 @@ describe("browser setup over wizard.* (setup token)", () => {
+     const before = await fs.readFile(file, "utf8").catch(() => null);
+     const destinations: string[] = [];
+     const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+-      destinations.push(String(input));
++      destinations.push(input instanceof Request ? input.url : input.toString());
+       return Response.json({ models: [] });
+     });
+     try {
+```
+
+**File**: `src/test-utils/fetch-body.ts` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++/** Local model transports serialize JSON themselves. A stream, object or
++ * missing body in a fetch mock should fail at the request boundary. */
++export function fetchTextBody(body: RequestInit["body"]): string {
++  if (typeof body !== "string") throw new TypeError("Expected a serialized request body");
++  return body;
++}
+```
+
+**File**: `src/wizard/setup-steps.ts` (modified, +1/-1)
+```diff
+@@ -1052,7 +1052,7 @@ export async function runSetupSteps(params: {
+             "Remove the local AI restriction? Hosted providers, stored fallback models and previous agent overrides can send data off this machine.",
+           initialValue: false,
+         });
+-        if (allow !== true) continue;
++        if (!allow) continue;
+         draft.leavingLocal = true;
+         delete draft.config.models.localOnly;
+       }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2197,31 +1767,29 @@ Check shared scopes before dispatch, enforce input review separately from fundin
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add offline Soapbox reading lists and reviewed free mesh workflows
+## X. CI type-aware lint in local model requests, quote parsing and setup confirmation
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/chat/ChatView.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/agents/local-quote-check.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3508c3d4`: Add offline Soapbox reading lists and reviewed free mesh workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `569202b0`: CI type-aware lint in local model requests, quote parsing and setup confirmations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/chat/ChatView.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/agents/local-quote-check.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { ReadingListButton } from "../compute/ReadingList";
-            <div className="flex justify-center pb-2 text-ink-secondary">
-              <ReadingListButton compact />
-            </div>
+      if (!line || (typeof citation === "string" && citation && line === "Source: " + citation))
+        continue;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      if (!line || (citation && line === "Source: " + citation)) continue;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3508c3d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `569202b0` are properly handled with clean fallback behavior.

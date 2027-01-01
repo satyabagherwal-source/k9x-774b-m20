@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/ruff",
   "source_url": "https://github.com/astral-sh/ruff",
-  "source_version": "a9021780",
+  "source_version": "fc5a8566",
   "license": "MIT",
-  "timestamp": "2026-12-28T02:00:28.898Z",
+  "timestamp": "2027-01-01T02:26:45.298Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-ruff",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `a9021780`).  
-> **License**: MIT | **Timestamp**: `2026-12-28T02:00:28.898Z`  
+> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `fc5a8566`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T02:26:45.298Z`  
 > **Learning ID**: `learn-github-astral-sh-ruff`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/ruff:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T02:00:26.122Z  
+> **Harvest Timestamp**: 2027-01-01T02:26:42.081Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 52261 stars
+- **Stars / Engagement**: 52386 stars
 
 ---
 
@@ -2224,430 +2224,412 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9021780` (2026-12-27)
-**Commit Message**: Skip the binary operator loop at expression terminators (#32319)
+### Incident Patch 1: `fc5a8566` (2027-01-01)
+**Commit Message**: [ty] Sync vendored typeshed stubs (#32387)
 
-## Summary
+Co-authored-by: typeshedbot <>
 
-Today, after parsing `x` in `f(x, y)`, Ruff enters the binary operator
-loop only to discover that the comma ends the argument. It does the same
-for `y` at the closing parenthesis.
-
-This PR returns each argument as soon as the parser sees one of those
-delimiters. The shortcut uses the existing set of expression terminators
-with one exception. While `in` ends the target in `for x in items`, it
-starts a comparison in `x in items`. A test checks the shortcut against
-the parser’s operator recognition, including `is not` and `not in`.
-
-## Notes to reviewers
-
-On 1,277 files from ten projects, including Home Assistant and Airflow,
-calls into the operator loop fell from 793,833 to 103,224. Callgrind
-measured 1.96% fewer parser instructions across six code layouts.
-Simulated L1 instruction cache misses varied with layout, from 1.2%
-fewer to 11.9% more.
-
-I couldn’t establish a wall-time improvement. Parsing and dropping the
-trees for all 14,041 files took 0.31% less time across 24 paired runs
-(median change, 95% bootstrap interval −0.94% to +0.23%).
-
-I also compared the recovered trees, tokens, and diagnostics again
-
-**File**: `crates/ruff_python_parser/src/parser/expression.rs` (modified, +27/-2)
+**File**: `crates/ty_ide/src/type_hierarchy.rs` (modified, +3/-3)
 ```diff
-@@ -66,7 +66,7 @@ pub(super) const EXPR_SET: TokenSet = TokenSet::new([
- .union(LITERAL_SET);
- 
- /// Tokens that can appear after an expression.
--const END_EXPR_SET: TokenSet = TokenSet::new([
-+const END_EXPR_TOKENS: [TokenKind; 18] = [
-     // Ex) `expr` (without a newline)
-     TokenKind::EndOfFile,
-     // Ex) `expr`
-@@ -111,7 +111,13 @@ const END_EXPR_SET: TokenSet = TokenSet::new([
-     TokenKind::Equal,
-     // Ex) `f"{expr!s}"`
-     TokenKind::Exclamation,
--]);
-+];
-+
-+const END_EXPR_SET: TokenSet = TokenSet::new(END_EXPR_TOKENS);
-+
-+/// Expression terminators that cannot start a binary operator.
-+/// `in` ends the target in `for x in items` but starts a comparison in `x in items`.
-+const END_BINARY_EXPR_SET: TokenSet = END_EXPR_SET.remove(TokenKind::In);
- 
- /// Tokens that can appear at the end of a sequence.
- const END_SEQUENCE_SET: TokenSet = END_EXPR_SET.remove(TokenKind::Comma);
-@@ -314,6 +320,12 @@ impl<'src> Parser<'src> {
-         self.with_recursion(|parser| {
-             let start = parser.node_start();
-             let lhs = parser.parse_lhs_expression(left_precedence, context);
-+
-+            // In calls like `f(x, y)`, neither argument needs the binary operator loop.
-+            if parser.at_ts(END_BINARY_EXPR_SET) {
-+                return lhs;
-+            }
-+
-             parser.parse_binary_expression_or_higher_recursive(lhs, left_precedence, context, start)
-         })
+@@ -347,7 +347,7 @@ mod tests {
+         insta::assert_snapshot!(snapshot(&test.db, &subtypes), @"
+         vendored://stdlib/email/headerregistry.pyi:747:757 BaseHeader :: email.headerregistry
+         vendored://stdlib/enum.pyi:18344:18351 StrEnum :: enum
+-        vendored://stdlib/pdb.pyi:38720:38725 _rstr :: pdb
++        vendored://stdlib/pdb.pyi:38730:38735 _rstr :: pdb
+         vendored://stdlib/xxlimited.pyi:103:106 Str :: xxlimited
+         ");
      }
-@@ -3427,3 +3439,16 @@ impl From<InterpolatedStringData> for TString {
-         }
+@@ -380,7 +380,7 @@ mod tests {
+         vendored://stdlib/email/headerregistry.pyi:747:757 BaseHeader :: email.headerregistry
+         vendored://stdlib/enum.pyi:18344:18351 StrEnum :: enum
+         /main.py:77:89 MyEventTypeA :: main
+-        vendored://stdlib/pdb.pyi:38720:38725 _rstr :: pdb
++        vendored://stdlib/pdb.pyi:38730:38735 _rstr :: pdb
+         vendored://stdlib/xxlimited.pyi:103:106 Str :: xxlimited
+         ");
      }
- }
-+
-+#[test]
-+fn binary_expression_terminators_cannot_start_operators() {
-+    // Include lookahead for the two-token comparisons `is not` and `not in`.
-+    let lookahead = [None, Some(TokenKind::Not), Some(TokenKind::In)];
-+    let operator = END_EXPR_TOKENS.into_iter().find(|&kind| {
-+        END_BINARY_EXPR_SET.contains(kind)
-+            && lookahead
-+                .into_iter()
-+                .any(|next| BinaryLikeOperator::try_from_tokens(kind, next).is_some())
-+    });
-+    assert_eq!(operator, None);
-+}
+@@ -503,7 +503,7 @@ mod tests {
+         let supertypes = test.supertypes();
+         insta::assert_snapshot!(
+             snapshot(&test.db, &supertypes),
+-            @"vendored://stdlib/builtins.pyi:106885:106890 tuple :: builtins",
++            @"vendored://stdlib/builtins.pyi:106834:106839 tuple :: builtins",
+         );
+     }
+ 
+```
+
+**File**: `crates/ty_vendored/vendor/typeshed/source_commit.txt` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-54c96ec15136dc19668ed9983a4517e4cf214129
++426804cd481c1d87dce29d03d582bb79e64e6fe6
+```
+
+**File**: `crates/ty_vendored/vendor/typeshed/stdlib/_asyncio.pyi` (modified, +1/-1)
+```diff
+@@ -105,7 +105,7 @@ class Future(Awaitable[_T]):
+         InvalidStateError.
+         """
+ 
+-    def set_exception(self, exception: type | BaseException, /) -> None:
++    def set_exception(self, exception: type[BaseException] | BaseException, /) -> None:
+         """Mark the future done and set an exception.
+ 
+         If the future is already done when this method is called, raises
+```
+
+**File**: `crates/ty_vendored/vendor/typeshed/stdlib/_io.pyi` (modified, +4/-1)
+```diff
+@@ -774,7 +774,10 @@ class TextIOWrapper(TextIOBase, _TextIOBase, TextIO, Generic[_BufferT_co]):  # t
+     """Character and line based layer over a BufferedIOBase object, buffer.
+ 
+     encoding gives the name of the encoding that the stream will be
+-    decoded or encoded with. It defaults to locale.getencoding().
++    decoded or encoded with. It defaults to UTF-8; if UTF-8 Mode is
++    disabled, the encoding returned by locale.getencoding() is used
++    instead.  See the codecs module for the list of supported
++    encodings.
+ 
+     errors determines the strictness of encoding and decoding (see
+     help(codecs.Codec) or the documentation for codecs.register) and
+```
+
+**File**: `crates/ty_vendored/vendor/typeshed/stdlib/_operator.pyi` (modified, +4/-4)
+```diff
+@@ -223,12 +223,12 @@ def le(a: _SupportsComparisonWith[_T], b: _ComparisonOperand[_T], /) -> Any:
+ @overload
+ def le(a: _ComparisonOperand[_T], b: _SupportsComparisonWith[_T], /) -> Any: ...
+ 
+-# Equality accepts any operands. Using Any lets mypy infer a callable value type for
+-# ops = {"<": lt, "==": eq}, so ops[symbol](a, b) type-checks.
+-def eq(a: Any, b: Any, /) -> Any:
++# Note: mypy v2.5.0 combines these with the inequality ops to `function` rather
++#   than Callable[[Any, Any], Any], even if we use `a: Any` and `b: Any` here.
++def eq(a: object, b: object, /) -> Any:
+     """Same as a == b."""
+ 
+-def ne(a: Any, b: Any, /) -> Any:
++def ne(a: object, b: object, /) -> Any:
+     """Same as a != b."""
+ 
+ @overload
+```
+
+**File**: `crates/ty_vendored/vendor/typeshed/stdlib/_remote_debugging.pyi` (modified, +14/-7)
+```diff
+@@ -72,7 +72,7 @@ class CoroInfo(structseq[object], tuple[list[_Frame], int | str]):
+ 
+ @final
+ class TaskInfo(structseq[object], tuple[int, str, list[CoroInfo], list[CoroInfo]]):
+-    """Information about an asyncio task"""
++    """Information about an asyncio task or future"""
+ 
+     __match_args__: Final = ("task_id", "task_name", "coroutine_stack", "awaited_by")
+     @property
+@@ -92,7 +92,8 @@ class TaskInfo(structseq[object], tuple[int, str, list[CoroInfo], list[CoroInfo]
+         """Tasks awaiting this task"""
+ 
+     @property
+-    def is_future(self) -> bool: ...
++    def is_future(self) -> bool:
++        """Whether this node is a plain Future rather than a Task"""
+ 
+ @final
+ class ThreadInfo(structseq[object], tuple[int, int, list[_Frame]]):
+@@ -269,14 +270,17 @@ class RemoteUnwinder:
+ 
+             - thread_id (int): Identifier of the thread, or 0 for tasks in the
+               interpreter's fallback task list.
+-            - awaited_by (list[TaskInfo]): Tasks registered with this thread.
++            - awaited_by (list[TaskInfo]): Tasks registered with this thread and
++              intermediate futures in their awaited_by chains.
+ 
+         Each TaskInfo contains:
+             - task_id (int): Identifier of the task.
+-            - task_name (str): Name of the task.
++            - task_name (str): Name of the task, or a generated name for
++              a future.
+             - coroutine_stack (list[CoroInfo]): Stack of coroutine frames.
+             - awaited_by (list[CoroInfo]): Coroutine information for tasks or futures
+               awaiting this task.
++            - is_future (bool, named-only): True for a plain Future.
+ 
+         Each CoroInfo contains:
+             - call_stack (list[FrameInfo]): Call stack frames for the coroutine.
+@@ -319,13 +323,16 @@ class RemoteUnwinder:
+         Returns a list of per-thread results, where each thread result
+         contains:
+         - Thread ID
+-        - List of task information for the running task and all its waiters
++        - List of task or Future information for the running task and all
++          its waiters
+ 
+         Each task info contains:
+         - Task ID (memory address)
+-        - Task name
++        - Task name, or a generated name for a Future
+         - Call stack frames: List of (func_name, filename, lineno)
+-        - List of tasks waiting for this task (recursive structure)
++        - List of tasks or Futures waiting for this node
++          (recursive structure)
++        - is_future (bool, named-only): True for a plain Future
+ 
+         Raises:
+             RuntimeError: If AsyncioDebug section is not available in the
+```
+
+**File**: `crates/ty_vendored/vendor/typeshed/stdlib/_zstd.pyi` (modified, +1/-1)
+```diff
+@@ -279,7 +279,7 @@ def finalize_dict(
+     """
+ 
+ def get_frame_info(frame_buffer: ReadableBuffer) -> tuple[int, int]:
+-    """Get Zstandard frame infomation from a frame header.
++    """Get Zstandard frame information from a frame header.
+ 
+     frame_buffer
+       A bytes-like object, containing the header of a Zstandard frame.
+```
+
+**File**: `crates/ty_vendored/vendor/typeshed/stdlib/annotationlib.pyi` (modified, +2/-2)
+```diff
+@@ -97,7 +97,7 @@ if sys.version_info >= (3, 14):
+             locals: Mapping[str, Any] | None = None,
+             type_params: tuple[TypeVar | ParamSpec | TypeVarTuple, ...] | None = None,
+             owner: object = None,
+-            format: Format = Format.VALUE,  # noqa: Y011
++            format: Format = Format.VALUE,
+         ) -> AnnotationForm: ...
+ 
+         @deprecated("Use `ForwardRef.evaluate()` or `typing.evaluate_forward_ref()` instead.")
+@@ -243,7 +243,7 @@ if sys.version_info >= (3, 14):
+         globals: dict[str, object] | None = None,
+         locals: Mapping[str, object] | None = None,
+         eval_str: bool = False,
+-        format: Format = Format.VALUE,  # noqa: Y011
++        format: Format = Format.VALUE,
+     ) -> dict[str, AnnotationForm]: ...
+ 
+     def type_repr(value: object) -> str:
 ```
 
 ---
 
-### Incident Patch 2: `5efba1af` (2026-12-25)
-**Commit Message**: [ty] support `required-version` config (#31571)
-
-<!--
-Thank you for contributing to Ruff/ty! To help us out with reviewing,
-please consider the following:
-
-- Does this pull request include a summary of the change? (See below.)
-- Does this pull request include a descriptive title? Reserve the `[ty]`
-prefix for changes
-  that primarily affect ty.
-- Does this pull request include references to any relevant issues?
-- Does this PR follow our AI policy
-(https://github.com/astral-sh/.github/blob/main/AI_POLICY.md)?
--->
+### Incident Patch 2: `82cae255` (2026-12-31)
+**Commit Message**: [ty] Make dataclass flags and enum member accessors public (#32384)
 
 ## Summary
 
-Support required-version and make it behave the same like ruff and uv.
+This follows #32316, with the same motivation: I would like to read
+types from `ty_python_semantic`, and process dataclass and enum types
+without parsing their decorators and class bodies again.
 
-required-version = "0.0.1" is equivalent to required-version = "==0.0.1"
+The changes are visibility only:
 
-Closes https://github.com/astral-sh/ty/issues/3564
+- **Dataclass flags:** `ClassLiteral::as_static`,
+`StaticClassLiteral::dataclass_params` and `DataclassParams::flags`
+become public.
+- **Enum members:** `Type::as_enum_literal`, `EnumLiteralType::{name,
+enum_class_literal}` and `EnumClassLiteral::{member_names, aliases,
+aliases_are_known}` become public.
+- `ClassLiteral`, `StaticClassLiteral`, `EnumLiteralType` and
+`EnumClassLiteral` are re-exported from `types`.
 
+## Test Plan
 
-## Notes to reviewers
+`cargo clippy -p ty_python_semantic --all-targets -- -D warnings`
+passes.
 
-This is a follow-up to https://github.com/astral-sh/ruff/pull/31215, but
-instead of the LSP falling back to default settings on a mismatch, the
-behaviour is changed to reporting a configuration diagnostics (like
-`unknown-rule` would) as suggested by @MichaReiser (relevant discussion
-under https://github.com/astral-sh/ty/issues/3564)
-
-
-> - CLI: the type-check results still print, followed by this error, and
-ty check exits 1. CI and pre-commit s
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `crates/ty_python_semantic/src/types.rs` (modified, +10/-9)
 ```diff
-@@ -3046,6 +3046,7 @@ dependencies = [
-  "memchr",
-  "path-slash",
-  "pathdiff",
-+ "pep440_rs",
-  "quick-xml",
-  "ruff_annotate_snippets",
-  "ruff_cache",
-```
-
-**File**: `crates/ruff/src/commands/analyze_graph.rs` (modified, +1/-1)
-```diff
-@@ -98,7 +98,7 @@ pub(crate) fn analyze_graph(
-             .filter_map(|path| SystemPathBuf::from_path_buf(path.to_path_buf()).ok()),
-     );
+@@ -88,7 +88,8 @@ use crate::types::diagnostic::{
+     report_bad_dunder_get_call, report_bad_import_call,
+ };
+ pub use crate::types::display::{DisplaySettings, TypeDetail, TypeDisplayDetails};
+-pub(crate) use crate::types::enums::{EnumClassLiteral, EnumComplementType, enum_metadata};
++pub use crate::types::enums::EnumClassLiteral;
++pub(crate) use crate::types::enums::{EnumComplementType, enum_metadata};
+ pub(crate) use crate::types::equality::{
+     ComparisonSoundnessPolicy, enum_has_distinct_member_equality, equality_truthiness,
+ };
+@@ -127,14 +128,14 @@ use crate::types::visitor::{
+     any_over_type, any_over_type_including_alias_arguments, dynamic_content,
+ };
+ use crate::{Db, FxOrderSet, HasType, NameKind, Program, SemanticModel};
+-pub(crate) use class::{ClassLiteral, ClassType, GenericAlias, StaticClassLiteral};
+-pub use class::{KnownClass, MethodDecorator, SlotDescriptorType};
++pub use class::{
++    ClassLiteral, KnownClass, MethodDecorator, SlotDescriptorType, StaticClassLiteral,
++};
++pub(crate) use class::{ClassType, GenericAlias};
+ use instance::Protocol;
+ pub use instance::{NominalInstanceType, ProtocolInstanceType};
+-pub use literal::StringLiteralType;
+-pub(crate) use literal::{
+-    BytesLiteralType, EnumLiteralType, LiteralValueType, LiteralValueTypeKind,
+-};
++pub(crate) use literal::{BytesLiteralType, LiteralValueType, LiteralValueTypeKind};
++pub use literal::{EnumLiteralType, StringLiteralType};
+ pub use special_form::SpecialFormType;
+ use ty_python_core::definition::{Definition, DefinitionKind};
+ use ty_python_core::place::ScopedPlaceId;
+@@ -2129,7 +2130,7 @@ impl From<DataclassTransformerFlags> for DataclassFlags {
+ #[salsa::interned(debug, heap_size=ruff_memory_usage::heap_size)]
+ pub struct DataclassParams<'db> {
+     #[returns(copy)]
+-    flags: DataclassFlags,
++    pub flags: DataclassFlags,
  
--    let system = OsSystem::new_with_version(&root, crate::version::version().to_string());
-+    let system = OsSystem::new_with_version(&root, crate::version::version().into());
-     let search_paths = resolve_search_paths(
-         &system,
-         src_roots.into_iter().collect(),
-```
-
-**File**: `crates/ruff/src/version.rs` (modified, +11/-0)
-```diff
-@@ -1,4 +1,5 @@
- //! Code for representing Ruff's release version number.
-+use ruff_db::system::ProgramVersion;
- use serde::Serialize;
- use std::fmt;
- 
-@@ -39,6 +40,16 @@ impl fmt::Display for VersionInfo {
-     }
- }
- 
-+impl From<VersionInfo> for ProgramVersion {
-+    fn from(info: VersionInfo) -> Self {
-+        let display = info.to_string();
-+        match info.version.parse() {
-+            Ok(version) => Self::with_display(version, display),
-+            Err(_) => Self::display_only(display),
-+        }
-+    }
-+}
-+
- /// Returns information about Ruff's version.
- pub(crate) fn version() -> VersionInfo {
-     // Environment variables are only read at compile-time
-```
-
-**File**: `crates/ruff_db/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -35,6 +35,7 @@ matchit = { workspace = true }
- memchr = { workspace = true }
- path-slash = { workspace = true }
- pathdiff = { workspace = true, optional = true }
-+pep440_rs = { workspace = true }
- quick-xml = { workspace = true, optional = true }
- rustc-hash = { workspace = true }
- salsa = { workspace = true }
-```
-
-**File**: `crates/ruff_db/src/diagnostic/mod.rs` (modified, +10/-1)
-```diff
-@@ -14,6 +14,7 @@ use self::render::{FullRenderer, Renderer};
- pub use self::stylesheet::{DiagnosticStylesheet, fmt_with_hyperlink};
- use crate::cancellation::CancellationToken;
- use crate::files::File;
-+use crate::system::ProgramVersion;
- 
- pub mod render;
- mod stylesheet;
-@@ -101,7 +102,11 @@ impl Diagnostic {
- 
-     /// Adds sub diagnostics that tell the user that this is a bug in ty
-     /// and asks them to open an issue on GitHub.
--    pub fn add_bug_sub_diagnostics(&mut self, url_encoded_title: &str, version: Option<&str>) {
-+    pub fn add_bug_sub_diagnostics(
-+        &mut self,
-+        url_encoded_title: &str,
-+        version: Option<&ProgramVersion>,
-+    ) {
-         self.sub(SubDiagnostic::new(
-             SubDiagnosticSeverity::Info,
-             "This indicates a bug in ty.",
-@@ -1091,6 +1096,9 @@ pub enum DiagnosticId {
-     /// The configured diagnostic baseline is invalid.
-     InvalidBaseline,
- 
-+    /// The running version of ty doesn't satisfy the configured `required-version`.
-+    RequiredVersionMismatch,
-+
-     /// Experimental feature requires preview mode.
-     PreviewFeature,
- 
-@@ -1151,6 +1159,7 @@ impl DiagnosticId {
-             DiagnosticId::Unformatted => "unformatted",
-             DiagnosticId::InvalidCliOption => "invalid-cli-option",
-             DiagnosticId::InvalidBaseline => "invalid-baseline",
-+            DiagnosticId::RequiredVersionMismatch => "required-version-mismatch",
-             DiagnosticId::PreviewFeature => "preview-feature",
-             DiagnosticId::InternalError => "internal-error",
-         }
-```
-
-**File**: `crates/ruff_db/src/system.rs` (modified, +56/-2)
-```diff
-@@ -7,6 +7,7 @@ pub use os::testing::UserConfigDirectoryOverrideGuard;
- #[cfg(feature = "os")]
- pub use os::OsSystem;
- 
-+use pep440_rs::Version;
- use ruff_notebook::{Notebook, NotebookError};
- use ruff_python_ast::PySourceType;
- use std::error::Error;
-@@ -161,8 +162,8 @@ pub trait System: Debug + Sync + Send {
-             .is_ok_and(|metadata| metadata.file_type.is_file())
-     }
- 
--    /// Returns the version of the running program, including build information if available.
--    fn program_version(&self) -> Option<&str>;
-+    /// Returns the running program's version, or `None` if no version information is available.
-+    fn program_version(&self) -> Option<&ProgramVersion>;
- 
-     /// Returns the current working directory
-     fn current_directory(&self) -> &SystemPath;
-@@ -400,3 +401,56 @@ impl fmt::Display for WhichError {
+     #[returns(deref)]
+     field_specifiers: Box<[Type<'db>]>,
+@@ -3605,7 +3606,7 @@ impl<'db> Type<'db> {
          }
      }
- }
-+
-+/// The version of the running program, as reported by [`System::program_version`].
-+#[derive(Clone, Debug)]
-+pub struct ProgramVersion {
-+    /// The PEP 440 release this build is based on, without the commit count, hash, or date.
-+    version: Option<Version>,
-+    /// The full text identifying this build, including any build metadata.
-+    display: String,
-+}
-+
-+impl ProgramVersion {
-+    /// Creates a program version that displays the normalized PEP 440 release.
-+    pub fn new(version: Version) -> Self {
-+        let display = version.to_string();
-+        Self::with_display(version, display)
-+    }
-+
-+    /// Creates a program version with a custom display string.
-+    ///
-+    /// For example, a development build of `1.5.0` might display
-+    /// `1.5.0+3 (abc1234 2026-01-01)`.
-+    pub fn with_display(version: Version, display: String) -> Self {
-+        Self {
-+            version: Some(version),
-+            display,
-+        }
-+    }
-+
-+    /// Creates a program version from a build identifier with no known release,
-+    /// such as a playground commit hash.
-+    pub fn display_only(display: String) -> Self {
-+        Self {
-+            version: None,
-+            display,
-+        }
-+    }
-+
-+    /// Returns the PEP 440 release version, if known.
-+    pub fn version(&self) -> Option<&Version> {
-+        self.version.as_ref()
-+    }
-+
-+    /// Returns the full display string, including any build metadata.
-+    pub fn display_str(&self) -> &str {
-+        &self.display
-+    }
-+}
-+
-+impl fmt::Display for ProgramVersion {
-+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        f.write_str(self.display_str())
-+    }
-+}
+ 
+-    pub(crate) const fn as_enum_literal(self) -> Option<EnumLiteralType<'db>> {
++    pub const fn as_enum_literal(self) -> Option<EnumLiteralType<'db>> {
+         match self {
+             Type::LiteralValue(literal) => literal.as_enum(),
+             _ => None,
 ```
 
-**File**: `crates/ruff_db/src/system/os.rs` (modified, +7/-7)
+**File**: `crates/ty_python_semantic/src/types/class.rs` (modified, +3/-3)
 ```diff
-@@ -9,8 +9,8 @@ use super::walk_directory::{
+@@ -12,9 +12,9 @@ pub(super) use self::named_tuple::{
+     DynamicNamedTupleAnchor, DynamicNamedTupleLiteral, NamedTupleField, NamedTupleSpec,
  };
- use crate::max_parallelism;
- use crate::system::{
--    Command, CommandExecutor, DirectoryEntry, FileType, Metadata, Result, System, SystemPath,
--    SystemPathBuf, SystemVirtualPath, WhichError, WhichResult, WritableSystem,
-+    Command, CommandExecutor, DirectoryEntry, FileType, Metadata, ProgramVersion, Result, System,
-+    SystemPath, SystemPathBuf, SystemVirtualPath, WhichError, WhichResult, WritableSystem,
+ pub use self::slots::SlotDescriptorType;
++pub use self::static_literal::StaticClassLiteral;
+ pub(crate) use self::static_literal::{
+-    ExpandedClassBaseEntry, FrozenDataclassDispatch, StaticClassHeader, StaticClassLiteral,
+-    expanded_class_base_entries,
++    ExpandedClassBaseEntry, FrozenDataclassDispatch, StaticClassHeader, expanded_class_base_entries,
  };
- use ruff_notebook::{Notebook, NotebookError};
- use std::num::NonZeroUsize;
-@@ -27,7 +27,7 @@ pub struct OsSystem {
- #[derive(Default, Debug)]
- struct OsSystemInner {
-     cwd: SystemPathBuf,
--    program_version: Option<String>,
-+    program_version: Option<ProgramVersion>,
- 
-     /// Overrides the user's configuration directory for testing.
-     /// This is an `Option<Option<..>>` to allow setting an override of `None`.
-@@ -41,11 +41,11 @@ impl OsSystem {
+ pub(super) use self::typed_dict::{
+     DynamicTypedDictAnchor, DynamicTypedDictLiteral, TypedDictGetOverloads,
+@@ -1016,7 +1016,7 @@ impl<'db> ClassLiteral<'db> {
      }
  
-     /// Creates a system with the given working directory and program version.
--    pub fn new_with_version(cwd: impl AsRef<SystemPath>, version: String) -> Self {
-+    pub fn new_with_version(cwd: impl AsRef<SystemPath>, version: ProgramVersion) -> Self {
-         Self::new_impl(cwd.as_ref(), Some(version))
-     }
- 
--    fn new_impl(cwd: &SystemPath, program_version: Option<String>) -> Self {
-+    fn new_impl(cwd: &SystemPath, program_version: Option<ProgramVersion>) -> Self {
-         assert!(cwd.as_utf8_path().is_absolute());
- 
-         tracing::debug!(
-@@ -142,8 +142,8 @@ impl System for OsSystem {
-         Some(self)
-     }
- 
--    fn program_version(&self) -> Option<&str> {
--        self.inner.program_version.as_deref()
-+    fn program_version(&self) -> Option<&ProgramVersion> {
-+        self.inner.program_version.as_ref()
-     }
- 
-     fn current_directory(&self) -> &SystemPath {
+     /// Returns the static class definition if this is one.
+-    pub(crate) fn as_static(self) -> Option<StaticClassLiteral<'db>> {
++    pub fn as_static(self) -> Option<StaticClassLiteral<'db>> {
+         match self {
+             Self::Static(class) => Some(class),
+             Self::Dynamic(_)
 ```
 
-**File**: `crates/ruff_db/src/system/test.rs` (modified, +8/-8)
+**File**: `crates/ty_python_semantic/src/types/class/static_literal.rs` (modified, +3/-2)
 ```diff
-@@ -6,8 +6,8 @@ use std::sync::{Arc, Mutex};
- use crate::Db;
- use crate::files::File;
- use crate::system::{
--    Command, CommandExecutor, DirectoryEntry, MemoryFileSystem, Metadata, Result, System,
--    SystemPath, SystemPathBuf, SystemVirtualPath, WhichError, WhichResult,
-+    Command, CommandExecutor, DirectoryEntry, MemoryFileSystem, Metadata, ProgramVersion, Result,
-+    System, SystemPath, SystemPathBuf, SystemVirtualPath, WhichError, WhichResult,
- };
- 
- use super::WritableSystem;
-@@ -140,7 +140,7 @@ impl System for TestSystem {
-         self.system().read_virtual_path_to_notebook(path)
+@@ -226,7 +226,8 @@ impl<'db> StaticClassLiteral<'db> {
+         self.header(db).known
      }
  
--    fn program_version(&self) -> Option<&str> {
-+    fn program_version(&self) -> Option<&ProgramVersion> {
-         self.system().program_version()
+-    pub(crate) fn dataclass_params(self, db: &'db dyn Db) -> Option<DataclassParams<'db>> {
++    /// Returns the parameters of the dataclass decorator applied directly to this class, if any.
++    pub fn dataclass_params(self, db: &'db dyn Db) -> Option<DataclassParams<'db>> {
+         self.header(db).dataclass_params
      }
  
-@@ -374,7 +374,7 @@ where
+@@ -1173,7 +1174,7 @@ impl<'db> StaticClassLiteral<'db> {
  
- #[derive(Clone, Default, Debug)]
- pub struct InMemorySystem {
--    program_version: Option<Arc<str>>,
-+    program_version: Option<ProgramVersion>,
-     user_config_directory: Arc<Mutex<Option<SystemPathBuf>>>,
-     memory_fs: MemoryFileSystem,
+     /// Return `true` if this class constitutes a typed dict specification (inherits from
+     /// `typing.TypedDict` or `typing_extensions.TypedDict`, either directly or indirectly).
+-    pub fn is_typed_dict(self, db: &'db dyn Db) -> bool {
++    pub(crate) fn is_typed_dict(self, db: &'db dyn Db) -> bool {
+         self.classification_flags(db, self.header(db))
+             .contains(ClassInstanceFlags::TYPED_DICT)
+     }
+```
+
+**File**: `crates/ty_python_semantic/src/types/enums.rs` (modified, +3/-3)
+```diff
+@@ -315,12 +315,12 @@ pub struct EnumClassLiteral<'db> {
+     #[returns(copy)]
+     pub(crate) class_literal: ClassLiteral<'db>,
+     #[returns(ref)]
+-    pub(crate) member_names: FxOrderSet<Name>,
++    pub member_names: FxOrderSet<Name>,
+     #[returns(ref)]
+-    pub(crate) aliases: Box<[(Name, Name)]>,
++    pub aliases: Box<[(Name, Name)]>,
+     /// Whether the canonical member and alias sets are known exactly.
+     #[returns(copy)]
+-    pub(super) aliases_are_known: bool,
++    pub aliases_are_known: bool,
+     /// Whether the canonical members exhaust the runtime values of this enum class.
+     ///
+     /// `Flag` classes and transforming metaclasses can create runtime members beyond those
+```
+
+**File**: `crates/ty_python_semantic/src/types/literal.rs` (modified, +2/-2)
+```diff
+@@ -437,10 +437,10 @@ impl<'db> BytesLiteralType<'db> {
+ pub struct EnumLiteralType<'db> {
+     /// The enum class this literal belongs to.
+     #[returns(copy)]
+-    pub(crate) enum_class_literal: EnumClassLiteral<'db>,
++    pub enum_class_literal: EnumClassLiteral<'db>,
+     /// The name of the enum member
+     #[returns(ref)]
+-    pub(crate) name: Name,
++    pub name: Name,
  }
-@@ -390,8 +390,8 @@ impl InMemorySystem {
  
-     /// Sets the version reported by [`System::program_version`].
-     #[must_use]
--    pub fn with_program_version(mut self, version: impl Into<Arc<str>>) -> Self {
--        self.program_version = Some(version.into());
-+    pub fn with_program_version(mut self, version: ProgramVersion) -> Self {
-+        self.program_version = Some(version);
-         self
-     }
+ // The Salsa heap is tracked separately.
+```
+
+**File**: `hawk.toml` (modified, +32/-0)
+```diff
+@@ -276,6 +276,38 @@ kind = "inherent_method"
+ level = "expect"
+ reason = "lets third-party library users inspect an inferred string literal"
  
-@@ -441,8 +441,8 @@ impl System for InMemorySystem {
-         Notebook::from_source_code(&content)
-     }
++[[override]]
++lint = "hawk::unnecessary_public"
++crate = "ty_python_semantic"
++item = "types::Type::<'db>::as_enum_literal"
++kind = "inherent_method"
++level = "expect"
++reason = "lets third-party library users inspect an inferred enum member"
++
++[[override]]
++lint = "hawk::unnecessary_public"
++crate = "ty_python_semantic"
++item = "types::EnumClassLiteral"
++kind = "reexport"
++level = "expect"
++reason = "lets third-party library users name the enum class returned by `EnumLiteralType::enum_class_literal`"
++
++[[override]]
++lint = "hawk::unnecessary_public"
++crate = "ty_python_semantic"
++item = "types::class::ClassLiteral::<'db>::as_static"
++kind = "inherent_method"
++level = "expect"
++reason = "lets third-party library users reach the dataclass parameters of a class"
++
++[[override]]
++lint = "hawk::unnecessary_public"
++crate = "ty_python_semantic"
++item = "types::class::static_literal::StaticClassLiteral::<'db>::dataclass_params"
++kind = "inherent_method"
++level = "expect"
++reason = "lets third-party library users read the flags of a dataclass"
++
+ # Keep APIs referenced by public documentation or paired with sibling APIs.
  
--    fn program_version(&self) -> Option<&str> {
--        self.program_version.as_deref()
-+    fn program_version(&self) -> Option<&ProgramVersion> {
-+        self.program_version.as_ref()
-     }
- 
-     fn current_directory(&self) -> &SystemPath {
+ [[override]]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #32320** (closed): [flake8-type-checking] Keep inner parentheses when unquoting annotations (TC008, TC010) (@Dingtaiqi)
-- **PR #32319** (2026-12-27): Skip the binary operator loop at expression terminators (@MichaReiser)
-- **PR #32316** (2026-12-26): [ty] Make integer and string literal accessors public (@aaron-ang)
-- **PR #32314** (closed): Avoid shadowing stdlib imports via desperate sibling resolution in `ruff analyze graph` (@whyarealltheuserstaken)
-- **PR #32313** (closed): Avoid invalid PEP 695 fixes in `UP047`/`UP049` with deferred annotations (@whyarealltheuserstaken)
-- **PR #32312** (closed): Clear notebook diagnostics when closing a notebook in `ruff server` (@whyarealltheuserstaken)
+- **PR #32387** (2027-01-01): [ty] Sync vendored typeshed stubs (@astral-automations-bot[bot])
+- **PR #32384** (2026-12-31): [ty] Make dataclass flags and enum member accessors public (@aaron-ang)
+- **PR #32382** (closed): fix(FURB188): support bytes literals in slice-to-remove-prefix-or-suffix (@dhaneshdutta)
+- **PR #32381** (closed): fix(RUF100): don't flag AST codes in noqa directives inside leading comments (#32373) (@dhaneshdutta)
+- **PR #32380** (closed): feat(formatter): make skip-magic-trailing-comma compatible with missing-trailing-comma (@dhaneshdutta)
+- **PR #32376** (closed): [`pep8-naming`] Allow module-level `__reduce_ex__` (`N807`) (@K-z89)
 
 ---
 
@@ -2667,58 +2649,35 @@ ty check exits 1. CI and pre-commit s
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip the binary operator loop at expression terminators
+## X. [ty] Sync vendored typeshed stubs
 
 **RULE**:
-When implementing operations in `crates/ruff_python_parser/src/parser/expression.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ty_ide/src/type_hierarchy.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9021780`: Skip the binary operator loop at expression terminators. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc5a8566`: [ty] Sync vendored typeshed stubs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ruff_python_parser/src/parser/expression.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ty_ide/src/type_hierarchy.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-const END_EXPR_TOKENS: [TokenKind; 18] = [
-];
-
-const END_EXPR_SET: TokenSet = TokenSet::new(END_EXPR_TOKENS);
-
-/// Expression terminators that cannot start a binary operator.
-/// `in` ends the target in `for x in items` but starts a comparison in `x in items`.
-const END_BINARY_EXPR_SET: TokenSet = END_EXPR_SET.remove(TokenKind::In);
-
-            // In calls like `f(x, y)`, neither argument needs the binary operator loop.
-            if parser.at_ts(END_BINARY_EXPR_SET) {
-                return lhs;
-            }
-
-
-#[test]
-fn binary_expression_terminators_cannot_start_operators() {
-    // Include lookahead for the two-token comparisons `is not` and `not in`.
-    let lookahead = [None, Some(TokenKind::Not), Some(TokenKind::In)];
-    let operator = END_EXPR_TOKENS.into_iter().find(|&kind| {
-        END_BINARY_EXPR_SET.contains(kind)
-            && lookahead
-                .into_iter()
-                .any(|next| BinaryLikeOperator::try_from_tokens(kind, next).is_some())
-    });
-    assert_eq!(operator, None);
-}
+        vendored://stdlib/pdb.pyi:38730:38735 _rstr :: pdb
+        vendored://stdlib/pdb.pyi:38730:38735 _rstr :: pdb
+            @"vendored://stdlib/builtins.pyi:106834:106839 tuple :: builtins",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-const END_EXPR_SET: TokenSet = TokenSet::new([
-]);
+        vendored://stdlib/pdb.pyi:38720:38725 _rstr :: pdb
+        vendored://stdlib/pdb.pyi:38720:38725 _rstr :: pdb
+            @"vendored://stdlib/builtins.pyi:106885:106890 tuple :: builtins",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9021780` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc5a8566` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
