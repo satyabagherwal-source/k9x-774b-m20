@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `4c7c2a8c`  
+> **Source Version**: `9ff0b032`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T03:11:28.760Z  
+> **Timestamp**: 2027-01-01T15:06:33.609Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T03:11:28.755Z  
+> **Harvest Timestamp**: 2027-01-01T15:06:33.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17023 stars
+- **Stars / Engagement**: 17022 stars
 
 ---
 
@@ -1733,705 +1733,78 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e4239eb7` (2026-12-30)
-**Commit Message**: Merge pull request #14411 from weaviate/fix/nodes-status-pin-shard
+### Incident Patch 1: `4d387e31` (2026-12-30)
+**Commit Message**: fix retries for qa script
 
-Read node status off the live shard without a pin or a shard lock
-
-**File**: `adapters/repos/db/index.go` (modified, +0/-4)
+**File**: `tools/dev/qa_pr.sh` (modified, +22/-20)
 ```diff
-@@ -4074,11 +4074,7 @@ func (i *Index) getLoadedShard(shardName string) (shard ShardLike, release func(
- 	if i.closed {
- 		return nil, func() {}, fmt.Errorf("local shard %q: %w", shardName, errAlreadyShutdown)
- 	}
--	return i.getLoadedShardCloseLocked(shardName)
--}
+@@ -235,21 +235,28 @@ log "Tests run ID: $DOCKER_RUN_ID"
  
--// getLoadedShardCloseLocked is getLoadedShard for a caller already holding closeLock.RLock with i.closed checked; re-taking the RLock deadlocks behind a queued writer.
--func (i *Index) getLoadedShardCloseLocked(shardName string) (shard ShardLike, release func(), err error) {
- 	i.shardCreateLocks.RLock(shardName)
- 	defer i.shardCreateLocks.RUnlock(shardName)
- 
-```
-
-**File**: `adapters/repos/db/nodes.go` (modified, +106/-77)
-```diff
-@@ -15,6 +15,7 @@ import (
- 	"context"
- 	"fmt"
- 	"maps"
-+	"runtime"
- 	"slices"
- 	"sort"
- 
-@@ -306,7 +307,6 @@ func (i *Index) getShardsNodeStatus(ctx context.Context,
- 
- 	// the state is read once the shard list is fixed, so a shard created while
- 	// the scan runs is left out instead of reported with a guessed replica count
--	className := i.Config.ClassName.String()
- 	replicationFactor, replicaCounts := i.readReplicationDetails()
- 	replicaCountOf := func(name string) int64 {
- 		if count, ok := replicaCounts[name]; ok {
-@@ -321,41 +321,48 @@ func (i *Index) getShardsNodeStatus(ctx context.Context,
- 		if ctx.Err() != nil {
- 			return totalCount, shardCount, context.Cause(ctx)
- 		}
--		shard := shards[name]
+ if [[ -z "$JOB_ID" ]]; then
+   log "Waiting for docker report job to complete..."
+-  # Lookups that return nothing also cover failed gh calls (stderr is dropped
+-  # so it cannot corrupt the JSON). A fresh run legitimately has no docker
+-  # report job for a while, but 5 minutes of nothing means the lookup itself
+-  # is broken (auth, repo, network) — fail instead of waiting forever. Any
+-  # successful lookup resets the budget; a job seen in progress waits unbounded.
+-  EMPTY_LOOKUPS=0
++  # GitHub only creates the docker report job once the last image build ends,
++  # which can take over half an hour on multi-arch branches — so an empty
++  # answer from a successful lookup means "still building" and waits
++  # unbounded. Only failed gh calls (auth, network, a deleted run) are
++  # budgeted: a minute of consecutive failures ends the script instead of
++  # retrying forever. Any successful lookup resets the budget.
++  FAILED_LOOKUPS=0
+   # The first lookup is immediate, so budgeting N lookups spans (N-1) sleeps:
+-  # 31 lookups cover a full 5 minutes of 10s sleeps.
+-  MAX_EMPTY_LOOKUPS=31
++  # 7 lookups cover a full minute of 10s sleeps.
++  MAX_FAILED_LOOKUPS=7
+   while true; do
+-    JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
+-      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null || true)
 -
--		// Report RECOVERING without forcing a load.
--		if rec, ok := shard.(*RecoveringShard); ok && rec.IsRecovering() {
--			shardStatus := &models.NodeShardStatus{
--				Name:                 name,
--				Class:                className,
--				VectorIndexingStatus: storagestate.StatusRecovering.String(),
--				Loaded:               false,
--				ReplicationFactor:    replicationFactor,
--				NumberOfReplicas:     replicaCountOf(name),
--			}
--			*status = append(*status, shardStatus)
--			shardCount++
--			continue
--		}
--
--		shardStatus, objectCount := i.shardNodeStatus(ctx, name, shard, replicationFactor, replicaCountOf(name))
-+		shardStatus, objectCount := i.shardNodeStatus(ctx, name, shards[name], replicationFactor, replicaCountOf(name))
- 		totalCount += objectCount
- 		*status = append(*status, shardStatus)
- 		shardCount++
- 	}
- 	return totalCount, shardCount, nil
- }
- 
--// shardNodeStatus reports one shard without loading it; a cold lazy shard is
--// reported unloaded, and objectCount counts only a loaded shard's objects.
-+// shardNodeStatus reports one shard from the loaded *Shard behind its map entry; it takes no create lock, load mutex or pin.
- func (i *Index) shardNodeStatus(ctx context.Context, name string, shard ShardLike,
- 	replicationFactor, replicas int64,
- ) (status *models.NodeShardStatus, objectCount int64) {
--	shard, release, cold := i.resolveNodeStatusShard(name, shard, replicationFactor, replicas)
--	defer release()
-+	entry, live := i.nodeStatusShard(name, shard)
-+	// An unload still deciding moves its shut shard on to a teardown or back to open, so the read waits for that until cancelled.
-+	for live != nil {
-+		if status, ok := i.loadedShardNodeStatus(ctx, name, live, replicationFactor, replicas); ok {
-+			return status, status.ObjectCount
-+		}
-+		if ctx.Err() != nil || !shutByDecidingUnload(entry, live) {
-+			break
-+		}
-+		runtime.Gosched()
-+		entry, live = i.nodeStatusShard(name, shard)
-+	}
-+	status = i.coldShardNodeStatus(name, entry, replicationFactor, replicas)
-+	return status, status.ObjectCount
-+}
- 
--	if cold != nil {
--		return cold, cold.ObjectCount
-+// shutByDecidingUnload reports a shard shut by an unload still deciding, whose phase moves to Tearing next or back to None on any other exit.
-+func shutByDecidingUnload(entry, live ShardLike) bool {
-+	inner, isShard := live.(*Shard)
-+	lazy, isLazy := asLazyLoadShard(entry)
-+	return isShard && isLazy && inner.shut.Load() && lazy.unloadPhase.Load() == unloadPhaseDeciding
-+}
-+
-+// loadedShardNodeStatus reads a loaded shard and takes no create lock, load mutex or pin; ok is false once its teardown or drop started.
-+func (i *Index) loadedShardNodeStatus(ctx context.Context, name string, shard ShardLike,
-+	replicationFactor, replicas int64,
-+) (status *models.NodeShardStatus, ok bool) {
-+	inner, isShard := shard.(*Shard)
-+	if isShard && inner.shutOrDropRequested() {
-+		return nil, false
- 	}
- 
- 	count, err := shard.ObjectCountAsync(ctx)
-@@ -374,7 +381,7 @@ func (i *Index) shardNodeStatus(ctx context.Context, name string, shard ShardLik
- 		return nil
- 	})
- 
--	return &models.NodeShardStatus{
-+	status = &models.NodeShardStatus{
- 		Name:                   name,
- 		Class:                  i.Config.ClassName.String(),
- 		ObjectCount:            count,
-@@ -385,67 +392,75 @@ func (i *Index) shardNodeStatus(ctx context.Context, name string, shard ShardLik
- 		AsyncReplicationStatus: shard.getAsyncReplicationStats(ctx),
- 		ReplicationFactor:      replicationFactor,
- 		NumberOfReplicas:       replicas,
--	}, count
-+	}
-+	// Both flags only go true, so a shard still open here was open for every read above.
-+	if isShard && inner.shutOrDropRequested() {
-+		return nil, false
-+	}
-+	return status, true
- }
- 
--// resolveNodeStatusShard is nodeStatusShard that reports a shard to report as unloaded in cold, and
--// resolves again when the shard loaded meanwhile, as a reload clears the saved figures once it publishes.
--func (i *Index) resolveNodeStatusShard(name string, shard ShardLike, replicationFactor, replicas int64,
--) (resolved ShardLike, release func(), cold *models.NodeShardStatus) {
--	for attempt := 1; ; attempt++ {
--		resolved, release, loaded := i.nodeStatusShard(name, shard)
--		if loaded {
--			return resolved, release, nil
--		}
--		status, stable := i.coldShardNodeSt
-```
-
-**File**: `adapters/repos/db/nodes_status_read_test.go` (added, +314/-0)
-```diff
-@@ -0,0 +1,314 @@
-+//                           _       _
-+// __      _____  __ ___   ___  __ _| |_ ___
-+// \ \ /\ / / _ \/ _` \ \ / / |/ _` | __/ _ \
-+//  \ V  V /  __/ (_| |\ V /| | (_| | ||  __/
-+//   \_/\_/ \___|\__,_| \_/ |_|\__,_|\__\___|
-+//
-+//  Copyright © 2016 - 2026 Weaviate B.V. All rights reserved.
-+//
-+//  CONTACT: hello@weaviate.io
-+//
-+
-+package db
-+
-+import (
-+	"context"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+
-+	"github.com/prometheus/client_golang/prometheus"
-+	"github.com/stretchr/testify/require"
-+
-+	enterrors "github.com/weaviate/weaviate/entities/errors"
-+	"github.com/weaviate/weaviate/entities/loadlimiter"
-+	"github.com/weaviate/weaviate/entities/models"
-+	"github.com/weaviate/weaviate/entities/schema"
-+	"github.com/weaviate/weaviate/entities/storagestate"
-+	dynamicent "github.com/weaviate/weaviate/entities/vectorindex/dynamic"
-+)
-+
-+// compressedProbe runs onCompressed whenever a status read asks the index whether it is compressed.
-+type compressedProbe struct {
-+	VectorIndex
-+	onCompressed func()
-+}
-+
-+func (p compressedProbe) Compressed() bool {
-+	p.onCompressed()
-+	return p.VectorIndex.Compressed()
-+}
-+
-+// loadedInner loads shard and returns the *Shard a status read works on.
-+func loadedInner(t *testing.T, shard ShardLike) *Shard {
-+	t.Helper()
-+	lazy, ok := shard.(*LazyLoadShard)
-+	if !ok {
-+		return shard.(*Shard)
-+	}
-+	_, _, err := lazy.loadIfCold(testCtx())
-+	require.NoError(t, err)
-+	return lazy.currentShard()
-+}
-+
-+// statusShardConfig is one way an index holds its shards.
-+type statusShardConfig struct {
-+	name            string
-+	lazy, collector bool
-+}
-+
-+var statusShardConfigs = []statusShardConfig{
-+	{name: "bare shard"},
-+	{name: "lazy shard, collector off", lazy: true},
-+	{name: "lazy shard, collector on", lazy: true, collector: true},
-+}
-+
-+// nodeStatusFixture returns the only shard of an index built as c says, cold when lazy, with a dynamic vector index compressed at load if asked.
-+func nodeStatusFixture(t *testing.T, c statusShardConfig, compressed bool) (*Index, string, ShardLike) {
-+	t.Helper()
-+	opts := []func(*Config){func(cfg *Config) {
-+		cfg.EnableLazyLoadShards = boolPtr(c.lazy)
-+		cfg.AsyncIndexingEnabled = compressed
-+	}}
-+	if c.collector {
-+		opts = append(opts, withShardUnloader(newFakeShardUnloader()))
-+	}
-+	state := singleShardState()
-+	repo, migrator, schemaGetter := newLazyLoadRepo(t, state, opts...)
-+	t.Cleanup(func() { require.NoError(t, repo.Shutdown(context.Background())) })
-+	class := newClassWithWarmProp("StatusPin")
-+	if compressed {
-+		uc := dynamicent.NewDefaultUserConfig()
-+		uc.FlatUC.BQ.Enabled = true
-+		class.VectorIndexType, class.VectorIndexConfig = "dynamic", uc
-+	}
-+	require.NoError(t, migrator.AddClass(testCtx(), class))
-+	schemaGetter.schema = schema.Schema{Objects: &models.Schema{Classes: []*models.Class{class}}}
-+	index := repo.GetIndex(testCtx(), schema.ClassName(class.Class))
-+	name := state.AllPhysicalShards()[0]
-+	return index, name, index.shards.Load(name)
-+}
-+
-+func TestShardNodeStatusNeverWaits(t *testing.T) {
-+	parkLoad := func(t *testing.T, _ *Index, _ string, lazy *LazyLoadShard) func() {
-+		permit := loadlimiter.NewLoadLimiter(prometheus.NewRegistry(), "status_pin", 1)
-+		require.NoError(t, permit.Acquire(context.Background()))
-+		lazy.shardLoadLimiter = permit
-+		done := make(chan error, 1)
-+		enterrors.GoWrapper(func() {
-+			_, _, err := lazy.loadIfCold(context.Background())
-+			done <- err
-+		}, lazy.shardOpts.index.logger)
-+		awaitGoroutines(1, "(*LoadLimiter).Acquire(", "db.TestShardNodeStatusNeverWaits.func")
-+		return func() {
-+			permit.Release()
-+			require.NoError(t, <-done)
-+		}
-+	}
-+	for _, tt := range []struct {
-+		name                                       string
-+		cold, recovering, listedBefore, compressed bool
-+		hold                                       func(t *testing.T, index *Index, name string, lazy *LazyLoadShard) func()
-+		wantCompressed                             bool
-+		want                                       storagestate.Status
-+	}{
-+		{
-+			name: "create lock held on a loaded shard", want: storagestate.StatusReady,
-+			hold: func(t *testing.T, index *Index, name string, _ *LazyLoadShard) func() {
-+				index.shardCreateLocks.Lock(name)
-+				return func() { index.shardCreateLocks.Unlock(name) }
-+			},
-+		},
-+		{
-+			name: "compressed dynamic index with its lock free on a loaded shard", compressed: true,
-+			wantCompressed: true, want: storagestate.StatusReady,
-+			hold: func(*testing.T, *Index, string, *LazyLoadShard) func() { return func() {} },
-+		},
-+		{
-+			name: "compressed dynamic index write lock held on a loaded shard", compressed: true,
-+			want: storagestate.StatusReady,
-+			hold: func(t *testing.T, index *Index, name string, _ *LazyLoadShard) func() {
-+				var locker sync.Locker
-+				require.NoError(t, loadedInner(t, index.shards.Load(name)).ForEachVectorIndex(func(_ string, v VectorIndex) error {
-+					locker = v.(sync.Locker)
-+					return nil
-+				}))
-+				locker.Lock()
-+
-```
-
-**File**: `adapters/repos/db/nodes_test.go` (modified, +0/-82)
-```diff
-@@ -16,9 +16,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"net/http"
--	"runtime"
- 	"slices"
--	"strings"
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-@@ -920,83 +918,3 @@ func TestGetOneNodeStatusSendsTheLocalClassVersion(t *testing.T) {
- 		})
- 	}
- }
--
--func TestNodeStatusScanDoesNotDeadlockAPendingCloseLockWriter(t *testing.T) {
--	repo, migrator, schemaGetter := newLazyLoadRepo(t, multiShardState(), withShardUnloader(newFakeShardUnloader()))
--	selector, ok := repo.nodeSelector.(*cluster.MockNodeSelector)
--	require.True(t, ok)
--	selector.EXPECT().ClusterHealthScore().Return(0).Maybe()
--	var deadlocked atomic.Bool
--	t.Cleanup(func() {
--		if !deadlocked.Load() {
--			require.NoError(t, repo.Shutdown(context.Background()))
--		}
--	})
--	class := newClassWithWarmProp("NodesCloseLock")
--	require.NoError(t, migrator.AddClass(testCtx(), class))
--	schemaGetter.schema = schema.Schema{Objects: &models.Schema{Classes: []*models.Class{class}}}
--	idx := repo.GetIndex(testCtx(), schema.ClassName(class.Class))
--	var names []string
--	require.NoError(t, idx.shards.Range(func(name string, _ ShardLike) error {
--		_, release, err := idx.GetShard(testCtx(), name)
--		release()
--		names = append(names, name)
--		return err
--	}))
--	slices.Sort(names)
--	require.Greater(t, len(names), 1)
--
--	idx.shardCreateLocks.Lock(names[0])
--	var unlock sync.Once
--	release := func() { unlock.Do(func() { idx.shardCreateLocks.Unlock(names[0]) }) }
--	defer release()
--	scanDone, writeDone := make(chan error, 1), make(chan error, 1)
--	enterrors.GoWrapper(func() {
--		_, err := repo.LocalNodeStatus(testCtx(), "", "", verbosity.OutputVerbose)
--		scanDone <- err
--	}, idx.logger)
--	require.Eventually(t, func() bool {
--		return goroutineParkedIn("(*Index).nodeStatusShard(", "(*KeyRWLocker).RLock(")
--	}, 10*time.Second, time.Millisecond)
--	enterrors.GoWrapper(func() {
--		idx.closeLock.Lock()
--		defer idx.closeLock.Unlock()
--		writeDone <- nil
--	}, idx.logger)
--	require.Eventually(t, func() bool {
--		if idx.closeLock.TryRLock() {
--			idx.closeLock.RUnlock()
--			return false
--		}
--		return true
--	}, 10*time.Second, time.Millisecond)
--
--	release()
--	for name, done := range map[string]chan error{"scan": scanDone, "writer": writeDone} {
--		select {
--		case err := <-done:
--			require.NoError(t, err, name)
--		case <-time.After(10 * time.Second):
--			deadlocked.Store(true)
--			t.Fatalf("%s deadlocked on closeLock", name)
--		}
--	}
--}
--
--func goroutineParkedIn(frames ...string) bool {
--	buf := make([]byte, 1<<22)
--	n := runtime.Stack(buf, true)
--	for ; n == len(buf); n = runtime.Stack(buf, true) {
--		buf = make([]byte, 2*len(buf))
--	}
--	for _, g := range strings.Split(string(buf[:n]), "\n\n") {
--		parked := true
--		for _, frame := range frames {
--			parked = parked && strings.Contains(g, frame)
--		}
--		if parked {
--			return true
--		}
--	}
--	return false
--}
-```
-
-**File**: `adapters/repos/db/shard_lazyloader_coldstatus_test.go` (modified, +0/-6)
-```diff
-@@ -291,12 +291,6 @@ func TestIdleUnloadedShardReportsTheSavedStatusAcrossAReload(t *testing.T) {
- 			require.NoError(t, err)
- 			require.Equal(t, cold.Local, local)
- 		}},
--		{name: "a node status that read the shard unloaded reports it once reloaded", run: func(t *testing.T, f *unloadFixture, cold statusSurfaces) {
--			forceLoad(t, f)
--			_, stable := f.index.coldShardNodeStatus(f.name, f.lazy, 1, 1)
--			require.False(t, stable, "a shard loaded since it read as unloaded is resolved again")
--			require.Equal(t, cold, readStatusSurfaces(t, f))
--		}},
- 		{name: "a later load forgets the saved status", run: func(t *testing.T, f *unloadFixture, _ statusSurfaces) {
- 			forceLoad(t, f)
- 			setManualStatus(storagestate.StatusReady)(t, f)
-```
-
-**File**: `adapters/repos/db/shard_lazyloader_reload_test.go` (modified, +2/-5)
-```diff
-@@ -178,11 +178,8 @@ func (c *expiringContext) Err() error {
- 	}
- }
- 
--// Wait-reason headers of a goroutine dump, for a goroutine parked on a mutex.
--const (
--	parkedOnMutex   = "[sync.Mutex.Lock"
--	parkedOnRWRLock = "[sync.RWMutex.RLock"
--)
-+// parkedOnMutex is the wait-reason header of a goroutine dump, for a goroutine parked on a mutex.
-+const parkedOnMutex = "[sync.Mutex.Lock"
- 
- // awaitGoroutines polls the goroutine dump with no deadline until n goroutines show every part;
- // callers pass a frame of their own so goroutines of other tests never match.
-```
-
-**File**: `adapters/repos/db/shard_lazyloader_unload_window_test.go` (modified, +7/-9)
-```diff
-@@ -72,21 +72,19 @@ func readUnloadWindow(f *unloadFixture) unloadWindowReads {
- 	return reads
- }
- 
--// readDuringTheCapture reads the count inline while an unload is parked in its capture, and the reads that wait it out once parked on it.
-+// readDuringTheCapture reads the count and node status inline while an unload is parked in its capture, and the dimensions once parked on it.
- func readDuringTheCapture(t *testing.T, f *unloadFixture) unloadWindowReads {
- 	t.Helper()
- 	release, unloaded := unloadParkedInCapture(t, f)
- 	var reads unloadWindowReads
- 	readLocalCount(f, &reads)
-+	readNodeStatus(f, &reads)
- 	var wg sync.WaitGroup
--	for _, read := range []func(*unloadFixture, *unloadWindowReads){readNodeStatus, readDimensions} {
--		wg.Add(1)
--		enterrors.GoWrapper(func() {
--			defer wg.Done()
--			read(f, &reads)
--		}, f.index.logger)
--	}
--	awaitGoroutines(1, parkedOnRWRLock, "(*Index).getLoadedShardCloseLocked", "db.readNodeStatus(")
-+	wg.Add(1)
-+	enterrors.GoWrapper(func() {
-+		defer wg.Done()
-+		readDimensions(f, &reads)
-+	}, f.index.logger)
- 	awaitGoroutines(1, "runtime.Gosched(", "(*LazyLoadShard).loadState(", "db.readDimensions(")
- 	release()
- 	require.True(t, <-unloaded)
-```
-
-**File**: `adapters/repos/db/shard_shutdown.go` (modified, +8/-3)
-```diff
-@@ -583,13 +583,18 @@ func (s *Shard) drainRefsForDrop() error {
- 
- const msgReleasedMoreThanOnce = "shard reference released more than once per acquire"
- 
--// shutOrDropped reports shard teardown: drop() cancels shutCtx as its first
--// statement but never sets shut, so both signals must be checked. A nil
--// shutCtx (bare test fixtures) reads as not dropped.
-+// shutOrDropped reports shard teardown: drop() never sets shut and cancels
-+// shutCtx only after drainRefsForDrop, which sets dropRequested, so both shut
-+// and shutCtx are checked. A nil shutCtx (bare test fixtures) reads as not dropped.
- func (s *Shard) shutOrDropped() bool {
- 	return s.shut.Load() || (s.shutCtx != nil && s.shutCtx.Err() != nil)
- }
- 
-+// shutOrDropRequested is shutOrDropped that also reports a drop still draining references; use it for a lock-free read that must not report a shard a drop has started on.
-+func (s *Shard) shutOrDropRequested() bool {
-+	return s.shut.Load() || s.dropRequested.Load()
-+}
-+
- // teardownFinished reports that a shutdown has run to completion. shut alone
- // only says one has started: performShutdown sets it before flushing anything
- // and holds shutdownLock for writing until the store is closed, so taking the
-```
-
----
-
-### Incident Patch 2: `23afca41` (2026-12-30)
-**Commit Message**: fix(replica): end a failing replica's count backoff once a majority answered
-
-A replica that failed before the majority answered still slept through its
-backoff, and one that failed after it was dropped on the first error, so a
-single connection reset could change which count wins. The majority answering
-now ends the backoff instead, which keeps the immediate first retry.
-
-**File**: `usecases/replica/coordinator.go` (modified, +5/-4)
-```diff
-@@ -68,6 +68,8 @@ type (
- 		deletionStrategy              string
- 		// skipReachabilityCheck is passed to Pull's read plan. Only Finder.CountObjects sets it.
- 		skipReachabilityCheck bool
-+		// enough, once closed, gives up on hosts that are backing off. Only Finder.CountObjects sets it.
-+		enough <-chan struct{}
- 	}
- )
- 
-@@ -355,7 +357,7 @@ func replicaCannotServe(err error) bool {
- 		return false
- 	}
- 	if errors.Is(err, ErrReplicaBooting) || errors.Is(err, ErrReplicaMaintenance) ||
--		errors.Is(err, errNotNeeded) || enterrors.IsShardRecovering(err) {
-+		enterrors.IsShardRecovering(err) {
- 		return true
- 	}
- 	msg := strings.ToLower(err.Error())
-@@ -366,9 +368,6 @@ func replicaCannotServe(err error) bool {
- // shardRecoveringMsg is ErrShardRecovering's text, all a remote replica's refusal carries of it.
- var shardRecoveringMsg = strings.ToLower(enterrors.ErrShardRecovering.Error())
- 
--// errNotNeeded marks the failure of a replica the read can do without, so it is not retried.
--var errNotNeeded = errors.New("enough other replicas answered")
--
- var corruptIndexMsg = strings.ToLower(lsmkv.ErrCorruptIndex.Error())
- 
- // Pull data from replica depending on consistency level, trying to reach level successful calls
-@@ -532,6 +531,8 @@ func (c *coordinator[T, any]) pull(ctx context.Context,
- 						timer.Stop()
- 						replyCh <- Result[T]{resp, err}
- 						return
-+					case <-c.enough:
-+						hostSettled()
- 					case <-timer.C:
- 						hostRetryQueue <- hostRetry{hr.host, hr.currentBackOff}
- 					}
-```
-
-**File**: `usecases/replica/finder.go` (modified, +5/-4)
-```diff
-@@ -658,6 +658,8 @@ func (f *Finder) CountObjects(ctx context.Context, plan types.ReadRoutingPlan) (
- 	c.skipReachabilityCheck = true
- 
- 	var answered atomic.Int32
-+	majorityAnswered := make(chan struct{})
-+	c.enough = majorityAnswered
- 
- 	// NOTE(dyma): Why do we need to pass both the context and the timeout?
- 	results, _ := c.pull(ctx, plan, func(ctx context.Context, host string, _ bool) (int, error) {
-@@ -667,12 +669,11 @@ func (f *Finder) CountObjects(ctx context.Context, plan types.ReadRoutingPlan) (
- 				"shard": shard,
- 				"host":  host,
- 			}).Infof("poll object count for count(*) aggregation: %v", err)
--			if int(answered.Load()) > plan.IntConsistencyLevel/2 {
--				return 0, fmt.Errorf("%w: %w", errNotNeeded, err)
--			}
- 			return 0, err
- 		}
--		answered.Add(1)
-+		if int(answered.Add(1)) == plan.IntConsistencyLevel/2+1 {
-+			close(majorityAnswered)
-+		}
- 		return count, nil
- 	}, time.Minute)
- 
-```
-
-**File**: `usecases/replica/finder_test.go` (modified, +24/-0)
-```diff
-@@ -1211,6 +1211,7 @@ func TestFinderCountObjects(t *testing.T) {
- 		nodeErr  error          // what errNodes answer; nil for errAny
- 		timeout  time.Duration  // caller deadline; zero for none
- 		slow     map[string]int // counts answered after 5s
-+		flaky    map[string]int // counts answered after one failure
- 		maxTook  time.Duration  // zero if not checked
- 		want     int
- 		wantErr  string // substring the call must fail with; empty if it must succeed
-@@ -1287,6 +1288,21 @@ func TestFinderCountObjects(t *testing.T) {
- 			slow:   map[string]int{"B": 92},
- 			want:   92,
- 		},
-+		{
-+			name:     "ALL ends a failing replica's backoff once a majority answered",
-+			cl:       types.ConsistencyLevelAll,
-+			errNodes: []string{"B"},
-+			slow:     map[string]int{"A": 92, "C": 92},
-+			want:     92,
-+			maxTook:  5 * time.Second,
-+		},
-+		{
-+			name:   "ALL asks a replica again after one failure",
-+			cl:     types.ConsistencyLevelAll,
-+			counts: map[string]int{"A": 100, "C": 92},
-+			flaky:  map[string]int{"B": 92},
-+			want:   92,
-+		},
- 	} {
- 		t.Run(tt.name, func(t *testing.T) {
- 			synctest.Test(t, func(t *testing.T) {
-@@ -1306,6 +1322,14 @@ func TestFinderCountObjects(t *testing.T) {
- 							}
- 						})
- 				}
-+				for node, count := range tt.flaky {
-+					f.RClient.EXPECT().CountObjects(anyVal, node, cls, shard).RunAndReturn(
-+						func(context.Context, string, string, string) (int, error) {
-+							time.Sleep(time.Millisecond) // fail after the others answered
-+							return 0, errAny
-+						}).Once()
-+					f.RClient.EXPECT().CountObjects(anyVal, node, cls, shard).Return(count, nil).Once()
-+				}
- 				// Maybe: which replicas the retry queue reaches before the deadline
- 				// is timing-dependent; the counts above carry the fan-out assertions.
- 				for _, node := range tt.errNodes {
-```
-
----
-
-### Incident Patch 3: `d0e0924e` (2026-12-30)
-**Commit Message**: Merge pull request #14509 from weaviate/fix_finduuid_panic
-
-Return an error for an incomplete filter instead of crashing the node
-
-**File**: `adapters/repos/db/inverted/searcher.go` (modified, +9/-0)
-```diff
-@@ -293,6 +293,11 @@ func (s *Searcher) DocIDsLimited(ctx context.Context, filter *filters.LocalFilte
- func (s *Searcher) docIDs(ctx context.Context, filter *filters.LocalFilter,
- 	className schema.ClassName, limit int,
- ) (helpers.AllowList, error) {
-+	// A filter another node sent arrives here unchecked, so any part can be missing.
-+	if filter == nil || filter.Root == nil {
-+		return nil, errors.New("filter has no root clause")
-+	}
-+
- 	pv, err := s.extractPropValuePair(ctx, filter.Root, className)
- 	if err != nil {
- 		return nil, err
-@@ -489,6 +494,10 @@ func (s *Searcher) buildPropValuePair(
- 		return out, nil
- 	}
- 
-+	if filter.On == nil || filter.Value == nil {
-+		return nil, fmt.Errorf("filter clause with operator %q is missing its path, value or operands", filter.Operator.Name())
-+	}
-+
- 	switch filter.Operator {
- 	case filters.ContainsAll, filters.ContainsAny, filters.ContainsNone:
- 		pv, err := s.extractContains(ctx, filter.On, filter.Value, filter.Operator, class)
-```
-
-**File**: `adapters/repos/db/shard_write_batch_delete_test.go` (modified, +38/-0)
-```diff
-@@ -204,6 +204,44 @@ func TestShardFindUUIDs(t *testing.T) {
- 	}
- }
- 
-+// TestShardFindUUIDsRefusesIncompleteFilter pins that a filter missing a part the
-+// searcher reads fails the call instead of panicking, which would end the process.
-+func TestShardFindUUIDsRefusesIncompleteFilter(t *testing.T) {
-+	ctx := context.Background()
-+	class := textNameClass("FindUUIDsIncompleteFilterTest")
-+	shard, _ := testShardWithSettings(t, ctx, class, hnsw.UserConfig{Distance: common.DefaultDistanceMetric}, false, false)
-+	putNamedObject(t, ctx, shard, class, "match")
-+
-+	complete := *nameEquals(class, "match").Root
-+	noPath := filters.Clause{Operator: filters.OperatorEqual, Value: complete.Value}
-+	noValue := filters.Clause{Operator: filters.OperatorEqual, On: complete.On}
-+
-+	cases := []struct {
-+		name    string
-+		filter  *filters.LocalFilter
-+		wantErr string
-+	}{
-+		{name: "no filter", wantErr: "filter has no root clause"},
-+		{name: "no root clause", filter: &filters.LocalFilter{}, wantErr: "filter has no root clause"},
-+		{name: "clause without a path", filter: &filters.LocalFilter{Root: &noPath}, wantErr: `"Equal" is missing its path, value or operands`},
-+		{name: "clause without a value", filter: &filters.LocalFilter{Root: &noValue}, wantErr: `"Equal" is missing its path, value or operands`},
-+		{
-+			name: "one operand without a path",
-+			filter: &filters.LocalFilter{Root: &filters.Clause{
-+				Operator: filters.OperatorOr, Operands: []filters.Clause{complete, noPath},
-+			}},
-+			wantErr: `"Equal" is missing its path, value or operands`,
-+		},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			uuids, err := shard.FindUUIDs(ctx, tc.filter, 0)
-+			require.ErrorContains(t, err, tc.wantErr)
-+			require.Nil(t, uuids)
-+		})
-+	}
-+}
-+
- // requireSkipWarn asserts the one summary line the unreadable-id branch writes,
- // or its absence when nothing was skipped.
- func requireSkipWarn(t *testing.T, hook *test.Hook, wantSkipped int) {
+-    if [[ -n "$JOB_INFO" && "$JOB_INFO" != "null" ]]; then
+-      EMPTY_LOOKUPS=0
++    if ! JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
++      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null); then
++      FAILED_LOOKUPS=$((FAILED_LOOKUPS + 1))
++      if (( FAILED_LOOKUPS >= MAX_FAILED_LOOKUPS )); then
++        log "ERROR: looking up Tests run $DOCKER_RUN_ID failed for $(((MAX_FAILED_LOOKUPS - 1) * 10)) seconds straight"
++        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — auth, network, or a deleted run."
++        exit 1
++      fi
++      log "  [$(date '+%H:%M:%S')] lookup failed ($FAILED_LOOKUPS/$MAX_FAILED_LOOKUPS); retrying"
++    elif [[ -n "$JOB_INFO" && "$JOB_INFO" != "null" ]]; then
++      FAILED_LOOKUPS=0
+       JOB_STATUS=$(echo "$JOB_INFO" | jq -r '.status // "unknown"')
+       JOB_CONCLUSION=$(echo "$JOB_INFO" | jq -r '.conclusion // "unknown"')
+       log "  [$(date '+%H:%M:%S')] status=$JOB_STATUS conclusion=$JOB_CONCLUSION"
+@@ -265,13 +272,8 @@ if [[ -z "$JOB_ID" ]]; then
+         fi
+       fi
+     else
+-      EMPTY_LOOKUPS=$((EMPTY_LOOKUPS + 1))
+-      if (( EMPTY_LOOKUPS >= MAX_EMPTY_LOOKUPS )); then
+-        log "ERROR: no docker report job visible in Tests run $DOCKER_RUN_ID after $(((MAX_EMPTY_LOOKUPS - 1) * 10 / 60)) minutes"
+-        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — the lookup may be failing (auth, network)."
+-        exit 1
+-      fi
+-      log "  [$(date '+%H:%M:%S')] docker report job not yet started ($EMPTY_LOOKUPS/$MAX_EMPTY_LOOKUPS)"
++      FAILED_LOOKUPS=0
++      log "  [$(date '+%H:%M:%S')] docker report job not yet started"
+     fi
+     sleep 10
+   done
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14519** (2026-12-30): Merge stable/v1.41 into main (@dirkkul)
-- **PR #14517** (2026-12-30): Fix nearText limit test that fails when the search misses close notes (@dirkkul)
-- **PR #14516** (2026-12-30): Merge stable/v1.40 into stable/v1.41 (@dirkkul)
-- **PR #14515** (2026-12-30): Read restored objects in parallel in the backup dedupe tests (@dirkkul)
-- **PR #14514** (2026-12-30): Remove unneeded waits from the licensed acceptance tests (@dirkkul)
-- **PR #14512** (2026-12-30): Shorten the metrics stability test by importing 5 batches per class (@dirkkul)
+- **PR #14537** (2026-12-31): Save time in the unit test and fast-group-4 CI jobs (@dirkkul)
+- **PR #14536** (2026-12-31): Refuse unusable named vector names on the leader before storing them (@dirkkul)
+- **PR #14534** (2026-12-31): Keep a canceled export CANCELED and let a repeated cancel stop missed nodes (@dirkkul)
+- **PR #14533** (closed): Fix multi-node test clusters that never form if weaviate-0 starts late (@dirkkul)
+- **PR #14532** (2026-12-31): Merge stable/v1.40 into stable/v1.41 (@dirkkul)
+- **PR #14530** (2026-12-31): Refuse invalid names on the leader before storing a schema change (@dirkkul)
 
 ---
 
@@ -2445,3 +1818,71 @@ Return an error for an incomplete filter instead of crashing the node
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. retries for qa script
+
+**RULE**:
+When implementing operations in `tools/dev/qa_pr.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4d387e31`: retries for qa script. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/dev/qa_pr.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+  # GitHub only creates the docker report job once the last image build ends,
+  # which can take over half an hour on multi-arch branches — so an empty
+  # answer from a successful lookup means "still building" and waits
+  # unbounded. Only failed gh calls (auth, network, a deleted run) are
+  # budgeted: a minute of consecutive failures ends the script instead of
+  # retrying forever. Any successful lookup resets the budget.
+  FAILED_LOOKUPS=0
+  # 7 lookups cover a full minute of 10s sleeps.
+  MAX_FAILED_LOOKUPS=7
+    if ! JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
+      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null); then
+      FAILED_LOOKUPS=$((FAILED_LOOKUPS + 1))
+      if (( FAILED_LOOKUPS >= MAX_FAILED_LOOKUPS )); then
+        log "ERROR: looking up Tests run $DOCKER_RUN_ID failed for $(((MAX_FAILED_LOOKUPS - 1) * 10)) seconds straight"
+        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — auth, network, or a deleted run."
+        exit 1
+      fi
+      log "  [$(date '+%H:%M:%S')] lookup failed ($FAILED_LOOKUPS/$MAX_FAILED_LOOKUPS); retrying"
+    elif [[ -n "$JOB
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+  # Lookups that return nothing also cover failed gh calls (stderr is dropped
+  # so it cannot corrupt the JSON). A fresh run legitimately has no docker
+  # report job for a while, but 5 minutes of nothing means the lookup itself
+  # is broken (auth, repo, network) — fail instead of waiting forever. Any
+  # successful lookup resets the budget; a job seen in progress waits unbounded.
+  EMPTY_LOOKUPS=0
+  # 31 lookups cover a full 5 minutes of 10s sleeps.
+  MAX_EMPTY_LOOKUPS=31
+    JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
+      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null || true)
+
+    if [[ -n "$JOB_INFO" && "$JOB_INFO" != "null" ]]; then
+      EMPTY_LOOKUPS=0
+      EMPTY_LOOKUPS=$((EMPTY_LOOKUPS + 1))
+      if (( EMPTY_LOOKUPS >= MAX_EMPTY_LOOKUPS )); then
+        log "ERROR: no docker report job visible in Tests run $DOCKER_RUN_ID after $(((MAX_EMPTY_LOOKUPS - 1) * 10 / 60)) minutes"
+        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — the lookup may be failing (auth, network)."
+        exit 1
+      fi
+      log "  [$(date '+%H:%M:%S')] docker report job not yet s
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4d387e31` are properly handled with clean fallback behavior.

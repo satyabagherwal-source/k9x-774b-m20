@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T14:49:43.308Z",
+  "last_updated": "2027-01-01T15:06:44.247Z",
   "total_records": 5179,
   "domains": {
     "A": {
@@ -12713,8 +12713,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "b2a148bc251fd70645e04b32128d6ad5f3effd18e018aebee70e8ad84faa8f2f",
-      "created_at": "2026-12-31T03:11:30.149Z"
+      "content_hash": "0afda60debecefbc7471ae65cd176907baa162f2ce4833bc2af0af72c6042261",
+      "created_at": "2027-01-01T15:06:36.526Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -21136,8 +21136,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "7f4d40ebca916f67fc96f16d1f4e4cdd7cb3a6fb5bee75011a94acbc667ff846",
-      "created_at": "2026-12-30T15:08:01.351Z"
+      "content_hash": "04d604ccec681cee66d7cdf7e678aaa669c312b9a724c70f4ce238ab63ad3ae5",
+      "created_at": "2027-01-01T15:06:24.369Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -21145,8 +21145,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "8fbfdabf71ff152b6e5f2162ef211341ad195883b886e1ea6205d8567e6227e1",
-      "created_at": "2026-12-30T15:08:20.868Z"
+      "content_hash": "eea5e71716bdde3b24ba37aaf3e1be4138166601a325277d29e22ee84b255ff5",
+      "created_at": "2027-01-01T15:06:41.749Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -31399,8 +31399,8 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-learnings-architecture-intelligence-weaviate-weaviate-learning.md",
       "repository": "weaviate-weaviate-learnings",
-      "content_hash": "cb4b1456a8507aec8812ebf5c2d6cf6c621684916b9055368a78968a8c13bdd9",
-      "created_at": "2026-12-29T15:30:16.334Z"
+      "content_hash": "6784257de364583ca34cfc64649a57f38fe3c9440eb9223125aec343750fa047",
+      "created_at": "2027-01-01T15:06:44.247Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants",
@@ -56185,8 +56185,8 @@
       "title": "Research & Knowledge Intelligence: alesha-pro/Looped-Qwen3.8-Flash-Next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-research-knowledge-intelligence-alesha-p.md",
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-      "content_hash": "f2daa48bfd55a7d628deb06c0abc77caf8a93b49332b2f58c2bb96176029def3",
-      "created_at": "2026-12-18T05:52:49.923Z"
+      "content_hash": "af568541532c0e5b1408daf4cca3f5967b1040bfe473681a93a56a809741a230",
+      "created_at": "2027-01-01T15:06:20.932Z"
     },
     "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-github-copilotforxcode-core-invariants",
@@ -56245,8 +56245,8 @@
       "title": "Research & Knowledge Intelligence: hf-alesha-pro-looped-qwen3.8-flash-next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alesha-pro-looped-qwen3-8-flash-next-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-alesha-pro-looped-qwen3.8-flash-next-learnings",
-      "content_hash": "d1922180931b97441c64a1a6f1a64bfac074edad0cde8ab882fc28c0d39d71b2",
-      "created_at": "2026-12-18T05:53:11.422Z"
+      "content_hash": "c83f3550e877c5de60d2328bea90a4372ea492337d8a6420980a1939cbff0e78",
+      "created_at": "2027-01-01T15:06:42.936Z"
     },
     "DOM-D-6AE40BA9": {
       "record_id": "DOM-D-6AE40BA9",

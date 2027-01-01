@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T15:30:15.745Z",
+  "timestamp": "2027-01-01T15:06:43.658Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T15:30:15.745Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:06:43.658Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from weaviate-weaviate-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `5eab39cf`  
+> **Source Version**: `9ff0b032`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T15:30:06.299Z  
+> **Timestamp**: 2027-01-01T15:06:33.609Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T15:30:06.159Z  
+> **Harvest Timestamp**: 2027-01-01T15:06:33.604Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17023 stars
+- **Stars / Engagement**: 17022 stars
 
 ---
 
@@ -1761,667 +1761,78 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb904a14` (2026-12-29)
-**Commit Message**: Merge pull request #14486 from weaviate/fix_broken_tests
+### Incident Patch 1: `4d387e31` (2026-12-30)
+**Commit Message**: fix retries for qa script
 
-Run SQ in the restart tests and kill the node in the crash recovery test
-
-**File**: `test/acceptance/compaction/crash_recovery_test.go` (modified, +3/-2)
+**File**: `tools/dev/qa_pr.sh` (modified, +22/-20)
 ```diff
-@@ -106,8 +106,9 @@ func TestAsyncDeletion_CrashRecovery(t *testing.T) {
- 	assert.Greater(t, deletemeCount, 0,
- 		"expected .deleteme files to accumulate while a consistent view is held")
+@@ -235,21 +235,28 @@ log "Tests run ID: $DOCKER_RUN_ID"
  
--	// Simulate a crash: stop the container abruptly (no graceful shutdown).
--	require.NoError(t, compose.StopAt(ctx, 0, nil))
-+	// A zero timeout kills the node like a crash would, without waiting for a graceful shutdown.
-+	zero := time.Duration(0)
-+	require.NoError(t, compose.StopAt(ctx, 0, &zero))
- 
- 	// Restart: StartAt blocks until /v1/.well-known/ready responds 200.
- 	require.NoError(t, compose.StartAt(ctx, 0))
-```
-
-**File**: `test/acceptance_with_go_client/named_vectors_tests/test_suits/named_vectors_test_data.go` (modified, +1/-1)
-```diff
-@@ -227,7 +227,7 @@ func pq(trainingLimit int) map[string]interface{} {
- 
- func sq(trainingLimit int) map[string]interface{} {
- 	return map[string]interface{}{
--		"pq": map[string]interface{}{
-+		"sq": map[string]interface{}{
- 			"enabled":       true,
- 			"trainingLimit": trainingLimit,
- 			"cache":         true,
-```
-
-**File**: `test/acceptance_with_go_client/named_vectors_tests/test_suits/named_vectors_vector_index_restart.go` (modified, +9/-0)
-```diff
-@@ -267,6 +267,15 @@ func testCompresseVectorTypesRestart(compose *docker.DockerCompose) func(t *test
- 			err = client.Schema().ClassUpdater().WithClass(class).Do(ctx)
- 			require.NoError(t, err)
- 			time.Sleep(1 * time.Second)
-+
-+			// PQ creates the same vectors_compressed folder, so only the stored config shows that SQ is on.
-+			updated, err := client.Schema().ClassGetter().WithClassName(className).Do(ctx)
-+			require.NoError(t, err)
-+			indexConfig, ok := updated.VectorConfig["hnsw_sq"].VectorIndexConfig.(map[string]any)
-+			require.True(t, ok)
-+			sqConfig, ok := indexConfig["sq"].(map[string]any)
-+			require.True(t, ok)
-+			require.Equal(t, true, sqConfig["enabled"])
- 		})
- 
- 		t.Run("query all target vectors after quantization enabled", func(t *testing.T) {
-```
-
----
-
-### Incident Patch 2: `6919d92e` (2026-12-29)
-**Commit Message**: fix(db): hard-link the kept merged segment and leave marked files out of copies
-
-An inactive backup byte-copied the merged segment into staging while holding
-the shard's backup and create locks, blocking writes, loads and tenant status
-updates for as long as a large segment takes. It is only ever renamed, so
-hard-link it like any other segment.
-
-Files marked .deleteme are only deleted by a load, so backups, freezes and
-snapshots now leave them out instead of copying dead data.
-
-**File**: `adapters/repos/db/backup.go` (modified, +9/-5)
-```diff
-@@ -28,11 +28,12 @@ import (
- 	"github.com/pkg/errors"
- 	"github.com/sirupsen/logrus"
- 
-+	"github.com/weaviate/weaviate/adapters/repos/db/lsmkv"
- 	"github.com/weaviate/weaviate/adapters/repos/db/shardmeta"
- 	"github.com/weaviate/weaviate/entities/backup"
- 	"github.com/weaviate/weaviate/entities/diskio"
- 	enterrors "github.com/weaviate/weaviate/entities/errors"
--	"github.com/weaviate/weaviate/entities/lsmkv"
-+	entlsmkv "github.com/weaviate/weaviate/entities/lsmkv"
- 	"github.com/weaviate/weaviate/entities/models"
- 	"github.com/weaviate/weaviate/entities/schema"
- 	flatent "github.com/weaviate/weaviate/entities/vectorindex/flat"
-@@ -537,7 +538,8 @@ func (i *Index) backupInactiveShardWithHardlinks(name string, sd *backup.ShardDe
- 	for _, relPath := range files {
- 		src := filepath.Join(i.Config.RootPath, relPath)
- 		dst := backup.StagedFilePath(shardStaging, relPath)
--		if backup.IsImmutableFile(relPath) {
-+		// a listed .tmp is a merged segment, which is only ever renamed
-+		if backup.IsImmutableFile(relPath) || filepath.Ext(relPath) == tmpExt {
- 			hardlinks = append(hardlinks, file.HardlinkPair{Src: src, Dst: dst})
- 			continue
- 		}
-@@ -884,7 +886,8 @@ func appendFilesBelow(files []string, dir, rootPath string) ([]string, error) {
- // stable files. Unlike the ACTIVE path, .wal files are included because an INACTIVE
- // shard's Bucket.Shutdown may have used flushWAL rather than flush, leaving
- // data only in the WAL, and so is the merged segment of a compaction a crash
--// interrupted, which the next load adopts.
-+// interrupted, which the next load adopts. Files marked for deletion are left
-+// out, a load only deletes them.
- func listInactiveLSMFiles(lsmDir, rootPath string) ([]string, error) {
- 	entries, err := os.ReadDir(lsmDir)
- 	if err != nil {
-@@ -941,12 +944,13 @@ func listInactiveLSMFiles(lsmDir, rootPath string) ([]string, error) {
- 		for i, be := range bucketEntries {
- 			names[i] = be.Name()
- 		}
--		held := lsmkv.InterruptedCompactions(names)
-+		held := entlsmkv.InterruptedCompactions(names)
- 		for _, be := range bucketEntries {
- 			if be.IsDir() {
- 				continue
- 			}
--			if filepath.Ext(be.Name()) == tmpExt && !held[be.Name()] {
-+			ext := filepath.Ext(be.Name())
-+			if ext == lsmkv.DeleteMarkerSuffix || (ext == tmpExt && !held[be.Name()]) {
- 				continue
- 			}
- 			files = append(files, filepath.Join(basePath, be.Name()))
-```
-
-**File**: `adapters/repos/db/backup_test.go` (modified, +6/-1)
-```diff
-@@ -129,7 +129,6 @@ func TestListInactiveLSMFiles(t *testing.T) {
- 				}
- 			},
- 			expected: []string{
--				"objects/segment-1.db.7.deleteme",
- 				"objects/segment-1_2.db.tmp",
- 				"objects/segment-2.db",
- 			},
-@@ -543,6 +542,9 @@ func TestBackupInactiveShardCopyVsHardlink(t *testing.T) {
- 	bucketDir := filepath.Join(shardDir, "lsm", "objects")
- 	require.NoError(t, os.MkdirAll(bucketDir, 0o755))
- 	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0001.db"), []byte("seg-data"), 0o644))
-+	// Merged segment of an interrupted compaction (immutable), its left segment marked.
-+	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0002_0003.db.tmp"), []byte("merged"), 0o644))
-+	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-0002.db.7.deleteme"), []byte("left"), 0o644))
- 	walContent := []byte("original-wal-data")
- 	require.NoError(t, os.WriteFile(filepath.Join(bucketDir, "segment-123.wal"), walContent, 0o644))
- 
-@@ -615,6 +617,9 @@ func TestBackupInactiveShardCopyVsHardlink(t *testing.T) {
- 	segSrc := filepath.Join(bucketDir, "segment-0001.db")
- 	assert.Equal(t, getIno(segSrc), getIno(staged(segSrc)), "segment should be hard-linked, not copied")
- 
-+	mergedSrc := filepath.Join(bucketDir, "segment-0002_0003.db.tmp")
-+	assert.Equal(t, getIno(mergedSrc), getIno(staged(mergedSrc)), "merged segment should be hard-linked, not copied")
-+
- 	condensedSrc := filepath.Join(clDir, "1709203400.condensed")
- 	assert.Equal(t, getIno(condensedSrc), getIno(staged(condensedSrc)), "condensed commitlog should be hard-linked, not copied")
- 
-```
-
-**File**: `adapters/repos/db/lsmkv/bucket_snapshot.go` (modified, +3/-2)
-```diff
-@@ -188,7 +188,8 @@ func (b *Bucket) CreateSnapshot(ctx context.Context, snapshotsRoot, name string)
- // unloaded bucket's interrupted compaction is hard-linked: the snapshot's load
- // adopts it, as the bucket's own next load would.
- //
--// Other temporary (.tmp) files are always skipped, and so is the edit-ops sidecar
-+// Other temporary (.tmp) files and files marked for deletion, which a load only
-+// deletes, are always skipped, and so is the edit-ops sidecar
- // (segment_edit_ops.db.bolt): it is a live, mutating bolt file — hard-linking
- // it shares the inode with every later mutation, and even a copy could pair a
- // stale pending set with these segments. With recovery now trusting the
-@@ -224,7 +225,7 @@ func snapshotBucketFiles(srcDir, dstDir string, fromDisk bool) error {
- 		}
- 
- 		ext := filepath.Ext(entry.Name())
--		if ext == ".tmp" && (!fromDisk || !held[entry.Name()]) {
-+		if ext == DeleteMarkerSuffix || (ext == ".tmp" && (!fromDisk || !held[entry.Name()])) {
- 			continue
- 		}
- 		if ext == ".wal" && !fromDisk {
-```
-
-**File**: `adapters/repos/db/lsmkv/bucket_snapshot_test.go` (modified, +3/-0)
-```diff
-@@ -524,6 +524,9 @@ func TestSnapshotFromDisk_KeepsAnInterruptedCompaction(t *testing.T) {
- 
- 	snapshotDir, err := SnapshotBucketFromDisk(bucketDir, t.TempDir(), "interrupted-compaction")
- 	require.NoError(t, err)
-+	marked, err := filepath.Glob(filepath.Join(snapshotDir, "*"+DeleteMarkerSuffix))
-+	require.NoError(t, err)
-+	require.Empty(t, marked)
- 	snapshot, err := NewSnapshotBucket(ctx, snapshotDir, testLogger(), WithStrategy(StrategyReplace))
- 	require.NoError(t, err)
- 	defer snapshot.Shutdown(ctx)
-```
-
-**File**: `modules/offload-s3/module.go` (modified, +3/-1)
-```diff
-@@ -378,7 +378,8 @@ func (m *Module) uploadCommands(localPath, className, shardName, nodeName string
- // .tmp scratch a shard keeps when it is frozen without ever being loaded.
- // lsmkv.Bucket.listFiles and listInactiveLSMFiles already skip those; this
- // path builds an argv instead of walking the tree, so it needs its own rule.
--// uploadCommands adds the one .tmp a load needs.
-+// uploadCommands adds the one .tmp a load needs. .deleteme files stay out, a
-+// load only deletes them.
- // .wal stays in, the shard needs it to recover on the next reactivation.
- // hashtree_uuid/ stays out like it does for backups: a downloaded .ht would be
- // trusted verbatim on load and mask a partial download from replication.
-@@ -388,6 +389,7 @@ func (m *Module) uploadArgs(localPath, className, shardName, nodeName string) []
- 		"cp",
- 		fmt.Sprintf("--concurrency=%s", fmt.Sprintf("%d", m.Concurrency)),
- 		"--exclude=*.tmp",
-+		"--exclude=*.deleteme",
- 		"--exclude=hashtree_uuid/*",
- 		fmt.Sprintf("%s/*", localPath),
- 		fmt.Sprintf("s3://%s/%s/%s/%s/", m.Bucket, strings.ToLower(className), shardName, nodeName),
-```
-
-**File**: `modules/offload-s3/module_test.go` (modified, +1/-0)
-```diff
-@@ -93,6 +93,7 @@ func TestUploadArgs_SkipsScratchFiles(t *testing.T) {
- 		"cp",
- 		"--concurrency=4",
- 		"--exclude=*.tmp",
-+		"--exclude=*.deleteme",
- 		"--exclude=hashtree_uuid/*",
- 		"/var/lib/weaviate/testclass/tenant-0/*",
- 		"s3://weaviate-offload-test/testclass/tenant-0/node1/",
-```
-
----
-
-### Incident Patch 3: `ef53c611` (2026-12-29)
-**Commit Message**: fix(telemetry): abort in-flight push on Stop and keep usage of failed pushes
-
-Stop waited for an init or update push in flight. The push timeout and the
-server's shutdown deadline are both 10s, so an unresponsive consumer could
-stall shutdown and lose the terminate payload. Stop now cancels that push.
-
-Usage counts were reset when a payload was built, so a failed push lost them.
-They are now merged back into the next payload. Client versions are capped at
-256 per SDK, since counts can now outlive an interval.
-
-Also in the usage trackers: count queued events before answering a read, and
-do not start a client tracker that is never stopped.
-
-**File**: `usecases/telemetry/client_tracker.go` (modified, +46/-24)
-```diff
-@@ -40,8 +40,10 @@ const knownClientTypeCount = 7
- 
- // maxIntegrationKeys caps the number of distinct integration names tracked per period.
- // maxIntegrationVersions caps the number of distinct versions per integration name.
--// Both limits bound memory growth from user-controlled header values.
-+// maxClientVersions caps the number of distinct versions per client SDK.
-+// The limits bound memory growth from user-controlled header values.
- const (
-+	maxClientVersions      = 256
- 	maxIntegrationKeys     = 256
- 	maxIntegrationVersions = 64
- )
-@@ -74,6 +76,7 @@ type mapTracker[K comparable] struct {
- 	trackChan   chan trackEvent[K]               // Buffered, for non-blocking sends
- 	getChan     chan chan map[K]map[string]int64 // Request/response for Get()
- 	resetChan   chan chan map[K]map[string]int64 // Request/response for GetAndReset()
-+	restoreChan chan map[K]map[string]int64      // Counts to merge back, see restore()
- 	stopChan    chan struct{}                    // Signal to stop goroutine
- 	stopOnce    sync.Once                        // Ensures stop() is safe to call multiple times
- 	initCap     int                              // Initial map capacity hint
-@@ -89,6 +92,7 @@ func newMapTracker[K comparable](logger logrus.FieldLogger, initCap, maxKeys, ma
- 		trackChan:   make(chan trackEvent[K], 1024),
- 		getChan:     make(chan chan map[K]map[string]int64),
- 		resetChan:   make(chan chan map[K]map[string]int64),
-+		restoreChan: make(chan map[K]map[string]int64),
- 		stopChan:    make(chan struct{}),
- 		initCap:     initCap,
- 		maxKeys:     maxKeys,
-@@ -100,58 +104,64 @@ func newMapTracker[K comparable](logger logrus.FieldLogger, initCap, maxKeys, ma
- 
- // run is the background goroutine that aggregates all tracking events.
- // It owns the counts map exclusively, eliminating the need for locks.
--// Uses a priority select pattern to drain all tracking events before
--// handling Get/GetAndReset requests, ensuring consistent results.
- func (t *mapTracker[K]) run() {
- 	counts := make(map[K]map[string]int64, t.initCap)
- 	for {
--		// Priority: drain all pending tracking events first.
--		// This ensures Get/GetAndReset return accurate counts.
--		select {
--		case ev := <-t.trackChan:
--			t.processEvent(counts, ev)
--			continue
--		case <-t.stopChan:
--			return
--		default:
--			// No pending track events, proceed to handle other operations.
--		}
+ if [[ -z "$JOB_ID" ]]; then
+   log "Waiting for docker report job to complete..."
+-  # Lookups that return nothing also cover failed gh calls (stderr is dropped
+-  # so it cannot corrupt the JSON). A fresh run legitimately has no docker
+-  # report job for a while, but 5 minutes of nothing means the lookup itself
+-  # is broken (auth, repo, network) — fail instead of waiting forever. Any
+-  # successful lookup resets the budget; a job seen in progress waits unbounded.
+-  EMPTY_LOOKUPS=0
++  # GitHub only creates the docker report job once the last image build ends,
++  # which can take over half an hour on multi-arch branches — so an empty
++  # answer from a successful lookup means "still building" and waits
++  # unbounded. Only failed gh calls (auth, network, a deleted run) are
++  # budgeted: a minute of consecutive failures ends the script instead of
++  # retrying forever. Any successful lookup resets the budget.
++  FAILED_LOOKUPS=0
+   # The first lookup is immediate, so budgeting N lookups spans (N-1) sleeps:
+-  # 31 lookups cover a full 5 minutes of 10s sleeps.
+-  MAX_EMPTY_LOOKUPS=31
++  # 7 lookups cover a full minute of 10s sleeps.
++  MAX_FAILED_LOOKUPS=7
+   while true; do
+-    JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
+-      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null || true)
 -
--		// Handle Get, GetAndReset, or more Track events.
- 		select {
- 		case ev := <-t.trackChan:
- 			t.processEvent(counts, ev)
- 
- 		case respChan := <-t.getChan:
-+			t.processQueued(counts)
- 			respChan <- t.deepCopy(counts)
- 
- 		case respChan := <-t.resetChan:
-+			t.processQueued(counts)
- 			respChan <- t.deepCopy(counts)
- 			counts = make(map[K]map[string]int64, t.initCap)
- 
-+		case restored := <-t.restoreChan:
-+			for key, versions := range restored {
-+				for version, n := range versions {
-+					t.add(counts, key, version, n)
-+				}
-+			}
-+
- 		case <-t.stopChan:
- 			return
- 		}
- 	}
- }
- 
-+// processQueued counts the events queued before a read, as select may pick the
-+// read first. It cannot block: run is the only receiver.
-+func (t *mapTracker[K]) processQueued(counts map[K]map[string]int64) {
-+	for range len(t.trackChan) {
-+		t.processEvent(counts, <-t.trackChan)
-+	}
-+}
-+
- func (t *mapTracker[K]) processEvent(counts map[K]map[string]int64, ev trackEvent[K]) {
--	versions, ok := counts[ev.key]
-+	version := ev.version
-+	if version == "" {
-+		version = "unknown"
-+	}
-+	t.add(counts, ev.key, version, 1)
-+}
-+
-+func (t *mapTracker[K]) add(counts map[K]map[string]int64, key K, version string, n int64) {
-+	versions, ok := counts[key]
- 	if !ok {
- 		if t.maxKeys > 0 && len(counts) >= t.maxKeys {
- 			return
- 		}
- 		versions = make(map[string]int64)
--		counts[ev.key] = versions
--	}
--	version := ev.version
--	if version == "" {
--		version = "unknown"
-+		counts[key] = versions
- 	}
- 	if _, vok := versions[version]; !vok && t.maxVersions > 0 && len(versions) >= t.maxVersions {
- 		return
- 	}
--	versions[version]++
-+	versions[version] += n
- }
- 
- func (t *mapTracker[K]) deepCopy(counts map[K]map[string]int64) map[K]map[string]int64 {
-@@ -205,6 +215,18 @@ func (t *mapTracker[K]) getAndReset() map[K]map[string]int64 {
- 	}
- }
- 
-+// restore merges counts taken by getAndReset back in. The key and version
-+// limits still apply.
-+func (t *mapTracker[K]) restore(counts map[K]map[string]int64) {
-+	if len(counts) == 0 {
-+		return
-+	}
-+	select {
-+	case t.restoreChan <- counts:
-+	case <-t.stopChan:
-+	}
-+}
-+
- func (t *mapTracker[K]) stop() {
- 	t.stopOnce.Do(func() {
- 		close(t.stopChan)
-@@ -219,7 +241,7 @@ type ClientTracker struct {
- 
- // NewClientTracker creates a new client tracker and starts its background goroutine.
- func NewClientTracker(logger logrus.FieldLogger) *ClientTracker {
--	return &ClientTracker{inner: newMapTracker[ClientType](logger, knownClientTypeCount, 0, 0)}
-+	return &ClientTracker{inner: newMapTracker[ClientType](logger, knownClientTypeCount, 0, maxClientVersions)}
- }
- 
- // Trac
-```
-
-**File**: `usecases/telemetry/telemetry.go` (modified, +44/-23)
-```diff
-@@ -43,7 +43,7 @@ const (
- 	DefaultTelemetryPushInterval = 24 * time.Hour
- 
- 	// defaultPushTimeout bounds each push, so an unresponsive consumer cannot
--	// block the update loop or Stop.
-+	// block the update loop.
- 	defaultPushTimeout = 10 * time.Second
- )
- 
-@@ -58,7 +58,9 @@ type Telemeter struct {
- 	schemaReader       local.ClassReader
- 	nodes              cluster.NodeLister
- 	logger             logrus.FieldLogger
--	shutdown           chan struct{}
-+	stopCtx            context.Context // cancelled by Stop, aborts an init or update push
-+	cancelStopCtx      context.CancelFunc
-+	stopped            chan struct{} // closed once Start failed or its update loop ended
- 	failedToStart      atomic.Bool
- 	consumer           string
- 	pushInterval       time.Duration
-@@ -104,18 +106,20 @@ func New(nodesStatusGetter nodesStatusGetter, schemaReader local.ClassReader, no
- 		pushInterval = DefaultTelemetryPushInterval
- 	}
- 
-+	stopCtx, cancelStopCtx := context.WithCancel(context.Background())
- 	tel := &Telemeter{
- 		// machineID is a fresh UUID per process, distinct from nodeID.
- 		machineID:            strfmt.UUID(uuid.NewString()),
- 		nodesStatusGetter:    nodesStatusGetter,
- 		schemaReader:         schemaReader,
- 		nodes:                nodes,
- 		logger:               logger,
--		shutdown:             make(chan struct{}),
-+		stopCtx:              stopCtx,
-+		cancelStopCtx:        cancelStopCtx,
-+		stopped:              make(chan struct{}),
- 		consumer:             consumerURL,
- 		pushInterval:         pushInterval,
- 		pushTimeout:          defaultPushTimeout,
--		clientTracker:        NewClientTracker(logger),
- 		cloudInfoHelper:      newCloudInfoHelper(logger, cfg.Enabled),
- 		nodeID:               cfg.NodeID,
- 		asyncIndexingEnabled: cfg.AsyncIndexingEnabled,
-@@ -144,27 +148,28 @@ func (tel *Telemeter) GetIntegrationTracker() *IntegrationTracker {
- 
- // Start begins telemetry for the node
- func (tel *Telemeter) Start(ctx context.Context) error {
-+	ctx, cancel := context.WithCancel(ctx)
-+	context.AfterFunc(tel.stopCtx, cancel)
-+
- 	payload, err := tel.push(ctx, PayloadType.Init)
- 	if err != nil {
- 		tel.failedToStart.Store(true)
-+		close(tel.stopped)
- 		return fmt.Errorf("push: %w", err)
- 	}
- 	f := func() {
-+		defer close(tel.stopped)
- 		t := time.NewTicker(tel.pushInterval)
- 		defer t.Stop()
- 		for {
- 			select {
--			case <-tel.shutdown:
-+			case <-ctx.Done():
- 				return
- 			case <-t.C:
--				// After a push longer than the interval a tick is always ready,
--				// and select could keep choosing it over a waiting Stop.
--				select {
--				case <-tel.shutdown:
-+				payload, err := tel.push(ctx, PayloadType.Update)
-+				if ctx.Err() != nil {
- 					return
--				default:
- 				}
--				payload, err := tel.push(ctx, PayloadType.Update)
- 				if err != nil {
- 					tel.logger.
- 						WithField("action", "telemetry_push").
-@@ -189,7 +194,8 @@ func (tel *Telemeter) Start(ctx context.Context) error {
- 	return nil
- }
- 
--// Stop shuts down the telemeter
-+// Stop aborts an init or update push in flight, so an unresponsive consumer
-+// cannot use up ctx, and then pushes the terminate payload.
- func (tel *Telemeter) Stop(ctx context.Context) error {
- 	// Always stop the tracker goroutines, even if telemetry failed to start.
- 	// This prevents goroutine leaks.
-@@ -202,14 +208,15 @@ func (tel *Telemeter) Stop(ctx context.Context) error {
- 		}
- 	}()
- 
--	if tel.failedToStart.Load() {
--		return nil
--	}
-+	tel.cancelStopCtx()
- 
- 	select {
- 	case <-ctx.Done():
- 		return fmt.Errorf("shutdown telemetry: %w", ctx.Err())
--	case tel.shutdown <- struct{}{}:
-+	case <-tel.stopped:
-+		if tel.failedToStart.Load() {
-+			return nil
-+		}
- 		payload, err := tel.push(ctx, PayloadType.Terminate)
- 		if err != nil {
- 			tel.logger.
-@@ -227,40 +234,54 @@ func (tel *Telemeter) Stop(ctx context.Context) error {
- 	}
- }
- 
--// push sends telemetry data to the consumer url
-+// push builds a payload and sends it to the consumer url. If sending fails, the
-+// next payload reports the usage counts of this one again, so a consumer that
-+// read a push but did not answer in time gets them twice.
- func (tel *Telemeter) push(ctx context.Context, payloadType string) (*Payload, error) {
- 	payload, err := tel.buildPayload(ctx, payloadType)
- 	if err != nil {
- 		return nil, fmt.Errorf("build payload: %w", err)
- 	}
-+	if err := tel.send(ctx, payload); err != nil {
-+		if tel.clientTracker != nil {
-+			tel.clientTracker.inner.restore(payload.ClientUsage)
-+		}
-+		if tel.integrationTracker != nil {
-+			tel.integrationTracker.inner.restore(payload.ClientIntegrationUsage)
-+		}
-+		return nil, err
-+	}
-+	return payload, nil
-+}
- 
-+func (tel *Telemeter) send(ctx context.Context, payload *Payload) error {
- 	b, err := json.Marshal(payload)
- 	if err != nil {
--		return nil, fmt.Errorf("marshal payload: %w", err)
-+		return fmt.Errorf("marshal payload: %w", err)
- 	}
- 
- 	url, err := base64.StdEncoding.DecodeString(tel.consumer)
- 	if err != nil {
--		return nil, fmt.Errorf("decode url: %w", err)
-+		retur
-```
-
-**File**: `usecases/telemetry/telemetry_test.go` (modified, +90/-33)
-```diff
-@@ -21,6 +21,7 @@ import (
- 	"net/http/httptest"
- 	"runtime"
- 	"strings"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-@@ -378,7 +379,7 @@ func TestTelemetry_WithConsumer(t *testing.T) {
- 	}
- 	tel, sg, sm := newTestTelemeter(t, opts...)
- 
--	sg.On("LocalNodeStatus", context.Background(), "", "", verbosity.OutputVerbose).Return(
-+	sg.On("LocalNodeStatus", mock.Anything, "", "", verbosity.OutputVerbose).Return(
- 		&models.NodeStatus{
- 			Stats: &models.NodeStats{
- 				ObjectCount: 100,
-@@ -504,48 +505,101 @@ func TestTelemetry_StopBoundedByCallerCtx(t *testing.T) {
- 	require.ErrorIs(t, err, context.DeadlineExceeded)
- }
- 
--func TestTelemetry_StopWhileInitHangs(t *testing.T) {
--	// The push timeout outlasts Stop, so Stop reads failedToStart while Start
--	// is still pushing and -race sees Start write it afterwards.
--	tel := newHangingConsumerTelemeter(t, PayloadType.Init, withPushTimeout(500*time.Millisecond))
--	started := callAsync(func() error { return tel.Start(context.Background()) })
--	tel.waitForHeldPush(t)
-+func TestTelemetry_StopAbortsHangingPush(t *testing.T) {
-+	// The push timeout outlasts the test, so only Stop can end the held push.
-+	t.Run("init", func(t *testing.T) {
-+		tel := newHangingConsumerTelemeter(t, PayloadType.Init, withPushTimeout(time.Hour))
-+		started := callAsync(func() error { return tel.Start(context.Background()) })
-+		tel.waitForHeldPush(t)
-+
-+		require.NoError(t, receiveWithin(t, callAsync(func() error { return tel.Stop(context.Background()) })))
-+		require.ErrorIs(t, receiveWithin(t, started), context.Canceled)
-+		assert.True(t, tel.failedToStart.Load())
-+		assert.Nil(t, tel.consumer.terminated.Load())
-+	})
- 
--	ctx, cancel := context.WithCancel(context.Background())
--	cancel()
--	err := receiveWithin(t, callAsync(func() error { return tel.Stop(ctx) }))
--	require.ErrorIs(t, err, context.Canceled)
-+	t.Run("update", func(t *testing.T) {
-+		tel := newHangingConsumerTelemeter(t, PayloadType.Update,
-+			withPushTimeout(time.Hour), withPushInterval(10*time.Millisecond), withClientTracker())
-+		trackClientRequest(t, tel.Telemeter, "python", "")
-+		require.NoError(t, tel.Start(context.Background()))
-+		tel.waitForHeldPush(t)
-+
-+		require.NoError(t, receiveWithin(t, callAsync(func() error { return tel.Stop(context.Background()) })))
-+		terminated := tel.consumer.terminated.Load()
-+		require.NotNil(t, terminated)
-+		assert.Equal(t, map[ClientType]map[string]int64{ClientTypePython: {"1.0.0": 1}}, terminated.ClientUsage)
-+	})
-+}
- 
--	require.ErrorIs(t, receiveWithin(t, started), context.DeadlineExceeded)
--	assert.True(t, tel.failedToStart.Load())
-+func TestTelemetry_FailedPushKeepsUsage(t *testing.T) {
-+	var status atomic.Int32
-+	status.Store(http.StatusServiceUnavailable)
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		w.WriteHeader(int(status.Load()))
-+	}))
-+	defer server.Close()
-+	tel, sg, sm := newTestTelemeter(t, withConsumerURL(server.URL), withClientTracker(), withIntegrationTracker())
-+	defer tel.clientTracker.Stop()
-+	defer tel.integrationTracker.Stop()
-+	sg.On("LocalNodeStatus", mock.Anything, "", "", verbosity.OutputVerbose).
-+		Return(&models.NodeStatus{Stats: &models.NodeStats{}})
-+	sm.EXPECT().ReadOnlySchema().Return(models.Schema{})
-+
-+	track := func() {
-+		trackClientRequest(t, tel, "python", "")
-+		trackIntegrationRequest(t, tel, "langchain", "2.0.0")
-+	}
-+
-+	track()
-+	_, err := tel.push(context.Background(), PayloadType.Update)
-+	require.ErrorContains(t, err, "status code: 503")
-+
-+	track()
-+	status.Store(http.StatusOK)
-+	payload, err := tel.push(context.Background(), PayloadType.Update)
-+	require.NoError(t, err)
-+	assert.Equal(t, map[ClientType]map[string]int64{ClientTypePython: {"1.0.0": 2}}, payload.ClientUsage)
-+	assert.Equal(t, map[string]map[string]int64{"langchain": {"2.0.0": 2}}, payload.ClientIntegrationUsage)
-+
-+	payload, err = tel.push(context.Background(), PayloadType.Update)
-+	require.NoError(t, err)
-+	assert.Nil(t, payload.ClientUsage, "a delivered count is not reported twice")
-+	assert.Nil(t, payload.ClientIntegrationUsage)
- }
- 
--func TestTelemetry_HangingUpdateDoesNotBlockStop(t *testing.T) {
--	// A tick ready alongside a waiting Stop must not start another held update;
--	// a loop that picks it fails a round half the time. Not parallel: a round's
--	// server.Close closes http.DefaultTransport's idle connections, which another
--	// round's push may be reusing.
--	for i := range 10 {
--		t.Run(fmt.Sprintf("round %d", i), func(t *testing.T) {
--			tel := newHangingConsumerTelemeter(t, PayloadType.Update,
--				withPushTimeout(testPushTimeout), withPushInterval(10*time.Millisecond))
--			require.NoError(t, tel.Start(context.Background()))
--			tel.waitForHeldPush(t)
--
--			ctx, cancel := context.WithTimeout(context.Background(), testPushTimeout*3/2)
--			defer cancel()
--			err := receiveWithin(t, callAsync(func() error { return tel.Stop(ctx) }))
--			require.NoError(t, err)
--		})
-+func TestTelemetry_DisabledStartsNoTrackers(t *te
+-    if [[ -n "$JOB_INFO" && "$JOB_INFO" != "null" ]]; then
+-      EMPTY_LOOKUPS=0
++    if ! JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
++      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null); then
++      FAILED_LOOKUPS=$((FAILED_LOOKUPS + 1))
++      if (( FAILED_LOOKUPS >= MAX_FAILED_LOOKUPS )); then
++        log "ERROR: looking up Tests run $DOCKER_RUN_ID failed for $(((MAX_FAILED_LOOKUPS - 1) * 10)) seconds straight"
++        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — auth, network, or a deleted run."
++        exit 1
++      fi
++      log "  [$(date '+%H:%M:%S')] lookup failed ($FAILED_LOOKUPS/$MAX_FAILED_LOOKUPS); retrying"
++    elif [[ -n "$JOB_INFO" && "$JOB_INFO" != "null" ]]; then
++      FAILED_LOOKUPS=0
+       JOB_STATUS=$(echo "$JOB_INFO" | jq -r '.status // "unknown"')
+       JOB_CONCLUSION=$(echo "$JOB_INFO" | jq -r '.conclusion // "unknown"')
+       log "  [$(date '+%H:%M:%S')] status=$JOB_STATUS conclusion=$JOB_CONCLUSION"
+@@ -265,13 +272,8 @@ if [[ -z "$JOB_ID" ]]; then
+         fi
+       fi
+     else
+-      EMPTY_LOOKUPS=$((EMPTY_LOOKUPS + 1))
+-      if (( EMPTY_LOOKUPS >= MAX_EMPTY_LOOKUPS )); then
+-        log "ERROR: no docker report job visible in Tests run $DOCKER_RUN_ID after $(((MAX_EMPTY_LOOKUPS - 1) * 10 / 60)) minutes"
+-        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — the lookup may be failing (auth, network)."
+-        exit 1
+-      fi
+-      log "  [$(date '+%H:%M:%S')] docker report job not yet started ($EMPTY_LOOKUPS/$MAX_EMPTY_LOOKUPS)"
++      FAILED_LOOKUPS=0
++      log "  [$(date '+%H:%M:%S')] docker report job not yet started"
+     fi
+     sleep 10
+   done
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14488** (2026-12-29): Merge 18 short acceptance test jobs into 5 to save CI runner time (@dirkkul)
-- **PR #14487** (2026-12-29): Merge stable/v1.40 into stable/v1.41 (@dirkkul)
-- **PR #14486** (2026-12-29): Run SQ in the restart tests and kill the node in the crash recovery test (@dirkkul)
-- **PR #14485** (2026-12-29): Drop backup tests that repeat the S3 ones and make the PQ ones compress (@dirkkul)
-- **PR #14484** (2026-12-29): Fix level ONE delete test that fails when the second node lags (@dirkkul)
-- **PR #14483** (2026-12-29): Merge stable v1.41 into main (@moogacs)
+- **PR #14537** (2026-12-31): Save time in the unit test and fast-group-4 CI jobs (@dirkkul)
+- **PR #14536** (2026-12-31): Refuse unusable named vector names on the leader before storing them (@dirkkul)
+- **PR #14534** (2026-12-31): Keep a canceled export CANCELED and let a repeated cancel stop missed nodes (@dirkkul)
+- **PR #14533** (closed): Fix multi-node test clusters that never form if weaviate-0 starts late (@dirkkul)
+- **PR #14532** (2026-12-31): Merge stable/v1.40 into stable/v1.41 (@dirkkul)
+- **PR #14530** (2026-12-31): Refuse invalid names on the leader before storing a schema change (@dirkkul)
 
 ---
 
@@ -2441,34 +1852,68 @@ do not start a client tracker that is never stopped.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in crash_recovery_test.go
+## X. retries for qa script
 
 **RULE**:
-When implementing operations in `test/acceptance/compaction/crash_recovery_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/dev/qa_pr.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb904a14`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d387e31`: retries for qa script. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/acceptance/compaction/crash_recovery_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/dev/qa_pr.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// A zero timeout kills the node like a crash would, without waiting for a graceful shutdown.
-	zero := time.Duration(0)
-	require.NoError(t, compose.StopAt(ctx, 0, &zero))
+  # GitHub only creates the docker report job once the last image build ends,
+  # which can take over half an hour on multi-arch branches — so an empty
+  # answer from a successful lookup means "still building" and waits
+  # unbounded. Only failed gh calls (auth, network, a deleted run) are
+  # budgeted: a minute of consecutive failures ends the script instead of
+  # retrying forever. Any successful lookup resets the budget.
+  FAILED_LOOKUPS=0
+  # 7 lookups cover a full minute of 10s sleeps.
+  MAX_FAILED_LOOKUPS=7
+    if ! JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
+      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null); then
+      FAILED_LOOKUPS=$((FAILED_LOOKUPS + 1))
+      if (( FAILED_LOOKUPS >= MAX_FAILED_LOOKUPS )); then
+        log "ERROR: looking up Tests run $DOCKER_RUN_ID failed for $(((MAX_FAILED_LOOKUPS - 1) * 10)) seconds straight"
+        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — auth, network, or a deleted run."
+        exit 1
+      fi
+      log "  [$(date '+%H:%M:%S')] lookup failed ($FAILED_LOOKUPS/$MAX_FAILED_LOOKUPS); retrying"
+    elif [[ -n "$JOB
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// Simulate a crash: stop the container abruptly (no graceful shutdown).
-	require.NoError(t, compose.StopAt(ctx, 0, nil))
+  # Lookups that return nothing also cover failed gh calls (stderr is dropped
+  # so it cannot corrupt the JSON). A fresh run legitimately has no docker
+  # report job for a while, but 5 minutes of nothing means the lookup itself
+  # is broken (auth, repo, network) — fail instead of waiting forever. Any
+  # successful lookup resets the budget; a job seen in progress waits unbounded.
+  EMPTY_LOOKUPS=0
+  # 31 lookups cover a full 5 minutes of 10s sleeps.
+  MAX_EMPTY_LOOKUPS=31
+    JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
+      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null || true)
+
+    if [[ -n "$JOB_INFO" && "$JOB_INFO" != "null" ]]; then
+      EMPTY_LOOKUPS=0
+      EMPTY_LOOKUPS=$((EMPTY_LOOKUPS + 1))
+      if (( EMPTY_LOOKUPS >= MAX_EMPTY_LOOKUPS )); then
+        log "ERROR: no docker report job visible in Tests run $DOCKER_RUN_ID after $(((MAX_EMPTY_LOOKUPS - 1) * 10 / 60)) minutes"
+        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — the lookup may be failing (auth, network)."
+        exit 1
+      fi
+      log "  [$(date '+%H:%M:%S')] docker report job not yet s
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb904a14` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d387e31` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

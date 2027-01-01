@@ -23388,3 +23388,6 @@
 | `CYCLE-20270101-ZAZL` | `2027-01-01T14:49:15.873Z` | `oracomputing/Inkling-2-Mini-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | Yes (`5d16f245...`) |
 | `CYCLE-20270101-ZBCQ` | `2027-01-01T14:49:16.346Z` | `typicode/kachi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16979` | Yes (`0ad1fc21...`) |
 | `CYCLE-20270101-ZP0H` | `2027-01-01T14:49:34.049Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16980` | Yes (`3436d20f...`) |
+| `CYCLE-20270101-L9L7` | `2027-01-01T15:06:20.491Z` | `alesha-pro/Looped-Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md` | Yes (`f97c8059...`) |
+| `CYCLE-20270101-LBX9` | `2027-01-01T15:06:23.518Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16981` | Yes (`229c86d6...`) |
+| `CYCLE-20270101-LLBM` | `2027-01-01T15:06:35.698Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16982` | Yes (`acfefa8b...`) |

@@ -23421,3 +23421,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf` | `https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2027-01-01T14:49:15.887Z |
 | `learn-github-typicode-kachi` | `https://github.com/typicode/kachi` | `811d3adc` | Multi-dimensional audit evidence | 2027-01-01T14:49:16.353Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `7a08f5c1` | Multi-dimensional audit evidence | 2027-01-01T14:49:34.056Z |
+| `learn-huggingface-alesha-pro-looped-qwen3-8-flash-next` | `https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next` | `hf-alesha-` | Multi-dimensional audit evidence | 2027-01-01T15:06:20.498Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `54b31e9b` | Multi-dimensional audit evidence | 2027-01-01T15:06:23.525Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `9ff0b032` | Multi-dimensional audit evidence | 2027-01-01T15:06:35.705Z |

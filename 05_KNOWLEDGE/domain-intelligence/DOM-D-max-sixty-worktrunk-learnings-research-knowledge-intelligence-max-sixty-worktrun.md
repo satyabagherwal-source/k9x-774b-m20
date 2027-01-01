@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T15:08:20.274Z",
+  "timestamp": "2027-01-01T15:06:41.138Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-max-sixty-worktrunk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [max-sixty-worktrunk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T15:08:20.274Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T15:06:41.138Z`  
 > **Learning ID**: `LEARN-EVO-max-sixty-worktrunk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from max-sixty-worktrunk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `14f42f3f`  
+> **Source Version**: `54b31e9b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T15:07:58.468Z  
+> **Timestamp**: 2027-01-01T15:06:21.519Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T15:07:58.462Z  
+> **Harvest Timestamp**: 2027-01-01T15:06:21.513Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13193 stars
+- **Stars / Engagement**: 13233 stars
 
 ---
 
@@ -797,9 +797,9 @@ impl HookOptions {
 //! # Log layout invariant
 //!
 //! Inside `wt_logs_dir()`, top-level *files* are shared logs (`commands.jsonl*`,
-//! `internal-*.log`, `trace.log`, `trace.jsonl`, `subprocess.log`,
-//! `diagnostic.md`) and top-level *directories* are per-branch log trees
-//! (`{branch}/{source|internal}/{hook-type}/{name}.log`).
+//! `hook-failures.jsonl`, `internal-*.log`, `trace.log`, `trace.jsonl`,
+//! `subprocess.log`, `diagnostic.md`) and top-level *directories* are
+//! per-branch log trees (`{branch}/{source|internal}/{hook-type}/{name}.log`).
 //! Categorization
 //! relies on this file-vs-directory distinction: new top-level shared entries
 //! must remain files. If a future category needs multiple files, it should live
@@ -972,7 +972,7 @@ fn list_trash_entries(repo: &Repository) -> anyhow::Result<Vec<TrashEntry>> {
     }
 
     let mut out: Vec<TrashEntry> = std::fs::read_dir(&trash_dir)?
-        .filter_map(|entry
+   
 ```
 
 ### Core Architecture Module: `src/commands/hook_announcement.rs`
@@ -1488,6 +1488,284 @@ pub fn run_hook(
     // `config` isn't in hand here, so let the repository supply its c
 ```
 
+### Core Architecture Module: `src/commands/hook_failures.rs`
+```
+//! Pending background hook failure notices.
+//!
+//! Background `post-*` hooks run detached through [`super::run_pipeline()`]. When
+//! a step fails, the runner writes its diagnostic to `runner.log`, which
+//! nothing reads back unless the user opens the logs by hand. This module
+//! appends a structured record to `<wt-logs>/hook-failures.jsonl` on failure
+//! and drains it before the next interactive `wt` command runs so failures
+//! surface automatically.
+//!
+//! # Concurrency and isolation
+//!
+//! - **Append-only writes**: [`record_hook_failure`] opens
+//!   `hook-failures.jsonl` via [`worktrunk::utils::open_log_file`] (`0o600` on
+//!   Unix) and writes each JSON line with a single `write_all`, matching
+//!   `commands.jsonl`.
+//! - **Claim by rename**: the drain renames the file to a per-process name
+//!   before reading it, so a record appended after the claim starts a fresh
+//!   file for the next drain rather than being deleted unread, and concurrent
+//!   drains never print the same batch twice.
+//! - **Fast path**: when no failures are pending (`ENOENT`),
+//!   [`surface_background_hook_failures`] returns after one failed rename.
+//! - **Pre-dispatch drain**: surfacing runs before command dispatch, so
+//!   warnings from an earlier run appear above the current command's output
+//!   and never race hooks the current command spawns.
+
+use std::fs;
+use std::io::Write as _;
+use std::path::{Path, PathBuf};
+
+use ansi_str::AnsiStr as _;
+use color_print::cformat;
+use indexmap::IndexMap;
+use serde::{Deserialize, Serialize};
+use worktrunk::path::format_path_for_display;
+use worktrunk::styling::{eprintln, hint_message, warning_message};
+
+/// Top-level file in `wt_logs_dir()` holding unread background hook failures.
+pub(crate) const HOOK_FAILURES_FILE: &str = "hook-failures.jsonl";
+
+/// One recorded failure from a detached `wt hook run-pipeline` process.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct HookFailure {
+    /// Hook label matching `HookSource::hook_label`
+    /// (e.g. `"post-merge project:clippy"` or `"post-merge project hook"`).
+    pub label: String,
+    /// Plain single-line failure reason (e.g. `"exit code 1"`, `"killed by signal 9"`).
+    pub detail: String,
+    /// Path to the command's own log when the child ran, or `runner.log` when
+    /// setup or spawning failed before execution.
+    pub log_path: PathBuf,
+}
+
+/// Extract a clean, single-line summary from an anyhow error for display in a
+/// hook-failure notice.
+pub(crate) fn first_line_error_detail(error: &anyhow::Error) -> String {
+    let formatted = format!("{error:#}");
+    let stripped = formatted.ansi_strip();
+    stripped
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty())
+        .unwrap_or("unknown error")
+        .to_string()
+}
+
+/// Append one failure record to `<log_dir>/hook-failures.jsonl`.
+///
+/// Best-effort: I/O failures never interfere with hook execution or exit status.
+pub(crate) fn record_hook_failure(log_dir: &Path, failure: &HookFailure) {
+    let Ok(mut line) = serde_json::to_string(failure) else {
+        return;
+    };
+    line.push('\n');
+
+    let Ok(mut file) =
+        worktrunk::utils::open_log_file(log_dir, Path::new(HOOK_FAILURES_FILE), true)
+    else {
+        return;
+    };
+    let _ = file.write_all(line.as_bytes());
+}
+
+/// Drain unread failures from `<log_dir>/hook-failures.jsonl` and print a
+/// warning to stderr when any are present.
+///
+/// No-op inside background hooks (`in_background_hook`) and on warning-suppressed
+/// surfaces (`warnings_suppressed`) so automated callers never swallow notices
+/// meant for the user.
+pub(crate) fn surface_background_hook_failures(log_dir: &Path) {
+    if worktrunk::priority::in_background_hook() || worktrunk::config::warnings_suppressed() {
+        return;
+    }
+    let failures = drain_hook_failures(log_dir);
+    if let Some(rendered) = format_hook_failures(&failures) {
+        eprintln!("{rendered}");
+    }
+}
+
+/// Read and remove `<log_dir>/hook-failures.jsonl`, skipping any corrupt lines.
+fn drain_hook_failures(log_dir: &Path) -> Vec<HookFailure> {
+    let Some(claimed) = claim_hook_failures(log_dir) else {
+        return Vec::new();
+    };
+    read_claimed_hook_failures(&claimed)
+}
+
+/// Move the pending file to a name only this process reads.
+///
+/// A record a background hook appends after the rename starts a fresh
+/// `hook-failures.jsonl` for the next drain instead of being deleted unread,
+/// and of two concurrent drains only one claims a given batch.
+fn claim_hook_failures(log_dir: &Path) -> Option<PathBuf> {
+    let claimed = log_dir.join(format!(
+        "{HOOK_FAILURES_FILE}.draining-{}",
+        std::process::id()
+    ));
+    fs::rename(log_dir.join(HOOK_FAILURES_FILE), &claimed).ok()?;
+    Some(claimed)
+}
+
+fn read_claimed_hook_failures(claimed: &Path) -> Vec<HookFailure> {
+    let content = fs::read_to_string(claimed).unwrap_or_default();
+    let _ = fs::remove_file(claimed);
+
+    content
+        .lines()
+        .filter_map(|line| serde_json::from_str::<HookFailure>(line).ok())
+        .collect()
+}
+
+struct GroupedFailure {
+    count: usize,
+    detail: String,
+    log_path: PathBuf,
+}
+
+fn format_hook_failures(failures: &[HookFailure]) -> Option<String> {
+    if failures.is_empty() {
+        return None;
+    }
+
+    let mut grouped: IndexMap<&str, GroupedFailure> = IndexMap::new();
+    for failure in failures {
+        grouped
+            .entry(failure.label.as_str())
+            .and_modify(|group| {
+                group.count += 1;
+                group.detail = failure.detail.clone();
+                group.log_path = failure.log_path.clone();
+            })
+            .or_insert_with(|| GroupedFailure {
+                count: 1,
+                detail: failure.detail.clone(),
+                log_path: failure.log_path.clone(),
+            });
+    }
+
+    let blocks: Vec<String> = grouped
+        .into_iter()
+        .map(|(label, group)| {
+            let display_path = format_path_for_display(&group.log_path);
+            let (headline, log_label) = if group.count == 1 {
+                (
+                    cformat!("Background hook <bold>{label}</> failed ({})", group.detail),
+                    "Log",
+                )
+            } else {
+                (
+                    cformat!(
+                        "Background hook <bold>{label}</> failed {} times ({})",
+                        group.count,
+                        group.detail
+                    ),
+                    "Latest log",
+                )
+            };
+            format!(
+                "{}\n{}",
+                warning_message(headline),
+                hint_message(cformat!("{log_label} @ <underline>{display_path}</>"))
+            )
+        })
+        .collect();
+
+    Some(blocks.join("\n"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use insta::assert_snapshot;
+
+    fn sample_failure(label: &str, detail: &str, log_path: &str) -> HookFailure {
+        HookFailure {
+            label: label.to_string(),
+            detail: detail.to_string(),
+            log_path: PathBuf::from(log_path),
+        }
+    }
+
+    #[test]
+    fn drain_fast_paths_absent_and_empty() {
+        let dir = worktrunk::testing::tempdir().unwrap();
+        assert!(drain_hook_failures(dir.path()).is_empty());
+
+        let path = dir.path().join(HOOK_FAILURES_FILE);
+        fs::write(&path, "").unwrap();
+        assert!(drain_hook_failures(dir.path()).is_empty());
+        assert!(!path.exists());
+    }
+
+    #[test]
+    fn record_and_drain_roundtrip_and_skips_corrupt_lines() {
+        let dir = worktrunk::testing::tempdir().unwrap();
+        let first = sample_failure(
+            "post-merge project:clippy",
+            "exit code 1",
+            "/repo/.git/wt/logs/main/project/post-merge/clippy.log",
+        );
+        let second = sample_failure(
+            "post-start user:dev",
+            "exit code 2",
+            "/repo/.git/wt/logs/main/user/post-start/dev.log",
+        );
+
+        record_hook_failure(dir.path(), &first);
+        let path = dir.path().join(HOOK_FAILURES_FILE);
+        fs::OpenOptions::new()
+            .append(true)
+            .open(&path)
+            .unwrap()
+            .write_all(b"not json\n\n")
+            .unwrap();
+        record_hook_failure(dir.path(), &second);
+
+        assert_eq!(drain_hook_failures(dir.path()), vec![first, second]);
+        assert!(!path.exists());
+
+        // Unavailable log directory is ignored without panicking.
+        let blocked = dir.path().join("not-a-directory");
+        fs::write(&blocked, "keep").unwrap();
+        record_hook_failure(&blocked, &sample_failure("a", "exit code 1", "/a.log"));
+        assert_eq!(fs::read_to_string(&blocked).unwrap(), "keep");
+    }
+
+    #[test]
+    fn record_written_during_drain_survives_for_the_next_drain() {
+        let dir = worktrunk::testing::tempdir().unwrap();
+        let earlier = sample_failure("post-merge project:clippy", "exit code 1", "/a.log");
+        let during = sample_failure("post-merge project:build", "exit code 101", "/b.log");
+
+        record_hook_failure(dir.path(), &earlier);
+        let claimed = claim_hook_failures(dir.path()).unwrap();
+        // A background hook failing between the drain's claim and its read.
+        record_hook_failure(dir.path(), &during);
+
+        assert_eq!(read_claimed_hook_failures(&claimed), vec![earlier]);
+        assert!(!claimed.exists());
+        assert_eq!(drain_hook_failures(dir.path()), vec![during]);
+        assert!(fs::read_dir(dir.path()).unwrap().next().is_none());
+    }
+
+    #[test]
+    fn format_single_repeated_and_multiple_failures() {
+        assert!(format_hook_failures(&[]).is_none());
+
+        let single = format_hook_failures(&[sample_failure(
+            "post-merge project:clippy",
+            "exit code 1",
+            "/repo/.git/wt/logs/main/project/post-merge/clippy.log",
+        )])
+        .unwrap();
+        assert_snapshot!(single.ansi_strip(), @"
+        
+```
+
 ### Core Architecture Module: `src/commands/hook_filter.rs`
 ```
 //! Hook filter types for command filtering by source and name.
@@ -1805,218 +2083,6 @@ impl HookPlan {
     /// skipping the rest" rule
 ```
 
-### Core Architecture Module: `src/commands/hooks.rs`
-```
-//! Hook config loading, step preparation, and execution.
-//!
-//! See [`super::hook_announcement`] for the announcement format / grammar that
-//! the background path emits before spawning pipelines.
-//!
-//! # Which `.config/wt.toml` a hook reads
-//!
-//! Every hook resolves its commands from the **invoking** worktree's
-//! `.config/wt.toml` — the worktree `wt` ran in, read from its working tree.
-//! That holds regardless of which worktree the hook is *about*: `post-merge`
-//! runs in the merge target and `post-start` in the newly created worktree,
-//! but both select their commands from the invoking worktree's config — the
-//! same file `wt config show` reads. When the file the user-config
-//! `project-config` template names exists, it replaces every worktree's
-//! `.config/wt.toml`, so all of them select from that one file.
-//!
-//! Two execution models split on whether a state mutation separates the
-//! approval gate from execution.
-//!
-//! **Plan-backed (the TOCTOU-covered set):** `pre-merge`, `post-merge`,
-//! `pre-remove`, `post-remove`, `post-switch`, `pre-start`, `post-start`. A
-//! merge, rebase, removal, or `git worktree add` runs between the gate and
-//! these hooks; a rebase can even rewrite the invoking worktree's own
-//! `.config/wt.toml`, so a second config read could select a command the user
-//! never approved. Each command gate calls `load_project_config()` on the
-//! invoking worktree once, selects the commands, and freezes them into a
-//! [`super::hook_plan::ApprovedHookPlan`]; the executor renders and runs only
-//! that frozen value via [`super::hook_plan::execute_planned_hook`] /
-//! [`super::hook_plan::register_planned`], holding no `ProjectConfig` to
-//! re-derive from. See the [`super::hook_plan`] module spec.
-//!
-//! | Plan-backed hook | Runs in (the anchor) | Gate |
-//! |---|---|---|
-//! | `pre-merge`, `pre-remove`, `post-remove` | the feature/removed worktree | `merge::approve_merge_plan`, `remove::handle_remove_command`'s `approve_remove`, `step::prune::step_prune`'s `build_pessimistic_plan` approval |
-//! | `post-merge`, `post-switch` (after a removal) | the merge/removal destination | the same gates |
-//! | `pre-start`, `post-start`, `post-switch` (on switch) | the new/destination worktree | `worktree::switch::approve_switch_hooks` |
-//!
-//! "Runs in" is the *anchor* — the executor's plan lookup key and render root,
-//! not a config source. `post-remove` is the exception: its anchor (the
-//! removed worktree) is only the plan key, and it runs and renders in the
-//! removal destination. A `pre-start`'s new worktree need not exist when the
-//! gate runs; the config came from the invoking worktree regardless. A
-//! background pipeline anchored on a worktree the command removed is dropped
-//! and reported rather than spawned (see [`report_dropped_pipelines`]); only
-//! `wt merge` reaches that, since it removes `post-commit`'s anchor before the
-//! flush.
-//!
-//! **Invocation-resolved (no gate→exec mutation):** `pre-commit`,
-//! `post-commit`, `pre-switch`, `wt hook <type>`, aliases. They resolve config
-//! from `ctx.repo.load_project_config()` at invocation; manual hooks pass the
-//! loaded configs directly to preparation. Two facts make a re-read safe, and a new
-//! call site must preserve **both**: (1) nothing between the gate and the
-//! executor mutates the worktree `.config/wt.toml`; (2) the executor reads
-//! through the **same `Repository` instance** the gate used —
-//! `load_project_config` reads the working-tree file and memoizes it in a
-//! never-invalidated `OnceCell` (`RepoCache::project_config`), so the
-//! executor's call is a cache hit returning the gate's exact bytes. A
-//! refactor that runs an uncovered executor through a fresh `Repository::at()`
-//! (empty cache) breaks (2) and silently reintroduces the TOCTOU even if (1)
-//! still holds — there is no compile-time guard here, unlike the plan-backed
-//! set. (Aliases get the property structurally instead: the body is frozen
-//! into `AliasEntry` before the gate, like `ApprovedHookPlan`.)
-//!
-//! `ctx.repo` is the invoking worktree — except `wt step commit --branch <b>`,
-//! `wt merge --branch <b>`, and `wt -C <path>` re-root the whole command (the commit, its hooks, and
-//! `ctx.repo` are all `<b>`), so "the invoking worktree" follows them.
-//!
-//! A present-but-malformed config aborts the operation rather than silently
-//! running something else. `WORKTRUNK_PROJECT_CONFIG_PATH` overrides the path
-//! (test isolation); user config (`~/.config/worktrunk/config.toml`) is global
-//! and unaffected.
-
-use crate::commands::command_executor::ForegroundStdin;
-
-use std::path::{Path, PathBuf};
-
-use anyhow::Context;
-use color_print::cformat;
-use worktrunk::HookType;
-use worktrunk::config::{CommandConfig, format_hook_variables};
-use worktrunk::git::{ErrorExt, Repository, WorktrunkError, add_hook_skip_hint};
-use worktrunk::path::format_path_for_display;
-use worktrunk::styling::{
-    eprintln, format_with_gutter, hint_message, info_message, progress_message, verbosity,
-    warning_message,
-};
-
-use super::command_executor::{
-    CommandContext, ForegroundStep, PipelineKind, alias_error_wrapper, execute_pipeline_foreground,
-    hook_error_wrapper, prepare_steps,
-};
-use super::hook_announcement::{SourcedStep, format_pipeline_summary};
-use crate::commands::process::{HookLog, LogTarget, spawn_detached_exec};
-use crate::output::DirectivePassthrough;
-use crate::output::concurrent::render_prefixes;
-
-use super::hook_filter::selected_hook_configs;
-use worktrunk::config::HookSource;
-
-/// Prepare frozen source/config selections without reading configuration.
-pub(crate) fn prepare_selected(
-    entries: &[(HookSource, CommandConfig)],
-    ctx: &CommandContext<'_>,
-    extra_vars: &[(&str, &str)],
-    hook_type: HookType,
-) -> anyhow::Result<Vec<SourcedStep>> {
-    let mut out = Vec::new();
-    for (source, config) in entries {
-        let steps =
-            prepare_steps(config, ctx, extra_vars, hook_type, *source)?.validated(ctx.repo)?;
-        out.extend(steps.into_iter().map(|step| SourcedStep {
-            step,
-            source: *source,
-        }));
-    }
-    Ok(out)
-}
-
-/// Coordinates background hook announcements within a single `wt` command.
-///
-/// The principle: one `◎ Running …` line per command and directory. Sites that
-/// would have individually spawned background hooks instead `register` their
-/// pipelines here, and the command `flush`es once after all phases have been
-/// resolved — every registered hook type sharing a display path ends up on the
-/// same combined announce line, in registration order, with `;` between
-/// clauses (see module spec).
-///
-/// Just-in-time honesty: registration happens at each phase's normal moment,
-/// so if an earlier phase fails (e.g. pre-merge errors before post-merge is
-/// queued), the announce only describes hooks that actually ran. The line is
-/// emitted at `flush`, not at registration time.
-pub struct HookAnnouncer<'a> {
-    pending: Vec<PendingPipeline>,
-    removed_worktrees: Vec<PathBuf>,
-    repo: &'a Repository,
-    show_branch: bool,
-}
-
-/// One registered background hook pipeline, owned so the announcer can outlive
-/// any short-lived `CommandContext`s at the registration site. Background flow
-/// only ever sees hook pipelines, so `hook_type` and `display_path` live on
-/// this struct directly rather than wrapped in a `PipelineKind` variant.
-/// `steps` is non-empty by construction (see [`HookAnnouncer::add_steps`]).
-struct PendingPipeline {
-    worktree_path: PathBuf,
-    branch: Option<String>,
-    hook_type: HookType,
-    display_path: Option<PathBuf>,
-    steps: Vec<SourcedStep>,
-}
-
-impl<'a> HookAnnouncer<'a> {
-    /// `show_branch=true` includes the branch name for disambiguation in batch
-    /// contexts (e.g., prune removing multiple worktrees):
-    /// `Running post-remove for feature: docs (user); post-switch for feature: zellij-tab (user)`
-    pub fn new(repo: &'a Repository, show_branch: bool) -> Self {
-        Self {
-            pending: Vec::new(),
-            removed_worktrees: Vec::new(),
-            repo,
-            show_branch,
-        }
-    }
-
-    /// Register one independent background pipeline per source.
-    /// Grouping here keeps user and project failures and logs separate.
-    pub fn add_steps(
-        &mut self,
-        ctx: &CommandContext<'_>,
-        hook_type: HookType,
-        display_path: Option<&Path>,
-        steps: Vec<SourcedStep>,
-    ) {
-        for steps in into_source_groups(steps) {
-            self.pending.push(PendingPipeline {
-                worktree_path: ctx.worktree_path.to_path_buf(),
-                branch: ctx.branch.map(String::from),
-                hook_type,
-                display_path: display_path.map(Path::to_path_buf),
-                steps,
-            });
-        }
-    }
-
-    /// Prepare and add user+project pipelines for a single hook type, reading
-    /// the project config from `ctx.repo.load_project_config()` — the worktree
-    /// this hook acts on. Used by invocation-resolved `post-commit` hooks,
-    /// where nothing mutates config between approval and execution. The
-    /// plan-backed hooks use [`super::hook_plan::register_planned`] instead.
-    ///
-    /// Each source's steps become an independent pipeline so a user hook
-    /// failure doesn't abort project hooks.
-    pub fn register(
-        &mut self,
-        ctx: &CommandContext<'_>,
-        hook_type: HookType,
-        extra_vars: &[(&str, &str)],
-        display_path: Option<&Path>,
-    ) -> anyhow::Result<()> {
-        let project_config = ctx.repo.load_project_config()?;
-        let user_hooks = ctx.config.hooks(ctx.project_id().as_ref());
-        let selected = selected_hook_configs(
-            user_hooks.get(hook_type),
-            project_config.as_ref().and_then(|c| c.hooks.get(hook_type)),
-            &[],
-        );
-        let flat = prepare_selected(&selected, ctx, extra_vars, hook_type)?;
-        self.add_steps(ctx, hook_type, display_path
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2046,984 +2112,555 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5caab98` (2026-12-29)
-**Commit Message**: Reset wt list drain timeout on progress and render warning after table (#5313)
+### Incident Patch 1: `6d5dd234` (2027-01-01)
+**Commit Message**: refactor(list): remove the per-task timeout classification that can no longer fire (#5350)
 
-Replaces `wt list`'s fixed 120-second wall-clock default drain timeout
-with a 120-second inactivity timeout that resets on every incoming task
-result, and moves the timeout warning below `table_render.render()` so
-progressive table finalization no longer erases it or strands skeleton
-rows in scrollback.
+Removes dead code left by #3615. `TaskError` classified a task failure
+as a timeout when its error chain held an `io::ErrorKind::TimedOut`, and
+`wt list`'s footer then appended "; N tasks timed out". Since #3615
+removed `[list] task-timeout-ms`, no list task bounds its commands. The
+one bounded git call a task can reach is the default-branch `ls-remote`
+in `Repository::default_branch`, and it falls back to local inference
+instead of returning the error. So the classification never fires, and
+the footer count is always zero.
 
-Previously, running `wt list` on a large cold repository (`leaf`, 50
-worktrees and 1,704 branches, 14,232 tasks) hit the 120s cutoff at
-12,827/14,232 tasks while steadily completing tasks with zero stalls;
-`handle_drain_timeout` also ran before `ProgressiveTable::finalize()`,
-so overflow `MoveUp` + `Clear(FromCursorDown)` wiped out the warning and
-hint and left 8 skeleton rows stranded at the top of scrollback. With
-this change, the same cold run finishes all rows in 162.4s, and forced
-timeouts render cleanly below the summary footer with `received/expected
-tasks complete`, `incomplete tasks:`, and a `-vv` hint pointing at
-`trace.log`. Explicit `[list] timeout-ms` budgets keep their silent
-wall-clock truncation semantics.
+This removes `ErrorCause`, `TaskError::is_timeout`, the
+`timed_out_count` plumbing and the footer suffix (94 lines deleted, 17
+added). Task failures still appear in the named warning after the table,
+as before. The collect-phase deadline (`[list] timeout-ms`) is separate:
+it reports through `DrainOutcome::TimedOut` and its own warning, and
+this PR doesn't touch it.
 
-Requested by max-sixty after investigating `wt list` timeouts in `leaf`;
-implemen
+No output changes on any path that can run. The footer unit test now
+covers only the plain case. The `list` unit tests, the 166
+`integration_tests::list` tests, and clippy with `-D warnings` pass
+locally.
 
-**File**: `plugins/worktrunk/skills/worktrunk/reference/troubleshooting.md` (modified, +2/-2)
+Co
+
+**File**: `src/commands/list/collect/mod.rs` (modified, +3/-9)
 ```diff
-@@ -90,11 +90,11 @@ The alias body rendered once at dispatch, baking the variable to the invoking wo
- The timeout warning names the tasks that didn't finish:
- 
- ```
--Listing worktrees timed out after 120s (170 results received); blocked tasks:
-+Listing worktrees timed out after 120s with no progress (170/172 tasks complete); incomplete tasks:
-   <branch>: working-tree diff, working-tree conflict check
- ```
- 
--Both tasks run `git status --porcelain` first. When the named worktree has `core.fsmonitor=true` and its `git fsmonitor--daemon` is wedged, `git status` blocks until the IPC attempt fails (several minutes), and the 120s drain deadline fires first.
-+Both tasks run `git status --porcelain` first. When the named worktree has `core.fsmonitor=true` and its `git fsmonitor--daemon` is wedged, `git status` blocks until the IPC attempt fails (several minutes), and the 120s inactivity timeout fires first.
- 
- Confirm by running `git status` in the affected worktree:
- 
-```
-
-**File**: `skills/worktrunk/reference/troubleshooting.md` (modified, +2/-2)
-```diff
-@@ -90,11 +90,11 @@ The alias body rendered once at dispatch, baking the variable to the invoking wo
- The timeout warning names the tasks that didn't finish:
- 
- ```
--Listing worktrees timed out after 120s (170 results received); blocked tasks:
-+Listing worktrees timed out after 120s with no progress (170/172 tasks complete); incomplete tasks:
-   <branch>: working-tree diff, working-tree conflict check
- ```
- 
--Both tasks run `git status --porcelain` first. When the named worktree has `core.fsmonitor=true` and its `git fsmonitor--daemon` is wedged, `git status` blocks until the IPC attempt fails (several minutes), and the 120s drain deadline fires first.
-+Both tasks run `git status --porcelain` first. When the named worktree has `core.fsmonitor=true` and its `git fsmonitor--daemon` is wedged, `git status` blocks until the IPC attempt fails (several minutes), and the 120s inactivity timeout fires first.
- 
- Confirm by running `git status` in the affected worktree:
- 
-```
-
-**File**: `src/commands/list/collect/mod.rs` (modified, +61/-61)
-```diff
-@@ -173,7 +173,7 @@
- //! std::thread ─► J3 COLLECT_POOL.install(par_bridge) ── work items in queue order,
- //!                                                      each: git subprocess(es) → tx.send
- //! paint Age/Message
--//! W4 drain_results: rx.recv_timeout until every sender drops or the deadline passes
-+//! W4 drain_results: rx.recv_timeout until every sender drops, an explicit budget passes, or inactivity times out
- //! ```
- //!
- //! Nothing between J1's join and the skeleton overlaps with anything else:
-@@ -203,7 +203,7 @@
- //! |------|------|----------------|---------------|
- //! | J1, J2 `rayon::scope` join | `collect()` | collect thread (outside the pool: parked, doesn't steal); scope bodies and spawns run on global-pool workers, which steal while waiting | every spawn returns |
- //! | J3 `install` + `par_bridge` | work-item thread | the spawned `std::thread`; pool workers steal | every item returns |
--//! | W4 channel receive | `drain_results` | collect thread | all senders drop, or the drain deadline |
-+//! | W4 channel receive | `drain_results` | collect thread | all senders drop, an explicit budget (`[list] timeout-ms`), or inactivity timeout |
- //! | `RepoCache` `OnceCell` (`worktrees`, `local_branches`, `remote_branches`, `default_branch`, `project_config`, `resolved_config`, `comparison_base`, `sparse_checkout_paths`, …) | any accessor | any thread that reads a cell while another thread is initializing it (a caller that finds it empty runs the initializer itself) | the running initializer returns |
- //! | `DashMap` entry (`GIT_DIRS`, `WORKTREE_ROOTS`, `commit_tree`, `effective_remote_urls`, …) | per-key accessors | a thread touching the same shard while `or_insert_with` forks under the shard lock | that fork returns |
- //! | `CMD_SEMAPHORE` (32) | `Cmd::run`, `run_concurrently`, `pipe_into` on background threads | the caller | a running command exits (a permit spans one child, or one `run_concurrently` batch) |
-@@ -704,9 +704,6 @@ pub enum ShowConfig {
-     Resolved {
-         show_branches: bool,
-         show_remotes: bool,
--        /// Wall-clock deadline for the collect phase. `None` uses the default
--        /// [`DRAIN_TIMEOUT`](results::DRAIN_TIMEOUT) and shows a warning on timeout.
--        collect_deadline: Option<std::time::Instant>,
-         /// Width used when computing the layout. `None` falls back to the
-         /// terminal width; the picker passes an explicit width because the
-         /// list only gets part of the terminal (the rest is preview).
-@@ -829,10 +826,10 @@ fn format_task_failure(name: &str, kind: TaskKind, message: &str) -> String {
-     rendered
- }
- 
--/// Emit the drain-timeout warning + hint when the default 120s
--/// `DRAIN_TIMEOUT` was hit. No-op for `Complete` outcomes or when an
--/// explicit `collect_deadline` was supplied — those are intentional
--/// truncations the caller controls.
-+/// Emit the drain-timeout warning + hint when the default inactivity
-+/// timeout fired. No-op for `Complete` outcomes or when an explicit
-+/// `collect_deadline` was supplied (`[list] timeout-ms`) — those are
-+/// intentional truncations the caller controls.
- ///
- /// Split out so tests can drive it with a synthetic `DrainOutcome::TimedOut`
- /// without spinning up a real 120s drain.
-@@ -844,36 +841,43 @@ fn handle_drain_timeout(
-     if collect_deadline.is_none()
-         && let DrainOutcome::TimedOut {
-             received_count,
-+            expected_count,
-             items_with_missing,
-         } = drain_outcome
-     {
--        let diag = format_drain_timeout_diag(received_count, &items_with_missing);
-+        let diag = format_drain_timeout_diag(
-+            results::drain_inactivity_timeout(),
-+            received_count,
-+            expected_count,
-+            &items_with_missing,
-+        );
-         emit(warning_message(&diag).to_string());
-         emit(
-             hint_message(cformat!(
--                "A git command likely hung; for details, re-run with <underline>-v</>; for a diagnostic file, re-run with <underline>-vv</>"
-+                "To see which command stalled, re-run with <underline>-vv</>"
-             ))
-             .to_string(),
-         );
+@@ -2168,8 +2168,6 @@ pub fn collect(
+         item.refresh_status_symbols(primary_target);
      }
- }
  
--/// Build the drain-timeout diagnostic shown when the default 120s
--/// `DRAIN_TIMEOUT` is hit. Returns the pre-formatted warning text — the
--/// caller wraps it in `warning_message` and routes through the picker stash
--/// or stderr. Pure so tests can exercise it without spinning up a 120s drain.
-+/// Build the drain-timeout diagnostic shown when the default inactivity
-+/// timeout fires. Returns the pre-formatted warning text — the caller wraps
-+/// it in `warning_message` and routes through the picker stash or stderr.
-+/// Pure so tests can exercise it without spinning up a real 120s drain.
- fn format_drain_timeout_diag(
-+    timeout: std::time::Duration,
-     received_count: usize,
-+    expected_count: usize,
-     items_with_missing: &[MissingResult],
- ) -> String {
-     let mut dia
-```
-
-**File**: `src/commands/list/collect/results.rs` (modified, +143/-40)
-```diff
-@@ -20,26 +20,46 @@ use super::super::model::ListItem;
- use super::execution::ExpectedResults;
- use super::types::{DrainOutcome, MissingResult, TaskError, TaskKind, TaskResult};
- 
--/// Deadline for the entire drain operation. Generous to avoid flaky timeouts
--/// under CI load where process spawning for ~70 work items can be slow.
--pub(super) const DRAIN_TIMEOUT: Duration = Duration::from_secs(120);
+-    let timed_out_count = errors.iter().filter(|e| e.is_timeout()).count();
 -
--/// Stall detection timings used by production callers of `drain_results`.
--pub(super) const STALL_TIMINGS: StallTimings = StallTimings {
--    threshold: Duration::from_secs(5),
--    tick: Duration::from_millis(500),
--};
-+/// Default inactivity timeout for the drain loop when no explicit
-+/// `[list] timeout-ms` budget is set. Resets on every incoming task result,
-+/// so large repositories making steady progress never time out early while a
-+/// hung command still exits with diagnostics after this much silence.
-+pub(super) const DRAIN_INACTIVITY_TIMEOUT: Duration = Duration::from_secs(120);
-+
-+/// Resolve the default inactivity timeout. Tests can override via
-+/// `WORKTRUNK_TEST_DRAIN_INACTIVITY_MS` to exercise the timeout path without
-+/// waiting 120 seconds.
-+pub(super) fn drain_inactivity_timeout() -> Duration {
-+    std::env::var("WORKTRUNK_TEST_DRAIN_INACTIVITY_MS")
-+        .ok()
-+        .and_then(|s| s.parse::<u64>().ok())
-+        .map(Duration::from_millis)
-+        .unwrap_or(DRAIN_INACTIVITY_TIMEOUT)
-+}
- 
--/// Timings controlling `DrainEvent::Stall` emission.
-+/// Timings controlling stall detection and the default inactivity timeout in
-+/// `drain_results`.
- ///
- /// `threshold` is how long the drain waits with no incoming result before
- /// emitting a stall event. `tick` is how often the drain wakes up while idle
- /// to re-check — lower values surface the hint faster at the cost of a few
--/// extra syscalls per second.
-+/// extra syscalls per second. `inactivity_timeout` is the silence bound used
-+/// when the caller supplies no explicit `deadline`.
- #[derive(Debug, Clone, Copy)]
- pub(super) struct StallTimings {
-     pub threshold: Duration,
-     pub tick: Duration,
-+    pub inactivity_timeout: Duration,
-+}
-+
-+impl StallTimings {
-+    fn production() -> Self {
-+        Self {
-+            threshold: Duration::from_secs(5),
-+            tick: Duration::from_millis(500),
-+            inactivity_timeout: drain_inactivity_timeout(),
-+        }
-+    }
- }
- 
- /// Events emitted by `drain_results`. A single callback handles every
-@@ -54,11 +74,11 @@ pub(super) enum DrainEvent<'a> {
-     /// The `reveal_at` deadline passed — fires exactly once. `wt list` uses
-     /// this to promote blank placeholders to the `·` loading indicator.
-     Reveal { items: &'a [ListItem] },
--    /// No results for at least `STALL_TIMINGS.threshold`. `pending_count`
-+    /// No results for at least `StallTimings::threshold`. `pending_count`
-     /// is the total number of expected-but-not-yet-received results
-     /// (includes both queued and running tasks); `first_kind` / `first_name`
-     /// identify one of them deterministically. Fires repeatedly (each
--    /// `STALL_TIMINGS.tick`) while stalled.
-+    /// `StallTimings::tick`) while stalled.
-     Stall {
-         pending_count: usize,
-         first_kind: TaskKind,
-@@ -96,24 +116,28 @@ fn pick_pending_hint<'a>(
- /// The `on_result` callback fires after each result so progressive mode can
- /// refresh the live table; buffered mode passes a no-op.
- ///
--/// Uses a caller-provided `deadline` to cap wall-clock time. When the deadline
--/// is reached, returns `DrainOutcome::TimedOut` with diagnostic info.
-+/// Uses an optional caller-provided `deadline` to cap total wall-clock time
-+/// (`[list] timeout-ms`). When `deadline` is `None`, bounds the drain by an
-+/// inactivity window (`DRAIN_INACTIVITY_TIMEOUT`) that resets whenever a task
-+/// result arrives. When either fires, returns `DrainOutcome::TimedOut` with
-+/// diagnostic info.
- ///
- /// Errors are collected in the `errors` vec for display after rendering. No
- /// defaults are applied — an errored field stays `None`, so the renderer
- /// shows its standard placeholder and the gate that reads it in
- /// `refresh_status_symbols` stays unresolved.
- ///
- /// Callers decide how to handle timeout:
--/// - `collect()`: Shows user-facing diagnostic (interactive command)
-+/// - `collect()`: Shows user-facing diagnostic for inactivity timeouts
-+///   (interactive command); silent for explicit `Some(deadline)` budgets
- /// - `populate_item()`: Logs silently (used by statusline)
- #[allow(clippy::too_many_arguments)]
- pub(super) fn drain_results(
-     rx: chan::Receiver<Result<TaskResult, TaskError>>,
-     items: &mut [ListItem],
-     errors: &mut Vec<TaskError>,
-     expected_results: &ExpectedResults,
--    deadline: Instant,
-+    deadline: Option<Instant>,
-     integration_target: Option<&str>,
-     on_event: impl FnMut(DrainEvent<'_>),
-     reveal_at: Option<Instant>,
-@@ -125,21 +149,21 @@ pub(super) fn drain_results(
-     
-```
-
-**File**: `src/commands/list/collect/types.rs` (modified, +2/-0)
-```diff
-@@ -187,6 +187,8 @@ pub(super) enum DrainOutcome {
-     TimedOut {
-         /// Number of task results received before timeout
-         received_count: usize,
-+        /// Total number of task results expected
-+        expected_count: usize,
-         /// Items with missing results
-         items_with_missing: Vec<MissingResult>,
-     },
-```
-
-**File**: `src/commands/list/model/status_symbols.rs` (modified, +1/-2)
-```diff
-@@ -184,8 +184,7 @@
- //!
- //! # Timeout behavior
- //!
--//! When the drain deadline fires (`wt switch` picker budget,
--//! `[list].timeout-ms`):
-+//! When the drain deadline fires (`[list].timeout-ms`):
- //!
- //! 1. Each position's last-known state is displayed: resolved positions show
- //!    their symbol; unresolved positions show `·`.
-```
-
-**File**: `src/commands/picker/mod.rs` (modified, +6/-7)
-```diff
-@@ -1619,7 +1619,6 @@ impl PipelineFactory {
-                     collect::ShowConfig::Resolved {
-                         show_branches,
-                         show_remotes,
--                        collect_deadline: None,
-                         list_width: Some(skim_list_width),
-                         progressive_handler: Some(bg_handler),
-                     },
-@@ -1903,8 +1902,8 @@ pub fn handle_picker(
- 
-     // Progressive rendering means the picker never blocks waiting for
-     // collect — so there's no UI-freeze budget to bound. The drain runs
--    // until its results channel closes or the fallback DRAIN_TIMEOUT
--    // (120s) fires.
-+    // until its results channel closes or the fallback inactivity timeout
-+    // (`DRAIN_INACTIVITY_TIMEOUT`, 120s of silence) fires.
- 
-     // Lay the table out at full terminal width regardless of the preview
-     // layout. With the preview shown (Right), skim splits the screen and renders
-@@ -2264,10 +2263,10 @@ pub fn handle_picker(
-     // as it mutates rows in place.
-     //
-     // Don't join `collect_handle` after skim exits: drain may still be running
--    // network tasks, and joining would block exit for up to DRAIN_TIMEOUT
--    // (120s). Process exit terminates the bg thread; everything it started is
--    // read-only, and the cancellation below stops the subprocesses it spawned,
--    // which process exit does not.
-+    // network tasks, and joining would block exit until they finish or the
-+    // inactivity timeout fires. Process exit terminates the bg thread;
-+    // everything it started is read-only, and the cancellation below stops the
-+    // subprocesses it spawned, which process exit does not.
-     let output = run_skim(options, rx, &render_tx);
-     drop(collect_handle);
-     // Same rationale as `collect_handle`: don't join — the forge call may still be
-```
-
-**File**: `tests/integration_tests/list_progressive.rs` (modified, +84/-0)
-```diff
-@@ -153,6 +153,90 @@ command = 'cat >/dev/null; while [ -e "$WORKTRUNK_TEST_SUMMARY_GATE" ]; do sleep
-     assert!(output.contains("Showing 2 worktrees"));
- }
- 
-+/// On an inactivity timeout, progressive `wt list` must finalize the table
-+/// *before* emitting the timeout warning so `finalize()` neither erases the
-+/// warning nor shifts cursor-up math (stranding skeleton rows in overflow mode).
-+#[test]
-+fn test_list_progressive_timeout_renders_after_table() {
-+    let mut repo = TestRepo::standard_main_only();
-+    for i in 1..=5 {
-+        repo.add_worktree(&format!("clean-{i}"));
-+    }
-+    std::fs::write(repo.root_path().join("file.txt"), "changed\n").unwrap();
-+    repo.write_test_config(
-+        r#"
-+[list]
-+columns = ["branch", "summary"]
-+
-+[commit.generation]
-+command = 'cat >/dev/null; while [ -e "$WORKTRUNK_TEST_SUMMARY_GATE" ]; do sleep 0.05; done; echo Update content'
-+"#,
-+    );
-+
-+    let gate = tempfile::NamedTempFile::new_in(repo.home_path()).unwrap();
-+    let mut env = repo.test_env_vars();
-+    env.push((
-+        "WORKTRUNK_TEST_SUMMARY_GATE".to_owned(),
-+        gate.path().to_str().unwrap().to_owned(),
-+    ));
-+    env.push((
-+        "WORKTRUNK_TEST_DRAIN_INACTIVITY_MS".to_owned(),
-+        "2000".to_owned(),
-+    ));
-+
-+    // 6 rows in a 10-row terminal -> visible_rows = 4 < 6, exercising overflow
-+    // finalize (MoveUp + Clear(FromCursorDown)).
-+    let pair = crate::common::open_pty_with_size(10, 120);
-+    let cmd = build_pty_command(
-+        wt_bin().to_str().unwrap(),
-+        &["list", "--progressive"],
-+        repo.root_path(),
-+        &env,
-+        None,
-+    );
-+    let mut child = pair.slave.spawn_command(cmd).unwrap();
-+    drop(pair.slave);
-+    let mut reader = pair.master.try_clone_reader().unwrap();
-+    let raw = crate::common::pty::read_pty_master_to_string(&mut reader);
-+    let exit_code = child.wait().unwrap().exit_code();
-+    drop(pair.master);
-+    // Release the blocked summary child so it exits immediately.
-+    drop(gate);
-+    assert_eq!(exit_code, 0);
-+
-+    let mut parser = vt100::Parser::new(
-+        std::num::NonZeroU16::new(10).unwrap(),
-+        std::num::NonZeroU16::new(120).unwrap(),
-+        100,
-+    );
-+    parser.process(raw.as_bytes());
-+    insta::assert_snapshot!(parser.screen().contents(), @"
-+    + clean-2
-+    + clean-3
-+    + clean-4
-+    + clean-5
-+
-+    ○ Showing 6 worktrees
-+    ▲ Listing worktrees timed out after 2s with no progress (5/6 tasks complete); incomplete tasks:
-+      main: summary generation
-+    ↳ To see which command stalled, re-run with -vv
-+    ");
-+
-+    // Scroll back to the top and confirm the skeleton was completely erased
-+    // (header appears once, at row 0 of scrollback, with no stranded rows).
-+    parser.screen_mut().set_scrollback(100);
-+    let top = parser.screen().contents();
-+    assert_eq!(
-+        top.lines().filter(|l| l.contains("Branch")).count(),
-+        1,
-+        "header must appear once (no stranded skeleton rows):\n{top}"
-+    );
-+    assert!(
-+        top.lines().next().unwrap_or_default().contains("Branch"),
-+        "table header must start at row 0 of scrollback:\n{top}"
-+    );
-+}
-+
- /// Tests progressive rendering with multiple worktrees.
- /// Verifies: headers appear immediately, dots decrease over time, all worktrees visible.
- /// (Consolidates previous tests: rendering_basic, dots_decrease, many_worktrees)
-```
-
----
-
-### Incident Patch 2: `f96741f9` (2026-12-29)
-**Commit Message**: fix(list): reserve prompt rows only from spare viewport rows (#5314)
-
-Reserve prompt rows below `wt list`'s progressive table only from spare
-viewport rows when the whole table fits, instead of subtracting
-`PROMPT_RESERVE_LINES` (2) from the row budget unconditionally.
-
-Before this change, an overflowing table (such as 1,758 branches in a
-53-row terminal) capped its loading skeleton at `h - 6` (47 rows) and
-left two blank rows below the cursor even though `finalize()` erases the
-skeleton and prints all rows scrolling to the bottom anyway. Tables of
-`h - 5` or `h - 4` rows were also forced into unnecessary
-clip-and-reprint overflow. With spare-row reservation
-(`max_rows.saturating_sub(total_row_count).min(2)`), overflowing tables
-use all `h - 4` rows while loading and end flush on overflow
-`finalize()`, exact-fit tables render in place, and smaller fitting
-tables keep #3409's two-row reserve so multi-line prompts still do not
-jump the settled table at exit. A `lines == 0` guard in
-`write_prompt_reserve` avoids emitting `MoveUp(0)` (`CSI 0 A`), which
-terminals treat as `CSI 1 A`.
-
-Source: Max asked why an overflowing `wt list` run ended a few lines
-above the bottom of the terminal, c
-
-**File**: `src/commands/list/progressive_table.rs` (modified, +61/-48)
-```diff
-@@ -7,8 +7,8 @@
- //! - Uses our own escape-aware width calculations (StyledLine, truncate_visible)
- //! - Supports OSC-8 hyperlinks correctly
- //! - Has predictable cursor behavior based on our rendering logic
--//! - Reserves blank rows below the table ([`PROMPT_RESERVE_LINES`]) so the
--//!   shell prompt printed after exit doesn't scroll the settled table
-+//! - Reserves blank rows below a fitting table ([`PROMPT_RESERVE_LINES`]) so
-+//!   the shell prompt printed after exit doesn't scroll the settled table
- //!
- //! # Presentation vs. mechanics
- //!
-@@ -45,29 +45,34 @@ use std::io::{IsTerminal, Write, stdout};
- 
- use worktrunk::styling::truncate_visible;
- 
--/// Blank rows kept below the table so the shell prompt printed after exit
--/// renders into pre-scrolled rows instead of scrolling the settled table.
-+/// Maximum blank rows kept below a fitting table so the shell prompt printed
-+/// after exit renders into pre-scrolled rows instead of scrolling the settled
-+/// table.
- ///
--/// The table sits on screen for the whole progressive phase, so a scroll at
--/// exit — the terminal making room for the shell's multi-line prompt — reads
-+/// A fitting table sits on screen for the whole progressive phase, so a scroll
-+/// at exit — the terminal making room for the shell's multi-line prompt — reads
- /// as a jarring jump at an unpredictable moment. Emitting the blank rows with
- /// the skeleton moves that scroll to command start, where output is expected
--/// to scroll. The prompt's height is unknowable, but the failure modes are
--/// asymmetric: extra reserved rows are consumed invisibly by whatever prints
--/// next, while a prompt taller than `PROMPT_RESERVE_LINES + 1` rows scrolls
--/// by just the difference. Two rows absorb prompts up to three rows tall
--/// (fish default 1, starship default 2, tide/powerlevel10k typically 3).
-+/// to scroll. Two rows absorb prompts up to three rows tall (fish default 1,
-+/// starship default 2, tide/powerlevel10k typically 3).
-+///
-+/// Only spare rows are reserved. An overflowing table gets none: it is
-+/// reprinted in full at [`ProgressiveTable::finalize`] and scrolls then anyway.
- const PROMPT_RESERVE_LINES: u16 = 2;
- 
--/// Emit the prompt-reserve rows and move the cursor back up over them,
-+/// Emit `lines` prompt-reserve rows and move the cursor back up over them,
- /// returning it to the resting position (the line after the last content
- /// line). Callers emit this after the last content write, so the reserve
- /// always sits between the table and the shell prompt.
--fn write_prompt_reserve(stdout: &mut std::io::Stdout) -> std::io::Result<()> {
--    for _ in 0..PROMPT_RESERVE_LINES {
-+fn write_prompt_reserve(stdout: &mut std::io::Stdout, lines: u16) -> std::io::Result<()> {
-+    if lines == 0 {
-+        // `MoveUp(0)` emits `CSI 0 A`, which terminals treat as `CSI 1 A`.
-+        return Ok(());
-+    }
-+    for _ in 0..lines {
-         writeln!(stdout)?;
-     }
--    stdout.execute(MoveUp(PROMPT_RESERVE_LINES))?;
-+    stdout.execute(MoveUp(lines))?;
-     Ok(())
- }
- 
-@@ -79,8 +84,8 @@ fn write_prompt_reserve(stdout: &mut std::io::Stdout) -> std::io::Result<()> {
- /// - Spacer (blank line)
- /// - Footer (loading status / summary)
- ///
--/// Below the footer sit [`PROMPT_RESERVE_LINES`] pre-scrolled blank rows.
--/// The cursor rests on the line after the footer (the first reserved row)
-+/// Below the footer sit `prompt_reserve` pre-scrolled blank rows (see
-+/// [`PROMPT_RESERVE_LINES`]). The cursor rests on the line after the footer
- /// between flushes, so all redraw math is relative to that fixed resting
- /// position and the reserve stays invisible to it.
- ///
-@@ -112,6 +117,8 @@ pub struct ProgressiveTable {
-     /// Whether content escapes are stripped, resolved once from
-     /// `anstream::AutoStream::choice` at construction.
-     strip_content: bool,
-+    /// Blank rows reserved below the cursor (`0..=PROMPT_RESERVE_LINES`).
-+    prompt_reserve: u16,
- }
- 
- impl ProgressiveTable {
-@@ -159,11 +166,13 @@ impl ProgressiveTable {
-         let total_row_count = skeletons.len();
- 
-         // Limit visible rows to fit in terminal: header + rows + spacer + footer
--        // = rows + 3, plus the prompt-reserve rows and one line for the cursor.
-+        // = rows + 3, plus one line for the cursor (4 fixed rows).
-         // Only limit when we have height info — None means non-TTY or unknown.
--        let visible_row_count = terminal_height
--            .map(|h| total_row_count.min(h.saturating_sub(4 + PROMPT_RESERVE_LINES as usize)))
--            .unwrap_or(total_row_count);
-+        let max_rows = terminal_height.map_or(usize::MAX, |h| h.saturating_sub(4));
-+        let visible_row_count = total_row_count.min(max_rows);
-+        let prompt_reserve = max_rows
-+            .saturating_sub(total_row_count)
-+            .min(PROMPT_RESERVE_LINES as usize) as u16;
- 
-         let mut table = Self {
-             lines: Vec::with_capacity(visible_row_count + 3),
-@@ -173,6 +182,7 @@
-```
-
-**File**: `tests/integration_tests/list_progressive.rs` (modified, +72/-25)
-```diff
-@@ -10,6 +10,27 @@ use crate::common::{TestRepo, repo, wt_bin};
- use ansi_str::AnsiStr;
- use rstest::rstest;
- 
-+/// Run `wt list --progressive --branches` in a PTY of the given dimensions and
-+/// return its raw output stream after asserting exit code 0.
-+fn run_progressive_list_branches_in_pty(repo: &TestRepo, height: u16, width: u16) -> String {
-+    let pair = crate::common::open_pty_with_size(height, width);
-+    let cmd = build_pty_command(
-+        wt_bin().to_str().unwrap(),
-+        &["list", "--progressive", "--branches"],
-+        repo.root_path(),
-+        &repo.test_env_vars(),
-+        None,
-+    );
-+    let mut child = pair.slave.spawn_command(cmd).unwrap();
-+    drop(pair.slave);
-+    let reader = pair.master.try_clone_reader().unwrap();
-+    let writer = pair.master.take_writer().unwrap();
-+    let (raw, exit_code) =
-+        crate::common::pty::read_pty_output(reader, writer, pair.master, &mut child);
-+    assert_eq!(exit_code, 0);
-+    raw
-+}
-+
- /// Loading footers distinguish inventory, visible rows, and task progress.
- /// Capture the complete PTY stream so even a fast run exercises the counter,
- /// including progress from off-screen rows.
-@@ -28,31 +49,17 @@ fn test_list_progressive_loading_footer() {
-     for (height, width, expected) in [
-         (30, 150, "○ 3 worktrees, 2 branches — loading details…"),
-         (
--            9,
-+            7,
-             150,
-             "○ 3 worktrees, 2 branches — first 3 of 5 shown — loading details…",
-         ),
-         (
--            9,
-+            7,
-             60,
-             "○ 3 worktrees, 2 branches — first 3 of 5 shown — loading de…",
-         ),
-     ] {
--        let pair = crate::common::open_pty_with_size(height, width);
--        let cmd = build_pty_command(
--            wt_bin().to_str().unwrap(),
--            &["list", "--progressive", "--branches"],
--            repo.root_path(),
--            &repo.test_env_vars(),
--            None,
--        );
--        let mut child = pair.slave.spawn_command(cmd).unwrap();
--        drop(pair.slave);
--        let reader = pair.master.try_clone_reader().unwrap();
--        let writer = pair.master.take_writer().unwrap();
--        let (raw, exit_code) =
--            crate::common::pty::read_pty_output(reader, writer, pair.master, &mut child);
--        assert_eq!(exit_code, 0);
-+        let raw = run_progressive_list_branches_in_pty(&repo, height, width);
-         let output = raw.ansi_strip();
-         let loading_footers: Vec<_> = output
-             .lines()
-@@ -293,7 +300,7 @@ fn test_list_progressive_rendering(mut repo: TestRepo) {
- fn test_list_progressive_overflow(mut repo: TestRepo) {
-     // Create enough worktrees to overflow a 10-row terminal.
-     // With height=10: visible_rows = 10 - 4 (header + spacer + footer + cursor)
--    // - 2 (prompt reserve) = 4. 10 worktrees + main = 11 rows, well above that.
-+    // = 6 (overflow omits prompt reserve). 10 worktrees + main = 11 rows.
-     for i in 1..=10 {
-         repo.add_worktree(&format!("overflow-{:02}", i));
-     }
-@@ -329,18 +336,58 @@ fn test_list_progressive_overflow(mut repo: TestRepo) {
-         "No placeholder dots should remain after finalize.\nFinal output:\n{final_text}"
-     );
- 
--    // The prompt reserve leaves the cursor two rows above the bottom of the
--    // scrolled screen, with the footer directly above it — the shell prompt
--    // printed after exit renders into the reserved rows instead of scrolling
--    // the settled table.
-+    // Overflowing tables omit the prompt reserve: the cursor rests on the
-+    // bottom row of the 10-row terminal, with the footer directly above it.
-     assert_eq!(
-         output.final_cursor,
--        (7, 0),
--        "Cursor should rest 2 reserved rows above the bottom of the 10-row \
--         terminal.\nFinal output:\n{final_text}"
-+        (9, 0),
-+        "Cursor should rest on the bottom row of the 10-row terminal after \
-+         overflow finalize.\nFinal output:\n{final_text}"
-     );
- }
- 
-+/// Fitting tables reserve up to two blank rows below the cursor from whatever
-+/// spare rows remain in the viewport, so a bottom-pinned table keeps its header
-+/// visible while absorbing a multi-line prompt at exit.
-+#[test]
-+fn test_list_progressive_prompt_reserve_at_bottom() {
-+    let repo = TestRepo::standard_main_only();
-+    for i in 1..=5 {
-+        repo.run_git(&["branch", &format!("branch-{i}")]);
-+    }
-+    // 6 rows total (main + 5 branches) need 10 rows without reserve
-+    // (header + 6 rows + spacer + footer + cursor).
-+    for (height, expected_reserve) in [(12u16, 2u16), (10, 0)] {
-+        let raw = run_progressive_list_branches_in_pty(&repo, height, 150);
-+
-+        // Replay the PTY stream from the bottom row so the prompt reserve
-+        // actually scrolls the viewport and exercises the MoveUp boundary.
-+        let mut parser = vt100::Parser::new(
-+            std::num::NonZeroU16::new(height).unwrap(),
-+            std::num::NonZeroU16::new(150).unwrap(
-```
-
----
-
-### Incident Patch 3: `a7badc3a` (2026-12-29)
-**Commit Message**: fix(remove): fail when git worktree remove leaves the directory on disk (#5317)
-
-`wt remove --foreground` and `wt step prune` now fail instead of
-printing `✓ Removed` when `git worktree remove` exits 0 but leaves the
-worktree directory on disk. The branch stays.
-
-Git for Windows does this when a worktree holds a junction: it keeps the
-junction, skips the parent's `rmdir`, and still exits 0 after
-unregistering the worktree (git-for-windows/git#6638). Worktrunk only
-uses that Git path when its rename into `.git/wt/trash/` fails, which is
-what happens when another process has the directory open. Git's exit
-code can't tell us the directory is gone, so
-`Repository::remove_worktree` now checks for the path after Git
-succeeds, at the cost of one `lstat`. If the path is still there, it
-raises the existing `WorktreeRemovalFailed` with the remaining entries:
-
-```
-✗ Failed to remove worktree for feature @ ~/repo.feature
-  git worktree remove exited 0, but the directory is still on disk
-↳ Remaining in directory: .dotnet/
-↳ Git no longer tracks this worktree; if another process has the directory open, close it, then delete the directory
-```
-
-Git has already unregistered the worktree at that poi
-
-**File**: `src/git/error.rs` (modified, +14/-0)
-```diff
-@@ -605,6 +605,9 @@ pub enum GitError {
-         error: anyhow::Error,
-         /// Top-level entries left after Git attempted to remove the directory.
-         remaining_entries: Option<Vec<String>>,
-+        /// Git reported success and unregistered the worktree, but the
-+        /// directory stayed on disk, so retrying the removal can't help.
-+        unregistered: bool,
-     },
-     CannotRemoveMainWorktree,
-     CannotRemoveDefaultBranch {
-@@ -1472,6 +1475,7 @@ impl GitError {
-             GitError::WorktreeRemovalFailed {
-                 error,
-                 remaining_entries,
-+                unregistered,
-                 ..
-             } => {
-                 let error = error.display_message();
-@@ -1492,6 +1496,15 @@ impl GitError {
-                         hint_message(cformat!("Remaining in directory: <underline>{listing}</>"))
-                     )?;
-                 }
-+                if *unregistered {
-+                    return write!(
-+                        f,
-+                        "\n{}",
-+                        hint_message(
-+                            "Git no longer tracks this worktree; if another process has the directory open, close it, then delete the directory"
-+                        )
-+                    );
-+                }
-                 // Git offers no structured discriminator for ENOTEMPTY. Matching
-                 // its localized stderr affects this optional process hint only.
-                 if error.contains("not empty") {
-@@ -2539,6 +2552,7 @@ mod tests {
-                 path: PathBuf::from("/tmp/repo.feature"),
-                 error: anyhow::anyhow!("fatal: …"),
-                 remaining_entries: None,
-+                unregistered: false,
-             }.to_string(),
-             @"Failed to remove worktree for feature @ /tmp/repo.feature"
+     let table_render = render_table.then(|| {
+         let cache_path = (width.is_some()
+             && layout
+@@ -2186,7 +2184,6 @@ pub fn collect(
+             &all_items,
+             show_branches || show_remotes,
+             &layout.hidden_columns,
+-            timed_out_count,
+             cache_path.as_ref().map(|_| &mut shown),
+             width,
          );
+@@ -2216,15 +2213,12 @@ pub fn collect(
+     // mode's `finalize()` doesn't erase them or break cursor-up positioning,
+     // and buffered mode prints them below the table).
+     handle_drain_timeout(drain_outcome, collect_deadline, &emit_warning);
+-    // Filter out timeout errors - they're shown in the summary footer
+-    let non_timeout_errors: Vec<_> = errors.iter().filter(|e| !e.is_timeout()).collect();
+-
+-    if !non_timeout_errors.is_empty() || progress_overflow {
++    if !errors.is_empty() || progress_overflow {
+         let mut warning_parts = Vec::new();
+ 
+-        if !non_timeout_errors.is_empty() {
++        if !errors.is_empty() {
+             // Sort for deterministic output (tasks complete in arbitrary order)
+-            let mut sorted_errors = non_timeout_errors;
++            let mut sorted_errors: Vec<_> = errors.iter().collect();
+             sorted_errors.sort_by_key(|e| (e.item_idx, e.kind));
+             let error_lines: Vec<String> = sorted_errors
+                 .iter()
 ```
 
-**File**: `src/git/remove.rs` (modified, +1/-1)
+**File**: `src/commands/list/collect/results.rs` (modified, +2/-8)
 ```diff
-@@ -420,7 +420,7 @@ pub struct RemovalOutput {
- /// # Errors
- ///
- /// - Returns an error if the fast-path rename fails **and** the fallback
--///   `git worktree remove` also fails.
-+///   `git worktree remove` also fails or leaves the directory on disk.
- /// - Branch-deletion errors are captured in
- ///   [`RemovalOutput::branch_result`] rather than returned — worktree removal
- ///   is already complete. Callers finish teardown and cleanup before
+@@ -402,7 +402,6 @@ mod tests {
+         AheadBehind, MainState, UpstreamStatus, WorkingTreeStatus, WorktreeState,
+     };
+     use super::super::execution::seed_skipped_task_defaults;
+-    use super::super::types::ErrorCause;
+     use super::*;
+     use worktrunk::git::LineDiff;
+ 
+@@ -642,13 +641,8 @@ mod tests {
+         let expected = ExpectedResults::default();
+         expected.expect(0, TaskKind::AheadBehind);
+ 
+-        tx.send(Err(TaskError::new(
+-            0,
+-            TaskKind::AheadBehind,
+-            "boom",
+-            ErrorCause::Other,
+-        )))
+-        .unwrap();
++        tx.send(Err(TaskError::new(0, TaskKind::AheadBehind, "boom")))
++            .unwrap();
+         drop(tx);
+ 
+         let mut errors = Vec::new();
 ```
 
-**File**: `src/git/repository/worktrees.rs` (modified, +20/-1)
+**File**: `src/commands/list/collect/tasks.rs` (modified, +2/-18)
 ```diff
-@@ -446,11 +446,30 @@ impl Repository {
-             .unwrap_or_else(|| crate::git::path_dir_name(path).to_string());
-         self.run_command(&args)
-             .map_err(|error| GitError::WorktreeRemovalFailed {
--                branch,
-+                branch: branch.clone(),
-                 path: path.to_path_buf(),
-                 error,
-                 remaining_entries: list_remaining_entries(path),
-+                unregistered: false,
-             })?;
-+        // Git's exit status doesn't say the directory is gone: Git for Windows
-+        // deliberately keeps a junction it finds inside, skips the parent's
-+        // `rmdir`, and still exits 0 after unregistering the worktree
-+        // (git-for-windows/git#6638). Callers reach this fallback when the
-+        // trash rename failed, typically because another process holds the
-+        // directory open.
-+        if path.symlink_metadata().is_ok() {
-+            return Err(GitError::WorktreeRemovalFailed {
-+                branch,
-+                path: path.to_path_buf(),
-+                error: anyhow::anyhow!(
-+                    "git worktree remove exited 0, but the directory is still on disk"
-+                ),
-+                remaining_entries: list_remaining_entries(path),
-+                unregistered: true,
-+            }
-+            .into());
-+        }
-         Ok(())
+@@ -15,7 +15,7 @@ use worktrunk::git::{
+ 
+ use super::super::ci_status::{CiBranchName, PrStatus};
+ use super::super::model::{AheadBehind, BranchDiffTotals, UpstreamStatus, WorkingTreeStatus};
+-use super::types::{ErrorCause, TaskError, TaskKind, TaskResult};
++use super::types::{TaskError, TaskKind, TaskResult};
+ 
+ // ============================================================================
+ // Task Context
+@@ -97,28 +97,12 @@ pub struct TaskContext {
+ 
+ impl TaskContext {
+     fn error(&self, kind: TaskKind, err: &anyhow::Error) -> TaskError {
+-        // Check if any error in the chain is a timeout
+-        let is_timeout = err.chain().any(|e| {
+-            e.downcast_ref::<std::io::Error>()
+-                .is_some_and(|io_err| io_err.kind() == std::io::ErrorKind::TimedOut)
+-        });
+-
+-        let cause = if is_timeout {
+-            let kind_str: &'static str = kind.into();
+-            let sha = &self.branch_ref.commit_sha;
+-            let short_sha = &sha[..sha.len().min(8)];
+-            let branch = self.branch_ref.short_name().unwrap_or(short_sha);
+-            tracing::debug!(kind = %kind_str, branch = %branch, "Task {} timed out for {}", kind_str, branch);
+-            ErrorCause::Timeout
+-        } else {
+-            ErrorCause::Other
+-        };
+         // Prefer the typed leaf's captured stderr/stdout when present so the
+         // user sees git's actual error message (e.g., "fatal: bad object
+         // HEAD") rather than our single-line `CommandError` summary
+         // ("git status --porcelain failed (exit 128)").
+         let message = err.display_message();
+-        TaskError::new(self.item_idx, kind, message, cause)
++        TaskError::new(self.item_idx, kind, message)
      }
+ 
+     /// Get the default branch resolved for this list invocation: the local
+```
+
+**File**: `src/commands/list/collect/types.rs` (modified, +2/-36)
+```diff
+@@ -2,7 +2,7 @@
+ //!
+ //! Contains all the type definitions used by the collection system:
+ //! - `TaskResult` and `TaskKind` - result variants from task computations
+-//! - `TaskError` and `ErrorCause` - error handling for failed tasks
++//! - `TaskError` - error handling for failed tasks
+ //! - `DrainOutcome` and `MissingResult` - timeout diagnostic info
+ 
+ use worktrunk::git::{InProgressOperation, LineDiff};
+@@ -202,15 +202,6 @@ pub(super) struct MissingResult {
+     pub missing_kinds: Vec<TaskKind>,
+ }
+ 
+-/// Cause of a task error.
+-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+-pub enum ErrorCause {
+-    /// Command exceeded the configured timeout.
+-    Timeout,
+-    /// Any other error (permission denied, git error, etc.).
+-    Other,
+-}
+-
+ /// Error during task execution.
+ ///
+ /// Tasks return this instead of swallowing errors. The drain layer
+@@ -222,47 +213,22 @@ pub struct TaskError {
+     pub item_idx: usize,
+     pub kind: TaskKind,
+     pub message: String,
+-    /// What caused this error. Use `is_timeout()` to check.
+-    cause: ErrorCause,
+ }
+ 
+ impl TaskError {
+-    pub fn new(
+-        item_idx: usize,
+-        kind: TaskKind,
+-        message: impl Into<String>,
+-        cause: ErrorCause,
+-    ) -> Self {
++    pub fn new(item_idx: usize, kind: TaskKind, message: impl Into<String>) -> Self {
+         Self {
+             item_idx,
+             kind,
+             message: message.into(),
+-            cause,
+         }
+     }
+-
+-    /// Whether this error was caused by a timeout.
+-    pub fn is_timeout(&self) -> bool {
+-        self.cause == ErrorCause::Timeout
+-    }
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
+-    #[test]
+-    fn test_task_error_other_is_not_timeout() {
+-        let error = TaskError::new(0, TaskKind::AheadBehind, "test error", ErrorCause::Other);
+-        assert!(!error.is_timeout());
+-    }
+-
+-    #[test]
+-    fn test_task_error_timeout_is_timeout() {
+-        let error = TaskError::new(0, TaskKind::AheadBehind, "timed out", ErrorCause::Timeout);
+-        assert!(error.is_timeout());
+-    }
+-
+     /// Duplicate display names would make two different task failures
+     /// indistinguishable in the `wt list` failure warning.
+     #[test]
+```
+
+**File**: `src/commands/list/mod.rs` (modified, +8/-23)
+```diff
+@@ -400,11 +400,8 @@ fn status_legend(
+ 
+ /// Format the summary line that closes the table.
+ ///
+-/// The footer is the only home a timed-out task has: it leaves an empty cell
+-/// and no message to print, so the count here is all that reports it. Tasks
+-/// that failed instead get a named entry in the warning that follows the
+-/// table, and that warning carries its own count — repeating it here would
+-/// print the same number twice on adjacent lines.
++/// Failed tasks get a named entry in the warning that follows the table, and
++/// that warning carries its own count, so the footer doesn't repeat it.
+ ///
+ /// `max_width` bounds the line, following [`format_with_gutter`]'s
+ /// convention. An undetectable width wraps nothing and omits the legend.
+@@ -416,7 +413,6 @@ pub(crate) fn format_summary_message(
+     items: &[ListItem],
+     show_branches: bool,
+     hidden_columns: &[String],
+-    timed_out_count: usize,
+     shown: Option<&mut ShownExplanations>,
+     max_width: Option<usize>,
+ ) -> String {
+@@ -428,12 +424,7 @@ pub(crate) fn format_summary_message(
+         .summary_parts(show_branches, hidden_columns)
+         .join(", ");
+ 
+-    let body = if timed_out_count > 0 {
+-        let plural = if timed_out_count == 1 { "" } else { "s" };
+-        format!("Showing {summary}; {timed_out_count} task{plural} timed out")
+-    } else {
+-        format!("Showing {summary}")
+-    };
++    let body = format!("Showing {summary}");
+ 
+     let mut body = wrap_styled_text(
+         &body,
+@@ -638,14 +629,13 @@ mod tests {
+                 &items,
+                 true,
+                 &["Path".into()],
+-                1,
+                 visible.then_some(&mut shown),
+                 width,
+             )
+             .ansi_strip()
+             .into_owned()
+         };
+-        let summary = "○ Showing 0 worktrees, 2 branches, hidden: Path; 1 task timed out";
++        let summary = "○ Showing 0 worktrees, 2 branches, hidden: Path";
+         let one = format!("{summary}  (✗ would conflict)");
+         let both = format!("{summary}  (✗ would conflict  ⇡ ahead of remote)");
+         assert_eq!(render(None, true), summary);
+@@ -674,7 +664,6 @@ mod tests {
+                 &[item],
+                 false,
+                 &[],
+-                0,
+                 Some(&mut ShownExplanations::new()),
+                 Some(visual_width(expected))
+             )
+@@ -713,15 +702,11 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn test_format_summary_message_timeout_variants() {
++    fn test_format_summary_message_plain() {
+         use insta::assert_snapshot;
+ 
+-        // Nothing timed out. Failures alone leave the footer untouched — the
+-        // warning after the table names them and carries their count.
+-        assert_snapshot!(format_summary_message(&[], false, &[], 0, None, None), @"[2m○[22m [2mShowing 0 worktrees[0m");
+-        // Single timeout
+-        assert_snapshot!(format_summary_message(&[], false, &[], 1, None, None), @"[2m○[22m [2mShowing 0 worktrees; 1 task timed out[0m");
+-        // Several timeouts
+-        assert_snapshot!(format_summary_message(&[], false, &[], 3, None, None), @"[2m○[22m [2mShowing 0 worktrees; 3 tasks timed out[0m");
++        // Failures leave the footer untouched — the warning after the table
++        // names them and carries their count.
++        assert_snapshot!(format_summary_message(&[], false, &[], None, None), @"[2m○[22m [2mShowing 0 worktrees[0m");
+     }
+ }
+```
+
+---
+
+### Incident Patch 2: `56c2bc4e` (2026-12-31)
+**Commit Message**: fix(tests): disable git auto-maintenance in the hermetic test floor (#5340)
+
+`prune_worktree_entry_keeps_an_entry_it_cannot_check` failed in nightly
+`feature-powerset` ([run
+52900225964](https://github.com/max-sixty/worktrunk/actions/runs/52900225964))
+during setup. Its plain `git worktree add` died with `fatal: could not
+open '.git/worktrees/wt/locked' for writing: No such file or directory`.
+This is the race #4466 fixed for the push path, reached through the
+commit path that PR left alone. `TestRepo::with_initial_commit`'s `git
+commit` starts a detached `git maintenance run --auto`. Its
+worktree-prune task deletes any `worktrees/<name>` without a `gitdir`
+file, and `git worktree add` passes through exactly that state between
+`mkdir` and writing `locked`.
+
+The hermetic test floor (`HERMETIC_TEST_GIT_ENV`) now carries
+`maintenance.auto=false`. It reaches every git the suite spawns,
+including the commit's detached child, so no test leaves background
+maintenance running in its repos. The two `config_show` tests that
+append to the floor move from key 4 to key 5.
+
+Verified locally on git 2.56.1:
+- A GIT_TRACE2 trace of a commit shows `child_start … git maintenance
+run --auto --quiet --
+
+**File**: `src/shell_exec.rs` (modified, +13/-2)
+```diff
+@@ -720,10 +720,19 @@ fn apply_cd_directive_env(cmd: &mut std::process::Command, cd_file: &std::path::
+ /// reads `~/.config/git/ignore` and `~/.config/git/attributes` by default. What
+ /// each entry is for, and why `-c` precedence keeps this list short:
+ /// `tests/AGENTS.md` → Git Config Isolation.
+-pub const HERMETIC_TEST_GIT_ENV: [(&str, &str); 11] = [
++///
++/// `maintenance.auto = false` stops `git commit` and friends from leaving a
++/// detached `git maintenance run --auto` behind. Its `worktree-prune` task
++/// deletes any `worktrees/<name>` without a `gitdir` file, which is the state
++/// `git worktree add` passes through between creating that directory and
++/// writing its `locked` file, so a test's next `git worktree add` could fail
++/// with `could not open '.git/worktrees/<name>/locked'`. A push into a repo
++/// starts the same child from `receive-pack`, which drops `GIT_CONFIG_*`; only
++/// that repo's own config reaches it.
++pub const HERMETIC_TEST_GIT_ENV: [(&str, &str); 13] = [
+     ("GIT_CONFIG_GLOBAL", "/nonexistent/wt/gitconfig"),
+     ("GIT_CONFIG_SYSTEM", "/nonexistent/wt/gitconfig"),
+-    ("GIT_CONFIG_COUNT", "4"),
++    ("GIT_CONFIG_COUNT", "5"),
+     ("GIT_CONFIG_KEY_0", "user.useConfigOnly"),
+     ("GIT_CONFIG_VALUE_0", "true"),
+     ("GIT_CONFIG_KEY_1", "rerere.enabled"),
+@@ -732,6 +741,8 @@ pub const HERMETIC_TEST_GIT_ENV: [(&str, &str); 11] = [
+     ("GIT_CONFIG_VALUE_2", "/nonexistent/wt/gitignore"),
+     ("GIT_CONFIG_KEY_3", "core.attributesFile"),
+     ("GIT_CONFIG_VALUE_3", "/nonexistent/wt/gitattributes"),
++    ("GIT_CONFIG_KEY_4", "maintenance.auto"),
++    ("GIT_CONFIG_VALUE_4", "false"),
+ ];
+ 
+ /// When latched, every child spawned through [`Cmd`] gets
+```
+
+**File**: `src/testing/mod.rs` (modified, +1/-0)
+```diff
+@@ -4001,6 +4001,7 @@ mod tests {
+         rerere.enabled=false
+         core.excludesfile=/nonexistent/wt/gitignore
+         core.attributesfile=/nonexistent/wt/gitattributes
++        maintenance.auto=false
+         ");
+ 
+         // Nothing outside the fixture contributes. The only scopes a resolved
+```
+
+**File**: `tests/integration_tests/config_show.rs` (modified, +7/-7)
+```diff
+@@ -7872,10 +7872,10 @@ fn test_config_show_migration_diff_ignores_external_diff(repo: TestRepo) {
+     let output = repo
+         .wt_command()
+         .args(["config", "show"])
+-        // Appended to the hermetic test git config (keys 0 to 3).
+-        .env("GIT_CONFIG_COUNT", "5")
+-        .env("GIT_CONFIG_KEY_4", "diff.external")
+-        .env("GIT_CONFIG_VALUE_4", "wt-nonexistent-external-diff")
++        // Appended to the hermetic test git config (keys 0 to 4).
++        .env("GIT_CONFIG_COUNT", "6")
++        .env("GIT_CONFIG_KEY_5", "diff.external")
++        .env("GIT_CONFIG_VALUE_5", "wt-nonexistent-external-diff")
+         .output()
+         .unwrap();
+ 
+@@ -7898,9 +7898,9 @@ fn test_config_show_reports_failed_migration_diff(repo: TestRepo) {
+         .args(["config", "show"])
+         // An unparsable `diff.*` value fails git after option parsing, which
+         // `--no-ext-diff` cannot prevent.
+-        .env("GIT_CONFIG_COUNT", "5")
+-        .env("GIT_CONFIG_KEY_4", "diff.algorithm")
+-        .env("GIT_CONFIG_VALUE_4", "wt-nonexistent-diff-algorithm")
++        .env("GIT_CONFIG_COUNT", "6")
++        .env("GIT_CONFIG_KEY_5", "diff.algorithm")
++        .env("GIT_CONFIG_VALUE_5", "wt-nonexistent-diff-algorithm")
+         .output()
+         .unwrap();
  
 ```
 
-**File**: `tests/integration_tests/git_error_display.rs` (modified, +4/-0)
+---
+
+### Incident Patch 3: `95a76cda` (2026-12-31)
+**Commit Message**: fix(hooks): keep a failure notice recorded while another command drains them (#5341)
+
+A background hook failure recorded while a `wt` command drains
+`hook-failures.jsonl` could be deleted without ever being shown.
+`drain_hook_failures` read the file and then removed it, so a record
+appended between the two calls went with it. The drain now renames the
+file to a per-process name before reading. A later record starts a fresh
+`hook-failures.jsonl` for the next drain, and two concurrent drains can
+no longer print the same batch. The window was small, but this file is
+the only place such a failure is reported.
+
+The help text and FAQ also said the notice appears on "the next
+command". Only `wt list`, `wt switch <branch>`, `wt merge`, `wt remove`
+and `wt hook` show it (`command_surfaces_hook_failures` in
+`src/main.rs`), so a user who runs `wt step commit` next sees nothing.
+Both now name those commands.
+
+- `record_written_during_drain_survives_for_the_next_drain` records a
+failure between the claim and the read. It checks that the first drain
+returns only the earlier record and the next drain returns the later
+one. The old read-then-remove has no step between which to run that
+write, so t
+
+**File**: `docs/src/content/docs/faq.md` (modified, +1/-1)
 ```diff
-@@ -41,6 +41,7 @@ fn worktree_errors_render() {
-                     "fatal: worktree is dirty\nerror: could not remove worktree"
-                 ),
-                 remaining_entries: None,
-+                unregistered: false,
-             }
-             .render(),
-         ),
-@@ -57,6 +58,7 @@ fn worktree_errors_render() {
-                     "node_modules/".into(),
-                     "target/".into(),
-                 ]),
-+                unregistered: false,
-             }
-             .render(),
-         ),
-@@ -69,6 +71,7 @@ fn worktree_errors_render() {
-                     "error: failed to remove '/tmp/repo.feature-x/target': Permission denied"
-                 ),
-                 remaining_entries: Some(vec!["target/".into()]),
-+                unregistered: false,
-             }
-             .render(),
-         ),
-@@ -81,6 +84,7 @@ fn worktree_errors_render() {
-                     "error: failed to delete '/tmp/repo.feature-x': Directory not empty"
-                 ),
-                 remaining_entries: Some((0..15).map(|i| format!("dir-{i:02}/")).collect()),
-+                unregistered: false,
-             }
-             .render(),
-         ),
+@@ -144,7 +144,7 @@ Worktrunk stores repository state, caches, and logs under `.git/`:
+ | `.git/wt/cache/status-explanations/shown.json` | Status explanations shown in the current footer rotation | `wt list` |
+ | `.git/wt/cache/picker-preview/*.json` | Rendered preview panes for the interactive picker | `wt switch` |
+ | `.git/wt/logs/{branch}/**/*.log`, `*.log.head` | Background hook output and the recorded starting commit for each log | Hooks, background `wt remove` |
+-| `.git/wt/logs/hook-failures.jsonl` | Pending background hook failures surfaced on the next command | Background hooks |
++| `.git/wt/logs/hook-failures.jsonl` | Background hook failures not yet shown by `wt list`, `switch`, `merge`, `remove` or `hook` | Background hooks |
+ | `.git/wt/logs/internal-*.log` | Output of repository-wide background operations, such as trash deletion | `wt remove` |
+ | `.git/wt/logs/commands.jsonl`, `commands.jsonl.old` | Command audit log (~2MB max), and the previous log once it rotates | Hooks, LLM commands |
+ | `.git/wt/logs/trace.log` | Human debug trace for issue reporting | Running with `-vv` |
 ```
 
-**File**: `tests/integration_tests/remove.rs` (modified, +62/-0)
+**File**: `docs/src/content/docs/hook.md` (modified, +1/-1)
 ```diff
-@@ -7516,3 +7516,65 @@ fn test_remove_branch_only_with_stale_default_branch_cache(repo: TestRepo) {
-     let branches = repo.git_output(&["branch", "--list", "feature"]);
-     assert!(branches.trim().is_empty(), "{branches}");
- }
-+
-+/// Git can exit 0 from `git worktree remove` after unregistering the worktree
-+/// yet leave its directory on disk: Git for Windows keeps a junction it finds
-+/// inside and skips the parent's `rmdir` (git-for-windows/git#6638). The
-+/// fallback path then reports the removal as failed, lists what is left, and
-+/// keeps the branch. A stand-in `git` recreates the directory after the real
-+/// removal to reproduce that outcome on any platform with `sh`.
-+#[cfg(unix)]
-+#[rstest]
-+fn test_remove_foreground_reports_directory_left_after_git_success(mut repo: TestRepo) {
-+    use std::os::unix::fs::PermissionsExt;
-+
-+    let worktree_path = repo.add_worktree("feature");
-+    let blocker = block_staged_rename(&repo, &worktree_path);
-+
-+    let bin = worktrunk::testing::tempdir().unwrap();
-+    let real_git = which::which("git").unwrap();
-+    let script = format!(
-+        r#"#!/bin/sh
-+"{real_git}" "$@"
-+status=$?
-+removing=
-+for arg in "$@"; do
-+  case "$removing:$arg" in
-+    :worktree) removing=worktree ;;
-+    worktree:remove) removing=remove ;;
-+  esac
-+  last=$arg
-+done
-+if [ "$status" -eq 0 ] && [ "$removing" = remove ]; then
-+  mkdir -p "$last/.dotnet"
-+fi
-+exit $status
-+"#,
-+        real_git = real_git.display()
-+    );
-+    let git = bin.path().join("git");
-+    fs::write(&git, script).unwrap();
-+    fs::set_permissions(&git, fs::Permissions::from_mode(0o755)).unwrap();
-+    let path = std::env::join_paths(
-+        std::iter::once(bin.path().to_path_buf())
-+            .chain(std::env::split_paths(&std::env::var_os("PATH").unwrap())),
-+    )
-+    .unwrap();
-+
-+    let settings = setup_snapshot_settings(&repo);
-+    settings.bind(|| {
-+        let mut cmd = make_snapshot_cmd(&repo, "remove", &["feature", "--foreground"], None);
-+        cmd.env("PATH", &path);
-+        assert_cmd_snapshot!(cmd);
-+    });
-+
-+    assert!(worktree_path.join(".dotnet").is_dir());
-+    let list = repo.git_output(&["worktree", "list", "--porcelain"]);
-+    assert!(!list.contains("refs/heads/feature\n"), "worktrees:\n{list}");
-+    let branches = repo.git_output(&["branch", "--list", "feature"]);
-+    assert!(
-+        !branches.trim().is_empty(),
-+        "the branch should stay when the directory is left behind"
-+    );
-+    let _ = fs::remove_file(blocker);
-+}
+@@ -20,7 +20,7 @@ Hooks are shell commands that run at key points in the worktree lifecycle — au
+ | **merge** | `pre-merge` | `post-merge` |
+ | **remove** | `pre-remove` | `post-remove` |
+ 
+-`pre-*` hooks block — failure aborts the operation. `post-*` hooks run in the background with output logged (use [`wt config state logs`](/config/#wt-config-state-logs) to find and manage log files); failed background hooks warn with their log path on the next command. `wt hook <type> --foreground` runs one inline instead, so its output arrives in the terminal. Use `-v` to see the template variables for background hooks; `wt hook <type> --dry-run` previews the commands.
++`pre-*` hooks block — failure aborts the operation. `post-*` hooks run in the background with output logged (use [`wt config state logs`](/config/#wt-config-state-logs) to find and manage log files); a failed background hook warns with its log path on the next `wt list`, `wt switch`, `wt merge`, `wt remove` or `wt hook` run. `wt hook <type> --foreground` runs one inline instead, so its output arrives in the terminal. Use `-v` to see the template variables for background hooks; `wt hook <type> --dry-run` previews the commands.
+ 
+ The most common creation hook is `post-start` — it runs background tasks (dev servers, file copying, builds) without blocking worktree creation. Prefer `post-start` over `pre-start` unless a later step needs the work completed first.
+ 
 ```
 
-**File**: `tests/snapshots/integration__integration_tests__remove__remove_foreground_reports_directory_left_after_git_success.snap` (added, +74/-0)
+**File**: `plugins/worktrunk/skills/worktrunk/reference/faq.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,74 @@
-+---
-+source: tests/integration_tests/remove.rs
-+info:
-+  program: wt
-+  args:
-+    - remove
-+    - feature
-+    - "--foreground"
-+  env:
-+    APPDATA: "[TEST_CONFIG_HOME]"
-+    CLAUDE_CONFIG_DIR: "[TEST_CLAUDE_CONFIG]"
-+    CLICOLOR_FORCE: "1"
-+    COLUMNS: "500"
-+    GIT_ALLOW_PROTOCOL: file
-+    GIT_AUTHOR_DATE: "2025-01-01T00:00:00Z"
-+    GIT_AUTHOR_EMAIL: test@example.com
-+    GIT_AUTHOR_NAME: Test User
-+    GIT_COMMITTER_DATE: "2025-01-01T00:00:00Z"
-+    GIT_COMMITTER_EMAIL: test@example.com
-+    GIT_COMMITTER_NAME: Test User
-+    GIT_CONFIG_COUNT: "4"
-+    GIT_CONFIG_GLOBAL: /nonexistent/wt/gitconfig
-+    GIT_CONFIG_KEY_0: user.useConfigOnly
-+    GIT_CONFIG_KEY_1: rerere.enabled
-+    GIT_CONFIG_KEY_2: core.excludesFile
-+    GIT_CONFIG_KEY_3: core.attributesFile
-+    GIT_CONFIG_SYSTEM: /nonexistent/wt/gitconfig
-+    GIT_CONFIG_VALUE_0: "true"
-+    GIT_CONFIG_VALUE_1: "false"
-+    GIT_CONFIG_VALUE_2: /nonexistent/wt/gitignore
-+    GIT_CONFIG_VALUE_3: /nonexistent/wt/gitattributes
-+    GIT_TERMINAL_PROMPT: "0"
-+    HOME: "[TEST_HOME]"
-+    LANG: C
-+    LC_ALL: C
-+    LLVM_PROFILE_FILE: "[LLVM_PROFILE_FILE]"
-+    OPENCODE_CONFIG_DIR: "[TEST_OPENCODE_CONFIG]"
-+    PATH: "[PATH]"
-+    TERM: alacritty
-+    USERPROFILE: "[TEST_HOME]"
-+    WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-+    WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-+    WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-+    WORKTRUNK_TEST_BASH_INSTALLED: "0"
-+    WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-+    WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-+    WORKTRUNK_TEST_COPILOT_INSTALLED: "0"
-+    WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-+    WORKTRUNK_TEST_EPOCH: "1735776000"
-+    WORKTRUNK_TEST_FISH_INSTALLED: "0"
-+    WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-+    WORKTRUNK_TEST_OMP_INSTALLED: "0"
-+    WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-+    WORKTRUNK_TEST_PARENT_SHELL: ""
-+    WORKTRUNK_TEST_PI_INSTALLED: "0"
-+    WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-+    WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-+    WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-+    WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-+    WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-+    XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-+---
-+success: false
-+exit_code: 5
-+----- stdout -----
-+
-+----- stderr -----
-+[31m✗[39m [31mFailed to remove worktree for [1mfeature[22m @ [1m_REPO_.feature[22m[39m
-+[107m [0m git worktree remove exited 0, but the directory is still on disk
-+[2m↳[22m [2mRemaining in directory: [4m.dotnet/[24m[22m
-+[2m↳[22m [2mGit no longer tracks this worktree; if another process has the directory open, close it, then delete the directory[22m
+@@ -140,7 +140,7 @@ Worktrunk stores repository state, caches, and logs under `.git/`:
+ | `.git/wt/cache/status-explanations/shown.json` | Status explanations shown in the current footer rotation | `wt list` |
+ | `.git/wt/cache/picker-preview/*.json` | Rendered preview panes for the interactive picker | `wt switch` |
+ | `.git/wt/logs/{branch}/**/*.log`, `*.log.head` | Background hook output and the recorded starting commit for each log | Hooks, background `wt remove` |
+-| `.git/wt/logs/hook-failures.jsonl` | Pending background hook failures surfaced on the next command | Background hooks |
++| `.git/wt/logs/hook-failures.jsonl` | Background hook failures not yet shown by `wt list`, `switch`, `merge`, `remove` or `hook` | Background hooks |
+ | `.git/wt/logs/internal-*.log` | Output of repository-wide background operations, such as trash deletion | `wt remove` |
+ | `.git/wt/logs/commands.jsonl`, `commands.jsonl.old` | Command audit log (~2MB max), and the previous log once it rotates | Hooks, LLM commands |
+ | `.git/wt/logs/trace.log` | Human debug trace for issue reporting | Running with `-vv` |
+```
+
+**File**: `plugins/worktrunk/skills/worktrunk/reference/hook.md` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ Hooks are shell commands that run at key points in the worktree lifecycle — au
+ | **merge** | `pre-merge` | `post-merge` |
+ | **remove** | `pre-remove` | `post-remove` |
+ 
+-`pre-*` hooks block — failure aborts the operation. `post-*` hooks run in the background with output logged (use [`wt config state logs`](https://worktrunk.dev/config/#wt-config-state-logs) to find and manage log files); failed background hooks warn with their log path on the next command. `wt hook <type> --foreground` runs one inline instead, so its output arrives in the terminal. Use `-v` to see the template variables for background hooks; `wt hook <type> --dry-run` previews the commands.
++`pre-*` hooks block — failure aborts the operation. `post-*` hooks run in the background with output logged (use [`wt config state logs`](https://worktrunk.dev/config/#wt-config-state-logs) to find and manage log files); a failed background hook warns with its log path on the next `wt list`, `wt switch`, `wt merge`, `wt remove` or `wt hook` run. `wt hook <type> --foreground` runs one inline instead, so its output arrives in the terminal. Use `-v` to see the template variables for background hooks; `wt hook <type> --dry-run` previews the commands.
+ 
+ The most common creation hook is `post-start` — it runs background tasks (dev servers, file copying, builds) without blocking worktree creation. Prefer `post-start` over `pre-start` unless a later step needs the work completed first.
+ 
+```
+
+**File**: `skills/worktrunk/reference/faq.md` (modified, +1/-1)
+```diff
+@@ -140,7 +140,7 @@ Worktrunk stores repository state, caches, and logs under `.git/`:
+ | `.git/wt/cache/status-explanations/shown.json` | Status explanations shown in the current footer rotation | `wt list` |
+ | `.git/wt/cache/picker-preview/*.json` | Rendered preview panes for the interactive picker | `wt switch` |
+ | `.git/wt/logs/{branch}/**/*.log`, `*.log.head` | Background hook output and the recorded starting commit for each log | Hooks, background `wt remove` |
+-| `.git/wt/logs/hook-failures.jsonl` | Pending background hook failures surfaced on the next command | Background hooks |
++| `.git/wt/logs/hook-failures.jsonl` | Background hook failures not yet shown by `wt list`, `switch`, `merge`, `remove` or `hook` | Background hooks |
+ | `.git/wt/logs/internal-*.log` | Output of repository-wide background operations, such as trash deletion | `wt remove` |
+ | `.git/wt/logs/commands.jsonl`, `commands.jsonl.old` | Command audit log (~2MB max), and the previous log once it rotates | Hooks, LLM commands |
+ | `.git/wt/logs/trace.log` | Human debug trace for issue reporting | Running with `-vv` |
+```
+
+**File**: `skills/worktrunk/reference/hook.md` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ Hooks are shell commands that run at key points in the worktree lifecycle — au
+ | **merge** | `pre-merge` | `post-merge` |
+ | **remove** | `pre-remove` | `post-remove` |
+ 
+-`pre-*` hooks block — failure aborts the operation. `post-*` hooks run in the background with output logged (use [`wt config state logs`](https://worktrunk.dev/config/#wt-config-state-logs) to find and manage log files); failed background hooks warn with their log path on the next command. `wt hook <type> --foreground` runs one inline instead, so its output arrives in the terminal. Use `-v` to see the template variables for background hooks; `wt hook <type> --dry-run` previews the commands.
++`pre-*` hooks block — failure aborts the operation. `post-*` hooks run in the background with output logged (use [`wt config state logs`](https://worktrunk.dev/config/#wt-config-state-logs) to find and manage log files); a failed background hook warns with its log path on the next `wt list`, `wt switch`, `wt merge`, `wt remove` or `wt hook` run. `wt hook <type> --foreground` runs one inline instead, so its output arrives in the terminal. Use `-v` to see the template variables for background hooks; `wt hook <type> --dry-run` previews the commands.
+ 
+ The most common creation hook is `post-start` — it runs background tasks (dev servers, file copying, builds) without blocking worktree creation. Prefer `post-start` over `pre-start` unless a later step needs the work completed first.
+ 
+```
+
+**File**: `src/cli/mod.rs` (modified, +1/-1)
+```diff
+@@ -1679,7 +1679,7 @@ $ wt step push
+ | **merge** | `pre-merge` | `post-merge` |
+ | **remove** | `pre-remove` | `post-remove` |
+ 
+-`pre-*` hooks block — failure aborts the operation. `post-*` hooks run in the background with output logged (use [`wt config state logs`](/config/#wt-config-state-logs) to find and manage log files); failed background hooks warn with their log path on the next command. `wt hook <type> --foreground` runs one inline instead, so its output arrives in the terminal. Use `-v` to see the template variables for background hooks; `wt hook <type> --dry-run` previews the commands.
++`pre-*` hooks block — failure aborts the operation. `post-*` hooks run in the background with output logged (use [`wt config state logs`](/config/#wt-config-state-logs) to find and manage log files); a failed background hook warns with its log path on the next `wt list`, `wt switch`, `wt merge`, `wt remove` or `wt hook` run. `wt hook <type> --foreground` runs one inline instead, so its output arrives in the terminal. Use `-v` to see the template variables for background hooks; `wt hook <type> --dry-run` previews the commands.
+ 
+ The most common creation hook is `post-start` — it runs background tasks (dev servers, file copying, builds) without blocking worktree creation. Prefer `post-start` over `pre-start` unless a later step needs the work completed first.
+ 
+```
+
+**File**: `src/commands/config/state.rs` (modified, +5/-4)
+```diff
+@@ -338,10 +338,11 @@ fn clear_logs(repo: &Repository) -> anyhow::Result<usize> {
+             if is_command_log_file(name) || is_diagnostic_file(name) || name.ends_with(".log") {
+                 std::fs::remove_file(&path)?;
+                 cleared += 1;
+-            } else if name == crate::commands::hook_failures::HOOK_FAILURES_FILE {
+-                // Pending hook-failure notices are internal bookkeeping (like
+-                // `.log.head` sidecars), cleared with logs without inflating
+-                // the reported log file count.
++            } else if name.starts_with(crate::commands::hook_failures::HOOK_FAILURES_FILE) {
++                // Pending hook-failure notices (and a batch an interrupted
++                // drain claimed) are internal bookkeeping, like `.log.head`
++                // sidecars, cleared with logs without inflating the reported
++                // log file count.
+                 std::fs::remove_file(&path)?;
+             }
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5332** (2026-12-30): docs(changelog): cover #5330 in v0.86.0 changelog (@max-sixty)
-- **PR #5331** (2026-12-30): docs(changelog): cover #5327 in v0.86.0 changelog (@max-sixty)
-- **PR #5330** (2026-12-30): fix(statusline): keep a hidden directory's first letter (@Sprayer115)
-- **PR #5328** (2026-12-30): refactor: parse hook types through HookType, simplify backup naming, drop stale test helpers (@worktrunk-bot)
-- **PR #5327** (2026-12-30): fix(alias): list project aliases from a bare repo's committed default-branch config (@worktrunk-bot)
-- **PR #5326** (2026-12-30): chore: bump taiki-e/install-action from 2.91.9 to 2.91.10 (@dependabot[bot])
+- **PR #5352** (2027-01-01): fix(list): resolve GitLab CI from the branch's push-remote project (@worktrunk-bot)
+- **PR #5350** (2027-01-01): refactor(list): remove the per-task timeout classification that can no longer fire (@worktrunk-bot)
+- **PR #5349** (2027-01-01): docs(list): correct the branch_mismatch schema description and stale list-module docstrings (@worktrunk-bot)
+- **PR #5348** (2027-01-01): fix(list): read up to 100 check runs for a branch without a PR, and skip an unused glab mr view (@worktrunk-bot)
+- **PR #5347** (2027-01-01): docs(readme): refresh status month to January 2027 (@worktrunk-bot)
+- **PR #5346** (2027-01-01): docs(copy): say why copy-ignored clones file by file on macOS (@max-sixty)
 
 ---
 
@@ -3043,33 +2680,41 @@ Git has already unregistered the worktree at that poi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reset wt list drain timeout on progress and render warning after table
+## X. list): remove the per-task timeout classification that can no longer fire
 
 **RULE**:
-When implementing operations in `plugins/worktrunk/skills/worktrunk/reference/troubleshooting.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/commands/list/collect/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e5caab98`: Reset wt list drain timeout on progress and render warning after table. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d5dd234`: list): remove the per-task timeout classification that can no longer fire. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/worktrunk/skills/worktrunk/reference/troubleshooting.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/list/collect/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Listing worktrees timed out after 120s with no progress (170/172 tasks complete); incomplete tasks:
-Both tasks run `git status --porcelain` first. When the named worktree has `core.fsmonitor=true` and its `git fsmonitor--daemon` is wedged, `git status` blocks until the IPC attempt fails (several minutes), and the 120s inactivity timeout fires first.
+    if !errors.is_empty() || progress_overflow {
+        if !errors.is_empty() {
+            let mut sorted_errors: Vec<_> = errors.iter().collect();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Listing worktrees timed out after 120s (170 results received); blocked tasks:
-Both tasks run `git status --porcelain` first. When the named worktree has `core.fsmonitor=true` and its `git fsmonitor--daemon` is wedged, `git status` blocks until the IPC attempt fails (several minutes), and the 120s drain deadline fires first.
+    let timed_out_count = errors.iter().filter(|e| e.is_timeout()).count();
+
+            timed_out_count,
+    // Filter out timeout errors - they're shown in the summary footer
+    let non_timeout_errors: Vec<_> = errors.iter().filter(|e| !e.is_timeout()).collect();
+
+    if !non_timeout_errors.is_empty() || progress_overflow {
+        if !non_timeout_errors.is_empty() {
+            let mut sorted_errors = non_timeout_errors;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e5caab98` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d5dd234` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-7MI6",
-    "timestamp": "2026-12-30T13:56:24.366Z",
-    "repository": "citusdata/citus",
-    "learningId": "learn-github-citusdata-citus",
-    "contentHash": "1f4a6d4aec699a3f56bf9e8a187997b92db4fa695e396cbfb5c73b6c60920596",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-W7UZ",
-    "timestamp": "2026-12-30T14:15:31.787Z",
-    "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-    "contentHash": "17693d5950251512ff565e72ebb0651e6c04bae9d7f45913b1cfd8b8ce82143e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-WBVZ",
-    "timestamp": "2026-12-30T14:15:37.007Z",
-    "repository": "iii-hq/iii",
-    "learningId": "learn-github-iii-hq-iii",
-    "contentHash": "98bf5792404667912fea09a03d5e097cee95977f5cb6f60a29261d6ebb1d73f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-WK5K",
     "timestamp": "2026-12-30T14:15:47.720Z",
     "repository": "authelia/authelia",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "3436d20fbf2446fa072b8c7221ca635670433b2f1e12b4773f846ea13fb94421",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-L9L7",
+    "timestamp": "2027-01-01T15:06:20.491Z",
+    "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+    "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+    "contentHash": "f97c80598326bbe7167e6f8dfffc7f5264dd7e5a85bee06ff9f34af5b93cf76b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-LBX9",
+    "timestamp": "2027-01-01T15:06:23.518Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "229c86d68506bbce9d6dca007128e1bdf27c47575b7fa3c1f44c029502a753e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-LLBM",
+    "timestamp": "2027-01-01T15:06:35.698Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "acfefa8be1cf54f992b50d27c4614557cffd123516f4cabbf219091dc9319137",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

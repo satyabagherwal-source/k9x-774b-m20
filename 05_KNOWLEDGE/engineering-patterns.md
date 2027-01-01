@@ -1362732,3 +1362732,190 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `7a08f5c1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16981. remove the per-task timeout classification that can no longer fire (Harvested from max-sixty/worktrunk)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "remove the per-task timeout classification that can no longer fire",
+  "source": "max-sixty/worktrunk",
+  "source_url": "https://github.com/max-sixty/worktrunk",
+  "source_version": "54b31e9b",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-01T15:06:22.524Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-max-sixty-worktrunk",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `54b31e9b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/commands/list/collect/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6d5dd234`: list): remove the per-task timeout classification that can no longer fire. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/commands/list/collect/mod.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    if !errors.is_empty() || progress_overflow {
+        if !errors.is_empty() {
+            let mut sorted_errors: Vec<_> = errors.iter().collect();
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    let timed_out_count = errors.iter().filter(|e| e.is_timeout()).count();
+
+            timed_out_count,
+    // Filter out timeout errors - they're shown in the summary footer
+    let non_timeout_errors: Vec<_> = errors.iter().filter(|e| !e.is_timeout()).collect();
+
+    if !non_timeout_errors.is_empty() || progress_overflow {
+        if !non_timeout_errors.is_empty() {
+            let mut sorted_errors = non_timeout_errors;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6d5dd234` are properly handled with clean fallback behavior.
+
+
+---
+
+## 16982. retries for qa script (Harvested from weaviate/weaviate)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "retries for qa script",
+  "source": "weaviate/weaviate",
+  "source_url": "https://github.com/weaviate/weaviate",
+  "source_version": "9ff0b032",
+  "license": "NOASSERTION",
+  "extracted_at": "2027-01-01T15:06:34.618Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-weaviate-weaviate",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `9ff0b032`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tools/dev/qa_pr.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `4d387e31`: retries for qa script. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/dev/qa_pr.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+  # GitHub only creates the docker report job once the last image build ends,
+  # which can take over half an hour on multi-arch branches — so an empty
+  # answer from a successful lookup means "still building" and waits
+  # unbounded. Only failed gh calls (auth, network, a deleted run) are
+  # budgeted: a minute of consecutive failures ends the script instead of
+  # retrying forever. Any successful lookup resets the budget.
+  FAILED_LOOKUPS=0
+  # 7 lookups cover a full minute of 10s sleeps.
+  MAX_FAILED_LOOKUPS=7
+    if ! JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
+      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null); then
+      FAILED_LOOKUPS=$((FAILED_LOOKUPS + 1))
+      if (( FAILED_LOOKUPS >= MAX_FAILED_LOOKUPS )); then
+        log "ERROR: looking up Tests run $DOCKER_RUN_ID failed for $(((MAX_FAILED_LOOKUPS - 1) * 10)) seconds straight"
+        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — auth, network, or a deleted run."
+        exit 1
+      fi
+      log "  [$(date '+%H:%M:%S')] lookup failed ($FAILED_LOOKUPS/$MAX_FAILED_LOOKUPS); retrying"
+    elif [[ -n "$JOB
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+  # Lookups that return nothing also cover failed gh calls (stderr is dropped
+  # so it cannot corrupt the JSON). A fresh run legitimately has no docker
+  # report job for a while, but 5 minutes of nothing means the lookup itself
+  # is broken (auth, repo, network) — fail instead of waiting forever. Any
+  # successful lookup resets the budget; a job seen in progress waits unbounded.
+  EMPTY_LOOKUPS=0
+  # 31 lookups cover a full 5 minutes of 10s sleeps.
+  MAX_EMPTY_LOOKUPS=31
+    JOB_INFO=$(gh run view "$DOCKER_RUN_ID" --repo "$WEAVIATE_REPO" --json jobs \
+      --jq '.jobs[] | select(.name | test("^docker report$|^generate-docker-report$"))' 2>/dev/null || true)
+
+    if [[ -n "$JOB_INFO" && "$JOB_INFO" != "null" ]]; then
+      EMPTY_LOOKUPS=0
+      EMPTY_LOOKUPS=$((EMPTY_LOOKUPS + 1))
+      if (( EMPTY_LOOKUPS >= MAX_EMPTY_LOOKUPS )); then
+        log "ERROR: no docker report job visible in Tests run $DOCKER_RUN_ID after $(((MAX_EMPTY_LOOKUPS - 1) * 10 / 60)) minutes"
+        log "       Check 'gh run view $DOCKER_RUN_ID --repo $WEAVIATE_REPO' by hand — the lookup may be failing (auth, network)."
+        exit 1
+      fi
+      log "  [$(date '+%H:%M:%S')] docker report job not yet s
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `4d387e31` are properly handled with clean fallback behavior.

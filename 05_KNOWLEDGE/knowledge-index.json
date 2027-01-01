@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T14:49:43.908Z",
+  "last_updated": "2027-01-01T15:06:44.639Z",
   "total_verified_learnings": 9468,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43881,
+  "total_items": 43886,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115022,10 +115022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "repository": "weaviate/weaviate",
-      "source_version": "4c7c2a8c",
-      "content_hash": "b2a148bc251fd70645e04b32128d6ad5f3effd18e018aebee70e8ad84faa8f2f",
+      "source_version": "9ff0b032",
+      "content_hash": "0afda60debecefbc7471ae65cd176907baa162f2ce4833bc2af0af72c6042261",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T03:11:30.149Z"
+      "persisted_at": "2027-01-01T15:06:36.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate",
@@ -115034,10 +115034,10 @@
       "relative_path": "08_VERIFICATION/weaviate-weaviate-verification-protocol-empirical-defect-shield-for-weaviate-wea.md",
       "title": "Verification Protocol: Empirical Defect Shield for weaviate/weaviate",
       "repository": "weaviate/weaviate",
-      "source_version": "4c7c2a8c",
-      "content_hash": "df63085f17e927b1405604bc4618aa25f8f061edb7694f6bb598706143279065",
+      "source_version": "9ff0b032",
+      "content_hash": "afae5eab5ed39d4180ff50e9520848455f45cba32fae9cc54e5e55d86110fc77",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T03:11:30.495Z"
+      "persisted_at": "2027-01-01T15:06:36.876Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants",
@@ -256276,8 +256276,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "14f42f3f",
-      "content_hash": "edda99eacca1b8388314171592acd150e425e2705f8d6f3af7bd8bad022ec675",
+      "source_version": "54b31e9b",
+      "content_hash": "229c86d68506bbce9d6dca007128e1bdf27c47575b7fa3c1f44c029502a753e5",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -256475,6 +256475,11 @@
           "number": 16634,
           "title": "Reset wt list drain timeout on progress and render warning after table",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16981,
+          "title": "remove the per-task timeout classification that can no longer fire",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256482,7 +256487,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T15:08:00.012Z",
+      "verified_at": "2027-01-01T15:06:23.079Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256524,10 +256529,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "14f42f3f",
-      "content_hash": "7f4d40ebca916f67fc96f16d1f4e4cdd7cb3a6fb5bee75011a94acbc667ff846",
+      "source_version": "54b31e9b",
+      "content_hash": "04d604ccec681cee66d7cdf7e678aaa669c312b9a724c70f4ce238ab63ad3ae5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T15:08:01.351Z"
+      "persisted_at": "2027-01-01T15:06:24.369Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -256536,10 +256541,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "14f42f3f",
-      "content_hash": "f58032028b194af177981874f536dc183de7e6beb939c8aff08857f8c9f43e3e",
+      "source_version": "54b31e9b",
+      "content_hash": "c4c65706c2439d2f9e7d2efff7f2e4bd365d6534d7808075fa766a8c20f29ea9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T15:08:01.703Z"
+      "persisted_at": "2027-01-01T15:06:24.722Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -256561,9 +256566,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fbfdabf71ff152b6e5f2162ef211341ad195883b886e1ea6205d8567e6227e1",
+      "content_hash": "eea5e71716bdde3b24ba37aaf3e1be4138166601a325277d29e22ee84b255ff5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-30T15:08:20.868Z"
+      "persisted_at": "2027-01-01T15:06:41.749Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -256573,9 +256578,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fc79e23ad7dba926d3752869748d1660131ac272ec3cc46d92fac7ce237e94d",
+      "content_hash": "c052f21520558cbec0ebb2650c13042418846476cc16bd1fd2c0108aeb92a220",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T15:08:21.203Z"
+      "persisted_at": "2027-01-01T15:06:42.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -283598,8 +283603,8 @@
       "slug": "weaviate-weaviate",
       "platform": "github",
       "source_url": "https://github.com/weaviate/weaviate",
-      "source_version": "4c7c2a8c",
-      "content_hash": "b4510b43965b4a2b17d92457b2643670088d3155cc7812700af2a1630ece16a6",
+      "source_version": "9ff0b032",
+      "content_hash": "acfefa8be1cf54f992b50d27c4614557cffd123516f4cabbf219091dc9319137",
       "dossier_path": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "promoted_rules": [
@@ -283732,6 +283737,11 @@
           "number": 16444,
           "title": "Empirical Invariant Guard in crash_recovery_test.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16982,
+          "title": "retries for qa script",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283739,7 +283749,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T03:11:29.270Z",
+      "verified_at": "2027-01-01T15:06:35.208Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306468,9 +306478,9 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "repository": "weaviate-weaviate-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb4b1456a8507aec8812ebf5c2d6cf6c621684916b9055368a78968a8c13bdd9",
+      "content_hash": "6784257de364583ca34cfc64649a57f38fe3c9440eb9223125aec343750fa047",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T15:30:16.334Z"
+      "persisted_at": "2027-01-01T15:06:44.247Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate-learnings",
@@ -306480,9 +306490,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for weaviate-weaviate-learnings",
       "repository": "weaviate-weaviate-learnings",
       "source_version": "HEAD",
-      "content_hash": "129080f4f6a3ecaf2f71d3945fb198bd216e323f35f532bd59e0bb1f9c94566b",
+      "content_hash": "9f15f25127c53e5019cf114db8ad70fc9f4b3a14af6b0ecebb859e95a5a42410",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T15:30:16.668Z"
+      "persisted_at": "2027-01-01T15:06:44.639Z"
     },
     "learn-huggingface-comfy-org-fibo-2-0": {
       "learning_id": "learn-huggingface-comfy-org-fibo-2-0",
@@ -424616,7 +424626,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
       "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
-      "content_hash": "4d3ab689f17e53c12ba344c47b55defade234d50400e525131f6d07e2736edbe",
+      "content_hash": "f97c80598326bbe7167e6f8dfffc7f5264dd7e5a85bee06ff9f34af5b93cf76b",
       "dossier_path": "07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-alesha-pro-looped-qwen3.8-flash-next-learnings.md",
       "promoted_rules": [],
@@ -424625,7 +424635,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:52:49.189Z",
+      "verified_at": "2027-01-01T15:06:20.043Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -424642,9 +424652,9 @@
       "title": "Research & Knowledge Intelligence: alesha-pro/Looped-Qwen3.8-Flash-Next Core Invariants",
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
       "source_version": "hf-alesha-pro-looped-qwen3.8-flash-next",
-      "content_hash": "f2daa48bfd55a7d628deb06c0abc77caf8a93b49332b2f58c2bb96176029def3",
+      "content_hash": "af568541532c0e5b1408daf4cca3f5967b1040bfe473681a93a56a809741a230",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T05:52:49.923Z"
+      "persisted_at": "2027-01-01T15:06:20.932Z"
     },
     "learn-github-github-copilotforxcode": {
       "learning_id": "learn-github-github-copilotforxcode",
@@ -424756,9 +424766,9 @@
       "title": "Research & Knowledge Intelligence: hf-alesha-pro-looped-qwen3.8-flash-next-learnings Core Invariants",
       "repository": "hf-alesha-pro-looped-qwen3.8-flash-next-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1922180931b97441c64a1a6f1a64bfac074edad0cde8ab882fc28c0d39d71b2",
+      "content_hash": "c83f3550e877c5de60d2328bea90a4372ea492337d8a6420980a1939cbff0e78",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T05:53:11.422Z"
+      "persisted_at": "2027-01-01T15:06:42.936Z"
     },
     "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-github-copilotforxcode-learnings-core-invariants",
@@ -619770,6 +619780,70 @@
       "content_hash": "5645d57a90d7d88bdfa031bf602b3ad88049ce0ba4b42952bdd07500e20c935e",
       "domain_letter": "K",
       "persisted_at": "2027-01-01T14:49:39.985Z"
+    },
+    "rule-16981": {
+      "learning_id": "rule-16981",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16981,
+      "title": "remove the per-task timeout classification that can no longer fire",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "54b31e9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T15:06:23.079Z"
+    },
+    "candidate_directive-remove-the-per-task-timeout-classification-that-can-no-longer-fire": {
+      "item_id": "candidate_directive-remove-the-per-task-timeout-classification-that-can-no-longer-fire",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LCA0-remove-the-per-task-timeout-classification-that-can-no-longer-fire.md",
+      "title": "remove the per-task timeout classification that can no longer fire",
+      "repository": "max-sixty/worktrunk",
+      "source_version": "54b31e9b",
+      "content_hash": "a4d94b35acafd8f016263242b538cd5e3fa635a648c4d33c242a12ab3d196a6f",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T15:06:23.978Z"
+    },
+    "rule-16982": {
+      "learning_id": "rule-16982",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16982,
+      "title": "retries for qa script",
+      "source_url": "https://github.com/weaviate/weaviate",
+      "source_version": "9ff0b032",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T15:06:35.208Z"
+    },
+    "candidate_directive-retries-for-qa-script": {
+      "item_id": "candidate_directive-retries-for-qa-script",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LRMG-retries-for-qa-script.md",
+      "title": "retries for qa script",
+      "repository": "weaviate-weaviate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4638ac6191ba29062e0191e9ccbe9accbda642c5b6d592ff913de025fb750947",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T15:06:43.864Z"
+    },
+    "candidate_directive-list-remove-the-per-task-timeout-classification-that-can-no-longer-fire": {
+      "item_id": "candidate_directive-list-remove-the-per-task-timeout-classification-that-can-no-longer-fire",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LPOX-list-remove-the-per-task-timeout-classification-that-can-no-longer-fire.md",
+      "title": "list): remove the per-task timeout classification that can no longer fire",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "78986b2766a3066152d32ecb2274272fdd38801587f64d008f1dd66431857956",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-01T15:06:41.362Z"
     }
   },
   "ai-builder-brain": {

@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "14f42f3f",
+    "sourceVersion": "54b31e9b",
     "license": "Apache-2.0",
-    "contentHash": "edda99eacca1b8388314171592acd150e425e2705f8d6f3af7bd8bad022ec675",
-    "lastHarvestedAt": "2026-12-30T15:08:00.521Z",
+    "contentHash": "229c86d68506bbce9d6dca007128e1bdf27c47575b7fa3c1f44c029502a753e5",
+    "lastHarvestedAt": "2027-01-01T15:06:23.525Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "4c7c2a8c",
+    "sourceVersion": "9ff0b032",
     "license": "NOASSERTION",
-    "contentHash": "b4510b43965b4a2b17d92457b2643670088d3155cc7812700af2a1630ece16a6",
-    "lastHarvestedAt": "2026-12-31T03:11:29.739Z",
+    "contentHash": "acfefa8be1cf54f992b50d27c4614557cffd123516f4cabbf219091dc9319137",
+    "lastHarvestedAt": "2027-01-01T15:06:35.705Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -13925,8 +13925,8 @@
     "sourceUrl": "https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next",
     "sourceVersion": "hf-alesha-pro-looped-qwen3.8-flash-next",
     "license": "Open-Source",
-    "contentHash": "4d3ab689f17e53c12ba344c47b55defade234d50400e525131f6d07e2736edbe",
-    "lastHarvestedAt": "2026-12-18T05:52:49.595Z",
+    "contentHash": "f97c80598326bbe7167e6f8dfffc7f5264dd7e5a85bee06ff9f34af5b93cf76b",
+    "lastHarvestedAt": "2027-01-01T15:06:20.498Z",
     "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next"
   },
   "hf-caveman-so-caveling-2-mini": {

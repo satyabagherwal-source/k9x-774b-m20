@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T14:49:34.062Z",
-  "total_cycles_completed": 21916,
-  "total_learnings_persisted": 21916,
-  "total_rules_promoted": 18356,
+  "last_updated": "2027-01-01T15:06:35.712Z",
+  "total_cycles_completed": 21919,
+  "total_learnings_persisted": 21919,
+  "total_rules_promoted": 18358,
   "history": [
-    {
-      "timestamp": "2026-12-31T19:55:04.765Z",
-      "repository": "briaai/RMBG-3.0",
-      "learningId": "learn-huggingface-briaai-rmbg-3-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T19:55:07.388Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T19:55:13.215Z",
-      "repository": "onejs/one",
-      "learningId": "learn-github-onejs-one",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T20:10:31.843Z",
       "repository": "envoyproxy/envoy",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T14:49:34.062Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T15:06:20.506Z",
+      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T15:06:23.532Z",
+      "repository": "max-sixty/worktrunk",
+      "learningId": "learn-github-max-sixty-worktrunk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T15:06:35.712Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
