@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "46592703",
+    "sourceVersion": "fbaacf2e",
     "license": "NOASSERTION",
-    "contentHash": "27de27162ab8a0e76963e2e969fd10169b3dd4782c819aad7891916d13712afe",
-    "lastHarvestedAt": "2027-01-01T20:04:36.908Z",
+    "contentHash": "08d717c4470215d10a57b1044b7b1ba67d8829085e5f60e36b3f4968b144b27e",
+    "lastHarvestedAt": "2027-01-01T22:15:54.470Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "f0982c0a",
+    "sourceVersion": "b8d0e5d8",
     "license": "Apache-2.0",
-    "contentHash": "98972586b163c38f3226355c99d51cfae47697c402fd5511d79fa5a05578d5f4",
-    "lastHarvestedAt": "2026-12-30T22:47:23.588Z",
+    "contentHash": "068aebb0d5d81a7abe04b422bc6b41bf73e2033ac5a5f910bb85869569a03556",
+    "lastHarvestedAt": "2027-01-01T22:15:39.591Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -5413,10 +5413,10 @@
     "repository": "DNSControl/dnscontrol",
     "platform": "github",
     "sourceUrl": "https://github.com/DNSControl/dnscontrol",
-    "sourceVersion": "e0e2d51b",
+    "sourceVersion": "c28e3f41",
     "license": "MIT",
-    "contentHash": "48a016d8ee696ad2d1a98a15c1874c3168ceeaf75800e533f69f1e9a6a6a135b",
-    "lastHarvestedAt": "2026-12-31T14:54:55.785Z",
+    "contentHash": "9b880e805137bdf78e69903f22af3b58bbd8f122c466987ca11e0c3de962d151",
+    "lastHarvestedAt": "2027-01-01T22:15:47.886Z",
     "learningId": "learn-github-dnscontrol-dnscontrol"
   },
   "ydb-platform-ydb": {
@@ -14395,8 +14395,8 @@
     "sourceUrl": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
     "sourceVersion": "hf-coherelabs-cohere-transcribe-2.0",
     "license": "Open-Source",
-    "contentHash": "277519308b2b8400812a421b31f57682f79966b1942514c28cfa0c679012f752",
-    "lastHarvestedAt": "2026-12-18T13:21:41.862Z",
+    "contentHash": "00c7d1d6f891d9c124d9b6f07e8b78f7f5c0ecb40fa6e529f3184192b0843875",
+    "lastHarvestedAt": "2027-01-01T22:15:36.616Z",
     "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0"
   },
   "arnasdon-wacrm": {

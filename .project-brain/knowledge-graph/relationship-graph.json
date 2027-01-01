@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-01T20:52:19.547Z",
+  "updated_at": "2027-01-01T22:16:40.713Z",
   "statistics": {
-    "total_nodes": 1355,
+    "total_nodes": 1356,
     "total_edges": 467,
     "domain_distribution": {
       "D": 624,
@@ -12,7 +12,7 @@
       "H": 369,
       "J": 46,
       "K": 126,
-      "L": 43,
+      "L": 44,
       "G": 1,
       "F": 89,
       "B": 20,
@@ -30196,6 +30196,28 @@
       ],
       "created_at": "2027-01-01T20:52:19.547Z",
       "updated_at": "2027-01-01T20:52:19.547Z"
+    },
+    "DOM-L-168EA645": {
+      "id": "DOM-L-168EA645",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Met: blobmaingoreleaseryml",
+      "summary": "Installation uses each platform's usual conventions: Homebrew on macOS, .deb/.rpm/.apk packages via nfpm on Linux, container images on ghcr. -> `blob/main/.goreleaser.yml`",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dnscontrol-dnscontrol/dnscontrol-dnscontrol-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "25",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dnscontrol-dnscontrol)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence"
+      ],
+      "created_at": "2027-01-01T22:16:40.713Z",
+      "updated_at": "2027-01-01T22:16:40.713Z"
     }
   },
   "edges": [

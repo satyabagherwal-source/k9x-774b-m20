@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T22:00:57.664Z",
+  "last_updated": "2027-01-01T22:15:54.481Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3682,14 +3682,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "27de27162ab8a0e76963e2e969fd10169b3dd4782c819aad7891916d13712afe",
-      "verified_at": "2027-01-01T20:04:36.918Z",
+      "content_hash": "08d717c4470215d10a57b1044b7b1ba67d8829085e5f60e36b3f4968b144b27e",
+      "verified_at": "2027-01-01T22:15:54.480Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T20:04:36.918Z"
+      "last_updated": "2027-01-01T22:15:54.480Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -5722,14 +5722,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "98972586b163c38f3226355c99d51cfae47697c402fd5511d79fa5a05578d5f4",
-      "verified_at": "2026-12-30T22:47:23.598Z",
+      "content_hash": "068aebb0d5d81a7abe04b422bc6b41bf73e2033ac5a5f910bb85869569a03556",
+      "verified_at": "2027-01-01T22:15:39.601Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T22:47:23.598Z"
+      "last_updated": "2027-01-01T22:15:39.601Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",
@@ -8242,14 +8242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dnscontrol-dnscontrol",
-      "content_hash": "48a016d8ee696ad2d1a98a15c1874c3168ceeaf75800e533f69f1e9a6a6a135b",
-      "verified_at": "2026-12-31T14:54:55.794Z",
+      "content_hash": "9b880e805137bdf78e69903f22af3b58bbd8f122c466987ca11e0c3de962d151",
+      "verified_at": "2027-01-01T22:15:47.896Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T14:54:55.794Z"
+      "last_updated": "2027-01-01T22:15:47.896Z"
     },
     "ydb-platform/ydb": {
       "repository": "ydb-platform/ydb",
@@ -21787,14 +21787,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
-      "content_hash": "277519308b2b8400812a421b31f57682f79966b1942514c28cfa0c679012f752",
-      "verified_at": "2026-12-18T13:21:41.884Z",
+      "content_hash": "00c7d1d6f891d9c124d9b6f07e8b78f7f5c0ecb40fa6e529f3184192b0843875",
+      "verified_at": "2027-01-01T22:15:36.627Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T13:21:41.884Z"
+      "last_updated": "2027-01-01T22:15:36.627Z"
     },
     "ArnasDon/wacrm": {
       "repository": "ArnasDon/wacrm",

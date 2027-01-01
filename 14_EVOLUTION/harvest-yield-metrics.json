@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T22:00:57.661Z",
-  "total_cycles_completed": 21990,
-  "total_learnings_persisted": 21990,
-  "total_rules_promoted": 18402,
+  "last_updated": "2027-01-01T22:15:54.477Z",
+  "total_cycles_completed": 21994,
+  "total_learnings_persisted": 21994,
+  "total_rules_promoted": 18405,
   "history": [
-    {
-      "timestamp": "2027-01-01T02:26:44.528Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T02:26:46.219Z",
-      "repository": "msasikanth/twine",
-      "learningId": "learn-github-msasikanth-twine",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T02:26:55.808Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T02:26:56.128Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T02:39:57.058Z",
       "repository": "inclusionAI/Ling-3.2-air",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-01T22:00:57.661Z",
       "repository": "rainbow-me/rainbow",
       "learningId": "learn-github-rainbow-me-rainbow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T22:15:36.624Z",
+      "repository": "CohereLabs/cohere-transcribe-2.0",
+      "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T22:15:39.598Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T22:15:47.893Z",
+      "repository": "DNSControl/dnscontrol",
+      "learningId": "learn-github-dnscontrol-dnscontrol",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T22:15:54.477Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

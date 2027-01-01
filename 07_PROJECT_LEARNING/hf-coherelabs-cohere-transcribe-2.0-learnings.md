@@ -3,7 +3,7 @@
 > **Source Version**: `hf-coherelab`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T13:21:40.803Z  
+> **Timestamp**: 2027-01-01T22:15:35.613Z  
 > **Learning ID**: `learn-huggingface-coherelabs-cohere-transcribe-2-0`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-coherelabs-cohere-transcribe-2.0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/CohereLabs/cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T13:21:40.648Z  
+> **Harvest Timestamp**: 2027-01-01T22:15:35.448Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 43130 downloads | 1176 likes
+- **Stars / Engagement**: 85732 downloads | 1609 likes
 
 ---
 

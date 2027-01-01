@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "46592703",
+  "source_version": "fbaacf2e",
   "license": "NOASSERTION",
-  "timestamp": "2027-01-01T20:04:37.351Z",
+  "timestamp": "2027-01-01T22:15:54.917Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `46592703`).  
-> **License**: NOASSERTION | **Timestamp**: `2027-01-01T20:04:37.351Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `fbaacf2e`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-01T22:15:54.917Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `46592703`)
+- **Target Repository**: `dathere/qsv` (Commit: `fbaacf2e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T20:04:34.807Z  
+> **Harvest Timestamp**: 2027-01-01T22:15:52.373Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2235,312 +2235,712 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46592703` (2027-01-01)
-**Commit Message**: fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none (#5305)
+### Incident Patch 1: `fbaacf2e` (2027-01-01)
+**Commit Message**: fix(jsonl): warn about fields that aren't in the first line (#5295)
 
-* fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none
+* fix(jsonl): warn about fields that aren't in the first line
 
-With this mode, `profile` wrote a profile without stats and a column_count
-of 0, and `viz smart` failed with a message that blamed the input format.
-Compute the stats without the cache, as `schema` and `tojsonl` do (#5292).
+* docs(changelog): add PR number
 
-`viz smart --smarter` and `--bivariate` skip moarstats in this mode, as it
-hands its results over by rewriting the stats cache. `--dict-info` no
-longer offers a leftover stats cache the run didn't read.
+* perf(jsonl): look up columns in a set when a line has other fields
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): add the profile and viz smart stats cache fix
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(stats-cache): use the index to sniff dates with QSV_STATSCACHE_MODE=none
-
-The stats child reads stdin in this mode, which has no index, so dates that
-only appear late in an indexed file were missed. Sniff the file itself and
-pass the result on. Also skip checking a leftover cache's metadata, as the
-cache isn't used.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/qsv/qsv-viz.json` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -390,7 +390,7 @@
+@@ -116,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
++- `jsonl`: a field that isn't in the first line was left out of the CSV without any message. It is still left out, but a warning on stderr now says how many lines are affected, and names the first field and its line. The CSV and the exit code are the same as before. The help said such input fails, which it didn't. ([#5295](https://github.com/dathere/qsv/pull/5295))
+ - `foreach`: a value was split into several arguments at spaces, and characters such as `:`, `=`, `@` and accented letters were dropped from it. The help's own example, `foreach filename 'rm {}'`, ran `rm my file.txt` for a file named `my file.txt`, deleting `my` and `file.txt` instead. The command is now split before the value is substituted, so a value always stays in one argument, unchanged, and an empty value is an empty argument instead of none. If `{}` is where the program goes and the value is empty, the row is reported as an empty command instead of running the next argument as the program. See Breaking Changes for commands that relied on the splitting. ([#5275](https://github.com/dathere/qsv/pull/5275))
+ - `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
+ - `extsort`: CSV mode (`--select`) put a value after longer values that start with it (`Anna` before `Ann`), and ran multiple sort columns together, so its output could differ from `sort`'s, `sortcheck` could reject it, and `dedup --sorted` could fail with "Input not sorted!". With an up-to-date stats cache, an already sorted column came out in the right order, so the same command could give two results. A line break in a sort column made it fail with "Failed to retrieve position" after writing part of the output. It now sorts column by column in the same byte order as `sort`. See Breaking Changes for the row order. ([#5282](https://github.com/dathere/qsv/pull/5282))
+```
+
+**File**: `docs/help/jsonl.md` (modified, +3/-2)
+```diff
+@@ -17,8 +17,9 @@ The command tries to do its best but since it is not possible to
+ straightforwardly convert JSON lines to CSV, the process might lose some complex
+ fields from the input.
+ 
+-Also, it will fail if the JSON documents are not consistent with one another,
+-as the first JSON line will be used to infer the headers of the CSV output.
++The first JSON line is used to infer the headers of the CSV output. Fields that
++are missing from a later line, or null, are written as empty. Fields that aren't
++in the first line are left out, with a warning on stderr.
+ 
+ For examples, see <https://github.com/dathere/qsv/blob/master/tests/test_jsonl.rs>.
+ See also <https://github.com/dathere/qsv/wiki/Conversion-and-IO#jsonl>
+```
+
+**File**: `src/cmd/jsonl.rs` (modified, +102/-27)
+```diff
+@@ -5,8 +5,9 @@ The command tries to do its best but since it is not possible to
+ straightforwardly convert JSON lines to CSV, the process might lose some complex
+ fields from the input.
+ 
+-Also, it will fail if the JSON documents are not consistent with one another,
+-as the first JSON line will be used to infer the headers of the CSV output.
++The first JSON line is used to infer the headers of the CSV output. Fields that
++are missing from a later line, or null, are written as empty. Fields that aren't
++in the first line are left out, with a warning on stderr.
+ 
+ For examples, see https://github.com/dathere/qsv/blob/master/tests/test_jsonl.rs.
+ See also https://github.com/dathere/qsv/wiki/Conversion-and-IO#jsonl
+@@ -32,6 +33,7 @@ Common options:
+ "#;
+ 
+ use std::{
++    collections::HashSet,
+     fs,
+     io::{self, BufRead, BufReader},
+ };
+@@ -119,15 +121,51 @@ fn get_value_at_path(value: &Value, path: &[String]) -> Option<Value> {
+     Some(current.clone())
+ }
+ 
++/// Number of non-null values in `value` that need a CSV column of their own.
++fn count_fields(value: &Value) -> usize {
++    match value {
++        Value::Object(map) => map.values().map(count_fields).sum(),
++        Value::Null => 0,
++        _ => 1,
++    }
++}
++
++/// The first field of `value` that has a non-null value, but isn't in `columns`.
++fn find_field_without_column(value: &Value, columns: &HashSet<Vec<String>>) -> Option<String> {
++    infer_headers(value)
++        .into_iter()
++        .find(|path| {
++            !columns.contains(path) && get_value_at_path(value, path).is_some_and(|v| !v.is_null())
++        })
++        .map(|path| column_name(&path))
++}
++
++/// The CSV column name of a field.
++fn column_name(path: &[String]) -> String {
++    if path.is_empty() {
++        // top-level non-Object root: synthesize a "value" column name
++        String::from("value")
++    } else {
++        path.join(".")
++    }
++}
++
++/// Convert a JSON line to a CSV record with the columns in `headers`. The flag is true if the
++/// line also has values that none of the columns hold.
+ #[inline]
+-fn json_line_to_csv_record(value: &Value, headers: &[Vec<String>]) -> csv::StringRecord {
++fn json_line_to_csv_record(value: &Value, headers: &[Vec<String>]) -> (csv::StringRecord, bool) {
+     let mut record = csv::StringRecord::new();
++    let field_count = count_fields(value);
++    let mut written_count = 0;
+ 
+     for path in headers {
+         let value = get_value_at_path(value, path);
+ 
+         match value {
+             Some(value) => {
++                if !matches!(value, Value::Null | Value::Object(_)) {
++                    written_count += 1;
++                }
+                 record.push_field(&match value {
+                     Value::Bool(v) => {
+                         if v {
+@@ -152,7 +190,14 @@ fn json_line_to_csv_record(value: &Value, headers: &[Vec<String>]) -> csv::Strin
+         }
+     }
+ 
+-    record
++    (record, written_count < field_count)
++}
++
++/// The result of converting one input line.
++enum LineResult {
++    /// The record, and the first field of the line that has a value but no column.
++    Record(csv::StringRecord, Option<String>),
++    Malformed,
+ }
+ 
+ pub fn run(argv: &[&str]) -> CliResult<()> {
+@@ -174,6 +219,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     };
+ 
+     let mut headers: Vec<Vec<String>> = Vec::new();
++    // the same paths as `headers`, for lookups
++    let mut columns: HashSet<Vec<String>> = HashSet::new();
+     let mut headers_emitted: bool = false;
+ 
+     // amortize memory allocation by reusing record
+@@ -197,12 +244,16 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     // and header inference can reference original line numbers even when
+     // --ignore-errors silently skips read errors.
+     let mut batch: Vec<(u64, String)> = Vec::with_capacity(batchsize);
+-    let mut batch_results: Vec<(u64, Option<csv::StringRecord>)> = Vec::with_capacity(batchsize);
++    let mut batch_results: Vec<(u64, LineResult)> = Vec::with_capacity(batchsize);
+ 
+     util::njobs(args.flag_jobs);
+ 
+     let mut input_line_idx: u64 = 0;
+ 
++    // lines with fields that have no column, for the warning at the end
++    let mut left_out_lines: u64 = 0;
++    let mut first_left_out: Option<(u64, String)> = None;
++
+     'batch_loop: loop {
+         for _ in 0..batchsize {
+             batch_line.clear();
+@@ -262,17 +313,11 @@ Use `tojsonl` command to convert _to_ jsonl instead of _from_ jsonl.",
+ 
+             if let Some(value) = header_value {
+                 headers = infer_headers(&value);
++                columns = headers.iter().cloned().collect();
+ 
+                 let headers_formatted = headers
+                     .iter()
+-                    .map(|v| {
+-                        if v.is_empty() {
+-                            // top-level non-Object root: synthesize a "value" column name
+-                            String::from("value")
+-                        } else {
+-                            v.join(".")
+-          
+```
+
+**File**: `tests/test_jsonl.rs` (modified, +84/-0)
+```diff
+@@ -203,3 +203,87 @@ fn jsonl_default_delimiter_env() {
+     let got: String = wrk.stdout(&mut cmd);
+     assert_eq!(got, "a;b\n1;2");
+ }
++
++// A field that wasn't in the first line was left out of the CSV without any message. It is still
++// left out, with exit code 0, but there is a warning now.
++#[test]
++fn jsonl_field_not_in_first_line() {
++    for (name, data, line, field) in [
++        (
++            "new",
++            "{\"a\":1}\n{\"a\":2,\"email\":\"x@y.com\"}",
++            2,
++            "email",
++        ),
++        (
++            "nested",
++            "{\"a\":{\"b\":1}}\n{\"a\":{\"b\":1}}\n{\"a\":{\"c\":2}}",
++            3,
++            "a.c",
++        ),
++        (
++            "null_then_object",
++            "{\"a\":null}\n{\"a\":{\"b\":1}}",
++            2,
++            "a.b",
++        ),
++        ("object_then_scalar", "{\"a\":{\"b\":1}}\n{\"a\":5}", 2, "a"),
++    ] {
++        let wrk = Workdir::new(&format!("jsonl_field_not_in_first_line_{name}"));
++        wrk.create_from_string("data.jsonl", data);
++
++        let mut cmd = wrk.command("jsonl");
++        cmd.arg("data.jsonl");
++        let output = wrk.output(&mut cmd);
++        assert!(output.status.success(), "{name}");
++        let stderr = String::from_utf8_lossy(&output.stderr);
++        assert!(
++            stderr.contains("1 input line(s) have fields that were left out")
++                && stderr.contains(&format!("\"{field}\" on line {line}.")),
++            "{name}: {stderr}"
++        );
++        // every line still gets a row
++        let stdout = String::from_utf8_lossy(&output.stdout);
++        assert_eq!(stdout.lines().count(), data.lines().count() + 1, "{name}");
++    }
++}
++
++#[test]
++fn jsonl_counts_lines_with_fields_left_out() {
++    let wrk = Workdir::new("jsonl_counts_lines_with_fields_left_out");
++    wrk.create_from_string(
++        "data.jsonl",
++        "{\"a\":1}\n{\"a\":2,\"b\":1}\n{\"a\":3}\n{\"a\":4,\"c\":1,\"d\":1}\n{\"b\":2}",
++    );
++
++    let mut cmd = wrk.command("jsonl");
++    // one line per batch, so that the count spans batches
++    cmd.args(["--batch", "1"]).arg("data.jsonl");
++    let output = wrk.output(&mut cmd);
++    assert!(output.status.success());
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    assert!(
++        stderr.contains("3 input line(s) have fields that were left out")
++            && stderr.contains("\"b\" on line 2."),
++        "{stderr}"
++    );
++}
++
++#[test]
++fn jsonl_missing_and_null_fields_are_empty() {
++    let wrk = Workdir::new("jsonl_missing_and_null_fields_are_empty");
++    wrk.create_from_string(
++        "data.jsonl",
++        "{\"a\":1,\"b\":{\"c\":2}}\n{\"b\":null}\n{\"b\":{\"c\":3},\"a\":4,\"d\":null,\"e\":{}}",
++    );
++    let mut cmd = wrk.command("jsonl");
++    cmd.arg("data.jsonl");
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    let expected = vec![
++        svec!["a", "b.c"],
++        svec!["1", "2"],
++        svec!["", ""],
++        svec!["4", "3"],
++    ];
++    assert_eq!(got, expected);
++}
+```
+
+---
+
+### Incident Patch 2: `61c97cd8` (2027-01-01)
+**Commit Message**: fix(extdedup): don't drop rows whose keys differ in non-UTF-8 bytes (#5294)
+
+* fix(extdedup): don't drop rows whose keys differ in non-UTF-8 bytes
+
+* docs(changelog): add PR number
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -120,6 +120,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `joinp`: with `-i`, `-z` or `-N`, matching rows were silently missing if a join key was read as a number in one file and as text in the other, or as an integer in one and a decimal in the other. `00501` didn't match `00501` if the other file also had `K1A 0B1`, and `3` didn't match `3` if it also had `2.5`. `--left-anti` returned such rows as unmatched. These keys are now matched by their text in the files. **Some keys that used to match no longer do**, when they are typed differently and written differently: `007` in a file of integers and `7` in a file with text keys no longer match with `-i` (add `-z` to match them), and neither do `1.50` and `1.5` with `-i` or `-z`. `join -i` doesn't match these either. `--filter-left`, `--filter-right`, `--sql-filter` and the output still see the key with its type. Without these options, such a join still fails with a type mismatch. ([#5276](https://github.com/dathere/qsv/pull/5276))
+ - `extsort`: CSV mode (`--select`) put a value after longer values that start with it (`Anna` before `Ann`), and ran multiple sort columns together, so its output could differ from `sort`'s, `sortcheck` could reject it, and `dedup --sorted` could fail with "Input not sorted!". With an up-to-date stats cache, an already sorted column came out in the right order, so the same command could give two results. A line break in a sort column made it fail with "Failed to retrieve position" after writing part of the output. It now sorts column by column in the same byte order as `sort`. See Breaking Changes for the row order. ([#5282](https://github.com/dathere/qsv/pull/5282))
+ - `partition` and `split` could overwrite their own input: with the output going to the input's directory, `partition dept . sales.csv` writes `sales.csv` if a department is named `sales`, and `split --size 2 . 0.csv` always writes `0.csv`. The input was cut down to that one part, with exit code 0. They now fail before touching the input, also if it is redirected to stdin (`split --size 2 . < 0.csv`). ([#5283](https://github.com/dathere/qsv/pull/5283))
++- `extdedup`: with `--select`, rows whose keys differ only in bytes that aren't valid UTF-8, such as Latin-1 `café` and `cafè`, were treated as duplicates, and all but the first were dropped. Keys are now compared as raw bytes, as `dedup` does. ([#5294](https://github.com/dathere/qsv/pull/5294))
+ - `describegpt` rejects a file with no data rows before calling the LLM. It used to send the LLM a prompt without any data in it, and return whatever it made up ([#5258](https://github.com/dathere/qsv/pull/5258)).
+ - `describegpt --prompt --sql-results` runs more of the SQL that the LLM writes ([#5258](https://github.com/dathere/qsv/pull/5258)):
+   - A retried query that quoted the table name (`FROM "data"`) kept the closing quote and failed with a syntax error, in both Polars and DuckDB mode.
+```
+
+**File**: `src/cmd/extdedup.rs` (modified, +5/-3)
+```diff
+@@ -173,7 +173,7 @@ fn dedup_csv(args: Args, mem_limited_buffer: u64) -> Result<u64, crate::clitypes
+     // byte separates selected fields so rows ("a","bc") and ("ab","c")
+     // produce distinct keys ("a\x1Fbc" vs "ab\x1Fc"); without it both rows
+     // collapse to "abc" and the second is silently treated as a duplicate.
+-    let mut key = String::with_capacity(256);
++    let mut key: Vec<u8> = Vec::with_capacity(256);
+     let mut dupe_row = csv::ByteRecord::new();
+ 
+     for (row_idx, row) in rdr.byte_records().enumerate() {
+@@ -184,9 +184,11 @@ fn dedup_csv(args: Args, mem_limited_buffer: u64) -> Result<u64, crate::clitypes
+             if first {
+                 first = false;
+             } else {
+-                key.push('\x1F');
++                key.push(b'\x1F');
+             }
+-            key.push_str(&util::bytes_to_cow_str(field));
++            // Raw bytes, not lossily decoded text: every invalid UTF-8 byte decodes to the same
++            // U+FFFD, so distinct Latin-1 values would look like duplicates.
++            key.extend_from_slice(field);
+         }
+ 
+         // Single hash-table touch: insert returns true when the key is new.
+```
+
+**File**: `src/odhtcache.rs` (modified, +9/-7)
+```diff
+@@ -91,7 +91,7 @@ impl Config for ExtDedupConfigImpl {
+ }
+ 
+ pub struct ExtDedupCache {
+-    memo:             HashSet<String>,
++    memo:             HashSet<Vec<u8>>,
+     memo_limit:       u64,
+     memo_size:        u64,
+     temp_file:        Option<NamedTempFile>,
+@@ -140,8 +140,8 @@ impl ExtDedupCache {
+ 
+     /// The on-disk key for an item: a single 128-bit digest, whatever the length.
+     #[inline]
+-    fn item_key(item: &str) -> [u8; 16] {
+-        xxh3_128(item.as_bytes()).to_le_bytes()
++    fn item_key(item: &[u8]) -> [u8; 16] {
++        xxh3_128(item).to_le_bytes()
+     }
+ 
+     /// Allocate and initialize a fresh on-disk table with room for `capacity` items,
+@@ -222,7 +222,8 @@ impl ExtDedupCache {
+     /// silently forgets an item re-emits that item's duplicates into the output
+     /// with a zero exit code, which is worse than failing outright.
+     #[inline]
+-    pub fn insert(&mut self, item: &str) -> CliResult<bool> {
++    pub fn insert(&mut self, item: impl AsRef<[u8]>) -> CliResult<bool> {
++        let item = item.as_ref();
+         // Membership must consult both tiers: once spilled, an item lives only on
+         // disk and a memo-only check would treat it as new.
+         if self.memo.contains(item) || self.contains_on_disk(item) {
+@@ -261,14 +262,15 @@ impl ExtDedupCache {
+     /// cache's public API for read-only callers.
+     #[inline]
+     #[allow(dead_code)]
+-    pub fn contains(&self, item: &str) -> bool {
++    pub fn contains(&self, item: impl AsRef<[u8]>) -> bool {
++        let item = item.as_ref();
+         self.memo.contains(item) || self.contains_on_disk(item)
+     }
+ 
+     /// Check if an item exists in the on-disk hash table.
+     /// Returns false when the disk cache has not been initialized yet.
+     #[inline]
+-    fn contains_on_disk(&self, item: &str) -> bool {
++    fn contains_on_disk(&self, item: &[u8]) -> bool {
+         if !self.disk_initialized {
+             return false;
+         }
+@@ -278,7 +280,7 @@ impl ExtDedupCache {
+     }
+ 
+     /// Insert an item into the on-disk table, growing the table first if it is full.
+-    fn insert_on_disk(&mut self, item: &str) -> CliResult<()> {
++    fn insert_on_disk(&mut self, item: &[u8]) -> CliResult<()> {
+         if !self.disk_initialized {
+             // `spill_to_disk` is the only thing that brings the disk tier online,
+             // and every caller reaches here through it. Erroring rather than
+```
+
+**File**: `tests/test_extdedup.rs` (modified, +18/-0)
+```diff
+@@ -299,3 +299,21 @@ fn generate_large_csv_with_duplicates(total_rows: usize) -> String {
+     writer.flush().expect("Failed to flush writer");
+     temp_path
+ }
++
++// Keys used to be decoded lossily, turning every invalid UTF-8 byte into U+FFFD. Latin-1 "caf\xE9"
++// and "caf\xE8" then had the same key, and the second row was dropped as a duplicate.
++#[test]
++fn extdedup_csvmode_non_utf8_keys() {
++    let wrk = Workdir::new("extdedup_csvmode_non_utf8_keys");
++    let input = b"name,n\ncaf\xE9,1\ncaf\xE8,2\ncaf\xE9,3\n";
++    std::fs::write(wrk.path("in.csv"), input).unwrap();
++
++    let mut cmd = wrk.command("extdedup");
++    cmd.args(["--select", "name"]).args(["in.csv", "out.csv"]);
++    let output = wrk.output(&mut cmd);
++    assert!(output.status.success());
++
++    let got = std::fs::read(wrk.path("out.csv")).unwrap();
++    assert_eq!(got, b"name,n\ncaf\xE9,1\ncaf\xE8,2\n");
++    assert_eq!(String::from_utf8_lossy(&output.stderr).trim(), "1");
++}
+```
+
+---
+
+### Incident Patch 3: `46926880` (2027-01-01)
+**Commit Message**: fix(describegpt): leave no stats cache with QSV_STATSCACHE_MODE=none (#5306)
+
+* fix(describegpt): leave no stats cache with QSV_STATSCACHE_MODE=none
+
+The analysis ran stats or moarstats on the input itself whatever the mode,
+so it wrote a stats cache beside it, replacing one that was already there.
+In this mode, run them on a link to the input in a temporary directory.
+This also covers `viz smart --dictionary infer` and `profile --infer`,
+which run describegpt.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(changelog): add the describegpt stats cache fix
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(describegpt): don't carry a stale index or spooled stdin over
+
+With QSV_STATSCACHE_MODE=none, the analysis runs on a link to the input:
+
+- Bring only a usable index along. The copy of a stale one that couldn't be
+  rebuilt can get a new modification time, and appended rows were then
+  missed.
+- Use spooled stdin as it is. It is recognized by its path, so a link to it
+  was read without QSV_DEFAULT_DELIMITER.
+- Make the temporary directory private to the user.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(describegpt): bring a JSON or JSONL input's 
+
+**File**: `.claude/skills/qsv/qsv-describegpt.json` (modified, +1/-1)
+```diff
+@@ -171,7 +171,7 @@
        {
-         "flag": "--smarter",
-         "type": "flag",
--        "description": "Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes <stem>.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic. Only affects `smart`."
-+        "description": "Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes <stem>.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic, as does setting QSV_STATSCACHE_MODE to none. Only affects `smart`."
+         "flag": "--stats-options",
+         "type": "string",
+-        "description": "Options for the stats command used to generate summary statistics. If it starts with \"file:\" prefix, the statistics are read from the specified CSV file instead of running the stats command. e.g. \"file:my_custom_stats.csv\"",
++        "description": "Options for the stats command used to generate summary statistics. If it starts with \"file:\" prefix, the statistics are read from the specified CSV file instead of running the stats command. e.g. \"file:my_custom_stats.csv\" No stats cache is used or left beside the input when the QSV_STATSCACHE_MODE environment variable is set to none. In that mode, the input is copied to the temp directory if that is on another file system, which needs as much free space there as the input's size (or memory, if it is a RAM disk).",
+         "default": "--infer-dates --infer-boolean --mad --quartiles --percentiles --force --stats-jsonl"
        },
        {
-         "flag": "--snap-max-dist",
 ```
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -107,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- `profile` and `viz smart`: with `QSV_STATSCACHE_MODE=none`, `profile` wrote a profile with no stats and a `column_count` of 0, with exit code 0, and `viz smart` failed with a message that blamed the input format. They now compute the stats they need, without using or leaving a stats cache. In this mode, `viz smart --smarter` and `--bivariate` skip `moarstats` with a note, as it needs the stats cache ([#5305](https://github.com/dathere/qsv/pull/5305)).
+@@ -110,6 +110,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `profile` and `viz smart`: with `QSV_STATSCACHE_MODE=none`, `profile` wrote a profile with no stats and a `column_count` of 0, with exit code 0, and `viz smart` failed with a message that blamed the input format. They now compute the stats they need, without using or leaving a stats cache. In this mode, `viz smart --smarter` and `--bivariate` skip `moarstats` with a note, as it needs the stats cache ([#5305](https://github.com/dathere/qsv/pull/5305)).
  - `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
  - `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
++- `describegpt`: with `QSV_STATSCACHE_MODE=none`, it still wrote a stats cache beside the input, replacing one that was already there. `profile --infer` did too, as it runs `describegpt`. It now leaves no stats cache in this mode, and doesn't use or change an existing one. To do so, it copies the input to the temp directory when that is on another file system, which needs as much free space there as the input's size ([#5306](https://github.com/dathere/qsv/pull/5306)).
  - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+ - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
+ - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
 ```
 
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-1)
+**File**: `docs/help/describegpt.md` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@
- | `QSV_TOGGLE_HEADERS` | if set to a true value (`1`, `true`, `yes`, `on`, ...), toggles header setting - i.e. inverts qsv header behavior, with no headers being the default, & setting `--no-headers` will actually mean headers will not be ignored. |
- | `QSV_ANTIMODES_LEN` | set to the maximum number of characters when listing "antimodes" in `stats`. Otherwise, the default is 100. Set to 0 to disable length limiting. |
- | `QSV_AUTOINDEX_SIZE` | if set, specifies the minimum file size (in bytes) of a CSV file before an index is automatically created. Note that stale indices are automatically updated regardless of this setting. |
--| `QSV_STATSCACHE_MODE` | Specifies how the stats cache is used by "smart" commands. Valid values are:<br />  * auto - use the stats cache if it's valid (the stats-jsonl file exists and is current) - default.<br />  * force - if the cache does not exist, create it by running stats.<br />  * none - do not use the stats cache, even if it exists. |
-+| `QSV_STATSCACHE_MODE` | Specifies how the stats cache is used by "smart" commands. Valid values are:<br />  * auto - use the stats cache if it's valid (the stats-jsonl file exists and is current) - default.<br />  * force - if the cache does not exist, create it by running stats.<br />  * none - do not use the stats cache, even if it exists. `schema`, `tojsonl`, `profile` and `viz smart` can't work without stats, so they compute them without the cache. |
- | `QSV_STATS_STRING_MAX_LENGTH` | Specifies the maximum string length for the "min"/"max" stats column. Some CSVs can have very long string columns that can cause other parsers to fail (e.g. Python's CSV reader can only accommodate 128kb strings by default) and when converting spatial formats like GeoJSON or Shapefile to CSV, the geometry column can easily be larger than this. When set, truncates the "min"/"max" columns of type String at the specified length and then appends an ellipsis (...). |
- | `QSV_STATS_CHUNK_MEMORY_MB` | Controls memory-aware chunk sizing for parallel statistics processing. When set to a positive number, limits the maximum memory per chunk (in MB). When set to `0`, dynamically estimates chunk size by sampling records and available system memory. When unset, automatically enables dynamic sizing for non-streaming statistics (median, quartiles, modes, cardinality) and uses CPU-based chunking (dividing work by number of CPU cores) for streaming statistics only. Dynamic sizing means chunk sizes are determined based on available memory and sampled record sizes, allowing efficient processing of large files without exceeding system resources, while CPU-based chunking divides work evenly among CPU cores for streaming statistics. When set to -1, forces CPU-based chunking. This allows processing arbitrarily large files by creating smaller chunks that fit in available memory. |
- | `QSV_FREQ_CHUNK_MEMORY_MB` | Controls memory-aware chunk sizing for frequency distribution processing. Set to 0 for dynamic sizing, or a positive number for a fixed memory limit per chunk, or -1 for CPU-based chunking (chunk size = num records / number of CPUs). This allows processing arbitrarily large files by creating smaller chunks that fit in available memory. |
-```
-
-**File**: `docs/help/viz.md` (modified, +1/-1)
-```diff
-@@ -486,7 +486,7 @@ qsv viz --help
- | &nbsp;`‑‑limit`&nbsp; | integer | Top-N categories per frequency bar chart. | `10` |
- | &nbsp;`‑‑no‑nulls`&nbsp; | flag | Omit the "(NULL)" bar (empty cells) from frequency bar charts. By default `viz smart` shows a "(NULL)" bar, like `qsv frequency`. |  |
- | &nbsp;`‑‑no‑other`&nbsp; | flag | Omit the "Other (N)" aggregate bar from frequency bar charts. It collects the categories beyond --limit (N = how many distinct categories were rolled up) and is shown by default. When just ONE category is left over, it is charted under its own name instead of as an opaque "Other (1)" bar. |  |
--| &nbsp;`‑‑smarter`&nbsp; | flag | Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes &lt;stem&gt;.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic. Only affects `smart`. |  |
-+| &nbsp;`‑‑smarter`&nbsp; | flag | Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes &lt;stem&gt;.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic, as does setting QSV_STATSCACHE_MODE to none. Only affects `smart`. |  |
- | &nbsp;`‑‑hierarchy‑style`&nbsp; | string | For `smart`, the chart used for the categorical part-to-whole hierarchy panel (built when 2+ low-cardinality dimensions exist). One of: auto (default), treemap, sunburst, icicle. auto follows best practice - a treemap for a shallow 2-level hierarchy (accurate size comparison) and a sunburst for a deep 3-level one (parent/child structure); icicle is an opt-in level-aligned alternative. An explicit style also bypasses the association screen that would otherwise skip an uninformative panel. Only affects `smart`. |  |
- | &nbsp;`‑‑no‑parcoords`&nbsp; | flag | Don't add the parallel-coordinates panel, which `smart` otherwise draws when 3 or more numeric columns correlate (\|r\| >= 0.3). Only affects `smart`. |  |
- | &nbsp;`‑‑dictionary`&nbsp; | string | Use a describegpt Data Dictionary to guide panel selection from each field's semantic role/concept (falling back to its content type) instead of relying on column statistics alone: dimensions and numeric codes (ward, census_tract, zone) become bars, measures get box/correlation/trend panels, date/datetime columns (or a column of 4-digit years tagged as time) feed the time-series panel, identifiers / PII / free-text are skipped, and lat/lon feed the map. Field labels are shown as panel subtitles. Columns the dictionary cannot classify still use the statistical heuristic. &lt;src&gt; is either "infer", to run describegpt on the input now (requires an LLM configured), or a path to an existing describegpt dictionary file (jsonschema or json). With "infer", the generated dictionary is saved beside the input as &lt;stem&gt;.schema.json; if that file already exists it is REUSED as-is, skipping the LLM. An inferred dictionary is a DRAFT, not an oracle: re-inferring the same data can assign a column a different role, and role drives panel selection, so a re-infer can hand you a structurally different Data Schematic. The saved sidecar is therefore the artifact of record - review it, correct it, and keep it beside the data. Set QSV_VIZ_DICT_FRESH=1 to ignore it and bypass describegpt's completion cache, forcing a fresh inference that overwrites the sidecar on success. Generation/read failures soft-fall back to the stats-only Data Schematic. qsv re-verifies every hint below on read, so a hand-edit can correct the model but cannot smuggle in a claim the data does not support. Per-field hints live in a property's "x-qsv" object: gauge_range [min,max] - render the KPI tile as a GAUGE on that canonical scale; kept only when the observed value is inside it target &lt;goal&gt; - ad
-```
-
-**File**: `src/cmd/stats.rs` (modified, +1/-1)
-```diff
-@@ -4835,7 +4835,7 @@ fn read_current_sniff_whitelist(input_path: &std::path::Path, args: &Args) -> Op
- /// Resolves the "sniff" special value in dates-whitelist by sniffing the file
- /// in-process (via `sniff::date_columns`) and extracting the column names that have
- /// Date or `DateTime` types.
--fn resolve_sniff_whitelist(input_path: &std::path::Path) -> CliResult<String> {
-+pub(crate) fn resolve_sniff_whitelist(input_path: &std::path::Path) -> CliResult<String> {
-     let date_columns = crate::cmd::sniff::date_columns(input_path)?;
+@@ -259,7 +259,7 @@ qsv describegpt --help
  
-     if date_columns.is_empty() {
-```
-
-**File**: `src/cmd/viz.rs` (modified, +34/-19)
-```diff
-@@ -623,7 +623,8 @@ smart options:
-                            index. On geocode-enabled builds it also adds the US FIPS code to
-                            map hovers. Applied only with default parsing; an input using
-                            the --no-headers or --delimiter flags falls back to the standard
--                           Data Schematic. Only affects `smart`.
-+                           Data Schematic, as does setting QSV_STATSCACHE_MODE to none.
-+                           Only affects `smart`.
-     --hierarchy-style <k>  For `smart`, the chart used for the categorical part-to-whole
-                            hierarchy panel (built when 2+ low-cardinality dimensions exist).
-                            One of: auto (default), treemap, sunburst, icicle. auto follows
-@@ -20777,7 +20778,11 @@ fn collect_sidecar_downloads(
-     // <stem>.stats.csv` leaves a file that is newer than the source yet describes a different
-     // computation than the cache viz actually used, and no mtime test can tell the two apart. The
-     // same numbers ride in `.stats.csv.data.jsonl`, which viz demonstrably did read.
--    if let Some(anchor) = stats_anchor
-+    //
-+    // With QSV_STATSCACHE_MODE=none the stats were computed without the cache, so a pair on disk
-+    // is a leftover this run didn't read.
-+    if !util::stats_cache_disabled()
-+        && let Some(anchor) = stats_anchor
-         && let Ok(canonical) = anchor.canonicalize()
-     {
-         for (ext, short, redact) in [
-@@ -36011,24 +36016,29 @@ fn smart_prepare(args: &Args, progress: &ProgressBar, show_progress: bool) -> Cl
-     // column-cap/no-headers skip also skips the (potentially LLM-backed) `--dictionary infer`
-     // implication -- otherwise a wide or `--no-headers` input would still pay for an LLM call
-     // whose result the disabled bivariate panels would never use.
--    let bivariate_enabled =
--        if args.flag_bivariate && !(args.flag_no_headers || args.flag_delimiter.is_some()) {
--            let ncols = reader_and_headers(&args)?.1.len();
--            if ncols > BIVARIATE_MAX_COLUMNS {
--                viz_skip_note!(
--                    VIZ_BIVARIATE_PREFIX,
--                    "viz.omit.bivariate_column_cap",
--                    q_ncols = ncols,
--                    q_cap = BIVARIATE_MAX_COLUMNS,
--                    q_pairs = BIVARIATE_MAX_COLUMNS * (BIVARIATE_MAX_COLUMNS - 1) / 2
--                );
--                false
--            } else {
--                true
--            }
--        } else {
-+    //
-+    // QSV_STATSCACHE_MODE=none skips the moarstats subprocess too: it hands its results over by
-+    // rewriting the stats cache, which that mode says not to use.
-+    let stats_cache_disabled = util::stats_cache_disabled();
-+    let bivariate_enabled = if args.flag_bivariate
-+        && !(args.flag_no_headers || args.flag_delimiter.is_some() || stats_cache_disabled)
-+    {
-+        let ncols = reader_and_headers(&args)?.1.len();
-+        if ncols > BIVARIATE_MAX_COLUMNS {
-+            viz_skip_note!(
-+                VIZ_BIVARIATE_PREFIX,
-+                "viz.omit.bivariate_column_cap",
-+                q_ncols = ncols,
-+                q_cap = BIVARIATE_MAX_COLUMNS,
-+                q_pairs = BIVARIATE_MAX_COLUMNS * (BIVARIATE_MAX_COLUMNS - 1) / 2
-+            );
-             false
--        };
-+        } else {
-+            true
-+        }
-+    } else {
-+        false
-+    };
+ | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
+ |--------|------|-------------|--------|
+-| &nbsp;`‑‑stats‑options`&nbsp; | string | Options for the stats command used to generate summary statistics. If it starts with "file:" prefix, the statistics are read from the specified CSV file instead of running the stats command. e.g. "file:my_custom_stats.csv" | `--infer-dates --infer-boolean --mad --quartiles --percentiles --force --stats-jsonl` |
++| &nbsp;`‑‑stats‑options`&nbsp; | string | Options for the stats command used to generate summary statistics. If it starts with "file:" prefix, the statistics are read from the specified CSV file instead of running the stats command. e.g. "file:my_custom_stats.csv" No stats cache is used or left beside the input when the QSV_STATSCACHE_MODE environment variable is set to none. In that mode, the input is copied to the temp directory if that is on another file system, which needs as much free space there as the input's size (or memory, if it is a RAM disk). | `--infer-dates --infer-boolean --mad --quartiles --percentiles --force --stats-jsonl` |
+ | &nbsp;`‑‑freq‑options`&nbsp; | string | Options for the frequency command used to generate frequency distributions. You can use this to exclude certain variable types from frequency analysis (e.g., --select '!id,!uuid'), limit results differently per use case, or control output format. If --limit is specified here, it takes precedence over --enum-threshold. If it starts with "file:" prefix, the frequency data is read from the specified CSV file instead of running the frequency command. e.g. "file:my_custom_frequency.csv" A "file:"-backed CSV is assumed to use frequency's default "(NULL)" null text; a custom --null-text in a file-supplied CSV is not recognized when validating inferred date/datetime formats. | `--rank-strategy dense` |
+ | &nbsp;`‑‑enum‑threshold`&nbsp; | integer | The threshold for compiling Enumerations with the frequency command before bucketing other unique values into the "Other" category. This is a convenience shortcut for --freq-options --limit &lt;n&gt;. If --freq-options contains --limit, this flag is ignored. | `10` |
  
-     // `--bivariate` is a turnkey convenience: it forces `--smarter` (the moarstats subprocess
-     // that writes the bivariate sidecar `--bivariate` itself enables below) and, unless the
-@@ -36074,6 +36084,11 @@ fn smart_prepare(args: &Args, progress: &ProgressBar, show_progress: bool) -> Cl
-                 "viz smart --smarter: moarstats enrichment is only applied with default parsing; \
-                  --no-headers / --delimiter inputs use the standard Data Schematic instead.",
-             );
-+        } else if stats_cache_disabled {
-+            viz_note(
-+                "viz smart --smarter: moarstats enrichment needs the stats cache, which \
-+                 QSV_STATSCACHE_MODE=none disables. Building the Data Schematic without it.",
-+            );
-         } else {
-             // Enrich the stats cache with moarstats advanced distribution-shape stats so
-             // classify()/box_shape_hint() can upgrade box->histogram, surface concentrated
 ```
 
-**File**: `src/util/stats_cache.rs` (modified, +25/-6)
+**File**: `src/cmd/describegpt.rs` (modified, +68/-0)
 ```diff
-@@ -571,6 +571,11 @@ pub fn mirror_stats_jsonl_to_canonical(
-     }
+@@ -354,6 +354,11 @@ describegpt options:
+                            If it starts with "file:" prefix, the statistics are read from the
+                            specified CSV file instead of running the stats command.
+                            e.g. "file:my_custom_stats.csv"
++                           No stats cache is used or left beside the input when the
++                           QSV_STATSCACHE_MODE environment variable is set to none.
++                           In that mode, the input is copied to the temp directory if that
++                           is on another file system, which needs as much free space there
++                           as the input's size (or memory, if it is a RAM disk).
+                            [default: --infer-dates --infer-boolean --mad --quartiles --percentiles --force --stats-jsonl]
+     --freq-options <arg>   Options for the frequency command used to generate frequency distributions.
+                            You can use this to exclude certain variable types from frequency analysis
+@@ -7863,6 +7868,54 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     Ok(())
  }
  
-+/// Whether `QSV_STATSCACHE_MODE=none` forbids using the stats cache.
-+pub fn stats_cache_disabled() -> bool {
-+    env::var("QSV_STATSCACHE_MODE").is_ok_and(|mode| mode.eq_ignore_ascii_case("none"))
++/// Makes `input_path` available in a temporary directory of its own, so that the stats cache
++/// files of commands run on it stay apart from the ones beside the original. Its index comes
++/// along, as date sniffing samples an indexed file throughout. `config` is the one the caller
++/// already resolved for `input_path`, so a special format isn't converted once more.
++fn link_input_without_stats_cache(
++    input_path: &str,
++    config: &Config,
++) -> CliResult<(tempfile::TempDir, String)> {
++    let input_path = Path::new(input_path);
++    let mut builder = tempfile::Builder::new();
++    // the input's own directory may be private
++    #[cfg(unix)]
++    {
++        use std::os::unix::fs::PermissionsExt;
++        builder.permissions(fs::Permissions::from_mode(0o700));
++    }
++    let tmpdir = builder.tempdir()?;
++    let linked_path = tmpdir
++        .path()
++        .join(input_path.file_name().ok_or("The input has no file name")?);
++    // a hard link costs nothing, but doesn't work across file systems
++    if fs::hard_link(input_path, &linked_path).is_err() {
++        fs::copy(input_path, &linked_path)?;
++    }
++    // Only an index that can be used: a copy gets a new modification time on some platforms
++    // (e.g. Linux), so a stale one that could not be rebuilt would no longer look stale. It is
++    // copied and not linked, as an index older than a copied input would be stale.
++    if matches!(config.index_files(), Ok(Some(_))) {
++        let linked_index_path = util::idx_path(&linked_path);
++        if fs::copy(util::idx_path(input_path), &linked_index_path).is_err() {
++            let _ = fs::remove_file(&linked_index_path);
++        }
++    }
++    // JSON and JSONL inputs are read with the schema beside them
++    #[cfg(feature = "polars")]
++    if matches!(
++        crate::config::get_special_format(input_path),
++        crate::config::SpecialFormat::Json | crate::config::SpecialFormat::Jsonl
++    ) {
++        let pschema_path = util::pschema_path(input_path);
++        if pschema_path.exists() {
++            fs::copy(pschema_path, util::pschema_path(&linked_path))?;
++        }
++    }
++    let linked_path = linked_path.to_string_lossy().into_owned();
++    Ok((tmpdir, linked_path))
 +}
 +
- /// Get the stats records for `args`, reading or regenerating the stats cache as needed.
- ///
- /// `SchemaArgs` is `schema`'s own docopt target, so it cannot carry a `--flexible` field
-@@ -601,12 +606,15 @@ pub fn get_stats_records_flexible(
-         );
-     }
- 
--    // Schema mode's callers (`schema` and `tojsonl`) can't infer types without stats, so with
--    // "none" compute them anyway, but without reading, writing or removing any cache file.
--    let bypass_cache = env_mode == "none" && requested_mode == StatsMode::Schema;
-+    // The callers of these modes (`schema` and `tojsonl`; `profile` and `viz smart`) can't work
-+    // without stats, so with "none" compute them anyway, but without reading, writing or removing
-+    // any cache file.
-+    let cache_disabled = stats_cache_disabled();
-+    let bypass_cache =
-+        cache_disabled && matches!(requested_mode, StatsMode::Schema | StatsMode::ProfileSchema);
- 
-     if requested_mode == StatsMode::None
--        || (env_mode == "none" && !bypass_cache)
-+        || (cache_disabled && !bypass_cache)
-         || args.arg_input.is_none()
-         || args.arg_input.as_ref() == Some(&"-".to_string())
-         // safety: we know that by this point, args.arg_input is not None as
-@@ -650,7 +658,7 @@ pub fn get_stats_records_flexible(
-         .flag_delimiter
-         .or_else(|| Some(Delimiter(rconfig.get_delimiter())));
- 
--    let stats_data_current = if statsdata_path.exists() {
-+    let stats_data_current = if !bypass_cache && statsdata_path.exists() {
-         let statsdata_metadata = std::fs::metadata(&statsdata_path)?;
- 
-         let input_metadata = std::fs::metadata(input_path)?;
-@@ -767,7 +775,7 @@ pub fn get_stats_records_flexible(
-     let mut csv_stats: Vec<StatsData> = Vec::with_capacity(csv_fields.len());
- 
-     // if stats_data file exists and is current, use it
--    if stats_data_current && !args.flag_force && !bypass_cache {
-+    if stats_data_current && !args.flag_force {
-         let statsdatajson_rdr =
-             BufReader::with_capacity(DEFAULT_RDR_BUFFER_CAPACITY, File::open(statsdata_path)?);
- 
-@@ -877,6 +885,17 @@ pub fn get_stats_records_flexible(
-         } else {
-             stats_args.flag_dates_whitelist.as_str()
-         };
-+        // Sniffing samples an indexed file throughout, but the child only sees stdin, which has no
-+        // index, so sniff the file here. A list that can't be passed as an argument (it starts
-+        // with a dash, or has the tab the arguments are split on) is left for the child to sniff.
-+        let sniffed_whitelist = if bypass_cache && dates_whitelist.eq_ignore_ascii_case("sniff") {
-+            crate::cmd::stats::resolve_sniff_whitelist(Path::new(input_path))
-+                .ok()
-+                .filter(|list| !list.starts_with('-') && !list.contains('\t'))
+ // Perform the actual data analysis (stats, frequency, headers)
+ fn perform_analysis(args: &Args, input_path: &str) -> CliResult<AnalysisResults> {
+     // check if the input file is indexed, if not, index it for performance
+@@ -7888,6 +7941,21 @@ fn perform_analysis(args: &Args, input_path: &str) -> CliResult<AnalysisResults>
+             ))
+         })?
+     } else {
++        // stats and moarstats leave a stats cache beside the file they read, and can reuse one
++        // that is already there. moarstats even returns its results through it. Spooled stdin is
++        // already in a temporary directory, and is only recognized by its own path.
++        let uncached_input = if env::var("QSV_STATSCACHE_MODE")
++            .is_ok_and(|mode| mode.eq_ignore_ascii_case("none"))
++            && !crate::config::is_stdin_spool(Path::new(input_path))
++        {
++            Some(link_input_without_stats_cache(input_path, &config)?)
 +        } else {
 +            None
 +        };
-+        let dates_whitelist = sniffed_whitelist.as_deref().unwrap_or(dates_whitelist);
- 
-         // we do rustfmt::skip here as it was breaking the stats cmdline along strange
-         // boundaries, causing CI errors.
++        let input_path = uncached_input
++            .as_ref()
++            .map_or(input_path, |(_, path)| path.as_str());
++
+         // Decide if we want to use moarstats or stats
+         let (stats_output, _) = match args
+             .flag_addl_cols_list
 ```
 
-**File**: `tests/test_profile.rs` (modified, +37/-0)
+**File**: `tests/test_describegpt.rs` (modified, +179/-27)
 ```diff
-@@ -6006,3 +6006,40 @@ fn ckan_groups_become_theme_concepts_in_the_portals_group_scheme() {
-         out["projection_warnings"]
-     );
+@@ -4852,33 +4852,36 @@ fn describegpt_stdin_default_delimiter_env() {
+     use std::io::Write;
+ 
+     let wrk = Workdir::new("describegpt_stdin_default_delimiter_env");
+-    let mut cmd = wrk.command("describegpt");
+-    cmd.env("QSV_DEFAULT_DELIMITER", "|")
+-        .args(["-", "--dictionary", "--prepare-context", "--no-cache"])
+-        .stdin(std::process::Stdio::piped())
+-        .stdout(std::process::Stdio::piped())
+-        .stderr(std::process::Stdio::piped());
+-    let mut child = cmd.spawn().unwrap();
+-    child
+-        .stdin
+-        .take()
+-        .unwrap()
+-        .write_all(b"a|b\n1|x\n2|y\n3|z\n")
+-        .unwrap();
+-    let output = child.wait_with_output().unwrap();
+-    assert!(
+-        output.status.success(),
+-        "stderr: {}",
+-        String::from_utf8_lossy(&output.stderr)
+-    );
+-    let got = String::from_utf8_lossy(&output.stdout);
+-    // the summary statistics in the prompt hold one row per real column
+-    assert!(got.contains(r"\na,Integer"), "column `a` missing: {got}");
+-    assert!(got.contains(r"\nb,String"), "column `b` missing: {got}");
+-    assert!(
+-        !got.contains("a|b,"),
+-        "stdin was read as one merged column: {got}"
+-    );
++    for mode in ["auto", "none"] {
++        let mut cmd = wrk.command("describegpt");
++        cmd.env("QSV_DEFAULT_DELIMITER", "|")
++            .env("QSV_STATSCACHE_MODE", mode)
++            .args(["-", "--dictionary", "--prepare-context", "--no-cache"])
++            .stdin(std::process::Stdio::piped())
++            .stdout(std::process::Stdio::piped())
++            .stderr(std::process::Stdio::piped());
++        let mut child = cmd.spawn().unwrap();
++        child
++            .stdin
++            .take()
++            .unwrap()
++            .write_all(b"a|b\n1|x\n2|y\n3|z\n")
++            .unwrap();
++        let output = child.wait_with_output().unwrap();
++        assert!(
++            output.status.success(),
++            "stderr: {}",
++            String::from_utf8_lossy(&output.stderr)
++        );
++        let got = String::from_utf8_lossy(&output.stdout);
++        // the summary statistics in the prompt hold one row per real column
++        assert!(got.contains(r"\na,Integer"), "column `a` missing: {got}");
++        assert!(got.contains(r"\nb,String"), "column `b` missing: {got}");
++        assert!(
++            !got.contains("a|b,"),
++            "stdin was read as one merged column: {got}"
++        );
++    }
+ }
+ 
+ // ---- disk cache behavior, against a scripted OpenAI-compatible mock (no real LLM) ----
+@@ -5691,3 +5694,152 @@ fn describegpt_duckdb_runs_the_sql_that_was_scored() {
+         }
+     }
  }
 +
++// QSV_STATSCACHE_MODE=none was ignored, so the analysis wrote a stats cache beside the input,
++// replacing one that was already there.
 +#[test]
-+fn profile_statscache_mode_none() {
-+    // QSV_STATSCACHE_MODE=none wrote a profile with no stats and a column_count of 0
-+    let wrk = Workdir::new("profile_statscache_mode_none");
-+    seed_geo_csv(&wrk);
-+    let profile = |mode: &str| -> Value {
-+        let mut cmd = wrk.command("profile");
-+        cmd.env("QSV_STATSCACHE_MODE", mode)
-+            .args(["in.csv", "-o", "out.json"]);
-+        wrk.assert_success(&mut cmd);
-+        read_output(&wrk, "out.json")
-+    };
-+
-+    let without_cache = profile("none");
-+    assert_eq!(
-+        without_cache.pointer("/dpp/dataset_stats/column_count"),
-+        Some(&json!(6))
-+    );
-+    // no stats cache is left beside the input
-+    for artifact in [
++fn describegpt_statscache_mode_none() {
++    let wrk = Workdir::new("describegpt_statscache_mode_none");
++    // the index is what lets date sniffing see these late dates
++    let mut rows = vec![svec!["id", "when"]];
++    for i in 0..5_000 {
++        let when = if i < 4_000 {
++            String::new()
++        } else {
++            format!("2024-01-{:02}", i % 28 + 1)
++        };
++        rows.push(vec![i.to_string(), when]);
++    }
++    wrk.create_indexed("in.csv", rows);
++    let artifacts = [
 +        "in.stats.csv",
 +        "in.stats.csv.json",
 +        "in.stats.csv.data.jsonl",
-+    ] {
-+        assert!(!wrk.path(artifact).exists(), "{artifact} was created");
-+    }
++    ];
 +
-+    // the stats are the same as with the cache
-+    let with_cache = profile("auto");
-+    assert!(
-+        without_cache["stats"]
-+            .as_object()
-+            .is_some_and(|s| !s.is_empty())
-+    );
-+    assert_eq!(without_cache["stats"], with_cache["stats"]);
-+}
++    // plain stats, and moarstats, which returns its results through the stats cache
++    for addl_cols in [None, Some("moar")] {
++        let stats = |mode: &str| -> String {
++            let mut cmd = wrk.command("describegpt");
++            cmd.env("QSV_STATSCACHE_MODE", mode).args([
++                "in.csv",
++                "--dictionary",
++                "--prepare-context",
++                "--no-cache",
++            ]);
++            if let Some(list) = addl_cols {
++                cmd.args(["--addl-cols-list", list]);
++            }
++            let got: String = wrk.stdout_on_success(&mut cmd);
++            let json: serde_json::Value = serde_json::from_str(&got).unwrap();
++            json["analysis_results"]["stats"]
++                .as_str()
++                .unwrap()
++                .to_string()
++        };
++
++        // no stats cache is left beside the input
++        for artifact in artifacts {
++            let _ = std::fs::remove_file(wrk.path(artifact));
++        }
++        let without_cache = stats("none");
++        for artifact in artifacts {
++            assert!(!wrk.path(artifact).exists(), "{artifact} was created");
++        }
++        assert!(without_cache.contains("when,Date,"), "{without_cache}");
++        assert_eq!(without_cache, stats("auto"));
++
++        // an existing one is neither used nor changed
++        for artifact in artifacts {
++            std::fs::write(wrk.path(artifact), "not a stats cache").unwrap();
++        }
++        assert_eq!(without_cache, stats("none"));
++        for artifact in artifacts {
++            assert_eq!(
++       
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5306** (2027-01-01): fix(describegpt): leave no stats cache with QSV_STATSCACHE_MODE=none (@jqnatividad)
 - **PR #5305** (2027-01-01): fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none (@jqnatividad)
 - **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
 - **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
-- **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
-- **PR #5292** (2027-01-01): fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (@fearlessbearman)
-- **PR #5291** (2027-01-01): fix(json): keep the rows of every array a --jaq filter returns (@AyazAI)
+- **PR #5295** (2027-01-01): fix(jsonl): warn about fields that aren't in the first line (@prygw)
+- **PR #5294** (2027-01-01): fix(extdedup): don't drop rows whose keys differ in non-UTF-8 bytes (@prygw)
 
 ---
 
@@ -2560,31 +2960,31 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. profile, viz): compute stats with QSV_STATSCACHE_MODE=none
+## X. jsonl): warn about fields that aren't in the first line
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-viz.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46592703`: profile, viz): compute stats with QSV_STATSCACHE_MODE=none. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbaacf2e`: jsonl): warn about fields that aren't in the first line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-viz.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes <stem>.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic, as does setting QSV_STATSCACHE_MODE to none. Only affects `smart`."
+- `jsonl`: a field that isn't in the first line was left out of the CSV without any message. It is still left out, but a warning on stderr now says how many lines are affected, and names the first field and its line. The CSV and the exit code are the same as before. The help said such input fails, which it didn't. ([#5295](https://github.com/dathere/qsv/pull/5295))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes <stem>.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic. Only affects `smart`."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46592703` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbaacf2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

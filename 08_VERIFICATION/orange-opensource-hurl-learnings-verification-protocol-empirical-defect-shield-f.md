@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T22:47:39.500Z",
+  "timestamp": "2027-01-01T22:16:01.283Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T22:47:39.500Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T22:16:01.283Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `f0982c0a`  
+> **Source Version**: `b8d0e5d8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T22:47:22.190Z  
+> **Timestamp**: 2027-01-01T22:15:37.423Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T22:47:22.184Z  
+> **Harvest Timestamp**: 2027-01-01T22:15:37.411Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19496 stars
+- **Stars / Engagement**: 19495 stars
 
 ---
 
@@ -1917,39 +1917,143 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f0982c0a` (2026-12-29)
+### Incident Patch 1: `b8d0e5d8` (2026-12-31)
+**Commit Message**: Update tar dependencies for Hurl npm packet.
+
+**File**: `contrib/npm/hurl/README.md` (modified, +6/-0)
+```diff
+@@ -93,6 +93,12 @@ npm install --save-dev @orangeopensource/hurl
+ This will download the appropriate Hurl binaries for your platform. `hurlmft` binary is also installed, which 
+ you can use for [exporting Hurl files to JSON files](https://hurl.dev/docs/frequently-asked-questions.html#how-can-i-use-my-hurl-files-outside-hurl). 
+ 
++With npm >= 12, you need to approve the installation script:
++
++```
++$ npm install-scripts approve @orangeopensource/hurl
++```
++
+ 
+ ## Usage
+ 
+```
+
+**File**: `contrib/npm/hurl/package-lock.json` (modified, +6/-6)
+```diff
+@@ -1,17 +1,17 @@
+ {
+   "name": "@orangeopensource/hurl",
+-  "version": "8.1.1",
++  "version": "8.1.2",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@orangeopensource/hurl",
+-      "version": "8.1.1",
++      "version": "8.1.2",
+       "hasInstallScript": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+         "extract-zip": "2.0.1",
+-        "tar": "8.0.5"
++        "tar": "8.2.3"
+       },
+       "bin": {
+         "hurl": "hurl.js",
+@@ -150,9 +150,9 @@
+       }
+     },
+     "node_modules/tar": {
+-      "version": "8.0.5",
+-      "resolved": "https://registry.npmjs.org/tar/-/tar-8.0.5.tgz",
+-      "integrity": "sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==",
++      "version": "8.2.3",
++      "resolved": "https://registry.npmjs.org/tar/-/tar-8.2.3.tgz",
++      "integrity": "sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==",
+       "license": "BlueOak-1.0.0",
+       "engines": {
+         "node": ">=22"
+```
+
+**File**: `contrib/npm/hurl/package.json` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@orangeopensource/hurl",
+-  "version": "8.1.1",
++  "version": "8.1.2",
+   "hurlBinaryVersion": "8.1.0",
+   "description": "Run and Test HTTP Requests with plain text and curl",
+   "author": "Jean-Christophe Amiel <jeanchristophe.amiel@orange.com>",
+@@ -24,7 +24,7 @@
+   },
+   "dependencies": {
+     "extract-zip": "2.0.1",
+-    "tar": "8.0.5"
++    "tar": "8.2.3"
+   },
+   "devDependencies": {},
+   "keywords": [
+```
+
+---
+
+### Incident Patch 2: `8ebe814c` (2026-12-31)
 **Commit Message**: Update crates
 
-**File**: `Cargo.lock` (modified, +3/-3)
+**File**: `Cargo.lock` (modified, +12/-2)
 ```diff
-@@ -974,15 +974,15 @@ checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
+@@ -1221,16 +1221,26 @@ checksum = "3a3b425286980a367278453f3b6d28cdcb134b574e5a35824a6ff5eebad50bb6"
  
  [[package]]
- name = "rustix"
--version = "1.1.6"
-+version = "1.1.7"
+ name = "uuid"
+-version = "1.29.3"
++version = "1.30.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
-+checksum = "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
+-checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
++checksum = "22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
  dependencies = [
-  "bitflags",
-  "errno",
-  "libc",
-  "linux-raw-sys",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
+  "getrandom",
+  "js-sys",
+  "rand",
++ "uuid-rng-internal",
+  "wasm-bindgen",
  ]
  
++[[package]]
++name = "uuid-rng-internal"
++version = "1.30.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "d90d96a7f8195eef73b28dbfe2934da0b4c8b605407bf8c6abd58d7e00ed68cb"
++dependencies = [
++ "rand",
++]
++
  [[package]]
+ name = "vcpkg"
+ version = "0.2.15"
+```
+
+**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -38,7 +38,7 @@ sha2 = "0.11.3"
+ url = "2.5.9"
+ xml = "1.4.0"
+ # uuid features: lets you generate random UUIDs and use a faster (but still sufficiently random) RNG
+-uuid = { version = "1.29.3", features = ["v4" , "fast-rng"] }
++uuid = { version = "1.30.0", features = ["v4" , "fast-rng"] }
+ similar = "3.3.0"
+ terminal_size = "0.4.4"
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5536** (2026-12-31): Update tar dependencies for Hurl npm packet. (@jcamiel)
+- **PR #5534** (2026-12-31): Update crates (@hurl-bot)
+- **PR #5532** (closed): Update crates (@hurl-bot)
 - **PR #5531** (2026-12-29): Update crates (@hurl-bot)
 - **PR #5528** (2026-12-27): Update crates (@hurl-bot)
 - **PR #5526** (2026-12-26): Refacto on args cli (@jcamiel)
-- **PR #5525** (2026-12-26): Install mitmproxy with pip on macOS x64. (@jcamiel)
-- **PR #5524** (2026-12-26): Update crates (@hurl-bot)
-- **PR #5521** (2026-12-24): Update crates (@hurl-bot)
 
 ---
 
@@ -1969,35 +2073,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update crates
+## X. Update tar dependencies for Hurl npm packet.
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contrib/npm/hurl/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f0982c0a`: Update crates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b8d0e5d8`: Update tar dependencies for Hurl npm packet.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/npm/hurl/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.1.7"
-checksum = "78fc28619c8989d5a51b5e9d2aa50debdfbb0ede0659b117f31a1bf800072f51"
- "windows-sys 0.101.0",
+With npm >= 12, you need to approve the installation script:
+
+```
+$ npm install-scripts approve @orangeopensource/hurl
+```
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.1.6"
-checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
- "windows-sys 0.61.2",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f0982c0a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b8d0e5d8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

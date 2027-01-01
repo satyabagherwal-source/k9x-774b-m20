@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-QVXV",
-    "timestamp": "2026-12-30T20:15:18.067Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "5d827371cb6438e8dfc68277d66678b166b5c272dc0b0efbfd80e4002cd88106",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-E9WX",
-    "timestamp": "2026-12-30T20:33:29.265Z",
-    "repository": "speridlabs/idol",
-    "learningId": "learn-huggingface-speridlabs-idol",
-    "contentHash": "5c1832e3a4ed7629d2c32409512c02d765c1be347801fc72f242ae7d9bfb8c2b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-EC58",
-    "timestamp": "2026-12-30T20:33:32.156Z",
-    "repository": "flox/flox",
-    "learningId": "learn-github-flox-flox",
-    "contentHash": "1586e34bb68844b7b054633a619461f5e7ee4d21588ec58670cc9ff11897f3bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-EFU6",
-    "timestamp": "2026-12-30T20:33:36.942Z",
-    "repository": "feathersjs/feathers",
-    "learningId": "learn-github-feathersjs-feathers",
-    "contentHash": "cc0519dea54aaddbd249d843966aa8ffaa66e00fd3cc1a2a34cb237622029bff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-EIFJ",
     "timestamp": "2026-12-30T20:33:40.303Z",
     "repository": "siderolabs/talos",
@@ -7490,6 +7430,66 @@
     "repository": "rainbow-me/rainbow",
     "learningId": "learn-github-rainbow-me-rainbow",
     "contentHash": "e6591204028984d80fe482dd30b5ec917539bef5c3f09aa1a13f8ba5376cf4bc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-XB4W",
+    "timestamp": "2027-01-01T22:15:36.608Z",
+    "repository": "CohereLabs/cohere-transcribe-2.0",
+    "learningId": "learn-huggingface-coherelabs-cohere-transcribe-2-0",
+    "contentHash": "00c7d1d6f891d9c124d9b6f07e8b78f7f5c0ecb40fa6e529f3184192b0843875",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-XDFJ",
+    "timestamp": "2027-01-01T22:15:39.583Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "068aebb0d5d81a7abe04b422bc6b41bf73e2033ac5a5f910bb85869569a03556",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-XJTY",
+    "timestamp": "2027-01-01T22:15:47.878Z",
+    "repository": "DNSControl/dnscontrol",
+    "learningId": "learn-github-dnscontrol-dnscontrol",
+    "contentHash": "9b880e805137bdf78e69903f22af3b58bbd8f122c466987ca11e0c3de962d151",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270101-XOWV",
+    "timestamp": "2027-01-01T22:15:54.463Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "08d717c4470215d10a57b1044b7b1ba67d8829085e5f60e36b3f4968b144b27e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

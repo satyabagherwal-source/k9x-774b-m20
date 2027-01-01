@@ -23497,3 +23497,8 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d2480a0f` | Multi-dimensional audit evidence | 2027-01-01T21:43:50.089Z |
 | `learn-huggingface-blackfrost-ai-cyber-frost-35b` | `https://huggingface.co/Blackfrost-AI/Cyber-Frost-35B` | `hf-blackfr` | Multi-dimensional audit evidence | 2027-01-01T22:00:48.502Z |
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `f89264da` | Multi-dimensional audit evidence | 2027-01-01T22:00:57.654Z |
+| `learn-huggingface-coherelabs-cohere-transcribe-2-0` | `https://huggingface.co/CohereLabs/cohere-transcribe-2.0` | `hf-coherel` | Multi-dimensional audit evidence | 2027-01-01T22:15:36.616Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `b8d0e5d8` | Multi-dimensional audit evidence | 2027-01-01T22:15:39.591Z |
+| `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `c28e3f41` | Multi-dimensional audit evidence | 2027-01-01T22:15:47.886Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `fbaacf2e` | Multi-dimensional audit evidence | 2027-01-01T22:15:54.470Z |
+| `learn-dom-l-168ea645` | `project://dnscontrol-dnscontrol` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md` | 2027-01-01T22:16:40.720Z |

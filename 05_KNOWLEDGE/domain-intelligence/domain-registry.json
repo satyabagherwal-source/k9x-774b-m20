@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T22:01:08.393Z",
-  "total_records": 5199,
+  "last_updated": "2027-01-01T22:16:46.349Z",
+  "total_records": 5200,
   "domains": {
     "A": {
       "total": 68,
@@ -5164,7 +5164,7 @@
       ]
     },
     "L": {
-      "total": 94,
+      "total": 95,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5259,7 +5259,8 @@
         "DOM-L-C79F195E",
         "DOM-L-C6FE5A57",
         "DOM-L-07382952",
-        "DOM-L-2253C389"
+        "DOM-L-2253C389",
+        "DOM-L-168EA645"
       ]
     },
     "M": {
@@ -15256,8 +15257,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "a02608c35fc2030be6051b25fceb6a9357685c6b52a75b0b40cfe1de80a631dc",
-      "created_at": "2027-01-01T16:29:50.468Z"
+      "content_hash": "e7a38c450091c6fade667cb516dc2ba679d44185ebf73a16cd69081f393e5a81",
+      "created_at": "2027-01-01T22:15:55.300Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -33158,8 +33159,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "9c0c794ce2b0cd7f6c0b030ffe382692f573e59277f6a9d9ac5629eff5cf9b47",
-      "created_at": "2026-12-30T22:47:24.415Z"
+      "content_hash": "db80585d7eea569aa7a5d2336d1ab62bfbee5f534724ef032923eee50b957e3a",
+      "created_at": "2027-01-01T22:15:40.534Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -33176,8 +33177,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "f88f6c82de856472ae24c4c4f1de317966f8f96e00301ef463b506fb98d0147e",
-      "created_at": "2026-12-30T22:47:40.097Z"
+      "content_hash": "1d4300a22112d48df664dacc292309f1b1bdfbba0c244e283207a04dfb0a0b1f",
+      "created_at": "2027-01-01T22:16:01.887Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -33864,8 +33865,8 @@
       "title": "Technical Construction Intelligence: DNSControl/dnscontrol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-technical-construction-intelligence-dnscontrol-dnscontrol-.md",
       "repository": "DNSControl/dnscontrol",
-      "content_hash": "55e2c3f902c69c1b7258341dc96ffbd84734850f99bdd05122e7325b825fa9db",
-      "created_at": "2026-12-24T15:00:15.028Z"
+      "content_hash": "4e4ab797331b129212b9d27bcb9cc4ee430f709eb231dd53f20299d86a2259db",
+      "created_at": "2027-01-01T22:15:48.720Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-learnings-core-invaria",
@@ -33873,8 +33874,8 @@
       "title": "Technical Construction Intelligence: dnscontrol-dnscontrol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dnscontrol-dnscontrol-learnings-technical-construction-intelligence-dnscontrol-d.md",
       "repository": "dnscontrol-dnscontrol-learnings",
-      "content_hash": "9baebd2e4ec28dfb07bac1ae1779ff1572158bdf9ebafb966091f874aac7c367",
-      "created_at": "2026-12-24T15:01:06.410Z"
+      "content_hash": "5b83f5dea87b86b2fbac060d99e90bad58a532d3e47ce07dc696fe9878fa4675",
+      "created_at": "2027-01-01T22:16:46.349Z"
     },
     "DOM-H-CC987E5F": {
       "record_id": "DOM-H-CC987E5F",
@@ -64307,8 +64308,8 @@
       "title": "Research & Knowledge Intelligence: CohereLabs/cohere-transcribe-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-coherelabs-cohere-transcribe-2-0-research-knowledge-intelligence-coherelabs-c.md",
       "repository": "CohereLabs/cohere-transcribe-2.0",
-      "content_hash": "cd8e92718df47f501a987e882772c738e63d3abccaa18c45b7bafca5e764244f",
-      "created_at": "2026-12-18T13:21:42.387Z"
+      "content_hash": "c01b29b54e470464a1c05c3cfe53dd769c07c746ce925de17ef687dba28e3d44",
+      "created_at": "2027-01-01T22:15:37.057Z"
     },
     "DOM-D-0E94562D": {
       "record_id": "DOM-D-0E94562D",
@@ -64358,8 +64359,8 @@
       "title": "Research & Knowledge Intelligence: hf-coherelabs-cohere-transcribe-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-coherelabs-cohere-transcribe-2-0-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-coherelabs-cohere-transcribe-2.0-learnings",
-      "content_hash": "727f4e793a88d83891aef638bde439db3ff2ecbd8729f83159a71431d1e1c15a",
-      "created_at": "2026-12-18T13:21:53.904Z"
+      "content_hash": "d581e73f9c629bc699b42ce1daa11214a33e47ccce9f4cd747579924727cd925",
+      "created_at": "2027-01-01T22:16:03.096Z"
     },
     "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-arnasdon-wacrm-core-invariants",
@@ -95033,6 +95034,40 @@
       "repository": "rainbow-me-rainbow-learnings",
       "content_hash": "c2c4d1c408f22ac6fd7908ef41ab171915bff5226df798771ce1af47a5dd3122",
       "created_at": "2027-01-01T22:01:05.922Z"
+    },
+    "DOM-L-168EA645": {
+      "record_id": "DOM-L-168EA645",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "Met: blobmaingoreleaseryml",
+      "content": "`blob/main/.goreleaser.yml`",
+      "content_hash": "00fa325abdb3078be86384aafb4f8bae4c4962611aa0d3cfeb447190c709c084",
+      "summary": "Installation uses each platform's usual conventions: Homebrew on macOS, .deb/.rpm/.apk packages via nfpm on Linux, container images on ghcr. -> `blob/main/.goreleaser.yml`",
+      "provenance": {
+        "source_uri": "project://dnscontrol-dnscontrol/dnscontrol-dnscontrol-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "25",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dnscontrol-dnscontrol)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dnscontrol-dnscontrol"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-01T22:16:40.639Z"
     }
   }
 }

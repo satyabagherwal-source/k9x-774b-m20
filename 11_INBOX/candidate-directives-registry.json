@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T22:01:07.919Z",
+  "last_updated": "2027-01-01T22:16:45.898Z",
   "directives": [
     {
       "id": "CD-001",
@@ -215007,6 +215007,57 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4372FB-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-XUC9",
+      "directive_title": "Update tar dependencies for Hurl npm packet.",
+      "source_repo": "orange-opensource-hurl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XUC9-update-tar-dependencies-for-hurl-npm-packet.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YSLM",
+      "directive_title": "build(deps): bump github.com/failsafe-go/failsafe-go from 0.9.8 to 0.9.9",
+      "source_repo": "dnscontrol-dnscontrol-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YSLM-build-deps-bump-github-com-failsafe-go-failsafe-go-from-0-9-8-to-0-9-9.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-XP9G",
+      "directive_title": "warn about fields that aren't in the first line",
+      "source_repo": "dathere/qsv",
+      "source_commit": "fbaacf2e",
+      "staged_file": "11_INBOX/candidate-directives/CD-XP9G-warn-about-fields-that-aren-t-in-the-first-line.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-9E1E53",
+      "directive_title": "Update tar dependencies for Hurl npm packet.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "orange-opensource-hurl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9E1E53-update-tar-dependencies-for-hurl-npm-pac.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-CA6F7C",
+      "directive_title": "build(deps): bump github.com/failsafe-go/failsafe-go from 0.9.8 to 0.9.9",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dnscontrol-dnscontrol",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CA6F7C-build-deps-bump-github-com-failsafe-go-f.md",
       "staged_date": "2027-01-01"
     }
   ]
