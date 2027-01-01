@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T20:20:00.831Z",
+  "last_updated": "2027-01-01T20:37:01.919Z",
   "directives": [
     {
       "id": "CD-001",
@@ -214785,6 +214785,57 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AFAB4A-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-EGMQ",
+      "directive_title": "Empirical Invariant Guard in 2026-12-31-terminal-link-margins.md",
+      "source_repo": "kuddev-pebrel-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EGMQ-empirical-invariant-guard-in-2026-12-31-terminal-link-margins-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-EJBZ",
+      "directive_title": "Swift bundling input path sensitivity for build cache",
+      "source_repo": "touchlab-skie-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EJBZ-swift-bundling-input-path-sensitivity-for-build-cache.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-EAHO",
+      "directive_title": "Add ARC dataset for puzzle a68b268e",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "17a7a9ec",
+      "staged_file": "11_INBOX/candidate-directives/CD-EAHO-add-arc-dataset-for-puzzle-a68b268e.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-88BE06",
+      "directive_title": "Empirical Invariant Guard in 2026-12-31-terminal-link-margins.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kuddev-pebrel",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-88BE06-empirical-invariant-guard-in-2026-12-31-.md",
+      "staged_date": "2027-01-01"
+    },
+    {
+      "id": "CD-REV-B433FF",
+      "directive_title": "Swift bundling input path sensitivity for build cache",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "touchlab-skie",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B433FF-swift-bundling-input-path-sensitivity-fo.md",
       "staged_date": "2027-01-01"
     }
   ]

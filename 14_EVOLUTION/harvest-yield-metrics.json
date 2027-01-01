@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T20:19:50.549Z",
-  "total_cycles_completed": 21972,
-  "total_learnings_persisted": 21972,
-  "total_rules_promoted": 18392,
+  "last_updated": "2027-01-01T20:36:49.949Z",
+  "total_cycles_completed": 21976,
+  "total_learnings_persisted": 21976,
+  "total_rules_promoted": 18394,
   "history": [
-    {
-      "timestamp": "2027-01-01T01:16:49.867Z",
-      "repository": "SulphurAI/Sulphur-3",
-      "learningId": "learn-huggingface-sulphurai-sulphur-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:16:52.216Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:16:58.763Z",
-      "repository": "emberstack/kubernetes-reflector",
-      "learningId": "learn-github-emberstack-kubernetes-reflector",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T01:16:59.264Z",
-      "repository": "microsoft/react-native-windows",
-      "learningId": "learn-github-microsoft-react-native-windows",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T01:17:05.520Z",
       "repository": "citusdata/citus",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-01T20:19:50.549Z",
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T20:36:32.805Z",
+      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
+      "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T20:36:33.934Z",
+      "repository": "Kuddev/pebrel",
+      "learningId": "learn-github-kuddev-pebrel",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T20:36:40.320Z",
+      "repository": "touchlab/SKIE",
+      "learningId": "learn-github-touchlab-skie",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T20:36:49.949Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

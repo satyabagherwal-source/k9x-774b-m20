@@ -23478,3 +23478,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `46592703` | Multi-dimensional audit evidence | 2027-01-01T20:04:36.908Z |
 | `learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated` | `https://huggingface.co/OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | `hf-obliter` | Multi-dimensional audit evidence | 2027-01-01T20:19:35.184Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `62294a4c` | Multi-dimensional audit evidence | 2027-01-01T20:19:50.540Z |
+| `learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b` | `https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B` | `hf-sliderf` | Multi-dimensional audit evidence | 2027-01-01T20:36:32.796Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `5328c6bb` | Multi-dimensional audit evidence | 2027-01-01T20:36:33.637Z |
+| `learn-github-touchlab-skie` | `https://github.com/touchlab/SKIE` | `2dca9836` | Multi-dimensional audit evidence | 2027-01-01T20:36:40.312Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `17a7a9ec` | Multi-dimensional audit evidence | 2027-01-01T20:36:49.942Z |

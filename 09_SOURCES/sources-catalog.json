@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "ebdf4efa",
+    "sourceVersion": "17a7a9ec",
     "license": "Apache-2.0",
-    "contentHash": "9ec0706a4582822cd19c63c519a1b732b62f555afc8112b6d83a584642fc39f2",
-    "lastHarvestedAt": "2027-01-01T19:30:38.820Z",
+    "contentHash": "6a8c71824bd9a72249b73d6792cde73e2284721fba6e933cc43866f55a4b0635",
+    "lastHarvestedAt": "2027-01-01T20:36:49.942Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "0de35671",
+    "sourceVersion": "5328c6bb",
     "license": "GPL-3.0",
-    "contentHash": "5a33b045c960976df26c1b01de8b4f1bd46649833a8f0a808acc7ed7c3bb00aa",
-    "lastHarvestedAt": "2026-12-30T21:04:09.775Z",
+    "contentHash": "b476c1c181138e9d819b584d706f27934342f1ac8e9c9d9dd32d9c409138ffc7",
+    "lastHarvestedAt": "2027-01-01T20:36:33.637Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -8373,10 +8373,10 @@
     "repository": "touchlab/SKIE",
     "platform": "github",
     "sourceUrl": "https://github.com/touchlab/SKIE",
-    "sourceVersion": "573bcae6",
+    "sourceVersion": "2dca9836",
     "license": "Apache-2.0",
-    "contentHash": "7e8ee49ffc89b804bf31db4011cd85f512bc8a6daf7e1850ae1db480313988fa",
-    "lastHarvestedAt": "2026-12-18T08:46:54.612Z",
+    "contentHash": "bc4bf5b576a6ba97f6423d238917b913c5e4c51582e61031d439bfe7c9d2cdeb",
+    "lastHarvestedAt": "2027-01-01T20:36:40.312Z",
     "learningId": "learn-github-touchlab-skie"
   },
   "touchlab-xcode-kotlin": {
@@ -14265,8 +14265,8 @@
     "sourceUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen4-35B-A3B",
     "sourceVersion": "hf-sliderforthewin-looped-qwen4-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "45c33f3ae3e4ab53514f84245e18504bc35674d6ccc5ffcd692b377071f6b808",
-    "lastHarvestedAt": "2026-12-18T11:09:01.343Z",
+    "contentHash": "2da05e8a8eb35fee2d2dedcc6fc72a48d1dc5102a8919d5451e60261a8506477",
+    "lastHarvestedAt": "2027-01-01T20:36:32.796Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b"
   },
   "hf-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf": {

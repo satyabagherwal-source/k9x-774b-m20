@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T20:20:01.427Z",
-  "total_records": 5190,
+  "last_updated": "2027-01-01T20:37:02.429Z",
+  "total_records": 5192,
   "domains": {
     "A": {
       "total": 66,
@@ -2073,7 +2073,7 @@
       ]
     },
     "G": {
-      "total": 748,
+      "total": 750,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2822,7 +2822,9 @@
         "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-core-invariants",
         "domain_intelligence-architecture-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-ai-sage-gigachat4-37b-a4b-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-ai-sage-gigachat4-37b-a4b-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-hf-ai-sage-gigachat4-37b-a4b-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-touchlab-skie-core-invariants",
+        "domain_intelligence-architecture-intelligence-touchlab-skie-learnings-core-invariants"
       ]
     },
     "H": {
@@ -18953,8 +18955,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a64997bcc0410594dcdcde4475e4ffe5fb52dabffa50702e0647856df8aad55f",
-      "created_at": "2027-01-01T19:30:39.937Z"
+      "content_hash": "1406c6f65af7e217e68a34d7adb85de5f9450434a84368a2686acd6351532ac7",
+      "created_at": "2027-01-01T20:36:50.948Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -22629,8 +22631,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "3e7da7d410c46150e9a750ca75d4d11f6b74f7f869189934b8b0f65dcacf95ba",
-      "created_at": "2026-12-30T21:04:11.065Z"
+      "content_hash": "5e135c2be070007be0ebc023ed40864fb44cb6117c6166fc787c5c2b8f4b2ac2",
+      "created_at": "2027-01-01T20:36:35.057Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -22638,8 +22640,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "b9bf9bab7cb389984ef023f8640a83658df2a2e4d0ba8a5f26d45e766c8445c7",
-      "created_at": "2026-12-30T21:04:32.121Z"
+      "content_hash": "fc8de60dd5239a4ce688dcc31ae49ba3a14452b3fbee0c5b5a7e00d9df957423",
+      "created_at": "2027-01-01T20:36:58.900Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",
@@ -61355,8 +61357,8 @@
       "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen4-35B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen4-35b-a3b-research-knowledge-intelligence-sliderfo.md",
       "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
-      "content_hash": "9f35679f4f602980c78cce3e1655add7d0dfbe775b67cf563f67c2b871b7d832",
-      "created_at": "2026-12-10T11:33:46.755Z"
+      "content_hash": "77d3374a94cebd19dda03a5d809fb0f419c2ea4d3baec958c9a29ed30f6681eb",
+      "created_at": "2027-01-01T20:36:33.353Z"
     },
     "DOM-D-62FDB942": {
       "record_id": "DOM-D-62FDB942",
@@ -61406,8 +61408,8 @@
       "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen4-35b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen4-35b-a3b-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-sliderforthewin-looped-qwen4-35b-a3b-learnings",
-      "content_hash": "21a5d643d791219aa58879018e456539a474930ab758505e67eff9dbf6d7b0e1",
-      "created_at": "2026-12-10T11:34:01.168Z"
+      "content_hash": "c9d99e3ef436276c3831e42874ad594be93fd6e9f056c4c3ca891a18b7cf8407",
+      "created_at": "2027-01-01T20:37:00.440Z"
     },
     "DOM-H-9ED8140F": {
       "record_id": "DOM-H-9ED8140F",
@@ -94910,6 +94912,24 @@
       "repository": "hf-pewdsiepie-ajax-9b-gguf-learnings",
       "content_hash": "b14c430d59b82fdb8b5e5b57f238ce706cbfb53f5eb33ac39a52fe9d7e630dde",
       "created_at": "2027-01-01T18:33:23.242Z"
+    },
+    "domain_intelligence-architecture-intelligence-touchlab-skie-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-touchlab-skie-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: touchlab/SKIE Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-touchlab-skie-architecture-intelligence-touchlab-skie-core-invariants.md",
+      "repository": "touchlab/SKIE",
+      "content_hash": "3082503b4ee0844f75b309c3f304bfad901c6f72aed7fc6739c5c1dea3b9c2c3",
+      "created_at": "2027-01-01T20:36:41.338Z"
+    },
+    "domain_intelligence-architecture-intelligence-touchlab-skie-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-touchlab-skie-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: touchlab-skie-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-touchlab-skie-learnings-architecture-intelligence-touchlab-skie-learnings-core-i.md",
+      "repository": "touchlab-skie-learnings",
+      "content_hash": "3de00283c88c6ed59067f1269e9a8f6604a0e979ef90470465af9bb624e63ff0",
+      "created_at": "2027-01-01T20:37:02.429Z"
     }
   }
 }

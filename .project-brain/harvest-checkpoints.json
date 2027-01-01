@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T20:19:50.553Z",
+  "last_updated": "2027-01-01T20:36:49.954Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "9ec0706a4582822cd19c63c519a1b732b62f555afc8112b6d83a584642fc39f2",
-      "verified_at": "2027-01-01T19:30:38.833Z",
+      "content_hash": "6a8c71824bd9a72249b73d6792cde73e2284721fba6e933cc43866f55a4b0635",
+      "verified_at": "2027-01-01T20:36:49.953Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T19:30:38.833Z"
+      "last_updated": "2027-01-01T20:36:49.953Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5182,14 +5182,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuddev-pebrel",
-      "content_hash": "5a33b045c960976df26c1b01de8b4f1bd46649833a8f0a808acc7ed7c3bb00aa",
-      "verified_at": "2026-12-30T21:04:09.993Z",
+      "content_hash": "b476c1c181138e9d819b584d706f27934342f1ac8e9c9d9dd32d9c409138ffc7",
+      "verified_at": "2027-01-01T20:36:33.938Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T21:04:09.993Z"
+      "last_updated": "2027-01-01T20:36:33.938Z"
     },
     "alibaba/formily": {
       "repository": "alibaba/formily",
@@ -12607,14 +12607,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-touchlab-skie",
-      "content_hash": "7e8ee49ffc89b804bf31db4011cd85f512bc8a6daf7e1850ae1db480313988fa",
-      "verified_at": "2026-12-18T08:46:54.624Z",
+      "content_hash": "bc4bf5b576a6ba97f6423d238917b913c5e4c51582e61031d439bfe7c9d2cdeb",
+      "verified_at": "2027-01-01T20:36:40.323Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T08:46:54.624Z"
+      "last_updated": "2027-01-01T20:36:40.323Z"
     },
     "touchlab/xcode-kotlin": {
       "repository": "touchlab/xcode-kotlin",
@@ -21577,14 +21577,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
-      "content_hash": "45c33f3ae3e4ab53514f84245e18504bc35674d6ccc5ffcd692b377071f6b808",
-      "verified_at": "2026-12-18T11:09:01.352Z",
+      "content_hash": "2da05e8a8eb35fee2d2dedcc6fc72a48d1dc5102a8919d5451e60261a8506477",
+      "verified_at": "2027-01-01T20:36:32.809Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T11:09:01.352Z"
+      "last_updated": "2027-01-01T20:36:32.809Z"
     },
     "Aleph-Alpha/Bienenelfe-1": {
       "repository": "Aleph-Alpha/Bienenelfe-1",

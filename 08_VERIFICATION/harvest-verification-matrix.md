@@ -23445,3 +23445,7 @@
 | `CYCLE-20270101-8UJO` | `2027-01-01T20:04:36.900Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17015` | Yes (`27de2716...`) |
 | `CYCLE-20270101-S3NS` | `2027-01-01T20:19:35.176Z` | `OBLITERATUS/Qwen4-35B-A3B-OBLITERATED` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-qwen4-35b-a3b-obliterated-learnings.md` | Yes (`06a970ec...`) |
 | `CYCLE-20270101-SFIC` | `2027-01-01T20:19:50.532Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17016` | Yes (`8ee756af...`) |
+| `CYCLE-20270101-DWUU` | `2027-01-01T20:36:32.790Z` | `sliderforthewin/Looped-Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen4-35b-a3b-learnings.md` | Yes (`2da05e8a...`) |
+| `CYCLE-20270101-DXI5` | `2027-01-01T20:36:33.629Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`b476c1c1...`) |
+| `CYCLE-20270101-E2NM` | `2027-01-01T20:36:40.306Z` | `touchlab/SKIE` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17017` | Yes (`bc4bf5b5...`) |
+| `CYCLE-20270101-EA34` | `2027-01-01T20:36:49.936Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17018` | Yes (`6a8c7182...`) |

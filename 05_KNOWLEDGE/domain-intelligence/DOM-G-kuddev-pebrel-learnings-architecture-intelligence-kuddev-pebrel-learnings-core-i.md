@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T21:04:31.304Z",
+  "timestamp": "2027-01-01T20:36:58.202Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T21:04:31.304Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-01T20:36:58.202Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kuddev-pebrel-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `0de35671`  
+> **Source Version**: `5328c6bb`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T21:04:08.597Z  
+> **Timestamp**: 2027-01-01T20:36:32.456Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T21:04:08.592Z  
+> **Harvest Timestamp**: 2027-01-01T20:36:32.450Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, GPU-accelerated cross-platform terminal, SSH workspace, and native home for AI CLI workflows, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4217 stars
+- **Stars / Engagement**: 4248 stars
 
 ---
 
@@ -1296,1159 +1296,1542 @@ public enum InputValidation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6cbf337` (2026-12-29)
-**Commit Message**: Integrate verified PR #1422 for desktop regression testing
+### Incident Patch 1: `f8e20678` (2026-12-31)
+**Commit Message**: Merge pull request #1437 from Kuddev/fix/terminal-wrapped-link-20261231
 
-**File**: `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-29-windows-touchscreen.md` (added, +54/-0)
+fix(terminal): open wrapped links from either row and exclude shell quotes
+
+**File**: `architecture/notes/pebrel_app/display/hint/2026-12-31-terminal-link-margins.md` (added, +66/-0)
 ```diff
-@@ -0,0 +1,54 @@
-+# Windows 终端触摸与左键事件的归属
+@@ -0,0 +1,66 @@
++# Clickable cells across terminal layout margins
 +
 +## Status
 +
-+Implemented for #829.
++Proposed for shared desktop terminal hints.
 +
 +## Context
 +
-+Windows 把主触点提升为左键事件。终端原先按下就聚焦并启动选区、原生 Shell 编辑或
-+TUI 按钮上报。等到移动才判断滚动时，应用已经收到了按键，窗口也可能已经唤起输入法。
++An application can print one path through an automatic terminal wrap or paint
++it in separate, padded rows. The latter lacks a WRAPLINE flag. The existing
++table logic relies on borders that plain command output does not have. Shell
++quotes next to unmatched closing parentheses can also leak into an open target.
 +
 +## Evidence
 +
-+锁定的 GPUI 修订 8088bac9 在 gpui_windows/src/events.rs 的
-+`handle_mouse_down_msg` 中同步调用输入回调。GPUI 的 `track_focus` 还在冒泡阶段处理默认焦点。
-+Windows [GetCurrentInputMessageSource](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcurrentinputmessagesource)
-+查询当前消息，延迟任务无法恢复按下时的设备身份。
++The old matcher returned `E:/'` for `disk_usage('E:/').free`, including the
++quote in the dashed range. After stepping over an unmatched closing bracket,
++postprocessing inspected the discarded bracket instead of the preceding cell.
++The original default path pattern also required a character after the separator
++inside quotes. Real terminal fixtures reproduce both that suffix and the missing
++second-row dash on an independently painted continuation.
 +
 +## Decision
 +
-+[触摸适配器](../../../../../../pebrel_app/src/gpui_shell/terminal/view/touch.rs)
-+通过[平台适配器](../../../../../../pebrel_app/src/platform/pointer.rs)在左键按下时读取来源。来源缺失或报告为鼠标时再检查提升消息签名及触摸位，排除笔。
-+终端正文暂缓焦点和按下动作，保留浮层与滚动条命中优先级。每个视图拥有一个触点和长按任务。
-+轻点在原坐标成对提交按下和松开。静止 500 毫秒进入本地选词，随后沿用拖选。
-+垂直移动达到 8 个逻辑像素后，按原落点和逐次位移走终端滚动分发，独立累计不足一行的像素。
-+跨界松开、失去按键、窗口停用、视图隐藏、布局变化和会话退出都会撤销待处理动作。
++Use the same mouse match traversal for persistent dashes and pointer hits. The
++built-in grammar may continue HTTP(S), file URIs and already recognized local
++paths only at the physical right edge (allowing two padding cells), with
++consistent left padding, a matching closing quote or path/query evidence. A
++regular adjacent line is not evidence on its own. Do not extend an unquoted web
++origin with a sibling name. Bound hard-row discovery to 32 fragments and 64 KiB;
++exclude incomplete over-budget targets. Keep the visible ranges separate from
++the target text, including for a prefix just above the visible viewport. Check
++membership in the actual fragments on release and revalidate against the current
++grid before activation. The terminal core, PTY bytes, normal text selection,
++custom regex grammar and OSC 8 targets do not change.
 +
 +## Rejected alternatives
 +
-+把所有左键拖动解释为滚动会破坏鼠标选区和 TUI 拖拽。先发送左键再补释放仍可能触发点击。
-+直接移动历史网格会绕过 TUI 鼠标协议和备用屏滚动。
++Trimming the final launch argument leaves incorrect dashes and clickable quotes.
++Joining hard newlines globally merges unrelated output and changes ordinary
++search. Inserting a slash or following the shortest preview invents a target.
 +
 +## Consequences
 +
-+无需改动 GPUI 或建立全局钩子。只传普通鼠标消息的远程客户端丢失设备身份，
-+须由用户在命令面板为当前窗格单独开启拖动滚动。该选项在三端共用同一入口，
-+不跨窗格、不持久化，不改动带修饰键的鼠标操作。切换时取消未完成的手势。
-+它不会改变原生触屏来源的识别或修改移动端协议。
++There is no infallible way to infer arbitrary hard wraps from plain text. A
++short ambiguous word may remain separate. Explicit OSC 8 links and native soft
++wraps remain preferable. The added scan inspects a bounded margin before doing
++continuation work and does not touch the filesystem.
 +
 +## Validation
 +
-+[状态测试](../../../../../../pebrel_app/src/gpui_shell/terminal/view/touch/gesture.rs)
-+覆盖阈值和方向反转，设备签名单独在平台层测试。
-+[GPUI 测试](../../../../../../pebrel_app/src/gpui_shell/terminal/view/pointer/tests/touchscreen.rs)
-+只注入设备身份，检查真实控件分发、焦点、选区和 PTY 字节。原生验收需在 Windows 触摸屏上
-+确认滑动时软键盘保持关闭，并用笔、鼠标和触控板分别核对原有交互。
++[Grid cases](../../../../../pebrel_app/src/display/hint/wrapped_tests.rs) check
++quoted roots, punctuation, visible suffixes, independent targets, budgets and
++redraw. [Pointer tests](../../../../../pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs)
++exercise the real gesture with a deterministic copy action instead of launching
++an external handler.
 +
 +## Supersedes
 +
-+None.
++None. Extends the [table decision](2026-10-15-table-link-continuations.md)
++without relaxing ordinary hard-line boundaries for generic search.
 +
 +## Revisit when
 +
-+GPUI 直接提供带设备身份、触点编号和取消事件的原生触摸流时，改用该事件流。
++New producer recordings identify a different layout boundary or native link
++identity becomes available.
 ```
 
-**File**: `pebrel_app/i18n/en-US.json` (modified, +7/-0)
+**File**: `pebrel_app/src/config/ui_config.rs` (modified, +14/-2)
 ```diff
-@@ -112,6 +112,13 @@
-     "save": "Save",
-     "models_fetched": "Fetched {count} models. Save to apply."
-   },
-+  "touch_scroll": {
-+    "group": "Remote desktop",
-+    "enable": "Enable drag to scroll in this pane",
-+    "disable": "Disable drag to scroll in this pane",
-+    "enabled": "Drag to scroll in this pane. Hold to select text.",
-+    "disabled": "Mouse dragging selects text again in this pane."
-+  },
-   "terminal_reading": {
-     "options": "Search options",
-     "open": "Find in terminal",
-```
-
-**File**: `pebrel_app/i18n/zh-CN.json` (modified, +7/-0)
-```diff
-@@ -112,6 +112,13 @@
-     "save": "保存修改",
-     "models_fetched": "已拉取 {count} 个模型，保存后生效。"
-   },
-+  "touch_scroll": {
-+    "group": "远程桌面",
-+    "enable": "在当前窗格开启拖动滚动",
-+    "disable": "在当前窗格关闭拖动滚动",
-+    "enabled": "当前窗格已开启拖动滚动，长按可选字。",
-+    "disabled": "当前窗格已恢复鼠标拖选。"
-+  },
-   "terminal_reading": {
-     "options": "查找选项",
-     "shortcut": "在终端中查找（Ctrl+Shift+H / ⌘F）",
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/element.rs` (modified, +2/-1)
-```diff
-@@ -62,7 +62,8 @@ impl TerminalElement {
-             if phase == DispatchPhase::Capture
-                 && view
-                     .update(cx, |view, cx| {
--                        view.move_application_mouse(event)
-+                        view.move_touch(event, cx)
-+                            || view.move_application_mouse(event)
-                             || view.move_completion_popup_scrollbar(event, cx)
-                     })
-                     .unwrap_or(false)
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +5/-7)
-```diff
-@@ -38,6 +38,7 @@ mod startup_command;
- #[cfg(all(test, feature = "gpui-test-support"))]
- pub(super) mod startup_tests;
- mod tab_identity;
-+mod touch;
- mod typography;
- mod wheel_zoom;
+@@ -39,8 +39,8 @@ use crate::config::window::WindowConfig;
+ #[rustfmt::skip]
+ pub const DEFAULT_HINT_REGEX: &str = "(?:\
+     (?m:^[a-z0-9_.-]+@[a-z0-9_.-]+:/[^\u{0000}-\u{001F}\u{007F}-\u{009F}<>\"\\s`]*[$#])|\
+-    \"(?:[a-z]:[/\\\\]|\\\\\\\\|~[/\\\\])[^\u{0000}-\u{001F}\u{007F}-\u{009F}\"\\r\\n]+\"|\
+-    '(?:[a-z]:[/\\\\]|\\\\\\\\|~[/\\\\])[^\u{0000}-\u{001F}\u{007F}-\u{009F}'\\r\\n]+'|\
++    \"(?:[a-z]:[/\\\\]|\\\\\\\\|~[/\\\\])[^\u{0000}-\u{001F}\u{007F}-\u{009F}\"\\r\\n]*\"|\
++    '(?:[a-z]:[/\\\\]|\\\\\\\\|~[/\\\\])[^\u{0000}-\u{001F}\u{007F}-\u{009F}'\\r\\n]*'|\
+     \\[[^\u{0000}-\u{001F}\u{007F}-\u{009F}\r\n\\]]+\\]\\((?:[^\u{0000}-\u{001F}\u{007F}-\u{009F}\r\n()]|\\([^\u{0000}-\u{001F}\u{007F}-\u{009F}\r\n()]*\\))+\\)|\
+     (ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\u{0000}-\u{001F}\u{007F}-\u{009F}<>\"\\s{-}\\^⟨⟩`，。；：！？、\\\\]+|\
+     (?:(?-u:\\b)[a-z]:[/\\\\]|\\\\\\\\)[^\u{0000}-\u{001F}\u{007F}-\u{009F}<>\"\\s{-}\\^⟨⟩`*?:，。；：！？、]+|\
+@@ -544,6 +544,18 @@ pub struct HintMouse {
+ pub struct LazyRegex(Arc<Mutex<LazyRegexVariant>>);
  
-@@ -76,13 +77,6 @@ use crate::gpui_shell::prelude::{ActiveTheme as _, Colorize as _};
- use crate::{config::UiConfig, font_install::REQUIRED_FONT_FAMILY};
- use typography::mono_font;
+ impl LazyRegex {
++    /// Compile and identify the grammar under one lock. Continuations are an
++    /// extension of the built-in mouse hints, never of user-provided regexes.
++    pub(crate) fn with_hint_pattern<T>(
++        &self,
++        f: impl FnOnce(&mut RegexSearch, bool) -> T,
++    ) -> Option<T> {
++        let mut variant = self.0.lock().unwrap_or_else(|lock| lock.into_inner());
++        let builtin = matches!(&*variant,
++            LazyRegexVariant::Pattern(s) | LazyRegexVariant::Compiled(s, _) if s == DEFAULT_HINT_REGEX);
++        variant.compiled().map(|regex| f(regex, builtin))
++    }
++
+     /// Execute a function with the compiled regex DFAs as parameter.
+     pub fn with_compiled<T, F>(&self, f: F) -> Option<T>
+     where
+```
+
+**File**: `pebrel_app/src/display/hint.rs` (modified, +139/-80)
+```diff
+@@ -19,6 +19,13 @@ use crate::config::ui_config::{Hint, HintAction};
+ #[path = "hint/table.rs"]
+ mod table;
  
--/// Overlay 滚动条的拇指宽度、最小高度与命中放宽量（逻辑 px；旧壳
--/// `scrollbar_geometry` 的 4/24/8 设备 px 在同一 DPI 语义下等值）。4px 的细条
--/// 不好抓，所以命中带比可见拇指左右各宽 `SLOP`。
--const SCROLLBAR_W: f32 = 4.0;
--const SCROLLBAR_MIN_THUMB: f32 = 24.0;
--const SCROLLBAR_SLOP: f32 = 8.0;
++#[path = "hint/wrapped.rs"]
++mod wrapped;
++
++#[cfg(test)]
++#[path = "hint/wrapped_tests.rs"]
++mod wrapped_tests;
++
+ /// Maximum number of linewraps followed outside of the viewport during search highlighting.
+ pub const MAX_SEARCH_LINES: usize = 100;
+ 
+@@ -170,7 +177,7 @@ impl HintState {
+                 .as_ref()
+                 .and_then(|link| repair_hyperlink_uri_in_term(term, &bounds, link))
+                 .map(Arc::from);
+-            Some(HintMatch { bounds, hyperlink, repaired_uri, table_link: None, hint })
++            Some(HintMatch { bounds, hyperlink, repaired_uri, fragmented: None, hint })
+         } else {
+             // Store character to preserve the selection.
+             self.keys.push(c);
+@@ -198,6 +205,20 @@ impl HintState {
+     }
+ }
+ 
++/// Layout padding and table borders are not clickable and do not belong in the target.
++#[derive(Clone, Debug, PartialEq, Eq)]
++struct FragmentedLink {
++    fragments: Vec<Match>,
++    target: String,
++    complete: bool,
++}
++
++impl FragmentedLink {
++    fn contains(&self, point: Point) -> bool {
++        self.fragments.iter().any(|range| range.contains(&point))
++    }
++}
++
+ /// Hint match which was selected by the user.
+ #[derive(PartialEq, Eq, Debug, Clone)]
+ pub struct HintMatch {
+@@ -210,7 +231,7 @@ pub struct HintMatch {
+     /// Repaired URI when an OSC 8 local `file:` link contains UTF-8 replacement corruption.
+     repaired_uri: Option<Arc<str>>,
+ 
+-    table_link: Option<table::TableLink>,
++    fragmented: Option<FragmentedLink>,
+ 
+     /// Hint which triggered this match.
+     hint: Arc<Hint>,
+@@ -220,11 +241,13 @@ impl HintMatch {
+     #[inline]
+     pub fn should_highlight(&self, point: Point, pointed_hyperlink: Option<&Hyperlink>) -> bool {
+         self.hyperlink.as_ref() == pointed_hyperlink
+-            && (self.hyperlink.is_some()
+-                || self.table_link.as_ref().map_or_else(
+-                    || self.bounds.contains(&point),
+-                    |link| link.fragments.iter().any(|range| range.contains(&point)),
+-                ))
++            && (self.hyperlink.is_some() || self.contains(point))
++    }
++
++    pub fn contains(&self, point: Point) -> bool {
++        self.fragmented
++            .as_ref()
++            .map_or_else(|| self.bounds.contains(&point), |link| link.contains(point))
+     }
+ 
+     #[inline]
+@@ -274,18 +297,12 @@ impl HintMatch {
+         }
+ 
+         // Revalidate regex match.
+-        let regex = self.hint.content.regex.as_ref()?;
+-        if let Some(link) = &self.table_link {
+-            let current = table::at(term, *link.fragments.first()?.start())?;
+-            if !current.complete || current.fragments != link.fragments {
+-                return None;
+-            }
+-            let first = current.fragments.first()?;
+-            let validated = regex.with_compiled(|regex| {
+-                regex_match_at(term, *first.start(), regex, self.hint.post_processing)
+-            })??;
+-            return (validated == *first).then(|| current.target.into());
++        if let Some(link) = &self.fragmented {
++            let (_, current) = mouse_regex_at(term, &self.hint, *self.bounds.start())?;
++            let current = current?;
++            return (current.complete && &current == link).then(|| current.target.into());
+         }
++        let regex = self.hint.content.regex.as_ref()?;
+         let bounds = regex.with_compiled(|regex| {
+             regex_match_at(term, *self.bounds.start(), regex, self.hint.post_processing)
+         })??;
+@@ -363,18 +380,28 @@ impl HintLabels {
+ pub fn visible_regex_match_iter<'a, T>(
+     term: &'a Term<T>,
+     regex: &'a mut RegexSearch,
++) -> impl Iterator<Item = Match> + 'a {
++    regex_match_iter(term, regex, false)
++}
++
++fn regex_match_iter<'a, T>(
++    term: &'a Term<T>,
++    regex: &'a mut RegexSearch,
++    with_margins: bool,
+ ) -> impl Iterator<Item = Match> + 'a {
+     let viewport_start = Line(-(term.grid().display_offset() as i32));
+     let viewport_end = viewport_start + term.bottommost_line();
+-    let mut start = term.line_search_left(Point::new(viewport_start, Column(0)));
++    let first =
++        if with_margins { wrapped::context_start(term, viewport_start) } else { viewport_start };
++    let mut start = term.line_search_left(Point::new(first, Column(0)));
+     let mut end = term.line_search_right(Point::new(viewport_end, Column(0)));
+     let logical_start = start;
+     let logical_end = end;
+     start.line = start.line.max(viewport_start - MAX_SEARCH_LINES);
+     end.line = end.line.min(viewport_end + MAX_SEARCH_LINES);
+ 
+     RegexIter::new(start, end, Direction::Right, term, regex)
+-        .skip_while(move |rm| rm.end().line < viewport_start)
++        .skip_while(move |rm| rm.end().line < first)
+         .take_while(move |rm| rm.start().line <= viewport_end)
+         // 人工搜索限额不是 URL 的真实终点，不接受碰到限额的残缺匹配。
+         .filter(mo
+```
+
+**File**: `pebrel_app/src/display/hint/table.rs` (modified, +9/-13)
+```diff
+@@ -3,14 +3,7 @@
+ use super::*;
+ use pebrel_terminal::term::cell::Flags;
+ 
+-const MAX_TABLE_ROWS: usize = 32;
 -
- /// 拖选越过网格上/下边界后的自动回滚：tick 间隔与「每远离 20px 加一行」的
- /// 速度分档取自旧壳 `SELECTION_SCROLLING_INTERVAL` / `SELECTION_SCROLLING_STEP`
- /// （旧壳按设备像素存常量再乘 DPI；GPUI 的 `Pixels` 本就是逻辑像素，这里直接
-@@ -495,6 +489,9 @@ pub struct TerminalView {
-     /// 鼠标模式下最后上报的单元格：move 事件按"进入新单元格"去重。
-     last_report_point: Option<TermPoint>,
-     application_mouse: Option<application_mouse::Gesture>,
-+    touch: Option<touch::Contact>,
-+    /// Explicit per-pane fallback for remote clients which send only mouse events.
-+    drag_to_scroll: bool,
-     /// GPUI 没有旧壳 scheduler 的 `BlinkCursor` 事件，视图自己只维护可见相位；
-     /// 光标是否允许闪烁仍由共享 `Term::cursor_style()` 裁定。
-     cursor_visible: bool,
-@@ -1988,6 +1985,7 @@ impl TerminalView {
-         .detach();
-         let focus = reader.read(cx).focus_handle.clone();
-         window.focus(&focus, cx);
-+        self.cancel_touch();
-         self.answer_reader = Some(reader);
-         cx.notify();
-     }
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/application_mouse.rs` (modified, +1/-0)
-```diff
-@@ -162,6 +162,7 @@ impl TerminalView {
-     }
+-#[derive(Clone, Debug, PartialEq, Eq)]
+-pub(super) struct TableLink {
+-    pub fragments: Vec<Match>,
+-    pub target: String,
+-    pub complete: bool,
+-}
++use super::wrapped::MAX_ROWS;
  
-     pub(super) fn cancel_pointer_gesture(&mut self) {
-+        self.touch = None;
-         self.finish_application_mouse(None);
-         self.selecting = false;
-         self.stop_selection_scroll();
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/layout.rs` (modified, +2/-0)
-```diff
-@@ -24,6 +24,7 @@ impl TerminalView {
-         if self.origin != origin || self.cell_width != cell_width || self.line_height != line_height
-         {
-             self.shell_pointer.invalidate();
-+            self.cancel_touch();
-             self.finish_application_mouse(None);
-         }
-         self.origin = origin;
-@@ -38,6 +39,7 @@ impl TerminalView {
-             self.viewports.observe(content.width.as_f32(), content.height.as_f32(), &metrics);
-         if change.is_some() {
-             self.shell_pointer.invalidate();
-+            self.cancel_touch();
-             // Release using the last valid cell before a resize changes its meaning.
-             self.finish_application_mouse(None);
-         }
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +67/-2)
-```diff
-@@ -5,6 +5,13 @@ use gpui_component::WindowExt as _;
- #[cfg(all(test, feature = "gpui-test-support"))]
- mod tests;
- 
-+/// Overlay 滚动条的拇指宽度、最小高度与命中放宽量（逻辑 px；旧壳
-+/// `scrollbar_geometry` 的 4/24/8 设备 px 在同一 DPI 语义下等值）。4px 的细条
-+/// 不好抓，所以命中带比可见拇指左右各宽 `SLOP`。
-+const SCROLLBAR_W: f32 = 4.0;
-+const SCROLLBAR_MIN_THUMB: f32 = 24.0;
-+const SCROLLBAR_SLOP: f32 = 8.0;
-+
- impl TerminalView {
-     pub(in crate::gpui_shell::terminal) fn native_result_width(&self) -> Pixels {
-         // 结果层不能遮住主滚动条及其真实命中余量。
-@@ -511,10 +518,30 @@ impl TerminalView {
-         window: &mut Window,
-         cx: &mut Context<Self>,
-     ) {
-+        let touch = self.touch_press(event, cx);
-         self.shell_pointer.invalidate();
-         self.cancel_pointer_gesture();
-+        if touch && self.session.is_some() && !self.completion_popup_contains(event.position) {
-+            self.update_scrollbar_hover(event.position, cx);
-+            let grabs_bar = self.scrollbar_hovered && {
-+                let (offset, history) = self.scroll_state();
-+                self.scrollbar_grab(event.position, offset, history).is_some()
-+            };
-+            if !grabs_bar {
-+                self.defer_touch(event, window, cx);
-+                return;
-+            }
-+        }
-+        self.commit_left_down(event, window, cx);
-+    }
-+
-+    pub(super) fn commit_left_down(
-+        &mut self,
-+        event: &MouseDownEvent,
-+        window: &mut Window,
-+        cx: &mut Context<Self>,
-+    ) {
-         window.focus(&self.focus_handle, cx);
--        self.pending_link_open = false;
-         cx.emit(TerminalViewEvent::FocusRequested);
-         if self.session.is_none() {
-             return;
-@@ -577,6 +604,15 @@ impl TerminalView {
-             return;
-         }
-         self.begin_shell_pointer(event);
-+        self.begin_selection(event, window, cx);
-+    }
-+
-+    pub(super) fn begin_selection(
-+        &mut self,
-+        event: &MouseDownEvent,
-+        window: &Window,
-+        cx: &mut Context<Self>,
-+    ) {
-         let (point, side) = self.grid_point(event.position);
-         let ty = match event.click_count {
-             1 => SelectionType::Simple,
-@@ -718,6 +754,19 @@ impl TerminalView {
-         event: &MouseUpEvent,
-         window: &mut Window,
-         cx: &mut Context<Self>,
-+    ) {
-+        if self.touch.is_some() {
-+            self.finish_touch(event, window, cx);
-+            return;
-+        }
-+        self.finish_left_up(event, window, cx);
-+    }
-+
-+    pub(super) fn finish_left_up(
-+        &mut self,
-+        event: &MouseUpEvent,
-+        window: &mut Window,
-+        cx: &mut Context<Self>,
-     ) {
-         if self.finish_application_mouse(Some(event)) {
-             cx.stop_propagation();
-@@ -765,6 +814,10 @@ impl TerminalView {
-         window: &mut Window,
-         cx: &mut Context<Self>,
-     ) {
-+        if self.cancel_touch() {
-+            cx.stop_propagation();
-+            return;
-+        }
-         self.shell_pointer.invalidate();
-         if self.finish_application_mouse(Some(event)) {
-             cx.stop_propagation();
-@@ -904,6 +957,7 @@ impl TerminalView {
-         window: &mut Window,
-         cx: &mut Context<Self>,
-     ) {
-+        self.cancel_touch();
-         window.focus(&self.focus_handle, cx);
-         cx.emit(TerminalViewEvent::FocusRequested);
-         if suggest::popup_dismiss(&mut self.suggest) {
-@@ -956,6 +1010,7 @@ impl TerminalView {
-         window: &mut Window,
-         cx: &mut Context<Self>,
-     ) {
-+        self.cancel_touch();
-         window.focus(&self.focus_handle, cx);
-         cx.emit(TerminalViewEvent::FocusRequested);
-         if suggest::popup_dismiss(&mut self.suggest) {
-@@ -1040,6 +1095,16 @@ impl TerminalView {
-         }
-         let speed = cx.try_global::<Settings>().map_or(1.0, |settings| settings.scroll_speed);
-         let lines = wheel_scroll_lines(&mut self.scroll_px, event.delta, self.line_height, speed);
-+        self.scroll_terminal(event, lines, application_only, cx);
-+    }
-+
-+    pub(super) fn scroll_terminal(
-+        &mut self,
-+        event: &ScrollWheelEvent,
-+        lines: i32,
-+        application_only: bool,
-+        cx: &mut Context<Self>,
-+    ) {
-         if lines == 0 {
-             return;
-         }
-@@ -1151,7 +1216,7 @@ fn pi_wheel_paging_key(
- 
- /// Preserve fractional deltas across events. Wheel speed must not rescale
- /// pixel-precise trackpad input, font zoom, or completion-list scrolling.
--fn wheel_scroll_lines(
-+pub(super) fn wheel_scroll_lines(
-     remainder: &mut f32,
-     delta: gpui::ScrollDelta,
-     line_height: Pixels,
-```
-
----
-
-### Incident Patch 2: `18fc0a63` (2026-12-29)
-**Commit Message**: Integrate verified PR #1421 for desktop regression testing
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -6544,6 +6544,7 @@ dependencies = [
-  "home",
-  "libc",
-  "log",
-+ "miniz_oxide",
-  "miow",
-  "parking_lot",
-  "piper",
-```
-
-**File**: `architecture/notes/pebrel_terminal/kitty_graphics/2026-12-29-direct-zlib.md` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+# Bound zlib decoding at the graphics APC direct transfer boundary
-+
-+## Status
-+
-+Implemented for review.
-+
-+## Context
-+
-+Clients can send one zlib stream across several direct graphics commands.
-+The first command selects compression with `o=z`. The signed placement layer
-+`z` has a separate meaning.
-+
-+## Evidence
-+
-+The [wire regression](../../../../pebrel_terminal/src/event_loop/kitty_tests.rs)
-+uses a four-byte RGBA sample whose zlib representation occupies twelve bytes.
-+Applying the uncompressed wire limit rejects this valid sample. Charging just
-+the compressed length would allow expansion beyond the declared geometry.
-+
-+## Decision
-+
-+[KittyGraphics](../../../../pebrel_terminal/src/kitty_graphics.rs) assembles
-+base64 under the existing transfer cap. For raw input, allow zlib framing
-+and block overhead relative to the declared byte count. Bound both compressed
-+input and output to 48 MiB. Require exactly the declared raw byte count or
-+apply the existing PNG header and bitmap admission checks to the inflated
-+container. Validate before replacing an image or answering a data query.
-+
-+Use the locked Rust dependency `miniz_oxide` directly in the terminal crate.
-+Its core inflater reports consumed bytes, output exhaustion and checksum
-+errors. Require a single complete stream that consumes the entire input.
-+
-+## Rejected alternatives
-+
-+- The bounded vector helper discards the consumed byte count, so it accepts
-+  a valid stream followed by unrelated bytes.
-+- Inflating in the renderer would defer validation until after the terminal
-+  acknowledged a query or replaced an existing image.
-+
-+## Consequences
-+
-+Compressed transfers incur one synchronous inflate after base64 decoding.
-+Output grows within its limit and the retained image owns only the inflated
-+body. Plain transfers bypass inflation. PNG pixel decoding stays with the
-+existing worker. No file or shared-memory transport is enabled.
-+
-+## Validation
-+
-+The graphics APC tests exercise split uploads, exact pixels, feature and
-+data replies, corrupt or excessive streams, and preservation of earlier images.
-+
-+## Supersedes
-+
-+Only the unsupported compression statement in
-+[image numbers and current-cell selection](2026-11-17-image-number-and-cell-selection.md).
-+
-+## Revisit when
-+
-+A client requires different compression bounds, or measured replay latency
-+warrants moving inflation while preserving ordered replies and image ownership.
-```
-
-**File**: `architecture/notes/pebrel_terminal/osc_cwd/2026-12-29-reader-image-negotiation.md` (added, +63/-0)
-```diff
-@@ -0,0 +1,63 @@
-+# Carry reader image negotiation through to a single grid placement
-+
-+## Status
-+
-+Implemented for review. Windows 11 end-to-end validation is pending.
-+
-+## Context
-+
-+A slide renderer may probe local-file graphics and direct graphics before
-+finishing capability discovery with primary device attributes (DA1). A reader
-+can also select the multipart OSC 1337 transport, which spans multiple control
-+strings, unlike the ordinary inline File record.
-+
-+## Evidence
-+
-+The [reader queries](https://github.com/mfontanini/presenterm/blob/v0.16.1/src/terminal/capabilities.rs)
-+end at DA1. The bundled Windows console handshake previously pre-wrote a
-+VT100-style response while the terminal reported SIXEL support. This difference
-+alone does not establish what a particular ConPTY version passes to its child.
-+The [multipart writer](https://github.com/mfontanini/presenterm/tree/v0.16.1/src/terminal/image/protocols)
-+uses 32 KiB parts, larger than the terminal's ordinary metadata allowance.
-+
-+## Decision
-+
-+Prime only the bundled host, as before, using the same DA1 bytes as the live
-+terminal. Continue suppressing exactly one primed reply. Keep file and shared
-+memory transports disabled, including on local sessions.
-+
-+Keep a single in-flight multipart record per sniffer. Only accept contiguous
-+inline parts and publish at FileEnd, using the same dimensions, image event,
-+quota and synchronized replay path as File. Bound the per-part buffer to 1 MiB
-+and the assembled payload to the existing 12 MiB image budget. Never allocate
-+from the declared size or interpret names as file paths. A cancellation,
-+replacement, unrelated output, invalid part or dropped stream abandons state.
-+
-+## Rejected alternatives
-+
-+- Impersonating a different emulator would affect unrelated feature checks.
-+- Advertising local file reads would let untrusted output request host files.
-+- Decoding every part separately would break arbitrary base64 boundaries and
-+  could position an image before the terminal received the final record.
-+
-+## Consequences
-+
-+The stream can hold one bounded incomplete image until interrupted or dropped.
-+The normal text fast path does not allocate. No UI or mobile protocol changed.
-+
-+## Validation
-+
-+[Reader integration tests](../../../../pebrel_terminal/tests/inline_image/readers.rs)
-+exercise split probes, direct display, chunk boundaries, both OSC terminators,
-+synchronized replay and malformed transfers. Also verify actual slides on
-+Windows with both console hosts, comparing automatic selection to explicitly
-+selected direct APC and SIXEL. Wire tests do not establish device results.
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+The bundled host changes its startup negotiation, or a supported writer needs
-+non-contiguous parts with an unambiguous transfer identifier.
-```
-
-**File**: `pebrel_terminal/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ bitflags = "2.4.1"
- home = "0.5.5"
- libc = "0.2"
- log = "0.4"
-+miniz_oxide = "0.8.9"
- parking_lot = "0.12.0"
- polling = "3.8.0"
- regex-automata = "0.4.3"
-```
-
-**File**: `pebrel_terminal/src/event_loop/kitty_tests.rs` (modified, +55/-0)
-```diff
-@@ -88,6 +88,61 @@ fn kitty_query_validates_data_quiet_flags_and_preserves_existing_image() {
-     assert_eq!(resource(&terminal, 0, 0), original);
+ struct CellText {
+     bounds: Match,
+@@ -78,7 +71,7 @@ fn continuation<T>(term: &Term<T>, line: Line, left: usize) -> bool {
+     })
  }
  
-+#[test]
-+fn kitty_zlib_chunks_publish_once_and_queries_validate_without_replacing() {
-+    let listener = Gfx::default();
-+    let mut terminal = Term::new(Config::default(), &TermSize::new(20, 8), listener.clone());
-+    let mut stream = StreamProcessor::default();
-+    // Python zlib.compress(bytes([1, 2, 3, 4])), split inside a base64 quartet.
-+    for byte in kitty_command("a=T,t=d,o=z,z=-1,i=7,p=3,s=1,v=1,C=1,m=1", "eJxjZ") {
-+        stream.feed(&mut terminal, &listener, &[byte]);
-+    }
-+    assert!(listener.0.lock().unwrap().is_empty());
-+    stream.feed(&mut terminal, &listener, &kitty_command("m=0", "GJmAQAAGAAL"));
-+    let original = resource(&terminal, 0, 0);
-+    assert_eq!(listener.replies(), ["\x1b_Gi=7,p=3;OK\x1b\\"]);
-+    {
-+        let mut events = listener.0.lock().unwrap();
-+        let mut images = events.iter().filter_map(|event| match event {
-+            Event::KittyImage { data, channels, .. } => Some((data.upgrade().unwrap(), *channels)),
-+            _ => None,
-+        });
-+        let (data, channels) = images.next().unwrap();
-+        assert_eq!((data.as_slice(), channels), (&[1, 2, 3, 4][..], 4));
-+        assert!(images.next().is_none());
-+        events.clear();
-+    }
-+    for (control, data) in [
-+        ("a=q,i=7,f=24,s=1,v=1,o=z", "eJxjZGIGAAANAAc="),
-+        ("a=q,i=7,f=24,s=1,v=1,o=z,q=1", "eJxjZGIGAAANAAcA"),
-+        ("a=q,i=7,f=24,s=1,v=1,o=z,q=2", "AAAA"),
-+        ("a=q,i=7,f=24,s=1,v=1,o=z,m=1", "eJxjZGIG"),
-+        ("m=0", "AAANAAc="),
-+        ("a=q,i=8,e=T,o=z,f=100", ""),
-+        ("a=q,i=9,e=t,o=z", ""),
-+        ("a=q,i=10,e=p,o=z", ""),
-+        ("a=q,i=11,e=t,o=x", ""),
-+        ("a=q,i=12,o=z,t=f,s=1,v=1", "eJxjZGJmAQAAGAAL"),
-+    ] {
-+        stream.feed(&mut terminal, &listener, &kitty_command(control, data));
-+    }
-+    assert_eq!(
-+        listener.replies(),
-+        [
-+            "\x1b_Gi=7;OK\x1b\\",
-+            "\x1b_Gi=7;EINVAL\x1b\\",
-+            "\x1b_Gi=7;OK\x1b\\",
-+            "\x1b_Gi=8,e=T,f=100,o=z;OK\x1b\\",
-+            "\x1b_Gi=9,e=t,o=z;OK\x1b\\",
-+            "\x1b_Gi=10,e=p;OK\x1b\\",
-+            "\x1b_Gi=11,e=t;OK\x1b\\",
-+            "\x1b_Gi=12;ENOTSUP\x1b\\",
-+        ]
-+    );
-+    assert_eq!(resource(&terminal, 0, 0), original);
-+    assert!(listener.0.lock().unwrap().iter().all(|event| matches!(event, Event::PtyWrite(_))));
+-pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<TableLink> {
++pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<FragmentedLink> {
+     // Like `hyperlink_at`: a hover point can lead the grid by a column/row during a resize.
+     let grid = term.grid();
+     if point.column.0 >= grid.columns() || point.line.0 >= grid.screen_lines() as i32 {
+@@ -93,7 +86,7 @@ pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<TableLink> {
+     if anchor.0 > left + 2 {
+         return None;
+     }
+-    for _ in 0..MAX_TABLE_ROWS {
++    for _ in 0..MAX_ROWS {
+         if web_url(&first.text) {
+             break;
+         }
+@@ -110,8 +103,11 @@ pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<TableLink> {
+     if !web_url(&first.text) {
+         return None;
+     }
+-    let mut link =
+-        TableLink { fragments: vec![first.bounds.clone()], target: first.text, complete: true };
++    let mut link = FragmentedLink {
++        fragments: vec![first.bounds.clone()],
++        target: first.text,
++        complete: true,
++    };
+     let mut last = first.bounds;
+     loop {
+         let next_line = last.end().line + 1;
+@@ -126,7 +122,7 @@ pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<TableLink> {
+             break;
+         }
+         // 到限额仍有续行就放弃重建，不能把一个看似合法的前缀当作完整目标。
+-        if link.fragments.len() == MAX_TABLE_ROWS || link.target.len() + next.text.len() > 65_536 {
++        if link.fragments.len() == MAX_ROWS || link.target.len() + next.text.len() > 65_536 {
+             link.complete = false;
+             break;
+         }
+```
+
+**File**: `pebrel_app/src/display/hint/wrapped.rs` (added, +209/-0)
+```diff
+@@ -0,0 +1,209 @@
++//! Some TUIs paint each row separately, so the terminal has no WRAPLINE flag.
++//! Require an edge plus a closing delimiter or a path-shaped continuation. Never
++//! add a guessed separator, or include either margin in the clickable ranges.
++use super::*;
++
++pub(super) const MAX_ROWS: usize = 32;
++const MAX_BYTES: usize = 64 * 1024;
++const MAX_INDENT: usize = 8;
++const RIGHT_MARGIN: usize = 2;
++
++fn supported(s: &str) -> bool {
++    ["https://", "http://", "file:"]
++        .iter()
++        .any(|prefix| s.get(..prefix.len()).is_some_and(|head| head.eq_ignore_ascii_case(prefix)))
++        || s.starts_with("~/")
++        || s.starts_with("~\\")
++        || s.starts_with("\\\\")
++        || matches!(s.as_bytes(), [drive, b':', b'/' | b'\\', ..] if drive.is_ascii_alphabetic())
 +}
 +
- #[test]
- fn kitty_chunked_ack_keeps_header_identity_and_placement_until_final_chunk() {
-     let listener = Gfx::default();
-```
-
-**File**: `pebrel_terminal/src/kitty_graphics.rs` (modified, +205/-59)
-```diff
-@@ -21,7 +21,6 @@ const MAX_PIXELS: usize = 16 * 1024 * 1024;
- /// Maximum decoded body of one direct graphics transfer. Consumers use the
- /// same bound for PNG containers; the wire representation is base64 below.
- pub const MAX_TRANSFER_BYTES: usize = 48 * 1024 * 1024;
--const MAX_ENCODED_BYTES: usize = MAX_TRANSFER_BYTES.div_ceil(3) * 4;
- const MAX_IMAGES: usize = 16;
- const MAX_IMAGE_BYTES: usize = 128 * 1024 * 1024;
- const ALT_KEY: u64 = 1 << 63;
-@@ -46,9 +45,39 @@ struct Bitmap {
-     delete_when_unplaced: bool,
- }
- 
-+struct TransferLimits {
-+    body: usize,
-+    wire: usize,
++fn at_edge<T>(term: &Term<T>, point: Point) -> bool {
++    point.column.0 + RIGHT_MARGIN >= term.last_column().0
 +}
 +
-+impl TransferLimits {
-+    fn new(control: &Control) -> Result<Self> {
-+        let body = match control.format {
-+            ImageFormat::Raw => control.dimensions()?.2 * usize::from(control.channels),
-+            ImageFormat::Png => MAX_TRANSFER_BYTES,
-+        };
-+        if body > MAX_TRANSFER_BYTES {
-+            return Err("E2BIG");
-+        }
-+        // Allow the conservative zlib deflateBound overhead for small or
-+        // incompressible images without granting every pixel a 48 MiB upload.
-+        let wire = if control.zlib {
-+            (body + body.div_ceil(8) + body.div_ceil(64) + 11).min(MAX_TRANSFER_BYTES)
-+        } else {
-+            body
-+        };
-+        Ok(Self { body, wire })
-+    }
-+
-+    fn encoded(&self) -> usize {
-+        self.wire.div_ceil(3) * 4
-+    }
++fn edge<T>(term: &Term<T>, line: Line) -> Option<Point> {
++    let last = term.last_column().0;
++    (last.saturating_sub(RIGHT_MARGIN)..=last).rev().find_map(|col| {
++        let point = Point::new(line, Column(col));
++        let cell = &term.grid()[point];
++        (cell.c != ' ' || cell.flags.contains(Flags::WIDE_CHAR_SPACER)).then_some(point)
++    })
 +}
 +
- struct Transfer {
-     key: u64,
-     control: Control,
-+    limits: TransferLimits,
-     encoded: Vec<u8>,
- }
- 
-@@ -125,10 +154,9 @@ impl KittyGraphics {
-             self.answer_features(terminal, &control);
-             return true;
-         }
--        let result = match control.format {
--            ImageFormat::Raw => Self::decode(&control, data).map(|_| ()),
--            ImageFormat::Png => Self::decode_png(data).map(|_| ()),
--        };
-+        let result = TransferLimits::new(&control)
-+            .and_then(|limits| Self::decode(&control, &limits, data))
-+            .map(|_| ());
-         Self::send(terminal, reply, result);
-         true
-     }
-@@ -153,7 +181,7 @@ impl KittyGraphics {
-         let mut control = match Control::parse(bytes) {
-             Ok(control) => control,
-             Err(error) => {
--                if control::is_delete(bytes) {
-+                if control::interrupts_transfer(bytes) {
-                     self.current = None;
-                 }
-                 Self::send(terminal, Reply::read(bytes), Err(error));
-@@ -179,6 +207,10 @@ impl KittyGraphics {
-             if let Some(quiet) = control.quiet {
-                 transfer.control.reply.quiet = quiet;
-             }
-+            if control.zlib && !transfer.control.zlib {
-+                Self::send(terminal, transfer.control.reply, Err("EINVAL"));
-+                return;
-+            }
-             transfer.control.more = control.more;
-             self.receive(terminal, transfer, data);
-             return;
-@@ -188,14 +220,13 @@ impl KittyGraphics {
-                 // 新头终止旧半包，但旧的完整图片保留到新数据校验成功，避免加载中闪白。
-                 self.current = None;
-                 let reply = control.reply;
--                // A container carries its own geometry; asking it for `s`/`v`
--                // would refuse every PNG a client sends.
--                if control.format != ImageFormat::Png {
--                    if let Err(error) = control.dimensions() {
-+                let limits = match TransferLimits::new(&control) {
-+                    Ok(limits) => limits,
-+                    Err(error) => {
-                         Self::send(terminal, reply, Err(error));
-                         return;
--                    }
--                }
-+                    },
-+                };
-                 let id = match reply.id {
-                     Some(id) => u64::from(id),
-                     None if reply.number.is_some() => {
-@@ -216,7 +247,7 @@ impl KittyGraphics {
-                 };
-                 self.receive(
-                     terminal,
--                    Transfer { key: screen | id, control, encoded: Vec::new() },
-+                    Transfer { key: screen | id, control, limits, encoded: Vec::new() },
-                     data,
-                 );
-             },
-@@ -236,29 +267,68 @@ impl KittyGraphics {
-         }
-     }
- 
--    fn decode(control: &Control, encoded: &[u8]) -> Result<Vec<u8>> {
--        let (_, _, pixels) = control.dimensions()?;
--        let needed = pixels * usize::from(control.channels);
--        let maximum = needed.div_ceil(3).saturating_mul(4).min(MAX_ENCODED_BYTES);
--        if encoded.len() > maximum {
-+    fn decode(
-+        control: &Control,
-+        limits: &TransferLimits,
-+        encoded: &[u8],
-+    ) -> Result<(Vec<u8>, u32, u32)> {
-+        if encoded.len() > limits.encoded() {
-             return Err("E2BIG");
-         }
--        let pixels = BASE64.decode(encoded).map_err(|_| "EINVAL")?;
--        if pixels.len() != needed {
--            return Err("EINVAL");
--        }
--        Ok(pixels)
-+        le
-```
-
-**File**: `pebrel_terminal/src/kitty_graphics/control.rs` (modified, +9/-4)
-```diff
-@@ -21,8 +21,8 @@ pub(super) fn single_query(bytes: &[u8]) -> bool {
-         && (value(bytes, b'e').is_some() || value(bytes, b'm') != Some(b"1"))
- }
- 
--pub(super) fn is_delete(bytes: &[u8]) -> bool {
--    value(bytes, b'a') == Some(b"d")
-+pub(super) fn interrupts_transfer(bytes: &[u8]) -> bool {
-+    matches!(value(bytes, b'a'), None | Some(b"d" | b"t" | b"T" | b"q"))
- }
- 
- fn number(control: &[u8], key: u8) -> Result<Option<u32>> {
-@@ -80,6 +80,7 @@ pub(super) struct Control {
-     pub channels: u8,
-     pub format: ImageFormat,
-     pub format_specified: bool,
-+    pub zlib: bool,
-     pub selector: u8,
-     pub columns: Option<u32>,
-     pub rows: Option<u32>,
-@@ -133,9 +134,11 @@ impl Control {
-         // reply rather than narrowed to the subset this terminal accepts.
-         let numeric =
-             |key| if probing { Ok(number(bytes, key).ok().flatten()) } else { number(bytes, key) };
-+        let compression = value(bytes, b'o');
-+        let zlib = compression == Some(b"z");
-         if !probing
-             && (!matches!(value(bytes, b't'), None | Some(b"d"))
--                || value(bytes, b'o').is_some()
-+                || compression.is_some() && (!zlib || matches!(action, Some(b'p' | b'd')))
-                 || number(bytes, b'U')?.unwrap_or(0) != 0)
-         {
-             return Err("ENOTSUP");
-@@ -196,6 +199,7 @@ impl Control {
-             channels,
-             format,
-             format_specified: value(bytes, b'f').is_some(),
-+            zlib,
-             selector,
-             columns: numeric(b'c')?.filter(|n| *n != 0),
-             rows: numeric(b'r')?.filter(|n| *n != 0),
-@@ -224,7 +228,7 @@ impl Control {
-         let mut reply = format!("e={}", char::from(action));
-         for key in [
-             b'p', b'C', b'U', b'X', b'Y', b'c', b'r', b'x', b'y', b'w', b'h', b's', b'v', b't',
--            b'f', b'd',
-+            b'f', b'o', b'd',
-         ] {
-             let Some(value) = value(&self.query, key) else { continue };
-             let placing = matches!(action, b'T' | b'p');
-@@ -238,6 +242,7 @@ impl Control {
-                 b'C' => placing && value == b"1",
-                 b'U' | b't' => false,
-                 b'f' => matches!(action, b't' | b'T') && matches!(value, b"24" | b"100"),
-+                b'o' => matches!(action, b't' | b'T') && self.zlib,
-                 b'd' => action == b'd' && value != b"a" && Self::selector_supported(value),
-                 b's' | b'v' => {
-                     matches!(action, b't' | b'T')
-```
-
-**File**: `pebrel_terminal/src/osc_cwd.rs` (modified, +40/-5)
-```diff
-@@ -23,6 +23,8 @@
- //! accumulating as soon as a payload can't be one of ours — so an unrelated
- //! but huge OSC (e.g. an OSC 52 clipboard blob) never grows our buffer.
- 
-+mod multipart;
-+
- /// Cap on a single OSC payload we're willing to buffer. A real cwd path is far
- /// shorter; anything longer is not a directory report and gets dropped.
- const MAX_PAYLOAD: usize = 4096;
-@@ -151,6 +153,7 @@ pub struct CwdSniffer {
-     /// Cleared once the payload's prefix rules out all sequences we care
-     /// about, so the rest of that (irrelevant) OSC is skipped unbuffered.
-     interested: bool,
-+    multipart: Option<multipart::Transfer>,
- }
- 
- impl CwdSniffer {
-@@ -160,6 +163,9 @@ impl CwdSniffer {
-         // Plain output cannot start a report. Preserve partial escape/OSC state
-         // across chunks, but let the common ground-state scan use slice search.
-         if matches!(self.phase, Phase::Ground) && !bytes.contains(&0x1b) {
-+            if !bytes.is_empty() {
-+                self.multipart = None;
-+            }
-             return Vec::new();
-         }
-         let mut events = Vec::new();
-@@ -168,6 +174,8 @@ impl CwdSniffer {
-                 Phase::Ground => {
-                     if b == 0x1b {
-                         self.phase = Phase::Esc;
-+                    } else if self.multipart.is_some() {
-+                        self.multipart = None;
-                     }
-                 },
-                 Phase::Esc => self.step_escape(b, i, &mut events),
-@@ -273,6 +281,7 @@ impl CwdSniffer {
-                     } else {
-                         // ESC starts a new escape, not OSC payload. Retaining
-                         // it could publish an aborted report after a later RIS.
-+                        self.multipart = None;
-                         self.reset_to_ground();
-                         self.step_escape(b, i, &mut events);
-                     }
-@@ -295,6 +304,9 @@ impl CwdSniffer {
-     }
- 
-     fn step_escape(&mut self, b: u8, i: usize, events: &mut Vec<(usize, OscEvent)>) {
-+        if b != b']' {
-+            self.multipart = None;
++/// A visible suffix may have its scheme just above the viewport. Do not scan
++/// unrelated history when the preceding row has an ordinary short ending.
++pub(super) fn context_start<T>(term: &Term<T>, mut line: Line) -> Line {
++    for _ in 1..MAX_ROWS {
++        if line <= term.topmost_line() || edge(term, line - 1).is_none() {
++            break;
 +        }
-         match b {
-             b'[' => self.phase = Phase::Csi(0),
-             b'P' => {
-@@ -335,7 +347,10 @@ impl CwdSniffer {
-                 }
-                 self.reset_to_ground();
-             },
--            0x18 | 0x1a => self.reset_to_ground(), // CAN / SUB cancel the OSC.
-+            0x18 | 0x1a => {
-+                self.multipart = None;
-+                self.reset_to_ground();
-+            },
-             0x1b => self.phase = Phase::OscEsc,
-             _ => self.push(b),
-         }
-@@ -421,6 +436,8 @@ impl CwdSniffer {
-         // Inline images are the one legitimately huge OSC we buffer.
-         let cap = if self.payload.starts_with(b"1337;File=") {
-             MAX_IMAGE_PAYLOAD
-+        } else if self.multipart.is_some() && self.payload.starts_with(b"1337;FilePart=") {
-+            multipart::PART_LIMIT
-         } else if self.payload.starts_with(b"1337;") {
-             // 元数据保留 Base64 编码余量，但不借用图片的多兆字节预算。
-             16 * 1024
-@@ -433,6 +450,7 @@ impl CwdSniffer {
-         };
-         if self.payload.len() >= cap {
-             self.interested = false;
-+            self.multipart = None;
-             return;
-         }
-         self.payload.push(b);
-@@ -444,10 +462,25 @@ impl CwdSniffer {
-     }
- 
-     /// Parse a completed payload into an event.
--    fn parse(&self, terminator_len: usize) -> Option<OscEvent> {
-+    fn parse(&mut self, terminator_len: usize) -> Option<OscEvent> {
-+        let pending = self.multipart.take();
-         if !self.interested {
-             return None;
-         }
-+        if let Some(args) = self.payload.strip_prefix(b"1337;MultipartFile=") {
-+            self.multipart = multipart::Transfer::start(args);
++        line -= 1i32;
++    }
++    line
++}
++
++fn plain_text<T>(term: &Term<T>, range: &Match) -> Option<String> {
++    let mut iter = term.grid().iter_from(*range.start());
++    loop {
++        let cell = iter.cell();
++        if cell.flags.contains(Flags::HIDDEN)
++            || cell.hyperlink().is_some()
++            || cell.c.is_control()
++            || matches!(cell.c, '│' | '┃' | '║' | '─' | '┼' | '┬' | '┴')
++        {
 +            return None;
 +        }
-+        if let Some(mut image) = pending {
-+            if let Some(part) = self.payload.strip_prefix(b"1337;FilePart=") {
-+                image.push(part)?;
-+                self.multipart = Some(image);
-+                return None;
-+            }
-+            if self.payload == b"1337;FileEnd" {
-+                return image.finish();
-+            }
++        if iter.point() >= *range.end() {
++            break;
 +        }
-         if self.payload.starts_with(b"777;pebrel-view;") {
-             return self
-                 .interested
-@@ -634,11 +667,13 @@ fn parse_remote_hook(rest: &[u8]) -> Option<OscEvent> {
- /// `width`/`height` come from the encoded file rather than terminal params, so
- /// broken or hostile metadata cannot lie about the allocation size.
- fn parse_osc1337_image(rest: &[u8]) -> Option<OscEvent> {
--    use base64::Engine as _;
--
-     let rest = rest.strip_prefix(b"File=")?;
-     let colon = rest.iter().position(|&b| b == b':')?;
--    let (args, data) = (&rest[..colon], &rest[colon + 1..]);
-+    decode_image(&rest[..colon], &rest[colon + 1..])
++        iter.next()?;
++    }
++    let text = term.bounds_to_string(*range.start(), *range.end());
++    (!text.is_empty() && !text.contains('\n')).then_some(text)
 +}
 +
-+fn decode_image(args: &[u8], data: &[u8]) -> Option<OscEvent> {
-+    use base64::Engine as _;
++fn continues(prefix: &str, part: &str, standalone: bool, indented: bool) -> bool {
++    // A hard break after a host name is ambiguous. Never change the origin
++    // just because the next row begins with something like a file name.
++    if let Some((_, rest)) = prefix.split_once("://")
++        && !rest.contains(['/', '?', '#'])
++        && !part.starts_with(['/', '?', '#'])
++    {
++        return false;
++    }
++    if part.starts_with('%')
++        && !part.as_bytes().get(1..3).is_some_and(|s| s.iter().all(u8::is_ascii_hexdigit))
++    {
++        return false;
++    }
++    if part.starts_with(['/', '\\']) && prefix.ends_with(['/', '\\']) {
++        return false;
++    }
++    if part.contains('=') && !prefix.contains('?') && !part.contains('?') {
++        return false;
++    }
++    part.contains(['/', '\\', '?', '&', '#', '%'])
++        || part.rsplit_once('.').is_some_and(|(_, ext)| ext.starts_with(char::is_alphanumeric))
++        || (part.contains('=') && prefix.contains('?'))
++        || (standalone
++            && indented
++            && (prefix.ends_with(['/', '\\', '=', '&', '?', '-', '_', '.'])
++                || (part.bytes().any(|b| b.is_ascii_digit())
++                    && part.bytes().any(|b| b.is_ascii_alphabetic())))
++            && part.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_')))
++}
++
++fn next_fragment<T>(term: &Term<T>, line: Line, quote: Option<char>) -> Option<(Match, bool)> {
++    let left =
++        (0..term.columns().min(MAX_INDENT + 1)).find(|&i| term.grid()[line][Column(i)].c != ' ')?;
++    let mut right = None;
++    let mut closed = false;
++    for i in left..term.columns() {
++        let cell = &term.grid()[line][Column(i)];
++        if Some(cell.c) == quote {
++            closed = true;
++            break;
++        }
++        if quote.is_none()
++            && !cell.flags.contains(Flags::WIDE_CHAR_SPACER)
++            && (cell.c.is_whitespace()
++                || matches!(
++                    cell.c,
++                    '"' | '`' | '<' | '>' | '，' | '。' | '；' | '：' | '！' | '？' | '、'
++                ))
++        {
++            break;
++        }
++        if cell.c != ' ' || cell.flags.contains(Flags::WIDE_CHAR_SPACER) {
++            right = Some(i);
++        }
++    }
++    Some((Point::new(line, Column(left))..=Point::new(line, Column(right?)), closed))
++}
++
++pub(super) fn extend<T>(term: &Term<T>, matched: &Match) -> Option<FragmentedLink> {
++    let start = *matched.start();
++    let end = *matched.end();
++    if end.line >= term.bottommost_line() {
++        return None;
++    }
++    let before = start.sub(term, Boundary::Grid, 1);
++ 
+```
+
+**File**: `pebrel_app/src/display/hint/wrapped_tests.rs` (added, +186/-0)
+```diff
+@@ -0,0 +1,186 @@
++use super::*;
++use pebrel_terminal::event::VoidListener;
++use pebrel_terminal::term::{Config, test::TermSize};
++use pebrel_terminal::vte::ansi::{Processor, StdSyncHandler};
++
++fn grid(columns: usize, text: &str) -> Term<VoidListener> {
++    let mut term = Term::new(Config::default(), &TermSize::new(columns, 6), VoidListener);
++    Processor::<StdSyncHandler>::default().advance(&mut term, text.as_bytes());
++    term
++}
++
++fn at(row: i32, col: usize) -> Point {
++    Point::new(Line(row), Column(col))
++}
++
++fn check(term: &Term<VoidListener>, expected: &str, fragments: &[Match]) {
++    let config = UiConfig::default();
++    let ranges = visible_clickable_matches(term, &config);
++    for row in 0..term.screen_lines() as i32 {
++        for column in 0..term.columns() {
++            let point = at(row, column);
++            let linked = fragments.iter().any(|r| r.contains(&point));
++            assert_eq!(
++                ranges.iter().any(|r| r.contains(&point)),
++                linked,
++                "dash: {point:?} {expected}"
++            );
++        }
++    }
++    for fragment in fragments {
++        for point in [*fragment.start(), *fragment.end()] {
++            let hit = highlighted_at_with_mouse_override(
++                term,
++                &config,
++                point,
++                ModifiersState::CONTROL,
++                true,
++            )
++            .unwrap();
++            assert_eq!(hit.text(term).as_deref(), Some(expected), "click: {point:?}");
++            for span in fragments {
++                assert!(hit.should_highlight(*span.start(), None));
++                assert!(hit.should_highlight(*span.end(), None));
++            }
++            for gap in [
++                fragment.start().sub(term, Boundary::Grid, 1),
++                fragment.end().add(term, Boundary::Grid, 1),
++            ] {
++                if !fragments.iter().any(|r| r.contains(&gap)) {
++                    assert!(!hit.should_highlight(gap, None));
++                    assert!(
++                        highlighted_at(term, &config, gap, ModifiersState::CONTROL).is_none(),
++                        "gap: {gap:?}"
++                    );
++                }
++            }
++        }
++    }
++}
++
++#[test]
++fn shell_wrappers_are_not_part_of_the_target() {
++    for (text, expected) in [
++        ("disk_usage('E:/').free)", "E:/"),
++        (r#"disk_usage("E:\").free"#, r"E:\"),
++        ("links['https://example.org/doc?q=1']", "https://example.org/doc?q=1"),
++        ("open('https://example.org/it's_(ok)').read()", "https://example.org/it's_(ok)"),
++        (r#"read("D:/O'Brien/with space (1).txt")"#, "D:/O'Brien/with space (1).txt"),
++        ("open(D:/dir/file.txt,)", "D:/dir/file.txt"),
++    ] {
++        let start = text.find(expected).unwrap();
++        check(&grid(64, text), expected, &[at(0, start)..=at(0, start + expected.len() - 1)]);
++    }
++}
++
++#[test]
++fn soft_wrapped_urls_keep_internal_punctuation_and_exclude_the_closing_quote() {
++    let url = "https://example.org/a(b)/file?t=x&y=2";
++    let text = format!("get('{url}').read");
++    for width in [11, 16, 21, 28, 42] {
++        let end = 5 + url.len() - 1;
++        check(&grid(width, &text), url, &[at(0, 5)..=at((end / width) as i32, end % width)]);
++    }
++}
++
++#[test]
++fn padded_tui_rows_activate_only_the_text_of_each_fragment() {
++    let first = "  https://example.org/src/";
++    let second = "  very/long/path/to/file";
++    let last = "  .rs?x=1&y=2。说明";
++    let term = grid(first.len(), &format!("{first}\r\n{second}\r\n{last}"));
++    check(
++        &term,
++        "https://example.org/src/very/long/path/to/file.rs?x=1&y=2",
++        &[
++            at(0, 2)..=at(0, first.len() - 1),
++            at(1, 2)..=at(1, second.len() - 1),
++            at(2, 2)..=at(2, 12),
++        ],
++    );
++}
++
++#[test]
++fn quoted_hard_wrapped_path_retains_spaces_and_revalidates_after_redraw() {
++    let first = "  open('D:/My Project/pebrel/sr";
++    let text = format!("{first}\r\n  c/long path/file (1).rs').read");
++    let mut term = grid(first.len(), &text);
++    check(
++        &term,
++        "D:/My Project/pebrel/src/long path/file (1).rs",
++        &[at(0, 8)..=at(0, first.len() - 1), at(1, 2)..=at(1, 24)],
++    );
++    let hit =
++        highlighted_at(&term, &UiConfig::default(), at(1, 4), ModifiersState::CONTROL).unwrap();
++    term.grid_mut()[at(1, 2)].c = 'X';
++    assert!(hit.text(&term).is_none());
++}
++
++#[test]
++fn a_visible_continuation_keeps_its_scrolled_out_prefix_and_ignores_padding() {
++    let first = "  https://example.org/docs/";
++    let mut term = Term::new(Config::default(), &TermSize::new(first.len(), 2), VoidListener);
++    let source = format!("{first}\r\n  manual/install.html\r\nnext");
++    Processor::<StdSyncHandler>::default().advance(&mut term, source.as_bytes());
++    assert_eq!(term.history_size(), 1);
++    check(&term, "https://example.org/docs/manual/install.html", &[at(0, 2)..=at(0, 20)]);
++}
++
++#[test]
++
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +1/-1)
+```diff
+@@ -795,7 +795,7 @@ impl TerminalView {
+             && self
+                 .link_grid_point(event.position)
+                 .zip(self.link_hover.as_ref())
+-                .is_some_and(|(point, hover)| hover.hint.bounds().contains(&point));
++                .is_some_and(|(point, hover)| hover.hint.contains(point));
+         if open_link {
+             self.try_open_hovered_link(window, cx);
+         } else if self.copy_on_select {
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs` (modified, +45/-0)
+```diff
+@@ -477,6 +477,51 @@ fn link_gesture_opens_regex_files_and_osc8_with_or_without_mouse_reporting(
+     }
+ }
  
-     // `inline=1` is required — without it 
++#[gpui::test]
++fn wrapped_link_clicks_and_dashes_exclude_code_quotes_and_layout_spaces(cx: &mut TestAppContext) {
++    use pebrel_terminal::grid::Dimensions as _;
++    let (view, mut window, receiver) = link_fixture(cx, b"");
++    let first = view.update(&mut window, |view, cx| {
++        let columns = view.session.as_ref().unwrap().term.lock().columns();
++        let prefix = "https://example.org/";
++        let first = format!("{prefix}{}", "a".repeat(columns - prefix.len() - 2));
++        let wire =
++            format!("\x1b[?1003h\x1b[?1006h  {first}\r\n  /src/main.rs\r\ndisk_usage('E:/').free");
++        super::super::startup_tests::feed(view, wire.as_bytes());
++        cx.notify();
++        first
++    });
++    draw(&mut window);
++    let line_height = view.read_with(&window, |view, _| {
++        let term = view.session.as_ref().unwrap().term.lock();
++        let dashes = crate::gpui_shell::terminal::osc_links::dashed_cells(
++            &term,
++            &view.hint_config,
++            term.screen_lines(),
++            term.columns(),
++        );
++        assert!((2..14).all(|col| dashes.contains_key(&(1, col))));
++        assert!((12..15).all(|col| dashes.contains_key(&(2, col))));
++        for point in [(1, 0), (1, 1), (1, 14), (2, 11), (2, 15)] {
++            assert!(!dashes.contains_key(&point), "unexpected dash at {point:?}");
++        }
++        view.line_height
++    });
++    let full = format!("{first}/src/main.rs");
++    for (row, col, target) in [(0, 4, full.as_str()), (1, 5, full.as_str()), (2, 12, "E:/")] {
++        let mut position = cell(&view, &window, col);
++        position.y += line_height * row as f32;
++        window.update(|_, cx| {
++            cx.write_to_clipboard(gpui::ClipboardItem::new_string("before".into()))
++        });
++        window.simulate_mouse_move(position, None, link_modifiers());
++        window.simulate_mouse_down(position, MouseButton::Left, link_modifiers());
++        window.simulate_mouse_up(position, MouseButton::Left, Modifiers::default());
++        assert_eq!(clipboard(&mut window).as_deref(), Some(target));
++    }
++    assert_eq!(input_bytes(&receiver), b"");
++}
++
+ #[gpui::test]
+ fn plain_click_and_wrong_modifier_do_not_open_links(cx: &mut TestAppContext) {
+     let (view, mut window, _) = link_fixture(cx, b"https://example.com");
 ```
 
 ---
 
-### Incident Patch 3: `f75fc750` (2026-12-29)
-**Commit Message**: Integrate verified PR #1420 for desktop regression testing
+### Incident Patch 2: `dbebdac4` (2026-12-31)
+**Commit Message**: fix(terminal): share wrapped link targets across rows and leave shell quotes outside
 
-**File**: `.github/PULL_REQUEST_TEMPLATE.md` (modified, +18/-0)
+**File**: `architecture/notes/pebrel_app/display/hint/2026-12-31-terminal-link-margins.md` (added, +66/-0)
 ```diff
-@@ -22,6 +22,24 @@ What changes for users? Link the relevant issue; do not claim unfinished work.
- - UI changes: screenshots, long translations, keyboard access, DPI checks:
- - Hot-path changes: allocation/work/load measurements, where applicable:
- 
-+## Client coverage / 各端影响与验证
-+
-+Complete every desktop row. For remote contract changes (including terminal
-+input, screen updates or the mobile bridge), also complete Android and iOS.
-+Record the impact, status and evidence for each client. Use `N/A` only with a
-+reason. Mark skipped checks `not run` and outstanding hardware checks
-+`device pending`, even if compilation or automated tests passed.
-+
-+桌面三端逐行填写。涉及远程协议时，另填 Android 和 iOS。未运行、待真机验证和不适用须分开记录。
-+
-+| Client / 客户端 | Impact / 影响 | Status / 状态 | Evidence (command and result, CI job or device) or N/A reason / 证据或不适用原因 |
-+| --- | --- | --- | --- |
-+| Windows | | | |
-+| macOS | | | |
-+| Linux | | | |
-+| Android | | | |
-+| iOS | | | |
-+
- ## Required Review / 必须确认
- 
- - [ ] I followed `CONTRIBUTING.md`, `docs/architecture.md`, and `docs/project-constraints.md`.
-```
-
-**File**: `architecture/notes/scripts/ci/2026-12-29-shared-terminal-validation.md` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+# Run shared terminal changes on all desktop development hosts
+@@ -0,0 +1,66 @@
++# Clickable cells across terminal layout margins
 +
 +## Status
 +
-+Proposed. Maintainer review pending.
++Proposed for shared desktop terminal hints.
 +
 +## Context
 +
-+The desktop clients share protocol negotiation, input encoding and GPUI rendering.
-+A change can affect how each host handles the same terminal stream even when
-+the changed file contains no platform condition. The PR template previously
-+asked for general test results, so an omitted client could go unmentioned.
++An application can print one path through an automatic terminal wrap or paint
++it in separate, padded rows. The latter lacks a WRAPLINE flag. The existing
++table logic relies on borders that plain command output does not have. Shell
++quotes next to unmatched closing parentheses can also leak into an open target.
 +
 +## Evidence
 +
-+At `aa0a9d18f`, call `plan_matrices("pull_request", {"pull_request": {"draft": False}}, paths)`
-+with either pair below. Both path-only plans select Linux alone.
-+
-+- `pebrel_terminal/src/kitty_graphics.rs` and
-+  `pebrel_app/src/gpui_shell/terminal/inline_image.rs` share the graphics protocol.
-+- `pebrel_app/src/input/touch.rs` and
-+  `pebrel_app/src/gpui_shell/terminal/view/runtime.rs` handle terminal input.
-+
-+The same omission affects `pebrel_app/src/runtime_api/mobile_bridge.rs` alone.
-+Adding `pebrel_app/src/input/terminal_input.rs` to the input change lets the
-+source scan pick up Windows through its conditional code. macOS still drops
-+out even though the encoder also handles shared runtime submission.
++The old matcher returned `E:/'` for `disk_usage('E:/').free`, including the
++quote in the dashed range. After stepping over an unmatched closing bracket,
++postprocessing inspected the discarded bracket instead of the preceding cell.
++The original default path pattern also required a character after the separator
++inside quotes. Real terminal fixtures reproduce both that suffix and the missing
++second-row dash on an independently painted continuation.
 +
 +## Decision
 +
-+The [planner](../../../../scripts/ci_plan.py) selects the existing development
-+matrix for shared terminal graphics, negotiated input, GPUI terminal and desktop
-+mobile bridge paths. Match module boundaries and specific contract files.
-+Explicit platform adapters keep their host policy. A shared change in the same
-+diff still selects all development hosts. The source scan remains additive.
-+
-+The [PR template](../../../../.github/PULL_REQUEST_TEMPLATE.md) asks for impact,
-+status and evidence per desktop client, plus Android and iOS for remote
-+contracts. A skipped check, pending device validation and an inapplicable
-+client with a reason are separate review outcomes.
++Use the same mouse match traversal for persistent dashes and pointer hits. The
++built-in grammar may continue HTTP(S), file URIs and already recognized local
++paths only at the physical right edge (allowing two padding cells), with
++consistent left padding, a matching closing quote or path/query evidence. A
++regular adjacent line is not evidence on its own. Do not extend an unquoted web
++origin with a sibling name. Bound hard-row discovery to 32 fragments and 64 KiB;
++exclude incomplete over-budget targets. Keep the visible ranges separate from
++the target text, including for a prefix just above the visible viewport. Check
++membership in the actual fragments on release and revalidate against the current
++grid before activation. The terminal core, PTY bytes, normal text selection,
++custom regex grammar and OSC 8 targets do not change.
 +
 +## Rejected alternatives
 +
-+- Relying on platform conditions misses shared protocol behavior.
-+- Matching words such as `input` anywhere in a path also selects unrelated
-+  modules. Expanding every shared PR incurs that cost across the repository.
++Trimming the final launch argument leaves incorrect dashes and clickable quotes.
++Joining hard newlines globally merges unrelated output and changes ordinary
++search. Inserting a slash or following the shortest preview invents a target.
 +
 +## Consequences
 +
-+Affected PRs wait for Linux, both Windows architectures and Apple Silicon.
-+[Intel macOS stays release-only](2026-12-21-release-only-intel-macos.md).
-+Desktop jobs cannot establish mobile device behavior. Reviewers assess the
-+client rows manually. No server-side merge setting changes.
++There is no infallible way to infer arbitrary hard wraps from plain text. A
++short ambiguous word may remain separate. Explicit OSC 8 links and native soft
++wraps remain preferable. The added scan inspects a bounded margin before doing
++continuation work and does not touch the filesystem.
 +
 +## Validation
 +
-+[Planner fixtures](../../../../scripts/tests/test_ci_plan.py) check each shared
-+path independently in draft and ready PRs, mixed changes, similarly named
-+neighbors, documentation, tests and platform-only adapters. Run
-+`python3 -m unittest scripts.tests.test_ci_plan scripts.tests.test_ci_native_tests`.
++[Grid cases](../../../../../pebrel_app/src/display/hint/wrapped_tests.rs) check
++quoted roots, punctuation, visible suffixes, independent targets, budgets and
++redraw. [Pointer tests](../../../../../pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs)
++exercise the real gesture with a deterministic copy action instead of launching
++an external handler.
 +
 +## Supersedes
 +
-+Only the Linux default for these paths in
-+[path-based native validation](2026-09-29-path-based-native-validation.md).
++None. Extends the [table decision](2026-10-15-table-link-continuations.md)
++without relaxing ordinary hard-line boundaries for generic search.
 +
 +## Revisit when
 +
-+Protocol ownership moves, another shared path misses a host, or measured
-+runner cost justifies a narrower boundary with equivalent regression coverage.
++New producer recordings identify a different layout boundary or native link
++identity becomes available.
 ```
 
-**File**: `scripts/ci_plan.py` (modified, +46/-2)
+**File**: `pebrel_app/src/config/ui_config.rs` (modified, +14/-2)
 ```diff
-@@ -43,6 +43,35 @@ def release_check(self) -> bool:
-     {"push", "merge_group", "workflow_dispatch", "workflow_call", "schedule"}
- )
+@@ -39,8 +39,8 @@ use crate::config::window::WindowConfig;
+ #[rustfmt::skip]
+ pub const DEFAULT_HINT_REGEX: &str = "(?:\
+     (?m:^[a-z0-9_.-]+@[a-z0-9_.-]+:/[^\u{0000}-\u{001F}\u{007F}-\u{009F}<>\"\\s`]*[$#])|\
+-    \"(?:[a-z]:[/\\\\]|\\\\\\\\|~[/\\\\])[^\u{0000}-\u{001F}\u{007F}-\u{009F}\"\\r\\n]+\"|\
+-    '(?:[a-z]:[/\\\\]|\\\\\\\\|~[/\\\\])[^\u{0000}-\u{001F}\u{007F}-\u{009F}'\\r\\n]+'|\
++    \"(?:[a-z]:[/\\\\]|\\\\\\\\|~[/\\\\])[^\u{0000}-\u{001F}\u{007F}-\u{009F}\"\\r\\n]*\"|\
++    '(?:[a-z]:[/\\\\]|\\\\\\\\|~[/\\\\])[^\u{0000}-\u{001F}\u{007F}-\u{009F}'\\r\\n]*'|\
+     \\[[^\u{0000}-\u{001F}\u{007F}-\u{009F}\r\n\\]]+\\]\\((?:[^\u{0000}-\u{001F}\u{007F}-\u{009F}\r\n()]|\\([^\u{0000}-\u{001F}\u{007F}-\u{009F}\r\n()]*\\))+\\)|\
+     (ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\u{0000}-\u{001F}\u{007F}-\u{009F}<>\"\\s{-}\\^⟨⟩`，。；：！？、\\\\]+|\
+     (?:(?-u:\\b)[a-z]:[/\\\\]|\\\\\\\\)[^\u{0000}-\u{001F}\u{007F}-\u{009F}<>\"\\s{-}\\^⟨⟩`*?:，。；：！？、]+|\
+@@ -544,6 +544,18 @@ pub struct HintMouse {
+ pub struct LazyRegex(Arc<Mutex<LazyRegexVariant>>);
  
-+# These modules carry negotiated graphics and input across host adapters.
-+# Match the Rust module file and its children, even when neither contains cfg.
-+SHARED_TERMINAL_MODULES = (
-+    "pebrel_terminal/src/event",
-+    "pebrel_terminal/src/event_loop",
-+    "pebrel_terminal/src/osc_cwd",
-+    "pebrel_terminal/src/inline_content",
-+    "pebrel_terminal/src/inline_image",
-+    "pebrel_terminal/src/kitty_graphics",
-+    "pebrel_terminal/src/sixel",
-+    "pebrel_terminal/src/render",
-+    "pebrel_terminal/src/term/grid_content",
-+    "pebrel_terminal/src/term/inline_image",
-+    "pebrel_terminal/src/term/sixel",
-+    "pebrel_terminal/src/term/input",
-+    "pebrel_terminal/src/term/keyboard",
-+    "pebrel_terminal/src/term/mouse",
-+    "pebrel_app/src/gpui_shell/terminal",
-+    "pebrel_app/src/input",
-+    "pebrel_app/src/product_input",
-+    "pebrel_app/src/window_context/runtime",
-+    "pebrel_app/src/runtime_api/command",
-+    "pebrel_app/src/runtime_api/shortcuts",
-+    "pebrel_app/src/runtime_api/terminal_read",
-+    "pebrel_app/src/runtime_api/mobile_bridge",
-+    "pebrel_app/src/runtime_api/mobile_screen",
-+    "mobile/link/src/endpoint/runtime",
-+)
+ impl LazyRegex {
++    /// Compile and identify the grammar under one lock. Continuations are an
++    /// extension of the built-in mouse hints, never of user-provided regexes.
++    pub(crate) fn with_hint_pattern<T>(
++        &self,
++        f: impl FnOnce(&mut RegexSearch, bool) -> T,
++    ) -> Option<T> {
++        let mut variant = self.0.lock().unwrap_or_else(|lock| lock.into_inner());
++        let builtin = matches!(&*variant,
++            LazyRegexVariant::Pattern(s) | LazyRegexVariant::Compiled(s, _) if s == DEFAULT_HINT_REGEX);
++        variant.compiled().map(|regex| f(regex, builtin))
++    }
 +
- 
- class PlanError(ValueError):
-     """An event cannot be converted into a safe CI plan."""
-@@ -123,8 +152,23 @@ def _source_platforms(source: str) -> set[str]:
-     return selected
- 
- 
-+def _shared_terminal_path(path: str) -> bool:
-+    if path in {
-+        "pebrel_app/src/runtime_api.rs",
-+        "pebrel_app/src/mobile_connection.rs",
-+        "mobile/protocol/bridge-policy.json",
-+    }:
-+        return True
-+    if not path.endswith((".rs", ".glsl")):
-+        return False
-+    module = path.rsplit(".", 1)[0]
-+    if any(part == "tests" or part.endswith("_tests") for part in module.split("/")):
-+        return False
-+    return any(module == root or module.startswith(root + "/") for root in SHARED_TERMINAL_MODULES)
-+
-+
- def select_pr_platforms(paths: Sequence[str]) -> set[str]:
--    """Use Linux for ordinary changes; add native hosts at platform boundaries."""
-+    """Add native hosts for platform adapters and shared terminal contracts."""
-     selected: set[str] = set()
-     for path in paths:
-         if not path or path.startswith("/") or "\\" in path or ".." in path.split("/"):
-@@ -148,7 +192,7 @@ def select_pr_platforms(paths: Sequence[str]) -> set[str]:
-             selected.update(("windows-2022", "windows-11-arm"))
-         elif any(part.startswith(("macos", "darwin", "appkit", "cocoa")) or part == "unix" for part in parts) or name.endswith((".m", ".mm", ".metal")):
-             selected.update(DEVELOPMENT_MACS)
--        elif "platform" in parts or "tty" in parts:
-+        elif "platform" in parts or "tty" in parts or _shared_terminal_path(path):
-             return set(DEVELOPMENT_RUNNERS)
-         elif not path.startswith(("pebrel_", "scripts/", "mobile/", "assets/", "locales/", "extra/", "tools/")):
-             # 新的顶层代码区域没有经过分类时扩大验证，不默认为安全。
+     /// Execute a function with the compiled regex DFAs as parameter.
+     pub fn with_compiled<T, F>(&self, f: F) -> Option<T>
+     where
 ```
 
-**File**: `scripts/tests/test_ci_plan.py` (modified, +61/-0)
+**File**: `pebrel_app/src/display/hint.rs` (modified, +139/-80)
 ```diff
-@@ -274,6 +274,55 @@ def test_non_standard_json_constant_is_rejected(self) -> None:
+@@ -19,6 +19,13 @@ use crate::config::ui_config::{Hint, HintAction};
+ #[path = "hint/table.rs"]
+ mod table;
  
- 
- class PrPathPolicyTests(unittest.TestCase):
-+    def test_shared_terminal_paths_need_all_development_hosts_without_cfg(self) -> None:
-+        paths = (
-+            "pebrel_terminal/src/kitty_graphics.rs",
-+            "pebrel_terminal/src/kitty_graphics/control.rs",
-+            "pebrel_terminal/src/sixel.rs",
-+            "pebrel_terminal/src/inline_content.rs",
-+            "pebrel_terminal/src/inline_image.rs",
-+            "pebrel_terminal/src/osc_cwd.rs",
-+            "pebrel_terminal/src/event_loop.rs",
-+            "pebrel_terminal/src/event_loop/writer.rs",
-+            "pebrel_terminal/src/event.rs",
-+            "pebrel_terminal/src/render.rs",
-+            "pebrel_terminal/src/term/grid_content.rs",
-+            "pebrel_terminal/src/term/inline_image.rs",
-+            "pebrel_terminal/src/term/sixel.rs",
-+            "pebrel_terminal/src/term/input.rs",
-+            "pebrel_terminal/src/term/keyboard.rs",
-+            "pebrel_terminal/src/term/mouse.rs",
-+            "pebrel_app/src/product_input.rs",
-+            "pebrel_app/src/input/keyboard.rs",
-+            "pebrel_app/src/input/mouse.rs",
-+            "pebrel_app/src/input/touch.rs",
-+            "pebrel_app/src/input/terminal_input.rs",
-+            "pebrel_app/src/window_context/runtime.rs",
-+            "pebrel_app/src/gpui_shell/terminal/inline_image.rs",
-+            "pebrel_app/src/gpui_shell/terminal/element/cell_text.rs",
-+            "pebrel_app/src/gpui_shell/terminal/effects/abi.glsl",
-+            "pebrel_app/src/gpui_shell/terminal/keymap.rs",
-+            "pebrel_app/src/gpui_shell/terminal/mouse_protocol.rs",
-+            "pebrel_app/src/gpui_shell/terminal/view/pointer.rs",
-+            "pebrel_app/src/gpui_shell/terminal/view/runtime.rs",
-+            "pebrel_app/src/runtime_api.rs",
-+            "pebrel_app/src/runtime_api/command.rs",
-+            "pebrel_app/src/runtime_api/shortcuts.rs",
-+            "pebrel_app/src/mobile_connection.rs",
-+            "pebrel_app/src/runtime_api/mobile_bridge.rs",
-+            "pebrel_app/src/runtime_api/mobile_screen.rs",
-+            "pebrel_app/src/runtime_api/terminal_read.rs",
-+            "mobile/link/src/endpoint/runtime.rs",
-+            "mobile/protocol/bridge-policy.json",
-+        )
-+        for path in paths:
-+            for draft in (False, True):
-+                with self.subTest(path=path, draft=draft):
-+                    native, release = plan_matrices("pull_request", {"pull_request": {"draft": draft}}, [path])
-+                    self.assertEqual([row["os"] for row in native],
-+                                     ["ubuntu-24.04", "windows-2022", "macos-26", "windows-11-arm"])
-+                    self.assertEqual(release, [{"os": "macos-26"}])
++#[path = "hint/wrapped.rs"]
++mod wrapped;
 +
-     def test_platform_functions_inside_shared_paths_keep_native_coverage(self) -> None:
-         cases = (
-             ('#[cfg(windows)]\nfn welcome() {}', {"windows-2022", "windows-11-arm"}),
-@@ -293,6 +342,18 @@ def test_representative_prs_select_only_the_required_native_hosts(self) -> None:
-             (["README.md", "docs/user-guide.md", "architecture/notes/scripts/ci/example.md"], set()),
-             (["pebrel_app/src/gpui_shell/settings_pane/colors.rs"], {"ubuntu-24.04"}),
-             (["pebrel_terminal/src/term/mod.rs", "pebrel_app/src/backup_remote.rs"], {"ubuntu-24.04"}),
-+            (["pebrel_app/src/gpui_shell/terminal/view/README.md"], set()),
-+            (["pebrel_terminal/src/kitty_graphics_extra.rs", "pebrel_terminal/tests/inline_image.rs",
-+              "pebrel_app/src/gpui_shell/terminal_preview/view.rs", "pebrel_app/src/input_history/touch.rs",
-+              "pebrel_app/src/runtime_api/mobile_bridge_backup.rs", "mobile/android/app/src/Input.kt"],
-+             {"ubuntu-24.04"}),
-+            (["pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs", "pebrel_terminal/src/sixel/tests.rs",
-+              "pebrel_app/src/gpui_shell/terminal/view/output_tests.rs"], {"ubuntu-24.04"}),
-+            (["pebrel_app/src/gpui_shell/terminal/keymap/win32.rs"], {"ubuntu-24.04", "windows-2022", "windows-11-arm"}),
-+            (["pebrel_terminal/src/tty/windows/conpty.rs", "pebrel_app/src/input/terminal_input.rs"], full),
-+            (["pebrel_app/src/input/touch.rs", "pebrel_app/src/gpui_shell/terminal/view/runtime.rs"], full),
-+            (["pebrel_terminal/src/kitty_graphics.rs", "pebrel_app/src/gpui_shell/terminal/inline_image.rs"], full),
-+            (["pebrel_terminal/src/term/sixel.rs", "pebrel_app/src/platform/macos/notifications.rs"], full),
-             (["pebrel_terminal/src/tty/windows/mod.rs"], {"ubuntu-24.04", "windows-2022", "windows-11-arm"}),
-             (["scripts/prepare-windows-runtime.ps1"], {"ubuntu-24.04", "windows-2022", "windows-11-arm"}),
-             (["pebrel_app/src/platform/macos/notifications.rs"], {"ubuntu-24.04", "macos-26"}),
++#[cfg(test)]
++#[path = "hint/wrapped_tests.rs"]
++mod wrapped_tests;
++
+ /// Maximum number of linewraps followed outside of the viewport during search highlighting.
+ pub const MAX_SEARCH_LINES: usize = 100;
+ 
+@@ -170,7 +177,7 @@ impl HintState {
+                 .as_ref()
+                 .and_then(|link| repair_hyperlink_uri_in_term(term, &bounds, link))
+                 .map(Arc::from);
+-            Some(HintMatch { bounds, hyperlink, repaired_uri, table_link: None, hint })
++            Some(HintMatch { bounds, hyperlink, repaired_uri, fragmented: None, hint })
+         } else {
+             // Store character to preserve the selection.
+             self.keys.push(c);
+@@ -198,6 +205,20 @@ impl HintState {
+     }
+ }
+ 
++/// Layout padding and table borders are not clickable and do not belong in the target.
++#[derive(Clone, Debug, PartialEq, Eq)]
++struct FragmentedLink {
++    fragments: Vec<Match>,
++    target: String,
++    complete: bool,
++}
++
++impl FragmentedLink {
++    fn contains(&self, point: Point) -> bool {
++        self.fragments.iter().any(|range| range.contains(&point))
++    }
++}
++
+ /// Hint match which was selected by the user.
+ #[derive(PartialEq, Eq, Debug, Clone)]
+ pub struct HintMatch {
+@@ -210,7 +231,7 @@ pub struct HintMatch {
+     /// Repaired URI when an OSC 8 local `file:` link contains UTF-8 replacement corruption.
+     repaired_uri: Option<Arc<str>>,
+ 
+-    table_link: Option<table::TableLink>,
++    fragmented: Option<FragmentedLink>,
+ 
+     /// Hint which triggered this match.
+     hint: Arc<Hint>,
+@@ -220,11 +241,13 @@ impl HintMatch {
+     #[inline]
+     pub fn should_highlight(&self, point: Point, pointed_hyperlink: Option<&Hyperlink>) -> bool {
+         self.hyperlink.as_ref() == pointed_hyperlink
+-            && (self.hyperlink.is_some()
+-                || self.table_link.as_ref().map_or_else(
+-                    || self.bounds.contains(&point),
+-                    |link| link.fragments.iter().any(|range| range.contains(&point)),
+-                ))
++            && (self.hyperlink.is_some() || self.contains(point))
++    }
++
++    pub fn contains(&self, point: Point) -> bool {
++        self.fragmented
++            .as_ref()
++            .map_or_else(|| self.bounds.contains(&point), |link| link.contains(point))
+     }
+ 
+     #[inline]
+@@ -274,18 +297,12 @@ impl HintMatch {
+         }
+ 
+         // Revalidate regex match.
+-        let regex = self.hint.content.regex.as_ref()?;
+-        if let Some(link) = &self.table_link {
+-            let current = table::at(term, *link.fragments.first()?.start())?;
+-            if !current.complete || current.fragments != link.fragments {
+-                return None;
+-            }
+-            let first = current.fragments.first()?;
+-            let validated = regex.with_compiled(|regex| {
+-                regex_match_at(term, *first.start(), regex, self.hint.post_processing)
+-            })??;
+-            return (validated == *first).then(|| current.target.into());
++        if let Some(link) = &self.fragmented {
++            let (_, current) = mouse_regex_at(term, &self.hint, *self.bounds.start())?;
++            let current = current?;
++            return (current.complete && &current == link).then(|| current.target.into());
+         }
++        let regex = self.hint.content.regex.as_ref()?;
+         let bounds = regex.with_compiled(|regex| {
+             regex_match_at(term, *self.bounds.start(), regex, self.hint.post_processing)
+         })??;
+@@ -363,18 +380,28 @@ impl HintLabels {
+ pub fn visible_regex_match_iter<'a, T>(
+     term: &'a Term<T>,
+     regex: &'a mut RegexSearch,
++) -> impl Iterator<Item = Match> + 'a {
++    regex_match_iter(term, regex, false)
++}
++
++fn regex_match_iter<'a, T>(
++    term: &'a Term<T>,
++    regex: &'a mut RegexSearch,
++    with_margins: bool,
+ ) -> impl Iterator<Item = Match> + 'a {
+     let viewport_start = Line(-(term.grid().display_offset() as i32));
+     let viewport_end = viewport_start + term.bottommost_line();
+-    let mut start = term.line_search_left(Point::new(viewport_start, Column(0)));
++    let first =
++        if with_margins { wrapped::context_start(term, viewport_start) } else { viewport_start };
++    let mut start = term.line_search_left(Point::new(first, Column(0)));
+     let mut end = term.line_search_right(Point::new(viewport_end, Column(0)));
+     let logical_start = start;
+     let logical_end = end;
+     start.line = start.line.max(viewport_start - MAX_SEARCH_LINES);
+     end.line = end.line.min(viewport_end + MAX_SEARCH_LINES);
+ 
+     RegexIter::new(start, end, Direction::Right, term, regex)
+-        .skip_while(move |rm| rm.end().line < viewport_start)
++        .skip_while(move |rm| rm.end().line < first)
+         .take_while(move |rm| rm.start().line <= viewport_end)
+         // 人工搜索限额不是 URL 的真实终点，不接受碰到限额的残缺匹配。
+         .filter(mo
+```
+
+**File**: `pebrel_app/src/display/hint/table.rs` (modified, +9/-13)
+```diff
+@@ -3,14 +3,7 @@
+ use super::*;
+ use pebrel_terminal::term::cell::Flags;
+ 
+-const MAX_TABLE_ROWS: usize = 32;
+-
+-#[derive(Clone, Debug, PartialEq, Eq)]
+-pub(super) struct TableLink {
+-    pub fragments: Vec<Match>,
+-    pub target: String,
+-    pub complete: bool,
+-}
++use super::wrapped::MAX_ROWS;
+ 
+ struct CellText {
+     bounds: Match,
+@@ -78,7 +71,7 @@ fn continuation<T>(term: &Term<T>, line: Line, left: usize) -> bool {
+     })
+ }
+ 
+-pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<TableLink> {
++pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<FragmentedLink> {
+     // Like `hyperlink_at`: a hover point can lead the grid by a column/row during a resize.
+     let grid = term.grid();
+     if point.column.0 >= grid.columns() || point.line.0 >= grid.screen_lines() as i32 {
+@@ -93,7 +86,7 @@ pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<TableLink> {
+     if anchor.0 > left + 2 {
+         return None;
+     }
+-    for _ in 0..MAX_TABLE_ROWS {
++    for _ in 0..MAX_ROWS {
+         if web_url(&first.text) {
+             break;
+         }
+@@ -110,8 +103,11 @@ pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<TableLink> {
+     if !web_url(&first.text) {
+         return None;
+     }
+-    let mut link =
+-        TableLink { fragments: vec![first.bounds.clone()], target: first.text, complete: true };
++    let mut link = FragmentedLink {
++        fragments: vec![first.bounds.clone()],
++        target: first.text,
++        complete: true,
++    };
+     let mut last = first.bounds;
+     loop {
+         let next_line = last.end().line + 1;
+@@ -126,7 +122,7 @@ pub(super) fn at<T>(term: &Term<T>, point: Point) -> Option<TableLink> {
+             break;
+         }
+         // 到限额仍有续行就放弃重建，不能把一个看似合法的前缀当作完整目标。
+-        if link.fragments.len() == MAX_TABLE_ROWS || link.target.len() + next.text.len() > 65_536 {
++        if link.fragments.len() == MAX_ROWS || link.target.len() + next.text.len() > 65_536 {
+             link.complete = false;
+             break;
+         }
+```
+
+**File**: `pebrel_app/src/display/hint/wrapped.rs` (added, +209/-0)
+```diff
+@@ -0,0 +1,209 @@
++//! Some TUIs paint each row separately, so the terminal has no WRAPLINE flag.
++//! Require an edge plus a closing delimiter or a path-shaped continuation. Never
++//! add a guessed separator, or include either margin in the clickable ranges.
++use super::*;
++
++pub(super) const MAX_ROWS: usize = 32;
++const MAX_BYTES: usize = 64 * 1024;
++const MAX_INDENT: usize = 8;
++const RIGHT_MARGIN: usize = 2;
++
++fn supported(s: &str) -> bool {
++    ["https://", "http://", "file:"]
++        .iter()
++        .any(|prefix| s.get(..prefix.len()).is_some_and(|head| head.eq_ignore_ascii_case(prefix)))
++        || s.starts_with("~/")
++        || s.starts_with("~\\")
++        || s.starts_with("\\\\")
++        || matches!(s.as_bytes(), [drive, b':', b'/' | b'\\', ..] if drive.is_ascii_alphabetic())
++}
++
++fn at_edge<T>(term: &Term<T>, point: Point) -> bool {
++    point.column.0 + RIGHT_MARGIN >= term.last_column().0
++}
++
++fn edge<T>(term: &Term<T>, line: Line) -> Option<Point> {
++    let last = term.last_column().0;
++    (last.saturating_sub(RIGHT_MARGIN)..=last).rev().find_map(|col| {
++        let point = Point::new(line, Column(col));
++        let cell = &term.grid()[point];
++        (cell.c != ' ' || cell.flags.contains(Flags::WIDE_CHAR_SPACER)).then_some(point)
++    })
++}
++
++/// A visible suffix may have its scheme just above the viewport. Do not scan
++/// unrelated history when the preceding row has an ordinary short ending.
++pub(super) fn context_start<T>(term: &Term<T>, mut line: Line) -> Line {
++    for _ in 1..MAX_ROWS {
++        if line <= term.topmost_line() || edge(term, line - 1).is_none() {
++            break;
++        }
++        line -= 1i32;
++    }
++    line
++}
++
++fn plain_text<T>(term: &Term<T>, range: &Match) -> Option<String> {
++    let mut iter = term.grid().iter_from(*range.start());
++    loop {
++        let cell = iter.cell();
++        if cell.flags.contains(Flags::HIDDEN)
++            || cell.hyperlink().is_some()
++            || cell.c.is_control()
++            || matches!(cell.c, '│' | '┃' | '║' | '─' | '┼' | '┬' | '┴')
++        {
++            return None;
++        }
++        if iter.point() >= *range.end() {
++            break;
++        }
++        iter.next()?;
++    }
++    let text = term.bounds_to_string(*range.start(), *range.end());
++    (!text.is_empty() && !text.contains('\n')).then_some(text)
++}
++
++fn continues(prefix: &str, part: &str, standalone: bool, indented: bool) -> bool {
++    // A hard break after a host name is ambiguous. Never change the origin
++    // just because the next row begins with something like a file name.
++    if let Some((_, rest)) = prefix.split_once("://")
++        && !rest.contains(['/', '?', '#'])
++        && !part.starts_with(['/', '?', '#'])
++    {
++        return false;
++    }
++    if part.starts_with('%')
++        && !part.as_bytes().get(1..3).is_some_and(|s| s.iter().all(u8::is_ascii_hexdigit))
++    {
++        return false;
++    }
++    if part.starts_with(['/', '\\']) && prefix.ends_with(['/', '\\']) {
++        return false;
++    }
++    if part.contains('=') && !prefix.contains('?') && !part.contains('?') {
++        return false;
++    }
++    part.contains(['/', '\\', '?', '&', '#', '%'])
++        || part.rsplit_once('.').is_some_and(|(_, ext)| ext.starts_with(char::is_alphanumeric))
++        || (part.contains('=') && prefix.contains('?'))
++        || (standalone
++            && indented
++            && (prefix.ends_with(['/', '\\', '=', '&', '?', '-', '_', '.'])
++                || (part.bytes().any(|b| b.is_ascii_digit())
++                    && part.bytes().any(|b| b.is_ascii_alphabetic())))
++            && part.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_')))
++}
++
++fn next_fragment<T>(term: &Term<T>, line: Line, quote: Option<char>) -> Option<(Match, bool)> {
++    let left =
++        (0..term.columns().min(MAX_INDENT + 1)).find(|&i| term.grid()[line][Column(i)].c != ' ')?;
++    let mut right = None;
++    let mut closed = false;
++    for i in left..term.columns() {
++        let cell = &term.grid()[line][Column(i)];
++        if Some(cell.c) == quote {
++            closed = true;
++            break;
++        }
++        if quote.is_none()
++            && !cell.flags.contains(Flags::WIDE_CHAR_SPACER)
++            && (cell.c.is_whitespace()
++                || matches!(
++                    cell.c,
++                    '"' | '`' | '<' | '>' | '，' | '。' | '；' | '：' | '！' | '？' | '、'
++                ))
++        {
++            break;
++        }
++        if cell.c != ' ' || cell.flags.contains(Flags::WIDE_CHAR_SPACER) {
++            right = Some(i);
++        }
++    }
++    Some((Point::new(line, Column(left))..=Point::new(line, Column(right?)), closed))
++}
++
++pub(super) fn extend<T>(term: &Term<T>, matched: &Match) -> Option<FragmentedLink> {
++    let start = *matched.start();
++    let end = *matched.end();
++    if end.line >= term.bottommost_line() {
++        return None;
++    }
++    let before = start.sub(term, Boundary::Grid, 1);
++ 
+```
+
+**File**: `pebrel_app/src/display/hint/wrapped_tests.rs` (added, +186/-0)
+```diff
+@@ -0,0 +1,186 @@
++use super::*;
++use pebrel_terminal::event::VoidListener;
++use pebrel_terminal::term::{Config, test::TermSize};
++use pebrel_terminal::vte::ansi::{Processor, StdSyncHandler};
++
++fn grid(columns: usize, text: &str) -> Term<VoidListener> {
++    let mut term = Term::new(Config::default(), &TermSize::new(columns, 6), VoidListener);
++    Processor::<StdSyncHandler>::default().advance(&mut term, text.as_bytes());
++    term
++}
++
++fn at(row: i32, col: usize) -> Point {
++    Point::new(Line(row), Column(col))
++}
++
++fn check(term: &Term<VoidListener>, expected: &str, fragments: &[Match]) {
++    let config = UiConfig::default();
++    let ranges = visible_clickable_matches(term, &config);
++    for row in 0..term.screen_lines() as i32 {
++        for column in 0..term.columns() {
++            let point = at(row, column);
++            let linked = fragments.iter().any(|r| r.contains(&point));
++            assert_eq!(
++                ranges.iter().any(|r| r.contains(&point)),
++                linked,
++                "dash: {point:?} {expected}"
++            );
++        }
++    }
++    for fragment in fragments {
++        for point in [*fragment.start(), *fragment.end()] {
++            let hit = highlighted_at_with_mouse_override(
++                term,
++                &config,
++                point,
++                ModifiersState::CONTROL,
++                true,
++            )
++            .unwrap();
++            assert_eq!(hit.text(term).as_deref(), Some(expected), "click: {point:?}");
++            for span in fragments {
++                assert!(hit.should_highlight(*span.start(), None));
++                assert!(hit.should_highlight(*span.end(), None));
++            }
++            for gap in [
++                fragment.start().sub(term, Boundary::Grid, 1),
++                fragment.end().add(term, Boundary::Grid, 1),
++            ] {
++                if !fragments.iter().any(|r| r.contains(&gap)) {
++                    assert!(!hit.should_highlight(gap, None));
++                    assert!(
++                        highlighted_at(term, &config, gap, ModifiersState::CONTROL).is_none(),
++                        "gap: {gap:?}"
++                    );
++                }
++            }
++        }
++    }
++}
++
++#[test]
++fn shell_wrappers_are_not_part_of_the_target() {
++    for (text, expected) in [
++        ("disk_usage('E:/').free)", "E:/"),
++        (r#"disk_usage("E:\").free"#, r"E:\"),
++        ("links['https://example.org/doc?q=1']", "https://example.org/doc?q=1"),
++        ("open('https://example.org/it's_(ok)').read()", "https://example.org/it's_(ok)"),
++        (r#"read("D:/O'Brien/with space (1).txt")"#, "D:/O'Brien/with space (1).txt"),
++        ("open(D:/dir/file.txt,)", "D:/dir/file.txt"),
++    ] {
++        let start = text.find(expected).unwrap();
++        check(&grid(64, text), expected, &[at(0, start)..=at(0, start + expected.len() - 1)]);
++    }
++}
++
++#[test]
++fn soft_wrapped_urls_keep_internal_punctuation_and_exclude_the_closing_quote() {
++    let url = "https://example.org/a(b)/file?t=x&y=2";
++    let text = format!("get('{url}').read");
++    for width in [11, 16, 21, 28, 42] {
++        let end = 5 + url.len() - 1;
++        check(&grid(width, &text), url, &[at(0, 5)..=at((end / width) as i32, end % width)]);
++    }
++}
++
++#[test]
++fn padded_tui_rows_activate_only_the_text_of_each_fragment() {
++    let first = "  https://example.org/src/";
++    let second = "  very/long/path/to/file";
++    let last = "  .rs?x=1&y=2。说明";
++    let term = grid(first.len(), &format!("{first}\r\n{second}\r\n{last}"));
++    check(
++        &term,
++        "https://example.org/src/very/long/path/to/file.rs?x=1&y=2",
++        &[
++            at(0, 2)..=at(0, first.len() - 1),
++            at(1, 2)..=at(1, second.len() - 1),
++            at(2, 2)..=at(2, 12),
++        ],
++    );
++}
++
++#[test]
++fn quoted_hard_wrapped_path_retains_spaces_and_revalidates_after_redraw() {
++    let first = "  open('D:/My Project/pebrel/sr";
++    let text = format!("{first}\r\n  c/long path/file (1).rs').read");
++    let mut term = grid(first.len(), &text);
++    check(
++        &term,
++        "D:/My Project/pebrel/src/long path/file (1).rs",
++        &[at(0, 8)..=at(0, first.len() - 1), at(1, 2)..=at(1, 24)],
++    );
++    let hit =
++        highlighted_at(&term, &UiConfig::default(), at(1, 4), ModifiersState::CONTROL).unwrap();
++    term.grid_mut()[at(1, 2)].c = 'X';
++    assert!(hit.text(&term).is_none());
++}
++
++#[test]
++fn a_visible_continuation_keeps_its_scrolled_out_prefix_and_ignores_padding() {
++    let first = "  https://example.org/docs/";
++    let mut term = Term::new(Config::default(), &TermSize::new(first.len(), 2), VoidListener);
++    let source = format!("{first}\r\n  manual/install.html\r\nnext");
++    Processor::<StdSyncHandler>::default().advance(&mut term, source.as_bytes());
++    assert_eq!(term.history_size(), 1);
++    check(&term, "https://example.org/docs/manual/install.html", &[at(0, 2)..=at(0, 20)]);
++}
++
++#[test]
++
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer.rs` (modified, +1/-1)
+```diff
+@@ -795,7 +795,7 @@ impl TerminalView {
+             && self
+                 .link_grid_point(event.position)
+                 .zip(self.link_hover.as_ref())
+-                .is_some_and(|(point, hover)| hover.hint.bounds().contains(&point));
++                .is_some_and(|(point, hover)| hover.hint.contains(point));
+         if open_link {
+             self.try_open_hovered_link(window, cx);
+         } else if self.copy_on_select {
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/pointer/tests.rs` (modified, +45/-0)
+```diff
+@@ -477,6 +477,51 @@ fn link_gesture_opens_regex_files_and_osc8_with_or_without_mouse_reporting(
+     }
+ }
+ 
++#[gpui::test]
++fn wrapped_link_clicks_and_dashes_exclude_code_quotes_and_layout_spaces(cx: &mut TestAppContext) {
++    use pebrel_terminal::grid::Dimensions as _;
++    let (view, mut window, receiver) = link_fixture(cx, b"");
++    let first = view.update(&mut window, |view, cx| {
++        let columns = view.session.as_ref().unwrap().term.lock().columns();
++        let prefix = "https://example.org/";
++        let first = format!("{prefix}{}", "a".repeat(columns - prefix.len() - 2));
++        let wire =
++            format!("\x1b[?1003h\x1b[?1006h  {first}\r\n  /src/main.rs\r\ndisk_usage('E:/').free");
++        super::super::startup_tests::feed(view, wire.as_bytes());
++        cx.notify();
++        first
++    });
++    draw(&mut window);
++    let line_height = view.read_with(&window, |view, _| {
++        let term = view.session.as_ref().unwrap().term.lock();
++        let dashes = crate::gpui_shell::terminal::osc_links::dashed_cells(
++            &term,
++            &view.hint_config,
++            term.screen_lines(),
++            term.columns(),
++        );
++        assert!((2..14).all(|col| dashes.contains_key(&(1, col))));
++        assert!((12..15).all(|col| dashes.contains_key(&(2, col))));
++        for point in [(1, 0), (1, 1), (1, 14), (2, 11), (2, 15)] {
++            assert!(!dashes.contains_key(&point), "unexpected dash at {point:?}");
++        }
++        view.line_height
++    });
++    let full = format!("{first}/src/main.rs");
++    for (row, col, target) in [(0, 4, full.as_str()), (1, 5, full.as_str()), (2, 12, "E:/")] {
++        let mut position = cell(&view, &window, col);
++        position.y += line_height * row as f32;
++        window.update(|_, cx| {
++            cx.write_to_clipboard(gpui::ClipboardItem::new_string("before".into()))
++        });
++        window.simulate_mouse_move(position, None, link_modifiers());
++        window.simulate_mouse_down(position, MouseButton::Left, link_modifiers());
++        window.simulate_mouse_up(position, MouseButton::Left, Modifiers::default());
++        assert_eq!(clipboard(&mut window).as_deref(), Some(target));
++    }
++    assert_eq!(input_bytes(&receiver), b"");
++}
++
+ #[gpui::test]
+ fn plain_click_and_wrong_modifier_do_not_open_links(cx: &mut TestAppContext) {
+     let (view, mut window, _) = link_fixture(cx, b"https://example.com");
+```
+
+---
+
+### Incident Patch 3: `f6a5f231` (2026-12-31)
+**Commit Message**: Merge pull request #1435 from Kuddev/fix/android-mirror-scroll-20261231
+
+fix(android): prevent scroll jumps when a desktop TUI toggles its cursor
+
+**File**: `mobile/android/app/src/test/java/io/github/kuddev/pebrel/mobile/ui/DesktopCursorFollowTest.kt` (added, +149/-0)
+```diff
+@@ -0,0 +1,149 @@
++package io.github.kuddev.pebrel.mobile.ui
++
++import android.graphics.Color
++import android.graphics.Typeface
++import android.os.SystemClock
++import android.view.MotionEvent
++import io.github.kuddev.pebrel.terminal.TerminalFrame
++import io.github.kuddev.pebrel.terminal.TerminalHistory
++import io.github.kuddev.pebrel.terminal.TerminalInputTarget
++import io.github.kuddev.pebrel.terminal.TerminalRow
++import io.github.kuddev.pebrel.terminal.TerminalSnapshotView
++import org.junit.Assert.*
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.RuntimeEnvironment
++import org.robolectric.annotation.Config
++import org.robolectric.annotation.GraphicsMode
++
++@RunWith(RobolectricTestRunner::class)
++@Config(sdk = [28], manifest = Config.NONE)
++@GraphicsMode(GraphicsMode.Mode.NATIVE)
++class DesktopCursorFollowTest {
++    private fun view(wrap: Boolean = false) = TerminalSnapshotView(RuntimeEnvironment.getApplication()).apply {
++        setFont(Typeface.MONOSPACE, 20)
++        wrapLines = wrap
++        layout(0, 0, if (wrap) 65 else 600, 150)
++    }
++
++    private fun frame(visible: Boolean, x: Int = 1, y: Int = 12, first: Long = 0,
++                      application: Boolean = false, marker: Char = 'a') = TerminalFrame(
++        Array(40) { n ->
++            val text = "$marker$n".padEnd(20)
++            val cells = IntArray(text.length * 6)
++            for (i in text.indices) {
++                cells[i * 6] = i
++                cells[i * 6 + 1] = 1
++                cells[i * 6 + 2] = 1
++                cells[i * 6 + 3] = Color.WHITE
++                cells[i * 6 + 4] = Color.BLACK
++            }
++            TerminalRow(text, cells)
++        },
++        intArrayOf(20, 40, x, y, if (visible) 1 else 0, Color.BLACK, Color.WHITE, 2),
++        history = TerminalHistory(first, 0, first + 40, first, 40, application),
++    )
++
++    private fun TerminalSnapshotView.field(name: String) = TerminalSnapshotView::class.java
++        .getDeclaredField(name).apply { isAccessible = true }.get(this)
++    private val TerminalSnapshotView.offset get() = field("offsetY") as Float
++    private val TerminalSnapshotView.rowHeight get() = field("cellHeight") as Float
++    private val TerminalSnapshotView.projection get() = field("renderedFrame") as TerminalFrame
++
++    @Test fun hidingAndShowingTheStationaryCursorNeverMovesEitherDesktopScreen() {
++        for (application in listOf(false, true)) for (wrap in listOf(false, true)) {
++            val view = view(wrap)
++            view.frame = frame(true, application = application)
++            val y = view.offset
++            assertTrue(y > 0f)
++            for (visible in listOf(false, false, true, true, false, true)) {
++                view.frame = frame(visible, application = application, marker = 'b')
++                assertEquals("application=$application wrap=$wrap visible=$visible", y, view.offset, .01f)
++                assertEquals(visible, view.projection.cursorVisible)
++                assertTrue(view.projection.rows.first()!!.text.startsWith('b'))
++            }
++        }
++    }
++
++    @Test fun aHiddenCursorOnWrappedPaddingDoesNotCollapseItsVisualRows() {
++        val view = view(wrap = true)
++        view.frame = frame(true, x = 18)
++        val rows = view.projection.rows.size
++        val y = view.offset
++        assertTrue(rows > 40)
++        repeat(2) {
++            view.frame = frame(false, x = 18)
++            assertFalse(view.projection.cursorVisible)
++            assertEquals(rows, view.projection.rows.size)
++            assertEquals(y, view.offset, .01f)
++        }
++        view.frame = frame(true, x = 18)
++        assertEquals(y, view.offset, .01f)
++    }
++
++    @Test fun nearTailSwipeStaysPutUntilTheUserRequestsInput() {
++        val view = view()
++        view.frame = frame(true)
++        val distance = 39 * view.rowHeight - view.height - view.offset
++        val down = SystemClock.uptimeMillis()
++        fun touch(action: Int, time: Long, y: Float) {
++            val e = MotionEvent.obtain(down, down + time, action, 16f, y, 0)
++            view.dispatchTouchEvent(e)
++            e.recycle()
++        }
++        touch(MotionEvent.ACTION_DOWN, 0, 100f)
++        touch(MotionEvent.ACTION_MOVE, 30, 100f - distance)
++        touch(MotionEvent.ACTION_CANCEL, 60, 100f - distance)
++        val anchor = view.offset
++        assertEquals(39 * view.rowHeight - view.height, anchor, .01f)
++        assertTrue(view.field("followOutput") as Boolean)
++        for (visible in listOf(false, true, true)) {
++            view.frame = frame(visible)
++            assertEquals(anchor, view.offset, .01f)
++        }
++        view.inputTarget = object : TerminalInputTarget {
++            override fun text(text: String) = true
++            override fun key(code: Int, modifiers: Int, action: Int, text: String, unshifted: Int) = true
++        }
++        view.showKeyboard()
++        assertTrue(view.offset <= 12 * v
+```
+
+**File**: `mobile/android/ghostty/src/main/java/io/github/kuddev/pebrel/terminal/TerminalReflow.kt` (modified, +5/-3)
+```diff
+@@ -1,7 +1,7 @@
+ package io.github.kuddev.pebrel.terminal
+ 
+ /** 手机阅读投影：仅重排不可变单元格，不回写桌面 PTY，不重新解释 ANSI。 */
+-internal fun reflowTerminal(source: TerminalFrame, columns: Int): TerminalFrame {
++internal fun reflowTerminal(source: TerminalFrame, columns: Int, cursorAnchored: Boolean): TerminalFrame {
+     require(columns >= 2)
+     if (columns >= source.columns) return source
+     val result = ArrayList<TerminalRow?>()
+@@ -40,15 +40,17 @@ internal fun reflowTerminal(source: TerminalFrame, columns: Int): TerminalFrame
+                 column += width
+             }
+         }
+-        if (source.cursorVisible && y == source.cursorY) extent = maxOf(extent, source.cursorX + 1)
++        // Keep wrapped trailing spaces through hide/show; meta[4] alone controls cursor paint.
++        val cursorRow = cursorAnchored && y == source.cursorY
++        if (cursorRow) extent = maxOf(extent, source.cursorX + 1)
+         var column = 0
+         while (column < extent) {
+             val offset = column * 6
+             val width = row?.cells?.get(offset + 2) ?: 0
+             if (width == 0) { column++; continue }
+             if (x + width > columns) finish(wrapped = true)
+             if (x == 0) rowSourceOffset = y * source.columns + column
+-            if (source.cursorVisible && y == source.cursorY && source.cursorX in column until column + width) {
++            if (cursorRow && source.cursorX in column until column + width) {
+                 cursorX = x + source.cursorX - column
+                 cursorY = result.size
+             }
+```
+
+**File**: `mobile/android/ghostty/src/main/java/io/github/kuddev/pebrel/terminal/TerminalSnapshotView.kt` (modified, +19/-11)
+```diff
+@@ -53,6 +53,8 @@ class TerminalSnapshotView(context: Context) : View(context) {
+     private var composingText = ""
+     private var followInputCursor = false
+     private var followOutput = true
++    // A known cursor cell still occupies its place in the grid while a TUI hides it to repaint.
++    private var cursorAnchored = false
+     private var renderedFrame: TerminalFrame? = null
+     private var projectedSource: TerminalFrame? = null
+     private var projectedColumns = 0
+@@ -126,9 +128,13 @@ class TerminalSnapshotView(context: Context) : View(context) {
+     var frame: TerminalFrame? = null
+         set(value) {
+             if (field === value) return
+-            val follow = field == null || followOutput
++            val prior = field
++            val follow = prior == null || followOutput
+             val previous = renderedFrame
+-            val previousSourceColumns = field?.columns
++            val sameCursorCell = cursorAnchored && prior != null && value != null &&
++                prior.columns == value.columns && prior.rows.size == value.rows.size &&
++                prior.history == value.history && prior.cursorX == value.cursorX && prior.cursorY == value.cursorY
++            cursorAnchored = value?.cursorVisible == true || sameCursorCell
+             field = value
+             // 选择固定在用户看到的投影帧上；退出选择后才恢复到最新输出。
+             if (selection.active && value != null) { invalidate(); return }
+@@ -145,7 +151,7 @@ class TerminalSnapshotView(context: Context) : View(context) {
+             val history = renderedFrame?.history
+             if (!follow && oldHistory != null && history != null &&
+                 !oldHistory.applicationScroll && !history.applicationScroll &&
+-                previousSourceColumns == value?.columns) {
++                prior?.columns == value?.columns) {
+                 // 用原网格坐标保住阅读锚点，手机换行后不能把投影行当成桌面行。
+                 val oldRow = (offsetY / cellHeight).toInt().coerceIn(0, previous.rows.lastIndex)
+                 val columns = value!!.columns
+@@ -157,10 +163,11 @@ class TerminalSnapshotView(context: Context) : View(context) {
+                     ?: (relative / columns).toInt()
+                 offsetY = row.coerceAtLeast(0) * cellHeight + offsetY % cellHeight
+             }
+-            // 桌面网格包含光标下方的空白；从网格底部回跳会把真实输出顶出屏幕。
+-            // 首帧从顶部开始，只在当前视口装不下光标时滚动，不修改任何终端行。
+-            if (follow && value?.cursorVisible != true) offsetY = maxY()
+-            if (height > 0 && (follow || followInputCursor)) revealCursor(followInputCursor)
++            // A cursor visibility change is not a request to scroll. A real move,
++            // phone reflow above the cursor, or explicit input can still reveal it.
++            val moved = !sameCursorCell || previous?.cursorY != renderedFrame?.cursorY
++            if (follow && !cursorAnchored) offsetY = maxY()
++            if (height > 0 && (followInputCursor || (follow && moved))) revealCursor(followInputCursor)
+             constrainOffsets()
+             invalidate()
+         }
+@@ -207,12 +214,13 @@ class TerminalSnapshotView(context: Context) : View(context) {
+         if (projectedSource === source && projectedColumns == columns) return
+         projectedSource = source
+         projectedColumns = columns
+-        renderedFrame = if (source != null && columns > 0) reflowTerminal(source, columns) else source
++        renderedFrame = if (source != null && columns > 0) reflowTerminal(source, columns, cursorAnchored) else source
+     }
+ 
+     private fun maxY() = max(0f, ((selection.frame ?: renderedFrame)?.rows?.size ?: 0) * cellHeight - visibleHeight)
+     private fun revealCursor(horizontal: Boolean) {
+-        val frame = renderedFrame?.takeIf { it.cursorVisible } ?: return
++        if (!cursorAnchored) return
++        val frame = renderedFrame ?: return
+         val y = frame.cursorY * cellHeight
+         if (y < offsetY) offsetY = y
+         else if (y + cellHeight > offsetY + visibleHeight) offsetY = y + cellHeight - visibleHeight
+@@ -268,7 +276,7 @@ class TerminalSnapshotView(context: Context) : View(context) {
+         selection.clear()
+         metrics()
+         reproject()
+-        if (followOutput && frame?.cursorVisible != true) offsetY = maxY()
++        if (followOutput && !cursorAnchored) offsetY = maxY()
+         if (followOutput || followInputCursor) revealCursor(followInputCursor)
+         constrainOffsets()
+     }
+@@ -549,7 +557,7 @@ class TerminalSnapshotView(context: Context) : View(context) {
+         metrics(); reproject()
+         offsetX = 0f; offsetY = 0f
+         followOutput = true
+-        if (frame?.cursorVisible != true) offsetY = maxY()
++        if (!cursorAnchored) offsetY = maxY()
+         revealCursor(false)
+         invalidate(); reportZoom(false)
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1438** (2026-12-31): Record Pebrel 2.7.3 and verified public asset checksums (@Kuddev)
+- **PR #1437** (2026-12-31): fix(terminal): open wrapped links from either row and exclude shell quotes (@Kuddev)
+- **PR #1435** (2026-12-31): fix(android): prevent scroll jumps when a desktop TUI toggles its cursor (@Kuddev)
 - **PR #1427** (closed): feat(session): 2/3 own local PTYs in an independent Session Host (@Kuddev)
 - **PR #1425** (2026-12-29): Keep running tabs smooth without rerendering the workspace (@Kuddev)
 - **PR #1424** (2026-12-29): integration: verify desktop terminal input and graphics against current main (@Kuddev)
-- **PR #1423** (2026-12-29): fix(terminal): bound spinner redraws, keep drafts idle and restore the Git Bash icon (@Kuddev)
-- **PR #1422** (2026-12-29): fix(terminal): scroll on Windows touch drag without triggering a text selection (@Kuddev)
-- **PR #1421** (2026-12-29): feat(terminal): complete direct reader image paths and align SIXEL negotiation (@Kuddev)
 
 ---
 
@@ -2468,64 +2851,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Integrate verified for desktop regression testing
+## X. Empirical Invariant Guard in 2026-12-31-terminal-link-margins.md
 
 **RULE**:
-When implementing operations in `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-29-windows-touchscreen.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `architecture/notes/pebrel_app/display/hint/2026-12-31-terminal-link-margins.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6cbf337`: Integrate verified for desktop regression testing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f8e20678`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_app/gpui_shell/terminal/view/2026-12-29-windows-touchscreen.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/pebrel_app/display/hint/2026-12-31-terminal-link-margins.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Windows 终端触摸与左键事件的归属
+# Clickable cells across terminal layout margins
 
 ## Status
 
-Implemented for #829.
+Proposed for shared desktop terminal hints.
 
 ## Context
 
-Windows 把主触点提升为左键事件。终端原先按下就聚焦并启动选区、原生 Shell 编辑或
-TUI 按钮上报。等到移动才判断滚动时，应用已经收到了按键，窗口也可能已经唤起输入法。
+An application can print one path through an automatic terminal wrap or paint
+it in separate, padded rows. The latter lacks a WRAPLINE flag. The existing
+table logic relies on borders that plain command output does not have. Shell
+quotes next to unmatched closing parentheses can also leak into an open target.
 
 ## Evidence
 
-锁定的 GPUI 修订 8088bac9 在 gpui_windows/src/events.rs 的
-`handle_mouse_down_msg` 中同步调用输入回调。GPUI 的 `track_focus` 还在冒泡阶段处理默认焦点。
-Windows [GetCurrentInputMessageSource](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcurrentinputmessagesource)
-查询当前消息，延迟任务无法恢复按下时的设备身份。
+The old matcher returned `E:/'` for `disk_usage('E:/').free`, including the
+quote in the dashed range. After stepping over an unmatched closing bracket,
+postprocessing inspected the discarded bracket instead of the preceding cell.
+The original default path pattern also required a character after the separator
+inside quotes. Real terminal fixtures reproduce both that suffix and the missing
+second-row dash on an independently painted continuation.
 
 ## Decision
 
-[触摸适配器](../../../../../../pebrel_app/src/gpui_shell/terminal/view/touch.rs)
-通过[平台适配器](../../../../../../pebrel_app/src/platform/pointer.rs)在左键按下时读取来源。来源缺失或报告为鼠标时再检查提升消息签名及触摸位，排除笔。
-终端正文暂缓焦点和按下动作，保留浮层与滚动条命中优先级。每个视图拥有一个触点和长按任务。
-轻点在原坐标成对提交按下和松开。静止 500 毫秒进入本地选词，随后沿用拖选。
-垂直移动达到 8 个逻辑像素后，按原落点和逐次位移走终端滚动分发，独立累计不足一行的像素。
-跨界松开、失去按键、窗口停用、视图隐藏、布局变化和会话退出都会撤销待处理动作。
-
-## Rejected alternatives
-
-把所有左键拖动解释为滚动会破坏鼠标选区和 TUI 拖拽。先发送左键再补释放仍可能触发点击。
-直接移动历史网格会绕过 TUI 鼠标协议和备用屏滚动。
-
-## Consequences
-
-无需改动 GPUI 或建立全局钩子。只传普通鼠标消息的远程客户端丢失设备身份，
-须由用户在命令面板为当前窗格单独开启拖动滚动。该选项在三端共用同一入口，
-不跨窗格、不持久化，不改动带修饰键的鼠标操作。切换时取消未完成的手势。
-它不会改变原生触屏来源的识别或修改移动端协议。
-
-## Validation
-
-[状态测试](../../../../../../pebrel_app/src/gpui_shell/terminal/view/touch/gesture.rs)
-覆盖阈值和方向反转，设备签名单独在平台层测试。
-
+Use the same mouse match traversal for persistent dashes and pointer hits. The
+built-in grammar may continue HTTP(S), file URIs and already recognized local
+paths only at the physical right edge (allowing two padding cells), with
+consistent left padding, a matching closing quote or path/query
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2535,7 +2902,7 @@ Windows [GetCurrentInputMessageSource](https://learn.microsoft.com/windows/win32
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6cbf337` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f8e20678` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
