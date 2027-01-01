@@ -23439,3 +23439,6 @@ Every entry in this ledger must capture:
 | `learn-github-maziyarpanahi-openmed` | `https://github.com/maziyarpanahi/openmed` | `fc0b232b` | Multi-dimensional audit evidence | 2027-01-01T16:29:40.334Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `434e6725` | Multi-dimensional audit evidence | 2027-01-01T16:29:46.631Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `74c8e5f0` | Multi-dimensional audit evidence | 2027-01-01T16:29:49.657Z |
+| `learn-huggingface-google-medgemma-2-26b-a4b-it` | `https://huggingface.co/google/medgemma-2-26B-A4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2027-01-01T16:44:37.121Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `b840c7f7` | Multi-dimensional audit evidence | 2027-01-01T16:44:49.789Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `9e55debc` | Multi-dimensional audit evidence | 2027-01-01T16:44:52.539Z |

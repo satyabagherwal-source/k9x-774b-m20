@@ -4,22 +4,22 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "a4709fd3",
+  "source_version": "9e55debc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T04:44:30.029Z",
+  "timestamp": "2027-01-01T16:44:52.935Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `a4709fd3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T04:44:30.029Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `9e55debc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T16:44:52.935Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `t8y2/dbx` (Commit: `a4709fd3`)
+- **Target Repository**: `t8y2/dbx` (Commit: `9e55debc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T04:44:27.920Z  
+> **Harvest Timestamp**: 2027-01-01T16:44:50.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 35390 stars
+- **Stars / Engagement**: 35658 stars
 
 ---
 
@@ -2033,14 +2033,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #18280** (2026-12-31): **[Bug] 同时执行两个独立sql语句中的表若有相同字段且没有唯一主键时，会导致结果只读**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  oracle 0.1.86  ### 问题描述 / Problem description  同时执行两个独立sql语句中的表若有相同字段且没有唯一主键时，会导致结果只读，无法修改  示例： create table TEMP_IDS_A (   ID_A VARCHAR2(10),   ID_B VARCHAR2(10),   V_1  VARCHAR2(10) ); create table TEMP_IDS_B (   ID_B VARCHAR2(10),   V_2  VARCHAR2(10) );  SELECT * FROM TEMP_IDS_A T WHERE 1=1; SELECT * FROM TEMP_IDS_B T WHERE 1=1;  单独执行没有问题； <img width="1241" height="536" alt="image" src="https://github.com/user-attachments/assets/cc900277-e715-4f77-8147-0e481ad55459" />  两个一起执行就会只读，按理说两个独立的sql的结果页不应该互相影响的； <img width="1245" height="252" alt="image" src="https://github.com/user-attachments/assets/0d94ce11-a0e0-43a7-bd33-48cda98863dc" />  ### 支持信息 / Support information  DBX 版本: v0.6.81-beta.20261214.1 运行环境: 桌面端 操作系统: Windows 10 (10.0.18363.592) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: mongodb, mysql, oracle, redis, sqlserver, sqlserver/sqlserver-legacy 本地驱动版本: access 0.1.96, argo 0.1.8, bigquery 0.1.100, cache 0.1.45, cassandra 0.1.57, cnosdb 0.1.0, dameng 0.1.110, databend 0.1.87, databricks 0.1.94, db2 0.1.100, duckdb 0.1.46, etcd 0.1.50, etcd2 0.1.6, exasol 0.1.95, firebird 0.1.98, gbase8a 0.1.94, gbase8c 0.1.17, gbase8s 0.1.90, goldendb 0.1.100, h2 0.1.100, highgo 0.1.97, hive 0.1.64, ignite 0.1.52, ignite3 0.1.52, informix 0.1.100, iotdb 0.1.50, iris 0.1.93, kafka 0.1.29, kingbase 0.1.76, kylin 0.1.99, mongodb 0.1.
-  **Post-Mortem & Fix Analysis**:
-  > /claim
-  > ✅ @CN-Scars 已认领 #18280，开始处理吧！
+- **Issue #18633** (2027-01-01): **[Bug] 设置-同步-S3无法上传配置，提示S3 upload failed with HTTP 403 Forbidden**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  DBX v0.6.86  ### 问题描述 / Problem description  公司一台电脑通过S3上传配置 家里一台电脑通过S3打算下载和同步配置，配置S3密钥等信息后，测试和下载都正常，但是上传时，提示信息 S3 upload failed with HTTP 403 Forbidden   ### 支持信息 / Support information  DBX 版本: v0.6.86 (0.6.86-beta.20261229.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.10253) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0 数据库类型: mysql, redis, tdengine  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  <img width="1460" height="693" alt="11" src="https://github.com/user-attachments/assets/6fd04e6c-53bb-4ece-ade5-15ee636255bc" /> <img width="1464" height="714" alt="222" src="https://github.com/user-attachments/assets/bb9380f6-d0dd-460e-94e1-870c3726d720" /> <img width="1488" height="719" alt="333" src="https://github.com/user-attachments/assets/634d1824-bb59-4704-89d1-c30bdb66e3d6" />
 
-- **Issue #18169** (2026-12-29): **[Bug] 点击字段右键查看DDL，报错 relation "public"."xxx" was not found or is not a table/partition/foreign table**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  通用  ### 问题描述 / Problem description  1. 复现步骤：例如 SELECT id FROM test  选中id右键，查看ddl会报错 2. 期望结果，能展示该字段的DDL语句，包含增加字段语句和该字段的注释信息     ```sql     alter table test    add id integer;     comment on column test.id is '主键';     ```  4. 报错：relation "public"."id" is a SEQUENCE, not a table/partition/foreign table  <img width="974" height="580" alt="image" src="https://github.com/user-attachments/assets/1a7fb4a4-c805-4180-87bf-fc2a77c60f66" />  <img width="974" height="713" alt="image" src="https://github.com/user-attachments/assets/0cc2cdb1-cc73-47d3-8a15-95fb4b96f9c3" />  ### 支持信息 / Support information  BDX 版本 / Version: v0.6.85  操作系统： Windows 11 专业版 25H2 处理器:	AMD Ryzen 5 3600 6-Core Processor (3.59 GHz)     ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+- **Issue #18607** (2026-12-31): **[Bug] JOIN ON 条件补全遗漏两表同名字段组合**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### AI 摘要 在 JOIN 的 ON 条件自动补全中，未列出两表同名字段的组合，导致无法正确补全。  ### 原始描述 JOIN 的 ON 条件补全漏掉两表同名字段组合，DBX 版本: v0.6.86 (0.6.86-beta.20261229.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.10251) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/12/e92a8d2f937740acb28fdfbbf401fe3a.jpg)
+  **Post-Mortem & Fix Analysis**:
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #17812  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
+  > /claim
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2057,616 +2057,899 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce638481` (2026-12-30)
-**Commit Message**: fix(jdbc): recognize dualsecurity Hive2 connections
+### Incident Patch 1: `4b83209b` (2027-01-01)
+**Commit Message**: fix(mysql): keep idle tabs working after their session pool is replac… (#15357)
 
-**File**: `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java` (modified, +8/-2)
+* fix(mysql): keep idle tabs working after their session pool is replaced (#15274)
+
+A query tab reported MYSQL_CLIENT_SESSION_LOST and refused its statement
+whenever the tab's connection pool had been rebuilt since the previous
+execution, for example after the pre-reuse health probe or the keepalive
+found the idle connection dead. Running the statement again worked,
+because the failed check had already dropped the session record.
+
+a96f8bdfa stopped doing this for a recycled connection inside the same
+pool. A replaced pool is now handled the same way: without a kept
+explicit transaction the tab adopts the new session and re-issues USE.
+
+Removing a pool also clears its kept-transaction marker, so the session
+record now remembers whether a transaction was kept. A tab whose kept
+transaction went away with the pool still gets the error instead of
+running COMMIT on a new connection.
+
+* fix(mysql): guard every client checkout against transaction loss on pool replacement
+
+Revalidate the publication without waiting on the registry under the session lock. Bind database updates to the checkout marker and track pe
+
+**File**: `crates/dbx-core/src/connection/mod.rs` (modified, +411/-133)
 ```diff
-@@ -135,6 +135,7 @@ public final class DbxJdbcPlugin {
-         StatementMaxRowsMode.READ_LOOP_ONLY
-     );
-     private static final JdbcDriverQuirks USE_CATALOG_QUIRKS = DEFAULT_QUIRKS.withUseCatalogFallbackSql(true);
-+    private static final String WRAPPED_HIVE2_PREFIX = "jdbc:dualsecurity:hive2:";
-     private static final JdbcDriverQuirks HIVE_QUIRKS = USE_CATALOG_QUIRKS.withSchemasAsDatabasesFallback(true);
-     private static final JdbcDriverQuirks KINGBASE_QUIRKS = DEFAULT_QUIRKS.withIgnoreCatalogForSchemaMetadata(true);
-     private static final JdbcDriverQuirks SQLSERVER_QUIRKS = DEFAULT_QUIRKS.withMergeEmptyCatalogSchemas(true);
-@@ -183,6 +184,7 @@ public final class DbxJdbcPlugin {
-         new JdbcDriverQuirkRule("jdbc:starrocks:", USE_CATALOG_QUIRKS),
-         new JdbcDriverQuirkRule("jdbc:doris:", USE_CATALOG_QUIRKS),
-         new JdbcDriverQuirkRule("jdbc:hive2:", HIVE_QUIRKS),
-+        new JdbcDriverQuirkRule(WRAPPED_HIVE2_PREFIX, HIVE_QUIRKS),
-         new JdbcDriverQuirkRule("jdbc:kingbase", KINGBASE_QUIRKS),
-         new JdbcDriverQuirkRule("jdbc:sqlserver:", SQLSERVER_QUIRKS),
-         new JdbcDriverQuirkRule("jdbc:jtds:sqlserver:", SQLSERVER_QUIRKS),
-@@ -1561,9 +1563,13 @@ private static void applyConnectTimeout(JsonNode connection, Properties properti
-         }
+@@ -184,8 +184,39 @@ impl PoolKind {
      }
- 
-+    private static boolean isHive2Url(String url) {
-+        return urlMatchesPrefix(url, "jdbc:hive2:") || urlMatchesPrefix(url, WRAPPED_HIVE2_PREFIX);
-+    }
-+
-     private static boolean isHive2Connection(JsonNode connection) {
-         String url = jdbcUrl(connection);
--        if (urlMatchesPrefix(url, "jdbc:hive2:")) {
-+        if (isHive2Url(url)) {
-             return true;
-         }
-         String driverClass = optionalText(connection, "jdbc_driver_class");
-@@ -3619,7 +3625,7 @@ private static JsonNode listObjects(
- 
-     private static boolean isHive2RoutinesConnection(JsonNode connection) {
-         String url = optionalText(connection, "connection_string");
--        if (url != null && urlMatchesPrefix(url, "jdbc:hive2:")) {
-+        if (isHive2Url(url)) {
-             return true;
-         }
-         String driverClass = optionalText(connection, "jdbc_driver_class");
-```
-
-**File**: `plugins/jdbc/src/test/java/app/dbx/jdbc/DbxJdbcPluginTest.java` (modified, +113/-0)
-```diff
-@@ -2929,6 +2929,119 @@ void listDatabasesIncludesConfiguredDatabaseWhenDriverDoesNotReturnIt() throws E
-         assertEquals(true, found);
-     }
- 
-+    @Test
-+    void wrappedHive2OmitsUnsupportedTimeoutProperties() throws Exception {
-+        RecordingConnectDriver driver = new RecordingConnectDriver("jdbc:dualsecurity:hive2:");
-+        String connection = """
-+            { "connection_string": "jdbc:dualsecurity:hive2://example.test/default", "connect_timeout_secs": 45 }
-+            """;
-+        int previousTimeout = DriverManager.getLoginTimeout();
-+        DriverManager.registerDriver(driver);
-+        try {
-+            JsonNode response = request("testConnection", """
-+                { "connection": %s }
-+                """.formatted(connection));
-+            assertFalse(response.has("error"), response.toString());
-+            assertEquals(45, DriverManager.getLoginTimeout());
-+            assertFalse(driver.properties.get(0).containsKey("loginTimeout"));
-+            assertFalse(driver.properties.get(0).containsKey("connectTimeout"));
-+        } finally {
-+            DriverManager.setLoginTimeout(previousTimeout);
-+            closeAndDeregister(connection, driver);
-+        }
-+    }
-+
-+    @Test
-+    void wrappedHive2ReadsViewSourceFromSelectedDatabase() throws Exception {
-+        List<String> sql = new ArrayList<>();
-+        Connection conn = new Hive2ViewDdlDriver(sql).connect("jdbc:hive2://hive2-view-ddl-test:10000", new Properties());
-+        Driver driver = testDriver("jdbc:dualsecurity:hive2:", conn);
-+        String connection = """
-+            { "connection_string": "jdbc:dualsecurity:hive2://example.test/default" }
-+            """;
-+        DriverManager.registerDriver(driver);
-+        try {
-+            JsonNode response = request("getObjectSource", """
-+                { "connection": %s, "database": "ods", "name": "active_users", "object_type": "VIEW" }
-+                """.formatted(connection));
-+            assertFalse(response.has("error"), response.toString());
-+            assertEquals(List.of("SHOW CREATE TABLE `ods`.`active_users`"), sql);
-+            assertEquals("CREATE VIEW `ods`.`active_users` AS SELECT 1\n", response.path("result").path("source").asText());
-+        } finally {
-+            closeAndDeregister(connection, driver);
-+        }
-+    }
-+
-+    @Test
-+    void wrappedHive2ListsSchemaDatabasesAndAppliesSelectedDatabase() throws Exception {
-+        List<String> calls = new ArrayList<>();
-+        Connection base = hiveMetadataConnection(calls);
-+        Connection conn = (Connection) Proxy.newProxyInstance(
-+            getClass().getClassLoader(), new Class<?>[] { Connection.class },
-+            (proxy, method, args) -> {
-+                if (method.getName().equals("createStatement")) {
-+                    return Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[] { Statement.class },
-+                        (statement, action, values) -> {
-+                            if (action.getName().equals("execute")) {
-+                                calls.add((String) values[0]);
-+                                return false;
-+                            }
-+                            return action.invoke(emptyQueryResultStatement(), values);
-+                        });
-+                }
-+                return method.invoke(base, args);
-+            }
-+        );
-+        Driver driver = testDriver("jdbc:dualsecurity:hive2:", conn);
-+        DriverManager.registerDriver(driver);
-+        String connection = """
-+            { "connection_string": "jdbc:dualsecurity:hive2://example.test/default" }
-+            """;
-+        try {
-+            JsonNode response = request("listDatabases", """
-+                { "connection": %s }
-+                """.formatted(connection));
-+            assertFalse(response.has("error"), response.toString());
-+            assertEquals(2, response.path("result").size());
-+            assertEquals("warehouse", response.path("result").get(1).path("name").asText());
-+            JsonNode query = request("executeQuery", """
-+                { "connection": %s, "database": "warehouse", "sql": "SELECT 1" }
-+                """.formatted(connection));
-+            assertFalse(query.has("error"), query.toString());
-+            assertEquals(List.of("getCatalogs", "getSchemas", "USE warehouse", "SELECT 1"), calls);
-+        } finally {
-+            closeAndDeregister(connection, driver);
-+        }
-+    }
-+
-+    @Test
-+    void wrappedHive2FallsBackToShowDatabasesWhenCatalogsAreUnsupported() throws Exception {
-+        String url = "jdbc:dualsecurity:hive2://example.test/default";
-+        Driver driver = new HiveCatalogsUnsupportedDriver(url);
-+        DriverManager.registerDriver(driver);
-+        String connection = """
-+            { "connection_string": "%s" }
-+            """.formatted(url);
-+        try {
-+            JsonNode response = request("listDatabases", """
-+                { "connection": %s }
-
-```
-
----
-
-### Incident Patch 2: `af619d16` (2026-12-30)
-**Commit Message**: fix(jdbc): read Oracle implicit results from anonymous blocks
-
-**File**: `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java` (modified, +44/-1)
-```diff
-@@ -88,6 +88,9 @@ public final class DbxJdbcPlugin {
-             + "(?:FUNCTION|PROCEDURE|TRIGGER|PACKAGE(?:\\s+BODY)?|TYPE(?:\\s+BODY)?))\\b",
-         Pattern.CASE_INSENSITIVE | Pattern.DOTALL
-     );
-+    private static final Pattern ORACLE_RETURN_RESULT = Pattern.compile(
-+        "(?<![\\w$#])DBMS_SQL\\s*\\.\\s*RETURN_RESULT\\s*\\(", Pattern.CASE_INSENSITIVE
-+    );
-     private static final Pattern ORACLE_PLSQL_BLOCK_END = Pattern.compile("\\bEND\\s*;\\s*$", Pattern.CASE_INSENSITIVE);
-     private static final Pattern ORACLE_NAMED_PLSQL_BLOCK_END = Pattern.compile(
-         "\\bEND\\s+([A-Z0-9_$#]+)\\s*;\\s*$",
-@@ -1741,6 +1744,17 @@ private static ExecutedStatement executeStatementForResultWithAdhocRetry(
-         JdbcDriverQuirks quirks
-     ) throws SQLException {
-         try {
-+            if (isOracleConnection(connection) && isAnonymousOracleBlock(sql)
-+                && ORACLE_RETURN_RESULT.matcher(stripCommentsAndLiterals(sql, true)).find()) {
-+                // 匿名块可能先返回更新计数，沿用原语句读取第一个隐式游标，避免重复执行过程。
-+                boolean hasResult = statement.execute(sql);
-+                int count = hasResult ? -1 : statement.getUpdateCount();
-+                while (!hasResult) {
-+                    hasResult = statement.getMoreResults();
-+                    if (!hasResult && statement.getUpdateCount() == -1) return new ExecutedStatement(null, count);
-+                }
-+                return new ExecutedStatement(statement.getResultSet(), -1);
-+            }
-             return executeStatementForResult(statement, sql, quirks);
-         } catch (SQLException error) {
-             if (isHive2RoutinesConnection(connection)
-@@ -2960,6 +2974,11 @@ private static String stripTrailingOracleSlashDelimiter(String sql) {
-         return isOraclePlSqlBlock(beforeSlash) ? beforeSlash : sql;
-     }
- 
-+    private static boolean isAnonymousOracleBlock(String sql) {
-+        String keyword = firstSqlKeyword(sql);
-+        return "BEGIN".equals(keyword) || "DECLARE".equals(keyword);
-+    }
-+
-     private static boolean isOraclePlSqlBlock(String sql) {
-         if (!ORACLE_PLSQL_BLOCK_START.matcher(stripLeadingSqlComments(sql)).find()) {
-             return false;
-@@ -3029,6 +3048,10 @@ private static boolean isIdentifierChar(char ch) {
-     }
- 
-     private static String stripCommentsAndLiterals(String sql) {
-+        return stripCommentsAndLiterals(sql, false);
-+    }
-+
-+    private static String stripCommentsAndLiterals(String sql, boolean oracle) {
-         StringBuilder output = new StringBuilder(sql.length());
-         boolean inLineComment = false;
-         boolean inBlockComment = false;
-@@ -3078,7 +3101,27 @@ private static String stripCommentsAndLiterals(String sql) {
-                 inLineComment = true;
-                 continue;
-             }
--            if (ch == '#') {
-+            if (oracle && (ch == 'q' || ch == 'Q')) {
-+                int end = skipOracleAlternativeQuotedSql(sql, i);
-+                if (end != i) {
-+                    i = end;
-+                    output.append(' ');
-+                    continue;
-+                }
-+            }
-+            if (oracle && ch == '"') {
-+                // 仅保留完整匹配的系统标识符，不能把其他引号名称里的文本当成调用。
-+                int end = skipDoubleQuotedSql(sql, i);
-+                String name = sql.substring(i, end + 1);
-+                switch (name) {
-+                    case "\"DBMS_SQL\"" -> output.append("DBMS_SQL");
-+                    case "\"RETURN_RESULT\"" -> output.append("RETURN_RESULT");
-+                    default -> output.append(' ');
-+                }
-+                i = end;
-+                continue;
-+            }
-+            if (!oracle && ch == '#') {
-                 inLineComment = true;
-                 continue;
-             }
-```
-
-**File**: `plugins/jdbc/src/test/java/app/dbx/jdbc/DbxJdbcPluginTest.java` (modified, +119/-0)
-```diff
-@@ -1320,6 +1320,125 @@ void executeQueryPreservesOracleDateTimeComponent() throws Exception {
-         }
-     }
- 
-+    @Test
-+    void implicitOracleResultFeedsDirectAndPagedReadersWithoutReplayingTheBlock() throws Exception {
-+        for (String method : List.of("executeQuery", "executeQueryPage")) {
-+            List<String> calls = new ArrayList<>();
-+            JsonNode response = implicitOracleQuery(method,
-+                "/* demo */ DECLARE c SYS_REFCURSOR; BEGIN OPEN c FOR SELECT 1 FROM dual; dbms_sql.return_result(c); END;", calls, true);
-+            assertFalse(response.has("error"), response.toString());
-+            assertEquals("one", response.path("result").path("rows").path(0).path(0).asText());
-+            assertEquals(List.of("execute", "getMoreResults", "getResultSet"), calls);
-+            if (method.equals("executeQueryPage")) {
-+                assertEquals("two", response.path("next").path("rows").path(0).path(0).asText());
-+                assertFalse(response.path("next").path("has_more").asBoolean());
-+            } else {
-+                assertEquals("two", response.path("result").path("rows").path(1).path(0).asText());
-+            }
-+        }
-+    }
-+
-+    @Test
-+    void implicitOracleResultRecognizesQuotedCallsAndHashInIdentifiers() throws Exception {
-+        for (String sql : List.of(
-+            "BEGIN \"SYS\".\"DBMS_SQL\".\"RETURN_RESULT\"(c); END;",
-+            "BEGIN v# := 1; DBMS_SQL /* cursor */ . \"RETURN_RESULT\"(c); END;",
-+            "DECLARE v# NUMBER; BEGIN \"DBMS_SQL\".return_result(c); END;"
-+        )) {
-+            List<String> calls = new ArrayList<>();
-+            JsonNode response = implicitOracleQuery("executeQuery", sql, calls, true);
-+            assertFalse(response.has("error"), response.toString());
-+            assertEquals("one", response.path("result").path("rows").path(0).path(0).asText(), sql);
-+            assertEquals(List.of("execute", "getMoreResults", "getResultSet"), calls);
-+        }
-+    }
-+
-+    @Test
-+    void implicitOracleResultDoesNotMatchQuotedTextOrPartOfAName() throws Exception {
-+        for (String sql : List.of(
-+            "BEGIN v := q'[it's DBMS_SQL.RETURN_RESULT(c)]'; END;",
-+            "BEGIN v := \"DBMS_SQL.RETURN_RESULT(c)\"; END;",
-+            "BEGIN custom#DBMS_SQL.RETURN_RESULT(c); END;",
-+            "BEGIN \"dbms_sql\".\"RETURN_RESULT\"(c); END;"
-+        )) {
-+            List<String> calls = new ArrayList<>();
-+            JsonNode response = implicitOracleQuery("executeQuery", sql, calls, false);
-+            assertFalse(response.has("error"), response.toString());
-+            assertEquals(List.of("execute"), calls, sql);
-+        }
-+    }
-+
-+    @Test
-+    void implicitOracleResultIgnoresCommentsStringsAndDml() throws Exception {
-+        for (String sql : List.of("BEGIN NULL; -- DBMS_SQL.RETURN_RESULT(c);\nEND;",
-+                "BEGIN v := 'dbms_sql.return_result(c)'; END;", "UPDATE t SET n = 2")) {
-+            List<String> calls = new ArrayList<>();
-+            JsonNode response = implicitOracleQuery("executeQuery", sql, calls, false);
-+            assertFalse(response.has("error"), response.toString());
-+            assertEquals(List.of("execute"), calls);
-+            assertEquals(1, response.path("result").path("affected_rows").asInt());
-+        }
-+    }
-+
-+    @Test
-+    void implicitOracleResultPreservesCountWhenThereIsNoCursor() throws Exception {
-+        List<String> calls = new ArrayList<>();
-+        JsonNode response = implicitOracleQuery("executeQuery", "BEGIN IF FALSE THEN DBMS_SQL.RETURN_RESULT(c); END IF; END;", calls, false);
-+        assertFalse(response.has("error"), response.toString());
-+        assertEquals(List.of("execute", "getMoreResults"), calls);
-+        assertEquals(1, response.path("result").path("affected_rows").asInt());
-+    }
-+
-+    private JsonNode implicitOracleQuery(String method, String sql, List<String> calls, boolean hasCursor) throws Exception {
-+        Statement statement = (Statement) Proxy.newProxyInstance(
-+            getClass().getClassLoader(), new Class<?>[] { Statement.class },
-+            (proxy, action, args) -> switch (action.getName()) {
-+                case "execute" -> {
-+                    calls.add("execute");
-+                    yield false;
-+                }
-+                case "executeQuery" -> throw new SQLException("unexpected replay");
-+                case "getUpdateCount" -> calls.contains("getMoreResults") ? -1 : 1;
-+                case "getMoreResults" -> {
-+                    calls.add("getMoreResults");
-+                    yield hasCursor;
-+                }
-+                case "getResultSet" -> {
-+                    calls.add("getResultSet");
-+                    yield rowsResultSet(new String[] { "VALUE" }, new Object[][] { { "one" }, { "two" } });
-+                }
-+                default -> defaultValue(action.getReturnType());
-+            }
-+        );
-+        Connection conn = (Connection) Proxy
-```
-
----
-
-### Incident Patch 3: `e140ebaa` (2026-12-31)
-**Commit Message**: fix(query): reduce stack use and stabilize query regression tests
-
-**File**: `apps/desktop/src/components/editor/__tests__/EditorSettingsDialog.dataGridDefaults.component.spec.ts` (modified, +4/-0)
-```diff
-@@ -5,6 +5,10 @@ import { createI18n } from "vue-i18n";
- import { expect, it, vi } from "vitest";
- import EditorSettingsDialog from "../EditorSettingsDialog.vue";
- 
-+// 重置设置草稿无需加载连接和查询会话。
-+vi.mock("@/stores/connectionStore", () => ({ useConnectionStore: () => ({ connections: [] }) }));
-+vi.mock("@/stores/queryStore", () => ({ useQueryStore: () => ({ tabs: [] }) }));
-+
- vi.mock("@/lib/backend/api", async (load) => ({
-   ...(await load<typeof import("@/lib/backend/api")>()),
-   listPlugins: async () => [],
-```
-
-**File**: `apps/desktop/src/components/sidebar/__tests__/ConnectionTree.procedureExecution.spec.ts` (modified, +2/-0)
-```diff
-@@ -34,6 +34,8 @@ it.each(["openInSqlEditor", "executeProcedure"])("keeps the default database thr
-   const root = document.createElement("div");
-   document.body.append(root);
-   try {
-+    // 弹窗按需加载，先完成模块导入，避免冷启动占用等待界面渲染的时间。
-+    await import("@/components/objects/ProcedureExecutionDialog.vue");
-     app.mount(root);
-     const dialog = await vi.waitFor(() => {
-       const element = document.querySelector<HTMLElement>("[role=dialog]");
-```
-
-**File**: `apps/desktop/src/lib/__tests__/editor/codemirrorSqlParameters.spec.ts` (modified, +4/-3)
-```diff
-@@ -1,7 +1,7 @@
- import { describe, expect, it } from "vitest";
- import * as langSql from "@codemirror/lang-sql";
- import { EditorState } from "@codemirror/state";
--import { ensureSyntaxTree, syntaxTree } from "@codemirror/language";
-+import { ensureSyntaxTree } from "@codemirror/language";
- import { highlightTree, tagHighlighter, tags } from "@lezer/highlight";
- import { createDbxCodeMirrorSqlDialect } from "@/lib/editor/codemirrorSqlDialect";
- 
-@@ -56,8 +56,9 @@ describe("MyBatis parameter SQL highlighting", () => {
-     const state = EditorState.create({ doc: sql, extensions: [dialect.extension] });
-     ensureSyntaxTree(state, sql.length, 1000);
-     const changed = state.update({ changes: { from: sql.indexOf("{"), to: sql.indexOf("{") + 1, insert: " " } }).state;
--    ensureSyntaxTree(changed, changed.doc.length, 1000);
--    expect(syntaxTree(changed).resolveInner(changed.doc.toString().indexOf("AND"), 1).name).toBe("LineComment");
-+    // 编辑时限内可能只生成部分语法树，使用补全解析后返回的树验证注释。
-+    const tree = ensureSyntaxTree(changed, changed.doc.length, 1000);
-+    expect(tree?.resolveInner(changed.doc.toString().indexOf("AND"), 1).name).toBe("LineComment");
-   });
-   it("handles many placeholders on one line without recursive nesting", () => {
-     const sql = `SELECT 1 WHERE ${Array.from({ length: 1000 }, (_, index) => `c${index} = #{p${index}}`).join(" AND ")}`;
-```
-
-**File**: `crates/dbx-core/src/ai/agent_tools.rs` (modified, +5/-4)
-```diff
-@@ -1150,7 +1150,7 @@ async fn execute_execute_query_with_result(
-     db_type: &DatabaseType,
-     sql_permissions: AgentSqlPermissions,
- ) -> Result<(String, Option<QueryResult>), String> {
--    execute_execute_query_with_result_inner(
-+    Box::pin(execute_execute_query_with_result_inner(
-         tool_call,
-         state,
-         connection_id,
-@@ -1159,7 +1159,7 @@ async fn execute_execute_query_with_result(
-         db_type,
-         sql_permissions,
-         None,
--    )
-+    ))
-     .await
  }
  
-@@ -1384,7 +1384,8 @@ async fn execute_query_tool_with_snapshot_limit_inner(
-     // Same database-tool lock as `execute_tool_scoped`: agent loops may share
-     // one physical connection, so only one database tool future runs at a time.
-     let _connection_guard = connection_tool_lock(connection_id).lock_owned().await;
--    match execute_execute_query_with_result_inner(
-+    // 由快照查询持有执行状态，避免工具路由和取消分支在小线程栈上重复保留大对象。
-+    match Box::pin(execute_execute_query_with_result_inner(
-         tool_call,
-         state,
-         connection_id,
-@@ -1393,7 +1394,7 @@ async fn execute_query_tool_with_snapshot_limit_inner(
-         db_type,
-         sql_permissions,
-         snapshot_row_limit,
--    )
-+    ))
-     .await
-     {
-         Ok((content, result)) => (
-```
-
-**File**: `crates/dbx-core/src/query/mod.rs` (modified, +2/-2)
-```diff
-@@ -4592,7 +4592,7 @@ pub async fn execute_multi_core_with_options_for_client_and_progress_typed(
-     // reconnection for a cold pool happens outside the statement dispatcher and
-     // would otherwise be invisible while the loading indicator counts it.
-     let request_start = std::time::Instant::now();
--    let result = execute_multi_core_with_options_for_client_and_progress_typed_inner(
-+    let result = Box::pin(execute_multi_core_with_options_for_client_and_progress_typed_inner(
-         state,
-         connection_id,
-         database,
-@@ -4601,7 +4601,7 @@ pub async fn execute_multi_core_with_options_for_client_and_progress_typed(
-         cancel_token,
-         options,
-         progress,
--    )
-+    ))
-     .await;
-     if invalidate {
-         crate::object_cache::invalidate_connection_object_cache(&state.storage, connection_id).await;
-```
-
-**File**: `crates/dbx-mcp/src/server.rs` (modified, +2/-2)
-```diff
-@@ -3275,11 +3275,11 @@ impl DbxMcpServer {
-             max_rows: request.max_rows,
-             timeout_secs: request.timeout_secs,
-         };
--        self.execute_query_impl(request, true).await
-+        Box::pin(self.execute_query_impl(request, true)).await
-     }
- 
-     async fn execute_query(&self, Parameters(request): Parameters<ExecuteQueryRequest>) -> CallToolResult {
--        self.execute_query_impl(request, false).await
-+        Box::pin(self.execute_query_impl(request, false)).await
-     }
- 
-     async fn initial_cursor_page(
-```
-
-**File**: `crates/dbx-mcp/tests/local.rs` (modified, +56/-53)
-```diff
-@@ -1712,88 +1712,91 @@ async fn execute_query_server_cursor_reports_cursor_unsupported_at_snapshot_cap_
- 
-     let backend = Arc::new(LocalBackend::open(&db_path).await.expect("open local backend"));
-     // Snapshot row cap = 6 (smaller than table's 12 rows), cursor cap = 2, short TTL = 80ms for real expiry test.
--    let cursors = dbx_mcp::QueryCursorStore::with_limits(
--        std::time::Duration::from_millis(80),
--        2,
--        6,
--        1024 * 1024,
--        4 * 1024 * 1024,
--    );
--    let server = DbxMcpServer::with_runtime_options(backend, McpScope::default(), false).with_cursor_store(cursors);
--    let (server_transport, client_transport) = tokio::io::duplex(64 * 1024);
--    let server_task = tokio::spawn(async move { server.serve(server_transport).await });
--    let client = ().serve(client_transport).await.expect("initialize client");
-+    let start_server = async |idle_ttl| {
-+        let cursors = dbx_mcp::QueryCursorStore::with_limits(idle_ttl, 2, 6, 1024 * 1024, 4 * 1024 * 1024);
-+        let server =
-+            DbxMcpServer::with_runtime_options(backend.clone(), McpScope::default(), false).with_cursor_store(cursors);
-+        let (server_transport, client_transport) = tokio::io::duplex(64 * 1024);
-+        let server_task = tokio::spawn(async move { server.serve(server_transport).await });
-+        let client = ().serve(client_transport).await.expect("initialize client");
-+        (client, server_task)
-+    };
- 
--    let call = |args: Value| {
--        let peer = client.peer().clone();
--        async move {
--            peer.call_tool(
-+    type Client = rmcp::service::RunningService<rmcp::RoleClient, ()>;
-+    let call = async |client: &Client, args: Value| {
-+        client
-+            .peer()
-+            .call_tool(
-                 CallToolRequestParams::new("dbx_execute_query")
-                     .with_arguments(args.as_object().cloned().unwrap_or_else(Map::new)),
-             )
-             .await
-             .expect("call dbx_execute_query")
--        }
-     };
-+    let open_cursor = async |client: &Client| {
-+        let page =
-+            call(client, json!({ "connection_name": "capped-db", "sql": "SELECT n FROM nums", "max_rows": 2 })).await;
-+        assert_ne!(page.is_error, Some(true), "{:?}", page.content);
-+        page.structured_content.unwrap()["next_cursor"].as_str().unwrap().to_string()
-+    };
++/// One marker per tab pool generation. The checkout and its logical session
++/// share it, so detaching a pool cannot erase evidence of a lost transaction
++/// or let late cleanup from an old checkout modify the replacement.
++#[derive(Debug)]
++pub(crate) struct MysqlTransactionMarker {
++    preserved: Arc<AtomicBool>,
++    // Held until settlement or cancellation. The session keeps only a weak
++    // reference, so abandoning a query cannot permanently block the tab.
++    pending: Option<Arc<()>>,
++}
 +
-+    // 创建游标时先清理过期项再按容量淘汰，分页和淘汰不应受过期测试的短时限影响。
-+    let (client, server_task) = start_server(dbx_mcp::cursor::CURSOR_IDLE_TTL).await;
++#[derive(Clone)]
++pub(crate) struct PoolGeneration(Arc<()>);
++
++impl PoolGeneration {
++    fn owns(&self, publication: &PoolPublication) -> bool {
++        Arc::ptr_eq(&self.0, &publication.identity)
++    }
++}
++
++impl MysqlTransactionMarker {
++    pub(crate) fn is_preserved(&self) -> bool {
++        self.preserved.load(Ordering::Acquire)
++    }
++
++    pub(crate) fn set_preserved(&self, preserved: bool) {
++        self.preserved.store(preserved, Ordering::Release);
++    }
++}
++
+ #[derive(Clone)]
+ struct PoolPublication {
++    mysql_transaction: Option<Arc<AtomicBool>>,
+     oracle_connect_variant: Option<OracleConnectVariant>,
+     oracle_connect_attempt: Option<u64>,
+     identity: Arc<()>,
+@@ -194,8 +225,10 @@ struct PoolPublication {
+ }
  
-     // 1. Snapshot row cap hit (6 of 12 rows buffered): Page 1 yields cursor, Page 2 exhausts buffer and reports cursor_unsupported=true.
--    let p1 = call(json!({
--        "connection_name": "capped-db",
--        "sql": "SELECT n FROM nums ORDER BY n",
--        "max_rows": 4
--    }))
-+    let p1 = call(
-+        &client,
-+        json!({
-+            "connection_name": "capped-db",
-+            "sql": "SELECT n FROM nums ORDER BY n",
-+            "max_rows": 4
-+        }),
-+    )
-     .await;
-+    assert_ne!(p1.is_error, Some(true), "{:?}", p1.content);
-     let s1 = p1.structured_content.as_ref().unwrap();
-     assert_eq!(s1["rows_scanned"], json!(6));
-     assert_eq!(s1["has_more"], json!(true));
-     assert!(s1.get("cursor_unsupported").is_none());
-     let c1 = s1["next_cursor"].as_str().unwrap().to_string();
+ impl PoolPublication {
+-    fn new() -> Self {
++    fn new(pool: &PoolKind) -> Self {
+         Self {
++            mysql_transaction: matches!(pool, PoolKind::Mysql(pool, _) if pool.is_client_session_pool())
++                .then(Arc::default),
+             identity: Arc::new(()),
+             pool_identity: Arc::new(()),
+             transport: None,
+@@ -204,6 +237,14 @@ impl PoolPublication {
+         }
+     }
  
--    let p2 = call(json!({
--        "connection_name": "capped-db",
--        "cursor": c1,
--        "max_rows": 4
--    }))
-+    let p2 = call(
-+        &client,
-+        json!({
-+            "connection_name": "capped-db",
-+            "cursor": c1,
-+            "max_rows": 4
-+        }),
-+    )
-     .await;
-+    assert_ne!(p2.is_error, Some(true), "{:?}", p2.content);
-     let s2 = p2.structured_content.as_ref().unwrap();
-     assert_eq!(s2["result"]["rows"], json!([[5], [6]]));
-     assert_eq!(s2["has_more"], json!(true));
-     assert_eq!(s2["cursor_unsupported"], json!(true));
-     assert!(s2.get("next_cursor").is_none());
++    fn owns_mysql_transaction(&self, marker: &MysqlTransactionMarker) -> bool {
++        self.mysql_transaction.as_ref().is_some_and(|flag| Arc::ptr_eq(flag, &marker.preserved))
++    }
++
++    fn has_preserved_transaction(&self) -> bool {
++        self.mysql_transaction.as_ref().is_some_and(|marker| marker.load(Ordering::Acquire))
++    }
++
+     fn is_same(&self, other: &Self) -> bool {
+         Arc::ptr_eq(&self.identity, &other.identity)
+     }
+@@ -221,6 +262,7 @@ struct PoolPublicationSnapshot {
  
-     // 2. Cursor-count cap (max=2) evicts oldest cleanly on live SQLite.
--    let cur_a = call(json!({ "connection_name": "capped-db", "sql": "SELECT n FROM nums", "max_rows": 2 }))
--        .await
--        .structured_content
--        .unwrap()["next_cursor"]
--        .as_str()
--        .unwrap()
--        .to_string();
--    let _cur_b = call(json!({ "connection_name": "capped-db", "sql": "SELECT n FROM nums", "max_rows": 2 }))
--        .await
--        .structured_content
--        .unwrap()["next_cursor"]
--        .as_str()
--        .unwrap()
--        .to_string();
--    let cur_c = call(json!({ "connection_name": "capped-db", "sql": "SELECT n FROM nums", "max_rows": 2 }))
--        .await
--        .structured_content
--        .unwrap()["next_cursor"]
--        .as_str()
--        .unwrap()
--        .to_string();
--    let evicted = call(json!({ "connection_name": "capped-db", "cursor": cur_a })).await;
-+    let cur_a = open_cursor(&client).await;
-+    let cur_b = open_cursor(&client).await;
-+   
+ struct MysqlClientSession {
+     publication: PoolPublication,
++    pending_preservation: std::sync::Weak<()>,
+     physical_connection_id: u32,
+     export_token: uuid::Uuid,
+     // None is unverified; Some("") is a verified connection without a default database.
+@@ -312,7 +354,7 @@ impl ConnectionPoolRegistry {
+         pool: PoolKind,
+         transport: Option<ConnectionTransportStamp>,
+     ) -> Option<PoolKind> {
+-        self.publications.insert(pool_key.clone(), PoolPublication::new());
++        self.publications.insert(pool_key.clone(), PoolPublication::new(&pool));
+         self.publications.get_mut(&pool_key).unwrap().transport = transport;
+         self.pools.insert(pool_key, pool)
+     }
+@@ -725,14 +767,7 @@ pub struct AppState {
+     /// to each pool publication identity so transfer steps reuse one lookup per
+     /// live pool while reconnects or replacements automatically re-probe.
+     opengauss_pool_quotes: OpenGaussPoolQuoteCache,
+-    /// Pool keys whose tab-scoped MySQL connection holds a transaction the user
+-    /// opened explicitly and DBX deliberately kept open
+-    /// (`preserve_explicit_transaction`). Keeping it here — not on the driver
+-    /// connection — makes the state die with the pool: a reconnect, a rebuilt
+-    /// pool, or a closed tab can never inherit a transaction that no longer
+-    /// exists.
+-    mysql_preserved_transactions: Arc<RwLock<HashSet<String>>>,
+-    /// Physical identity and last requested database of a logical MySQL tab.
++    /// Physical identity of each MySQL client session and its optional logical database.
+     /// Survives automatic pool eviction so a replacement cannot silently run
+     /// COMMIT or other SQL on behalf of a session whose state was lost.
+     mysql_client_sessions: RwLock<HashMap<String, MysqlClientSession>>,
+@@ -1248,13 +1283,6 @@ struct PoolRoutingControl {
+     postgres_cancel_contexts: Arc<RwLock<HashMap<String, db::postgres::PostgresCancelContext>>>,
+     greenplum_capabilities: Arc<RwLock<HashMap<String, db::greenplum::GreenplumCapabilities>>>,
+     opengauss_pool_quotes: OpenGaussPoolQuoteCache,
+-    /// The same set as [`AppState::mysql_preserved_transactions`]. Every detach
+-    /// path (including `ClientSessionPoolCleanupGuard`'s `Drop`, which never
+-    /// reaches `AppState`) has to clear the marker together with the pool:
+-    /// otherwise a pool rebuilt under the same key would read a stale
+-    /// `already_preserved` and keep a leftover transaction the way #9479
+-    /// described, even with the opt-in turned off.
+-    mysql_preserved_transactions: Arc<RwLock<HashSet<String>>>,
+     task_supervisor: TaskSupervisor,
+ }
+ 
+@@ -1420,13 +1448,11 @@ impl PoolRoutingControl {
+             let mut cancel_contexts = self.post
+```
+
+**File**: `crates/dbx-core/src/data/query_result_export.rs` (modified, +10/-2)
+```diff
+@@ -2124,8 +2124,16 @@ async fn try_export_mysql_query_result_stream(
+             return Err(MYSQL_EXPORT_SOURCE_TRANSACTION_ACTIVE.into());
+         }
+         // The script may have switched databases after this result was produced.
+-        crate::query::apply_mysql_client_session_context(state, &pool_key, &pool, &mut conn, Some(database), false)
+-            .await?;
++        crate::query::apply_mysql_client_session_context(
++            state,
++            &pool_key,
++            &pool,
++            &mut conn,
++            Some(database),
++            false,
++            false,
++        )
++        .await?;
+     } else {
+         if let Some(catalog) = catalog {
+             // The database name may exist only in this catalog. Select the catalog first, as in normal queries.
+```
+
+**File**: `crates/dbx-core/src/query/mod.rs` (modified, +168/-87)
+```diff
+@@ -44,7 +44,9 @@ use tokio_util::sync::CancellationToken;
+ 
+ use crate::agent_recovery::{RecoveryDecision, RecoveryPolicy, RecoveryScope};
+ use crate::backend_error::TransactionOutcome;
+-use crate::connection::{AppState, PoolKind, TransactionSession, TxnConnection};
++use crate::connection::{
++    AppState, MysqlTransactionMarker, PoolGeneration, PoolKind, TransactionSession, TxnConnection,
++};
+ use crate::database_capabilities;
+ use crate::db;
+ use crate::db::agent_driver::{AgentCallError, AgentErrorStage, AgentOperationOutcome};
+@@ -2258,31 +2260,23 @@ pub(crate) fn apply_mysql_client_session_context<'a>(
+     conn: &'a mut mysql_async::Conn,
+     database: Option<&'a str>,
+     may_change_database: bool,
+-) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<(), String>> + Send + 'a>> {
++    allow_preserve: bool,
++) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Option<MysqlTransactionMarker>, String>> + Send + 'a>> {
+     Box::pin(async move {
+         if pool.shared_across_tabs() || pool.is_stateless_http_tunnel() {
+             // A shared checkout or stateless tunnel has no tab-specific current database.
+             if let Some(database) = database.filter(|database| !database.is_empty()) {
+                 db::mysql::select_session_database(conn, database).await?;
+             }
+-            return Ok(());
++            return Ok(None);
+         }
+         if !pool.is_client_session_pool() {
+-            return Ok(());
+-        }
+-        let is_logical_session = {
+-            let configs = state.configs.read().await;
+-            crate::connection::config_for_pool_key(pool_key, &configs).is_some_and(|config| {
+-                config.db_type == DatabaseType::Mysql
+-                    && db::mysql::mysql_catalog_dialect(config.db_type, config.driver_profile.as_deref()).is_none()
+-                    && pool_key.starts_with(&format!("{}:session:", config.id))
+-                    && !pool_key.ends_with(":role:metadata")
+-            })
+-        };
+-        if is_logical_session {
+-            let needs_context = state
+-                .mysql_client_session_database_change(pool_key, pool, conn.id(), database.unwrap_or_default())
+-                .await?;
++            return Ok(None);
++        }
++        let logical_database = state.mysql_session_logical_database(pool_key, database).await;
++        let (needs_context, transaction) =
++            state.mysql_client_session_checkout(pool_key, pool, conn.id(), logical_database, allow_preserve).await?;
++        if logical_database.is_some() {
+             if let Some(database) = database.filter(|_| needs_context) {
+                 if database.is_empty() {
+                     let (current,): (Option<String>,) = conn
+@@ -2298,15 +2292,15 @@ pub(crate) fn apply_mysql_client_session_context<'a>(
+                 } else {
+                     db::mysql::select_session_database(conn, database).await?;
+                 }
+-                state.record_mysql_client_session_database(pool_key, pool, Some(database)).await;
++                state.record_mysql_client_session_database(pool_key, &transaction, Some(database)).await;
+             }
+             if may_change_database {
+                 // A submitted USE can change the physical session's database.
+                 // Reapply the next request's database without resetting the session.
+-                state.record_mysql_client_session_database(pool_key, pool, None).await;
++                state.record_mysql_client_session_database(pool_key, &transaction, None).await;
+             }
+         }
+-        Ok(())
++        Ok(Some(transaction))
+     })
+ }
+ 
+@@ -2323,6 +2317,12 @@ async fn apply_oceanbase_mysql_session_timeout(
+     set_oceanbase_mysql_session_timeout(conn, sql.as_deref()).await
+ }
+ 
++#[derive(Default)]
++struct MysqlStatementState {
++    generation: Option<PoolGeneration>,
++    transaction: Option<MysqlAutoCommitOutcome>,
++}
++
+ #[allow(clippy::too_many_arguments)]
+ async fn do_execute_typed(
+     state: &AppState,
+@@ -2333,8 +2333,10 @@ async fn do_execute_typed(
+     schema: Option<&str>,
+     cancel_token: Option<CancellationToken>,
+     options: QueryExecutionOptions,
+-    transaction_outcome: &mut Option<MysqlAutoCommitOutcome>,
++    mysql_state: &mut MysqlStatementState,
+ ) -> Result<db::QueryResult, QueryExecutionError> {
++    // A fallback or retry must report only its own session and transaction.
++    *mysql_state = MysqlStatementState::default();
+     crate::sql_diagnostics::debug_sql("do_execute", sql);
+     let schema = normalize_execution_schema(schema);
+     if let Some(execution_id) = options.execution_id.as_deref() {
+@@ -2361,7 +2363,7 @@ async fn do_execute_typed(
+     check_read_only_for_connection(state, pool_key, sql).await?;
+     let operation_budget = operation_budget_for_pool_key(state, pool_key, query_timeout).await;
+     let mysql_catalog_dialect = connection_mysql_catalog_dialect_for_pool_key(state, pool_key).await;
+-    let pool = state.pool_handle
+```
+
+**File**: `crates/dbx-core/tests/live_mysql_autocommit_snapshot.rs` (modified, +43/-0)
+```diff
+@@ -433,6 +433,49 @@ async fn live_mysql_lost_session_cannot_commit_on_a_replacement_connection() {
+     cleanup(&state, &config, &table, storage_path).await;
+ }
+ 
++#[tokio::test]
++#[ignore = "requires DBX_LIVE_AUTOCOMMIT_MYSQL_* pointing at an isolated writable MySQL database"]
++async fn live_mysql_tab_continues_on_a_replaced_session_pool_without_a_transaction() {
++    let config = live_config("DBX_LIVE_AUTOCOMMIT_MYSQL");
++    let (state, storage_path, table) = setup_probe(&config, "mysql-replaced-pool").await;
++    let session = "replaced-pool-tab";
++    let pool_key = format!("{}:session:{session}", config.id);
++    let before = run_in_tab(&state, &config, "information_schema", session, "SELECT CONNECTION_ID()").await;
++    assert!(state.detach_pool_by_key(&pool_key, false).await);
++    let after = run_in_tab(&state, &config, "information_schema", session, "SELECT CONNECTION_ID(), DATABASE()").await;
++    assert_ne!(session_number(&after.rows[0][0]), session_number(&before.rows[0][0]));
++    assert_eq!(after.rows[0][1].as_str(), Some("information_schema"));
++    assert!(state.detach_pool_by_key(&pool_key, false).await);
++    let batch = run_batch_in_tab(&state, &config, "information_schema", session, "SELECT DATABASE()", false).await;
++    assert_eq!(last_result(&batch).result.rows[0][0].as_str(), Some("information_schema"));
++    cleanup(&state, &config, &table, storage_path).await;
++}
++
++#[tokio::test]
++#[ignore = "requires DBX_LIVE_AUTOCOMMIT_MYSQL_* pointing at an isolated writable MySQL database"]
++async fn live_mysql_replaced_session_pool_cannot_commit_a_lost_transaction() {
++    let config = live_config("DBX_LIVE_AUTOCOMMIT_MYSQL");
++    let database = config.database.clone().unwrap();
++    let (state, storage_path, table) = setup_probe(&config, "mysql-replaced-pool-transaction").await;
++    let session = "replaced-pool-transaction-tab";
++    run_batch_in_tab(&state, &config, &database, session, &format!("BEGIN; UPDATE {table} SET v=7 WHERE id=1"), true)
++        .await;
++    assert!(state.detach_pool_by_key(&format!("{}:session:{session}", config.id), false).await);
++    let outcome = try_run_batch_in_tab(&state, &config, &database, session, "COMMIT", true, None).await;
++    let error = match outcome {
++        Err(error) => error.to_string(),
++        Ok(results) => {
++            assert!(last_result(&results).execution_error, "a new pool must not report the old commit as successful");
++            serde_json::to_string(&last_result(&results).result.rows).unwrap()
++        }
++    };
++    assert!(error.contains("MYSQL_CLIENT_SESSION_LOST"), "{error}");
++    assert_eq!(committed_value(&state, &config, &database, &table).await, 0);
++    let recovered = run_batch_in_tab(&state, &config, &database, session, "SELECT 1", false).await;
++    assert!(!last_result(&recovered).execution_error);
++    cleanup(&state, &config, &table, storage_path).await;
++}
++
+ #[tokio::test]
+ #[ignore = "requires DBX_LIVE_AUTOCOMMIT_MYSQL_* pointing at an isolated writable MySQL database"]
+ async fn live_mysql_statement_error_and_implicit_commit_follow_server_transaction_state() {
+```
+
+---
+
+### Incident Patch 2: `9e55debc` (2027-01-01)
+**Commit Message**: fix(security): enable credential reset for unmigrated profiles
+
+**File**: `crates/dbx-core/src/persistence/credential_reset.rs` (modified, +27/-2)
+```diff
+@@ -56,6 +56,10 @@ impl Storage {
+         let supported = cfg!(target_os = "windows");
+         #[cfg(test)]
+         let supported = supported || matches!(self.secret_key_policy, SecretKeyPolicy::TestDataDir);
++        // `NotRequired` is terminal like `Succeeded`: a profile with no legacy
++        // data can still hold ciphertext written by an earlier run whose key is
++        // now gone (#18353), and blocking reset there leaves no recovery path.
++        let reset_eligible_state = matches!(status.state, MigrationState::Succeeded | MigrationState::NotRequired);
+         let reason = if !supported || !self.desktop_credential_recovery || !self.secret_key_creation_allowed {
+             Some("CREDENTIAL_RESET_UNSUPPORTED")
+         } else if std::env::var_os("DBX_SECRET_KEY").is_some()
+@@ -65,7 +69,7 @@ impl Storage {
+             Some("CREDENTIAL_RESET_EXTERNAL_KEY")
+         } else if matches!(self.secret_key_policy, SecretKeyPolicy::PlatformDefault) && !cfg!(feature = "os-keyring") {
+             Some("CREDENTIAL_RESET_UNSUPPORTED")
+-        } else if status.state != MigrationState::Succeeded
++        } else if !reset_eligible_state
+             || status.needs_migration
+             || !status.key_recovery_required
+             || status.encrypted_record_count == 0
+@@ -189,7 +193,7 @@ impl Storage {
+             .map_err(|_| CredentialResetFailure::new("CREDENTIAL_RESET_BACKUP_FAILED", "backup", Some(&backup)))?;
+         let manifest = backup.join("reset.json");
+         let manifest_data = serde_json::json!({"operation": "credential-reset", "version": 1,
+-            "encryptedRecordCount": confirmation.count, "migrationState": "succeeded",
++            "encryptedRecordCount": confirmation.count, "migrationState": status.state,
+             "note": "Pre-reset snapshot; original key is still required to decrypt old credentials."});
+         {
+             use std::io::Write;
+@@ -507,6 +511,27 @@ mod tests {
+             assert!(storage.prepare_credential_reset().await.is_err());
+         }
+     }
++    #[tokio::test]
++    async fn credential_reset_accepts_not_required_store_with_missing_key() {
++        let (_dir, storage) = missing_key_storage().await;
++        storage.set_migration_state(MigrationState::NotRequired, None, None, None, None).await.unwrap();
++        let status = storage.inspect_data_migration().await.unwrap();
++        assert_eq!(status.state, MigrationState::NotRequired);
++        assert!(status.key_recovery_required);
++        assert_eq!(status.error_code.as_deref(), Some("ENCRYPTED_DATA_KEY_MISSING"));
++        assert!(status.credential_reset_allowed, "blocked: {:?}", status.credential_reset_blocked_reason);
++        let prep = storage.prepare_credential_reset().await.unwrap();
++        assert_eq!(prep.encrypted_record_count, 2);
++
++        let report = storage.reset_credentials(prep.confirmation_token, true).await.unwrap();
++        assert_eq!(report.state, MigrationState::NotRequired);
++        assert_eq!(report.cleared_record_count, 2);
++        assert!(storage.inspect_data_migration().await.unwrap().is_ready());
++        let manifest = std::fs::read(Path::new(&report.backup_path).join("reset.json")).unwrap();
++        let manifest: serde_json::Value = serde_json::from_slice(&manifest).unwrap();
++        assert_eq!(manifest["migrationState"], "not_required");
++    }
++
+     #[tokio::test]
+     async fn credential_reset_preserves_completed_migration_with_running_backup() {
+         let dir = tempfile::tempdir().unwrap();
+```
+
+---
+
+### Incident Patch 3: `f9b45731` (2027-01-01)
+**Commit Message**: fix(consul): take locks, save intentions and read every list
+
+**File**: `apps/desktop/src/components/consul/ConsulHealth.vue` (modified, +1/-1)
+```diff
+@@ -652,7 +652,7 @@ defineExpose({ refresh: () => (void load(), true) });
+           </div>
+         </div>
+         <div class="flex shrink-0 items-center justify-end gap-0.5 border-t pt-2 lg:border-l lg:border-t-0 lg:pl-3 lg:pt-0">
+-          <template v-if="check.Definition?.TTL"
++          <template v-if="checkType(check) === 'ttl'"
+             ><Button size="icon" variant="ghost" class="h-7 w-7 text-emerald-600" :disabled="!canAgentWrite" :title="t('consul.ui.ttlPass')" @click="updateTtl(check.CheckID, 'passing')"><CircleCheck class="h-3.5 w-3.5" /></Button
+             ><Button size="icon" variant="ghost" class="h-7 w-7 text-amber-600" :disabled="!canAgentWrite" :title="t('consul.ui.ttlWarn')" @click="updateTtl(check.CheckID, 'warning')"><TriangleAlert class="h-3.5 w-3.5" /></Button
+             ><Button size="icon" variant="ghost" class="h-7 w-7 text-destructive" :disabled="!canAgentWrite" :title="t('consul.ui.ttlFail')" @click="updateTtl(check.CheckID, 'critical')"><CircleX class="h-3.5 w-3.5" /></Button
+```
+
+**File**: `apps/desktop/src/components/consul/ConsulMesh.vue` (modified, +16/-3)
+```diff
+@@ -129,9 +129,22 @@ function openConfig(item?: ConsulConfigEntry) {
+   editorJson.value = JSON.stringify(item?.raw || { Kind: configKind.value, Name: "" }, null, 2);
+   editorOpen.value = true;
+ }
++function exactIntentionTarget(item: ConsulIntention, source: string, destination: string) {
++  return {
++    source,
++    destination,
++    sourceNamespace: item.SourceNamespace,
++    destinationNamespace: item.DestinationNamespace,
++    sourcePartition: item.SourcePartition,
++    destinationPartition: item.DestinationPartition,
++  };
++}
++function intentionKey(item: ConsulIntention): string {
++  return item.ID || JSON.stringify([item.SourcePartition, item.SourceNamespace, item.SourceName, item.DestinationPartition, item.DestinationNamespace, item.DestinationName]);
++}
+ async function openIntention(item?: ConsulIntention) {
+   let value = item;
+-  if (item && !item.ID && item.SourceName && item.DestinationName) value = await api.consulMeshIntentionGetExact(props.connectionId, { source: item.SourceName, destination: item.DestinationName });
++  if (item && !item.ID && item.SourceName && item.DestinationName) value = await api.consulMeshIntentionGetExact(props.connectionId, exactIntentionTarget(item, item.SourceName, item.DestinationName));
+   editorMode.value = "intention";
+   editorOriginalJson.value = value ? JSON.stringify(value, null, 2) : "";
+   editorJson.value = JSON.stringify(value || { SourceName: "", DestinationName: "", Action: "allow", Permissions: [] }, null, 2);
+@@ -189,7 +202,7 @@ async function removeIntention(item: ConsulIntention) {
+     await api.consulMeshIntentionDelete(props.connectionId, item.ID);
+   } else if (item.SourceName && item.DestinationName) {
+     if (!confirm(t("consul.ui.deleteIntentionExact", { source: item.SourceName, destination: item.DestinationName }))) return;
+-    await api.consulMeshIntentionDeleteExact(props.connectionId, { source: item.SourceName, destination: item.DestinationName });
++    await api.consulMeshIntentionDeleteExact(props.connectionId, exactIntentionTarget(item, item.SourceName, item.DestinationName));
+   } else return;
+   await load();
+ }
+@@ -329,7 +342,7 @@ defineExpose({
+       </div>
+       <div v-if="intentionMatches.length" class="mb-3 border bg-muted/20 p-2 text-xs">{{ t("consul.ui.matchedIntentions", { count: intentionMatches.length }) }}</div>
+       <div class="divide-y border">
+-        <div v-for="item in intentionMatches.length ? intentionMatches : intentions" :key="item.ID || `${item.SourceName}:${item.DestinationName}`" class="flex min-h-12 items-center gap-3 px-3 py-2">
++        <div v-for="item in intentionMatches.length ? intentionMatches : intentions" :key="intentionKey(item)" class="flex min-h-12 items-center gap-3 px-3 py-2">
+           <div class="min-w-0 flex-1">
+             <div class="text-sm font-medium">{{ item.SourceName }} → {{ item.DestinationName }}</div>
+             <div class="text-xs text-muted-foreground">
+```
+
+**File**: `apps/desktop/src/components/consul/__tests__/ConsulHealth.component.spec.ts` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++// @vitest-environment happy-dom
++import { expect, it, onTestFinished, vi } from "vitest";
++import { createApp } from "vue";
++import { createPinia } from "pinia";
++import { createI18n } from "vue-i18n";
++import ConsulHealth from "../ConsulHealth.vue";
++
++const check = (CheckID: string, Type: string) => ({ CheckID, Name: CheckID, Type, Node: "node", Status: "critical", ServiceTags: [], Definition: {} });
++
++vi.mock("@/stores/connectionStore", () => ({ useConnectionStore: () => ({ getConfig: () => undefined }) }));
++vi.mock("@/lib/backend/api", () => ({
++  consulHealthState: () => Promise.resolve({ items: [] }),
++  consulAgentSelf: () => Promise.resolve({ node: "node" }),
++  consulAgentChecks: () => Promise.resolve({ beat: check("beat", "ttl"), web: check("web", "http") }),
++  consulCancelBlocking: () => Promise.resolve(true),
++}));
++
++it("offers to report the state of a TTL check, which an agent names only by its type", async () => {
++  const host = document.createElement("div");
++  const app = createApp(ConsulHealth, { connectionId: "c" });
++  app.use(createPinia());
++  app.use(createI18n({ legacy: false, locale: "en", missingWarn: false, fallbackWarn: false, messages: { en: {} } }));
++  app.mount(host);
++  onTestFinished(() => app.unmount());
++
++  await vi.waitFor(() => expect(host.textContent).toContain("beat"));
++  expect(host.textContent).toContain("web");
++  for (const title of ["ttlPass", "ttlWarn", "ttlFail"]) expect(host.querySelectorAll(`[title="consul.ui.${title}"]`)).toHaveLength(1);
++});
+```
+
+**File**: `apps/desktop/src/lib/backend/__tests__/consulCoreEndpointContract.spec.ts` (modified, +8/-3)
+```diff
+@@ -111,15 +111,15 @@ function source(file: string): string {
+ }
+ 
+ const methodScopeSnapshot = {
+-  "kv.rs": [4, 3, 0, 1, 4, 4],
++  "kv.rs": [4, 1, 0, 1, 4, 3],
+   "txn.rs": [0, 1, 0, 0, 0, 1],
+   "blocking.rs": [2, 0, 0, 0, 2, 0],
+   "status.rs": [2, 0, 0, 0, 0, 0],
+   "catalog.rs": [2, 0, 0, 0, 5, 0],
+   "health.rs": [0, 0, 0, 0, 4, 0],
+   "agent.rs": [6, 2, 0, 0, 3, 2],
+   "session.rs": [1, 3, 0, 0, 3, 3],
+-  "acl.rs": [9, 3, 0, 1, 9, 3],
++  "acl.rs": [10, 3, 0, 1, 10, 3],
+   "enterprise.rs": [5, 2, 0, 1, 3, 2],
+   "mesh/config_entries.rs": [2, 1, 0, 1, 2, 2],
+   "mesh/intentions.rs": [6, 1, 0, 2, 6, 3],
+@@ -150,6 +150,11 @@ describe("Consul Core endpoint contract", () => {
+     }
+   });
+ 
++  it("takes and releases locks in a transaction, which is a PUT with write scope", () => {
++    expect(source("kv.rs")).toContain("self.txn(ConsulTxnRequest { operations: vec![check, change] })");
++    expect(source("txn.rs")).toMatch(/async fn txn\([\s\S]*?append_scope\(&mut url, false\);\s*let response = self\.send\(Method::PUT, url/);
++  });
++
+   it("centralizes scoped requests and ACL token headers", () => {
+     const client = source("client.rs");
+     expect(client).toContain("self.append_scope(&mut url, read);");
+@@ -189,7 +194,7 @@ describe("Consul Core endpoint contract", () => {
+         count(/Method::POST/g),
+         count(/Method::DELETE/g),
+         count(/(?:request_json|send_json)\([^;]*?true/g) + count(/append_scope\(&mut url, true/g) + count(/read_list\(/g),
+-        count(/(?:request_json|send_json)\([^;]*?false/g) + count(/append_scope\(&mut url, false/g) + count(/request_json_unscoped\(/g),
++        count(/(?:request_json|send_json)\([^;]*?false/g) + count(/append_scope\(&mut url, false/g) + count(/request_json_unscoped\(/g) + count(/self\.txn\(/g),
+       ]).toEqual(expected);
+     }
+   });
+```
+
+**File**: `apps/desktop/src/types/consul.ts` (modified, +6/-1)
+```diff
+@@ -788,6 +788,7 @@ export interface ConsulAclBindingRule {
+ export interface ConsulAclTemplatedPolicy {
+   TemplateName?: string;
+   Schema?: unknown;
++  Template?: string;
+ }
+ export type ConsulAclList =
+   | { kind: "token"; items: ConsulAclToken[] }
+@@ -892,6 +893,10 @@ export interface ConsulIntentionMatchRequest {
+ export interface ConsulIntentionExactRequest {
+   source: string;
+   destination: string;
++  sourceNamespace?: string;
++  destinationNamespace?: string;
++  sourcePartition?: string;
++  destinationPartition?: string;
+ }
+ export interface ConsulIntentionCheckRequest {
+   source: string;
+@@ -940,5 +945,5 @@ export interface ConsulExportedService {
+   Service?: string;
+   Namespace?: string;
+   Partition?: string;
+-  Consumers?: unknown[];
++  Consumers?: { Peers?: string[]; Partitions?: string[] };
+ }
+```
+
+**File**: `crates/dbx-core/src/admin/consul/acl.rs` (modified, +35/-16)
+```diff
+@@ -1,3 +1,4 @@
++use std::collections::BTreeMap;
+ use std::fmt;
+ 
+ use reqwest::Method;
+@@ -52,15 +53,15 @@ pub struct ConsulAclToken {
+     pub local: bool,
+     #[serde(default)]
+     pub auth_method: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub policies: Vec<ConsulAclLink>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub roles: Vec<ConsulAclLink>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_identities: Vec<serde_json::Value>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub node_identities: Vec<serde_json::Value>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub templated_policies: Vec<serde_json::Value>,
+     #[serde(default)]
+     pub create_index: u64,
+@@ -79,7 +80,7 @@ pub struct ConsulAclPolicy {
+     pub description: String,
+     #[serde(default)]
+     pub rules: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub datacenters: Vec<String>,
+     #[serde(default)]
+     pub create_index: u64,
+@@ -96,13 +97,13 @@ pub struct ConsulAclRole {
+     pub name: String,
+     #[serde(default)]
+     pub description: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub policies: Vec<ConsulAclLink>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_identities: Vec<serde_json::Value>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub node_identities: Vec<serde_json::Value>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub templated_policies: Vec<serde_json::Value>,
+     #[serde(default)]
+     pub create_index: u64,
+@@ -170,6 +171,8 @@ pub struct ConsulAclTemplatedPolicy {
+     pub template_name: String,
+     #[serde(default)]
+     pub schema: serde_json::Value,
++    #[serde(default)]
++    pub template: String,
+ }
+ 
+ #[derive(Clone, Serialize, Deserialize)]
+@@ -268,9 +271,9 @@ pub async fn consul_acl_list_core(
+         ConsulAclKind::BindingRule => {
+             Ok(ConsulAclList::BindingRule(list(&client, "/v1/acl/binding-rules", "list ACL binding rules").await?))
+         }
+-        ConsulAclKind::TemplatedPolicy => Ok(ConsulAclList::TemplatedPolicy(
+-            list(&client, "/v1/acl/templated-policies", "list ACL templated policies").await?,
+-        )),
++        ConsulAclKind::TemplatedPolicy => {
++            Ok(ConsulAclList::TemplatedPolicy(templated_policies(&client).await?.into_values().collect()))
++        }
+     }
+ }
+ 
+@@ -282,10 +285,9 @@ pub async fn consul_acl_get_core(
+ ) -> Result<ConsulAclItem, String> {
+     let client = client_for_state(state, connection_id).await?;
+     if kind == ConsulAclKind::TemplatedPolicy {
+-        return list::<ConsulAclTemplatedPolicy>(&client, "/v1/acl/templated-policies", "list ACL templated policies")
++        return templated_policies(&client)
+             .await?
+-            .into_iter()
+-            .find(|policy| policy.template_name == id)
++            .remove(id)
+             .map(ConsulAclItem::TemplatedPolicy)
+             .ok_or_else(|| "CONSUL_ACL_NOT_FOUND: Templated policy not found".to_string());
+     }
+@@ -422,6 +424,12 @@ pub async fn consul_acl_references_core(
+     Ok(result)
+ }
+ 
++/// The policies that Consul makes from a name, by the name of their template.
++async fn templated_policies(client: &ConsulClient) -> Result<BTreeMap<String, ConsulAclTemplatedPolicy>, String> {
++    let url = client.api_url("/v1/acl/templated-policies")?;
++    client.request_json(Method::GET, url, None::<&()>, true, "list ACL templated policies").await
++}
++
+ async fn list<T: serde::de::DeserializeOwned>(
+     client: &ConsulClient,
+     path: &str,
+@@ -528,6 +536,17 @@ fn item_path(kind: ConsulAclKind, id: &str) -> Result<String, String> {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++
++    #[test]
++    fn lists_that_consul_leaves_out_are_empty() {
++        let policy: ConsulAclPolicy =
++            serde_json::from_value(serde_json::json!({"Name": "a", "Datacenters": null})).unwrap();
++        assert!(policy.datacenters.is_empty());
++        let token: ConsulAclToken =
++            serde_json::from_value(serde_json::json!({"AccessorID": "a", "Policies": null, "Roles": null})).unwrap();
++        assert!(token.policies.is_empty() && token.roles.is_empty());
++    }
++
+     #[test]
+     fn acl_paths_are_safe() {
+         assert_eq!(item_path(ConsulAclKind::Policy, "team/a").unwrap(), "/v1/acl/policy/team%2Fa");
+```
+
+**File**: `crates/dbx-core/src/admin/consul/agent.rs` (modified, +14/-14)
+```diff
+@@ -53,7 +53,7 @@ pub struct ConsulAgentMember {
+     pub addr: String,
+     #[serde(default)]
+     pub port: u16,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tags: BTreeMap<String, String>,
+     #[serde(default)]
+     pub status: u8,
+@@ -87,7 +87,7 @@ pub struct ConsulAgentMetric {
+     pub name: String,
+     #[serde(default)]
+     pub value: f64,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub labels: BTreeMap<String, String>,
+ }
+ 
+@@ -96,11 +96,11 @@ pub struct ConsulAgentMetric {
+ pub struct ConsulAgentMetrics {
+     #[serde(default)]
+     pub timestamp: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub gauges: Vec<ConsulAgentMetric>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub counters: Vec<ConsulAgentMetric>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub samples: Vec<ConsulAgentMetric>,
+ }
+ 
+@@ -113,15 +113,15 @@ pub struct ConsulAgentService {
+     pub id: String,
+     #[serde(default)]
+     pub service: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tags: Vec<String>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub meta: BTreeMap<String, String>,
+     #[serde(default)]
+     pub port: u16,
+     #[serde(default)]
+     pub address: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, ConsulServiceAddress>,
+     #[serde(default)]
+     pub weights: ConsulServiceWeights,
+@@ -143,9 +143,9 @@ pub struct ConsulAgentServiceRegistration {
+     pub weights: ConsulServiceWeights,
+     pub kind: String,
+     pub enable_tag_override: bool,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, ConsulServiceAddress>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub ports: Vec<ConsulAgentServicePort>,
+     pub proxy: Option<ConsulAgentProxyRegistration>,
+     #[serde(default)]
+@@ -176,15 +176,15 @@ pub struct ConsulAgentProxyRegistration {
+     pub destination_service_id: String,
+     pub local_service_address: String,
+     pub local_service_port: u16,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub local_service_ports: Vec<String>,
+     #[serde(default)]
+     pub local_service_socket_path: String,
+     #[serde(default)]
+     pub mode: String,
+     #[serde(default)]
+     pub transparent_proxy: Option<ConsulAgentTransparentProxy>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub config: BTreeMap<String, serde_json::Value>,
+     pub upstreams: Vec<ConsulAgentUpstream>,
+     #[serde(default)]
+@@ -210,7 +210,7 @@ pub struct ConsulAgentMeshGateway {
+ #[serde(rename_all = "camelCase")]
+ pub struct ConsulAgentExpose {
+     pub checks: bool,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub paths: Vec<ConsulAgentExposePath>,
+ }
+ 
+@@ -245,7 +245,7 @@ pub struct ConsulAgentUpstream {
+     pub datacenter: String,
+     #[serde(default)]
+     pub mesh_gateway: Option<ConsulAgentMeshGateway>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub config: BTreeMap<String, serde_json::Value>,
+ }
+ 
+```
+
+**File**: `crates/dbx-core/src/admin/consul/catalog.rs` (modified, +29/-10)
+```diff
+@@ -38,7 +38,7 @@ pub struct ConsulCatalogNode {
+     pub datacenter: String,
+     #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, String>,
+-    #[serde(default, deserialize_with = "super::health::null_as_default")]
++    #[serde(default, alias = "Meta", deserialize_with = "super::health::null_as_default")]
+     pub node_meta: BTreeMap<String, String>,
+     #[serde(default)]
+     pub create_index: u64,
+@@ -57,25 +57,25 @@ pub struct ConsulCatalogServiceNode {
+     pub address: String,
+     #[serde(default)]
+     pub datacenter: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, String>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub node_meta: BTreeMap<String, String>,
+     #[serde(default)]
+     pub service_kind: String,
+     #[serde(default, rename = "ServiceID", alias = "ServiceId")]
+     pub service_id: String,
+     #[serde(default)]
+     pub service_name: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_tags: Vec<String>,
+     #[serde(default)]
+     pub service_address: String,
+     #[serde(default)]
+     pub service_port: u16,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_meta: BTreeMap<String, String>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_tagged_addresses: BTreeMap<String, ConsulServiceAddress>,
+     #[serde(default)]
+     pub service_weights: ConsulServiceWeights,
+@@ -120,13 +120,13 @@ pub struct ConsulCatalogService {
+     pub id: String,
+     #[serde(default)]
+     pub service: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tags: Vec<String>,
+     #[serde(default)]
+     pub address: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, ConsulServiceAddress>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub meta: BTreeMap<String, String>,
+     #[serde(default)]
+     pub port: u16,
+@@ -138,7 +138,7 @@ pub struct ConsulCatalogService {
+ #[serde(rename_all = "PascalCase")]
+ pub struct ConsulNodeServices {
+     pub node: ConsulCatalogNode,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub services: BTreeMap<String, ConsulCatalogService>,
+ }
+ 
+@@ -272,6 +272,25 @@ pub async fn consul_catalog_node_services_core(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn what_was_registered_without_a_map_or_a_list_has_an_empty_one() {
++        let node: ConsulCatalogServiceNode = serde_json::from_str(
++            r#"{"Node": "external", "TaggedAddresses": null, "NodeMeta": null, "ServiceTags": null, "ServiceMeta": null, "ServiceTaggedAddresses": null}"#,
++        )
++        .unwrap();
++        assert!(node.tagged_addresses.is_empty() && node.service_tags.is_empty());
++        let service: ConsulCatalogService =
++            serde_json::from_str(r#"{"Service": "external", "Tags": null, "Meta": null, "TaggedAddresses": null}"#)
++                .unwrap();
++        assert!(service.tags.is_empty() && service.meta.is_empty());
++    }
++
++    #[test]
++    fn a_node_has_its_metadata_by_the_name_of_either_endpoint() {
++        let node: ConsulCatalogNode = serde_json::from_str(r#"{"Node": "a", "Meta": {"rack": "b"}}"#).unwrap();
++        assert_eq!(node.node_meta["rack"], "b");
++    }
++
+     #[test]
+     fn consul_acronym_ids_deserialize_without_becoming_empty() {
+         let instance: ConsulCatalogServiceNode = serde_json::from_value(serde_json::json!({
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18471** (2026-12-31): feat(goldendb): support cluster URLs and custom official JDBC drivers (@xddcode)
-- **PR #18418** (2026-12-31): fix(jdbc): 避免分页失败时重复关闭语句和回滚事务 (@HandSonic)
-- **PR #18369** (2026-12-30): fix(vastbase): 保留 UPDATE FROM 的受影响行数并提示未知计数 (@HandSonic)
-- **PR #18368** (2026-12-31): fix(postgres): avoid injecting tuple locators into foreign table queries (@CN-Scars)
-- **PR #18367** (2026-12-31): fix(ddl): normalize and align multiline CREATE TABLE columns sharing paren lines (@DeanCen)
-- **PR #18360** (2026-12-31): fix(query): keep keyless Oracle results editable across batched SELECTs (@CN-Scars)
+- **PR #18771** (2027-01-01): docs(windows): 说明内网升级时复用 WebView2 的条件与选包方法 (#16317) (@Evvvvvvvan)
+- **PR #18759** (2027-01-01): 避免Vertica连续执行多条查询时保留前一结果集游标 (#12287) (@Evvvvvvvan)
+- **PR #18739** (2027-01-01): fix(dameng): read the name of a primary key on DM6 (@t8y2)
+- **PR #18737** (2027-01-01): fix(import): reload the previews of a batch when the CSV guard changes (@t8y2)
+- **PR #18723** (2027-01-01): fix(transfer): keep NULL in new ClickHouse tables (@t8y2)
+- **PR #18721** (2027-01-01): fix(transfer): keep decimals, unsigned integers and zoned times in ClickHouse (@t8y2)
 
 ---
 
@@ -2686,39 +2969,81 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. jdbc): recognize dualsecurity Hive2 connections
+## X. mysql): keep idle tabs working after their session pool is replac…
 
 **RULE**:
-When implementing operations in `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/dbx-core/src/connection/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce638481`: jdbc): recognize dualsecurity Hive2 connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b83209b`: mysql): keep idle tabs working after their session pool is replac…. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/jdbc/src/main/java/app/dbx/jdbc/DbxJdbcPlugin.java`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-core/src/connection/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    private static final String WRAPPED_HIVE2_PREFIX = "jdbc:dualsecurity:hive2:";
-        new JdbcDriverQuirkRule(WRAPPED_HIVE2_PREFIX, HIVE_QUIRKS),
-    private static boolean isHive2Url(String url) {
-        return urlMatchesPrefix(url, "jdbc:hive2:") || urlMatchesPrefix(url, WRAPPED_HIVE2_PREFIX);
+/// One marker per tab pool generation. The checkout and its logical session
+/// share it, so detaching a pool cannot erase evidence of a lost transaction
+/// or let late cleanup from an old checkout modify the replacement.
+#[derive(Debug)]
+pub(crate) struct MysqlTransactionMarker {
+    preserved: Arc<AtomicBool>,
+    // Held until settlement or cancellation. The session keeps only a weak
+    // reference, so abandoning a query cannot permanently block the tab.
+    pending: Option<Arc<()>>,
+}
+
+#[derive(Clone)]
+pub(crate) struct PoolGeneration(Arc<()>);
+
+impl PoolGeneration {
+    fn owns(&self, publication: &PoolPublication) -> bool {
+        Arc::ptr_eq(&self.0, &publication.identity)
+    }
+}
+
+impl MysqlTransactionMarker {
+    pub(crate) fn is_preserved(&self) -> bool {
+        self.preserved.load(Ordering::Acquire)
     }
 
-        if (isHive2Url(url)) {
-        if (isHive2Url(url)) {
+    pub(crate) fn set_preserved(&self, preserved: bool) {
+        self.preserved.store(preserved, Ordering::Release);
+    }
+}
+
+    mysql_transaction: Option<Arc<AtomicBool>>,
+    fn new(pool: &PoolKind) -> Self {
+            mysql_transaction: matches!(pool, PoolKind::Mysql(pool, _) if pool.is_client_session_pool())
+                .then(Arc::default),
+    fn own
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if (urlMatchesPrefix(url, "jdbc:hive2:")) {
-        if (url != null && urlMatchesPrefix(url, "jdbc:hive2:")) {
+    fn new() -> Self {
+        self.publications.insert(pool_key.clone(), PoolPublication::new());
+    /// Pool keys whose tab-scoped MySQL connection holds a transaction the user
+    /// opened explicitly and DBX deliberately kept open
+    /// (`preserve_explicit_transaction`). Keeping it here — not on the driver
+    /// connection — makes the state die with the pool: a reconnect, a rebuilt
+    /// pool, or a closed tab can never inherit a transaction that no longer
+    /// exists.
+    mysql_preserved_transactions: Arc<RwLock<HashSet<String>>>,
+    /// Physical identity and last requested database of a logical MySQL tab.
+    /// The same set as [`AppState::mysql_preserved_transactions`]. Every detach
+    /// path (including `ClientSessionPoolCleanupGuard`'s `Drop`, which never
+    /// reaches `AppState`) has to clear the marker together with the pool:
+    /// otherwise a pool rebuilt under the same key would read a stale
+    /// `already_preserved` and keep a leftover transaction the way #9479
+    /// described, even with the opt-in turned off.
+    mysql_preserved_transactions: Arc<RwLock<HashSet<String>>>,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce638481` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b83209b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

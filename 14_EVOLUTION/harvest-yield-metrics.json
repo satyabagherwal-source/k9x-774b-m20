@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T16:29:49.664Z",
-  "total_cycles_completed": 21934,
-  "total_learnings_persisted": 21934,
-  "total_rules_promoted": 18368,
+  "last_updated": "2027-01-01T16:44:52.544Z",
+  "total_cycles_completed": 21937,
+  "total_learnings_persisted": 21937,
+  "total_rules_promoted": 18370,
   "history": [
-    {
-      "timestamp": "2026-12-31T21:30:35.956Z",
-      "repository": "thejagstudio/tessera-small",
-      "learningId": "learn-huggingface-thejagstudio-tessera-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T21:30:46.353Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-31T21:30:54.052Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-31T21:48:01.933Z",
       "repository": "Cloudflare/clairic",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-01T16:29:49.664Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:44:37.127Z",
+      "repository": "google/medgemma-2-26B-A4B-it",
+      "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:44:49.795Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-01T16:44:52.544Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

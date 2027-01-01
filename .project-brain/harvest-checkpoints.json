@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-01T16:29:49.668Z",
+  "last_updated": "2027-01-01T16:44:52.548Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5302,14 +5302,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "9b8b2518939f0412f8135b888f0c5a89acad090f5f5622cf6adb19cd0d2e2d19",
-      "verified_at": "2026-12-30T02:00:09.929Z",
+      "content_hash": "2ec6f95fe9ddd6177cd4dbf51207408a03caa33a65c46518179943811a94e17d",
+      "verified_at": "2027-01-01T16:44:49.797Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T02:00:09.929Z"
+      "last_updated": "2027-01-01T16:44:49.797Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -10792,14 +10792,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "eb9a24997deeaf17b1b8348bb9ebce8e2a68d23bd2a632630a8c812c3343952d",
-      "verified_at": "2026-12-31T04:44:29.647Z",
+      "content_hash": "6523cafaec3410cd200065b803731370ce83a87eedfac4d48b658adf94eb44b3",
+      "verified_at": "2027-01-01T16:44:52.547Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T04:44:29.647Z"
+      "last_updated": "2027-01-01T16:44:52.547Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -21277,14 +21277,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-medgemma-2-26b-a4b-it",
-      "content_hash": "373ed6e79dd86a248a4990f696a04ae66cfd00d6a1c1328e5d381141c4c75d52",
-      "verified_at": "2026-12-18T07:07:31.444Z",
+      "content_hash": "f8947d1d15e2ebeb34774d07e72473ca03a9ec827d38cee4f8fc6fb37610a030",
+      "verified_at": "2027-01-01T16:44:37.129Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T07:07:31.444Z"
+      "last_updated": "2027-01-01T16:44:37.129Z"
     },
     "Qwen/Qwen4-35B-A3B": {
       "repository": "Qwen/Qwen4-35B-A3B",

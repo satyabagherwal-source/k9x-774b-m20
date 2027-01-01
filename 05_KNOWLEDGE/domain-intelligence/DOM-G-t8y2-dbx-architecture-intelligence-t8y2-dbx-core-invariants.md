@@ -4,24 +4,24 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "365e5303",
+  "source_version": "9e55debc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-19T14:53:30.032Z",
+  "timestamp": "2027-01-01T16:44:52.935Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `365e5303`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-19T14:53:30.032Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `9e55debc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T16:44:52.935Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2/dbx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T14:53:27.346Z  
+> **Harvest Timestamp**: 2027-01-01T16:44:50.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33965 stars
+- **Stars / Engagement**: 35658 stars
 
 ---
 
@@ -1633,82 +1633,89 @@ func sqlMayChangeSessionState(sqlText string) bool {
 }
 
 func sanitizeSessionStateSQL(sqlText string) string {
-	var sanitized strings.Builder
-	sanitized.Grow(len(sqlText))
+	return maskSQLText(sqlText, true)
+}
+
+// maskSQLText blanks comments and quotes while retaining the bytes that
+// separate SQL tokens. Session tracking keeps its permissive dialect rules.
+// Statement routing leaves ambiguous syntax visible or declines to classify it.
+func maskSQLText(sqlText string, sessionState bool) string {
+	var masked strings.Builder
+	masked.Grow(len(sqlText))
 	for index := 0; index < len(sqlText); {
+		end := index
 		switch {
-		case index+1 < len(sqlText) && sqlText[index] == '-' && sqlText[index+1] == '-':
-			index = sanitizeSQLLine(sqlText, &sanitized, index, index+2)
-		case sqlText[index] == '#':
-			index = sanitizeSQLLine(sqlText, &sanitized, index, index+1)
-		case index+1 < len(sqlText) && sqlText[index] == '/' && sqlText[index+1] == '*':
-			index = sanitizeSQLBlock(sqlText, &sanitized, index+2)
-		case sqlText[index] == '\'' || sqlText[index] == '"' || sqlText[index] == '`':
-			index = sanitizeSQLQuoted(sqlText, &sanitized, index, sqlText[index])
-		case sqlText[index] == '[':
-			index = sanitizeSQLQuoted(sqlText, &sanitized, index, ']')
-		case sqlText[index] == '$':
+		case strings.HasPrefix(sqlText[index:], "--"), sessionState && sqlText[index] == '#':
+			end = len(sqlText)
+			if newline := strings.IndexAny(sqlText[index:], "\r\n"); newline >= 0 {
+				end = index + newline
+			}
+		case strings.HasPrefix(sqlText[index:], "/*"):
+			end = len(sqlText)
+			body := sqlText[index+2:]
+			closing := strings.Index(body, "*/")
+			if !sessionState && (closing < 0 || strings.Contains(body[:closing], "/*")) {
+				return ""
+			}
+			if closing >= 0 {
+				end = index + 2 + closing + 2
+			}
+		case sqlText[index] == '\'' || sqlText[index] == '"' || sqlText[index] == '`' || sessionState && sqlText[index] == '[':
+			closing := sqlText[index]
+			if closing == '[' {
+				closing = ']'
+			}
+			end = sqlQuotedEnd(sqlText, index, closing, true)
+			// A backslash adjacent to a quote can change the token boundary
+			// depending on the server's compatibility and string settings.
+			if !sessionState && (end < 0 || end != sqlQuotedEnd(sqlText, index, closing, false)) {
+				return ""
+			}
+			if end < 0 {
+				end = len(sqlText)
+			}
+		case sqlText[index] == '$' && (sessionState || index == 0 || !sqlIdentifierByte(sqlText[index-1])):
 			delimiter := sqlDollarQuoteDelimiter(sqlText, index)
-			if delimiter == "" {
-				sanitized.WriteByte(sqlText[index])
-				index++
-				continue
+			if delimiter != "" {
+				body := index + len(delimiter)
+				if closing := strings.Index(sqlText[body:], delimiter); closing >= 0 {
+					end = body + closing + len(delimiter)
+				} else if !sessionState {
+					return ""
+				}
 			}
-			closing := strings.Index(sqlText[index+len(delimiter):], delimiter)
-			if closing < 0 {
-				sanitized.WriteByte(sqlText[index])
-				index++
-				continue
-			}
-			end := index + len(delimiter) + closing + len(delimiter)
-			appendSanitizedSQL(sqlText, &sanitized, index, end)
-			index = end
-		default:
-			sanitized.WriteByte(sqlText[index])
-			index++
 		}
-	}
-	return sanitized.String()
-}
-
-func sanitizeSQLLine(sqlText string, sanitized *strings.Builder, start, index int) int {
-	for index < len(sqlText) && sqlText[index] != '\n' && sqlText[index] != '\r' {
-		index++
-	}
-	appendSanitizedSQL(sqlText, sanitized, start, index)
-	return index
-}
-
-func sanitizeSQLBlock(sqlText string, sanitized *strings.Builder, index int) int {
-	start := index - 2
-	closing := strings.Index(sqlText[index:], "*/")
-	end := len(sqlText)
-	if closing >= 0 {
-		end = index + closing + 2
-	}
-	appendSanitizedSQL(sqlText, sanitized, start, end)
-	return end
-}
-
-func sanitizeSQLQuoted(sqlText string, sanitized *strings.Builder, start int, closing byte) int {
-	index := start + 1
-	for index < len(sqlText) {
-		if sqlText[index] == closing {
-			if index+1 < len(sqlText) && sqlText[index+1] == closing {
-				index += 2
-				continue
-			}
+		if end == index {
+			masked.WriteByte(sqlText[index])
 			index++
-			break
-		}
-		if sqlText[index] == '\\' && index+1 < len(sqlText) {
-			index += 2
 			continue
 		}
-		index++
+		for ; index < end; index++ {
+			char := sqlText[index]
+			if char == '\n' || char == '\r' || sessionState && char == ';' {
+				masked.WriteByte(char)
+			} else {
+				masked.WriteByte(' ')
+			}
+		}
 	}
-	appendSanitizedSQL(sqlText, sanitized, start, index)
-	return index
+	return masked.String()
+}
+
+func sqlQuotedEnd(sqlText string, start int, closing byte, backslashEscapes bool) int {
+	for index := start + 1; index < len(sqlText); index++ {
+		if sqlText[index] == closing {
+			if index+1 < len(sqlText) && sqlText[index+1] == closing {
+				index++
+				continue
+			}
+			return index + 1
+		}
+		if backslashEscapes && sqlText[index] == '\\' {
+			index++
+		}
+	}
+	return -1
 }
 
 func sqlDollarQuoteDelimiter(sqlText string, start int) string {
@@ -1722,16 +1729,6 @@ func sqlDollarQuoteDelimiter(sqlText string, start int) string {
 		}
 	}
 	return ""
-}
-
-func appendSanitizedSQL(sqlText string, sanitized *strings.Builder, start, end int) {
-	for index := start; index < end; index++ {
-		if sqlText[index] == '\n' || sqlText[index] == '\r' || sqlText[index] == ';' {
-			sanitized.WriteByte(sqlText[index])
-		} else {
-			sanitized.WriteByte(' ')
-		}
-	}
 }
 
 ```
@@ -2039,17 +2036,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17458** (2026-12-19): **[Bug] Oracle 表展开字段后收缩再展开，字段与索引节点无法再次展开**
-  *Symptoms*: ## 环境信息  - DBX 版本：v0.6.83（0.6.83-beta.20261216.1） - 运行环境：桌面端 - 操作系统：Windows 11（10.0.22000.2538），x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.86 - 连接：`Oracle_127.0.0.1@1521/orcl`（截图显示） - Schema：`LDDATA`（截图标注为默认 Schema，表数量 10）  ## 问题描述  在对象树中展开某张表的“字段”节点后，收缩该表，再次展开该表时，“字段”节点无法再次展开。  - 之前展开过的“索引”节点在重新打开表后同样无法展开。 - 之前未展开过的节点（如“索引”尚未加载时）仍可正常展开。 - 右键刷新后可以恢复。  ## 复现步骤  1. 连接上述 Oracle 数据库，进入 `LDDATA` Schema 下的“表”列表。 2. 选择目标表（描述中写为 `TEST_DB`，截图中显示为 `TEST_TB`，两者不一致，待确认）。 3. 展开该表的“字段”节点。 4. 收缩该表节点。 5. 再次展开该表，然后尝试展开“字段”节点。 6. 右键该表并刷新，再尝试展开“字段”节点。  ## 实际结果  - 第 5 步中，“字段”节点无法展开；此前展开过的“索引”节点也无法展开。 - 未展开过的节点可以展开。 - 第 6 步右键刷新后，节点可以重新展开。  ## 期望结果  重新展开表节点后，字段、索引等已加载的子节点应可再次正常展开。  ## 截图说明  截图展示 Oracle 连接下的对象树：`Oracle_127.0.0.1@1521/orcl` → `LDDATA`（默认 Schema）→ 表（10）→ `TEST_TB` / `TT_TB`，并列出字段、索引、外键、触发器节点；红色箭头指向 `TEST_TB` 下的“字段”和“索引”。  ## 其他信息  - 错误日志/报错信息：未提供 - 期望行为：未提供（以上“期望结果”依据问题描述推断）  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/2225f73f-8e69-442a-92fc-db30f443ef47/1-f770e97a-6dd1-4d4d-91a6-d0382a5d0302.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
-  **Post-Mortem & Fix Analysis**:
-  > /claim
-  > ✅ @Aschenbath 已认领 #17458，开始处理吧！
+- **Issue #18633** (2027-01-01): **[Bug] 设置-同步-S3无法上传配置，提示S3 upload failed with HTTP 403 Forbidden**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  DBX v0.6.86  ### 问题描述 / Problem description  公司一台电脑通过S3上传配置 家里一台电脑通过S3打算下载和同步配置，配置S3密钥等信息后，测试和下载都正常，但是上传时，提示信息 S3 upload failed with HTTP 403 Forbidden   ### 支持信息 / Support information  DBX 版本: v0.6.86 (0.6.86-beta.20261229.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.10253) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0 数据库类型: mysql, redis, tdengine  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  <img width="1460" height="693" alt="11" src="https://github.com/user-attachments/assets/6fd04e6c-53bb-4ece-ade5-15ee636255bc" /> <img width="1464" height="714" alt="222" src="https://github.com/user-attachments/assets/bb9380f6-d0dd-460e-94e1-870c3726d720" /> <img width="1488" height="719" alt="333" src="https://github.com/user-attachments/assets/634d1824-bb59-4704-89d1-c30bdb66e3d6" />
 
-- **Issue #17455** (2026-12-19): **[Bug] S3 同步使用 IP 端点时报错 invalid IPv4 address**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：烂柯人  ### AI 摘要 使用 S3 同步时出现错误：Invalid S3 virtual-hosted endpoint: invalid IPv4 address。MinIO 正常，通过虚拟网络 HTTP 访问 RustFS 时触发。  ### 原始描述 S3同步时候异常Invalid S3 virtual-hosted endpoint: invalid IPv4 address。motty正常，自己的虚拟网络的rustfs。虚拟网络http
+- **Issue #18607** (2026-12-31): **[Bug] JOIN ON 条件补全遗漏两表同名字段组合**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：人生若只如初见  ### AI 摘要 在 JOIN 的 ON 条件自动补全中，未列出两表同名字段的组合，导致无法正确补全。  ### 原始描述 JOIN 的 ON 条件补全漏掉两表同名字段组合，DBX 版本: v0.6.86 (0.6.86-beta.20261229.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26300.10251) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/12/e92a8d2f937740acb28fdfbbf401fe3a.jpg)
   **Post-Mortem & Fix Analysis**:
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #17812  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
   > /claim
-  > ✅ @CJstate 已认领 #17455，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2066,1047 +2060,899 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1adec11a` (2026-12-19)
-**Commit Message**: feat(linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引 (#17165)
+### Incident Patch 1: `4b83209b` (2027-01-01)
+**Commit Message**: fix(mysql): keep idle tabs working after their session pool is replac… (#15357)
 
-* feat(kylin): ship GTK3 desktop, local workspace, transactions and signed DEB updates
+* fix(mysql): keep idle tabs working after their session pool is replaced (#15274)
 
-* fix(kylin): follow current SQL search signature and updater progress handling
+A query tab reported MYSQL_CLIENT_SESSION_LOST and refused its statement
+whenever the tab's connection pool had been rebuilt since the previous
+execution, for example after the pre-reuse health probe or the keepalive
+found the idle connection dead. Running the statement again worked,
+because the failed check had already dropped the session record.
 
-* feat(docs): guide Kylin and UOS users to standard, compatibility or browser builds
+a96f8bdfa stopped doing this for a recycled connection inside the same
+pool. A replaced pool is now handled the same way: without a kept
+explicit transaction the tab adopts the new session and re-issues USE.
 
-* style(kylin): apply repository frontend and Rust formatting
+Removing a pool also clears its kept-transaction marker, so the session
+record now remembers whether a transaction was kept. A tab whose kept
+transaction went away with the pool still gets the error instead of
+running COMMIT on a new connection.
 
-* fix(kylin): close review blockers in shell bridge and smoke checks
+* fix(mysql): guard every client checkout against transaction loss on pool replacement
 
-* fix(kylin): restrict shell commands to trusted desktop views and fix smoke report quoting
+Revalidate the publication without waiting on the registry under the session lock. Bind database updates to the checkout marker and track pe
 
-* ci(kylin): run shell tests before packaging and handle custom output paths
-
-* fix(drivers): open mounted file pickers within the WebKit click gesture
-
-* perf(kylin): drain event streams on quit without waiting for the HTTP timeout
-
-* build(kylin): publish only amd64 and arm64 DEBs with checksums and signed feeds
-
-* docs(site): show release versions dynamically and update installer size to 30 MB
-
-**File**: `.github/workflows/kylin-compat.yml` (added, +276/-0)
+**File**: `crates/dbx-core/src/connection/mod.rs` (modified, +411/-133)
 ```diff
-@@ -0,0 +1,276 @@
-+name: Kylin compat package
-+
-+# 麒麟 V10 SP1 / 统信 UOS 兼容桌面包（x86_64 + aarch64）。
-+# 组成：静态 musl dbx-web 后端 + GTK3/WebKitGTK 4.0 外壳 + 降级后的前端产物。
-+# 触发：手动（可只跑构建不发布）、tag `kylin-v*`。
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      publish:
-+        description: 构建完成后把产物上传到对应 tag 的 Release
-+        type: boolean
-+        default: false
-+  push:
-+    tags:
-+      - "kylin-v*"
-+
-+concurrency:
-+  group: kylin-compat-${{ github.ref }}
-+  cancel-in-progress: true
-+
-+permissions:
-+  contents: write
-+  actions: read
-+
-+jobs:
-+  web-dist:
-+    runs-on: ubuntu-22.04
-+    steps:
-+      - uses: actions/checkout@v5
-+
-+      - uses: pnpm/action-setup@v6
-+      - uses: actions/setup-node@v6
-+        with:
-+          node-version: 22
-+          cache: pnpm
-+
-+      - name: Install frontend dependencies
-+        run: pnpm install --frozen-lockfile
-+
-+      - name: Test Kylin version and update bridge
-+        run: node --test scripts/kylin/*.test.mjs compat/kylin/shell/tests/*.test.mjs
-+
-+      - name: Apply shell source patches (fail-closed)
-+        run: node scripts/kylin/patch-web-source.mjs
-+
-+      - name: Build frontend for WebKitGTK 4.0 (ES2020 / Safari 15.4)
-+        run: pnpm exec vite build --config apps/desktop/vite.kylin.config.ts
-+
-+      - name: Downgrade produced assets (color-mix / media range)
-+        run: node scripts/kylin/patch-web-assets.mjs --dir dist-kylin
-+
-+      - name: Inject ES2023 shims into index.html
-+        run: node scripts/kylin/inject-web-polyfill.mjs --dir dist-kylin
-+
-+      - name: Gate frontend for JSC 2.38
-+        run: node scripts/kylin/verify-web-compat.mjs --dir dist-kylin
-+
-+      - name: Upload frontend bundle
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: dbx-kylin-dist
-+          path: dist-kylin
-+          if-no-files-found: error
-+          retention-days: 7
-+
-+  web-static:
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - runner: ubuntu-22.04
-+            target: x86_64-unknown-linux-musl
-+            arch: amd64
-+            rustflags: "-C target-feature=+crt-static"
-+          - runner: ubuntu-24.04-arm
-+            target: aarch64-unknown-linux-musl
-+            arch: aarch64
-+            rustflags: "-C target-feature=+crt-static -C link-arg=-z -C link-arg=max-page-size=65536"
-+    runs-on: ${{ matrix.runner }}
-+    env:
-+      CARGO_INCREMENTAL: "0"
-+    steps:
-+      - uses: actions/checkout@v5
-+
-+      - uses: dtolnay/rust-toolchain@1.97.1
-+        with:
-+          targets: ${{ matrix.target }}
-+
-+      - name: Install cargo-zigbuild
-+        run: pip3 install cargo-zigbuild
-+
-+      - name: Rust cache
-+        uses: swatinem/rust-cache@v2
-+        with:
-+          workspaces: "./ -> target"
-+          shared-key: kylin-web-static-${{ matrix.target }}
-+          cache-on-failure: true
-+
-+      - name: Build static dbx-web (musl)
-+        env:
-+          RUSTFLAGS: ${{ matrix.rustflags }}
-+        run: |
-+          cargo zigbuild --release -p dbx-web --target ${{ matrix.target }} \
-+            --no-default-features --features "duckdb-sidecar,dynamodb,mq-admin,dbx-core/sqlite-bundled"
-+
-+      - name: Verify the binary is fully static
-+        run: |
-+          set -euo pipefail
-+          bin="target/${{ matrix.target }}/release/dbx-web"
-+          if readelf -l "$bin" | grep -q 'Requesting program interpreter'; then
-+            echo "dbx-web is not fully static: ELF has a program interpreter" >&2
-+            exit 1
-+          fi
-+          if readelf -d "$bin" | grep -q 'Shared library:'; then
-+            echo "dbx-web is not fully static: dynamic shared library deps" >&2
-+            exit 1
-+          fi
-+          mkdir -p out
-+          cp "$bin" out/dbx-web-bin
-+          ls -lh out/dbx-web-bin
-+
-+      - name: Upload backend runtime
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: dbx-web-bin-${{ matrix.arch }}
-+          path: out/dbx-web-bin
-+          if-no-files-found: error
-+          retention-days: 7
-+
-+  shell:
-+    uses: ./.github/workflows/kylin-shell.yml
-+
-+  package:
-+    needs: [web-dist, web-static, shell]
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - arch: amd64
-+            runner: ubuntu-22.04
-+          - arch: aarch64
-+            runner: ubuntu-24.04-arm
-+    runs-on: ${{ matrix.runner }}
-+    steps:
-+      - uses: actions/checkout@v5
-+
-+      - name: Download artifacts
-+        uses: actions/download-artifact@v5
-+        with:
-+          path: artifacts
-+
-+      - name: Resolve version
-+        id: version
-+        run: |
-+          version=$(bash compat/kylin/version.sh)
-+          echo "value=$version" >> "$GITHUB_OUTPUT"
-+
-+      - name: Assemble package
-+        env:
-+          ARCH: ${{ matrix.arch }}
-+          VERSION: ${{ steps.version.outputs.value }}
-+        run: |
-+          set -euo pipefail
-+          command -v dpkg-deb
-+          bash compat/kylin/package.sh \
-+            --version "$VE
-```
-
-**File**: `.github/workflows/kylin-shell.yml` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+name: Kylin shell
-+
-+# 只编译 GTK3 + WebKitGTK 4.0 外壳（不产出安装包），用于快速迭代。
-+# 容器固定 debian:bullseye（glibc 2.31）内构建，双架构各自原生编译，不交叉、不走 QEMU。
-+on:
-+  workflow_dispatch:
-+  push:
-+    branches:
-+      - "feat/kylin-*"
-+  workflow_call:
-+
-+jobs:
-+  build:
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - arch: amd64
-+            runner: ubuntu-22.04
-+          - arch: aarch64
-+            runner: ubuntu-24.04-arm
-+    runs-on: ${{ matrix.runner }}
-+    steps:
-+      - uses: actions/checkout@v5
-+
-+      - name: Build shell inside debian:bullseye (glibc 2.31)
-+        run: bash compat/kylin/build-shell.sh ${{ matrix.arch }} out/dbx-desktop
-+
-+      - name: Upload shell binary
-+        uses: actions/upload-artifact@v4
-+        with:
-+          name: dbx-desktop-${{ matrix.arch }}
-+          path: out/dbx-desktop
-+          if-no-files-found: error
-+          retention-days: 7
-```
-
-**File**: `.gitignore` (modified, +3/-0)
-```diff
-@@ -111,4 +111,7 @@ dbx-devtest-connections.json
- # Real database integration credentials (see docs/TEST_ENVIRONMENTS.md)
- /docs/TEST_ENVIRONMENTS.md
- .wrangler/
-+
-+# Kylin 兼容构建产物
-+dist-kylin/
- spark-paimon-merge.bundle
-```
-
-**File**: `apps/desktop/src/components/config/DriverStoreDialog.vue` (modified, +28/-45)
-```diff
-@@ -14,6 +14,7 @@ import DriverStoreAgentRow from "@/components/config/DriverStoreAgentRow.vue";
- import AgentOfflineExportDialog from "@/components/config/AgentOfflineExportDialog.vue";
- import { useToast } from "@/composables/useToast";
- import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
-+import { createBrowserFilePicker } from "@/lib/common/browserFilePicker";
- import { uuid } from "@/lib/common/utils";
- import { countAvailableDriverUpdates } from "@/lib/connection/agentDriverUpdateBadge";
- import type { JdbcDriverInfo, JdbcLocalBundleInfo, JdbcMavenBundleInfo, JdbcPluginStatus } from "@/types/database";
-@@ -694,41 +695,14 @@ async function exportOfflinePackage(driverKeys: string[], includeJres = true) {
- }
- 
- function chooseWebOfflineZip(): Promise<File | null> {
--  return new Promise((resolve) => {
--    const input = document.createElement("input");
--    input.type = "file";
--    input.accept = ".zip,.tar.zst";
--    input.onchange = () => resolve(input.files?.[0] ?? null);
--    input.click();
--  });
-+  return chooseWebFile(".zip,.tar.zst");
- }
- 
--function chooseWebFiles(accept: string, multiple: boolean): Promise<File[] | null> {
--  return new Promise((resolve) => {
--    const input = document.createElement("input");
--    input.type = "file";
--    input.accept = accept;
--    input.multiple = multiple;
--    input.onchange = () => {
--      const files = input.files;
--      if (!files || files.length === 0) {
--        resolve(null);
--        return;
--      }
--      resolve(Array.from(files));
--    };
--    input.click();
--  });
--}
-+const driverPicker = createBrowserFilePicker();
- 
--function chooseWebFile(accept: string): Promise<File | null> {
--  return new Promise((resolve) => {
--    const input = document.createElement("input");
--    input.type = "file";
--    input.accept = accept;
--    input.onchange = () => resolve(input.files?.[0] ?? null);
--    input.click();
--  });
-+async function chooseWebFile(accept: string): Promise<File | null> {
-+  const [file] = await driverPicker.pick(accept);
-+  return file ?? null;
- }
- 
- async function importOfflineZip() {
-@@ -790,14 +764,26 @@ async function importDriverFile(driver: AgentDriverInfo) {
-     await importJdbcDrivers();
-     return;
-   }
--  const blockers = await api.checkAgentUpdateBlockers([dbType]);
--  if (blockers.length > 0) {
--    toast(t("driverStore.driverUpdateBlocked", { labels: driverUpdateBlockedMessage(blockers) }));
--    return;
--  }
-   const label = driverLabel(dbType);
-   const requiresJavaRuntime = driverRequiresJavaRuntime(driver);
-   const isWindows = navigator.userAgent.toLowerCase().includes("windows");
-+  let webFile: File | null = null;
-+  try {
-+    if (isWeb) {
-+      // WebKitGTK drops user activation across the blocker request. Pick
-+      // synchronously, then check immediately before uploading the file.
-+      webFile = await chooseWebFile(webDriverImportAccept(requiresJavaRuntime, isWindows));
-+      if (!webFile || agentPackageBusy.value) return;
-+    }
-+    const blockers = await api.checkAgentUpdateBlockers([dbType]);
-+    if (blockers.length > 0) {
-+      toast(t("driverStore.driverUpdateBlocked", { labels: driverUpdateBlockedMessage(blockers) }));
-+      return;
-+    }
-+  } catch (e: any) {
-+    toast(t("driverStore.driverImportFailed", { label, error: backendError(e) }));
-+    return;
-+  }
-   const installSelectedFile = async (selected: string | File) => {
-     if (isOfflineDriverPackage(selected)) {
-       activeAgentOperationId.value = uuid();
-@@ -828,12 +814,8 @@ async function importDriverFile(driver: AgentDriverInfo) {
-       importingDriver.value = null;
+@@ -184,8 +184,39 @@ impl PoolKind {
      }
-   };
--  if (isWeb) {
--    // Native release assets have no extension on macOS/Linux, so do not apply
--    // a browser accept filter that would make the correct file unselectable.
--    const file = await chooseWebFile(webDriverImportAccept(requiresJavaRuntime, isWindows));
--    if (!file) return;
--    await runSelectedFileImport(file);
-+  if (webFile) {
-+    await runSelectedFileImport(webFile);
-     return;
-   }
-   const { open } = await import("@tauri-apps/plugin-dialog");
-@@ -1371,8 +1353,8 @@ async function importJdbcDriverPaths(paths: string[]) {
+ }
  
- async function importJdbcDrivers() {
-   if (isWeb) {
--    const files = await chooseWebFiles(".jar", true);
--    if (!files || !files.length) return;
-+    const files = await driverPicker.pick(".jar", true);
-+    if (!files.length) return;
-     try {
-       jdbcDrivers.value = await api.importJdbcDrivers(files);
-       jdbcLocalBundles.value = await api.listJdbcLocalBundles();
-@@ -1504,6 +1486,7 @@ onMounted(async () => {
- });
- 
- onUnmounted(() => {
-+  driverPicker.cancel();
-   window.removeEventListener(COMPONENT_DRIVER_UPDATES_CHANGED_EVENT, handleComponentDriverUpdatesChanged);
-   unlisten?.();
-   stopDriverRuntimePolling();
-```
-
-**File**: `apps/desktop/src/components/structure/StructureCellPopup.vue` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+<script setup lang="ts">
-+import { ref } from "vue";
-+import { DropdownMenu, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-+import { Popover, PopoverTrigger } from "@/components/ui/popover";
-+
-+const props = defineProps<{ menu?: boolean; defer: boolean }>();
-+// Keep the real trigger mounted after first use so Reka can restore focus on close.
-+const mounted = ref(!props.defer);
-+const open = ref(false);
-+
-+function activate(event: MouseEvent | KeyboardEvent) {
-+  if (event.defaultPrevented) return;
-+  if (event instanceof KeyboardEvent) {
-+    if (!props.menu || event.key !== "ArrowDown") return;
-+    event.preventDefault();
-+  } else if (props.menu && (event.ctrlKey || event.button !== 0)) return;
-+  mounted.value = true;
-+  open.value = true;
++/// One marker per tab pool generation. The checkout and its logical session
++/// share it, so detaching a pool cannot erase evidence of a lost transaction
++/// or let late cleanup from an old checkout modify the replacement.
++#[derive(Debug)]
++pub(crate) struct MysqlTransactionMarker {
++    preserved: Arc<AtomicBool>,
++    // Held until settlement or cancellation. The session keeps only a weak
++    // reference, so abandoning a query cannot permanently block the tab.
++    pending: Option<Arc<()>>,
 +}
-+</script>
 +
-+<template>
-+  <slot v-if="!mounted" name="trigger" :attrs="{ 'aria-haspopup': menu ? 'menu' : 'dialog', 'aria-expanded': false, onClick: activate, onKeydown: activate }" />
-+  <component :is="menu ? DropdownMenu : Popover" v-else v-model:open="open">
-+    <component :is="menu ? DropdownMenuTrigger : PopoverTrigger" as-child>
-+      <slot name="trigger" :attrs="{}" />
-+    </component>
-+    <slot />
-+  </component>
-+</template>
-```
-
-**File**: `apps/desktop/src/components/structure/TableStructureEditor.vue` (modified, +20/-13)
-```diff
-@@ -15,6 +15,7 @@ import { exactOracleTriggerMetadata, oracleTriggerReadOptions } from "@/lib/data
- import { executeOracleTriggerStructurePlan, readOracleTriggerSource, verifyOracleTriggerDeletion, type OracleTriggerExecutionResult, type OracleTriggerSnapshot, type OracleTriggerTarget } from "@/lib/database/oracleTriggerPlan";
- import { prepareOracleTriggerStructurePlan, reconcileOracleTriggerStructureDraft, type OracleTriggerStructurePlan } from "@/lib/database/oracleTriggerStructurePlan";
- import { inspectExactOracleTriggerSource } from "@/lib/table/objectSourceLoad";
-+import StructureCellPopup from "./StructureCellPopup.vue";
- import StructureColumnFilterPopover from "./StructureColumnFilterPopover.vue";
- import StructureIndexColumnPicker from "./StructureIndexColumnPicker.vue";
- import TableColumnPasteDialog from "./TableColumnPasteDialog.vue";
-@@ -80,7 +81,7 @@ import {
-   UserRound,
-   X,
- } from "@lucide/vue";
--import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-+import { DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
- import { RovingFocusGroup, RovingFocusItem } from "reka-ui";
- import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
- import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-@@ -281,6 +282,7 @@ const historyStore = useHistoryStore();
- const settingsStore = useSettingsStore();
- const { toast } = useToast();
- const rootRef = ref<HTMLElement>();
-+const embeddedShell = typeof window !== "undefined" && !!(window as Window & { __DBX_EMBEDDED_SHELL__?: boolean }).__DBX_EMBEDDED_SHELL__;
- const useColumnVirtualFlowMode = isTauriRuntime() && isMacOS();
- type StructureScrollerRef =
-   | HTMLElement
-@@ -1472,8 +1474,10 @@ const STRUCTURE_COLUMNS_WIDTHS_STORAGE_KEY = "dbx-structure-editor-column-widths
- const STRUCTURE_INDEX_COLUMNS_WIDTHS_STORAGE_KEY = "dbx-structure-editor-index-column-widths";
- const STRUCTURE_SQL_PREVIEW_COLLAPSED_STORAGE_KEY = "dbx-structure-editor-sql-preview-collapsed";
- const FIELD_SHORTCUT_TOOLTIP_DELAY_MS = 500;
--const STRUCTURE_COLUMN_VIRTUAL_BUFFER_PX = 320;
--const STRUCTURE_COLUMN_VIRTUAL_PRERENDER_ROWS = 24;
-+// WebKitGTK pays for every mounted control, including off-screen rows. Let
-+// the scroller measure tall viewports instead of always constructing 24 rows.
-+const STRUCTURE_COLUMN_VIRTUAL_BUFFER_PX = embeddedShell ? 144 : 320;
-+const STRUCTURE_COLUMN_VIRTUAL_PRERENDER_ROWS = embeddedShell ? 12 : 24;
- const STRUCTURE_COLUMN_SCROLL_INTERACTION_DELAY_MS = 120;
- const STRUCTURE_SCROLL_DRAFT_SYNC_DELAY_MS = 180;
- const STRUCTURE_COLUMN_WIDTH_COUNT = 12;
-@@ -9748,6 +9752,7 @@ watch(
-                           <td :class="[structureCellClass, 'structure-column-data-type', structureDataTypeToneClass(column.dataType), structureColumnSelectionClass('type')]" :title="gaussdbMDataTypeDisplayName(column.dataType) || undefined">
-                             <SearchableSelect
-                               v-if="!isColumnTypeDisabled(column)"
-+                              :defer-popup="embeddedShell"
-                               :model-value="dataTypeBaseInputValue(databaseType, column.dataType)"
-                               :options="dataTypeOptions"
-                               :placeholder="t('structureEditor.typePlaceholder')"
-@@ -9860,29 +9865,29 @@ watch(
-                           <td v-if="columnEditorControls.defaultValue" :class="[structureCellClass, 'structure-column-default-value', structureDefaultValueToneClass(column.defaultValue, column.dataType), structureColumnSelectionClass('defaultValue')]" :title="column.defaultValue || undefined">
-                             <div class="flex min-w-0 items-center gap-1">
-                               <Input v-model="column.defaultValue" :class="[structureControlClass, 'flex-1']" :disabled="isColumnDefaultDisabled(column)" />
--                              <DropdownMenu>
--                                <DropdownMenuTrigger as-child>
--                                  <Button variant="ghost" size="icon" :class="[structureIconButtonClass, 'shrink-0']" :disabled="isColumnDefaultDisabled(column)" :aria-label="t('structureEditor.defaultValuePresets')" :title="t('structureEditor.defaultValuePresets')">
-+                              <StructureCellPopup :defer="embeddedShell" menu>
-+                                <template #trigger="{ attrs }">
-+                                  <Button v-bind="attrs" variant="ghost" size="icon" :class="[structureIconButtonClass, 'shrink-0']" :disabled="isColumnDefaultDisabled(column)" :aria-label="t('structureEditor.defaultValuePresets')" :title="t('structureEditor.defaultValuePresets')">
-                                     <ChevronDown :class="structureIconClass" />
-                                   </Button>
--                                </DropdownMenuTrigger>
-+                                </template>
-                      
-```
-
-**File**: `apps/desktop/src/components/ui/searchable-select/SearchableSelect.vue` (modified, +17/-2)
-```diff
-@@ -25,6 +25,7 @@ const props = withDefaults(
-     loadingText?: string;
-     loading?: boolean;
-     disabled?: boolean;
-+    deferPopup?: boolean;
-     allowCustom?: boolean;
-     objectKind?: ObjectIconKind;
-     triggerVariant?: ButtonVariants["variant"];
-@@ -65,14 +66,24 @@ const emit = defineEmits<{
-   "option-leave": [];
- }>();
- 
--defineSlots<{
-+const slots = defineSlots<{
-   "trigger-label"?(props: { value: string; label: string; loading: boolean }): any;
-   "option-action"?(props: { option: string; label: string }): any;
-   "option-label"?(props: { option: string; label: string }): any;
-   "custom-option-label"?(props: { value: string }): any;
- }>();
- 
- const open = ref(false);
-+// On dense grids, instantiate the floating layer only for cells that are used.
-+// Keep it alive on close for keyboard navigation and focus restoration.
-+const popupMounted = ref(!props.deferPopup || props.clearable || !!props.objectKind || !!slots["trigger-label"]);
-+watch(
-+  open,
-+  (value) => {
-+    if (value) popupMounted.value = true;
-+  },
-+  { flush: "sync" },
-+);
- const searchText = ref("");
- const searchInput = ref<InstanceType<typeof Input>>();
- const triggerButton = ref<ComponentPublicInstance | HTMLElement>();
-@@ -368,7 +379,11 @@ defineExpose({
- </script>
- 
- <template>
--  <Popover v-model:open="open">
-+  <Button v-if="!popupMounted" ref="triggerButton" type="button" aria-haspopup="dialog" aria-expanded="false" :variant="triggerVariant" :disabled="disabled" :title="selectedLabel" :class="cn('relative', triggerBaseClass, triggerClass)" @keydown="handleTriggerKeydown" @click="open = true">
-+    <span class="truncate">{{ loading ? loadingText : selectedLabel }}</span>
-+    <ChevronDown :class="cn('shrink-0 opacity-60', triggerIconClass)" />
-+  </Button>
-+  <Popover v-else v-model:open="open">
-     <PopoverTrigger as-child>
-       <!--
-         Keep the trigger Button as the outermost element: triggerClass carries the layout
-```
-
-**File**: `apps/desktop/src/lib/backend/__tests__/agentOfflineExportContract.spec.ts` (modified, +10/-0)
-```diff
-@@ -86,6 +86,16 @@ describe("offline Agent export transport contract", () => {
-     expect(driverStore.indexOf(exportButton)).toBeLessThan(driverStore.indexOf(importButton));
-   });
- 
-+  it("opens the local driver picker in the click gesture and checks blockers before uploading", () => {
-+    const handler = sourceSection(driverStore, "async function importDriverFile", "\n\nasync function reinstallJre");
-+    const pick = handler.indexOf("await chooseWebFile(");
-+    const check = handler.indexOf("await api.checkAgentUpdateBlockers(");
-+    expect(pick).toBeGreaterThan(0);
-+    expect(check).toBeGreaterThan(pick);
-+    expect(handler.indexOf("await api.importAgentDriver(")).toBeGreaterThan(check);
-+    expect(handler.indexOf("await api.importAgentsFromZip(")).toBeGreaterThan(check);
-+  });
++#[derive(Clone)]
++pub(crate) struct PoolGeneration(Arc<()>);
 +
-   it("shares one busy contract across export, import, driver, and JRE package actions", () => {
-     const busyContract = sourceSection(driverStore, "const agentPackageBusy", "\n\nasync function openOfflineExportDialog");
-     for (const dependency of ["agentImportBusy.value", "offlineExportLoading.value", "offlineExporting.value", "uninstallingDriver.value", "uninstallingJre.value", "installing.value", "preparingUpgradeAll.value", "upgradingAll.value", "reinstallingJre.value", "queuedDriverInstalls.value"]) {
++impl PoolGeneration {
++    fn owns(&self, publication: &PoolPublication) -> bool {
++        Arc::ptr_eq(&self.0, &publication.identity)
++    }
++}
++
++impl MysqlTransactionMarker {
++    pub(crate) fn is_preserved(&self) -> bool {
++        self.preserved.load(Ordering::Acquire)
++    }
++
++    pub(crate) fn set_preserved(&self, preserved: bool) {
++        self.preserved.store(preserved, Ordering::Release);
++    }
++}
++
+ #[derive(Clone)]
+ struct PoolPublication {
++    mysql_transaction: Option<Arc<AtomicBool>>,
+     oracle_connect_variant: Option<OracleConnectVariant>,
+     oracle_connect_attempt: Option<u64>,
+     identity: Arc<()>,
+@@ -194,8 +225,10 @@ struct PoolPublication {
+ }
+ 
+ impl PoolPublication {
+-    fn new() -> Self {
++    fn new(pool: &PoolKind) -> Self {
+         Self {
++            mysql_transaction: matches!(pool, PoolKind::Mysql(pool, _) if pool.is_client_session_pool())
++                .then(Arc::default),
+             identity: Arc::new(()),
+             pool_identity: Arc::new(()),
+             transport: None,
+@@ -204,6 +237,14 @@ impl PoolPublication {
+         }
+     }
+ 
++    fn owns_mysql_transaction(&self, marker: &MysqlTransactionMarker) -> bool {
++        self.mysql_transaction.as_ref().is_some_and(|flag| Arc::ptr_eq(flag, &marker.preserved))
++    }
++
++    fn has_preserved_transaction(&self) -> bool {
++        self.mysql_transaction.as_ref().is_some_and(|marker| marker.load(Ordering::Acquire))
++    }
++
+     fn is_same(&self, other: &Self) -> bool {
+         Arc::ptr_eq(&self.identity, &other.identity)
+     }
+@@ -221,6 +262,7 @@ struct PoolPublicationSnapshot {
+ 
+ struct MysqlClientSession {
+     publication: PoolPublication,
++    pending_preservation: std::sync::Weak<()>,
+     physical_connection_id: u32,
+     export_token: uuid::Uuid,
+     // None is unverified; Some("") is a verified connection without a default database.
+@@ -312,7 +354,7 @@ impl ConnectionPoolRegistry {
+         pool: PoolKind,
+         transport: Option<ConnectionTransportStamp>,
+     ) -> Option<PoolKind> {
+-        self.publications.insert(pool_key.clone(), PoolPublication::new());
++        self.publications.insert(pool_key.clone(), PoolPublication::new(&pool));
+         self.publications.get_mut(&pool_key).unwrap().transport = transport;
+         self.pools.insert(pool_key, pool)
+     }
+@@ -725,14 +767,7 @@ pub struct AppState {
+     /// to each pool publication identity so transfer steps reuse one lookup per
+     /// live pool while reconnects or replacements automatically re-probe.
+     opengauss_pool_quotes: OpenGaussPoolQuoteCache,
+-    /// Pool keys whose tab-scoped MySQL connection holds a transaction the user
+-    /// opened explicitly and DBX deliberately kept open
+-    /// (`preserve_explicit_transaction`). Keeping it here — not on the driver
+-    /// connection — makes the state die with the pool: a reconnect, a rebuilt
+-    /// pool, or a closed tab can never inherit a transaction that no longer
+-    /// exists.
+-    mysql_preserved_transactions: Arc<RwLock<HashSet<String>>>,
+-    /// Physical identity and last requested database of a logical MySQL tab.
++    /// Physical identity of each MySQL client session and its optional logical database.
+     /// Survives automatic pool eviction so a replacement cannot silently run
+     /// COMMIT or other SQL on behalf of a session whose state was lost.
+     mysql_client_sessions: RwLock<HashMap<String, MysqlClientSession>>,
+@@ -1248,13 +1283,6 @@ struct PoolRoutingControl {
+     postgres_cancel_contexts: Arc<RwLock<HashMap<String, db::postgres::PostgresCancelContext>>>,
+     greenplum_capabilities: Arc<RwLock<HashMap<String, db::greenplum::GreenplumCapabilities>>>,
+     opengauss_pool_quotes: OpenGaussPoolQuoteCache,
+-    /// The same set as [`AppState::mysql_preserved_transactions`]. Every detach
+-    /// path (including `ClientSessionPoolCleanupGuard`'s `Drop`, which never
+-    /// reaches `AppState`) has to clear the marker together with the pool:
+-    /// otherwise a pool rebuilt under the same key would read a stale
+-    /// `already_preserved` and keep a leftover transaction the way #9479
+-    /// described, even with the opt-in turned off.
+-    mysql_preserved_transactions: Arc<RwLock<HashSet<String>>>,
+     task_supervisor: TaskSupervisor,
+ }
+ 
+@@ -1420,13 +1448,11 @@ impl PoolRoutingControl {
+             let mut cancel_contexts = self.post
+```
+
+**File**: `crates/dbx-core/src/data/query_result_export.rs` (modified, +10/-2)
+```diff
+@@ -2124,8 +2124,16 @@ async fn try_export_mysql_query_result_stream(
+             return Err(MYSQL_EXPORT_SOURCE_TRANSACTION_ACTIVE.into());
+         }
+         // The script may have switched databases after this result was produced.
+-        crate::query::apply_mysql_client_session_context(state, &pool_key, &pool, &mut conn, Some(database), false)
+-            .await?;
++        crate::query::apply_mysql_client_session_context(
++            state,
++            &pool_key,
++            &pool,
++            &mut conn,
++            Some(database),
++            false,
++            false,
++        )
++        .await?;
+     } else {
+         if let Some(catalog) = catalog {
+             // The database name may exist only in this catalog. Select the catalog first, as in normal queries.
+```
+
+**File**: `crates/dbx-core/src/query/mod.rs` (modified, +168/-87)
+```diff
+@@ -44,7 +44,9 @@ use tokio_util::sync::CancellationToken;
+ 
+ use crate::agent_recovery::{RecoveryDecision, RecoveryPolicy, RecoveryScope};
+ use crate::backend_error::TransactionOutcome;
+-use crate::connection::{AppState, PoolKind, TransactionSession, TxnConnection};
++use crate::connection::{
++    AppState, MysqlTransactionMarker, PoolGeneration, PoolKind, TransactionSession, TxnConnection,
++};
+ use crate::database_capabilities;
+ use crate::db;
+ use crate::db::agent_driver::{AgentCallError, AgentErrorStage, AgentOperationOutcome};
+@@ -2258,31 +2260,23 @@ pub(crate) fn apply_mysql_client_session_context<'a>(
+     conn: &'a mut mysql_async::Conn,
+     database: Option<&'a str>,
+     may_change_database: bool,
+-) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<(), String>> + Send + 'a>> {
++    allow_preserve: bool,
++) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Option<MysqlTransactionMarker>, String>> + Send + 'a>> {
+     Box::pin(async move {
+         if pool.shared_across_tabs() || pool.is_stateless_http_tunnel() {
+             // A shared checkout or stateless tunnel has no tab-specific current database.
+             if let Some(database) = database.filter(|database| !database.is_empty()) {
+                 db::mysql::select_session_database(conn, database).await?;
+             }
+-            return Ok(());
++            return Ok(None);
+         }
+         if !pool.is_client_session_pool() {
+-            return Ok(());
+-        }
+-        let is_logical_session = {
+-            let configs = state.configs.read().await;
+-            crate::connection::config_for_pool_key(pool_key, &configs).is_some_and(|config| {
+-                config.db_type == DatabaseType::Mysql
+-                    && db::mysql::mysql_catalog_dialect(config.db_type, config.driver_profile.as_deref()).is_none()
+-                    && pool_key.starts_with(&format!("{}:session:", config.id))
+-                    && !pool_key.ends_with(":role:metadata")
+-            })
+-        };
+-        if is_logical_session {
+-            let needs_context = state
+-                .mysql_client_session_database_change(pool_key, pool, conn.id(), database.unwrap_or_default())
+-                .await?;
++            return Ok(None);
++        }
++        let logical_database = state.mysql_session_logical_database(pool_key, database).await;
++        let (needs_context, transaction) =
++            state.mysql_client_session_checkout(pool_key, pool, conn.id(), logical_database, allow_preserve).await?;
++        if logical_database.is_some() {
+             if let Some(database) = database.filter(|_| needs_context) {
+                 if database.is_empty() {
+                     let (current,): (Option<String>,) = conn
+@@ -2298,15 +2292,15 @@ pub(crate) fn apply_mysql_client_session_context<'a>(
+                 } else {
+                     db::mysql::select_session_database(conn, database).await?;
+                 }
+-                state.record_mysql_client_session_database(pool_key, pool, Some(database)).await;
++                state.record_mysql_client_session_database(pool_key, &transaction, Some(database)).await;
+             }
+             if may_change_database {
+                 // A submitted USE can change the physical session's database.
+                 // Reapply the next request's database without resetting the session.
+-                state.record_mysql_client_session_database(pool_key, pool, None).await;
++                state.record_mysql_client_session_database(pool_key, &transaction, None).await;
+             }
+         }
+-        Ok(())
++        Ok(Some(transaction))
+     })
+ }
+ 
+@@ -2323,6 +2317,12 @@ async fn apply_oceanbase_mysql_session_timeout(
+     set_oceanbase_mysql_session_timeout(conn, sql.as_deref()).await
+ }
+ 
++#[derive(Default)]
++struct MysqlStatementState {
++    generation: Option<PoolGeneration>,
++    transaction: Option<MysqlAutoCommitOutcome>,
++}
++
+ #[allow(clippy::too_many_arguments)]
+ async fn do_execute_typed(
+     state: &AppState,
+@@ -2333,8 +2333,10 @@ async fn do_execute_typed(
+     schema: Option<&str>,
+     cancel_token: Option<CancellationToken>,
+     options: QueryExecutionOptions,
+-    transaction_outcome: &mut Option<MysqlAutoCommitOutcome>,
++    mysql_state: &mut MysqlStatementState,
+ ) -> Result<db::QueryResult, QueryExecutionError> {
++    // A fallback or retry must report only its own session and transaction.
++    *mysql_state = MysqlStatementState::default();
+     crate::sql_diagnostics::debug_sql("do_execute", sql);
+     let schema = normalize_execution_schema(schema);
+     if let Some(execution_id) = options.execution_id.as_deref() {
+@@ -2361,7 +2363,7 @@ async fn do_execute_typed(
+     check_read_only_for_connection(state, pool_key, sql).await?;
+     let operation_budget = operation_budget_for_pool_key(state, pool_key, query_timeout).await;
+     let mysql_catalog_dialect = connection_mysql_catalog_dialect_for_pool_key(state, pool_key).await;
+-    let pool = state.pool_handle
+```
+
+**File**: `crates/dbx-core/tests/live_mysql_autocommit_snapshot.rs` (modified, +43/-0)
+```diff
+@@ -433,6 +433,49 @@ async fn live_mysql_lost_session_cannot_commit_on_a_replacement_connection() {
+     cleanup(&state, &config, &table, storage_path).await;
+ }
+ 
++#[tokio::test]
++#[ignore = "requires DBX_LIVE_AUTOCOMMIT_MYSQL_* pointing at an isolated writable MySQL database"]
++async fn live_mysql_tab_continues_on_a_replaced_session_pool_without_a_transaction() {
++    let config = live_config("DBX_LIVE_AUTOCOMMIT_MYSQL");
++    let (state, storage_path, table) = setup_probe(&config, "mysql-replaced-pool").await;
++    let session = "replaced-pool-tab";
++    let pool_key = format!("{}:session:{session}", config.id);
++    let before = run_in_tab(&state, &config, "information_schema", session, "SELECT CONNECTION_ID()").await;
++    assert!(state.detach_pool_by_key(&pool_key, false).await);
++    let after = run_in_tab(&state, &config, "information_schema", session, "SELECT CONNECTION_ID(), DATABASE()").await;
++    assert_ne!(session_number(&after.rows[0][0]), session_number(&before.rows[0][0]));
++    assert_eq!(after.rows[0][1].as_str(), Some("information_schema"));
++    assert!(state.detach_pool_by_key(&pool_key, false).await);
++    let batch = run_batch_in_tab(&state, &config, "information_schema", session, "SELECT DATABASE()", false).await;
++    assert_eq!(last_result(&batch).result.rows[0][0].as_str(), Some("information_schema"));
++    cleanup(&state, &config, &table, storage_path).await;
++}
++
++#[tokio::test]
++#[ignore = "requires DBX_LIVE_AUTOCOMMIT_MYSQL_* pointing at an isolated writable MySQL database"]
++async fn live_mysql_replaced_session_pool_cannot_commit_a_lost_transaction() {
++    let config = live_config("DBX_LIVE_AUTOCOMMIT_MYSQL");
++    let database = config.database.clone().unwrap();
++    let (state, storage_path, table) = setup_probe(&config, "mysql-replaced-pool-transaction").await;
++    let session = "replaced-pool-transaction-tab";
++    run_batch_in_tab(&state, &config, &database, session, &format!("BEGIN; UPDATE {table} SET v=7 WHERE id=1"), true)
++        .await;
++    assert!(state.detach_pool_by_key(&format!("{}:session:{session}", config.id), false).await);
++    let outcome = try_run_batch_in_tab(&state, &config, &database, session, "COMMIT", true, None).await;
++    let error = match outcome {
++        Err(error) => error.to_string(),
++        Ok(results) => {
++            assert!(last_result(&results).execution_error, "a new pool must not report the old commit as successful");
++            serde_json::to_string(&last_result(&results).result.rows).unwrap()
++        }
++    };
++    assert!(error.contains("MYSQL_CLIENT_SESSION_LOST"), "{error}");
++    assert_eq!(committed_value(&state, &config, &database, &table).await, 0);
++    let recovered = run_batch_in_tab(&state, &config, &database, session, "SELECT 1", false).await;
++    assert!(!last_result(&recovered).execution_error);
++    cleanup(&state, &config, &table, storage_path).await;
++}
++
+ #[tokio::test]
+ #[ignore = "requires DBX_LIVE_AUTOCOMMIT_MYSQL_* pointing at an isolated writable MySQL database"]
+ async fn live_mysql_statement_error_and_implicit_commit_follow_server_transaction_state() {
 ```
 
 ---
 
-### Incident Patch 2: `365e5303` (2026-12-19)
-**Commit Message**: fix(s3): use path-style addressing for IP endpoints
+### Incident Patch 2: `9e55debc` (2027-01-01)
+**Commit Message**: fix(security): enable credential reset for unmigrated profiles
 
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `crates/dbx-core/src/persistence/credential_reset.rs` (modified, +27/-2)
 ```diff
-@@ -2341,6 +2341,7 @@ dependencies = [
-  "tokio",
-  "tokio-postgres",
-  "tokio-util",
-+ "url",
-  "uuid",
-  "webpki-roots 0.26.11",
-  "windows-sys 0.61.2",
-```
-
-**File**: `agents/drivers/duckdb-2/Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1319,6 +1319,7 @@ dependencies = [
-  "tokio",
-  "tokio-postgres",
-  "tokio-util",
-+ "url",
-  "uuid",
-  "webpki-roots 0.26.11",
-  "windows-sys 0.61.2",
-```
-
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1328,6 +1328,7 @@ dependencies = [
-  "tokio",
-  "tokio-postgres",
-  "tokio-util",
-+ "url",
-  "uuid",
-  "webpki-roots 0.26.11",
-  "windows-sys 0.61.2",
-```
-
-**File**: `crates/dbx-core/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -59,6 +59,7 @@ redis = { version = "1.7.1", features = ["tokio-comp", "tls-rustls", "tls-rustls
- rustls = { version = "0.23", features = ["aws-lc-rs"] }
- rustls-pemfile = "2.2"
- reqwest = { version = "0.12", default-features = false, features = ["cookies", "json", "stream", "rustls-tls", "socks"] }
-+url = "2"
- prometheus-parse = "=0.2.5"
- futures = "0.3"
- mongodb = { version = "3.2.5", features = ["socks5-proxy"] }
-```
-
-**File**: `crates/dbx-core/src/persistence/cloud_sync/s3.rs` (modified, +20/-1)
-```diff
-@@ -243,7 +243,11 @@ impl S3Client {
- 
-     fn url(&self, object_key: Option<&str>) -> Result<Url, String> {
-         let bucket = &self.config.bucket;
--        let path_style = self.config.force_path_style || !virtual_host_compatible_bucket(bucket);
-+        // A bucket prefix cannot be prepended to an IP literal host: Url
-+        // rejects `bucket.192.0.2.1` as an invalid IPv4 address. IP endpoints
-+        // (RustFS, MinIO without virtual hosting) must be addressed path-style.
-+        let endpoint_is_ip = matches!(self.endpoint.host(), Some(url::Host::Ipv4(_) | url::Host::Ipv6(_)));
-+        let path_style = self.config.force_path_style || endpoint_is_ip || !virtual_host_compatible_bucket(bucket);
-         let mut url = self.endpoint.clone();
-         if !path_style {
-             let host = url.host_str().ok_or_else(|| "S3 endpoint must include a host".to_string())?;
-@@ -552,6 +556,21 @@ mod tests {
-         assert_eq!(dotted.url(None).unwrap().as_str(), "https://s3.example.com/base/my.bucket");
+@@ -56,6 +56,10 @@ impl Storage {
+         let supported = cfg!(target_os = "windows");
+         #[cfg(test)]
+         let supported = supported || matches!(self.secret_key_policy, SecretKeyPolicy::TestDataDir);
++        // `NotRequired` is terminal like `Succeeded`: a profile with no legacy
++        // data can still hold ciphertext written by an earlier run whose key is
++        // now gone (#18353), and blocking reset there leaves no recovery path.
++        let reset_eligible_state = matches!(status.state, MigrationState::Succeeded | MigrationState::NotRequired);
+         let reason = if !supported || !self.desktop_credential_recovery || !self.secret_key_creation_allowed {
+             Some("CREDENTIAL_RESET_UNSUPPORTED")
+         } else if std::env::var_os("DBX_SECRET_KEY").is_some()
+@@ -65,7 +69,7 @@ impl Storage {
+             Some("CREDENTIAL_RESET_EXTERNAL_KEY")
+         } else if matches!(self.secret_key_policy, SecretKeyPolicy::PlatformDefault) && !cfg!(feature = "os-keyring") {
+             Some("CREDENTIAL_RESET_UNSUPPORTED")
+-        } else if status.state != MigrationState::Succeeded
++        } else if !reset_eligible_state
+             || status.needs_migration
+             || !status.key_recovery_required
+             || status.encrypted_record_count == 0
+@@ -189,7 +193,7 @@ impl Storage {
+             .map_err(|_| CredentialResetFailure::new("CREDENTIAL_RESET_BACKUP_FAILED", "backup", Some(&backup)))?;
+         let manifest = backup.join("reset.json");
+         let manifest_data = serde_json::json!({"operation": "credential-reset", "version": 1,
+-            "encryptedRecordCount": confirmation.count, "migrationState": "succeeded",
++            "encryptedRecordCount": confirmation.count, "migrationState": status.state,
+             "note": "Pre-reset snapshot; original key is still required to decrypt old credentials."});
+         {
+             use std::io::Write;
+@@ -507,6 +511,27 @@ mod tests {
+             assert!(storage.prepare_credential_reset().await.is_err());
+         }
      }
- 
-+    #[test]
-+    fn ip_endpoints_use_path_style_without_force_path_style() {
-+        // Prefixing an IP literal with a bucket name is not a valid host:
-+        // `dbx-backup.192.168.1.10` fails to parse as an IPv4 address.
-+        let ipv4 = client(config(Some("http://192.168.1.10:9000"), "dbx-backup", false));
-+        assert_eq!(ipv4.url(None).unwrap().as_str(), "http://192.168.1.10:9000/dbx-backup");
-+        assert_eq!(
-+            ipv4.url(Some("DBX/sync/snapshot.json")).unwrap().as_str(),
-+            "http://192.168.1.10:9000/dbx-backup/DBX/sync/snapshot.json"
-+        );
++    #[tokio::test]
++    async fn credential_reset_accepts_not_required_store_with_missing_key() {
++        let (_dir, storage) = missing_key_storage().await;
++        storage.set_migration_state(MigrationState::NotRequired, None, None, None, None).await.unwrap();
++        let status = storage.inspect_data_migration().await.unwrap();
++        assert_eq!(status.state, MigrationState::NotRequired);
++        assert!(status.key_recovery_required);
++        assert_eq!(status.error_code.as_deref(), Some("ENCRYPTED_DATA_KEY_MISSING"));
++        assert!(status.credential_reset_allowed, "blocked: {:?}", status.credential_reset_blocked_reason);
++        let prep = storage.prepare_credential_reset().await.unwrap();
++        assert_eq!(prep.encrypted_record_count, 2);
 +
-+        let ipv6 = client(config(Some("http://[::1]:9000"), "dbx-backup", false));
-+        assert_eq!(ipv6.url(None).unwrap().as_str(), "http://[::1]:9000/dbx-backup");
++        let report = storage.reset_credentials(prep.confirmation_token, true).await.unwrap();
++        assert_eq!(report.state, MigrationState::NotRequired);
++        assert_eq!(report.cleared_record_count, 2);
++        assert!(storage.inspect_data_migration().await.unwrap().is_ready());
++        let manifest = std::fs::read(Path::new(&report.backup_path).join("reset.json")).unwrap();
++        let manifest: serde_json::Value = serde_json::from_slice(&manifest).unwrap();
++        assert_eq!(manifest["migrationState"], "not_required");
++    }
++
+     #[tokio::test]
+     async fn credential_reset_preserves_completed_migration_with_running_backup() {
+         let dir = tempfile::tempdir().unwrap();
+```
+
+---
+
+### Incident Patch 3: `f9b45731` (2027-01-01)
+**Commit Message**: fix(consul): take locks, save intentions and read every list
+
+**File**: `apps/desktop/src/components/consul/ConsulHealth.vue` (modified, +1/-1)
+```diff
+@@ -652,7 +652,7 @@ defineExpose({ refresh: () => (void load(), true) });
+           </div>
+         </div>
+         <div class="flex shrink-0 items-center justify-end gap-0.5 border-t pt-2 lg:border-l lg:border-t-0 lg:pl-3 lg:pt-0">
+-          <template v-if="check.Definition?.TTL"
++          <template v-if="checkType(check) === 'ttl'"
+             ><Button size="icon" variant="ghost" class="h-7 w-7 text-emerald-600" :disabled="!canAgentWrite" :title="t('consul.ui.ttlPass')" @click="updateTtl(check.CheckID, 'passing')"><CircleCheck class="h-3.5 w-3.5" /></Button
+             ><Button size="icon" variant="ghost" class="h-7 w-7 text-amber-600" :disabled="!canAgentWrite" :title="t('consul.ui.ttlWarn')" @click="updateTtl(check.CheckID, 'warning')"><TriangleAlert class="h-3.5 w-3.5" /></Button
+             ><Button size="icon" variant="ghost" class="h-7 w-7 text-destructive" :disabled="!canAgentWrite" :title="t('consul.ui.ttlFail')" @click="updateTtl(check.CheckID, 'critical')"><CircleX class="h-3.5 w-3.5" /></Button
+```
+
+**File**: `apps/desktop/src/components/consul/ConsulMesh.vue` (modified, +16/-3)
+```diff
+@@ -129,9 +129,22 @@ function openConfig(item?: ConsulConfigEntry) {
+   editorJson.value = JSON.stringify(item?.raw || { Kind: configKind.value, Name: "" }, null, 2);
+   editorOpen.value = true;
+ }
++function exactIntentionTarget(item: ConsulIntention, source: string, destination: string) {
++  return {
++    source,
++    destination,
++    sourceNamespace: item.SourceNamespace,
++    destinationNamespace: item.DestinationNamespace,
++    sourcePartition: item.SourcePartition,
++    destinationPartition: item.DestinationPartition,
++  };
++}
++function intentionKey(item: ConsulIntention): string {
++  return item.ID || JSON.stringify([item.SourcePartition, item.SourceNamespace, item.SourceName, item.DestinationPartition, item.DestinationNamespace, item.DestinationName]);
++}
+ async function openIntention(item?: ConsulIntention) {
+   let value = item;
+-  if (item && !item.ID && item.SourceName && item.DestinationName) value = await api.consulMeshIntentionGetExact(props.connectionId, { source: item.SourceName, destination: item.DestinationName });
++  if (item && !item.ID && item.SourceName && item.DestinationName) value = await api.consulMeshIntentionGetExact(props.connectionId, exactIntentionTarget(item, item.SourceName, item.DestinationName));
+   editorMode.value = "intention";
+   editorOriginalJson.value = value ? JSON.stringify(value, null, 2) : "";
+   editorJson.value = JSON.stringify(value || { SourceName: "", DestinationName: "", Action: "allow", Permissions: [] }, null, 2);
+@@ -189,7 +202,7 @@ async function removeIntention(item: ConsulIntention) {
+     await api.consulMeshIntentionDelete(props.connectionId, item.ID);
+   } else if (item.SourceName && item.DestinationName) {
+     if (!confirm(t("consul.ui.deleteIntentionExact", { source: item.SourceName, destination: item.DestinationName }))) return;
+-    await api.consulMeshIntentionDeleteExact(props.connectionId, { source: item.SourceName, destination: item.DestinationName });
++    await api.consulMeshIntentionDeleteExact(props.connectionId, exactIntentionTarget(item, item.SourceName, item.DestinationName));
+   } else return;
+   await load();
+ }
+@@ -329,7 +342,7 @@ defineExpose({
+       </div>
+       <div v-if="intentionMatches.length" class="mb-3 border bg-muted/20 p-2 text-xs">{{ t("consul.ui.matchedIntentions", { count: intentionMatches.length }) }}</div>
+       <div class="divide-y border">
+-        <div v-for="item in intentionMatches.length ? intentionMatches : intentions" :key="item.ID || `${item.SourceName}:${item.DestinationName}`" class="flex min-h-12 items-center gap-3 px-3 py-2">
++        <div v-for="item in intentionMatches.length ? intentionMatches : intentions" :key="intentionKey(item)" class="flex min-h-12 items-center gap-3 px-3 py-2">
+           <div class="min-w-0 flex-1">
+             <div class="text-sm font-medium">{{ item.SourceName }} → {{ item.DestinationName }}</div>
+             <div class="text-xs text-muted-foreground">
+```
+
+**File**: `apps/desktop/src/components/consul/__tests__/ConsulHealth.component.spec.ts` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++// @vitest-environment happy-dom
++import { expect, it, onTestFinished, vi } from "vitest";
++import { createApp } from "vue";
++import { createPinia } from "pinia";
++import { createI18n } from "vue-i18n";
++import ConsulHealth from "../ConsulHealth.vue";
++
++const check = (CheckID: string, Type: string) => ({ CheckID, Name: CheckID, Type, Node: "node", Status: "critical", ServiceTags: [], Definition: {} });
++
++vi.mock("@/stores/connectionStore", () => ({ useConnectionStore: () => ({ getConfig: () => undefined }) }));
++vi.mock("@/lib/backend/api", () => ({
++  consulHealthState: () => Promise.resolve({ items: [] }),
++  consulAgentSelf: () => Promise.resolve({ node: "node" }),
++  consulAgentChecks: () => Promise.resolve({ beat: check("beat", "ttl"), web: check("web", "http") }),
++  consulCancelBlocking: () => Promise.resolve(true),
++}));
++
++it("offers to report the state of a TTL check, which an agent names only by its type", async () => {
++  const host = document.createElement("div");
++  const app = createApp(ConsulHealth, { connectionId: "c" });
++  app.use(createPinia());
++  app.use(createI18n({ legacy: false, locale: "en", missingWarn: false, fallbackWarn: false, messages: { en: {} } }));
++  app.mount(host);
++  onTestFinished(() => app.unmount());
++
++  await vi.waitFor(() => expect(host.textContent).toContain("beat"));
++  expect(host.textContent).toContain("web");
++  for (const title of ["ttlPass", "ttlWarn", "ttlFail"]) expect(host.querySelectorAll(`[title="consul.ui.${title}"]`)).toHaveLength(1);
++});
+```
+
+**File**: `apps/desktop/src/lib/backend/__tests__/consulCoreEndpointContract.spec.ts` (modified, +8/-3)
+```diff
+@@ -111,15 +111,15 @@ function source(file: string): string {
+ }
+ 
+ const methodScopeSnapshot = {
+-  "kv.rs": [4, 3, 0, 1, 4, 4],
++  "kv.rs": [4, 1, 0, 1, 4, 3],
+   "txn.rs": [0, 1, 0, 0, 0, 1],
+   "blocking.rs": [2, 0, 0, 0, 2, 0],
+   "status.rs": [2, 0, 0, 0, 0, 0],
+   "catalog.rs": [2, 0, 0, 0, 5, 0],
+   "health.rs": [0, 0, 0, 0, 4, 0],
+   "agent.rs": [6, 2, 0, 0, 3, 2],
+   "session.rs": [1, 3, 0, 0, 3, 3],
+-  "acl.rs": [9, 3, 0, 1, 9, 3],
++  "acl.rs": [10, 3, 0, 1, 10, 3],
+   "enterprise.rs": [5, 2, 0, 1, 3, 2],
+   "mesh/config_entries.rs": [2, 1, 0, 1, 2, 2],
+   "mesh/intentions.rs": [6, 1, 0, 2, 6, 3],
+@@ -150,6 +150,11 @@ describe("Consul Core endpoint contract", () => {
+     }
+   });
+ 
++  it("takes and releases locks in a transaction, which is a PUT with write scope", () => {
++    expect(source("kv.rs")).toContain("self.txn(ConsulTxnRequest { operations: vec![check, change] })");
++    expect(source("txn.rs")).toMatch(/async fn txn\([\s\S]*?append_scope\(&mut url, false\);\s*let response = self\.send\(Method::PUT, url/);
++  });
++
+   it("centralizes scoped requests and ACL token headers", () => {
+     const client = source("client.rs");
+     expect(client).toContain("self.append_scope(&mut url, read);");
+@@ -189,7 +194,7 @@ describe("Consul Core endpoint contract", () => {
+         count(/Method::POST/g),
+         count(/Method::DELETE/g),
+         count(/(?:request_json|send_json)\([^;]*?true/g) + count(/append_scope\(&mut url, true/g) + count(/read_list\(/g),
+-        count(/(?:request_json|send_json)\([^;]*?false/g) + count(/append_scope\(&mut url, false/g) + count(/request_json_unscoped\(/g),
++        count(/(?:request_json|send_json)\([^;]*?false/g) + count(/append_scope\(&mut url, false/g) + count(/request_json_unscoped\(/g) + count(/self\.txn\(/g),
+       ]).toEqual(expected);
+     }
+   });
+```
+
+**File**: `apps/desktop/src/types/consul.ts` (modified, +6/-1)
+```diff
+@@ -788,6 +788,7 @@ export interface ConsulAclBindingRule {
+ export interface ConsulAclTemplatedPolicy {
+   TemplateName?: string;
+   Schema?: unknown;
++  Template?: string;
+ }
+ export type ConsulAclList =
+   | { kind: "token"; items: ConsulAclToken[] }
+@@ -892,6 +893,10 @@ export interface ConsulIntentionMatchRequest {
+ export interface ConsulIntentionExactRequest {
+   source: string;
+   destination: string;
++  sourceNamespace?: string;
++  destinationNamespace?: string;
++  sourcePartition?: string;
++  destinationPartition?: string;
+ }
+ export interface ConsulIntentionCheckRequest {
+   source: string;
+@@ -940,5 +945,5 @@ export interface ConsulExportedService {
+   Service?: string;
+   Namespace?: string;
+   Partition?: string;
+-  Consumers?: unknown[];
++  Consumers?: { Peers?: string[]; Partitions?: string[] };
+ }
+```
+
+**File**: `crates/dbx-core/src/admin/consul/acl.rs` (modified, +35/-16)
+```diff
+@@ -1,3 +1,4 @@
++use std::collections::BTreeMap;
+ use std::fmt;
+ 
+ use reqwest::Method;
+@@ -52,15 +53,15 @@ pub struct ConsulAclToken {
+     pub local: bool,
+     #[serde(default)]
+     pub auth_method: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub policies: Vec<ConsulAclLink>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub roles: Vec<ConsulAclLink>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_identities: Vec<serde_json::Value>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub node_identities: Vec<serde_json::Value>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub templated_policies: Vec<serde_json::Value>,
+     #[serde(default)]
+     pub create_index: u64,
+@@ -79,7 +80,7 @@ pub struct ConsulAclPolicy {
+     pub description: String,
+     #[serde(default)]
+     pub rules: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub datacenters: Vec<String>,
+     #[serde(default)]
+     pub create_index: u64,
+@@ -96,13 +97,13 @@ pub struct ConsulAclRole {
+     pub name: String,
+     #[serde(default)]
+     pub description: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub policies: Vec<ConsulAclLink>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_identities: Vec<serde_json::Value>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub node_identities: Vec<serde_json::Value>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub templated_policies: Vec<serde_json::Value>,
+     #[serde(default)]
+     pub create_index: u64,
+@@ -170,6 +171,8 @@ pub struct ConsulAclTemplatedPolicy {
+     pub template_name: String,
+     #[serde(default)]
+     pub schema: serde_json::Value,
++    #[serde(default)]
++    pub template: String,
+ }
+ 
+ #[derive(Clone, Serialize, Deserialize)]
+@@ -268,9 +271,9 @@ pub async fn consul_acl_list_core(
+         ConsulAclKind::BindingRule => {
+             Ok(ConsulAclList::BindingRule(list(&client, "/v1/acl/binding-rules", "list ACL binding rules").await?))
+         }
+-        ConsulAclKind::TemplatedPolicy => Ok(ConsulAclList::TemplatedPolicy(
+-            list(&client, "/v1/acl/templated-policies", "list ACL templated policies").await?,
+-        )),
++        ConsulAclKind::TemplatedPolicy => {
++            Ok(ConsulAclList::TemplatedPolicy(templated_policies(&client).await?.into_values().collect()))
++        }
+     }
+ }
+ 
+@@ -282,10 +285,9 @@ pub async fn consul_acl_get_core(
+ ) -> Result<ConsulAclItem, String> {
+     let client = client_for_state(state, connection_id).await?;
+     if kind == ConsulAclKind::TemplatedPolicy {
+-        return list::<ConsulAclTemplatedPolicy>(&client, "/v1/acl/templated-policies", "list ACL templated policies")
++        return templated_policies(&client)
+             .await?
+-            .into_iter()
+-            .find(|policy| policy.template_name == id)
++            .remove(id)
+             .map(ConsulAclItem::TemplatedPolicy)
+             .ok_or_else(|| "CONSUL_ACL_NOT_FOUND: Templated policy not found".to_string());
+     }
+@@ -422,6 +424,12 @@ pub async fn consul_acl_references_core(
+     Ok(result)
+ }
+ 
++/// The policies that Consul makes from a name, by the name of their template.
++async fn templated_policies(client: &ConsulClient) -> Result<BTreeMap<String, ConsulAclTemplatedPolicy>, String> {
++    let url = client.api_url("/v1/acl/templated-policies")?;
++    client.request_json(Method::GET, url, None::<&()>, true, "list ACL templated policies").await
++}
++
+ async fn list<T: serde::de::DeserializeOwned>(
+     client: &ConsulClient,
+     path: &str,
+@@ -528,6 +536,17 @@ fn item_path(kind: ConsulAclKind, id: &str) -> Result<String, String> {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++
++    #[test]
++    fn lists_that_consul_leaves_out_are_empty() {
++        let policy: ConsulAclPolicy =
++            serde_json::from_value(serde_json::json!({"Name": "a", "Datacenters": null})).unwrap();
++        assert!(policy.datacenters.is_empty());
++        let token: ConsulAclToken =
++            serde_json::from_value(serde_json::json!({"AccessorID": "a", "Policies": null, "Roles": null})).unwrap();
++        assert!(token.policies.is_empty() && token.roles.is_empty());
 +    }
 +
      #[test]
-     fn config_validation_rejects_unusable_settings() {
-         assert!(S3Client::new(config(None, " ", false)).is_err());
+     fn acl_paths_are_safe() {
+         assert_eq!(item_path(ConsulAclKind::Policy, "team/a").unwrap(), "/v1/acl/policy/team%2Fa");
 ```
 
----
-
-### Incident Patch 3: `5cafe2a1` (2026-12-19)
-**Commit Message**: fix(editor): release idle SQL workers and closed tab views
-
-**File**: `apps/desktop/src/components/layout/EditorGroup.vue` (modified, +3/-4)
+**File**: `crates/dbx-core/src/admin/consul/agent.rs` (modified, +14/-14)
 ```diff
-@@ -8,6 +8,7 @@ import { useToast } from "@/composables/useToast";
- import EditorGroupTabBar from "./EditorGroupTabBar.vue";
- import EditorToolbar from "./EditorToolbar.vue";
- import QueryEditorSurface from "./QueryEditorSurface.vue";
-+import TabSurfaceCache from "./TabSurfaceCache";
- import ContentArea from "./ContentArea.vue";
- import { createNoopEditorToolbarActions, EDITOR_TOOLBAR_ACTIONS } from "./editorToolbarActions";
- import { createContentSurfaceEventForwarders } from "@/lib/tabs/contentSurfaceEvents";
-@@ -44,8 +45,6 @@ const props = defineProps<
-   }
- >();
- 
--const HOT_TAB_SURFACE_CACHE_SIZE = 6;
--
- const emit = defineEmits<
-   ContentAreaSurfaceEmits & {
-     "focus-group": [groupId: string];
-@@ -292,10 +291,10 @@ const groupExecutableSqlMayContainDml = computed(() => mayContainDmlStatement(gr
-         @clear-default-database="activeTab && toolbar.clearDefaultDatabase(activeTab.id)"
-       />
-       <div class="relative flex-1 min-h-0">
--        <KeepAlive v-if="activeTab" :max="HOT_TAB_SURFACE_CACHE_SIZE">
-+        <TabSurfaceCache v-if="activeTab" :active-id="activeTab.id" :tab-ids="tabIds">
-           <QueryEditorSurface v-if="activeTab?.mode === 'query'" :key="`query:${activeTab.id}`" ref="activeSurfaceRef" v-bind="surfaceBindings" :auto-focus="groupId === queryStore.focusedGroupId" class="h-full" />
-           <ContentArea v-else :key="`content:${activeTab.id}`" ref="activeSurfaceRef" v-bind="surfaceBindings" class="h-full" />
--        </KeepAlive>
-+        </TabSurfaceCache>
-         <slot v-else name="empty">
-           <div class="flex h-full items-center justify-center text-sm text-muted-foreground">
-             {{ t("tabs.emptyGroup") }}
-```
-
-**File**: `apps/desktop/src/components/layout/TabSurfaceCache.component.spec.ts` (added, +72/-0)
-```diff
-@@ -0,0 +1,72 @@
-+// @vitest-environment happy-dom
-+import { createApp, defineComponent, h, nextTick, onActivated, onDeactivated, onUnmounted, ref, shallowRef } from "vue";
-+import { expect, it } from "vitest";
-+import TabSurfaceCache from "./TabSurfaceCache";
-+
-+function mountCache() {
-+  const activeId = ref("a");
-+  const tabIds = ref(["a", "b", "c", "d", "e", "f", "g"]);
-+  const current = shallowRef();
-+  const live = new Set<string>();
-+  const visible = new Set<string>();
-+  const Surface = defineComponent({
-+    props: { id: { type: String, required: true } },
-+    setup({ id }) {
-+      live.add(id);
-+      onActivated(() => visible.add(id));
-+      onDeactivated(() => visible.delete(id));
-+      onUnmounted(() => live.delete(id));
-+      return () => h("input", { id });
-+    },
-+  });
-+  const host = document.createElement("div");
-+  const app = createApp({
-+    render: () => h(TabSurfaceCache, { activeId: activeId.value, tabIds: tabIds.value }, () => h(Surface, { key: activeId.value, id: activeId.value, ref: current })),
-+  });
-+  app.mount(host);
-+  async function activate(id: string) {
-+    activeId.value = id;
-+    await nextTick();
-+    expect(visible).toEqual(new Set([id]));
-+    expect(current.value.id).toBe(id);
-+    expect(host.querySelectorAll("input")).toHaveLength(1);
-+  }
-+  return { app, activate, current, live, tabIds };
-+}
-+
-+it("unmounts only removed tabs and keeps the surviving views and active ref intact", async () => {
-+  const { app, activate, current, live, tabIds } = mountCache();
-+  try {
-+    const first = current.value;
-+    await activate("b");
-+    await activate("c");
-+    const third = current.value;
-+    tabIds.value.splice(1, 1);
-+    await nextTick();
-+    expect(live).toEqual(new Set(["a", "c"]));
-+    expect(current.value).toBe(third);
-+    await activate("a");
-+    expect(current.value).toBe(first);
-+    tabIds.value = ["c"];
-+    await activate("c");
-+    expect(current.value).toBe(third);
-+    expect(live).toEqual(new Set(["c"]));
-+  } finally {
-+    app.unmount();
-+  }
-+  expect(live.size).toBe(0);
-+});
-+
-+it("evicts the least recently used view and never mounts unvisited tabs", async () => {
-+  const { app, activate, current, live } = mountCache();
-+  try {
-+    expect(live).toEqual(new Set(["a"]));
-+    const first = current.value;
-+    for (const id of ["b", "c", "d", "e", "f", "a", "g"]) await activate(id);
-+    expect(live).toEqual(new Set(["a", "c", "d", "e", "f", "g"]));
-+    await activate("a");
-+    expect(current.value).toBe(first);
-+  } finally {
-+    app.unmount();
-+  }
-+});
-```
-
-**File**: `apps/desktop/src/components/layout/TabSurfaceCache.ts` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+import { computed, defineComponent, h, KeepAlive, type PropType } from "vue";
-+
-+const HOT_TAB_SURFACE_CACHE_SIZE = 6;
-+
-+// KeepAlive's include/exclude filters match component names, not tab keys.
-+// Give each hot tab its own boundary so closing or moving one tab can unmount
-+// just that surface without losing the other editors' views and undo histories.
-+export default defineComponent({
-+  name: "TabSurfaceCache",
-+  props: {
-+    activeId: { type: String, required: true },
-+    tabIds: { type: Array as PropType<string[]>, required: true },
-+  },
-+  setup(props, { slots }) {
-+    const hotIds = computed<string[]>((previous = []) => {
-+      const inactive = previous.filter((id) => id !== props.activeId && props.tabIds.includes(id));
-+      return [...inactive, props.activeId].slice(-HOT_TAB_SURFACE_CACHE_SIZE);
-+    });
-+
-+    return () => hotIds.value.map((id) => h(KeepAlive, { key: id, max: 1 }, id === props.activeId ? slots.default : undefined));
-+  },
-+});
-```
-
-**File**: `apps/desktop/src/lib/__tests__/sql/sqlAnalysisWorker.spec.ts` (modified, +56/-2)
-```diff
-@@ -1,7 +1,7 @@
- import { afterEach, describe, expect, it, vi } from "vitest";
- import { EditorState } from "@codemirror/state";
- import { recordSqlDocumentChange, SqlDocumentSender, SqlWorkerDocument } from "@/lib/sql/sqlWorkerDocument";
--import { createSqlAnalysisWorker } from "@/lib/sql/sqlAnalysisWorker";
-+import { createSqlAnalysisWorker, SQL_ANALYSIS_WORKER_IDLE_MS } from "@/lib/sql/sqlAnalysisWorker";
- 
- class ControlledWorker {
-   onmessage: Worker["onmessage"] = null;
-@@ -19,7 +19,10 @@ class ControlledWorker {
-   }
+@@ -53,7 +53,7 @@ pub struct ConsulAgentMember {
+     pub addr: String,
+     #[serde(default)]
+     pub port: u16,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tags: BTreeMap<String, String>,
+     #[serde(default)]
+     pub status: u8,
+@@ -87,7 +87,7 @@ pub struct ConsulAgentMetric {
+     pub name: String,
+     #[serde(default)]
+     pub value: f64,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub labels: BTreeMap<String, String>,
  }
  
--afterEach(() => vi.unstubAllGlobals());
-+afterEach(() => {
-+  vi.useRealTimers();
-+  vi.unstubAllGlobals();
-+});
- 
- function harness() {
-   vi.stubGlobal("Worker", ControlledWorker);
-@@ -31,6 +34,57 @@ function harness() {
+@@ -96,11 +96,11 @@ pub struct ConsulAgentMetric {
+ pub struct ConsulAgentMetrics {
+     #[serde(default)]
+     pub timestamp: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub gauges: Vec<ConsulAgentMetric>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub counters: Vec<ConsulAgentMetric>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub samples: Vec<ConsulAgentMetric>,
  }
  
- describe("SQL background analysis scheduling", () => {
-+  it("restarts from a full snapshot after idle release and resumes sending deltas", async () => {
-+    vi.useFakeTimers();
-+    vi.stubGlobal("Worker", ControlledWorker);
-+    const first = new ControlledWorker();
-+    const replacement = new ControlledWorker();
-+    const create = vi.fn(() => replacement as unknown as Worker).mockReturnValueOnce(first as unknown as Worker);
-+    const service = createSqlAnalysisWorker(create, (input: { sql: string }) => input.sql);
-+    const state = EditorState.create({ doc: "SELECT 1" });
-+    const edit = state.update({ changes: { from: state.doc.length, insert: ";" } });
-+    recordSqlDocumentChange(state.doc, edit.newDoc, edit.changes);
-+    const initial = service.analyze({ sql: "SELECT 1" }, undefined, state.doc);
-+    first.reply(1, "first");
-+    await expect(initial).resolves.toBe("first");
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
-+    expect(first.terminate).toHaveBeenCalledOnce();
-+    expect(create).toHaveBeenCalledOnce();
-+
-+    const resumed = service.analyze({ sql: "SELECT 1;" }, undefined, edit.newDoc);
-+    expect(replacement.postMessage).toHaveBeenCalledWith({ id: 2, input: { sql: "SELECT 1;" } });
-+    first.fail();
-+    first.reply(2, "obsolete");
-+    replacement.reply(2, "resumed");
-+    await expect(resumed).resolves.toBe("resumed");
-+    const next = service.analyze({ sql: "SELECT 1;" }, undefined, edit.newDoc);
-+    expect(replacement.postMessage.mock.calls[1][0].delta.base).toBe(2);
-+    replacement.reply(3, "next");
-+    await expect(next).resolves.toBe("next");
-+    service.dispose();
-+    expect(vi.getTimerCount()).toBe(0);
-+    expect(replacement.terminate).toHaveBeenCalledOnce();
-+  });
-+
-+  it("measures idle time only after all running and queued work has finished", async () => {
-+    vi.useFakeTimers();
-+    const { worker, service, create } = harness();
-+    const initial = service.analyze("initial");
-+    worker.reply(1, "initial");
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS - 1);
-+    const running = service.analyze("running");
-+    const queued = service.analyze("queued");
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
-+    worker.reply(2, "cancelled");
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
-+    expect(worker.terminate).not.toHaveBeenCalled();
-+    worker.reply(3, "latest");
-+    expect(await Promise.all([initial, running, queued])).toEqual(["initial", null, "latest"]);
-+    expect(create).toHaveBeenCalledOnce();
-+    vi.advanceTimersByTime(SQL_ANALYSIS_WORKER_IDLE_MS);
-+    expect(worker.terminate).toHaveBeenCalledOnce();
-+  });
-+
-   it("does not run analysis on the UI thread and reuses the worker", async () => {
-     const { worker, create, fallback, service } = harness();
-     const first = service.analyze("first");
+@@ -113,15 +113,15 @@ pub struct ConsulAgentService {
+     pub id: String,
+     #[serde(default)]
+     pub service: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tags: Vec<String>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub meta: BTreeMap<String, String>,
+     #[serde(default)]
+     pub port: u16,
+     #[serde(default)]
+     pub address: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, ConsulServiceAddress>,
+     #[serde(default)]
+     pub weights: ConsulServiceWeights,
+@@ -143,9 +143,9 @@ pub struct ConsulAgentServiceRegistration {
+     pub weights: ConsulServiceWeights,
+     pub kind: String,
+     pub enable_tag_override: bool,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, ConsulServiceAddress>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub ports: Vec<ConsulAgentServicePort>,
+     pub proxy: Option<ConsulAgentProxyRegistration>,
+     #[serde(default)]
+@@ -176,15 +176,15 @@ pub struct ConsulAgentProxyRegistration {
+     pub destination_service_id: String,
+     pub local_service_address: String,
+     pub local_service_port: u16,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub local_service_ports: Vec<String>,
+     #[serde(default)]
+     pub local_service_socket_path: String,
+     #[serde(default)]
+     pub mode: String,
+     #[serde(default)]
+     pub transparent_proxy: Option<ConsulAgentTransparentProxy>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub config: BTreeMap<String, serde_json::Value>,
+     pub upstreams: Vec<ConsulAgentUpstream>,
+     #[serde(default)]
+@@ -210,7 +210,7 @@ pub struct ConsulAgentMeshGateway {
+ #[serde(rename_all = "camelCase")]
+ pub struct ConsulAgentExpose {
+     pub checks: bool,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub paths: Vec<ConsulAgentExposePath>,
+ }
+ 
+@@ -245,7 +245,7 @@ pub struct ConsulAgentUpstream {
+     pub datacenter: String,
+     #[serde(default)]
+     pub mesh_gateway: Option<ConsulAgentMeshGateway>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub config: BTreeMap<String, serde_json::Value>,
+ }
+ 
 ```
 
-**File**: `apps/desktop/src/lib/__tests__/sql/sqlEditorAnalysis.spec.ts` (modified, +50/-1)
+**File**: `crates/dbx-core/src/admin/consul/catalog.rs` (modified, +29/-10)
 ```diff
-@@ -1,9 +1,10 @@
- import { EditorState } from "@codemirror/state";
- import * as langSql from "@codemirror/lang-sql";
- import { ensureSyntaxTree } from "@codemirror/language";
--import { describe, expect, it } from "vitest";
-+import { describe, expect, it, vi } from "vitest";
- import { createDbxCodeMirrorSqlDialect } from "@/lib/editor/codemirrorSqlDialect";
- import { analyzeSqlCompletion, SqlCompletionAnalysisEngine, type SqlCompletionAnalysisRequest } from "@/lib/sql/sqlCompletionAnalysis";
-+import { completionCursorSyntax } from "@/lib/sql/sqlCompletionAnalysisWorker";
- import { analyzeSqlStatements } from "@/lib/sql/sqlStatementAnalysis";
- import { executableStatementRangeCacheForDoc } from "@/lib/sql/executableStatementRangeCache";
- import { analyzeSqlDiagnostics } from "@/lib/sql/sqlDiagnosticAnalysis";
-@@ -13,6 +14,54 @@ import { computeBlockFoldRanges } from "@/lib/editor/codemirrorSqlBlockFolding";
- import { QUERY_EDITOR_SYNTAX_PARSE_MAX_DOCUMENT_LENGTH } from "@/lib/editor/queryEditorLargeDocument";
+@@ -38,7 +38,7 @@ pub struct ConsulCatalogNode {
+     pub datacenter: String,
+     #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, String>,
+-    #[serde(default, deserialize_with = "super::health::null_as_default")]
++    #[serde(default, alias = "Meta", deserialize_with = "super::health::null_as_default")]
+     pub node_meta: BTreeMap<String, String>,
+     #[serde(default)]
+     pub create_index: u64,
+@@ -57,25 +57,25 @@ pub struct ConsulCatalogServiceNode {
+     pub address: String,
+     #[serde(default)]
+     pub datacenter: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, String>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub node_meta: BTreeMap<String, String>,
+     #[serde(default)]
+     pub service_kind: String,
+     #[serde(default, rename = "ServiceID", alias = "ServiceId")]
+     pub service_id: String,
+     #[serde(default)]
+     pub service_name: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_tags: Vec<String>,
+     #[serde(default)]
+     pub service_address: String,
+     #[serde(default)]
+     pub service_port: u16,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_meta: BTreeMap<String, String>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub service_tagged_addresses: BTreeMap<String, ConsulServiceAddress>,
+     #[serde(default)]
+     pub service_weights: ConsulServiceWeights,
+@@ -120,13 +120,13 @@ pub struct ConsulCatalogService {
+     pub id: String,
+     #[serde(default)]
+     pub service: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tags: Vec<String>,
+     #[serde(default)]
+     pub address: String,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub tagged_addresses: BTreeMap<String, ConsulServiceAddress>,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub meta: BTreeMap<String, String>,
+     #[serde(default)]
+     pub port: u16,
+@@ -138,7 +138,7 @@ pub struct ConsulCatalogService {
+ #[serde(rename_all = "PascalCase")]
+ pub struct ConsulNodeServices {
+     pub node: ConsulCatalogNode,
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "super::health::null_as_default")]
+     pub services: BTreeMap<String, ConsulCatalogService>,
+ }
  
- describe("background SQL completion parity", () => {
-+  function parsedScript(tail: string) {
-+    const sql = "SELECT 1;\n".repeat(2_000) + tail;
-+    let state = EditorState.create({ doc: sql, extensions: [langSql.sql({ dialect: createDbxCodeMirrorSqlDialect(langSql, "mysql", "mysql") })] });
-+    expect(ensureSyntaxTree(state, sql.length, 5000)).not.toBeNull();
-+    state = state.update({}).state;
-+    const request: SqlCompletionAnalysisRequest = { sql, cursor: sql.length, databaseType: "mysql", dialect: "mysql", semanticCompletionEnabled: true };
-+    return { state, request };
-+  }
-+
-+  it.each(["SELECT o.id FROM orders o WHERE o.", "WITH recent(id) AS (SELECT 1) SELECT recent.id FROM recent", "SELECT 'literal;still open", "SELECT 1 /* ; comment */ FROM users"])("reuses complete cursor syntax on a cold worker for %s", (tail) => {
-+    const { state, request } = parsedScript(tail);
-+    const cursorSyntax = completionCursorSyntax(request, state);
-+    expect(cursorSyntax).toBeDefined();
-+    const expected = new SqlCompletionAnalysisEngine().analyze(request);
-+    const create = vi.spyOn(EditorState, "create");
-+    try {
-+      const actual = new SqlCompletionAnalysisEngine().analyze(structuredClone({ ...request, cursorSyntax }));
-+      expect(create).not.toHaveBeenCalled();
-+      expect(actual).toEqual(expected);
-+    } finally {
-+      create.mockRestore();
+@@ -272,6 +272,25 @@ pub async fn consul_catalog_node_services_core(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn what_was_registered_without_a_map_or_a_list_has_an_empty_one() {
++        let node: ConsulCatalogServiceNode = serde_json::from_str(
++            r#"{"Node": "external", "TaggedAddresses": null, "NodeMeta": null, "ServiceTags": null, "ServiceMeta": null, "ServiceTaggedAddresses": null}"#,
++        )
++        .unwrap();
++        assert!(node.tagged_addresses.is_empty() && node.service_tags.is_empty());
++        let service: ConsulCatalogService =
++            serde_json::from_str(r#"{"Service": "external", "Tags": null, "Meta": null, "TaggedAddresses": null}"#)
++                .unwrap();
++        assert!(service.tags.is_empty() && service.meta.is_empty());
 +    }
-+  });
 +
-+  it("requires a matching SQL tree and leaves whitespace and oversized statements to the worker", () => {
-+    const { state, request } = parsedScript("UPDATE orders ");
-+    expect(completionCursorSyntax(request, state)).toBeUndefined();
-+    const { state: parsed, request: input } = parsedScript("SELECT o.id FROM orders o WHERE o.");
-+    expect(completionCursorSyntax({ ...input, sql: input.sql.replace("orders", "people") }, parsed)).toBeUndefined();
-+    expect(completionCursorSyntax(input, EditorState.create({ doc: input.sql }))).toBeUndefined();
-+    const huge = parsedScript("SELECT '" + "x".repeat(50_000) + "'");
-+    expect(completionCursorSyntax(huge.request, huge.state)).toBeUndefined();
-+  });
-+
-+  it("keeps incremental revisions aligned across snapshots and multi-position lookups", () => {
-+    const { state, request } = parsedScript("SELECT o.id FROM orders o WHERE o.");
-+    const worker = new SqlCompletionAnalysisEngine();
-+    let current = state;
-+    for (const insert of ["id", " ", "=1", " "]) {
-+      const edit = current.update({ changes: { from: current.doc.length, insert } });
-+      current = edit.state;
-+      const input = { ...request, sql: current.doc.toString(), cursor: current.doc.length };
-+      const cursorSyntax = completionCursorSyntax(input, current);
-+      expect(!!cursorSyntax).toBe(insert !== " ");
-+      expect(worker.analyze({ ...input, cursorSyntax }, edit.changes, current.doc)).toEqual(new SqlCompletionAnalysisEngine().analyze(input));
++    #[test]
++    fn a_node_has_its_metadata_by_the_name_of_either_endpoint() {
++        let node: ConsulCatalogNode = serde_json::from_str(r#"{"Node": "a", "Meta": {"rack": "b"}}"#).unwrap();
++        assert_eq!(node.node_meta["rack"], "b");
 +    }
-+  });
 +
-   it.each([
-     ["mysql", "WITH recent(id) AS (SELECT id FROM orders) SELECT recent. FROM recent"],
-     ["postgres", "SELECT nextval('orders_id_seq')"],
-```
-
-**File**: `apps/desktop/src/lib/sql/semantic/model.ts` (modified, +1/-1)
-```diff
-@@ -1452,7 +1452,7 @@ function buildScope(statement: SqlSemanticStatement, rowSources: SqlSemanticRowS
- export function buildSqlSemanticModel(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): SqlSemanticModel {
-   const safeCursor = Math.max(0, Math.min(cursor, sql.length));
-   const dialect = sqlSemanticDialectFor(options);
--  const window = resolveSqlStatementWindow(sql, safeCursor, options.editorState, dialect.id, options.parameterOptions);
-+  const window = options.cursorSyntax?.cursor === safeCursor ? options.cursorSyntax.window : resolveSqlStatementWindow(sql, safeCursor, options.editorState, dialect.id, options.parameterOptions);
-   const windowSql = sql.slice(window.from, window.to);
-   const windowCursor = safeCursor - window.from;
-   const localTokens = tokenizeSqlSemantic(windowSql, dialect.id, { parameterOptions: options.parameterOptions });
-```
-
-**File**: `apps/desktop/src/lib/sql/semantic/types.ts` (modified, +6/-0)
-```diff
-@@ -190,6 +190,12 @@ export interface SqlSemanticBuildOptions {
-    * the bounded heuristic scanner in insertValueHints.ts, which remains the fallback.
-    */
-   editorState?: EditorState;
-+  /** Cloneable facts for a single completion request when the editor tree is already complete. */
-+  cursorSyntax?: {
-+    cursor: number;
-+    window: { from: number; to: number };
-+    lexical: { inLineComment: boolean; inBlockComment: boolean; inStringLiteral: boolean };
-+  };
-   /** Enabled client-side SQL parameter syntaxes; omitting keeps default dialect comment rules. */
-   parameterOptions?: SqlBracedParameterOptions;
- }
-```
-
-**File**: `apps/desktop/src/lib/sql/sqlAnalysisWorker.ts` (modified, +22/-6)
-```diff
-@@ -1,6 +1,10 @@
- import type { Text } from "@codemirror/state";
- import { SqlDocumentSender } from "./sqlWorkerDocument";
- 
-+// Keep incremental parsing warm across typing pauses, but not while the user
-+// is reading results. Each worker owns a separate document and parser heap.
-+export const SQL_ANALYSIS_WORKER_IDLE_MS = 15_000;
-+
- export interface SqlAnalysisWorker<Input, Result> {
-   analyze: (input: Input, fallback?: () => Result, doc?: Text) => Promise<Result | null>;
-   cancel: () => void;
-@@ -23,6 +27,20 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
-   let nextId = 0;
-   let active: Request | null = null;
-   let queued: Request | null = null;
-+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
-+
-+  function cancelIdleRelease() {
-+    clearTimeout(idleTimer);
-+    idleTimer = undefined;
-+  }
-+
-+  function releaseWorker() {
-+    cancelIdleRelease();
-+    // A replacement has no revision to which we could apply an edit delta.
-+    sender.reset();
-+    worker?.terminate();
-+    worker = null;
-+  }
- 
-   function fallback(request: Request) {
-     if (request.cancelled) return;
-@@ -39,12 +57,11 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
-     const next = queued;
-     queued = null;
-     if (next) start(next);
-+    else if (worker) idleTimer = setTimeout(releaseWorker, SQL_ANALYSIS_WORKER_IDLE_MS);
-   }
- 
-   function fail() {
--    sender.reset();
--    worker?.terminate();
--    worker = null;
-+    releaseWorker();
-     unavailable = true;
-     if (active && !queued) fallback(active);
-     finish(null);
-@@ -55,6 +72,7 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
-       fallback(request);
-       return;
-     }
-+    cancelIdleRelease();
-     active = request;
-     try {
-       if (!worker) {
-@@ -99,9 +117,7 @@ export function createSqlAnalysisWorker<Input, Result>(createWorker: () => Worke
-     cancel,
-     dispose() {
-       cancel();
--      sender.reset();
--      worker?.terminate();
--      worker = null;
-+      releaseWorker();
-       active = null;
-     },
-   };
+     #[test]
+     fn consul_acronym_ids_deserialize_without_becoming_empty() {
+         let instance: ConsulCatalogServiceNode = serde_json::from_value(serde_json::json!({
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17468** (2026-12-19): ci: add CNB knowledge base update pipeline (@eryajf)
-- **PR #17466** (2026-12-19): fix(kingbase): 兼容金仓 SQL Server 模式下索引查询拒绝 int8 转 int 的问题 (@Acd-kk)
-- **PR #17463** (closed): fix(sync): S3 端点为主机 IP 时改用 path-style 寻址 (#17455) (@haveqqq)
-- **PR #17462** (2026-12-19): fix(sidebar): preserve loaded children on collapsed table detail groups when re-expanding (#17458) (@Aschenbath)
-- **PR #17461** (2026-12-19): fix(s3): allow IP endpoints in S3 sync (@CJstate)
-- **PR #17448** (2026-12-19): fix(oracle): 约束页按 NOT NULL 展示系统非空约束（#17401） (@dienaso)
+- **PR #18771** (2027-01-01): docs(windows): 说明内网升级时复用 WebView2 的条件与选包方法 (#16317) (@Evvvvvvvan)
+- **PR #18759** (2027-01-01): 避免Vertica连续执行多条查询时保留前一结果集游标 (#12287) (@Evvvvvvvan)
+- **PR #18739** (2027-01-01): fix(dameng): read the name of a primary key on DM6 (@t8y2)
+- **PR #18737** (2027-01-01): fix(import): reload the previews of a batch when the CSV guard changes (@t8y2)
+- **PR #18723** (2027-01-01): fix(transfer): keep NULL in new ClickHouse tables (@t8y2)
+- **PR #18721** (2027-01-01): fix(transfer): keep decimals, unsigned integers and zoned times in ClickHouse (@t8y2)
 
 ---
 
@@ -3126,79 +2972,81 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引
+## X. mysql): keep idle tabs working after their session pool is replac…
 
 **RULE**:
-When implementing operations in `.github/workflows/kylin-compat.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/dbx-core/src/connection/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1adec11a`: linux): 新增麒麟 / 统信 UOS 信创桌面版、DEB 应用内更新及官网下载指引. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b83209b`: mysql): keep idle tabs working after their session pool is replac…. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/kylin-compat.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-core/src/connection/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-name: Kylin compat package
+/// One marker per tab pool generation. The checkout and its logical session
+/// share it, so detaching a pool cannot erase evidence of a lost transaction
+/// or let late cleanup from an old checkout modify the replacement.
+#[derive(Debug)]
+pub(crate) struct MysqlTransactionMarker {
+    preserved: Arc<AtomicBool>,
+    // Held until settlement or cancellation. The session keeps only a weak
+    // reference, so abandoning a query cannot permanently block the tab.
+    pending: Option<Arc<()>>,
+}
 
-# 麒麟 V10 SP1 / 统信 UOS 兼容桌面包（x86_64 + aarch64）。
-# 组成：静态 musl dbx-web 后端 + GTK3/WebKitGTK 4.0 外壳 + 降级后的前端产物。
-# 触发：手动（可只跑构建不发布）、tag `kylin-v*`。
-on:
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: 构建完成后把产物上传到对应 tag 的 Release
-        type: boolean
-        default: false
-  push:
-    tags:
-      - "kylin-v*"
+#[derive(Clone)]
+pub(crate) struct PoolGeneration(Arc<()>);
 
-concurrency:
-  group: kylin-compat-${{ github.ref }}
-  cancel-in-progress: true
+impl PoolGeneration {
+    fn owns(&self, publication: &PoolPublication) -> bool {
+        Arc::ptr_eq(&self.0, &publication.identity)
+    }
+}
 
-permissions:
-  contents: write
-  actions: read
+impl MysqlTransactionMarker {
+    pub(crate) fn is_preserved(&self) -> bool {
+        self.preserved.load(Ordering::Acquire)
+    }
 
-jobs:
-  web-dist:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v5
+    pub(crate) fn set_preserved(&self, preserved: bool) {
+        self.preserved.store(preserved, Ordering::Release);
+    }
+}
 
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - name: Install frontend dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Test Kylin version and update bridge
-        run: node --test scripts/kylin/*.test.mjs compat/kylin/shell/tests/*.test.mjs
-
-      - name: Apply shell source patches (fail-closed)
-        run: node scripts/kylin/patch-web-source.mjs
-
-      - name: Build frontend for WebKitGTK 4.0 (ES2020 / Safari 15.4)
-        run: pnpm exec vite build --config apps/desktop/vite.kylin.config.ts
-
-      - n
+    mysql_transaction: Option<Arc<AtomicBool>>,
+    fn new(pool: &PoolKind) -> Self {
+            mysql_transaction: matches!(pool, PoolKind::Mysql(pool, _) if pool.is_client_session_pool())
+                .then(Arc::default),
+    fn own
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    fn new() -> Self {
+        self.publications.insert(pool_key.clone(), PoolPublication::new());
+    /// Pool keys whose tab-scoped MySQL connection holds a transaction the user
+    /// opened explicitly and DBX deliberately kept open
+    /// (`preserve_explicit_transaction`). Keeping it here — not on the driver
+    /// connection — makes the state die with the pool: a reconnect, a rebuilt
+    /// pool, or a closed tab can never inherit a transaction that no longer
+    /// exists.
+    mysql_preserved_transactions: Arc<RwLock<HashSet<String>>>,
+    /// Physical identity and last requested database of a logical MySQL tab.
+    /// The same set as [`AppState::mysql_preserved_transactions`]. Every detach
+    /// path (including `ClientSessionPoolCleanupGuard`'s `Drop`, which never
+    /// reaches `AppState`) has to clear the marker together with the pool:
+    /// otherwise a pool rebuilt under the same key would read a stale
+    /// `already_preserved` and keep a leftover transaction the way #9479
+    /// described, even with the opt-in turned off.
+    mysql_preserved_transactions: Arc<RwLock<HashSet<String>>>,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1adec11a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b83209b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T16:30:00.236Z",
+  "last_updated": "2027-01-01T16:45:01.345Z",
   "total_records": 5181,
   "domains": {
     "A": {
@@ -18530,8 +18530,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "017cffd9d256de917911076570917fb1fbd1aa62c064b929821b923d7ac65b3a",
-      "created_at": "2026-12-30T02:00:10.707Z"
+      "content_hash": "65cb089f16a1c7df514c17d50608f89420ea2710911226aa931c92faa711fcec",
+      "created_at": "2027-01-01T16:44:50.510Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -23079,8 +23079,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "e35b0678ef4f98374922447af12aad6e16d178c65c9ee182486b1c81b0534ae0",
-      "created_at": "2026-12-30T02:00:20.475Z"
+      "content_hash": "9922fc0f61dbcf90590d09f957e70552b531fbeb29ee0c6533651943ee1ea6da",
+      "created_at": "2027-01-01T16:44:58.713Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -58247,8 +58247,8 @@
       "title": "Research & Knowledge Intelligence: google/medgemma-2-26B-A4B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-26b-a4b-it-research-knowledge-intelligence-google-medgemma-.md",
       "repository": "google/medgemma-2-26B-A4B-it",
-      "content_hash": "59b8fe8ff29bd1d850be128a73105df5e3ce8625f24a6a5f0a853e9ccb94fcf2",
-      "created_at": "2026-12-18T07:07:31.868Z"
+      "content_hash": "51a3f6ff16ad3b94bca5270be9bf369c972ff707658f32557468c93e954f81e7",
+      "created_at": "2027-01-01T16:44:37.531Z"
     },
     "DOM-D-22D0BED0": {
       "record_id": "DOM-D-22D0BED0",
@@ -58298,8 +58298,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-26b-a4b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-26b-a4b-it-learnings-research-knowledge-intelligence-hf-goo.md",
       "repository": "hf-google-medgemma-2-26b-a4b-it-learnings",
-      "content_hash": "1865e877d521c56d3a3db55ef8c85d20264d8e69935b7e904db02fd39a322e8d",
-      "created_at": "2026-12-18T07:07:50.684Z"
+      "content_hash": "91d7c5cfc253f36b6f6bbc1445c9ded4f2ff6fa733c0dcbc0621f1e1787ac48f",
+      "created_at": "2027-01-01T16:44:57.357Z"
     },
     "domain_intelligence-architecture-intelligence-goodrain-rainbond-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goodrain-rainbond-core-invariants",
@@ -80892,8 +80892,8 @@
       "title": "Architecture Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-t8y2-dbx-architecture-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "7b588675bacdd9bba4cc94375b86ea6e1543fa7f74adfa923f1c3ec0922a67b1",
-      "created_at": "2026-12-19T14:53:30.537Z"
+      "content_hash": "49dd35ede84f386dd4ac7429d3a9e5cbb25070792a553c81f899317f1ea8ce3e",
+      "created_at": "2027-01-01T16:44:53.319Z"
     },
     "domain_intelligence-architecture-intelligence-t8y2-dbx-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-t8y2-dbx-learnings-core-invariants",
@@ -80901,8 +80901,8 @@
       "title": "Architecture Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-t8y2-dbx-learnings-architecture-intelligence-t8y2-dbx-learnings-core-invariants.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "c5cb7a28b8b2499bca3fa4666d52f9ff942f126607f3e81c07ed961b8b7c7570",
-      "created_at": "2026-12-19T14:53:42.222Z"
+      "content_hash": "e14540f158b617730913f152ef6974d0278b1dc65745619dfd66b6d5ac0c80cd",
+      "created_at": "2027-01-01T16:45:01.345Z"
     },
     "domain_intelligence-architecture-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invariants",

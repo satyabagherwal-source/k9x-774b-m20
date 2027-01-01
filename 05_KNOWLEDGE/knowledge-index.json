@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-01T16:30:00.605Z",
+  "last_updated": "2027-01-01T16:45:01.745Z",
   "total_verified_learnings": 9468,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 43911,
+  "total_items": 43916,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216208,8 +216208,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "a4709fd3",
-      "content_hash": "eb9a24997deeaf17b1b8348bb9ebce8e2a68d23bd2a632630a8c812c3343952d",
+      "source_version": "9e55debc",
+      "content_hash": "6523cafaec3410cd200065b803731370ce83a87eedfac4d48b658adf94eb44b3",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -216442,6 +216442,11 @@
           "number": 16730,
           "title": "recognize dualsecurity Hive2 connections",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16994,
+          "title": "keep idle tabs working after their session pool is replac…",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216449,7 +216454,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T04:44:29.212Z",
+      "verified_at": "2027-01-01T16:44:52.099Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216503,10 +216508,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "a4709fd3",
-      "content_hash": "b8e0cbc21257a5d4a51d538d7574bd060965040754bd6cefd702cd5ba65456f6",
+      "source_version": "9e55debc",
+      "content_hash": "7889dda7282c6f116299f81bd64baf913c8b97347dbf1e9ee5a1ec7b0c81c1e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:44:30.924Z"
+      "persisted_at": "2027-01-01T16:44:53.780Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -243349,8 +243354,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "2989f9ca",
-      "content_hash": "9b8b2518939f0412f8135b888f0c5a89acad090f5f5622cf6adb19cd0d2e2d19",
+      "source_version": "b840c7f7",
+      "content_hash": "2ec6f95fe9ddd6177cd4dbf51207408a03caa33a65c46518179943811a94e17d",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -243678,6 +243683,11 @@
           "number": 16534,
           "title": "report templates that could not run without an interactsh client",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 16993,
+          "title": "bump version to v3.12.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243685,7 +243695,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T02:00:09.430Z",
+      "verified_at": "2027-01-01T16:44:49.320Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243727,10 +243737,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "2989f9ca",
-      "content_hash": "017cffd9d256de917911076570917fb1fbd1aa62c064b929821b923d7ac65b3a",
+      "source_version": "b840c7f7",
+      "content_hash": "65cb089f16a1c7df514c17d50608f89420ea2710911226aa931c92faa711fcec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T02:00:10.707Z"
+      "persisted_at": "2027-01-01T16:44:50.510Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -243739,10 +243749,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "2989f9ca",
-      "content_hash": "cd7ab1025b929cf03e4901bfb6a4617ee8760a85026c78f2036bd99ebb9a3a11",
+      "source_version": "b840c7f7",
+      "content_hash": "eb557bc8e4e727415f1ae5e5c42cc5d1c9204ae5510a30fddc236182b9c6bdae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T02:00:11.055Z"
+      "persisted_at": "2027-01-01T16:44:51.002Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -265301,9 +265311,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "e35b0678ef4f98374922447af12aad6e16d178c65c9ee182486b1c81b0534ae0",
+      "content_hash": "9922fc0f61dbcf90590d09f957e70552b531fbeb29ee0c6533651943ee1ea6da",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T02:00:20.475Z"
+      "persisted_at": "2027-01-01T16:44:58.713Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -265313,9 +265323,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "866d0c0f1064b6c62e6145b79b3b1a91908d1776ec3b11aac37d8f441a1a2d75",
+      "content_hash": "a2c08ad03e9794e464833ed352ad6f7d936c0bf28dc84e834e23ea75f73fb497",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T02:00:20.812Z"
+      "persisted_at": "2027-01-01T16:44:59.103Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -265720,9 +265730,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "d24e596fe32e31ea201e0e62547e68ce4e583a1efd83164e5216498d87df60cc",
+      "content_hash": "2cff18ba5e67598c8b4f371e6aad8bd86a4372a6d93523f284ddb6643e06c133",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:44:46.170Z"
+      "persisted_at": "2027-01-01T16:45:01.745Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -438468,7 +438478,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
       "source_version": "hf-google-medgemma-2-26b-a4b-it",
-      "content_hash": "373ed6e79dd86a248a4990f696a04ae66cfd00d6a1c1328e5d381141c4c75d52",
+      "content_hash": "f8947d1d15e2ebeb34774d07e72473ca03a9ec827d38cee4f8fc6fb37610a030",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md",
       "promoted_rules": [],
@@ -438477,7 +438487,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T07:07:30.959Z",
+      "verified_at": "2027-01-01T16:44:36.643Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -438494,9 +438504,9 @@
       "title": "Research & Knowledge Intelligence: google/medgemma-2-26B-A4B-it Core Invariants",
       "repository": "google/medgemma-2-26B-A4B-it",
       "source_version": "hf-google-medgemma-2-26b-a4b-it",
-      "content_hash": "59b8fe8ff29bd1d850be128a73105df5e3ce8625f24a6a5f0a853e9ccb94fcf2",
+      "content_hash": "51a3f6ff16ad3b94bca5270be9bf369c972ff707658f32557468c93e954f81e7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T07:07:31.868Z"
+      "persisted_at": "2027-01-01T16:44:37.531Z"
     },
     "rule-12140": {
       "learning_id": "rule-12140",
@@ -438610,9 +438620,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-26b-a4b-it-learnings Core Invariants",
       "repository": "hf-google-medgemma-2-26b-a4b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "1865e877d521c56d3a3db55ef8c85d20264d8e69935b7e904db02fd39a322e8d",
+      "content_hash": "91d7c5cfc253f36b6f6bbc1445c9ded4f2ff6fa733c0dcbc0621f1e1787ac48f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T07:07:50.684Z"
+      "persisted_at": "2027-01-01T16:44:57.357Z"
     },
     "rule-12144": {
       "learning_id": "rule-12144",
@@ -547673,10 +547683,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-t8y2-dbx-architecture-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Architecture Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "365e5303",
-      "content_hash": "7b588675bacdd9bba4cc94375b86ea6e1543fa7f74adfa923f1c3ec0922a67b1",
+      "source_version": "9e55debc",
+      "content_hash": "49dd35ede84f386dd4ac7429d3a9e5cbb25070792a553c81f899317f1ea8ce3e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T14:53:30.537Z"
+      "persisted_at": "2027-01-01T16:44:53.319Z"
     },
     "candidate_directive-linux-uos-deb": {
       "item_id": "candidate_directive-linux-uos-deb",
@@ -547698,9 +547708,9 @@
       "title": "Architecture Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5cb7a28b8b2499bca3fa4666d52f9ff942f126607f3e81c07ed961b8b7c7570",
+      "content_hash": "e14540f158b617730913f152ef6974d0278b1dc65745619dfd66b6d5ac0c80cd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-19T14:53:42.222Z"
+      "persisted_at": "2027-01-01T16:45:01.345Z"
     },
     "rule-14999": {
       "learning_id": "rule-14999",
@@ -620207,6 +620217,70 @@
       "content_hash": "f1b4e984fe198f2139b531dccbc35f023b09db4d38c3b2aa0a1f67d74304e1c6",
       "domain_letter": "D",
       "persisted_at": "2027-01-01T16:29:57.320Z"
+    },
+    "rule-16993": {
+      "learning_id": "rule-16993",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16993,
+      "title": "bump version to v3.12.0",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "b840c7f7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T16:44:49.320Z"
+    },
+    "candidate_directive-bump-version-to-v3-12-0": {
+      "item_id": "candidate_directive-bump-version-to-v3-12-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-43TN-bump-version-to-v3-12-0.md",
+      "title": "bump version to v3.12.0",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e15642efbc8cf5e8eb624c719a77d9715955844a1b5f33c928f234af04cd6974",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T16:44:58.331Z"
+    },
+    "rule-16994": {
+      "learning_id": "rule-16994",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 16994,
+      "title": "keep idle tabs working after their session pool is replac…",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "9e55debc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-01T16:44:52.099Z"
+    },
+    "candidate_directive-keep-idle-tabs-working-after-their-session-pool-is-replac": {
+      "item_id": "candidate_directive-keep-idle-tabs-working-after-their-session-pool-is-replac",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3ZNQ-keep-idle-tabs-working-after-their-session-pool-is-replac.md",
+      "title": "keep idle tabs working after their session pool is replac…",
+      "repository": "t8y2/dbx",
+      "source_version": "9e55debc",
+      "content_hash": "f97013c667fc9d20f72186d7e47c44b94e4fefdc96c81f9170ce698a5d3e85e7",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T16:44:52.936Z"
+    },
+    "candidate_directive-mysql-keep-idle-tabs-working-after-their-session-pool-is-replac": {
+      "item_id": "candidate_directive-mysql-keep-idle-tabs-working-after-their-session-pool-is-replac",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-45SZ-mysql-keep-idle-tabs-working-after-their-session-pool-is-replac.md",
+      "title": "mysql): keep idle tabs working after their session pool is replac…",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "856559ca21674c63ec6b29d9a0450dae861d73b782b077bfd17f6baebed7178c",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-01T16:45:00.900Z"
     }
   },
   "ai-builder-brain": {

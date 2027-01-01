@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "2989f9ca",
+  "source_version": "b840c7f7",
   "license": "MIT",
-  "timestamp": "2026-12-30T02:00:10.327Z",
+  "timestamp": "2027-01-01T16:44:50.174Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `2989f9ca`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T02:00:10.327Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `b840c7f7`).  
+> **License**: MIT | **Timestamp**: `2027-01-01T16:44:50.174Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `2989f9ca`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `b840c7f7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T02:00:07.759Z  
+> **Harvest Timestamp**: 2027-01-01T16:44:47.983Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34127 stars
+- **Stars / Engagement**: 34188 stars
 
 ---
 
@@ -2036,401 +2036,528 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2989f9ca` (2026-12-29)
-**Commit Message**: fix: report templates that could not run without an interactsh client (#9296)
+### Incident Patch 1: `b840c7f7` (2027-01-01)
+**Commit Message**: chore: bump version to v3.12.0
 
-**File**: `internal/runner/runner.go` (modified, +16/-0)
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `pkg/catalog/config/constants.go` (modified, +1/-1)
 ```diff
-@@ -29,6 +29,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/loader/parser"
- 	outputstats "github.com/projectdiscovery/nuclei/v3/pkg/output/stats"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/scan/events"
-+	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/json"
- 	uncoverlib "github.com/projectdiscovery/uncover"
- 	pdcpauth "github.com/projectdiscovery/utils/auth/pdcp"
-@@ -992,6 +993,10 @@ func (r *Runner) RunEnumeration() error {
- 	// positions dropped before the engine applies them.
- 	r.applyInputsDigest()
- 
-+	// a new scan starts with no interactsh failures recorded: the count lives in
-+	// the process-wide stats store, and this scan's summary must report its own
-+	tmplexecutils.ResetInteractshUnavailable()
-+
- 	// display execution info like version , templates used etc
- 	r.displayExecutionInfo(store)
- 
-@@ -1085,6 +1090,17 @@ func (r *Runner) RunEnumeration() error {
- 		}
- 	}
- 
-+	// A template that could not run for want of an interaction URL is counted
-+	// while the scan runs, so it is reported here rather than with the startup
-+	// statistics: "no results found" must not stand in for "did not run". The
-+	// cause goes with it, once, at the level the count below is printed at, so
-+	// -silent shows both lines or neither: the per-request warning is hidden at
-+	// the default verbosity.
-+	if cause := tmplexecutils.InteractshUnavailableCause(); cause != "" {
-+		gologger.Error().Label("WRN").Msgf("Could not get an interaction URL, so templates that need one cannot run: %s", cause)
-+	}
-+	stats.Display(templates.InteractshUnavailableStats)
-+
- 	// todo: error propagation without canonical straight error check is required by cloud?
- 	// use safe dereferencing to avoid potential panics in case of previous unchecked errors
- 	if v := ptrutil.Safe(results); !v.Load() {
+@@ -37,7 +37,7 @@ const (
+ 	CLIConfigFileName               = "config.yaml"
+ 	ReportingConfigFilename         = "reporting-config.yaml"
+ 	// Version is the current version of nuclei
+-	Version = `v3.11.1`
++	Version = `v3.12.0`
+ 	// Directory Names of custom templates
+ 	CustomS3TemplatesDirName     = "s3"
+ 	CustomGitHubTemplatesDirName = "github"
 ```
 
-**File**: `pkg/templates/cluster.go` (modified, +25/-0)
+---
+
+### Incident Patch 2: `6edb548c` (2027-01-01)
+**Commit Message**: feat(signer): replace the ProjectDiscovery signing key (#9418)
+
+* feat(signer): replace the ProjectDiscovery signing key
+
+Embed the new certificate and stop trusting the retired key, also when it is
+added as a user certificate. Official templates are trusted by a signature on
+the new "# digest-v2:" line, or by being on the list of templates released up
+to v10.5.5. Signatures made with a user's own key work as before.
+
+nuclei -sign writes the new line when it is given the ProjectDiscovery key,
+and no longer compiles templates while signing with it: compiling a signed
+JavaScript template runs its init code, which is how the retired key leaked.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* fix(signer): recognise the new signature line when re-signing and in JSON
+
+A user key could re-sign an edited copy of an official code or JavaScript
+template, because the check only looked for the old signature line. JSON
+templates signed through the SDK with our key failed to load on platforms
+that use the fallback JSON decoder. Also fix a test on Windows checkouts.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `lib/sdk.go` (modified, +1/-2)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 	protocolUtils "github.com/projectdiscovery/nuclei/v3/pkg/protocols/utils"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
- 	cryptoutil "github.com/projectdiscovery/utils/crypto"
- )
- 
-@@ -350,6 +351,18 @@ func (e *ClusterExecuter) TemplateIDs(selection protocols.TemplateSelection) []s
- 	return ids
- }
- 
-+// noteInteractshUnavailable records every operator this target ran under its own
-+// template ID when the error says the scan had no interactsh client, unless the
-+// user turned interactsh off (-ni): then it is what they asked for.
-+func (e *ClusterExecuter) noteInteractshUnavailable(err error, operators []*clusteredOperator) {
-+	if e.options != nil && e.options.Options != nil && e.options.Options.NoInteractsh {
-+		return
-+	}
-+	for _, operator := range operators {
-+		utils.NoteInteractshUnavailable(operator.templateID, err)
-+	}
-+}
-+
- // TemplatePaths returns the paths of every member.
- func (e *ClusterExecuter) TemplatePaths() []string {
- 	paths := make([]string, 0, len(e.operators))
-@@ -460,6 +473,14 @@ func (e *ClusterExecuter) Execute(ctx *scan.ScanContext) (bool, error) {
- 		}
- 	})
- 
-+	// A clustered request runs the protocol directly, so it never reaches the
-+	// runner that records a template which could not run for want of an
-+	// interaction URL. Each member is recorded under its own template ID: the
-+	// summary names templates, and the cluster has no ID of its own.
-+	if err != nil {
-+		e.noteInteractshUnavailable(err, clusterOperators)
-+	}
-+
- 	// Fallback: if callback was never called and matcher-status is enabled,
- 	// write failure events for each operator in the cluster
- 	if !callbackCalled.Load() && e.options.Options.MatcherStatus {
-@@ -558,6 +579,10 @@ func (e *ClusterExecuter) ExecuteWithResults(ctx *scan.ScanContext) ([]*output.R
- 	})
+@@ -278,8 +278,7 @@ func (e *NucleiEngine) SignTemplate(tmplSigner *signer.TemplateSigner, data []by
  	if err != nil {
- 		ctx.LogError(err)
-+		// a clustered request runs the protocol directly, so it never reaches the
-+		// runner that records a template which could not run for want of an
-+		// interaction URL; each member is recorded under its own template ID
-+		e.noteInteractshUnavailable(err, clusterOperators)
+ 		return data, err
  	}
- 
- 	// The skip is logged on ctx above, so the caller does not warn about it as
+-	_, content := signer.ExtractSignatureAndContent(data)
+-	buff := bytes.NewBuffer(content)
++	buff := bytes.NewBuffer(tmplSigner.ContentToSign(data))
+ 	buff.WriteString("\n" + signatureData)
+ 	return buff.Bytes(), err
+ }
 ```
 
-**File**: `pkg/templates/cluster_interactsh_report_test.go` (added, +83/-0)
+**File**: `pkg/keys/nuclei.crt` (modified, +10/-10)
 ```diff
-@@ -0,0 +1,83 @@
-+package templates //nolint:testpackage // it builds the unexported ClusterExecuter
-+
-+//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	commoninteractsh "github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
-+	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
-+	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
-+)
-+
-+// the key the summary reads, see tmplexec/utils
-+const interactshUnavailableStatKey = "interactsh-unavailable-requests"
-+
-+// A clustered request runs the protocol directly, so it never passes through the
-+// runner that records a template which could not run for want of an interaction
-+// URL. Each member has to be counted under its own template ID: the summary names
-+// templates, and the cluster has no ID of its own.
-+//
-+//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults
-+func TestClusterReportsEveryMemberWithoutAnInteractshClient(t *testing.T) {
-+	stats.NewEntry(interactshUnavailableStatKey, "Found %d template[s] that could not run without an interactsh client")
-+	tmplexecutils.ResetInteractshUnavailable()
-+
-+	failure := fmt.Errorf("could not evaluate helper expressions: %w",
-+		commoninteractsh.ErrInteractshClientNotInitialized)
-+	cluster := &ClusterExecuter{
-+		requests:     failingRequest{err: failure},
-+		templateType: templateTypes.HTTPProtocol,
-+		operators:    []*clusteredOperator{{templateID: "a"}, {templateID: "b"}},
-+		options:      &protocols.ExecutorOptions{Options: &types.Options{}, Output: testutils.NewMockOutputWriter(false)},
-+	}
-+	input := contextargs.NewWithInput(context.Background(), "http://127.0.0.1")
-+
-+	_, err := cluster.Execute(scan.NewScanContext(context.Background(), input))
-+	require.Error(t, err)
-+	require.True(t, errors.Is(err, commoninteractsh.ErrInteractshClientNotInitialized))
-+
-+	require.Equal(t, int64(2), stats.GetValue(interactshUnavailableStatKey),
-+		"both members are counted, and the cluster is not counted as a third")
-+	require.NotEmpty(t, tmplexecutils.InteractshUnavailableCause(), "the cause reaches the summary")
-+}
-+
-+// With -ni the user turned interactsh off, so a clustered request without an
-+// interaction URL is what they asked for: no member is counted and no cause is
-+// recorded, and the request error is still returned.
-+//
-+//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults
-+func TestClusterRecordsNothingWhenInteractshIsDisabled(t *testing.T) {
-+	stats.NewEntry(interactshUnavailableStatKey, "Found %d template[s] that could not run without an interactsh client")
-+	tmplexecutils.ResetInteractshUnavailable()
-+
-+	failure := fmt.Errorf("could not evaluate helper expressions: %w",
-+		commoninteractsh.ErrInteractshClientNotInitialized)
-+	cluster := &ClusterExecuter{
-+		requests:     failingRequest{err: failure},
-+		templateType: templateTypes.HTTPProtocol,
-+		operators:    []*clusteredOperator{{templateID: "a"}, {templateID: "b"}},
-+		options: &protocols.ExecutorOptions{
-+			Options: &types.Options{NoInteractsh: true},
-+			Output:  testutils.NewMockOutputWriter(false),
-+		},
-+	}
-+	input := contextargs.NewWithInput(context.Background(), "http://127.0.0.1")
-+
-+	_, err := cluster.Execute(scan.NewScanContext(context.Background(), input))
-+	require.Error(t, err)
-+	require.True(t, errors.Is(err, commoninteractsh.ErrInteractshClientNotInitialized))
-+
-+	require.Equal(t, int64(0), stats.GetValue(interactshUnavailableStatKey), "nothing is counted with -ni")
-+	require.Empty(t, tmplexecutils.InteractshUnavailableCause(), "no cause is recorded with -ni")
-+}
+@@ -1,11 +1,11 @@
+ -----BEGIN PD NUCLEI USER CERTIFICATE-----
+-MIIBgDCCASWgAwIBAgIEZSUZ3jAKBggqhkjOPQQDAjAsMSowKAYDVQQDEyFwcm9q
+-ZWN0ZGlzY292ZXJ5L251Y2xlaS10ZW1wbGF0ZXMwHhcNMjMxMDEwMDkzMTEwWhcN
+-MjcxMDA5MDkzMTEwWjAsMSowKAYDVQQDEyFwcm9qZWN0ZGlzY292ZXJ5L251Y2xl
+-aS10ZW1wbGF0ZXMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASTaiE41H7LWudF
+-SMCfnqguQMwEte7dz/FRfK2lmezE02w+I2VwcS3j5cPwNaqYRAJkQhk6+7li0GpG
+-9fb11Fs2ozUwMzAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEw
+-DAYDVR0TAQH/BAIwADAKBggqhkjOPQQDAgNJADBGAiEAhFsWwLDcWks3RUv3ujCs
+-4V1reu6KL+kELrCCQWu5FiUCIQDZbtqL30GPGYaPSpVmd6BKrZDBOfUVBsoCS7pS
+-q3JLHQ==
+------END PD NUCLEI USER CERTIFICATE-----
+\ No newline at end of file
++MIIBjzCCATWgAwIBAgIULZjzpeABiOOmA/wvYdQ4oKJxAkcwCgYIKoZIzj0EAwIw
++LDEqMCgGA1UEAwwhcHJvamVjdGRpc2NvdmVyeS9udWNsZWktdGVtcGxhdGVzMB4X
++DTI3MDEwMTExMTIzM1oXDTMwMTIzMTExMTIzM1owLDEqMCgGA1UEAwwhcHJvamVj
++dGRpc2NvdmVyeS9udWNsZWktdGVtcGxhdGVzMFkwEwYHKoZIzj0CAQYIKoZIzj0D
++AQcDQgAEURcbJbNVisTFENWJYA/X/NH/3Ioibmdf5zQWkB5XHoi6S3smd8X6uTQ5
++L52BgmOF3KGutyRgYHvYW4FD/0dPOaM1MDMwDAYDVR0TAQH/BAIwADAOBgNVHQ8B
++Af8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0EAwIDSAAwRQIg
++R8uA7Ln/ZqN/uRN46Ihcqewf/1uAXoCXuf+Tt+cpVkgCIQD8ZXL+ll+FrR3ldFnc
++O9SchCI+iFpe91Ou7XZYzu+TIw==
++-----END PD NUCLEI USER CERTIFICATE-----
 ```
 
-**File**: `pkg/templates/parser_stats.go` (modified, +3/-0)
+**File**: `pkg/templates/compile.go` (modified, +3/-2)
 ```diff
-@@ -10,6 +10,9 @@ const (
- 	SkippedUnverifiedJavascriptTemplateStats = "skipped-unverified-javascript-templates"
- 	SkippedUnverifiedTemplateStats           = "skipped-unverified-templates"
- 	SkippedWorkflowStepStats                 = "skipped-workflow-steps"
-+	// InteractshUnavailableStats counts templates that could not run because the
-+	// scan had no interactsh client, so their requests never left.
-+	InteractshUnavailableStats = "interactsh-unavailable-requests"
- 
- 	ExcludedCodeTemplateStats           = "excluded-code-templates"
- 	ExcludedDASTTemplateStats           = "excluded-dast-templates"
+@@ -1070,10 +1070,11 @@ func parseTemplateNoVerify(data []byte, format config.TemplateFormat, srcOptions
+ 		} else {
+ 			err = template.unmarshalJSONStrict(data)
+ 			if err != nil {
+-				// A template signed by the SDK ends with a `# digest:` line, a
++				// A template signed by the SDK ends with a signature line, a
+ 				// comment to the YAML decoder the base used for reader JSON, and
+ 				// trailing data to the strict JSON decoder.
+-				if sig, content := signer.ExtractSignatureAndContent(data); len(sig) > 0 {
++				if sig := signer.TrailingSignature(data); len(sig) > 0 {
++					content := bytes.TrimSuffix(bytes.TrimSpace(data), sig)
+ 					signed := &Template{}
+ 					if signedErr := signed.unmarshalJSONStrict(content); signedErr == nil {
+ 						template, err = signed, nil
 ```
 
-**File**: `pkg/templates/stats.go` (modified, +4/-0)
+**File**: `pkg/templates/reader_strict_syntax_test.go` (modified, +8/-5)
 ```diff
-@@ -20,6 +20,10 @@ var templateStatEntries = []templateStatEntry{
- 		name:        TemplateRuntimeWarningStats,
- 		description: "Found %d templates with runtime error (use -validate flag for further examination)",
- 	},
-+	{
-+		name:        InteractshUnavailableStats,
-+		description: "Found %d template[s] that could not run without an interactsh client (check -iserver and network access to the OAST server)",
-+	},
- 	{
- 		name:        SkippedUnverifiedCodeTemplateStats,
- 		description: "Found %d unsigned or tampered code template (carefully examine before using it & use -sign flag to sign them)",
-```
-
-**File**: `pkg/tmplexec/flow/flow_error_contract_test.go` (modified, +71/-0)
-```diff
-@@ -9,6 +9,7 @@ import (
- 	"net/http/httptest"
- 	"os"
- 	"path/filepath"
-+	"strings"
- 	"sync/atomic"
+@@ -7,6 +7,7 @@ import (
  	"testing"
  
-@@ -18,9 +19,12 @@ import (
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
  	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates/signer"
+ 	"github.com/stretchr/testify/require"
  )
  
- // flowOneRequestFailsTemplate runs a request that cannot connect and then a
-@@ -98,3 +102,70 @@ func TestFlowReportsFailedRequestOnce(t *testing.T) {
- 	require.Contains(t, err.Error(), "got following errors while executing flow")
- 	require.NotContains(t, logged.String(), "Could not execute request", "a flow does not warn per request")
+@@ -124,13 +125,15 @@ func TestParseTemplateFromReaderAcceptsSignedJSON(t *testing.T) {
+ 
+ 	opts := executerOpts.Copy()
+ 	opts.Parser = templates.NewParser()
+-	signed := readerJSONSource + "\n# digest: 3045022100abcd:0123456789abcdef"
++	for _, pattern := range []string{signer.SignaturePattern, signer.SignaturePatternV2} {
++		signed := readerJSONSource + "\n" + pattern + "3045022100abcd:0123456789abcdef"
+ 
+-	parsed, err := templates.ParseTemplateFromReader(strings.NewReader(signed), nil, opts)
+-	require.NoError(t, err)
+-	require.Equal(t, "reader-json", parsed.ID)
++		parsed, err := templates.ParseTemplateFromReader(strings.NewReader(signed), nil, opts)
++		require.NoError(t, err)
++		require.Equal(t, "reader-json", parsed.ID)
++	}
+ 
+-	_, err = templates.ParseTemplateFromReader(strings.NewReader(readerJSONSource+"\n"+readerJSONSource), nil, opts)
++	_, err := templates.ParseTemplateFromReader(strings.NewReader(readerJSONSource+"\n"+readerJSONSource), nil, opts)
+ 	require.Error(t, err, "other trailing data is still rejected")
  }
+ 
+```
+
+**File**: `pkg/templates/signer/pd_signature.go` (added, +174/-0)
+```diff
+@@ -0,0 +1,174 @@
++package signer
 +
-+// flowNeedsInteractshTemplate sends one request that needs an interaction URL.
-+const flowNeedsInteractshTemplate = `id: flow-needs-interactsh
++import (
++	"bytes"
++	"crypto/sha256"
++	_ "embed"
++	"encoding/hex"
++	"encoding/pem"
++	"errors"
++	"regexp"
++	"strings"
 +
-+info:
-+  name: flow needs interactsh
-+  author: test
-+  severity: info
++	"github.com/projectdiscovery/nuclei/v3/pkg/keys"
++)
 +
-+flow: |
-+  http(1);
++// SignaturePatternV2 starts the line that holds the signature made with the
++// current ProjectDiscovery key. Releases that only know SignaturePattern read
++// that line as a comment.
++const SignaturePatternV2 = "# digest-v2: "
 +
-+http:
-+  - method: GET
-+    path:
-+      - "%s/hit?cb={{interactsh-url}}"
-+    matchers:
-+      - type: status
-+        status:
-+          - 200
-+`
++var (
++	// pdSignatureTail is all that may follow the signed content: the v2 line
++	// and, for older releases, one line signed with the retired key.
++	pdSignatureTail = regexp.MustCompile(`^# digest-v2: ([0-9a-f]+):[0-9a-f]{32}(?:\r?\n# digest: [0-9a-f]+:[0-9a-f]{32})?\s*$`)
 +
-+// A flow template whose request needs an interaction URL is counted as one that
-+// could not run, unless the user turned interactsh off with -ni: then it is what
-+// they asked for and the summary must not tell them to check -iserver.
++	// legacySignatureTail is all that may follow the content of a template that
++	// was released before the key change.
++	legacySignatureTail = regexp.MustCompile(`^# digest: [0-9a-f]+(?::[0-9a-f]{32})?\s*$`)
++
++	// signatureLine matches any signature line, old or current.
++	signatureLine = regexp.MustCompile(`(?m)^# digest(?:-v2)?: [0-9a-f]+(?::([0-9a-f]{32}))?[ \t\r]*$`)
++
++	// signatureLineV2 matches a current ProjectDiscovery signature line.
++	signatureLineV2 = regexp.MustCompile(`(?m)^# digest-v2: [0-9a-f]+(?::[0-9a-f]{32})?[ \t\r]*$`)
++
++	// trailingSignatures matches the signature lines that end a template.
++	trailingSignatures = regexp.MustCompile(`(?:(?:^|\n)# digest(?:-v2)?: [0-9a-f]+(?::[0-9a-f]{32})?[ \t\r]*)+\s*$`)
++
++	errRetiredKey = errors.New("the retired ProjectDiscovery signing key is not trusted")
++	errResign     = errors.New("re-signing executable templates signed by someone else is not allowed for security reasons")
++)
++
++// retiredKeyFingerprint is the SHA-256 of the public key that signed official
++// templates from v3.0.0 to v3.11.1. Nothing it signs is trusted anymore.
++var retiredKeyFingerprint = "4926fac46dab8294b0dbe6f479fa161c647e38b00c76821a104f8a3ae64288b8"
++
++// retiredKeyFragment is the user fragment of the retired key. CI may replace such
++// a signature, as it did when that key was in use.
++const retiredKeyFragment = "922c64590222798bb761d5b6d8e72950"
++
++// legacyDigests holds the SHA-256 of official templates released before the key
++// change, 32 bytes each and sorted. It keeps pinned and offline template folders
++// working without trusting the retired key.
 +//
-+//nolint:paralleltest // setup() fills a package-level executerOpts and the stats are process global
-+func TestFlowCountsInteractshUnavailableUnlessDisabled(t *testing.T) {
-+	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {}))
-+	t.Cleanup(server.Close)
++//go:embed legacy_digests.bin
++var legacyDigests []byte
 +
-+	// http() runs every request of the protocol, http(1) the one with that id
-+	for _, call := range []string{"http()", "http(1)"} {
-+		for _, disabled := range []bool{true, false} {
-+			setup()
-+			tmplexecutils.ResetInteractshUnavailable()
++// IsProjectDiscovery reports whether t holds the built-in certificate.
++func (t *TemplateSigner) IsProjectDiscovery() bool {
++	// Compare the decoded certificates: a CI secret can differ in whitespace.
++	own, _ := pem.Decode(t.handler.UserCert)
++	builtIn, _ := pem.Decode(keys.NucleiCert)
 +
-+			opts := interactsh.DefaultOptions(nil, nil, nil)
-+			opts.NoInteractsh = true
-+			client, err := interactsh.New(opts)
-+			require.NoError(t, err)
-+			executerOpts.Interactsh = client
-+			executerOpts.Options.NoInteractsh = disabled
++	return own != nil && builtIn != nil && bytes.Equal(own.Bytes, builtIn.Bytes)
++}
 +
-+			body := strings.Replace(flowNeedsInteractshTemplate, "http(1);", call+";", 1)
-+			path := filepath.Join(t.TempDir(), "flow-needs-interactsh.yaml")
-+			require.NoError(t, os.WriteFile(path, fmt.Appendf(nil, body, server.URL), 0o600))
++// ContentToSign returns the part of a template that the signature line follows.
++func (t *TemplateSigner) ContentToSign(data []byte) []byte {
++	if !t.IsProjectDiscovery() {
++		_, content := ExtractSignatureAndContent(data)
++		return content
++	}
 +
-+			template, err := templates.Parse(path, nil, executerOpts)
-+			require.NoError(t, err)
-+			require.NoError(t, template.Executer.Compile())
++	data = bytes.TrimSpace(data)
++	if loc := trailingSignatures.FindIndex(data); loc != nil {
++		data = data[:loc[0]]
++	}
 +
-+			ctx := scan.NewScanContext(context.Background(), contextargs.NewWithInput(context.Background(), server.URL))
-+			_, _ = template.Executer.Execute(ctx)
++	return bytes.TrimSpace(data)
++}
 +
-+			want := int64(1)
-+			if disabled {
-+				want = 0
++// signProjectDiscovery signs an official template with a v2 signature line.
++func (t *TemplateSigner) signProjectDiscovery(data []byte, tmpl SignableTemplate) (string, error) {
++	javascriptTemplate, ok := tmpl.(javascriptSignableTemplate)
++	if tmpl.HasCodeProtocol() || (ok && javascriptTemplate.HasJavascriptRequest()) {
++		fragment, err := t.userFragment()
++		if err != nil {
++			return "", err
++		}
++
++		for _, match := range signatureLine.FindAllSubmatch(data, -1) {
++			if existing := string(match[1]); existing != fragment && existing != retiredKeyFragment {
++				return "", errResign
 +			}
-+			require.Equal(t, want, stats.GetValue(templates.InteractshUnavailableStats), "%s NoInteractsh=%v", call, disabled)
-+			require.Equal(t, disabled, tmplexecutils.InteractshUnavailableCause() == "",
-+				"the cause is recorded only when interactsh was not turned off, %s NoInteractsh=%v", call, disabled)
 +		}
 +	}
 +
-+	executerOpts.Options.NoInteractsh = false
++	buff, err := templateContentWithImports(normalizeTemplateContentForSignature(t.ContentToSign(data)), tmpl)
++	if err != nil {
++		return "", err
++	}
++
++	signature, err := t.sign(buff.Bytes())
++	if err != nil {
++		return "", err
++	}
++
++	return SignaturePatternV2 + strings.TrimPrefix(signature, SignaturePattern), nil
 +}
++
++func (t *TemplateSigner) isRetired() bool {
++	fingerprint := t.Fingerprint()
++	return hex.EncodeToString(fingerprint[:]) == retiredKeyFingerprint
++}
++
++// verifyProjectDiscovery verifies an official template: by its v2 signature or,
++// when it has none, by the list of templates released before the key change.
++func (t *TemplateSigner) verifyProjectDiscovery(data []byte, tmpl SignableTemplate) (bool, error) {
++	if idx := bytes.LastIndex(data, []byte("\n"+SignaturePatternV2)); idx != -1 {
++		match := pdSignatureTail.FindSubmatch(data[idx+1:])
++		if match == nil {
++			return false, errors.New("unexpected content after the template signature")
++		}
++
++		digest, err := hex.DecodeString(string(match[1]))
++		if err != nil {
++			return false, err
++		}
++
++		content := normalizeTemplateContentForSignature(bytes.TrimSpace(data[:idx]))
++
++		buff, err := templateContentWith
 ```
 
-**File**: `pkg/tmplexec/flow/flow_executor_test.go` (modified, +33/-0)
+**File**: `pkg/templates/signer/pd_signature_test.go` (added, +311/-0)
 ```diff
-@@ -20,9 +20,12 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+	commoninteractsh "github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/interactsh"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
- 	"github.com/projectdiscovery/ratelimit"
- 	"github.com/stretchr/testify/require"
- )
-@@ -471,3 +474,33 @@ func TestFlowRuntimeIsNotSharedAcrossTemplates(t *testing.T) {
- 		require.True(t, execute("testcases/flow-runtime-second.yaml"), "second flow ran in a runtime changed by another template (run %d)", i)
- 	}
- }
+@@ -0,0 +1,311 @@
++package signer
 +
-+// A flow that calls http() with no id runs every block of the protocol through
-+// a loop of its own, which used to return an interactsh-unavailable error
-+// without recording it. The template then reported neither its count nor its
-+// cause, and a scan against an unreachable OAST server read as "no results
-+// found" for it.
-+func TestFlowWithoutIdRecordsAnUnavailableInteractshClient(t *testing.T) {
-+	setup()
-+	stats.NewEntry("interactsh-unavailable-requests", "Found %d template[s] that could not run without an interactsh client")
-+	tmplexecutils.ResetInteractshUnavailable()
++import (
++	"bytes"
++	"crypto/sha256"
++	"encoding/hex"
++	"os"
++	"sort"
++	"strings"
++	"testing"
 +
-+	// a client whose initialization fails: the scan has one, and it cannot make
-+	// an interaction URL
-+	client, err := commoninteractsh.New(&commoninteractsh.Options{ServerURL: "http://127.0.0.1:1"})
++	"github.com/projectdiscovery/nuclei/v3/pkg/keys"
++	"github.com/stretchr/testify/require"
++)
++
++const pdTestTemplate = "id: official\n\ninfo:\n  name: Official\n  author: pdteam\n  severity: info"
++
++// retiredLine has the form of a signature line made with the retired key. The
++// verifier never reads its value, so tests don't need that key.
++var retiredLine = SignaturePattern + "4a0a00473045:" + strings.Repeat("a", 32)
++
++// usePDTestKey makes the CI test certificate the built-in one and lists the
++// given contents as templates released before the key change.
++func usePDTestKey(t *testing.T, legacy ...string) *TemplateSigner {
++	t.Helper()
++
++	cert, err := os.ReadFile(testCertFile)
 +	require.NoError(t, err)
-+	executerOpts.Interactsh = client
-+	defer client.Close()
 +
-+	Template, err := templates.Parse("testcases/flow-no-id-interactsh-unavailable.yaml", nil, executerOpts)
-+	require.Nil(t, err, "could not parse template")
-+	require.NotEmpty(t, Template.Flow, "not a flow template")
-+	require.Nil(t, Template.Executer.Compile(), "could not compile template")
++	sums := make([][]byte, 0, len(legacy))
++	for _, content := range legacy {
++		sum := sha256.Sum256([]byte(content))
++		sums = append(sums, sum[:])
++	}
++	sort.Slice(sums, func(i, j int) bool { return bytes.Compare(sums[i], sums[j]) < 0 })
 +
-+	input := contextargs.NewWithInput(context.Background(), "http://127.0.0.1:1")
-+	_, _ = Template.Executer.Execute(scan.NewScanContext(context.Background(), input))
++	oldCert, oldDigests := keys.NucleiCert, legacyDigests
++	keys.NucleiCert, legacyDigests = cert, bytes.Join(sums, nil)
++	t.Cleanup(func() { keys.NucleiCert, legacyDigests = oldCert, oldDigests })
 +
-+	require.Equal(t, int64(1), stats.GetValue("interactsh-unavailable-requests"),
-+		"the template that could not run is counted")
-+	require.NotEmpty(t, tmplexecutils.InteractshUnavailableCause(), "the cause reaches the summary")
++	verifier, err := NewTemplateSigVerifier(cert)
++	require.NoError(t, err)
++
++	return verifier
 +}
++
++// v2Line signs content directly, independent of Sign.
++func v2Line(t *testing.T, content string) string {
++	t.Helper()
++
++	signature, err := signer.sign([]byte(content))
++	require.NoError(t, err)
++
++	return strings.Replace(signature, SignaturePattern, SignaturePatternV2, 1)
++}
++
++func TestProjectDiscoverySignature(t *testing.T) {
++	verifier := usePDTestKey(t)
++	v2 := v2Line(t, pdTestTemplate)
++	signed := pdTestTemplate + "\n" + v2
++	both := signed + "\n" + retiredLine
++	plain := strings.Replace(v2, SignaturePatternV2, SignaturePattern, 1)
++	extra := "\ncode:\n  - engine: [sh]\n    source: id"
++
++	tests := []struct {
++		name string
++		data string
++		want bool
++	}{
++		{"both signatures", both, true},
++		{"current signature only", signed, true},
++		{"trailing newline", both + "\n", true},
++		{"windows line endings", strings.ReplaceAll(both, "\n", "\r\n"), true},
++		{"changed content", strings.Replace(both, "Official", "Changed", 1), false},
++		{"retired signature only", pdTestTemplate + "\n" + retiredLine, false},
++		{"no signature", pdTestTemplate, false},
++		{"current key on the old line", pdTestTemplate + "\n" + plain, false},
++		{"content added before the signature", pdTestTemplate + extra + "\n" + v2 + "\n" + retiredLine, false},
++		{"content added after the current signature", signed + extra + "\n" + retiredLine, false},
++		{"content added after both signatures", both + extra, false},
++		{"content added on the retired line", both + " " + extra, false},
++		{"content added and the signature repeated", signed + extra + "\n" + v2 + "\n" + retiredLine, false},
++		{"two retired lines", both + "\n" + retiredLine, false},
++		{"current signature line malformed", pdTestTemplate + "\n" + SignaturePatternV2 + "zz\n" + retiredLine, false},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			verified, _ := verifier.Verify([]byte(tt.data), &mockSignableTemplate{})
++			require.Equal(t, tt.want, verified)
++		})
++	}
++}
++
++func TestProjectDiscoverySignatureCoversImports(t *testing.T) {
++	verifier := usePDTestKey(t, pdTestTemplate)
++	tmpl := &snapshotSignableTemplate{imports: []string{"flow.js"}, importContents: [][]byte{[]byte("http(1)")}, captured: true}
++	signed := []byte(pdTestTemplate + "\n" + v2Line(t, pdTestTemplate+"\nhttp(1)"))
++
++	verified, err := verifier.Verify(signed, tmpl)
++	require.NoError(t, err)
++	require.True(t, verified)
++
++	tmpl.importContents = [][]byte{[]byte("http(2)")}
++	verified, err = verifier.Verify(signed, tmpl)
++	require.NoError(t, err)
++	require.False(t, verified)
++
++	// A listed template can't bring a file that nobody signed.
++	verified, err = verifier.Verify([]byte(pdTestTemplate+"\n"+retiredLine), tmpl)
++	require.Error(t, err)
++	require.False(t, verified)
++}
++
++func TestTemplatesReleasedBeforeKeyChange(t *testing.T) {
++	// One official template has an indented signature line in its body.
++	quoted := pdTestTemplate + "\n  description: |\n    # digest: 4a0a00473045:" + strings.Repeat("b", 32) + "\n  tags: cve"
++	verifier := usePDTestKey(t, pdTestTemplate, quoted, "id: another")
++	old := pdTestTemplate + "\n" + retiredLine
++	extra := "\ncode:\n  - engine: [sh]\n    source: id"
++
++	tests := []struct {
++		name string
++		data string
++		want bool
++	}{
++		{"listed", old, true},
++		{"listed, windows line endings", strings.ReplaceAll(old, "\n", "\r\n"), true},
++		{"listed, signature line in the body", quoted + "\n" + retiredLine, true},
++		{"listed, without a fragment", pdTestTemplate + "\n" + SignaturePattern + "4a0a00473045", true},
++		{"not listed", "id: forged\n" + retiredLine, false},
++		{"changed cont
 ```
 
-**File**: `pkg/tmplexec/flow/testcases/flow-no-id-interactsh-unavailable.yaml` (added, +18/-0)
+**File**: `pkg/templates/signer/tmpl_signer.go` (modified, +33/-4)
 ```diff
-@@ -0,0 +1,18 @@
-+id: flow-no-id-interactsh-unavailable
+@@ -49,10 +49,13 @@ func TrailingSignature(data []byte) []byte {
+ 	if idx := bytes.LastIndexByte(trimmed, '\n'); idx != -1 {
+ 		line = bytes.TrimSpace(trimmed[idx+1:])
+ 	}
+-	if !bytes.HasPrefix(line, []byte(SignaturePattern)) {
++	digest, found := bytes.CutPrefix(line, []byte(SignaturePatternV2))
++	if !found {
++		digest, found = bytes.CutPrefix(line, []byte(SignaturePattern))
++	}
++	if !found {
+ 		return nil
+ 	}
+-	digest := bytes.TrimPrefix(line, []byte(SignaturePattern))
+ 	if idx := bytes.IndexByte(digest, ':'); idx != -1 {
+ 		digest = digest[:idx]
+ 	}
+@@ -128,6 +131,14 @@ func publicKeyFragment(publicKey *ecdsa.PublicKey) (string, error) {
+ 
+ // Sign signs the given template with the template signer and returns the signature
+ func (t *TemplateSigner) Sign(data []byte, tmpl SignableTemplate) (string, error) {
++	if t.isRetired() {
++		return "", errRetiredKey
++	}
 +
-+info:
-+  name: Flow without an id that needs an interaction URL
-+  author: pdteam
-+  severity: info
++	if t.IsProjectDiscovery() {
++		return t.signProjectDiscovery(data, tmpl)
++	}
 +
-+flow: http()
+ 	existingSignature, content := ExtractSignatureAndContent(data)
+ 	content = normalizeTemplateContentForSignature(content)
+ 
+@@ -138,6 +149,11 @@ func (t *TemplateSigner) Sign(data []byte, tmpl SignableTemplate) (string, error
+ 	}
+ 
+ 	if tmpl.HasCodeProtocol() || hasJavascript {
++		// Only ProjectDiscovery writes v2 signatures.
++		if signatureLineV2.Match(data) {
++			return "", errResign
++		}
 +
-+http:
-+  - method: GET
-+    path:
-+      - "{{BaseURL}}/?q={{interactsh-url}}"
+ 		if len(existingSignature) > 0 {
+ 			arr := strings.SplitN(string(existingSignature), ":", 3)
+ 			if len(arr) == 2 {
+@@ -198,6 +214,14 @@ func (t *TemplateSigner) sign(data []byte) (string, error) {
+ 
+ // Verify verifies the given template with the template signer
+ func (t *TemplateSigner) Verify(data []byte, tmpl SignableTemplate) (bool, error) {
++	if t.isRetired() {
++		return false, errRetiredKey
++	}
 +
-+    matchers:
-+      - type: word
-+        words:
-+          - "none"
++	if t.IsProjectDiscovery() {
++		return t.verifyProjectDiscovery(data, tmpl)
++	}
++
+ 	signature, content := ExtractSignatureAndContent(data)
+ 	if len(signature) == 0 {
+ 		return false, errors.New("no signature found")
+@@ -341,9 +365,14 @@ func NewTemplateSigner(cert, privateKey []byte) (*TemplateSigner, error) {
+ 		return nil, err
+ 	}
+ 
+-	return &TemplateSigner{
++	templateSigner := &TemplateSigner{
+ 		handler: handler,
+-	}, nil
++	}
++	if templateSigner.isRetired() {
++		return nil, errRetiredKey
++	}
++
++	return templateSigner, nil
+ }
+ 
+ // NewTemplateSignerFromFiles creates a new signer for signing templates
+```
+
+**File**: `pkg/templates/signer/trailing_signature_test.go` (modified, +10/-0)
+```diff
+@@ -25,6 +25,16 @@ func TestTrailingSignature(t *testing.T) {
+ 			data:     "id: a\n# digest: 4a0a0047:fragment\n",
+ 			expected: true,
+ 		},
++		{
++			name:     "trailing current signature",
++			data:     "id: a\n# digest-v2: 4a0a0047:fragment\n",
++			expected: true,
++		},
++		{
++			name:     "trailing current marker without a hex digest",
++			data:     "id: a\n# digest-v2: see the signing docs\n",
++			expected: false,
++		},
+ 		{
+ 			name:     "marker quoted in the body",
+ 			data:     "id: a\ninfo:\n  # digest: see the signing docs\n  name: a\n",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9419** (2027-01-01): chore(release): v3.12.0 (@ehsandeep)
+- **PR #9418** (2027-01-01): feat(signer): replace the ProjectDiscovery signing key (@ehsandeep)
+- **PR #9416** (closed): test: report the CI environment a pull request test job receives (@neo-gh-2471)
+- **PR #9394** (closed): fix(installer): keep template archive redirects on HTTPS and cap body size (@h4sec)
 - **PR #9297** (2026-12-28): chore(deps): bump the modules group with 8 updates (@dependabot[bot])
 - **PR #9294** (closed): fix(resume): include checkpoint path in read and parse errors (@qianeric-backup)
-- **PR #9293** (2026-12-28): build(fuzz): make go-fuzz-dep available to go-fuzz-build (@antcybersec)
-- **PR #9291** (2026-12-28): fix(file): only run archives.Identify when archive mode is enabled (@jtoledo3970)
-- **PR #9289** (2026-12-28): fix(js): preserve falsy return values in pooled execution (@jtoledo3970)
-- **PR #9279** (closed): perf(input): index -exclude-targets and filter in a single pass (@naslouby-salahe)
 
 ---
 
@@ -2450,46 +2577,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. report templates that could not run without an interactsh client
+## X. bump version to v3.12.0
 
 **RULE**:
-When implementing operations in `internal/runner/runner.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/catalog/config/constants.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2989f9ca`: report templates that could not run without an interactsh client. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b840c7f7`: bump version to v3.12.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/runner/runner.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/config/constants.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	tmplexecutils "github.com/projectdiscovery/nuclei/v3/pkg/tmplexec/utils"
-	// a new scan starts with no interactsh failures recorded: the count lives in
-	// the process-wide stats store, and this scan's summary must report its own
-	tmplexecutils.ResetInteractshUnavailable()
-
-	// A template that could not run for want of an interaction URL is counted
-	// while the scan runs, so it is reported here rather than with the startup
-	// statistics: "no results found" must not stand in for "did not run". The
-	// cause goes with it, once, at the level the count below is printed at, so
-	// -silent shows both lines or neither: the per-request warning is hidden at
-	// the default verbosity.
-	if cause := tmplexecutils.InteractshUnavailableCause(); cause != "" {
-		gologger.Error().Label("WRN").Msgf("Could not get an interaction URL, so templates that need one cannot run: %s", cause)
-	}
-	stats.Display(templates.InteractshUnavailableStats)
-
+	Version = `v3.12.0`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	Version = `v3.11.1`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2989f9ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b840c7f7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

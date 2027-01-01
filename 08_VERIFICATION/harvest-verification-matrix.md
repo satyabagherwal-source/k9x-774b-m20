@@ -23406,3 +23406,6 @@
 | `CYCLE-20270101-KFHI` | `2027-01-01T16:29:40.326Z` | `maziyarpanahi/openmed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16990` | Yes (`c711541e...`) |
 | `CYCLE-20270101-KKCF` | `2027-01-01T16:29:46.623Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16991` | Yes (`c648b4a6...`) |
 | `CYCLE-20270101-KMOI` | `2027-01-01T16:29:49.650Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16992` | Yes (`d9781a82...`) |
+| `CYCLE-20270101-3NGC` | `2027-01-01T16:44:37.116Z` | `google/medgemma-2-26B-A4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md` | Yes (`f8947d1d...`) |
+| `CYCLE-20270101-3X89` | `2027-01-01T16:44:49.785Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16993` | Yes (`2ec6f95f...`) |
+| `CYCLE-20270101-3ZCN` | `2027-01-01T16:44:52.535Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 16994` | Yes (`6523cafa...`) |
