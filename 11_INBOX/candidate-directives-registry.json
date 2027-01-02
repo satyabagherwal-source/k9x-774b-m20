@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T20:02:54.674Z",
+  "last_updated": "2027-01-02T20:19:13.046Z",
   "directives": [
     {
       "id": "CD-001",
@@ -181495,11 +181495,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-RVSZ",
+      "id": "CD-7H92",
       "directive_title": "Empirical Invariant Guard in test_upgrade_required.sh",
-      "source_repo": "provablehq-snarkos-learnings",
+      "source_repo": "aleo-labs-protocol-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RVSZ-empirical-invariant-guard-in-test_upgrade_required-sh.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-7H92-empirical-invariant-guard-in-test_upgrade_required-sh.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -217789,6 +217789,37 @@
       "source_repo": "open-source-legal-opencontracts",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-97604C-empirical-invariant-guard-in-message-vot.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-71A2",
+      "directive_title": "discard FTP PASS and ACCT arguments and clear stale command args",
+      "source_repo": "domcyrus/rustnet",
+      "source_commit": "e50c00c2",
+      "staged_file": "11_INBOX/candidate-directives/CD-71A2-discard-ftp-pass-and-acct-arguments-and-clear-stale-command-args.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-7E77",
+      "directive_title": "dpi): discard FTP PASS and ACCT arguments and clear stale command args",
+      "source_repo": "domcyrus-rustnet-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7E77-dpi-discard-ftp-pass-and-acct-arguments-and-clear-stale-command-args.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-0A0D60",
+      "directive_title": "Empirical Invariant Guard in test_upgrade_required.sh",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0A0D60-empirical-invariant-guard-in-test-upgrad.md",
       "staged_date": "2027-01-02"
     }
   ]

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T20:02:55.418Z",
+  "last_updated": "2027-01-02T20:19:14.186Z",
   "total_verified_learnings": 9482,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44360,
+  "total_items": 44363,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "71b2c363",
-      "content_hash": "06b211238eed8c4836997d802339527ecc7e60183267f17dfd20e56d2377e786",
+      "source_version": "fec2d7d1",
+      "content_hash": "15877ceea2304d4880c366f58882cd3c38a8a464630c3407480e27621d02b4a2",
       "domain_letter": "G",
-      "persisted_at": "2027-01-02T15:55:00.006Z"
+      "persisted_at": "2027-01-02T20:19:02.071Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "71b2c363",
-      "content_hash": "6614ca4fa3775f4c24b33c3952623e527f30739a48131aa9059baef94547d2df",
+      "source_version": "fec2d7d1",
+      "content_hash": "d4b402afec5afb141b0a7847f673ab2dad8a6dad016c4ad017cb7e668e7c794e",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T15:55:00.458Z"
+      "persisted_at": "2027-01-02T20:19:02.576Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -218755,13 +218755,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "71b2c363",
-      "content_hash": "6de89c9946adb3b568ec2538e178145b763526e94d0c7d782ec5d311d4fd4746",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "fec2d7d1",
+      "content_hash": "eb6db4e52e972eb7e0769210db14c97394a5fedc22c85b580e4f3a8422586794",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -219029,7 +219029,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-02T15:54:58.518Z",
+      "verified_at": "2027-01-02T20:19:00.438Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233232,8 +233232,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "ad7344c0",
-      "content_hash": "1adb99676b0e529801e20503170f9d44e39d91449ec7c64306d9340639a6f501",
+      "source_version": "e50c00c2",
+      "content_hash": "5472657d09fa67c11c2c8f8dbdeed734cb305ec4dd9d381cf33689aed1460577",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -233346,6 +233346,11 @@
           "number": 16463,
           "title": "stop classifying Zoom, IPsec and game traffic as BitTorrent uTP",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17148,
+          "title": "discard FTP PASS and ACCT arguments and clear stale command args",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233353,7 +233358,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T19:10:25.323Z",
+      "verified_at": "2027-01-02T20:18:51.186Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233407,10 +233412,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "ad7344c0",
-      "content_hash": "4ba35b55575d71cc0934e1b1f9b7a93478ca045768d801b904d32f86a812907c",
+      "source_version": "e50c00c2",
+      "content_hash": "f03a93082448b8f052259693d00a2046589ef41f91b45bbddd18e4ce2fdcc8be",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T19:10:27.263Z"
+      "persisted_at": "2027-01-02T20:18:53.565Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -233555,9 +233560,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "15490703c3e2229eef3f150d5f95cd254780cf244e1dcfbb12ed611b22457f77",
+      "content_hash": "8c1f3aa09da72e7c723dfc502ba6471660010b1c179bc3a1bd0e254fc0945810",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T19:10:39.510Z"
+      "persisted_at": "2027-01-02T20:19:10.179Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -259072,13 +259077,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
-      "content_hash": "5f195d939bf196fc538446d4baf7ea944091ea5c3d4b13bb29510bd762f386ca",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
+      "content_hash": "2a216217aa3396e9b48f889afd0fcd9bd18b10b53fb030dff60e9faba45c4bc2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T00:45:47.326Z"
+      "persisted_at": "2027-01-02T20:18:50.103Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -280641,9 +280646,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdd3fb16891c14e2841bd29c5234da17009029c5b90ecfc3b068f69ca48ff8c4",
+      "content_hash": "4d66f97896ac346215b8d1df0ffb9915d2918245ea52d76309f7824d25fb88ce",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T00:23:11.988Z"
+      "persisted_at": "2027-01-02T20:19:13.696Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -280653,9 +280658,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "818c5c0cb317142543c3f4ea9dba8848433b475801eb5c187760f1032db66fb3",
+      "content_hash": "1b9102bfea9294b0a35d7bcd8b3ec54d7b0a453f2e1793945ef715303f16a476",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T00:23:12.450Z"
+      "persisted_at": "2027-01-02T20:19:14.186Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -309719,7 +309724,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "e2b436728519d2bbdf813740986dcb7bc9aa4bec3c01ea0057bdb33d714bea40",
+      "content_hash": "642d10bd6977180dd855a83e2d9a36aadca4442b096971c3779ffd0b39f9131f",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -309728,7 +309733,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T08:11:11.523Z",
+      "verified_at": "2027-01-02T20:18:48.932Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309797,9 +309802,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ea0107ab74c92588776dec26e4d57d6167cbd98fcfbfb9d2cc9ce3bea4b3225",
+      "content_hash": "1e0669bc22999f3f574668d56da38c97f3758864a0fa67e78ee9ad12efea891b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T08:11:16.416Z"
+      "persisted_at": "2027-01-02T20:19:11.267Z"
     },
     "rule-9062": {
       "learning_id": "rule-9062",
@@ -507791,10 +507796,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-domcyrus-rustnet-technical-construction-intelligence-domcyrus-rustnet-core-invar.md",
       "title": "Technical Construction Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "2d2d2d0e",
-      "content_hash": "191beca36d7d30b344fcc96945f91591c0530fd583196b48199cc6b2732db3aa",
+      "source_version": "e50c00c2",
+      "content_hash": "98084bd09bc1f4d6545646c8d547deb84095823f868ade25b7b1662c90981318",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T04:00:35.797Z"
+      "persisted_at": "2027-01-02T20:18:52.934Z"
     },
     "rule-13914": {
       "learning_id": "rule-13914",
@@ -507842,9 +507847,9 @@
       "title": "Technical Construction Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad13d362f6c859fb5cc791f2593a931df784be273f29bf266225b3006615a9bc",
+      "content_hash": "bfe8aab7467376f3caef938e41b90f88a7676d8a980578a44b436efa801ab7f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T04:00:56.123Z"
+      "persisted_at": "2027-01-02T20:19:09.678Z"
     },
     "rule-13915": {
       "learning_id": "rule-13915",
@@ -568306,26 +568311,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 15540,
       "title": "Empirical Invariant Guard in test_upgrade_required.sh",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "71b2c363",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "fec2d7d1",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2027-01-02T15:54:58.518Z"
+      "verified_at": "2027-01-02T20:19:00.438Z"
     },
     "candidate_directive-empirical-invariant-guard-in-test_upgrade_required-sh": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-test_upgrade_required-sh",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RVSZ-empirical-invariant-guard-in-test_upgrade_required-sh.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7H92-empirical-invariant-guard-in-test_upgrade_required-sh.md",
       "title": "Empirical Invariant Guard in test_upgrade_required.sh",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "700cb10fba9f108a552968bacebb9d2d5086156d016a175a45aaf726147c190c",
+      "content_hash": "bae41b9c722a97fa95eec6db067690ef5f4e10517bcf641a4d46bfc00533e57f",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T15:55:08.867Z"
+      "persisted_at": "2027-01-02T20:19:13.046Z"
     },
     "rule-15541": {
       "learning_id": "rule-15541",
@@ -626890,6 +626895,44 @@
       "content_hash": "5ecc103d729599af84c8ace5fc22669b939b1eab591e63ec5945718a83fba1ba",
       "domain_letter": "D",
       "persisted_at": "2027-01-02T20:02:54.674Z"
+    },
+    "rule-17148": {
+      "learning_id": "rule-17148",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17148,
+      "title": "discard FTP PASS and ACCT arguments and clear stale command args",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "e50c00c2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T20:18:51.186Z"
+    },
+    "candidate_directive-discard-ftp-pass-and-acct-arguments-and-clear-stale-command-args": {
+      "item_id": "candidate_directive-discard-ftp-pass-and-acct-arguments-and-clear-stale-command-args",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-71A2-discard-ftp-pass-and-acct-arguments-and-clear-stale-command-args.md",
+      "title": "discard FTP PASS and ACCT arguments and clear stale command args",
+      "repository": "domcyrus/rustnet",
+      "source_version": "e50c00c2",
+      "content_hash": "4c73ffbb49a0e23f143e699cb2487afe067c2c934dce4fed2a6d38c6dbc184d0",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T20:18:52.348Z"
+    },
+    "candidate_directive-dpi-discard-ftp-pass-and-acct-arguments-and-clear-stale-command-args": {
+      "item_id": "candidate_directive-dpi-discard-ftp-pass-and-acct-arguments-and-clear-stale-command-args",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7E77-dpi-discard-ftp-pass-and-acct-arguments-and-clear-stale-command-args.md",
+      "title": "dpi): discard FTP PASS and ACCT arguments and clear stale command args",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "875cdf1cfadeaac9f8fadb20200af08bd44840f32c42d1ba1b7d84f84e757a36",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T20:19:09.093Z"
     }
   },
   "ai-builder-brain": {

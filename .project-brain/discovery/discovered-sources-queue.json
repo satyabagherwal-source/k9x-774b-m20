@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T19:32:07.886Z",
+  "updated_at": "2027-01-02T20:19:08.257Z",
   "stats": {
-    "total_discovered": 25802,
-    "approved_pending_harvest": 24542,
+    "total_discovered": 25803,
+    "approved_pending_harvest": 24543,
     "harvested_count": 0,
     "rejected_count": 1260,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 24533,
       "OFFICIAL_DOCUMENTATION": 726,
-      "STANDARDS_AND_SPECIFICATIONS": 282,
+      "STANDARDS_AND_SPECIFICATIONS": 283,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 221,
       "LEGAL_AND_REGULATORY": 6,
@@ -558860,6 +558860,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
         "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-1B98E74984CC": {
+      "id": "SRC-1B98E74984CC",
+      "url": "https://www.rfc-editor.org/rfc/rfc959",
+      "title": "IETF RFC 959",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T20:19:08.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
+        "fileName": "domcyrus-rustnet-learnings.md"
       }
     }
   }

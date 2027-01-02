@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T20:02:55.062Z",
+  "last_updated": "2027-01-02T20:19:13.696Z",
   "total_records": 5261,
   "domains": {
     "A": {
@@ -11365,10 +11365,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "06b211238eed8c4836997d802339527ecc7e60183267f17dfd20e56d2377e786",
-      "created_at": "2027-01-02T15:55:00.006Z"
+      "content_hash": "15877ceea2304d4880c366f58882cd3c38a8a464630c3407480e27621d02b4a2",
+      "created_at": "2027-01-02T20:19:02.071Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -21660,10 +21660,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "5f195d939bf196fc538446d4baf7ea944091ea5c3d4b13bb29510bd762f386ca",
-      "created_at": "2026-12-31T00:45:47.326Z"
+      "content_hash": "2a216217aa3396e9b48f889afd0fcd9bd18b10b53fb030dff60e9faba45c4bc2",
+      "created_at": "2027-01-02T20:18:50.103Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -26783,8 +26783,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "fdd3fb16891c14e2841bd29c5234da17009029c5b90ecfc3b068f69ca48ff8c4",
-      "created_at": "2027-01-01T00:23:11.988Z"
+      "content_hash": "4d66f97896ac346215b8d1df0ffb9915d2918245ea52d76309f7824d25fb88ce",
+      "created_at": "2027-01-02T20:19:13.696Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -31992,8 +31992,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
-      "content_hash": "7ea0107ab74c92588776dec26e4d57d6167cbd98fcfbfb9d2cc9ce3bea4b3225",
-      "created_at": "2026-12-26T08:11:16.416Z"
+      "content_hash": "1e0669bc22999f3f574668d56da38c97f3758864a0fa67e78ee9ad12efea891b",
+      "created_at": "2027-01-02T20:19:11.267Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva",
@@ -72625,8 +72625,8 @@
       "title": "Technical Construction Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-domcyrus-rustnet-technical-construction-intelligence-domcyrus-rustnet-core-invar.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "191beca36d7d30b344fcc96945f91591c0530fd583196b48199cc6b2732db3aa",
-      "created_at": "2026-12-14T04:00:35.797Z"
+      "content_hash": "98084bd09bc1f4d6545646c8d547deb84095823f868ade25b7b1662c90981318",
+      "created_at": "2027-01-02T20:18:52.934Z"
     },
     "domain_intelligence-technical-construction-intelligence-domcyrus-rustnet-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-domcyrus-rustnet-learnings-core-invariants",
@@ -72634,8 +72634,8 @@
       "title": "Technical Construction Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-domcyrus-rustnet-learnings-technical-construction-intelligence-domcyrus-rustnet-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "ad13d362f6c859fb5cc791f2593a931df784be273f29bf266225b3006615a9bc",
-      "created_at": "2026-12-14T04:00:56.123Z"
+      "content_hash": "bfe8aab7467376f3caef938e41b90f88a7676d8a980578a44b436efa801ab7f8",
+      "created_at": "2027-01-02T20:19:09.678Z"
     },
     "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-redisearch-redisearch-core-invariants",

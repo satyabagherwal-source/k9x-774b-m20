@@ -4,23 +4,23 @@
 {
   "source_repository": "domcyrus/rustnet",
   "source_url": "https://github.com/domcyrus/rustnet",
-  "source_version": "2d2d2d0e",
+  "source_version": "e50c00c2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T04:00:35.364Z",
+  "timestamp": "2027-01-02T20:18:52.347Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-domcyrus-rustnet",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [domcyrus/rustnet](https://github.com/domcyrus/rustnet) (Revision: `2d2d2d0e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T04:00:35.364Z`  
+> **Provenance**: Harvested from [domcyrus/rustnet](https://github.com/domcyrus/rustnet) (Revision: `e50c00c2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T20:18:52.347Z`  
 > **Learning ID**: `learn-github-domcyrus-rustnet`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:00:32.853Z  
+> **Harvest Timestamp**: 2027-01-02T20:18:49.371Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `domcyrus/rustnet`
-- **Description**: See which apps are talking to the internet, where your traffic goes, and when connections break, all from your terminal.
+- **Description**: Your network, in your terminal. An open-source, cross-platform network monitor built in Rust. See which processes connect where, in real time.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5718 stars
+- **Stars / Engagement**: 6033 stars
 
 ---
 
@@ -1512,6 +1512,11 @@ const EXTENSION_BIT_BYTE: usize = 5; // Byte 5, bit 0x10
 /// uTP header size (BEP 29)
 const UTP_HEADER_LEN: usize = 20;
 
+/// Largest uTP receive window accepted as plausible. Clients advertise about
+/// 1 MiB, so this leaves room for bigger buffers and still rejects nearly all
+/// random bytes at that position.
+const UTP_MAX_WINDOW: u32 = 16 * 1024 * 1024;
+
 /// Maximum DHT method name length. Standard methods are short
 /// (e.g., "ping", "find_node", "get_peers", "announce_peer").
 const MAX_DHT_METHOD_LEN: usize = 64;
@@ -1661,6 +1666,11 @@ fn extract_dht_method(payload: &[u8]) -> Option<String> {
 /// - Bytes 12-15: wnd_size
 /// - Bytes 16-17: seq_nr
 /// - Bytes 18-19: ack_nr
+///
+/// The header has no magic number and this check runs on every unmatched UDP
+/// packet, so the window, the extension list and the packet length have to be
+/// consistent too. Other protocols (Zoom media, IPsec NAT-T, games) also start
+/// with bytes that look like a valid type, version and extension.
 fn analyze_utp(payload: &[u8]) -> Option<BitTorrentInfo> {
     if payload.len() < UTP_HEADER_LEN {
         return None;
@@ -1703,6 +1713,15 @@ fn analyze_utp(payload: &[u8]) -> Option<BitTorrentInfo> {
         // ST_SYN with zero window is also suspicious
         return None;
     }
+    if wnd_size > UTP_MAX_WINDOW {
+        return None;
+    }
+
+    // ST_STATE, ST_RESET and ST_SYN packets end after the extensions
+    let data_offset = utp_data_offset(payload, extension)?;
+    if matches!(pkt_type, 2..=4) && data_offset != payload.len() {
+        return None;
+    }
 
     Some(BitTorrentInfo {
         protocol_type: BitTorrentType::Utp,
@@ -1713,6 +1732,26 @@ fn analyze_utp(payload: &[u8]) -> Option<BitTorrentInfo> {
         supports_extension: false,
         supports_fast: false,
     })
+}
+
+/// Walk the uTP extension list after the fixed header and return the offset of
+/// the packet data, or `None` if the list does not fit into the payload.
+///
+/// Each extension is the type of the next one (0 ends the list), a length byte
+/// and that many bytes. The length is not checked further: BEP 29 asks for
+/// selective ACK masks in multiples of 4 bytes, but libtorrent sends any length.
+fn utp_data_offset(payload: &[u8], first_extension: u8) -> Option<usize> {
+    let mut extension = first_extension;
+    let mut offset = UTP_HEADER_LEN;
+    while extension != 0 {
+        let len = usize::from(*payload.get(offset + 1)?);
+        extension = payload[offset];
+        offset += 2 + len;
+        if len == 0 || offset > payload.len() {
+            return None;
+        }
+    }
+    Some(offset)
 }
 
 // --- Helpers ---
@@ -1753,65 +1792,7 @@ fn decode_client_name(peer_id: &[u8]) -> Option<String> {
             'M' => "Mainline",
             'S' => "Shadow",
             'T' => "BitTornado",
-            'A' => "ABC",
-            _ => return None,
-        };
-        Some(name.to_string())
-    } else {
-        None
-    }
-}
-
-/// Format version bytes into a dotted version string.
-fn format_version(bytes: &[u8]) -> String {
-    bytes
-        .iter()
-        .filter_map(|&b| {
-            if b.is_ascii_digit() {
-                Some((b - b'0').to_string())
-            } else if b.is_ascii_alphanumeric() {
-                Some((b as char).to_string())
-            } else {
-                None
-            }
-        })
-        .collect::<Vec<_>>()
-        .join(".")
-}
-
-/// Find the first occurrence of a subsequence in a byte slice.
-fn find_subsequence(haystack: &[u8], needle: &[u8]) -> Option<usize> {
-    haystack
-        .windows(needle.len())
-        .position(|window| window == needle)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    // --- TCP Handshake Tests ---
-
-    fn build_handshake(reserved: [u8; 8], info_hash: [u8; 20], peer_id: &[u8; 20]) -> Vec<u8> {
-        let mut payload = Vec::with_capacity(BT_HANDSHAKE_LEN);
-        payload.extend_from_slice(BT_HANDSHAKE_PREFIX);
-        payload.extend_from_slice(&reserved);
-        payload.extend_from_slice(&info_hash);
-        payload.extend_from_slice(peer_id);
-        payload
-    }
-
-    #[test]
-    fn test_handshake_detection() {
-        let payload = build_handshake([0; 8], [0xAB; 20], b"-qB4250-xxxxxxxxxxxx");
-        assert!(is_bittorrent_handshake(&payload));
-    }
-
-    #[test]
-    fn test_non_bittorrent_payloads() {
-        assert!(!is_bittorrent_handshake(b"GET / HTTP/1.1\r\n"));
-        assert!(!is_bittorrent_handshake(b"SSH-2.0-OpenSSH_8.9\r\n"));
-        asser
+            'A'
 ```
 
 ### Core Architecture Module: `crates/rustnet-core/src/network/dpi/cipher_suites.rs`
@@ -2654,963 +2635,1007 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `179933cb` (2026-12-13)
-**Commit Message**: fix(dpi): verify TLS evidence and protect SNMP and Redis metadata (#798)
+### Incident Patch 1: `23e7718d` (2027-01-02)
+**Commit Message**: fix(dpi): discard FTP PASS and ACCT arguments and clear stale command args (#833)
 
-- Reject malformed TLS version selections and invalid EC key shares to prevent false security assessments.
-- Detect Redis authentication after unlisted pipelined commands on nonstandard ports.
-- Add regression tests for all three cases.
+Co-authored-by: harmless-bot <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  ## [Unreleased]
  
  ### Security
-+- Discard SNMP v1/v2c community strings during inspection and keep them out of protocol labels, filters, Details and headless snapshots.
-+- Flag TLS integrity-only suites that provide no confidentiality and grade 49 additional legacy suites. Require a valid server key share before reporting post-quantum key exchange or TLS 1.3 forward secrecy.
- - Replace `libbpf-cargo` with direct Clang and `libbpf-rs` eBPF object compilation and drop the unused `procfs` dependency, removing `chrono` (RUSTSEC-2026-0543) and both `unsafe` eBPF skeleton lifetime transmutes (#797)
- - Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649 and RUSTSEC-2026-0650
- 
-@@ -18,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Add a `w` shortcut on the Graph and Details tabs to toggle scrolling traffic and lifecycle waves between `60s` (default) and zoomed `30s` windows with independent per-window vertical scaling, plus `[view] graph_window` (`"60s"` or `"30s"`) in `config.toml` (#776)
- 
- ### Fixed
-+- Distinguish provisional TLS versions from negotiated versions in Health and Details.
-+- Detect Redis authentication in pipelined RESP commands without storing credentials.
- - Check Linux effective `CAP_NET_RAW` capability during startup privilege preflight even when running as UID 0 (such as restricted containers), unifying the capability check with `--doctor`
- - Eliminate braille graph shimmering by quantizing scrolling lookups to whole horizontal dot steps in absolute sample space across Graph, Details, and Overview mini-waves, and avoid flat-segment `.ceil()` height blips (#776)
- - Buffer TUI frame writes and bracket non-empty updates with DEC Mode 2026 synchronized updates when the terminal supports ANSI escape sequences, skipping writes on unchanged frames (#776)
++- Discard FTP `PASS` and `ACCT` arguments during inspection, keep them out of protocol labels, Details, logs and headless snapshots, and clear stale arguments when merging a newer FTP command.
+ - Sign 32-bit and 64-bit Windows executables and MSI installers with SignPath Foundation. Both ZIP and MSI downloads contain the same signed executable for each architecture.
+ - Discard SNMP v1/v2c community strings during inspection and keep them out of protocol labels, filters, Details and headless snapshots.
+ - Flag TLS integrity-only suites that provide no confidentiality and grade 49 additional legacy suites. Require a valid server key share before reporting post-quantum key exchange or TLS 1.3 forward secrecy.
 ```
 
-**File**: `crates/rustnet-core/src/network/dpi/cipher_suites.rs` (modified, +177/-10)
+**File**: `crates/rustnet-core/src/network/dpi/ftp.rs` (modified, +38/-10)
 ```diff
-@@ -46,6 +46,13 @@ pub struct CipherSuiteAssessment {
-     pub reason: Option<&'static str>,
- }
- 
-+impl CipherSuiteAssessment {
-+    /// RFC 9150 TLS 1.3 suites authenticate records without encrypting them.
-+    pub const fn is_integrity_only(self) -> bool {
-+        matches!(self.code, 0xc0b4 | 0xc0b5)
-+    }
-+}
-+
- const F_NONE: u8 = 0;
- const F_PFS: u8 = 1 << 0;
- const F_AEAD: u8 = 1 << 1;
-@@ -109,6 +116,20 @@ pub const fn assess_cipher_suite(code: u16) -> CipherSuiteAssessment {
-             Some("truncated 64-bit AEAD tag (CCM_8)"),
-         ),
- 
-+        0xc0b4 | 0xc0b5 => CipherSuiteAssessment {
-+            is_aead: false,
-+            ..tls13_entry(
-+                code,
-+                if code == 0xc0b4 {
-+                    "TLS_SHA256_SHA256"
-+                } else {
-+                    "TLS_SHA384_SHA384"
-+                },
-+                G::Broken,
-+                Some("integrity only, no confidentiality (RFC 9150)"),
-+            )
-+        },
-+
-         // --- TLS 1.2 ECDHE + AEAD (Recommended) ---
-         0xc02b => entry(
-             code,
-@@ -947,19 +968,150 @@ pub const fn assess_cipher_suite(code: u16) -> CipherSuiteAssessment {
-             Some("NULL encryption (unencrypted)"),
-         ),
- 
--        _ => CipherSuiteAssessment {
--            code,
--            name: None,
--            grade: G::Unknown,
--            forward_secrecy: None,
--            is_aead: false,
--            is_cbc: false,
--            uses_sha1: false,
--            reason: None,
--        },
-+        _ => legacy_suite(code),
+@@ -142,16 +142,21 @@ pub(super) fn analyze_ftp(payload: &[u8]) -> Option<FtpInfo> {
+     // `String::from_utf8` always succeeds; the `?` stays as a defensive guard
+     // against a future change that widens the accepted byte range.
+     let command = String::from_utf8(upper).ok()?;
+-    // Trim leading command + whitespace to expose the argument.
+-    let args = std::str::from_utf8(line)
+-        .ok()
+-        .map(|s| s.trim())
+-        .and_then(|s| {
+-            s.split_once(char::is_whitespace)
+-                .map(|(_, rest)| rest.trim())
+-        })
+-        .filter(|s| !s.is_empty())
+-        .map(|s| s.to_string());
++    // Trim leading command + whitespace to expose the argument, except for
++    // credential commands (PASS, ACCT) whose arguments must never be retained.
++    let args = if FtpInfo::is_credential_command(&command) {
++        None
++    } else {
++        std::str::from_utf8(line)
++            .ok()
++            .map(|s| s.trim())
++            .and_then(|s| {
++                s.split_once(char::is_whitespace)
++                    .map(|(_, rest)| rest.trim())
++            })
++            .filter(|s| !s.is_empty())
++            .map(|s| s.to_string())
++    };
+     // RFC 959 §5.4: `USER` carries the login name, useful as a per-flow
+     // identity hint (plaintext anyway; FTP-AUTH/TLS encrypts later).
+     let username = if command == "USER" {
+@@ -365,4 +370,27 @@ mod tests {
+         let info = analyze_ftp(payload).expect("should parse");
+         assert_eq!(info.command.as_deref(), Some("EPSV"));
      }
- }
- 
-+const fn legacy_suite(code: u16) -> CipherSuiteAssessment {
-+    const TRIPLE_DES: &str = "3DES 64-bit block cipher";
-+    const EXPORT: &str = "EXPORT-grade cipher";
-+    const IDEA: &str = "IDEA 64-bit block cipher";
-+    const RC4: &str = "RC4 stream cipher";
-+    const ANON: &str = "anonymous key exchange (no authentication)";
-+    const DES: &str = "single DES";
 +
-+    let (name, flags, reason) = match code {
-+        // Additional legacy IANA suites, including PSK, Kerberos, SRP and anonymous DH.
-+        0x000b => (
-+            "TLS_DH_DSS_EXPORT_WITH_DES40_CBC_SHA",
-+            F_CBC | F_SHA1,
-+            EXPORT,
-+        ),
-+        0x000c => ("TLS_DH_DSS_WITH_DES_CBC_SHA", F_CBC | F_SHA1, DES),
-+        0x000e => (
-+            "TLS_DH_RSA_EXPORT_WITH_DES40_CBC_SHA",
-+            F_CBC | F_SHA1,
-+            EXPORT,
-+        ),
-+        0x000f => ("TLS_DH_RSA_WITH_DES_CBC_SHA", F_CBC | F_SHA1, DES),
-+        0x0011 => (
-+            "TLS_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA",
-+            F_PFS | F_CBC | F_SHA1,
-+            EXPORT,
-+        ),
-+        0x0012 => ("TLS_DHE_DSS_WITH_DES_CBC_SHA", F_PFS | F_CBC | F_SHA1, DES),
-+        0x0017 => ("TLS_DH_anon_EXPORT_WITH_RC4_40_MD5", F_NONE, ANON),
-+        0x0019 => (
-+            "TLS_DH_anon_EXPORT_WITH_DES40_CBC_SHA",
-+            F_CBC | F_SHA1,
-+            ANON,
-+        ),
-+        0x001a => ("TLS_DH_anon_WITH_DES_CBC_SHA", F_CBC | F_SHA1, ANON),
-+        0x001e => ("TLS_KRB5_WITH_DES_CBC_SHA", F_CBC | F_SHA1, DES),
-+        0x001f => ("TLS_KRB5_WITH_3DES_EDE_CBC_SHA", F_CBC | F_SHA1, TRIPLE_DES),
-+        0x0020 => ("TLS_KRB5_WITH_RC4_128_SHA", F_SHA1, RC4),
-+        0x0021 => ("TLS_KRB5_WITH_IDEA_CBC_SHA", F_CBC | F_SHA1, IDEA),
-+        0x0022 => ("TLS_KRB5_WITH_DES_CBC_MD5", F_CBC, DES),
-+        0x0023 => ("TLS_KRB5_WITH_3DES_EDE_CBC_MD5", F_CBC, TRIPLE_DES),
-+        0x0024 => ("TLS_KRB5_WITH_RC4_128_MD5", F_NONE, RC4),
-+        0x0025 => ("TLS_KRB5_WITH_IDEA_CBC_MD5", F_CBC, IDEA),
-+        0x0026 => (
-+            "TLS_KRB5_EXPORT_WITH_DES_CBC_40_SHA",
-+            F_CBC | F_SHA1,
-+            EXPORT,
-+        ),
-+        0x0027 => (
-+            "TLS_KRB5_EXPORT_WITH_RC2_CBC_40_SHA",
-+            F_CBC | F_SHA1,
-+            EXPORT,
-+        ),
-+        0x0028 => ("TLS_KRB5_EXPORT_WITH_RC4_40_SHA", F_SHA1, EXPORT),
-+        0x0029 => ("TLS_KRB5_EXPORT_WITH_DES_CBC_40_MD5", F_CBC, EXPORT),
-+        0x002a => ("TLS_KRB5_EXPORT_WITH_RC2_CBC_40_MD5", F_CBC, EXPORT),
-+        0x002b => ("TLS_KRB5_EXPORT_WITH_RC4_40_MD5", F_NONE, EXPORT),
-+        0x0046 => (
-+            "TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA",
-+            F_CBC | F_SHA1,
-+            ANON,
-+        ),
-+        0x0089 => (
-+            "TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA",
-+            F_CBC | F_SHA1,
-+            ANON,
-+        ),
-+        0x008a => ("TLS_PSK_WITH_RC4_128_SHA", F_SHA1, RC4),
-+        0x008b => ("TLS_PSK_WITH_3DES_EDE_CBC_SHA", F_CBC | F_SHA1, TRIPLE_DES),
-+        0x008e => ("TLS_DHE_PSK_WITH_RC4_128_SHA", F_PFS | F_SHA1, RC4),
-+        0x008f => (
-+            "TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA",
-+            F_PFS | F_CBC | F_SHA1,
-+            TRIPLE_DES,
-+        ),
-+        0x0092 => ("TLS_RSA_PSK_WITH_RC4_128_SHA", F_SHA1, RC4),
-+        0x0093 => (
-+            "TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA",
-+            F_CBC | F_SHA1,
-+            TRIPLE_DES,
-+        ),
-+        0x009b => ("TLS_DH_anon_WITH_SEED_C
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/redis.rs` (modified, +50/-9)
-```diff
-@@ -4,6 +4,27 @@
- use crate::network::types::RedisInfo;
- 
- pub(super) fn analyze_redis(payload: &[u8], to_redis_port: bool) -> Option<RedisInfo> {
-+    // Preserve the first command's display metadata. Inspect only complete, framed
-+    // commands after it for evidence of AUTH, never scan inside argument values.
-+    let mut rest = &payload[..payload.len().min(64 * 1024)];
-+    let (mut first, tail) = parse_command(rest, !to_redis_port)?;
-+    rest = tail;
-+    for _ in 1..32 {
-+        if first.has_cleartext_auth || rest.is_empty() {
-+            break;
++    #[test]
++    fn discards_pass_and_acct_arguments() {
++        for (payload, expected_cmd, secret) in [
++            (b"PASS hunter2\r\n".as_slice(), "PASS", "hunter2"),
++            (b"pass mixedSecret!\r\n".as_slice(), "PASS", "mixedSecret!"),
++            (
++                b"ACCT billing-secret\r\n".as_slice(),
++                "ACCT",
++                "billing-secret",
++            ),
++            (b"acct other-secret\r\n".as_slice(), "ACCT", "other-secret"),
++        ] {
++            let info = analyze_ftp(payload).expect("should parse");
++            assert!(matches!(info.message_type, FtpMessageType::Request));
++            assert_eq!(info.command.as_deref(), Some(expected_cmd));
++            assert!(info.args.is_none(), "{expected_cmd} must discard arguments");
++            assert!(!format!("{info:?}").contains(secret));
++            let label = crate::network::types::ApplicationProtocol::Ftp(info).to_string();
++            assert_eq!(label, format!("FTP {expected_cmd}"));
++            assert!(!label.contains(secret));
 +        }
-+        // The first frame identified Redis. Unlisted commands such as TIME
-+        // can precede AUTH, but every frame must still parse completely.
-+        let Some((next, tail)) = parse_command(rest, false) else {
-+            break;
-+        };
-+        first.has_cleartext_auth |= next.has_cleartext_auth;
-+        rest = tail;
 +    }
-+    Some(first)
-+}
-+
-+fn parse_command(payload: &[u8], require_known_command: bool) -> Option<(RedisInfo, &[u8])> {
-     let mut rest = payload.strip_prefix(b"*")?;
-     let count = number(&mut rest)?;
-     if !(1..=128).contains(&count) {
-@@ -54,11 +75,11 @@ pub(super) fn analyze_redis(payload: &[u8], to_redis_port: bool) -> Option<Redis
-         return None;
-     }
-     let command = std::str::from_utf8(command).ok()?.to_ascii_uppercase();
--    // On other ports require a known command as well as complete RESP framing.
--    if !to_redis_port
-+    if require_known_command
-         && !matches!(
-             command.as_str(),
--            "PING"
-+            "ACL"
-+                | "PING"
-                 | "ECHO"
-                 | "HELLO"
-                 | "AUTH"
-@@ -127,12 +148,15 @@ pub(super) fn analyze_redis(payload: &[u8], to_redis_port: bool) -> Option<Redis
-     };
-     let has_cleartext_auth =
-         (command == "AUTH" && count >= 2) || (command == "HELLO" && hello_has_auth);
--    Some(RedisInfo {
--        command,
--        requested_version,
--        requested_database,
--        has_cleartext_auth,
--    })
-+    Some((
-+        RedisInfo {
-+            command,
-+            requested_version,
-+            requested_database,
-+            has_cleartext_auth,
-+        },
-+        rest,
-+    ))
+ }
+```
+
+**File**: `crates/rustnet-core/src/network/findings.rs` (modified, +1/-3)
+```diff
+@@ -535,9 +535,7 @@ pub fn evaluate_extended_findings(
+                     });
+                 }
+             }
+-            ApplicationProtocol::Ftp(f)
+-                if f.username.is_some() || f.command.as_deref() == Some("PASS") =>
+-            {
++            ApplicationProtocol::Ftp(f) if f.username.is_some() || f.has_credential_command() => {
+                 cleartext.record_connection(
+                     FindingSeverity::Warning,
+                     conn,
+```
+
+**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +97/-6)
+```diff
+@@ -615,8 +615,14 @@ fn merge_dpi_info(conn: &mut Connection, dpi_result: &DpiResult, outgoing: bool)
+         None => {
+             // No existing DPI info, use the new one
+             let mut application = dpi_result.application.clone();
+-            if let ApplicationProtocol::Ssh(info) = &mut application {
+-                orient_ssh_banners(info, connection_direction, local_port, remote_port);
++            match &mut application {
++                ApplicationProtocol::Ssh(info) => {
++                    orient_ssh_banners(info, connection_direction, local_port, remote_port);
++                }
++                ApplicationProtocol::Ftp(info) if info.has_credential_command() => {
++                    info.args = None;
++                }
++                _ => {}
+             }
+             conn.dpi_info = Some(DpiInfo { application });
+ 
+@@ -1226,10 +1232,16 @@ fn merge_ftp_info(old_info: &mut FtpInfo, new_info: &FtpInfo) {
+     set_if_absent(&mut old_info.server_software, &new_info.server_software);
+     set_if_absent(&mut old_info.system_type, &new_info.system_type);
+     old_info.message_type = new_info.message_type;
+-    overwrite_if_present(&mut old_info.command, &new_info.command);
+-    overwrite_if_present(&mut old_info.args, &new_info.args);
+-    overwrite_if_present(&mut old_info.response_code, &new_info.response_code);
+-    overwrite_if_present(&mut old_info.response_message, &new_info.response_message);
++    if let Some(command) = &new_info.command {
++        old_info.command = Some(command.clone());
++        old_info.args = new_info.display_args().map(str::to_owned);
++    } else if old_info.has_credential_command() {
++        old_info.args = None;
++    }
++    if let Some(code) = new_info.response_code {
++        old_info.response_code = Some(code);
++        old_info.response_message = new_info.response_message.clone();
++    }
  }
  
- fn number(bytes: &mut &[u8]) -> Option<usize> {
-@@ -150,6 +174,23 @@ fn number(bytes: &mut &[u8]) -> Option<usize> {
- mod tests {
-     use super::*;
+ /// Merge MQTT information
+@@ -1935,6 +1947,85 @@ mod tests {
+         assert!(!flow.v3_discovery);
+     }
  
 +    #[test]
-+    fn pipeline_stops_at_bad_frames_and_obeys_command_budget() {
-+        let ping = b"*1\r\n$4\r\nPING\r\n";
-+        let auth = b"*2\r\n$4\r\nAUTH\r\n$6\r\nsecret\r\n";
-+        for (prefix, expected) in [
-+            (ping.repeat(31), true),
-+            (ping.repeat(32), false),
-+            ([ping.as_slice(), b"broken"].concat(), false),
++    fn test_merge_ftp_clears_stale_args_and_drops_credential_args() {
++        use crate::network::types::FtpMessageType;
++
++        let mut flow = FtpInfo {
++            message_type: FtpMessageType::Request,
++            command: Some("USER".into()),
++            args: Some("alice".into()),
++            response_code: None,
++            response_message: None,
++            username: Some("alice".into()),
++            server_software: None,
++            system_type: None,
++        };
++
++        // A response preserves the last request's command/args pair.
++        let reply_331 = FtpInfo {
++            message_type: FtpMessageType::Response,
++            command: None,
++            args: None,
++            response_code: Some(331),
++            response_message: Some("Password required".into()),
++            username: None,
++            server_software: None,
++            system_type: None,
++        };
++        merge_ftp_info(&mut flow, &reply_331);
++        assert_eq!(flow.command.as_deref(), Some("USER"));
++        assert_eq!(flow.args.as_deref(), Some("alice"));
++        assert_eq!(flow.response_code, Some(331));
++
++        // PASS (even if args was populated manually) must clear stale USER args
++        // and never retain the password.
++        let pass = FtpInfo {
++            message_type: FtpMessageType::Request,
++            command: Some("PASS".into()),
++            args: Some("sentinel-password".into()),
++            response_code: None,
++            response_message: None,
++            username: None,
++            server_software: None,
++            system_type: None,
++        };
++        merge_ftp_info(&mut flow, &pass);
++        assert_eq!(flow.command.as_deref(), Some("PASS"));
++        assert_eq!(flow.args, None);
++        assert_eq!(flow.username.as_deref(), Some("alice"));
++        assert!(!format!("{flow:?}").contains("sentinel-password"));
++
++        // A later argument-less command must not keep the previous command's args.
++        let retr = FtpInfo {
++            message_type: FtpMessageType::Request,
++            command: Some("RETR".into()),
++            args: Some("/pub/file.iso".into()),
++            response_code: None,
++            response_message: None,
++            username: None,
++            server_software: None,
++            system_type: None,
++        };
++        merge_ftp_info(&mut flow, &retr);
++        assert_eq!(flow.command.as_deref(), Some("RETR"));
++        assert_eq!(flow.args.as_deref(), Some("/pub/file.iso"));
++
++        let quit = FtpInfo {
++            message_type: FtpMessageType::Request,
++            command: Some("QUIT".into()),
++            args: None,
++            response_code: None,
++            response_message: None,
++            username: None,
++            server_software: None,
++            system_type: None,
++        };
++        merge_ftp_info(&mut flow, &quit);
++        assert_eq!(flow.command.as_deref(), Some("QUIT"));
++        assert_eq!(flow.args, None);
++    }
++
+     /// A f
+```
+
+**File**: `crates/rustnet-core/src/network/types/protocol_info.rs` (modified, +29/-1)
+```diff
+@@ -415,7 +415,7 @@ impl std::fmt::Display for ApplicationProtocol {
+             ApplicationProtocol::Ftp(info) => match info.message_type {
+                 FtpMessageType::Request => {
+                     if let Some(cmd) = &info.command {
+-                        if let Some(args) = &info.args {
++                        if let Some(args) = info.display_args() {
+                             write!(f, "FTP {} {}", cmd, args)
+                         } else {
+                             write!(f, "FTP {}", cmd)
+@@ -505,6 +505,8 @@ static_names! {
+ pub struct FtpInfo {
+     pub message_type: FtpMessageType,
+     pub command: Option<String>,
++    /// Command arguments for non-credential commands. Always `None` for
++    /// `PASS` and `ACCT` when decoded by DPI.
+     pub args: Option<String>,
+     pub response_code: Option<u16>,
+     pub response_message: Option<String>,
+@@ -516,6 +518,32 @@ pub struct FtpInfo {
+     pub system_type: Option<String>,
+ }
+ 
++impl FtpInfo {
++    /// Whether an FTP command carries credentials whose arguments must not be
++    /// retained or displayed (RFC 959 §4.1.1).
++    pub fn is_credential_command(command: &str) -> bool {
++        command.eq_ignore_ascii_case("PASS") || command.eq_ignore_ascii_case("ACCT")
++    }
++
++    /// Whether this record's command carries credentials (`PASS` or `ACCT`).
++    pub fn has_credential_command(&self) -> bool {
++        self.command
++            .as_deref()
++            .is_some_and(Self::is_credential_command)
++    }
++
++    /// Command arguments safe to surface in UI, logs, and snapshots.
++    /// Always returns `None` for credential commands even if `args` was
++    /// populated manually.
++    pub fn display_args(&self) -> Option<&str> {
++        if self.has_credential_command() {
++            None
++        } else {
++            self.args.as_deref()
++        }
++    }
++}
++
+ #[derive(Debug, Clone)]
+ pub struct HttpInfo {
+     pub version: HttpVersion,
+```
+
+**File**: `src/connection_details.rs` (modified, +1/-1)
+```diff
+@@ -617,7 +617,7 @@ pub(crate) fn visit_application_fields(conn: &Connection, emit: impl FnMut(Detai
+                 details.app_rows([
+                     ("Message Type", Some(info.message_type.to_string())),
+                     ("Command", info.command.clone()),
+-                    ("Arguments", info.args.clone()),
++                    ("Arguments", info.display_args().map(str::to_owned)),
+                     ("Response", response),
+                     ("Username", info.username.clone()),
+                     ("Server Software", info.server_software.clone()),
+```
+
+**File**: `src/headless/schema.rs` (modified, +31/-0)
+```diff
+@@ -1005,6 +1005,37 @@ mod tests {
+         assert!(!json.contains("sentinel-community"));
+     }
+ 
++    #[test]
++    fn full_details_never_emit_ftp_credentials() {
++        use crate::network::types::{ApplicationProtocol, DpiInfo, FtpInfo, FtpMessageType};
++
++        for (command, secret) in [
++            ("PASS", "sentinel-ftp-password"),
++            ("pass", "sentinel-lower-pass"),
++            ("ACCT", "sentinel-ftp-account"),
 +        ] {
-+            let payload = [prefix.as_slice(), auth].concat();
-+            let info = analyze_redis(&payload, true).unwrap();
-+            assert_eq!(info.command, "PING");
-+            assert_eq!(info.has_cleartext_auth, expected);
-+            assert!(!format!("{info:?}").contains("secret"));
++            let mut conn = app_with_connections().get_connections().pop().unwrap();
++            // Even manually populated metadata must stay out of protocol labels and Details.
++            conn.dpi_info = Some(DpiInfo {
++                application: ApplicationProtocol::Ftp(FtpInfo {
++                    message_type: FtpMessageType::Request,
++                    command: Some(command.into()),
++                    args: Some(secret.into()),
++                    response_code: None,
++                    response_message: None,
++                    username: Some("alice".into()),
++                    server_software: None,
++                    system_type: None,
++                }),
++            });
++            let label = conn.dpi_info.as_ref().unwrap().application.to_string();
++            assert_eq!(label, format!("FTP {command}"));
++            let json =
++                serde_json::to_string(&FullConnectionSnapshot::from_connection(&conn)).unwrap();
++            assert!(!json.contains(secret), "leaked {command} secret in {json}");
 +        }
 +    }
 +
      #[test]
-     fn detects_cleartext_auth_and_hello_auth_without_retaining_secrets() {
-         let auth = b"*2\r\n$4\r\nAUTH\r\n$6\r\nsecret\r\n";
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/snmp.rs` (modified, +10/-18)
-```diff
-@@ -45,28 +45,18 @@ pub(super) fn analyze_snmp(payload: &[u8]) -> Option<SnmpInfo> {
-     let (version_bytes, offset) = read_tlv(payload, offset, BER_INTEGER)?;
-     let version = parse_version(version_bytes)?;
- 
--    // Parse community string for v1/v2c (OCTET STRING). It is mandatory in
--    // both versions (RFC 1157 §4, RFC 3416), so its absence means the
--    // payload is not SNMP.
--    let (community, pdu_type, v3_security_level, v3_discovery) = match version {
-+    let (pdu_type, v3_security_level, v3_discovery) = match version {
-         SnmpVersion::V1 | SnmpVersion::V2c => {
--            let (community_bytes, offset) = read_tlv(payload, offset, BER_OCTET_STRING)?;
--            let community = std::str::from_utf8(community_bytes)
--                .ok()
--                .map(|s| s.to_string());
--
--            // The PDU tag directly follows the community string.
--            (community, pdu_type_at(payload, offset)?, None, false)
--        }
--        SnmpVersion::V3 => {
--            let (pdu, sec_level, discovery) = v3_details(payload, offset)?;
--            (None, pdu, sec_level, discovery)
-+            // Validate the required community TLV without copying its secret into snapshots.
-+            let offset = skip_tlv(payload, offset, BER_OCTET_STRING)?;
-+            (pdu_type_at(payload, offset)?, None, false)
-         }
-+        SnmpVersion::V3 => v3_details(payload, offset)?,
-     };
- 
-     Some(SnmpInfo {
-         version,
--        community,
-+        community: None,
-         pdu_type,
-         v3_security_level,
-         v3_discovery,
-@@ -391,7 +381,8 @@ mod tests {
-         let packet = build_snmp_v1_get("public");
-         let info = analyze_snmp(&packet).expect("should parse");
-         assert_eq!(info.version, SnmpVersion::V1);
--        assert_eq!(info.community, Some("public".to_string()));
-+        assert!(info.community.is_none());
-+        assert!(!format!("{info:?}").contains("public"));
-         assert_eq!(info.pdu_type, SnmpPduType::GetRequest);
-     }
- 
-@@ -400,7 +391,8 @@ mod tests {
-         let packet = build_snmp_v2c_response("private");
-         let info = analyze_snmp(&packet).expect("should parse");
-         assert_eq!(info.version, SnmpVersion::V2c);
--        assert_eq!(info.community, Some("private".to_string()));
-+        assert!(info.community.is_none());
-+        assert!(!format!("{info:?}").contains("private"));
-         assert_eq!(info.pdu_type, SnmpPduType::GetResponse);
-     }
- 
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/testdata/legacy_suites.csv` (added, +51/-0)
-```diff
-@@ -0,0 +1,51 @@
-+000B,TLS_DH_DSS_EXPORT_WITH_DES40_CBC_SHA
-+000C,TLS_DH_DSS_WITH_DES_CBC_SHA
-+000E,TLS_DH_RSA_EXPORT_WITH_DES40_CBC_SHA
-+000F,TLS_DH_RSA_WITH_DES_CBC_SHA
-+0011,TLS_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA
-+0012,TLS_DHE_DSS_WITH_DES_CBC_SHA
-+0017,TLS_DH_anon_EXPORT_WITH_RC4_40_MD5
-+0019,TLS_DH_anon_EXPORT_WITH_DES40_CBC_SHA
-+001A,TLS_DH_anon_WITH_DES_CBC_SHA
-+001E,TLS_KRB5_WITH_DES_CBC_SHA
-+001F,TLS_KRB5_WITH_3DES_EDE_CBC_SHA
-+0020,TLS_KRB5_WITH_RC4_128_SHA
-+0021,TLS_KRB5_WITH_IDEA_CBC_SHA
-+0022,TLS_KRB5_WITH_DES_CBC_MD5
-+0023,TLS_KRB5_WITH_3DES_EDE_CBC_MD5
-+0024,TLS_KRB5_WITH_RC4_128_MD5
-+0025,TLS_KRB5_WITH_IDEA_CBC_MD5
-+0026,TLS_KRB5_EXPORT_WITH_DES_CBC_40_SHA
-+0027,TLS_KRB5_EXPORT_WITH_RC2_CBC_40_SHA
-+0028,TLS_KRB5_EXPORT_WITH_RC4_40_SHA
-+0029,TLS_KRB5_EXPORT_WITH_DES_CBC_40_MD5
-+002A,TLS_KRB5_EXPORT_WITH_RC2_CBC_40_MD5
-+002B,TLS_KRB5_EXPORT_WITH_RC4_40_MD5
-+0046,TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA
-+0089,TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA
-+008A,TLS_PSK_WITH_RC4_128_SHA
-+008B,TLS_PSK_WITH_3DES_EDE_CBC_SHA
-+008E,TLS_DHE_PSK_WITH_RC4_128_SHA
-+008F,TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA
-+0092,TLS_RSA_PSK_WITH_RC4_128_SHA
-+0093,TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA
-+009B,TLS_DH_anon_WITH_SEED_CBC_SHA
-+00BF,TLS_DH_anon_WITH_CAMELLIA_128_CBC_SHA256
-+00C5,TLS_DH_anon_WITH_CAMELLIA_256_CBC_SHA256
-+C002,TLS_ECDH_ECDSA_WITH_RC4_128_SHA
-+C003,TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA
-+C00C,TLS_ECDH_RSA_WITH_RC4_128_SHA
-+C00D,TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA
-+C01A,TLS_SRP_SHA_WITH_3DES_EDE_CBC_SHA
-+C01B,TLS_SRP_SHA_RSA_WITH_3DES_EDE_CBC_SHA
-+C01C,TLS_SRP_SHA_DSS_WITH_3DES_EDE_CBC_SHA
-+C033,TLS_ECDHE_PSK_WITH_RC4_128_SHA
-+C034,TLS_ECDHE_PSK_WITH_3DES_EDE_CBC_SHA
-+C046,TLS_DH_anon_WITH_ARIA_128_CBC_SHA256
-+C047,TLS_DH_anon_WITH_ARIA_256_CBC_SHA384
-+C05A,TLS_DH_anon_WITH_ARIA_128_GCM_SHA256
-+C05B,TLS_DH_anon_WITH_ARIA_256_GCM_SHA384
-+C084,TLS_DH_anon_WITH_CAMELLIA_128_GCM_SHA256
-+C085,TLS_DH_anon_WITH_CAMELLIA_256_GCM_SHA384
-+C0B4,TLS_SHA256_SHA256
-+C0B5,TLS_SHA384_SHA384
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/tls_common.rs` (modified, +127/-83)
-```diff
-@@ -71,8 +71,7 @@ impl TlsParseOptions {
-         }
-     }
- 
--    /// TCP parses whatever prefix of a truncated extension it has (more data
--    /// will never arrive); QUIC stops and waits for the reassembler.
-+    /// TCP parses the captured prefix. QUIC waits for its CRYPTO reassembler.
-     fn clamp_truncated_extensions(&self) -> bool {
-         self.transport == TlsTransport::Tcp
-     }
-@@ -340,9 +339,19 @@ fn skip_hello_prefix(data: &[u8]) -> Option<usize> {
-     Some(offset + 1 + session_id_len)
- }
- 
-+/// Only an absent supported_versions permits a legacy version fallback.
-+#[derive(Clone, Copy, Default)]
-+enum ServerVersion {
-+    #[default]
-+    Absent,
-+    Tls13,
-+    Invalid,
-+}
-+
- /// Flags collected while walking ServerHello extensions.
- #[derive(Default)]
- struct ServerExtFlags {
-+    supported_versions: ServerVersion,
-     has_ems: bool,
-     has_etm: bool,
-     has_reneg: bool,
-@@ -367,7 +376,7 @@ fn parse_extensions_block(
-     let extensions_len = u16::from_be_bytes([data[offset], data[offset + 1]]) as usize;
-     let offset = offset + 2;
- 
--    let full_block_present = data.len() - offset >= extensions_len;
-+    let full_block_present = data.len() - offset == extensions_len;
-     let available_ext_len = (data.len() - offset).min(extensions_len);
-     let mut flags = ServerExtFlags {
-         complete: full_block_present,
-@@ -398,7 +407,6 @@ fn parse_server_hello(data: &[u8], is_complete: bool, info: &mut TlsInfo, opts:
-         }
-         legacy_version = version_from_bytes(data[0], data[1]);
-         info.version = legacy_version;
--        info.version_from_server = legacy_version.is_some_and(|v| v != TlsVersion::Tls12);
-     }
- 
-     // Inspect ServerHello.random (bytes 2..34) for HelloRetryRequest and
-@@ -440,19 +448,38 @@ fn parse_server_hello(data: &[u8], is_complete: bool, info: &mut TlsInfo, opts:
-     // Extensions (optional in TLS 1.2 and earlier)
-     let ext_flags = parse_extensions_block(data, offset, info, false, is_hrr, opts);
- 
--    // If `legacy_version` was 0x0303 (TLS 1.2) and `supported_versions` (0x002b)
--    // was not observed, promote `version_from_server = true` only when the
--    // ServerHello extensions block was completely parsed (or absent on a
--    // complete ServerHello), proving TLS 1.2 was negotiated rather than a
--    // truncated TLS 1.3 ServerHello.
--    if !is_hrr && !info.version_from_server && legacy_version == Some(TlsVersion::Tls12) {
--        let extensions_complete = ext_flags.as_ref().is_some_and(|f| f.complete)
--            || (ext_flags.is_none() && is_complete && offset == data.len());
--        if extensions_complete {
-+    // A malformed or repeated supported_versions is not evidence of TLS 1.2.
-+    // A QUIC transport hint alone cannot confirm a server selection.
-+    match ext_flags
-+        .as_ref()
-+        .map(|f| f.supported_versions)
-+        .unwrap_or_default()
-+    {
-+        ServerVersion::Tls13 if data.starts_with(&[3, 3]) => {
-+            info.version = Some(TlsVersion::Tls13);
-             info.version_from_server = true;
-         }
-+        ServerVersion::Absent if !is_hrr => {
-+            let complete = ext_flags
-+                .as_ref()
-+                .map_or(offset == data.len(), |f| f.complete);
-+            info.version_from_server = legacy_version.is_some_and(TlsVersion::is_legacy)
-+                || (legacy_version == Some(TlsVersion::Tls12) && is_complete && complete);
-+        }
-+        _ => info.version_from_server = false,
-     }
- 
-+    // Extension order is arbitrary. Require the complete server selection before
-+    // promoting a share, including when supported_versions follows key_share.
-+    if !is_hrr
-+        && (!is_complete
-+            || !ext_flags.as_ref().is_some_and(|f| f.complete)
-+            || info.negotiated_version() != Some(TlsVersion::Tls13))
-+    {
-+        info.key_exchange_group = None;
-+        info.key_exchange_from_server = false;
-+        info.key_exchange_from_key_share = false;
-+    }
-     if !is_hrr {
-         match ext_flags {
-             Some(flags) if flags.complete => {
-@@ -512,21 +539,30 @@ fn parse_extensions(
-             server_flags.complete = false;
-         }
- 
--        // Presence-only / zero-length extensions must be checked before the
--        // `ext_data_len > 0` guard: RFC 7627 EMS (0x0017) and RFC 7366 EtM
--        // (0x0016) carry empty extension bodies.
-+        let ext_data_len = ext_len.min(available_ext_len);
-+        let ext_data = &data[offset + 4..offset + 4 + ext_data_len];
-+
-+        // Empty bodies are valid for EMS and EtM, but invalidate a server
-+        // supported_versions extension. Handle all three before the empty check.
-         match ext_type {
-+            0x002b if !is_client => {
-+                server_flags.supported_versions =
-+                    match (server_flags.supported_versions, ext_len, ext_data) {
-+                        (ServerVersion::Absent, 2, [3, 4]) => ServerVersion::Tls13,
-+                        _ => Serv
-```
-
-**File**: `crates/rustnet-core/src/network/filter.rs` (modified, +1/-1)
-```diff
-@@ -394,7 +394,7 @@ impl ConnectionFilter {
-             ApplicationProtocol::Mdns(info) => any_text_matches(fv, [info.query_name.as_deref()]),
-             ApplicationProtocol::Llmnr(info) => any_text_matches(fv, [info.query_name.as_deref()]),
-             ApplicationProtocol::Dhcp(info) => any_text_matches(fv, [info.hostname.as_deref()]),
--            ApplicationProtocol::Snmp(info) => any_text_matches(fv, [info.community.as_deref()]),
-+            ApplicationProtocol::Snmp(_) => match_text("snmp", fv),
-             ApplicationProtocol::Ssdp(info) => any_text_matches(fv, [info.service_type.as_deref()]),
-             ApplicationProtocol::NetBios(info) => any_text_matches(fv, [info.name.as_deref()]),
-             ApplicationProtocol::BitTorrent(info) => {
-```
-
-**File**: `crates/rustnet-core/src/network/findings.rs` (modified, +9/-13)
-```diff
-@@ -440,7 +440,10 @@ pub fn evaluate_extended_findings(
-             &mut loss_flows,
-             &mut low_mss_flows,
-         );
--        let tls_info = tls_info_of(conn);
-+        let tls_info = conn
-+            .dpi_info
-+            .as_ref()
-+            .and_then(|d| d.application.tls_info());
-         let quic_obsolete = match conn.dpi_info.as_ref().map(|d| &d.application) {
-             Some(ApplicationProtocol::Quic(q)) if q.is_obsolete_draft() => {
-                 q.version_string.as_deref()
-@@ -827,16 +830,6 @@ fn inspect_ssh(
-     }
- }
- 
--fn tls_info_of(conn: &Connection) -> Option<&TlsInfo> {
--    match &conn.dpi_info.as_ref()?.application {
--        ApplicationProtocol::Https(h) => h.tls_info.as_ref(),
--        ApplicationProtocol::MySql(m) => m.tls_info.as_ref(),
--        ApplicationProtocol::PostgreSql(p) => p.tls_info.as_ref(),
--        ApplicationProtocol::Quic(q) => q.tls_info.as_ref(),
--        _ => None,
--    }
--}
--
- fn inspect_tcp_flow(
-     conn: &Connection,
-     acc: &mut FindingAcc,
-@@ -938,7 +931,9 @@ fn inspect_tls(
-     let mut sev = FindingSeverity::Muted;
- 
-     let alert = tls.and_then(|t| t.alert).filter(|a| a.description != 0);
--    let legacy_version = tls.and_then(|t| t.version).filter(|v| v.is_legacy());
-+    let legacy_version = tls
-+        .and_then(TlsInfo::negotiated_version)
-+        .filter(|v| v.is_legacy());
-     let cipher = tls
-         .and_then(|t| t.assess_cipher_suite())
-         .filter(|c| matches!(c.grade, CryptoGrade::Broken | CryptoGrade::Weak));
-@@ -947,7 +942,7 @@ fn inspect_tls(
-         .and_then(|t| t.compression_method)
-         .is_some_and(|c| c != 0);
-     let missing_ems = tls.is_some_and(|t| {
--        t.version == Some(TlsVersion::Tls12) && t.extended_master_secret == Some(false)
-+        t.negotiated_version() == Some(TlsVersion::Tls12) && t.extended_master_secret == Some(false)
-     });
-     let cbc_without_etm =
-         cipher.is_some_and(|c| c.is_cbc) && tls.is_some_and(|t| t.encrypt_then_mac == Some(false));
-@@ -1591,6 +1586,7 @@ mod tests {
-             application: ApplicationProtocol::Https(HttpsInfo {
-                 tls_info: Some(TlsInfo {
-                     version: Some(TlsVersion::Tls12),
-+                    version_from_server: true,
-                     cipher_suite: Some(0x002f),
-                     extended_master_secret: Some(false),
-                     encrypt_then_mac: Some(false),
+     fn rich_connection_details_keep_observations_and_missing_measurements_distinct() {
+         use crate::network::types::{
 ```
 
 ---
 
-### Incident Patch 2: `2d2d2d0e` (2026-12-13)
-**Commit Message**: fix(ssh): verify compression and MAC choices and orient inbound banners (#802)
+### Incident Patch 2: `5dfb2ab0` (2027-01-02)
+**Commit Message**: fix(tls): recover split hellos in capture order without hiding later records (#804)
 
-* fix(ssh): infer banner roles and verify compression and separate MACs
+* fix(tls): reassemble split hellos in order and preserve independent records across gaps
 
-* fix(ssh): restore banner roles on conflict and validate AES-GCM pairs
+* test(tls): cover split X25519MLKEM768 hellos (#817)
+
+* perf(tls): skip unrelated traffic and buffer in-order hellos directly
+
+* style(bench): format the TLS benchmark group
+
+* perf(tls): share reassembly state per batch and decode adjacent hellos once
+
+* style(capture): apply rustfmt to the batch initializer
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Eliminate braille graph shimmering by quantizing scrolling lookups to whole horizontal dot steps in absolute sample space across Graph, Details, and Overview mini-waves, and avoid flat-segment `.ceil()` height blips (#776)
- - Buffer TUI frame writes and bracket non-empty updates with DEC Mode 2026 synchronized updates when the terminal supports ANSI escape sequences, skipping writes on unchanged frames (#776)
- - Keep scrolling graphs animating at the 20 fps heartbeat while the Help overlay is open instead of throttling visible background graphs to 500 ms (#776)
-+- Correct SSH banner roles when KEXINIT markers conflict, check compression and RFC 5647 AES-GCM compatibility, and infer separate MACs only when required (#802)
- - Classify SSH, and OpenVPN connections that open with a plain or `tls-auth` hard reset, on TCP port 443 as SSH and OpenVPN instead of HTTPS
- - Move an accepted TCP connection from `SYN_RECV` to `ESTABLISHED` on the peer's ACK, so a peer that connects and closes before this host sends anything no longer stays `SYN_RECV`
- - Classify PostgreSQL connections that open with a `GSSENCRequest` (libpq's default `gssencmode=prefer` with Kerberos credentials) as PostgreSQL and show the request in Details, as for an `SSLRequest`
+@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649 and RUSTSEC-2026-0650
+ 
+ ### Added
++- Recover split TLS ClientHello and ServerHello messages in capture order with bounded TCP reassembly.
+ - Press `Shift+P` to cycle screenshot modes: **Normal** (default), **Private** (masks addresses) and **Extra Private** (also masks processes and locations). Only the TUI changes. Captures, logs and exports are unchanged (#820).
+ - Add `--trust-any-output-dir` on Unix to skip directory ownership and write-permission checks (#789).
+ - Auto-discover IP2Location LITE MMDB files (`IP2LOCATION-LITE-DB1.MMDB`, `IP2LOCATION-LITE-DB11.MMDB`, `IP2LOCATION-LITE-ASN.MMDB`) for GeoIP lookups when no GeoLite2 database is found. These files can also be passed to `--geoip-country`, `--geoip-city` and `--geoip-asn`
 ```
 
-**File**: `USAGE.ja.md` (modified, +2/-0)
+**File**: `benches/dpi_overhead.rs` (modified, +71/-3)
 ```diff
-@@ -250,6 +250,8 @@ Findings > TCP handshakes は、観測した送信 TCP 接続試行を固定の5
+@@ -3,6 +3,7 @@
+ //! These synthetic workloads measure CPU cost, not live capture loss or UI cost.
  
- `5` で **Health & Host** を開きます（注意が必要な項目がある場合、タブバーにエラーは `!`、警告は `•` を表示します）。**Findings** は常に 5 つの基本グループ（TCP ハンドシェイク、リセットと ICMP、インターフェースのドロップ、DNS 応答、キャプチャ品質）を表示し、該当する通信を観測した場合はさらに 8 つの拡張パッシブ診断（**TCP flow quality**、**DNS NXDOMAIN bursts**、**TLS security & alerts**、**SSH crypto & security**、**HTTP error responses**、**LAN & DHCP anomalies**、**VPN tunnel handshakes**、**Cleartext & legacy protocols**）を追加表示します。各項目は観測事実のみを示して原因を断定せず、最大 32 件の観測を保持し、認証情報やペイロードは保存しません。フローに紐づく項目は **Details** へ直接移動できます。見出しに集計ウィンドウと件数を示し、各見出しには集計期間が表示されます。`Space`、`Enter`、または見出しのクリックで、そのグループの詳細をすべて展開できます。複数のグループを同時に開け、`e` で注意が必要な項目をまとめて展開またはすべて折りたたみます。`j` / `k` や `↓` / `↑` で見出しと各項目を順に選択し、Page Up/Down（`Ctrl+B`/`F`）でページ移動、`g` / `G` で先頭・末尾へ移動します。項目上で `Space` を押すとグループが閉じ、`c` で選択中のアドレス・ドメイン・インターフェースをコピーできます。`←` で見出しに戻り、もう一度押すと閉じます。`→` または `l` で見出しを展開します。
- 
-+RustNet は双方の KEXINIT の提案から SSH アルゴリズムと Terrapin の影響を受ける可能性を推定します。双方が同じ役割を宣言した場合は、可能な限り TCP 接続の開始側またはポート 22 を基にバナーの送信元を識別し、交渉結果は未確定とします。RFC 5647 の AES-GCM では暗号と MAC に同じアルゴリズムを選択する必要があり、認証も AES-GCM 自体が行います。
-+
- 無画面モードで `--headless-details full` を指定すると、同じ共有診断エンジンの結果をトップレベルの `findings` オブジェクト（`summary`：`errors`、`warnings`、`total_attention`、`items`：`id`、`category`、`title`、`severity`、`summary`、`hint`、`window`、`affected_count`、有界の `observations`）として出力します。`--headless-details basic` では省略されます。`jsonl-delta` では `findings` が含まれる場合、レコードごとにオブジェクト全体を置き換えてください。
- 
- Findings を開くと、最も優先度の高い項目が選択されます。エラー、警告、その他の順に並び、同じ優先度では元のカテゴリ順を保ちます。観測結果が追加されたりグループの順番が変わったりしても、同じ項目が選択されたままになります。
-```
-
-**File**: `USAGE.md` (modified, +2/-0)
-```diff
-@@ -1823,6 +1823,8 @@ The tracker retains at most 4,096 pending and 8,192 completed attempts, plus 32
- 
- Press `5` for **Health & Host** (the tab bar shows `!` for errors or `•` for warnings when findings need attention). **Findings** always shows five core groups — TCP handshakes, resets and ICMP, interface drops, DNS replies, and capture quality — and adds eight extended passive diagnostic detectors whenever matching wire evidence is observed: **TCP flow quality** (zero-window stalls, repeated retransmits/out-of-order segments, low MSS), **DNS NXDOMAIN bursts**, **TLS security & alerts** (unencrypted alerts, SSL 3.0 / TLS 1.0 / 1.1, weak/broken ciphers, missing EMS/EtM, downgrade canaries, obsolete PQ drafts/QUIC drafts), **SSH crypto & security** (SSH-1, weak/broken negotiated SSHv2 algorithms, Terrapin `CVE-2023-48795` without `kex-strict`), **HTTP error responses** (plaintext 4xx/5xx), **LAN & DHCP anomalies** (DHCP NAK/DECLINE and IP-to-MAC neighbor changes), **VPN tunnel handshakes** (repeated unanswered WireGuard/OpenVPN handshakes), and **Cleartext & legacy protocols** (plaintext HTTP Basic/Bearer/Proxy-Authorization headers, FTP logins, SNMP v1/v2c and unencrypted SNMPv3, Redis `AUTH`, MQTT credentials, and non-loopback unencrypted MySQL/PostgreSQL startups). Findings describe observed wire behavior without causal verdicts, retain at most 32 observations per finding, and never store credentials or application payloads; flow-backed observations link directly to **Details**. The header shows the active window and issue counts, and each heading shows its time window. Press `Space`, `Enter`, or click a heading to expand all of its evidence inline. Several groups can stay open; press `e` to expand all findings needing attention or collapse all. Use `j`/`k` or `↓`/`↑` to visit every heading and evidence item in order, `Page Up`/`Page Down` (or `Ctrl+B`/`F`) to step by a page, and `g`/`G` to jump to the first or last item. From an item, `Space` collapses its group, `c` copies the selected address, domain, or interface, `←` selects its heading then collapses it on the next press, and `→` or `l` expands a heading.
- 
-+RustNet infers SSH algorithms and possible Terrapin exposure from both peers’ KEXINIT offers. If the peers claim the same role, RustNet uses the TCP initiator or port 22 to label banners when possible and leaves negotiation unresolved. RFC 5647 AES-GCM requires matching cipher and MAC selections and provides its own authentication.
-+
- Headless `--headless-details full` exports the same shared diagnostic engine under the additive top-level `findings` object (`summary`: `errors`, `warnings`, `total_attention`; `items`: `id`, `category`, `title`, `severity`, `summary`, `hint`, `window`, `affected_count`, and bounded `observations` with optional `process_name`, `pid`, and `remote_addr`), evaluated over the five-minute window and active filter. `--headless-details basic` omits `findings`. In `jsonl-delta`, replace the entire `findings` object on every record when present.
- 
- Findings opens on the highest-priority row. Errors come first, then warnings, then healthy or unobserved findings. Ties keep their category order. When a group moves or new evidence arrives, the same item stays selected.
-```
-
-**File**: `USAGE.zh-CN.md` (modified, +2/-0)
-```diff
-@@ -1718,6 +1718,8 @@ Findings > TCP handshakes 显示固定五分钟窗口内观测到的出站 TCP 
- 
- 按 `5` 打开 **Health & Host**（当存在需要注意的发现时，标签栏会显示 `!` 表示错误或 `•` 表示警告）。**Findings** 始终显示五个核心分组——TCP 握手、重置与 ICMP、接口丢包、DNS 应答和捕获质量——并在观测到匹配的线路证据时额外显示八个扩展被动诊断检测项：**TCP flow quality**（零窗口停滞、重复重传/乱序、低 MSS）、**DNS NXDOMAIN bursts**、**TLS security & alerts**（明文 TLS 告警、SSL 3.0 / TLS 1.0 / 1.1、弱/已破解加密套件、缺少 EMS/EtM、降级金丝雀、过时的 PQ/QUIC 草案）、**SSH crypto & security**（SSH-1、协商的弱/已破解 SSHv2 算法、缺少 `kex-strict` 的 Terrapin `CVE-2023-48795` 风险）、**HTTP error responses**（明文 4xx/5xx）、**LAN & DHCP anomalies**（DHCP NAK/DECLINE 及 IP-MAC 变更）、**VPN tunnel handshakes**（反复无应答的 WireGuard/OpenVPN 握手）以及 **Cleartext & legacy protocols**（明文 HTTP Basic/Bearer/Proxy-Authorization 认证头、FTP 登录、SNMP v1/v2c 及未加密 SNMPv3、Redis `AUTH`、MQTT 凭据标志以及非回环未加密 MySQL/PostgreSQL 启动）。诊断结果仅描述观测到的线路行为，不做因果定论，每项最多保留 32 条观测记录，且绝不保存凭据或应用负载；关联具体流的记录可直接跳转到 **Details**。标题栏显示当前窗口与问题计数，每个组标题都标有统计窗口。按 `Space`、`Enter` 或点击标题可就地展开该组的全部证据，也可以同时展开多个组；按 `e` 可一键展开所有需要关注的组或全部收起。用 `j` / `k` 或 `↓` / `↑` 依次选中各组标题和每条记录，用 Page Up/Down（或 `Ctrl+B`/`F`）翻页移动选中项，用 `g` / `G` 跳到首尾。在记录上按 `Space` 可收起该组，按 `c` 复制当前选中的地址、域名或接口，按 `←` 返回标题再按一次收起，按 `→` 或 `l` 展开标题。
- 
-+RustNet 根据双方的 KEXINIT 提议推断 SSH 算法和潜在的 Terrapin 风险。如果双方声明相同的角色，RustNet 会尽可能根据 TCP 连接发起方或端口 22 标注横幅的来源，并将协商结果保留为未知。RFC 5647 中的 AES-GCM 要求加密算法与 MAC 算法的选择一致，并自带认证功能。
-+
- 无界面模式启用 `--headless-details full` 时，会在新增顶层 `findings` 对象中导出同一共享诊断引擎的结果（`summary` 包含 `errors`、`warnings`、`total_attention`；`items` 包含 `id`、`category`、`title`、`severity`、`summary`、`hint`、`window`、`affected_count` 以及有界 `observations`，含可选的 `process_name`、`pid` 和 `remote_addr`），按五分钟窗口与当前筛选条件评估。`--headless-details basic` 不输出 `findings`。在 `jsonl-delta` 中，当记录包含 `findings` 时须整体替换该对象。
- 
- 首次打开 Findings 时会选中优先级最高的一项。错误排在最前，其次是警告，其他项目排在最后。同一优先级内保留原有的类别顺序。新增观测记录或组的排序改变时，原先选中的记录仍保持选中。
-```
-
-**File**: `crates/rustnet-core/src/network/dpi/ssh.rs` (modified, +193/-43)
-```diff
-@@ -35,13 +35,18 @@ impl SshKexKind {
-     }
+ use criterion::{Criterion, Throughput, criterion_group, criterion_main};
++use rustnet_monitor::network::dpi::TlsHelloReassembler;
+ use rustnet_monitor::network::parser::PacketParser;
+ use rustnet_monitor::network::tracker::ConnectionTracker;
+ use std::hint::black_box;
+@@ -84,9 +85,13 @@ fn resp(arguments: &[&[u8]]) -> Vec<u8> {
+     payload
  }
  
--/// Whether an SSH cipher is AEAD (RFC 5647 / OpenSSH), in which case negotiated
--/// MAC algorithms are ignored by the protocol.
-+fn is_rfc5647_gcm(name: &str) -> bool {
-+    matches!(name, "AEAD_AES_128_GCM" | "AEAD_AES_256_GCM")
+-fn workloads() -> Vec<(&'static str, Vec<u8>)> {
++fn tls_data() -> Vec<u8> {
+     let mut encrypted = vec![0x17, 3, 3, 0x05, 0x73];
+     encrypted.extend((0..1395).map(|i| (i * 37 + 11) as u8));
++    tcp(&encrypted, 40000, 443, 0)
 +}
 +
-+/// AEAD ciphers provide integrity without a separate MAC. RFC 5647 still
-+/// requires the same algorithm to be selected in the MAC list.
- pub fn is_ssh_aead_cipher(name: &str) -> bool {
--    matches!(
--        name,
--        "chacha20-poly1305@openssh.com" | "aes128-gcm@openssh.com" | "aes256-gcm@openssh.com"
--    )
-+    is_rfc5647_gcm(name)
-+        || matches!(
-+            name,
-+            "chacha20-poly1305@openssh.com" | "aes128-gcm@openssh.com" | "aes256-gcm@openssh.com"
-+        )
++fn workloads() -> Vec<(&'static str, Vec<u8>)> {
+     let unknown: Vec<u8> = (0..1400).map(|i| (i * 31 + 73) as u8).collect();
+     let redis = resp(&[b"GET", b"example"]);
+     let maximum_args = resp(&[b"GET".as_slice(); 128]);
+@@ -97,7 +102,7 @@ fn workloads() -> Vec<(&'static str, Vec<u8>)> {
+             tcp(b"GET / HTTP/1.1\r\nHost: example.com\r\n\r\n", 40000, 80, 0),
+         ),
+         ("tls_client_hello", tcp(&client_hello(), 40000, 443, 0)),
+-        ("tls_data_1400", tcp(&encrypted, 40000, 443, 0)),
++        ("tls_data_1400", tls_data()),
+         ("unknown_1400", tcp(&unknown, 40000, 45000, 0)),
+         ("ssh", tcp(b"SSH-2.0-OpenSSH_9.0\r\n", 22, 40000, 0)),
+         ("mysql_greeting", tcp(&mysql_greeting(), 3306, 40000, 0)),
+@@ -199,6 +204,64 @@ fn bench_dpi_overhead(c: &mut Criterion) {
+     group.finish();
  }
  
- /// Classify a negotiated SSHv2 key-exchange algorithm.
-@@ -122,9 +127,7 @@ pub fn classify_ssh_host_key(name: &str) -> (CryptoGrade, Option<&'static str>)
- /// Classify a negotiated SSHv2 cipher algorithm, returning `(grade, is_aead, is_cbc, reason)`.
- pub fn classify_ssh_cipher(name: &str) -> (CryptoGrade, bool, bool, Option<&'static str>) {
-     match name {
--        "chacha20-poly1305@openssh.com" | "aes128-gcm@openssh.com" | "aes256-gcm@openssh.com" => {
--            (CryptoGrade::Recommended, true, false, None)
--        }
-+        n if is_ssh_aead_cipher(n) => (CryptoGrade::Recommended, true, false, None),
-         "aes128-ctr" | "aes192-ctr" | "aes256-ctr" => {
-             (CryptoGrade::Recommended, false, false, None)
-         }
-@@ -247,15 +250,36 @@ fn negotiate_list(client: &[String], server: &[String], server_truncated: bool)
- /// Returns `None` when the two offers are provably incompatible (so SSH must
- /// disconnect rather than establish a session):
- /// - No common key-exchange algorithm (`kex_algorithms` is always complete).
--/// - Any mandatory algorithm pair (`host_key`, `cipher_c2s`, `cipher_s2c`, or
--///   non-AEAD `mac_c2s`/`mac_s2c`) has no common algorithm while neither side
--///   was truncated or capped on that list.
-+/// - Complete host-key, cipher, compression or required MAC lists are disjoint.
-+/// - The selected cipher and MAC violate RFC 5647 §5.1.
- pub(crate) fn negotiate_ssh_kexinit(
-     client: &SshKexInit,
-     server: &SshKexInit,
- ) -> Option<SshNegotiated> {
-     let kex = negotiate_list(&client.kex_algorithms, &server.kex_algorithms, false)?;
++fn bench_tls_reassembly(c: &mut Criterion) {
++    // Extend the RFC 9001 fixture with a padding extension to cross one MSS.
++    let mut hello = client_hello();
++    assert_eq!(hello.len(), 246);
++    hello.extend_from_slice(&[0, 21, 6, 14]); // 1550 bytes of padding
++    hello.resize(1800, 0);
++    hello[3..5].copy_from_slice(&1795u16.to_be_bytes());
++    hello[7..9].copy_from_slice(&1791u16.to_be_bytes());
++    hello[52..54].copy_from_slice(&1746u16.to_be_bytes());
++    let first = tcp(&hello[..1460], 41000, 443, 0);
++    let last = tcp(&hello[1460..], 41000, 443, 1460);
++    let data = tls_data();
++    let mut group = c.benchmark_group("dpi_tls_reassembly");
++    let ordered = PacketParser::new().with_linktype(1).defer_tls_reassembly();
++    let hellos = TlsHelloReassembler::default();
++    group.throughput(Throughput::Elements(100));
++    group.bench_function("ordered_adjacent", |b| {
++        b.iter(|| {
++            let mut batch = hellos.batch();
++            for _ in 0..50 {
++                let mut a = ordered.parse_packet(black_box(&first)).unwrap();
++                let mut z = ordered.parse_packet(black_box(&last)).unwrap();
++                assert!(batch.observe(&first, &mut a, Some((&last, &mut z))));
++                black_box(z);
++            }
++        });
++    });
++    group.bench_function("ordered_stalled", |b| {
++        b.iter(|| {
++            let mut batch = hellos.batch();
++            let mut a = ordered.parse_packet(black_box(&first)).unwrap();
++            batch.observe(&first, &mut a, None);
++            for _ in 0..98 {
++                let mut packet = ordered.parse_packet(black_box(&data)).unwrap();
++                batch.observe(&data, &mut packet, None);
++                black_box(packet);
++            }
++            let mut z = ordered.parse_packet(black_box(&last)).unwrap();
++            batch.observe(&last, &mut z, None);
++            black_box(z);
++        });
++    });
++    for (name, count) in [("split", 2), ("split_per_10", 10), ("split_per_100", 100)] {
++        let parser = PacketParser::new().with_linktype(1);
++        group.throughput(Throughput::Elements(count));
++        group.bench_function(name, |b| {
++            b.iter(|| {
++                black_box(parser.parse_packet(black_box(&first)).unwrap());
++                for _ in 2..count {
++                    black_box(parser.parse_packet(black_box(&data)).unwrap());
++                }
++                black_box(parser.parse_packet(black_box(&last)).unwrap());
++            });
++        });
++    }
++    group.finish();
++}
++
+ fn bench_capture(c: &mut Criterion) {
+     let Some(path) = std::env::var_os("RUSTNET_BENCH_PCAP") else {
+         return;
+@@ -231,5 +294,10 @@ fn bench_capture(c: &mut Criterion) {
+     group.finish();
+ }
  
-+    // Compression is mandatory in each direction (RFC 4253 §7.1). A missing
-+    // tail can hide a common choice, but two complete disjoint lists prove failure.
-+    for (flag, offered, supported) in [
-+        (
-+            SshKexInit::TRUNC_COMPRESSION_C2S,
-+            &client.compression_c2s,
-+            &server.compression_c2s,
-+        ),
-+        (
-+            SshKexInit::TRUNC_COMPRESSION_S2C,
-+            &client.compression_s2c,
-+            &server.compression_s2c,
-+        ),
-+    ] {
-+        if !client.is_truncated(flag)
-+            && !server.is_truncated(flag)
-+            && !offered.iter().any(|name| supported.contains(name))
-+        {
-+            return None;
-+        }
+-criterion_group!(benches, bench_dpi_overhead, bench_capture);
++criterion_group!(
++    benches,
++    bench_dpi_overhead,
++    bench_tls_reassembly,
++    bench_capture
++);
+ criterion_main!(benches);
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/https.rs` (modified, +2/-2)
+```diff
+@@ -91,8 +91,8 @@ pub(super) fn analyze_https(payload: &[u8]) -> Option<HttpsInfo> {
+     }
+ 
+     // Calculate available data (handle fragmentation gracefully) and hand
+-    // the handshake bytes to the shared parser. A handshake larger than one
+-    // record is parsed from the prefix we have.
++    // the handshake bytes to the shared parser. A split hello can yield
++    // provisional metadata before ordered reassembly completes.
+     let available_data = (payload.len() - 5).min(record_length);
+     tls_common::parse_handshake(
+         &payload[5..5 + available_data],
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/mod.rs` (modified, +3/-0)
+```diff
+@@ -25,6 +25,9 @@ mod ssdp;
+ mod ssh;
+ mod stun;
+ mod tls_common;
++mod tls_stream;
++pub(crate) use tls_stream::split_hello_len;
++pub use tls_stream::{TlsHelloBatch, TlsHelloReassembler};
+ mod wireguard;
+ 
+ pub use cipher_suites::{
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/tls_common.rs` (modified, +2/-0)
+```diff
+@@ -297,6 +297,7 @@ fn parse_client_hello(data: &[u8], info: &mut TlsInfo, opts: TlsParseOptions) {
+         && let Some(version) = version_from_bytes(data[0], data[1])
+     {
+         info.version = Some(version);
++        info.version_from_client = true;
+     }
+ 
+     let Some(mut offset) = skip_hello_prefix(data) else {
+@@ -583,6 +584,7 @@ fn parse_extensions(
+                     // ALPN (Application-Layer Protocol Negotiation)
+                     if let Some(alpn) = parse_alpn_extension(ext_data, opts.emit_partial_alpn()) {
+                         info.alpn = alpn;
++                        info.alpn_from_server = !is_client;
+                     }
+                 }
+                 0x002b if is_client => {
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/tls_stream.rs` (added, +928/-0)
+```diff
+@@ -0,0 +1,928 @@
++//! Bounded TCP reassembly for incomplete TLS hellos. Only a recognizable
++//! handshake record opens a window. Never put the bytes into flow snapshots.
++
++use super::{
++    DpiResult,
++    tls_common::{self, TlsParseOptions},
++};
++use crate::network::parser::ParsedPacket;
++use crate::network::types::{ApplicationProtocol, CryptoFrameReassembler, HttpsInfo, TlsInfo};
++use std::borrow::Cow;
++use std::collections::HashMap;
++use std::net::SocketAddr;
++use std::sync::{
++    Mutex, MutexGuard,
++    atomic::{AtomicBool, Ordering},
++};
++use std::time::{Duration, Instant};
++
++// Up to 8 MiB of stream data per capture, plus bounded range metadata.
++const MAX_STREAMS: usize = 128;
++const TTL: Duration = Duration::from_secs(5);
++const MAX_RECORDS: usize = 16;
++const MIN_HELLO_SIZE: usize = 4 + 38;
++const WINDOW: usize = CryptoFrameReassembler::MAX_BUFFER_SIZE;
++
++type Stream = (SocketAddr, SocketAddr, Option<u16>);
++
++// Both directions use the same bit so SYN and RST can invalidate the reverse
++// stream too. Collisions only cause an extra lookup under the lock.
++fn port_bit(a: u16, b: u16) -> usize {
++    1usize.wrapping_shl(u32::from(a ^ b))
++}
++
++enum Fragments {
++    InOrder(Vec<u8>),
++    Sparse(Box<CryptoFrameReassembler>),
++}
++
++impl Fragments {
++    fn new(payload: &[u8], record_end: usize) -> Self {
++        // Reserve room for the common second segment, but don't let a tiny
++        // prefix with a large declared length force a large allocation.
++        let hint = record_end.min(payload.len() * 2).min(4096);
++        let mut bytes = Vec::with_capacity(payload.len().max(hint));
++        bytes.extend_from_slice(payload);
++        Self::InOrder(bytes)
 +    }
 +
-     let host_key = negotiate_list(
-         &client.host_key_algorithms,
-         &server.host_key_algorithms,
-@@ -292,40 +316,55 @@ pub(crate) fn negotiate_ssh_kexinit(
-         return None;
-     }
- 
--    let mac_c2s = if cipher_c2s.as_deref().is_some_and(is_ssh_aead_cipher) {
--        None
--    } else {
--        let mac = negotiate_list(
-+    let mut mac_c2s = None;
-+    let mut mac_s2c = None;
-+    for (cipher, offered, supported, flag, result) in [
-+        (
-+            cipher_c2s.as_deref(),
-             &client.mac_c2s,
-             &server.mac_c2s,
--            server.is_truncated(SshKexInit::TRUNC_MAC_C2S),
--        );
--        if cipher_c2s.is_some()
--            && mac.is_none()
--            && !client.is_truncated(SshKexInit::TRUNC_MAC_C2S)
--            && !server.is_truncated(SshKexInit::TRUNC_MAC_C2S)
--        {
--            return None;
--        }
--        mac
--    };
--    let mac_s2c = if cipher_s2c.as_deref().is_some_and(is_ssh_aead_cipher) {
--        None
--    } else {
--        let mac = negotiate_list(
-+            SshKexInit::TRUNC_MAC_C2S,
-+            &mut mac_c2s,
-+        ),
-+        (
-+            cipher_s2c.as_deref(),
-             &client.mac_s2c,
-             &server.mac_s2c,
--            server.is_truncated(SshKexInit::TRUNC_MAC_S2C),
--        );
--        if cipher_s2c.is_some()
--            && mac.is_none()
--            && !client.is_truncated(SshKexInit::TRUNC_MAC_S2C)
--            && !server.is_truncated(SshKexInit::TRUNC_MAC_S2C)
-+            SshKexInit::TRUNC_MAC_S2C,
-+            &mut mac_s2c,
-+        ),
-+    ] {
-+        let Some(cipher) = cipher else { continue };
-+        let (grade, aead, cbc, _) = classify_ssh_cipher(cipher);
-+        // OpenSSH AEAD ignores the MAC lists. Unknown modes may do so too.
-+        // CBC and CTR use a separate MAC even for ungraded ciphers like Twofish.
-+        if (aead && !i
++    fn append(&mut self, offset: usize, data: &[u8]) -> Option<&[u8]> {
++        if let Self::InOrder(bytes) = self
++            && offset > bytes.len()
++        {
++            // Only a gap needs a range map. Move the prefix into it once.
++            let sparse = CryptoFrameReassembler::from_prefix(std::mem::take(bytes));
++            *self = Self::Sparse(Box::new(sparse));
++        }
++        match self {
++            Self::InOrder(bytes) => {
++                // Retransmissions keep the first observed bytes.
++                let overlap = (bytes.len() - offset).min(data.len());
++                let tail = &data[overlap..];
++                if bytes.capacity() > WINDOW / 2 && bytes.len() + tail.len() > bytes.capacity() {
++                    bytes.reserve_exact(WINDOW - bytes.len());
++                }
++                bytes.extend_from_slice(tail);
++                Some(bytes)
++            }
++            Self::Sparse(sparse) => {
++                sparse.add_fragment_slice(offset as u64, data).ok()?;
++                Some(sparse.contiguous_prefix())
++            }
++        }
++    }
++}
++
++struct Pending {
++    start: u32,
++    created: Instant,
++    fragments: Fragments,
++    // Bound repeated scans, including overlapping segments and retransmits.
++    remaining: u8,
++}
++
++#[derive(Default)]
++struct State {
++    ports: usize,
++    streams: HashMap<Stream, Pending>,
++    last_sweep: Option<Instant>,
++    // Reused only for a pair that completes a single record immediately.
++    scratch: Vec<u8>,
++}
++
++/// Only defer a known ClientHello or ServerHello that fits its first record.
++/// Short headers and multi-record messages still use ordinary inspection.
++pub(crate) fn split_hello_len(payload: &[u8]) -> Option<usize> {
++    let [22, 3, 0..=4, hi, lo, 1 | 2, a, b, c, ..] = payload else {
++        return None;
++    };
++    let record = usize::from(u16::from_be_bytes([*hi, *lo]));
++    let hello = 4 + u32::from_be_bytes([0, *a, *b, *c]) as usize;
++    (record <= 16384 && (MIN_HELLO_SIZE..=record).contains(&hello) && hello > payload.len() - 5)
++        .then_some(hello)
++}
++
++fn tcp_payload<'a>(frame: &'a [u8], packet: &ParsedPacket) -> Option<&'a [u8]> {
++    let end = frame.len().checked_sub(packet.tcp_trailer_len?)?;
++    let start = end.checked_sub(packet.tcp_header?.payload_len as usize)?;
++    Some(&frame[start..end])
++}
++
++fn stream(packet: &ParsedPacket) -> Stream {
++    if packet.is_outgoing {
++        (packet.local_addr, packet.remote_addr, packet.vlan_id)
++    } else {
++        (packet.remote_addr, packet.local_addr, packet.vlan_id)
++    }
++}
++
++/// Shared by workers at ordered commit time. For single-parser use,
++/// `PacketParser` already performs this step by default.
++#[derive(Default)]
++pub struct TlsHelloReassembler {
++    active: AtomicBool,
++    state: Mutex<State>,
++}
++
++/// Acquire after the commit ticket is granted. This guard never crosses
++/// worker boundaries or waits for the next batch.
++pub struct TlsHelloBatch<'a> {
++    state: MutexGuard<'a, State>,
++    active: &'a AtomicBool,
++    now: Instant,
++}
++
++impl Drop for TlsHelloBatch<'_> {
++    fn drop(&mut self) {
++        self.active
++            .store(!self.state.streams.is_empty(), Ordering::Relaxed);
++    }
++}
++
++impl TlsHelloReassembler {
++    /// Share a 
 ```
 
-**File**: `crates/rustnet-core/src/network/findings.rs` (modified, +2/-2)
+**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +22/-14)
 ```diff
-@@ -199,7 +199,7 @@ impl FindingId {
-                 id: "ssh_security",
-                 title: "SSH crypto & security",
-                 category: Cat::Security,
--                hint: "Broken or weak SSH algorithms, SSH-1, or Terrapin (CVE-2023-48795, missing kex-strict) were negotiated; upgrade endpoints and disable SHA-1, CBC, RC4, 3DES, and DSA.",
-+                hint: "SSH-1, weak algorithms or possible Terrapin exposure inferred from SSH banners and KEXINIT offers. Upgrade endpoints and disable SHA-1, CBC, RC4, 3DES, and DSA.",
-             },
-             Self::CleartextProtocols => FindingSpec {
-                 id: "cleartext_protocols",
-@@ -821,7 +821,7 @@ fn inspect_ssh(
-         if is_ssh_terrapin_vulnerable(neg) {
-             counts.terrapin += 1;
-             sev.escalate(FindingSeverity::Warning);
--            reasons.push("Terrapin-vulnerable (CVE-2023-48795: missing kex-strict)".to_string());
-+            reasons.push("Potential Terrapin exposure inferred from KEXINIT (CVE-2023-48795: missing kex-strict)".to_string());
+@@ -769,22 +769,30 @@ pub(crate) fn merge_tls_info(dst: &mut Option<TlsInfo>, src: &Option<TlsInfo>) -
+         updated = true;
+     }
+ 
+-    // Negotiated ServerHello version overrides an offered ClientHello or
+-    // record-layer version; otherwise first-wins.
+-    if let Some(src_version) = src_tls.version {
+-        let promote_version = dst_tls.version.is_none()
+-            || (src_tls.version_from_server && !dst_tls.version_from_server);
+-        if promote_version
+-            && (dst_tls.version != Some(src_version)
+-                || dst_tls.version_from_server != src_tls.version_from_server)
+-        {
+-            dst_tls.version = Some(src_version);
+-            dst_tls.version_from_server = src_tls.version_from_server;
+-            updated = true;
+-        }
++    // A completed hello can refine an earlier compatibility record or
++    // ClientHello legacy_version. Preserve the actual server selection.
++    if let Some(version) = src_tls.version
++        && (dst_tls.version.is_none()
++            || (!dst_tls.version_from_server
++                && (src_tls.version_from_server
++                    || (src_tls.version_from_client && !dst_tls.version_from_client)
++                    || (src_tls.client_offered_tls13 && !dst_tls.client_offered_tls13))))
++    {
++        dst_tls.version = Some(version);
++        dst_tls.version_from_server = src_tls.version_from_server;
++        dst_tls.version_from_client = src_tls.version_from_client;
++        updated = true;
+     }
+-    if dst_tls.alpn.is_empty() && !src_tls.alpn.is_empty() {
++    if !src_tls.alpn.is_empty()
++        && (!dst_tls.alpn_from_server || src_tls.alpn_from_server)
++        && (dst_tls.alpn.is_empty()
++            || (src_tls.alpn_from_server && !dst_tls.alpn_from_server)
++            || (dst_tls.alpn.iter().any(|v| is_partial_sni(v))
++                && !src_tls.alpn.iter().any(|v| is_partial_sni(v)))
++            || (src_tls.alpn.len() > dst_tls.alpn.len() && src_tls.alpn.starts_with(&dst_tls.alpn)))
++    {
+         dst_tls.alpn.clone_from(&src_tls.alpn);
++        dst_tls.alpn_from_server = src_tls.alpn_from_server;
+         updated = true;
+     }
+     if dst_tls.cipher_suite.is_none() && src_tls.cipher_suite.is_some() {
+```
+
+**File**: `crates/rustnet-core/src/network/parser.rs` (modified, +85/-9)
+```diff
+@@ -1,4 +1,4 @@
+-use crate::network::dpi::DpiResult;
++use crate::network::dpi::{DpiResult, TlsHelloReassembler};
+ use crate::network::link_layer;
+ #[cfg(target_os = "macos")]
+ use crate::network::link_layer::ethernet;
+@@ -43,6 +43,11 @@ pub struct ParsedPacket {
+     pub vlan_id: Option<u16>,
+     /// IPv4 TTL or IPv6 hop limit of a captured TCP segment (zero if unknown).
+     pub tcp_hop_limit: u8,
++    /// Bytes following the IP datagram, for ordered DPI using the original
++    /// frame. Measuring from the end also works for nested PKTAP headers.
++    pub tcp_trailer_len: Option<usize>,
++    /// Ordered capture can defer a split hello until it sees the next segment.
++    pub tls_hello_deferred: bool,
+     pub tcp_header: Option<TcpHeaderInfo>, // TCP header info (seq, ack, window, flags)
+     pub icmp_error: Option<Box<ParsedIcmpError>>,
+     pub protocol_state: ProtocolState,
+@@ -80,6 +85,8 @@ impl ParsedPacket {
+             vlan_id: None,
+             tcp_hop_limit: 0,
+             tcp_header: None,
++            tcp_trailer_len: None,
++            tls_hello_deferred: false,
+             icmp_error: None,
+             protocol_state,
+             is_outgoing,
+@@ -189,6 +196,7 @@ pub struct PacketParser {
+     last_ambiguous_endpoint_refresh: Option<Instant>,
+     unchanged_ambiguous_refreshes: u32,
+     config: ParserConfig,
++    tls_hellos: Option<TlsHelloReassembler>,
+     linktype: Option<i32>, // DLT linktype - 149 means PKTAP on macOS
+     oui_lookup: Option<std::sync::Arc<OuiLookup>>,
+ }
+@@ -215,6 +223,7 @@ impl PacketParser {
+             last_local_ip_refresh: Instant::now(),
+             last_ambiguous_endpoint_refresh: None,
+             unchanged_ambiguous_refreshes: 0,
++            tls_hellos: config.enable_dpi.then(TlsHelloReassembler::default),
+             config,
+             linktype: None,
+             oui_lookup: None,
+@@ -229,6 +238,14 @@ impl PacketParser {
+         self
+     }
+ 
++    /// Parallel consumers must feed a shared [TlsHelloReassembler] after
++    /// restoring capture order, instead of assembling per worker. An incomplete
++    /// hello may have no DPI result until the ordered observer runs.
++    pub fn defer_tls_reassembly(mut self) -> Self {
++        self.tls_hellos = None;
++        self
++    }
++
+     /// Set the linktype for this parser (needed for PKTAP detection)
+     pub fn with_linktype(mut self, linktype: i32) -> Self {
+         self.linktype = Some(linktype);
+@@ -309,12 +326,21 @@ impl PacketParser {
+     /// path funnels through, because subnet-broadcast detection needs this
+     /// parser's interface snapshot.
+     pub fn parse_packet(&self, data: &[u8]) -> Option<ParsedPacket> {
+-        let mut parsed = self.parse_packet_link_layer(data)?;
++        let parsed = self.parse_packet_link_layer(data)?;
++        Some(self.finish_packet(data, parsed))
++    }
++
++    // Stamp and observe only the packet we return. A discarded first parse
++    // during address refresh must never consume a pending TLS hello.
++    fn finish_packet(&self, data: &[u8], mut parsed: ParsedPacket) -> ParsedPacket {
+         parsed.local_addr_kind = self.classify_addr(parsed.local_addr.ip());
+         parsed.remote_addr_kind = self.classify_addr(parsed.remote_addr.ip());
+         parsed.remote_is_gateway = parsed.remote_addr_kind == AddrKind::Unicast
+             && self.gateways.contains(&parsed.remote_addr.ip());
+-        Some(parsed)
++        if let Some(hellos) = &self.tls_hellos {
++            hellos.observe(data, &mut parsed);
++        }
++        parsed
+     }
+ 
+     /// Parse a raw packet using the appropriate link-layer parser
+@@ -373,7 +399,7 @@ impl PacketParser {
+     where
+         F: FnOnce() -> LocalAddresses,
+     {
+-        let parsed = self.parse_packet(data)?;
++        let parsed = self.parse_packet_link_layer(data)?;
+         let local_ip = parsed.local_addr.ip();
+         let remote_ip = parsed.remote_addr.ip();
+ 
+@@ -382,15 +408,15 @@ impl PacketParser {
+             || !self.is_unicast_endpoint(local_ip)
+             || !self.is_unicast_endpoint(remote_ip)
+         {
+-            return Some(parsed);
++            return Some(self.finish_packet(data, parsed));
+         }
+ 
+         let now = Instant::now();
+         if self
+             .last_ambiguous_endpoint_refresh
+             .is_some_and(|last| now.duration_since(last) < self.ambiguous_refresh_interval())
+         {
+-            return Some(parsed);
++            return Some(self.finish_packet(data, parsed));
+         }
+         self.last_ambiguous_endpoint_refresh = Some(now);
+ 
+@@ -399,7 +425,7 @@ impl PacketParser {
+         } else {
+             self.unchanged_ambiguous_refreshes =
+                 self.unchanged_ambiguous_refreshes.saturating_add(1);
+-            Some(parsed)
++            Some(self.finish_packet(data, parsed))
          }
      }
  
+@@ -559,7 +585,15 @@ impl PacketParser {
+                 &self.config,
+                 &self.local_ips,
+                 ip_data[8],
+-            ),
++            
 ```
 
-**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +156/-45)
+---
+
+### Incident Patch 3: `b907bd77` (2027-01-01)
+**Commit Message**: fix(dpi): stop reading the middle of large MQTT messages as new packets (#831)
+
+On port 1883 every TCP segment was decoded as if a packet started there, so
+the segments that continue a large PUBLISH replaced the packet type with a
+random one and could set a random QoS. Check the start of the first packet and
+that every packet in the segment ends where another one begins.
+
+Co-authored-by: Mansur Akhmadi <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -10,8 +10,8 @@ use crate::network::dpi::{
- use crate::network::parser::{ParsedPacket, SynWindowScale, TcpFlags, TcpHeaderInfo};
- use crate::network::types::{
-     ApplicationProtocol, Connection, DnsInfo, DpiInfo, FtpInfo, HttpInfo, MqttInfo, NetBiosInfo,
--    ProtocolState, QuicConnectionState, QuicInfo, SnmpInfo, SnmpV3SecurityLevel, SshInfo,
--    SshKexInit, TcpState, TlsInfo,
-+    ProtocolState, QuicConnectionState, QuicInfo, SnmpInfo, SnmpV3SecurityLevel, SshInfo, TcpState,
-+    TlsInfo,
- };
+@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Classify PostgreSQL connections that open with a `GSSENCRequest` (libpq's default `gssencmode=prefer` with Kerberos credentials) as PostgreSQL and show the request in Details, as for an `SSLRequest`
+ - Stop classifying Zoom media, IPsec NAT traversal, Roblox and other UDP connections as BitTorrent when one of their packets happens to look like a uTP header: the receive window, the extension list and the packet length have to be plausible as well
+ - Stop classifying SMB file copies, Bitcoin, WhatsApp and other TCP connections as SSH, FTP, OpenVPN or HTTPS when one of their packets happens to look like it. Away from the registered port, SSH now needs an identification string, a valid `SSH_MSG_KEXINIT` offer or exactly one encrypted packet, FTP a command that ends with CRLF, OpenVPN a hard reset with nothing after it, and TLS a ClientHello or ServerHello
++- Stop reading the middle of a large MQTT message on port 1883, such as a camera snapshot, as new packets. Details showed a random packet type and QoS for these connections
  
- /// Upper bound on DNS response IPs accumulated per connection across packets.
-@@ -614,9 +614,11 @@ fn merge_dpi_info(conn: &mut Connection, dpi_result: &DpiResult, outgoing: bool)
-     match &mut conn.dpi_info {
-         None => {
-             // No existing DPI info, use the new one
--            conn.dpi_info = Some(DpiInfo {
--                application: dpi_result.application.clone(),
--            });
-+            let mut application = dpi_result.application.clone();
-+            if let ApplicationProtocol::Ssh(info) = &mut application {
-+                orient_ssh_banners(info, connection_direction, local_port, remote_port);
-+            }
-+            conn.dpi_info = Some(DpiInfo { application });
+ ### Documentation
+ - Document the Windows code signing policy and link to it from release notes
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/mqtt.rs` (modified, +272/-17)
+```diff
+@@ -1,6 +1,14 @@
+ use crate::network::types::{MqttInfo, MqttPacketType, MqttVersion};
+ use log::debug;
  
-             debug!(
-                 "Added DPI info to connection: {} - {}",
-@@ -1046,38 +1048,45 @@ fn merge_netbios_info(old_info: &mut NetBiosInfo, new_info: &NetBiosInfo) {
-     overwrite_if_present(&mut old_info.response_status, &new_info.response_status);
- }
++/// Longest remaining length accepted for a packet that only acknowledges or
++/// ends something. These carry a few bytes, or a reason string and properties
++/// in MQTT 5. Larger values come from bytes that are not a packet header.
++const MAX_CONTROL_LEN: usize = 1024;
++
++/// Start of a CONNECT packet body: the length-prefixed protocol name.
++const CONNECT_NAMES: [&[u8]; 2] = [b"\0\x04MQTT", b"\0\x06MQIsdp"];
++
+ /// Quick check if payload looks like an MQTT packet.
+ pub(super) fn is_mqtt_packet(payload: &[u8]) -> bool {
+     if payload.len() < 2 {
+@@ -15,18 +23,8 @@ pub(super) fn is_mqtt_packet(payload: &[u8]) -> bool {
+         return false;
+     }
  
--/// Resolve `(client, server)` SSH KEXINIT roles independently of local packet
--/// direction: prefer explicit RFC 8308 / OpenSSH pseudo-algorithms on either
--/// side, fall back to TCP handshake direction (`connection_direction`), then
--/// well-known port 22. Returns `None` if roles contradict or cannot be proved.
--fn resolve_ssh_kexinit_roles<'a>(
--    outgoing: &'a SshKexInit,
--    incoming: &'a SshKexInit,
-+/// Apply the same role evidence to both banners and algorithm preferences.
-+/// Packet decoders initially put the local banner in the client slot. A
-+/// KEXINIT marker may later correct a port-based guess, even without a SYN.
-+fn orient_ssh_banners(
-+    info: &mut SshInfo,
-     connection_direction: Option<bool>,
-     local_port: u16,
-     remote_port: u16,
--) -> Option<(&'a SshKexInit, &'a SshKexInit)> {
--    let outgoing_is_client = match (outgoing.explicit_is_client, incoming.explicit_is_client) {
--        (Some(true), Some(true)) | (Some(false), Some(false)) => return None,
--        (Some(o), _) => o,
--        (None, Some(i)) => !i,
--        (None, None) => {
--            if let Some(local_initiated) = connection_direction {
--                local_initiated
--            } else if remote_port == 22 && local_port != 22 {
--                true
--            } else if local_port == 22 && remote_port != 22 {
--                false
--            } else {
--                return None;
--            }
+-    // Validate flags for packet types with fixed flag requirements (MQTT
+-    // spec §2.1.2): every type except PUBLISH(3), whose flags carry
+-    // DUP/QoS/RETAIN, has reserved flags: 0x02 for PUBREL(6),
+-    // SUBSCRIBE(8), and UNSUBSCRIBE(10), 0x00 for the rest.
+-    if packet_type != 3 {
+-        let expected = match packet_type {
+-            6 | 8 | 10 => 0x02,
+-            _ => 0x00,
+-        };
+-        if flags != expected {
+-            return false;
 -        }
--    };
--    Some(if outgoing_is_client {
--        (outgoing, incoming)
-+) -> Option<bool> {
-+    let outgoing = info
-+        .outgoing_kexinit
-+        .as_ref()
-+        .and_then(|k| k.explicit_is_client);
-+    let incoming = info
-+        .incoming_kexinit
-+        .as_ref()
-+        .and_then(|k| k.explicit_is_client);
-+    let fallback = connection_direction.or(match (local_port, remote_port) {
-+        (22, 22) => None,
-+        (_, 22) => Some(true),
-+        (22, _) => Some(false),
-+        _ => None,
-+    });
-+    // Contradictory markers invalidate the first marker's provisional swap.
-+    // Restore the transport-based banners, but do not infer a negotiation.
-+    let conflict = outgoing.is_some() && outgoing == incoming;
-+    let local_is_client = if conflict {
-+        fallback
-     } else {
--        (incoming, outgoing)
--    })
-+        outgoing
-+            .or_else(|| incoming.map(|client| !client))
-+            .or(info.local_is_client)
-+            .or(fallback)
-+    };
-+    if info.local_is_client.unwrap_or(true) != local_is_client.unwrap_or(true) {
-+        std::mem::swap(&mut info.client_software, &mut info.server_software);
++    if !has_valid_flags(packet_type, flags) {
++        return false;
+     }
+ 
+     // Validate remaining length encoding and check it's plausible
+@@ -50,9 +48,129 @@ pub(super) fn is_mqtt_packet(payload: &[u8]) -> bool {
+     packet_type == 1 && has_mqtt_protocol_name(payload)
+ }
+ 
+-/// Full MQTT packet analysis.
++/// Validate the fixed header flags (MQTT spec §2.1.2). PUBLISH(3) carries
++/// DUP/QoS/RETAIN there, where QoS 3 is not allowed. Every other type has
++/// reserved flags: 0x02 for PUBREL(6), SUBSCRIBE(8), and UNSUBSCRIBE(10),
++/// 0x00 for the rest. MQTT 3.1 also sets DUP when it resends those three.
++fn has_valid_flags(packet_type: u8, flags: u8) -> bool {
++    match packet_type {
++        3 => flags & 0x06 != 0x06,
++        6 | 8 | 10 => flags & 0x07 == 0x02,
++        _ => flags == 0x00,
 +    }
-+    info.local_is_client = local_is_client;
-+    if conflict { None } else { local_is_client }
- }
- 
- /// Merge SSH information
-@@ -1089,8 +1098,14 @@ fn merge_ssh_info(
-     remote_port: u16,
- ) {
-     set_if_absent(&mut old_info.version, &new_info.version);
--    set_if_absent(&mut old_info.client_software, &new_info.client_software);
--    set_if_absent(&mut old_info.server_software, &new_info.server_software);
-+    let (client, server) =
-+        if old_info.local_is_client.unwrap_or(true) == new_info.local_is_client.unwrap_or(true) {
-+            (&new_info.client_software, &new_info.server_software)
-+        } else {
-+            (&new_info.server_software, &new_info.client_software)
++}
++
++/// Whether a segment starts with an MQTT packet, rather than in the middle of
++/// one. A large PUBLISH spans many segments, and nearly half of all byte pairs
++/// decode as some fixed header, so check the start of the first packet and
++/// that every packet ends where another one begins.
++fn starts_with_packet(payload: &[u8]) -> bool {
++    let Some((packet_type, var_start, end)) = read_fixed_header(payload, 0) else {
++        return false;
++    };
++
++    // Only what the segment holds can be checked: a client may send a packet
++    // in several small writes.
++    let body = &payload[var_start..payload.len().min(end)];
++    let valid_start = match packet_type {
++        // The protocol name is proof enough, whatever follows the packet.
++        1 if CONNECT_NAMES.iter().any(|name| body.starts_with(name)) => return true,
++        1 => CONNECT_NAMES.iter().any(|name| name.starts_with(body)),
++        // Acknowledge flags: only "session present" is defined.
++        2 => body.first().is_none_or(|flags| *flags <= 1),
++        // A topic name has no wildcards (MQTT spec §3.3.2.1). It is empty in
++        // MQTT 5 when a topic alias replaces it.
++        3 => string_fits(payload, var_start, end)
++            .is_some_and(|topic| !topic.iter().any(|b| b"#+\0".contains(b))),
++        // The first topic filter follows the packet ID, and in MQTT 5 the
++        // properties as well.
++        8 | 10 => {
++            let filter = var_start + 2;
++            [filter, skip_mqtt5_properties(payload, filter)]
++                .into_iter()
++                .any(|at| {
++                    // The segment can end before the text of the filter.
++                    (payload.len() <= at + 2 && body.len() < 16)
++                        || string_fits(payload, at, end).is_some_and(|filter| !filter.is_empty())
++                })
++        }
++        // Reason codes of AUTH (MQTT 5 spec §3.15.2.1).
++        15 => body
++            .first()
++            .is_none_or(|code| matches!(code, 0x00 | 0x18 | 0x19)),
++        _ => true,
++    };
++    if !valid_start {
++        return false;
++    }
++
++    let mut offset = end;
++    while offset < payload.len() {
++        let Some((_, _, end)) = read_fixed_header(payload, offset) else {
++            return is_cut_fixed_header(&payload[offset..]);
 +        };
-+    set_if_absent(&mut old_info.client_software, client);
-+    set_if_absent(&mut old_info.server_software, server);
- 
-     // Update connection state to the more advanced state
-     u
-```
-
-**File**: `crates/rustnet-core/src/network/types/protocol_info.rs` (modified, +8/-1)
-```diff
-@@ -30,6 +30,8 @@ pub struct SshKexInit {
-     pub cipher_s2c: Vec<String>,
-     pub mac_c2s: Vec<String>,
-     pub mac_s2c: Vec<String>,
-+    pub compression_c2s: Vec<String>,
-+    pub compression_s2c: Vec<String>,
-     /// Client offered `kex-strict-c-v00@openssh.com` (Terrapin mitigation).
-     pub has_strict_kex_c: bool,
-     /// Server offered `kex-strict-s-v00@openssh.com` (Terrapin mitigation).
-@@ -39,7 +41,7 @@ pub struct SshKexInit {
-     /// client, `Some(false)` for server, `None` when neither appeared.
-     pub explicit_is_client: Option<bool>,
-     /// Bitmask of name-lists that were truncated or capped (exceeded either a
--    /// TCP MSS boundary or the per-list entry cap). `0` means all six algorithm
-+    /// TCP MSS boundary or the per-list entry cap). `0` means all eight algorithm
-     /// lists were complete.
-     pub truncated_fields: u8,
- }
-@@ -50,6 +52,8 @@ impl SshKexInit {
-     pub const TRUNC_CIPHER_S2C: u8 = 1 << 2;
-     pub const TRUNC_MAC_C2S: u8 = 1 << 3;
-     pub const TRUNC_MAC_S2C: u8 = 1 << 4;
-+    pub const TRUNC_COMPRESSION_C2S: u8 = 1 << 5;
-+    pub const TRUNC_COMPRESSION_S2C: u8 = 1 << 6;
- 
-     pub const fn is_truncated(&self, flag: u8) -> bool {
-         (self.truncated_fields & flag) != 0
-@@ -76,6 +80,8 @@ pub struct SshNegotiated {
- #[derive(Debug, Clone)]
- pub struct SshInfo {
-     pub version: Option<SshVersion>,
-+    /// Banner orientation after resolving the TCP initiator or KEXINIT roles.
-+    pub local_is_client: Option<bool>,
-     pub client_software: Option<String>,
-     pub server_software: Option<String>,
-     pub connection_state: SshConnectionState,
-@@ -94,6 +100,7 @@ impl Default for SshInfo {
-     fn default() -> Self {
-         Self {
-             version: None,
-+            local_is_client: None,
-             client_software: None,
-             server_software: None,
-             connection_state: SshConnectionState::Banner,
++        offset = end;
++    }
++    true
++}
++
++/// Read the fixed header at `offset`. Returns the packet type and the offsets
++/// of the variable header and of the packet end, or `None` if the flags or the
++/// remaining length do not suit the type.
++fn read_fixed_header(payload: &[u8], offset: usize) -> Option<(u8, usize, usize)> {
++    let byte = *payload.get(offset)?;
++    let packet_type = byte >> 4;
++    let (remaining_len, header_len) = decode_remaining_length(payload, offset + 1)?;
++    let valid_len = match packet_type {
++        0 => false,
++        1 | 3 | 8 | 10 => remaining_len > 2,
++      
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #802** (2026-12-13): fix(ssh): verify compression and MAC choices and orient inbound banners (@domcyrus)
-- **PR #798** (2026-12-13): fix(dpi): verify TLS evidence and protect SNMP and Redis metadata (@domcyrus)
-- **PR #797** (2026-12-13): Remove dead code, duplicate logic and the procfs and Chrono dependencies (@domcyrus)
-- **PR #796** (2026-12-11): Document the Windows code signing policy (@domcyrus)
-- **PR #795** (2026-12-10): docs: add dated tool comparison guide (@domcyrus)
-- **PR #794** (2026-12-10): docs: refresh demo GIF with smooth 20fps graphs and live browser traffic (@domcyrus)
+- **PR #834** (2027-01-02): ci: add a Windows Arm64 ZIP to releases (@kim-fung)
+- **PR #833** (2027-01-02): fix(dpi): discard FTP PASS and ACCT arguments and clear stale command args (@harmless-bot)
+- **PR #832** (2027-01-01): chore(deps): bump rust from `391b75c` to `ad7ede6` in the docker group (@dependabot[bot])
+- **PR #831** (2027-01-01): fix(dpi): stop reading the middle of large MQTT messages as new packets (@mansur-akhmadi)
+- **PR #830** (2026-12-31): docs: cover screenshot privacy and Map in Chinese and Japanese usage guides (@domcyrus)
+- **PR #829** (2026-12-30): docs: add screenshot privacy and Unix output options to the changelog (@domcyrus)
 
 ---
 
@@ -3630,13 +3655,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dpi): verify TLS evidence and protect SNMP and Redis metadata
+## X. dpi): discard FTP PASS and ACCT arguments and clear stale command args
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `179933cb`: dpi): verify TLS evidence and protect SNMP and Redis metadata. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23e7718d`: dpi): discard FTP PASS and ACCT arguments and clear stale command args. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3644,10 +3669,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Discard SNMP v1/v2c community strings during inspection and keep them out of protocol labels, filters, Details and headless snapshots.
-- Flag TLS integrity-only suites that provide no confidentiality and grade 49 additional legacy suites. Require a valid server key share before reporting post-quantum key exchange or TLS 1.3 forward secrecy.
-- Distinguish provisional TLS versions from negotiated versions in Health and Details.
-- Detect Redis authentication in pipelined RESP commands without storing credentials.
+- Discard FTP `PASS` and `ACCT` arguments during inspection, keep them out of protocol labels, Details, logs and headless snapshots, and clear stale arguments when merging a newer FTP command.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3657,7 +3679,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `179933cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23e7718d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

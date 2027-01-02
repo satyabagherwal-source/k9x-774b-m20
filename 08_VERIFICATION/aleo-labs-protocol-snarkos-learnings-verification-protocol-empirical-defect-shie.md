@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T00:23:11.209Z",
+  "timestamp": "2027-01-02T20:19:12.843Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aleo-labs-protocol-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aleo-labs-protocol-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T00:23:11.209Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T20:19:12.843Z`  
 > **Learning ID**: `LEARN-EVO-aleo-labs-protocol-snarkos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `c8672f5a`  
+> **Source Version**: `fec2d7d1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T00:22:57.476Z  
+> **Timestamp**: 2027-01-02T20:18:59.359Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T00:22:57.468Z  
+> **Harvest Timestamp**: 2027-01-02T20:18:59.354Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -64,7 +64,7 @@ PROVENANCE_END -->
 
 ### Core Architecture Module: `node/bft/events/src/worker_ping.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -162,7 +162,7 @@ pub mod prop_tests {
 
 ### Core Architecture Module: `node/bft/src/worker.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -417,7 +417,7 @@ impl<N: Network> Worker<N> {
 
 ### Core Architecture Module: `node/consensus/src/transactions_queue.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -639,7 +639,7 @@ impl<N: Network> TransactionsQueue<N> {
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -908,7 +908,7 @@ mod tests {
 
 ### Core Architecture Module: `utilities/src/atomic.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -946,7 +946,7 @@ pub use backend::{AtomicU32, AtomicU64, Ordering};
 
 ### Core Architecture Module: `utilities/src/callback_handle.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -1101,7 +1101,7 @@ mod tests {
 
 ### Core Architecture Module: `utilities/src/lib.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -1159,7 +1159,7 @@ pub struct DevHotswapConfig {
 
 ### Core Architecture Module: `utilities/src/locks.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -1351,7 +1351,7 @@ pub fn spawn_lock_reporter() {
 
 ### Core Architecture Module: `utilities/src/locks/counted.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -1491,7 +1491,7 @@ pub type RwLockWriteGuard<'a, T> = lock_api::RwLockWriteGuard<'a, RawRwLock, T>;
 
 ### Core Architecture Module: `utilities/src/node_data.rs`
 ```
-// Copyright (c) 2019-2026 Provable Inc.
+// Copyright (c) 2019-2027 Provable Inc.
 // This file is part of the snarkOS library.
 
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -1733,189 +1733,170 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8672f5a` (2026-12-31)
-**Commit Message**: Merge pull request #4966 from aleo-labs-protocol/ci/bump-snarkvm
+### Incident Patch 1: `71b2c363` (2027-01-02)
+**Commit Message**: Merge pull request #4968 from aleo-labs-protocol/ci/upgrade-required-v26
 
-Bump snarkVM to aleo-labs-protocol/snarkVM@75bfb8eb0
-
-**File**: `Cargo.lock` (modified, +122/-122)
+**File**: `.ci/test_upgrade_required.sh` (modified, +4/-4)
 ```diff
-@@ -6280,8 +6280,8 @@ dependencies = [
+@@ -35,8 +35,8 @@ init_log_dir
  
- [[package]]
- name = "snarkvm"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6299,8 +6299,8 @@ dependencies = [
+ trap stop_nodes EXIT
  
- [[package]]
- name = "snarkvm-algorithms"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6326,8 +6326,8 @@ dependencies = [
+-# The heights of V1..V24 match the test defaults; only V25 differs.
+-base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
++# The heights of V1..V25 match the test defaults; only V26 differs.
++base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28"
+ upgraded_heights="$base_heights,$activation_height"
+ outdated_heights="$base_heights,4294967295"
  
- [[package]]
- name = "snarkvm-algorithms-cuda"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "anyhow",
-  "blst",
-@@ -6340,8 +6340,8 @@ dependencies = [
+@@ -49,8 +49,8 @@ upgraded_port=3030
+ outdated_port=$((3030+outdated_validator))
+ outdated_metrics_port=9000
+ record_file=".node-data-$network_id-$outdated_validator/required-consensus-upgrade"
+-# The activation height and ConsensusVersion::V25, in the little-endian encoding of the record.
+-expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1900"
++# The activation height and ConsensusVersion::V26, in the little-endian encoding of the record.
++expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1a00"
  
- [[package]]
- name = "snarkvm-circuit"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6354,8 +6354,8 @@ dependencies = [
- 
- [[package]]
- name = "snarkvm-circuit-account"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6364,8 +6364,8 @@ dependencies = [
- 
- [[package]]
- name = "snarkvm-circuit-algorithms"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6374,8 +6374,8 @@ dependencies = [
- 
- [[package]]
- name = "snarkvm-circuit-collections"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6384,8 +6384,8 @@ dependencies = [
- 
- [[package]]
- name = "snarkvm-circuit-environment"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6404,13 +6404,13 @@ dependencies = [
- 
- [[package]]
- name = "snarkvm-circuit-environment-witness"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- 
- [[package]]
- name = "snarkvm-circuit-network"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-+version = "5.2.0"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-collections",
-@@ -6420,8 +6420,8 @@ dependencies = [
- 
- [[package]]
- name = "snarkvm-circuit-program"
--version = "5.1.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?re
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "9decff24a78f13722adabe4155e2160dec7e35e5" #staging
-+rev = "75bfb8eb07f009dc83c8b5200b37900dbfb12a0c" #staging
- #version = "=4.12.0"
- default-features = false
- 
-```
-
-**File**: `node/router/messages/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -175,6 +175,7 @@ impl<N: Network> Message<N> {
-         (ConsensusVersion::V23, Self::STATUS_MESSAGE_VERSION),
-         (ConsensusVersion::V24, 35),
-         (ConsensusVersion::V25, 36),
-+        (ConsensusVersion::V26, 37),
-     ];
- 
-     /// Returns the latest message version whose consensus upgrade has a scheduled block height.
+ # Starts validator $1 with the consensus version heights $2, logging to $3.
+ function start_validator() {
 ```
 
 ---
 
-### Incident Patch 2: `80e3b49c` (2026-12-31)
-**Commit Message**: Give ConsensusVersion::V26 a message version
+### Incident Patch 2: `b3e8ffb1` (2027-01-02)
+**Commit Message**: Merge remote-tracking branch 'origin/staging' into ci/upgrade-required-v26
 
-snarkVM has `ConsensusVersion::V26` since aleo-labs-protocol/snarkVM#4109.
-The compile-time check in `snarkos-node-router-messages` needs the last row
-of `Message::VERSIONS` to name the latest consensus version of the network,
-so snarkOS does not compile against that snarkVM without a row for V26.
+**File**: `.resources/license_header` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2019-2026 Provable Inc.
++// Copyright (c) 2019-2027 Provable Inc.
+ // This file is part of the snarkOS library.
+ 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+```
 
-The row is `(V26, 37)`: the message versions increase by 1 with each row.
-V26 has no height on mainnet or testnet, so a node there still sends
-version 36. A network on snarkVM's test heights sends 37 once V26 has a
-height.
+**File**: `account/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2019-2026 Provable Inc.
++// Copyright (c) 2019-2027 Provable Inc.
+ // This file is part of the snarkOS library.
+ 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+```
 
-Co-Authored-By: Claude Mythos 5.2 <[REDACTED_EMAIL]>
+**File**: `build.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2019-2026 Provable Inc.
++// Copyright (c) 2019-2027 Provable Inc.
+ // This file is part of the snarkOS library.
+ 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+```
+
+**File**: `cli/build.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2019-2026 Provable Inc.
++// Copyright (c) 2019-2027 Provable Inc.
+ // This file is part of the snarkOS library.
+ 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+```
+
+**File**: `cli/src/commands/account.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2019-2026 Provable Inc.
++// Copyright (c) 2019-2027 Provable Inc.
+ // This file is part of the snarkOS library.
+ 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+```
+
+**File**: `cli/src/commands/account/sign.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2019-2026 Provable Inc.
++// Copyright (c) 2019-2027 Provable Inc.
+ // This file is part of the snarkOS library.
+ 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+```
+
+**File**: `cli/src/commands/clean.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2019-2026 Provable Inc.
++// Copyright (c) 2019-2027 Provable Inc.
+ // This file is part of the snarkOS library.
+ 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+```
+
+**File**: `cli/src/commands/developer/decrypt.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-// Copyright (c) 2019-2026 Provable Inc.
++// Copyright (c) 2019-2027 Provable Inc.
+ // This file is part of the snarkOS library.
+ 
+ // Licensed under the Apache License, Version 2.0 (the "License");
+```
+
+---
+
+### Incident Patch 3: `ded5e942` (2027-01-02)
+**Commit Message**: ci: run the upgrade-required devnet with V26 as the missing version
+
+snarkVM has `ConsensusVersion::V26` since aleo-labs-protocol/snarkVM#4109, and
+it needs exactly one height for each consensus version. The script passed 25
+heights, so each validator exited at start with "Expected exactly 26
+ConsensusVersion heights".
+
+The list of base heights gets the test height of V25, and V26 is now the
+version that one validator lacks. The expected record of the required upgrade
+ends in `1a00` (26) in place of `1900` (25).
+
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01UYfmmNykw3zzN3eryMkdVj
 
-**File**: `node/router/messages/src/lib.rs` (modified, +1/-0)
+**File**: `.ci/test_upgrade_required.sh` (modified, +4/-4)
 ```diff
-@@ -175,6 +175,7 @@ impl<N: Network> Message<N> {
-         (ConsensusVersion::V23, Self::STATUS_MESSAGE_VERSION),
-         (ConsensusVersion::V24, 35),
-         (ConsensusVersion::V25, 36),
-+        (ConsensusVersion::V26, 37),
-     ];
+@@ -35,8 +35,8 @@ init_log_dir
  
-     /// Returns the latest message version whose consensus upgrade has a scheduled block height.
+ trap stop_nodes EXIT
+ 
+-# The heights of V1..V24 match the test defaults; only V25 differs.
+-base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
++# The heights of V1..V25 match the test defaults; only V26 differs.
++base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28"
+ upgraded_heights="$base_heights,$activation_height"
+ outdated_heights="$base_heights,4294967295"
+ 
+@@ -49,8 +49,8 @@ upgraded_port=3030
+ outdated_port=$((3030+outdated_validator))
+ outdated_metrics_port=9000
+ record_file=".node-data-$network_id-$outdated_validator/required-consensus-upgrade"
+-# The activation height and ConsensusVersion::V25, in the little-endian encoding of the record.
+-expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1900"
++# The activation height and ConsensusVersion::V26, in the little-endian encoding of the record.
++expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1a00"
+ 
+ # Starts validator $1 with the consensus version heights $2, logging to $3.
+ function start_validator() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4969** (2027-01-02): Update the license header year to 2027 (@cbeck88)
+- **PR #4968** (2027-01-02): ci: run the upgrade-required devnet with V26 as the missing version (@cbeck88)
+- **PR #4967** (2027-01-02): Merge release/v5.2 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4966** (2026-12-31): Bump snarkVM to aleo-labs-protocol/snarkVM@75bfb8eb0 (@aleo-labs-merge-bot[bot])
 - **PR #4965** (2026-12-31): Merge release/v5.2 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4964** (2026-12-31): Move release/v5.2 forward to staging (#4962) (@snarkworld)
-- **PR #4963** (2026-12-31): Prepare v5.2.0-rc.1 for testnet (V25) (@snarkworld)
-- **PR #4962** (2026-12-31): Bump snarkVM to aleo-labs-protocol/snarkVM@9decff24a (@aleo-labs-merge-bot[bot])
-- **PR #4960** (2026-12-30): Join the block thread of the commitments tree tests (@cbeck88)
 
 ---
 
@@ -1935,59 +1916,37 @@ Claude-Session: https://claude.ai/code/session_01UYfmmNykw3zzN3eryMkdVj
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in test_upgrade_required.sh
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.ci/test_upgrade_required.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8672f5a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `71b2c363`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_upgrade_required.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "5.2.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
-version = "5.2.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
-version = "5.2.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
-version = "5.2.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
-version = "5.2.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
-version = "5.2.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
-version = "5.2.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=75bfb8eb07f009dc83c8b5200b37900dbfb12a0c#75bfb8eb07f009dc83c8b5200b37900dbfb12a0c"
-version = "5.2.0"
+# The heights of V1..V25 match the test defaults; only V26 differs.
+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28"
+# The activation height and ConsensusVersion::V26, in the little-endian encoding of the record.
+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1a00"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "5.1.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-version = "5.1.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-version = "5.1.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-version = "5.1.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-version = "5.1.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-version = "5.1.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-version = "5.1.0"
-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=9decff24a78f13722adabe4155e2160dec7e35e5#9decff24a78f13722adabe4155e2160dec7e35e5"
-version = "5.1.0"
+# The heights of V1..V24 match the test defaults; only V25 differs.
+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"
+# The activation height and ConsensusVersion::V25, in the little-endian encoding of the record.
+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1900"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8672f5a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `71b2c363` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

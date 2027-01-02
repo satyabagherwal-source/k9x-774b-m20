@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T20:02:46.765Z",
+  "last_updated": "2027-01-02T20:19:00.988Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2527,14 +2527,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "6de89c9946adb3b568ec2538e178145b763526e94d0c7d782ec5d311d4fd4746",
-      "verified_at": "2027-01-02T15:54:59.057Z",
+      "content_hash": "eb6db4e52e972eb7e0769210db14c97394a5fedc22c85b580e4f3a8422586794",
+      "verified_at": "2027-01-02T20:19:00.988Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T15:54:59.057Z"
+      "last_updated": "2027-01-02T20:19:00.988Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -10297,14 +10297,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "1adb99676b0e529801e20503170f9d44e39d91449ec7c64306d9340639a6f501",
-      "verified_at": "2026-12-31T19:10:25.943Z",
+      "content_hash": "5472657d09fa67c11c2c8f8dbdeed734cb305ec4dd9d381cf33689aed1460577",
+      "verified_at": "2027-01-02T20:18:51.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T19:10:25.943Z"
+      "last_updated": "2027-01-02T20:18:51.812Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -17811,15 +17811,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-      "content_hash": "7bda7ffdb95d75f85ca93c775c02fd77304d65514e3e9a154c3173a16383a946",
-      "verified_at": "2026-12-31T00:45:46.902Z",
+      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+      "content_hash": "642d10bd6977180dd855a83e2d9a36aadca4442b096971c3779ffd0b39f9131f",
+      "verified_at": "2027-01-02T20:18:49.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T00:45:46.902Z"
+      "last_updated": "2027-01-02T20:18:49.558Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",

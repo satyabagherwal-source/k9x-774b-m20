@@ -23704,3 +23704,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2027-01-02T20:02:31.670Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `6f0d59e9` | Multi-dimensional audit evidence | 2027-01-02T20:02:43.553Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `111bb06f` | Multi-dimensional audit evidence | 2027-01-02T20:02:46.754Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2027-01-02T20:18:49.544Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `e50c00c2` | Multi-dimensional audit evidence | 2027-01-02T20:18:51.800Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `fec2d7d1` | Multi-dimensional audit evidence | 2027-01-02T20:19:00.976Z |

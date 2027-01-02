@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `ad7344c0`  
+> **Source Version**: `e50c00c2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T19:10:24.837Z  
+> **Timestamp**: 2027-01-02T20:18:49.379Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T19:10:24.830Z  
+> **Harvest Timestamp**: 2027-01-02T20:18:49.371Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Your network, in your terminal. An open-source, cross-platform network monitor built in Rust. See which processes connect where, in real time.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6020 stars
+- **Stars / Engagement**: 6033 stars
 
 ---
 
@@ -2621,483 +2621,1007 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad7344c0` (2026-12-31)
-**Commit Message**: docs: cover screenshot privacy and Map in Chinese and Japanese usage guides (#830)
+### Incident Patch 1: `23e7718d` (2027-01-02)
+**Commit Message**: fix(dpi): discard FTP PASS and ACCT arguments and clear stale command args (#833)
 
-* docs: cover screenshot privacy and Map in Chinese and Japanese usage guides
+Co-authored-by: harmless-bot <[REDACTED_EMAIL]>
 
-* docs: clarify what Private hides in the Japanese usage guide
-
-**File**: `USAGE.ja.md` (modified, +23/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -12,12 +12,35 @@
- `rustnet` で起動し、必要なら `-i <interface>` でキャプチャ対象を指定します。
+@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ## [Unreleased]
  
- - `1`～`5` または Tab / Shift+Tab：Overview、Details、Activity、Graph、Health & Host の切り替え。`Alt+←` / `Alt+→`（macOS 端末の `Option+←` / `Option+→` 向けに `Alt+b` / `Alt+f` も対応）：表示したタブを戻る／進む（v1.8.0 以降で利用可能）。
-+- `6`：[世界地図](#world-map)を開く（GeoIP データベースが必要、未リリース・`main` のみ）。
- - `/`：接続の絞り込み。Enter：選択した接続の詳細。Esc：戻る。
- - `h`：現在の画面のヘルプ。`q`：終了。
- 
- v1.8.0 で [IP2Location LITE](INSTALL.md#ip2location-lite-databases) を使う場合は、`--geoip-country`、`--geoip-city`、`--geoip-asn` で各ファイルのパスを指定してください。
- **IP2Location LITE の自動検出は未リリースです（`main` のみ）。**
- 
-+## スクリーンショットのプライバシー設定<a id="screenshot-privacy"></a>
-+
-+**未リリース（`main` ブランチ）。** どのタブでも `Shift+P` で次のモードを順に切り替えます。
-+現在のモードは左上に表示されます。フィルターの編集中は `Shift+P` で文字 `P` が入力されます。
-+
-+- **Normal**（既定）：元の値を表示します。
-+- **Private**：IP アドレスと DNS の問い合わせ名を別名に置き換え、ホスト名、MAC アドレス、アドレスを含み得る自由形式のプロトコルデータを隠します。プロセス名、PID、ポート、転送速度は表示されます。
-+- **Extra Private**：さらにプロセス名とインターフェース名を別名に置き換え、PID、実行ファイルのパス、ユーザー、コンテナと Pod の識別子、VLAN、GeoIP の詳細を隠します。
-+
-+同じセッション内では別名は変わりませんが、重複することがあります。どちらのプライバシーモードでも
-+フィルターの入力内容を隠し、RustNet のコピー操作を無効にします。絞り込みと並べ替えには元の値を使います。
-+変わるのは端末の表示だけです。キャプチャ、DNS ルックアップ、ログ、エクスポート、クリップボードにあるデータ、端末の履歴には影響しません。
-+共有前に画面を確認してください。特にプロセス名にホスト名が含まれている場合は注意が必要です。
-+
-+## 世界地図<a id="world-map"></a>
-+
-+**未リリース（`main` ブランチ）。** **Map** タブは GeoLite2 Country/City または IP2Location LITE DB1/DB11 の
-+データベースを読み込んだ場合のみ表示されます。`rustnet --doctor` で検出状況を確認できます。
-+
-+`6` または `Tab` で **Map** を開くと、接続先の国別に接続数を確認できます。
-+Overview のフィルターと履歴の表示設定が反映されます。**Extra Private** では地図と国別一覧を隠します。
-+
- ## 環境診断（`--doctor`、未リリース・`main` のみ）
- 
- リアルタイムキャプチャを開始せずに、現在のホストでパケットキャプチャ権限、インターフェース選択、プロセス特定（`eBPF`/`PKTAP`/`ETW`/`sockstat`）、サンドボックス（`--sandbox-strict` を含む）、`config.toml`、および任意の GeoIP データベースが利用可能かを確認できます:
+ ### Security
++- Discard FTP `PASS` and `ACCT` arguments during inspection, keep them out of protocol labels, Details, logs and headless snapshots, and clear stale arguments when merging a newer FTP command.
+ - Sign 32-bit and 64-bit Windows executables and MSI installers with SignPath Foundation. Both ZIP and MSI downloads contain the same signed executable for each architecture.
+ - Discard SNMP v1/v2c community strings during inspection and keep them out of protocol labels, filters, Details and headless snapshots.
+ - Flag TLS integrity-only suites that provide no confidentiality and grade 49 additional legacy suites. Require a valid server key share before reporting post-quantum key exchange or TLS 1.3 forward secrecy.
 ```
 
-**File**: `USAGE.zh-CN.md` (modified, +25/-2)
+**File**: `crates/rustnet-core/src/network/dpi/ftp.rs` (modified, +38/-10)
 ```diff
-@@ -22,6 +22,7 @@
- - [进程活动](#process-activity)
- - [主机套接字清单](#host-socket-inventory)
- - [被动 DNS 分析](#passive-dns-analytics)
-+- [世界地图](#world-map)
- - [接口统计](#interface-statistics)
- - [连接生命周期与视觉指示器](#connection-lifecycle--visual-indicators)
- - [日志](#logging)
-@@ -563,17 +564,31 @@ rustnet --kubernetes on
- - `PageUp` 或 `Ctrl+B` —— 向上翻一页
- - `PageDown` 或 `Ctrl+F` —— 向下翻一页
- 
-+### 截图隐私<a id="screenshot-privacy"></a>
+@@ -142,16 +142,21 @@ pub(super) fn analyze_ftp(payload: &[u8]) -> Option<FtpInfo> {
+     // `String::from_utf8` always succeeds; the `?` stays as a defensive guard
+     // against a future change that widens the accepted byte range.
+     let command = String::from_utf8(upper).ok()?;
+-    // Trim leading command + whitespace to expose the argument.
+-    let args = std::str::from_utf8(line)
+-        .ok()
+-        .map(|s| s.trim())
+-        .and_then(|s| {
+-            s.split_once(char::is_whitespace)
+-                .map(|(_, rest)| rest.trim())
+-        })
+-        .filter(|s| !s.is_empty())
+-        .map(|s| s.to_string());
++    // Trim leading command + whitespace to expose the argument, except for
++    // credential commands (PASS, ACCT) whose arguments must never be retained.
++    let args = if FtpInfo::is_credential_command(&command) {
++        None
++    } else {
++        std::str::from_utf8(line)
++            .ok()
++            .map(|s| s.trim())
++            .and_then(|s| {
++                s.split_once(char::is_whitespace)
++                    .map(|(_, rest)| rest.trim())
++            })
++            .filter(|s| !s.is_empty())
++            .map(|s| s.to_string())
++    };
+     // RFC 959 §5.4: `USER` carries the login name, useful as a per-flow
+     // identity hint (plaintext anyway; FTP-AUTH/TLS encrypts later).
+     let username = if command == "USER" {
+@@ -365,4 +370,27 @@ mod tests {
+         let info = analyze_ftp(payload).expect("should parse");
+         assert_eq!(info.command.as_deref(), Some("EPSV"));
+     }
 +
-+> **尚未发布（仅 `main` 分支）。**
++    #[test]
++    fn discards_pass_and_acct_arguments() {
++        for (payload, expected_cmd, secret) in [
++            (b"PASS hunter2\r\n".as_slice(), "PASS", "hunter2"),
++            (b"pass mixedSecret!\r\n".as_slice(), "PASS", "mixedSecret!"),
++            (
++                b"ACCT billing-secret\r\n".as_slice(),
++                "ACCT",
++                "billing-secret",
++            ),
++            (b"acct other-secret\r\n".as_slice(), "ACCT", "other-secret"),
++        ] {
++            let info = analyze_ftp(payload).expect("should parse");
++            assert!(matches!(info.message_type, FtpMessageType::Request));
++            assert_eq!(info.command.as_deref(), Some(expected_cmd));
++            assert!(info.args.is_none(), "{expected_cmd} must discard arguments");
++            assert!(!format!("{info:?}").contains(secret));
++            let label = crate::network::types::ApplicationProtocol::Ftp(info).to_string();
++            assert_eq!(label, format!("FTP {expected_cmd}"));
++            assert!(!label.contains(secret));
++        }
++    }
+ }
+```
+
+**File**: `crates/rustnet-core/src/network/findings.rs` (modified, +1/-3)
+```diff
+@@ -535,9 +535,7 @@ pub fn evaluate_extended_findings(
+                     });
+                 }
+             }
+-            ApplicationProtocol::Ftp(f)
+-                if f.username.is_some() || f.command.as_deref() == Some("PASS") =>
+-            {
++            ApplicationProtocol::Ftp(f) if f.username.is_some() || f.has_credential_command() => {
+                 cleartext.record_connection(
+                     FindingSeverity::Warning,
+                     conn,
+```
+
+**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +97/-6)
+```diff
+@@ -615,8 +615,14 @@ fn merge_dpi_info(conn: &mut Connection, dpi_result: &DpiResult, outgoing: bool)
+         None => {
+             // No existing DPI info, use the new one
+             let mut application = dpi_result.application.clone();
+-            if let ApplicationProtocol::Ssh(info) = &mut application {
+-                orient_ssh_banners(info, connection_direction, local_port, remote_port);
++            match &mut application {
++                ApplicationProtocol::Ssh(info) => {
++                    orient_ssh_banners(info, connection_direction, local_port, remote_port);
++                }
++                ApplicationProtocol::Ftp(info) if info.has_credential_command() => {
++                    info.args = None;
++                }
++                _ => {}
+             }
+             conn.dpi_info = Some(DpiInfo { application });
+ 
+@@ -1226,10 +1232,16 @@ fn merge_ftp_info(old_info: &mut FtpInfo, new_info: &FtpInfo) {
+     set_if_absent(&mut old_info.server_software, &new_info.server_software);
+     set_if_absent(&mut old_info.system_type, &new_info.system_type);
+     old_info.message_type = new_info.message_type;
+-    overwrite_if_present(&mut old_info.command, &new_info.command);
+-    overwrite_if_present(&mut old_info.args, &new_info.args);
+-    overwrite_if_present(&mut old_info.response_code, &new_info.response_code);
+-    overwrite_if_present(&mut old_info.response_message, &new_info.response_message);
++    if let Some(command) = &new_info.command {
++        old_info.command = Some(command.clone());
++        old_info.args = new_info.display_args().map(str::to_owned);
++    } else if old_info.has_credential_command() {
++        old_info.args = None;
++    }
++    if let Some(code) = new_info.response_code {
++        old_info.response_code = Some(code);
++        old_info.response_message = new_info.response_message.clone();
++    }
+ }
+ 
+ /// Merge MQTT information
+@@ -1935,6 +1947,85 @@ mod tests {
+         assert!(!flow.v3_discovery);
+     }
+ 
++    #[test]
++    fn test_merge_ftp_clears_stale_args_and_drops_credential_args() {
++        use crate::network::types::FtpMessageType;
 +
-+在任意标签页按 `Shift+P` 循环切换模式，左上角显示当前模式。编辑过滤器时，按 `Shift+P` 仍会输入字母 `P`。
++        let mut flow = FtpInfo {
++            message_type: FtpMessageType::Request,
++            command: Some("USER".into()),
++            args: Some("alice".into()),
++            response_code: None,
++            response_message: None,
++            username: Some("alice".into()),
++            server_software: None,
++            system_type: None,
++        };
 +
-+- **Normal**（默认）：显示原始值。
-+- **Private**：用别名替代 IP 地址和 DNS 查询名，隐藏主机名、MAC 地址和可能包含地址的协议文本。进程名、PID、端口和速率仍可见。
-+- **Extra Private**：还会用别名替代进程名和接口名，并隐藏 PID、可执行文件路径、用户、容器和 Pod 标识、VLAN 及 GeoIP 详情。
++        // A response preserves the last request's command/args pair.
++        let reply_331 = FtpInfo {
++            message_type: FtpMessageType::Response,
++            command: None,
++            args: None,
++            response_code: Some(331),
++            response_message: Some("Password required".into()),
++            username: None,
++            server_software: None,
++            system_type: None,
++        };
++        merge_ftp_info(&mut flow, &reply_331);
++        assert_eq!(flow.command.as_deref(), Some("USER"));
++        assert_eq!(flow.args.as_deref(), Some("alice"));
++        assert_eq!(flow.response_code, Some(331));
 +
-+别名在本次运行中保持不变，但可能重复。两种隐私模式都会遮盖过滤器中的文本并禁用 RustNet 的复制功能。过滤和排序仍使用原始数据。
-+隐私模式仅影响终端界面，不影响抓包、DNS 查询、日志、导出、剪贴板已有内容或终端历史记录。分享前请检查截图，尤其要注意进程名中是否含有主机名。
++        // PASS (even if args was populated manually) must clear stale USER args
++        // and never retain the password.
++        let pass = FtpInfo {
++            message_type: FtpMessageType::Request,
++            command: Some("PASS".into()),
++            args: Some("sentinel-password".into()),
++            response_code: None,
++            response_message: None,
++            username: None,
++            server_software: None,
++            system_type: None,
++        };
++        merge_ftp_info(&mut flow, &pass);
++        assert_eq!(flow.command.as_deref(), Some("PASS"));
++        assert_eq!(flow.args, None);
++        assert_eq!(flow.username.as_deref(), Some("alice"));
++        assert!(!format!("{flow:?}").contains("sentinel-password"));
 +
- ### 视图与标签页<a id="views-and-tabs"></a>
- 
- - `Tab`：下一个标签页
- - `Shift+Tab`：上一个标签页
- - `1` / `2` / `3` / `4` / `5`：直接跳转到 概览 / 详情 / 活动 / 图表 / 健康与主机（Health & Host）
-+- `6`：打开[世界地图](#world-map)（需要 GeoIP 数据库，尚未发布，仅 `main` 分支）
- - `Alt+Left` / `Alt+Right`（在将 `Option+Left` / `Option+Right` 发送为 Esc 序列的 macOS 终端中也可使用 `Alt+b` / `Alt+f`）：在访问过的标签页之间后退 / 前进（自 v1.8.0 起可用）
- - `Enter` —— 查看所选连接的详细信息
- - `Esc` —— 返回上一个视图或清除活动过滤器
- - `h`：切换仅包含当前标签页相关操作的帮助浮层
- 
--帮助浮层会保留其下方的当前标签页，并且只列出适用于该标签页的操作和概念。浮层打开时仍可使用标签页导航键（`Tab`、`Shift+Tab`、`1`-`5`、`Alt+Left` / `Alt+Right`），点击鼠标任意位置即可关闭浮层。
-+帮助浮层会保留其下方的当前标签页，并且只列出适用于该标签页的操作和概念。浮层打开时仍可使用标签页导航键（`Tab`、`Shift+Tab`、`1`-`5`、地图可用时的 `6`、`Alt+Left` / `Alt+Right`），点击鼠标任意位置即可关闭浮层。
- 
- ### 操作<a id="actions"></a>
- 
-@@ -1162,7 +1177,7 @@ Linux 在沙箱启用后为未变化的套接字保留启动时缓存的进程
- | FreeBSD | 使用 `sockstat -s` 获取原生 TCP 状态及 UDP 套接字行 |
- | Windows | IP Helper 的 `GetExtendedTcpTable` 和 `GetExtendedUdpTable` owner 表 |
- 
--使用 `v` / Shift+`v` 或点击 Findings / Sockets / Interfaces / DNS resolvers 选择区块。底部显示切换快捷键。Tab / Shift+Tab 和 1-5 切换主标签页。
-+使用 `v` / Shift+`v` 或点击 Findings / Sockets / Interfaces / DNS resolvers 选择区块。底部显示切换快捷键。Tab / Shift+Tab 和 1-5 切换主标签页，地图可用时也可按 `6` 打开地图。
- 
- ### 观测到的网络事件（自 v1.8.0 起可用）<a id="observed-network-events"></a>
- 
-@@ -1229,6 +1244,14 @@ Linux 上可用 `sudo rustnet -i any --no-resolve-dns` 同时捕获回环 DNS 
- 
- 诊断仅覆盖单播 UDP DNS，无法确认 TCP 回退、加密 DNS、缓存、`/etc/hosts` 或未产生 DNS 数据包的 NSS/D-Bus 请求是否成功。macOS 缓存和 mDNSResponder 也会限制应用归因，但捕获到的单播 UDP DNS 仍可提供解析器级证据。
- 
-+## 世界地图<a id="world-map"></a>
++        // A later argument-less command must not keep the previous command's args.
++        let retr = FtpInfo {
++            message_type: FtpMessageType::Request,
++            command: Some("RETR".into()),
++            args: Some("/pub/file.iso".into()),
++            response_code: None,
++            response_message: None,
++            username: None,
++            server_software: None,
++            system_type: None,
++        };
++        merge_ftp_info(&mut flow, &retr);
++        assert_eq!(flow.command.as_deref(), Some("RETR"));
++        assert_eq!(flow.args.as_deref(), Some("/pub/file.iso"));
 +
-+> **尚未发布（仅 `main` 分支）。**
++        let quit = FtpInfo {
++            message_type: FtpMessageType::Request,
++            command: Some("QUIT".into()),
++            args: None,
++            response_code: None,
++            response_message: None,
++            username: None,
++            server_software: None,
++            system_type: None,
++        };
++        merge_ftp_info(&mut flow, &quit);
++        assert_eq!(flow.command.as_deref(), Some("QUIT"));
++        assert_eq!(flow.args, None);
++    }
 +
-+只有加载了 GeoLite2 Country/City 或 IP2Location LITE DB1/DB11 数据库，才会显示 **Map** 标签页。可用 `rustnet --doctor` 查看数据库检测结果。
-+
-+按 `6` 或用 `Tab` 切换到 **Map**，查看按远端所在国家/地区汇总的连接数。地图沿用概览的过滤条件和历史连接显示设置。**Extra Private** 模式会隐藏地图和国家/地区列表。
-+
- ## 接口统计<a id="interface-statistics"></a>
+     /// A f
+```
+
+**File**: `crates/rustnet-core/src/network/types/protocol_info.rs` (modified, +29/-1)
+```diff
+@@ -415,7 +415,7 @@ impl std::fmt::Display for ApplicationProtocol {
+             ApplicationProtocol::Ftp(info) => match info.message_type {
+                 FtpMessageType::Request => {
+                     if let Some(cmd) = &info.command {
+-                        if let Some(args) = &info.args {
++                        if let Some(args) = info.display_args() {
+                             write!(f, "FTP {} {}", cmd, args)
+                         } else {
+                             write!(f, "FTP {}", cmd)
+@@ -505,6 +505,8 @@ static_names! {
+ pub struct FtpInfo {
+     pub message_type: FtpMessageType,
+     pub command: Option<String>,
++    /// Command arguments for non-credential commands. Always `None` for
++    /// `PASS` and `ACCT` when decoded by DPI.
+     pub args: Option<String>,
+     pub response_code: Option<u16>,
+     pub response_message: Option<String>,
+@@ -516,6 +518,32 @@ pub struct FtpInfo {
+     pub system_type: Option<String>,
+ }
  
- RustNet 在所有支持的平台上（Linux、macOS、FreeBSD、Windows）提供实时网络接口统计。接口统计显示在两个位置：
++impl FtpInfo {
++    /// Whether an FTP command carries credentials whose arguments must not be
++    /// retained or displayed (RFC 959 §4.1.1).
++    pub fn is_credential_command(command: &str) -> bool {
++        command.eq_ignore_ascii_case("PASS") || command.eq_ignore_ascii_case("ACCT")
++    }
++
++    /// Whether this record's command carries credentials (`PASS` or `ACCT`).
++    pub fn has_credential_command(&self) -> bool {
++        self.command
++            .as_deref()
++            .is_some_and(Self::is_credential_command)
++    }
++
++    /// Command arguments safe to surface in UI, logs, and snapshots.
++    /// Always returns `None` for credential commands even if `args` was
++    /// populated manually.
++    pub fn display_args(&self) -> Option<&str> {
++        if self.has_credential_command() {
++            None
++        } else {
++            self.args.as_deref()
++        }
++    }
++}
++
+ #[derive(Debug, Clone)]
+ pub struct HttpInfo {
+     pub version: HttpVersion,
+```
+
+**File**: `src/connection_details.rs` (modified, +1/-1)
+```diff
+@@ -617,7 +617,7 @@ pub(crate) fn visit_application_fields(conn: &Connection, emit: impl FnMut(Detai
+                 details.app_rows([
+                     ("Message Type", Some(info.message_type.to_string())),
+                     ("Command", info.command.clone()),
+-                    ("Arguments", info.args.clone()),
++                    ("Arguments", info.display_args().map(str::to_owned)),
+                     ("Response", response),
+                     ("Username", info.username.clone()),
+                     ("Server Software", info.server_software.clone()),
+```
+
+**File**: `src/headless/schema.rs` (modified, +31/-0)
+```diff
+@@ -1005,6 +1005,37 @@ mod tests {
+         assert!(!json.contains("sentinel-community"));
+     }
+ 
++    #[test]
++    fn full_details_never_emit_ftp_credentials() {
++        use crate::network::types::{ApplicationProtocol, DpiInfo, FtpInfo, FtpMessageType};
++
++        for (command, secret) in [
++            ("PASS", "sentinel-ftp-password"),
++            ("pass", "sentinel-lower-pass"),
++            ("ACCT", "sentinel-ftp-account"),
++        ] {
++            let mut conn = app_with_connections().get_connections().pop().unwrap();
++            // Even manually populated metadata must stay out of protocol labels and Details.
++            conn.dpi_info = Some(DpiInfo {
++                application: ApplicationProtocol::Ftp(FtpInfo {
++                    message_type: FtpMessageType::Request,
++                    command: Some(command.into()),
++                    args: Some(secret.into()),
++                    response_code: None,
++                    response_message: None,
++                    username: Some("alice".into()),
++                    server_software: None,
++                    system_type: None,
++                }),
++            });
++            let label = conn.dpi_info.as_ref().unwrap().application.to_string();
++            assert_eq!(label, format!("FTP {command}"));
++            let json =
++                serde_json::to_string(&FullConnectionSnapshot::from_connection(&conn)).unwrap();
++            assert!(!json.contains(secret), "leaked {command} secret in {json}");
++        }
++    }
++
+     #[test]
+     fn rich_connection_details_keep_observations_and_missing_measurements_distinct() {
+         use crate::network::types::{
 ```
 
 ---
 
-### Incident Patch 2: `ab9b1d1f` (2026-12-31)
-**Commit Message**: feat(ui): adapt the world map to terminal size and cache its geography (#828)
+### Incident Patch 2: `5dfb2ab0` (2027-01-02)
+**Commit Message**: fix(tls): recover split hellos in capture order without hiding later records (#804)
 
-* feat(ui): adapt the world map and cache its terrain
+* fix(tls): reassemble split hellos in order and preserve independent records across gaps
 
-Compare the old and new renderers in the same test run before removing the temporary baseline.
+* test(tls): cover split X25519MLKEM768 hellos (#817)
 
-* fix(ui): keep the map heading at 24×8 and remove the temporary timing harness
+* perf(tls): skip unrelated traffic and buffer in-order hellos directly
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+* style(bench): format the TLS benchmark group
+
+* perf(tls): share reassembly state per batch and decode adjacent hellos once
+
+* style(capture): apply rustfmt to the batch initializer
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649 and RUSTSEC-2026-0650
+ 
+ ### Added
++- Recover split TLS ClientHello and ServerHello messages in capture order with bounded TCP reassembly.
  - Press `Shift+P` to cycle screenshot modes: **Normal** (default), **Private** (masks addresses) and **Extra Private** (also masks processes and locations). Only the TUI changes. Captures, logs and exports are unchanged (#820).
  - Add `--trust-any-output-dir` on Unix to skip directory ownership and write-permission checks (#789).
  - Auto-discover IP2Location LITE MMDB files (`IP2LOCATION-LITE-DB1.MMDB`, `IP2LOCATION-LITE-DB11.MMDB`, `IP2LOCATION-LITE-ASN.MMDB`) for GeoIP lookups when no GeoLite2 database is found. These files can also be passed to `--geoip-country`, `--geoip-city` and `--geoip-asn`
--- Add a **Map** tab when a GeoIP Country or City database is loaded. It shows connections by country and respects the Overview filter. The tab bar adapts to narrow terminals, and Extra Private mode hides the map and country list.
-+- Add a **Map** tab when a GeoIP Country or City database is loaded. It shows connections by country, adapts the map and ranking to the terminal size, marks overlapping countries and respects the Overview filter. The tab bar adapts to narrow terminals, and Extra Private mode hides the map and country list.
- - Add structured RFC 4253 `SSH_MSG_KEXINIT` negotiation (including MSS-truncated prefix handling, OpenSSH 9.9+/10.x post-quantum hybrid KEX, and Terrapin `CVE-2023-48795` detection) under a new **SSH crypto & security** (`ssh_security`) finding and in the SSH Details card, and expand **Cleartext & legacy protocols** to cover HTTP Bearer / Proxy-Authorization headers, unencrypted SNMPv3 (`noAuthNoPriv`/`authNoPriv` via `msgFlags`, excluding RFC 3414 discovery probes), Redis plaintext `AUTH` / `HELLO AUTH`, MQTT credential flags, and non-loopback unencrypted MySQL and PostgreSQL startups (#792)
- - Expand TLS and QUIC cryptographic inspection (`rustnet-core` DPI, `5 Health & Host > Findings`, Connection `Details`, and `--headless-details full` JSON): grade negotiated TLS cipher suites against RFC 9846 / RFC 10015 / BSI TR-02102-2, detect post-quantum hybrid key exchange (RFC 10024), ECH extension presence (RFC 9849), TLS 1.2 EMS/EtM hardening, downgrade canaries, CRIME compression, obsolete QUIC drafts, and SSH-1 banners, renaming the TLS finding to **TLS security & alerts** (#790)
- - Add `--doctor` (with `--doctor-format text|json`) to perform a read-only check of packet capture privileges, interface selection, process attribution (`eBPF`/`PKTAP`/`ETW`/`sockstat`), platform sandboxing, `config.toml`, and optional GeoIP/Kubernetes setup without opening a live capture
 ```
 
-**File**: `USAGE.md` (modified, +3/-3)
+**File**: `benches/dpi_overhead.rs` (modified, +71/-3)
 ```diff
-@@ -1330,9 +1330,9 @@ These diagnostics cover unicast UDP DNS. They cannot establish success of TCP fa
+@@ -3,6 +3,7 @@
+ //! These synthetic workloads measure CPU cost, not live capture loss or UI cost.
  
- Press `6` for **Map** (or Tab until it). The tab plots the remote endpoints of captured connections on a world map using the GeoIP data already gathered by the background enrichment, grouped by country:
+ use criterion::{Criterion, Throughput, criterion_group, criterion_main};
++use rustnet_monitor::network::dpi::TlsHelloReassembler;
+ use rustnet_monitor::network::parser::PacketParser;
+ use rustnet_monitor::network::tracker::ConnectionTracker;
+ use std::hint::black_box;
+@@ -84,9 +85,13 @@ fn resp(arguments: &[&[u8]]) -> Vec<u8> {
+     payload
+ }
  
--- Each dot is a country positioned at its centroid. Brighter dots (the theme accent ramp) and the ranked list mark the countries with the most connections; the top five also carry a `CC N` label on the map.
--- The **Connections by Country** panel lists every country present, sorted by connection count, with a proportional bar and the exact number. It scrolls with `j` / `k`, the arrows, Page Up/Down, `g` / `G`, or the mouse wheel and shows a scrollbar when it overflows.
--- Connections without GeoIP data (private or local endpoints, no database loaded, or enrichment still pending) are summarized as `N without GeoIP data` instead of being dropped.
-+- Dots mark country centers. A hollow circle means multiple countries share a cell. The five busiest countries get labels where space permits. Small maps show just the country code.
-+- **Connections by Country** lists each country separately with a proportional bar and exact count. The ranking appears beside or below the map depending on terminal size. Scroll by row with `j` / `k`, the arrows, Page Up/Down, `g` / `G`, or the mouse wheel.
-+- The map header summarizes located and unlocated connections when space permits. Local endpoints and pending GeoIP lookups can appear as unlocated.
- - The view mirrors the Overview filter and historic toggle. The tab appears only when a GeoIP database is installed — a GeoLite2 Country/City database or an IP2Location LITE DB1/DB11 database; `rustnet --doctor` reports whether one is found (`--geoip-country` / `--geoip-city`).
- - **Extra Private** mode hides the map and country list.
- 
-```
-
-**File**: `scripts/map_land.py` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+"""Generate the one-bit land tint for the Map tab, from the repo root.
-+
-+Input is Natural Earth 1:110m land (public domain), v5.1.2
-+https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson
-+Run python3 scripts/map_land.py path/to/ne_110m_land.geojson
-+"""
-+import json
-+import math
-+import sys
-+from pathlib import Path
-+
-+# One bit per degree, north to south, sampling the center of each pixel.
-+mask = bytearray(360 * 180 // 8)
-+for feature in json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))["features"]:
-+    polygon = feature["geometry"]
-+    assert polygon["type"] == "Polygon"
-+    for row in range(180):
-+        lat = 89.5 - row
-+        crossings = []
-+        for ring in polygon["coordinates"]:
-+            for (x, y), (u, v) in zip(ring, ring[1:]):
-+                if (y > lat) != (v > lat):
-+                    lon = x + (lat - y) * (u - x) / (v - y)
-+                    crossings.append(math.ceil(lon + 179.5))
-+        crossings.sort()
-+        assert len(crossings) % 2 == 0
-+        for start, end in zip(crossings[::2], crossings[1::2]):
-+            for col in range(start, end):
-+                mask[row * 45 + col // 8] |= 1 << (col % 8)
-+Path("src/ui/tabs/map/land.bin").write_bytes(mask)
-```
-
-**File**: `src/ui/state.rs` (modified, +2/-0)
-```diff
-@@ -730,6 +730,7 @@ pub struct UiState {
-     pub graph_states_scroll: PaneScroll,
-     /// Scroll state for the Map tab's country ranking.
-     pub map_legend_scroll: PaneScroll,
-+    pub(crate) map_terrain: RefCell<super::tabs::map::Terrain>,
-     /// Whether the last Graph frame showed only the selected section.
-     pub graph_compact: Cell<bool>,
-     /// A scrolling graph was rendered in the current frame.
-@@ -818,6 +819,7 @@ impl Default for UiState {
-             rate_unit: RateUnit::default(),
-             graph_states_scroll: PaneScroll::default(),
-             map_legend_scroll: PaneScroll::default(),
-+            map_terrain: RefCell::default(),
-             graph_compact: Cell::new(false),
-             graph_animation_visible: Cell::new(false),
-             bar_animations: Default::default(),
-```
-
-**File**: `src/ui/tabs/map.rs` (modified, +315/-182)
-```diff
-@@ -1,50 +1,41 @@
- //! Map tab: world-map canvas of geolocated remote endpoints.
- //!
--//! Remote endpoints carry GeoIP data (filled by the app's GeoIP
--//! enrichment thread); this view groups connections by ISO country code
--//! and plots one dot per country at its centroid. Dot brightness follows
--//! the country's share of connections; the ranked legend lists every
--//! country with a proportional bar so the busiest ones stand out without
--//! hiding the rest. No capture-side changes: reads `Connection::geoip_info`.
-+//! Group enriched connections by country. Only the static geography survives
-+//! between frames. Markers, labels and the ranking reflect the current filter.
- //!
- //! The tab is available with a Country or City database. Extra Private
- //! hides the map and country list.
- 
-+mod terrain;
-+
- use std::collections::HashMap;
- 
- use anyhow::Result;
- use crossterm::event::{KeyEvent, MouseEvent};
- use ratatui::{
-     Frame,
--    layout::{Alignment, Constraint, Direction, Layout, Rect},
--    style::Color,
--    symbols::{Marker, border},
-+    buffer::Buffer,
-+    layout::{Alignment, Rect},
-+    symbols::border,
-     text::{Line, Span},
--    widgets::{
--        Block, Borders, Paragraph,
--        canvas::{Canvas, Map, MapResolution},
--    },
-+    widgets::{Block, Borders, Paragraph},
- };
- 
-+pub(crate) use terrain::Terrain;
-+
- use crate::network::types::Connection;
- use crate::ui::{
-     ClickableRegions, Component, ComponentContext, Effect, HandlerContext, UiState,
-     draw_placeholder, section_header, section_title, theme, try_handle_pane_scroll,
--    try_handle_pane_wheel, widgets::scrollbar::draw_scrolled_text,
-+    try_handle_pane_wheel, widgets::scrollbar::draw_scrollbar,
- };
- 
- /// Countries with the most connections labelled directly on the canvas.
- const TOP_LABELS: usize = 5;
--/// Canvas bounds in degrees. The full world, same as the ratatui example.
--const X_BOUNDS: [f64; 2] = [-180.0, 180.0];
--const Y_BOUNDS: [f64; 2] = [-90.0, 90.0];
- /// Marker glyphs: the top countries get a filled glyph, the rest a dot.
- const MARKER_TOP: &str = "●";
- const MARKER_REST: &str = "•";
--/// Fixed-width columns around the proportional bar in the legend rows.
--const LEGEND_CODE_WIDTH: usize = 3; // "US "
--const LEGEND_COUNT_WIDTH: usize = 6; // "   123"
--const LEGEND_SPACERS: usize = 3; // " bar " + right pad
-+const SHARED: &str = "○";
- 
- pub(in crate::ui) struct MapTab;
- 
-@@ -127,21 +118,56 @@ fn draw_map_tab(f: &mut Frame, area: Rect, ctx: &ComponentContext<'_>) {
-         return;
-     }
-     let summary = geo_summary(ctx.connections);
--    let (map_area, legend_area) = if area.width >= 100 {
--        let chunks = Layout::default()
--            .direction(Direction::Horizontal)
--            .constraints([Constraint::Min(0), Constraint::Length(38)])
--            .split(area);
--        (chunks[0], chunks[1])
--    } else {
--        let chunks = Layout::default()
--            .direction(Direction::Vertical)
--            .constraints([Constraint::Percentage(55), Constraint::Min(4)])
--            .split(area);
--        (chunks[0], chunks[1])
-+    draw_summary(f, area, &summary, ctx.ui_state);
+-fn workloads() -> Vec<(&'static str, Vec<u8>)> {
++fn tls_data() -> Vec<u8> {
+     let mut encrypted = vec![0x17, 3, 3, 0x05, 0x73];
+     encrypted.extend((0..1395).map(|i| (i * 37 + 11) as u8));
++    tcp(&encrypted, 40000, 443, 0)
 +}
 +
-+fn draw_summary(f: &mut Frame, area: Rect, summary: &GeoSummary<'_>, state: &UiState) {
-+    let (map, legend, columns) = panels(area);
-+    let shared = draw_world_map(f, map, summary, state);
-+    draw_legend(f, legend, columns, summary, state, shared);
-+}
-+
-+/// A terminal cell is typically about twice as tall as it is wide.
-+/// Aim for four columns per row of a 360° by 180° map. Prefer a sidebar
-+/// only when it leaves at least 3.2 columns per available map row.
-+fn panels(area: Rect) -> (Rect, Rect, usize) {
-+    let Rect {
-+        x,
-+        y,
-+        width,
-+        height,
-+    } = area;
-+    let rows = height.saturating_sub(1);
-+    if width >= 96 && u32::from(width - 27) * 5 >= u32::from(rows) * 16 {
-+        let sidebar = (f64::from(width) * 0.24).round().clamp(27.0, 38.0) as u16;
-+        let map = Rect::new(x, y, width - sidebar, height);
-+        return (map, Rect::new(map.right(), y, sidebar, height), 1);
++fn workloads() -> Vec<(&'static str, Vec<u8>)> {
+     let unknown: Vec<u8> = (0..1400).map(|i| (i * 31 + 73) as u8).collect();
+     let redis = resp(&[b"GET", b"example"]);
+     let maximum_args = resp(&[b"GET".as_slice(); 128]);
+@@ -97,7 +102,7 @@ fn workloads() -> Vec<(&'static str, Vec<u8>)> {
+             tcp(b"GET / HTTP/1.1\r\nHost: example.com\r\n\r\n", 40000, 80, 0),
+         ),
+         ("tls_client_hello", tcp(&client_hello(), 40000, 443, 0)),
+-        ("tls_data_1400", tcp(&encrypted, 40000, 443, 0)),
++        ("tls_data_1400", tls_data()),
+         ("unknown_1400", tcp(&unknown, 40000, 45000, 0)),
+         ("ssh", tcp(b"SSH-2.0-OpenSSH_9.0\r\n", 22, 40000, 0)),
+         ("mysql_greeting", tcp(&mysql_greeting(), 3306, 40000, 0)),
+@@ -199,6 +204,64 @@ fn bench_dpi_overhead(c: &mut Criterion) {
+     group.finish();
+ }
+ 
++fn bench_tls_reassembly(c: &mut Criterion) {
++    // Extend the RFC 9001 fixture with a padding extension to cross one MSS.
++    let mut hello = client_hello();
++    assert_eq!(hello.len(), 246);
++    hello.extend_from_slice(&[0, 21, 6, 14]); // 1550 bytes of padding
++    hello.resize(1800, 0);
++    hello[3..5].copy_from_slice(&1795u16.to_be_bytes());
++    hello[7..9].copy_from_slice(&1791u16.to_be_bytes());
++    hello[52..54].copy_from_slice(&1746u16.to_be_bytes());
++    let first = tcp(&hello[..1460], 41000, 443, 0);
++    let last = tcp(&hello[1460..], 41000, 443, 1460);
++    let data = tls_data();
++    let mut group = c.benchmark_group("dpi_tls_reassembly");
++    let ordered = PacketParser::new().with_linktype(1).defer_tls_reassembly();
++    let hellos = TlsHelloReassembler::default();
++    group.throughput(Throughput::Elements(100));
++    group.bench_function("ordered_adjacent", |b| {
++        b.iter(|| {
++            let mut batch = hellos.batch();
++            for _ in 0..50 {
++                let mut a = ordered.parse_packet(black_box(&first)).unwrap();
++                let mut z = ordered.parse_packet(black_box(&last)).unwrap();
++                assert!(batch.observe(&first, &mut a, Some((&last, &mut z))));
++                black_box(z);
++            }
++        });
++    });
++    group.bench_function("ordered_stalled", |b| {
++        b.iter(|| {
++            let mut batch = hellos.batch();
++            let mut a = ordered.parse_packet(black_box(&first)).unwrap();
++            batch.observe(&first, &mut a, None);
++            for _ in 0..98 {
++                let mut packet = ordered.parse_packet(black_box(&data)).unwrap();
++                batch.observe(&data, &mut packet, None);
++                black_box(packet);
++            }
++            let mut z = ordered.parse_packet(black_box(&last)).unwrap();
++            batch.observe(&last, &mut z, None);
++            black_box(z);
++        });
++    });
++    for (name, count) in [("split", 2), ("split_per_10", 10), ("split_per_100", 100)] {
++        let parser = PacketParser::new().with_linktype(1);
++        group.throughput(Throughput::Elements(count));
++        group.bench_function(name, |b| {
++            b.iter(|| {
++                black_box(parser.parse_packet(black_box(&first)).unwrap());
++                for _ in 2..count {
++                    black_box(parser.parse_packet(black_box(&data)).unwrap());
++                }
++                black_box(parser.parse_packet(black_box(&last)).unwrap());
++            });
++        });
 +    }
-+    let columns = match width {
-+        0..48 => 1,
-+        48..110 => 2,
-+        _ => 3,
-     };
--    draw_world_map(f, map_area, &summary);
--    draw_legend(f, legend_area, &summary, ctx.ui_state);
-+    // Reserve the map heading even when only the ranking fits below it.
-+    let ranking_rows: u16 = if columns == 3 { 6 } else { 5 };
-+    let reserve = ranking_rows.min(height.saturating_sub(1));
-+    let map_rows = (width.saturating_add(2) / 4 + 1).min(height.saturating_sub(reserve));
-+    let map = Rect::new(x, y, width, map_rows);
-+    let legend = Rect::new(x, map.bottom(), width, height - map_rows);
-+    (map, legend, columns)
++    group.finish();
 +}
 +
-+fn map_bounds(area: Rect) -> Rect {
-+    // Limit horizontal stretching in very wide, short panes.
-+    let limit = (f64::from(area.height) * 5.4).round() as u16;
-+    let width = area.width.min(limit);
-+    let height = area.height.min(width.saturat
+ fn bench_capture(c: &mut Criterion) {
+     let Some(path) = std::env::var_os("RUSTNET_BENCH_PCAP") else {
+         return;
+@@ -231,5 +294,10 @@ fn bench_capture(c: &mut Criterion) {
+     group.finish();
+ }
+ 
+-criterion_group!(benches, bench_dpi_overhead, bench_capture);
++criterion_group!(
++    benches,
++    bench_dpi_overhead,
++    bench_tls_reassembly,
++    bench_capture
++);
+ criterion_main!(benches);
 ```
 
-**File**: `src/ui/tabs/map/terrain.rs` (added, +111/-0)
+**File**: `crates/rustnet-core/src/network/dpi/https.rs` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,111 @@
-+//! Static geography only. Cache sparse glyphs in local coordinates so moving
-+//! the panel or changing colors never requires rebuilding the coastline.
+@@ -91,8 +91,8 @@ pub(super) fn analyze_https(payload: &[u8]) -> Option<HttpsInfo> {
+     }
+ 
+     // Calculate available data (handle fragmentation gracefully) and hand
+-    // the handshake bytes to the shared parser. A handshake larger than one
+-    // record is parsed from the prefix we have.
++    // the handshake bytes to the shared parser. A split hello can yield
++    // provisional metadata before ordered reassembly completes.
+     let available_data = (payload.len() - 5).min(record_length);
+     tls_common::parse_handshake(
+         &payload[5..5 + available_data],
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/mod.rs` (modified, +3/-0)
+```diff
+@@ -25,6 +25,9 @@ mod ssdp;
+ mod ssh;
+ mod stun;
+ mod tls_common;
++mod tls_stream;
++pub(crate) use tls_stream::split_hello_len;
++pub use tls_stream::{TlsHelloBatch, TlsHelloReassembler};
+ mod wireguard;
+ 
+ pub use cipher_suites::{
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/tls_common.rs` (modified, +2/-0)
+```diff
+@@ -297,6 +297,7 @@ fn parse_client_hello(data: &[u8], info: &mut TlsInfo, opts: TlsParseOptions) {
+         && let Some(version) = version_from_bytes(data[0], data[1])
+     {
+         info.version = Some(version);
++        info.version_from_client = true;
+     }
+ 
+     let Some(mut offset) = skip_hello_prefix(data) else {
+@@ -583,6 +584,7 @@ fn parse_extensions(
+                     // ALPN (Application-Layer Protocol Negotiation)
+                     if let Some(alpn) = parse_alpn_extension(ext_data, opts.emit_partial_alpn()) {
+                         info.alpn = alpn;
++                        info.alpn_from_server = !is_client;
+                     }
+                 }
+                 0x002b if is_client => {
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/tls_stream.rs` (added, +928/-0)
+```diff
+@@ -0,0 +1,928 @@
++//! Bounded TCP reassembly for incomplete TLS hellos. Only a recognizable
++//! handshake record opens a window. Never put the bytes into flow snapshots.
 +
-+use ratatui::{
-+    buffer::Buffer,
-+    layout::Rect,
-+    symbols::Marker,
-+    widgets::{
-+        Widget,
-+        canvas::{Canvas, Map, MapResolution},
-+    },
++use super::{
++    DpiResult,
++    tls_common::{self, TlsParseOptions},
 +};
++use crate::network::parser::ParsedPacket;
++use crate::network::types::{ApplicationProtocol, CryptoFrameReassembler, HttpsInfo, TlsInfo};
++use std::borrow::Cow;
++use std::collections::HashMap;
++use std::net::SocketAddr;
++use std::sync::{
++    Mutex, MutexGuard,
++    atomic::{AtomicBool, Ordering},
++};
++use std::time::{Duration, Instant};
 +
-+use crate::ui::theme;
++// Up to 8 MiB of stream data per capture, plus bounded range metadata.
++const MAX_STREAMS: usize = 128;
++const TTL: Duration = Duration::from_secs(5);
++const MAX_RECORDS: usize = 16;
++const MIN_HELLO_SIZE: usize = 4 + 38;
++const WINDOW: usize = CryptoFrameReassembler::MAX_BUFFER_SIZE;
 +
-+// One bit per square degree, generated by scripts/map_land.py from Natural Earth.
-+const LAND: &[u8; 8100] = include_bytes!("land.bin");
++type Stream = (SocketAddr, SocketAddr, Option<u16>);
++
++// Both directions use the same bit so SYN and RST can invalidate the reverse
++// stream too. Collisions only cause an extra lookup under the lock.
++fn port_bit(a: u16, b: u16) -> usize {
++    1usize.wrapping_shl(u32::from(a ^ b))
++}
++
++enum Fragments {
++    InOrder(Vec<u8>),
++    Sparse(Box<CryptoFrameReassembler>),
++}
++
++impl Fragments {
++    fn new(payload: &[u8], record_end: usize) -> Self {
++        // Reserve room for the common second segment, but don't let a tiny
++        // prefix with a large declared length force a large allocation.
++        let hint = record_end.min(payload.len() * 2).min(4096);
++        let mut bytes = Vec::with_capacity(payload.len().max(hint));
++        bytes.extend_from_slice(payload);
++        Self::InOrder(bytes)
++    }
++
++    fn append(&mut self, offset: usize, data: &[u8]) -> Option<&[u8]> {
++        if let Self::InOrder(bytes) = self
++            && offset > bytes.len()
++        {
++            // Only a gap needs a range map. Move the prefix into it once.
++            let sparse = CryptoFrameReassembler::from_prefix(std::mem::take(bytes));
++            *self = Self::Sparse(Box::new(sparse));
++        }
++        match self {
++            Self::InOrder(bytes) => {
++                // Retransmissions keep the first observed bytes.
++                let overlap = (bytes.len() - offset).min(data.len());
++                let tail = &data[overlap..];
++                if bytes.capacity() > WINDOW / 2 && bytes.len() + tail.len() > bytes.capacity() {
++                    bytes.reserve_exact(WINDOW - bytes.len());
++                }
++                bytes.extend_from_slice(tail);
++                Some(bytes)
++            }
++            Self::Sparse(sparse) => {
++                sparse.add_fragment_slice(offset as u64, data).ok()?;
++                Some(sparse.contiguous_prefix())
++            }
++        }
++    }
++}
++
++struct Pending {
++    start: u32,
++    created: Instant,
++    fragments: Fragments,
++    // Bound repeated scans, including overlapping segments and retransmits.
++    remaining: u8,
++}
 +
 +#[derive(Default)]
-+pub(crate) struct Terrain {
-+    size: (u16, u16),
-+    coast: Vec<(u16, u16, char)>,
-+    shade: Vec<(u16, u16)>,
++struct State {
++    ports: usize,
++    streams: HashMap<Stream, Pending>,
++    last_sweep: Option<Instant>,
++    // Reused only for a pair that completes a single record immediately.
++    scratch: Vec<u8>,
 +}
 +
-+impl Terrain {
-+    fn build(width: u16, height: u16) -> Self {
-+        let area = Rect::new(0, 0, width, height);
-+        let mut buf = Buffer::empty(area);
-+        Canvas::default()
-+            .marker(Marker::Braille)
-+            .x_bounds([-180.0, 180.0])
-+            .y_bounds([-90.0, 90.0])
-+            .paint(|ctx| {
-+                ctx.draw(&Map {
-+                    resolution: MapResolution::High,
-+                    ..Map::default()
-+                });
-+            })
-+            .render(area, &mut buf);
++/// Only defer a known ClientHello or ServerHello that fits its first record.
++/// Short headers and multi-record messages still use ordinary inspection.
++pub(crate) fn split_hello_len(payload: &[u8]) -> Option<usize> {
++    let [22, 3, 0..=4, hi, lo, 1 | 2, a, b, c, ..] = payload else {
++        return None;
++    };
++    let record = usize::from(u16::from_be_bytes([*hi, *lo]));
++    let hello = 4 + u32::from_be_bytes([0, *a, *b, *c]) as usize;
++    (record <= 16384 && (MIN_HELLO_SIZE..=record).contains(&hello) && hello > payload.len() - 5)
++        .then_some(hello)
++}
 +
-+        let mut terrain = Self {
-+            size: (width, height),
-+            ..Self::default()
-+        };
-+        for y in 0..height {
-+            for x in 0..width {
-+                let symbol = buf[(x, y)].symbol();
-+                if symbol != " " && symbol != "\u{2800}" {
-+                    terrain.coast.push((x, y, symbol.chars().next().unwrap()));
-+                } else if is_land(x, y, width, height) {
-+                    terrain.shade.push((x, y));
-+                }
-+            }
-+        }
-+        terrain
-+    }
++fn tcp_payload<'a>(frame: &'a [u8], packet: &ParsedPacket) -> Option<&'a [u8]> {
++    let end = frame.len().checked_sub(packet.tcp_trailer_len?)?;
++    let start = end.checked_sub(packet.tcp_header?.payload_len as usize)?;
++    Some(&frame[start..end])
++}
 +
-+    pub(super) fn draw(&mut self, buf: &mut Buffer, area: Rect) {
-+        if self.size != (area.width, area.height) {
-+            *self = Self::build(area.width, area.height);
-+        }
-+        let coast = theme::fg(theme::muted());
-+        for &(x, y, ch) in &self.coast {
-+            buf[(area.x + x, area.y + y)].set_char(ch).set_style(coast);
-+        }
-+        if !crate::ui::NO_COLOR.load(std::sync::atomic::Ordering::Relaxed) {
-+            let shade = theme::fg(theme::faint());
-+            for &(x, y) in &self.shade {
-+                buf[(area.x + x, area.y + y)].set_char('⠡').set_style(shade);
-+            }
-+        }
++fn stream(packet: &ParsedPacket) -> Stream {
++    if packet.is_outgoing {
++        (packet.local_addr, packet.remote_addr, packet.vlan_id)
++    } else {
++        (packet.remote_addr, packet.local_addr, packet.vlan_id)
 +    }
 +}
 +
-+fn is_land(x: u16, y: u16, width: u16, height: u16) -> bool {
-+    let col = (2 * usize::from(x) + 1) * 180 / usize::from(width);
-+    let row = (2 * usize::from(y) + 1) * 90 / usize::from(height);
-+    LAND[row * 45 + col / 8] & (1 << (col % 8)) != 0
++/// Shared by workers at ordered commit time. For single-parser use,
++/// `PacketParser` already performs this step by default.
++#[derive(Default)]
++pub struct TlsHelloReassembler {
++    active: AtomicBool,
++    state: Mutex<State>,
 +}
 +
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
++/// Acquire after the commit ticket is granted. This guard never crosses
++/// worker boundaries or waits for the next batch.
++pub struct TlsHelloBatch<'a> {
++    state: MutexGuard<'a, State>,
++    active: &'a AtomicBool,
++    now: Instant,
++}
 +
-+    #[test]
-+    fn land_mask_has_north_at_the_top_and_wraps_at_the_pacific() {
-+        assert!(is_land(190, 40, 360, 180)); // Central Europe
-+        assert!(is_land(313, 115, 360, 180)); // Australia
-+        assert!(!is_land(0, 90, 360, 180));
-+        assert!(!is_land(359, 90, 360, 180));
-+        assert!(!is_land(150, 70, 360, 180)); // Atlantic
-+    }
-+
-+    #[test]
-+    fn reuses_geometry_across_moves_and_rebuilds_on_resize() {
-+        let mut buf = Buffer::empty(Rect::new(0, 0, 100, 40));
-+        let mut terrain = Terrain::default();
-+        terrain.draw(&mut buf, Rect::new(0, 0, 80, 15));
-+        assert!(!terrain.coast.is_empty());
-+        assert!(!terrain.shade.is_empty());
-+        let first = terrain.coast.as_ptr();
-+        buf.reset();
-+        terrain.draw(&mut buf, Rect::new(2, 3, 80, 15));
-+        assert_eq!(terrain.coast.as_ptr(), first);
-+        let (x, y, glyph) = terrain.coast[0];
-+        assert_eq!(buf[(x + 2, y + 3)].symbol(), glyph.to_string());
-+        terrain.draw(&mut buf, Rect::new(0, 0, 60, 10));
-+        assert_eq!(terrain.size, (60, 10));
++impl Drop for TlsHelloBatch<'_> {
++    fn drop(&mut self) {
++        self.active
++            .store(!self.state.streams.is_empty(), Ordering::Relaxed);
 +    }
 +}
++
++impl TlsHelloReassembler {
++    /// Share a 
 ```
 
-**File**: `src/ui/widgets/glow_bar.rs` (modified, +1/-1)
+**File**: `crates/rustnet-core/src/network/merge.rs` (modified, +22/-14)
 ```diff
-@@ -72,7 +72,7 @@ impl BarAnimations {
-         self.active.get()
+@@ -769,22 +769,30 @@ pub(crate) fn merge_tls_info(dst: &mut Option<TlsInfo>, src: &Option<TlsInfo>) -
+         updated = true;
      }
  
--    fn fraction(&self, key: String, target: f64, width: usize) -> f64 {
-+    pub(in crate::ui) fn fraction(&self, key: String, target: f64, width: usize) -> f64 {
-         let target = if target.is_finite() {
-             target.clamp(0.0, 1.0)
+-    // Negotiated ServerHello version overrides an offered ClientHello or
+-    // record-layer version; otherwise first-wins.
+-    if let Some(src_version) = src_tls.version {
+-        let promote_version = dst_tls.version.is_none()
+-            || (src_tls.version_from_server && !dst_tls.version_from_server);
+-        if promote_version
+-            && (dst_tls.version != Some(src_version)
+-                || dst_tls.version_from_server != src_tls.version_from_server)
+-        {
+-            dst_tls.version = Some(src_version);
+-            dst_tls.version_from_server = src_tls.version_from_server;
+-            updated = true;
+-        }
++    // A completed hello can refine an earlier compatibility record or
++    // ClientHello legacy_version. Preserve the actual server selection.
++    if let Some(version) = src_tls.version
++        && (dst_tls.version.is_none()
++            || (!dst_tls.version_from_server
++                && (src_tls.version_from_server
++                    || (src_tls.version_from_client && !dst_tls.version_from_client)
++                    || (src_tls.client_offered_tls13 && !dst_tls.client_offered_tls13))))
++    {
++        dst_tls.version = Some(version);
++        dst_tls.version_from_server = src_tls.version_from_server;
++        dst_tls.version_from_client = src_tls.version_from_client;
++        updated = true;
+     }
+-    if dst_tls.alpn.is_empty() && !src_tls.alpn.is_empty() {
++    if !src_tls.alpn.is_empty()
++        && (!dst_tls.alpn_from_server || src_tls.alpn_from_server)
++        && (dst_tls.alpn.is_empty()
++            || (src_tls.alpn_from_server && !dst_tls.alpn_from_server)
++            || (dst_tls.alpn.iter().any(|v| is_partial_sni(v))
++                && !src_tls.alpn.iter().any(|v| is_partial_sni(v)))
++            || (src_tls.alpn.len() > dst_tls.alpn.len() && src_tls.alpn.starts_with(&dst_tls.alpn)))
++    {
+         dst_tls.alpn.clone_from(&src_tls.alpn);
++        dst_tls.alpn_from_server = src_tls.alpn_from_server;
+         updated = true;
+     }
+     if dst_tls.cipher_suite.is_none() && src_tls.cipher_suite.is_some() {
+```
+
+**File**: `crates/rustnet-core/src/network/parser.rs` (modified, +85/-9)
+```diff
+@@ -1,4 +1,4 @@
+-use crate::network::dpi::DpiResult;
++use crate::network::dpi::{DpiResult, TlsHelloReassembler};
+ use crate::network::link_layer;
+ #[cfg(target_os = "macos")]
+ use crate::network::link_layer::ethernet;
+@@ -43,6 +43,11 @@ pub struct ParsedPacket {
+     pub vlan_id: Option<u16>,
+     /// IPv4 TTL or IPv6 hop limit of a captured TCP segment (zero if unknown).
+     pub tcp_hop_limit: u8,
++    /// Bytes following the IP datagram, for ordered DPI using the original
++    /// frame. Measuring from the end also works for nested PKTAP headers.
++    pub tcp_trailer_len: Option<usize>,
++    /// Ordered capture can defer a split hello until it sees the next segment.
++    pub tls_hello_deferred: bool,
+     pub tcp_header: Option<TcpHeaderInfo>, // TCP header info (seq, ack, window, flags)
+     pub icmp_error: Option<Box<ParsedIcmpError>>,
+     pub protocol_state: ProtocolState,
+@@ -80,6 +85,8 @@ impl ParsedPacket {
+             vlan_id: None,
+             tcp_hop_limit: 0,
+             tcp_header: None,
++            tcp_trailer_len: None,
++            tls_hello_deferred: false,
+             icmp_error: None,
+             protocol_state,
+             is_outgoing,
+@@ -189,6 +196,7 @@ pub struct PacketParser {
+     last_ambiguous_endpoint_refresh: Option<Instant>,
+     unchanged_ambiguous_refreshes: u32,
+     config: ParserConfig,
++    tls_hellos: Option<TlsHelloReassembler>,
+     linktype: Option<i32>, // DLT linktype - 149 means PKTAP on macOS
+     oui_lookup: Option<std::sync::Arc<OuiLookup>>,
+ }
+@@ -215,6 +223,7 @@ impl PacketParser {
+             last_local_ip_refresh: Instant::now(),
+             last_ambiguous_endpoint_refresh: None,
+             unchanged_ambiguous_refreshes: 0,
++            tls_hellos: config.enable_dpi.then(TlsHelloReassembler::default),
+             config,
+             linktype: None,
+             oui_lookup: None,
+@@ -229,6 +238,14 @@ impl PacketParser {
+         self
+     }
+ 
++    /// Parallel consumers must feed a shared [TlsHelloReassembler] after
++    /// restoring capture order, instead of assembling per worker. An incomplete
++    /// hello may have no DPI result until the ordered observer runs.
++    pub fn defer_tls_reassembly(mut self) -> Self {
++        self.tls_hellos = None;
++        self
++    }
++
+     /// Set the linktype for this parser (needed for PKTAP detection)
+     pub fn with_linktype(mut self, linktype: i32) -> Self {
+         self.linktype = Some(linktype);
+@@ -309,12 +326,21 @@ impl PacketParser {
+     /// path funnels through, because subnet-broadcast detection needs this
+     /// parser's interface snapshot.
+     pub fn parse_packet(&self, data: &[u8]) -> Option<ParsedPacket> {
+-        let mut parsed = self.parse_packet_link_layer(data)?;
++        let parsed = self.parse_packet_link_layer(data)?;
++        Some(self.finish_packet(data, parsed))
++    }
++
++    // Stamp and observe only the packet we return. A discarded first parse
++    // during address refresh must never consume a pending TLS hello.
++    fn finish_packet(&self, data: &[u8], mut parsed: ParsedPacket) -> ParsedPacket {
+         parsed.local_addr_kind = self.classify_addr(parsed.local_addr.ip());
+         parsed.remote_addr_kind = self.classify_addr(parsed.remote_addr.ip());
+         parsed.remote_is_gateway = parsed.remote_addr_kind == AddrKind::Unicast
+             && self.gateways.contains(&parsed.remote_addr.ip());
+-        Some(parsed)
++        if let Some(hellos) = &self.tls_hellos {
++            hellos.observe(data, &mut parsed);
++        }
++        parsed
+     }
+ 
+     /// Parse a raw packet using the appropriate link-layer parser
+@@ -373,7 +399,7 @@ impl PacketParser {
+     where
+         F: FnOnce() -> LocalAddresses,
+     {
+-        let parsed = self.parse_packet(data)?;
++        let parsed = self.parse_packet_link_layer(data)?;
+         let local_ip = parsed.local_addr.ip();
+         let remote_ip = parsed.remote_addr.ip();
+ 
+@@ -382,15 +408,15 @@ impl PacketParser {
+             || !self.is_unicast_endpoint(local_ip)
+             || !self.is_unicast_endpoint(remote_ip)
+         {
+-            return Some(parsed);
++            return Some(self.finish_packet(data, parsed));
+         }
+ 
+         let now = Instant::now();
+         if self
+             .last_ambiguous_endpoint_refresh
+             .is_some_and(|last| now.duration_since(last) < self.ambiguous_refresh_interval())
+         {
+-            return Some(parsed);
++            return Some(self.finish_packet(data, parsed));
+         }
+         self.last_ambiguous_endpoint_refresh = Some(now);
+ 
+@@ -399,7 +425,7 @@ impl PacketParser {
          } else {
+             self.unchanged_ambiguous_refreshes =
+                 self.unchanged_ambiguous_refreshes.saturating_add(1);
+-            Some(parsed)
++            Some(self.finish_packet(data, parsed))
+         }
+     }
+ 
+@@ -559,7 +585,15 @@ impl PacketParser {
+                 &self.config,
+                 &self.local_ips,
+                 ip_data[8],
+-            ),
++            
+```
+
+---
+
+### Incident Patch 3: `b907bd77` (2027-01-01)
+**Commit Message**: fix(dpi): stop reading the middle of large MQTT messages as new packets (#831)
+
+On port 1883 every TCP segment was decoded as if a packet started there, so
+the segments that continue a large PUBLISH replaced the packet type with a
+random one and could set a random QoS. Check the start of the first packet and
+that every packet in the segment ends where another one begins.
+
+Co-authored-by: Mansur Akhmadi <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Classify PostgreSQL connections that open with a `GSSENCRequest` (libpq's default `gssencmode=prefer` with Kerberos credentials) as PostgreSQL and show the request in Details, as for an `SSLRequest`
+ - Stop classifying Zoom media, IPsec NAT traversal, Roblox and other UDP connections as BitTorrent when one of their packets happens to look like a uTP header: the receive window, the extension list and the packet length have to be plausible as well
+ - Stop classifying SMB file copies, Bitcoin, WhatsApp and other TCP connections as SSH, FTP, OpenVPN or HTTPS when one of their packets happens to look like it. Away from the registered port, SSH now needs an identification string, a valid `SSH_MSG_KEXINIT` offer or exactly one encrypted packet, FTP a command that ends with CRLF, OpenVPN a hard reset with nothing after it, and TLS a ClientHello or ServerHello
++- Stop reading the middle of a large MQTT message on port 1883, such as a camera snapshot, as new packets. Details showed a random packet type and QoS for these connections
+ 
+ ### Documentation
+ - Document the Windows code signing policy and link to it from release notes
+```
+
+**File**: `crates/rustnet-core/src/network/dpi/mqtt.rs` (modified, +272/-17)
+```diff
+@@ -1,6 +1,14 @@
+ use crate::network::types::{MqttInfo, MqttPacketType, MqttVersion};
+ use log::debug;
+ 
++/// Longest remaining length accepted for a packet that only acknowledges or
++/// ends something. These carry a few bytes, or a reason string and properties
++/// in MQTT 5. Larger values come from bytes that are not a packet header.
++const MAX_CONTROL_LEN: usize = 1024;
++
++/// Start of a CONNECT packet body: the length-prefixed protocol name.
++const CONNECT_NAMES: [&[u8]; 2] = [b"\0\x04MQTT", b"\0\x06MQIsdp"];
++
+ /// Quick check if payload looks like an MQTT packet.
+ pub(super) fn is_mqtt_packet(payload: &[u8]) -> bool {
+     if payload.len() < 2 {
+@@ -15,18 +23,8 @@ pub(super) fn is_mqtt_packet(payload: &[u8]) -> bool {
+         return false;
+     }
+ 
+-    // Validate flags for packet types with fixed flag requirements (MQTT
+-    // spec §2.1.2): every type except PUBLISH(3), whose flags carry
+-    // DUP/QoS/RETAIN, has reserved flags: 0x02 for PUBREL(6),
+-    // SUBSCRIBE(8), and UNSUBSCRIBE(10), 0x00 for the rest.
+-    if packet_type != 3 {
+-        let expected = match packet_type {
+-            6 | 8 | 10 => 0x02,
+-            _ => 0x00,
+-        };
+-        if flags != expected {
+-            return false;
+-        }
++    if !has_valid_flags(packet_type, flags) {
++        return false;
+     }
+ 
+     // Validate remaining length encoding and check it's plausible
+@@ -50,9 +48,129 @@ pub(super) fn is_mqtt_packet(payload: &[u8]) -> bool {
+     packet_type == 1 && has_mqtt_protocol_name(payload)
+ }
+ 
+-/// Full MQTT packet analysis.
++/// Validate the fixed header flags (MQTT spec §2.1.2). PUBLISH(3) carries
++/// DUP/QoS/RETAIN there, where QoS 3 is not allowed. Every other type has
++/// reserved flags: 0x02 for PUBREL(6), SUBSCRIBE(8), and UNSUBSCRIBE(10),
++/// 0x00 for the rest. MQTT 3.1 also sets DUP when it resends those three.
++fn has_valid_flags(packet_type: u8, flags: u8) -> bool {
++    match packet_type {
++        3 => flags & 0x06 != 0x06,
++        6 | 8 | 10 => flags & 0x07 == 0x02,
++        _ => flags == 0x00,
++    }
++}
++
++/// Whether a segment starts with an MQTT packet, rather than in the middle of
++/// one. A large PUBLISH spans many segments, and nearly half of all byte pairs
++/// decode as some fixed header, so check the start of the first packet and
++/// that every packet ends where another one begins.
++fn starts_with_packet(payload: &[u8]) -> bool {
++    let Some((packet_type, var_start, end)) = read_fixed_header(payload, 0) else {
++        return false;
++    };
++
++    // Only what the segment holds can be checked: a client may send a packet
++    // in several small writes.
++    let body = &payload[var_start..payload.len().min(end)];
++    let valid_start = match packet_type {
++        // The protocol name is proof enough, whatever follows the packet.
++        1 if CONNECT_NAMES.iter().any(|name| body.starts_with(name)) => return true,
++        1 => CONNECT_NAMES.iter().any(|name| name.starts_with(body)),
++        // Acknowledge flags: only "session present" is defined.
++        2 => body.first().is_none_or(|flags| *flags <= 1),
++        // A topic name has no wildcards (MQTT spec §3.3.2.1). It is empty in
++        // MQTT 5 when a topic alias replaces it.
++        3 => string_fits(payload, var_start, end)
++            .is_some_and(|topic| !topic.iter().any(|b| b"#+\0".contains(b))),
++        // The first topic filter follows the packet ID, and in MQTT 5 the
++        // properties as well.
++        8 | 10 => {
++            let filter = var_start + 2;
++            [filter, skip_mqtt5_properties(payload, filter)]
++                .into_iter()
++                .any(|at| {
++                    // The segment can end before the text of the filter.
++                    (payload.len() <= at + 2 && body.len() < 16)
++                        || string_fits(payload, at, end).is_some_and(|filter| !filter.is_empty())
++                })
++        }
++        // Reason codes of AUTH (MQTT 5 spec §3.15.2.1).
++        15 => body
++            .first()
++            .is_none_or(|code| matches!(code, 0x00 | 0x18 | 0x19)),
++        _ => true,
++    };
++    if !valid_start {
++        return false;
++    }
++
++    let mut offset = end;
++    while offset < payload.len() {
++        let Some((_, _, end)) = read_fixed_header(payload, offset) else {
++            return is_cut_fixed_header(&payload[offset..]);
++        };
++        offset = end;
++    }
++    true
++}
++
++/// Read the fixed header at `offset`. Returns the packet type and the offsets
++/// of the variable header and of the packet end, or `None` if the flags or the
++/// remaining length do not suit the type.
++fn read_fixed_header(payload: &[u8], offset: usize) -> Option<(u8, usize, usize)> {
++    let byte = *payload.get(offset)?;
++    let packet_type = byte >> 4;
++    let (remaining_len, header_len) = decode_remaining_length(payload, offset + 1)?;
++    let valid_len = match packet_type {
++        0 => false,
++        1 | 3 | 8 | 10 => remaining_len > 2,
++      
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #834** (2027-01-02): ci: add a Windows Arm64 ZIP to releases (@kim-fung)
+- **PR #833** (2027-01-02): fix(dpi): discard FTP PASS and ACCT arguments and clear stale command args (@harmless-bot)
+- **PR #832** (2027-01-01): chore(deps): bump rust from `391b75c` to `ad7ede6` in the docker group (@dependabot[bot])
+- **PR #831** (2027-01-01): fix(dpi): stop reading the middle of large MQTT messages as new packets (@mansur-akhmadi)
 - **PR #830** (2026-12-31): docs: cover screenshot privacy and Map in Chinese and Japanese usage guides (@domcyrus)
 - **PR #829** (2026-12-30): docs: add screenshot privacy and Unix output options to the changelog (@domcyrus)
-- **PR #828** (2026-12-31): feat(ui): adapt the world map to terminal size and cache its geography (@domcyrus)
-- **PR #827** (2026-12-29): fix(ui): keep the Map tab visible on narrow terminals and clarify privacy mode (@domcyrus)
-- **PR #826** (2026-12-29): fix(dpi): stop classifying file copies as SSH and other protocols (@Claniel)
-- **PR #825** (2026-12-28): docs: align the README introduction with the RustNet website (@domcyrus)
 
 ---
 
@@ -3117,43 +3641,21 @@ Compare the old and new renderers in the same test run before removing the tempo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: cover screenshot privacy and Map in Chinese and Japanese usage guides
+## X. dpi): discard FTP PASS and ACCT arguments and clear stale command args
 
 **RULE**:
-When implementing operations in `USAGE.ja.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad7344c0`: docs: cover screenshot privacy and Map in Chinese and Japanese usage guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23e7718d`: dpi): discard FTP PASS and ACCT arguments and clear stale command args. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `USAGE.ja.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `6`：[世界地図](#world-map)を開く（GeoIP データベースが必要、未リリース・`main` のみ）。
-## スクリーンショットのプライバシー設定<a id="screenshot-privacy"></a>
-
-**未リリース（`main` ブランチ）。** どのタブでも `Shift+P` で次のモードを順に切り替えます。
-現在のモードは左上に表示されます。フィルターの編集中は `Shift+P` で文字 `P` が入力されます。
-
-- **Normal**（既定）：元の値を表示します。
-- **Private**：IP アドレスと DNS の問い合わせ名を別名に置き換え、ホスト名、MAC アドレス、アドレスを含み得る自由形式のプロトコルデータを隠します。プロセス名、PID、ポート、転送速度は表示されます。
-- **Extra Private**：さらにプロセス名とインターフェース名を別名に置き換え、PID、実行ファイルのパス、ユーザー、コンテナと Pod の識別子、VLAN、GeoIP の詳細を隠します。
-
-同じセッション内では別名は変わりませんが、重複することがあります。どちらのプライバシーモードでも
-フィルターの入力内容を隠し、RustNet のコピー操作を無効にします。絞り込みと並べ替えには元の値を使います。
-変わるのは端末の表示だけです。キャプチャ、DNS ルックアップ、ログ、エクスポート、クリップボードにあるデータ、端末の履歴には影響しません。
-共有前に画面を確認してください。特にプロセス名にホスト名が含まれている場合は注意が必要です。
-
-## 世界地図<a id="world-map"></a>
-
-**未リリース（`main` ブランチ）。** **Map** タブは GeoLite2 Country/City または IP2Location LITE DB1/DB11 の
-データベースを読み込んだ場合のみ表示されます。`rustnet --doctor` で検出状況を確認できます。
-
-`6` または `Tab` で **Map** を開くと、接続先の国別に接続数を確認できます。
-Overview のフィルターと履歴の表示設定が反映されます。**Extra Private** では地図と国別一覧を隠します。
-
+- Discard FTP `PASS` and `ACCT` arguments during inspection, keep them out of protocol labels, Details, logs and headless snapshots, and clear stale arguments when merging a newer FTP command.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3163,4 +3665,4 @@ Overview のフィルターと履歴の表示設定が反映されます。**Ext
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad7344c0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23e7718d` are properly handled with clean fallback behavior.

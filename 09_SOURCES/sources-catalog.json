@@ -135,8 +135,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "e2b436728519d2bbdf813740986dcb7bc9aa4bec3c01ea0057bdb33d714bea40",
-    "lastHarvestedAt": "2026-12-26T08:11:12.106Z",
+    "contentHash": "642d10bd6977180dd855a83e2d9a36aadca4442b096971c3779ffd0b39f9131f",
+    "lastHarvestedAt": "2027-01-02T20:18:49.544Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf"
   },
   "hf-sentence-transformers-all-minilm-l6-v2": {
@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "c8672f5a",
+    "sourceVersion": "fec2d7d1",
     "license": "Apache-2.0",
-    "contentHash": "e4e7b20f92f499293b4bf885ee61c212cac4c8497498d1ca07e43cbbb91f9889",
-    "lastHarvestedAt": "2027-01-01T00:22:59.519Z",
+    "contentHash": "eb6db4e52e972eb7e0769210db14c97394a5fedc22c85b580e4f3a8422586794",
+    "lastHarvestedAt": "2027-01-02T20:19:00.976Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -6823,10 +6823,10 @@
     "repository": "domcyrus/rustnet",
     "platform": "github",
     "sourceUrl": "https://github.com/domcyrus/rustnet",
-    "sourceVersion": "ad7344c0",
+    "sourceVersion": "e50c00c2",
     "license": "Apache-2.0",
-    "contentHash": "1adb99676b0e529801e20503170f9d44e39d91449ec7c64306d9340639a6f501",
-    "lastHarvestedAt": "2026-12-31T19:10:25.831Z",
+    "contentHash": "5472657d09fa67c11c2c8f8dbdeed734cb305ec4dd9d381cf33689aed1460577",
+    "lastHarvestedAt": "2027-01-02T20:18:51.800Z",
     "learningId": "learn-github-domcyrus-rustnet"
   },
   "futurice-pepperoni-app-kit": {
