@@ -23515,3 +23515,4 @@
 | `CYCLE-20270102-33SN` | `2027-01-02T02:32:03.575Z` | `vi/websocat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17055` | Yes (`cb6c8cfa...`) |
 | `CYCLE-20270102-383P` | `2027-01-02T02:32:09.157Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17056` | Yes (`3a258c55...`) |
 | `CYCLE-20270102-3FS1` | `2027-01-02T02:32:19.105Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17057` | Yes (`1986678e...`) |
+| `CYCLE-20270102-PJQM` | `2027-01-02T02:49:30.670Z` | `thinkingmachines/Inkling-2-Mini-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md` | Yes (`898f9f8a...`) |

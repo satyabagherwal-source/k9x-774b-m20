@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T02:32:19.123Z",
-  "total_cycles_completed": 22038,
-  "total_learnings_persisted": 22038,
+  "last_updated": "2027-01-02T02:49:30.686Z",
+  "total_cycles_completed": 22039,
+  "total_learnings_persisted": 22039,
   "total_rules_promoted": 18433,
   "history": [
-    {
-      "timestamp": "2027-01-01T06:24:51.883Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T06:24:53.670Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1396,13 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T02:49:30.686Z",
+      "repository": "thinkingmachines/Inkling-2-Mini-Base",
+      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

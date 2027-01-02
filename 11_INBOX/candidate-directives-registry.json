@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T02:32:29.805Z",
+  "last_updated": "2027-01-02T02:49:48.778Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,14 +204183,14 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-ZUA7",
+      "id": "CD-PUZ9",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ZUA7-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PUZ9-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2027-01-01",
+      "date_staged": "2027-01-02",
       "domain_letter": "D"
     },
     {
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-YFIS",
+      "id": "CD-PXPL",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_repo": "zseven-w-openpencil-learnings",
+      "source_repo": "zseven-w-op-studio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YFIS-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PXPL-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -215654,6 +215654,24 @@
       "source_repo": "juullabs-kable",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-09C4DA-update-rust-crate-tokio-to-v1-55-0.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-3344C3",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3344C3-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-37F4EC",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-op-studio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-37F4EC-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2027-01-02"
     }
   ]

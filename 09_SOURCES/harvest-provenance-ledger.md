@@ -23548,3 +23548,4 @@ Every entry in this ledger must capture:
 | `learn-github-vi-websocat` | `https://github.com/vi/websocat` | `5e086c6e` | Multi-dimensional audit evidence | 2027-01-02T02:32:03.585Z |
 | `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `2e086af1` | Multi-dimensional audit evidence | 2027-01-02T02:32:09.167Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `aa20a66b` | Multi-dimensional audit evidence | 2027-01-02T02:32:19.114Z |
+| `learn-huggingface-thinkingmachines-inkling-2-mini-base` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base` | `hf-thinkin` | Multi-dimensional audit evidence | 2027-01-02T02:49:30.677Z |

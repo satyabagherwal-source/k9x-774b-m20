@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-E81Y",
-    "timestamp": "2026-12-31T00:17:23.782Z",
-    "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-    "contentHash": "5909b76d0bf1925f834c6d39f0e2246ac17cf3665c1b43e0fa065375ee84c417",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-EA2Q",
     "timestamp": "2026-12-31T00:17:26.402Z",
     "repository": "GitoxideLabs/gitoxide",
@@ -7492,6 +7477,21 @@
     "contentHash": "1986678e823a6ca062d1c718824bdfd555aabd4637d243c4ba3393ab08a9328f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-PJQM",
+    "timestamp": "2027-01-02T02:49:30.670Z",
+    "repository": "thinkingmachines/Inkling-2-Mini-Base",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
+    "contentHash": "898f9f8acc02f738884652c5ae6ee6c033dda3f2617694717c3b2c0691823383",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

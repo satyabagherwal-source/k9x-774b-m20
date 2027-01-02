@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T02:32:23.581Z",
-    "lastVerified": "2027-01-02T02:32:23.581Z",
+    "lastChecked": "2027-01-02T02:49:41.789Z",
+    "lastVerified": "2027-01-02T02:49:41.789Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -178,12 +178,12 @@
     "revisionIdentifier": "e324d79e"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T01:44:47.442Z",
-    "lastVerified": "2027-01-02T01:44:47.442Z",
+    "lastChecked": "2027-01-02T02:49:41.775Z",
+    "lastVerified": "2027-01-02T02:49:41.775Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -192,7 +192,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8b8c3333"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -2386,9 +2387,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2027-01-01T18:32:26.452Z",
+    "lastChecked": "2027-01-02T02:49:36.721Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2027-01-01T18:32:26.452Z"
+    "lastVerified": "2027-01-02T02:49:36.721Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3814,9 +3815,9 @@
   "parthsarthi03-raptor": {
     "name": "raptor",
     "officialUrl": "https://github.com/parthsarthi03/raptor",
-    "lastChecked": "2026-12-31T16:10:06.118Z",
+    "lastChecked": "2027-01-02T02:49:39.210Z",
     "revisionIdentifier": "7da1d48a",
-    "lastVerified": "2026-12-31T16:10:06.118Z"
+    "lastVerified": "2027-01-02T02:49:39.210Z"
   },
   "vi-websocat": {
     "name": "vi/websocat",
@@ -3886,9 +3887,9 @@
   "pemistahl-grex": {
     "name": "grex",
     "officialUrl": "https://github.com/pemistahl/grex",
-    "lastChecked": "2026-12-31T02:33:40.264Z",
+    "lastChecked": "2027-01-02T02:49:26.717Z",
     "revisionIdentifier": "99cc3477",
-    "lastVerified": "2026-12-31T02:33:40.264Z"
+    "lastVerified": "2027-01-02T02:49:26.717Z"
   },
   "hf-google-t5-t5-small": {
     "name": "google-t5/t5-small",
@@ -6806,9 +6807,9 @@
   "linkerd-linkerd2": {
     "name": "linkerd2",
     "officialUrl": "https://github.com/linkerd/linkerd2",
-    "lastChecked": "2026-12-31T19:24:56.870Z",
+    "lastChecked": "2027-01-02T02:49:34.267Z",
     "revisionIdentifier": "576e663c",
-    "lastVerified": "2026-12-31T19:24:56.870Z"
+    "lastVerified": "2027-01-02T02:49:34.267Z"
   },
   "postgresml-postgresml": {
     "name": "postgresml",
@@ -10410,9 +10411,9 @@
   "touchlab-droidconkotlin": {
     "name": "DroidconKotlin",
     "officialUrl": "https://github.com/touchlab/DroidconKotlin",
-    "lastChecked": "2026-12-29T01:45:47.037Z",
+    "lastChecked": "2027-01-02T02:49:32.250Z",
     "revisionIdentifier": "27f3e87c",
-    "lastVerified": "2026-12-29T01:45:47.037Z"
+    "lastVerified": "2027-01-02T02:49:32.250Z"
   },
   "m0ntydad0n-pseo-engine-oss": {
     "name": "pseo-engine-oss",
@@ -17045,6 +17046,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
     "contentHash": "30274b0be6ec066a7a5b1e90f32945695499575f6f33d91830262ecdcbf5087c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thinkingmachines-inkling-2-mini-base": {
+    "name": "thinkingmachines/Inkling-2-Mini-Base",
+    "officialUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T02:49:29.315Z",
+    "lastVerified": "2027-01-02T02:49:29.315Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
+    "contentHash": "898f9f8acc02f738884652c5ae6ee6c033dda3f2617694717c3b2c0691823383",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
