@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T17:48:55.101Z",
+  "last_updated": "2027-01-02T18:03:57.980Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3682,14 +3682,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "149aa379c307020c26213715ebd17625fe9eb4039d311871e1bf408164e53105",
-      "verified_at": "2027-01-02T16:52:31.966Z",
+      "content_hash": "3bfcb7f8441088f3eba7e45a5d552858b40267ba4c991cd96cc374acac7c9fb6",
+      "verified_at": "2027-01-02T18:03:57.979Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T16:52:31.966Z"
+      "last_updated": "2027-01-02T18:03:57.979Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -14722,14 +14722,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sozercan-kaset",
-      "content_hash": "823b8606049d1d0e143a7b09b0d194f31755430533154c9465e5af1105757c8f",
-      "verified_at": "2026-12-29T17:01:00.317Z",
+      "content_hash": "b8878f35f9fb9c5e1ccc810bc183758704919d380d89dc53a86f7a96ce6dea1d",
+      "verified_at": "2027-01-02T18:03:48.898Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T17:01:00.317Z"
+      "last_updated": "2027-01-02T18:03:48.898Z"
     },
     "digitalbazaar/pyld": {
       "repository": "digitalbazaar/pyld",
@@ -23512,14 +23512,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-neuphonic-neutts-mini-1",
-      "content_hash": "c9a287e2b5c7ffb18768c2719cf0c739ee7dde3014790a3068848eb916e661f9",
-      "verified_at": "2026-12-25T11:16:15.713Z",
+      "content_hash": "eb172d8b04264762c1d1d9b99d890e8d462c1f6f66008ee8f219d141f47a12cf",
+      "verified_at": "2027-01-02T18:03:40.326Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T11:16:15.713Z"
+      "last_updated": "2027-01-02T18:03:40.326Z"
     },
     "komako-workshop/stringers": {
       "repository": "komako-workshop/stringers",

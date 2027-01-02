@@ -23683,3 +23683,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fermionresearch-neutrino-2` | `https://huggingface.co/FermionResearch/Neutrino-2` | `hf-fermion` | Multi-dimensional audit evidence | 2027-01-02T17:31:55.637Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3086deb9` | Multi-dimensional audit evidence | 2027-01-02T17:32:13.679Z |
 | `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-02T17:48:55.087Z |
+| `learn-huggingface-neuphonic-neutts-mini-1` | `https://huggingface.co/neuphonic/neutts-mini-1` | `hf-neuphon` | Multi-dimensional audit evidence | 2027-01-02T18:03:40.314Z |
+| `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `f5bb7ca6` | Multi-dimensional audit evidence | 2027-01-02T18:03:48.888Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `efd3bd86` | Multi-dimensional audit evidence | 2027-01-02T18:03:57.969Z |

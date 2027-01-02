@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "242ef6dd",
+    "sourceVersion": "efd3bd86",
     "license": "NOASSERTION",
-    "contentHash": "149aa379c307020c26213715ebd17625fe9eb4039d311871e1bf408164e53105",
-    "lastHarvestedAt": "2027-01-02T16:52:31.954Z",
+    "contentHash": "3bfcb7f8441088f3eba7e45a5d552858b40267ba4c991cd96cc374acac7c9fb6",
+    "lastHarvestedAt": "2027-01-02T18:03:57.969Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -9783,10 +9783,10 @@
     "repository": "sozercan/kaset",
     "platform": "github",
     "sourceUrl": "https://github.com/sozercan/kaset",
-    "sourceVersion": "ea5acca5",
+    "sourceVersion": "f5bb7ca6",
     "license": "MIT",
-    "contentHash": "823b8606049d1d0e143a7b09b0d194f31755430533154c9465e5af1105757c8f",
-    "lastHarvestedAt": "2026-12-29T17:01:00.308Z",
+    "contentHash": "b8878f35f9fb9c5e1ccc810bc183758704919d380d89dc53a86f7a96ce6dea1d",
+    "lastHarvestedAt": "2027-01-02T18:03:48.888Z",
     "learningId": "learn-github-sozercan-kaset"
   },
   "digitalbazaar-pyld": {
@@ -15535,8 +15535,8 @@
     "sourceUrl": "https://huggingface.co/neuphonic/neutts-mini-1",
     "sourceVersion": "hf-neuphonic-neutts-mini-1",
     "license": "Open-Source",
-    "contentHash": "c9a287e2b5c7ffb18768c2719cf0c739ee7dde3014790a3068848eb916e661f9",
-    "lastHarvestedAt": "2026-12-25T11:16:15.700Z",
+    "contentHash": "eb172d8b04264762c1d1d9b99d890e8d462c1f6f66008ee8f219d141f47a12cf",
+    "lastHarvestedAt": "2027-01-02T18:03:40.314Z",
     "learningId": "learn-huggingface-neuphonic-neutts-mini-1"
   },
   "komako-workshop-stringers": {

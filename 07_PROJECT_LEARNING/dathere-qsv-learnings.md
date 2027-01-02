@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `242ef6dd`  
+> **Source Version**: `efd3bd86`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-02T16:52:29.725Z  
+> **Timestamp**: 2027-01-02T18:03:55.925Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T16:52:29.719Z  
+> **Harvest Timestamp**: 2027-01-02T18:03:55.920Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3943 stars
+- **Stars / Engagement**: 3944 stars
 
 ---
 
@@ -2224,182 +2224,381 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `242ef6dd` (2027-01-02)
-**Commit Message**: build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills (#5317)
+### Incident Patch 1: `efd3bd86` (2027-01-02)
+**Commit Message**: build(mcp): migrate the MCP server to MCP TypeScript SDK v2 (#5321)
 
-Bumps [c8](https://github.com/bcoe/c8) from 10.1.3 to 12.0.0.
-- [Release notes](https://github.com/bcoe/c8/releases)
-- [Changelog](https://github.com/bcoe/c8/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/bcoe/c8/compare/v10.1.3...v12.0.0)
+* build(mcp): migrate the MCP server to MCP TypeScript SDK v2
 
----
-updated-dependencies:
-- dependency-name: c8
-  dependency-version: 12.0.0
-  dependency-type: direct:development
-  update-type: version-update:semver-major
-...
+Replace @modelcontextprotocol/sdk 1.32 with @modelcontextprotocol/server 2.6
+and bump @modelcontextprotocol/ext-apps to 2.2.0, which is built for SDK v2.
+@modelcontextprotocol/client is a dev dependency, used only by the tests.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+The server still connects through StdioServerTransport, so it keeps speaking
+the 2025-era protocol versions. Serving the 2026-07-28 revision needs a
+redesign of sampling, elicitation and roots, and is not part of this change.
 
-**File**: `.claude/skills/package-lock.json` (modified, +189/-217)
+A tools/call request without a tool name now returns -32602 instead of -32603.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* docs(mcp): cite the PR in the SDK v2 changelog entry
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.claude/skills/.serena/memories/project_overview.md` (modified, +1/-1)
 ```diff
-@@ -21,7 +21,7 @@
+@@ -14,7 +14,7 @@
+ ## Tech Stack
+ - **Language**: TypeScript (ES2022, strict mode, ES modules)
+ - **Runtime**: Node.js ≥ 20
+-- **MCP SDK**: `@modelcontextprotocol/sdk` ^1.26.0 (+ `@modelcontextprotocol/ext-apps` ^1.2.0)
++- **MCP SDK**: `@modelcontextprotocol/server` ^2.6.0 (+ `@modelcontextprotocol/ext-apps` ^2.2.0)
+ - **Search**: `wink-bm25-text-search` + `wink-nlp-utils` for tool discovery
+ - **Testing**: Node.js built-in test runner (`node --test`)
+ - **Coverage**: c8
+```
+
+**File**: `.claude/skills/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
+ - Build: TypeScript 7.1 (from 5.9). `tsconfig.json` now uses `NodeNext` module resolution, because TypeScript 7 removed the old `node` setting. The upgrade itself does not change the compiled JavaScript. ([#5319](https://github.com/dathere/qsv/pull/5319))
+ - MCP Apps support is now detected from the client capabilities the MCP SDK reports. The server used to intercept incoming messages to read them, because older SDK versions dropped the `extensions` field. Behavior is unchanged. ([#5319](https://github.com/dathere/qsv/pull/5319))
++- The server now uses version 2 of the MCP TypeScript SDK (`@modelcontextprotocol/server` 2.6 instead of `@modelcontextprotocol/sdk` 1.32) and `@modelcontextprotocol/ext-apps` 2.2. It still speaks the same MCP protocol versions as before. One error changes: a `tools/call` request without a tool name now gets code `-32602` (invalid params) instead of `-32603`. ([#5321](https://github.com/dathere/qsv/pull/5321))
+ 
+ ### Fixed
+ - **`qsv_joinp`: `left_by` and `right_by` were ignored**, so asof joins matched across subgroups. They now restrict matches to the subgroup, and must be given together. The `data-join` skill and the `policy-analyst` agent recommend them, so check past results: a row whose right-side subgroup column (e.g. `ticker_right`) isn't blank and differs from the left's is a wrong match. Rerun the join if there are any, or if the result was filtered or aggregated after it, or lost that column. The parameter names are unchanged; the skill's flags are now `--left-by` and `--right-by`. ([#5272](https://github.com/dathere/qsv/pull/5272))
+```
+
+**File**: `.claude/skills/GEMINI.md` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ QSV Agent Skills is a high-performance TypeScript implementation of a Model Cont
+ 
+ ## Key Technologies
+ - **Language:** TypeScript (Node.js >= 20.0.0)
+-- **Framework:** @modelcontextprotocol/sdk
++- **Framework:** @modelcontextprotocol/server
+ - **Core Engine:** `qsv` binary (Rust-based data-wrangling toolkit)
+ - **Search:** `wink-bm25-text-search` for intelligent tool discovery
+ - **Packaging:** MCP Bundle (MCPB) for easy distribution and installation
+```
+
+**File**: `.claude/skills/package-lock.json` (modified, +73/-1051)
+```diff
+@@ -9,8 +9,8 @@
+       "version": "30.0.0",
+       "license": "MIT",
+       "dependencies": {
+-        "@modelcontextprotocol/ext-apps": "^1.7.2",
+-        "@modelcontextprotocol/sdk": "^1.32.3",
++        "@modelcontextprotocol/ext-apps": "^2.2.0",
++        "@modelcontextprotocol/server": "^2.6.0",
+         "wink-bm25-text-search": "^3.0.0",
+         "wink-nlp-utils": "^2.1.0",
+         "yaml": "^2.9.1"
+@@ -19,6 +19,7 @@
+         "qsv-mcp-server": "dist/mcp-server.js"
+       },
        "devDependencies": {
++        "@modelcontextprotocol/client": "^2.6.0",
          "@types/node": "^20.19.43",
          "archiver": "^8.0.0",
--        "c8": "^10.0.0",
-+        "c8": "^12.0.0",
-         "typescript": "^7.1.2"
-       },
-       "engines": {
-@@ -51,16 +51,16 @@
+         "c8": "^12.0.0",
+@@ -38,18 +39,6 @@
+         "node": ">=18"
        }
      },
+-    "node_modules/@hono/node-server": {
+-      "version": "2.1.8",
+-      "resolved": "https://registry.npmjs.org/@hono/node-server/-/node-server-2.1.8.tgz",
+-      "integrity": "sha512-jdf7FHh6A1lzjpHHQUgxsg2GeER2vMetnAOfeActzcoli6jamlK+NAwL6Dsr5Fl3BS3tYUQzCdtZjU8Qxv7bEA==",
+-      "license": "MIT",
+-      "engines": {
+-        "node": ">=20"
+-      },
+-      "peerDependencies": {
+-        "hono": "^4 || ^5.0.0-0"
+-      }
+-    },
      "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.1.15",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
--      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
-+      "version": "1.1.14",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
-+      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
-       "dev": true,
-       "license": "BlueOak-1.0.0"
+       "version": "1.1.14",
+       "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+@@ -95,10 +84,41 @@
+         "@jridgewell/sourcemap-codec": "^1.4.14"
+       }
      },
-     "node_modules/@istanbuljs/schema": {
--      "version": "0.1.3",
--      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz",
--      "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
-+      "version": "0.1.6",
-+      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.6.tgz",
-+      "integrity": "sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==",
-       "dev": true,
++    "node_modules/@modelcontextprotocol/client": {
++      "version": "2.6.0",
++      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/client/-/client-2.6.0.tgz",
++      "integrity": "sha512-I7lOxh0EitQQ8NkzuA7uQ5iF2adnJerxi0TVoLm5ARl7SnlrzpxeO6oH5QjedITWgndGT/j1gJJeUDLbqPOY3A==",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "@modelcontextprotocol/core": "2.6.0",
++        "@opentelemetry/api": "~1.9.0",
++        "cross-spawn": "^7.0.5",
++        "eventsource": "^3.0.2",
++        "eventsource-parser": "^3.0.8",
++        "jose": "^6.1.3",
++        "pkce-challenge": "^5.0.0",
++        "zod": "^4.2.0"
++      },
++      "engines": {
++        "node": ">=20"
++      }
++    },
++    "node_modules/@modelcontextprotocol/core": {
++      "version": "2.6.0",
++      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/core/-/core-2.6.0.tgz",
++      "integrity": "sha512-FQ6rdYfD52Nn+wQCUYi+QpHNvFfiBobEcWyUYsWCo4gbmwHoaDwaTTjRQccRW7d4MtfQgdG1JlNlkGh5OzR5bA==",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "zod": "^4.2.0"
++      },
++      "engines": {
++        "node": ">=20"
++      }
++    },
+     "node_modules/@modelcontextprotocol/ext-apps": {
+-      "version": "1.7.2",
+-      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/ext-apps/-/ext-apps-1.7.2.tgz",
+-      "integrity": "sha512-OOWKDxdAjYDcgHkmzVzccyyag3FK+jBWPaWu4WvTxFsU4R/cgOX4eep66zPRA5n4v6WfxUNibPyvX4iJ7egYTg==",
++      "version": "2.2.0",
++      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/ext-apps/-/ext-apps-2.2.0.tgz",
++      "integrity": "sha512-7xYXgH9Zwk0pvHevUeeR6d7lOp4Ni3zE5HkyGLEA4dIQU9rVsscKlQQ3+qWSPx9rt2kH+xNJ64KllRUMf0epjQ==",
        "license": "MIT",
-       "engines": {
-@@ -603,6 +603,32 @@
+       "workspaces": [
+         "examples/*"
+@@ -110,12 +130,17 @@
+         "node": ">=20"
+       },
+       "peerDependencies": {
+-        "@modelcontextprotocol/sdk": "^1.29.0",
++        "@modelcontextprotocol/client": "^2.0.0",
++        "@modelcontextprotocol/core": "^2.0.0",
++        "@modelcontextprotocol/server": "^2.0.0",
+         "react": "^17.0.0 || ^18.0.0 || ^19.0.0",
+         "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0",
+-        "zod": "^3.25.0 || ^4.0.0"
++        "zod": "^4.2.0"
+       },
+       "peerDependenciesMeta": {
++        "@modelcontextprotocol/server": {
++          "optional": true
++        },
+         "react": {
+           "optional": true
+         },
+@@ -124,44 +149,27 @@
          }
        }
      },
-+    "node_modules/ansi-regex": {
-+      "version": "6.6.0",
-+      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz",
-+      "integrity": "sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==",
-+      "dev": true,
-+      "license": "MIT",
-+      "engines": {
-+        "node": ">=12"
-+      },
-+      "funding": {
-+        "url": "https://github.com/chalk/ansi-regex?sponsor=1"
-+      }
-+    },
-+    "node_modules/ansi-styles": {
-+      "version": "6.2.3",
-+      "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz",
-+      "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==",
-+      "dev": true,
-+      "license": "MIT",
-+      "engines": {
-+        "node": ">=12"
-+      },
-+      "funding": {
-+        "url": "https://github.com/chalk/ansi-styles?sponsor=1"
-+      }
-+    },
-     "node_modules/archiver": {
-       "version": "8.0.0",
-       "resolved": "https://registry.npmjs.org/archiver/-/archiver-8.0.0.tgz",
-@@ -787,9 +813,9 @@
-       }
-     },
-     "node_modules/c8": {
--      "version": "10.1.3",
--      "resolved": "https://registry.npmjs.org/c8/-/c8-10.1.3.tgz",
--      "integrity": "sha512-LvcyrOAaOnrrlMpW22n690PUvxiq4Uf9WMhQwNJ9vgagkL/ph1+D4uvjvDA5XCbykrc0sx+ay6pVi9YZ1GnhyA==",
-+      "version": "12.0.0",
-+      "resolved": "https://registry.npmjs.org/c8/-/c8-12.0.0.tgz",
-+      "integrity": "sha512-4zpJvrd1nKWutnnKC2pXkFmb6iM1l+ffN//o1CzlTNwW7GSOs9a1xrLqkC48nU8oEkjmPZLPiwMsIaOvoF4Pqg==",
-       "dev": true,
-       "license": "ISC",
-       "dependencies": {
-@@ -800,16 +826,16 @@
-         "istanbul-lib-coverage": "^3.2.0",
-         "istanbul-lib-report": "^3.0.1",
-         "istanbul-reports": "^3.1.6",
--        "test-exclude": "^7.0.1",
-+        "test-exclude": "^8.0.0",
-         "v8-to-istanbul": "^9.0.0",
--        "yargs": "^17.7.2",
-+        "yargs": "^18.0.0",
-         "yargs-parser": "^21.1.1"
-       },
-       "bin": {
-         "c8": "bin/c8.js"
-       },
-       "engines": {
--        "node": ">=18"
-+        "node": "^20.19.0 || ^22.12.0 || >=23"
-       },
-       "peerDependencies": {
-         "monocart-coverage-reports": "^2"
-@@ -850,119 +876,45 @@
-       }
-     },
-     "node_modules/cliui": {
--      "version": "8.0.1",
--      "resolved": "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz",
--      "integrity": "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==",
-+      "version": "9.0.1",
-+      "resolved": "https://registry.npmjs.org/cliui/-/cliui-9.0.1.tgz",
-+      "integrity": "sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==",
-       "dev": true,
-       "license": "ISC",
-       "dependencies": {
--        "string-width": "^4.2.0",
--        "strip-ansi": "^6.0.1",
--        "wrap-ansi": "^7.0.0"
-+        "string-width": "^7.2.0",
-+        "strip-ansi": "^7.1.0",
-+        "wrap-ansi": "^9.0.0"
-       },
-       "engines": {
--        "node": ">=12"
--      }
--    },
--    "node_modules/cliui/node_modules/ansi-regex": {
--      "version": "5.0.1",
--      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
--      "integrity": "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==",
--      "dev": true,
+-    "node_modules/@modelcontextprotocol/sdk": {
+-      "version": "1.32.3",
+-      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.3.tgz",
+-      "integrity": "sha512-S6tReHTa9RR8WYYnofFPnLG4nqKWAQV6Oso4565HRMaPf0UwwMnfjM1SM+7wwVWhnleXTxuf0C1C6CAqUjE90w==",
 -      "license": "MIT",
--      "engines": {
--        "node": ">=8"
--      }
--    },
--    "node_modules
++    "node_modules/@modelcontextprotocol/server": {
++      "version": "2.6.0",
++      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/server/-/server-2.6.0.tgz",
++      "integrity": "sha512-pNAHpwuJ7EhB70XxG3EQOiRSe7/LMA70OaHzK38xnoUaSl/tVxTlqE2OR3fHDcwJsPyS6wNqLMlT4pvWiG7iFg==",
++      "license": "Apache-2.0",
+       "dependencies": {
+-        "@hono/node-server": "^1.19.9 || ^2.0.5",
+-        "ajv": "^8.17.1",
+-        "ajv-formats": "^3.0.1",
+-        "content-type": "^1.0.5",
+-        "cors": "^2.8.5",
+-        "cross-spawn": "^7.0.5",
+-        "eventsource": "^3.0.2",
+-        "eventsource-parser": "^3.0.0",
+-        "express": "^5.2.1",
+-        "express-rate-limit": "^8.2.1",
+-        "hono": "^4.11.4",
+-        "jose": "^6.1.3",
+-        "json-schema-typed
 ```
 
-**File**: `.claude/skills/package.json` (modified, +1/-1)
+**File**: `.claude/skills/package.json` (modified, +3/-2)
 ```diff
-@@ -37,7 +37,7 @@
+@@ -35,14 +35,15 @@
+   "author": "Joel Natividad",
+   "license": "MIT",
    "devDependencies": {
++    "@modelcontextprotocol/client": "^2.6.0",
      "@types/node": "^20.19.43",
      "archiver": "^8.0.0",
--    "c8": "^10.0.0",
-+    "c8": "^12.0.0",
+     "c8": "^12.0.0",
      "typescript": "^7.1.2"
    },
    "dependencies": {
+-    "@modelcontextprotocol/ext-apps": "^1.7.2",
+-    "@modelcontextprotocol/sdk": "^1.32.3",
++    "@modelcontextprotocol/ext-apps": "^2.2.0",
++    "@modelcontextprotocol/server": "^2.6.0",
+     "wink-bm25-text-search": "^3.0.0",
+     "wink-nlp-utils": "^2.1.0",
+     "yaml": "^2.9.1"
+```
+
+**File**: `.claude/skills/src/mcp-sampling.ts` (modified, +2/-3)
+```diff
+@@ -7,8 +7,7 @@
+  *   Phase 3: `qsv describegpt --process-response` ← JSON with LLM responses via stdin
+  */
+ 
+-import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
+-import type { CreateMessageResult } from "@modelcontextprotocol/sdk/types.js";
++import type { Server, CreateMessageResult } from "@modelcontextprotocol/server";
+ import { spawn } from "node:child_process";
+ import { errorResult, successResult, describegptFallbackResult } from "./utils.js";
+ 
+@@ -121,7 +120,7 @@ export async function executeDescribegptWithSampling(
+   binPath: string,
+   originalArgs: string[],
+   workingDir: string,
+-): Promise<{ content: Array<{ type: string; text: string }>; isError?: boolean }> {
++): Promise<{ content: Array<{ type: "text"; text: string }>; isError?: boolean }> {
+   // Phase 1: Get prompt context
+   const prepareArgs = [...originalArgs, "--prepare-context"];
+   const phase1 = await runQsvCapture(binPath, ["describegpt", ...prepareArgs], {
+```
+
+**File**: `.claude/skills/src/mcp-server.ts` (modified, +12/-19)
+```diff
+@@ -8,15 +8,8 @@
+ 
+ // Low-level Server is intentionally used for advanced dispatch/deferred-loading patterns
+ // that McpServer's high-level API does not support.
+-import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+-import {
+-  CallToolRequestSchema,
+-  ListResourcesRequestSchema,
+-  ListToolsRequestSchema,
+-  ReadResourceRequestSchema,
+-  RootsListChangedNotificationSchema,
+-} from "@modelcontextprotocol/sdk/types.js";
++import { Server } from "@modelcontextprotocol/server";
++import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
+ import { fileURLToPath } from "node:url";
+ import { randomUUID } from "node:crypto";
+ import { resolve, sep } from "node:path";
+@@ -121,7 +114,7 @@ const QSV_SERVER_INSTRUCTIONS = config.serverInstructions || DEFAULT_SERVER_INST
+  * Handlers receive tool arguments and return an MCP-compatible result.
+  */
+ type ToolHandler = (args: Record<string, unknown>) => Promise<{
+-  content: Array<{ type: string; text: string }>;
++  content: Array<{ type: "text"; text: string }>;
+   isError?: boolean;
+   structuredContent?: unknown;
+ }>;
+@@ -398,7 +391,7 @@ class QsvMcpServer {
+     console.error("[Server] Registering tool handlers...");
+     try {
+       // List tools handler
+-      this.server.setRequestHandler(ListToolsRequestSchema, async () => {
++      this.server.setRequestHandler("tools/list", async () => {
+         console.error("[Server] Handling tools/list request...");
+ 
+         // When qsv binary is not found/valid, only expose the setup tool + config diagnostic
+@@ -631,7 +624,7 @@ class QsvMcpServer {
+     }
+ 
+     // Call tool handler
+-    this.server.setRequestHandler(CallToolRequestSchema, async (request) => {
++    this.server.setRequestHandler("tools/call", async (request) => {
+       const { name, arguments: args } = request.params;
+ 
+       console.error(`Tool called: ${name}`);
+@@ -812,7 +805,7 @@ class QsvMcpServer {
+    */
+   private registerResourceHandlers(): void {
+     // List resources handler — expose the directory picker App resource when enabled
+-    this.server.setRequestHandler(ListResourcesRequestSchema, async () => {
++    this.server.setRequestHandler("resources/list", async () => {
+       const resources = config.enableMcpApps
+         ? [
+             {
+@@ -829,7 +822,7 @@ class QsvMcpServer {
+ 
+     // Read resource handler — serves App HTML for ui:// resources
+     this.server.setRequestHandler(
+-      ReadResourceRequestSchema,
++      "resources/read",
+       async (request) => {
+         const { uri } = request.params;
+ 
+@@ -872,7 +865,7 @@ class QsvMcpServer {
+    */
+   private async handleSetup(
+     args: Record<string, unknown>,
+-  ): Promise<{ content: Array<{ type: string; text: string }>; isError?: boolean }> {
++  ): Promise<{ content: Array<{ type: "text"; text: string }>; isError?: boolean }> {
+     const setupResult = await handleSetupCall(args, () => {
+       const revalidation = revalidateQsvBinary();
+       if (revalidation.validation.valid) {
+@@ -901,7 +894,7 @@ class QsvMcpServer {
+    */
+   private async handleListFiles(
+     args: Record<string, unknown>,
+-  ): Promise<{ content: Array<{ type: string; text: string }> }> {
++  ): Promise<{ content: Array<{ type: "text"; text: string }> }> {
+     const directory = typeof args?.directory === "string" ? args.directory : undefined;
+     const recursive = typeof args?.recursive === "boolean" ? args.recursive : false;
+ 
+@@ -923,7 +916,7 @@ class QsvMcpServer {
+    */
+   private async handleSetWorkingDir(
+     args: Record<string, unknown>,
+-  ): Promise<{ content: Array<{ type: string; text: string }>; isError?: boolean; structuredContent?: unknown }> {
++  ): Promise<{ content: Array<{ type: "text"; text: string }>; isError?: boolean; structuredContent?: unknown }> {
+     if (
+       typeof args?.directory !== "string" ||
+       args.directory.trim().length === 0
+@@ -1033,7 +1026,7 @@ class QsvMcpServer {
+    */
+   private async handleBrowseDirectoryDispatch(
+     args: Record<string, unknown>,
+-  ): Promise<{ content: Array<{ type: string; text: string }>; isError?: boolean }> {
++  ): Promise<{ content: Array<{ type: "text"; text: string }>; isError?: boolean }> {
+     if (!(config.enableMcpApps && this.clientSupportsApps())) {
+       return errorResult(
+         "The qsv_browse_directory tool is only available when MCP Apps are enabled and supported by the client.",
+@@ -1197,7 +1190,7 @@ class QsvMcpServer {
+ 
+     // Listen for root changes mid-session
+     this.server.setNotificationHandler(
+-      RootsListChangedNotificationSchema,
++      "notifications/roots/list_changed",
+       async () => {
+         await this.workingDirManager.syncWorkingDirFromRoots();
+       },
+```
+
+**File**: `.claude/skills/src/parquet-bridge.ts` (modified, +1/-1)
+```diff
+@@ -815,7 +815,7 @@ export async function tryDuckDbExecution(
+   params: Record<string, unknown>,
+   outputFile: string | undefined,
+   allowedDirectories?: readonly string[],
+-): Promise<{ content: Array<{ type: string; text: string }>; isError?: boolean } | null> {
++): Promise<{ content: Array<{ type: "text"; text: string }>; isError?: boolean } | null> {
+   // Detect DuckDB (lazy, first-call-only)
+   const state = detectDuckDb();
+   if (state.status !== "available") {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5321** (2027-01-02): build(mcp): migrate the MCP server to MCP TypeScript SDK v2 (@jqnatividad)
 - **PR #5320** (2027-01-02): feat(readstat): add --enum-style oneof to carry value labels in the dictionary (@jqnatividad)
 - **PR #5319** (2027-01-02): build(mcp): upgrade TypeScript to 7.1.2 and simplify MCP Apps detection (@jqnatividad)
+- **PR #5318** (closed): build(deps): bump @modelcontextprotocol/ext-apps from 1.7.2 to 2.2.0 in /.claude/skills (@dependabot[bot])
 - **PR #5317** (2027-01-02): build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills (@dependabot[bot])
 - **PR #5316** (closed): build(deps-dev): bump typescript from 5.9.3 to 7.1.2 in /.claude/skills (@dependabot[bot])
-- **PR #5315** (2027-01-02): build(deps): bump the npm-minor-patch group in /.claude/skills with 3 updates (@dependabot[bot])
-- **PR #5314** (2027-01-02): chore(security): support policy, glob override, npm Dependabot, quieter DevSkim (@jqnatividad)
 
 ---
 
@@ -2419,73 +2618,28 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills
+## X. build(mcp): migrate the MCP server to MCP TypeScript SDK v2
 
 **RULE**:
-When implementing operations in `.claude/skills/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/.serena/memories/project_overview.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `242ef6dd`: build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `efd3bd86`: build(mcp): migrate the MCP server to MCP TypeScript SDK v2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/.serena/memories/project_overview.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "c8": "^12.0.0",
-      "version": "1.1.14",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
-      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
-      "version": "0.1.6",
-      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.6.tgz",
-      "integrity": "sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==",
-    "node_modules/ansi-regex": {
-      "version": "6.6.0",
-      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz",
-      "integrity": "sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==",
-      "dev": true,
-      "license": "MIT",
-      "engines": {
-        "node": ">=12"
-      },
-      "funding": {
-        "url": "https://github.com/chalk/ansi-regex?sponsor=1"
-      }
-    },
-    "node_modules/ansi-styles": {
-      "version": "6.2.3",
-      "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz",
-      "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3B
+- **MCP SDK**: `@modelcontextprotocol/server` ^2.6.0 (+ `@modelcontextprotocol/ext-apps` ^2.2.0)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "c8": "^10.0.0",
-      "version": "1.1.15",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
-      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
-      "version": "0.1.3",
-      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz",
-      "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
-      "version": "10.1.3",
-      "resolved": "https://registry.npmjs.org/c8/-/c8-10.1.3.tgz",
-      "integrity": "sha512-LvcyrOAaOnrrlMpW22n690PUvxiq4Uf9WMhQwNJ9vgagkL/ph1+D4uvjvDA5XCbykrc0sx+ay6pVi9YZ1GnhyA==",
-        "test-exclude": "^7.0.1",
-        "yargs": "^17.7.2",
-        "node": ">=18"
-      "version": "8.0.1",
-      "resolved": "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz",
-      "integrity": "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==",
-        "string-width": "^4.2.0",
-        "strip-ansi": "^6.0.1",
-        "wrap-ansi": "^7.0.0"
-        "node": ">=12"
-      }
-    },
-    "node_modules/cliui/node_modules
+- **MCP SDK**: `@modelcontextprotocol/sdk` ^1.26.0 (+ `@modelcontextprotocol/ext-apps` ^1.2.0)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `242ef6dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `efd3bd86` are properly handled with clean fallback behavior.

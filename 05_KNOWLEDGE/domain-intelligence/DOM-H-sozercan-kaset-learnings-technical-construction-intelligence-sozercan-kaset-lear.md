@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T17:01:15.100Z",
+  "timestamp": "2027-01-02T18:04:03.663Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sozercan-kaset-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sozercan-kaset-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T17:01:15.100Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T18:04:03.663Z`  
 > **Learning ID**: `LEARN-EVO-sozercan-kaset-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sozercan-kaset-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source**: github ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
-> **Source Version**: `ea5acca5`  
+> **Source Version**: `f5bb7ca6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T17:00:58.548Z  
+> **Timestamp**: 2027-01-02T18:03:46.743Z  
 > **Learning ID**: `learn-github-sozercan-kaset`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T17:00:58.367Z  
+> **Harvest Timestamp**: 2027-01-02T18:03:46.737Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 📼 The missing YouTube and YouTube Music macOS app
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2784 stars
+- **Stars / Engagement**: 2800 stars
 
 ---
 
@@ -78,7 +78,7 @@ enum Queue {
         "tabbedRenderer", "tabs", "text", "title", "videoId", "watchNextTabbedResultsRenderer",
     ]
 
-    static func probe(videoID: String, playlistID: String?, settings: Settings) async {
+    static func probe(videoID: String, playlistID: String?, settings: Settings) async -> Bool {
         let body: [String: JSON] = [
             "videoId": .string(videoID), "playlistId": .string(playlistID ?? "RDAMVM" + videoID), "enablePersistentPlaylistPanel": true,
             "isAudioOnly": true, "tunerSettingValue": "AUTOMIX_SETTING_NORMAL",
@@ -89,11 +89,13 @@ enum Queue {
         do {
             let api = try await InnerTube.connect(settings, cookies: credentials?.cookies ?? [])
             let (json, status) = try await api.json("next", body, auth: credentials)
-            print("✅ HTTP \(status)")
-            guard ![401, 403].contains(status) else { return print("❌ Authentication required") }
+            print("\(HTTP.icon(status)) HTTP \(status)")
+            guard ![401, 403].contains(status) else {
+                print("❌ Authentication required")
+                return false
+            }
             print(Self.summary(json, seed: videoID))
-            guard settings.verbose || settings.output != nil else { return }
-            let sanitized = try Self.sanitized(json).data(pretty: true)
+            let sanitized = try settings.verbose || settings.output != nil ? Self.sanitized(json).data(pretty: true) : Data()
             if settings.verbose {
                 print("\n📄 Sanitized response (scalar values and unknown keys redacted):\n" + String(decoding: sanitized, as: UTF8.self))
             }
@@ -101,8 +103,10 @@ enum Queue {
                 try PrivateFile.write(sanitized, to: output)
                 print("\n💾 Saved sanitized response to: \(output)")
             }
+            return HTTP.isSuccess(status)
         } catch {
             print("❌ Queue probe failed (error code: \((error as NSError).code))")
+            return false
         }
     }
 
@@ -677,6 +681,7 @@ final class MusicQueueEditor {
         let owner = player.queueEntryIDOwningCurrentPlayback
         self.commit { queue in
             player.shuffleMode = mode
+            queue.excludesSuggestions = false
             if previous == .smart {
                 player.queueLoader.resetSmartShuffle()
                 queue = queue.strippingSuggestions(keeping: owner)
@@ -821,6 +826,7 @@ final class MusicQueueLoader {
     private(set) var isApplyingSmartShuffle = false
     @ObservationIgnored var mix: Mix?
     @ObservationIgnored private(set) var isQueueLoading = false
+    @ObservationIgnored private var pendingAdvance: (source: UUID, intent: MusicPlaybackIntent)?
     @ObservationIgnored private unowned let player: PlayerService
     @ObservationIgnored private var mixTask: Task<Bool, Never>?
     @ObservationIgnored private var smartTask: Task<Void, Never>?
@@ -836,7 +842,20 @@ final class MusicQueueLoader {
         self.mixTask = nil
         self.mix = nil
         self.isQueueLoading = false
+        self.cancelPendingAdvance()
         self.resetSmartShuffle()
+    }
+
+    func cancelPendingAdvance() {
+        self.pendingAdvance = nil
+    }
+
+    func endQueue(continuingWhenSongsArrive continues: Bool) {
+        let source = self.player.queueEntryIDOwningCurrentPlayback
+        let hadEnded = self.player.state == .ended
+        self.player.transport.markEnded()
+        guard continues || !hadEnded else { return }
+        self.pendingAdvance = continues && self.isQueueLoading ? source.map { ($0, self.player.currentMusicPlaybackIntent) } : nil
     }
 
     func resetSmartShuffle() {
@@ -890,16 +909,18 @@ final class MusicQueueLoader {
         if !self.isQueueLoading {
             self.player.session.saveSoon()
         }
+        self.continueEndedQueue()
     }
 
-    func endQueueLoading(_ token: UUID) async {
+    func endQueueLoading(_ token: UUID, reshuffling: Bool = true) async {
         guard self.isCurrentQueueLoad(token), self.isQueueLoading else { return }
         self.isQueueLoading = false
+        self.cancelPendingAdvance()
         self.resetSmartShuffle()
         let owner = self.player.queueEntryIDOwningCurrentPlayback
         self.player.queueEditor.commit(recordingUndo: false) { queue in
             queue = queue.strippingSuggestions(keeping: owner)
-            if self.player.shuffleEnabled {
+            if reshuffling, self.player.shuffleEnabled {
                 queue.shuffle(rememberingOrder: false)
             }
         }
@@ -1016,30 +1037,7 @@ final class MusicQueueLoader {
     }
 
     func scheduleSmartFill() {
-        Task { [player = self.player] in await player.queueLoader.fillSmartWindow() }
-    }
-
-    func fillSmartWindow() async {
-        let player = self.player
-        guard player.shuffleMode == .smart, player.ytMusicClient != nil, !self.isQueueLoading,
-              player.smartShuffleConfig().isEnabled
-        else { return }
-        if let smartTask {
-            await smartTask.value
-            return
-        }
-        let task = Task { [player = self.player] in await player.queueLoader.performSmartFill() }
-        self.smartTask = task
-        self.isApplyingSmartShuffle = true
-        await task.value
-        if self.smartTask == task {
-            self.smartTask = nil
-            self.isApplyingSmartShuffle = false
-        }
-    }
-}
-
-privat
+        Task { [player = self
 ```
 
 
@@ -1069,396 +1067,795 @@ privat
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58a4a7ff` (2026-12-23)
-**Commit Message**: perf(player): stop long queues and playlists from blocking the UI (#719)
+### Incident Patch 1: `41a9f97d` (2026-12-30)
+**Commit Message**: fix(api-explorer): report failures through exit status (#762)
 
 Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
-**File**: `Sources/Kaset/Services/Player/CurrentTrackLibrary.swift` (modified, +2/-2)
+**File**: `.github/workflows/api-explorer.yml` (modified, +12/-5)
 ```diff
-@@ -208,7 +208,7 @@ final class CurrentTrackLibrary {
-             }
-         }
-         player.transport.syncVideoRecording()
--        player.session.save()
-+        player.session.saveSoon()
-         return fetched
-     }
+@@ -9,18 +9,25 @@ on:
+     branches: [main]
+     paths:
+       - "Sources/APIExplorer/**"
++      - "Sources/MusicStream/**"
++      - "Sources/YouTubeAskCore/**"
+       - "Package.swift"
+       - "Package.resolved"
+       - ".github/workflows/api-explorer.yml"
+   pull_request:
+     branches: [main]
+     paths:
+       - "Sources/APIExplorer/**"
++      - "Sources/MusicStream/**"
++      - "Sources/YouTubeAskCore/**"
+       - "Package.swift"
+       - "Package.resolved"
+       - ".github/workflows/api-explorer.yml"
+   workflow_dispatch:
  
-@@ -324,6 +324,6 @@ private extension CurrentTrackLibrary {
-             updated.feedbackTokens = tokens
-             return updated
-         }
--        player.session.save()
-+        player.session.saveSoon()
-     }
- }
-```
-
-**File**: `Sources/Kaset/Services/Player/MusicQueueEditor.swift` (modified, +1/-1)
-```diff
-@@ -179,7 +179,7 @@ final class MusicQueueEditor {
-     func didMutate() {
-         self.player.webSync.syncInjection()
-         self.player.enricher.queueDidChange()
--        self.player.session.save()
-+        self.player.session.saveSoon()
-     }
- 
-     private func push(_ snapshot: Snapshot) {
-```
-
-**File**: `Sources/Kaset/Services/Player/MusicQueueLoader.swift` (modified, +2/-2)
-```diff
-@@ -85,7 +85,7 @@ final class MusicQueueLoader {
-         }
-         self.player.nativeAudio?.prepareNext()
-         if !self.isQueueLoading {
--            self.player.session.save()
-+            self.player.session.saveSoon()
-         }
-     }
- 
-@@ -289,7 +289,7 @@ private extension MusicQueueLoader {
-             guard self.isSmartFillActive else { break }
-             self.insertSuggestions(candidates, after: seed, burst: max(1, config.burst))
-         }
--        self.player.session.save()
-+        self.player.session.saveSoon()
-     }
- 
-     func nextSmartSeed(config: SmartShuffle.Config, failedSeeds: Set<String>) -> QueueEntry? {
-```
-
-**File**: `Sources/Kaset/Services/Player/MusicTransport.swift` (modified, +3/-3)
-```diff
-@@ -202,7 +202,7 @@ final class MusicTransport {
-             return
-         }
-         player.progress = time
--        player.session.save()
-+        player.session.saveSoon()
-     }
- 
-     func setVolume(_ value: Double) {
-@@ -273,7 +273,7 @@ extension MusicTransport {
-         player.state = .ended
-         player.progress = player.duration
-         player.output.pause()
--        player.session.save()
-+        player.session.saveSoon()
-     }
- 
-     func stop() {
-@@ -394,6 +394,6 @@ private extension MusicTransport {
-                 await player.library.fetchSongMetadata(videoId: videoId)
-             }
-         }
--        player.session.save()
-+        player.session.saveSoon()
-     }
- }
-```
-
-**File**: `Sources/Kaset/Services/Player/PersistedPlaybackSession.swift` (modified, +21/-1)
-```diff
-@@ -40,7 +40,8 @@ struct PersistedPlaybackSession: Codable, Hashable {
-         self.preShuffleQueue = songs(original)
-         self.preShuffleEntrySources = original.map(\.source)
-         self.preShuffleActiveIndex = currentID.flatMap { id in original.firstIndex { $0.id == id } }
--        self.preShuffleEntryIndices = original.compactMap { queue.index(of: $0.id) }
-+        let indices = Dictionary(queue.entries.enumerated().map { ($1.id, $0) }) { first, _ in first }
-+        self.preShuffleEntryIndices = original.compactMap { indices[$0.id] }
-     }
- 
-     init(from decoder: Decoder) throws {
-@@ -90,3 +91,22 @@ struct PersistedPlaybackSession: Codable, Hashable {
-         }
-     }
- }
++permissions:
++  contents: read
 +
-+extension PersistedPlaybackSession {
-+    struct Encoded {
-+        let session: Data
-+        let queue: Data
+ jobs:
+   build_and_smoke_test:
+     name: Build and smoke-test API Explorer
+@@ -55,7 +62,7 @@ jobs:
+           set -euo pipefail
+           OUT=$(swift run -c release -q api-explorer list)
+           echo "$OUT"
+-          echo "$OUT" | grep -q "FEmusic_home" \
++          grep -q "FEmusic_home" <<< "$OUT" \
+             || { echo "ERROR: 'list' output missing FEmusic_home"; exit 1; }
+ 
+       - name: Smoke-test - auth status (offline, expect 'not authenticated')
+@@ -73,11 +80,11 @@ jobs:
+           OUT=$(run_browse) || { sleep 5; OUT=$(run_browse); }
+           echo "$OUT"
+ 
+-          echo "$OUT" | grep -q "HTTP 200" \
++          grep -q "HTTP 200" <<< "$OUT" \
+             || { echo "ERROR: expected 'HTTP 200' from FEmusic_home"; exit 1; }
+-          echo "$OUT" | grep -q "singleColumnBrowseResultsRenderer" \
++          grep -q "singleColumnBrowseResultsRenderer" <<< "$OUT" \
+             || { echo "ERROR: expected 'singleColumnBrowseResultsRenderer' in response"; exit 1; }
+-          echo "$OUT" | grep -q "Tab 0:" \
++          grep -q "Tab 0:" <<< "$OUT" \
+             || { echo "ERROR: expected at least one tab in FEmusic_home response"; exit 1; }
+ 
+       - name: Smoke-test - browse FEmusic_charts (unauthenticated)
+@@ -88,5 +95,5 @@ jobs:
+           }
+           OUT=$(run_browse) || { sleep 5; OUT=$(run_browse); }
+           echo "$OUT"
+-          echo "$OUT" | grep -q "HTTP 200" \
++          grep -q "HTTP 200" <<< "$OUT" \
+             || { echo "ERROR: expected 'HTTP 200' from FEmusic_charts"; exit 1; }
+```
+
+**File**: `Sources/APIExplorer/Accounts.swift` (modified, +7/-2)
+```diff
+@@ -72,8 +72,13 @@ enum Accounts {
+     static func status(_ settings: Settings) {
+         print("🔐 Authentication Status\n========================\n")
+         guard let credentials = settings.credentials else {
+-            print("❌ No cookies found\n\nTo enable authenticated API access:\n  1. Run the Kaset app\n  2. Sign in to YouTube Music")
+-            return print("  3. The app will save cookies to ~/Library/Application Support/Kaset/\n  4. Run this tool again")
++            print("❌ No cookies found\n\nTo enable authenticated API access:\n  1. Run a debug build of Kaset\n  2. Sign in to YouTube Music")
++            return print("""
++              3. The app will save cookies to one of:
++                 Packaged: ~/Library/Containers/com.sertacozercan.Kaset.debug/Data/Library/Application Support/Kaset/
++                 Unpackaged: ~/Library/Application Support/Kaset/
++              4. Run this tool again
++            """)
+         }
+         let matching = credentials.matching
+         print("✅ Found \(credentials.cookies.count) cookies in app backup\n✅ \(matching.count) cookies match \(settings.target.host) domain\n")
+```
+
+**File**: `Sources/APIExplorer/AudioProbe.swift` (modified, +1/-1)
+```diff
+@@ -46,7 +46,7 @@ enum AudioProbe {
+             let urls = ["videostatsPlaybackUrl", "videostatsWatchtimeUrl"].map { URL(string: tracking[$0, "baseUrl"].string ?? "") }
+             let hosts = urls.map { $0?.host ?? "missing" }
+             let schedule = tracking["videostatsScheduledFlushWalltimeSeconds"].array.compactMap(\.int)
+-            let session = try DiscoveryAudit(response: json, request: player.request).session
++            let session = DiscoveryAudit(response: json, request: player.request).session
+             Self.write("Server session: \(session)")
+             Self.write("Signature timestamp \(player.script.timestamp); playback \(hosts[0]); watch time \(hosts[1])")
+             Self.write("Reports at \(schedule) s, then every \(tracking["videostatsDefaultFlushIntervalSeconds"].int ?? 0) s.")
+```
+
+**File**: `Sources/APIExplorer/CLI.swift` (modified, +14/-9)
+```diff
+@@ -73,13 +73,16 @@ enum CLI {
+                 break
+             }
+             guard let flag = Flag.table[argument] else {
++                guard !argument.hasPrefix("--") || argument == "--help" else {
++                    throw UsageError("Unknown option", "   Run 'swift run api-explorer help' for usage, or put -- before literal arguments")
++                }
+                 options.positional.append(argument)
+                 continue
+             }
+             let value = index < arguments.endIndex ? arguments[index] : nil
+             index += try flag.apply(value, &options)
+         }
+-        guard let name = options.positional.first else { return (.help, options) }
++        guard let name = options.positional.first, !Self.asksForHelp(arguments) else { return (.help, options) }
+         if let violation = CommandTable.rules.first(where: { $0.violated(name, options) }) {
+             throw UsageError(violation.message)
+         }
+@@ -91,6 +94,10 @@ enum CLI {
+         return try (spec.make(arguments, options), options)
+     }
+ 
++    private static func asksForHelp(_ arguments: [String]) -> Bool {
++        arguments.prefix { $0 != "--" }.contains { ["-h", "--help"].contains($0) }
 +    }
 +
-+    func encoded() -> Encoded? {
-+        let encoder = JSONEncoder()
-+        encoder.outputFormatting = [.sortedKeys]
-+        guard let session = try? encoder.encode(self), let queue = try? encoder.encode(self.queue) else { return nil }
-+        return Encoded(session: session, queue: queue)
+     static func execute(_ command: Command, _ options: Options) async -> Bool {
+         let settings = options.settings
+         switch command {
+@@ -99,7 +106,7 @@ enum CLI {
+         case .auth: Accounts.status(settings)
+         case .accounts: await Accounts.slots(settings)
+         case .brandAccounts: await Accounts.brands(settings)
+-        case let .browse(id, params): await Commands.browse(id, params: params, settings: settings)
++        case let .browse(id, params): return await Commands.browse(id, params: params, settings: settings)
+         case let .action(endpoint, body): return await Self.request(endpoint, body, wire: false, options)
+         case let .wire(endpoint, body): return await Self.request(endpoint, body, wire: true, options)
+         case .discoverHelp: print(Discovery.help())
+@@ -117,11 +124,11 @@ enum CLI {
+                 print("⚠️ --output is ignored by search-audit; use 'action search' to save raw JSON")
+             }
+             await SearchProbe.run(query, settings: settings)
+-        case let .continuation(token, endpoint): await Commands.continuation(token, endpoint: endpoint, settings: settings)
++        case let .continuation(token, endpoint): return await Commands.continuation(token, endpoint: endpoint, settings: settings)
+         case let .audioProbe(videoID, source): return await AudioProbe.run(videoID, source: source, settings: settings)
+         case let .playReportProbe(videoID, send): return await AudioProbe.playReport(videoID, settings: settings, send: send)
+-        case let .queueProbe(videoID, playlistID): await Queue.probe(videoID: videoID, playlistID: playlistID, settings: settings)
+-        case let .analyzeFile(path): Commands.analyzeFile(path)
++        case let .queueProbe(videoID, playlistID): return await Queue.probe(videoID: videoID, playlistID: playlistID, settings: settings)
++        case let .analyzeFile(path): return Commands.analyzeFile(path)
+         case let .ytcfg(page): await SessionProbe.ytcfg(page, settings: settings)
+         case let .signinProbe(brand, authUser, next): await SessionProbe.signin(brand: brand, authUser: authUser, next: next, settings: settings)
+         case let .signinProbeReal(next): await SessionProbe.signinReal(next: next, settings: settings)
+@@ -140,11 +147,9 @@ enum CLI {
+             }
+             let body = try PrivateFile.requestBody(inline: inline, file: options.bodyFile)
+             if wire || endpoint == "next" {
+-                await Commands.wire(endpoint, body: body, settings: options.settings)
+-            } else {
+-                await Commands.action(endpoint, body: body, settings: options.settings)
++                return await Commands.wire(endpoint, body: body, settings: options.settings)
+             }
+-            return true
++            return await Commands.action(endpoint, body: body, settings: options.settings)
+         } catch {
+             print("❌ \(error.localizedDescription)")
+             return false
+```
+
+**File**: `Sources/APIExplorer/CLITables.swift` (modified, +6/-3)
+```diff
+@@ -143,7 +143,7 @@ enum CommandTable {
+         "ask-video-free-text-test": CommandSpec(
+             1 ... 1, UsageError("Usage: ask-video-free-text-test <videoId> --confirm-live-ai --prompt-file <chmod-600-path|->"), make: Self.freeText
+         ),
+-        "search-audit": CommandSpec(1 ... .max, UsageError("Usage: search-audit <query>", "   Example: search-audit \"ambient electronic mix\"")) {
++        "search-audit": CommandSpec(1 ... 1, UsageError("Usage: search-audit <query>", "   Example: search-audit \"ambient electronic mix\"")) {
+             .searchAudit(query: $0[0])
+         },
+         "continuation": CommandSpec(1 ... .max, UsageError(
+@@ -170,8 +170,11 @@ enum CommandTable {
+         )) { .queueProbe(videoID: $0[0], playlistID: $0.at(1)) },
+         "analyze-file": CommandSpec(1 ... .max, UsageError("Usage: analyze-file <path>")) { .analyzeFile(path: $0[0]) },
+         "ytcfg": CommandSpec(0 ... .max, UsageError("")) { .ytcfg(page: $0.at(0)) },
+-        "signin-probe": CommandSpec(1 ... .max, UsageError("Usage: signin-probe <brandId> [authuserIndex] [nextWatchURL]")) {
+-            .signinProbe(brand: $0[0], authUser: $0.at(1).flatMap { Int($0) } ?? 0, next: $0.at(2))
++        "signin-probe": CommandSpec(1 ... .max, UsageError("Usage: signin-probe <brandId> [authuserIndex] [nextWatchURL]")) { arguments, _ throws(UsageError) in
++            guard let authUser = Int(arguments.at(1) ?? "0"), authUser >= 0 else {
++                throw UsageError("signin-probe authuserIndex must be a nonnegative integer")
++            }
++            return .signinProbe(brand: arguments[0], authUser: authUser, next: arguments.at(2))
+         },
+         "signin-probe-real": CommandSpec(0 ... .max, UsageError("")) { .signinProbeReal(next: $0.at(0)) },
+     ]
+```
+
+**File**: `Sources/APIExplorer/Commands.swift` (modified, +22/-13)
+```diff
+@@ -38,25 +38,25 @@ enum Commands {
+         !settings.guest && (self.authActions.contains(endpoint) || (settings.target == .youtube && settings.usableCredentials != nil))
+     }
+ 
+-    static func browse(_ browseID: String, params: String?, settings: Settings) async {
++    static func browse(_ browseID: String, params: String?, settings: Settings) async -> Bool {
+         let auth = Self.browseNeedsAuth(browseID, settings: settings)
+         print("\(auth ? "🔐" : "🌐") Exploring browse endpoint: \(browseID)")
+         params.map { print("   Params: \($0)") }
+         Self.authLine(auth, settings: settings)
+         var body: [String: JSON] = ["browseId": .string(browseID)]
+         body["params"] = params.map(JSON.string)
+-        await Self.run(Probe(endpoint: "browse", body: body, authenticated: auth), settings: settings)
++        return await Self.run(Probe(endpoint: "browse", body: body, authenticated: auth), settings: settings)
+     }
+ 
+-    static func action(_ endpoint: String, body: [String: JSON], settings: Settings) async {
++    static func action(_ endpoint: String, body: [String: JSON], settings: Settings) async -> Bool {
+         let auth = Self.actionNeedsAuth(endpoint, settings: settings)
+         print("\(auth ? "🔐" : "🌐") Exploring action endpoint: \(endpoint)")
+         Self.authLine(auth, settings: settings)
+         let search: SearchAudit.Context = endpoint == "search" && settings.target == .music ? .firstPage : .automatic
+-        await Self.run(Probe(endpoint: endpoint, body: body, authenticated: auth, search: search), settings: settings)
++        return await Self.run(Probe(endpoint: endpoint, body: body, authenticated: auth, search: search), settings: settings)
+     }
+ 
+-    static func continuation(_ token: String, endpoint: String, settings: Settings) async {
++    static func continuation(_ token: String, endpoint: String, settings: Settings) async -> Bool {
+         print("🔄 Exploring continuation request\n   Token: present (value hidden)\n   Endpoint: \(endpoint)\n")
+         var body: [String: JSON] = ["continuation": .string(token)]
+         if endpoint == "next" {
+@@ -67,7 +67,7 @@ enum Commands {
+             endpoint: endpoint, body: body, authenticated: settings.usableCredentials != nil, search: search, signInHint: false,
+             analysis: Self.continuationAnalysis
+         )
+-        await Self.run(probe, settings: settings)
++        return await Self.run(probe, settings: settings)
+     }
+ 
+     private static func authLine(_ needed: Bool, settings: Settings) {
+@@ -77,16 +77,16 @@ enum Commands {
+         print()
+     }
+ 
+-    static func run(_ probe: Probe, settings: Settings) async {
++    static func run(_ probe: Probe, settings: Settings) async -> Bool {
+         let credentials = probe.authenticated ? settings.credentials : nil
+         do {
+             let api = try await InnerTube.connect(settings, cookies: credentials?.cookies ?? [])
+             let (json, status) = try await api.json(probe.endpoint, probe.body, auth: credentials)
+             if [401, 403].contains(status) {
+-                print("❌ HTTP \(status) - Authentication required")
+-                return probe.signInHint ? print("   Run the Kaset app and sign in, then try again.") : ()
++                print("❌ HTTP \(status) - Authentication required" + (probe.signInHint ? "\n   Run the Kaset app and sign in, then try again." : ""))
++                return false
+             }
+-            print("✅ HTTP \(status)\n\n" + ResponseSummary.live(json, verbose: settings.verbose, target: settings.target, search: probe.search))
++            print("\(HTTP.icon(status)) HTTP \(status)\n\n" + ResponseSummary.live(json, verbose: settings.verbose, target: settings.target, search: probe.search))
+             probe.analysis.map { print($0(json)) }
+             let pretty = try json.data(pretty: true)
+             if settings.verbose {
+@@ -96,8 +96,10 @@ enum Commands {
+                 try PrivateFile.write(pretty, to: output)
+                 print("\n💾 Saved with owner-only permissions: \(output)")
+             }
++            return HTTP.isSuccess(status)
+         } catch {
+             print("❌ Error: \(error.localizedDescription)")
++            return false
+         }
+     }
+ 
+@@ -131,7 +133,7 @@ enum Commands {
+         return lines.joined(separator: "\n")
+     }
+ 
+-    static func wire(_ endpoint: String, body: [String: JSON], settings: Settings) async {
++    static func wire(_ endpoint: String, body: [String: JSON], settings: Settings) async -> Bool {
+         let auth = Self.actionNeedsAuth(endpoint, settings: settings)
+         let credentials = auth ? settings.credentials : nil
+         print("\(auth ? "🔐" : "🌐") Inspecting wire response: \(endpoint)")
+@@ -151,20 +153,27 @@ enum Commands {
+                 print("\n💾 Saved raw response with owner-only permissions: \(output)")
+                 print("   ⚠️ Treat this file as sensitive; it may contain personalized or opaque data.")
+          
+```
+
+**File**: `Sources/APIExplorer/HTTP.swift` (modified, +9/-1)
+```diff
+@@ -23,7 +23,7 @@ struct WireResponse: Sendable {
+     let url: URL?
+ 
+     var succeeded: Bool {
+-        (200 ... 299).contains(self.status)
++        HTTP.isSuccess(self.status)
+     }
+ 
+     var mediaType: String? {
+@@ -46,6 +46,14 @@ enum HTTP {
+         case follow
+     }
+ 
++    static func isSuccess(_ status: Int) -> Bool {
++        (200 ... 299).contains(status)
 +    }
 +
-+    @concurrent
-+    func encodedInBackground() async -> Encoded? {
-+        Task.isCancelled ? nil : self.encoded()
++    static func icon(_ status: Int) -> String {
++        self.isSuccess(status) ? "✅" : "❌"
++    }
++
+     static func get(
+         _ url: URL, cookies: [HTTPCookie] = [], timeout: TimeInterval = 60,
+         limit: Int = 24 * 1_048_576, redirects: Redirects = .sameOrigin
+```
+
+**File**: `Sources/APIExplorer/Queue.swift` (modified, +9/-5)
+```diff
+@@ -9,7 +9,7 @@ enum Queue {
+         "tabbedRenderer", "tabs", "text", "title", "videoId", "watchNextTabbedResultsRenderer",
+     ]
+ 
+-    static func probe(videoID: String, playlistID: String?, settings: Settings) async {
++    static func probe(videoID: String, playlistID: String?, settings: Settings) async -> Bool {
+         let body: [String: JSON] = [
+             "videoId": .string(videoID), "playlistId": .string(playlistID ?? "RDAMVM" + videoID), "enablePersistentPlaylistPanel": true,
+             "isAudioOnly": true, "tunerSettingValue": "AUTOMIX_SETTING_NORMAL",
+@@ -20,20 +20,24 @@ enum Queue {
+         do {
+             let api = try await InnerTube.connect(settings, cookies: credentials?.cookies ?? [])
+             let (json, status) = try await api.json("next", body, auth: credentials)
+-            print("✅ HTTP \(status)")
+-            guard ![401, 403].contains(status) else { return print("❌ Authentication required") }
++            print("\(HTTP.icon(status)) HTTP \(status)")
++            guard ![401, 403].contains(status) else {
++                print("❌ Authentication required")
++                return false
++            }
+             print(Self.summary(json, seed: videoID))
+-            guard settings.verbose || settings.output != nil else { return }
+-            let sanitized = try Self.sanitized(json).data(pretty: true)
++            let sanitized = try settings.verbose || settings.output != nil ? Self.sanitized(json).data(pretty: true) : Data()
+             if settings.verbose {
+                 print("\n📄 Sanitized response (scalar values and unknown keys redacted):\n" + String(decoding: sanitized, as: UTF8.self))
+             }
+             if let output = settings.output {
+                 try PrivateFile.write(sanitized, to: output)
+                 print("\n💾 Saved sanitized response to: \(output)")
+             }
++            return HTTP.isSuccess(status)
+         } catch {
+             print("❌ Queue probe failed (error code: \((error as NSError).code))")
++            return false
+         }
+     }
+ 
+```
+
+---
+
+### Incident Patch 2: `f5bb7ca6` (2027-01-02)
+**Commit Message**: fix(sidebar): move the account picker back to the bottom (#775)
+
+Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
+
+**File**: `Sources/Kaset/Views/SharedViews/SidebarFooterView.swift` (modified, +7/-4)
+```diff
+@@ -4,11 +4,14 @@ struct SidebarFooterView: View {
+     @State private var settings = SettingsManager.shared
+ 
+     var body: some View {
+-        if self.settings.appExperience.showsSourceToggle {
+-            SourceToggleView()
+-                .padding(.horizontal, SidebarMetrics.gap)
+-                .padding(.bottom, 8)
++        VStack(spacing: 8) {
++            SidebarProfileView()
++            if self.settings.appExperience.showsSourceToggle {
++                SourceToggleView()
++            }
+         }
++        .padding(.horizontal, SidebarMetrics.gap)
++        .padding(.bottom, 8)
+     }
+ }
+ 
+```
+
+**File**: `Sources/Kaset/Views/Sidebar.swift` (modified, +0/-1)
+```diff
+@@ -10,7 +10,6 @@ struct Sidebar: View {
+ 
+     var body: some View {
+         List {
+-            SidebarProfileView()
+             self.rows([.search, .home])
+             CollapsibleSidebarSection(section: .discover) {
+                 self.rows([.explore, .charts, .moodsAndGenres, .newReleases])
+```
+
+**File**: `Sources/Kaset/Views/SidebarProfileView.swift` (modified, +8/-12)
+```diff
+@@ -7,17 +7,13 @@ struct SidebarProfileView: View {
+     @State private var showingAccountSwitcher = false
+ 
+     var body: some View {
+-        Group {
+-            if self.authService.hasPersonalAccount {
+-                self.loggedInContent
+-            } else if self.authService.state.isLoggedIn {
+-                self.loggedInGuestContent
+-            } else {
+-                self.loggedOutContent
+-            }
++        if self.authService.hasPersonalAccount {
++            self.loggedInContent
++        } else if self.authService.state.isLoggedIn {
++            self.loggedInGuestContent
++        } else {
++            self.loggedOutContent
+         }
+-        .padding(.bottom, SidebarMetrics.gap)
+-        .sidebarListRow()
+     }
+ 
+     @ViewBuilder
+@@ -38,7 +34,7 @@ struct SidebarProfileView: View {
+             .accessibilityIdentifier(AccessibilityID.SidebarProfile.profileButton)
+             .accessibilityLabel(self.profileAccessibilityLabel(for: account))
+             .accessibilityHint(String(localized: "Double-tap to switch accounts or guest mode"))
+-            .popover(isPresented: self.$showingAccountSwitcher, arrowEdge: .bottom) {
++            .popover(isPresented: self.$showingAccountSwitcher, arrowEdge: .top) {
+                 AccountSwitcherPopover()
+                     .environment(self.authService)
+                     .environment(self.accountService)
+@@ -102,7 +98,7 @@ struct SidebarProfileView: View {
+         .buttonStyle(SidebarPressStyle())
+         .accessibilityIdentifier(AccessibilityID.SidebarProfile.profileButton)
+         .accessibilityLabel(String(localized: "Guest mode. Switch back to your account."))
+-        .popover(isPresented: self.$showingAccountSwitcher, arrowEdge: .bottom) {
++        .popover(isPresented: self.$showingAccountSwitcher, arrowEdge: .top) {
+             AccountSwitcherPopover()
+                 .environment(self.authService)
+                 .environment(self.accountService)
+```
+
+**File**: `Sources/Kaset/Views/YouTube/YouTubeSidebar.swift` (modified, +0/-1)
+```diff
+@@ -8,7 +8,6 @@ struct YouTubeSidebar: View {
+ 
+     var body: some View {
+         List {
+-            SidebarProfileView()
+             self.row(for: .search)
+             self.row(for: .home)
+             if self.hasPersonalAccount {
+```
+
+**File**: `docs/adr/0061-sidebar-style.md` (modified, +3/-3)
+```diff
+@@ -18,11 +18,11 @@ dotMD builds its sidebar from a `ScrollView`. Kaset cannot do the same without l
+ 
+ **Section headers are rows.** A `List` section header merges its controls into one accessibility element, which hides the Create Playlist button from VoiceOver. `List` sections also add spacing that cannot be changed on macOS. The sidebar is therefore one flat list with header rows and 12 pt between groups. A header has the header trait and reports Expanded or Collapsed. Collapsed sections are saved per source.
+ 
+-**Profile.** The profile is the first row of the list, above Search. It has no surface or hover fill, and its avatar is as tall as the name and handle together and starts at the same edge as the row icons. The loading, error, and guest states share its layout, guest and error captions wrap to two lines, and the error state is a button, so the keyboard can reach it.
++**Profile.** The profile sits in the footer, above the source switcher, so it stays visible while the list scrolls, and its account menu opens upward. It was briefly the first row of the list, above Search; that was reverted to keep the account switcher where people expect it. It has no surface or hover fill, and its avatar is as tall as the name and handle together and starts at the same edge as the row icons. The loading, error, and guest states share its layout, guest and error captions wrap to two lines, and the error state is a button, so the keyboard can reach it.
+ 
+-**Source switcher.** The Music/YouTube switcher stays at the bottom, on a plain fill with a hairline border, so glass is never drawn on glass. The fill is darker than the sidebar, except in light mode when the Color Match `surface` color is darker than its `base`: there the fill is lighter, so the selection still stands out. Increase Contrast makes the border solid. `MainWindow` places one switcher below both sidebars. With one per sidebar, changing the source cross-faded two copies, and a label slid in with the selection. Only the glass selection moves now. The unselected segment and the profile subtitle use the theme's `tertiary` color, or the system secondary style without a theme.
++**Source switcher.** The Music/YouTube switcher stays at the bottom, on a plain fill with a hairline border, so glass is never drawn on glass. The fill is darker than the sidebar, except in light mode when the Color Match `surface` color is darker than its `base`: there the fill is lighter, so the selection still stands out. Increase Contrast makes the border solid. `MainWindow` places one footer, with the profile and the switcher, below both sidebars. With one switcher per sidebar, changing the source cross-faded two copies, and a label slid in with the selection. Only the glass selection moves now. The unselected segment and the profile subtitle use the theme's `tertiary` color, or the system secondary style without a theme.
+ 
+-**Footer fade.** The list fades out above the switcher through a mask, applied before the sidebar material so the material still reaches behind the footer. Extra bottom space keeps the last row clear of the fade. The system bottom edge effect drew a hard line on the first launch, and it does not exist on macOS 15.
++**Footer fade.** The list fades out above the footer through a mask, applied before the sidebar material so the material still reaches behind the footer. Extra bottom space keeps the last row clear of the fade. The system bottom edge effect drew a hard line on the first launch, and it does not exist on macOS 15.
+ 
+ **System preferences.** Row height, icon, and text follow the sidebar icon size in System Settings. Reduce Motion removes the press scale and the hover, collapse, and switcher animations. Right-to-left languages mirror the layout, including the chevron of a collapsed section.
+ 
+```
+
+**File**: `docs/youtube.md` (modified, +2/-1)
+```diff
+@@ -2,7 +2,8 @@
+ 
+ Kaset can present two parallel experiences over the same Google login: the
+ YouTube Music client (default) and a native client for regular YouTube.
+-The source toggle at the bottom of the sidebar flips between them. This document covers the YouTube side's
++The source toggle at the bottom of the sidebar, below the profile switcher,
++flips between them. This document covers the YouTube side's
+ architecture; the music side is documented in [architecture.md](architecture.md)
+ and [playback.md](playback.md).
+ 
+```
+
+---
+
+### Incident Patch 3: `4bdbf35d` (2026-12-31)
+**Commit Message**: fix(auth): let users confirm Google re-auth when switching to the primary account (#728)
+
+Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
+
+**File**: `Sources/Kaset/Models/AccountsListResponse.swift` (modified, +3/-0)
+```diff
+@@ -5,12 +5,15 @@ public struct AccountsListResponse: Sendable {
+ 
+     public let accounts: [UserAccount]
+ 
++    var primaryOwnerEmail: String?
++
+     public var selectedAccount: UserAccount? {
+         self.accounts.first(where: \.isSelected)
+     }
+ 
+     public init(googleEmail: String?, accounts: [UserAccount]) {
+         self.googleEmail = googleEmail
++        self.primaryOwnerEmail = googleEmail
+         self.accounts = accounts
+     }
+ }
+```
+
+**File**: `Sources/Kaset/Services/API/Parsers/AccountsListParser.swift` (modified, +10/-2)
+```diff
+@@ -11,11 +11,19 @@ enum AccountsListParser {
+         }
+         let renderers = sections.array.map { $0["accountSectionListRenderer"] }.filter(\.exists)
+         let googleEmail = renderers.lazy.compactMap { $0["header", "googleAccountHeaderRenderer", "email", "runs"][0]["text"].string }.first
+-        let accounts = renderers.flatMap { renderer in
++        let groups = renderers.map { renderer in
+             renderer["contents"].array.flatMap { $0["accountItemSectionRenderer", "contents"].array.compactMap(Self.parseAccountItem) }
+         }
++        let accounts = groups.flatMap(\.self)
+         self.logger.debug("AccountsListParser: Parsed \(accounts.count) accounts")
+-        return AccountsListResponse(googleEmail: googleEmail, accounts: accounts)
++        var response = AccountsListResponse(googleEmail: googleEmail, accounts: accounts)
++        let owners = renderers.indices.filter { groups[$0].contains(where: \.isPrimary) }
++        if owners.count == 1, let index = owners.first {
++            response.primaryOwnerEmail = renderers[index]["header", "googleAccountHeaderRenderer", "email", "runs"][0]["text"].string
++        } else {
++            response.primaryOwnerEmail = nil
++        }
++        return response
+     }
+ 
+     private static func parseAccountItem(_ item: JSON) -> UserAccount? {
+```
+
+**File**: `Sources/Kaset/Services/Auth/AccountScopes.swift` (modified, +1/-1)
+```diff
+@@ -253,7 +253,7 @@ struct AccountScopes {
+         sapisid.map { FavoritesManager.opaqueIdentityID(for: "credential\u{1F}\($0)") }
+     }
+ 
+-    private static func emailAliasID(_ email: String?) -> String? {
++    static func emailAliasID(_ email: String?) -> String? {
+         guard let email = email?.trimmingCharacters(in: .whitespacesAndNewlines), !email.isEmpty else { return nil }
+         return FavoritesManager.identityID(for: "email\u{1F}\(email)")
+     }
+```
+
+**File**: `Sources/Kaset/Services/Auth/AccountSelection.swift` (modified, +11/-0)
+```diff
+@@ -12,6 +12,15 @@ struct AccountSelection {
+ 
+     private var snapshot = Snapshot.unresolved
+     private var scopes: AccountScopes
++    private var primaryOwner: String?
++
++    func primaryConfirmation(auth: AuthService) -> PrimaryAccountConfirmation? {
++        let primaries = self.accounts.filter(\.isPrimary)
++        guard primaries.count == 1, let primary = primaries.first, self.primaryOwner == self.scopes.lastEmailAliasID else { return nil }
++        return PrimaryAccountConfirmation(owner: self.primaryOwner, primary: primary, allowGuest: auth.isGuestModeEnabled) {
++            YTMusicClient(authService: auth)
++        }
++    }
+ 
+     init(defaults: UserDefaults?) {
+         self.scopes = AccountScopes(defaults: defaults)
+@@ -85,6 +94,7 @@ struct AccountSelection {
+     mutating func load(_ response: AccountsListResponse, identity: UInt64, sapisid: String?) -> Bool {
+         let previousOwner = self.scopes.lastEmailAliasID
+         self.scopes.update(from: response, sapisid: sapisid)
++        self.primaryOwner = AccountScopes.emailAliasID(response.primaryOwnerEmail)
+         self.snapshot = .loaded(identity: identity, accounts: response.accounts, current: nil)
+         return previousOwner != nil && previousOwner != self.scopes.lastEmailAliasID
+     }
+@@ -112,6 +122,7 @@ struct AccountSelection {
+ 
+     mutating func reset() {
+         self.snapshot = .unresolved
++        self.primaryOwner = nil
+         self.scopes.reset()
+         SongLikeStatusManager.shared.clearCache()
+         SongLikeStatusManager.shared.setActiveAccountID(nil)
+```
+
+**File**: `Sources/Kaset/Services/Auth/AccountService.swift` (modified, +3/-2)
+```diff
+@@ -343,7 +343,8 @@ private extension AccountService {
+             if self.navigator.isEnabled, account.signinURL != nil {
+                 self.markIdentityVerified(nil, via: source)
+             }
+-            try await self.navigator.switchIdentity(to: account)
++            let confirmation = self.selection.primaryConfirmation(auth: self.authService)
++            try await self.navigator.switchIdentity(to: account, confirmation: confirmation)
+             guard isCurrentSwitch(), self.accounts.contains(where: { $0.id == account.id }) else { throw CancellationError() }
+             self.ytMusicClient.resetSessionStateForAccountSwitch()
+             self.selection.select(account, isGuest: self.authService.isGuestModeEnabled, persists: true)
+@@ -380,7 +381,7 @@ private extension AccountService {
+             }
+         }
+         self.selection.select(refreshed ?? self.currentAccount, isGuest: self.authService.isGuestModeEnabled, persists: false)
+-        self.failure = AccountFailure(error: error, isFetch: false)
++        self.failure = error is CancellationError ? nil : AccountFailure(error: error, isFetch: false)
+         if navigated {
+             Task { await self.fetchAccounts() }
+         }
+```
+
+**File**: `Sources/Kaset/Services/Auth/SessionNavigator.swift` (modified, +31/-4)
+```diff
+@@ -1,5 +1,32 @@
+ import Foundation
+ 
++@MainActor
++struct PrimaryAccountConfirmation {
++    private let owner: String
++    private let primary: UserAccount
++    private let makeClient: @MainActor () -> any YTMusicClientProtocol
++    private let allowGuest: Bool
++
++    init?(owner: String?, primary: UserAccount, allowGuest: Bool, makeClient: @escaping @MainActor () -> any YTMusicClientProtocol) {
++        guard let owner else { return nil }
++        self.primary = primary
++        self.owner = owner
++        self.makeClient = makeClient
++        self.allowGuest = allowGuest
++    }
++
++    func verify() async throws {
++        try Task.checkCancellation()
++        let response = try await self.makeClient().fetchAccountsList(allowGuestMode: self.allowGuest)
++        try Task.checkCancellation()
++        guard response.accounts.filter(\.isPrimary).count == 1, response.accounts.filter(\.isSelected).count == 1,
++              response.selectedAccount == self.primary, AccountScopes.emailAliasID(response.primaryOwnerEmail) == self.owner
++        else {
++            throw SessionSwitchError.identityNotApplied(expectedBrandId: nil)
++        }
 +    }
 +}
++
+ @MainActor
+ final class SessionNavigator {
+     private let webKitManager: (any WebKitManagerProtocol)?
+@@ -13,15 +40,15 @@ final class SessionNavigator {
+         self.webKitManager != nil && !UITestConfig.isUITestMode
+     }
+ 
+-    func navigate(to signinURL: URL, brandId: String?) async throws {
++    func navigate(to signinURL: URL, brandId: String?, confirmation: PrimaryAccountConfirmation? = nil) async throws {
+         guard let webKitManager else { return }
+         try Task.checkCancellation()
+         let previous = self.navigation
+         previous?.cancel()
+         let task = Task {
+             _ = await previous?.result
+             try Task.checkCancellation()
+-            try await webKitManager.switchSessionIdentity(to: signinURL, expectedBrandId: brandId)
++            try await webKitManager.switchSessionIdentity(to: signinURL, expectedBrandId: brandId, confirmation: confirmation)
+         }
+         self.navigation = task
+         defer {
+@@ -32,15 +59,15 @@ final class SessionNavigator {
+         try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+     }
+ 
+-    func switchIdentity(to account: UserAccount) async throws {
++    func switchIdentity(to account: UserAccount, confirmation: PrimaryAccountConfirmation? = nil) async throws {
+         if UITestConfig.isUITestMode, UITestConfig.environmentValue(for: UITestConfig.mockAccountSwitchFailKey) == "true" {
+             throw YTMusicError.apiError(message: "Mock account switch failure", code: nil)
+         }
+         guard self.isEnabled else { return }
+         guard let signinURL = account.signinURL else {
+             throw SessionSwitchError.identityNotApplied(expectedBrandId: account.brandId)
+         }
+-        try await self.navigate(to: signinURL, brandId: account.brandId)
++        try await self.navigate(to: signinURL, brandId: account.brandId, confirmation: account.isPrimary ? confirmation : nil)
+     }
+ 
+     func attempt(_ account: UserAccount) async -> Bool {
 ```
 
-**File**: `Sources/Kaset/Services/Player/PlaybackSessionStore.swift` (modified, +38/-10)
+**File**: `Sources/Kaset/Services/Protocols.swift` (modified, +1/-1)
 ```diff
-@@ -15,13 +15,15 @@ final class PlaybackSessionStore {
-     }
+@@ -18,7 +18,7 @@ protocol WebKitManagerProtocol: AnyObject {
  
-     var preservesSavedSessionWhileDisabled = false
-+    var encodeInBackground: (PersistedPlaybackSession) async -> PersistedPlaybackSession.Encoded? = { await $0.encodedInBackground() }
-     private(set) var restoredOwnerScope: String?
-     private(set) var writeCount = 0
-     private var keySuffix = ""
-     private var suppressNextEmptyPersistence = false
-     private var hasResolvedStartupOwnership = false
-     private var recoveringAsGuest = false
-     private var lastSavedSignature: Data?
-+    private var pendingSave: Task<Void, Never>?
-     private unowned let player: PlayerService
+     func cancelLogin() async -> Bool
  
-     init(player: PlayerService) {
-@@ -41,36 +43,61 @@ final class PlaybackSessionStore {
-     }
- 
-     func save(ownerScope override: String? = nil) {
-+        self.pendingSave?.cancel()
-+        guard let session = self.snapshot(ownerScope: override), let encoded = session.encoded() else { return }
-+        self.write(session, encoded)
-+    }
-+
-+    func saveSoon() {
-+        self.pendingSave?.cancel()
-+        guard let session = self.snapshot(ownerScope: nil) else { return }
-+        self.pendingSave = Task { [player = self.player, encode = self.encodeInBackground] in
-+            guard let encoded = await encode(session), !Task.isCancelled else { return }
-+            player.session.write(session, encoded)
-+        }
-+    }
-+
-+    func waitForPendingSave() async {
-+        while let task = self.pendingSave {
-+            await task.value
-+            if self.pendingSave == task {
-+                return
-+            }
-+        }
-+    }
-+
-+    private func snapshot(ownerScope override: String?) -> PersistedPlaybackSession? {
-         let player = self.player
-         guard !player.playbackQueue.isEmpty || player.currentTrack != nil else {
-             self.handleEmptyQueue()
--            return
-+            return nil
-         }
-         self.suppressNextEmptyPersistence = false
-         self.preservesSavedSessionWhileDisabled = false
-         let (queue, currentID) = self.persistableQueue()
-         guard !queue.isEmpty else {
-             self.clearSaved()
--            return
-+            return nil
-         }
-         let guest = player.authService?.shouldPersistGuestPlaybackState == true
-         let scope = self.preservesRestoredOwnership
-             ? self.restoredOwnerScope ?? PersistedPlaybackSession.authenticatedScope
-             : override ?? (guest ? PersistedPlaybackSession.guestScope : PersistedPlaybackSession.authenticatedScope)
-         let duration = player.duration > 0 ? player.duration : player.currentTrack?.duration ?? 0
--        let session = PersistedPlaybackSession(
-+        self.restoredOwnerScope = scope
-+        return PersistedPlaybackSession(
-             queue: queue, currentID: currentID, clock: (player.progress, duration),
-             currentVideoId: player.currentTrack?.videoId, ownerScope: scope, shuffleMode: player.shuffleMode
-         )
--        let encoder = JSONEncoder()
--        encoder.outputFormatting = [.sortedKeys]
--        guard let data = try? encoder.encode(session), let queueData = try? encoder.encode(session.queue), data != self.lastSavedSignature || self.defaults.data(forKey: self.key(Key.session)) == nil else { return }
--        self.defaults.set(queueData, forKey: self.key(Key.queue))
-+    }
-+
-+    private func write(_ session: PersistedPlaybackSession, _ encoded: PersistedPlaybackSession.Encoded) {
-+        guard encoded.session != self.lastSavedSignature || self.defaults.data(forKey: self.key(Key.session)) == nil else { return }
-+        self.defaults.set(encoded.queue, forKey: self.key(Key.queue))
-         self.defaults.set(session.currentIndex, forKey: self.key(Key.queueIndex))
--        self.defaults.set(data, forKey: self.key(Key.session))
--        self.lastSavedSignature = data
-+        self.defaults.set(encoded.session, forKey: self.key(Key.session))
-+        self.lastSavedSignature = encoded.session
-         self.writeCount += 1
--        self.restoredOwnerScope = scope
-     }
- 
-     @discardableResult
-@@ -97,6 +124,7 @@ final class PlaybackSessionStore {
-     }
- 
-     func clearSaved() {
-+        self.pendingSave?.cancel()
-         [Key.queue, Key.queueIndex, Key.session].forEach { self.defaults.removeObject(forKey: self.key($0)) }
-         self.restoredOwnerScope = nil
-         self.lastSavedSignature = nil
-```
-
-**File**: `Sources/Kaset/Services/Player/QueueMetadataEnricher.swift` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ final class QueueMetadataEnricher {
-                 try? await Task.sleep(for: .milliseconds(100))
-             }
-         }
--        self.player.session.save()
-+        self.player.session.saveSoon()
-         self.schedule(after: self.retryDelay)
-     }
+-    func switchSessionIdentity(to signinURL: URL, expectedBrandId: String?) async throws
++    func switchSessionIdentity(to signinURL: URL, expectedBrandId: String?, confirmation: PrimaryAccountConfirmation?) async throws
  }
+ 
+ @MainActor
 ```
 
-**File**: `Sources/Kaset/ViewModels/PlaylistDetailViewModel.swift` (modified, +2/-2)
+**File**: `Sources/Kaset/Services/WebKit/SessionIdentitySwitch.swift` (modified, +52/-1)
 ```diff
-@@ -75,8 +75,8 @@ final class PlaylistDetailViewModel {
-         return self.loadingState == .loaded && self.loaded != nil
-     }
+@@ -1,3 +1,4 @@
++import AppKit
+ import Foundation
+ import WebKit
  
--    func loadMoreIfNeeded(appearingAt index: Int) {
--        guard self.hasMore, index >= (self.playlistDetail?.tracks.count ?? 0) - 3 else { return }
-+    func loadMoreIfNeeded(appearingAt index: Int, of count: Int) {
-+        guard self.hasMore, index >= count - 3 else { return }
-         Task { await self.loadMore() }
-     }
+@@ -32,7 +33,7 @@ final class SessionIdentitySwitch: NSObject, WKNavigationDelegate {
  
-```
-
----
-
-### Incident Patch 2: `8e1c0c79` (2026-12-26)
-**Commit Message**: fix(miniplayer): stop crash when opening the mini player (#726)
-
-Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
-
-**File**: `Sources/Kaset/MiniPlayerWindowController.swift` (modified, +8/-1)
-```diff
-@@ -17,10 +17,17 @@ final class MiniPlayerWindowController: NSObject, NSWindowDelegate {
-         return controller
-     }
+     private var continuation: CheckedContinuation<Void, Error>?
  
--    func show(playerService: PlayerService, client: any YTMusicClientProtocol, syncedLyricsService: SyncedLyricsService, authService: AuthService) {
-+    func show(
-+        playerService: PlayerService,
-+        youtubePlayerService: YouTubePlayerService,
-+        client: any YTMusicClientProtocol,
-+        syncedLyricsService: SyncedLyricsService,
-+        authService: AuthService
-+    ) {
-         let content = AnyView(
-             MiniPlayerWindow(client: client)
-                 .environment(playerService)
-+                .environment(youtubePlayerService)
-                 .environment(WebKitManager.shared)
-                 .environment(authService)
-                 .environment(FavoritesManager.shared)
-```
-
-**File**: `Sources/Kaset/Views/PlaybackWindows.swift` (modified, +1/-0)
-```diff
-@@ -94,6 +94,7 @@ struct PlaybackWindows: ViewModifier {
+-    static func perform(to signinURL: URL, expectedBrandId: String?, configuration: WKWebViewConfiguration) async throws {
++    static func perform(to signinURL: URL, expectedBrandId: String?, confirmation: PrimaryAccountConfirmation?, configuration: WKWebViewConfiguration) async throws {
+         guard AccountsListParser.isAllowedSigninURL(signinURL) else {
+             throw SessionSwitchError.navigationFailed(underlying: "Refusing non-YouTube signin URL")
          }
-         MiniPlayerWindowController.shared.show(
-             playerService: self.player,
-+            youtubePlayerService: self.youtube,
-             client: self.services.client,
-             syncedLyricsService: self.services.syncedLyrics,
-             authService: self.services.auth
-```
-
-**File**: `Tests/KasetTests/MiniPlayerWindowControllerTests.swift` (modified, +20/-0)
-```diff
-@@ -62,6 +62,26 @@ struct MiniPlayerWindowControllerTests {
-         #expect(playerService.shouldHostPlaybackInMiniPlayer)
+@@ -46,6 +47,13 @@ final class SessionIdentitySwitch: NSObject, WKNavigationDelegate {
+             webView.stopLoading()
+         }
+         try await driver.load(signinURL, in: webView)
++        try Task.checkCancellation()
++        if Self.requiresConfirmation(webView.url) {
++            guard let confirmation, expectedBrandId == nil else { throw SessionSwitchError.identityNotApplied(expectedBrandId: expectedBrandId) }
++            try await Self.confirmInteractively(in: webView)
++            try await confirmation.verify()
++            return
++        }
+         for attempt in 0 ..< 5 {
+             let dataSyncId = try? await webView.evaluateJavaScript(Self.dataSyncIdScript) as? String
+             if let dataSyncId, Self.dataSyncId(dataSyncId, matches: expectedBrandId) {
+@@ -58,6 +66,49 @@ final class SessionIdentitySwitch: NSObject, WKNavigationDelegate {
+         throw SessionSwitchError.identityNotApplied(expectedBrandId: expectedBrandId)
      }
  
-+    @Test("Opening the mini player renders its content with every required service")
-+    func showRendersContent() throws {
-+        let playerService = PlayerService()
-+        let controller = MiniPlayerWindowController()
-+        controller.show(
-+            playerService: playerService,
-+            youtubePlayerService: YouTubePlayerService(playbackController: MockYouTubeWatchPlaybackController()),
-+            client: MockYTMusicClient(),
-+            syncedLyricsService: SyncedLyricsService(providers: []),
-+            authService: AuthService()
++    static func requiresConfirmation(_ url: URL?) -> Bool {
++        url?.scheme?.lowercased() == "https" && url?.host?.lowercased() == "accounts.google.com"
++    }
++
++    static func hasYouTubeIdentity(_ url: URL?, dataSyncId: String?) -> Bool {
++        guard url?.scheme?.lowercased() == "https", let host = url?.host?.lowercased(),
++              host == "youtube.com" || host.hasSuffix(".youtube.com"), let dataSyncId else { return false }
++        return Self.dataSyncId(dataSyncId, matches: nil)
++    }
++
++    private static func confirmInteractively(in webView: WKWebView) async throws {
++        let window = NSWindow(
++            contentRect: NSRect(x: 0, y: 0, width: 520, height: 720),
++            styleMask: [.titled, .closable, .resizable],
++            backing: .buffered,
++            defer: false
 +        )
-+        defer { controller.close() }
-+
-+        let window = try #require(NSApplication.shared.windows.first { $0.delegate === controller })
-+        window.contentView?.layoutSubtreeIfNeeded()
-+        window.displayIfNeeded()
-+
-+        #expect(window.isVisible)
++        window.title = String(localized: "Switch Account")
++        window.isReleasedWhenClosed = false
++        window.contentView = webView
++        window.center()
++        window.makeKeyAndOrderFront(nil)
++        NSApp.activate()
++        defer {
++            window.contentView = nil
++            window.close()
++        }
++        let deadline = ContinuousClock.now + .seconds(300)
++        while ContinuousClock.now < deadline {
++            try Task.checkCancellation()
++            guard window.isVisible else { throw CancellationError() }
++            if !webView.isLoading {
++                let dataSyncId = try? await webView.evaluateJavaScript(Self.dataSyncIdScript) as? String
++                guard window.isVisible else { throw CancellationError() }
++                if Self.hasYouTubeIdentity(webView.url, dataSyncId: dataSyncId) {
++                    return
++                }
++            }
++            try await Task.sleep(for: .milliseconds(500))
++        }
++        throw SessionSwitchError.timedOut
 +    }
 +
-     private static func makeWindow() -> NSWindow {
-         let window = MiniPlayerTestWindow(
-             contentRect: NSRect(x: 0, y: 0, width: 320, height: 184),
-```
-
----
-
-### Incident Patch 3: `2f2a74f4` (2026-12-27)
-**Commit Message**: fix(player): stop playlist loading when a continuation cursor repeats (#743)
-
-Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
-
-**File**: `Sources/Kaset/Services/Player/PlaylistPlaybackActions.swift` (modified, +2/-1)
-```diff
-@@ -87,7 +87,8 @@ enum PlaylistPlaybackActions {
- 
-     static func appendContinuations(_ context: ContinuationContext) async {
-         var token = context.continuationToken
--        while let current = token, !Task.isCancelled {
-+        var seenTokens: Set<String> = []
-+        while let current = token, !Task.isCancelled, seenTokens.insert(current).inserted {
-             guard let response = try? await context.client.getPlaylistContinuation(token: current, requiresAuth: context.requiresAuth),
-                   !response.tracks.isEmpty,
-                   context.playerService.queueLoader.isCurrentQueueLoad(context.loadToken)
-```
-
-**File**: `Tests/KasetTests/PlaylistPlaybackActionsTests.swift` (modified, +22/-0)
-```diff
-@@ -11,6 +11,28 @@ struct PlaylistPlaybackActionsTests {
-         self.mockClient = MockYTMusicClient()
-     }
- 
-+    @Test("Playlist loading stops at a repeated or missing cursor and preserves duplicate songs", arguments: [
-+        "mock-playlist-continuation|VL-pages|0", "second", nil,
-+    ] as [String?])
-+    func playlistContinuationCompletion(lastToken: String?) async {
-+        let playlist = TestFixtures.makePlaylist(id: "VL-pages")
-+        let initial = TestFixtures.makeSong(id: "initial")
-+        let repeated = TestFixtures.makeSong(id: "repeat")
-+        self.mockClient.playlistDetails[playlist.id] = PlaylistDetail(playlist: playlist, tracks: [initial])
-+        self.mockClient.playlistContinuationTracks[playlist.id] = [[repeated]]
-+        self.mockClient.forcedPlaylistContinuationResponses = [
-+            PlaylistContinuationResponse(tracks: [repeated], continuationToken: "second"),
-+            PlaylistContinuationResponse(tracks: [repeated], continuationToken: lastToken),
-+        ]
-+        let player = PlayerService()
-+
-+        await PlaylistPlaybackActions.playPlaylist(playlist, client: self.mockClient, playerService: player).value
-+
-+        #expect(self.mockClient.getPlaylistContinuationTokens == ["mock-playlist-continuation|VL-pages|0", "second"])
-+        #expect(player.queue.map(\.videoId) == ["initial", "repeat", "repeat"])
-+        #expect(!player.queueLoader.isQueueLoading)
-+    }
-+
-     @Test("Radio playlist tracks use browse playability when queue endpoint disagrees")
-     func radioPlaylistTracksUseBrowsePlayability() {
-         let browseTrack = Song(
+     static func dataSyncId(_ dataSyncId: String, matches expectedBrandId: String?) -> Bool {
+         let parts = dataSyncId.components(separatedBy: "||")
+         guard parts.count == 2, !parts[0].isEmpty else { return false }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #746** (2026-12-27): perf(playlist): defer queue preparation until a playback action (@sozercan)
-- **PR #745** (2026-12-27): perf(cache): retain parsed playlist pages instead of JSON trees (@sozercan)
-- **PR #744** (2026-12-27): perf(library): skip hidden categories and empty overlays (@sozercan)
-- **PR #743** (2026-12-27): fix(player): stop playlist loading when a continuation cursor repeats (@sozercan)
-- **PR #742** (2026-12-27): perf(queue): prepare rows lazily and resolve playback once (@sozercan)
-- **PR #741** (2026-12-27): perf(library): append only new albums across saved pages (@sozercan)
+- **PR #775** (2027-01-02): fix(sidebar): move the account picker back to the bottom (@sozercan)
+- **PR #769** (2026-12-31): feat(youtube): show Google sign-in in its own window (@hpavanatti)
+- **PR #768** (2026-12-31): fix(auth): keep the Google session when restoring login cookies (@hpavanatti)
+- **PR #764** (2026-12-30): docs: fix stale file references and shortcuts (@sozercan)
+- **PR #763** (2026-12-30): chore: harden CI permissions, release scripts and the Last.fm worker (@sozercan)
+- **PR #762** (2026-12-30): fix(api-explorer): report failures through exit status (@sozercan)
 
 ---
 
@@ -1478,33 +1875,46 @@ Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. player): stop long queues and playlists from blocking the UI
+## X. api-explorer): report failures through exit status
 
 **RULE**:
-When implementing operations in `Sources/Kaset/Services/Player/CurrentTrackLibrary.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sozercan/kaset. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/api-explorer.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sozercan/kaset. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58a4a7ff`: player): stop long queues and playlists from blocking the UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41a9f97d`: api-explorer): report failures through exit status. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Kaset/Services/Player/CurrentTrackLibrary.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/api-explorer.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        player.session.saveSoon()
-        player.session.saveSoon()
+      - "Sources/MusicStream/**"
+      - "Sources/YouTubeAskCore/**"
+      - "Sources/MusicStream/**"
+      - "Sources/YouTubeAskCore/**"
+permissions:
+  contents: read
+
+          grep -q "FEmusic_home" <<< "$OUT" \
+          grep -q "HTTP 200" <<< "$OUT" \
+          grep -q "singleColumnBrowseResultsRenderer" <<< "$OUT" \
+          grep -q "Tab 0:" <<< "$OUT" \
+          grep -q "HTTP 200" <<< "$OUT" \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        player.session.save()
-        player.session.save()
+          echo "$OUT" | grep -q "FEmusic_home" \
+          echo "$OUT" | grep -q "HTTP 200" \
+          echo "$OUT" | grep -q "singleColumnBrowseResultsRenderer" \
+          echo "$OUT" | grep -q "Tab 0:" \
+          echo "$OUT" | grep -q "HTTP 200" \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58a4a7ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41a9f97d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

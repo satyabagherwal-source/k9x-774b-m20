@@ -3,7 +3,7 @@
 > **Source Version**: `hf-neuphonic`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-25T11:16:14.558Z  
+> **Timestamp**: 2027-01-02T18:03:39.312Z  
 > **Learning ID**: `learn-huggingface-neuphonic-neutts-mini-1`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-neuphonic-neutts-mini-1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/neuphonic/neutts-mini-1](https://huggingface.co/neuphonic/neutts-mini-1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-25T11:16:14.379Z  
+> **Harvest Timestamp**: 2027-01-02T18:03:39.184Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3506 downloads | 240 likes
+- **Stars / Engagement**: 27243 downloads | 1068 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T17:49:12.589Z",
+  "last_updated": "2027-01-02T18:04:09.384Z",
   "total_records": 5257,
   "domains": {
     "A": {
@@ -21292,8 +21292,8 @@
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "dcc86fec94105d4d0c39ce7c82237a5370f4a47a35d4d7f6b0713e60b9239be8",
-      "created_at": "2027-01-02T15:40:07.360Z"
+      "content_hash": "9c0a98d755110a4a89ed928688c5c826241e988996e2093176fa4cbbc9be8611",
+      "created_at": "2027-01-02T18:03:58.776Z"
     },
     "DOM-D-11540386": {
       "record_id": "DOM-D-11540386",
@@ -25202,8 +25202,8 @@
       "title": "Technical Construction Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-learnings-technical-construction-intelligence-dathere-qsv-learnings-.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "8038755ef858b0387a833353bd90790da3bf200d1b9fa74b84b3364f15825b6e",
-      "created_at": "2027-01-02T15:42:00.140Z"
+      "content_hash": "0d8b13746d9d97fefb712bf50b3c5a937bb6b5d5eaba643a2ec2edce21b54d4a",
+      "created_at": "2027-01-02T18:04:09.384Z"
     },
     "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant",
@@ -48481,8 +48481,8 @@
       "title": "Technical Construction Intelligence: sozercan/kaset Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sozercan-kaset-technical-construction-intelligence-sozercan-kaset-core-invariant.md",
       "repository": "sozercan/kaset",
-      "content_hash": "37888d0f9ec4c1bbabad75b3588eb4827aae2386ce166807d9032186a2290b81",
-      "created_at": "2026-12-29T17:01:01.138Z"
+      "content_hash": "dd79ed3df6d9b44bd73dbe75f606339b296bad7c233188d759a3da74874a4ad5",
+      "created_at": "2027-01-02T18:03:49.727Z"
     },
     "domain_intelligence-technical-construction-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sozercan-kaset-learnings-core-invariants",
@@ -48490,8 +48490,8 @@
       "title": "Technical Construction Intelligence: sozercan-kaset-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sozercan-kaset-learnings-technical-construction-intelligence-sozercan-kaset-lear.md",
       "repository": "sozercan-kaset-learnings",
-      "content_hash": "2ce53e5bb58a52c41cb72a60a5f0fb254f15830080bd81c6b05d21feac8b9287",
-      "created_at": "2026-12-29T17:01:15.638Z"
+      "content_hash": "88d4b36e616e9e2c19805e4481cf4f28f4f04d50e16e8b94d846d45b36dddc48",
+      "created_at": "2027-01-02T18:04:04.302Z"
     },
     "domain_intelligence-deployment-operations-intelligence-nginx-kubernetes-ingress-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-nginx-kubernetes-ingress-core-invariants",
@@ -87386,8 +87386,8 @@
       "title": "Research & Knowledge Intelligence: neuphonic/neutts-mini-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-neuphonic-neutts-mini-1-research-knowledge-intelligence-neuphonic-neutts-mini.md",
       "repository": "neuphonic/neutts-mini-1",
-      "content_hash": "5f4ad06cee9b6a824c8474cd7a901afee8fdce81dd71fcfc5b735167a1da0d0e",
-      "created_at": "2026-12-25T11:16:16.277Z"
+      "content_hash": "12848c20722ebdc1bc73e5ebed65a8dc01ffce36584780da2bde01ab18462c19",
+      "created_at": "2027-01-02T18:03:40.751Z"
     },
     "DOM-D-74A027B7": {
       "record_id": "DOM-D-74A027B7",
@@ -87437,8 +87437,8 @@
       "title": "Research & Knowledge Intelligence: hf-neuphonic-neutts-mini-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-neuphonic-neutts-mini-1-learnings-research-knowledge-intelligence-hf-neuphoni.md",
       "repository": "hf-neuphonic-neutts-mini-1-learnings",
-      "content_hash": "e8b1fd08611d3d11c224ff68decf8d153dd3cf9c4766dcf130507f771ddfdba0",
-      "created_at": "2026-12-25T11:17:22.365Z"
+      "content_hash": "fedbe81e54786ddd1d2c0f09829bbe708653b6873bf295347bcf4dc84d50ab6f",
+      "created_at": "2027-01-02T18:04:02.787Z"
     },
     "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mohamedrejeb-calf-core-invariants",
