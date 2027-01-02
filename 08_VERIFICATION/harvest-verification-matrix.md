@@ -23658,3 +23658,6 @@
 | `CYCLE-20270102-DOJA` | `2027-01-02T18:32:03.958Z` | `inclusionAI/Ling-3.3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md` | Yes (`8b02885d...`) |
 | `CYCLE-20270102-DVUE` | `2027-01-02T18:32:13.430Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17138` | Yes (`d39a7321...`) |
 | `CYCLE-20270102-E1WF` | `2027-01-02T18:32:21.279Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17139` | Yes (`3850a158...`) |
+| `CYCLE-20270102-VHH7` | `2027-01-02T18:45:54.619Z` | `ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings.md` | Yes (`62e13e5a...`) |
+| `CYCLE-20270102-VO2C` | `2027-01-02T18:46:03.156Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17140` | Yes (`a12db777...`) |
+| `CYCLE-20270102-VR6H` | `2027-01-02T18:46:07.193Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17141` | Yes (`cbeece33...`) |

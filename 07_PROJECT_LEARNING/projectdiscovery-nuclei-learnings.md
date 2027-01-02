@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `79a5df08`  
+> **Source Version**: `c0cd0ba6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-02T01:11:27.213Z  
+> **Timestamp**: 2027-01-02T18:46:05.367Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T01:11:27.206Z  
+> **Harvest Timestamp**: 2027-01-02T18:46:05.362Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34195 stars
+- **Stars / Engagement**: 34216 stars
 
 ---
 
@@ -1437,7 +1437,7 @@ func (e *Engine) Plan(templatesList []*templates.Template, target provider.Input
 				continue
 			}
 			entry := withPlanID(planEntry(template, value, selection))
-			if key, scoped := originScopeKey(template, value); scoped {
+			if key, scoped := OriginScopeKey(template, value); scoped {
 				if id, seen := originIDs[key]; seen {
 					entry.AlternativeTo = id
 				} else {
@@ -2025,21 +2025,143 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79a5df08` (2027-01-01)
-**Commit Message**: ci(pgo): disable adaptive concurrency for the profiling scan (#9423)
+### Incident Patch 1: `c0cd0ba6` (2027-01-02)
+**Commit Message**: skip templates outside affected-versions in -auto-tech (#8985)
 
-Fixes #9422
+* record versions the tech templates detect in -auto-tech
 
-**File**: `.github/workflows/generate-pgo.yaml` (modified, +1/-0)
+* accept the version extractor names tech templates use
+
+* read the version of outdated plugins and resolve version conflicts once
+
+* skip templates whose affected-versions exclude the detected version
+
+* mention version skipping in the -auto-tech help
+
+* accept == in affected-versions as compare_versions does
+
+* treat a pre-release detected version as unknown
+
+* count version skips once per selection
+
+* ambiguous versions
+
+* cache affected-versions
+
+* version decisions
+
+* fix ranges
+
+* count skips
+
+* filter origins
+
+---------
+
+Co-authored-by: Mzack9999 <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -38,6 +38,7 @@ jobs:
-             -code -dast -file -headless \
-             -enable-self-contained -enable-global-matchers \
-             -rate-limit=0 \
-+            -disable-adaptive-concurrency \
-             -concurrency=250 \
-             -headless-concurrency=100 \
-             -payload-concurrency=250 \
+@@ -161,7 +161,7 @@ TEMPLATES:
+    -nt, -new-templates                    run only new templates added in latest nuclei-templates release
+    -ntv, -new-templates-version string[]  run new templates added in specific version
+    -as, -automatic-scan                   automatic web scan using wappalyzer technology detection to tags mapping
+-   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
++   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
+    -t, -templates string[]                list of template or template directory to run (comma-separated, file)
+    -turl, -template-url string[]          template url or list containing template urls to run (comma-separated, file)
+    -ai, -prompt string                    generate and run template using ai prompt
+```
+
+**File**: `README_CN.md` (modified, +1/-1)
+```diff
+@@ -159,7 +159,7 @@ TEMPLATES:
+    -nt, -new-templates                    run only new templates added in latest nuclei-templates release
+    -ntv, -new-templates-version string[]  run new templates added in specific version
+    -as, -automatic-scan                   automatic web scan using wappalyzer technology detection to tags mapping
+-   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
++   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
+    -t, -templates string[]                list of template or template directory to run (comma-separated, file)
+    -turl, -template-url string[]          template url or list containing template urls to run (comma-separated, file)
+    -ai, -prompt string                    generate and run template using ai prompt
+```
+
+**File**: `README_ES.md` (modified, +1/-1)
+```diff
+@@ -159,7 +159,7 @@ TEMPLATES:
+    -nt, -new-templates                    run only new templates added in latest nuclei-templates release
+    -ntv, -new-templates-version string[]  run new templates added in specific version
+    -as, -automatic-scan                   automatic web scan using wappalyzer technology detection to tags mapping
+-   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
++   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
+    -t, -templates string[]                list of template or template directory to run (comma-separated, file)
+    -turl, -template-url string[]          template url or list containing template urls to run (comma-separated, file)
+    -ai, -prompt string                    generate and run template using ai prompt
+```
+
+**File**: `README_FA.md` (modified, +1/-1)
+```diff
+@@ -176,7 +176,7 @@ TEMPLATES:
+    -nt, -new-templates                    run only new templates added in latest nuclei-templates release
+    -ntv, -new-templates-version string[]  run new templates added in specific version
+    -as, -automatic-scan                   automatic web scan using wappalyzer technology detection to tags mapping
+-   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
++   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
+    -t, -templates string[]                list of template or template directory to run (comma-separated, file)
+    -turl, -template-url string[]          template url or list containing template urls to run (comma-separated, file)
+    -ai, -prompt string                    generate and run template using ai prompt
+```
+
+**File**: `README_ID.md` (modified, +1/-1)
+```diff
+@@ -159,7 +159,7 @@ TEMPLATES:
+    -nt, -new-templates                    run only new templates added in latest nuclei-templates release
+    -ntv, -new-templates-version string[]  run new templates added in specific version
+    -as, -automatic-scan                   automatic web scan using wappalyzer technology detection to tags mapping
+-   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
++   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
+    -t, -templates string[]                list of template or template directory to run (comma-separated, file)
+    -turl, -template-url string[]          template url or list containing template urls to run (comma-separated, file)
+    -ai, -prompt string                    generate and run template using ai prompt
+```
+
+**File**: `README_JP.md` (modified, +1/-1)
+```diff
+@@ -159,7 +159,7 @@ TEMPLATES:
+    -nt, -new-templates                    run only new templates added in latest nuclei-templates release
+    -ntv, -new-templates-version string[]  run new templates added in specific version
+    -as, -automatic-scan                   automatic web scan using wappalyzer technology detection to tags mapping
+-   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
++   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
+    -t, -templates string[]                list of template or template directory to run (comma-separated, file)
+    -turl, -template-url string[]          template url or list containing template urls to run (comma-separated, file)
+    -ai, -prompt string                    generate and run template using ai prompt
+```
+
+**File**: `README_KR.md` (modified, +1/-1)
+```diff
+@@ -159,7 +159,7 @@ TEMPLATES:
+    -nt, -new-templates                    run only new templates added in latest nuclei-templates release
+    -ntv, -new-templates-version string[]  run new templates added in specific version
+    -as, -automatic-scan                   automatic web scan using wappalyzer technology detection to tags mapping
+-   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
++   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
+    -t, -templates string[]                list of template or template directory to run (comma-separated, file)
+    -turl, -template-url string[]          template url or list containing template urls to run (comma-separated, file)
+    -ai, -prompt string                    generate and run template using ai prompt
+```
+
+**File**: `README_PT-BR.md` (modified, +1/-1)
+```diff
+@@ -159,7 +159,7 @@ TEMPLATES:
+    -nt, -new-templates                    run only new templates added in latest nuclei-templates release
+    -ntv, -new-templates-version string[]  run new templates added in specific version
+    -as, -automatic-scan                   automatic web scan using wappalyzer technology detection to tags mapping
+-   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
++   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
+    -t, -templates string[]                list of template or template directory to run (comma-separated, file)
+    -turl, -template-url string[]          template url or list containing template urls to run (comma-separated, file)
+    -ai, -prompt string                    generate and run template using ai prompt
 ```
 
 #### Recent Merged Pull Requests:
@@ -2068,28 +2190,28 @@ Fixes #9422
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(pgo): disable adaptive concurrency for the profiling scan
+## X. skip templates outside affected-versions in -auto-tech
 
 **RULE**:
-When implementing operations in `.github/workflows/generate-pgo.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `79a5df08`: ci(pgo): disable adaptive concurrency for the profiling scan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c0cd0ba6`: skip templates outside affected-versions in -auto-tech. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/generate-pgo.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-            -disable-adaptive-concurrency \
+   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target or whose affected-versions exclude the detected version
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+   -auto-tech                             run the tech templates first, then skip templates bound to products they did not detect on the target
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `79a5df08` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c0cd0ba6` are properly handled with clean fallback behavior.

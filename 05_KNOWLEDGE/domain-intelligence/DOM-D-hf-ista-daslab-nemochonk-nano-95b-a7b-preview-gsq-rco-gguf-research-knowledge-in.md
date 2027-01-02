@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
   "source_version": "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T02:45:59.113Z",
+  "timestamp": "2027-01-02T18:45:55.067Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF) (Revision: `hf-ista-da`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T02:45:59.113Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T18:45:55.067Z`  
 > **Learning ID**: `learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T02:45:57.304Z  
+> **Harvest Timestamp**: 2027-01-02T18:45:53.486Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 114542 downloads | 191 likes
+- **Stars / Engagement**: 1562773 downloads | 361 likes
 
 ---
 

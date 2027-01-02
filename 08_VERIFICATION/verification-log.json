@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-1AL9",
-    "timestamp": "2026-12-31T14:35:08.637Z",
-    "repository": "higurashi-ai/Haru-4B",
-    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-    "contentHash": "094b8eb84758ce6a4101532bf77a42502b3f644cc8c1e8ed16fe6f7a0e2edc78",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-1BSK",
-    "timestamp": "2026-12-31T14:35:10.196Z",
-    "repository": "kubearmor/KubeArmor",
-    "learningId": "learn-github-kubearmor-kubearmor",
-    "contentHash": "8fbcd322baa888d31a96852d684654f88b20ce606719a6d729ab62d116e21b53",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-1M2C",
-    "timestamp": "2026-12-31T14:35:23.508Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "d5a522964afbdb074b3291f7b7fd982cf5497461e5ae959bac00e8636e3bc68f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-QIGE",
     "timestamp": "2026-12-31T14:54:45.230Z",
     "repository": "ConceptCountry/qwen-concept-27b",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "3850a158ba287a406286e249569a3af7ee6e13ab9916b41c5c31e7b1f3a2b729",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-VHH7",
+    "timestamp": "2027-01-02T18:45:54.619Z",
+    "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
+    "contentHash": "62e13e5a23ba3e0602d9142d690e602a077e66b04ee27bfc3bd4923d1a88e9f2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-VO2C",
+    "timestamp": "2027-01-02T18:46:03.156Z",
+    "repository": "wzh4869/AppPorts",
+    "learningId": "learn-github-wzh4869-appports",
+    "contentHash": "a12db7779100ad282b234f719686a398a3aca8173588bd7b11bea623411ace3b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-VR6H",
+    "timestamp": "2027-01-02T18:46:07.193Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "cbeece3319839df7874b37ed1eba04575cf0261f75cde4bdfe4cd18b70295721",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

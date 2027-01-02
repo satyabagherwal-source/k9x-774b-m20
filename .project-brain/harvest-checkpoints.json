@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T18:32:21.294Z",
+  "last_updated": "2027-01-02T18:46:07.208Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5302,14 +5302,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "7e01d72061889623e5399a6fa6223f34f8958554b828fc4c44ce85b692926e4f",
-      "verified_at": "2027-01-02T01:11:30.020Z",
+      "content_hash": "cbeece3319839df7874b37ed1eba04575cf0261f75cde4bdfe4cd18b70295721",
+      "verified_at": "2027-01-02T18:46:07.208Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T01:11:30.020Z"
+      "last_updated": "2027-01-02T18:46:07.208Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -14782,14 +14782,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wzh4869-appports",
-      "content_hash": "083e85fe1fcb7295c9e84c399934ccb8a51bdbdf2c1142a3f9887814f4d8a883",
-      "verified_at": "2026-12-29T17:54:28.772Z",
+      "content_hash": "a12db7779100ad282b234f719686a398a3aca8173588bd7b11bea623411ace3b",
+      "verified_at": "2027-01-02T18:46:03.170Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T17:54:28.772Z"
+      "last_updated": "2027-01-02T18:46:03.170Z"
     },
     "AndyTheFactory/newspaper4k": {
       "repository": "AndyTheFactory/newspaper4k",
@@ -23572,14 +23572,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
-      "content_hash": "c9fd9c858f0920362647d5c6df2e0b4473d799798575f38950ecf37b0fdba1db",
-      "verified_at": "2026-12-26T02:45:58.557Z",
+      "content_hash": "62e13e5a23ba3e0602d9142d690e602a077e66b04ee27bfc3bd4923d1a88e9f2",
+      "verified_at": "2027-01-02T18:45:54.634Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T02:45:58.557Z"
+      "last_updated": "2027-01-02T18:45:54.634Z"
     },
     "sheprd-labs/sheprd": {
       "repository": "sheprd-labs/sheprd",

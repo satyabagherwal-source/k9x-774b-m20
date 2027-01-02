@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T18:32:31.761Z",
+  "last_updated": "2027-01-02T18:46:16.102Z",
   "total_records": 5261,
   "domains": {
     "A": {
@@ -18610,8 +18610,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "bf6c647bd8fdbe7cbb7ea98f54e8afa952b7b78b1e49a87fefa6fb26edf0c5b9",
-      "created_at": "2027-01-02T01:11:31.193Z"
+      "content_hash": "2717643556d4af12bec313e9c7e5fbd0bf3aabe6a6aac247ddd049efb30e76b1",
+      "created_at": "2027-01-02T18:46:08.037Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -23159,8 +23159,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "db8d7f057c3838269bf4a142d3ff7e8fe9a5d469967cee79a331b58d4918aff6",
-      "created_at": "2027-01-02T01:11:44.223Z"
+      "content_hash": "b078a5bcf7477a7060c7b8afe0ac2fe46f81a271a56a588ed44012241e153821",
+      "created_at": "2027-01-02T18:46:16.102Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -28119,8 +28119,8 @@
       "title": "Architecture Intelligence: wzh4869/AppPorts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-architecture-intelligence-wzh4869-appports-core-invariants.md",
       "repository": "wzh4869/AppPorts",
-      "content_hash": "35f564d92cfe3cd9023d2bd399eb729ffc8ba8000b2fd6c9a912119d2e043c09",
-      "created_at": "2026-12-29T17:54:29.689Z"
+      "content_hash": "be90188b416828c7cd8d2270f57fe475263f30df38fe87fc5cc2811336972fe8",
+      "created_at": "2027-01-02T18:46:03.981Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-core-invariants",
@@ -28146,8 +28146,8 @@
       "title": "Architecture Intelligence: wzh4869-appports-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wzh4869-appports-learnings-architecture-intelligence-wzh4869-appports-learnings-.md",
       "repository": "wzh4869-appports-learnings",
-      "content_hash": "5dcfea96921b64eacd34a569ed19b75e1d1972796ff2cf873ddf02491364e95d",
-      "created_at": "2026-12-29T17:54:46.046Z"
+      "content_hash": "729775d96444d607b54e2b3d7e447d2b2ac84b478e4a012f9faff4bf749608f9",
+      "created_at": "2027-01-02T18:46:13.904Z"
     },
     "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -88108,8 +88108,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-research-knowledge-in.md",
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
-      "content_hash": "b84cca0781ddde7d650e82a31ea452bcc00e040d154dd4dea7e6de33402d860e",
-      "created_at": "2026-12-26T02:45:59.113Z"
+      "content_hash": "f83a025c87c8ad7ed37f1215314967756c093f4df548dd5182694ed5445d9dec",
+      "created_at": "2027-01-02T18:45:55.068Z"
     },
     "domain_intelligence-technical-construction-intelligence-joreilly-confetti-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-joreilly-confetti-core-invariants",
@@ -88126,8 +88126,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings-research-kn.md",
       "repository": "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings",
-      "content_hash": "cda04a727b812b4d37a041e70b07640b70925b1ac2196a3d63be9e863d490aeb",
-      "created_at": "2026-12-26T02:46:14.994Z"
+      "content_hash": "78502f36e07756e7f7f7117996334f923c701025ede3bb5aff23fd6d76fce048",
+      "created_at": "2027-01-02T18:46:12.234Z"
     },
     "domain_intelligence-technical-construction-intelligence-joreilly-confetti-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-joreilly-confetti-learnings-core-invariants",

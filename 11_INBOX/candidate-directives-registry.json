@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T18:32:31.319Z",
+  "last_updated": "2027-01-02T18:46:15.677Z",
   "directives": [
     {
       "id": "CD-001",
@@ -217580,6 +217580,55 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-41167E-add-arc-dataset-for-puzzle-d4f3cd78.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-VW1L",
+      "directive_title": "add confirmed cleanup for external apps and directories",
+      "source_repo": "wzh4869-appports-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VW1L-add-confirmed-cleanup-for-external-apps-and-directories.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VXQ5",
+      "directive_title": "skip templates outside affected-versions in -auto-tech",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VXQ5-skip-templates-outside-affected-versions-in-auto-tech.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-B40DB6",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B40DB6-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-0B01ED",
+      "directive_title": "add confirmed cleanup for external apps and directories",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "wzh4869-appports",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0B01ED-add-confirmed-cleanup-for-external-apps-.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-B1A1C9",
+      "directive_title": "skip templates outside affected-versions in -auto-tech",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "projectdiscovery-nuclei",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B1A1C9-skip-templates-outside-affected-versions.md",
       "staged_date": "2027-01-02"
     }
   ]

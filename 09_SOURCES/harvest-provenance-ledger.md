@@ -23691,3 +23691,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inclusionai-ling-3-3-flash` | `https://huggingface.co/inclusionAI/Ling-3.3-flash` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-02T18:32:03.963Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `b7abfa22` | Multi-dimensional audit evidence | 2027-01-02T18:32:13.436Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `492a6784` | Multi-dimensional audit evidence | 2027-01-02T18:32:21.284Z |
+| `learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-02T18:45:54.624Z |
+| `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `f42ddc0c` | Multi-dimensional audit evidence | 2027-01-02T18:46:03.161Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `c0cd0ba6` | Multi-dimensional audit evidence | 2027-01-02T18:46:07.198Z |

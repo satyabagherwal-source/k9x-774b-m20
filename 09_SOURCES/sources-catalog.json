@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "79a5df08",
+    "sourceVersion": "c0cd0ba6",
     "license": "MIT",
-    "contentHash": "7e01d72061889623e5399a6fa6223f34f8958554b828fc4c44ce85b692926e4f",
-    "lastHarvestedAt": "2027-01-02T01:11:30.006Z",
+    "contentHash": "cbeece3319839df7874b37ed1eba04575cf0261f75cde4bdfe4cd18b70295721",
+    "lastHarvestedAt": "2027-01-02T18:46:07.198Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -9823,10 +9823,10 @@
     "repository": "wzh4869/AppPorts",
     "platform": "github",
     "sourceUrl": "https://github.com/wzh4869/AppPorts",
-    "sourceVersion": "0a9497f5",
+    "sourceVersion": "f42ddc0c",
     "license": "GPL-3.0",
-    "contentHash": "083e85fe1fcb7295c9e84c399934ccb8a51bdbdf2c1142a3f9887814f4d8a883",
-    "lastHarvestedAt": "2026-12-29T17:54:28.763Z",
+    "contentHash": "a12db7779100ad282b234f719686a398a3aca8173588bd7b11bea623411ace3b",
+    "lastHarvestedAt": "2027-01-02T18:46:03.161Z",
     "learningId": "learn-github-wzh4869-appports"
   },
   "andythefactory-newspaper4k": {
@@ -15575,8 +15575,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "c9fd9c858f0920362647d5c6df2e0b4473d799798575f38950ecf37b0fdba1db",
-    "lastHarvestedAt": "2026-12-26T02:45:58.545Z",
+    "contentHash": "62e13e5a23ba3e0602d9142d690e602a077e66b04ee27bfc3bd4923d1a88e9f2",
+    "lastHarvestedAt": "2027-01-02T18:45:54.624Z",
     "learningId": "learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf"
   },
   "sheprd-labs-sheprd": {

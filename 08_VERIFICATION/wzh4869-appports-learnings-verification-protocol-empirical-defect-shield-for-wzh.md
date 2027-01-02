@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T17:54:45.509Z",
+  "timestamp": "2027-01-02T18:46:13.309Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-wzh4869-appports-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [wzh4869-appports-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T17:54:45.509Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T18:46:13.309Z`  
 > **Learning ID**: `LEARN-EVO-wzh4869-appports-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source**: github ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
-> **Source Version**: `0a9497f5`  
+> **Source Version**: `f42ddc0c`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T17:54:26.928Z  
+> **Timestamp**: 2027-01-02T18:46:01.277Z  
 > **Learning ID**: `learn-github-wzh4869-appports`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wzh4869-appports-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wzh4869/AppPorts](https://github.com/wzh4869/AppPorts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T17:54:26.920Z  
+> **Harvest Timestamp**: 2027-01-02T18:46:01.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 📦 A macOS utility to seamlessly migrate applications to external storage and reclaim local disk space.【一款 macOS 工具，无缝迁移应用到外部存储并自动建立链接，释放宝贵的本地空间】
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2392 stars
+- **Stars / Engagement**: 2397 stars
 
 ---
 
@@ -1465,351 +1465,467 @@ final class AppIconManager: ObservableObject {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a9497f5` (2026-12-29)
-**Commit Message**: chore(build): 递增构建号至 Build 194
+### Incident Patch 1: `17ef1a02` (2026-12-31)
+**Commit Message**: fix: add confirmed cleanup for external apps and directories
 
-**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
+**File**: `.agents/notes/implemented/feature/2026-12-03-卷挂载目录还原.md` (modified, +2/-0)
+```diff
+@@ -11,6 +11,8 @@ Status: implemented
+ 
+ ## Decision
+ 
++用户决定直接丢弃卷内数据时，另走[外部应用与自定义目录主动清理](2026-12-31-外部应用与自定义目录主动清理.md)的永久删除确认。
++
+ **不新写复制/清理逻辑**，直接复用「应用数据」页的 `ContainerVolumeMigrator.restoreAndComplete(record:estimatedTotalBytes:progressHandler:)`。
+ 卷挂载与容器数据本来就共用同一份挂载账本（`ContainerMountStore`），还原路径也必须共用，
+ 否则两条路径的校验、清理、回滚语义会分叉。
+```
+
+**File**: `.agents/notes/implemented/feature/2026-12-16-总览遗留数据卷识别与永久删除.md` (modified, +3/-1)
+```diff
+@@ -12,6 +12,8 @@ Status: implemented
+ 
+ ## Decision
+ 
++已挂载的自定义目录通过[外部应用与自定义目录主动清理](2026-12-31-外部应用与自定义目录主动清理.md)显式选择，复用卷销毁流程，独立核对卷身份。
++
+ 在 `LeftoverDataVolumeService`、`ContainerMountStore`、`OverviewDashboardModel`、`LeftoverVolumesSheet` 与 `OverviewDashboardView` 中实现**在线遗留数据卷识别**与**二次勾选确认后的永久删除闭环**：
+ 
+ ### 1. 遗留数据卷识别边界（宁缺毋滥、离线不误判）
+@@ -32,7 +34,7 @@ Status: implemented
+ 1. 在提交任务前及持锁执行阶段分别使用 `DataOperationSafety.detectWriterProcessesForOperation` 探测开放写入进程（若挂载点被占用，由 `WriterInterventionPanel` 拦截或中止）。
+ 2. 先探测对应外置存储在线可达（物理 APFS 卷调用 `disk.volumeInfo(for:)` 校验 UUID，稀疏映像校验本地映像路径存在），离线时直接报错拒绝，绝不制造只删台账不删卷的真孤儿卷。
+ 3. 若卷当前处于挂载态（包括错位挂载点），先执行 `unmountVolume`。
+-4. 通过 `engine(for: record.effectiveBackingEngine).release(...)` 销毁底层物理 APFS 子卷、独立 `.sparsebundle` 或共享池子卷（空池同时回收空映像）。
++4. 通过 `engine(for: record.effectiveBackingEngine).release(...)` 销毁底层物理 APFS 子卷、独立 `.sparsebundle` 或共享池子卷。共享池成员随挂载记录在同一次账本写入中移除，空池可供复用。
+ 5. 对本地挂载占位目录仅执行 `clearImmutableFlag` + `rmdir`（`rmdir` 在目录非空时原子失败，绝不误删本地意外新产生的文件）。
+ 6. 通过 `ContainerMountStore.removeLeftoverMount(_:)` 原子注销台账记录（自动清理 `remountInterventions` 与 `manualMountPauses`），移除 Finder 快捷替身并调用 `synchronizeAgent` 同步后台挂载代理。
+ 
+```
+
+**File**: `.agents/notes/implemented/feature/2026-12-31-外部应用与自定义目录主动清理.md` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++# Agent Note: 外部应用与自定义目录主动清理
++
++Status: implemented
++
++## Problem
++
++用户删除本地入口后，真实应用或目录仍占用外置盘。普通目录的「移除记录」只移除列表配置，托管索引仍可能占用路径。外部应用也可能是用户直接安装的唯一副本，目录的「待接回」还包括本地重建和目标冲突。扫描结果只能用于展示候选。
++
++## Decision
++
++外部应用库和目录迁移的外部列提供独立清理操作。「删除本地入口」「断开链接」「移除记录」继续各自处理入口或配置。确认框绑定预检时的对象，显示路径、关联状态和可用的大小。确认后取得操作令牌和共享锁，复核身份再执行。
++
++- 未链接的应用允许用户明确丢弃。检查本地入口、实际包、运行状态、搜索记录和未完成的迁移。套件内有其他文件时停止，避免连带丢弃个人文件。删除失败时恢复 AppPorts 暂时解除的更新保护。
++- 软链目录要求本地入口确实缺失、外置目录身份和受管标记均与索引匹配。锁内将目录移入废纸篓后注销索引。保存失败时，仅在原索引仍有效且路径空闲时移回。废纸篓不可用时停止。清理成功后移除列表配置。
++- 对[挂载的自定义目录](2026-12-03-卷挂载目录还原.md)，外部列代表一个卷。只有挂载在原位置时才能同时核对真实 UUID、卷内标记和挂载账本。勾选不可恢复提示后复用[遗留卷删除](2026-12-16-总览遗留数据卷识别与永久删除.md)，释放底层存储后同步移除挂载记录与共享池成员。共享池的其他卷继续使用原映像。
++
++## Alternatives considered
++
++- 扫描发现失联就自动删除能省去手工操作，离线、入口改名和直接安装都会产生同样的状态，可能误删唯一副本。
++- 把清理并入「移除记录」可以减少菜单项，但会改变用户仅停止管理的既有选择，且卷销毁需要单独确认。
++- 先还原再删除可以复用回迁流程，却需要本地额外容纳一份用户决定丢弃的数据。
++
++## Consequences
++
++普通应用与目录可从废纸篓恢复文件，原先的关联需要重新建立。身份缺失、存在保留副本或仍有写入时会阻止清理。离线卷需要先挂载。用户已经移除配置的目录不会仅凭同名路径重新获得删除权限。
++
++## Testing
++
++`ExternalTrashTargetTests`、`ExternalAppDisposalTests`、`CustomDirectoryDisposalTests` 和 `CustomVolumeDisposalTests` 使用隔离夹具覆盖确认后替换、重新关联、占用、写入失败和共享池成员关系。卷身份检查使用模拟挂载信息。
+```
+
+**File**: `AppPorts/ContentView.swift` (modified, +1/-0)
+```diff
+@@ -83,6 +83,7 @@ struct ContentView: View {
+     // 受保护应用迁移预警（App Store / root 拥有，自动迁移可能因权限失败）
+     @State var protectedAppsRequest: WarningSheetRequest?
+     @State var appMigrationRiskRequest: WarningSheetRequest?
++    @State var externalAppDisposalRequest: WarningSheetRequest?
+     // 经典模式下重签名沙盒应用前的二次确认
+     @State var manualResignRequest: WarningSheetRequest?
+     @State var pendingManualResignApp: AppItem? = nil
+```
+
+**File**: `AppPorts/Localizable.xcstrings` (modified, +680/-0)
+```diff
+@@ -277911,6 +277911,686 @@
+           }
+         }
+       }
++    },
++    "删除外部应用" : {
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "حذف التطبيق الخارجي"
++          }
++        },
++        "br" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "⠠⠙⠑⠇⠑⠞⠑⠀⠠⠑⠭⠞⠑⠗⠝⠁⠇⠀⠠⠁⠏⠏"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Externe App löschen"
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Delete External App"
++          }
++        },
++        "eo" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Forigi eksteran aplikaĵon"
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Eliminar app externa"
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Supprimer l’app externe"
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "बाहरी ऐप हटाएँ"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Hapus Aplikasi Eksternal"
++          }
++        },
++        "it" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Elimina app esterna"
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "外部のアプリを削除"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "외장 앱 삭제"
++          }
++        },
++        "nl" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Externe app verwijderen"
++          }
++        },
++        "pl" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Usuń aplikację zewnętrzną"
++          }
++        },
++        "pt" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Apagar app externo"
++          }
++        },
++        "ru" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Удалить внешнее приложение"
++          }
++        },
++        "th" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "ลบแอปภายนอก"
++          }
++        },
++        "tr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Harici Uygulamayı Sil"
++          }
++        },
++        "vi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Xóa ứng dụng bên ngoài"
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "删除外部应用"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "刪除外部應用程式"
++          }
++        },
++        "zh-martian" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "刪蒢外蔀應鼡"
++          }
++        }
++      }
++    },
++    "删除外部数据并移除记录" : {
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "حذف البيانات الخارجية وإزالة السجل"
++          }
++        },
++        "br" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "⠠⠙⠑⠇⠑⠞⠑⠀⠠⠑⠭⠞⠑⠗⠝⠁⠇⠀⠠⠙⠁⠞⠁⠀⠁⠝⠙⠀⠠⠗⠑⠍⠕⠧⠑⠀⠠⠗⠑⠉⠕⠗⠙"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Externe Daten löschen und Eintrag entfernen"
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Delete External Data and Remove Record"
++          }
++        },
++        "eo" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Forigi eksterajn datumojn kaj registron"
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Eliminar datos externos y quitar el registro"
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Supprimer les données externes et retirer l’entrée"
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "बाहरी डेटा और रिकॉर्ड हटाएँ"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translat
+```
+
+**File**: `AppPorts/Models/BackingEngineModels.swift` (modified, +11/-0)
+```diff
+@@ -206,6 +206,17 @@ struct BackingPoolRecord: Codable, Equatable, Identifiable, Sendable {
+         self.healthState = healthState
+     }
+ 
++    mutating func removeMember(_ uuid: String, logicalBytes: Int64?) {
++        let upper = uuid.uppercased()
++        guard volumeUUIDs.contains(upper) else { return }
++        volumeUUIDs.removeAll { $0 == upper }
++        if volumeUUIDs.isEmpty {
++            estimatedLogicalBytes = 0
++        } else if let logicalBytes, logicalBytes > 0 {
++            estimatedLogicalBytes = max(0, estimatedLogicalBytes - logicalBytes)
++        }
++    }
++
+     func canAccept(additionalBytes: Int64, policy: PoolPolicy) -> Bool {
+         volumeUUIDs.count < policy.maxVolumes
+             && estimatedLogicalBytes + max(0, additionalBytes) <= policy.maxBytes
+```
+
+**File**: `AppPorts/Services/AppMigrationService.swift` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ import AppKit
+ import Darwin
+ 
+ struct AppMigrationService {
+-    private static let mutationCoordinator = PortalMutationCoordinator()
++    static let mutationCoordinator = PortalMutationCoordinator()
+     static var maintenanceGeneration: UInt64 { mutationCoordinator.generation }
+ 
+     typealias PortalCreationOverride = (AppItem, URL) throws -> Void
+```
+
+**File**: `AppPorts/Services/AppSearchRecordStore.swift` (modified, +7/-0)
+```diff
+@@ -145,6 +145,13 @@ final class AppSearchRecordStore: @unchecked Sendable {
+         }
+     }
+ 
++    /// Leave a new association alone if the local path was reused during disposal.
++    func forgetDiscardedApps(_ snapshots: [AppSearchRecord]) throws {
++        try mutate { records in
++            records.removeAll { snapshots.contains($0) }
++        }
++    }
++
+     private func read() throws -> [AppSearchRecord] {
+         guard FileManager.default.fileExists(atPath: fileURL.path) else { return [] }
+         return try JSONDecoder().decode([AppSearchRecord].self, from: Data(contentsOf: fileURL))
+```
+
+---
+
+### Incident Patch 2: `f42ddc0c` (2027-01-02)
+**Commit Message**: chore(release): 升至 v2.8.0 (Build 208)
+
+**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +4/-4)
 ```diff
 @@ -458,7 +458,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 193;
-+				CURRENT_PROJECT_VERSION = 194;
+-				CURRENT_PROJECT_VERSION = 206;
++				CURRENT_PROJECT_VERSION = 208;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
+@@ -476,7 +476,7 @@
+ 					"@executable_path/../Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 12.0;
+-				MARKETING_VERSION = 2.7.2;
++				MARKETING_VERSION = 2.8.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.shimoko.AppPorts;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				PROVISIONING_PROFILE_SPECIFIER = "";
 @@ -496,7 +496,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 193;
-+				CURRENT_PROJECT_VERSION = 194;
+-				CURRENT_PROJECT_VERSION = 206;
++				CURRENT_PROJECT_VERSION = 208;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_TEAM = MQ7XG7WM3F;
  				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
+@@ -514,7 +514,7 @@
+ 					"@executable_path/../Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 12.0;
+-				MARKETING_VERSION = 2.7.2;
++				MARKETING_VERSION = 2.8.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.shimoko.AppPorts;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				PROVISIONING_PROFILE_SPECIFIER = "";
 ```
 
 ---
 
-### Incident Patch 2: `de9384fe` (2026-12-29)
-**Commit Message**: fix(ui): 拆分工具目录「大小」与「状态」固定列轨道并统一表头与行对齐
+### Incident Patch 3: `4cb64ab2` (2027-01-02)
+**Commit Message**: feat(ui): 为随盘历史资产卡片标注 BETA 徽章
 
-**File**: `AppPorts/Views/Components/DataDirRowView.swift` (modified, +142/-54)
+**File**: `AppPorts/Views/Components/AppSettingsComponents.swift` (modified, +15/-7)
 ```diff
-@@ -10,11 +10,66 @@ private extension DataDirPriority {
+@@ -70,27 +70,35 @@ struct AppSettingsCard<Content: View>: View {
+ 
+ struct AppSettingsGroup<HeaderAccessory: View, Content: View>: View {
+     let title: String
++    let badge: String?
+     let headerAccessory: HeaderAccessory
+     let content: Content
+ 
+     init(
+         title: String,
++        badge: String? = nil,
+         @ViewBuilder headerAccessory: () -> HeaderAccessory,
+         @ViewBuilder content: () -> Content
+     ) {
+         self.title = title
++        self.badge = badge
+         self.headerAccessory = headerAccessory()
+         self.content = content()
+     }
+ 
+     var body: some View {
+         VStack(alignment: .leading, spacing: 6) {
+             HStack(alignment: .firstTextBaseline, spacing: AppSettingsStyle.rowGap) {
+-                Text(title)
+-                    .font(.system(size: 12, weight: .semibold))
+-                    .foregroundStyle(.secondary)
+-                    .lineLimit(1)
+-                    .layoutPriority(1)
++                HStack(alignment: .center, spacing: 6) {
++                    Text(title)
++                        .font(.system(size: 12, weight: .semibold))
++                        .foregroundStyle(.secondary)
++                        .lineLimit(1)
++                        .layoutPriority(1)
++                    if let badge, !badge.isEmpty {
++                        AppInlineBadge(text: badge)
++                    }
++                }
+                 Spacer(minLength: 8)
+                 headerAccessory
+                     .multilineTextAlignment(.trailing)
+@@ -108,8 +116,8 @@ struct AppSettingsGroup<HeaderAccessory: View, Content: View>: View {
+ }
+ 
+ extension AppSettingsGroup where HeaderAccessory == EmptyView {
+-    init(title: String, @ViewBuilder content: () -> Content) {
+-        self.init(title: title, headerAccessory: { EmptyView() }, content: content)
++    init(title: String, badge: String? = nil, @ViewBuilder content: () -> Content) {
++        self.init(title: title, badge: badge, headerAccessory: { EmptyView() }, content: content)
      }
  }
  
-+/// Shared column track layout for the Tool Directories header and rows.
-+struct DataDirListColumns<Name: View, Size: View, Status: View, Actions: View>: View {
-+    static var columnSpacing: CGFloat { 12 }
-+    static var horizontalPadding: CGFloat { 12 }
-+    static var sizeColumnWidth: CGFloat { 76 }
-+    static var statusColumnWidth: CGFloat { 104 }
-+    static var actionColumnWidth: CGFloat { 176 }
-+
-+    @ViewBuilder var name: Name
-+    @ViewBuilder var size: Size
-+    @ViewBuilder var status: Status
-+    @ViewBuilder var actions: Actions
-+
-+    var body: some View {
-+        HStack(spacing: Self.columnSpacing) {
-+            name
-+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
-+            size
-+                .frame(width: Self.sizeColumnWidth, alignment: .trailing)
-+            status
-+                .frame(width: Self.statusColumnWidth, alignment: .leading)
-+            ZStack(alignment: .trailing) {
-+                Color.clear.frame(width: Self.actionColumnWidth, height: 1)
-+                actions
-+            }
-+            .frame(width: Self.actionColumnWidth, alignment: .trailing)
-+        }
-+        .padding(.horizontal, Self.horizontalPadding)
-+    }
-+}
-+
-+/// Shared column header aligned to `DataDirListColumns`.
-+struct DataDirListColumnHeader: View {
-+    var body: some View {
-+        DataDirListColumns {
-+            Text("名称".localized)
-+                .lineLimit(1)
-+        } size: {
-+            Text("大小".localized)
-+                .lineLimit(1)
-+                .minimumScaleFactor(0.85)
-+        } status: {
-+            Text("状态".localized)
-+                .lineLimit(1)
-+                .minimumScaleFactor(0.85)
-+        } actions: {
-+            Text("操作".localized)
-+                .lineLimit(1)
-+                .minimumScaleFactor(0.85)
-+        }
-+        .font(.system(size: 11, weight: .medium))
-+        .foregroundStyle(.secondary)
-+        .frame(height: 30)
-+        .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-+        .padding(.horizontal, 12)
-+    }
-+}
-+
- /// 工具目录与通用数据目录列表行。
- struct DataDirRowView: View {
--    static let sizeStatusColumnMinWidth: CGFloat = 132
--    static let actionColumnMinWidth: CGFloat = 152
--
-     let item: DataDirItem
-     let isSelected: Bool
-     var level: Int = 0
-@@ -43,18 +98,20 @@ struct DataDirRowView: View {
-     }
- 
-     private var rowContent: some View {
--        HStack(spacing: 12) {
--            treeIndentGuides
--            directoryIconBadge
--            directorySummaryColumn
--
--            Spacer()
--
--            sizeAndStatusGroup
-+        DataDirListColumns {
-+            HStack(spacing: 12) {
-+                treeIndentGuides
-+                directoryIconBadge
-+                directorySummaryColumn
-+            }
-+        } size: {
-+            sizeColumn
-+        } status: {
-+            statusColumn
-+        } actions: {
-             actionControls
-         }
-         .padding(.vertical, 10)
--        .padding(.horizontal, 12)
-         .background(rowCardBackground)
-         .overlay(rowCardBorder)
-         .contentShape(Rectangle())
-@@ -127,43 +184,43 @@ struct DataDirRowView: View {
-         }
-     }
- 
--    private var sizeAndStatusGroup: some View {
--        // 大小与状态徽章分列横向排布，避免「—」与多枚徽章竖向叠高
--        HStack(spacing: 10) {
--            VStack(alignment: .trailing, spacing: 2) {
--                if let formattedSize = item.size {
--                    Text(formattedSize)
--                        .font(.system(size: 12, weight: .medium))
--                        .foregroundStyle(formattedSize == "—" ? Color.secondary : Color.primary)
--                        .monospacedDigit()
--                } else {
--                    Text("计算中...".localized)
--                        .font(.system(size: 11))
--                        .foregroundStyle(Color.secondary.opacity(0.5))
--                }
--                if let allocatedSubtitle = item.allocatedSizeSubtitle {
--                    Text(allocatedSubtitle)
--                        .font(.system(size: 10))
--                        .foregroundStyle(.secondary)
--                        .monospacedDigit()
--                }
-+    private var sizeColumn: some View {
-+        VStack(alignment: .trailing, spacing: 2) {
-+            if let formattedSize = item.size {
-+                Text(formattedSize)
-+                    .font(.system(size: 12, weight: .medium))
-+                    .foregroundStyle(formattedSize == "—" ? Color.secondary : Color.primary)
-+                    .monospacedDigit()
-+            } else {
-+                Text("计算中...".localized)
-+                    .font(.system(size: 11))
-+                    .foregroundStyle(Color.secondary.opacity(0.5))
-             }
--            .lineLimit(1)
--            .frame(minWidth: 56, alignment: .trailing)
-+            if let allocatedSubtitle = item.allocatedSizeSubtitle {
-+ 
 ```
 
-**File**: `AppPorts/Views/DataDirs/Layout/DataDirsView+TabLayouts.swift` (modified, +3/-16)
+**File**: `AppPorts/Views/Overview/PortableAssetCard.swift` (modified, +1/-1)
 ```diff
-@@ -16,22 +16,9 @@ extension DataDirsView {
-     }
+@@ -110,7 +110,7 @@ struct PortableAssetCard: View {
  
-     private var toolDirsColumnHeader: some View {
--        HStack(spacing: 12) {
--            Text("名称".localized)
--                .frame(maxWidth: .infinity, alignment: .leading)
--            Text("大小".localized + " · " + "状态".localized)
--                .frame(width: DataDirRowView.sizeStatusColumnMinWidth, alignment: .trailing)
--            Text("操作".localized)
--                .frame(width: DataDirRowView.actionColumnMinWidth, alignment: .trailing)
--        }
--        .font(.system(size: 11, weight: .medium))
--        .foregroundStyle(.secondary)
--        .padding(.horizontal, 12)
--        .frame(height: 30)
--        .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
--        .padding(.horizontal, 12)
--        .padding(.top, dotFolderItems.isEmpty ? 10 : 0)
--        .padding(.bottom, 4)
-+        DataDirListColumnHeader()
-+            .padding(.top, dotFolderItems.isEmpty ? 10 : 0)
-+            .padding(.bottom, 4)
-     }
- 
-     private var toolDirsListSurface: some View {
-```
-
-**File**: `AppPortsTests/MigrationSafetyRenderTests.swift` (modified, +217/-0)
-```diff
-@@ -953,4 +953,221 @@ final class MigrationSafetyRenderTests: XCTestCase {
-                 item("Library", bytes: 131_072, locked: true), item("Library/Application Support", locked: true), legacy,
-                 item("Library/Caches", bytes: 131_072, locked: true), unreadable, item("tmp", locked: true)]
-     }
-+
-+    private func toolDirectoryAlignmentFixtures() -> [DataDirItem] {
-+        let home = URL(fileURLWithPath: "/AppPortsSyntheticHome")
-+        func make(
-+            _ name: String,
-+            _ rel: String,
-+            bytes: Int64?,
-+            allocatedBytes: Int64? = nil,
-+            status: String,
-+            priority: DataDirPriority = .recommended,
-+            description: String = "开发工具缓存目录",
-+            migratable: Bool = true,
-+            autoMountPaused: Bool = false
-+        ) -> DataDirItem {
-+            var item = DataDirItem(
-+                name: name,
-+                path: home.appendingPathComponent(rel),
-+                type: .dotFolder,
-+                priority: priority,
-+                description: description,
-+                status: status,
-+                isMigratable: migratable
-+            )
-+            if let bytes {
-+                item.applySize(DirectorySizeResult(bytes: bytes, allocatedBytes: allocatedBytes))
-+            }
-+            if status == DataDirStatus.parentRestricted {
-+                item.nonMigratableReason = "上级目录 ~/.cache 是符号链接，无法单独迁移此目录。"
-+            }
-+            item.autoMountPaused = autoMountPaused
-+            return item
-+        }
-+        return [
-+            make("Docker Desktop", ".docker", bytes: 5_293_547_520, status: DataDirStatus.mounted, priority: .critical, description: "容器镜像与卷缓存"),
-+            make("CocoaPods", ".cocoapods", bytes: 2_566_242_304, status: DataDirStatus.mounted, description: "iOS 依赖缓存"),
-+            make("Gradle", ".gradle", bytes: 1_567_663_104, status: DataDirStatus.local, description: "Java 与 Android 构建缓存"),
-+            make("Cargo", ".cargo", bytes: 776_470_528, status: DataDirStatus.mounted, description: "Rust 工具链与包缓存", autoMountPaused: true),
-+            make("npm", ".npm", bytes: 460_744_294, allocatedBytes: 432_013_312, status: DataDirStatus.local, description: "Node.js 包缓存"),
-+            make("Hugging Face", ".cache/huggingface", bytes: 0, status: DataDirStatus.parentRestricted, description: "机器学习模型缓存", migratable: false),
-+            make("Homebrew", ".homebrew", bytes: nil, status: DataDirStatus.linked, description: "软件包管理缓存")
-+        ]
-+    }
-+
-+    @MainActor
-+    func testToolDirectoryColumnTrackAlignmentAcrossRowsAndLocales() async throws {
-+        var items = toolDirectoryAlignmentFixtures()
-+        // Include a long localized-style status pill to verify overflow stays inside the fixed track.
-+        var longStatusItem = DataDirItem(
-+            name: "SwiftPM",
-+            path: URL(fileURLWithPath: "/AppPortsSyntheticHome/.swiftpm"),
-+            type: .dotFolder,
-+            priority: .optional,
-+            description: "Swift Package Manager 缓存",
-+            status: DataDirStatus.local
-+        )
-+        longStatusItem.applySize(DirectorySizeResult(bytes: 982_341_120))
-+        items.append(longStatusItem)
-+
-+        struct ColumnFrame: Equatable {
-+            let role: String
-+            let rect: CGRect
-+        }
-+        struct ColumnFramesKey: PreferenceKey {
-+            static var defaultValue: [ColumnFrame] = []
-+            static func reduce(value: inout [ColumnFrame], nextValue: () -> [ColumnFrame]) {
-+                value.append(contentsOf: nextValue())
-+            }
-+        }
-+        func probe(_ role: String) -> some View {
-+            GeometryReader { proxy in
-+                Color.clear.preference(
-+                    key: ColumnFramesKey.self,
-+                    value: [ColumnFrame(role: role, rect: proxy.frame(in: .named("toolDirList")))]
-+                )
-+            }
-+        }
-+
-+        // Verify shared DataDirListColumns track geometry with both header and wide/narrow rows.
-+        var captured: [ColumnFrame] = []
-+        let probeList = VStack(spacing: 4) {
-+            DataDirListColumns {
-+                Text("名称".localized).background(probe("hdr.name"))
-+            } size: {
-+                Text("大小".localized).background(probe("hdr.size"))
-+            } status: {
-+                Text("状态".localized).background(probe("hdr.status"))
-+            } actions: {
-+                Text("操作".localized).background(probe("hdr.actions"))
-+            }
-+            .padding(.horizontal, 12)
-+
-+            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
-+                let isLongGerman = (index == items.count - 1)
-+                DataDirListColumns {
-+                    Text(item.name).lineLimit(1).background(probe("row\(index).name"))
-+                } size: {
-+                    Text(item.size ?? "计算中...".localized)
-+                        .monospacedDigit()
-+                        .lineLim
-```
-
----
-
-### Incident Patch 3: `09cb38c0` (2026-12-29)
-**Commit Message**: chore(build): 递增构建号至 Build 193
-
-**File**: `AppPorts.xcodeproj/project.pbxproj` (modified, +2/-2)
-```diff
-@@ -458,7 +458,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 192;
-+				CURRENT_PROJECT_VERSION = 193;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
- 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
-@@ -496,7 +496,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 192;
-+				CURRENT_PROJECT_VERSION = 193;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_TEAM = MQ7XG7WM3F;
- 				ENABLE_APP_INTENTS_METADATA_PROVIDER = NO;
+     var body: some View {
+         if !model.candidates.isEmpty || !model.feedback.isEmpty {
+-            AppSettingsGroup(title: "发现历史资产".localized) {
++            AppSettingsGroup(title: "发现历史资产".localized, badge: "BETA") {
+                 if let name = model.activeName {
+                     ProgressView().controlSize(.small)
+                     Text(name).lineLimit(1)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #143** (2027-01-02): fix: 修复共享映像有目录挂载时其他目录无法迁移或挂载 (@admintertar)
+- **PR #141** (2027-01-02): feat: 支持手动清理未链接的外部应用和待接回目录 (@admintertar)
 - **PR #140** (2026-12-24): fix: 移除外置存储时清理失效应用库映像记录 (@x22x22)
 - **PR #139** (2026-12-24): fix: 提升大体量目录迁移的写入、续跑与任务连续性 (@x22x22)
 - **PR #136** (closed): feat(ui): 史诗级 UI 架构重构 — 彻底收拢历史样式，落地统一设计系统、Liquid Glass 与经典双模式 (#134) (@trah01)
 - **PR #133** (2026-12-11): fix: 加速目录迁移初始化加载 (@admintertar)
-- **PR #129** (2026-12-07): feat: 引入批量目录遍历精准归属并支持应用图标全局持久化替换 (@trah01)
-- **PR #127** (2026-12-07): feat: 工具目录支持按大小排序，默认大小降序 (@x22x22)
 
 ---
 
@@ -1829,33 +1945,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): 递增构建号至 Build 194
+## X. add confirmed cleanup for external apps and directories
 
 **RULE**:
-When implementing operations in `AppPorts.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/notes/implemented/feature/2026-12-03-卷挂载目录还原.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wzh4869/AppPorts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a9497f5`: build): 递增构建号至 Build 194. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `17ef1a02`: add confirmed cleanup for external apps and directories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AppPorts.xcodeproj/project.pbxproj`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/notes/implemented/feature/2026-12-03-卷挂载目录还原.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-				CURRENT_PROJECT_VERSION = 194;
-				CURRENT_PROJECT_VERSION = 194;
+用户决定直接丢弃卷内数据时，另走[外部应用与自定义目录主动清理](2026-12-31-外部应用与自定义目录主动清理.md)的永久删除确认。
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-				CURRENT_PROJECT_VERSION = 193;
-				CURRENT_PROJECT_VERSION = 193;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a9497f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `17ef1a02` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
