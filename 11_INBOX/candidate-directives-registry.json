@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T15:18:06.042Z",
+  "last_updated": "2027-01-02T15:42:02.783Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-G6SH",
+      "id": "CD-B19A",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-G6SH-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-B19A-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -217189,6 +217189,37 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-737F0F-triage-bot-fix-crash-on-inline-comments-.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-8JSY",
+      "directive_title": "make the order of unfilled groups reproducible with --backfill",
+      "source_repo": "dathere/qsv",
+      "source_commit": "3a4ff935",
+      "staged_file": "11_INBOX/candidate-directives/CD-8JSY-make-the-order-of-unfilled-groups-reproducible-with-backfill.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-AYTR",
+      "directive_title": "fill): make the order of unfilled groups reproducible with --backfill",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AYTR-fill-make-the-order-of-unfilled-groups-reproducible-with-backfill.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E74140",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E74140-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2027-01-02"
     }
   ]

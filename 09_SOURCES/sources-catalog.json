@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "c02984bd",
+    "sourceVersion": "3a4ff935",
     "license": "NOASSERTION",
-    "contentHash": "431b36dbc9ed0cebafbd184fef5a607344c7d08a05d3534198e2fcc05352ce8c",
-    "lastHarvestedAt": "2027-01-02T14:25:57.538Z",
+    "contentHash": "f0a0fa9bc7c03ddb8ff12b788be8542de973902e38974216c7bf0efaf645a634",
+    "lastHarvestedAt": "2027-01-02T15:40:06.258Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -15365,8 +15365,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.4",
     "sourceVersion": "hf-zai-org-glm-5.4",
     "license": "Open-Source",
-    "contentHash": "5448137fcdafe5ecd57a13b0e7a8166b5f9aa430a38709a211ea12b429cd34af",
-    "lastHarvestedAt": "2026-12-23T15:40:51.460Z",
+    "contentHash": "068f08330fce0bb85df6b42f419c9fc4f802e42e155b2dfe251989e12447667c",
+    "lastHarvestedAt": "2027-01-02T15:41:43.881Z",
     "learningId": "learn-huggingface-zai-org-glm-5-4"
   },
   "jordond-materialkolor": {

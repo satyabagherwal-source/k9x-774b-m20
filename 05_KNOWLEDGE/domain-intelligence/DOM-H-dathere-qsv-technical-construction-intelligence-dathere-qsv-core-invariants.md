@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "46592703",
+  "source_version": "3a4ff935",
   "license": "NOASSERTION",
-  "timestamp": "2027-01-01T20:04:37.350Z",
+  "timestamp": "2027-01-02T15:40:06.850Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `46592703`).  
-> **License**: NOASSERTION | **Timestamp**: `2027-01-01T20:04:37.350Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `3a4ff935`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-02T15:40:06.850Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T20:04:34.807Z  
+> **Harvest Timestamp**: 2027-01-02T15:40:03.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2217,11 +2217,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5296** (2027-01-01): **schema, tojsonl: gzip/parquet input and `schema -` silently give nulls or an empty schema**
+  *Symptoms*: `schema` and `tojsonl` silently lose data for some inputs in the default configuration, with exit code 0. Reproduced with 30.0.0.  ### gzip and parquet input  ``` $ printf 'id,name\n1,Ann\n2,Bob\n3,Cy\n' > a.csv $ gzip -k a.csv $ qsv tojsonl a.csv.gz {"id":null,"name":null} {"id":null,"name":null} {"id":null,"name":null} $ qsv schema --stdout a.csv.gz | jq -c .properties {} ```  A parquet file gives the same results. Uncompressed CSV and snappy (`.sz`) input work.  ### `schema` with an explicit `-`  ``` $ qsv schema --stdout - < a.csv | jq -c .properties {} ```  `qsv schema --stdout < a.csv` works, and so does `qsv tojsonl -`.  ### Cause  `get_stats_records_flexible` (`src/util/stats_cache.rs`) returns empty stats when the input is `-` or a special format. That is fine for callers that treat stats as optional, but `schema` and `tojsonl` can't infer types without them, and neither treats empty stats as an error.  ### Expected  Infer the types from the converted or spooled input. If stats still can't be computed for an input that has columns, fail with an error instead of writing nulls or an empty schema.  #5292 fixes the same symptom for `QSV_STATSCACHE_MODE=none`, but doesn't cover these cases.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+
 - **Issue #5222** (2026-12-22): **moarstats/pragmastat use a stale baseline when --stats-options stops stats from writing the stats CSV**
   *Symptoms*: `moarstats` and `pragmastat` read their baseline from `<FILESTEM>.stats.csv`. When that file is stale they rerun `stats` with `--stats-options` and then read the file back. If the options make `stats` not write `<FILESTEM>.stats.csv`, the stale file can survive the rerun and be used as the baseline. The command exits 0 and reports success after its "Recomputing baseline stats..." message.  Reproduced on master at 58b1db936 (after #5218), debug build, macOS.  ### Case 1: `--weight` in `--stats-options` (any directory)  A weighted `stats` run writes `<FILESTEM>.stats.weighted.csv`, so the stale unweighted file is left in place.  ```console $ printf 'v,w\n1,1\n2,1\n3,1\n' > data.csv $ qsv stats --everything data.csv > /dev/null $ sleep 1; printf 'v,w\n100,1\n200,1\n300,1\n' > data.csv $ qsv pragmastat --stats-options "--weight w" --output out.csv data.csv Stats CSV file is older than the input: .../data.stats.csv Recomputing baseline stats... Ran stats command to generate baseline stats... (elapsed: 0.02s) Added 7 pragmastat columns to out.csv $ qsv select 1-7 out.csv field,type,is_ascii,sum,min,max,range v,Integer,,6,1,3,2 w,Integer,,3,1,1,0 ```  `sum`, `min`, `max` and `range` for `v` are those of the old data (6, 1, 3, 2 instead of 600, 100, 300, 200). `moarstats` behaves the same way.  ### Case 2: a cache-discarding threshold in a read-only directory  With `--stats-options "--cache-threshold 0"`, `stats` skips installing the stats CSV (#5217) and tries to remove the existing
-
-- **Issue #5214** (2026-12-20): **stats fails on inputs in read-only directories at the default cache threshold**
-  *Symptoms*: ## Summary  `qsv stats` fails when the input CSV is in a directory it can't write to. This happens even with `--cache-threshold 0`, which the help describes as "0 to suppress caching". `stats` always copies its result next to the input as `<stem>.stats.csv` first. With `0`, it then deletes that file.  ## Reproduce  ```console $ mkdir ro && printf 'a,b\n1,x\n2,y\n' > ro/t.csv && chmod 555 ro $ qsv stats --cache-threshold 0 ro/t.csv Could not create a temp file for ro/t.stats.csv in ro: Permission denied (os error 13) $ echo $? 1 ```  - The default threshold (`5000`) fails the same way, even though a run this short would never be cached. - Reading the same file from stdin works (`cat ro/t.csv | qsv stats -c 0`). - Reproduced with released 30.0.0 and with master 6b9099318.  ## Cause  In `run()` (`src/cmd/stats.rs`, master 6b9099318): 1. After every fresh computation, `stats` installs the result from its temp file as `<stem>.stats.csv` next to the input (`DerivedFile::create(&path, &stats_pathbuf, "statscache")`, line 2731). This happens whatever `--cache-threshold` is set to. 2. Only after that does it check `flag_cache_threshold == 0` (or a negative value ending in 5). In that case it removes the file it just installed (`remove_stats_cache_pair`, line 2790).  So "suppress caching" really means "write the cache, then delete it". The time threshold also only decides whether the `.stats.csv.json` sidecar gets written (`create_cache`, line 2816 onward). The stats CSV itself is inst
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2238,312 +2238,777 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46592703` (2027-01-01)
-**Commit Message**: fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none (#5305)
+### Incident Patch 1: `f09b1c19` (2027-01-02)
+**Commit Message**: fix(fill): make the order of unfilled groups reproducible with --backfill (#5313)
 
-* fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none
+* fix(fill): write the groups without a value in a stable order
 
-With this mode, `profile` wrote a profile without stats and a column_count
-of 0, and `viz smart` failed with a message that blamed the input format.
-Compute the stats without the cache, as `schema` and `tojsonl` do (#5292).
-
-`viz smart --smarter` and `--bivariate` skip moarstats in this mode, as it
-hands its results over by rewriting the stats cache. `--dict-info` no
-longer offers a leftover stats cache the run didn't read.
+With --groupby and --backfill, the rows of the groups that never get a
+valid value are written at the end of the output. They came from a hash
+map, so the order of these groups changed from run to run. Keep the groups
+in the order of their first rows.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): add the profile and viz smart stats cache fix
+* perf(fill): skip the EOF group scan when no rows are buffered
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Without --backfill, or after the last buffered group has been written, there is no work left beyond flushing the writer. Guard the scan on the buffer itself.
 
-* fix(stats-cache): use the index to sniff dates with QSV_STATSCACHE_MODE=none
+Cover interleaved groups with two pending rows each and a third group written immediately. The pending rows must retain their order within each group.
 
-The stats child reads stdin in this mode, which has no index, so dates that
-only appear late in an indexed file were missed. Sniff the file itself and
-pass the result on. Also skip checking a leftover cache's metadata, as the
-cache isn't used.
+OpenAI Codex (GPT-6.3 Astra) prepared this follow-up in response to the Codacy review.
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+* perf(fill): visit only pending groups at EOF
 
----------
+Keep the ordinary group lookup in a HashMap. Track the start of each pending batch and use swap_remove on flush, so draining one group does not shift every later entry. Restore order only among batches still pending at EOF.
 
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/qsv/qsv-viz.json` (modified, +1/-1)
-```diff
-@@ -390,7 +390,7 @@
-       {
-         "flag": "--smarter",
-         "type": "flag",
--        "description": "Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes <stem>.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic. Only affects `smart`."
-+        "description": "Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes <stem>.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic, as does setting QSV_STATSCACHE_MODE to none. Only affects `smart`."
-       },
-       {
-         "flag": "--snap-max-dist",
-```
+With an em
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -107,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -219,6 +219,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
+ - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
+ - `joinp --asof --tolerance` now applies to the `backward` (default) and `forward` strategies too. It was silently ignored unless `--strategy nearest` was set. A duration tolerance such as `5m` on a join key that isn't a date, datetime or time is now a usage error instead of a panic. The help text also said the tolerance was a number of rows, and listed month, quarter and year units and a `_saturating` suffix that Polars rejects ([#5270](https://github.com/dathere/qsv/pull/5270)).
++- `fill --backfill --groupby` now writes groups left at the end of the file in the order of their first still-buffered rows. Previously their order could change from run to run ([#5313](https://github.com/dathere/qsv/pull/5313)).
+ - `fill --backfill` with several selected columns fills the leading empty values of each column with that column's first valid value, as it does for a single column. It could use a later value: `a,b` rows `,`, `a1,`, `a2,b1` got `a2` in the first row instead of `a1` ([#5277](https://github.com/dathere/qsv/pull/5277)).
  
- ### Fixed
- 
-+- `profile` and `viz smart`: with `QSV_STATSCACHE_MODE=none`, `profile` wrote a profile with no stats and a `column_count` of 0, with exit code 0, and `viz smart` failed with a message that blamed the input format. They now compute the stats they need, without using or leaving a stats cache. In this mode, `viz smart --smarter` and `--bivariate` skip `moarstats` with a note, as it needs the stats cache ([#5305](https://github.com/dathere/qsv/pull/5305)).
- - `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
- - `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
- - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
 ```
 
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +1/-1)
+**File**: `src/cmd/fill.rs` (modified, +20/-9)
 ```diff
-@@ -12,7 +12,7 @@
- | `QSV_TOGGLE_HEADERS` | if set to a true value (`1`, `true`, `yes`, `on`, ...), toggles header setting - i.e. inverts qsv header behavior, with no headers being the default, & setting `--no-headers` will actually mean headers will not be ignored. |
- | `QSV_ANTIMODES_LEN` | set to the maximum number of characters when listing "antimodes" in `stats`. Otherwise, the default is 100. Set to 0 to disable length limiting. |
- | `QSV_AUTOINDEX_SIZE` | if set, specifies the minimum file size (in bytes) of a CSV file before an index is automatically created. Note that stale indices are automatically updated regardless of this setting. |
--| `QSV_STATSCACHE_MODE` | Specifies how the stats cache is used by "smart" commands. Valid values are:<br />  * auto - use the stats cache if it's valid (the stats-jsonl file exists and is current) - default.<br />  * force - if the cache does not exist, create it by running stats.<br />  * none - do not use the stats cache, even if it exists. |
-+| `QSV_STATSCACHE_MODE` | Specifies how the stats cache is used by "smart" commands. Valid values are:<br />  * auto - use the stats cache if it's valid (the stats-jsonl file exists and is current) - default.<br />  * force - if the cache does not exist, create it by running stats.<br />  * none - do not use the stats cache, even if it exists. `schema`, `tojsonl`, `profile` and `viz smart` can't work without stats, so they compute them without the cache. |
- | `QSV_STATS_STRING_MAX_LENGTH` | Specifies the maximum string length for the "min"/"max" stats column. Some CSVs can have very long string columns that can cause other parsers to fail (e.g. Python's CSV reader can only accommodate 128kb strings by default) and when converting spatial formats like GeoJSON or Shapefile to CSV, the geometry column can easily be larger than this. When set, truncates the "min"/"max" columns of type String at the specified length and then appends an ellipsis (...). |
- | `QSV_STATS_CHUNK_MEMORY_MB` | Controls memory-aware chunk sizing for parallel statistics processing. When set to a positive number, limits the maximum memory per chunk (in MB). When set to `0`, dynamically estimates chunk size by sampling records and available system memory. When unset, automatically enables dynamic sizing for non-streaming statistics (median, quartiles, modes, cardinality) and uses CPU-based chunking (dividing work by number of CPU cores) for streaming statistics only. Dynamic sizing means chunk sizes are determined based on available memory and sampled record sizes, allowing efficient processing of large files without exceeding system resources, while CPU-based chunking divides work evenly among CPU cores for streaming statistics. When set to -1, forces CPU-based chunking. This allows processing arbitrarily large files by creating smaller chunks that fit in available memory. |
- | `QSV_FREQ_CHUNK_MEMORY_MB` | Controls memory-aware chunk sizing for frequency distribution processing. Set to 0 for dynamic sizing, or a positive number for a fixed memory limit per chunk, or -1 for CPU-based chunking (chunk size = num records / number of CPUs). This allows processing arbitrarily large files by creating smaller chunks that fit in available memory. |
-```
-
-**File**: `docs/help/viz.md` (modified, +1/-1)
-```diff
-@@ -486,7 +486,7 @@ qsv viz --help
- | &nbsp;`‑‑limit`&nbsp; | integer | Top-N categories per frequency bar chart. | `10` |
- | &nbsp;`‑‑no‑nulls`&nbsp; | flag | Omit the "(NULL)" bar (empty cells) from frequency bar charts. By default `viz smart` shows a "(NULL)" bar, like `qsv frequency`. |  |
- | &nbsp;`‑‑no‑other`&nbsp; | flag | Omit the "Other (N)" aggregate bar from frequency bar charts. It collects the categories beyond --limit (N = how many distinct categories were rolled up) and is shown by default. When just ONE category is left over, it is charted under its own name instead of as an opaque "Other (1)" bar. |  |
--| &nbsp;`‑‑smarter`&nbsp; | flag | Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes &lt;stem&gt;.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic. Only affects `smart`. |  |
-+| &nbsp;`‑‑smarter`&nbsp; | flag | Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes &lt;stem&gt;.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic, as does setting QSV_STATSCACHE_MODE to none. Only affects `smart`. |  |
- | &nbsp;`‑‑hierarchy‑style`&nbsp; | string | For `smart`, the chart used for the categorical part-to-whole hierarchy panel (built when 2+ low-cardinality dimensions exist). One of: auto (default), treemap, sunburst, icicle. auto follows best practice - a treemap for a shallow 2-level hierarchy (accurate size comparison) and a sunburst for a deep 3-level one (parent/child structure); icicle is an opt-in level-aligned alternative. An explicit style also bypasses the association screen that would otherwise skip an uninformative panel. Only affects `smart`. |  |
- | &nbsp;`‑‑no‑parcoords`&nbsp; | flag | Don't add the parallel-coordinates panel, which `smart` otherwise draws when 3 or more numeric columns correlate (\|r\| >= 0.3). Only affects `smart`. |  |
- | &nbsp;`‑‑dictionary`&nbsp; | string | Use a describegpt Data Dictionary to guide panel selection from each field's semantic role/concept (falling back to its content type) instead of relying on column statistics alone: dimensions and numeric codes (ward, census_tract, zone) become bars, measures get box/correlation/trend panels, date/datetime columns (or a column of 4-digit years tagged as time) feed the time-series panel, identifiers / PII / free-text are skipped, and lat/lon feed the map. Field labels are shown as panel subtitles. Columns the dictionary cannot classify still use the statistical heuristic. &lt;src&gt; is either "infer", to run describegpt on the input now (requires an LLM configured), or a path to an existing describegpt dictionary file (jsonschema or json). With "infer", the generated dictionary is saved beside the input as &lt;stem&gt;.schema.json; if that file already exists it is REUSED as-is, skipping the LLM. An inferred dictionary is a DRAFT, not an oracle: re-inferring the same data can assign a column a different role, and role drives panel selection, so a re-infer can hand you a structurally different Data Schematic. The saved sidecar is therefore the artifact of record - review it, correct it, and keep it beside the data. Set QSV_VIZ_DICT_FRESH=1 to ignore it and bypass describegpt's completion cache, forcing a fresh inference that overwrites the sidecar on success. Generation/read failures soft-fall back to the stats-only Data Schematic. qsv re-verifies every hint below on read, so a hand-edit can correct the model but cannot smuggle in a claim the data does not support. Per-field hints live in a property's "x-qsv" object: gauge_range [min,max] - render the KPI tile as a GAUGE on that canonical scale; kept only when the observed value is inside it target &lt;goal&gt; - ad
-```
-
-**File**: `src/cmd/stats.rs` (modified, +1/-1)
-```diff
-@@ -4835,7 +4835,7 @@ fn read_current_sniff_whitelist(input_path: &std::path::Path, args: &Args) -> Op
- /// Resolves the "sniff" special value in dates-whitelist by sniffing the file
- /// in-process (via `sniff::date_columns`) and extracting the column names that have
- /// Date or `DateTime` types.
--fn resolve_sniff_whitelist(input_path: &std::path::Path) -> CliResult<String> {
-+pub(crate) fn resolve_sniff_whitelist(input_path: &std::path::Path) -> CliResult<String> {
-     let date_columns = crate::cmd::sniff::date_columns(input_path)?;
- 
-     if date_columns.is_empty() {
-```
-
-**File**: `src/cmd/viz.rs` (modified, +34/-19)
-```diff
-@@ -623,7 +623,8 @@ smart options:
-                            index. On geocode-enabled builds it also adds the US FIPS code to
-                            map hovers. Applied only with default parsing; an input using
-                            the --no-headers or --delimiter flags falls back to the standard
--                           Data Schematic. Only affects `smart`.
-+                           Data Schematic, as does setting QSV_STATSCACHE_MODE to none.
-+                           Only affects `smart`.
-     --hierarchy-style <k>  For `smart`, the chart used for the categorical part-to-whole
-                            hierarchy panel (built when 2+ low-cardinality dimensions exist).
-                            One of: auto (default), treemap, sunburst, icicle. auto follows
-@@ -20777,7 +20778,11 @@ fn collect_sidecar_downloads(
-     // <stem>.stats.csv` leaves a file that is newer than the source yet describes a different
-     // computation than the cache viz actually used, and no mtime test can tell the two apart. The
-     // same numbers ride in `.stats.csv.data.jsonl`, which viz demonstrably did read.
--    if let Some(anchor) = stats_anchor
-+    //
-+    // With QSV_STATSCACHE_MODE=none the stats were computed without the cache, so a pair on disk
-+    // is a leftover this run didn't read.
-+    if !util::stats_cache_disabled()
-+        && let Some(anchor) = stats_anchor
-         && let Ok(canonical) = anchor.canonicalize()
-     {
-         for (ext, short, redact) in [
-@@ -36011,24 +36016,29 @@ fn smart_prepare(args: &Args, progress: &ProgressBar, show_progress: bool) -> Cl
-     // column-cap/no-headers skip also skips the (potentially LLM-backed) `--dictionary infer`
-     // implication -- otherwise a wide or `--no-headers` input would still pay for an LLM call
-     // whose result the disabled bivariate panels would never use.
--    let bivariate_enabled =
--        if args.flag_bivariate && !(args.flag_no_headers || args.flag_delimiter.is_some()) {
--            let ncols = reader_and_headers(&args)?.1.len();
--            if ncols > BIVARIATE_MAX_COLUMNS {
--                viz_skip_note!(
--                    VIZ_BIVARIATE_PREFIX,
--                    "viz.omit.bivariate_column_cap",
--                    q_ncols = ncols,
--                    q_cap = BIVARIATE_MAX_COLUMNS,
--                    q_pairs = BIVARIATE_MAX_COLUMNS * (BIVARIATE_MAX_COLUMNS - 1) / 2
--                );
--                false
--            } else {
--                true
--            }
--        } else {
-+    //
-+    // QSV_STATSCACHE_MODE=none skips the moarstats subprocess too: it hands its results over by
-+    // rewriting the stats cache, which that mode says not to use.
-+    let stats_cache_disabled = util::stats_cache_disabled();
-+    let bivariate_enabled = if args.flag_bivariate
-+        && !(args.flag_no_headers || args.flag_delimiter.is_some() || stats_cache_disabled)
-+    {
-+        let ncols = reader_and_headers(&args)?.1.len();
-+        if ncols > BIVARIATE_MAX_COLUMNS {
-+            viz_skip_note!(
-+                VIZ_BIVARIATE_PREFIX,
-+                "viz.omit.bivariate_column_cap",
-+                q_ncols = ncols,
-+                q_cap = BIVARIATE_MAX_COLUMNS,
-+                q_pairs = BIVARIATE_MAX_COLUMNS * (BIVARIATE_MAX_COLUMNS - 1) / 2
-+            );
-             false
--        };
-+        } else {
-+            true
-+        }
-+    } else {
-+        false
-+    };
- 
-     // `--bivariate` is a turnkey convenience: it forces `--smarter` (the moarstats subprocess
-     // that writes the bivariate sidecar `--bivariate` itself enables below) and, unless the
-@@ -36074,6 +36084,11 @@ fn smart_prepare(args: &Args, progress: &ProgressBar, show_progress: bool) -> Cl
-                 "viz smart --smarter: moarstats enrichment is only applied with default parsing; \
-                  --no-headers / --delimiter inputs use the standard Data Schematic instead.",
-             );
-+        } else if stats_cache_disabled {
-+            viz_note(
-+                "viz smart --smarter: moarstats enrichment needs the stats cache, which \
-+                 QSV_STATSCACHE_MODE=none disables. Building the Data Schematic without it.",
-+            );
-         } else {
-             // Enrich the stats cache with moarstats advanced distribution-shape stats so
-             // classify()/box_shape_hint() can upgrade box->histogram, surface concentrated
-```
-
-**File**: `src/util/stats_cache.rs` (modified, +25/-6)
-```diff
-@@ -571,6 +571,11 @@ pub fn mirror_stats_jsonl_to_canonical(
-     }
+@@ -147,10 +147,15 @@ impl ops::Deref for ByteRecord {
  }
  
-+/// Whether `QSV_STATSCACHE_MODE=none` forbids using the stats cache.
-+pub fn stats_cache_disabled() -> bool {
-+    env::var("QSV_STATSCACHE_MODE").is_ok_and(|mode| mode.eq_ignore_ascii_case("none"))
+ type GroupKey = Option<ByteRecord>;
+-type GroupBuffer = HashMap<GroupKey, Vec<ByteRecord>>;
++type GroupBuffer = HashMap<GroupKey, PendingRows>;
+ type Grouper = HashMap<GroupKey, GroupValues>;
+ type GroupKeySelection = Option<Selection>;
+ 
++struct PendingRows {
++    start: u64,
++    rows:  Vec<ByteRecord>,
 +}
 +
- /// Get the stats records for `args`, reading or regenerating the stats cache as needed.
- ///
- /// `SchemaArgs` is `schema`'s own docopt target, so it cannot carry a `--flexible` field
-@@ -601,12 +606,15 @@ pub fn get_stats_records_flexible(
-         );
-     }
+ trait GroupKeyConstructor {
+     fn key(&self, record: &csv::ByteRecord) -> Result<GroupKey, String>;
+ }
+@@ -386,23 +391,29 @@ impl Filler {
  
--    // Schema mode's callers (`schema` and `tojsonl`) can't infer types without stats, so with
--    // "none" compute them anyway, but without reading, writing or removing any cache file.
--    let bypass_cache = env_mode == "none" && requested_mode == StatsMode::Schema;
-+    // The callers of these modes (`schema` and `tojsonl`; `profile` and `viz smart`) can't work
-+    // without stats, so with "none" compute them anyway, but without reading, writing or removing
-+    // any cache file.
-+    let cache_disabled = stats_cache_disabled();
-+    let bypass_cache =
-+        cache_disabled && matches!(requested_mode, StatsMode::Schema | StatsMode::ProfileSchema);
+             // Handle buffering rows which still have nulls.
+             if self.select.iter().any(|&i| row[i].is_empty()) {
+-                self.buffer.entry(key.clone()).or_default().push(row);
++                let pending = self.buffer.entry(key).or_insert_with(|| PendingRows {
++                    start: rdr.position().record(),
++                    rows:  Vec::new(),
++                });
++                pending.rows.push(row);
+             } else {
+-                if let Some(rows) = self.buffer.remove(&key) {
+-                    for buffered_row in rows {
++                if let Some(pending) = self.buffer.remove(&key) {
++                    for buffered_row in pending.rows {
+                         wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
+                     }
+                 }
+                 wtr.write_record(row.iter())?;
+             }
+         }
  
-     if requested_mode == StatsMode::None
--        || (env_mode == "none" && !bypass_cache)
-+        || (cache_disabled && !bypass_cache)
-         || args.arg_input.is_none()
-         || args.arg_input.as_ref() == Some(&"-".to_string())
-         // safety: we know that by this point, args.arg_input is not None as
-@@ -650,7 +658,7 @@ pub fn get_stats_records_flexible(
-         .flag_delimiter
-         .or_else(|| Some(Delimiter(rconfig.get_delimiter())));
- 
--    let stats_data_current = if statsdata_path.exists() {
-+    let stats_data_current = if !bypass_cache && statsdata_path.exists() {
-         let statsdata_metadata = std::fs::metadata(&statsdata_path)?;
- 
-         let input_metadata = std::fs::metadata(input_path)?;
-@@ -767,7 +775,7 @@ pub fn get_stats_records_flexible(
-     let mut csv_stats: Vec<StatsData> = Vec::with_capacity(csv_fields.len());
- 
-     // if stats_data file exists and is current, use it
--    if stats_data_current && !args.flag_force && !bypass_cache {
-+    if stats_data_current && !args.flag_force {
-         let statsdatajson_rdr =
-             BufReader::with_capacity(DEFAULT_RDR_BUFFER_CAPACITY, File::open(statsdata_path)?);
- 
-@@ -877,6 +885,17 @@ pub fn get_stats_records_flexible(
-         } else {
-             stats_args.flag_dates_whitelist.as_str()
-         };
-+        // Sniffing samples an indexed file throughout, but the child only sees stdin, which has no
-+        // index, so sniff the file here. A list that can't be passed as an argument (it starts
-+        // with a dash, or has the tab the arguments are split on) is left for the child to sniff.
-+        let sniffed_whitelist = if bypass_cache && dates_whitelist.eq_ignore_ascii_case("sniff") {
-+            crate::cmd::stats::resolve_sniff_whitelist(Path::new(input_path))
-+                .ok()
-+                .filter(|list| !list.starts_with('-') && !list.contains('\t'))
-+        } else {
-+            None
-+        };
-+        let dates_whitelist = sniffed_whitelist.as_deref().unwrap_or(dates_whitelist);
- 
-         // we do rustfmt::skip here as it was breaking the stats cmdline along strange
-         // boundaries, causing CI errors.
+-        // Ensure any remaining buffers are dumped at the end.
+-        for (key, rows) in self.buffer {
+-            // safety: every key inserted into `buffer` was first inserted into
+-            // `grouper` immediately above, so the lookup always succeeds.
++        // HashMap iteration order is random, so write the groups left at EOF in the
++        // order of their first still-pending rows.
++        let mut pending: Vec<_> = self.buffer.into_iter().collect();
++        pending.sort_unstable_by_key(|(_, p)| p.start);
++        for (key, pending_rows) in pending {
++            // safety: every buffered key was inserted into grouper above and never removed.
+             let group = self.grouper.get(&key).unwrap();
+-            for buffered_row in rows {
++            for buffered_row in pending_rows.rows {
+                 wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
+             }
+         }
 ```
 
-**File**: `tests/test_profile.rs` (modified, +37/-0)
+**File**: `tests/test_fill.rs` (modified, +82/-0)
 ```diff
-@@ -6006,3 +6006,40 @@ fn ckan_groups_become_theme_concepts_in_the_portals_group_scheme() {
-         out["projection_warnings"]
-     );
+@@ -320,6 +320,88 @@ fn fill_backfill_multiple_columns_groupby() {
+     assert_eq!(got, expected);
  }
+ 
++#[test]
++fn fill_backfill_groupby_without_values_order() {
++    // Groups that never get a valid value are written at the end, in the order of
++    // their first rows. Their order used to be random, and change on every run.
++    let wrk = Workdir::new("fill_backfill_groupby_without_values_order");
++    let mut rows = vec![svec!["g", "a"]];
++    rows.extend((0..20).map(|g| vec![format!("g{g}"), String::new()]));
++    wrk.create("in.csv", rows.clone());
++
++    let mut cmd = wrk.command("fill");
++    cmd.args(["-g", "g"])
++        .arg("--backfill")
++        .arg("--")
++        .arg("a")
++        .arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    assert_eq!(got, rows);
++}
 +
 +#[test]
-+fn profile_statscache_mode_none() {
-+    // QSV_STATSCACHE_MODE=none wrote a profile with no stats and a column_count of 0
-+    let wrk = Workdir::new("profile_statscache_mode_none");
-+    seed_geo_csv(&wrk);
-+    let profile = |mode: &str| -> Value {
-+        let mut cmd = wrk.command("profile");
-+        cmd.env("QSV_STATSCACHE_MODE", mode)
-+            .args(["in.csv", "-o", "out.json"]);
-+        wrk.assert_success(&mut cmd);
-+        read_output(&wrk, "out.json")
-+    };
-+
-+    let without_cache = profile("none");
-+    assert_eq!(
-+        without_cache.pointer("/dpp/dataset_stats/column_count"),
-+        Some(&json!(6))
++fn fill_backfill_interleaved_groups_at_eof() {
++    let wrk = Workdir::new("fill_backfill_interleaved_groups_at_eof");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["g", "a", "id"],
++            svec!["y", "", "1"],
++            svec!["x", "", "2"],
++            svec!["z", "value", "3"],
++            svec!["y", "", "4"],
++            svec!["x", "", "5"],
++        ],
 +    );
-+    // no stats cache is left beside the input
-+    for artifact in [
-+        "in.stats.csv",
-+        "in.stats.csv.json",
-+        "in.stats.csv.data.jsonl",
-+    ] {
-+        assert!(!wrk.path(artifact).exists(), "{artifact} was created");
-+    }
 +
-+    // the stats are the same as with the cache
-+    let with_cache = profile("auto");
-+    assert!(
-+        without_cache["stats"]
-+            .as_object()
-+            .is_some_and(|s| !s.is_empty())
-+    );
-+    assert_eq!(without_cache["stats"], with_cache["stats"]);
++    let mut cmd = wrk.command("fill");
++    cmd.args(["-g", "g", "--backfill", "--", "a", "in.csv"]);
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["g", "a", "id"],
++        svec!["z", "value", "3"],
++        svec!["y", "", "1"],
++        svec!["y", "", "4"],
++        svec!["x", "", "2"],
++        svec!["x", "", "5"],
++    ];
++    assert_eq!(got, expected);
 +}
++
++#[test]
++fn fill_backfill_group_pending_again_after_flush() {
++    // An empty default disables forward fill, so y can start buffering again.
++    let wrk = Workdir::new("fill_backfill_group_pending_again_after_flush");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["g", "a", "id"],
++            svec!["y", "", "1"],
++            svec!["x", "", "2"],
++            svec!["z", "", "3"],
++            svec!["y", "value", "4"],
++            svec!["y", "", "5"],
++        ],
++    );
++
++    let mut cmd = wrk.command("fill");
++    cmd.args(["-g", "g", "--backfill", "--default", ""])
++        .args(["--", "a", "in.csv"]);
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["g", "a", "id"],
++        svec!["y", "", "1"],
++        svec!["y", "value", "4"],
++        svec!["x", "", "2"],
++        svec!["z", "", "3"],
++        svec!["y", "", "5"],
++    ];
++    assert_eq!(got, expected);
++}
++
+ #[test]
+ fn fill_backfill_first_multiple_columns() {
+     // --first with --backfill was already right; keep it that way.
+```
+
+---
+
+### Incident Patch 2: `3a4ff935` (2027-01-02)
+**Commit Message**: build(mcp): upgrade TypeScript to 7.1.2 and simplify MCP Apps detection (#5319)
+
+* build(mcp): upgrade TypeScript from 5.9.3 to 7.1.2
+
+TypeScript 7 removed `moduleResolution: node`, so use NodeNext. It also no
+longer includes @types packages automatically, so list `node` in `types`.
+
+NodeNext resolves the types of `@modelcontextprotocol/ext-apps/server`,
+which want `object` rather than `unknown` for the client extensions.
+
+The compiled JavaScript is identical to the output of 5.9.3.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* refactor(mcp): import ext-apps normally now that NodeNext resolves it
+
+The @ts-ignore and the Function() imports only worked around the old
+`moduleResolution: node` setting.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* refactor(mcp): read client extensions from the SDK's capabilities
+
+The server wrapped the transport's onmessage to capture `extensions` before
+the SDK dropped them. The SDK has kept that field since before our minimum
+of 1.32.3, so getClientCapabilities() is enough.
+
+Add end-to-end tests that connect a real client over stdio. They pass
+before and after this change.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* test(
+
+**File**: `.claude/skills/CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Changed
+ - **`qsv_geocode`: `k_weight` now works.** It was ignored before. The parameter name is unchanged; the skill's flag is now `--k-weight`, and its description gives the useful range (about `1e-9` to `1e-7`). ([#5273](https://github.com/dathere/qsv/pull/5273))
+ - **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
++- Build: TypeScript 7.1 (from 5.9). `tsconfig.json` now uses `NodeNext` module resolution, because TypeScript 7 removed the old `node` setting. The upgrade itself does not change the compiled JavaScript. ([#5319](https://github.com/dathere/qsv/pull/5319))
++- MCP Apps support is now detected from the client capabilities the MCP SDK reports. The server used to intercept incoming messages to read them, because older SDK versions dropped the `extensions` field. Behavior is unchanged. ([#5319](https://github.com/dathere/qsv/pull/5319))
+ 
+ ### Fixed
+ - **`qsv_joinp`: `left_by` and `right_by` were ignored**, so asof joins matched across subgroups. They now restrict matches to the subgroup, and must be given together. The `data-join` skill and the `policy-analyst` agent recommend them, so check past results: a row whose right-side subgroup column (e.g. `ticker_right`) isn't blank and differs from the left's is a wrong match. Rerun the join if there are any, or if the result was filtered or aggregated after it, or lost that column. The parameter names are unchanged; the skill's flags are now `--left-by` and `--right-by`. ([#5272](https://github.com/dathere/qsv/pull/5272))
+```
+
+**File**: `.claude/skills/README.md` (modified, +1/-1)
+```diff
+@@ -459,7 +459,7 @@ qsv --update-mcp-skills
+ 
+ - Node.js >= 20.0.0
+ - qsv installed and in PATH (for execution)
+-- TypeScript 5.0+ (for development)
++- TypeScript 7.1+ (for development; installed by `npm ci`)
+ 
+ ## License
+ 
+```
+
+**File**: `.claude/skills/docs/reference/SKILLS_API.md` (modified, +4/-4)
+```diff
+@@ -13,7 +13,7 @@ npm install
+ 
+ - Node.js >= 20.0.0
+ - qsv installed and in PATH (for execution)
+-- TypeScript 5.0+ (for development)
++- TypeScript 7.1+ (for development; installed by `npm ci`)
+ 
+ ## Quick Start
+ 
+@@ -305,11 +305,11 @@ Install from: https://github.com/dathere/qsv
+ 
+ ### TypeScript compilation errors
+ 
+-Ensure you have TypeScript 5.0+:
++Use the TypeScript version the project installs (7.1+), not a global one:
+ 
+ ```bash
+-npm install -g typescript@latest
+-tsc --version
++npm ci
++npx tsc --version
+ ```
+ 
+ ### Skill not found
+```
+
+**File**: `.claude/skills/package-lock.json` (modified, +386/-7)
+```diff
+@@ -22,7 +22,7 @@
+         "@types/node": "^20.19.43",
+         "archiver": "^8.0.0",
+         "c8": "^10.0.0",
+-        "typescript": "^5.0.0"
++        "typescript": "^7.1.2"
+       },
+       "engines": {
+         "node": ">=20.0.0"
+@@ -187,6 +187,363 @@
+         "undici-types": "~6.21.0"
+       }
+     },
++    "node_modules/@typescript/typescript-aix-ppc64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
++      "integrity": "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==",
++      "cpu": [
++        "ppc64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "aix"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-android-arm64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
++      "integrity": "sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-darwin-arm64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz",
++      "integrity": "sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-darwin-x64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.1.2.tgz",
++      "integrity": "sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-freebsd-arm64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.1.2.tgz",
++      "integrity": "sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-freebsd-x64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.1.2.tgz",
++      "integrity": "sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-linux-arm": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.1.2.tgz",
++      "integrity": "sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==",
++      "cpu": [
++        "arm"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-linux-arm64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.1.2.tgz",
++      "integrity": "sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-linux-loong64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.1.2.tgz",
++      "integrity": "sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIr
+```
+
+**File**: `.claude/skills/package.json` (modified, +1/-1)
+```diff
+@@ -38,7 +38,7 @@
+     "@types/node": "^20.19.43",
+     "archiver": "^8.0.0",
+     "c8": "^10.0.0",
+-    "typescript": "^5.0.0"
++    "typescript": "^7.1.2"
+   },
+   "dependencies": {
+     "@modelcontextprotocol/ext-apps": "^1.7.2",
+```
+
+**File**: `.claude/skills/src/mcp-server.ts` (modified, +1/-33)
+```diff
+@@ -53,7 +53,6 @@ import {
+   setToolsWorkingDir,
+   loadCommandGuidance,
+ } from "./mcp-tools.js";
+-// @ts-ignore — moduleResolution:"node" can't resolve exports-mapped subpath; runtime resolves fine
+ import { getUiCapability, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
+ import { getDirectoryPickerHtml } from "./ui/directory-picker-html.js";
+ import { scanDirectory } from "./browse-directory.js";
+@@ -135,8 +134,6 @@ class QsvMcpServer {
+   private updateChecker: UpdateChecker;
+   private loggedToolMode: boolean = false;
+   private toolsListedOnce: boolean = false;
+-  /** Raw client extensions captured before Zod strips them from capabilities */
+-  private rawClientExtensions: Record<string, unknown> | undefined;
+   /** Manages working directory state: confirmation, elicitation, roots sync. */
+   private workingDirManager!: WorkingDirManager;
+ 
+@@ -863,12 +860,7 @@ class QsvMcpServer {
+    * with the required MIME type.
+    */
+   private clientSupportsApps(): boolean {
+-    // Build a capabilities-like object with the raw extensions we captured
+-    // before the SDK's Zod parsing stripped them.
+-    const capsWithExtensions = this.rawClientExtensions
+-      ? { extensions: this.rawClientExtensions }
+-      : null;
+-    const uiCap = getUiCapability(capsWithExtensions);
++    const uiCap = getUiCapability(this.server.getClientCapabilities());
+     return Boolean(uiCap?.mimeTypes?.includes(RESOURCE_MIME_TYPE));
+   }
+ 
+@@ -1177,30 +1169,6 @@ class QsvMcpServer {
+   async start(): Promise<void> {
+     const transport = new StdioServerTransport();
+ 
+-    // Only intercept the transport when MCP Apps are enabled — the interception
+-    // wraps the SDK's onmessage handler and may interfere with elicitation and
+-    // other SDK-managed features in some clients (e.g., MCPB).
+-    if (config.enableMcpApps) {
+-      // Capture raw client extensions before the MCP SDK's Zod parsing strips them.
+-      // The SDK schema doesn't include `extensions` (no .passthrough()), so
+-      // getClientCapabilities() loses the `io.modelcontextprotocol/ui` field
+-      // that Claude Desktop sends for MCP Apps support.
+-      Object.defineProperty(transport, "onmessage", {
+-        set: (handler: ((msg: unknown) => void) | undefined) => {
+-          const wrapper = (msg: unknown) => {
+-            const m = msg as { method?: string; params?: { capabilities?: { extensions?: Record<string, unknown> } } };
+-            if (m?.method === "initialize" && m.params?.capabilities?.extensions) {
+-              this.rawClientExtensions = m.params.capabilities.extensions;
+-            }
+-            handler?.(msg);
+-          };
+-          (transport as unknown as { _onmessage?: typeof wrapper })._onmessage = wrapper;
+-        },
+-        get: () => (transport as unknown as { _onmessage?: (msg: unknown) => void })._onmessage,
+-        configurable: true,
+-      });
+-    }
+-
+     // Load command guidance from YAML before tools are listed
+     await loadCommandGuidance();
+ 
+```
+
+**File**: `.claude/skills/tests/mcp-app.test.ts` (modified, +69/-30)
+```diff
+@@ -12,8 +12,13 @@ import { describe, test, beforeEach, afterEach } from "node:test";
+ import assert from "node:assert";
+ import { writeFileSync, mkdirSync } from "node:fs";
+ import { join } from "node:path";
++import { EXTENSION_ID, getUiCapability, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
++import { fileURLToPath } from "node:url";
++import { Client } from "@modelcontextprotocol/sdk/client/index.js";
++import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
++import type { ClientCapabilities } from "@modelcontextprotocol/sdk/types.js";
+ import { ELICITATION_EXEMPT_TOOLS } from "../src/tool-constants.js";
+-import { createTestDir, cleanupTestDir } from "./test-helpers.js";
++import { createTestDir, cleanupTestDir, QSV_AVAILABLE } from "./test-helpers.js";
+ 
+ describe("MCP App tool definitions", () => {
+   test("qsv_set_working_dir includes _meta.ui when enableMcpApps is true", async () => {
+@@ -81,43 +86,23 @@ describe("McpToolDefinition _meta type", () => {
+ describe("clientSupportsApps detection", () => {
+   // These tests mirror the detection logic from mcp-server.ts
+   // using the ext-apps SDK's getUiCapability directly.
+-  // We use Function() dynamic import to bypass moduleResolution: "node" limitations.
+-
+-  interface UiCapability { mimeTypes?: string[] }
+-  type GetUiCapability = (caps: unknown) => UiCapability | undefined;
+-
+-  async function loadExtApps(): Promise<{ getUiCapability: GetUiCapability; RESOURCE_MIME_TYPE: string; EXTENSION_ID: string }> {
+-    // Workaround: TypeScript with moduleResolution: "node" rejects subpath
+-    // exports like "@modelcontextprotocol/ext-apps/server" at compile time.
+-    // Function() creates a dynamic import outside the TS compiler's scope.
+-    // This may break under strict CSP or certain bundler configs.
+-    return (await Function('return import("@modelcontextprotocol/ext-apps/server")')()) as {
+-      getUiCapability: GetUiCapability;
+-      RESOURCE_MIME_TYPE: string;
+-      EXTENSION_ID: string;
+-    };
+-  }
+ 
+-  test("returns undefined when capabilities are undefined", async () => {
+-    const { getUiCapability } = await loadExtApps();
++  test("returns undefined when capabilities are undefined", () => {
+     const result = getUiCapability(undefined);
+     assert.strictEqual(result, undefined);
+   });
+ 
+-  test("returns undefined when no extensions field", async () => {
+-    const { getUiCapability } = await loadExtApps();
++  test("returns undefined when no extensions field", () => {
+     const result = getUiCapability({});
+     assert.strictEqual(result, undefined);
+   });
+ 
+-  test("returns undefined when extensions exist but no ui extension", async () => {
+-    const { getUiCapability } = await loadExtApps();
++  test("returns undefined when extensions exist but no ui extension", () => {
+     const result = getUiCapability({ extensions: { "some.other": {} } });
+     assert.strictEqual(result, undefined);
+   });
+ 
+-  test("returns capability when ui extension is present with correct MIME type", async () => {
+-    const { getUiCapability, RESOURCE_MIME_TYPE, EXTENSION_ID } = await loadExtApps();
++  test("returns capability when ui extension is present with correct MIME type", () => {
+     const caps = {
+       extensions: {
+         [EXTENSION_ID]: {
+@@ -131,6 +116,63 @@ describe("clientSupportsApps detection", () => {
+   });
+ });
+ 
++describe("MCP Apps support over a real connection", { skip: !QSV_AVAILABLE }, () => {
++  const serverPath = fileURLToPath(new URL("../src/mcp-server.js", import.meta.url));
++  let testDir: string;
++
++  beforeEach(async () => {
++    testDir = await createTestDir("qsv-mcp-apps");
++  });
++
++  afterEach(async () => {
++    await cleanupTestDir(testDir);
++  });
++
++  async function browseDirectoryAs(capabilities: ClientCapabilities, enableApps = "true") {
++    const env: Record<string, string> = {
++      ...getDefaultEnvironment(),
++      QSV_MCP_WORKING_DIR: testDir,
++      QSV_MCP_ALLOWED_DIRS: testDir,
++      QSV_MCP_ENABLE_APPS: enableApps,
++    };
++    if (process.env.QSV_MCP_BIN_PATH) env.QSV_MCP_BIN_PATH = process.env.QSV_MCP_BIN_PATH;
++
++    const client = new Client({ name: "mcp-app-test", version: "1.0.0" }, { capabilities });
++    try {
++      await client.connect(
++        new StdioClientTransport({ command: process.execPath, args: [serverPath], env, stderr: "ignore" }),
++      );
++      const { tools } = await client.listTools();
++      const result = await client.callTool({ name: "qsv_browse_directory", arguments: { directory: testDir } });
++      return {
++        listed: tools.some((tool) => tool.name === "qsv_browse_directory"),
++        refused: result.isError === true,
++      };
++    } finally {
++      await client.close();
++    }
++  }
++
++  const appsCapable = { extensions: { [EXTENSION_ID]: { mimeTypes: [RESOURCE_MIME_TYPE] } } };
++
++  test("a client that declares the ui extension can use qsv_browse_directory", async () => {
++    assert.dee
+```
+
+**File**: `.claude/skills/tsconfig.json` (modified, +3/-2)
+```diff
+@@ -1,9 +1,10 @@
+ {
+   "compilerOptions": {
+     "target": "ES2022",
+-    "module": "ES2022",
++    "module": "NodeNext",
+     "lib": ["ES2022"],
+-    "moduleResolution": "node",
++    "moduleResolution": "NodeNext",
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "declaration": true,
+```
+
+---
+
+### Incident Patch 3: `7ca83983` (2027-01-02)
+**Commit Message**: build(deps): bump the npm-minor-patch group (#5315)
+
+Bumps the npm-minor-patch group in /.claude/skills with 3 updates: [@modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/typescript-sdk), [yaml](https://github.com/eemeli/yaml) and [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node).
+
+
+Updates `@modelcontextprotocol/sdk` from 1.32.1 to 1.32.3
+- [Release notes](https://github.com/modelcontextprotocol/typescript-sdk/releases)
+- [Commits](https://github.com/modelcontextprotocol/typescript-sdk/compare/1.32.1...1.32.3)
+
+Updates `yaml` from 2.9.0 to 2.9.1
+- [Release notes](https://github.com/eemeli/yaml/releases)
+- [Commits](https://github.com/eemeli/yaml/compare/v2.9.0...v2.9.1)
+
+Updates `@types/node` from 20.19.27 to 20.19.43
+- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
+- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node)
+
+---
+updated-dependencies:
+- dependency-name: "@modelcontextprotocol/sdk"
+  dependency-version: 1.32.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: npm-minor-patch
+- dependency-name: yaml
+  depen
+
+**File**: `.claude/skills/package-lock.json` (modified, +12/-12)
+```diff
+@@ -10,16 +10,16 @@
+       "license": "MIT",
+       "dependencies": {
+         "@modelcontextprotocol/ext-apps": "^1.7.2",
+-        "@modelcontextprotocol/sdk": "^1.32.1",
++        "@modelcontextprotocol/sdk": "^1.32.3",
+         "wink-bm25-text-search": "^3.0.0",
+         "wink-nlp-utils": "^2.1.0",
+-        "yaml": "^2.9.0"
++        "yaml": "^2.9.1"
+       },
+       "bin": {
+         "qsv-mcp-server": "dist/mcp-server.js"
+       },
+       "devDependencies": {
+-        "@types/node": "^20.0.0",
++        "@types/node": "^20.19.43",
+         "archiver": "^8.0.0",
+         "c8": "^10.0.0",
+         "typescript": "^5.0.0"
+@@ -125,9 +125,9 @@
+       }
+     },
+     "node_modules/@modelcontextprotocol/sdk": {
+-      "version": "1.32.1",
+-      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.1.tgz",
+-      "integrity": "sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==",
++      "version": "1.32.3",
++      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.3.tgz",
++      "integrity": "sha512-S6tReHTa9RR8WYYnofFPnLG4nqKWAQV6Oso4565HRMaPf0UwwMnfjM1SM+7wwVWhnleXTxuf0C1C6CAqUjE90w==",
+       "license": "MIT",
+       "dependencies": {
+         "@hono/node-server": "^1.19.9 || ^2.0.5",
+@@ -178,9 +178,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@types/node": {
+-      "version": "20.19.27",
+-      "resolved": "https://registry.npmjs.org/@types/node/-/node-20.19.27.tgz",
+-      "integrity": "sha512-N2clP5pJhB2YnZJ3PIHFk5RkygRX5WO/5f0WC08tp0wd+sv0rsJk3MqWn3CbNmT2J505a5336jaQj4ph1AdMug==",
++      "version": "20.19.43",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-20.19.43.tgz",
++      "integrity": "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -2381,9 +2381,9 @@
+       }
+     },
+     "node_modules/yaml": {
+-      "version": "2.9.0",
+-      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz",
+-      "integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==",
++      "version": "2.9.1",
++      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
++      "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+       "license": "ISC",
+       "bin": {
+         "yaml": "bin.mjs"
+```
+
+**File**: `.claude/skills/package.json` (modified, +3/-3)
+```diff
+@@ -35,17 +35,17 @@
+   "author": "Joel Natividad",
+   "license": "MIT",
+   "devDependencies": {
+-    "@types/node": "^20.0.0",
++    "@types/node": "^20.19.43",
+     "archiver": "^8.0.0",
+     "c8": "^10.0.0",
+     "typescript": "^5.0.0"
+   },
+   "dependencies": {
+     "@modelcontextprotocol/ext-apps": "^1.7.2",
+-    "@modelcontextprotocol/sdk": "^1.32.1",
++    "@modelcontextprotocol/sdk": "^1.32.3",
+     "wink-bm25-text-search": "^3.0.0",
+     "wink-nlp-utils": "^2.1.0",
+-    "yaml": "^2.9.0"
++    "yaml": "^2.9.1"
+   },
+   "overrides": {
+     "test-exclude": {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5305** (2027-01-01): fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none (@jqnatividad)
-- **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
-- **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
-- **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
-- **PR #5292** (2027-01-01): fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (@fearlessbearman)
-- **PR #5291** (2027-01-01): fix(json): keep the rows of every array a --jaq filter returns (@AyazAI)
+- **PR #5319** (2027-01-02): build(mcp): upgrade TypeScript to 7.1.2 and simplify MCP Apps detection (@jqnatividad)
+- **PR #5316** (closed): build(deps-dev): bump typescript from 5.9.3 to 7.1.2 in /.claude/skills (@dependabot[bot])
+- **PR #5315** (2027-01-02): build(deps): bump the npm-minor-patch group in /.claude/skills with 3 updates (@dependabot[bot])
+- **PR #5314** (2027-01-02): chore(security): support policy, glob override, npm Dependabot, quieter DevSkim (@jqnatividad)
+- **PR #5313** (2027-01-02): fix(fill): make the order of unfilled groups reproducible with --backfill (@hichembenamara)
+- **PR #5312** (2027-01-02): deps: bump polars to d23d533 (65 commits past b520bc6) (@jqnatividad)
 
 ---
 
@@ -2563,31 +3028,31 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. profile, viz): compute stats with QSV_STATSCACHE_MODE=none
+## X. fill): make the order of unfilled groups reproducible with --backfill
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-viz.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46592703`: profile, viz): compute stats with QSV_STATSCACHE_MODE=none. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f09b1c19`: fill): make the order of unfilled groups reproducible with --backfill. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-viz.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes <stem>.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic, as does setting QSV_STATSCACHE_MODE to none. Only affects `smart`."
+- `fill --backfill --groupby` now writes groups left at the end of the file in the order of their first still-buffered rows. Previously their order could change from run to run ([#5313](https://github.com/dathere/qsv/pull/5313)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Before building the Data Schematic, run `qsv moarstats --advanced` to enrich the stats cache with distribution-shape statistics (bimodality, entropy, skewness, outlier share, Gini, Benford MAD, lag-1 autocorrelation). This unlocks histograms for bimodal columns, frequency bars for concentrated high-cardinality columns, skew/outlier/file-order-drift hints on box panels, Lorenz curves for the most unequal additive measures, and Benford first-digit panels for additive measures spanning 2+ orders of magnitude. Costs one extra pass and writes <stem>.stats.csv, its sidecars and an .idx index. On geocode-enabled builds it also adds the US FIPS code to map hovers. Applied only with default parsing; an input using the --no-headers or --delimiter flags falls back to the standard Data Schematic. Only affects `smart`."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46592703` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f09b1c19` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

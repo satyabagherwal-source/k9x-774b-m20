@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T15:41:41.469Z",
+  "timestamp": "2027-01-02T15:41:48.341Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-zai-org-glm-5.4-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-zai-org-glm-5.4-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T15:41:41.469Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T15:41:48.341Z`  
 > **Learning ID**: `LEARN-EVO-hf-zai-org-glm-5.4-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-zai-org-g`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T15:40:50.577Z  
+> **Timestamp**: 2027-01-02T15:41:42.561Z  
 > **Learning ID**: `learn-huggingface-zai-org-glm-5-4`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/zai-org/GLM-5.4](https://huggingface.co/zai-org/GLM-5.4))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T15:40:50.371Z  
+> **Harvest Timestamp**: 2027-01-02T15:39:46.556Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `zai-org/GLM-5.4`
-- **Description**: text-generation
+- **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 328 downloads | 208 likes
+- **Stars / Engagement**: 31543 downloads | 1509 likes
 
 ---
 

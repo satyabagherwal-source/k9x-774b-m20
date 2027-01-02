@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T15:18:06.471Z",
+  "last_updated": "2027-01-02T15:42:03.336Z",
   "total_records": 5248,
   "domains": {
     "A": {
@@ -21283,8 +21283,8 @@
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "17b1fef4d4f7f878b279ddf33b3be4049d3599b1561c0a5e8e5f96fce742e7c7",
-      "created_at": "2027-01-01T20:04:37.746Z"
+      "content_hash": "dcc86fec94105d4d0c39ce7c82237a5370f4a47a35d4d7f6b0713e60b9239be8",
+      "created_at": "2027-01-02T15:40:07.360Z"
     },
     "DOM-D-11540386": {
       "record_id": "DOM-D-11540386",
@@ -25193,8 +25193,8 @@
       "title": "Technical Construction Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-learnings-technical-construction-intelligence-dathere-qsv-learnings-.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "f4419c26fa75b3c9ea6949253c4b9dbba20d6a472ecd42d1aa7a8f1090c94f47",
-      "created_at": "2026-12-17T18:57:46.210Z"
+      "content_hash": "8038755ef858b0387a833353bd90790da3bf200d1b9fa74b84b3364f15825b6e",
+      "created_at": "2027-01-02T15:42:00.140Z"
     },
     "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant",
@@ -85545,8 +85545,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-4-research-knowledge-intelligence-zai-org-glm-5-4-core-invarian.md",
       "repository": "zai-org/GLM-5.4",
-      "content_hash": "2e0ccca59c1cf5a92a1a865cf0c9260b7d4da339d18e72eda486a41b91f342bb",
-      "created_at": "2026-12-23T15:40:51.843Z"
+      "content_hash": "ca8e22f5df51b0f3f976860101de833cb9fd47e2115bf8a80f0c5e47b129d57e",
+      "created_at": "2027-01-02T15:41:44.472Z"
     },
     "DOM-D-0EE80098": {
       "record_id": "DOM-D-0EE80098",
@@ -85596,8 +85596,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-4-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-4-.md",
       "repository": "hf-zai-org-glm-5.4-learnings",
-      "content_hash": "196399543b349bbb3fe84fa09e81005276645cd198ca57fe391326677c75dc36",
-      "created_at": "2026-12-23T15:41:41.624Z"
+      "content_hash": "4e0fe51c69e7a550b4dd3ca24cc916a1e151496f3a8167d86a038ee887738899",
+      "created_at": "2027-01-02T15:41:48.572Z"
     },
     "DOM-H-C0D6C6DD": {
       "record_id": "DOM-H-C0D6C6DD",
@@ -86344,8 +86344,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "993f8eec197dd1e4473d1c83669b1c4f616eed99b3aa161bf7ecaf9a237d633d",
-      "created_at": "2027-01-02T15:18:04.067Z"
+      "content_hash": "a7b7e43f167e8fa6fdeea37e33e3a543a527287fc30581c451c8941f80926dc0",
+      "created_at": "2027-01-02T15:42:03.336Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T15:18:01.241Z",
-    "lastVerified": "2027-01-02T15:18:01.241Z",
+    "lastChecked": "2027-01-02T15:41:47.504Z",
+    "lastVerified": "2027-01-02T15:41:47.504Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,14 +183,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T14:25:55.175Z",
-    "lastVerified": "2027-01-02T14:25:55.175Z",
+    "lastChecked": "2027-01-02T15:40:03.633Z",
+    "lastVerified": "2027-01-02T15:40:03.633Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "431b36dbc9ed0cebafbd184fef5a607344c7d08a05d3534198e2fcc05352ce8c",
+    "contentHash": "f0a0fa9bc7c03ddb8ff12b788be8542de973902e38974216c7bf0efaf645a634",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1029,9 +1029,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2027-01-02T05:52:16.246Z",
+    "lastChecked": "2027-01-02T15:39:53.951Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2027-01-02T05:52:16.246Z"
+    "lastVerified": "2027-01-02T15:39:53.951Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2737,12 +2737,12 @@
     "lastVerified": "2026-12-30T23:48:40.379Z"
   },
   "karmada-io-karmada": {
-    "name": "karmada-io/karmada",
+    "name": "karmada",
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T06:37:33.207Z",
-    "lastVerified": "2027-01-01T06:37:33.207Z",
+    "lastChecked": "2027-01-02T15:39:51.491Z",
+    "lastVerified": "2027-01-02T15:39:51.491Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
@@ -2751,7 +2751,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f0b7e919"
   },
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
@@ -6204,8 +6205,8 @@
     "officialUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T14:54:40.933Z",
-    "lastVerified": "2026-12-31T14:54:40.933Z",
+    "lastChecked": "2027-01-02T15:39:43.928Z",
+    "lastVerified": "2027-01-02T15:39:43.928Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
@@ -6406,9 +6407,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2027-01-01T03:25:16.732Z",
+    "lastChecked": "2027-01-02T15:39:56.446Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2027-01-01T03:25:16.732Z"
+    "lastVerified": "2027-01-02T15:39:56.446Z"
   },
   "ataraxy-labs-sem": {
     "name": "sem",
@@ -11290,9 +11291,9 @@
   "jasonjmcghee-rem": {
     "name": "rem",
     "officialUrl": "https://github.com/jasonjmcghee/rem",
-    "lastChecked": "2026-12-29T14:37:39.739Z",
+    "lastChecked": "2027-01-02T15:39:48.961Z",
     "revisionIdentifier": "f4f68049",
-    "lastVerified": "2026-12-29T14:37:39.739Z"
+    "lastVerified": "2027-01-02T15:39:48.961Z"
   },
   "rdflib-rdflib": {
     "name": "RDFLib/rdflib",
@@ -17879,6 +17880,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4",
     "contentHash": "023604597b24beaf57fb6a3073556ea947d27f99b0ed71f702223633878f0072",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-zai-org-glm-5.4": {
+    "name": "zai-org/GLM-5.4",
+    "officialUrl": "https://huggingface.co/zai-org/GLM-5.4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T15:39:46.556Z",
+    "lastVerified": "2027-01-02T15:39:46.556Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-zai-org-glm-5-4",
+    "contentHash": "068f08330fce0bb85df6b42f419c9fc4f802e42e155b2dfe251989e12447667c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

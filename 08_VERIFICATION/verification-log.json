@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-FP47",
-    "timestamp": "2026-12-31T11:02:23.719Z",
-    "repository": "react/metro",
-    "learningId": "learn-github-react-metro",
-    "contentHash": "d65c0a18364e15352ea2ece5527212587028ca45be58892b4d24463f26fbc844",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-FRZC",
-    "timestamp": "2026-12-31T11:02:27.432Z",
-    "repository": "aws/aws-cdk",
-    "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "475026378de7497cdfebdfd2b900df74dcb78201551f2dcda782df396b91263d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-FWQE",
     "timestamp": "2026-12-31T11:02:33.590Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7460,36 @@
     "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
     "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4",
     "contentHash": "023604597b24beaf57fb6a3073556ea947d27f99b0ed71f702223633878f0072",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-8JCB",
+    "timestamp": "2027-01-02T15:40:06.251Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "f0a0fa9bc7c03ddb8ff12b788be8542de973902e38974216c7bf0efaf645a634",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-AMO2",
+    "timestamp": "2027-01-02T15:41:43.874Z",
+    "repository": "zai-org/GLM-5.4",
+    "learningId": "learn-huggingface-zai-org-glm-5-4",
+    "contentHash": "068f08330fce0bb85df6b42f419c9fc4f802e42e155b2dfe251989e12447667c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

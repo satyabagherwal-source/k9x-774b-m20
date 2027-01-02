@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T18:57:45.719Z",
+  "timestamp": "2027-01-02T15:41:59.376Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T18:57:45.719Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T15:41:59.376Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `6b909931`  
+> **Source Version**: `3a4ff935`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T18:57:35.803Z  
+> **Timestamp**: 2027-01-02T15:40:03.777Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:57:35.797Z  
+> **Harvest Timestamp**: 2027-01-02T15:40:03.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3929 stars
+- **Stars / Engagement**: 3943 stars
 
 ---
 
@@ -1608,6 +1608,7 @@ scoresql arguments:
 scoresql options:
     --json                    Output results as JSON instead of human-readable report.
     --duckdb                  Use DuckDB for query plan analysis instead of Polars.
+                              Requires DuckDB 1.2 or later.
                               Uses the QSV_DUCKDB_PATH environment variable if set,
                               otherwise looks for "duckdb" in PATH.
     --try-parsedates          Automatically try to parse dates/datetimes and time.
@@ -1801,9 +1802,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
         }
         inputs.push(path);
     }
-    args.arg_input = inputs;
-
-    if args.arg_input.is_empty() 
+   
 ```
 
 ### Core Architecture Module: `src/llmutil.rs`
@@ -2232,11 +2231,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5126** (2026-11-28): **sqlp/joinp read a positional .jsonl input as CSV (first line becomes the header)**
-  *Symptoms*: Since the `polars` feature, qsv can read `.jsonl`/`.ndjson` inputs, and `count`, `slice` and other commands convert them correctly. `sqlp` and `joinp`, though, give a positional `.jsonl` input straight to Polars' **CSV** reader. Nothing warns that the result is garbage: line 1 becomes the header, and each comma inside a JSON object splits it into fields.  Seen on 29.0.0 (polars `2d9938d`) and on the #5125 pin (`4ba28fb`); this isn't caused by #5125.  ``` $ printf '{"id": 1, "v": "a"}\n{"id": 2, "v": "b"}\n{"id": 3, "v": "c"}\n' > s.jsonl $ qsv count s.jsonl 3 $ qsv sqlp s.jsonl "SELECT COUNT(*) AS n FROM s" n 2                                   # one record short: line 1 was taken as the header $ qsv sqlp s.jsonl "SELECT * FROM s LIMIT 1" "{""id"": 1"," ""v"": ""a""}"       # the header row: JSON split at the comma $ printf 'id,w\n1,x\n2,y\n3,z\n' > k.csv $ qsv joinp id s.jsonl id k.csv Polars error: ... ColumnNotFound("unable to find column \"id\"; valid columns: [\"{\\\"id\\\": 1\", \" \\\"v\\\": \\\"a\\\"}\"]") ... ```  The plans show `Csv SCAN [s.jsonl]`. The sqlp USAGE only documents `read_ndjson('file.jsonl')` for JSONL, but a positional `.jsonl` doesn't fail; it silently produces wrong counts and results.  Possible fixes: 1. Register positional `.jsonl`/`.ndjson` inputs with Polars' NDJSON scan, like `read_ndjson()` does. Infer from the whole file: since pola-rs/polars#31139, a key that first appears after the inferred rows fails the read. 2. Or refuse them with an err
+- **Issue #5296** (2027-01-01): **schema, tojsonl: gzip/parquet input and `schema -` silently give nulls or an empty schema**
+  *Symptoms*: `schema` and `tojsonl` silently lose data for some inputs in the default configuration, with exit code 0. Reproduced with 30.0.0.  ### gzip and parquet input  ``` $ printf 'id,name\n1,Ann\n2,Bob\n3,Cy\n' > a.csv $ gzip -k a.csv $ qsv tojsonl a.csv.gz {"id":null,"name":null} {"id":null,"name":null} {"id":null,"name":null} $ qsv schema --stdout a.csv.gz | jq -c .properties {} ```  A parquet file gives the same results. Uncompressed CSV and snappy (`.sz`) input work.  ### `schema` with an explicit `-`  ``` $ qsv schema --stdout - < a.csv | jq -c .properties {} ```  `qsv schema --stdout < a.csv` works, and so does `qsv tojsonl -`.  ### Cause  `get_stats_records_flexible` (`src/util/stats_cache.rs`) returns empty stats when the input is `-` or a special format. That is fine for callers that treat stats as optional, but `schema` and `tojsonl` can't infer types without them, and neither treats empty stats as an error.  ### Expected  Infer the types from the converted or spooled input. If stats still can't be computed for an input that has columns, fail with an error instead of writing nulls or an empty schema.  #5292 fixes the same symptom for `QSV_STATSCACHE_MODE=none`, but doesn't cover these cases.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #5123** (2026-11-27): **pivotp: default --values can produce an output name that collides with an --index column ("Duplicate: column with name ... has more than one occurrence")**
-  *Symptoms*: ## Problem  Without `--values`, every remaining column is a value column, and Polars names the outputs `<value col>_<pivot value>`. If one of those names equals an `--index` column name, the pivot fails:  ```console $ qsv readstat --sentinels-as value resources/test/readstat_sentinels.sav -o survey.csv $ cat survey.csv id,income,income_null,rating,rating_null,name,name_null,plain 1.0,1500.5,,3.0,,Ana,,1.0 2.0,,99,,8,,NA,2.0 3.0,,950,4.0,,Cy,,3.0 4.0,,,,9,,,4.0 $ qsv pivotp rating_null --index name_null survey.csv Polars error: Duplicate(ErrString("column with name 'name_null' has more than one occurrence")) ```  The value column `name` with the pivot value `null` (the empty `rating_null` cells) produces `name_null`, the name of the `--index` column. `readstat --sentinels-as` creates `<col>_null` columns next to `<col>`, so this layout is common for files converted from SPSS/Stata/SAS.  With explicit `--values`, it works:  ```console $ qsv pivotp rating_null --index name_null --values income survey.csv name_null,null,8,9 ... ```  ## Expected  The output column names never collide with the index columns. For example, qsv could detect the collision and add a suffix to the generated names, or stop with a qsv error that names the colliding column and suggests `--values`.  Found while writing the wiki page "qsv for SAS / Stata / SPSS Users". qsv 29.0.0, master `5feb8f1ec`.
+- **Issue #5222** (2026-12-22): **moarstats/pragmastat use a stale baseline when --stats-options stops stats from writing the stats CSV**
+  *Symptoms*: `moarstats` and `pragmastat` read their baseline from `<FILESTEM>.stats.csv`. When that file is stale they rerun `stats` with `--stats-options` and then read the file back. If the options make `stats` not write `<FILESTEM>.stats.csv`, the stale file can survive the rerun and be used as the baseline. The command exits 0 and reports success after its "Recomputing baseline stats..." message.  Reproduced on master at 58b1db936 (after #5218), debug build, macOS.  ### Case 1: `--weight` in `--stats-options` (any directory)  A weighted `stats` run writes `<FILESTEM>.stats.weighted.csv`, so the stale unweighted file is left in place.  ```console $ printf 'v,w\n1,1\n2,1\n3,1\n' > data.csv $ qsv stats --everything data.csv > /dev/null $ sleep 1; printf 'v,w\n100,1\n200,1\n300,1\n' > data.csv $ qsv pragmastat --stats-options "--weight w" --output out.csv data.csv Stats CSV file is older than the input: .../data.stats.csv Recomputing baseline stats... Ran stats command to generate baseline stats... (elapsed: 0.02s) Added 7 pragmastat columns to out.csv $ qsv select 1-7 out.csv field,type,is_ascii,sum,min,max,range v,Integer,,6,1,3,2 w,Integer,,3,1,1,0 ```  `sum`, `min`, `max` and `range` for `v` are those of the old data (6, 1, 3, 2 instead of 600, 100, 300, 200). `moarstats` behaves the same way.  ### Case 2: a cache-discarding threshold in a read-only directory  With `--stats-options "--cache-threshold 0"`, `stats` skips installing the stats CSV (#5217) and tries to remove the existing
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2253,257 +2252,777 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b909931` (2026-12-17)
-**Commit Message**: perf(reverse): read an indexed CSV in blocks instead of seeking per record (#5210)
+### Incident Patch 1: `f09b1c19` (2027-01-02)
+**Commit Message**: fix(fill): make the order of unfilled groups reproducible with --backfill (#5313)
 
-* perf(reverse): read an indexed CSV in blocks instead of seeking per record
+* fix(fill): write the groups without a value in a stable order
 
-`reverse` on an indexed CSV called `seek()` before every record. A seek
-discards the csv reader's 128 KiB read buffer, so each record cost a full
-buffer refill. On a 1,000,000-row, 27 MB file the indexed path took 5.3 s,
-13x slower than the unindexed path (0.4 s), which reads everything into
-memory.
+With --groupby and --backfill, the rows of the groups that never get a
+valid value are written at the end of the output. They came from a hash
+map, so the order of these groups changed from run to run. Keep the groups
+in the order of their first rows.
 
-Seek once per block of 4096 records, read the block forward, and write it
-back to front. Memory stays bounded by the block. Output is byte-identical
-(checked at block boundaries 4095/4096/4097/8192/8193 with and without
---no-headers), and the same 1M-row file now takes 0.3 s.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-Co-authored-by: dajiaohuang <[REDACTED_EMAIL]>
+* perf(fill): skip the EOF group scan when no rows are buffered
 
-* perf(reverse): bound indexed reverse blocks by bytes as well as records
+Without --backfill, or after the last buffered group has been written, there is no work left beyond flushing the writer. Guard the scan on the buffer itself.
 
-A block of 4,096 records could hold gigabytes when records are wide, and
-reusing one ByteRecord per slot kept each slot's largest allocation for
-the rest of the run. Size each block from the index's record offsets so
-it holds at most 4,096 records and 8 MiB (a single larger record is read
-whole), and store it flat so its memory passe
+Cover interleaved groups with two pending rows each and a third group written immediately. The pending rows must retain their order within each group.
+
+OpenAI Codex (GPT-6.3 Astra) prepared this follow-up in response to the Codacy review.
+
+* perf(fill): visit only pending groups at EOF
+
+Keep the ordinary group lookup in a HashMap. Track the start of each pending batch and use swap_remove on flush, so draining one group does not shift every later entry. Restore order only among batches still pending at EOF.
+
+With an em
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -219,6 +219,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
+ - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
+ - `joinp --asof --tolerance` now applies to the `backward` (default) and `forward` strategies too. It was silently ignored unless `--strategy nearest` was set. A duration tolerance such as `5m` on a join key that isn't a date, datetime or time is now a usage error instead of a panic. The help text also said the tolerance was a number of rows, and listed month, quarter and year units and a `_saturating` suffix that Polars rejects ([#5270](https://github.com/dathere/qsv/pull/5270)).
++- `fill --backfill --groupby` now writes groups left at the end of the file in the order of their first still-buffered rows. Previously their order could change from run to run ([#5313](https://github.com/dathere/qsv/pull/5313)).
+ - `fill --backfill` with several selected columns fills the leading empty values of each column with that column's first valid value, as it does for a single column. It could use a later value: `a,b` rows `,`, `a1,`, `a2,b1` got `a2` in the first row instead of `a1` ([#5277](https://github.com/dathere/qsv/pull/5277)).
  
- - `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
- - `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
-+- `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
- - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
- - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
-   - XLSB cells stored as short cell records were read as empty.
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
 ```
 
-**File**: `src/cmd/reverse.rs` (modified, +127/-10)
+**File**: `src/cmd/fill.rs` (modified, +20/-9)
 ```diff
-@@ -26,14 +26,24 @@ Common options:
-                            CSV into memory using CONSERVATIVE heuristics.
- "#;
- 
-+use std::io::{Read, Seek, SeekFrom};
-+
- use serde::Deserialize;
- 
- use crate::{
-     CliResult,
-     config::{Config, Delimiter},
-+    index::Indexed,
-     util,
- };
- 
-+// The indexed reverse reads a block of records per seek. A block holds at most
-+// REVERSE_BLOCK_RECORDS records and, judged by the index's byte offsets, at most
-+// REVERSE_BLOCK_BYTES of CSV data - except that a block always holds at least one
-+// record, however large.
-+const REVERSE_BLOCK_RECORDS: u64 = 4096;
-+const REVERSE_BLOCK_BYTES: u64 = 8 * 1024 * 1024;
-+
- #[derive(Deserialize)]
- struct Args {
-     arg_input:       Option<String>,
-@@ -52,19 +62,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     let mut rdr = rconfig.reader()?;
-     let mut wtr = Config::new(args.flag_output.as_ref()).writer()?;
- 
--    if let Some(mut idx_file) = rconfig.indexed()? {
-+    if let Some((csv_rdr, idx_rdr)) = rconfig.index_files()? {
-         // we have an index, no need to check avail mem,
-         // we're reading the file in reverse streaming
-+        // `Indexed` and `offsets` share the index file's cursor; both seek before each read.
-+        let mut offsets = idx_rdr.try_clone()?;
-+        let mut idx_file = Indexed::open(csv_rdr, idx_rdr)?;
-         rconfig.write_headers(&mut rdr, &mut wtr)?;
--        let mut record = csv::ByteRecord::new();
--        // iterate record indices from last to first; using a bounded reverse
--        // range avoids u64 underflow when pos reaches 0 (which panics in
--        // debug builds with overflow checks enabled).
--        for pos in (0..idx_file.count()).rev() {
--            idx_file.seek(pos)?;
--            idx_file.read_byte_record(&mut record)?;
--            wtr.write_byte_record(&record)?;
--        }
-+        reverse_indexed(&mut idx_file, &mut offsets, &mut wtr)?;
-     } else {
-         // we don't have an index, we need to read the entire file into memory
-         // we're loading the entire file into memory, we need to check avail mem
-@@ -83,3 +88,115 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- 
-     Ok(wtr.flush()?)
+@@ -147,10 +147,15 @@ impl ops::Deref for ByteRecord {
  }
+ 
+ type GroupKey = Option<ByteRecord>;
+-type GroupBuffer = HashMap<GroupKey, Vec<ByteRecord>>;
++type GroupBuffer = HashMap<GroupKey, PendingRows>;
+ type Grouper = HashMap<GroupKey, GroupValues>;
+ type GroupKeySelection = Option<Selection>;
+ 
++struct PendingRows {
++    start: u64,
++    rows:  Vec<ByteRecord>,
++}
 +
-+/// Writes the records of `idx_file` last to first.
-+///
-+/// Seeking discards the CSV reader's read buffer, so seeking once per record would
-+/// re-read a full buffer for every record. Instead, seek once per block, read the
-+/// block forward and write it back to front. Blocks are sized from the index's
-+/// record offsets (read from `offsets`, a handle on the same index file), so a
-+/// block's memory is bounded before it is read. A block is stored flat (one byte
-+/// buffer and the field and record ends), so its memory is released to the next
-+/// block instead of staying with whichever record slot once held a wide record.
-+fn reverse_indexed<W: std::io::Write>(
-+    idx_file: &mut Indexed<std::fs::File, std::fs::File>,
-+    offsets: &mut std::fs::File,
-+    wtr: &mut csv::Writer<W>,
-+) -> CliResult<()> {
-+    // with headers, record `i` is entry `i + 1` of the index
-+    let first_entry = u64::from(idx_file.has_headers());
-+    let mut end = idx_file.count();
-+    // the byte offset where record `end` starts; past the last record, the file's end
-+    let mut end_byte = idx_file.get_ref().metadata()?.len();
-+
-+    let mut entries = Vec::new();
-+    let mut starts = Vec::new();
-+    let mut record = csv::ByteRecord::new();
-+    let mut data = Vec::new();
-+    let mut field_ends = Vec::new();
-+    let mut record_ends = Vec::new();
-+    while end > 0 {
-+        let lowest = end.saturating_sub(REVERSE_BLOCK_RECORDS);
-+        entries.resize(((end - lowest) * 8) as usize, 0);
-+        offsets.seek(SeekFrom::Start((lowest + first_entry) * 8))?;
-+        offsets.read_exact(&mut entries)?;
-+        starts.clear();
-+        starts.extend(
-+            entries
-+                .as_chunks::<8>()
-+                .0
-+                .iter()
-+                .map(|e| u64::from_be_bytes(*e)),
-+        );
-+        let start = lowest + block_len(&starts, end_byte, REVERSE_BLOCK_BYTES);
-+
-+        idx_file.seek(start)?;
-+        data.clear();
-+        field_ends.clear();
-+        record_ends.clear();
-+        for _ in start..end {
-+            idx_file.read_byte_record(&mut record)?;
-+            for field in &record {
-+                data.extend_from_slice(field);
-+                field_ends.push(data.len());
-+            }
-+            record_ends.push(field_ends.len());
-+        }
-+        let mut record_end = field_ends.len();
-+        for &record_start in record_ends.iter().rev().skip(1).chain([&0]) {
-+            let mut field_start = if record_start == 0 {
-+                0
-+            } else {
-+                field_ends[record_start - 1]
-+            };
-+            wtr.write_record(
-+                field_ends[record_start..record_end]
-+                    .iter()
-+                    .map(|&field_end| {
-+                        let field = &data[field_start.
+ trait GroupKeyConstructor {
+     fn key(&self, record: &csv::ByteRecord) -> Result<GroupKey, String>;
+ }
+@@ -386,23 +391,29 @@ impl Filler {
+ 
+             // Handle buffering rows which still have nulls.
+             if self.select.iter().any(|&i| row[i].is_empty()) {
+-                self.buffer.entry(key.clone()).or_default().push(row);
++                let pending = self.buffer.entry(key).or_insert_with(|| PendingRows {
++                    start: rdr.position().record(),
++                    rows:  Vec::new(),
++                });
++                pending.rows.push(row);
+             } else {
+-                if let Some(rows) = self.buffer.remove(&key) {
+-                    for buffered_row in rows {
++                if let Some(pending) = self.buffer.remove(&key) {
++                    for buffered_row in pending.rows {
+                         wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
+                     }
+                 }
+                 wtr.write_record(row.iter())?;
+             }
+         }
+ 
+-        // Ensure any remaining buffers are dumped at the end.
+-        for (key, rows) in self.buffer {
+-            // safety: every key inserted into `buffer` was first inserted into
+-            // `grouper` immediately above, so the lookup always succeeds.
++        // HashMap iteration order is random, so write the groups left at EOF in the
++        // order of their first still-pending rows.
++        let mut pending: Vec<_> = self.buffer.into_iter().collect();
++        pending.sort_unstable_by_key(|(_, p)| p.start);
++        for (key, pending_rows) in pending {
++            // safety: every buffered key was inserted into grouper above and never removed.
+             let group = self.grouper.get(&key).unwrap();
+-            for buffered_row in rows {
++            for buffered_row in pending_rows.rows {
+                 wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
+             }
+         }
 ```
 
-**File**: `tests/test_reverse.rs` (modified, +74/-0)
+**File**: `tests/test_fill.rs` (modified, +82/-0)
 ```diff
-@@ -175,3 +175,77 @@ fn reverse_indexed_asserts_success() {
-     let expected = vec![svec!["c", "3"], svec!["b", "2"], svec!["a", "1"]];
+@@ -320,6 +320,88 @@ fn fill_backfill_multiple_columns_groupby() {
      assert_eq!(got, expected);
  }
-+
-+// The indexed reverse reads the records in blocks. Cover row counts around the
-+// block boundaries (4096 records): the output must be the exact reverse.
+ 
 +#[test]
-+fn reverse_indexed_spans_blocks() {
-+    for n in [0_usize, 1, 4095, 4096, 4097, 8192, 8193, 10_001] {
-+        let mut rows = vec![svec!["id", "note"]];
-+        for i in 0..n {
-+            let id = i.to_string();
-+            let note = format!("line one\nline \"two\", {i}");
-+            rows.push(vec![id, note]);
-+        }
-+        let wrk = Workdir::new(&format!("reverse_indexed_spans_blocks_{n}"));
-+        wrk.create_indexed("in.csv", rows.clone());
-+        let mut cmd = wrk.command("reverse");
-+        cmd.arg("in.csv");
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++fn fill_backfill_groupby_without_values_order() {
++    // Groups that never get a valid value are written at the end, in the order of
++    // their first rows. Their order used to be random, and change on every run.
++    let wrk = Workdir::new("fill_backfill_groupby_without_values_order");
++    let mut rows = vec![svec!["g", "a"]];
++    rows.extend((0..20).map(|g| vec![format!("g{g}"), String::new()]));
++    wrk.create("in.csv", rows.clone());
 +
-+        let mut expected = vec![rows.remove(0)];
-+        rows.reverse();
-+        expected.extend(rows);
-+        assert_eq!(got, expected, "{n} records");
-+    }
++    let mut cmd = wrk.command("fill");
++    cmd.args(["-g", "g"])
++        .arg("--backfill")
++        .arg("--")
++        .arg("a")
++        .arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    assert_eq!(got, rows);
 +}
 +
 +#[test]
-+fn reverse_indexed_no_headers_spans_blocks() {
-+    for n in [1_usize, 4096, 4097, 8193] {
-+        let rows: Vec<Vec<String>> = (0..n)
-+            .map(|i| vec![i.to_string(), format!("a \"quoted\"\nvalue, {i}")])
-+            .collect();
-+        let wrk = Workdir::new(&format!("reverse_indexed_no_headers_spans_blocks_{n}"));
-+        wrk.create_indexed("in.csv", rows.clone());
-+        let mut cmd = wrk.command("reverse");
-+        cmd.arg("--no-headers").arg("in.csv");
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++fn fill_backfill_interleaved_groups_at_eof() {
++    let wrk = Workdir::new("fill_backfill_interleaved_groups_at_eof");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["g", "a", "id"],
++            svec!["y", "", "1"],
++            svec!["x", "", "2"],
++            svec!["z", "value", "3"],
++            svec!["y", "", "4"],
++            svec!["x", "", "5"],
++        ],
++    );
 +
-+        let mut expected = rows;
-+        expected.reverse();
-+        assert_eq!(got, expected, "{n} records");
-+    }
++    let mut cmd = wrk.command("fill");
++    cmd.args(["-g", "g", "--backfill", "--", "a", "in.csv"]);
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["g", "a", "id"],
++        svec!["z", "value", "3"],
++        svec!["y", "", "1"],
++        svec!["y", "", "4"],
++        svec!["x", "", "2"],
++        svec!["x", "", "5"],
++    ];
++    assert_eq!(got, expected);
 +}
 +
 +#[test]
-+fn reverse_indexed_wide_records() {
-+    // Three 5 MiB records among narrow ones: no block can hold two of them, so the
-+    // byte budget, not the record count, splits the blocks, and each wide record is
-+    // read whole even though it fills most of a block on its own.
-+    let wide = |i: usize| format!("{i}\n\"{}\",", "x".repeat(5 * 1024 * 1024));
-+    let mut rows = vec![svec!["id", "note", "extra"]];
-+    for i in 0..9_000 {
-+        let note = if i % 3_000 == 1_500 {
-+            wide(i)
-+        } else {
-+            format!("n{i}")
-+        };
-+        let extra = if i % 2 == 0 {
-+            String::new()
-+        } else {
-+            "e".to_string()
-+        };
-+        rows.push(vec![i.to_string(), note, extra]);
-+    }
-+    let wrk = Workdir::new("reverse_indexed_wide_records");
-+    wrk.create_indexed("in.csv", rows.clone());
-+    let mut cmd = wrk.command("reverse");
-+    cmd.arg("in.csv");
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++fn fill_backfill_group_pending_again_after_flush() {
++    // An empty default disables forward fill, so y can start buffering again.
++    let wrk = Workdir::new("fill_backfill_group_pending_again_after_flush");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["g", "a", "id"],
++            svec!["y", "", "1"],
++            svec!["x", "", "2"],
++            svec!["z", "", "3"],
++            svec!["y", "value", "4"],
++            svec!["y", "", "5"],
++        ],
++    );
 +
-+    let mut expected = vec![rows.remove(0)];
-+    rows.reverse();
-+    expected.extend(rows);
-+    assert!(got == expected, "wide records not reversed intact");
++    let mut cmd = wrk.command("fill");
++    cmd.args(["-g", "g", "--backfill", "--default", ""])
++        .args(["--", "a", "in.csv"]);
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["g", "a", "id"],
++        svec!["y", "", "1"],
++        svec!["y", "value", "4"],
++        svec!["x", "", "2"],
++        svec!["z", "", "3"],
++        svec!["y", "", "5"],
++    ];
++    assert_eq!(got, expected);
 +}
++
+ #[test]
+ fn fill_backfill_first_multiple_columns() {
+     // --first with --backfill was already right; keep it that way.
+```
+
+---
+
+### Incident Patch 2: `3a4ff935` (2027-01-02)
+**Commit Message**: build(mcp): upgrade TypeScript to 7.1.2 and simplify MCP Apps detection (#5319)
+
+* build(mcp): upgrade TypeScript from 5.9.3 to 7.1.2
+
+TypeScript 7 removed `moduleResolution: node`, so use NodeNext. It also no
+longer includes @types packages automatically, so list `node` in `types`.
+
+NodeNext resolves the types of `@modelcontextprotocol/ext-apps/server`,
+which want `object` rather than `unknown` for the client extensions.
+
+The compiled JavaScript is identical to the output of 5.9.3.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* refactor(mcp): import ext-apps normally now that NodeNext resolves it
+
+The @ts-ignore and the Function() imports only worked around the old
+`moduleResolution: node` setting.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* refactor(mcp): read client extensions from the SDK's capabilities
+
+The server wrapped the transport's onmessage to capture `extensions` before
+the SDK dropped them. The SDK has kept that field since before our minimum
+of 1.32.3, so getClientCapabilities() is enough.
+
+Add end-to-end tests that connect a real client over stdio. They pass
+before and after this change.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+* test(
+
+**File**: `.claude/skills/CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Changed
+ - **`qsv_geocode`: `k_weight` now works.** It was ignored before. The parameter name is unchanged; the skill's flag is now `--k-weight`, and its description gives the useful range (about `1e-9` to `1e-7`). ([#5273](https://github.com/dathere/qsv/pull/5273))
+ - **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
++- Build: TypeScript 7.1 (from 5.9). `tsconfig.json` now uses `NodeNext` module resolution, because TypeScript 7 removed the old `node` setting. The upgrade itself does not change the compiled JavaScript. ([#5319](https://github.com/dathere/qsv/pull/5319))
++- MCP Apps support is now detected from the client capabilities the MCP SDK reports. The server used to intercept incoming messages to read them, because older SDK versions dropped the `extensions` field. Behavior is unchanged. ([#5319](https://github.com/dathere/qsv/pull/5319))
+ 
+ ### Fixed
+ - **`qsv_joinp`: `left_by` and `right_by` were ignored**, so asof joins matched across subgroups. They now restrict matches to the subgroup, and must be given together. The `data-join` skill and the `policy-analyst` agent recommend them, so check past results: a row whose right-side subgroup column (e.g. `ticker_right`) isn't blank and differs from the left's is a wrong match. Rerun the join if there are any, or if the result was filtered or aggregated after it, or lost that column. The parameter names are unchanged; the skill's flags are now `--left-by` and `--right-by`. ([#5272](https://github.com/dathere/qsv/pull/5272))
+```
+
+**File**: `.claude/skills/README.md` (modified, +1/-1)
+```diff
+@@ -459,7 +459,7 @@ qsv --update-mcp-skills
+ 
+ - Node.js >= 20.0.0
+ - qsv installed and in PATH (for execution)
+-- TypeScript 5.0+ (for development)
++- TypeScript 7.1+ (for development; installed by `npm ci`)
+ 
+ ## License
+ 
+```
+
+**File**: `.claude/skills/docs/reference/SKILLS_API.md` (modified, +4/-4)
+```diff
+@@ -13,7 +13,7 @@ npm install
+ 
+ - Node.js >= 20.0.0
+ - qsv installed and in PATH (for execution)
+-- TypeScript 5.0+ (for development)
++- TypeScript 7.1+ (for development; installed by `npm ci`)
+ 
+ ## Quick Start
+ 
+@@ -305,11 +305,11 @@ Install from: https://github.com/dathere/qsv
+ 
+ ### TypeScript compilation errors
+ 
+-Ensure you have TypeScript 5.0+:
++Use the TypeScript version the project installs (7.1+), not a global one:
+ 
+ ```bash
+-npm install -g typescript@latest
+-tsc --version
++npm ci
++npx tsc --version
+ ```
+ 
+ ### Skill not found
+```
+
+**File**: `.claude/skills/package-lock.json` (modified, +386/-7)
+```diff
+@@ -22,7 +22,7 @@
+         "@types/node": "^20.19.43",
+         "archiver": "^8.0.0",
+         "c8": "^10.0.0",
+-        "typescript": "^5.0.0"
++        "typescript": "^7.1.2"
+       },
+       "engines": {
+         "node": ">=20.0.0"
+@@ -187,6 +187,363 @@
+         "undici-types": "~6.21.0"
+       }
+     },
++    "node_modules/@typescript/typescript-aix-ppc64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
++      "integrity": "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==",
++      "cpu": [
++        "ppc64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "aix"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-android-arm64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
++      "integrity": "sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-darwin-arm64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz",
++      "integrity": "sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-darwin-x64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.1.2.tgz",
++      "integrity": "sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-freebsd-arm64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.1.2.tgz",
++      "integrity": "sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-freebsd-x64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.1.2.tgz",
++      "integrity": "sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-linux-arm": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.1.2.tgz",
++      "integrity": "sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==",
++      "cpu": [
++        "arm"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-linux-arm64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.1.2.tgz",
++      "integrity": "sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "Apache-2.0",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=16.20.0"
++      }
++    },
++    "node_modules/@typescript/typescript-linux-loong64": {
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.1.2.tgz",
++      "integrity": "sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIr
+```
+
+**File**: `.claude/skills/package.json` (modified, +1/-1)
+```diff
+@@ -38,7 +38,7 @@
+     "@types/node": "^20.19.43",
+     "archiver": "^8.0.0",
+     "c8": "^10.0.0",
+-    "typescript": "^5.0.0"
++    "typescript": "^7.1.2"
+   },
+   "dependencies": {
+     "@modelcontextprotocol/ext-apps": "^1.7.2",
+```
+
+**File**: `.claude/skills/src/mcp-server.ts` (modified, +1/-33)
+```diff
+@@ -53,7 +53,6 @@ import {
+   setToolsWorkingDir,
+   loadCommandGuidance,
+ } from "./mcp-tools.js";
+-// @ts-ignore — moduleResolution:"node" can't resolve exports-mapped subpath; runtime resolves fine
+ import { getUiCapability, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
+ import { getDirectoryPickerHtml } from "./ui/directory-picker-html.js";
+ import { scanDirectory } from "./browse-directory.js";
+@@ -135,8 +134,6 @@ class QsvMcpServer {
+   private updateChecker: UpdateChecker;
+   private loggedToolMode: boolean = false;
+   private toolsListedOnce: boolean = false;
+-  /** Raw client extensions captured before Zod strips them from capabilities */
+-  private rawClientExtensions: Record<string, unknown> | undefined;
+   /** Manages working directory state: confirmation, elicitation, roots sync. */
+   private workingDirManager!: WorkingDirManager;
+ 
+@@ -863,12 +860,7 @@ class QsvMcpServer {
+    * with the required MIME type.
+    */
+   private clientSupportsApps(): boolean {
+-    // Build a capabilities-like object with the raw extensions we captured
+-    // before the SDK's Zod parsing stripped them.
+-    const capsWithExtensions = this.rawClientExtensions
+-      ? { extensions: this.rawClientExtensions }
+-      : null;
+-    const uiCap = getUiCapability(capsWithExtensions);
++    const uiCap = getUiCapability(this.server.getClientCapabilities());
+     return Boolean(uiCap?.mimeTypes?.includes(RESOURCE_MIME_TYPE));
+   }
+ 
+@@ -1177,30 +1169,6 @@ class QsvMcpServer {
+   async start(): Promise<void> {
+     const transport = new StdioServerTransport();
+ 
+-    // Only intercept the transport when MCP Apps are enabled — the interception
+-    // wraps the SDK's onmessage handler and may interfere with elicitation and
+-    // other SDK-managed features in some clients (e.g., MCPB).
+-    if (config.enableMcpApps) {
+-      // Capture raw client extensions before the MCP SDK's Zod parsing strips them.
+-      // The SDK schema doesn't include `extensions` (no .passthrough()), so
+-      // getClientCapabilities() loses the `io.modelcontextprotocol/ui` field
+-      // that Claude Desktop sends for MCP Apps support.
+-      Object.defineProperty(transport, "onmessage", {
+-        set: (handler: ((msg: unknown) => void) | undefined) => {
+-          const wrapper = (msg: unknown) => {
+-            const m = msg as { method?: string; params?: { capabilities?: { extensions?: Record<string, unknown> } } };
+-            if (m?.method === "initialize" && m.params?.capabilities?.extensions) {
+-              this.rawClientExtensions = m.params.capabilities.extensions;
+-            }
+-            handler?.(msg);
+-          };
+-          (transport as unknown as { _onmessage?: typeof wrapper })._onmessage = wrapper;
+-        },
+-        get: () => (transport as unknown as { _onmessage?: (msg: unknown) => void })._onmessage,
+-        configurable: true,
+-      });
+-    }
+-
+     // Load command guidance from YAML before tools are listed
+     await loadCommandGuidance();
+ 
+```
+
+**File**: `.claude/skills/tests/mcp-app.test.ts` (modified, +69/-30)
+```diff
+@@ -12,8 +12,13 @@ import { describe, test, beforeEach, afterEach } from "node:test";
+ import assert from "node:assert";
+ import { writeFileSync, mkdirSync } from "node:fs";
+ import { join } from "node:path";
++import { EXTENSION_ID, getUiCapability, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
++import { fileURLToPath } from "node:url";
++import { Client } from "@modelcontextprotocol/sdk/client/index.js";
++import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
++import type { ClientCapabilities } from "@modelcontextprotocol/sdk/types.js";
+ import { ELICITATION_EXEMPT_TOOLS } from "../src/tool-constants.js";
+-import { createTestDir, cleanupTestDir } from "./test-helpers.js";
++import { createTestDir, cleanupTestDir, QSV_AVAILABLE } from "./test-helpers.js";
+ 
+ describe("MCP App tool definitions", () => {
+   test("qsv_set_working_dir includes _meta.ui when enableMcpApps is true", async () => {
+@@ -81,43 +86,23 @@ describe("McpToolDefinition _meta type", () => {
+ describe("clientSupportsApps detection", () => {
+   // These tests mirror the detection logic from mcp-server.ts
+   // using the ext-apps SDK's getUiCapability directly.
+-  // We use Function() dynamic import to bypass moduleResolution: "node" limitations.
+-
+-  interface UiCapability { mimeTypes?: string[] }
+-  type GetUiCapability = (caps: unknown) => UiCapability | undefined;
+-
+-  async function loadExtApps(): Promise<{ getUiCapability: GetUiCapability; RESOURCE_MIME_TYPE: string; EXTENSION_ID: string }> {
+-    // Workaround: TypeScript with moduleResolution: "node" rejects subpath
+-    // exports like "@modelcontextprotocol/ext-apps/server" at compile time.
+-    // Function() creates a dynamic import outside the TS compiler's scope.
+-    // This may break under strict CSP or certain bundler configs.
+-    return (await Function('return import("@modelcontextprotocol/ext-apps/server")')()) as {
+-      getUiCapability: GetUiCapability;
+-      RESOURCE_MIME_TYPE: string;
+-      EXTENSION_ID: string;
+-    };
+-  }
+ 
+-  test("returns undefined when capabilities are undefined", async () => {
+-    const { getUiCapability } = await loadExtApps();
++  test("returns undefined when capabilities are undefined", () => {
+     const result = getUiCapability(undefined);
+     assert.strictEqual(result, undefined);
+   });
+ 
+-  test("returns undefined when no extensions field", async () => {
+-    const { getUiCapability } = await loadExtApps();
++  test("returns undefined when no extensions field", () => {
+     const result = getUiCapability({});
+     assert.strictEqual(result, undefined);
+   });
+ 
+-  test("returns undefined when extensions exist but no ui extension", async () => {
+-    const { getUiCapability } = await loadExtApps();
++  test("returns undefined when extensions exist but no ui extension", () => {
+     const result = getUiCapability({ extensions: { "some.other": {} } });
+     assert.strictEqual(result, undefined);
+   });
+ 
+-  test("returns capability when ui extension is present with correct MIME type", async () => {
+-    const { getUiCapability, RESOURCE_MIME_TYPE, EXTENSION_ID } = await loadExtApps();
++  test("returns capability when ui extension is present with correct MIME type", () => {
+     const caps = {
+       extensions: {
+         [EXTENSION_ID]: {
+@@ -131,6 +116,63 @@ describe("clientSupportsApps detection", () => {
+   });
+ });
+ 
++describe("MCP Apps support over a real connection", { skip: !QSV_AVAILABLE }, () => {
++  const serverPath = fileURLToPath(new URL("../src/mcp-server.js", import.meta.url));
++  let testDir: string;
++
++  beforeEach(async () => {
++    testDir = await createTestDir("qsv-mcp-apps");
++  });
++
++  afterEach(async () => {
++    await cleanupTestDir(testDir);
++  });
++
++  async function browseDirectoryAs(capabilities: ClientCapabilities, enableApps = "true") {
++    const env: Record<string, string> = {
++      ...getDefaultEnvironment(),
++      QSV_MCP_WORKING_DIR: testDir,
++      QSV_MCP_ALLOWED_DIRS: testDir,
++      QSV_MCP_ENABLE_APPS: enableApps,
++    };
++    if (process.env.QSV_MCP_BIN_PATH) env.QSV_MCP_BIN_PATH = process.env.QSV_MCP_BIN_PATH;
++
++    const client = new Client({ name: "mcp-app-test", version: "1.0.0" }, { capabilities });
++    try {
++      await client.connect(
++        new StdioClientTransport({ command: process.execPath, args: [serverPath], env, stderr: "ignore" }),
++      );
++      const { tools } = await client.listTools();
++      const result = await client.callTool({ name: "qsv_browse_directory", arguments: { directory: testDir } });
++      return {
++        listed: tools.some((tool) => tool.name === "qsv_browse_directory"),
++        refused: result.isError === true,
++      };
++    } finally {
++      await client.close();
++    }
++  }
++
++  const appsCapable = { extensions: { [EXTENSION_ID]: { mimeTypes: [RESOURCE_MIME_TYPE] } } };
++
++  test("a client that declares the ui extension can use qsv_browse_directory", async () => {
++    assert.dee
+```
+
+**File**: `.claude/skills/tsconfig.json` (modified, +3/-2)
+```diff
+@@ -1,9 +1,10 @@
+ {
+   "compilerOptions": {
+     "target": "ES2022",
+-    "module": "ES2022",
++    "module": "NodeNext",
+     "lib": ["ES2022"],
+-    "moduleResolution": "node",
++    "moduleResolution": "NodeNext",
++    "types": ["node"],
+     "outDir": "./dist",
+     "rootDir": "./src",
+     "declaration": true,
+```
+
+---
+
+### Incident Patch 3: `7ca83983` (2027-01-02)
+**Commit Message**: build(deps): bump the npm-minor-patch group (#5315)
+
+Bumps the npm-minor-patch group in /.claude/skills with 3 updates: [@modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/typescript-sdk), [yaml](https://github.com/eemeli/yaml) and [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node).
+
+
+Updates `@modelcontextprotocol/sdk` from 1.32.1 to 1.32.3
+- [Release notes](https://github.com/modelcontextprotocol/typescript-sdk/releases)
+- [Commits](https://github.com/modelcontextprotocol/typescript-sdk/compare/1.32.1...1.32.3)
+
+Updates `yaml` from 2.9.0 to 2.9.1
+- [Release notes](https://github.com/eemeli/yaml/releases)
+- [Commits](https://github.com/eemeli/yaml/compare/v2.9.0...v2.9.1)
+
+Updates `@types/node` from 20.19.27 to 20.19.43
+- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
+- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node)
+
+---
+updated-dependencies:
+- dependency-name: "@modelcontextprotocol/sdk"
+  dependency-version: 1.32.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: npm-minor-patch
+- dependency-name: yaml
+  depen
+
+**File**: `.claude/skills/package-lock.json` (modified, +12/-12)
+```diff
+@@ -10,16 +10,16 @@
+       "license": "MIT",
+       "dependencies": {
+         "@modelcontextprotocol/ext-apps": "^1.7.2",
+-        "@modelcontextprotocol/sdk": "^1.32.1",
++        "@modelcontextprotocol/sdk": "^1.32.3",
+         "wink-bm25-text-search": "^3.0.0",
+         "wink-nlp-utils": "^2.1.0",
+-        "yaml": "^2.9.0"
++        "yaml": "^2.9.1"
+       },
+       "bin": {
+         "qsv-mcp-server": "dist/mcp-server.js"
+       },
+       "devDependencies": {
+-        "@types/node": "^20.0.0",
++        "@types/node": "^20.19.43",
+         "archiver": "^8.0.0",
+         "c8": "^10.0.0",
+         "typescript": "^5.0.0"
+@@ -125,9 +125,9 @@
+       }
+     },
+     "node_modules/@modelcontextprotocol/sdk": {
+-      "version": "1.32.1",
+-      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.1.tgz",
+-      "integrity": "sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==",
++      "version": "1.32.3",
++      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.3.tgz",
++      "integrity": "sha512-S6tReHTa9RR8WYYnofFPnLG4nqKWAQV6Oso4565HRMaPf0UwwMnfjM1SM+7wwVWhnleXTxuf0C1C6CAqUjE90w==",
+       "license": "MIT",
+       "dependencies": {
+         "@hono/node-server": "^1.19.9 || ^2.0.5",
+@@ -178,9 +178,9 @@
+       "license": "MIT"
+     },
+     "node_modules/@types/node": {
+-      "version": "20.19.27",
+-      "resolved": "https://registry.npmjs.org/@types/node/-/node-20.19.27.tgz",
+-      "integrity": "sha512-N2clP5pJhB2YnZJ3PIHFk5RkygRX5WO/5f0WC08tp0wd+sv0rsJk3MqWn3CbNmT2J505a5336jaQj4ph1AdMug==",
++      "version": "20.19.43",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-20.19.43.tgz",
++      "integrity": "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==",
+       "dev": true,
+       "license": "MIT",
+       "dependencies": {
+@@ -2381,9 +2381,9 @@
+       }
+     },
+     "node_modules/yaml": {
+-      "version": "2.9.0",
+-      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz",
+-      "integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==",
++      "version": "2.9.1",
++      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
++      "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
+       "license": "ISC",
+       "bin": {
+         "yaml": "bin.mjs"
+```
+
+**File**: `.claude/skills/package.json` (modified, +3/-3)
+```diff
+@@ -35,17 +35,17 @@
+   "author": "Joel Natividad",
+   "license": "MIT",
+   "devDependencies": {
+-    "@types/node": "^20.0.0",
++    "@types/node": "^20.19.43",
+     "archiver": "^8.0.0",
+     "c8": "^10.0.0",
+     "typescript": "^5.0.0"
+   },
+   "dependencies": {
+     "@modelcontextprotocol/ext-apps": "^1.7.2",
+-    "@modelcontextprotocol/sdk": "^1.32.1",
++    "@modelcontextprotocol/sdk": "^1.32.3",
+     "wink-bm25-text-search": "^3.0.0",
+     "wink-nlp-utils": "^2.1.0",
+-    "yaml": "^2.9.0"
++    "yaml": "^2.9.1"
+   },
+   "overrides": {
+     "test-exclude": {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5211** (2026-12-17): perf(stats): write modes/antimodes into one preallocated String; drop itertools (@jqnatividad)
-- **PR #5210** (2026-12-17): perf(reverse): read an indexed CSV in blocks instead of seeking per record (@PohpeDJH)
-- **PR #5209** (closed): build(deps): bump itertools from 0.15.0 to 0.16.0 (@dependabot[bot])
-- **PR #5207** (2026-12-15): build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298 (@dependabot[bot])
-- **PR #5206** (2026-12-15): deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128 (@jqnatividad)
-- **PR #5205** (2026-12-14): refactor(util): move single-use constants into the submodules that use them (@jqnatividad)
+- **PR #5319** (2027-01-02): build(mcp): upgrade TypeScript to 7.1.2 and simplify MCP Apps detection (@jqnatividad)
+- **PR #5316** (closed): build(deps-dev): bump typescript from 5.9.3 to 7.1.2 in /.claude/skills (@dependabot[bot])
+- **PR #5315** (2027-01-02): build(deps): bump the npm-minor-patch group in /.claude/skills with 3 updates (@dependabot[bot])
+- **PR #5314** (2027-01-02): chore(security): support policy, glob override, npm Dependabot, quieter DevSkim (@jqnatividad)
+- **PR #5313** (2027-01-02): fix(fill): make the order of unfilled groups reproducible with --backfill (@hichembenamara)
+- **PR #5312** (2027-01-02): deps: bump polars to d23d533 (65 commits past b520bc6) (@jqnatividad)
 
 ---
 
@@ -2523,13 +3042,13 @@ whole), and store it flat so its memory passe
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reverse): read an indexed CSV in blocks instead of seeking per record
+## X. fill): make the order of unfilled groups reproducible with --backfill
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b909931`: reverse): read an indexed CSV in blocks instead of seeking per record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f09b1c19`: fill): make the order of unfilled groups reproducible with --backfill. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2537,7 +3056,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
+- `fill --backfill --groupby` now writes groups left at the end of the file in the order of their first still-buffered rows. Previously their order could change from run to run ([#5313](https://github.com/dathere/qsv/pull/5313)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2547,7 +3066,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b909931` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f09b1c19` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
