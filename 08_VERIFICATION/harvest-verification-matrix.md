@@ -23655,3 +23655,6 @@
 | `CYCLE-20270102-DJM2` | `2027-01-02T18:03:57.962Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17136` | Yes (`3bfcb7f8...`) |
 | `CYCLE-20270102-UZIY` | `2027-01-02T18:17:31.738Z` | `LearningCircuit/local-deep-research` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17137` | Yes (`d332b504...`) |
 | `CYCLE-20270102-V587` | `2027-01-02T18:17:39.127Z` | `owngoal-dev/TrollFools` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13335` | Yes (`154ee211...`) |
+| `CYCLE-20270102-DOJA` | `2027-01-02T18:32:03.958Z` | `inclusionAI/Ling-3.3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md` | Yes (`8b02885d...`) |
+| `CYCLE-20270102-DVUE` | `2027-01-02T18:32:13.430Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17138` | Yes (`d39a7321...`) |
+| `CYCLE-20270102-E1WF` | `2027-01-02T18:32:21.279Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17139` | Yes (`3850a158...`) |

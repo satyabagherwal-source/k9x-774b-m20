@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T18:17:52.465Z",
+  "last_updated": "2027-01-02T18:32:31.319Z",
   "directives": [
     {
       "id": "CD-001",
@@ -217540,6 +217540,46 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6E01A6-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-E7EV",
+      "directive_title": "Require an elkjs that works inside a web worker",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E7EV-require-an-elkjs-that-works-inside-a-web-worker.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-E9NB",
+      "directive_title": "Add ARC dataset for puzzle d4f3cd78",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-E9NB-add-arc-dataset-for-puzzle-d4f3cd78.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-FDD394",
+      "directive_title": "Require an elkjs that works inside a web worker",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "skyhook-io-radar",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FDD394-require-an-elkjs-that-works-inside-a-web.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-41167E",
+      "directive_title": "Add ARC dataset for puzzle d4f3cd78",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-41167E-add-arc-dataset-for-puzzle-d4f3cd78.md",
       "staged_date": "2027-01-02"
     }
   ]

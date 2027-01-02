@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-EBNV",
-    "timestamp": "2026-12-31T14:17:16.939Z",
-    "repository": "deepseek-ai/DeepSeek-V3.2",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-    "contentHash": "e1a25bd4ca9e3c6ca9b0ec1b1c134c5253f5f21addb0e43d75d3c06ca7e0cd0d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-EDYD",
-    "timestamp": "2026-12-31T14:17:19.909Z",
-    "repository": "u-root/u-root",
-    "learningId": "learn-github-u-root-u-root",
-    "contentHash": "69c1467fb253eee64d102c74a8c796cd56d70bef7af61aa027b96809ebecc727",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-EI37",
-    "timestamp": "2026-12-31T14:17:25.267Z",
-    "repository": "react-native-webrtc/react-native-webrtc",
-    "learningId": "learn-github-react-native-webrtc-react-native-webrtc",
-    "contentHash": "664a0119e862a5f54776646c637165887191b3049907f40c79a5670707feccec",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-1AL9",
     "timestamp": "2026-12-31T14:35:08.637Z",
     "repository": "higurashi-ai/Haru-4B",
@@ -7490,6 +7445,51 @@
     "repository": "owngoal-dev/TrollFools",
     "learningId": "learn-github-owngoal-dev-trollfools",
     "contentHash": "154ee211793368646eaa842870cd5f16868136cd033d1d756d3db4de1d5e18ad",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-DOJA",
+    "timestamp": "2027-01-02T18:32:03.958Z",
+    "repository": "inclusionAI/Ling-3.3-flash",
+    "learningId": "learn-huggingface-inclusionai-ling-3-3-flash",
+    "contentHash": "8b02885dd1b769204d87e693e5d36e7852582febf426e41878b5e3c9126e27f0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-DVUE",
+    "timestamp": "2027-01-02T18:32:13.430Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "d39a732174e7a5e254cc8cb85105d688b4443a5997893e0d2ed0c60a65d0f575",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-E1WF",
+    "timestamp": "2027-01-02T18:32:21.279Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3850a158ba287a406286e249569a3af7ee6e13ab9916b41c5c31e7b1f3a2b729",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

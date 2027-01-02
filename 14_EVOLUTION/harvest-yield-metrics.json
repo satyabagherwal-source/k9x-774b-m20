@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T18:17:39.137Z",
-  "total_cycles_completed": 22163,
-  "total_learnings_persisted": 22163,
-  "total_rules_promoted": 18518,
+  "last_updated": "2027-01-02T18:32:21.291Z",
+  "total_cycles_completed": 22166,
+  "total_learnings_persisted": 22166,
+  "total_rules_promoted": 18520,
   "history": [
-    {
-      "timestamp": "2027-01-01T19:30:38.829Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T19:47:13.078Z",
-      "repository": "black-forest-labs/flung-8b",
-      "learningId": "learn-huggingface-black-forest-labs-flung-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T20:04:19.377Z",
-      "repository": "strata-engine/Qwen4-35B-A3B-Strata",
-      "learningId": "learn-huggingface-strata-engine-qwen4-35b-a3b-strata",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T20:04:22.275Z",
       "repository": "flox/flox",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T18:17:39.137Z",
       "repository": "owngoal-dev/TrollFools",
       "learningId": "learn-github-owngoal-dev-trollfools",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T18:32:03.970Z",
+      "repository": "inclusionAI/Ling-3.3-flash",
+      "learningId": "learn-huggingface-inclusionai-ling-3-3-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T18:32:13.442Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T18:32:21.291Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

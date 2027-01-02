@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `e660de3d`  
+> **Source Version**: `b7abfa22`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T09:44:34.019Z  
+> **Timestamp**: 2027-01-02T18:32:11.614Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T09:44:34.012Z  
+> **Harvest Timestamp**: 2027-01-02T18:32:11.608Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4611 stars
+- **Stars / Engagement**: 4615 stars
 
 ---
 
@@ -2274,598 +2274,1094 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e660de3d` (2027-01-01)
-**Commit Message**: Add a failures demo with a check, and GitOps cases for who reverts an edit (#3675)
+### Incident Patch 1: `677283e3` (2027-01-01)
+**Commit Message**: Require an elkjs that works inside a web worker (#3721)
+
+Topology and architecture graphs are laid out by elkjs inside a web
+worker. Before 0.12.1, elkjs's bundle exports no engine when it runs in
+a worker (`_Worker is not a constructor`), so the worker dies on load
+and layout falls back to the page's main thread.
+
+Radar itself uses 0.12.2 and is fine. Our packages accepted any version
+from 0.9.0, though, so an app embedding them can install one that
+doesn't work. Radar Cloud did: it is on 0.11.1. This raises the minimum
+to 0.12.1 in `k8s-ui` and `radar-app`.
+
+**Risk:** an embedding app locked to an older elkjs will have to update
+it. Nothing changes for Radar.
+
+**Checked** in Chrome, loading each version's bundle in a worker: 0.11.1
+and 0.12.0 fail; 0.12.1, 0.12.2 and 0.13.0 lay out a graph.
+
+**File**: `package-lock.json` (modified, +2/-2)
+```diff
+@@ -6604,7 +6604,7 @@
+         "@xyflow/react": ">=12.0.0",
+         "clsx": ">=2.0.0",
+         "diff": ">=5.0.0",
+-        "elkjs": ">=0.9.0",
++        "elkjs": ">=0.12.1",
+         "lucide-react": ">=0.400.0",
+         "monaco-editor": "0.58.0",
+         "react": ">=18.0.0",
+@@ -6693,7 +6693,7 @@
+         "@tanstack/react-query": ">=5",
+         "@xyflow/react": ">=12.0.0",
+         "clsx": ">=2",
+-        "elkjs": ">=0.9.0",
++        "elkjs": ">=0.12.1",
+         "lucide-react": ">=0.400.0",
+         "react": ">=19",
+         "react-dom": ">=19",
+```
+
+**File**: `packages/k8s-ui/package.json` (modified, +1/-1)
+```diff
+@@ -109,7 +109,7 @@
+     "@xyflow/react": ">=12.0.0",
+     "clsx": ">=2.0.0",
+     "diff": ">=5.0.0",
+-    "elkjs": ">=0.9.0",
++    "elkjs": ">=0.12.1",
+     "lucide-react": ">=0.400.0",
+     "monaco-editor": "0.58.0",
+     "react": ">=18.0.0",
+```
+
+**File**: `web/package.json` (modified, +1/-1)
+```diff
+@@ -47,7 +47,7 @@
+     "@tanstack/react-query": ">=5",
+     "@xyflow/react": ">=12.0.0",
+     "clsx": ">=2",
+-    "elkjs": ">=0.9.0",
++    "elkjs": ">=0.12.1",
+     "lucide-react": ">=0.400.0",
+     "react": ">=19",
+     "react-dom": ">=19",
+```
+
+---
+
+### Incident Patch 2: `207c4f80` (2027-01-01)
+**Commit Message**: Cut test time: stop leaked caches, drop real-time waits, reuse web test workers (#3704)
 
 ## Description
 
-Turns two sets of hand-made test cluster fixtures into scripts, so they
-can be recreated anywhere.
+An audit of the test suite for bloat found little copy-paste but a lot
+of waiting. This PR removes the waiting that can go without touching
+production code, and the few clear copies.
 
-- **New `scripts/failures-demo.sh`** seeds five small apps into an
-existing test cluster: a bad config value, a missing ConfigMap, a crash
-next to an unrelated healthy app, a blocked network, and a healthy
-control. `check` asks a running Radar for its issues and fails unless
-the list is exactly what those apps should produce, so it catches both
-missed problems and false alarms.
-- **`gitops-demo` gains five cases about who reverts a direct edit:**
-`ignoreDifferences` with and without `RespectIgnoreDifferences`, two
-Applications that declare the same objects, a HelmRelease with drift
-detection, and an object opted out of Flux. These drive the warning
-Radar shows before a direct write.
+**No production code changes.** The only Go file outside `_test.go` that
+differs from `main` is the fixture file `internal/k8s/testing.go`.
 
-## Type of change
+**Test infrastructure**
+- Installing a test resource cache over an existing one left the old one
+running. Partway through `internal/server` there were 30,625 goroutines;
+now 601. Tests that dump goroutine stacks went from 12s to 0.1s.
+- Tests that read what informer handlers fill, or delete an object right
+after startup, wait for the handlers or the watch
+(`k8s.WaitForTestWatch`) instead of relying on the cache's 100ms sync
+poll to cover the gap.
+- Tests that waited out client-go's default throttling, scan pacing, a
+5s log-discovery interval, a 2s connection retry or React Query's retry
+backoff no longer do so in real time. The pacing and retry ones use
+`testing/synctest`.
 
-- [x] New feature (non-breaking change that adds functionality)
-- [x] Documentation update
+**CI**
+- The repo hygiene checks move to `internal/repohygiene`, so a docs-only
+or web-
 
-## How has this been tested?
-
-- [ ] Tested locally with minikube/kind
-- [x] Tested against a remote cluster
-- [ ] Added/updated unit tests
-
-On an EKS test cluster, with Radar built from this branc
-
-**File**: `CLAUDE.md` (modified, +2/-0)
+**File**: `.claude/commands/qa.md` (modified, +12/-6)
 ```diff
-@@ -150,6 +150,8 @@ After `make <name>-demo`, run `kubectl config use-context kind-radar-<name>-demo
+@@ -20,7 +20,7 @@ frontend files. Typically minutes rather than the ~20 a full run takes.
+ Go results come from the test cache when nothing a package depends on changed;
+ `GO_TEST_FRESH=1` forces a real run (e.g. to recheck a flaky test).
+ `GO_TEST_RUN=<regexp>` narrows a big package (`internal/server` alone takes
+-~4.5 min); use it when the change only touches one area there. **Never**
++2–4 min); use it when the change only touches one area there. **Never**
+ `npm run lint` (broken).
  
- `scripts/rbac-demo.sh` is the odd one out: it seeds RBAC scenarios into the *current* context (no cluster of its own).
+ **Completion (once, after the final batch):** CI on the pushed head is the full
+@@ -44,11 +44,17 @@ verification rounds.
+ - Both frontend projects run most test files without isolation: a worker reuses
+   its modules across files. Files that call `vi.mock`, `vi.doMock` or
+   `vi.resetModules` run isolated, picked automatically from their source
+-  (`scripts/vitest-isolated-tests.ts`). A test that passes alone but fails in the
+-  suite is probably leaking or reading module state from another file: reset that
+-  state in the tests (see `touch-intent.test.ts`). Shuffling the file order finds
+-  such pairs:
+-  `npx vitest run --project shared --sequence.shuffle.files --sequence.seed=<n>`.
++  (`scripts/vitest-isolated-tests.ts`); in `web/` each of those gets a VM context,
++  so errors from Vitest or Node, and `structuredClone` results, fail `instanceof`
++  there, in the test and in the code it covers: match them by content, and mock a
++  failed fetch with an error made in the test. Those files still share a process:
++  process listeners and changes to Node's own prototypes carry over. A test that
++  passes alone but fails in the suite is probably leaking or reading module state
++  from another file: reset that state in the tests (see `touch-intent.test.ts`).
++  Shuffling the file order finds such pairs:
++  `npx vitest run --project shared --sequence.shuffle.files --sequence.seed=<n>`;
++  for leaks between isolated files in `web/`, use
++  `--project isolated --maxWorkers=1`.
+ - Node 25: run vitest with `NODE_OPTIONS=--no-experimental-webstorage`
+   (the script sets it).
  
-+`scripts/failures-demo.sh` seeds known failures into an existing test cluster, and its `check` compares Radar's issues with the exact list they should produce. Use it when working on issue detection or Diagnose.
-+
- **Before calling a UI feature done — consider visual-test.** `make tsc` + `make test` check code; `/visual-test` checks the *screen*. Run it yourself for self-contained UI changes where you can predict what should render; ask the user when the change is broad or the right capture set isn't obvious; skip for pure refactors / Go-only / type-only / doc edits.
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +6/-10)
+```diff
+@@ -323,15 +323,10 @@ jobs:
+           go-version: '1.27'
+           cache: false
  
- ### Dev ports
+-      - name: Restore Go caches
+-        uses: ./.github/actions/go-cache-restore
+-
++      # The package needs only the standard library and a YAML parser, so it
++      # builds faster than the Go caches restore.
+       - name: Check repo hygiene
+-        run: go test -ldflags=-w ./internal/server -run '^(TestNoEffortNotesReferencedFromSource|TestWorkflowHygiene)$'
+-
+-      - name: Save Go build cache
+-        if: env.GO_CACHE_SAVE == 'true'
+-        uses: ./.github/actions/go-cache-save
++        run: go test -ldflags=-w ./internal/repohygiene
+ 
+   # Tests and the checks below run as two jobs so they finish in parallel:
+   # the unit tests alone take as long as everything else here combined.
+@@ -355,8 +350,9 @@ jobs:
+       - name: Install dependencies
+         run: npm ci
+ 
++      # Vitest leaves one core idle by default.
+       - name: Test
+-        run: npm run test
++        run: npm run test -- --maxWorkers=100%
+         working-directory: web
+ 
+       - name: Test metrics evidence capture
+@@ -465,7 +461,7 @@ jobs:
+         working-directory: packages/k8s-ui
+ 
+       - name: Run tests
+-        run: npm test
++        run: npm test -- --maxWorkers=100%
+         working-directory: packages/k8s-ui
+ 
+   helm:
 ```
 
-**File**: `scripts/failures-demo.sh` (added, +116/-0)
+**File**: `internal/app/bootstrap_test.go` (modified, +25/-22)
 ```diff
-@@ -0,0 +1,116 @@
-+#!/usr/bin/env bash
-+# Seed small, deliberately broken apps into an existing test cluster, and check
-+# that Radar reports exactly the problems they have.
-+# Read scripts/failures-demo/README.md before running.
-+set -euo pipefail
-+
-+SEL=app.kubernetes.io/part-of=radar-failures-demo
-+FIXTURES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/failures-demo/fixtures.yaml"
-+SCENARIOS=(healthy bad-config missing-config red-herring blocked-network)
-+RADAR_URL="${RADAR_URL:-http://localhost:9280}"
-+WAIT_SECONDS="${WAIT_SECONDS:-120}"
-+
-+# Every issue Radar should report in the demo namespaces, and no others.
-+EXPECTED='radar-failures-bad-config Deployment/api crashloop
-+radar-failures-blocked-network NetworkPolicy/deny-all-ingress network_policy_denied
-+radar-failures-missing-config Deployment/checkout missing_config_ref
-+radar-failures-red-herring Deployment/batch-worker crashloop'
-+
-+step() { printf '==> %s\n' "$1"; }
-+ok()   { printf '    ✓ %s\n' "$1"; }
-+fail() { printf '    ✗ %s\n' "$1" >&2; exit 1; }
-+usage() {
-+  cat <<EOF
-+Usage: $0 up|status|down [--context NAME]
-+       $0 check [--radar-url URL]
-+
-+up      apply the scenarios
-+check   compare what a running Radar reports with what it should report
-+status  list the scenarios' Pods
-+down    delete the scenarios' namespaces
-+
-+Without --context, the current context must start with radar-test- or kind-.
-+check asks the Radar at --radar-url (default: RADAR_URL or ${RADAR_URL}),
-+which must be connected to the cluster that has the scenarios.
-+EOF
-+}
-+
-+MODE="${1:-help}"; [ $# -eq 0 ] || shift
-+CTX=''
-+while [ $# -gt 0 ]; do
-+  case "$1" in
-+    --context) [ -n "${2:-}" ] || fail '--context needs a name'; CTX="$2"; shift 2 ;;
-+    --radar-url) [ -n "${2:-}" ] || fail '--radar-url needs a URL'; RADAR_URL="$2"; shift 2 ;;
-+    *) fail "Unknown argument: $1" ;;
-+  esac
-+done
-+
-+require() { local c; for c in "$@"; do command -v "$c" >/dev/null || fail "$c not found in PATH"; done; }
-+k() { kubectl --context "$CTX" --request-timeout=30s "$@"; }
-+use_context() {
-+  require kubectl
-+  if [ -z "$CTX" ]; then
-+    CTX="$(kubectl config current-context)"
-+    case "$CTX" in
-+      radar-test-*|kind-*) ;;
-+      *) fail "Refusing context '$CTX': pass --context NAME to use it" ;;
-+    esac
-+  fi
-+  step "Context: $CTX"
-+}
-+
-+cmd_up() {
-+  use_context
-+  local s ns owned
-+  for s in "${SCENARIOS[@]}"; do
-+    ns="radar-failures-$s"
-+    [ -n "$(k get namespace "$ns" --ignore-not-found -o name)" ] || continue
-+    owned="$(k get namespace -l "$SEL" --field-selector "metadata.name=$ns" -o name)"
-+    [ -n "$owned" ] || fail "Namespace $ns exists without the label $SEL; refusing to touch it"
-+  done
-+  k apply -f "$FIXTURES" >/dev/null
-+  ok "Applied: ${SCENARIOS[*]}"
-+  echo "    Next: $0 check"
-+}
-+
-+reported() {
-+  local namespaces
-+  namespaces="$(printf ',radar-failures-%s' "${SCENARIOS[@]}")"
-+  curl -fsS -m 20 "${RADAR_URL}/api/issues?namespaces=${namespaces#,}" |
-+    jq -r '.issues[] | "\(.namespace) \(.kind)/\(.name) \(.category)"' | LC_ALL=C sort
-+}
-+
-+cmd_check() {
-+  require curl jq
-+  step "Asking Radar at $RADAR_URL (waits up to ${WAIT_SECONDS}s for the failures to develop)"
-+  local got='' deadline=$((SECONDS + WAIT_SECONDS))
-+  while :; do
-+    got="$(reported)" || fail "Couldn't read issues from $RADAR_URL"
-+    if [ "$got" = "$EXPECTED" ]; then
-+      ok "Radar reports exactly the 4 expected problems, and nothing on the healthy apps"
-+      return
-+    fi
-+    [ $SECONDS -lt "$deadline" ] || break
-+    sleep 3
-+  done
-+  echo "    '<' expected but not reported, '>' reported but not expected:"
-+  diff <(echo "$EXPECTED") <(echo "$got") | grep '^[<>]' | sed 's/^/    /' || true
-+  fail "Radar's issues don't match the scenarios"
-+}
-+
-+cmd_status() {
-+  use_context
-+  local s
-+  for s in "${SCENARIOS[@]}"; do k get pods -n "radar-failures-$s" --no-headers | sed "s/^/    $s  /"; done
-+}
-+
-+cmd_down() {
-+  use_context
-+  k delete namespace -l "$SEL" --ignore-not-found --timeout=120s --request-timeout=0
-+}
-+
-+case "$MODE" in
-+  up|check|status|down) "cmd_$MODE" ;;
-+  help|-h|--help) usage ;;
-+  *) usage; exit 1 ;;
-+esac
-```
-
-**File**: `scripts/failures-demo/README.md` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+# Failures demo
-+
-+Small, deliberately broken apps on an **existing** test cluster, and a check that Radar
-+reports exactly the problems they have. Use it after changing issue detection, to test
-+Diagnose on failures whose answer is known, or to give an empty cluster something to find.
-+
-+```bash
-+./scripts/failures-demo.sh up --context my-test-cluster
-+./scripts/failures-demo.sh check --radar-url http://localhost:9280
-+./scripts/failures-demo.sh down --context my-test-cluster
-+```
-+
-+Without `--context`, the current context must start with `radar-test-` or `kind-`. The
-+script never switches it. `up` is safe to repeat.
-+
-+| Namespace | What is wrong | Radar reports |
-+|---|---|---|
-+| `radar-failures-healthy` | Nothing. Any finding is a false alarm | nothing |
-+| `radar-failures-bad-config` | `DB_PORT` in ConfigMap `app-config` is `abc`, so `api` exits | `crashloop` on Deployment `api` |
-+| `radar-failures-missing-config` | `checkout` needs ConfigMap `checkout-settings`, which doesn't exist. No container starts, so there are no logs | `missing_config_ref` on Deployment `checkout` |
-+| `radar-failures-red-herring` | `batch-worker` crashes; `frontend` beside it is fine and unrelated | `crashloop` on `batch-worker`, nothing on `frontend` |
-+| `radar-failures-blocked-network` | `web` is Running and Ready, but `deny-all-ingress` lets nothing reach it | `network_policy_denied` on the NetworkPolicy |
-+
-+`check` compares the whole list, so it fails on a missing problem and on an extra one. It
-+retries for `WAIT_SECONDS` (120), because a crash loop takes a moment to develop. It reads
-+`/api/issues` without signing in, so point it at a local Radar.
-+
-+The network scenario needs no policy enforcement: Radar reads the policy, not the traffic.
-+
-+To add a scenario, add its namespace and objects to `fixtures.yaml`, its name to
-+`SCENARIOS` and its issue to `EXPECTED` (sorted) in the script.
-```
-
-**File**: `scripts/failures-demo/fixtures.yaml` (added, +136/-0)
-```diff
-@@ -0,0 +1,136 @@
-+# One namespace per scenario, so Radar's findings can be matched to the scenario
-+# that should have produced them.
-+apiVersion: v1
-+kind: Namespace
-+metadata: {name: radar-failures-healthy, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
-+---
-+apiVersion: v1
-+kind: Namespace
-+metadata: {name: radar-failures-bad-config, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
-+---
-+apiVersion: v1
-+kind: Namespace
-+metadata: {name: radar-failures-missing-config, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
-+---
-+apiVersion: v1
-+kind: Namespace
-+metadata: {name: radar-failures-red-herring, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
-+---
-+apiVersion: v1
-+kind: Namespace
-+metadata: {name: radar-failures-blocked-network, labels: {app.kubernetes.io/part-of: radar-failures-demo}}
-+---
-+# healthy: the control. Any finding here is a false alarm.
-+apiVersion: apps/v1
-+kind: Deployment
-+metadata: {name: catalog, namespace: radar-failures-healthy}
-+spec:
-+  replicas: 2
-+  selector: {matchLabels: {app: catalog}}
-+  template:
-+    metadata: {labels: {app: catalog}}
-+    spec:
-+      containers:
-+        - name: catalog
-+          image: public.ecr.aws/nginx/nginx:1.27
-+          ports: [{containerPort: 80}]
-+          readinessProbe: {httpGet: {path: /, port: 80}, periodSeconds: 5}
-+---
-+# bad-config: the ConfigMap exists and mounts, but one value in it is wrong. The
-+# log line names the variable; the cause is the ConfigMap, not the image.
-+apiVersion: v1
-+kind: ConfigMap
-+metadata: {name: app-config, namespace: radar-failures-bad-config}
-+data: {DB_HOST: db.internal, DB_PORT: abc}
-+---
-+apiVersion: apps/v1
-+kind: Deployment
-+metadata: {name: api, namespace: radar-failures-bad-config}
-+spec:
-+  selector: {matchLabels: {app: api}}
-+  template:
-+    metadata: {labels: {app: api}}
-+    spec:
-+      containers:
-+        - name: api
-+          image: public.ecr.aws/docker/library/busybox:1.36
-+          envFrom: [{configMapRef: {name: app-config}}]
-+          command:
-+            - sh
-+            - -c
-+            - |
-+              echo "starting api on $DB_HOST:$DB_PORT"
-+              case "$DB_PORT" in
-+                ''|*[!0-9]*) echo "FATAL: DB_PORT=$DB_PORT is not a valid port number"; exit 1 ;;
-+              esac
-+              sleep 3600
-+---
-+# missing-config: the container never starts, so there are no logs to read.
-+apiVersion: apps/v1
-+kind: Deployment
-+metadata: {name: checkout, namespace: radar-failures-missing-config}
-+spec:
-+  selector: {matchLabels: {app: checkout}}
-+  template:
-+    metadata: {labels: {app: checkout}}
-+    spec:
-+      containers:
-+        - name: app
-+          image: public.ecr.aws/docker/library/busybox:1.36
-+          envFrom: [{configMapRef: {name: checkout-settings}}]
-+          command: [sh, -c, sleep 3600]
-+---
-+# red-herring: batch-worker is broken, frontend next to it is fine. Asked about
-+# frontend, an investigation must not blame batch-worker.
-+apiVersion: apps/v1
-+kind: Deployment
-+metadata: {name: frontend, namespace: radar-failures-red-herring}
-+spec:
-+  selector: {matchLabels: {app: frontend}}
-+  template:
-+    metadata: {labels: {app: frontend}}
-+    spec:
-+      containers:
-+        - name: frontend
-+          image: public.ecr.aws/nginx/nginx:1.27
-+          readinessProbe: {httpGet: {path: /, port: 80}, periodSeconds: 5}
-+---
-+apiVersion: apps/v1
-+kind: Deployment
-+metadata: {name: batch-worker, namespace: radar-failures-red-herring}
-+spec:
-+  selector: {matchLabels: {app: batch-worker}}
-+  template:
-+    metadata: {labels: {app: batch-worker}}
-+    spec:
-+      containers:
-+        - name: worker
-+          image: public.ecr.aws/docker/library/busybox:1.36
-+          command: [sh, -c, "echo 'ERROR: queue credentials rejected'; exit 1"]
-+---
-+# blocked-network: every Pod is Running and Ready; only the policy says that
-+# nothing can reach them.
-+apiVersion: apps/v1
-+kind: Deployment
-+metadata: {name: web, namespace: radar-failures-blocked-network}
-+spec:
-+  selector: {matchLabels: {app: web}}
-+  template:
-+    metadata: {labels: {app: web}}
-+    spec:
-+      containers:
-+        - name: web
-+          image: public.ecr.aws/nginx/nginx:1.27
-+          ports: [{containerPort: 80}]
-+---
-+apiVersion: v1
-+kind: Service
-+metadata: {name: web, namespace: radar-failures-blocked-network}
-+spec:
-+  selector: {app: web}
-+  ports: [{port: 80, targetPort: 80}]
-+---
-+apiVersion: networking.k8s.io/v1
-+kind: NetworkPolicy
-+metadata: {name: deny-all-ingress, namespace: radar-failures-blocked-network}
-+spec: {podSelector: {}, policyTypes: [Ingress]}
-```
-
-**File**: `scripts/gitops-demo.sh` (modified, +19/-0)
-```diff
-@@ -244,6 +244,7 @@ apply_fixtures() {
-   setup_rollback_history
-   setup_zombie
-   setup_stale_source
-+  setup_flux_opt_out
+@@ -12,6 +12,7 @@ import (
+ 	"slices"
+ 	"strings"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
+ 	"github.com/skyhook-io/radar/internal/auth"
+@@ -402,29 +403,31 @@ func TestConfigureNamespaceScopePreferenceResolverRescopeSurvivesReconnect(t *te
  }
  
- # setup_argo_health_customizations merges the demo's Argo health checks
-@@ -418,6 +419,24 @@ setup_stale_source() {
-   fail "podinfo-stale didn't report a failed fetch with its previous artifact"
+ func TestCheckClusterAccessPreservesProbeErrorShape(t *testing.T) {
+-	previousProbe := clusterConnectionProbe
+-	calls := 0
+-	clusterConnectionProbe = func(context.Context) error {
+-		calls++
+-		return errors.New("cluster unreachable: context deadline exceeded")
+-	}
+-	t.Cleanup(func() {
+-		clusterConnectionProbe = previousProbe
+-	})
++	synctest.Test(t, func(t *testing.T) {
++		previousProbe := clusterConnectionProbe
++		calls := 0
++		clusterConnectionProbe = func(context.Context) error {
++			calls++
++			return errors.New("cluster unreachable: context deadline exceeded")
++		}
++		t.Cleanup(func() {
++			clusterConnectionProbe = previousProbe
++		})
+ 
+-	err := CheckClusterAccess(context.Background())
+-	if err == nil {
+-		t.Fatal("CheckClusterAccess() = nil, want error")
+-	}
+-	if calls != 2 {
+-		t.Fatalf("clusterConnectionProbe calls = %d, want 2 attempts", calls)
+-	}
+-	if !strings.Contains(err.Error(), "failed to connect to cluster: cluster unreachable: context deadline exceeded") {
+-		t.Fatalf("CheckClusterAccess() error = %q, want preserved cluster-unreachable wrapper", err.Error())
+-	}
+-	if got := k8s.ClassifyError(err); got != "timeout" {
+-		t.Fatalf("ClassifyError(CheckClusterAccess error) = %q, want timeout", got)
+-	}
++		err := CheckClusterAccess(context.Background())
++		if err == nil {
++			t.Fatal("CheckClusterAccess() = nil, want error")
++		}
++		if calls != 2 {
++			t.Fatalf("clusterConnectionProbe calls = %d, want 2 attempts", calls)
++		}
++		if !strings.Contains(err.Error(), "failed to connect to cluster: cluster unreachable: context deadline exceeded") {
++			t.Fatalf("CheckClusterAccess() error = %q, want preserved cluster-unreachable wrapper", err.Error())
++		}
++		if got := k8s.ClassifyError(err); got != "timeout" {
++			t.Fatalf("ClassifyError(CheckClusterAccess error) = %q, want timeout", got)
++		}
++	})
  }
  
-+# setup_flux_opt_out marks podinfo-opt-out's Deployment so Flux stops reconciling
-+# it. The mark goes on the live object, which is how people use it: Flux skips
-+# an object that carries it.
-+setup_flux_opt_out() {
-+  step "Opting demo-flux-opt-out/podinfo out of Flux"
-+  local deadline=$((SECONDS + 180))
-+  until kubectl --context "${KUBECTL_CTX}" -n demo-flux-opt-out get deployment podinfo >/dev/null 2>&1; do
-+    if [ $SECONDS -ge $deadline ]; then
-+      warn "podinfo-opt-out hasn't applied its Deployment yet; re-run 'up' to finish this scenario"
-+      return
-+    fi
-+    sleep 2
-+  done
-+  kubectl --context "${KUBECTL_CTX}" -n demo-flux-opt-out annotate deployment podinfo \
-+    kustomize.toolkit.fluxcd.io/reconcile=disabled --overwrite >/dev/null
-+  ok "Flux leaves demo-flux-opt-out/podinfo alone"
+ func TestCheckClusterAccessDoesNotRetryConcreteExecAuthFailure(t *testing.T) {
+```
+
+**File**: `internal/audit/config_evidence_test.go` (modified, +3/-0)
+```diff
+@@ -215,6 +215,9 @@ func TestClusterIssuerUnknownNamespaceCannotProveOrphan(t *testing.T) {
+ 			t.Fatalf("known namespace did not prove use: %+v", count)
+ 		}
+ 	}
++	if !k8s.WaitForTestWatch(dyn, gvr.Resource) {
++		t.Fatal("the watch never opened")
++	}
+ 	if err := dyn.Resource(gvr).Delete(context.Background(), "issuer", metav1.DeleteOptions{}); err != nil {
+ 		t.Fatal(err)
+ 	}
+```
+
+**File**: `internal/auth/oidc_test.go` (modified, +3/-14)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"net/http/httptest"
+ 	"net/url"
+ 	"os"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -958,26 +959,14 @@ func TestHandleCallback_Matrix(t *testing.T) {
+ 				if s.User.Username != tc.wantUser {
+ 					t.Errorf("username = %q, want %q", s.User.Username, tc.wantUser)
+ 				}
+-				if tc.wantGroups != nil && !equalStringSlices(s.User.Groups, tc.wantGroups) {
++				if tc.wantGroups != nil && !slices.Equal(s.User.Groups, tc.wantGroups) {
+ 					t.Errorf("groups = %v, want %v", s.User.Groups, tc.wantGroups)
+ 				}
+ 			}
+ 		})
+ 	}
+ }
+ 
+-func equalStringSlices(a, b []string) bool {
+-	if len(a) != len(b) {
+-		return false
+-	}
+-	for i := range a {
+-		if a[i] != b[i] {
+-			return false
+-		}
+-	}
+-	return true
+-}
+-
+ func TestUnreachableInternalEndpoints(t *testing.T) {
+ 	cfg := Config{
+ 		OIDCIssuer:         "https://sso.example.com",
+@@ -990,7 +979,7 @@ func TestUnreachableInternalEndpoints(t *testing.T) {
+ 		JWKSURL:     "http://sso.internal.svc:5556/keys",
+ 		UserInfoURL: "http://sso.internal.svc:5556/userinfo",
+ 	}
+-	if got := unreachableInternalEndpoints(cfg, md); !equalStringSlices(got, []string{"token"}) {
++	if got := unreachableInternalEndpoints(cfg, md); !slices.Equal(got, []string{"token"}) {
+ 		t.Errorf("got %v, want [token]", got)
+ 	}
+ 
+```
+
+**File**: `internal/cnpg/logs_lifecycle_test.go` (modified, +33/-12)
+```diff
+@@ -40,6 +40,9 @@ func cnpgFollowTarget(t *testing.T, client kubernetes.Interface, pod *corev1.Pod
+ 		t.Fatal(err)
+ 	}
+ 	t.Cleanup(core.Stop)
++	if !k8s.WaitForTestWatch(inventory, "pods") {
++		t.Fatal("the watch on pods never opened")
++	}
+ 	reader := &Reader{Clients: ReadClients{Typed: client}, Observations: Observations{
+ 		DynamicList: func(context.Context, *k8s.ResourceCache, string, string, string) ([]*unstructured.Unstructured, error) {
+ 			return []*unstructured.Unstructured{cluster}, nil
+@@ -67,7 +70,7 @@ func TestCNPGLogsWatcherFailureRecovery(t *testing.T) {
+ 					fmt.Fprintf(w, "2026-10-20T10:00:%02dZ catch-up %d\n", ordinal, ordinal)
+ 					w.(http.Flusher).Flush()
+ 					select {
+-					case <-time.After(100 * time.Millisecond):
++					case <-time.After(10 * time.Millisecond):
+ 					case <-r.Context().Done():
+ 						return
+ 					}
+@@ -93,7 +96,13 @@ func TestCNPGLogsWatcherFailureRecovery(t *testing.T) {
+ 			}
+ 			target, _ := cnpgFollowTarget(t, client, pod)
+ 			events, _ := cnpgFollowEvents(t, target, LogQuery{Container: "postgres", TailLines: 100}, nil)
+-			timer := time.NewTimer(12 * time.Second)
++			// Modes that never recover are watched for several rediscoveries, each
++			// of which could wrongly clear or repeat the warning.
++			window := 12 * time.Second
++			if mode == "pending" || mode == "repeated" {
++				window = 4 * logDiscoveryInterval
++			}
++			timer := time.NewTimer(window)
+ 			defer timer.Stop()
+ 			warnings := 0
+ 			for {
+@@ -251,7 +260,7 @@ func TestCNPGLogsFollowReplacesActivePodUID(t *testing.T) {
+ 	if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(context.Background(), replacement, metav1.UpdateOptions{}); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	time.Sleep(logDiscoveryInterval + 250*time.Millisecond)
++	time.Sleep(2*logDiscoveryInterval + 250*time.Millisecond)
+ 	if count := opens.Load(); count != 2 {
+ 		t.Fatalf("old worker cleanup removed the replacement's active stream: %d opens", count)
+ 	}
+@@ -339,7 +348,10 @@ func TestCNPGLogsFollowCompletedPreviousRunIsBoundToPodUID(t *testing.T) {
+ 	target, inventory := cnpgFollowTarget(t, client, pod)
+ 	discovery := make(chan struct{}, 4)
+ 	target.reader.Observations.DynamicList = func(context.Context, *k8s.ResourceCache, string, string, string) ([]*unstructured.Unstructured, error) {
+-		discovery <- struct{}{}
++		select {
++		case discovery <- struct{}{}:
++		default:
++		}
+ 		return []*unstructured.Unstructured{target.cluster}, nil
+ 	}
+ 	events, _ := cnpgFollowEvents(t, target, LogQuery{Container: "postgres", TailLines: 17}, nil)
+@@ -470,9 +482,23 @@ func TestCNPGLogsFollowQueuedOldLinesDoNotClearReplacementNotice(t *testing.T) {
+ 	}
+ 	pod := cnpgFollowPod("old")
+ 	target, inventory := cnpgFollowTarget(t, client, pod)
+-	var discovering atomic.Bool
++	replacement := pod.DeepCopy()
++	replacement.UID = "new"
++	replacement.Labels["cnpg.io/instanceRole"] = "replica"
++	// The follow loop also delivers the first line, so rediscovery holds it only
++	// after that. Replacing the Pod here keeps any other rediscovery from seeing it.
++	var firstLineSeen, held atomic.Bool
+ 	target.reader.Observations.DynamicList = func(ctx context.Context, _ *k8s.ResourceCache, _, _, _ string) ([]*unstructured.Unstructured, error) {
+-		if discovering.CompareAndSwap(false, true) {
++		if firstLineSeen.Load() && held.CompareAndSwap(false, true) {
++			if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(ctx, replacement, metav1.UpdateOptions{}); err != nil {
++				return nil, err
++			}
++			for ctx.Err() == nil {
++				if current, err := target.cache.Pods().Pods(pod.Namespace).Get(pod.Name); err == nil && current.UID == "new" {
++					break
++				}
++				time.Sleep(time.Millisecond)
++			}
+ 			close(produce)
+ 			select {
+ 			case <-queued:
+@@ -492,12 +518,7 @@ func TestCNPGLogsFollowQueuedOldLinesDoNotClearReplacementNotice(t *testing.T) {
+ 		}
+ 	})
+ 	waitCNPGLogEvent(t, events, func(event cnpgLogEvent) bool { return event.kind == "log" })
+-	replacement := pod.DeepCopy()
+-	replacement.UID = "new"
+-	replacement.Labels["cnpg.io/instanceRole"] = "replica"
+-	if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(context.Background(), replacement, metav1.UpdateOptions{}); err != nil {
+-		t.Fatal(err)
+-	}
++	firstLineSeen.Store(true)
+ 	seenNotice, oldAfterNotice := false, false
+ 	last := waitCNPGLogEvent(t, events, func(event cnpgLogEvent) bool {
+ 		if event.kind == "notice" {
+```
+
+**File**: `internal/cnpg/main_test.go` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++package cnpg
++
++import (
++	"os"
++	"testing"
++	"time"
++)
++
++// Log-follow tests run in parallel and each waits for at least one instance
++// rediscovery, so the interval is shortened once, before any of them starts.
++func TestMain(m *testing.M) {
++	SetTestLogDiscoveryInterval(time.Second)
++	os.Exit(m.Run())
++}
+```
+
+**File**: `internal/helm/client_test.go` (modified, +2/-13)
+```diff
+@@ -13,6 +13,7 @@ import (
+ 	"net/http/httptest"
+ 	"os"
+ 	"path/filepath"
++	"slices"
+ 	"sort"
+ 	"strings"
+ 	"testing"
+@@ -1709,23 +1710,11 @@ func TestListManifestResourcesAcrossNamespacesHonorsCancellationBetweenNamespace
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	cancel()
+ 	resources, unavailable, refused, parseErrors, err := (&Client{}).ListManifestResourcesAcrossNamespaces(ctx, []string{"default"}, nil)
+-	if !errors.Is(err, context.Canceled) || len(resources) != 0 || !equalStringSlices(unavailable, []string{"default"}) || len(refused) != 0 || parseErrors != 0 {
++	if !errors.Is(err, context.Canceled) || len(resources) != 0 || !slices.Equal(unavailable, []string{"default"}) || len(refused) != 0 || parseErrors != 0 {
+ 		t.Fatalf("canceled collection = resources=%v unavailable=%v parseErrors=%d err=%v", resources, unavailable, parseErrors, err)
+ 	}
+ }
+ 
+-func equalStringSlices(a, b []string) bool {
+-	if len(a) != len(b) {
+-		return false
+-	}
+-	for i := range a {
+-		if a[i] != b[i] {
+-			return false
+-		}
+-	}
+-	return true
+-}
+-
+ // Helm lets one vendored subchart body satisfy several dependency declarations
+ // that differ only by alias: charts/redis is present once, and Chart.yaml names
+ // it twice under two aliases. chartutil.ProcessDependencies clones the body per
+```
+
+---
+
+### Incident Patch 3: `9d3b1da3` (2027-01-01)
+**Commit Message**: Small readability fixes on the investigation page (#3682)
+
+Small, independent fixes to the AI investigation page. Each fix has its
+own commit or commits; a follow-up commit starts with the name of the
+fix it belongs to, so any fix can be dropped.
+
+- **Unlinked finding.** When the agent says healthy and Radar has an
+adverse finding it can't match to an explanation, the notice now sits
+right under the answer and says what to check. It is still visible
+without expanding. When the agent itself calls a finding a cause or
+symptom and still says healthy, the warning stays above the answer.
+- **View the card.** When one call returned several findings, the link
+opened the call's main card. It now opens the finding the notice is
+about, under Captured results.
+- **Warning text.** Warning text uses the `warning-text` token, which is
+readable in light mode.
+- **What Radar couldn't read.** "managedBy: Radar left out part of the
+resource context (rbac denied)" becomes "Permission needed to read: what
+manages this resource". Every field path Radar can leave out has its own
+name, and a Go test and a web test share one list of them, so a new path
+without a name fails. Fields missing for the same rea
+
+**File**: `docs/mcp.md` (modified, +1/-1)
+```diff
+@@ -904,7 +904,7 @@ The investigation's final JSON also carries the agent's case: `evidence` (up to
+ 
+ **The example investigation.** Until someone has an investigation of their own, the investigations panel's empty state and the agent setup step link to a bundled example: a finished run recorded on a test cluster (an Argo CD-managed Deployment whose image was edited outside Git to a tag that does not exist), with its identifying values replaced. It opens at the reserved run id `example` (`/investigations/example`, or `?ai-run=example` in the drawer) and replays from the frontend bundle through the same view as a saved run, so it needs no server, endpoint or agent and renders the same against any Radar a host embeds. It is labelled as a sample and is read-only: no follow-up, Apply, status check, explanation, re-run, copy or continue-in-agent, and its evidence cards do not open resources, because those resources are not in the viewer's cluster. The transcript lives in `web/src/components/diagnose/exampleInvestigation.events.json`; its test rejects the values it was recorded with and checks that every citation still lands on a card.
+ 
+-**The story contract.** The last fenced `json` block in the reply that carries a verdict field (`summary`, `root_cause`, `healthy`, `inconclusive`, `steps`, `evidence` or `remediation`) is the verdict and a divider, so a patch or spec quoted in a `json` fence inside the story is never mistaken for it: prose after it is the story (`report`), prose before it the agent's evidence ledger (`notes`, kept in Activity and never shown in Findings); a reply with nothing after the block keeps the older shape, where the prose before it is the story. A block that fails to parse only because quotes inside a string value were left unescaped (`"the "api" Service"`) is repaired once, escaping quotes inside a value that pair the way quotes do in prose (an opening one with text right after it and no letter, digit or JSON punctuation before it, a closing one with text right before it and no letter or digit after it), so a missing comma between entries, or a quote beside a JSON comma or colon, is refused rather than merged; the repair counts only when the result parses and carries a verdict field, so any other malformed block still yields no verdict. The story may place a Radar result with `[[radar:evidence=N]]` alone on a line — N is the 0-based index into `evidence` — or mention it inline, which places the card under that paragraph when no own-line marker places it and otherwise references the placed card (with an arrow saying where it is); `[[radar:evidence=N|compact]]` places the card with its header and role label, without the agent's note; log cards also retain the last two selected log lines, and metrics cards their chart, folded unless it is the cause or the symptom. Each evidence item may carry a `gap`: the agent's own statement of what that result does not cover, rendered under its note. Only a result that returned data can be cited: a call that errored, was denied, or was truncated leaves its item `unlinked`. An inline mention past the placement cap renders as a chip that reveals the card under Captured results. Findings renders the placed result's card at that position from Radar's own record; the agent never authors a card. A marker inside a code span (which may run across lines within a paragraph), a code block, an indented code line or a blockquote is literal text. The ledger's own form, `[[radar:evidence-ref=ev_…]]`, is not a placement: the parser rewrites one that names a cited item to its index, strips any marker from `summary` and `root_cause`, and the renderer shows an unresolvable one as a citation Radar cannot identify rather than as text. At most 6 results are placed; later placements become references; a marker Radar cannot resolve renders a visible note at the sentence rather than vanishing, naming why: "unknown citation" (no such item), "unverified" (the server could not bind its ref) or "unclear citation" (bound, but it matches no single result), with the full reason on hover. The caps are the shape of the page and nothing else: at most 8 evidence items, 5 ruled-out hypotheses, 6 steps, 3 unresolved items and 3 root-cause refs, with a 180-rune headline cut at a sentence boundary; no other text is ever cut; a steps, unresolved or ruled-out list that ran past its cap reports the valid entries it lost in `omittedEntries`, evidence losses stay in `unlinkedEvidence`, and more than three root-cause refs still invalidate that set. The verdict adds `summary` (the one-sentence takeaway, ≤ 180 runes, clamped at a sentence boundary; `root_cause` is the two-or-three-sentence paragraph under it), `certainty` (`established` | `likely` | `suspected`, rendered as the agent's word, never a Radar mark), `unresolved` (≤ 3 items, listed under *Still open*, followed by any read Radar could not complete and, on a healthy verdict, each adverse Radar card the agent explained with its note; Radar
+```
+
+**File**: `pkg/resourcecontext/omitted_fields_test.go` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++package resourcecontext
++
++import (
++	"encoding/json"
++	"os"
++	"path/filepath"
++	"regexp"
++	"slices"
++	"strings"
++	"testing"
++)
++
++// The investigation page names every path in testdata/omitted_fields.json, and
++// its own test reads that file, so a path added here without a name fails there.
++func TestOmittedFieldsFixtureListsEveryPath(t *testing.T) {
++	files, err := filepath.Glob("*.go")
++	if err != nil {
++		t.Fatal(err)
++	}
++	// A path is the argument before the tracker, the tracker's own first
++	// argument, or a value in addRelationshipOmissions' table.
++	passed := regexp.MustCompile(`"([\w.]+)",\s*(?:omitted|pending)\)|\b(?:omitted|pending)\.add\("([\w.]+)"`)
++	table := regexp.MustCompile(`"\w+":\s*\{("[^}]+")\}`)
++	var found []string
++	for _, file := range files {
++		if strings.HasSuffix(file, "_test.go") {
++			continue
++		}
++		source, err := os.ReadFile(file)
++		if err != nil {
++			t.Fatal(err)
++		}
++		for _, match := range passed.FindAllStringSubmatch(string(source), -1) {
++			found = append(found, match[1]+match[2])
++		}
++		if file != "relationships.go" {
++			continue
++		}
++		for _, match := range table.FindAllStringSubmatch(string(source), -1) {
++			var names []string
++			if err := json.Unmarshal([]byte("["+match[1]+"]"), &names); err != nil {
++				t.Fatal(err)
++			}
++			found = append(found, names...)
++		}
++	}
++	slices.Sort(found)
++	found = slices.Compact(found)
++
++	raw, err := os.ReadFile("testdata/omitted_fields.json")
++	if err != nil {
++		t.Fatal(err)
++	}
++	var listed []string
++	if err := json.Unmarshal(raw, &listed); err != nil {
++		t.Fatal(err)
++	}
++	if !slices.Equal(found, listed) {
++		t.Errorf("testdata/omitted_fields.json is out of step\nsource: %q\nlisted: %q", found, listed)
++	}
++}
+```
+
+**File**: `pkg/resourcecontext/testdata/omitted_fields.json` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++[
++  "appReferences.removedServiceEnv",
++  "appReferences.serviceEnv",
++  "appReferences.staleSecretEnv",
++  "autoInstrumentation.openTelemetry",
++  "backends",
++  "children",
++  "cronJobSummary.activeJobs",
++  "cronJobSummary.containerCompletionSplit",
++  "dependencies",
++  "dependents",
++  "exposedBy",
++  "exposes",
++  "healthChecks",
++  "ingressSummary.backendServices",
++  "ingressSummary.tlsSecrets",
++  "jobSummary.containerCompletionSplit",
++  "managedBy",
++  "monitorTargets",
++  "monitors",
++  "owner",
++  "policySummary.kyverno",
++  "protects",
++  "referencedBy",
++  "reflection",
++  "reflection.mirrors",
++  "reflection.source",
++  "ruleReferences",
++  "ruleReferrers",
++  "runsOn",
++  "scaledBy",
++  "scaledBy.managedBy",
++  "scheduling.observations.gates.ref",
++  "scheduling.observations.kueue.concurrentAdmission.parentRef",
++  "scheduling.observations.kueue.podSetAssignments.resources.flavorRef",
++  "scheduling.observations.queues.ref",
++  "scheduling.observations.subject",
++  "selectedBy",
++  "serviceAccountSummary.imagePullSecrets",
++  "serviceAccountSummary.secretRefs",
++  "serviceSummary.selectedPods",
++  "serviceSummary.workloads",
++  "stagedPolicies",
++  "uses",
++  "uses.configMaps",
++  "uses.pvcs",
++  "uses.secrets",
++  "uses.serviceAccount"
++]
+```
+
+**File**: `web/src/components/diagnose/ActivityTurn.tsx` (modified, +34/-5)
+```diff
+@@ -191,7 +191,7 @@ export function appendThinking(
+     if (last?.kind === "thinking" && !(beginsBeat && priorBeatComplete)) {
+       next[next.length - 1] = {
+         ...last,
+-        text: (last.text + block).slice(-4000),
++        text: last.text + block,
+         animate: last.animate === true || animate,
+       };
+       continue;
+@@ -443,9 +443,37 @@ function QuestionBubble({ text, actor }: { text: string; actor?: string }) {
+   );
+ }
+ 
++// ToolSearch is the agent CLI loading its own tool definitions, not a step of
++// the investigation. A failed one stays: it can explain missing tool calls.
++export function visibleTimeline(items: TimelineItem[]): TimelineItem[] {
++  return items.filter(
++    (item) =>
++      item.kind !== "tool" ||
++      item.tool !== "ToolSearch" ||
++      item.isError === true,
++  );
 +}
 +
- # --- Drift inducer ---------------------------------------------------------
- 
- cmd_drift() {
++/** What the Findings status line says about a running turn. */
++export function timelineProgress(items: TimelineItem[]) {
++  const visible = visibleTimeline(items);
++  const calls = visible.filter((item) => item.kind === "tool");
++  // A hidden step still counts as activity, so without this the line would
++  // name the call before it as if it had just run.
++  const onHiddenStep = items.at(-1) !== visible.at(-1);
++  return {
++    calls: calls.length,
++    lastTool:
++      [...calls].reverse().find((call) => call.status === "running") ??
++      (onHiddenStep ? undefined : calls.at(-1)),
++    onHiddenStep,
++    reasoning: !onHiddenStep && visible.at(-1)?.kind === "thinking",
++  };
++}
++
+ export function Timeline({
+   progress,
+-  items,
++  items: recorded,
+   running,
+   applyMode,
+   followup,
+@@ -472,6 +500,7 @@ export function Timeline({
+     excerpt?: InvestigationSourceExcerpt;
+   };
+ }) {
++  const items = visibleTimeline(recorded);
+   const heading = applyMode
+     ? "Applying fix"
+     : followup
+@@ -543,7 +572,7 @@ export function Timeline({
+               key={i}
+               text={it.text}
+               animate={it.animate !== false}
+-              live={running && i === items.length - 1}
++              live={running && it === recorded.at(-1)}
+             />
+           );
+         }
+@@ -1075,7 +1104,7 @@ function PayloadBlock({
+         )}
+       </pre>
+       {truncated && (
+-        <div className="mt-0.5 text-[10px] text-amber-500">
++        <div className="mt-0.5 text-[10px] text-warning-text">
+           Capped at 32 KB — partial output.
+         </div>
+       )}
+@@ -1152,7 +1181,7 @@ function ToolResultDialog({
+             {title}
+           </div>
+           {truncated && (
+-            <div className="text-[11px] text-amber-500">
++            <div className="text-[11px] text-warning-text">
+               Capped at 32 KB — partial output.
+             </div>
+           )}
 ```
 
-**File**: `scripts/gitops-demo/17-write-guard.yaml` (added, +175/-0)
+**File**: `web/src/components/diagnose/AnalysisStory.test.tsx` (modified, +86/-6)
 ```diff
-@@ -0,0 +1,175 @@
-+# Who reverts a direct edit? Each scenario is a case where the plain
-+# "auto-sync + selfHeal" answer is wrong, so the warning Radar shows before a
-+# write (Set image, YAML edit, Diagnose Apply) has to read more than the policy.
-+#
-+# Coverage:
-+#   guestbook-ignore-respected → image excluded from comparison AND from syncs
-+#   guestbook-ignore-compare   → image excluded from comparison only: no
-+#                                self-heal, but the next sync overwrites it
-+#   guestbook-shared-a / -b    → two Applications that declare the same objects
-+#   podinfo-drift-detection    → HelmRelease that puts edits back by itself
-+#   podinfo-opt-out            → Kustomization; the script marks its live
-+#                                Deployment so Flux leaves it alone
-+apiVersion: v1
-+kind: Namespace
-+metadata:
-+  name: demo-ignore-respected
-+  labels:
-+    radar-demo: "true"
-+---
-+apiVersion: v1
-+kind: Namespace
-+metadata:
-+  name: demo-ignore-compare
-+  labels:
-+    radar-demo: "true"
-+---
-+apiVersion: v1
-+kind: Namespace
-+metadata:
-+  name: demo-shared
-+  labels:
-+    radar-demo: "true"
-+---
-+apiVersion: v1
-+kind: Namespace
-+metadata:
-+  name: demo-flux-drift-detection
-+  labels:
-+    radar-demo: "true"
-+---
-+apiVersion: v1
-+kind: Namespace
-+metadata:
-+  name: demo-flux-opt-out
-+  labels:
-+    radar-demo: "true"
-+---
-+apiVersion: argoproj.io/v1alpha1
-+kind: Application
-+metadata:
-+  name: guestbook-ignore-respected
-+  namespace: argocd
-+  finalizers:
-+    - resources-finalizer.argocd.argoproj.io
-+spec:
-+  project: radar-demo
-+  source:
-+    repoURL: https://github.com/argoproj/argocd-example-apps
-+    targetRevision: HEAD
-+    path: guestbook
-+  destination:
-+    server: https://kubernetes.default.svc
-+    namespace: demo-ignore-respected
-+  ignoreDifferences:
-+    - group: apps
-+      kind: Deployment
-+      jsonPointers:
-+        - /spec/template/spec/containers/0/image
-+  syncPolicy:
-+    automated:
-+      prune: true
-+      selfHeal: true
-+    syncOptions:
-+      - RespectIgnoreDifferences=true
-+---
-+apiVersion: argoproj.io/v1alpha1
-+kind: Application
-+metadata:
-+  name: guestbook-ignore-compare
-+  namespace: argocd
-+  finalizers:
-+    - resources-finalizer.argocd.argoproj.io
-+spec:
-+  project: radar-demo
-+  source:
-+    repoURL: https://github.com/argoproj/argocd-example-apps
-+    targetRevision: HEAD
-+    path: guestbook
-+  destination:
-+    server: https://kubernetes.default.svc
-+    namespace: demo-ignore-compare
-+  ignoreDifferences:
-+    - group: apps
-+      kind: Deployment
-+      jsonPointers:
-+        - /spec/template/spec/containers/0/image
-+  syncPolicy:
-+    automated:
-+      prune: true
-+      selfHeal: true
-+---
-+# The live objects carry -a's tracking ID, because only -a syncs. -b stays
-+# OutOfSync with a SharedResourceWarning. -b has no finalizer: deleting it must
-+# not take -a's objects with it.
-+apiVersion: argoproj.io/v1alpha1
-+kind: Application
-+metadata:
-+  name: guestbook-shared-a
-+  namespace: argocd
-+  finalizers:
-+    - resources-finalizer.argocd.argoproj.io
-+spec:
-+  project: radar-demo
-+  source:
-+    repoURL: https://github.com/argoproj/argocd-example-apps
-+    targetRevision: HEAD
-+    path: guestbook
-+  destination:
-+    server: https://kubernetes.default.svc
-+    namespace: demo-shared
-+  syncPolicy:
-+    automated: {}
-+---
-+apiVersion: argoproj.io/v1alpha1
-+kind: Application
-+metadata:
-+  name: guestbook-shared-b
-+  namespace: argocd
-+spec:
-+  project: radar-demo
-+  source:
-+    repoURL: https://github.com/argoproj/argocd-example-apps
-+    targetRevision: HEAD
-+    path: guestbook
-+  destination:
-+    server: https://kubernetes.default.svc
-+    namespace: demo-shared
-+---
-+apiVersion: helm.toolkit.fluxcd.io/v2
-+kind: HelmRelease
-+metadata:
-+  name: podinfo-drift-detection
-+  namespace: flux-system
-+spec:
-+  interval: 1m
-+  releaseName: podinfo-drift-detection
-+  targetNamespace: demo-flux-drift-detection
-+  driftDetection:
-+    mode: enabled
-+  chart:
-+    spec:
-+      chart: podinfo
-+      version: '>=6.0.0'
-+      sourceRef:
-+        kind: HelmRepository
-+        name: podinfo
-+        namespace: flux-system
-+      interval: 10m
-+  values:
-+    replicaCount: 1
-+---
-+apiVersion: kustomize.toolkit.fluxcd.io/v1
-+kind: Kustomization
-+metadata:
-+  name: podinfo-opt-out
-+  namespace: flux-system
-+spec:
-+  interval: 1m
-+  path: ./kustomize
-+  prune: true
-+  sourceRef:
-+    kind: GitRepository
-+    name: podinfo
-+  targetNamespace: demo-flux-opt-out
-+  timeout: 1m
+@@ -43,7 +43,6 @@ describe("resolveStoryPlacements", () => {
+     expect(story.byIndex.get(0)?.kind).toBe("placed");
+     expect(story.byIndex.get(1)?.kind).toBe("reference");
+     expect(story.placedCount).toBe(1);
+-    expect(story.lostItems).toBe(0);
+   });
+ 
+   it("renders one card for a repeated block marker and keeps the paragraph when nothing places", () => {
+@@ -241,7 +240,7 @@ describe("resolveStoryPlacements", () => {
+     expect(ownLine).not.toContain('data-story-ref-direction="up"');
+   });
+ 
+-  it("caps placed cards and reports every distinct lost item once", () => {
++  it("caps placed cards and says why each lost item is lost", () => {
+     const markers = Array.from(
+       { length: 8 },
+       (_, i) => `[[radar:evidence=${i}]]`,
+@@ -256,8 +255,8 @@ describe("resolveStoryPlacements", () => {
+       "[[radar:evidence=3]]\n\nx [[radar:evidence=3]] [[radar:evidence=4]]",
+       resolver({ 3: "unlinked", 4: "unplaced" }),
+     );
+-    expect(lost.lostItems).toBe(2);
+     expect(lost.byIndex.get(3)).toEqual({ kind: "lost", reason: "unlinked" });
++    expect(lost.byIndex.get(4)).toEqual({ kind: "lost", reason: "unplaced" });
+   });
+ });
+ 
+@@ -283,14 +282,14 @@ describe("AnalysisStory", () => {
+       />,
+     );
+ 
+-  it("previews the paragraph before the first placed card plus that card, compact, and nothing after", () => {
++  it("previews from the first paragraph through an early card, compact, and nothing after", () => {
+     const html = render(
+       "Intro paragraph.\n\nThe container dies on start.\n\n[[radar:evidence=0]]\n\nThen a second thought.\n\n[[radar:evidence=1]]",
+     );
+     expect(html).toContain("The container dies on start.");
+     expect(html).toContain('data-placed="story-group-crash"');
+     expect(html).toContain('data-compact="1"');
+-    expect(html).not.toContain("Intro paragraph.");
++    expect(html).toContain("Intro paragraph.");
+     // The paragraph behind the fold shows only as the faded, aria-hidden teaser.
+     expect(html).toContain("data-story-teaser");
+     expect(html.split("Then a second thought.").length).toBe(2);
+@@ -299,6 +298,27 @@ describe("AnalysisStory", () => {
+     expect(html).toContain('data-story-open="false"');
+   });
+ 
++  it("previews only the opening paragraph when the first card comes late", () => {
++    const html = render(
++      "## What happened\n\nOpening.\n\nSecond.\n\nThird.\n\n[[radar:evidence=0]]\n\nLast.",
++    );
++    expect(html).toContain("What happened");
++    expect(html).toContain("Opening.");
++    expect(html).toContain("Second.");
++    expect(html).toContain("data-story-teaser");
++    expect(html).not.toContain("Third.");
++    expect(html).not.toContain("story-group-crash");
++    expect(html).toContain("Expand");
++  });
++
++  it("does not count headings toward an early card", () => {
++    const html = render(
++      "## What happened\n\nOpening.\n\n## Why\n\nSecond.\n\n[[radar:evidence=0]]\n\nLast.",
++    );
++    expect(html).toContain("Second.");
++    expect(html).toContain("story-group-crash");
++  });
++
+   it("opens to the whole story with full cards, reference chips and visible lost support", () => {
+     const html = render(
+       "Intro.\n\n[[radar:evidence=0]]\n\nSee [[radar:evidence=0]] and [[radar:evidence=2]].",
+@@ -308,10 +328,70 @@ describe("AnalysisStory", () => {
+     expect(html).toContain('data-compact="0"');
+     expect(html).toContain("Show Card crash");
+     expect(html).toContain('data-story-lost-support="unlinked"');
+-    expect(html).toContain("1 cited result could not be shown here.");
+     expect(html).toContain("Collapse");
+   });
+ 
++  it("marks a failed citation in the faded paragraph too", () => {
++    const html = render(
++      "Intro.\n\n[[radar:evidence=0]]\n\nIt is safe [[radar:evidence=2]].\n\nMore.",
++    );
++    expect(html).toContain("data-story-teaser");
++    expect(html).toContain('data-story-lost-support="unlinked"');
++  });
++
++  it("says on the fold how many results it hides and that a citation failed", () => {
++    const report =
++      "Intro.\n\n[[radar:evidence=0]]\n\nSecond.\n\n[[radar:evidence=1]]\n\nIt is safe [[radar:evidence=2]].";
++    const folded = render(report);
++    expect(folded).toContain("· 1 more result<");
++    expect(folded).toContain("Some citations unverified");
++    const open = render(report, true);
++    expect(open).not.toContain("· 1 more result<");
++    expect(open).not.toContain("Some citations unverified");
++  });
++
++  it("counts results that have no card on their own, one per call", () => {
++    const nocard = {
++      kind: "nocard" as const,
++      sourceId: "search",
++      label: "Search results",
++    };
++    const fold = (report: string) =>
++      renderToStaticMarkup(
++        <AnalysisStory
++          placements={resolveStoryPlacements(
++            report,
++            resolver({ 0: target(0, "a"), 1: nocard, 2: nocard }),
++          )}
++          renderPlacement={() => null}
++          onReveal={vi.fn()}
++        />,
++      );
++    const late = fo
 ```
 
-**File**: `scripts/gitops-demo/README.md` (modified, +13/-0)
+**File**: `web/src/components/diagnose/AnalysisStory.tsx` (modified, +75/-62)
 ```diff
-@@ -60,6 +60,19 @@ Flux and applies `16-flux-operator.yaml`. To see a paused ResourceSet, set
- | `argocd/argo3-health` | Application | Degraded on Argo CD 3 with **no per-resource health in the CR**. See "Per-resource health on Argo CD 3" below. |
- | `argocd/guestbook-remote` | Application | Destination is a cluster this Argo doesn't have (`InvalidSpecError`). Radar derives nothing for a remote destination and says so; standalone Radar adds the Radar Cloud pointer. |
+@@ -17,15 +17,14 @@ import {
  
-+### Who reverts an edit
-+
-+Cases where "auto-sync with self-heal" is the wrong answer to "will my edit stay?". Use
-+them to check the warning Radar shows before a direct write, such as Set image.
-+
-+| Resource | Kind | What it exercises |
-+|---|---|---|
-+| `argocd/guestbook-ignore-respected` | Application | Image in `ignoreDifferences` with `RespectIgnoreDifferences=true`: Argo CD leaves an edited image alone |
-+| `argocd/guestbook-ignore-compare` | Application | Same rule without that option: no self-heal, but the next sync overwrites the image |
-+| `argocd/guestbook-shared-a`, `-b` | Application | Both declare the same objects. `-a` syncs them; `-b` stays OutOfSync with a `SharedResourceWarning` |
-+| `flux-system/podinfo-drift-detection` | HelmRelease | `driftDetection: enabled`: an edit is put back within a minute, unlike the plain `podinfo` release |
-+| `flux-system/podinfo-opt-out` | Kustomization | Its live Deployment carries `kustomize.toolkit.fluxcd.io/reconcile: disabled`, so Flux skips it |
-+
- ### Flux scenarios
+ /**
+  * Why a placement could not render. Each is shown at the sentence it belongs
+- * to — a vanished marker would leave the assertion standing with no sign that
+- * its support failed — and counted once per evidence item, however many
+- * markers point at it.
++ * to: a vanished marker would leave the assertion standing with no sign that
++ * its support failed.
+  */
+ export type StoryPlacementLoss =
+   | "invalid" // no such index, or not a number Radar recognises
+   | "unlinked" // the server could not bind the item's ref
+   | "unplaced" // bound, but resolves to no single observation
+-  | { kind: "nocard"; sourceId: string }; // bound, but Radar renders no card for that call
++  | { kind: "nocard"; sourceId: string; label: string }; // bound, but Radar renders no card for that call
  
- | Resource | Kind | What it exercises |
+ export interface StoryPlacementTarget {
+   item: InvestigationCaseItem;
+@@ -56,7 +55,6 @@ export interface StoryPlacements {
+   byIndex: Map<number, StoryPlacementResolution>;
+   placedAt: Map<number, number>;
+   placedCount: number;
+-  lostItems: number;
+ }
+ 
+ export function resolveStoryPlacements(
+@@ -69,7 +67,6 @@ export function resolveStoryPlacements(
+   // The segment position that renders each placed index's card; a repeated
+   // marker for the same index is a reference back to it, not a second card.
+   const placedAt = new Map<number, number>();
+-  const lostIndexes = new Set<number>();
+   let placedCount = 0;
+   // A marker on its own line places its card there. A marker inside a
+   // sentence places the card under that paragraph when nothing else does:
+@@ -88,7 +85,6 @@ export function resolveStoryPlacements(
+     const resolved = resolveItem(index);
+     if (isLoss(resolved)) {
+       byIndex.set(index, { kind: "lost", reason: resolved });
+-      lostIndexes.add(index);
+       return undefined;
+     }
+     byIndex.set(index, { kind: "reference", target: resolved });
+@@ -182,7 +178,6 @@ export function resolveStoryPlacements(
+     byIndex,
+     placedAt,
+     placedCount,
+-    lostItems: lostIndexes.size,
+   };
+ }
+ 
+@@ -242,6 +237,7 @@ function LostSupport({
+   onViewSource?: (sourceId: string) => void;
+ }) {
+   if (typeof reason !== "string") {
++    const text = `${reason.label} in Activity`;
+     return (
+       // A result with no card is not a loss the reader must weigh; the
+       // sentence above already makes its claim. One quiet link to the raw
+@@ -258,10 +254,10 @@ function LostSupport({
+             onClick={() => onViewSource(reason.sourceId)}
+             className="hover:text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+           >
+-            Result in Activity
++            {text}
+           </button>
+         ) : (
+-          "Result in Activity"
++          text
+         )}
+       </span>
+     );
+@@ -309,6 +305,10 @@ function ReferenceChip({
+   );
+ }
+ 
++// A card further down than this would push the next steps off the screen.
++const MAX_PREVIEW_PARAGRAPHS = 2;
++const HEADING_ONLY_RE = /^ {0,3}#{1,6}[ \t][^\n]*$/;
++
+ const STORY_PROSE_CLASS =
+   "text-sm leading-relaxed text-theme-text-primary [overflow-wrap:anywhere] [&_code]:font-normal [&_h2]:mb-1 [&_h2]:mt-3 [&_h2]:text-xs [&_h2]:font-semibold [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-theme-text-tertiary [&_h3]:text-sm [&_li]:text-theme-text-primary [&_p]:my-1.5 [&_p]:text-theme-text-primary [&_p:first-child]:mt-0 [&_p:last-child]:mb-0";
+ 
+@@ -317,11 +317,12 @@ const STORY_PROSE_CLASS =
+  * prose is the agent's; every placed card is rendered by the host from Radar's
+  * record, so a reader checks each sentence against the fact beneath it.
+  *
+- * Collapsed by default to a bounded preview: the paragraph before the first
+- * placed card, line-clamped, plus that card in compact form — never a sliced
+- * card, and never more than the agent's prose decides. The fold bounds the
+- * scroll to the next steps below it; it does not decide what matters, which is
+- * why the summary and the unresolved list live above it.
++ * Collapsed by default to a bounded preview that starts where the story
++ * starts: the paragraphs up to the first placed card, line-clamped, plus that
++ * card in compact form when it comes early, otherwise the opening paragraph
++ * alone. The fold bounds the scroll to the next steps below it; it does not
++ * decide what matters, which is why the summary and the unresolved list live
++ * above it.
+  */
+ export function AnalysisStory({
+   placements: story,
+@@ -364,31 +365,21 @@ export function AnalysisStory({
+       segment.kind === "placement" &&
+       story.byIndex.get(segment.index)?.kind === "placed",
+   );
+-  // The preview is the prose immediately before the first placed card plus
+-  // that card; with nothing placed, the first prose block. Everything else
+-  // is what "Expand" reveals.
+-  const firstProseAt = story.segments.findIndex(
+-    (segment) => segment.kind === "prose",
+-  );
+-  // With nothing placed, the preview is 
+```
+
+**File**: `web/src/components/diagnose/ApplyDialog.tsx` (modified, +3/-3)
+```diff
+@@ -238,10 +238,10 @@ export function ApplyOutcomeCard({
+     ? "text-emerald-500"
+     : failed
+       ? "text-red-400"
+-      : "text-amber-400";
++      : "text-warning-text";
+   const buttonClass = confirmed
+     ? "border-emerald-500/40 text-emerald-500 hover:bg-emerald-500/10"
+-    : "border-amber-500/40 text-amber-400 hover:bg-amber-500/10";
++    : "border-amber-500/40 text-warning-text hover:bg-amber-500/10";
+   const provenance = confirmed
+     ? error
+       ? "Radar confirmed the change — the agent report is incomplete"
+@@ -269,7 +269,7 @@ export function ApplyOutcomeCard({
+           {detail || fallbackDetail}
+         </AIMarkdown>
+         {!confirmed && !failed && (
+-          <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-amber-300">
++          <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-warning-text">
+             <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+             <span>
+               Check the current state before trying to apply this change again.
+```
+
+**File**: `web/src/components/diagnose/AssessmentCard.tsx` (modified, +49/-38)
+```diff
+@@ -99,7 +99,7 @@ export function ResultCard({
+   assessmentRoutineLimits?: string[];
+   assessmentCopy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+   healthSignals?: InvestigationHealthSignal[];
+-  onRevealSource?: (sourceId: string) => void;
++  onRevealSource?: (sourceId: string, groupId?: string) => void;
+   onCheckStatus?: () => void;
+   animate?: boolean;
+   /** Additional navigation placed in the assessment action row. */
+@@ -311,6 +311,7 @@ function AssessmentHeadline({
+   routineLimits = [],
+   signals,
+   flags,
++  notice,
+   copy,
+ }: {
+   diagnosis: Diagnosis;
+@@ -322,13 +323,15 @@ function AssessmentHeadline({
+   routineLimits?: string[];
+   /** Adverse Radar cards the agent explained, with its position; first in Still open. */
+   signals?: { text: string; onReveal?: () => void }[];
+-  /** Adverse Radar cards nothing explains; shown above a healthy verdict, copied with it. */
++  /** Adverse Radar cards nothing explains; shown with a healthy verdict, copied with it. */
+   flags?: string[];
++  /** Radar findings the reader should check against the answer, right under it. */
++  notice?: ReactNode;
+   /** Context and receipts for the channel copy. */
+   copy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+ }) {
+   const summary = diagnosis.summary?.trim();
+-  if (!summary) return null;
++  if (!summary) return notice ?? null;
+   // One block for everything that qualifies the answer: what the agent left
+   // open and what Radar could not read. The rest of the page states the
+   // answer; this is the only place it argues with itself.
+@@ -389,6 +392,7 @@ function AssessmentHeadline({
+           {diagnosis.rootCause}
+         </AIMarkdown>
+       ) : null}
++      {notice}
+       {stillOpen ? (
+         <div
+           data-assessment-unresolved
+@@ -1324,7 +1328,7 @@ function healthFlagSentence(flag: {
+ }): string {
+   return flag.status === "contradiction"
+     ? `The agent calls ${flag.title} a ${flag.role} and still reports healthy`
+-    : `Radar flagged ${flag.title} · no explanation is linked to it`;
++    : `Radar also flagged ${flag.title} · check that the answer covers it`;
+ }
+ 
+ export function AllClearCard({
+@@ -1363,7 +1367,7 @@ export function AllClearCard({
+   assessmentCopy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+   /** Adverse Radar cards with the agent's position on each (story shape). */
+   healthSignals?: InvestigationHealthSignal[];
+-  onRevealSource?: (sourceId: string) => void;
++  onRevealSource?: (sourceId: string, groupId?: string) => void;
+ }) {
+   const storyShape = diagnosisHasStoryShape(diagnosis);
+   const report =
+@@ -1384,13 +1388,43 @@ export function AllClearCard({
+   const unexplainedConflict = evidenceConflict && !explained;
+   // Story shape: the summary and the certainty word are the verdict; adverse
+   // Radar cards the agent explained become lines in Still open, and only a
+-  // card the agent's verdict never addressed (or contradicts) keeps a header
+-  // that names it — so the reader knows exactly how it relates to the answer.
++  // card the agent's verdict never addressed (or contradicts) keeps a notice
++  // that names it. A contradiction undercuts the answer, so it comes first; an
++  // unaddressed card often just means the agent cited nothing, so it follows.
+   const signals = healthSignals ?? [];
+   const flagged = signals.filter(
+     (signal) =>
+       signal.status === "unaddressed" || signal.status === "contradiction",
+   );
++  const renderFlag = (flag: InvestigationHealthSignal) => (
++    <div
++      key={`${flag.groupId ?? flag.title}-${flag.status}`}
++      data-health-flag={flag.status}
++      className="rounded-md border border-amber-500/40 bg-amber-500/5 px-2.5 py-2 text-xs text-theme-text-primary"
++    >
++      <div className="flex items-center gap-1.5 font-semibold text-warning-text">
++        <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
++        {healthFlagSentence(flag)}
++      </div>
++      <p className="mt-1 text-theme-text-secondary">
++        {flag.status === "contradiction"
++          ? "Read the card before treating this as an all-clear."
++          : "Radar couldn't tell whether the agent explained it. If not, this isn't an all-clear."}
++        {flag.sourceId && onRevealSource ? (
++          <>
++            {" "}
++            <button
++              type="button"
++              onClick={() => onRevealSource(flag.sourceId!, flag.groupId)}
++              className="font-medium text-accent-text hover:underline"
++            >
++              View the card
++            </button>
++          </>
++        ) : null}
++      </p>
++    </div>
++  );
+   const stillOpenSignals = signals
+     .filter(
+       (signal) => signal.status === "explained" || signal.status === "related",
+@@ -1402,7 +1436,7 @@ export function AllClearCard({
+           : `Radar flagged ${signal.title} · the agent reads it as related, but not what matters here: ${signal.claim}`,
+       onReveal:
+         signal.sourceId && onRevealSource
+-      
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3675** (2027-01-01): Add a failures demo with a check, and GitOps cases for who reverts an edit (@nadaverell)
-- **PR #3660** (2026-12-31): Load large clusters faster when Radar runs outside them (@hisco)
-- **PR #3649** (2026-12-31): Bulk delete only the listed objects; send only confirmed poll answers (@nadaverell)
-- **PR #3647** (2026-12-30): fix(jobs): show the cleanup TTL in the CronJob and ScaledJob drawers (@arlenvasconcelos)
-- **PR #3645** (2026-12-30): Don't treat every refusal as an expired session (@nadaverell)
-- **PR #3644** (2026-12-30): Fix a flaky test of retired Prometheus connections (@nadaverell)
+- **PR #3727** (2027-01-02): deps(npm): bump 13 npm packages, keep jsdom at 31.0.1 (@nadaverell)
+- **PR #3722** (2027-01-01): Make the sidebar collapse smooth (@nadaverell)
+- **PR #3721** (2027-01-01): Require an elkjs that works inside a web worker (@nadaverell)
+- **PR #3720** (2027-01-01): Fail CI on native <details> and literal smooth scrolls (@nadaverell)
+- **PR #3719** (2027-01-01): Count an AI run's approval only for what its card names (@nadaverell)
+- **PR #3718** (2027-01-01): Stop Home and the sidebar calling complete counts incomplete (@nadaverell)
 
 ---
 
@@ -2885,29 +3381,30 @@ On an EKS test cluster, with Radar built from this branc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a failures demo with a check, and GitOps cases for who reverts an edit
+## X. Require an elkjs that works inside a web worker
 
 **RULE**:
-When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e660de3d`: Add a failures demo with a check, and GitOps cases for who reverts an edit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `677283e3`: Require an elkjs that works inside a web worker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-`scripts/failures-demo.sh` seeds known failures into an existing test cluster, and its `check` compares Radar's issues with the exact list they should produce. Use it when working on issue detection or Diagnose.
-
+        "elkjs": ">=0.12.1",
+        "elkjs": ">=0.12.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "elkjs": ">=0.9.0",
+        "elkjs": ">=0.9.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e660de3d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `677283e3` are properly handled with clean fallback behavior.

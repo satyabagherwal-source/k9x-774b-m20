@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T18:17:53.576Z",
+  "last_updated": "2027-01-02T18:32:32.549Z",
   "total_verified_learnings": 9482,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44339,
+  "total_items": 44343,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239920,8 +239920,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "ca5ac073",
-      "content_hash": "0f1e7ca5130b6abc50d5c08a06124ea8b17ca920064c7d02425af31e9f653e55",
+      "source_version": "b7abfa22",
+      "content_hash": "d39a732174e7a5e254cc8cb85105d688b4443a5997893e0d2ed0c60a65d0f575",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -240124,6 +240124,11 @@
           "number": 16718,
           "title": "show the cleanup TTL in the CronJob and ScaledJob drawers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17138,
+          "title": "Require an elkjs that works inside a web worker",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240131,7 +240136,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T02:33:58.898Z",
+      "verified_at": "2027-01-02T18:32:12.962Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240185,10 +240190,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "e660de3d",
-      "content_hash": "d4a793b7690e0b0e339277b15a955f0316ad8eda6ec2d5093b5468e8152d2f36",
+      "source_version": "b7abfa22",
+      "content_hash": "91bdda98a686241ce3c8016285807edafae1c9331159108760df1978eda6a51d",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T09:44:38.188Z"
+      "persisted_at": "2027-01-02T18:32:14.671Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -240234,9 +240239,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e8dfd68ae79fa37b795378579ac20c4ae399a9b14e43115d5df4557ece13c4a",
+      "content_hash": "f5c938926c67bdddddee8069b11dec78805d4ca976537fb84bbc645b965cc6e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T02:34:11.231Z"
+      "persisted_at": "2027-01-02T18:32:29.233Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -240879,8 +240884,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "3086deb9",
-      "content_hash": "8f26df5a8b14cb0e065869bbe4c7a87c9c9feaae9845be53b80f054c595b04e8",
+      "source_version": "492a6784",
+      "content_hash": "3850a158ba287a406286e249569a3af7ee6e13ab9916b41c5c31e7b1f3a2b729",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242358,6 +242363,11 @@
           "number": 17134,
           "title": "Draft NUC 298 Reactive Factorials and Binomial Coefficients",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17139,
+          "title": "Add ARC dataset for puzzle d4f3cd78",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242365,7 +242375,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-02T17:32:13.023Z",
+      "verified_at": "2027-01-02T18:32:20.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242419,10 +242429,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3086deb9",
-      "content_hash": "6b30938cb5a1d9b5b51c67a785787af4ce0f78e0a2e6036cf44ee39ba4017d8b",
+      "source_version": "492a6784",
+      "content_hash": "52eb4e2c399bfb8b5a288881a1dac383056cc617b4437c919589ba2f831f3fc7",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T17:32:15.508Z"
+      "persisted_at": "2027-01-02T18:32:22.838Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244203,9 +244213,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0feb4bbb520a656ef7ccb0fa8d726526ba83861aa9b87d6935effb0cb9f0e4c2",
+      "content_hash": "0867569cdd23e22c89f2dae5aaa043973e718a60ba2f358eb8ee61d9ef2f2b6f",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T17:32:23.336Z"
+      "persisted_at": "2027-01-02T18:32:32.549Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244800,10 +244810,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3086deb9",
-      "content_hash": "46807694d48aed8450e827adc36e7dc70e7e745b4c1bb75eb10b6be99bf6a1d8",
+      "source_version": "492a6784",
+      "content_hash": "62c461aae0a8db7d8ec1a796d04edb55ec9ffa23354cc06e365943c996b749eb",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T17:32:14.641Z"
+      "persisted_at": "2027-01-02T18:32:22.099Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244825,9 +244835,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b134925085df02daed5f4eb944033f040ecd57d39a1249c46fd3d4600caa547",
+      "content_hash": "fd42c774f6f77cd6dc6001ea4196e01733ed49c7651b69ec0b7c72da2bb238e5",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T17:32:22.427Z"
+      "persisted_at": "2027-01-02T18:32:31.761Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -340106,10 +340116,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-research-knowledge-intelligence-skyhook-io-radar-core-invariant.md",
       "title": "Research & Knowledge Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "8d21bfec",
-      "content_hash": "b3c3fa08fd60135d16eb9bd7d022e7fc96721232735adc59ff358ffcdd6b0549",
+      "source_version": "b7abfa22",
+      "content_hash": "3b759b57266e5521db98d8fa035911c244c639520f724b4c2f635702d60b36c7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-28T08:18:30.535Z"
+      "persisted_at": "2027-01-02T18:32:14.266Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar",
@@ -340143,9 +340153,9 @@
       "title": "Research & Knowledge Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "c48718cdf0382894b7464a216ed6820cdf7368b9a13f4cc0c3bad669e772250b",
+      "content_hash": "b36f277b4395675f1a5e24250388329cd807bf11b42a6fb7eef3ff07ed4aa9ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-28T08:19:04.908Z"
+      "persisted_at": "2027-01-02T18:32:28.833Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar-learnings",
@@ -380227,10 +380237,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "3086deb9",
-      "content_hash": "b0d9d412114bf27ba2489eb29f05d936a6ee5562a716aa7cd5c1530106f36896",
+      "source_version": "492a6784",
+      "content_hash": "63439bd03aa2cedb73f7334fd7b0f0f904d75f3339ee6edd022ac0c52879bd82",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T17:32:15.100Z"
+      "persisted_at": "2027-01-02T18:32:22.469Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -551174,9 +551184,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "782e5c9e692d75fd3f116a7e82d51ac456b25fa423dab3ccf672b49f0ed08e18",
+      "content_hash": "fb17bf630527939636cdb1b0ab0ca89e6c5bcc1d50ed4a8d866ac9437a824891",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T17:32:22.910Z"
+      "persisted_at": "2027-01-02T18:32:32.165Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -583302,7 +583312,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
       "source_version": "hf-inclusionai-ling-3.3-flash",
-      "content_hash": "e2044406de717d4396ecedffa21096df2a7d5ff555b5c3047edd16c17e1377e7",
+      "content_hash": "8b02885dd1b769204d87e693e5d36e7852582febf426e41878b5e3c9126e27f0",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ling-3.3-flash-learnings.md",
       "promoted_rules": [],
@@ -583311,7 +583321,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T21:06:14.414Z",
+      "verified_at": "2027-01-02T18:32:03.545Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -583328,9 +583338,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ling-3.3-flash Core Invariants",
       "repository": "inclusionAI/Ling-3.3-flash",
       "source_version": "hf-inclusionai-ling-3.3-flash",
-      "content_hash": "82449210102419b2fcb37f39ef8229c528e54af17a5e24d01d8150693fcf9044",
+      "content_hash": "4a8a983b207fb0b89c1f1a91a639806f123aee6673219a47cc0ccd879bc19729",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T21:06:15.444Z"
+      "persisted_at": "2027-01-02T18:32:04.404Z"
     },
     "rule-15962": {
       "learning_id": "rule-15962",
@@ -583378,9 +583388,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ling-3.3-flash-learnings Core Invariants",
       "repository": "hf-inclusionai-ling-3.3-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f563fa3503b788d4e7f8f6c7fdc327d82415f9b67cc08da80eb3ec1f5934581",
+      "content_hash": "084d79228fc9ad28db975afd42a90a88393fed93afabe2d432ffc8c793773132",
       "domain_letter": "D",
-      "persisted_at": "2026-12-25T21:07:15.631Z"
+      "persisted_at": "2027-01-02T18:32:26.499Z"
     },
     "candidate_directive-wasm-address-a-race-condition-between-worker-and-browser-that-freezes-c-program": {
       "item_id": "candidate_directive-wasm-address-a-race-condition-between-worker-and-browser-that-freezes-c-program",
@@ -626570,6 +626580,58 @@
       "content_hash": "20c7abdd5dc78ada88fe9c4f2c69f33adea96835649ecb6d0e95e98df0295535",
       "domain_letter": "K",
       "persisted_at": "2027-01-02T18:17:50.936Z"
+    },
+    "rule-17138": {
+      "learning_id": "rule-17138",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17138,
+      "title": "Require an elkjs that works inside a web worker",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "b7abfa22",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T18:32:12.962Z"
+    },
+    "candidate_directive-require-an-elkjs-that-works-inside-a-web-worker": {
+      "item_id": "candidate_directive-require-an-elkjs-that-works-inside-a-web-worker",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E7EV-require-an-elkjs-that-works-inside-a-web-worker.md",
+      "title": "Require an elkjs that works inside a web worker",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "67dc92ecad7a6ab34b924b388177b7bb1f7621ea4f48912bbc451cde8577c769",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T18:32:28.424Z"
+    },
+    "rule-17139": {
+      "learning_id": "rule-17139",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17139,
+      "title": "Add ARC dataset for puzzle d4f3cd78",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "492a6784",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T18:32:20.736Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-d4f3cd78": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-d4f3cd78",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E9NB-add-arc-dataset-for-puzzle-d4f3cd78.md",
+      "title": "Add ARC dataset for puzzle d4f3cd78",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e4ae7ba8202e246139704ee5eb258191b33f131040f84f7cba00e69837bdc73",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T18:32:31.319Z"
     }
   },
   "ai-builder-brain": {

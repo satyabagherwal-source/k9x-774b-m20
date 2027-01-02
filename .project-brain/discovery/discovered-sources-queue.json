@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T18:17:49.709Z",
+  "updated_at": "2027-01-02T18:32:27.784Z",
   "stats": {
-    "total_discovered": 25764,
-    "approved_pending_harvest": 24508,
+    "total_discovered": 25767,
+    "approved_pending_harvest": 24509,
     "harvested_count": 0,
-    "rejected_count": 1256,
+    "rejected_count": 1258,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24495,
+      "COMMUNITY_AND_EXPERT": 24498,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -558052,6 +558052,58 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/owngoal-dev-trollfools-learnings.md",
         "fileName": "owngoal-dev-trollfools-learnings.md"
+      }
+    },
+    "SRC-EACB73C34C2F": {
+      "id": "SRC-EACB73C34C2F",
+      "url": "https://sso.example.com/",
+      "title": "https://sso.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:32:27.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-7732CE0D01FF": {
+      "id": "SRC-7732CE0D01FF",
+      "url": "http://sso.internal.svc:5556/keys",
+      "title": "http://sso.internal.svc:5556/keys",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-02T18:32:27.542Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
+      }
+    },
+    "SRC-0F95EFE24F9D": {
+      "id": "SRC-0F95EFE24F9D",
+      "url": "http://sso.internal.svc:5556/userinfo",
+      "title": "http://sso.internal.svc:5556/userinfo",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-02T18:32:27.784Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
       }
     }
   }

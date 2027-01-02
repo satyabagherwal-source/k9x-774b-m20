@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T08:19:04.047Z",
+  "timestamp": "2027-01-02T18:32:28.261Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T08:19:04.047Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T18:32:28.261Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `8d21bfec`  
+> **Source Version**: `b7abfa22`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T08:18:26.823Z  
+> **Timestamp**: 2027-01-02T18:32:11.614Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T08:18:11.585Z  
+> **Harvest Timestamp**: 2027-01-02T18:32:11.608Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4569 stars
+- **Stars / Engagement**: 4615 stars
 
 ---
 
@@ -1053,21 +1053,21 @@ func (p *CacheProvider) admissionWebhooks(access podTemplateAccess) admissionWeb
 	for _, kind := range []string{"MutatingWebhookConfiguration", "ValidatingWebhookConfiguration"} {
 		const group = "admissionregistration.k8s.io"
 		if access.cluster != nil && !access.cluster(kind, group) {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: the caller cannot list them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: your permissions do not allow listing them.")
 			continue
 		}
 		if p.dynamic == nil || p.discovery == nil {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		gvr, ok := p.discovery.GetGVRWithGroup(kind, group)
 		if !ok || !p.dynamic.IsClusterWideSynced(gvr) {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		items, err := p.dynamic.ListWatched(gvr)
 		if err != nil {
-			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar has not cached them.")
+			set.unchecked = append(set.unchecked, kind+"s were not checked: Radar can't read them or hasn't loaded them.")
 			continue
 		}
 		unreadable := false
@@ -1084,7 +1084,7 @@ func (p *CacheProvider) admissionWebhooks(access podTemplateAccess) admissionWeb
 			set.webhooks = append(set.webhooks, webhooks...)
 		}
 		if unreadable {
-			set.unchecked = append(set.unchecked, "Some "+kind+"s are not readable by the caller and were not checked.")
+			set.unchecked = append(set.unchecked, "Some "+kind+"s could not be checked with your permissions.")
 		}
 	}
 	return set
@@ -1200,8 +1200,7 @@ func namedWebhookMessage(name string, lines []string) string {
 }
 
 // createTimeoutFact lists the webhooks that match Pod creation in the
-// issue's namespace. The timeout names no webhook, so they are candidates.
-func (p *CacheProvider) createTimeoutF
+// issue's namespace. The timeout names no webhook, so
 ```
 
 ### Core Architecture Module: `internal/k8s/connection_state.go`
@@ -2282,14 +2281,11 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3434** (2026-12-25): **v1.24.2 missing all binary release files**
-  *Symptoms*: v1.24.2 has no .deb file in the release file list and others are missing, too.
-  **Post-Mortem & Fix Analysis**:
-  > sorry about this - there was a github issue (surprise...) that failed the release job. will fix
-  > Radar 1.25 is out, and we'll see what we can do to avoid the missing dekstop app on GH failures next time.
+- **Issue #3482** (2026-12-29): **ReadinessProbeFailed is shown while the startupProbe is still running**
+  *Symptoms*: ## Describe the bug  If a container has a `startupProbe`, Kubernetes doesn't run its readiness probe until the startup probe has passed. But when the start takes more than 5 minutes, Radar reports `ReadinessProbeFailed` for a probe that hasn't run yet.  I hit this while checking how Radar shows a large model that is still loading. I started 14 open models with vLLM on rented GPUs, and five of them needed more than ten minutes, not counting the download: 14.6, 16.8, 28, 29 and 53 minutes. All five came up normally. So a long start is normal there, and the readiness probe is the wrong place to look.  This isn't an unusual setup. [vLLM's Helm chart](https://github.com/vllm-project/production-stack/blob/405a2fa79992754d31f754c31b1eabb7183a540e/helm/values.yaml#L346) sets both probes by default, and its `startupProbe` allows about 10 minutes, so a model that loads for more than 5 gets this warning.  This is what Issues showed for a Deployment that needs 25 minutes to start and has a `startupProbe` that allows 30:  | Time | Issues | |---|---| | after 20 seconds | critical: "0/1 available" | | after 5 minutes | also a warning: `ReadinessProbeFailed` | | after 10 minutes | critical: "Rollout stuck", with the advice to inspect the image, readiness probe and resources |  The only probe events on the pod were "Startup probe failed", and its status said `started: false`.  ## To reproduce  No GPU or model needed. Apply this and open Issues after 5 minutes:  ```yaml apiVersion: apps/v1 kin
 
-- **Issue #3235** (2026-12-24): **Port forwards stay "running" after their Pod is gone, then fail and never reconnect**
-  *Symptoms*: ## Describe the bug  Colleagues keep port forwards open to MariaDB and OpenBao on one of our clusters, and they report frequent drops. That cluster is reached through the GitLab agent for Kubernetes (KAS). We have not found what drops the connection there. This issue is about what Radar does after a drop. A forward to OpenBao in my own Radar, started the day before, was in `error` with the same message as below (for port 8200).  Reproduced on kind by replacing the Pod behind a forward: - Radar keeps showing the forward as `running`, bound to the deleted Pod. - The next connection through it fails. Only then does the forward turn to `error`, with a message that blames the port. - It never reconnects, although the Service has a ready Pod again. You have to delete it and start a new one.  ## To reproduce  1. Start a forward to Service `podinfo`, port 9898. `curl localhost:<port>/healthz` returns 200. 2. Delete the Pod behind it. The Deployment starts a new one. 3. 20 s after the new Pod is Ready, `GET /api/portforwards` still shows the forward as `running`, with the old Pod's name. 4. `curl localhost:<port>/healthz` fails: `curl: (52) Empty reply from server`. 5. Now the forward is `error`: `Lost connection to pod - port 9898 may not be available`. It stays that way.  ## Expected behavior  - The status changes when the Pod is gone or the connection drops, not at the next request. Radar already watches Pods. - A forward to a Service picks a ready Pod again and reconnects, with ba
+- **Issue #3481** (2026-12-29): **crashCause jumps between the real error and vLLM's wrapper line as tail_lines grows**
+  *Symptoms*: ## Describe the bug  I started GLM-5.3-Flash with vLLM on a rented machine with four H200s, and it crashed at startup. Each GPU worker logged the real error:  ``` RuntimeError: NCCL error: unhandled cuda error ```  The main process then logged a wrapper around it: `WorkerProc initialization failed ... See stack trace for root cause.`  I replayed that log in a local cluster: a pod prints it and exits 1. Then I called Radar's `diagnose` on the Deployment. As `tail_lines` grows, `crashCause` jumps back and forth, always marked `fatal_pattern`:  | `tail_lines` | `crashCause` picks | |---|---| | 100 (default) | wrapper | | 150 | NCCL error | | 170 | wrapper | | 200 | NCCL error | | 215 | wrapper | | 250 | NCCL error | | 300, 400 | wrapper |  At 100 lines the real error isn't in the log yet. After that it is, but [`FilterLogs`](https://github.com/skyhook-io/radar/blob/6ef207179a1c446e414767cebeea932effd0623d/pkg/ai/context/logs.go#L55) keeps only the first 30 and last 20 matching lines. Every line of a worker's traceback matches because vLLM puts `ERROR` in front of it, so the traceback fills the first 30 places and the error at its end is cut out.  When the wrapper is picked, the NCCL error isn't anywhere else in the `diagnose` answer either. So an agent that asks for more lines can lose the answer it already had. It can still find the error with `get_pod_logs` and `grep`, if it knows what to look for.  Here that matters, because the machine was at fault and not the model: on the 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2306,729 +2302,1094 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `916be9e7` (2026-12-27)
-**Commit Message**: feat(logs): harden Log Viewer severity detection, logfmt badge parity, and worker traceback grouping (#3524)
+### Incident Patch 1: `677283e3` (2027-01-01)
+**Commit Message**: Require an elkjs that works inside a web worker (#3721)
 
-## Summary
+Topology and architecture graphs are laid out by elkjs inside a web
+worker. Before 0.12.1, elkjs's bundle exports no engine when it runs in
+a worker (`_Worker is not a constructor`), so the worker dies on load
+and layout falls back to the page's main thread.
 
-Hardens Radar's frontend Log Viewer severity detection, structured
-logfmt badge rendering, and Python stack-trace grouping — backed by a
-shared 203-vector real-world conformance fixture
-(`pkg/ai/context/testdata/log_severity.json`) that both the UI and
-upcoming Go backend severity detection will validate against.
+Radar itself uses 0.12.2 and is fine. Our packages accepted any version
+from 0.9.0, though, so an app embedding them can install one that
+doesn't work. Radar Cloud did: it is on 0.11.1. This raises the minimum
+to 0.12.1 in `k8s-ui` and `radar-app`.
 
-Previously, the Log Viewer had three user-visible failure modes on real
-cluster logs:
-- **Missed real errors & badge mismatches:** Python/OTel numeric+text
-logfmt pairs (`level=40 levelname=ERROR`, `severity=17
-severityText=ERROR`), duplicate `slog` `level=` keys, unquoted logfmt
-fields (`msg=[INFO] level=error`), crash heads followed by uppercase
-tokens (`panic: failed to open LOG file`, `ValueError: invalid log
-level: INFO`), CRI double-timestamps before `E!`, `npm ERR!`, native
-crash signals (`*** SIGSEGV ***`), and fatal runtime messages (`address
-already in use`) were misclassified or rendered with conflicting badge
-colors and labels.
-- **False-positive error noise:** Prometheus zero-valued metrics
-(`http_requests_total{status="error"} 0`), zero-c
+**Risk:** an embedding app locked to an older elkjs will have to update
+it. Nothing changes for Radar.
 
-**File**: `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx` (modified, +21/-0)
+**Checked** in Chrome, loading each version's bundle in a worker: 0.11.1
+and 0.12.0 fail; 0.12.1, 0.12.2 and 0.13.0 lay out a graph.
+
+**File**: `package-lock.json` (modified, +2/-2)
 ```diff
-@@ -3,6 +3,7 @@ import { act } from 'react'
- import { renderToStaticMarkup } from 'react-dom/server'
- import { createRoot } from 'react-dom/client'
- import { describe, expect, it, vi } from 'vitest'
-+import { detectLevel } from '../../utils/log-level'
- import { StructuredLogLine } from './StructuredLogLine'
- 
- const render = (content: string) => renderToStaticMarkup(<StructuredLogLine content={content} level="info" wordWrap={false} />)
-@@ -44,6 +45,26 @@ describe('StructuredLogLine summary', () => {
-     expect(html).toContain('>record<')
-     expect(html).not.toContain('unverified nested text')
-   })
-+
-+  it.each([
-+    { line: 'level=40 levelname=ERROR msg="startup failed"', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'severity=17 severityText=ERROR msg="cannot open WAL"', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'ts=now severity=error level=info msg="failed"', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'level=INFO msg="client log level set" level=error', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'ts=now level=error, severity=info msg="failed"', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'ts=now host=svc-error:8080 level=info msg="connected"', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'ts=now msg=Error: level=info', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'ts=now msg=[log] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'ts=now msg=[INFO] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
-+    { line: 'ts=now msg=java.lang.IllegalStateException: level=info', wantLevel: 'info', wantBadge: 'INFO' },
-+    { line: 'ts=now level=info "upstream level=error ok" status=200', wantLevel: 'info', wantBadge: 'INFO' },
-+  ])('matches detectLevel severity and rendered badge on mixed logfmt: $line', ({ line, wantLevel, wantBadge }) => {
-+    const detected = detectLevel(line)
-+    expect(detected.level).toBe(wantLevel)
-+    expect(detected.source).toBe('structured')
-+    const html = renderToStaticMarkup(<StructuredLogLine content={line} level={detected.level} isLogfmt wordWrap={false} />)
-+    expect(html).toContain(`>${wantBadge}<`)
-+  })
- })
- 
- it.each([false, true])('keeps annotations intact with word wrapping, expanded=%s', (expanded) => {
+@@ -6604,7 +6604,7 @@
+         "@xyflow/react": ">=12.0.0",
+         "clsx": ">=2.0.0",
+         "diff": ">=5.0.0",
+-        "elkjs": ">=0.9.0",
++        "elkjs": ">=0.12.1",
+         "lucide-react": ">=0.400.0",
+         "monaco-editor": "0.58.0",
+         "react": ">=18.0.0",
+@@ -6693,7 +6693,7 @@
+         "@tanstack/react-query": ">=5",
+         "@xyflow/react": ">=12.0.0",
+         "clsx": ">=2",
+-        "elkjs": ">=0.9.0",
++        "elkjs": ">=0.12.1",
+         "lucide-react": ">=0.400.0",
+         "react": ">=19",
+         "react-dom": ">=19",
 ```
 
-**File**: `packages/k8s-ui/src/utils/log-format.test.ts` (modified, +28/-1)
+**File**: `packages/k8s-ui/package.json` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
- import { describe, expect, it } from 'vitest'
--import { formatLogTimestamp, highlightJson, tokenizeJson, unescapeJsonStrings, type TimestampFormat } from './log-format'
-+import { formatLogTimestamp, highlightJson, parseLogfmt, tokenizeJson, unescapeJsonStrings, type TimestampFormat } from './log-format'
- 
- it('uses the default local clock for an unknown format from a JavaScript caller', () => {
-   const ts = '2026-11-01T05:30:00Z'
-@@ -44,3 +44,30 @@ describe('JSON highlighting', () => {
-     expect(highlightJson(text)).toBe(text)
-   })
- })
-+
-+describe('parseLogfmt', () => {
-+  it('trims trailing punctuation only on unquoted level fields, keeps first duplicate level, skips quoted spans, and stays linear on long comma runs', () => {
-+    expect(parseLogfmt('ts=now level=error, dsn=host=db;port=5;')).toEqual({
-+      ts: 'now',
-+      level: 'error',
-+      dsn: 'host=db;port=5;',
-+    })
-+    expect(parseLogfmt('level=INFO msg="client log level set" level=error')).toEqual({
-+      level: 'INFO',
-+      msg: 'client log level set',
-+    })
-+    expect(parseLogfmt('ts=now level=\' severity=50 msg=ok')).toEqual({
-+      ts: 'now',
-+      level: '\'',
-+      severity: '50',
-+      msg: 'ok',
-+    })
-+    expect(parseLogfmt('ts=now level=info "upstream level=error ok" status=200')).toEqual({
-+      ts: 'now',
-+      level: 'info',
-+      status: '200',
-+    })
-+    const longCommas = ','.repeat(16_000) + 'x'
-+    expect(parseLogfmt(`ts=now level=${longCommas} msg=ok`)?.level).toBe(longCommas)
-+  })
-+})
+@@ -109,7 +109,7 @@
+     "@xyflow/react": ">=12.0.0",
+     "clsx": ">=2.0.0",
+     "diff": ">=5.0.0",
+-    "elkjs": ">=0.9.0",
++    "elkjs": ">=0.12.1",
+     "lucide-react": ">=0.400.0",
+     "monaco-editor": "0.58.0",
+     "react": ">=18.0.0",
 ```
 
-**File**: `packages/k8s-ui/src/utils/log-format.ts` (modified, +59/-5)
+**File**: `web/package.json` (modified, +1/-1)
 ```diff
-@@ -454,9 +454,50 @@ export function unescapeJsonStrings(text: string): string {
-   return result + text.slice(copied)
- }
- 
--// logfmt detection and parsing
-+// logfmt detection and parsing — shared with log-level.ts so severity detection
-+// and structured logfmt rendering tokenize the exact same pairs.
- 
--const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.]*)=((?:"(?:[^"\\]|\\.)*")|(?:[^\s]*))/g
-+export const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.-]*)=((?:"(?:[^"\\]|\\.)*")|(?:'(?:[^'\\]|\\.)*')|(?:[^\s]*))/g
-+
-+export const LEVEL_FIELD_KEYS = ['level', 'level_name', 'lvl', 'severity', 'levelname', 'severityText', 'log.level'] as const
-+export const LOGFMT_LEVEL_KEYS = new Set<string>(LEVEL_FIELD_KEYS)
-+
-+/**
-+ * Replace characters inside balanced double-quoted strings and `='...'`
-+ * single-quoted logfmt values with spaces of the same length in a single O(n)
-+ * pass so token and header scans ignore text inside quoted values without
-+ * shifting offsets or disturbing prose apostrophes.
-+ */
-+export function maskQuotedSpans(s: string): string {
-+  if (!s.includes('"') && !s.includes('\'')) return s
-+  const parts: string[] = []
-+  let copied = 0
-+  for (let i = 0; i < s.length; i++) {
-+    const quote = s[i]
-+    if (quote !== '"' && !(quote === '\'' && i > 0 && s[i - 1] === '=')) continue
-+    let j = i + 1
-+    while (j < s.length) {
-+      if (s[j] === '\\' && j + 1 < s.length) {
-+        j += 2
-+        continue
-+      }
-+      if (s[j] === quote) break
-+      j++
-+    }
-+    if (j >= s.length) {
-+      // Unterminated quote: stop scanning immediately to stay O(n).
-+      break
-+    }
-+    if (j > i + 1) {
-+      parts.push(s.slice(copied, i + 1), ' '.repeat(j - i - 1))
-+      copied = j
-+    }
-+    i = j
-+  }
-+  if (copied === 0) return s
-+  parts.push(s.slice(copied))
-+  return parts.join('')
-+}
- 
- /**
-  * Detect if a log line is in logfmt format (key=value pairs).
-@@ -475,20 +516,33 @@ export function isLogfmt(content: string): boolean {
- 
- /**
-  * Parse a logfmt line into a key-value record.
-- * Handles quoted values with escape sequences.
-+ * Handles quoted values with escape sequences, skips pairs inside standalone
-+ * quoted spans, and keeps the first occurrence of duplicate level keys (matching
-+ * Go slog text output where the logger's own level comes first).
-  */
- export function parseLogfmt(content: string): Record<string, string> | null {
-+  const masked = maskQuotedSpans(content)
-   const result: Record<string, string> = {}
-   let count = 0
-   let match: RegExpExecArray | null
-   const re = new RegExp(LOGFMT_PAIR_RE.source, 'g')
-   while ((match = re.exec(content)) !== null) {
-     const key = match[1]
-+    const keyOffset = match[0].startsWith(key) ? match.index : match.index + 1
-+    if (masked[keyOffset] !== content[keyOffset]) continue
-     let val = match[2]
--    if (val.startsWith('"') && val.endsWith('"')) {
-+    if (val.length >= 2 && val.startsWith('"') && val.endsWith('"')) {
-       val = val.slice(1, -1).replace(/\\"/g, '"').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
-+    } else if (val.length >= 2 && val.startsWith('\'') && val.endsWith('\'')) {
-+      val = val.slice(1, -1).replace(/\\'/g, '\'').replace(/\\n/g, '\n').replace(/\\t/g, '\t')
-+    } else if (LOGFMT_LEVEL_KEYS.has(key)) {
-+      let end = val.length
-+      while (end > 0 && (val[end - 1] === ',' || val[end - 1] === ';')) end--
-+      if (end < val.length) val = val.slice(0, end)
-+    }
-+    if (!LOGFMT_LEVEL_KEYS.has(key) || !Object.prototype.hasOwnProperty.call(result, key)) {
-+      result[key] = val
-     }
--    result[key] = val
-     count++
-   }
-   return count >= 2 ? result : null
-```
-
-**File**: `packages/k8s-ui/src/utils/log-level.test.ts` (modified, +177/-1)
-```diff
-@@ -1,3 +1,5 @@
-+import { readFileSync } from 'node:fs'
-+import { fileURLToPath } from 'node:url'
- import { describe, expect, it } from 'vitest'
- import {
-   associateContinuations,
-@@ -11,6 +13,19 @@ import {
- } from './log-level'
- import { applySearchMode } from '../components/logs/useLogSearch'
- 
-+interface SharedSeverityFixture {
-+  cases: Array<{
-+    name: string
-+    line: string
-+    level: LogLevel
-+    source: LevelSource
-+  }>
-+}
-+
-+const SHARED_SEVERITY_FIXTURE: SharedSeverityFixture = JSON.parse(
-+  readFileSync(fileURLToPath(new URL('../../../../pkg/ai/context/testdata/log_severity.json', import.meta.url)), 'utf8'),
-+)
-+
- // Lines taken from real clusters (lightly shortened), grouped by the library that wrote them.
- const CASES: [string, string, LogLevel, LevelSource][] = [
-   // klog — most Kubernetes controllers
-@@ -33,7 +48,7 @@ const CASES: [string, string, LogLevel, LevelSource][] = [
-   // JSON — zap, controller-runtime, pino, GCP, ECS
-   ['zap json', '{"level":"error","ts":"2026-09-29T22:20:12.561715963Z","msg":"Reconciler error","controller":"cluster"}', 'error', 'structured'],
-   ['json info with error key', '{"level":"info","ts":"2026-09-29T20:42:20.831Z","message":"RequestCompleted HTTP/1.1 GET / 404","error":null}', 'info', 'structured'],
--  ['pino numeric wins over severity text', '{"severity":"ERROR","level":50,"time":1790720767281,"errmsg":"Authentication failed."}', 'error', 'structured'],
-+  ['pino numeric aligns with severity text', '{"severity":"ERROR","level":50,"time":1790720767281,"errmsg":"Authentication failed."}', 'error', 'structured'],
-   ['gcp severity', '{"time":"2026-09-29T12:18:58.483192609Z","severity":"INFO","message":"[audit] retention sweep"}', 'info', 'structured'],
-   ['logfmt dotted level key', 'time=2026-09-30T10:00:00Z log.level=info msg="retry after error"', 'info', 'structured'],
-   ['ecs dotted key', '{"@timestamp":"2026-09-30T10:00:00Z","log.level":"warn","message":"slow"}', 'warn', 'structured'],
-@@ -80,6 +95,15 @@ describe('detectLevel', () => {
-   })
- })
- 
-+describe('detectLevel shared Go/TS conformance fixture', () => {
-+  it.each(SHARED_SEVERITY_FIXTURE.cases.map(c => [c.name, c.line, c.level, c.source] as const))(
-+    '%s',
-+    (_name, line, level, source) => {
-+      expect(detectLevel(line)).toEqual({ level, source })
-+    },
-+  )
-+})
-+
- describe('normalizeLevel', () => {
-   it('treats absent values as no level and unrecognized names as unknown', () => {
-     expect(normalizeLevel(undefined)).toBeNull()
-@@ -168,6 +192,46 @@ describe('isContinuationLine', () => {
-     expect(associateContinuations(lines).headOf).toEqual([0, 0, 0, 0])
-   })
- 
-+  it('keeps interleaved multiprocess and PyTorch rank tracebacks grouped per worker prefix', () => {
-+    const lines = [
-+      entry(0, '(Worker pid=1) Traceback (most recent call last):'),
-+      entry(1, '(Worker pid=2) INFO ready'),
-+      entry(2, '(Worker pid=1)   File "/app/core.py", line 704, in run'),
-+      entry(3, '(Worker pid=1)     self._start()'),
-+      entry(4, '(Worker pid=1) RuntimeError: Engine core failed'),
-+      entry(5, '(Worker pid=1) INFO shutting down'),
-+      entry(6, '[rank0]: Traceback (most recent call last):'),
-+      entry(7, '[rank1]: INFO step 10'),
-+      entry(8, '[rank0]:   File "/app/train.py", line 42, in step'),
-+      entry(9, '[rank0]: RuntimeError: NCCL error'),
-+    ]
-+    const { headOf, effectiveLevel } = associateContinuations(lines)
-+    expect(headOf).toEqual([0, 1, 0, 0, 0, 5, 6, 7, 6, 6])
-+    expect(effectiveLevel).toEqual(['error', 'info', 'error', 'error', 'error', 'info', 'error', 'info', 'error', 'error'])
-+
-+    // ANSI-colored multiprocess prefixes also stay grouped.
-+    const colored = [
-+      entry(0, '\x1b[36m(Worker pid=1)\x1b[0m Traceback (most recent call last):'),
-+      entry(1, '\x1b[36m(Worker pid=1)\x1b[0m   File "/app/core.py", line 12, in run'),
-+      entry(2, '\x1b[36m(Worker pid=1)\x1b[0m RuntimeError: colored failure'),
-+    ]
-+    expect(associateContinuations(colored).headOf).toEqual([0, 0, 0])
-+
-+    // A stale unprefixed traceback must NOT splice later indented config/JSON
-+    // output or lowercase words like "ok" after another record starts.
-+    const staleUnprefixed = [
-+      entry(0, 'Traceback (most recent call last):'),
-+      entry(1, '[worker-2] INFO active config:'),
-+      entry(2, '  replicas: 3'),
-+      entry(3, '  minReadySeconds: 20'),
-+      entry(4, '[worker-2] INFO ready'),
-+      entry(5, 'ok'),
-+    ]
-+    const staleRes = associateContinuations(staleUnprefixed)
-+    expect(staleRes.headOf).toEqual([0, 1, 1, 1, 4, 5])
-+    expect(staleRes.effectiveLevel).toEqual(['error', 'info', 'info', 'info', 'info', 'unknown'])
-+  })
-+
-   it('keeps a Go panic together as one error record', () => {
-     const lines = [
-       entry(0, 'panic: runtime error: invalid memory address or nil pointer dereference'),
-@@ -177,9 +241,121 @@ describe('isContinuationLine', () => {
-     ]
-     expect(associateContinuations(
-```
-
-**File**: `packages/k8s-ui/src/utils/log-level.ts` (modified, +417/-87)
-```diff
-@@ -1,4 +1,4 @@
--import { stripAnsi } from './log-format'
-+import { LEVEL_FIELD_KEYS, LOGFMT_LEVEL_KEYS, LOGFMT_PAIR_RE, maskQuotedSpans, stripAnsi } from './log-format'
- import type { LogEntry } from '../components/logs/useLogBuffer'
- 
- export type LogLevel = 'error' | 'warn' | 'info' | 'debug' | 'unknown'
-@@ -21,21 +21,30 @@ const WARN_NAMES = new Set(['warn', 'warning', 'wrn'])
- const INFO_NAMES = new Set(['info', 'inf', 'information', 'notice', 'log'])
- const DEBUG_NAMES = new Set(['debug', 'dbg', 'debg', 'trace', 'trc', 'verbose', 'fine', 'finer', 'finest'])
- 
--function levelFromNumber(n: number): LogLevel {
--  // Pino/bunyan: 10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal
-+function levelFromNumber(n: number): LogLevel | null {
-+  // Ignore syslog/GELF 0..7 (inverted scale), Monolog 100..600 (which ships
-+  // level_name alongside level), and non-finite values.
-+  // Pino/bunyan: 10 trace, 20 debug, 30 info, 40 warn, 50 error, 60 fatal.
-+  if (!Number.isFinite(n) || n < 10 || n >= 100) return null
-   if (n >= 50) return 'error'
-   if (n >= 40) return 'warn'
-   if (n >= 30) return 'info'
-   return 'debug'
- }
- 
-+function isNumericLevelRaw(raw: unknown): boolean {
-+  if (typeof raw === 'number') return true
-+  if (typeof raw === 'string') return /^\d+$/.test(raw.trim())
-+  return false
-+}
-+
- /**
-  * Map a raw level value to a LogLevel. Returns null when the value carries no
-  * level at all (missing, empty, non-scalar) so callers can fall through to the
-  * next source; a present but unrecognized name is `unknown`.
-  */
- export function normalizeLevel(raw: unknown): LogLevel | null {
--  if (typeof raw === 'number') return Number.isFinite(raw) ? levelFromNumber(raw) : null
-+  if (typeof raw === 'number') return levelFromNumber(raw)
-   if (typeof raw !== 'string') return null
-   const v = raw.trim().toLowerCase()
-   if (!v) return null
-@@ -54,8 +63,6 @@ const POSTGRES_SEVERITIES: Record<string, LogLevel> = {
-   DEBUG: 'debug', LOG: 'info', INFO: 'info', NOTICE: 'info', WARNING: 'warn', ERROR: 'error', FATAL: 'error', PANIC: 'error',
- }
- 
--const LEVEL_FIELD_KEYS = ['level', 'lvl', 'severity', 'levelname', 'log.level'] as const
--
- export function selectPostgresRecord(obj: Record<string, unknown>): { record: Record<string, unknown>; raw: string; level: LogLevel } | null {
-   const record = obj.record
-   if (obj.logger !== 'postgres' || obj.msg !== 'record' || !record || typeof record !== 'object' || Array.isArray(record)) return null
-@@ -75,44 +82,126 @@ export function selectLevelField(obj: Record<string, unknown>): { raw: unknown;
-   // whose own level is usually info; the database's severity is nested.
-   const pgRecord = selectPostgresRecord(obj)
-   if (pgRecord) return { raw: pgRecord.raw, level: pgRecord.level }
--  for (const key of LEVEL_FIELD_KEYS) {
--    const level = normalizeLevel(obj[key])
--    if (level) return { raw: obj[key], level }
--  }
-   const log = obj.log
--  if (log && typeof log === 'object' && !Array.isArray(log)) {
--    const raw = (log as Record<string, unknown>).level
-+  const nestedRaw = log && typeof log === 'object' && !Array.isArray(log)
-+    ? (log as Record<string, unknown>).level
-+    : undefined
-+
-+  // Prefer an explicit recognized textual severity name over a numeric level
-+  // when both exist (e.g. Python `{"level":40,"levelname":"ERROR"}` or
-+  // `{"severity":17,"severityText":"ERROR"}`).
-+  let fallback: { raw: unknown; level: LogLevel } | null = null
-+  for (const key of LEVEL_FIELD_KEYS) {
-+    const raw = obj[key]
-     const level = normalizeLevel(raw)
--    if (level) return { raw, level }
-+    if (!level) continue
-+    if (!isNumericLevelRaw(raw) && level !== 'unknown') return { raw, level }
-+    if (!fallback) fallback = { raw, level }
-   }
--  return null
-+  if (nestedRaw !== undefined) {
-+    const level = normalizeLevel(nestedRaw)
-+    if (level) {
-+      if (!isNumericLevelRaw(nestedRaw) && level !== 'unknown') return { raw: nestedRaw, level }
-+      if (!fallback) fallback = { raw: nestedRaw, level }
-+    }
-+  }
-+  return fallback
- }
- 
--// Same tokenization as parseLogfmt: a quoted value is consumed whole, so a
--// `level=` inside a quoted message is never read as the line's own level.
--const LOGFMT_PAIR_RE = /(?:^|\s)([a-zA-Z_][\w.]*)=((?:"(?:[^"\\]|\\.)*")|(?:[^\s]*))/g
--const LOGFMT_LEVEL_KEYS = new Set(['level', 'lvl', 'severity', 'log.level'])
--const LOGFMT_LEVEL_HINT = /(?:^|\s)(?:level|lvl|severity|log\.level)=/
-+// Uses shared LOGFMT_PAIR_RE and LOGFMT_LEVEL_KEYS from log-format.ts so
-+// severity detection and structured logfmt rendering tokenize identical pairs.
-+const LOGFMT_LEVEL_HINT = /(?:^|\s)(?:level|level_name|lvl|severity|levelname|severityText|log\.level)=/
- 
- interface PlacedLevel {
-   level: LogLevel
-   /** Where in the line the level marker starts */
-   at: number
- }
- 
--function logfmtLevel(line: string): PlacedLevel | null {
--  if (!LOGFMT_LEVEL_HINT.test(line)) return null
--  const re = LOGFMT_PAIR_RE
--  re.lastIndex = 0
-+funct
-```
-
-**File**: `pkg/ai/context/testdata/log_severity.json` (added, +207/-0)
-```diff
-@@ -0,0 +1,207 @@
-+{
-+  "cases": [
-+    {"name": "klog error", "line": "E0929 22:27:48.228549       1 controller.go:157] \"re-queuing item due to error processing\" err=\"secrets \\\"capi-serving-cert-\\\" is forbidden\"", "level": "error", "source": "header", "fatal": false},
-+    {"name": "klog info", "line": "I0929 22:27:51.404929       1 reflector.go:376] Caches populated for *v1.Gateway from k8s.io/client-go@v0.32.0/tools/cache/reflector.go:251", "level": "info", "source": "header", "fatal": false},
-+    {"name": "klog warning", "line": "W0930 10:00:00.000001       1 warnings.go:70] v1 Endpoints is deprecated in v1.33+", "level": "warn", "source": "header", "fatal": false},
-+    {"name": "klog fatal", "line": "F0930 10:00:00.000001       1 main.go:12] cannot start", "level": "error", "source": "header", "fatal": true},
-+    {"name": "kubelet RFC3339 prefixed klog fatal", "line": "2026-07-20T10:00:00.123456Z F0720 10:00:00.123456 1 main.go:12] cannot start", "level": "error", "source": "header", "fatal": true},
-+    {"name": "kubelet RFC3339 prefixed klog error", "line": "2026-07-20T10:00:00Z E0720 10:00:00.123456 1 controller.go:157] reconcile failed", "level": "error", "source": "header", "fatal": false},
-+    {"name": "kubelet RFC3339 prefixed klog info", "line": "2026-07-20T10:00:00Z I0720 10:00:00.123456 1 reflector.go:376] synced after error", "level": "info", "source": "header", "fatal": false},
-+    {"name": "logfmt level beats message words", "line": "time=2026-09-30T10:00:00Z level=info msg=\"retrying after error: connection reset\"", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "two-pair logfmt", "line": "level=info msg=\"retrying after error\"", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "argocd logfmt", "line": "time=\"2026-09-29T22:28:21Z\" level=info msg=\"started call\" grpc.component=server grpc.method=GetGitFiles", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "slog uppercase warn", "line": "time=2026-09-12T22:00:43.702Z level=WARN msg=\"can't fetch Kubernetes Cluster Name\"", "level": "warn", "source": "structured", "fatal": false},
-+    {"name": "prometheus warning text at INFO", "line": "time=2026-09-25T09:12:00.796Z level=INFO source=warnings.go:107 msg=\"Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice\"", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "grafana logfmt", "line": "logger=dashboard-service t=2026-09-29T22:28:31.732506197Z level=info msg=\"No last resource version found, starting from scratch\" orgID=1", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "header level before a level= pair in the message", "line": "2026-09-30T10:00:00Z ERROR request failed level=debug", "level": "error", "source": "header", "fatal": false},
-+    {"name": "level inside quoted message", "line": "msg=\"upstream said level=error\" level=info", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "unrecognized structured level", "line": "level=custom_level msg=\"error happened\"", "level": "unknown", "source": "structured", "fatal": false},
-+    {"name": "logfmt empty level falls through", "line": "level= severity=error msg=\"failed\"", "level": "error", "source": "structured", "fatal": false},
-+    {"name": "logfmt dotted level key", "line": "time=2026-09-30T10:00:00Z log.level=info msg=\"retry after error\"", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "logfmt fatal", "line": "time=2026-09-30T10:00:00Z level=fatal msg=\"cannot bind listener\"", "level": "error", "source": "structured", "fatal": true},
-+    {"name": "zap json error", "line": "{\"level\":\"error\",\"ts\":\"2026-09-29T22:20:12.561715963Z\",\"msg\":\"Reconciler error\",\"controller\":\"cluster\"}", "level": "error", "source": "structured", "fatal": false},
-+    {"name": "zap json fatal", "line": "{\"level\":\"fatal\",\"ts\":\"2026-09-29T22:20:12.561715963Z\",\"msg\":\"database unreachable\"}", "level": "error", "source": "structured", "fatal": true},
-+    {"name": "kubelet RFC3339 prefixed json error", "line": "2026-09-29T22:20:12.561715963Z {\"level\":\"error\",\"msg\":\"Reconciler error\"}", "level": "error", "source": "structured", "fatal": false},
-+    {"name": "json info with error key", "line": "{\"level\":\"info\",\"ts\":\"2026-09-29T20:42:20.831Z\",\"message\":\"RequestCompleted HTTP/1.1 GET / 404\",\"error\":null}", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "json info with fatal false", "line": "{\"level\":\"info\",\"fatal\":false,\"msg\":\"ok\"}", "level": "info", "source": "structured", "fatal": false},
-+    {"name": "pino numeric error aligns with severity text", "line": "{\"severity\":\"ERROR\",\"level\":50,\"time\":1790720767281,\"errmsg\":\"Authentication failed.\"}", "level": "error", "source": "structured", "fatal": false},
-+    {"name": "pino numeric fatal", "line": "{\"l
+@@ -47,7 +47,7 @@
+     "@tanstack/react-query": ">=5",
+     "@xyflow/react": ">=12.0.0",
+     "clsx": ">=2",
+-    "elkjs": ">=0.9.0",
++    "elkjs": ">=0.12.1",
+     "lucide-react": ">=0.400.0",
+     "react": ">=19",
+     "react-dom": ">=19",
 ```
 
 ---
 
-### Incident Patch 2: `8423d9cf` (2026-12-27)
-**Commit Message**: Keep Homebrew and Scoop credentials out of prerelease GoReleaser builds (#3511)
-
-An RC publishes only a container image and a Helm chart. The CLI
-workflow still needs GoReleaser to build the binaries, and until now
-that process also received credentials that can write to the Homebrew
-tap and Scoop bucket. The existing npm hook clears those tokens only for
-its child process.
-
-## Scope
-
-GoReleaser receives both package credentials only when the version step
-reports `is_prerelease == 'false'`. That same check selects its
-publishing command. A prerelease or a missing output gives it empty
-values and `release --clean --skip=publish`. The variables stay defined
-because the Homebrew and Scoop templates read them.
-
-Stable releases use the same secrets and command as before. The current
-version step always writes a result or fails. If that contract breaks,
-other publishers can still run independently of the GoReleaser decision.
-
-This narrows what reaches the GoReleaser process. It leaves the job's
-GitHub token, runner trust, permissions and all other publishers
-unchanged.
-
-## Verification
-
-- Exercised the workflow's actual tag validation and version step with
-dummy credentials and GitHub's 
-
-**File**: `.github/workflows/release.yml` (modified, +3/-3)
-```diff
-@@ -76,12 +76,12 @@ jobs:
-         with:
-           # Keep in sync with release-image.yml
-           version: v2.20.7
--          args: ${{ steps.version.outputs.is_prerelease == 'true' && 'release --clean --skip=publish' || 'release --clean' }}
-+          args: ${{ steps.version.outputs.is_prerelease == 'false' && 'release --clean' || 'release --clean --skip=publish' }}
-         env:
-           GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
--          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
--          SCOOP_BUCKET_TOKEN: ${{ secrets.SCOOP_BUCKET_TOKEN }}
-+          HOMEBREW_TAP_TOKEN: ${{ steps.version.outputs.is_prerelease == 'false' && secrets.HOMEBREW_TAP_TOKEN || '' }}
-+          SCOOP_BUCKET_TOKEN: ${{ steps.version.outputs.is_prerelease == 'false' && secrets.SCOOP_BUCKET_TOKEN || '' }}
- 
-       - name: Upload binaries for Docker job
-         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-```
-
-**File**: `internal/server/workflow_hygiene_test.go` (modified, +33/-1)
-```diff
-@@ -12,12 +12,17 @@ import (
- )
- 
- type workflowStep struct {
-+	ID   string
- 	Uses string
- 	With map[string]any
- 	Run  string
- 	Env  map[string]string
- }
- 
-+func (step workflowStep) usesGoReleaser() bool {
-+	return strings.HasPrefix(strings.ToLower(step.Uses), "goreleaser/goreleaser-action@")
-+}
-+
- type workflowJob struct {
- 	Uses        string
- 	Permissions any
-@@ -72,7 +77,7 @@ func TestWorkflowHygiene(t *testing.T) {
- 				}
- 				checkWorkflowSteps(t, where, job.Steps)
- 				for _, step := range job.Steps {
--					if !strings.HasPrefix(strings.ToLower(step.Uses), "goreleaser/goreleaser-action@") {
-+					if !step.usesGoReleaser() {
- 						continue
- 					}
- 					v, _ := step.With["version"].(string)
-@@ -91,6 +96,33 @@ func TestWorkflowHygiene(t *testing.T) {
- 			}
- 		}
- 	}
-+	t.Run("release package credentials", func(t *testing.T) {
-+		const stable = "steps.version.outputs.is_prerelease == 'false'"
-+		classified, found := false, false
-+		for _, step := range workflows["release.yml"].Jobs["release"].Steps {
-+			if step.ID == "version" {
-+				classified = strings.Contains(step.Run, "is_prerelease=true") && strings.Contains(step.Run, "is_prerelease=false")
-+			}
-+			if !step.usesGoReleaser() {
-+				continue
-+			}
-+			found = true
-+			if !classified {
-+				t.Error("release.yml: the version step must set is_prerelease before GoReleaser")
-+			}
-+			if step.With["args"] != "${{ "+stable+" && 'release --clean' || 'release --clean --skip=publish' }}" {
-+				t.Error("release.yml: publish only for an explicitly stable release")
-+			}
-+			for _, key := range []string{"HOMEBREW_TAP_TOKEN", "SCOOP_BUCKET_TOKEN"} {
-+				if step.Env[key] != "${{ "+stable+" && secrets."+key+" || '' }}" {
-+					t.Errorf("release.yml: pass %s only for an explicitly stable release", key)
-+				}
-+			}
-+		}
-+		if !found {
-+			t.Error("release.yml: missing GoReleaser step")
-+		}
-+	})
- 	t.Run("pinned actions", func(t *testing.T) {
- 		for _, name := range []string{
- 			"release.yml", "release-desktop.yml", "release-image.yml",
-```
-
----
-
-### Incident Patch 3: `fa37e53f` (2026-12-27)
-**Commit Message**: fix(cron): stop reading hour ranges and lists as one daily time (#3500)
+### Incident Patch 2: `207c4f80` (2027-01-01)
+**Commit Message**: Cut test time: stop leaked caches, drop real-time waits, reuse web test workers (#3704)
 
 ## Description
 
-The CronJobs list and the CronJob page put a plain-English line under
-each schedule. For a schedule with an hour range, list or step, that
-line names one time a day that the schedule never runs:
+An audit of the test suite for bloat found little copy-paste but a lot
+of waiting. This PR removes the waiting that can go without touching
+production code, and the few clear copies.
 
-| Schedule | What it does | Shown before | Shown now |
-|---|---|---|---|
-| `0 9-17 * * *` | every hour from 9:00 to 17:00 | Daily at 9-17:00 | `0
-9-17 * * *` |
-| `0 8,20 * * *` | at 8:00 and 20:00 | Daily at 8,20:00 | `0 8,20 * * *`
-|
-| `0 1-23/2 * * *` | every other hour | Daily at 1-23/2:00 | `0 1-23/2 *
-* *` |
-| `0,30 * * * *` | twice an hour | Every hour at :0,30 | `0,30 * * * *`
-|
-| `0 9-17 * * 1-5` | hourly, 9 to 17, on weekdays | Weekdays at 9-17:00
-| `0 9-17 * * 1-5` |
-| `0 9 * 1 1-5` | weekdays in January only | Weekdays at 9:00 | `0 9 * 1
-1-5` |
+**No production code changes.** The only Go file outside `_test.go` that
+differs from `main` is the fixture file `internal/k8s/testing.go`.
 
-### Why
+**Test infrastructure**
+- Installing a test resource cache over an existing one left the old one
+running. Partway through `internal/server` there were 30,625 goroutines;
+now 601. Tests that dump goroutine stacks went from 12s to 0.1s.
+- Tests that read what informer handlers fill, or delete an object right
+after startup, wait for the handlers or the watch
+(`k8s.WaitForTestWatch`) instead of relying on the cache's 100ms sync
+poll to cover the gap.
+- Tests that waited out client-go's default throttling, scan pacing, a
+5s log-discovery interval, a 2s connection retry or React Query's retry
+backoff no longer do so in real time. The pacing and retry ones use
+`testing/synctest`.
 
-In `cronToHuman`, three branches ("Daily at H:00", "Every hour at :MM",
-"Weekdays at") took any value other than `*` or `*/N` as one time. On
-top of that, the weekday branch never looked at day of month or month.
-Only the last branch checks for a plain number. Its comment and the
-existing `0 1,13 * * 0` test already say a list or a range is 
+**CI**
+- The repo hygiene checks move to `internal/repohygiene`, so a docs-only
+or web-
 
-**File**: `packages/k8s-ui/src/components/resources/ResourcesView.tsx` (modified, +1/-1)
+**File**: `.claude/commands/qa.md` (modified, +12/-6)
 ```diff
-@@ -10248,7 +10248,7 @@ function CronJobCell({ resource, column }: { resource: any; column: string }) {
-       return (
-         <div className="flex flex-col">
-           <span className="text-sm text-theme-text-secondary font-mono">{cron}</span>
--          <span className="text-xs text-theme-text-tertiary">{readable}</span>
-+          {readable !== cron && <span className="text-xs text-theme-text-tertiary">{readable}</span>}
-         </div>
-       )
-     }
+@@ -20,7 +20,7 @@ frontend files. Typically minutes rather than the ~20 a full run takes.
+ Go results come from the test cache when nothing a package depends on changed;
+ `GO_TEST_FRESH=1` forces a real run (e.g. to recheck a flaky test).
+ `GO_TEST_RUN=<regexp>` narrows a big package (`internal/server` alone takes
+-~4.5 min); use it when the change only touches one area there. **Never**
++2–4 min); use it when the change only touches one area there. **Never**
+ `npm run lint` (broken).
+ 
+ **Completion (once, after the final batch):** CI on the pushed head is the full
+@@ -44,11 +44,17 @@ verification rounds.
+ - Both frontend projects run most test files without isolation: a worker reuses
+   its modules across files. Files that call `vi.mock`, `vi.doMock` or
+   `vi.resetModules` run isolated, picked automatically from their source
+-  (`scripts/vitest-isolated-tests.ts`). A test that passes alone but fails in the
+-  suite is probably leaking or reading module state from another file: reset that
+-  state in the tests (see `touch-intent.test.ts`). Shuffling the file order finds
+-  such pairs:
+-  `npx vitest run --project shared --sequence.shuffle.files --sequence.seed=<n>`.
++  (`scripts/vitest-isolated-tests.ts`); in `web/` each of those gets a VM context,
++  so errors from Vitest or Node, and `structuredClone` results, fail `instanceof`
++  there, in the test and in the code it covers: match them by content, and mock a
++  failed fetch with an error made in the test. Those files still share a process:
++  process listeners and changes to Node's own prototypes carry over. A test that
++  passes alone but fails in the suite is probably leaking or reading module state
++  from another file: reset that state in the tests (see `touch-intent.test.ts`).
++  Shuffling the file order finds such pairs:
++  `npx vitest run --project shared --sequence.shuffle.files --sequence.seed=<n>`;
++  for leaks between isolated files in `web/`, use
++  `--project isolated --maxWorkers=1`.
+ - Node 25: run vitest with `NODE_OPTIONS=--no-experimental-webstorage`
+   (the script sets it).
+ 
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/cron-to-human.test.ts` (modified, +14/-0)
+**File**: `.github/workflows/ci.yml` (modified, +6/-10)
 ```diff
-@@ -25,6 +25,10 @@ describe('cronToHuman', () => {
-     ['0 9 * * 1-5', 'Weekdays at 9:00'],
-     ['0 9 * * MON-FRI', 'Weekdays at 9:00'],
-     ['30 14 * * 1-5', 'Weekdays at 14:30'],
-+    // The Quartz "?" reads as "*" in any field.
-+    ['0 9 ? * MON-FRI', 'Weekdays at 9:00'],
-+    ['0 9 * ? 1-5', 'Weekdays at 9:00'],
-+    ['0 0 ? * *', 'Daily at midnight'],
-     // A literal time with minutes, daily or on one weekday.
-     ['15 1 * * *', 'Daily at 1:15'],
-     ['0 2 * * 0', 'Weekly on Sunday at 2:00'],
-@@ -33,6 +37,16 @@ describe('cronToHuman', () => {
-     ['0 1,13 * * 0', '0 1,13 * * 0'],
-     ['0 2 * * 1,3', '0 2 * * 1,3'],
-     ['70 2 * * *', '70 2 * * *'],
-+    ['0 9-17 * * *', '0 9-17 * * *'],
-+    ['0 8,20 * * *', '0 8,20 * * *'],
-+    ['0 1-23/2 * * *', '0 1-23/2 * * *'],
-+    ['0 9-17 * * 1-5', '0 9-17 * * 1-5'],
-+    ['1-5 9 * * 1-5', '1-5 9 * * 1-5'],
-+    ['0,30 * * * *', '0,30 * * * *'],
-+    ['15-45 * * * *', '15-45 * * * *'],
-+    // Weekdays in only some months, or also on a day of the month, is not every weekday.
-+    ['0 9 * 1 1-5', '0 9 * 1 1-5'],
-+    ['0 9 15 * 1-5', '0 9 15 * 1-5'],
-     // Constrained step-minute must NOT claim an unconstrained interval — these run
-     // only in a window, so we fall back to the raw cron rather than mislead.
-     ['*/5 9 * * *', '*/5 9 * * *'],
+@@ -323,15 +323,10 @@ jobs:
+           go-version: '1.27'
+           cache: false
+ 
+-      - name: Restore Go caches
+-        uses: ./.github/actions/go-cache-restore
+-
++      # The package needs only the standard library and a YAML parser, so it
++      # builds faster than the Go caches restore.
+       - name: Check repo hygiene
+-        run: go test -ldflags=-w ./internal/server -run '^(TestNoEffortNotesReferencedFromSource|TestWorkflowHygiene)$'
+-
+-      - name: Save Go build cache
+-        if: env.GO_CACHE_SAVE == 'true'
+-        uses: ./.github/actions/go-cache-save
++        run: go test -ldflags=-w ./internal/repohygiene
+ 
+   # Tests and the checks below run as two jobs so they finish in parallel:
+   # the unit tests alone take as long as everything else here combined.
+@@ -355,8 +350,9 @@ jobs:
+       - name: Install dependencies
+         run: npm ci
+ 
++      # Vitest leaves one core idle by default.
+       - name: Test
+-        run: npm run test
++        run: npm run test -- --maxWorkers=100%
+         working-directory: web
+ 
+       - name: Test metrics evidence capture
+@@ -465,7 +461,7 @@ jobs:
+         working-directory: packages/k8s-ui
+ 
+       - name: Run tests
+-        run: npm test
++        run: npm test -- --maxWorkers=100%
+         working-directory: packages/k8s-ui
+ 
+   helm:
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/resource-primitives.ts` (modified, +8/-15)
+**File**: `internal/app/bootstrap_test.go` (modified, +25/-22)
 ```diff
-@@ -211,16 +211,19 @@ export function cronToHuman(cron: string): string {
-   if (!cron) return '-'
-   const parts = cron.split(' ')
-   if (parts.length !== 5) return cron
--  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts
-+  // The Quartz "?" means "*" in any field, as in pkg/cronsched.
-+  const [minute, hour, dayOfMonth, month, dayOfWeek] = parts.map(p => (p === '?' ? '*' : p))
-+  // A literal time is a plain number: a list, range or step ("1,13", "9-17",
-+  // "9/2") is several times, so those shapes fall through to the raw cron.
-+  const literal = (v: string, max: number) => /^\d{1,2}$/.test(v) && Number(v) <= max
-   if (minute === '0' && hour === '0' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return 'Daily at midnight'
-   if (minute === '0' && hour.startsWith('*/') && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
-     const interval = hour.slice(2)
-     return interval === '1' ? 'Every hour' : `Every ${interval} hours`
-   }
--  if (minute === '0' && hour !== '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return `Daily at ${hour}:00`
-   // Exclude step-minute ("*/N") so it falls through to the interval branch
-   // ("Every N minutes"); a literal minute like "30" reads "Every hour at :30".
--  if (minute !== '*' && !minute.startsWith('*/') && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
-+  if (literal(minute, 59) && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') {
-     return `Every hour at :${minute.padStart(2, '0')}`
-   }
-   if (minute === '*' && hour === '*' && dayOfMonth === '*' && month === '*' && dayOfWeek === '*') return 'Every minute'
-@@ -232,21 +235,11 @@ export function cronToHuman(cron: string): string {
-     const interval = minute.slice(2)
-     return interval === '1' ? 'Every minute' : `Every ${interval} minutes`
-   }
--  // Weekday phrasing needs a literal hour:minute — a wildcard/step in either field
--  // (e.g. "*/5 * * * 1-5") would render "Weekdays at *:*/5", so let it fall to raw.
--  if (
--    (dayOfWeek === '1-5' || dayOfWeek === 'MON-FRI') &&
--    hour !== '*' && !hour.startsWith('*/') &&
--    minute !== '*' && !minute.startsWith('*/')
--  ) {
--    return `Weekdays at ${hour}:${minute.padStart(2, '0')}`
--  }
--  // A literal time on every day, or on one day of the week. Literal means a
--  // plain number: a list or range ("1,13", "9-17") is not one time.
--  const literal = (v: string, max: number) => /^\d{1,2}$/.test(v) && Number(v) <= max
-+  // A literal time on every day, on weekdays, or on one day of the week.
-   if (literal(minute, 59) && literal(hour, 23) && dayOfMonth === '*' && month === '*') {
-     const at = `${hour}:${minute.padStart(2, '0')}`
-     if (dayOfWeek === '*') return `Daily at ${at}`
-+    if (dayOfWeek === '1-5' || dayOfWeek === 'MON-FRI') return `Weekdays at ${at}`
-     const day = CRON_WEEKDAYS[dayOfWeek.toUpperCase()]
-     if (day) return `Weekly on ${day} at ${at}`
-   }
-```
-
-**File**: `packages/k8s-ui/src/components/resources/resource-utils-velero.ts` (modified, +4/-4)
-```diff
-@@ -384,11 +384,11 @@ export function getScheduleCron(resource: any): string {
+@@ -12,6 +12,7 @@ import (
+ 	"slices"
+ 	"strings"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
+ 	"github.com/skyhook-io/radar/internal/auth"
+@@ -402,29 +403,31 @@ func TestConfigureNamespaceScopePreferenceResolverRescopeSurvivesReconnect(t *te
  }
  
- // The schedule cell shows the raw cron with its plain-English reading beneath,
--// matching CronJob. Two departures from that cell, both deliberate:
-+// matching CronJob. `readable` is empty when cronToHuman gives the expression
-+// back unchanged — it recognises a handful of shapes and returns the input for
-+// the rest, so rendering unconditionally would print the same string twice.
- //
--// `readable` is empty when cronToHuman gives the expression back unchanged —
--// it recognises a handful of shapes and returns the input for the rest, so
--// rendering unconditionally prints the same string twice (which CronJob does).
-+// One departure from that cell, deliberate:
- //
- // `malformed` is a field-count check, the same thing Velero's own parser
- // complains about first ("expected exactly 5 fields"). It is deliberately not
+ func TestCheckClusterAccessPreservesProbeErrorShape(t *testing.T) {
+-	previousProbe := clusterConnectionProbe
+-	calls := 0
+-	clusterConnectionProbe = func(context.Context) error {
+-		calls++
+-		return errors.New("cluster unreachable: context deadline exceeded")
+-	}
+-	t.Cleanup(func() {
+-		clusterConnectionProbe = previousProbe
+-	})
++	synctest.Test(t, func(t *testing.T) {
++		previousProbe := clusterConnectionProbe
++		calls := 0
++		clusterConnectionProbe = func(context.Context) error {
++			calls++
++			return errors.New("cluster unreachable: context deadline exceeded")
++		}
++		t.Cleanup(func() {
++			clusterConnectionProbe = previousProbe
++		})
+ 
+-	err := CheckClusterAccess(context.Background())
+-	if err == nil {
+-		t.Fatal("CheckClusterAccess() = nil, want error")
+-	}
+-	if calls != 2 {
+-		t.Fatalf("clusterConnectionProbe calls = %d, want 2 attempts", calls)
+-	}
+-	if !strings.Contains(err.Error(), "failed to connect to cluster: cluster unreachable: context deadline exceeded") {
+-		t.Fatalf("CheckClusterAccess() error = %q, want preserved cluster-unreachable wrapper", err.Error())
+-	}
+-	if got := k8s.ClassifyError(err); got != "timeout" {
+-		t.Fatalf("ClassifyError(CheckClusterAccess error) = %q, want timeout", got)
+-	}
++		err := CheckClusterAccess(context.Background())
++		if err == nil {
++			t.Fatal("CheckClusterAccess() = nil, want error")
++		}
++		if calls != 2 {
++			t.Fatalf("clusterConnectionProbe calls = %d, want 2 attempts", calls)
++		}
++		if !strings.Contains(err.Error(), "failed to connect to cluster: cluster unreachable: context deadline exceeded") {
++			t.Fatalf("CheckClusterAccess() error = %q, want preserved cluster-unreachable wrapper", err.Error())
++		}
++		if got := k8s.ClassifyError(err); got != "timeout" {
++			t.Fatalf("ClassifyError(CheckClusterAccess error) = %q, want timeout", got)
++		}
++	})
+ }
+ 
+ func TestCheckClusterAccessDoesNotRetryConcreteExecAuthFailure(t *testing.T) {
+```
+
+**File**: `internal/audit/config_evidence_test.go` (modified, +3/-0)
+```diff
+@@ -215,6 +215,9 @@ func TestClusterIssuerUnknownNamespaceCannotProveOrphan(t *testing.T) {
+ 			t.Fatalf("known namespace did not prove use: %+v", count)
+ 		}
+ 	}
++	if !k8s.WaitForTestWatch(dyn, gvr.Resource) {
++		t.Fatal("the watch never opened")
++	}
+ 	if err := dyn.Resource(gvr).Delete(context.Background(), "issuer", metav1.DeleteOptions{}); err != nil {
+ 		t.Fatal(err)
+ 	}
+```
+
+**File**: `internal/auth/oidc_test.go` (modified, +3/-14)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"net/http/httptest"
+ 	"net/url"
+ 	"os"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -958,26 +959,14 @@ func TestHandleCallback_Matrix(t *testing.T) {
+ 				if s.User.Username != tc.wantUser {
+ 					t.Errorf("username = %q, want %q", s.User.Username, tc.wantUser)
+ 				}
+-				if tc.wantGroups != nil && !equalStringSlices(s.User.Groups, tc.wantGroups) {
++				if tc.wantGroups != nil && !slices.Equal(s.User.Groups, tc.wantGroups) {
+ 					t.Errorf("groups = %v, want %v", s.User.Groups, tc.wantGroups)
+ 				}
+ 			}
+ 		})
+ 	}
+ }
+ 
+-func equalStringSlices(a, b []string) bool {
+-	if len(a) != len(b) {
+-		return false
+-	}
+-	for i := range a {
+-		if a[i] != b[i] {
+-			return false
+-		}
+-	}
+-	return true
+-}
+-
+ func TestUnreachableInternalEndpoints(t *testing.T) {
+ 	cfg := Config{
+ 		OIDCIssuer:         "https://sso.example.com",
+@@ -990,7 +979,7 @@ func TestUnreachableInternalEndpoints(t *testing.T) {
+ 		JWKSURL:     "http://sso.internal.svc:5556/keys",
+ 		UserInfoURL: "http://sso.internal.svc:5556/userinfo",
+ 	}
+-	if got := unreachableInternalEndpoints(cfg, md); !equalStringSlices(got, []string{"token"}) {
++	if got := unreachableInternalEndpoints(cfg, md); !slices.Equal(got, []string{"token"}) {
+ 		t.Errorf("got %v, want [token]", got)
+ 	}
+ 
+```
+
+**File**: `internal/cnpg/logs_lifecycle_test.go` (modified, +33/-12)
+```diff
+@@ -40,6 +40,9 @@ func cnpgFollowTarget(t *testing.T, client kubernetes.Interface, pod *corev1.Pod
+ 		t.Fatal(err)
+ 	}
+ 	t.Cleanup(core.Stop)
++	if !k8s.WaitForTestWatch(inventory, "pods") {
++		t.Fatal("the watch on pods never opened")
++	}
+ 	reader := &Reader{Clients: ReadClients{Typed: client}, Observations: Observations{
+ 		DynamicList: func(context.Context, *k8s.ResourceCache, string, string, string) ([]*unstructured.Unstructured, error) {
+ 			return []*unstructured.Unstructured{cluster}, nil
+@@ -67,7 +70,7 @@ func TestCNPGLogsWatcherFailureRecovery(t *testing.T) {
+ 					fmt.Fprintf(w, "2026-10-20T10:00:%02dZ catch-up %d\n", ordinal, ordinal)
+ 					w.(http.Flusher).Flush()
+ 					select {
+-					case <-time.After(100 * time.Millisecond):
++					case <-time.After(10 * time.Millisecond):
+ 					case <-r.Context().Done():
+ 						return
+ 					}
+@@ -93,7 +96,13 @@ func TestCNPGLogsWatcherFailureRecovery(t *testing.T) {
+ 			}
+ 			target, _ := cnpgFollowTarget(t, client, pod)
+ 			events, _ := cnpgFollowEvents(t, target, LogQuery{Container: "postgres", TailLines: 100}, nil)
+-			timer := time.NewTimer(12 * time.Second)
++			// Modes that never recover are watched for several rediscoveries, each
++			// of which could wrongly clear or repeat the warning.
++			window := 12 * time.Second
++			if mode == "pending" || mode == "repeated" {
++				window = 4 * logDiscoveryInterval
++			}
++			timer := time.NewTimer(window)
+ 			defer timer.Stop()
+ 			warnings := 0
+ 			for {
+@@ -251,7 +260,7 @@ func TestCNPGLogsFollowReplacesActivePodUID(t *testing.T) {
+ 	if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(context.Background(), replacement, metav1.UpdateOptions{}); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	time.Sleep(logDiscoveryInterval + 250*time.Millisecond)
++	time.Sleep(2*logDiscoveryInterval + 250*time.Millisecond)
+ 	if count := opens.Load(); count != 2 {
+ 		t.Fatalf("old worker cleanup removed the replacement's active stream: %d opens", count)
+ 	}
+@@ -339,7 +348,10 @@ func TestCNPGLogsFollowCompletedPreviousRunIsBoundToPodUID(t *testing.T) {
+ 	target, inventory := cnpgFollowTarget(t, client, pod)
+ 	discovery := make(chan struct{}, 4)
+ 	target.reader.Observations.DynamicList = func(context.Context, *k8s.ResourceCache, string, string, string) ([]*unstructured.Unstructured, error) {
+-		discovery <- struct{}{}
++		select {
++		case discovery <- struct{}{}:
++		default:
++		}
+ 		return []*unstructured.Unstructured{target.cluster}, nil
+ 	}
+ 	events, _ := cnpgFollowEvents(t, target, LogQuery{Container: "postgres", TailLines: 17}, nil)
+@@ -470,9 +482,23 @@ func TestCNPGLogsFollowQueuedOldLinesDoNotClearReplacementNotice(t *testing.T) {
+ 	}
+ 	pod := cnpgFollowPod("old")
+ 	target, inventory := cnpgFollowTarget(t, client, pod)
+-	var discovering atomic.Bool
++	replacement := pod.DeepCopy()
++	replacement.UID = "new"
++	replacement.Labels["cnpg.io/instanceRole"] = "replica"
++	// The follow loop also delivers the first line, so rediscovery holds it only
++	// after that. Replacing the Pod here keeps any other rediscovery from seeing it.
++	var firstLineSeen, held atomic.Bool
+ 	target.reader.Observations.DynamicList = func(ctx context.Context, _ *k8s.ResourceCache, _, _, _ string) ([]*unstructured.Unstructured, error) {
+-		if discovering.CompareAndSwap(false, true) {
++		if firstLineSeen.Load() && held.CompareAndSwap(false, true) {
++			if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(ctx, replacement, metav1.UpdateOptions{}); err != nil {
++				return nil, err
++			}
++			for ctx.Err() == nil {
++				if current, err := target.cache.Pods().Pods(pod.Namespace).Get(pod.Name); err == nil && current.UID == "new" {
++					break
++				}
++				time.Sleep(time.Millisecond)
++			}
+ 			close(produce)
+ 			select {
+ 			case <-queued:
+@@ -492,12 +518,7 @@ func TestCNPGLogsFollowQueuedOldLinesDoNotClearReplacementNotice(t *testing.T) {
+ 		}
+ 	})
+ 	waitCNPGLogEvent(t, events, func(event cnpgLogEvent) bool { return event.kind == "log" })
+-	replacement := pod.DeepCopy()
+-	replacement.UID = "new"
+-	replacement.Labels["cnpg.io/instanceRole"] = "replica"
+-	if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(context.Background(), replacement, metav1.UpdateOptions{}); err != nil {
+-		t.Fatal(err)
+-	}
++	firstLineSeen.Store(true)
+ 	seenNotice, oldAfterNotice := false, false
+ 	last := waitCNPGLogEvent(t, events, func(event cnpgLogEvent) bool {
+ 		if event.kind == "notice" {
+```
+
+**File**: `internal/cnpg/main_test.go` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++package cnpg
++
++import (
++	"os"
++	"testing"
++	"time"
++)
++
++// Log-follow tests run in parallel and each waits for at least one instance
++// rediscovery, so the interval is shortened once, before any of them starts.
++func TestMain(m *testing.M) {
++	SetTestLogDiscoveryInterval(time.Second)
++	os.Exit(m.Run())
++}
+```
+
+**File**: `internal/helm/client_test.go` (modified, +2/-13)
+```diff
+@@ -13,6 +13,7 @@ import (
+ 	"net/http/httptest"
+ 	"os"
+ 	"path/filepath"
++	"slices"
+ 	"sort"
+ 	"strings"
+ 	"testing"
+@@ -1709,23 +1710,11 @@ func TestListManifestResourcesAcrossNamespacesHonorsCancellationBetweenNamespace
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	cancel()
+ 	resources, unavailable, refused, parseErrors, err := (&Client{}).ListManifestResourcesAcrossNamespaces(ctx, []string{"default"}, nil)
+-	if !errors.Is(err, context.Canceled) || len(resources) != 0 || !equalStringSlices(unavailable, []string{"default"}) || len(refused) != 0 || parseErrors != 0 {
++	if !errors.Is(err, context.Canceled) || len(resources) != 0 || !slices.Equal(unavailable, []string{"default"}) || len(refused) != 0 || parseErrors != 0 {
+ 		t.Fatalf("canceled collection = resources=%v unavailable=%v parseErrors=%d err=%v", resources, unavailable, parseErrors, err)
+ 	}
+ }
+ 
+-func equalStringSlices(a, b []string) bool {
+-	if len(a) != len(b) {
+-		return false
+-	}
+-	for i := range a {
+-		if a[i] != b[i] {
+-			return false
+-		}
+-	}
+-	return true
+-}
+-
+ // Helm lets one vendored subchart body satisfy several dependency declarations
+ // that differ only by alias: charts/redis is present once, and Chart.yaml names
+ // it twice under two aliases. chartutil.ProcessDependencies clones the body per
+```
+
+---
+
+### Incident Patch 3: `9d3b1da3` (2027-01-01)
+**Commit Message**: Small readability fixes on the investigation page (#3682)
+
+Small, independent fixes to the AI investigation page. Each fix has its
+own commit or commits; a follow-up commit starts with the name of the
+fix it belongs to, so any fix can be dropped.
+
+- **Unlinked finding.** When the agent says healthy and Radar has an
+adverse finding it can't match to an explanation, the notice now sits
+right under the answer and says what to check. It is still visible
+without expanding. When the agent itself calls a finding a cause or
+symptom and still says healthy, the warning stays above the answer.
+- **View the card.** When one call returned several findings, the link
+opened the call's main card. It now opens the finding the notice is
+about, under Captured results.
+- **Warning text.** Warning text uses the `warning-text` token, which is
+readable in light mode.
+- **What Radar couldn't read.** "managedBy: Radar left out part of the
+resource context (rbac denied)" becomes "Permission needed to read: what
+manages this resource". Every field path Radar can leave out has its own
+name, and a Go test and a web test share one list of them, so a new path
+without a name fails. Fields missing for the same rea
+
+**File**: `docs/mcp.md` (modified, +1/-1)
+```diff
+@@ -904,7 +904,7 @@ The investigation's final JSON also carries the agent's case: `evidence` (up to
+ 
+ **The example investigation.** Until someone has an investigation of their own, the investigations panel's empty state and the agent setup step link to a bundled example: a finished run recorded on a test cluster (an Argo CD-managed Deployment whose image was edited outside Git to a tag that does not exist), with its identifying values replaced. It opens at the reserved run id `example` (`/investigations/example`, or `?ai-run=example` in the drawer) and replays from the frontend bundle through the same view as a saved run, so it needs no server, endpoint or agent and renders the same against any Radar a host embeds. It is labelled as a sample and is read-only: no follow-up, Apply, status check, explanation, re-run, copy or continue-in-agent, and its evidence cards do not open resources, because those resources are not in the viewer's cluster. The transcript lives in `web/src/components/diagnose/exampleInvestigation.events.json`; its test rejects the values it was recorded with and checks that every citation still lands on a card.
+ 
+-**The story contract.** The last fenced `json` block in the reply that carries a verdict field (`summary`, `root_cause`, `healthy`, `inconclusive`, `steps`, `evidence` or `remediation`) is the verdict and a divider, so a patch or spec quoted in a `json` fence inside the story is never mistaken for it: prose after it is the story (`report`), prose before it the agent's evidence ledger (`notes`, kept in Activity and never shown in Findings); a reply with nothing after the block keeps the older shape, where the prose before it is the story. A block that fails to parse only because quotes inside a string value were left unescaped (`"the "api" Service"`) is repaired once, escaping quotes inside a value that pair the way quotes do in prose (an opening one with text right after it and no letter, digit or JSON punctuation before it, a closing one with text right before it and no letter or digit after it), so a missing comma between entries, or a quote beside a JSON comma or colon, is refused rather than merged; the repair counts only when the result parses and carries a verdict field, so any other malformed block still yields no verdict. The story may place a Radar result with `[[radar:evidence=N]]` alone on a line — N is the 0-based index into `evidence` — or mention it inline, which places the card under that paragraph when no own-line marker places it and otherwise references the placed card (with an arrow saying where it is); `[[radar:evidence=N|compact]]` places the card with its header and role label, without the agent's note; log cards also retain the last two selected log lines, and metrics cards their chart, folded unless it is the cause or the symptom. Each evidence item may carry a `gap`: the agent's own statement of what that result does not cover, rendered under its note. Only a result that returned data can be cited: a call that errored, was denied, or was truncated leaves its item `unlinked`. An inline mention past the placement cap renders as a chip that reveals the card under Captured results. Findings renders the placed result's card at that position from Radar's own record; the agent never authors a card. A marker inside a code span (which may run across lines within a paragraph), a code block, an indented code line or a blockquote is literal text. The ledger's own form, `[[radar:evidence-ref=ev_…]]`, is not a placement: the parser rewrites one that names a cited item to its index, strips any marker from `summary` and `root_cause`, and the renderer shows an unresolvable one as a citation Radar cannot identify rather than as text. At most 6 results are placed; later placements become references; a marker Radar cannot resolve renders a visible note at the sentence rather than vanishing, naming why: "unknown citation" (no such item), "unverified" (the server could not bind its ref) or "unclear citation" (bound, but it matches no single result), with the full reason on hover. The caps are the shape of the page and nothing else: at most 8 evidence items, 5 ruled-out hypotheses, 6 steps, 3 unresolved items and 3 root-cause refs, with a 180-rune headline cut at a sentence boundary; no other text is ever cut; a steps, unresolved or ruled-out list that ran past its cap reports the valid entries it lost in `omittedEntries`, evidence losses stay in `unlinkedEvidence`, and more than three root-cause refs still invalidate that set. The verdict adds `summary` (the one-sentence takeaway, ≤ 180 runes, clamped at a sentence boundary; `root_cause` is the two-or-three-sentence paragraph under it), `certainty` (`established` | `likely` | `suspected`, rendered as the agent's word, never a Radar mark), `unresolved` (≤ 3 items, listed under *Still open*, followed by any read Radar could not complete and, on a healthy verdict, each adverse Radar card the agent explained with its note; Radar
+```
+
+**File**: `pkg/resourcecontext/omitted_fields_test.go` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++package resourcecontext
++
++import (
++	"encoding/json"
++	"os"
++	"path/filepath"
++	"regexp"
++	"slices"
++	"strings"
++	"testing"
++)
++
++// The investigation page names every path in testdata/omitted_fields.json, and
++// its own test reads that file, so a path added here without a name fails there.
++func TestOmittedFieldsFixtureListsEveryPath(t *testing.T) {
++	files, err := filepath.Glob("*.go")
++	if err != nil {
++		t.Fatal(err)
++	}
++	// A path is the argument before the tracker, the tracker's own first
++	// argument, or a value in addRelationshipOmissions' table.
++	passed := regexp.MustCompile(`"([\w.]+)",\s*(?:omitted|pending)\)|\b(?:omitted|pending)\.add\("([\w.]+)"`)
++	table := regexp.MustCompile(`"\w+":\s*\{("[^}]+")\}`)
++	var found []string
++	for _, file := range files {
++		if strings.HasSuffix(file, "_test.go") {
++			continue
++		}
++		source, err := os.ReadFile(file)
++		if err != nil {
++			t.Fatal(err)
++		}
++		for _, match := range passed.FindAllStringSubmatch(string(source), -1) {
++			found = append(found, match[1]+match[2])
++		}
++		if file != "relationships.go" {
++			continue
++		}
++		for _, match := range table.FindAllStringSubmatch(string(source), -1) {
++			var names []string
++			if err := json.Unmarshal([]byte("["+match[1]+"]"), &names); err != nil {
++				t.Fatal(err)
++			}
++			found = append(found, names...)
++		}
++	}
++	slices.Sort(found)
++	found = slices.Compact(found)
++
++	raw, err := os.ReadFile("testdata/omitted_fields.json")
++	if err != nil {
++		t.Fatal(err)
++	}
++	var listed []string
++	if err := json.Unmarshal(raw, &listed); err != nil {
++		t.Fatal(err)
++	}
++	if !slices.Equal(found, listed) {
++		t.Errorf("testdata/omitted_fields.json is out of step\nsource: %q\nlisted: %q", found, listed)
++	}
++}
+```
+
+**File**: `pkg/resourcecontext/testdata/omitted_fields.json` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++[
++  "appReferences.removedServiceEnv",
++  "appReferences.serviceEnv",
++  "appReferences.staleSecretEnv",
++  "autoInstrumentation.openTelemetry",
++  "backends",
++  "children",
++  "cronJobSummary.activeJobs",
++  "cronJobSummary.containerCompletionSplit",
++  "dependencies",
++  "dependents",
++  "exposedBy",
++  "exposes",
++  "healthChecks",
++  "ingressSummary.backendServices",
++  "ingressSummary.tlsSecrets",
++  "jobSummary.containerCompletionSplit",
++  "managedBy",
++  "monitorTargets",
++  "monitors",
++  "owner",
++  "policySummary.kyverno",
++  "protects",
++  "referencedBy",
++  "reflection",
++  "reflection.mirrors",
++  "reflection.source",
++  "ruleReferences",
++  "ruleReferrers",
++  "runsOn",
++  "scaledBy",
++  "scaledBy.managedBy",
++  "scheduling.observations.gates.ref",
++  "scheduling.observations.kueue.concurrentAdmission.parentRef",
++  "scheduling.observations.kueue.podSetAssignments.resources.flavorRef",
++  "scheduling.observations.queues.ref",
++  "scheduling.observations.subject",
++  "selectedBy",
++  "serviceAccountSummary.imagePullSecrets",
++  "serviceAccountSummary.secretRefs",
++  "serviceSummary.selectedPods",
++  "serviceSummary.workloads",
++  "stagedPolicies",
++  "uses",
++  "uses.configMaps",
++  "uses.pvcs",
++  "uses.secrets",
++  "uses.serviceAccount"
++]
+```
+
+**File**: `web/src/components/diagnose/ActivityTurn.tsx` (modified, +34/-5)
+```diff
+@@ -191,7 +191,7 @@ export function appendThinking(
+     if (last?.kind === "thinking" && !(beginsBeat && priorBeatComplete)) {
+       next[next.length - 1] = {
+         ...last,
+-        text: (last.text + block).slice(-4000),
++        text: last.text + block,
+         animate: last.animate === true || animate,
+       };
+       continue;
+@@ -443,9 +443,37 @@ function QuestionBubble({ text, actor }: { text: string; actor?: string }) {
+   );
+ }
+ 
++// ToolSearch is the agent CLI loading its own tool definitions, not a step of
++// the investigation. A failed one stays: it can explain missing tool calls.
++export function visibleTimeline(items: TimelineItem[]): TimelineItem[] {
++  return items.filter(
++    (item) =>
++      item.kind !== "tool" ||
++      item.tool !== "ToolSearch" ||
++      item.isError === true,
++  );
++}
++
++/** What the Findings status line says about a running turn. */
++export function timelineProgress(items: TimelineItem[]) {
++  const visible = visibleTimeline(items);
++  const calls = visible.filter((item) => item.kind === "tool");
++  // A hidden step still counts as activity, so without this the line would
++  // name the call before it as if it had just run.
++  const onHiddenStep = items.at(-1) !== visible.at(-1);
++  return {
++    calls: calls.length,
++    lastTool:
++      [...calls].reverse().find((call) => call.status === "running") ??
++      (onHiddenStep ? undefined : calls.at(-1)),
++    onHiddenStep,
++    reasoning: !onHiddenStep && visible.at(-1)?.kind === "thinking",
++  };
++}
++
+ export function Timeline({
+   progress,
+-  items,
++  items: recorded,
+   running,
+   applyMode,
+   followup,
+@@ -472,6 +500,7 @@ export function Timeline({
+     excerpt?: InvestigationSourceExcerpt;
+   };
+ }) {
++  const items = visibleTimeline(recorded);
+   const heading = applyMode
+     ? "Applying fix"
+     : followup
+@@ -543,7 +572,7 @@ export function Timeline({
+               key={i}
+               text={it.text}
+               animate={it.animate !== false}
+-              live={running && i === items.length - 1}
++              live={running && it === recorded.at(-1)}
+             />
+           );
+         }
+@@ -1075,7 +1104,7 @@ function PayloadBlock({
+         )}
+       </pre>
+       {truncated && (
+-        <div className="mt-0.5 text-[10px] text-amber-500">
++        <div className="mt-0.5 text-[10px] text-warning-text">
+           Capped at 32 KB — partial output.
+         </div>
+       )}
+@@ -1152,7 +1181,7 @@ function ToolResultDialog({
+             {title}
+           </div>
+           {truncated && (
+-            <div className="text-[11px] text-amber-500">
++            <div className="text-[11px] text-warning-text">
+               Capped at 32 KB — partial output.
+             </div>
+           )}
+```
+
+**File**: `web/src/components/diagnose/AnalysisStory.test.tsx` (modified, +86/-6)
+```diff
+@@ -43,7 +43,6 @@ describe("resolveStoryPlacements", () => {
+     expect(story.byIndex.get(0)?.kind).toBe("placed");
+     expect(story.byIndex.get(1)?.kind).toBe("reference");
+     expect(story.placedCount).toBe(1);
+-    expect(story.lostItems).toBe(0);
+   });
+ 
+   it("renders one card for a repeated block marker and keeps the paragraph when nothing places", () => {
+@@ -241,7 +240,7 @@ describe("resolveStoryPlacements", () => {
+     expect(ownLine).not.toContain('data-story-ref-direction="up"');
+   });
+ 
+-  it("caps placed cards and reports every distinct lost item once", () => {
++  it("caps placed cards and says why each lost item is lost", () => {
+     const markers = Array.from(
+       { length: 8 },
+       (_, i) => `[[radar:evidence=${i}]]`,
+@@ -256,8 +255,8 @@ describe("resolveStoryPlacements", () => {
+       "[[radar:evidence=3]]\n\nx [[radar:evidence=3]] [[radar:evidence=4]]",
+       resolver({ 3: "unlinked", 4: "unplaced" }),
+     );
+-    expect(lost.lostItems).toBe(2);
+     expect(lost.byIndex.get(3)).toEqual({ kind: "lost", reason: "unlinked" });
++    expect(lost.byIndex.get(4)).toEqual({ kind: "lost", reason: "unplaced" });
+   });
+ });
+ 
+@@ -283,14 +282,14 @@ describe("AnalysisStory", () => {
+       />,
+     );
+ 
+-  it("previews the paragraph before the first placed card plus that card, compact, and nothing after", () => {
++  it("previews from the first paragraph through an early card, compact, and nothing after", () => {
+     const html = render(
+       "Intro paragraph.\n\nThe container dies on start.\n\n[[radar:evidence=0]]\n\nThen a second thought.\n\n[[radar:evidence=1]]",
+     );
+     expect(html).toContain("The container dies on start.");
+     expect(html).toContain('data-placed="story-group-crash"');
+     expect(html).toContain('data-compact="1"');
+-    expect(html).not.toContain("Intro paragraph.");
++    expect(html).toContain("Intro paragraph.");
+     // The paragraph behind the fold shows only as the faded, aria-hidden teaser.
+     expect(html).toContain("data-story-teaser");
+     expect(html.split("Then a second thought.").length).toBe(2);
+@@ -299,6 +298,27 @@ describe("AnalysisStory", () => {
+     expect(html).toContain('data-story-open="false"');
+   });
+ 
++  it("previews only the opening paragraph when the first card comes late", () => {
++    const html = render(
++      "## What happened\n\nOpening.\n\nSecond.\n\nThird.\n\n[[radar:evidence=0]]\n\nLast.",
++    );
++    expect(html).toContain("What happened");
++    expect(html).toContain("Opening.");
++    expect(html).toContain("Second.");
++    expect(html).toContain("data-story-teaser");
++    expect(html).not.toContain("Third.");
++    expect(html).not.toContain("story-group-crash");
++    expect(html).toContain("Expand");
++  });
++
++  it("does not count headings toward an early card", () => {
++    const html = render(
++      "## What happened\n\nOpening.\n\n## Why\n\nSecond.\n\n[[radar:evidence=0]]\n\nLast.",
++    );
++    expect(html).toContain("Second.");
++    expect(html).toContain("story-group-crash");
++  });
++
+   it("opens to the whole story with full cards, reference chips and visible lost support", () => {
+     const html = render(
+       "Intro.\n\n[[radar:evidence=0]]\n\nSee [[radar:evidence=0]] and [[radar:evidence=2]].",
+@@ -308,10 +328,70 @@ describe("AnalysisStory", () => {
+     expect(html).toContain('data-compact="0"');
+     expect(html).toContain("Show Card crash");
+     expect(html).toContain('data-story-lost-support="unlinked"');
+-    expect(html).toContain("1 cited result could not be shown here.");
+     expect(html).toContain("Collapse");
+   });
+ 
++  it("marks a failed citation in the faded paragraph too", () => {
++    const html = render(
++      "Intro.\n\n[[radar:evidence=0]]\n\nIt is safe [[radar:evidence=2]].\n\nMore.",
++    );
++    expect(html).toContain("data-story-teaser");
++    expect(html).toContain('data-story-lost-support="unlinked"');
++  });
++
++  it("says on the fold how many results it hides and that a citation failed", () => {
++    const report =
++      "Intro.\n\n[[radar:evidence=0]]\n\nSecond.\n\n[[radar:evidence=1]]\n\nIt is safe [[radar:evidence=2]].";
++    const folded = render(report);
++    expect(folded).toContain("· 1 more result<");
++    expect(folded).toContain("Some citations unverified");
++    const open = render(report, true);
++    expect(open).not.toContain("· 1 more result<");
++    expect(open).not.toContain("Some citations unverified");
++  });
++
++  it("counts results that have no card on their own, one per call", () => {
++    const nocard = {
++      kind: "nocard" as const,
++      sourceId: "search",
++      label: "Search results",
++    };
++    const fold = (report: string) =>
++      renderToStaticMarkup(
++        <AnalysisStory
++          placements={resolveStoryPlacements(
++            report,
++            resolver({ 0: target(0, "a"), 1: nocard, 2: nocard }),
++          )}
++          renderPlacement={() => null}
++          onReveal={vi.fn()}
++        />,
++      );
++    const late = fo
+```
+
+**File**: `web/src/components/diagnose/AnalysisStory.tsx` (modified, +75/-62)
+```diff
+@@ -17,15 +17,14 @@ import {
+ 
+ /**
+  * Why a placement could not render. Each is shown at the sentence it belongs
+- * to — a vanished marker would leave the assertion standing with no sign that
+- * its support failed — and counted once per evidence item, however many
+- * markers point at it.
++ * to: a vanished marker would leave the assertion standing with no sign that
++ * its support failed.
+  */
+ export type StoryPlacementLoss =
+   | "invalid" // no such index, or not a number Radar recognises
+   | "unlinked" // the server could not bind the item's ref
+   | "unplaced" // bound, but resolves to no single observation
+-  | { kind: "nocard"; sourceId: string }; // bound, but Radar renders no card for that call
++  | { kind: "nocard"; sourceId: string; label: string }; // bound, but Radar renders no card for that call
+ 
+ export interface StoryPlacementTarget {
+   item: InvestigationCaseItem;
+@@ -56,7 +55,6 @@ export interface StoryPlacements {
+   byIndex: Map<number, StoryPlacementResolution>;
+   placedAt: Map<number, number>;
+   placedCount: number;
+-  lostItems: number;
+ }
+ 
+ export function resolveStoryPlacements(
+@@ -69,7 +67,6 @@ export function resolveStoryPlacements(
+   // The segment position that renders each placed index's card; a repeated
+   // marker for the same index is a reference back to it, not a second card.
+   const placedAt = new Map<number, number>();
+-  const lostIndexes = new Set<number>();
+   let placedCount = 0;
+   // A marker on its own line places its card there. A marker inside a
+   // sentence places the card under that paragraph when nothing else does:
+@@ -88,7 +85,6 @@ export function resolveStoryPlacements(
+     const resolved = resolveItem(index);
+     if (isLoss(resolved)) {
+       byIndex.set(index, { kind: "lost", reason: resolved });
+-      lostIndexes.add(index);
+       return undefined;
+     }
+     byIndex.set(index, { kind: "reference", target: resolved });
+@@ -182,7 +178,6 @@ export function resolveStoryPlacements(
+     byIndex,
+     placedAt,
+     placedCount,
+-    lostItems: lostIndexes.size,
+   };
+ }
+ 
+@@ -242,6 +237,7 @@ function LostSupport({
+   onViewSource?: (sourceId: string) => void;
+ }) {
+   if (typeof reason !== "string") {
++    const text = `${reason.label} in Activity`;
+     return (
+       // A result with no card is not a loss the reader must weigh; the
+       // sentence above already makes its claim. One quiet link to the raw
+@@ -258,10 +254,10 @@ function LostSupport({
+             onClick={() => onViewSource(reason.sourceId)}
+             className="hover:text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+           >
+-            Result in Activity
++            {text}
+           </button>
+         ) : (
+-          "Result in Activity"
++          text
+         )}
+       </span>
+     );
+@@ -309,6 +305,10 @@ function ReferenceChip({
+   );
+ }
+ 
++// A card further down than this would push the next steps off the screen.
++const MAX_PREVIEW_PARAGRAPHS = 2;
++const HEADING_ONLY_RE = /^ {0,3}#{1,6}[ \t][^\n]*$/;
++
+ const STORY_PROSE_CLASS =
+   "text-sm leading-relaxed text-theme-text-primary [overflow-wrap:anywhere] [&_code]:font-normal [&_h2]:mb-1 [&_h2]:mt-3 [&_h2]:text-xs [&_h2]:font-semibold [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-theme-text-tertiary [&_h3]:text-sm [&_li]:text-theme-text-primary [&_p]:my-1.5 [&_p]:text-theme-text-primary [&_p:first-child]:mt-0 [&_p:last-child]:mb-0";
+ 
+@@ -317,11 +317,12 @@ const STORY_PROSE_CLASS =
+  * prose is the agent's; every placed card is rendered by the host from Radar's
+  * record, so a reader checks each sentence against the fact beneath it.
+  *
+- * Collapsed by default to a bounded preview: the paragraph before the first
+- * placed card, line-clamped, plus that card in compact form — never a sliced
+- * card, and never more than the agent's prose decides. The fold bounds the
+- * scroll to the next steps below it; it does not decide what matters, which is
+- * why the summary and the unresolved list live above it.
++ * Collapsed by default to a bounded preview that starts where the story
++ * starts: the paragraphs up to the first placed card, line-clamped, plus that
++ * card in compact form when it comes early, otherwise the opening paragraph
++ * alone. The fold bounds the scroll to the next steps below it; it does not
++ * decide what matters, which is why the summary and the unresolved list live
++ * above it.
+  */
+ export function AnalysisStory({
+   placements: story,
+@@ -364,31 +365,21 @@ export function AnalysisStory({
+       segment.kind === "placement" &&
+       story.byIndex.get(segment.index)?.kind === "placed",
+   );
+-  // The preview is the prose immediately before the first placed card plus
+-  // that card; with nothing placed, the first prose block. Everything else
+-  // is what "Expand" reveals.
+-  const firstProseAt = story.segments.findIndex(
+-    (segment) => segment.kind === "prose",
+-  );
+-  // With nothing placed, the preview is 
+```
+
+**File**: `web/src/components/diagnose/ApplyDialog.tsx` (modified, +3/-3)
+```diff
+@@ -238,10 +238,10 @@ export function ApplyOutcomeCard({
+     ? "text-emerald-500"
+     : failed
+       ? "text-red-400"
+-      : "text-amber-400";
++      : "text-warning-text";
+   const buttonClass = confirmed
+     ? "border-emerald-500/40 text-emerald-500 hover:bg-emerald-500/10"
+-    : "border-amber-500/40 text-amber-400 hover:bg-amber-500/10";
++    : "border-amber-500/40 text-warning-text hover:bg-amber-500/10";
+   const provenance = confirmed
+     ? error
+       ? "Radar confirmed the change — the agent report is incomplete"
+@@ -269,7 +269,7 @@ export function ApplyOutcomeCard({
+           {detail || fallbackDetail}
+         </AIMarkdown>
+         {!confirmed && !failed && (
+-          <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-amber-300">
++          <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-warning-text">
+             <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+             <span>
+               Check the current state before trying to apply this change again.
+```
+
+**File**: `web/src/components/diagnose/AssessmentCard.tsx` (modified, +49/-38)
+```diff
+@@ -99,7 +99,7 @@ export function ResultCard({
+   assessmentRoutineLimits?: string[];
+   assessmentCopy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+   healthSignals?: InvestigationHealthSignal[];
+-  onRevealSource?: (sourceId: string) => void;
++  onRevealSource?: (sourceId: string, groupId?: string) => void;
+   onCheckStatus?: () => void;
+   animate?: boolean;
+   /** Additional navigation placed in the assessment action row. */
+@@ -311,6 +311,7 @@ function AssessmentHeadline({
+   routineLimits = [],
+   signals,
+   flags,
++  notice,
+   copy,
+ }: {
+   diagnosis: Diagnosis;
+@@ -322,13 +323,15 @@ function AssessmentHeadline({
+   routineLimits?: string[];
+   /** Adverse Radar cards the agent explained, with its position; first in Still open. */
+   signals?: { text: string; onReveal?: () => void }[];
+-  /** Adverse Radar cards nothing explains; shown above a healthy verdict, copied with it. */
++  /** Adverse Radar cards nothing explains; shown with a healthy verdict, copied with it. */
+   flags?: string[];
++  /** Radar findings the reader should check against the answer, right under it. */
++  notice?: ReactNode;
+   /** Context and receipts for the channel copy. */
+   copy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+ }) {
+   const summary = diagnosis.summary?.trim();
+-  if (!summary) return null;
++  if (!summary) return notice ?? null;
+   // One block for everything that qualifies the answer: what the agent left
+   // open and what Radar could not read. The rest of the page states the
+   // answer; this is the only place it argues with itself.
+@@ -389,6 +392,7 @@ function AssessmentHeadline({
+           {diagnosis.rootCause}
+         </AIMarkdown>
+       ) : null}
++      {notice}
+       {stillOpen ? (
+         <div
+           data-assessment-unresolved
+@@ -1324,7 +1328,7 @@ function healthFlagSentence(flag: {
+ }): string {
+   return flag.status === "contradiction"
+     ? `The agent calls ${flag.title} a ${flag.role} and still reports healthy`
+-    : `Radar flagged ${flag.title} · no explanation is linked to it`;
++    : `Radar also flagged ${flag.title} · check that the answer covers it`;
+ }
+ 
+ export function AllClearCard({
+@@ -1363,7 +1367,7 @@ export function AllClearCard({
+   assessmentCopy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+   /** Adverse Radar cards with the agent's position on each (story shape). */
+   healthSignals?: InvestigationHealthSignal[];
+-  onRevealSource?: (sourceId: string) => void;
++  onRevealSource?: (sourceId: string, groupId?: string) => void;
+ }) {
+   const storyShape = diagnosisHasStoryShape(diagnosis);
+   const report =
+@@ -1384,13 +1388,43 @@ export function AllClearCard({
+   const unexplainedConflict = evidenceConflict && !explained;
+   // Story shape: the summary and the certainty word are the verdict; adverse
+   // Radar cards the agent explained become lines in Still open, and only a
+-  // card the agent's verdict never addressed (or contradicts) keeps a header
+-  // that names it — so the reader knows exactly how it relates to the answer.
++  // card the agent's verdict never addressed (or contradicts) keeps a notice
++  // that names it. A contradiction undercuts the answer, so it comes first; an
++  // unaddressed card often just means the agent cited nothing, so it follows.
+   const signals = healthSignals ?? [];
+   const flagged = signals.filter(
+     (signal) =>
+       signal.status === "unaddressed" || signal.status === "contradiction",
+   );
++  const renderFlag = (flag: InvestigationHealthSignal) => (
++    <div
++      key={`${flag.groupId ?? flag.title}-${flag.status}`}
++      data-health-flag={flag.status}
++      className="rounded-md border border-amber-500/40 bg-amber-500/5 px-2.5 py-2 text-xs text-theme-text-primary"
++    >
++      <div className="flex items-center gap-1.5 font-semibold text-warning-text">
++        <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
++        {healthFlagSentence(flag)}
++      </div>
++      <p className="mt-1 text-theme-text-secondary">
++        {flag.status === "contradiction"
++          ? "Read the card before treating this as an all-clear."
++          : "Radar couldn't tell whether the agent explained it. If not, this isn't an all-clear."}
++        {flag.sourceId && onRevealSource ? (
++          <>
++            {" "}
++            <button
++              type="button"
++              onClick={() => onRevealSource(flag.sourceId!, flag.groupId)}
++              className="font-medium text-accent-text hover:underline"
++            >
++              View the card
++            </button>
++          </>
++        ) : null}
++      </p>
++    </div>
++  );
+   const stillOpenSignals = signals
+     .filter(
+       (signal) => signal.status === "explained" || signal.status === "related",
+@@ -1402,7 +1436,7 @@ export function AllClearCard({
+           : `Radar flagged ${signal.title} · the agent reads it as related, but not what matters here: ${signal.claim}`,
+       onReveal:
+         signal.sourceId && onRevealSource
+-      
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3536** (2026-12-28): refactor(pkg): extract pkg/redaction and pkg/logs out of pkg/ai/context (@nadaverell)
-- **PR #3535** (2026-12-28): Link objects and Helm releases to the Sveltos profile on another cluster (@nadaverell)
-- **PR #3533** (2026-12-28): Split the hardening grants table by who holds each grant (@nadaverell)
-- **PR #3532** (2026-12-27): Remove make docker-push and make docker-multiarch (@nadaverell)
-- **PR #3531** (2026-12-27): Remove local publishing from make release and pin the Krew image by digest (@nadaverell)
-- **PR #3530** (2026-12-27): Avoid copying RayService deployment trees when building serving summaries (@1akashkalita)
+- **PR #3727** (2027-01-02): deps(npm): bump 13 npm packages, keep jsdom at 31.0.1 (@nadaverell)
+- **PR #3722** (2027-01-01): Make the sidebar collapse smooth (@nadaverell)
+- **PR #3721** (2027-01-01): Require an elkjs that works inside a web worker (@nadaverell)
+- **PR #3720** (2027-01-01): Fail CI on native <details> and literal smooth scrolls (@nadaverell)
+- **PR #3719** (2027-01-01): Count an AI run's approval only for what its card names (@nadaverell)
+- **PR #3718** (2027-01-01): Stop Home and the sidebar calling complete counts incomplete (@nadaverell)
 
 ---
 
@@ -3048,45 +3409,33 @@ existing `0 1,13 * * 0` test already say a list or a range is
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. logs): harden Log Viewer severity detection, logfmt badge parity, and worker tra
+## X. Require an elkjs that works inside a web worker
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `916be9e7`: logs): harden Log Viewer severity detection, logfmt badge parity, and worker traceback grouping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `677283e3`: Require an elkjs that works inside a web worker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/logs/StructuredLogLine.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import { detectLevel } from '../../utils/log-level'
-
-  it.each([
-    { line: 'level=40 levelname=ERROR msg="startup failed"', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'severity=17 severityText=ERROR msg="cannot open WAL"', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'ts=now severity=error level=info msg="failed"', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'level=INFO msg="client log level set" level=error', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'ts=now level=error, severity=info msg="failed"', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'ts=now host=svc-error:8080 level=info msg="connected"', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'ts=now msg=Error: level=info', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'ts=now msg=[log] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'ts=now msg=[INFO] level=error', wantLevel: 'error', wantBadge: 'ERROR' },
-    { line: 'ts=now msg=java.lang.IllegalStateException: level=info', wantLevel: 'info', wantBadge: 'INFO' },
-    { line: 'ts=now level=info "upstream level=error ok" status=200', wantLevel: 'info', wantBadge: 'INFO' },
-  ])('matches detectLevel 
+        "elkjs": ">=0.12.1",
+        "elkjs": ">=0.12.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "elkjs": ">=0.9.0",
+        "elkjs": ">=0.9.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `916be9e7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `677283e3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

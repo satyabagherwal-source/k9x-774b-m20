@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T18:17:39.140Z",
+  "last_updated": "2027-01-02T18:32:21.294Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "8f26df5a8b14cb0e065869bbe4c7a87c9c9feaae9845be53b80f054c595b04e8",
-      "verified_at": "2027-01-02T17:32:13.691Z",
+      "content_hash": "3850a158ba287a406286e249569a3af7ee6e13ab9916b41c5c31e7b1f3a2b729",
+      "verified_at": "2027-01-02T18:32:21.294Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T17:32:13.691Z"
+      "last_updated": "2027-01-02T18:32:21.294Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5212,14 +5212,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "7e64bac34b699bb56a5e22ce087de7f5fac2f40062d70b3dc00f1666829204f2",
-      "verified_at": "2027-01-01T09:44:36.691Z",
+      "content_hash": "d39a732174e7a5e254cc8cb85105d688b4443a5997893e0d2ed0c60a65d0f575",
+      "verified_at": "2027-01-02T18:32:13.445Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T09:44:36.691Z"
+      "last_updated": "2027-01-02T18:32:13.445Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -23542,14 +23542,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ling-3-3-flash",
-      "content_hash": "e2044406de717d4396ecedffa21096df2a7d5ff555b5c3047edd16c17e1377e7",
-      "verified_at": "2026-12-25T21:06:14.972Z",
+      "content_hash": "8b02885dd1b769204d87e693e5d36e7852582febf426e41878b5e3c9126e27f0",
+      "verified_at": "2027-01-02T18:32:03.972Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-25T21:06:14.972Z"
+      "last_updated": "2027-01-02T18:32:03.972Z"
     },
     "authelia/authelia": {
       "repository": "authelia/authelia",

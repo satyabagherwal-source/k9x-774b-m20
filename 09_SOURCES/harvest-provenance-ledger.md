@@ -23688,3 +23688,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `efd3bd86` | Multi-dimensional audit evidence | 2027-01-02T18:03:57.969Z |
 | `learn-github-learningcircuit-local-deep-research` | `https://github.com/LearningCircuit/local-deep-research` | `cbeac730` | Multi-dimensional audit evidence | 2027-01-02T18:17:31.743Z |
 | `learn-github-owngoal-dev-trollfools` | `https://github.com/owngoal-dev/TrollFools` | `1f57f619` | Multi-dimensional audit evidence | 2027-01-02T18:17:39.131Z |
+| `learn-huggingface-inclusionai-ling-3-3-flash` | `https://huggingface.co/inclusionAI/Ling-3.3-flash` | `hf-inclusi` | Multi-dimensional audit evidence | 2027-01-02T18:32:03.963Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `b7abfa22` | Multi-dimensional audit evidence | 2027-01-02T18:32:13.436Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `492a6784` | Multi-dimensional audit evidence | 2027-01-02T18:32:21.284Z |

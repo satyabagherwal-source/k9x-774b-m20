@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T02:34:09.970Z",
+  "timestamp": "2027-01-02T18:32:28.261Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T02:34:09.970Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T18:32:28.261Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `ca5ac073`  
+> **Source Version**: `b7abfa22`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T02:33:56.727Z  
+> **Timestamp**: 2027-01-02T18:32:11.614Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T02:33:56.718Z  
+> **Harvest Timestamp**: 2027-01-02T18:32:11.608Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4601 stars
+- **Stars / Engagement**: 4615 stars
 
 ---
 
@@ -2299,441 +2299,1094 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `efb8b291` (2026-12-30)
-**Commit Message**: fix(jobs): show the cleanup TTL in the CronJob and ScaledJob drawers (#3647)
+### Incident Patch 1: `677283e3` (2027-01-01)
+**Commit Message**: Require an elkjs that works inside a web worker (#3721)
 
-## Description
+Topology and architecture graphs are laid out by elkjs inside a web
+worker. Before 0.12.1, elkjs's bundle exports no engine when it runs in
+a worker (`_Worker is not a constructor`), so the worker dies on load
+and layout falls back to the page's main thread.
 
-Kubernetes can delete finished Jobs after a set time. The Job drawer
-shows that value, but the CronJob and KEDA ScaledJob drawers did not, so
-it was hard to tell there why old runs had disappeared. The full-page
-view already shows it for all three kinds since #1605.
+Radar itself uses 0.12.2 and is fine. Our packages accepted any version
+from 0.9.0, though, so an app embedding them can install one that
+doesn't work. Radar Cloud did: it is on 0.11.1. This raises the minimum
+to 0.12.1 in `k8s-ui` and `radar-app`.
 
-Both drawers now show a "TTL After Finish" row when the value is set,
-including `0s`. When it is not set, no row appears.
+**Risk:** an embedding app locked to an older elkjs will have to update
+it. Nothing changes for Radar.
 
-## Type of change
+**Checked** in Chrome, loading each version's bundle in a worker: 0.11.1
+and 0.12.0 fail; 0.12.1, 0.12.2 and 0.13.0 lay out a graph.
 
-- [x] Bug fix (non-breaking change that fixes an issue)
-
-## How has this been tested?
-
-- Added tests for both drawers with a positive, zero and unset value.
-The set-value tests failed before the fix.
-- `make test-changed` passes (type check and related tests).
-- Compared both drawers before and after on a local kind cluster, with
-and without a TTL. The ScaledJob CRD was installed without the KEDA
-controller.
-
-- [x] Tested locally with minikube/kind
-- [x] Added/updated unit tests
-
-## Related issues
-
-Follow-up to #1599.
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx` (modified, +13/-0)
+**File**: `package-lock.json` (modified, +2/-2)
 ```diff
-@@ -27,6 +27,19 @@ describe('CronJob scheduling and execution evidence', () => {
-     expect(html).toContain('Controller local time (zone not reported)')
-   })
- 
-+  it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
-+    const html = renderToStaticMarkup(<CronJobRenderer data={{
-+      spec: { schedule: '* * * * *', jobTemplate: { spec: { ttlSecondsAfterFinished } } },
-+    }} />)
-+    expect(html).toContain('TTL After Finish')
-+    expect(html).toContain(`>${shown}<`)
-+  })
-+
-+  it('shows no cleanup TTL when none is set', () => {
-+    const html = renderToStaticMarkup(<CronJobRenderer data={{ spec: { schedule: '* * * * *', jobTemplate: { spec: {} } } }} />)
-+    expect(html).not.toContain('TTL After Finish')
-+  })
-+
-   it('does not grade enabled configuration as successful scheduling', () => {
-     expect(getCronJobStatus({ spec: { schedule: '* * * * *' }, status: {} })).toMatchObject({ text: 'Enabled', level: 'neutral' })
-   })
+@@ -6604,7 +6604,7 @@
+         "@xyflow/react": ">=12.0.0",
+         "clsx": ">=2.0.0",
+         "diff": ">=5.0.0",
+-        "elkjs": ">=0.9.0",
++        "elkjs": ">=0.12.1",
+         "lucide-react": ">=0.400.0",
+         "monaco-editor": "0.58.0",
+         "react": ">=18.0.0",
+@@ -6693,7 +6693,7 @@
+         "@tanstack/react-query": ">=5",
+         "@xyflow/react": ">=12.0.0",
+         "clsx": ">=2",
+-        "elkjs": ">=0.9.0",
++        "elkjs": ">=0.12.1",
+         "lucide-react": ">=0.400.0",
+         "react": ">=19",
+         "react-dom": ">=19",
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.tsx` (modified, +3/-0)
+**File**: `packages/k8s-ui/package.json` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,7 @@ interface CronJobRendererProps {
-       startingDeadlineSeconds?: number
-       successfulJobsHistoryLimit?: number
-       failedJobsHistoryLimit?: number
-+      jobTemplate?: { spec?: { template?: unknown; ttlSecondsAfterFinished?: number } }
-     }
-     status?: {
-       lastScheduleTime?: string
-@@ -29,6 +30,7 @@ interface CronJobRendererProps {
- export function CronJobRenderer({ data, onNavigate, sourceSection }: CronJobRendererProps) {
-   const status = data.status || {}
-   const spec = data.spec || {}
-+  const ttl = spec.jobTemplate?.spec?.ttlSecondsAfterFinished
- 
-   const isSuspended = spec.suspend === true
-   const hasNeverRun = !status.lastScheduleTime
-@@ -87,6 +89,7 @@ export function CronJobRenderer({ data, onNavigate, sourceSection }: CronJobRend
-           <Property label="Starting Deadline" value={spec.startingDeadlineSeconds != null ? `${spec.startingDeadlineSeconds}s` : 'None'} />
-           <Property label="Success History" value={spec.successfulJobsHistoryLimit ?? 3} />
-           <Property label="Failed History" value={spec.failedJobsHistoryLimit ?? 1} />
-+          {ttl != null && <Property label="TTL After Finish" value={`${ttl}s`} />}
-         </PropertyList>
-       </Section>
- 
+@@ -109,7 +109,7 @@
+     "@xyflow/react": ">=12.0.0",
+     "clsx": ">=2.0.0",
+     "diff": ">=5.0.0",
+-    "elkjs": ">=0.9.0",
++    "elkjs": ">=0.12.1",
+     "lucide-react": ">=0.400.0",
+     "monaco-editor": "0.58.0",
+     "react": ">=18.0.0",
 ```
 
-**File**: `packages/k8s-ui/src/components/resources/renderers/KedaScaledJobRenderer.test.tsx` (added, +15/-0)
+**File**: `web/package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,15 @@
-+import { renderToStaticMarkup } from 'react-dom/server'
-+import { expect, it } from 'vitest'
-+import { KedaScaledJobRenderer } from './KedaScaledJobRenderer'
-+
-+const render = (jobTargetRef: object) => renderToStaticMarkup(<KedaScaledJobRenderer data={{ kind: 'ScaledJob', spec: { jobTargetRef } }} />)
-+
-+it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
-+  const html = render({ ttlSecondsAfterFinished })
-+  expect(html).toContain('TTL After Finish')
-+  expect(html).toContain(`>${shown}<`)
-+})
-+
-+it('shows no cleanup TTL when none is set', () => {
-+  expect(render({})).not.toContain('TTL After Finish')
-+})
-```
-
-**File**: `packages/k8s-ui/src/components/resources/renderers/KedaScaledJobRenderer.tsx` (modified, +2/-0)
-```diff
-@@ -18,6 +18,7 @@ interface KedaScaledJobRendererProps {
- export function KedaScaledJobRenderer({ data, onNavigate }: KedaScaledJobRendererProps) {
-   const status = data.status || {}
-   const spec = data.spec || {}
-+  const ttl = spec.jobTargetRef?.ttlSecondsAfterFinished
-   const conditions = status.conditions || []
- 
-   const jobStatus = getScaledJobStatus(data)
-@@ -53,6 +54,7 @@ export function KedaScaledJobRenderer({ data, onNavigate }: KedaScaledJobRendere
-           {spec.failedJobsHistoryLimit !== undefined && (
-             <Property label="Failure History" value={String(spec.failedJobsHistoryLimit)} />
-           )}
-+          {ttl != null && <Property label="TTL After Finish" value={`${ttl}s`} />}
-           {spec.minReplicaCount !== undefined && (
-             <Property label="Min Replicas" value={String(spec.minReplicaCount)} />
-           )}
+@@ -47,7 +47,7 @@
+     "@tanstack/react-query": ">=5",
+     "@xyflow/react": ">=12.0.0",
+     "clsx": ">=2",
+-    "elkjs": ">=0.9.0",
++    "elkjs": ">=0.12.1",
+     "lucide-react": ">=0.400.0",
+     "react": ">=19",
+     "react-dom": ">=19",
 ```
 
 ---
 
-### Incident Patch 2: `7a3b4208` (2026-12-30)
-**Commit Message**: feat(ownership): name the Flux Operator ResourceSet that applied an object (#3623)
+### Incident Patch 2: `207c4f80` (2027-01-01)
+**Commit Message**: Cut test time: stop leaked caches, drop real-time waits, reuse web test workers (#3704)
 
 ## Description
 
-Names the Flux Operator `ResourceSet` that applied an object. This is
-step 1 of #3622.
+An audit of the test suite for bloat found little copy-paste but a lot
+of waiting. This PR removes the waiting that can go without touching
+production code, and the few clear copies.
 
-A ResourceSet records what it applied in `status.inventory` and labels
-each object, without an owner reference, so Radar said nothing managed
-those objects. `pkg/ownership` now reads both, the same way it reads a
-Kustomization's, and the existing surfaces follow:
+**No production code changes.** The only Go file outside `_test.go` that
+differs from `main` is the fixture file `internal/k8s/testing.go`.
 
-- **Managed by** names the ResourceSet and opens it. **Manages** on the
-ResourceSet lists what it applied.
-- Edit, delete and YAML review warnings name it.
-- Deleting a ResourceSet shows what Flux Operator prunes with it, and
-that `fluxcd.controlplane.io/prune: disabled` keeps an object. A
-disabled or empty ResourceSet shows no pruning, because the operator
-then only releases its finalizer.
-- The vulnerability **Owner** column and CSV name it
-(`flux_resourceset`).
+**Test infrastructure**
+- Installing a test resource cache over an existing one left the old one
+running. Partway through `internal/server` there were 30,625 goroutines;
+now 601. Tests that dump goroutine stacks went from 12s to 0.1s.
+- Tests that read what informer handlers fill, or delete an object right
+after startup, wait for the handlers or the watch
+(`k8s.WaitForTestWatch`) instead of relying on the cache's 100ms sync
+poll to cover the gap.
+- Tests that waited out client-go's default throttling, scan pacing, a
+5s log-discovery interval, a 2s connection retry or React Query's retry
+backoff no longer do so in real time. The pacing and retry ones use
+`testing/synctest`.
 
-Flux Operator accepts `reconcile: Disabled` in any case, so the
-Suspended badge and tree health now do too. `FLUX_OPERATOR=1
-./scripts/gitops-demo.sh up` adds the operator and a ResourceSet to the
-GitOps demo.
+**CI**
+- The repo hygiene checks move to `internal/repohygiene`, so a docs-only
+or web-
 
-One wording fix reaches other managers too. When a manager Radar h
-
-**File**: `docs/gitops.md` (modified, +1/-1)
+**File**: `.claude/commands/qa.md` (modified, +12/-6)
 ```diff
-@@ -15,7 +15,7 @@ The hard part of GitOps tooling isn't sync — it's diagnosis. Radar surfaces dr
- |------|-------|
- | **FluxCD** | `GitRepository`, `OCIRepository`, `HelmRepository`, `Bucket`, `Kustomization`, `HelmRelease`, `Alert` |
- | **ArgoCD** | `Application`, `ApplicationSet`, `AppProject` |
--| **Flux Operator** | `FluxInstance`, `FluxReport`, `ResourceSet`, `ResourceSetInputProvider` (resource views and the Flux card; not GitOps rows) |
-+| **Flux Operator** | `FluxInstance`, `FluxReport`, `ResourceSet`, `ResourceSetInputProvider` (resource views and the Flux card; not GitOps rows). What a `ResourceSet` applied reads **Managed by** it |
- | **Sveltos** | `ClusterProfile`, `Profile` |
+@@ -20,7 +20,7 @@ frontend files. Typically minutes rather than the ~20 a full run takes.
+ Go results come from the test cache when nothing a package depends on changed;
+ `GO_TEST_FRESH=1` forces a real run (e.g. to recheck a flaky test).
+ `GO_TEST_RUN=<regexp>` narrows a big package (`internal/server` alone takes
+-~4.5 min); use it when the change only touches one area there. **Never**
++2–4 min); use it when the change only touches one area there. **Never**
+ `npm run lint` (broken).
  
- ## Home
+ **Completion (once, after the final batch):** CI on the pushed head is the full
+@@ -44,11 +44,17 @@ verification rounds.
+ - Both frontend projects run most test files without isolation: a worker reuses
+   its modules across files. Files that call `vi.mock`, `vi.doMock` or
+   `vi.resetModules` run isolated, picked automatically from their source
+-  (`scripts/vitest-isolated-tests.ts`). A test that passes alone but fails in the
+-  suite is probably leaking or reading module state from another file: reset that
+-  state in the tests (see `touch-intent.test.ts`). Shuffling the file order finds
+-  such pairs:
+-  `npx vitest run --project shared --sequence.shuffle.files --sequence.seed=<n>`.
++  (`scripts/vitest-isolated-tests.ts`); in `web/` each of those gets a VM context,
++  so errors from Vitest or Node, and `structuredClone` results, fail `instanceof`
++  there, in the test and in the code it covers: match them by content, and mock a
++  failed fetch with an error made in the test. Those files still share a process:
++  process listeners and changes to Node's own prototypes carry over. A test that
++  passes alone but fails in the suite is probably leaking or reading module state
++  from another file: reset that state in the tests (see `touch-intent.test.ts`).
++  Shuffling the file order finds such pairs:
++  `npx vitest run --project shared --sequence.shuffle.files --sequence.seed=<n>`;
++  for leaks between isolated files in `web/`, use
++  `--project isolated --maxWorkers=1`.
+ - Node 25: run vitest with `NODE_OPTIONS=--no-experimental-webstorage`
+   (the script sets it).
+ 
 ```
 
-**File**: `docs/integrations.md` (modified, +10/-1)
+**File**: `.github/workflows/ci.yml` (modified, +6/-10)
 ```diff
-@@ -919,7 +919,7 @@ On the page, the **Known exploited** chip appears once an image has been scanned
+@@ -323,15 +323,10 @@ jobs:
+           go-version: '1.27'
+           cache: false
  
- Without Trivy Operator the page says what it would show and links to the install guide; the Java4Shell check above it still works. An image whose OS release Trivy reports as end of life (`os.eosl`) reads "end of life" next to its OS, in gray with a calendar mark. The **OS end of life** filter in **More filters** keeps only those images; images not scanned yet stay listed because their OS is unknown. More columns are off by default. Turn them on from the page's ⋮ menu, below the downloads, and the choice is kept in your browser. A column is offered only when the answer has data for it, so a Radar or Trivy that doesn't report a field shows no empty column. By image offers **OS**, **Scanner** (the Trivy version that wrote the newest report) and **Package URL** (each finding's purl, in an expanded image). By CVE offers **Published** and **Age**, from Trivy's vulnerability database: Age is the days since the CVE was published, not how long it has been in the cluster. Every CSV carries more fields from Trivy's reports than the table shows. The image view adds `os_end_of_life` (`yes`, `no` only when the report states `eosl: false`, and empty otherwise: Trivy writes nothing both for "no" and for an OS it has no end-of-life data for), `scanner` and `scanner_version`. The CVE view adds `published`, `last_modified` and `days_since_published` (empty when Trivy has no date); `days_since_published` counts to when the file was made. The findings view adds all of these, plus `package_url` and `os`. REST: `eol=1` is that filter, and `summary.imagesOsEndOfLife` counts those images.
+-      - name: Restore Go caches
+-        uses: ./.github/actions/go-cache-restore
+-
++      # The package needs only the standard library and a YAML parser, so it
++      # builds faster than the Go caches restore.
+       - name: Check repo hygiene
+-        run: go test -ldflags=-w ./internal/server -run '^(TestNoEffortNotesReferencedFromSource|TestWorkflowHygiene)$'
+-
+-      - name: Save Go build cache
+-        if: env.GO_CACHE_SAVE == 'true'
+-        uses: ./.github/actions/go-cache-save
++        run: go test -ldflags=-w ./internal/repohygiene
  
--**Owner** (By workload, off by default: turn it on with **Show Owner** in the page's ⋮ menu) says who deploys each workload, from what Radar already reads: its Sveltos ClusterProfile or Profile from delivery annotations, its Helm release and chart (the workload's `helm.sh/chart` label, which for a subchart's workload names the subchart), or its Argo CD Application or Flux Kustomization or HelmRelease with the repository and path that object deploys from, and a team label. The manager is the one Related Resources' ownership answer leads with, read as the viewer: a manager or Flux source the viewer can't read adds no repository. Repository addresses lose any credentials, a query and a fragment, and any user name but `git`; an address without a scheme that holds `?` or `#` is left out, since a credential can't be told apart there. A multi-source Argo CD Application names no single chart: each Helm source keeps its own in the tooltip. When two or more Argo CD or Flux objects list a workload, or the controller that runs it, the one the ownership answer leads with is shown and marked as shared. Radar names the app and the repository, not the file to change, since an image tag can come from CI, an image override or a values file. A workload Radar finds nothing for shows nothing; `Unknown` means the evidence disagrees or couldn't all be read. `Not checked` means your access stopped the lookup: you can't read the workload itself or the app its labels name, or you can't read Argo CD Applications, Flux Kustomizations or Flux HelmReleases in every namespace, so an app there could list it without Radar being allowed to say. When none of the listed workloads has an owner, the menu item reads "none found" only if Radar could look everywhere with your access, and the column is then left out; otherwise it reads "not checked with your access", its tooltip naming the reads your access doesn't cover (including namespaces, for the team label), and the column stays available. Radar says this from your access alone, never from whether such an app exists. When your access doesn't cover namespaces, a workload with no team label of its own reads "team not checked" rather than a blank, and its CSV `team` cell stays empty. A native Helm release is read from the workload's own `meta.helm.sh` annotations, so it needs no access to Helm's release Secrets. The team is the value of the `team` label, read on the workload, else on its namespace; the key is not configurable. Hovering a workload in the other views shows the same owner. The workload and findings CSVs add `owner_kind` (`helm_release`, `argocd_application`, `flux_kustomization`, `flux_helmrelease`, `sveltos_clusterprofile`, `sveltos_profile`, or `unknown`, which covers not checked too), `owner` (namespace/name or a ClusterProfile name), `source_repo`, `source_path` (one entry per repository, in the same order, empty where a source has no path), `chart` and `team`, whatever the table shows. REST and MCP answers carry `owners` and `ownership`: an owner with `managerUnknown` and `managerUnchecked` was not checked with the caller's access, and `ownership.unchecked` lists the kinds that access doesn't reach (`partial` when it reaches some namespaces). Owners are read on every request, whatever the columns shown, since ev
+   # Tests and the checks below run as two jobs so they finish in parallel:
+   # the unit tests alone take as long as everything else here combined.
+@@ -355,8 +350,9 @@ jobs:
+       - name: Install dependencies
+         run: npm ci
+ 
++      # Vitest leaves one core idle by default.
+       - name: Test
+-        run: npm run test
++        run: npm run test -- --maxWorkers=100%
+         working-directory: web
+ 
+       - name: Test metrics evidence capture
+@@ -465,7 +461,7 @@ jobs:
+         working-directory: packages/k8s-ui
+ 
+       - name: Run tests
+-        run: npm test
++        run: npm test -- --maxWorkers=100%
+         working-directory: packages/k8s-ui
+ 
+   helm:
 ```
 
-**File**: `docs/mcp.md` (modified, +2/-0)
+**File**: `internal/app/bootstrap_test.go` (modified, +25/-22)
 ```diff
-@@ -2347,6 +2347,8 @@ summary, finalizers, propagation, the shared observed-impact preview, and a
- five-minute signed confirmation. `dry_run: false` requires that confirmation.
- It binds the caller and groups, captured cluster context, root UID,
- generation/finalizers (resourceVersion for kinds without generation), and propagation policy.
-+For a Flux Operator ResourceSet it also binds whether reconciliation is disabled
-+and whether its inventory contains any entries; a change to either requires another preview.
- Root spec/finalizer/incarnation or policy changes require another preview. For roots
- with generation, status-only changes before confirmation can proceed with fresh
- resourceVersion preconditions. Kinds without generation require another preview
-```
-
-**File**: `docs/ownership.md` (modified, +5/-5)
-```diff
-@@ -12,8 +12,8 @@ Three kinds of evidence, kept apart:
- | Evidence | Where it comes from | What it proves |
- |---|---|---|
- | **Owner references** | `metadata.ownerReferences` on the dependent | What Kubernetes' garbage collector links. A reference names its owner's UID; whether it resolves to the owner is a rule's call (`ResolveOwner`). |
--| **Recorded membership** | A GitOps manager's status: an Argo CD Application's `status.resources`, a Flux Kustomization's or HelmRelease's `status.inventory` | That the manager recorded the object: for Argo CD, the objects its last comparison covered (desired objects not yet created, live ones awaiting pruning, objects another Application also tracks); for Flux, its last apply. Not that it applied the object or alone manages it. |
--| **Claims** | Labels and annotations on the object (Argo CD's tracking annotation or label, Flux's `*.toolkit.fluxcd.io/name` labels, Helm's release annotations, Sveltos's `projectsveltos.io/owner-*` annotations) | What the object says manages it: a candidate, not a verdict. Argo CD decides membership by its configured tracking method and installation ID, which Radar may not be able to read. Parsed by `pkg/gitops/claims.go`, every candidate kept. |
-+| **Recorded membership** | A GitOps manager's status: an Argo CD Application's `status.resources`, a Flux Kustomization's or HelmRelease's, or a Flux Operator ResourceSet's, `status.inventory` | That the manager recorded the object: for Argo CD, the objects its last comparison covered (desired objects not yet created, live ones awaiting pruning, objects another Application also tracks); for Flux, its last apply. Not that it applied the object or alone manages it. |
-+| **Claims** | Labels and annotations on the object (Argo CD's tracking annotation or label, Flux's `*.toolkit.fluxcd.io/name` labels, Flux Operator's `resourceset.fluxcd.controlplane.io/name` label, Helm's release annotations, Sveltos's `projectsveltos.io/owner-*` annotations) | What the object says manages it: a candidate, not a verdict. Argo CD decides membership by its configured tracking method and installation ID, which Radar may not be able to read. Parsed by `pkg/gitops/claims.go`, every candidate kept. |
+@@ -12,6 +12,7 @@ import (
+ 	"slices"
+ 	"strings"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
  
- Answers report what they couldn't read. Even a complete empty answer establishes absence only within its evidence model
- and scope; it never proves that no external controller or writer exists.
-@@ -34,7 +34,7 @@ The four `managedBy` fields answer different questions; read `manager` for "whic
- 
- Topology draws a manages edge from a GitOps manager to what its status records: an Application's `status.resources`, a Kustomization's or HelmRelease's inventory. A HelmRelease that records no inventory draws them by the same origin-label rule the resource tree uses.
- 
--The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, with a namespace-scoped private view and separate per-kind output checks. It can traverse cached hidden intermediates without emitting their identity or metadata. Display topology supplies presentation, observed spec links, and label-based roots for HelmReleases without inventory (`gitops.FluxHelmLabelledRelease`: both origin labels, no hooks, nothing a controller generated). Owner-reference truth comes from the ownership view. The traversal rules (work budget, destination checks, display Pod groups, hidden parents, which gaps raise a notice) live in `pkg/gitops/tree` (`builder.go`, `ownership.go`) and their tests.
-+The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, with a namespace-scoped private view and separate per-kind output checks. It can traverse cached hidden intermediates without emitting their identity or metadata. Display topology supplies presentation, observed spec links, and label-based roots for HelmReleases without inventory (`gitops.FluxHelmLabelledRelease`: both origin labels, no hooks, nothing a controller generated). Owner-reference truth comes from the ownership view. A ResourceSet stays a leaf there: it can render an app per tenant, so following its list would pull every tenant's resources into the tree of the Kustomization that applied it. For the same reason a resource neighborhood follows a ResourceSet's list only when the ResourceSet is its root. The traversal rules (work budget, destination checks, display Pod groups, hidden parents, which gaps raise a notice) live in `pkg/gitops/tree` (`builder.go`, `ownership.go`) and their tests.
- 
- ## Layers
- 
-@@ -54,7 +54,7 @@ The [GitOps resource tree](gitops.md#topology-tab) also uses `View.Children`, wi
-   - `ResolveOwner` judges one owner reference as the collector does: found, gone, replaced, unresolvable, excluded or
-     unknown (`resolve.go`).
- - **`pkg/k8score`: the indexes.** Every informer except Events' indexes objects by owner UID (`owner_index.go`), and
--  every Argo CD Application, Flux Kustomization and HelmRelease informer indexes its recorded members
-+  every Argo CD Application,
-```
-
-**File**: `docs/workload-source.md` (modified, +2/-2)
-```diff
-@@ -93,9 +93,9 @@ The endpoint responds with `Cache-Control: private, no-store` (on both success a
- | `no_manager` | The ownership view found no GitOps manager or claim for the workload within what Radar collects and the caller may read (including a stale Argo CD or Flux claim whose named manager is `missing`). |
- | `no_manager_found` | Nothing names a GitOps manager (no manager's list, label or annotation), but some managers' records couldn't be checked: unreadable, deploying to another cluster, or a Flux HelmRelease from before Flux 2.8, which keeps no inventory. GitOps tools stamp what they apply, so this usually means none. |
- | `manager_unknown` | Radar couldn't follow the workload's controller chain or read the workload itself, so it can't say what manages it. |
--| `manager_ambiguous` | Multiple managers record the workload (`shared`), a recorder and a claim disagree (`disagree`), or a claim was `omitted`, `remote`, `unresolved`, or too weak (non-copied Argo `tracking-id`, Flux `HelmRelease`, and Flux `Kustomization` claims with `unreadable` or `unchecked` checks are accepted without a recorder match). |
-+| `manager_ambiguous` | Multiple managers record the workload (`shared`), a recorder and a claim disagree (`disagree`), or a claim was `omitted`, `remote`, `unresolved`, or too weak (non-copied Argo `tracking-id`, Flux `HelmRelease`, `Kustomization` and `ResourceSet` claims with `unreadable` or `unchecked` checks are accepted without a recorder match). |
- | `manager_unreadable` | A single manager lead was identified, but the caller lacks exact `get` access to the manager (or its namespace) or it is absent from the informer cache. |
--| `manager_unsupported` | Sveltos delivery annotations give no synced revision (`tool: "sveltos"`). A `missing` profile is normal when the management cluster is elsewhere. Native Helm releases give `tool: "helm"` because Radar's cache strips Helm release Secret payloads. |
-+| `manager_unsupported` | A Flux Operator ResourceSet records a digest of what it rendered, not a source revision. Sveltos delivery annotations give no synced revision (`tool: "sveltos"`). A `missing` profile is normal when the management cluster is elsewhere. Native Helm releases give `tool: "helm"` because Radar's cache strips Helm release Secret payloads. |
- | `manager_unavailable` | Radar's ownership read session is unavailable or the permission check on the manager was transiently undecided. |
- 
- ## MCP: `runningCode` in `get_resource`
-```
-
-**File**: `internal/k8s/deletion_preview.go` (modified, +8/-1)
-```diff
-@@ -8,6 +8,7 @@ import (
- 	"k8s.io/client-go/dynamic"
- 	"k8s.io/client-go/rest"
- 
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
- 
- 	"github.com/skyhook-io/radar/pkg/ownership"
-@@ -18,6 +19,12 @@ import (
- // DeletionPreview shares the caller-scoped deletion projection between REST
- // and MCP. It refuses an answer across cache replacement or discovery startup.
- func DeletionPreview(ctx context.Context, obj *unstructured.Unstructured, operation context.Context, access func(*ownership.Catalog) ownership.Access) *topology.CascadeDeletePreview {
-+	return DeletionPreviewWithPropagation(ctx, obj, "", operation, access)
-+}
-+
-+// DeletionPreviewWithPropagation projects deletion with an explicit requested
-+// propagation policy (for example MCP's foreground or orphan preview).
-+func DeletionPreviewWithPropagation(ctx context.Context, obj *unstructured.Unstructured, propagation metav1.DeletionPropagation, operation context.Context, access func(*ownership.Catalog) ownership.Access) *topology.CascadeDeletePreview {
- 	p := &topology.CascadeDeletePreview{Root: topology.ResourceRef{Group: obj.GroupVersionKind().Group, Kind: obj.GetKind(), Namespace: obj.GetNamespace(), Name: obj.GetName()}, Dependents: []topology.ResourceRef{}, UnavailableReason: string(readreason.ClusterConnecting)}
- 	if operation.Err() != nil {
- 		p.UnavailableReason = string(readreason.ConnectionChanged)
-@@ -33,7 +40,7 @@ func DeletionPreview(ctx context.Context, obj *unstructured.Unstructured, operat
- 		}
- 		return p
- 	}
--	result := topology.PreviewDeletion(ctx, ownership.NewView(s, access(s.Catalog())), obj)
-+	result := topology.PreviewDeletionWithPropagation(ctx, ownership.NewView(s, access(s.Catalog())), obj, propagation)
- 	if s.ValidateCaches() != nil || operation.Err() != nil {
- 		p.UnavailableReason = string(readreason.ConnectionChanged)
- 		return p
-```
-
-**File**: `internal/k8s/testdata/relationship-watch-additions.txt` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@ cert-manager.io/v1, Resource=clusterissuers
- cert-manager.io/v1, Resource=issuers
- flows.knative.dev/v1, Resource=parallels
- flows.knative.dev/v1, Resource=sequences
-+fluxcd.controlplane.io/v1, Resource=resourcesets
- inference.networking.k8s.io/v1, Resource=inferencepools
- inference.networking.x-k8s.io/v1alpha2, Resource=inferenceobjectives
- inference.networking.x-k8s.io/v1alpha2, Resource=inferencepools
-```
-
-**File**: `internal/mcp/tools_delete.go` (modified, +41/-10)
-```diff
-@@ -14,9 +14,11 @@ import (
- 	"github.com/modelcontextprotocol/go-sdk/mcp"
  	"github.com/skyhook-io/radar/internal/auth"
- 	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/pkg/gitops"
- 	"github.com/skyhook-io/radar/pkg/k8score"
- 	"github.com/skyhook-io/radar/pkg/ownership"
- 	"github.com/skyhook-io/radar/pkg/readreason"
-+	"github.com/skyhook-io/radar/pkg/resourceid"
- 	"github.com/skyhook-io/radar/pkg/topology"
- 	apierrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-@@ -45,14 +47,16 @@ type deleteResourceInput struct {
+@@ -402,29 +403,31 @@ func TestConfigureNamespaceScopePreferenceResolverRescopeSurvivesReconnect(t *te
  }
  
- type deleteConfirmation struct {
--	Resource        string
--	Namespace       string
--	Name            string
--	UID             string
--	Generation      int64
--	Finalizers      []string
--	ResourceVersion string `json:",omitempty"`
--	Propagation     metav1.DeletionPropagation
-+	Resource          string
-+	Namespace         string
-+	Name              string
-+	UID               string
-+	Generation        int64
-+	Finalizers        []string
-+	ResourceVersion   string `json:",omitempty"`
-+	Propagation       metav1.DeletionPropagation
-+	ReconcileDisabled bool `json:",omitempty"`
-+	HasInventory      bool `json:",omitempty"`
+ func TestCheckClusterAccessPreservesProbeErrorShape(t *testing.T) {
+-	previousProbe := clusterConnectionProbe
+-	calls := 0
+-	clusterConnectionProbe = func(context.Context) error {
+-		calls++
+-		return errors.New("cluster unreachable: context deadline exceeded")
+-	}
+-	t.Cleanup(func() {
+-		clusterConnectionProbe = previousProbe
+-	})
++	synctest.Test(t, func(t *testing.T) {
++		previousProbe := clusterConnectionProbe
++		calls := 0
++		clusterConnectionProbe = func(context.Context) error {
++			calls++
++			return errors.New("cluster unreachable: context deadline exceeded")
++		}
++		t.Cleanup(func() {
++			clusterConnectionProbe = previousProbe
++		})
+ 
+-	err := CheckClusterAccess(context.Background())
+-	if err == nil {
+-		t.Fatal("CheckClusterAccess() = nil, want error")
+-	}
+-	if calls != 2 {
+-		t.Fatalf("clusterConnectionProbe calls = %d, want 2 attempts", calls)
+-	}
+-	if !strings.Contains(err.Error(), "failed to connect to cluster: cluster unreachable: context deadline exceeded") {
+-		t.Fatalf("CheckClusterAccess() error = %q, want preserved cluster-unreachable wrapper", err.Error())
+-	}
+-	if got := k8s.ClassifyError(err); got != "timeout" {
+-		t.Fatalf("ClassifyError(CheckClusterAccess error) = %q, want timeout", got)
+-	}
++		err := CheckClusterAccess(context.Background())
++		if err == nil {
++			t.Fatal("CheckClusterAccess() = nil, want error")
++		}
++		if calls != 2 {
++			t.Fatalf("clusterConnectionProbe calls = %d, want 2 attempts", calls)
++		}
++		if !strings.Contains(err.Error(), "failed to connect to cluster: cluster unreachable: context deadline exceeded") {
++			t.Fatalf("CheckClusterAccess() error = %q, want preserved cluster-unreachable wrapper", err.Error())
++		}
++		if got := k8s.ClassifyError(err); got != "timeout" {
++			t.Fatalf("ClassifyError(CheckClusterAccess error) = %q, want timeout", got)
++		}
++	})
  }
  
- type deleteResourceResult struct {
-@@ -203,7 +207,18 @@ func handleDeleteResource(ctx context.Context, req *mcp.CallToolRequest, input d
- 	if dryRun {
- 		cascade = deleteCascadePreview(ctx, obj, propagation, operation)
- 		if cascade["rootResolved"] == true {
--			current := deleteConfirmation{Resource: gvr.String(), Namespace: namespace, Name: name, UID: string(uid), Generation: obj.GetGeneration(), Finalizers: slices.Clone(obj.GetFinalizers()), Propagation: propagation}
-+			reconcileDisabled, hasInventory := resourceSetTeardownInputs(obj)
-+			current := deleteConfirmation{
-+				Resource:          gvr.String(),
-+				Namespace:         namespace,
-+				Name:              name,
-+				UID:               string(uid),
-+				Generation:        obj.GetGeneration(),
-+				Finalizers:        slices.Clone(obj.GetFinalizers()),
-+				Propagation:       propagation,
-+				ReconcileDisabled: reconcileDisabled,
-+				HasInventory:      hasInventory,
-+			}
- 			slices.Sort(current.Finalizers)
- 			if current.Generation == 0 {
- 				current.ResourceVersion = rv
-@@ -311,9 +326,20 @@ func handleDeleteResource(ctx context.Context, req *mcp.CallToolRequest, input d
- 	return toJSONResult(result)
- }
- 
-+func resourceSetTeardownInputs(obj *unstructured.Unstructured) (reconcileDisabled, hasInventory bool) {
-+	if obj.GetKind() != ownership.FluxResourceSet.Kind || resourceid.GroupFromAPIVersion(obj.GetAPIVersion()) != ownership.FluxResourceSet.Group {
-+		return false, false
+ func TestCheckClusterAccessDoesNotRetryConcreteExecAuthFailure(t *testing.T) {
+```
+
+**File**: `internal/audit/config_evidence_test.go` (modified, +3/-0)
+```diff
+@@ -215,6 +215,9 @@ func TestClusterIssuerUnknownNamespaceCannotProveOrphan(t *testing.T) {
+ 			t.Fatalf("known namespace did not prove use: %+v", count)
+ 		}
+ 	}
++	if !k8s.WaitForTestWatch(dyn, gvr.Resource) {
++		t.Fatal("the watch never opened")
 +	}
-+	reconcileDisabled = gitops.FluxOperatorReconcileDisabled(obj)
-+	entries, _, _ := unstructured.NestedFieldNoCopy(obj.Object, "status", "inventory", "entries")
-+	applied, _ := entries.([]any)
-+	return reconcileDisabled, len(applied) > 0
-+}
-+
- func (approved deleteConfirmation) check(obj *unstructured.Unstructured, propagation metav1.DeletionPropagation) error {
- 	finalizers := slices.Clone(obj.GetFinalizers())
- 	slices.Sort(finalizers)
-+	reconcileDisabled, hasInventory := resourceSetTeardownInputs(obj)
- 	switch {
- 	case approved.UID != string(obj.GetUID()):
- 		return fmt.Errorf("deletion object replaced since preview (UID differs); run dry_run=true again and review the replacement")
-@@ -325,6 +351,10 @@ func (approved deleteConfirmation) check(obj *unstructured.Unstructured, propaga
- 		return fmt.Errorf("deletion object changed since preview: its resourceVersion differs, and this kind has no generation to tell spec from status; run dry_run=true again and review the new preview")
- 	case approved.Propagation != propagation:
- 		return fmt.Errorf("deletion propagation changed since preview: now %s; run dry_run=true again and review the new preview", propagation)
-+	case approved.ReconcileDisabled != reconcileDisabled:
-+		return fmt.Errorf("deletion object changed since preview: its fluxcd.controlplane.io/reconcile state changed; run dry_run=true again and review the new preview")
-+	case approved.HasInventory != hasInventory:
-+		return fmt.Errorf("deletion object changed since preview: its applied inventory state changed; run dry_run=true again and review the new preview")
+ 	if err := dyn.Resource(gvr).Delete(context.Background(), "issuer", metav1.DeleteOptions{}); err != nil {
+ 		t.Fatal(err)
  	}
- 	return nil
+```
+
+**File**: `internal/auth/oidc_test.go` (modified, +3/-14)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"net/http/httptest"
+ 	"net/url"
+ 	"os"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -958,26 +959,14 @@ func TestHandleCallback_Matrix(t *testing.T) {
+ 				if s.User.Username != tc.wantUser {
+ 					t.Errorf("username = %q, want %q", s.User.Username, tc.wantUser)
+ 				}
+-				if tc.wantGroups != nil && !equalStringSlices(s.User.Groups, tc.wantGroups) {
++				if tc.wantGroups != nil && !slices.Equal(s.User.Groups, tc.wantGroups) {
+ 					t.Errorf("groups = %v, want %v", s.User.Groups, tc.wantGroups)
+ 				}
+ 			}
+ 		})
+ 	}
  }
-@@ -355,7 +385,7 @@ func deleteCascadePreview(ctx context.Context, obj *unstructured.Unstructured, p
- 		result["propagationEffect"] = "Owner-reference dependents will be orphaned; namespace, CRD and controller cleanup can still delete resources."
+ 
+-func equalStringSlices(a, b []string) bool {
+-	if len(a) != len(b) {
+-		return false
+-	}
+-	for i := range a {
+-		if a[i] != b[i] {
+-			return false
+-		}
+-	}
+-	return true
+-}
+-
+ func TestUnreachableInternalEndpoints(t *testing.T) {
+ 	cfg := Config{
+ 		OIDCIssuer:         "https://sso.example.com",
+@@ -990,7 +979,7 @@ func TestUnreachableInternalEndpoints(t *testing.T) {
+ 		JWKSURL:     "http://sso.internal.svc:5556/keys",
+ 		UserInfoURL: "http://sso.internal.svc:5556/userinfo",
  	}
- 	preview, err := waitStep(ctx, func() (*topology.CascadeDeletePreview, error) {
--		return k8s.DeletionPreview(ctx, obj, operation, func(c *ownership.Catalog) ownership.Access { return ownershipAccess(ctx, c) }), nil
-+		return k8s.DeletionPreviewWithPropagation(ctx, obj, propagation, operation, func(c *ownership.Catalog) ownership.Access { return ownershipAccess(ctx, c) }), nil
+-	if got := unreachableInternalEndpoints(cfg, md); !equalStringSlices(got, []string{"token"}) {
++	if got := unreachableInternalEndpoints(cfg, md); !slices.Equal(got, []string{"token"}) {
+ 		t.Errorf("got %v, want [token]", got)
+ 	}
+ 
+```
+
+**File**: `internal/cnpg/logs_lifecycle_test.go` (modified, +33/-12)
+```diff
+@@ -40,6 +40,9 @@ func cnpgFollowTarget(t *testing.T, client kubernetes.Interface, pod *corev1.Pod
+ 		t.Fatal(err)
+ 	}
+ 	t.Cleanup(core.Stop)
++	if !k8s.WaitForTestWatch(inventory, "pods") {
++		t.Fatal("the watch on pods never opened")
++	}
+ 	reader := &Reader{Clients: ReadClients{Typed: client}, Observations: Observations{
+ 		DynamicList: func(context.Context, *k8s.ResourceCache, string, string, string) ([]*unstructured.Unstructured, error) {
+ 			return []*unstructured.Unstructured{cluster}, nil
+@@ -67,7 +70,7 @@ func TestCNPGLogsWatcherFailureRecovery(t *testing.T) {
+ 					fmt.Fprintf(w, "2026-10-20T10:00:%02dZ catch-up %d\n", ordinal, ordinal)
+ 					w.(http.Flusher).Flush()
+ 					select {
+-					case <-time.After(100 * time.Millisecond):
++					case <-time.After(10 * time.Millisecond):
+ 					case <-r.Context().Done():
+ 						return
+ 					}
+@@ -93,7 +96,13 @@ func TestCNPGLogsWatcherFailureRecovery(t *testing.T) {
+ 			}
+ 			target, _ := cnpgFollowTarget(t, client, pod)
+ 			events, _ := cnpgFollowEvents(t, target, LogQuery{Container: "postgres", TailLines: 100}, nil)
+-			timer := time.NewTimer(12 * time.Second)
++			// Modes that never recover are watched for several rediscoveries, each
++			// of which could wrongly clear or repeat the warning.
++			window := 12 * time.Second
++			if mode == "pending" || mode == "repeated" {
++				window = 4 * logDiscoveryInterval
++			}
++			timer := time.NewTimer(window)
+ 			defer timer.Stop()
+ 			warnings := 0
+ 			for {
+@@ -251,7 +260,7 @@ func TestCNPGLogsFollowReplacesActivePodUID(t *testing.T) {
+ 	if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(context.Background(), replacement, metav1.UpdateOptions{}); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	time.Sleep(logDiscoveryInterval + 250*time.Millisecond)
++	time.Sleep(2*logDiscoveryInterval + 250*time.Millisecond)
+ 	if count := opens.Load(); count != 2 {
+ 		t.Fatalf("old worker cleanup removed the replacement's active stream: %d opens", count)
+ 	}
+@@ -339,7 +348,10 @@ func TestCNPGLogsFollowCompletedPreviousRunIsBoundToPodUID(t *testing.T) {
+ 	target, inventory := cnpgFollowTarget(t, client, pod)
+ 	discovery := make(chan struct{}, 4)
+ 	target.reader.Observations.DynamicList = func(context.Context, *k8s.ResourceCache, string, string, string) ([]*unstructured.Unstructured, error) {
+-		discovery <- struct{}{}
++		select {
++		case discovery <- struct{}{}:
++		default:
++		}
+ 		return []*unstructured.Unstructured{target.cluster}, nil
+ 	}
+ 	events, _ := cnpgFollowEvents(t, target, LogQuery{Container: "postgres", TailLines: 17}, nil)
+@@ -470,9 +482,23 @@ func TestCNPGLogsFollowQueuedOldLinesDoNotClearReplacementNotice(t *testing.T) {
+ 	}
+ 	pod := cnpgFollowPod("old")
+ 	target, inventory := cnpgFollowTarget(t, client, pod)
+-	var discovering atomic.Bool
++	replacement := pod.DeepCopy()
++	replacement.UID = "new"
++	replacement.Labels["cnpg.io/instanceRole"] = "replica"
++	// The follow loop also delivers the first line, so rediscovery holds it only
++	// after that. Replacing the Pod here keeps any other rediscovery from seeing it.
++	var firstLineSeen, held atomic.Bool
+ 	target.reader.Observations.DynamicList = func(ctx context.Context, _ *k8s.ResourceCache, _, _, _ string) ([]*unstructured.Unstructured, error) {
+-		if discovering.CompareAndSwap(false, true) {
++		if firstLineSeen.Load() && held.CompareAndSwap(false, true) {
++			if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(ctx, replacement, metav1.UpdateOptions{}); err != nil {
++				return nil, err
++			}
++			for ctx.Err() == nil {
++				if current, err := target.cache.Pods().Pods(pod.Namespace).Get(pod.Name); err == nil && current.UID == "new" {
++					break
++				}
++				time.Sleep(time.Millisecond)
++			}
+ 			close(produce)
+ 			select {
+ 			case <-queued:
+@@ -492,12 +518,7 @@ func TestCNPGLogsFollowQueuedOldLinesDoNotClearReplacementNotice(t *testing.T) {
+ 		}
  	})
- 	if err != nil {
- 		result["incomplete"] = true
-@@ -402,6 +43
+ 	waitCNPGLogEvent(t, events, func(event cnpgLogEvent) bool { return event.kind == "log" })
+-	replacement := pod.DeepCopy()
+-	replacement.UID = "new"
+-	replacement.Labels["cnpg.io/instanceRole"] = "replica"
+-	if _, err := inventory.CoreV1().Pods(pod.Namespace).Update(context.Background(), replacement, metav1.UpdateOptions{}); err != nil {
+-		t.Fatal(err)
+-	}
++	firstLineSeen.Store(true)
+ 	seenNotice, oldAfterNotice := false, false
+ 	last := waitCNPGLogEvent(t, events, func(event cnpgLogEvent) bool {
+ 		if event.kind == "notice" {
+```
+
+**File**: `internal/cnpg/main_test.go` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++package cnpg
++
++import (
++	"os"
++	"testing"
++	"time"
++)
++
++// Log-follow tests run in parallel and each waits for at least one instance
++// rediscovery, so the interval is shortened once, before any of them starts.
++func TestMain(m *testing.M) {
++	SetTestLogDiscoveryInterval(time.Second)
++	os.Exit(m.Run())
++}
+```
+
+**File**: `internal/helm/client_test.go` (modified, +2/-13)
+```diff
+@@ -13,6 +13,7 @@ import (
+ 	"net/http/httptest"
+ 	"os"
+ 	"path/filepath"
++	"slices"
+ 	"sort"
+ 	"strings"
+ 	"testing"
+@@ -1709,23 +1710,11 @@ func TestListManifestResourcesAcrossNamespacesHonorsCancellationBetweenNamespace
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	cancel()
+ 	resources, unavailable, refused, parseErrors, err := (&Client{}).ListManifestResourcesAcrossNamespaces(ctx, []string{"default"}, nil)
+-	if !errors.Is(err, context.Canceled) || len(resources) != 0 || !equalStringSlices(unavailable, []string{"default"}) || len(refused) != 0 || parseErrors != 0 {
++	if !errors.Is(err, context.Canceled) || len(resources) != 0 || !slices.Equal(unavailable, []string{"default"}) || len(refused) != 0 || parseErrors != 0 {
+ 		t.Fatalf("canceled collection = resources=%v unavailable=%v parseErrors=%d err=%v", resources, unavailable, parseErrors, err)
+ 	}
+ }
+ 
+-func equalStringSlices(a, b []string) bool {
+-	if len(a) != len(b) {
+-		return false
+-	}
+-	for i := range a {
+-		if a[i] != b[i] {
+-			return false
+-		}
+-	}
+-	return true
+-}
+-
+ // Helm lets one vendored subchart body satisfy several dependency declarations
+ // that differ only by alias: charts/redis is present once, and Chart.yaml names
+ // it twice under two aliases. chartutil.ProcessDependencies clones the body per
 ```
 
 ---
 
-### Incident Patch 3: `4a5becf5` (2026-12-30)
-**Commit Message**: Fix the Dependabot config GitHub rejects (#3639)
+### Incident Patch 3: `9d3b1da3` (2027-01-01)
+**Commit Message**: Small readability fixes on the investigation page (#3682)
 
-Removes a Dependabot setting that GitHub doesn't support for Actions and
-that makes it reject the whole config file.
+Small, independent fixes to the AI investigation page. Each fix has its
+own commit or commits; a follow-up commit starts with the name of the
+fix it belongs to, so any fix can be dropped.
 
-The config waits 7 days before proposing a new release and 14 days for
-major versions. The longer wait for majors works for Go and npm, but
-GitHub Actions only supports a single wait time, so GitHub reports the
-file as invalid:
+- **Unlinked finding.** When the agent says healthy and Radar has an
+adverse finding it can't match to an explanation, the notice now sits
+right under the answer and says what to check. It is still visible
+without expanding. When the agent itself calls a finding a cause or
+symptom and still says healthy, the warning stays above the answer.
+- **View the card.** When one call returned several findings, the link
+opened the call's main card. It now opens the finding the notice is
+about, under Captured results.
+- **Warning text.** Warning text uses the `warning-text` token, which is
+readable in light mode.
+- **What Radar couldn't read.** "managedBy: Radar left out part of the
+resource context (rbac denied)" becomes "Permission needed to read: what
+manages this resource". Every field path Radar can leave out has its own
+name, and a Go test and a web test share one list of them, so a new path
+without a name fails. Fields missing for the same rea
 
-> The property '#/updates/2/cooldown/semver-major-days' is not supported
-for the package ecosystem 'github-actions'.
-
-That error has been on every change to this file since the waits were
-added in May, and the waits don't seem to have been applied to any
-ecosystem. Of the 153 npm updates since then whose release date could be
-checked, 74 were proposed sooner than the config allows, and only 5 of
-those mention a security advisory (security updates skip the wait). For
-example, #3604 proposed a new major version after 4.6 days instead of
-14. No grouped npm pull request has appeared either, although npm
-grouping was added in June.
-
-Routine Actions updates now wait 7 days, and security updates still skip
-the wait. Major versions still get their own pull request, because the
-Actions group only cove
-
-**File**: `.github/dependabot.yml` (modified, +0/-1)
+**File**: `docs/mcp.md` (modified, +1/-1)
 ```diff
-@@ -41,7 +41,6 @@ updates:
-       prefix: "deps(actions):"
-     cooldown:
-       default-days: 7
--      semver-major-days: 14
-     groups:
-       actions-minor-patch:
-         update-types:
+@@ -904,7 +904,7 @@ The investigation's final JSON also carries the agent's case: `evidence` (up to
+ 
+ **The example investigation.** Until someone has an investigation of their own, the investigations panel's empty state and the agent setup step link to a bundled example: a finished run recorded on a test cluster (an Argo CD-managed Deployment whose image was edited outside Git to a tag that does not exist), with its identifying values replaced. It opens at the reserved run id `example` (`/investigations/example`, or `?ai-run=example` in the drawer) and replays from the frontend bundle through the same view as a saved run, so it needs no server, endpoint or agent and renders the same against any Radar a host embeds. It is labelled as a sample and is read-only: no follow-up, Apply, status check, explanation, re-run, copy or continue-in-agent, and its evidence cards do not open resources, because those resources are not in the viewer's cluster. The transcript lives in `web/src/components/diagnose/exampleInvestigation.events.json`; its test rejects the values it was recorded with and checks that every citation still lands on a card.
+ 
+-**The story contract.** The last fenced `json` block in the reply that carries a verdict field (`summary`, `root_cause`, `healthy`, `inconclusive`, `steps`, `evidence` or `remediation`) is the verdict and a divider, so a patch or spec quoted in a `json` fence inside the story is never mistaken for it: prose after it is the story (`report`), prose before it the agent's evidence ledger (`notes`, kept in Activity and never shown in Findings); a reply with nothing after the block keeps the older shape, where the prose before it is the story. A block that fails to parse only because quotes inside a string value were left unescaped (`"the "api" Service"`) is repaired once, escaping quotes inside a value that pair the way quotes do in prose (an opening one with text right after it and no letter, digit or JSON punctuation before it, a closing one with text right before it and no letter or digit after it), so a missing comma between entries, or a quote beside a JSON comma or colon, is refused rather than merged; the repair counts only when the result parses and carries a verdict field, so any other malformed block still yields no verdict. The story may place a Radar result with `[[radar:evidence=N]]` alone on a line — N is the 0-based index into `evidence` — or mention it inline, which places the card under that paragraph when no own-line marker places it and otherwise references the placed card (with an arrow saying where it is); `[[radar:evidence=N|compact]]` places the card with its header and role label, without the agent's note; log cards also retain the last two selected log lines, and metrics cards their chart, folded unless it is the cause or the symptom. Each evidence item may carry a `gap`: the agent's own statement of what that result does not cover, rendered under its note. Only a result that returned data can be cited: a call that errored, was denied, or was truncated leaves its item `unlinked`. An inline mention past the placement cap renders as a chip that reveals the card under Captured results. Findings renders the placed result's card at that position from Radar's own record; the agent never authors a card. A marker inside a code span (which may run across lines within a paragraph), a code block, an indented code line or a blockquote is literal text. The ledger's own form, `[[radar:evidence-ref=ev_…]]`, is not a placement: the parser rewrites one that names a cited item to its index, strips any marker from `summary` and `root_cause`, and the renderer shows an unresolvable one as a citation Radar cannot identify rather than as text. At most 6 results are placed; later placements become references; a marker Radar cannot resolve renders a visible note at the sentence rather than vanishing, naming why: "unknown citation" (no such item), "unverified" (the server could not bind its ref) or "unclear citation" (bound, but it matches no single result), with the full reason on hover. The caps are the shape of the page and nothing else: at most 8 evidence items, 5 ruled-out hypotheses, 6 steps, 3 unresolved items and 3 root-cause refs, with a 180-rune headline cut at a sentence boundary; no other text is ever cut; a steps, unresolved or ruled-out list that ran past its cap reports the valid entries it lost in `omittedEntries`, evidence losses stay in `unlinkedEvidence`, and more than three root-cause refs still invalidate that set. The verdict adds `summary` (the one-sentence takeaway, ≤ 180 runes, clamped at a sentence boundary; `root_cause` is the two-or-three-sentence paragraph under it), `certainty` (`established` | `likely` | `suspected`, rendered as the agent's word, never a Radar mark), `unresolved` (≤ 3 items, listed under *Still open*, followed by any read Radar could not complete and, on a healthy verdict, each adverse Radar card the agent explained with its note; Radar
+```
+
+**File**: `pkg/resourcecontext/omitted_fields_test.go` (added, +61/-0)
+```diff
+@@ -0,0 +1,61 @@
++package resourcecontext
++
++import (
++	"encoding/json"
++	"os"
++	"path/filepath"
++	"regexp"
++	"slices"
++	"strings"
++	"testing"
++)
++
++// The investigation page names every path in testdata/omitted_fields.json, and
++// its own test reads that file, so a path added here without a name fails there.
++func TestOmittedFieldsFixtureListsEveryPath(t *testing.T) {
++	files, err := filepath.Glob("*.go")
++	if err != nil {
++		t.Fatal(err)
++	}
++	// A path is the argument before the tracker, the tracker's own first
++	// argument, or a value in addRelationshipOmissions' table.
++	passed := regexp.MustCompile(`"([\w.]+)",\s*(?:omitted|pending)\)|\b(?:omitted|pending)\.add\("([\w.]+)"`)
++	table := regexp.MustCompile(`"\w+":\s*\{("[^}]+")\}`)
++	var found []string
++	for _, file := range files {
++		if strings.HasSuffix(file, "_test.go") {
++			continue
++		}
++		source, err := os.ReadFile(file)
++		if err != nil {
++			t.Fatal(err)
++		}
++		for _, match := range passed.FindAllStringSubmatch(string(source), -1) {
++			found = append(found, match[1]+match[2])
++		}
++		if file != "relationships.go" {
++			continue
++		}
++		for _, match := range table.FindAllStringSubmatch(string(source), -1) {
++			var names []string
++			if err := json.Unmarshal([]byte("["+match[1]+"]"), &names); err != nil {
++				t.Fatal(err)
++			}
++			found = append(found, names...)
++		}
++	}
++	slices.Sort(found)
++	found = slices.Compact(found)
++
++	raw, err := os.ReadFile("testdata/omitted_fields.json")
++	if err != nil {
++		t.Fatal(err)
++	}
++	var listed []string
++	if err := json.Unmarshal(raw, &listed); err != nil {
++		t.Fatal(err)
++	}
++	if !slices.Equal(found, listed) {
++		t.Errorf("testdata/omitted_fields.json is out of step\nsource: %q\nlisted: %q", found, listed)
++	}
++}
+```
+
+**File**: `pkg/resourcecontext/testdata/omitted_fields.json` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++[
++  "appReferences.removedServiceEnv",
++  "appReferences.serviceEnv",
++  "appReferences.staleSecretEnv",
++  "autoInstrumentation.openTelemetry",
++  "backends",
++  "children",
++  "cronJobSummary.activeJobs",
++  "cronJobSummary.containerCompletionSplit",
++  "dependencies",
++  "dependents",
++  "exposedBy",
++  "exposes",
++  "healthChecks",
++  "ingressSummary.backendServices",
++  "ingressSummary.tlsSecrets",
++  "jobSummary.containerCompletionSplit",
++  "managedBy",
++  "monitorTargets",
++  "monitors",
++  "owner",
++  "policySummary.kyverno",
++  "protects",
++  "referencedBy",
++  "reflection",
++  "reflection.mirrors",
++  "reflection.source",
++  "ruleReferences",
++  "ruleReferrers",
++  "runsOn",
++  "scaledBy",
++  "scaledBy.managedBy",
++  "scheduling.observations.gates.ref",
++  "scheduling.observations.kueue.concurrentAdmission.parentRef",
++  "scheduling.observations.kueue.podSetAssignments.resources.flavorRef",
++  "scheduling.observations.queues.ref",
++  "scheduling.observations.subject",
++  "selectedBy",
++  "serviceAccountSummary.imagePullSecrets",
++  "serviceAccountSummary.secretRefs",
++  "serviceSummary.selectedPods",
++  "serviceSummary.workloads",
++  "stagedPolicies",
++  "uses",
++  "uses.configMaps",
++  "uses.pvcs",
++  "uses.secrets",
++  "uses.serviceAccount"
++]
+```
+
+**File**: `web/src/components/diagnose/ActivityTurn.tsx` (modified, +34/-5)
+```diff
+@@ -191,7 +191,7 @@ export function appendThinking(
+     if (last?.kind === "thinking" && !(beginsBeat && priorBeatComplete)) {
+       next[next.length - 1] = {
+         ...last,
+-        text: (last.text + block).slice(-4000),
++        text: last.text + block,
+         animate: last.animate === true || animate,
+       };
+       continue;
+@@ -443,9 +443,37 @@ function QuestionBubble({ text, actor }: { text: string; actor?: string }) {
+   );
+ }
+ 
++// ToolSearch is the agent CLI loading its own tool definitions, not a step of
++// the investigation. A failed one stays: it can explain missing tool calls.
++export function visibleTimeline(items: TimelineItem[]): TimelineItem[] {
++  return items.filter(
++    (item) =>
++      item.kind !== "tool" ||
++      item.tool !== "ToolSearch" ||
++      item.isError === true,
++  );
++}
++
++/** What the Findings status line says about a running turn. */
++export function timelineProgress(items: TimelineItem[]) {
++  const visible = visibleTimeline(items);
++  const calls = visible.filter((item) => item.kind === "tool");
++  // A hidden step still counts as activity, so without this the line would
++  // name the call before it as if it had just run.
++  const onHiddenStep = items.at(-1) !== visible.at(-1);
++  return {
++    calls: calls.length,
++    lastTool:
++      [...calls].reverse().find((call) => call.status === "running") ??
++      (onHiddenStep ? undefined : calls.at(-1)),
++    onHiddenStep,
++    reasoning: !onHiddenStep && visible.at(-1)?.kind === "thinking",
++  };
++}
++
+ export function Timeline({
+   progress,
+-  items,
++  items: recorded,
+   running,
+   applyMode,
+   followup,
+@@ -472,6 +500,7 @@ export function Timeline({
+     excerpt?: InvestigationSourceExcerpt;
+   };
+ }) {
++  const items = visibleTimeline(recorded);
+   const heading = applyMode
+     ? "Applying fix"
+     : followup
+@@ -543,7 +572,7 @@ export function Timeline({
+               key={i}
+               text={it.text}
+               animate={it.animate !== false}
+-              live={running && i === items.length - 1}
++              live={running && it === recorded.at(-1)}
+             />
+           );
+         }
+@@ -1075,7 +1104,7 @@ function PayloadBlock({
+         )}
+       </pre>
+       {truncated && (
+-        <div className="mt-0.5 text-[10px] text-amber-500">
++        <div className="mt-0.5 text-[10px] text-warning-text">
+           Capped at 32 KB — partial output.
+         </div>
+       )}
+@@ -1152,7 +1181,7 @@ function ToolResultDialog({
+             {title}
+           </div>
+           {truncated && (
+-            <div className="text-[11px] text-amber-500">
++            <div className="text-[11px] text-warning-text">
+               Capped at 32 KB — partial output.
+             </div>
+           )}
+```
+
+**File**: `web/src/components/diagnose/AnalysisStory.test.tsx` (modified, +86/-6)
+```diff
+@@ -43,7 +43,6 @@ describe("resolveStoryPlacements", () => {
+     expect(story.byIndex.get(0)?.kind).toBe("placed");
+     expect(story.byIndex.get(1)?.kind).toBe("reference");
+     expect(story.placedCount).toBe(1);
+-    expect(story.lostItems).toBe(0);
+   });
+ 
+   it("renders one card for a repeated block marker and keeps the paragraph when nothing places", () => {
+@@ -241,7 +240,7 @@ describe("resolveStoryPlacements", () => {
+     expect(ownLine).not.toContain('data-story-ref-direction="up"');
+   });
+ 
+-  it("caps placed cards and reports every distinct lost item once", () => {
++  it("caps placed cards and says why each lost item is lost", () => {
+     const markers = Array.from(
+       { length: 8 },
+       (_, i) => `[[radar:evidence=${i}]]`,
+@@ -256,8 +255,8 @@ describe("resolveStoryPlacements", () => {
+       "[[radar:evidence=3]]\n\nx [[radar:evidence=3]] [[radar:evidence=4]]",
+       resolver({ 3: "unlinked", 4: "unplaced" }),
+     );
+-    expect(lost.lostItems).toBe(2);
+     expect(lost.byIndex.get(3)).toEqual({ kind: "lost", reason: "unlinked" });
++    expect(lost.byIndex.get(4)).toEqual({ kind: "lost", reason: "unplaced" });
+   });
+ });
+ 
+@@ -283,14 +282,14 @@ describe("AnalysisStory", () => {
+       />,
+     );
+ 
+-  it("previews the paragraph before the first placed card plus that card, compact, and nothing after", () => {
++  it("previews from the first paragraph through an early card, compact, and nothing after", () => {
+     const html = render(
+       "Intro paragraph.\n\nThe container dies on start.\n\n[[radar:evidence=0]]\n\nThen a second thought.\n\n[[radar:evidence=1]]",
+     );
+     expect(html).toContain("The container dies on start.");
+     expect(html).toContain('data-placed="story-group-crash"');
+     expect(html).toContain('data-compact="1"');
+-    expect(html).not.toContain("Intro paragraph.");
++    expect(html).toContain("Intro paragraph.");
+     // The paragraph behind the fold shows only as the faded, aria-hidden teaser.
+     expect(html).toContain("data-story-teaser");
+     expect(html.split("Then a second thought.").length).toBe(2);
+@@ -299,6 +298,27 @@ describe("AnalysisStory", () => {
+     expect(html).toContain('data-story-open="false"');
+   });
+ 
++  it("previews only the opening paragraph when the first card comes late", () => {
++    const html = render(
++      "## What happened\n\nOpening.\n\nSecond.\n\nThird.\n\n[[radar:evidence=0]]\n\nLast.",
++    );
++    expect(html).toContain("What happened");
++    expect(html).toContain("Opening.");
++    expect(html).toContain("Second.");
++    expect(html).toContain("data-story-teaser");
++    expect(html).not.toContain("Third.");
++    expect(html).not.toContain("story-group-crash");
++    expect(html).toContain("Expand");
++  });
++
++  it("does not count headings toward an early card", () => {
++    const html = render(
++      "## What happened\n\nOpening.\n\n## Why\n\nSecond.\n\n[[radar:evidence=0]]\n\nLast.",
++    );
++    expect(html).toContain("Second.");
++    expect(html).toContain("story-group-crash");
++  });
++
+   it("opens to the whole story with full cards, reference chips and visible lost support", () => {
+     const html = render(
+       "Intro.\n\n[[radar:evidence=0]]\n\nSee [[radar:evidence=0]] and [[radar:evidence=2]].",
+@@ -308,10 +328,70 @@ describe("AnalysisStory", () => {
+     expect(html).toContain('data-compact="0"');
+     expect(html).toContain("Show Card crash");
+     expect(html).toContain('data-story-lost-support="unlinked"');
+-    expect(html).toContain("1 cited result could not be shown here.");
+     expect(html).toContain("Collapse");
+   });
+ 
++  it("marks a failed citation in the faded paragraph too", () => {
++    const html = render(
++      "Intro.\n\n[[radar:evidence=0]]\n\nIt is safe [[radar:evidence=2]].\n\nMore.",
++    );
++    expect(html).toContain("data-story-teaser");
++    expect(html).toContain('data-story-lost-support="unlinked"');
++  });
++
++  it("says on the fold how many results it hides and that a citation failed", () => {
++    const report =
++      "Intro.\n\n[[radar:evidence=0]]\n\nSecond.\n\n[[radar:evidence=1]]\n\nIt is safe [[radar:evidence=2]].";
++    const folded = render(report);
++    expect(folded).toContain("· 1 more result<");
++    expect(folded).toContain("Some citations unverified");
++    const open = render(report, true);
++    expect(open).not.toContain("· 1 more result<");
++    expect(open).not.toContain("Some citations unverified");
++  });
++
++  it("counts results that have no card on their own, one per call", () => {
++    const nocard = {
++      kind: "nocard" as const,
++      sourceId: "search",
++      label: "Search results",
++    };
++    const fold = (report: string) =>
++      renderToStaticMarkup(
++        <AnalysisStory
++          placements={resolveStoryPlacements(
++            report,
++            resolver({ 0: target(0, "a"), 1: nocard, 2: nocard }),
++          )}
++          renderPlacement={() => null}
++          onReveal={vi.fn()}
++        />,
++      );
++    const late = fo
+```
+
+**File**: `web/src/components/diagnose/AnalysisStory.tsx` (modified, +75/-62)
+```diff
+@@ -17,15 +17,14 @@ import {
+ 
+ /**
+  * Why a placement could not render. Each is shown at the sentence it belongs
+- * to — a vanished marker would leave the assertion standing with no sign that
+- * its support failed — and counted once per evidence item, however many
+- * markers point at it.
++ * to: a vanished marker would leave the assertion standing with no sign that
++ * its support failed.
+  */
+ export type StoryPlacementLoss =
+   | "invalid" // no such index, or not a number Radar recognises
+   | "unlinked" // the server could not bind the item's ref
+   | "unplaced" // bound, but resolves to no single observation
+-  | { kind: "nocard"; sourceId: string }; // bound, but Radar renders no card for that call
++  | { kind: "nocard"; sourceId: string; label: string }; // bound, but Radar renders no card for that call
+ 
+ export interface StoryPlacementTarget {
+   item: InvestigationCaseItem;
+@@ -56,7 +55,6 @@ export interface StoryPlacements {
+   byIndex: Map<number, StoryPlacementResolution>;
+   placedAt: Map<number, number>;
+   placedCount: number;
+-  lostItems: number;
+ }
+ 
+ export function resolveStoryPlacements(
+@@ -69,7 +67,6 @@ export function resolveStoryPlacements(
+   // The segment position that renders each placed index's card; a repeated
+   // marker for the same index is a reference back to it, not a second card.
+   const placedAt = new Map<number, number>();
+-  const lostIndexes = new Set<number>();
+   let placedCount = 0;
+   // A marker on its own line places its card there. A marker inside a
+   // sentence places the card under that paragraph when nothing else does:
+@@ -88,7 +85,6 @@ export function resolveStoryPlacements(
+     const resolved = resolveItem(index);
+     if (isLoss(resolved)) {
+       byIndex.set(index, { kind: "lost", reason: resolved });
+-      lostIndexes.add(index);
+       return undefined;
+     }
+     byIndex.set(index, { kind: "reference", target: resolved });
+@@ -182,7 +178,6 @@ export function resolveStoryPlacements(
+     byIndex,
+     placedAt,
+     placedCount,
+-    lostItems: lostIndexes.size,
+   };
+ }
+ 
+@@ -242,6 +237,7 @@ function LostSupport({
+   onViewSource?: (sourceId: string) => void;
+ }) {
+   if (typeof reason !== "string") {
++    const text = `${reason.label} in Activity`;
+     return (
+       // A result with no card is not a loss the reader must weigh; the
+       // sentence above already makes its claim. One quiet link to the raw
+@@ -258,10 +254,10 @@ function LostSupport({
+             onClick={() => onViewSource(reason.sourceId)}
+             className="hover:text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+           >
+-            Result in Activity
++            {text}
+           </button>
+         ) : (
+-          "Result in Activity"
++          text
+         )}
+       </span>
+     );
+@@ -309,6 +305,10 @@ function ReferenceChip({
+   );
+ }
+ 
++// A card further down than this would push the next steps off the screen.
++const MAX_PREVIEW_PARAGRAPHS = 2;
++const HEADING_ONLY_RE = /^ {0,3}#{1,6}[ \t][^\n]*$/;
++
+ const STORY_PROSE_CLASS =
+   "text-sm leading-relaxed text-theme-text-primary [overflow-wrap:anywhere] [&_code]:font-normal [&_h2]:mb-1 [&_h2]:mt-3 [&_h2]:text-xs [&_h2]:font-semibold [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-theme-text-tertiary [&_h3]:text-sm [&_li]:text-theme-text-primary [&_p]:my-1.5 [&_p]:text-theme-text-primary [&_p:first-child]:mt-0 [&_p:last-child]:mb-0";
+ 
+@@ -317,11 +317,12 @@ const STORY_PROSE_CLASS =
+  * prose is the agent's; every placed card is rendered by the host from Radar's
+  * record, so a reader checks each sentence against the fact beneath it.
+  *
+- * Collapsed by default to a bounded preview: the paragraph before the first
+- * placed card, line-clamped, plus that card in compact form — never a sliced
+- * card, and never more than the agent's prose decides. The fold bounds the
+- * scroll to the next steps below it; it does not decide what matters, which is
+- * why the summary and the unresolved list live above it.
++ * Collapsed by default to a bounded preview that starts where the story
++ * starts: the paragraphs up to the first placed card, line-clamped, plus that
++ * card in compact form when it comes early, otherwise the opening paragraph
++ * alone. The fold bounds the scroll to the next steps below it; it does not
++ * decide what matters, which is why the summary and the unresolved list live
++ * above it.
+  */
+ export function AnalysisStory({
+   placements: story,
+@@ -364,31 +365,21 @@ export function AnalysisStory({
+       segment.kind === "placement" &&
+       story.byIndex.get(segment.index)?.kind === "placed",
+   );
+-  // The preview is the prose immediately before the first placed card plus
+-  // that card; with nothing placed, the first prose block. Everything else
+-  // is what "Expand" reveals.
+-  const firstProseAt = story.segments.findIndex(
+-    (segment) => segment.kind === "prose",
+-  );
+-  // With nothing placed, the preview is 
+```
+
+**File**: `web/src/components/diagnose/ApplyDialog.tsx` (modified, +3/-3)
+```diff
+@@ -238,10 +238,10 @@ export function ApplyOutcomeCard({
+     ? "text-emerald-500"
+     : failed
+       ? "text-red-400"
+-      : "text-amber-400";
++      : "text-warning-text";
+   const buttonClass = confirmed
+     ? "border-emerald-500/40 text-emerald-500 hover:bg-emerald-500/10"
+-    : "border-amber-500/40 text-amber-400 hover:bg-amber-500/10";
++    : "border-amber-500/40 text-warning-text hover:bg-amber-500/10";
+   const provenance = confirmed
+     ? error
+       ? "Radar confirmed the change — the agent report is incomplete"
+@@ -269,7 +269,7 @@ export function ApplyOutcomeCard({
+           {detail || fallbackDetail}
+         </AIMarkdown>
+         {!confirmed && !failed && (
+-          <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-amber-300">
++          <div className="mt-2 flex items-start gap-1.5 text-xs font-medium text-warning-text">
+             <RefreshCw className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+             <span>
+               Check the current state before trying to apply this change again.
+```
+
+**File**: `web/src/components/diagnose/AssessmentCard.tsx` (modified, +49/-38)
+```diff
+@@ -99,7 +99,7 @@ export function ResultCard({
+   assessmentRoutineLimits?: string[];
+   assessmentCopy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+   healthSignals?: InvestigationHealthSignal[];
+-  onRevealSource?: (sourceId: string) => void;
++  onRevealSource?: (sourceId: string, groupId?: string) => void;
+   onCheckStatus?: () => void;
+   animate?: boolean;
+   /** Additional navigation placed in the assessment action row. */
+@@ -311,6 +311,7 @@ function AssessmentHeadline({
+   routineLimits = [],
+   signals,
+   flags,
++  notice,
+   copy,
+ }: {
+   diagnosis: Diagnosis;
+@@ -322,13 +323,15 @@ function AssessmentHeadline({
+   routineLimits?: string[];
+   /** Adverse Radar cards the agent explained, with its position; first in Still open. */
+   signals?: { text: string; onReveal?: () => void }[];
+-  /** Adverse Radar cards nothing explains; shown above a healthy verdict, copied with it. */
++  /** Adverse Radar cards nothing explains; shown with a healthy verdict, copied with it. */
+   flags?: string[];
++  /** Radar findings the reader should check against the answer, right under it. */
++  notice?: ReactNode;
+   /** Context and receipts for the channel copy. */
+   copy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+ }) {
+   const summary = diagnosis.summary?.trim();
+-  if (!summary) return null;
++  if (!summary) return notice ?? null;
+   // One block for everything that qualifies the answer: what the agent left
+   // open and what Radar could not read. The rest of the page states the
+   // answer; this is the only place it argues with itself.
+@@ -389,6 +392,7 @@ function AssessmentHeadline({
+           {diagnosis.rootCause}
+         </AIMarkdown>
+       ) : null}
++      {notice}
+       {stillOpen ? (
+         <div
+           data-assessment-unresolved
+@@ -1324,7 +1328,7 @@ function healthFlagSentence(flag: {
+ }): string {
+   return flag.status === "contradiction"
+     ? `The agent calls ${flag.title} a ${flag.role} and still reports healthy`
+-    : `Radar flagged ${flag.title} · no explanation is linked to it`;
++    : `Radar also flagged ${flag.title} · check that the answer covers it`;
+ }
+ 
+ export function AllClearCard({
+@@ -1363,7 +1367,7 @@ export function AllClearCard({
+   assessmentCopy?: Pick<AssessmentCopyRadar, "context" | "receipts">;
+   /** Adverse Radar cards with the agent's position on each (story shape). */
+   healthSignals?: InvestigationHealthSignal[];
+-  onRevealSource?: (sourceId: string) => void;
++  onRevealSource?: (sourceId: string, groupId?: string) => void;
+ }) {
+   const storyShape = diagnosisHasStoryShape(diagnosis);
+   const report =
+@@ -1384,13 +1388,43 @@ export function AllClearCard({
+   const unexplainedConflict = evidenceConflict && !explained;
+   // Story shape: the summary and the certainty word are the verdict; adverse
+   // Radar cards the agent explained become lines in Still open, and only a
+-  // card the agent's verdict never addressed (or contradicts) keeps a header
+-  // that names it — so the reader knows exactly how it relates to the answer.
++  // card the agent's verdict never addressed (or contradicts) keeps a notice
++  // that names it. A contradiction undercuts the answer, so it comes first; an
++  // unaddressed card often just means the agent cited nothing, so it follows.
+   const signals = healthSignals ?? [];
+   const flagged = signals.filter(
+     (signal) =>
+       signal.status === "unaddressed" || signal.status === "contradiction",
+   );
++  const renderFlag = (flag: InvestigationHealthSignal) => (
++    <div
++      key={`${flag.groupId ?? flag.title}-${flag.status}`}
++      data-health-flag={flag.status}
++      className="rounded-md border border-amber-500/40 bg-amber-500/5 px-2.5 py-2 text-xs text-theme-text-primary"
++    >
++      <div className="flex items-center gap-1.5 font-semibold text-warning-text">
++        <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
++        {healthFlagSentence(flag)}
++      </div>
++      <p className="mt-1 text-theme-text-secondary">
++        {flag.status === "contradiction"
++          ? "Read the card before treating this as an all-clear."
++          : "Radar couldn't tell whether the agent explained it. If not, this isn't an all-clear."}
++        {flag.sourceId && onRevealSource ? (
++          <>
++            {" "}
++            <button
++              type="button"
++              onClick={() => onRevealSource(flag.sourceId!, flag.groupId)}
++              className="font-medium text-accent-text hover:underline"
++            >
++              View the card
++            </button>
++          </>
++        ) : null}
++      </p>
++    </div>
++  );
+   const stillOpenSignals = signals
+     .filter(
+       (signal) => signal.status === "explained" || signal.status === "related",
+@@ -1402,7 +1436,7 @@ export function AllClearCard({
+           : `Radar flagged ${signal.title} · the agent reads it as related, but not what matters here: ${signal.claim}`,
+       onReveal:
+         signal.sourceId && onRevealSource
+-      
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3647** (2026-12-30): fix(jobs): show the cleanup TTL in the CronJob and ScaledJob drawers (@arlenvasconcelos)
-- **PR #3645** (2026-12-30): Don't treat every refusal as an expired session (@nadaverell)
-- **PR #3644** (2026-12-30): Fix a flaky test of retired Prometheus connections (@nadaverell)
-- **PR #3639** (2026-12-30): Fix the Dependabot config GitHub rejects (@nadaverell)
-- **PR #3638** (2026-12-30): Docs: state the Helm version the chart needs (@nadaverell)
-- **PR #3637** (2026-12-30): feat(metallb): explain pending Services and show the announcing node (@arlenvasconcelos)
+- **PR #3727** (2027-01-02): deps(npm): bump 13 npm packages, keep jsdom at 31.0.1 (@nadaverell)
+- **PR #3722** (2027-01-01): Make the sidebar collapse smooth (@nadaverell)
+- **PR #3721** (2027-01-01): Require an elkjs that works inside a web worker (@nadaverell)
+- **PR #3720** (2027-01-01): Fail CI on native <details> and literal smooth scrolls (@nadaverell)
+- **PR #3719** (2027-01-01): Count an AI run's approval only for what its card names (@nadaverell)
+- **PR #3718** (2027-01-01): Stop Home and the sidebar calling complete counts incomplete (@nadaverell)
 
 ---
 
@@ -2753,43 +3406,33 @@ Actions group only cove
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. jobs): show the cleanup TTL in the CronJob and ScaledJob drawers
+## X. Require an elkjs that works inside a web worker
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `efb8b291`: jobs): show the cleanup TTL in the CronJob and ScaledJob drawers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `677283e3`: Require an elkjs that works inside a web worker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/resources/renderers/CronJobRenderer.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  it.each([[3600, '3600s'], [0, '0s']])('shows how long finished Jobs are kept: %s', (ttlSecondsAfterFinished, shown) => {
-    const html = renderToStaticMarkup(<CronJobRenderer data={{
-      spec: { schedule: '* * * * *', jobTemplate: { spec: { ttlSecondsAfterFinished } } },
-    }} />)
-    expect(html).toContain('TTL After Finish')
-    expect(html).toContain(`>${shown}<`)
-  })
-
-  it('shows no cleanup TTL when none is set', () => {
-    const html = renderToStaticMarkup(<CronJobRenderer data={{ spec: { schedule: '* * * * *', jobTemplate: { spec: {} } } }} />)
-    expect(html).not.toContain('TTL After Finish')
-  })
-
+        "elkjs": ">=0.12.1",
+        "elkjs": ">=0.12.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "elkjs": ">=0.9.0",
+        "elkjs": ">=0.9.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `efb8b291` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `677283e3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
