@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T13:51:15.139Z",
-  "total_cycles_completed": 22129,
-  "total_learnings_persisted": 22129,
-  "total_rules_promoted": 18500,
+  "last_updated": "2027-01-02T14:06:57.040Z",
+  "total_cycles_completed": 22131,
+  "total_learnings_persisted": 22131,
+  "total_rules_promoted": 18501,
   "history": [
-    {
-      "timestamp": "2027-01-01T16:15:05.429Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T16:29:39.078Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T16:29:40.341Z",
       "repository": "maziyarpanahi/openmed",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T13:51:15.139Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T14:06:40.409Z",
+      "repository": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "learningId": "learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T14:06:57.040Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

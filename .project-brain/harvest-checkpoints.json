@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T13:51:15.143Z",
+  "last_updated": "2027-01-02T14:06:57.043Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8107,14 +8107,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "2c98031b75d9ef84b0a18b409f9a76f18b986e8ba98fc35ec4f49f653e6a6ccb",
-      "verified_at": "2027-01-01T02:09:28.182Z",
+      "content_hash": "d83c913771063eb12a6ac7c69c020faf6808dc6c21ea2159cca5cdb3aa59df61",
+      "verified_at": "2027-01-02T14:06:57.043Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T02:09:28.182Z"
+      "last_updated": "2027-01-02T14:06:57.043Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -23167,14 +23167,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4",
-      "content_hash": "0d6b695d3b438f76d9e9e730f0f5ba5eb44912a3e9b69693711ce95466e743f0",
-      "verified_at": "2026-12-22T10:26:02.322Z",
+      "content_hash": "a555414fb03b235ba94b871a5956b859db890f1a8250a2a4f1ac248e207b379b",
+      "verified_at": "2027-01-02T14:06:40.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T10:26:02.322Z"
+      "last_updated": "2027-01-02T14:06:40.411Z"
     },
     "xingkongliang/skills-manager": {
       "repository": "xingkongliang/skills-manager",

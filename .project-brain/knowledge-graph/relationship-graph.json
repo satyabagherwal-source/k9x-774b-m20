@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-02T12:02:43.297Z",
+  "updated_at": "2027-01-02T14:07:30.822Z",
   "statistics": {
-    "total_nodes": 1370,
-    "total_edges": 473,
+    "total_nodes": 1371,
+    "total_edges": 474,
     "domain_distribution": {
       "D": 630,
       "M": 1,
       "H": 372,
       "J": 49,
       "K": 127,
-      "L": 44,
+      "L": 45,
       "G": 1,
       "F": 89,
       "B": 20,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 455,
+      "CONSTRAINED_BY_ARCHITECTURE": 456,
       "VERIFIED_BY_TEST": 11,
       "STYLED_BY_DESIGN": 7
     }
@@ -30532,6 +30532,29 @@
       ],
       "created_at": "2027-01-02T12:02:43.297Z",
       "updated_at": "2027-01-02T12:02:43.297Z"
+    },
+    "DOM-L-86381B2C": {
+      "id": "DOM-L-86381B2C",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "[PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart",
+      "summary": "Prevents defects observed in production commit `4e0d814c`: [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart. Unva -> When implementing operations in `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java`, engineers MUST enforce rigorous boun",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://yugabyte-yugabyte-db/yugabyte-yugabyte-db-learnings.md",
+        "source_version": "4e0d814c",
+        "observed_at": "2027-01-02T14:06:55.248Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (yugabyte-yugabyte-db)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2027-01-02T14:07:30.822Z",
+      "updated_at": "2027-01-02T14:07:30.822Z"
     }
   },
   "edges": [
@@ -35264,6 +35287,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-66A856D6 [D] with Domain M",
       "created_at": "2027-01-02T11:44:42.149Z"
+    },
+    {
+      "id": "EDGE-57FA8585B26A",
+      "sourceId": "DOM-L-86381B2C",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-86381B2C [L] with Domain G",
+      "created_at": "2027-01-02T14:07:30.822Z"
     }
   ]
 }

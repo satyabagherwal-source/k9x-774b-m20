@@ -23651,3 +23651,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-dataifyresearch-minimax-h3_singularity_v3` | `https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3` | `hf-dataify` | Multi-dimensional audit evidence | 2027-01-02T13:50:57.272Z |
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `e449c324` | Multi-dimensional audit evidence | 2027-01-02T13:51:00.346Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `48a50264` | Multi-dimensional audit evidence | 2027-01-02T13:51:15.132Z |
+| `learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4` | `https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-02T14:06:40.403Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `4e0d814c` | Multi-dimensional audit evidence | 2027-01-02T14:06:57.034Z |
+| `learn-dom-l-86381b2c` | `project://yugabyte-yugabyte-db` | `4e0d814c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md` | 2027-01-02T14:07:30.826Z |

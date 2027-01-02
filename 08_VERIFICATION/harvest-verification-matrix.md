@@ -23618,3 +23618,6 @@
 | `CYCLE-20270102-C641` | `2027-01-02T13:50:57.265Z` | `DataifyResearch/Minimax-h3_Singularity_V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md` | Yes (`52dcb4d4...`) |
 | `CYCLE-20270102-C8HE` | `2027-01-02T13:51:00.338Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17120` | Yes (`7e631b8e...`) |
 | `CYCLE-20270102-CJW5` | `2027-01-02T13:51:15.125Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17121` | Yes (`67838289...`) |
+| `CYCLE-20270102-WDU6` | `2027-01-02T14:06:40.398Z` | `nvidia/Qwen4-35B-A3B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md` | Yes (`a555414f...`) |
+| `CYCLE-20270102-WQO5` | `2027-01-02T14:06:57.029Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17122` | Yes (`d83c9137...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T14:07:30.826Z` | `yugabyte-yugabyte-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-86381B2C` [Domain L] | Yes (`fde58c0d...`) |

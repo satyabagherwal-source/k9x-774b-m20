@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-02T12:53:17.233Z",
-    "lastVerified": "2027-01-02T12:53:17.233Z",
+    "lastChecked": "2027-01-02T14:06:51.659Z",
+    "lastVerified": "2027-01-02T14:06:51.659Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T13:51:19.379Z",
-    "lastVerified": "2027-01-02T13:51:19.379Z",
+    "lastChecked": "2027-01-02T14:07:01.177Z",
+    "lastVerified": "2027-01-02T14:07:01.177Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -582,9 +582,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2027-01-02T04:37:38.706Z",
+    "lastChecked": "2027-01-02T14:06:46.735Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2027-01-02T04:37:38.706Z"
+    "lastVerified": "2027-01-02T14:06:46.735Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2376,8 +2376,8 @@
     "officialUrl": "https://github.com/authzed/spicedb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T05:13:49.703Z",
-    "lastVerified": "2027-01-01T05:13:49.703Z",
+    "lastChecked": "2027-01-02T14:06:44.251Z",
+    "lastVerified": "2027-01-02T14:06:44.251Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-authzed-spicedb",
@@ -5847,12 +5847,12 @@
     "lastVerified": "2027-01-02T12:53:14.550Z"
   },
   "xudong-huang-may": {
-    "name": "Xudong-Huang/may",
+    "name": "may",
     "officialUrl": "https://github.com/Xudong-Huang/may",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T13:23:45.515Z",
-    "lastVerified": "2026-12-31T13:23:45.515Z",
+    "lastChecked": "2027-01-02T14:06:36.653Z",
+    "lastVerified": "2027-01-02T14:06:36.653Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xudong-huang-may",
@@ -5861,7 +5861,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ef41d339"
   },
   "hf-sentence-transformers-all-mpnet-base-v2": {
     "name": "sentence-transformers/all-mpnet-base-v2",
@@ -6106,14 +6107,14 @@
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2027-01-01T02:09:25.887Z",
-    "lastVerified": "2027-01-01T02:09:25.887Z",
+    "lastChecked": "2027-01-02T14:06:55.243Z",
+    "lastVerified": "2027-01-02T14:06:55.243Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "2c98031b75d9ef84b0a18b409f9a76f18b986e8ba98fc35ec4f49f653e6a6ccb",
+    "contentHash": "d83c913771063eb12a6ac7c69c020faf6808dc6c21ea2159cca5cdb3aa59df61",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11194,9 +11195,9 @@
   "stikdebug-stikdebug": {
     "name": "StikDebug",
     "officialUrl": "https://github.com/StikDebug/StikDebug",
-    "lastChecked": "2026-12-29T13:00:36.321Z",
+    "lastChecked": "2027-01-02T14:06:41.786Z",
     "revisionIdentifier": "a70698fb",
-    "lastVerified": "2026-12-29T13:00:36.321Z"
+    "lastVerified": "2027-01-02T14:06:41.786Z"
   },
   "urllib3-urllib3": {
     "name": "urllib3/urllib3",
@@ -17788,6 +17789,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3",
     "contentHash": "52dcb4d437e0df7309d7823954d99165b4b721cbbbfe6a51c95400c056588ece",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-qwen4-35b-a3b-nvfp4": {
+    "name": "nvidia/Qwen4-35B-A3B-NVFP4",
+    "officialUrl": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T14:06:39.318Z",
+    "lastVerified": "2027-01-02T14:06:39.318Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4",
+    "contentHash": "a555414fb03b235ba94b871a5956b859db890f1a8250a2a4f1ac248e207b379b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

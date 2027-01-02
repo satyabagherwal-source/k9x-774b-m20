@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-9ZW8",
-    "timestamp": "2026-12-31T09:33:58.904Z",
-    "repository": "LoyalAI/Underdog-Woof",
-    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-    "contentHash": "f26af37600d389131264308383bad263b457ca3f2c86ce33c605e3b0f11852c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-504X",
-    "timestamp": "2026-12-31T09:58:05.553Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "44930c27791a0d3ec83e6f6afcdb2299ba025039b81e81a2a26c8d608b7a41eb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-884K",
     "timestamp": "2026-12-31T10:00:35.876Z",
     "repository": "Cactus-Compute/mirage",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-WDU6",
+    "timestamp": "2027-01-02T14:06:40.398Z",
+    "repository": "nvidia/Qwen4-35B-A3B-NVFP4",
+    "learningId": "learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4",
+    "contentHash": "a555414fb03b235ba94b871a5956b859db890f1a8250a2a4f1ac248e207b379b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-WQO5",
+    "timestamp": "2027-01-02T14:06:57.029Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "d83c913771063eb12a6ac7c69c020faf6808dc6c21ea2159cca5cdb3aa59df61",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

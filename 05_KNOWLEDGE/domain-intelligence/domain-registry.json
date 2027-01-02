@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T13:51:25.141Z",
-  "total_records": 5247,
+  "last_updated": "2027-01-02T14:07:36.167Z",
+  "total_records": 5248,
   "domains": {
     "A": {
       "total": 70,
@@ -5211,7 +5211,7 @@
       ]
     },
     "L": {
-      "total": 95,
+      "total": 96,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -5307,7 +5307,8 @@
         "DOM-L-C6FE5A57",
         "DOM-L-07382952",
         "DOM-L-2253C389",
-        "DOM-L-168EA645"
+        "DOM-L-168EA645",
+        "DOM-L-86381B2C"
       ]
     },
     "M": {
@@ -45368,8 +45369,8 @@
       "title": "Architecture Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-architecture-intelligence-yugabyte-yugabyte-db-core-invaria.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "2a202eae6733695dc9ce747b8fd00db8f3b9b53cf461179633832a4a68012b7d",
-      "created_at": "2026-12-20T07:48:14.231Z"
+      "content_hash": "943a2c5172363e0ea97d79e6f71f1cff9dafd9e26cdd0bd53aaf4805895509e9",
+      "created_at": "2027-01-02T14:06:57.833Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -45377,8 +45378,8 @@
       "title": "Architecture Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yugabyte-yugabyte-db-learnings-architecture-intelligence-yugabyte-yugabyte-db-le.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "b685cb9614b72a3c5e05fe621c3d5d29fe896720f635c762c6e499cb9d392c48",
-      "created_at": "2026-12-20T07:48:21.328Z"
+      "content_hash": "1ce326d9979b092d86b2718b1eb5395a5e542e311c1cbc03d033d2eddbdc70a9",
+      "created_at": "2027-01-02T14:07:33.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentinel7-h3-core-invariants",
@@ -84112,8 +84113,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen4-35B-A3B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen4-35b-a3b-nvfp4-research-knowledge-intelligence-nvidia-qwen4-35b-a.md",
       "repository": "nvidia/Qwen4-35B-A3B-NVFP4",
-      "content_hash": "f5fc4e67b14575d0fe318aae6eff9d43f9f3605848192a65597acac7eb4dbec8",
-      "created_at": "2026-12-22T10:26:02.796Z"
+      "content_hash": "3a0236287d292b9d3036d9ac64e470ef8592be99fd13133be9de5218ce17a4f4",
+      "created_at": "2027-01-02T14:06:40.815Z"
     },
     "DOM-D-2C143B92": {
       "record_id": "DOM-D-2C143B92",
@@ -84163,8 +84164,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen4-35b-a3b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen4-35b-a3b-nvfp4-learnings-research-knowledge-intelligence-hf-nvidi.md",
       "repository": "hf-nvidia-qwen4-35b-a3b-nvfp4-learnings",
-      "content_hash": "3ef20368cd309a04835d4068780086451bdb2b15231c7a6dcde11e40ca5d4d3b",
-      "created_at": "2026-12-22T10:26:59.906Z"
+      "content_hash": "41e6ec398dcdd7227968c9070b0bbb2b83bd4cde2ab50ea34613056b23149b66",
+      "created_at": "2027-01-02T14:07:01.894Z"
     },
     "domain_intelligence-technical-construction-intelligence-patrickdevivo-askgit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-patrickdevivo-askgit-core-invariants",
@@ -86343,8 +86344,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f8f6dbc3c61557728abe9951e24617bb1bea88efe10e63162069716fa9f75dc4",
-      "created_at": "2027-01-02T13:34:56.431Z"
+      "content_hash": "f72f2e5415dc315bc631b89136255af31b5682d035432b79d7d0d483dee34cb0",
+      "created_at": "2027-01-02T14:07:36.167Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -95952,6 +95953,48 @@
       "repository": "hf-jesdga-mistral-5-nano-basalt-learnings",
       "content_hash": "4f4c3790000f20c1216bb7ef4f8dbf35392ef726b340b698e0de39810383bac8",
       "created_at": "2027-01-02T12:23:41.639Z"
+    },
+    "DOM-L-86381B2C": {
+      "record_id": "DOM-L-86381B2C",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "[PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart",
+      "content": "When implementing operations in `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "fde58c0db46119e74282712a8f7d7f3066662ea1a29afdb5bfdcaec0b8fb2db0",
+      "summary": "Prevents defects observed in production commit `4e0d814c`: [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart. Unva -> When implementing operations in `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java`, engineers MUST enforce rigorous boun",
+      "provenance": {
+        "source_uri": "project://yugabyte-yugabyte-db/yugabyte-yugabyte-db-learnings.md",
+        "source_version": "4e0d814c",
+        "observed_at": "2027-01-02T14:06:55.248Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (yugabyte-yugabyte-db)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of yugabyte-yugabyte-db"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T14:07:30.750Z"
     }
   }
 }

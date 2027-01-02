@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "51cbe1ec",
+  "source_version": "4e0d814c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-20T07:48:13.800Z",
+  "timestamp": "2027-01-02T14:06:57.428Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `51cbe1ec`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-20T07:48:13.800Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `4e0d814c`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-02T14:06:57.428Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-20T07:48:11.178Z  
+> **Harvest Timestamp**: 2027-01-02T14:06:55.243Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10703 stars
+- **Stars / Engagement**: 10719 stars
 
 ---
 
@@ -1277,6 +1277,10 @@ class GcpMetadata():
         return GcpMetadata._query_endpoint("instance/network-interfaces/0/network")
 
     @staticmethod
+    def private_ip():
+        return GcpMetadata._query_endpoint("instance/network-interfaces/0/ip")
+
+    @staticmethod
     def zone():
         # Of the form projects/PROJECT_NUMBER/zones/ZONE.
         zone = GcpMetadata._query_endpoint("instance/zone")
@@ -1376,10 +1380,7 @@ class NetworkManager():
         output_region_to_subnet_map = {}
         for region in self.per_region_meta.keys():
             output_region_to_subnet_map[region] = self.per_region_meta.get(
-                region, {}).get("subnetId")
-
-        if output_region_to_subnet_map:
-            return self.network_info_as_json(network_
+                re
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/cloud/oci/utils.py`
@@ -1393,6 +1394,7 @@ class NetworkManager():
 # https://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
 
 import base64
+import hashlib
 import json
 import logging
 import os
@@ -1549,6 +1551,7 @@ AARCH64_ARCHITECTURES = ("aarch64", "arm64")
 
 # Max length of a single DNS label per RFC 1035.
 MAX_DNS_LABEL_LENGTH = 63
+DNS_LABEL_HASH_LENGTH = 8
 
 
 def oci_instance_action_conflict_handler(e):
@@ -1560,13 +1563,17 @@ def oci_instance_action_conflict_retry(fn):
     return request_retry_decorator(fn, oci_instance_action_conflict_handler)
 
 
-def sanitize_dns_label(name, max_length=MAX_DNS_LABEL_LENGTH):
+def sanitize_dns_label(name):
     """Convert an arbitrary instance name into a valid OCI VNIC hostname label.
 
     OCI hostname labels back the VCN-internal DNS records and must comply with
     RFC 952/1123: only alphanumeric characters and hyphens, must start with a
     letter, must not end with a hyphen, and be at most 63 characters long.
     Returns None if no valid label can be derived from the given name.
+
+    Hostname labels must be unique within a subnet, and the part of a node name
+    that tells nodes apart (-n1, -n2, ...) is at its end, so a longer label is
+    not just cut: it keeps its start and ends with a hash of the whole label.
     """
     if not name:
         return None
@@ -1578,7 +1585,11 @@ def sanitize_dns_label(name, max_length=MAX_DNS_LABEL_LENGTH):
     # Labels must begin with a letter.
     if not label[0].isalpha():
         label = "h" + label
-    return label[:max_length].rstrip("-") or None
+    if len(label) <= MAX_DNS_LABEL_LENGTH:
+        return label
+    digest = hashlib.sha256(label.encode("utf-8")).hexdigest()[:DNS_LABEL_HASH_LENGTH]
+    head = label[:MAX_DNS_LABEL_LENGTH - DNS_LABEL_HASH_LENGTH - 1].rstrip("-")
+    return "{}-{}".format(head, digest)
 
 
 def uses_instance_principal():
@@ -1674,19 +1685,7 @@ class OciCloudAdmin:
 
     @property
     def compute_management_client(self):
-        if self._compute_management_client is None:
-            self._compute_management_client = self._build_client(ComputeManagementClient)
-        return self._compute_management_client
-
-    @property
-    def network_client(self):
-        if self._network_client is None:
-            self._network_client = self._build_client(VirtualNetworkClient)
-        return self._network_client
-
-    @property
-    def blockstorage_client(self):
-        if self._blockstorage_clien
+     
 ```
 
 ### Core Architecture Module: `managed/devops/opscli/ybops/utils/__init__.py`
@@ -2257,14 +2256,14 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41327** (2026-12-19): **[BACKPORT 2025.2][PLAT-18691] YBA: Show warning message for non-rolling upgrade**
-  *Symptoms*: Summary: 1. Show Warning message when rolling upgrade is turned off.  2. Disable Non Rolling option for k8s Universe.  Original commit: d38c177743b3cf2e5208c6eda18325a9c7393c98 / D47298  Test Plan: Clean cherry-pick onto 2025.2; lint passes. Jenkins runs the tests. 
+- **Issue #42243** (2027-01-02): **[PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart**
+  *Symptoms*: ## Summary  A YBC backup or restore that is running when YBA shuts down cleanly (`yba-ctl restart`, service stop, upgrade, pod restart) is supposed to be resumed when YBA starts again. Since PLAT-22390 (bd9726d2cd2) it stays aborted with "Platform shutdown", and its backup is marked Failed.  PLAT-22390 dropped the `!isShutdown.get()` check before `customerTask.markAsCompleted()` in `TaskExecutor.RunnableTask.run()`, so a task aborted by the shutdown gets a completion time. `CustomerTaskManager.handleAllPendingTasks` only picks up tasks with no completion time or in an incomplete state, so it skips the aborted task and never reaches the resume path.  This puts the check back, limited to tasks that end `Aborted` during the shutdown, so tasks that succeed, fail or pause while YBA drains are still completed. On startup, `handleAllPendingTasks` resumes YBC backups and restores, and marks the other aborted tasks completed before `handleAutoRetryAbortedTasks` runs, so auto-retry is unchanged.  Affects 2026.2 and the 2.31 builds that have bd9726d2cd2.  ## Test plan  - [x] `TaskExecutorTest.testShutdown` now checks that a task aborted by the shutdown keeps no completion time. It fails without this change. - [x] `TaskExecutorTest.testShutdownCompletesTaskThatSucceedsDuringDrain`: a task that succeeds during the drain still gets a completion time. It fails with an unconditional shutdown check. - [x] `TaskExecutorTest` (24) and `CustomerTaskManagerTest` (28 run, 4 ignored, including `tes
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41327) <!-- Reviewable:end --> 
-  > ## Merge conflicts  ### master --> 2025.2 No conflicts.  --- _automated · Claude Code (Opus 5.5)_ 
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/42243) <!-- Reviewable:end --> 
+  > AgentK has started reviewing this pull request — findings will be posted here shortly.  Pushes are not reviewed automatically. Comment `/agentk review` to ask for another pass — but please only after substantial changes, not on every small push, and not for a push that just addresses the review comments.
 
-- **Issue #41307** (2026-12-19): **[BACKPORT 2025.2][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774)**
-  *Symptoms*: ## Summary  Online `CREATE INDEX` waits, at both index state changes, until no backend of the database reports an older catalog version in `pg_stat_activity` (`WaitForYsqlBackendsCatalogVersion`), and fails if the wait times out. On 2025.2 this is the same with object locking on or off. A backend reports a version only while `has_version` is set in its pg_stat slot; otherwise `catalog_version` is NULL and the wait skips it.  Background workers got this wrong in both directions.  1. **Counted with an old version (#36450).** `pgstat_bestart` copies the previous process's slot and has not initialized `has_version` since the PG15 merge (the PG11 code set it at process start; it was lost when `postmaster/pgstat.c` was split). On PG15, client backends and background workers share pg_stat slots. A client that disconnects normally leaves `has_version = true`, so a background worker that later takes the slot reports the version it loaded at startup, forever. A pg_cron launcher in such a slot makes every catalog version wait in its database time out, so every `CREATE INDEX` there fails until the TServer restarts. Retrying does not help, and on an xCluster automatic-mode target DDL replication pauses after its retries. This happens, for example, when the cron database is created after the tservers start: the launcher retries until the database exists and then connects into a slot a client has used. 2. **Ignored while it holds an old catalog (#34820).** No background worker sets `has_ver
+- **Issue #42225** (2027-01-01): **[BACKPORT 2026.2][#36052] YSQL: Maintain indexes with a whole-row expression or predicate on UPDATE (#41295)**
+  *Symptoms*: ## Summary  Fixes #36052.  An index whose expression or predicate references the whole row, such as `CREATE UNIQUE INDEX ON t (f(t))` or `CREATE INDEX ON t (k) WHERE t IS NOT NULL`, isn't maintained by an UPDATE that leaves the primary key alone. The index keeps the old key, so `yb_index_check` reports a mismatch, a partial index misses rows that start to match its predicate and keeps rows that stop, and a unique index misses duplicates.  To skip indexes an UPDATE doesn't change, YB intersects the updated columns with the columns each index reads. `YbComputeIndexExprOrPredicateAttrs` collects the columns of the expressions and predicate, and a whole-row reference shows up there as attribute 0, which no set of updated columns contains. Three decisions use it: the planner's single-row check (`has_applicable_indices` -> `CheckIndexForUpdate`), which also picks the single-row path because no index seems affected; the planner's check for other UPDATEs and `INSERT ... ON CONFLICT DO UPDATE` (`YbUpdateComputeIndexColumnReferences`); and the executor's check before an in-place index update (`CheckUpdateExprOrPred` in `execIndexing.c`), which also skips the unique recheck. PostgreSQL treats a whole-row reference as modified (`HeapDetermineColumnsInfo`).  `YbComputeIndexExprOrPredicateAttrs` now replaces a whole-row reference with every non-dropped column of the table, using `yb_expand_whole_row_attrs`, which moves from `costsize.c` to `pg_yb_utils.c` so both can use it. All three deci
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2281,719 +2280,170 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51cbe1ec` (2026-12-19)
-**Commit Message**: [#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTabletServers (#36075)
+### Incident Patch 1: `4e0d814c` (2027-01-02)
+**Commit Message**: [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart (#42243)
 
 ## Summary
 
-Each tserver's connectivity poller called ListTabletServers on the
-master leader once a minute to learn the tserver list and to probe the
-master. At 2000 tservers that is 34 calls per second, each walking every
-registered tserver and taking over a second in the handler, on a master
-that already hears from every tserver every second.
+A YBC backup or restore that is running when YBA shuts down cleanly
+(`yba-ctl restart`, service stop, upgrade, pod restart) is supposed to
+be resumed when YBA starts again. Since PLAT-22390 (bd9726d2cd2) it
+stays aborted with "Platform shutdown", and its backup is marked Failed.
 
-The poller now reads what the heartbeater already has:
+PLAT-22390 dropped the `!isShutdown.get()` check before
+`customerTask.markAsCompleted()` in `TaskExecutor.RunnableTask.run()`,
+so a task aborted by the shutdown gets a completion time.
+`CustomerTaskManager.handleAllPendingTasks` only picks up tasks with no
+completion time or in an incomplete state, so it skips the aborted task
+and never reaches the resume path.
 
-- The tserver list comes from the heartbeat-fed list (previous PR in
-this stack); each known tserver is still pinged directly.
-- The master row comes from the heartbeater's recorded last success and
-last failure. It is alive if a heartbeat succeeded within half the
-connectivity interval, at least three heartbeat intervals. A dead row
-carries the recorded failure and `Poll()` returns `ServiceUnavailable`.
-- With no master RPC left, the poller runs on a `BackgroundTask` thread
-instead of the master-leader poll scheduler.
+This puts the check back, limited to tasks that end `Aborted` during the
+shutdown, so tasks that succeed, fail or pause while YBA drains are
+still completed. On startup, `handleAllPendingTasks` resumes YBC backups
+and restores, and marks the other aborted tasks completed before
+`handleAutoRetryAbortedTasks` runs, so auto-retry is unchanged.
 
-The row for a previous master leader stays in the state after a leader
-change; that is unchanged from before.
+Affects 2026.2 and the 2.31 builds that have bd9726d2cd2.
 
-Steady state on master-heartbeat-bench, 2000 tservers x 7
+## Test plan
 
-**File**: `src/yb/integration-tests/CMakeLists.txt` (modified, +1/-0)
+- [x] `TaskExecutorTest.testShutdown` n
+
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java` (modified, +6/-2)
 ```diff
-@@ -184,6 +184,7 @@ ADD_YB_TEST(cdcsdk_gflag-test)
- ADD_YB_TEST(stateful_services/stateful_service-itest)
- ADD_YB_TEST(master_heartbeat-itest)
- ADD_YB_TEST(tier_migration-itest)
-+ADD_YB_TEST(connectivity_poller-itest)
+@@ -1337,9 +1337,13 @@ public void run() {
+         runnableTasks.remove(taskUUID);
+         // Empty the cache.
+         taskCache.clear();
+-        // Update the customer task to a completed state.
++        // Update the customer task to a completed state. A task aborted by the YBA shutdown is
++        // left incomplete so that CustomerTaskManager.handleAllPendingTasks picks it up on
++        // startup, which resumes YBC backups and restores. Tasks that end otherwise during the
++        // shutdown drain are completed as usual.
+         CustomerTask customerTask = CustomerTask.findByTaskUUID(taskUUID);
+-        if (customerTask != null) {
++        boolean abortedByShutdown = isShutdown.get() && getTaskState() == TaskInfo.State.Aborted;
++        if (customerTask != null && !abortedByShutdown) {
+           customerTask.markAsCompleted();
+         }
  
- # Tests which fail on purpose for checking Jenkins test failures reporting, disabled
- # (commented out) by default:
 ```
 
-**File**: `src/yb/integration-tests/connectivity_poller-itest.cc` (added, +152/-0)
+**File**: `managed/src/test/java/com/yugabyte/yw/commissioner/TaskExecutorTest.java` (modified, +62/-0)
 ```diff
-@@ -0,0 +1,152 @@
-+// Copyright (c) YugabyteDB, Inc.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except
-+// in compliance with the License.  You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software distributed under the License
-+// is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
-+// or implied.  See the License for the specific language governing permissions and limitations
-+// under the License.
-+//
-+
-+#include <optional>
-+#include <string>
-+
-+#include <gtest/gtest.h>
-+
-+#include "yb/gutil/dynamic_annotations.h"
-+
-+#include "yb/integration-tests/mini_cluster.h"
-+#include "yb/integration-tests/yb_mini_cluster_test_base.h"
-+
-+#include "yb/master/mini_master.h"
-+
-+#include "yb/rpc/rpc_controller.h"
-+
-+#include "yb/tserver/mini_tablet_server.h"
-+#include "yb/tserver/tablet_server.h"
-+#include "yb/tserver/tserver_service.proxy.h"
-+
-+#include "yb/util/backoff_waiter.h"
-+#include "yb/util/flags.h"
-+#include "yb/util/format.h"
-+#include "yb/util/net/net_util.h"
-+#include "yb/util/test_macros.h"
-+#include "yb/util/tsan_util.h"
-+
-+using namespace std::literals;
-+
-+DECLARE_uint64(connectivity_check_interval_ms);
-+
-+namespace yb::integration_tests {
-+
-+class ConnectivityPollerITest : public YBMiniClusterTestBase<MiniCluster> {
-+ public:
-+  void SetUp() override {
-+    // Set before the tservers start so the poller runs at this interval from its first pass.
-+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_connectivity_check_interval_ms) = connectivity_interval_ms();
-+    YBMiniClusterTestBase::SetUp();
-+    MiniClusterOptions opts;
-+    opts.num_masters = num_masters();
-+    opts.num_tablet_servers = 1;
-+    cluster_ = std::make_unique<MiniCluster>(opts);
-+    ASSERT_OK(cluster_->Start());
-+  }
-+
-+  virtual size_t num_masters() { return 1; }
-+  virtual uint64_t connectivity_interval_ms() { return 6000; }
-+
-+  Result<std::optional<tserver::ConnectivityEntryPB>> GetConnectivityEntry(
-+      tserver::MiniTabletServer& ts, const std::string& uuid) {
-+    tserver::TabletServerServiceProxy proxy(
-+        &ts.server()->proxy_cache(), HostPort(ts.bound_rpc_addr()));
-+    tserver::ConnectivityStateRequestPB req;
-+    tserver::ConnectivityStateResponsePB resp;
-+    rpc::RpcController controller;
-+    controller.set_timeout(10s * kTimeMultiplier);
-+    RETURN_NOT_OK(proxy.ConnectivityState(req, &resp, &controller));
-+    for (const auto& entry : resp.entries()) {
-+      if (entry.uuid() == uuid) {
-+        return entry;
-+      }
-+    }
-+    return std::nullopt;
-+  }
-+
-+  Status WaitForMasterEntry(
-+      tserver::MiniTabletServer& ts, const std::string& uuid, bool alive, MonoDelta timeout) {
-+    return WaitFor(
-+        [&]() -> Result<bool> {
-+          auto entry = VERIFY_RESULT(GetConnectivityEntry(ts, uuid));
-+          if (!entry || entry->server_type() != tserver::ServerType::MASTER ||
-+              entry->alive() != alive) {
-+            return false;
-+          }
-+          // A live master carries no failure text; a dead one must say why.
-+          return entry->last_failure().empty() == alive;
-+        },
-+        timeout, Format("Wait for master $0 to be reported alive=$1", uuid, alive));
-+  }
-+};
-+
-+class ConnectivityPollerITest3Masters : public ConnectivityPollerITest {
-+ public:
-+  size_t num_masters() override { return 3; }
-+};
-+
-+// Half this interval is shorter than a heartbeat interval.
-+class ConnectivityPollerITestShortInterval : public ConnectivityPollerITest {
-+ public:
-+  uint64_t connectivity_interval_ms() override { return 1500; }
-+};
-+
-+TEST_F(ConnectivityPollerITest, MasterDown) {
-+  auto& ts = *cluster_->mini_tablet_server(0);
-+  auto* master = cluster_->mini_master();
-+  const auto master_uuid = master->permanent_uuid();
-+  ASSERT_OK(WaitForMasterEntry(ts, master_uuid, /*alive=*/true, 30s * kTimeMultiplier));
-+
-+  master->Shutdown();
-+  ASSERT_OK(WaitForMasterEntry(ts, master_uuid, /*alive=*/false, 30s * kTimeMultiplier));
-+
-+  ASSERT_OK(master->Start());
-+  ASSERT_OK(WaitForMasterEntry(ts, master_uuid, /*alive=*/true, 60s * kTimeMultiplier));
-+}
-+
-+TEST_F_EX(ConnectivityPollerITest, MasterLeaderChange, ConnectivityPollerITest3Masters) {
-+  auto& ts = *cluster_->mini_tablet_server(0);
-+  const auto old_leader = ASSERT_RESULT(cluster_->GetLeaderMiniMaster())->permanent_uuid();
-+  ASSERT_OK(WaitForMasterEntry(ts, old_leader, /*alive=*/true, 30s * kTimeMultiplier));
-+
-+  std::string new_leader;
-+  for (size_t i = 0; i < cluster_->num_masters(); ++i) {
-+    new_leader = cluster_->mini_master(i)->permanent_uuid();
-+    if (new_leader != old_leader) {
-+      break;
-+    }
-+  }
-+  ASSERT_EQ(ASSERT_RESULT(cluster_->StepDownMasterLeader(new_leader)), new_leader);
-+  ASSERT_OK(WaitForMasterEntry(ts, new_leader, /*alive=*/true, 60s * kTimeMultiplier));
-+  ASSERT_OK(WaitFor([&]() -> Result<bool> {
-+    return !
-```
-
-**File**: `src/yb/tserver/connectivity_poller.cc` (modified, +87/-81)
-```diff
-@@ -15,27 +15,34 @@
+@@ -9,6 +9,7 @@
+ import static org.junit.Assert.assertEquals;
+ import static org.junit.Assert.assertFalse;
+ import static org.junit.Assert.assertNotNull;
++import static org.junit.Assert.assertNull;
+ import static org.junit.Assert.assertThrows;
+ import static org.junit.Assert.assertTrue;
+ import static org.junit.Assert.fail;
+@@ -43,6 +44,7 @@
+ import com.yugabyte.yw.commissioner.TaskExecutor.TaskExecutionListener;
+ import com.yugabyte.yw.common.CustomWsClientFactory;
+ import com.yugabyte.yw.common.CustomWsClientFactoryProvider;
++import com.yugabyte.yw.common.ModelFactory;
+ import com.yugabyte.yw.common.PlatformGuiceApplicationBaseTest;
+ import com.yugabyte.yw.common.PlatformServiceException;
+ import com.yugabyte.yw.common.RedactingService;
+@@ -53,6 +55,7 @@
+ import com.yugabyte.yw.common.config.DummyRuntimeConfigFactoryImpl;
+ import com.yugabyte.yw.common.config.RuntimeConfigFactory;
+ import com.yugabyte.yw.common.ha.PlatformReplicationManager;
++import com.yugabyte.yw.models.CustomerTask;
+ import com.yugabyte.yw.models.TaskInfo;
+ import com.yugabyte.yw.models.helpers.TaskType;
+ import com.yugabyte.yw.models.helpers.YBAError;
+@@ -637,6 +640,13 @@ public void testShutdown() throws InterruptedException {
  
- #include "yb/common/wire_protocol.h"
- 
--#include "yb/master/master_cluster.proxy.h"
--
- #include "yb/server/server_base.proxy.h"
- #include "yb/server/server_base.h"
- 
--#include "yb/tserver/master_leader_poller.h"
-+#include "yb/tserver/tablet_server.h"
- #include "yb/tserver/tserver_service.pb.h"
- 
-+#include "yb/util/background_task.h"
-+#include "yb/util/cgroups.h"
- #include "yb/util/physical_time.h"
-+#include "yb/util/status_format.h"
- #include "yb/util/status_log.h"
- 
- DEFINE_RUNTIME_uint64(connectivity_check_interval_ms, 60000,
-     "Milliseconds interval to check connectivity between cluster nodes");
- 
-+DECLARE_int32(heartbeat_interval_ms);
-+DECLARE_int32(heartbeat_rpc_timeout_ms);
-+
-+using namespace std::literals;
-+
- namespace yb::tserver {
- 
- namespace {
- 
- class ClusterState {
-  public:
--  void UpdateNode(const ConnectivityEntryPB& node_info) {
-+  // since_seen: how long ago the node was last heard from, for a row not built from a fresh reply.
-+  void UpdateNode(const ConnectivityEntryPB& node_info, MonoDelta since_seen = MonoDelta::kZero) {
-     VLOG(2) << Format("Update node $0", node_info);
-     auto now = WallClock()->Now();
-     if (!now.ok()) {
-@@ -45,11 +52,20 @@ class ClusterState {
-     std::lock_guard lock(mutex_);
-     auto& node_info_ref = nodes_[node_info.uuid()];
-     auto last_seen = node_info.last_failure().empty()
--        ? now->time_point : node_info_ref.last_seen_us_since_epoch();
-+        ? now->time_point - since_seen.ToMicroseconds() : node_info_ref.last_seen_us_since_epoch();
-     node_info_ref = node_info;
-     node_info_ref.set_last_seen_us_since_epoch(last_seen);
-   }
- 
-+  // The TServer hears only from the master leader, so the row of a previous leader is never
-+  // updated.
-+  void RemoveOtherMasters(const std::string& uuid) {
-+    std::lock_guard lock(mutex_);
-+    std::erase_if(nodes_, [&uuid](const auto& node) {
-+      return node.second.server_type() == ServerType::MASTER && node.first != uuid;
-+    });
-+  }
-+
-   ConnectivityStateResponsePB ToPB() {
-     ConnectivityStateResponsePB result;
-     std::lock_guard lock(mutex_);
-@@ -106,116 +122,110 @@ class PingRequest : public std::enable_shared_from_this<PingRequest> {
- 
- } // namespace
- 
--class ConnectivityPoller::Impl : public MasterLeaderPollerInterface {
-+class ConnectivityPoller::Impl {
-  public:
--  Impl(server::RpcServerBase& server, const std::string& uuid)
--      : uuid_(uuid),
-+  Impl(TabletServer& server, const std::string& uuid)
-+      : server_(server),
-+        uuid_(uuid),
-         cloud_info_(server.MakeCloudInfoPB()),
--        log_prefix_(server::MakeServerLogPrefix(uuid)),
--        finder_(server.messenger(), server.proxy_cache(), nullptr),
--        poll_scheduler_(finder_, *this) {
-+        log_prefix_(server::MakeServerLogPrefix(uuid)) {
-   }
- 
-   Status Start(Cgroup* cgroup = nullptr) {
--    return poll_scheduler_.Start(cgroup);
-+    cgroup_ = cgroup;
-+    const auto interval = std::chrono::milliseconds(FLAGS_connectivity_check_interval_ms);
-+    bg_task_ = std::make_unique<BackgroundTask>(
-+        [this] { Run(); }, "tserver", "connectivity", std::min(interval, 5000ms));
-+    return bg_task_->Init();
-   }
- 
-   void Shutdown() {
--    poll_scheduler_.Shutdown();
-+    if (bg_task_) {
-+      bg_task_->Shutdown();
-+    }
-   }
- 
--  void UpdateMasterAddresses(server::MasterAddressesPtr master_addresses) {
--    poll_scheduler_.UpdateMasterAddresses(std::move(master_addresses));
-+  ConnectivityStateResponsePB State() {
-+    return cluster_state_->ToPB();
-   }
- 
--  Status Poll() override {
--    auto timeout = IntervalToNextPoll(0);
--    if (!proxy_) {
--      proxy_ = VERIFY_RESULT(finder_.CreateProxy<master::MasterClusterProxy>(timeout));
-+ private:
-+  void Run() {
-+#ifdef __linux__
-+    if (cgroup_) {
-+      WARN_NOT_OK(
-+          cgroup_->MoveCurrentThreadToGroup(), "Failed to move connectivity thread to cgroup");
-+      cgroup_ = nullptr;
+     RunnableTask taskRunner1 = taskExecutor.createRunnableTask(task, null);
+     UUID taskUUID = taskExecutor.submit(taskRunner1, executor);
++    CustomerTask.create(
++        ModelFactory.testCustomer(),
++        UUID.randomUUID(),
++        taskUUID,
++        CustomerTask.TargetType.Universe,
++        CustomerTask.TaskType.Create,
++        "Foo");
+     // Wait for the task to be running.
+     latch1.await();
+     // Submit executor service shutdown to mimic shutdown hook.
+@@ -655,6 +665,10 @@ public void testShutdown() throws InterruptedException {
+       TaskInfo taskInfo = TaskInfo.getOrBadRequest(taskUUID);
+       // Aborted due to shutdown.
+       assertEquals(TaskInfo.State.Aborted, taskInfo.getTaskState());
++      // The executor thread ends only after RunnableTask.run() has returned.
++      assertTrue(executor.awaitTermination(10, TimeUnit.SECONDS));
++      // Left incomplete for CustomerTaskManager.handleAllPendingTasks to resume on startup.
++      assertNull(CustomerTask.findByTaskUUID(taskUUID).getCompletionTime());
+       RunnableTask taskRunner2 = taskExecutor.createRunnableTask(task, null);
+       // This should get rejected as the executor is already shutdown.
+       assertThrows(
+@@ -667,6 +681,54 @@ public void testShutdown() throws InterruptedException {
      }
--
--    master::ListTabletServersRequestPB req;
--    master::ListTabletServersResponsePB resp;
--    rpc::RpcController rpc_controller;
--    rpc_controller.set_timeout(timeout);
--
--    {
--      auto start_time = MonoTime::Now();
--      RETURN_NOT_OK(proxy_->ListTabletServers(req, &resp, &rpc_controller));
--      auto ping = MonoTime::Now() - start_time;
--
--      if (resp.has_error()) {
--        return StatusFromPB(resp.error().status());
--      }
--
-+#endif
-+    WARN_NOT_OK(Poll(), LogPrefix() + "Connectivity poll failed");
-+    bg_task_->SetInterval(std::chrono::milliseconds(FLAGS_connectivity_check_interval_ms));
-+  }
-+
-+  Status Poll() {
-+    // Alive if a heartbeat succeeded within half the poll interval, and at least within the time
-+    // one heartbeat can take without a failure.
-+    Status result;
-+    const auto master = server_.GetMasterHeartbeatInfo();
-+    if (!master.uuid.empty()) {
-+      const auto since_heartbeat = MonoTime::Now() - master.time;
-+      const auto alive_window = MonoDelta::FromMilliseconds(std::max<uint64_t>(
-+  
-```
-
-**File**: `src/yb/tserver/connectivity_poller.h` (modified, +1/-3)
-```diff
-@@ -13,7 +13,6 @@
- 
- #pragma once
- 
--#include "yb/server/server_fwd.h"
- #include "yb/tserver/tserver_fwd.h"
- 
- namespace yb {
-@@ -24,14 +23,13 @@ namespace yb::tserver {
- 
- class ConnectivityPoller {
-  public:
--  explicit ConnectivityPoller(server::RpcServerBase& server, const std::string& uuid);
-+  explicit ConnectivityPoller(TabletServer& server, const std::string& uuid);
-   ~ConnectivityPoller();
- 
-   Status Start(Cgroup* cgroup = nullptr);
- 
-   void Shutdown();
- 
--  void UpdateMasterAddresses(server::MasterAddressesPtr master_addresses);
-   ConnectivityStateResponsePB State();
- 
-  private:
-```
-
-**File**: `src/yb/tserver/heartbeater.cc` (modified, +15/-0)
-```diff
-@@ -129,6 +129,7 @@ class HeartbeatPoller : public MasterLeaderPollerInterface {
-   const std::string& LogPrefix() const override;
- 
-  private:
-+  Status DoPoll();
-   Status TryHeartbeat();
-   Status SetupRegistration(master::TSRegistrationPB* reg);
-   void SetupCommonField(master::TSToMasterCommonPB* common);
-@@ -280,6 +281,14 @@ Status HeartbeatPoller::Poll() {
-     return Status::OK();
    }
  
-+  auto status = DoPoll();
-+  if (!status.ok()) {
-+    server_.SetMasterHeartbeatFailure(status);
++  @Test
++  public void testShutdownCompletesTaskThatSucceedsDuringDrain() throws InterruptedException {
++    ITask task = mockTaskCommon(false);
++    CountDownLatch latch1 = new CountDownLatch(1);
++    CountDownLatch latch2 = new CountDownLatch(1);
++    doAnswer(
++            inv -> {
++              latch1.countDown();
++              latch2.await();
++              return null;
++            })
++        .when(task)
++        .run();
++    ExecutorService executor = Executors.newFixedThreadPool(1);
++    RunnableTask taskRunner = taskExecutor.createRunnableTask(task, null);
++    UUID taskUUID = taskExecutor.submit(taskRunner, executor);
++    CustomerTask.create(
++        ModelFactory.testCustomer(),
++        UUID.randomUUID(),
++        taskUUID,
++        CustomerTask.TargetType.Universe,
++        CustomerTask.TaskType.Create,
++        "Foo");
++    latch1.await();
++    ShutdownHookHandler shutdownHookHandler = app.injector().instanceOf(ShutdownHookHandler.class);
++    try {
++      CompletableFuture.runAsync(
++          () ->
++              shutdownHookHandler.shutdownHooks(
++                  ShutdownHookHandler.ShutdownPhase.BEFORE_SERVICE_UNBIND));
++      Stopwatch watch = Stopwatch.createStarted();
++      while (!taskExecutor.isShutdown() && watch.elapsed().getSeconds() < 10) {
++        Thread.sleep(100);
++      }
++      assertTrue(taskExecutor.isShutdown());
++      // The task has no subtasks, so it finishes during the drain instead of being aborted.
++      latch2.countDown();
++      TaskInfo taskInfo = waitForTask(taskUUID);
++      assertEquals(TaskInfo.State.Success, taskInfo.getTaskState());
++      executor.shutdown();
++      // The executor thread ends only after RunnableTask.run() has returned.
++      assertTrue(executor.awaitTermination(10, TimeUnit.SECONDS));
++      assertNotNull(CustomerTask.findByTaskUUID(taskUUID).getCompletionTime());
++    } finally {
++      Util.resetYbaShutdownStarted();
++    }
 +  }
-+  return status;
-+}
 +
-+Status HeartbeatPoller::DoPoll() {
-   if (!proxy_) {
-     VLOG_WITH_PREFIX(1) << "No valid master proxy. Connecting...";
-     proxy_ = VERIFY_RESULT(finder_.CreateProxy<master::MasterHeartbeatProxy>(
-@@ -529,6 +538,12 @@ Status HeartbeatPoller::TryHeartbeat() {
-     // below (hence using the nested scope for resp until here).
-     last_hb_response_.Swap(&resp);
-     heartbeat_rtt_ = end_time.GetDeltaSince(start_time);
-+    server_.SetMasterHeartbeatInfo({
-+        .uuid = last_hb_response_.master_instance().permanent_uuid(),
-+        .host_port = finder_.get_master_leader_hostport(),
-+        .time = end_time,
-+        .rtt = heartbeat_rtt_,
-+        .last_failure = Status::OK()});
-   }
- 
-   // The master rejects ysql lease requests from a tablet server until it registers.
-```
-
-**File**: `src/yb/tserver/tablet_server.cc` (modified, +15/-1)
-```diff
-@@ -659,7 +659,6 @@ void TabletServer::DoUpdateMasterAddresses() {
-   auto new_master_addresses = opts_.GetMasterAddresses();
-   heartbeater_->set_master_addresses(new_master_addresses);
-   ysql_lease_manager_->UpdateMasterAddresses(new_master_addresses);
--  connectivity_poller_->UpdateMasterAddresses(new_master_addresses);
- }
- 
- Status TabletServer::Init() {
-@@ -1313,6 +1312,21 @@ std::vector<TabletServer::KnownTServer> TabletServer::GetKnownTServers() const {
-   return result;
- }
- 
-+void TabletServer::SetMasterHeartbeatInfo(MasterHeartbeatInfo info) {
-+  std::lock_guard l(live_tservers_mutex_);
-+  master_heartbeat_info_ = std::move(info);
-+}
-+
-+void TabletServer::SetMasterHeartbeatFailure(Status status) {
-+  std::lock_guard l(live_tservers_mutex_);
-+  master_heartbeat_info_.last_failure = std::move(status);
-+}
-+
-+TabletServer::MasterHeartbeatInfo TabletServer::GetMasterHeartbeatInfo() const {
-+  SharedLock l(live_tservers_mutex_);
-+  return master_heartbeat_info_;
-+}
-+
- Status TabletServer::GetLiveTServers(std::vector<master::TSInformationPB> *live_tservers) const {
-   SharedLock l(live_tservers_mutex_);
-   live_tservers->reserve(known_tservers_.size());
-```
-
-**File**: `src/yb/tserver/tablet_server.h` (modified, +16/-2)
-```diff
-@@ -262,6 +262,19 @@ class TabletServer : public DbServerBase, public TabletServerIf {
-       EXCLUDES(live_tservers_mutex_);
-   uint64_t tserver_list_version() const EXCLUDES(live_tservers_mutex_);
-   std::vector<KnownTServer> GetKnownTServers() const EXCLUDES(live_tservers_mutex_);
-+
-+  // The master leader as of the last successful heartbeat and the outcome of the last attempt;
-+  // the connectivity poller reports them.
-+  struct MasterHeartbeatInfo {
-+    std::string uuid;
-+    HostPort host_port;
-+    MonoTime time;
-+    MonoDelta rtt;
-+    Status last_failure;
-+  };
-+  void SetMasterHeartbeatInfo(MasterHeartbeatInfo info) EXCLUDES(live_tservers_mutex_);
-+  void SetMasterHeartbeatFailure(Status status) EXCLUDES(live_tservers_mutex_);
-+  MasterHeartbeatInfo GetMasterHeartbeatInfo() const EXCLUDES(live_tservers_mutex_);
-   Result<YSQLLeaseInfo> GetYSQLLeaseInfo() const override;
- 
-   // Conditionally restart PG: while the persistence gate is enforced and this TServer holds no
-@@ -641,17 +654,18 @@ class TabletServer : public DbServerBase, public TabletServerIf {
-   int64_t master_config_index_;
- 
-   // Tservers the master knows, keyed by uuid, at tserver_list_version_. The heartbeater sends
--  // the version and applies the delta.
-+  // the version and applies the delta; the connectivity poller reads the result.
-   std::unordered_map<std::string, KnownTServer> known_tservers_ GUARDED_BY(live_tservers_mutex_);
-   uint64_t tserver_list_version_ GUARDED_BY(live_tservers_mutex_) = 0;
-+  MasterHeartbeatInfo master_heartbeat_info_ GUARDED_BY(live_tservers_mutex_);
- 
-   // Map of 'RemoteTablerServer' shared ptrs keyed by the corresponding tsever uuid. This is used
-   // to obtain a proxy handle to the local/remote tserver. It holds the alive entries of
-   // 'known_tservers_' and is updated with it.
-   std::unordered_map<std::string, client::internal::RemoteTabletServerPtr>
-       remote_tservers_ GUARDED_BY(live_tservers_mutex_);
- 
--  // Protects known_tservers_, tserver_list_version_ and remote_tservers_.
-+  // Protects known_tservers_, tserver_list_version_, master_heartbeat_info_ and remote_tservers_.
-   mutable RWMutex live_tservers_mutex_{RWMutex::Priority::PREFER_WRITING};
- 
-   // Protects the members marked GUARDED_BY(lock_).
-```
-
----
-
-### Incident Patch 2: `e76c5afb` (2026-12-19)
-**Commit Message**: [#37815] DocDB: Vector index: stop checking candidates at the read deadline (#41298)
-
-## Summary
-
-#37815 reported two problems with a vector index search at an old read time, for example in a long `REPEATABLE READ` transaction:
-1. The search was very slow when many vectors were written after the read time: each candidate check stepped over the entries of all the newer vectors. #39457 fixed this part by bounding each candidate lookup to the candidate's own key.
-2. When `statement_timeout` cancelled the query, the tablet server kept running the search to the end, because nothing in the search checks the read deadline. This PR fixes this part.
-
-A search can still be slow for other reasons, for example on a tablet restored to an earlier time before its compaction runs, or with a `WHERE` clause that rejects almost every candidate on a large tablet. Under load, such searches pile up after their queries are cancelled and keep all cores busy.
-
-The fix checks the deadline before each candidate check, as scans do: `ysql_scan_deadline_margin_ms` before the read deadline, the search fails with `TimedOut`. A vector search page can't be cut short, so the search returns no partial result. The err
-
-**File**: `src/yb/docdb/pgsql_operation.cc` (modified, +8/-6)
-```diff
-@@ -159,6 +159,10 @@ bool ShouldYsqlPackRow(bool is_colocated) {
-          (!is_colocated || FLAGS_ysql_enable_packed_row_for_colocated_table);
- }
- 
-+CoarseTimePoint StopScanTime(const ReadOperationData& data) {
-+  return data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+}
-+
- namespace {
- 
- class DocKeyColumnPathBuilder {
-@@ -2252,7 +2256,7 @@ Result<std::tuple<size_t, bool>> PgsqlReadOperation::ExecuteSample() {
-   auto projection = CreateProjection(data_.doc_read_context.schema(), request_);
-   table_iter_ = VERIFY_RESULT(CreateIterator(data_, request_, projection, data_.doc_read_context));
-   bool scan_time_exceeded = false;
--  auto stop_scan = data_.read_operation_data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+  auto stop_scan = StopScanTime(data_.read_operation_data);
-   while (VERIFY_RESULT(table_iter_->FetchNext(nullptr))) {
-     samplerows++;
-     if (numrows < targrows) {
-@@ -2506,8 +2510,7 @@ Result<std::tuple<size_t, bool>> PgsqlReadOperation::DEPRECATED_ExecuteSampleBlo
-   table_iter_ = VERIFY_RESULT(CreateIterator(
-       data_, request_, projection, data_.doc_read_context, SkipSeek::kTrue));
- 
--  const auto stop_scan_time =
--      data_.read_operation_data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+  const auto stop_scan_time = StopScanTime(data_.read_operation_data);
- 
-   RETURN_NOT_OK(SampleRowsFromBlocks(
-       table_iter_.get(), sample_blocks, data_.doc_read_context.upperbound(), stop_scan_time,
-@@ -2591,8 +2594,7 @@ Result<std::tuple<size_t, bool>> PgsqlReadOperation::ExecuteSampleBlockBased() {
-     table_iter_ = VERIFY_RESULT(CreateIterator(
-         data_, request_, projection, data_.doc_read_context, SkipSeek::kTrue));
- 
--    const auto stop_scan_time =
--        data_.read_operation_data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+    const auto stop_scan_time = StopScanTime(data_.read_operation_data);
- 
-     RETURN_NOT_OK(SampleRowsFromBlocks(
-         table_iter_.get(), request_.sample_blocks(), data_.doc_read_context.upperbound(),
-@@ -2738,7 +2740,7 @@ Result<std::tuple<size_t, bool>> PgsqlReadOperation::ExecuteScalar() {
-   // The more rows we do per request, the less RPCs will be needed, but if client times out,
-   // efforts are wasted.
-   bool scan_time_exceeded = false;
--  auto stop_scan = data_.read_operation_data.deadline - FLAGS_ysql_scan_deadline_margin_ms * 1ms;
-+  auto stop_scan = StopScanTime(data_.read_operation_data);
-   size_t match_count = 0;
-   auto fetch_limit = FetchLimit::kNotReached;
-   dockv::PgTableRow row(doc_projection);
-```
-
-**File**: `src/yb/docdb/pgsql_operation.h` (modified, +3/-0)
-```diff
-@@ -40,6 +40,9 @@ YB_STRONGLY_TYPED_BOOL(IsUpsert);
- 
- bool ShouldYsqlPackRow(bool has_cotable_id);
- 
-+// Returns the time a read should stop at: ysql_scan_deadline_margin_ms before its deadline.
-+CoarseTimePoint StopScanTime(const ReadOperationData& data);
-+
- class PgsqlWriteOperation :
-     public DocOperationBase<DocOperationType::PGSQL_WRITE_OPERATION, PgsqlWriteRequestMsg>,
-     public DocExprExecutor {
-```
-
-**File**: `src/yb/docdb/pgsql_vector_filter.cc` (modified, +11/-0)
-```diff
-@@ -48,6 +48,7 @@ namespace yb::docdb {
- 
- bool TEST_vector_index_filter_allowed = true;
- size_t TEST_vector_index_max_checked_entries = std::numeric_limits<size_t>::max();
-+uint64_t TEST_vector_index_filter_check_delay_ms = 0;
- 
- namespace {
- 
-@@ -368,6 +369,7 @@ PgsqlVectorFilter::~PgsqlVectorFilter() {
- 
- Result<bool> PgsqlVectorFilter::Init(const PgsqlReadOperationData& data) {
-   data_ = &data;
-+  stop_search_ = StopScanTime(data.read_operation_data);
-   const RequestFilter request_filter(FilteringIterator::NeedFilter(data.request));
-   // Read once, so this and the checker agree on it for the whole search.
-   const CheckEveryRow check_every_row(!FLAGS_vector_index_no_deletions_skip_filter_check);
-@@ -398,6 +400,15 @@ bool PgsqlVectorFilter::operator()(const vector_index::VectorId& vector_id, Slic
-   if (!status_.ok()) {
-     return false;
-   }
-+  if (PREDICT_FALSE(TEST_vector_index_filter_check_delay_ms)) {
-+    SleepFor(MonoDelta::FromMilliseconds(TEST_vector_index_filter_check_delay_ms));
-+  }
-+  if (CoarseMonoClock::now() >= stop_search_) {
-+    status_ = STATUS_FORMAT(
-+        TimedOut, "Vector index search exceeded deadline after checking $0 vectors",
-+        num_checked_entries_);
-+    return false;
-+  }
-   ++num_checked_entries_;
- 
-   auto candidate = checker_->Resolve(vector_id, payload);
-```
-
-**File**: `src/yb/docdb/pgsql_vector_filter.h` (modified, +11/-2)
-```diff
-@@ -28,6 +28,7 @@
- #include "yb/dockv/pg_row.h"
- #include "yb/dockv/reader_projection.h"
- 
-+#include "yb/util/monotime.h"
- #include "yb/util/slice.h"
- #include "yb/util/status.h"
- #include "yb/util/strongly_typed_bool.h"
-@@ -73,25 +74,33 @@ class PgsqlVectorFilter {
-   class ReverseMappingOnlyChecker;
-   struct ResolvedCandidate;
- 
-+  Status InitRowRead();
-+
-   static std::unique_ptr<CandidateChecker> CreateCandidateChecker(
-       const PgsqlReadOperationData& data, RequestFilter request_filter,
-       CheckEveryRow check_every_row);
- 
--  Status InitRowRead();
--
-   const docdb::DocVectorIndexMetrics& metrics_;
-+
-   // Set by Init, outlives the search.
-   const PgsqlReadOperationData* data_ = nullptr;
-+
-   // Not table_iter_ of the read operation: ExecuteBatchKeys replaces that one, discarding its read
-   // restart data.
-   YQLRowwiseIteratorIf::UniPtr iter_holder_;
-+
-   FilteringIterator iter_;
-   const IntentRowKeys& intent_keys_;
-   dockv::ReaderProjection projection_;
-   // Set by Init.
-   std::unique_ptr<CandidateChecker> checker_;
-+
-   // Init decided that the search needs the filter.
-   bool active_ = false;
-+
-+  // After this time, the filter fails the search with TimedOut.
-+  CoarseTimePoint stop_search_ = CoarseTimePoint::max();
-+
-   Status status_;
-   size_t index_column_index_ = std::numeric_limits<size_t>::max();
-   std::optional<dockv::PgTableRow> row_;
-```
-
-**File**: `src/yb/yql/pgwrapper/pg_vector_index_single_server-test.cc` (modified, +37/-0)
-```diff
-@@ -35,6 +35,7 @@
- #include "yb/util/backoff_waiter.h"
- #include "yb/util/countdown_latch.h"
- #include "yb/util/env.h"
-+#include "yb/util/logging_test_util.h"
- #include "yb/util/metrics.h"
- #include "yb/util/path_util.h"
- #include "yb/util/power_loss_env.h"
-@@ -52,6 +53,7 @@ DECLARE_bool(allow_encryption_at_rest);
- DECLARE_bool(enable_automatic_tablet_splitting);
- DECLARE_bool(enable_table_owned_vector_reverse_mapping);
- DECLARE_bool(vector_index_enable_compactions);
-+DECLARE_bool(vector_index_dump_stats);
- DECLARE_bool(vector_index_no_deletions_skip_filter_check);
- DECLARE_bool(vector_index_store_payload);
- DECLARE_bool(TEST_simulate_abrupt_server_restart);
-@@ -70,6 +72,12 @@ DECLARE_int32(vector_index_files_number_compaction_trigger);
- DECLARE_uint32(vector_index_num_compactions_limit);
- DECLARE_uint64(vector_index_initial_chunk_size);
- 
-+namespace yb::docdb {
-+
-+extern uint64_t TEST_vector_index_filter_check_delay_ms;
-+
-+} // namespace yb::docdb
-+
- namespace yb::tablet {
- 
- extern bool TEST_fail_on_seq_scan_with_vector_indexes;
-@@ -324,6 +332,35 @@ TEST_P(PgVectorIndexSingleServerTest, SnapshotReadWithConcurrentDelete) {
-   ASSERT_OK(read_conn.CommitTransaction());
- }
- 
-+// The tablet server should stop a search soon after the statement timeout cancels it.
-+TEST_P(PgVectorIndexSingleServerTest, SearchStopsAtDeadline) {
-+  constexpr size_t kNumRows = 100;
-+
-+  auto conn = ASSERT_RESULT(MakeIndexAndFill(kNumRows));
-+  // Marks the tablet as having vector deletions, so the search checks every candidate.
-+  ASSERT_OK(conn.ExecuteFormat("DELETE FROM test WHERE id = $0", kNumRows));
-+
-+  // The search checks at least 10 vectors, which takes at least 5s.
-+  ANNOTATE_UNPROTECTED_WRITE(docdb::TEST_vector_index_filter_check_delay_ms) = 500;
-+  auto reset_delay = ScopeExit([] {
-+    ANNOTATE_UNPROTECTED_WRITE(docdb::TEST_vector_index_filter_check_delay_ms) = 0;
-+  });
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_vector_index_dump_stats) = true;
-+  StringWaiterLogSink search_done("VI_STATS: PgsqlVectorFilter");
-+  ASSERT_OK(conn.Execute("SET statement_timeout = '1s'"));
-+  auto result = conn.Fetch(
-+      Format("SELECT * FROM test $0", IndexQuerySuffix("[0.0, 0.0, 0.0]", 10)));
-+  ASSERT_NOK(result);
-+  ASSERT_STR_CONTAINS(result.status().ToString(), "statement timeout");
-+  auto cancel_time = MonoTime::Now();
-+  ASSERT_OK(search_done.WaitFor(30s * kTimeMultiplier));
-+  auto search_time_after_cancel = MonoTime::Now() - cancel_time;
-+  LOG(INFO) << "Search kept running for " << search_time_after_cancel << " after the cancel";
-+  // The tablet server stops ysql_scan_deadline_margin_ms (1s) before the RPC deadline, which is
-+  // pg_client_extra_timeout_ms (2s) after the statement timeout, plus up to one check delay.
-+  ASSERT_LE(search_time_after_cancel, 3s * kTimeMultiplier);
-+}
-+
- // Reproduces the "Vector not found" flake from PgVectorIndexSnapshotTest.SnapshotSchedule by
- // interleaving a committed DELETE's reverse-mapping apply with a vector search: sync points gate
- // the apply to run after the filter reads the live mapping (HandleApplying waits for
+   @Test
+   public void testRunnableTaskCallstack() {
+     // The creator callstack is only captured when DEBUG is enabled for the TaskExecutor logger
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41327** (2026-12-19): [BACKPORT 2025.2][PLAT-18691] YBA: Show warning message for non-rolling upgrade (@Lingeshwar)
-- **PR #41307** (2026-12-19): [BACKPORT 2025.2][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774) (@iSignal)
-- **PR #41306** (2026-12-19): [BACKPORT 2026.1][#36450,#34820] YSQL: Fix CREATE INDEX wait for pg_cron processes (#40774) (@iSignal)
-- **PR #41304** (closed): [#41303] DocDB: PgDistributedVectorIndexTest.CreateIndexWithLateTabletAcrossMasterRestarts/YbHnswHnswlibPackingV2 (@csi-fix)
-- **PR #41298** (2026-12-19): [#37815] DocDB: Vector index: stop checking candidates at the read deadline (@arybochkin)
-- **PR #41297** (closed): [#35203] DocDB: Remove database_oid from server-level metric labels (@neera-mital)
+- **PR #42243** (2027-01-02): [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart (@nkhogen)
+- **PR #42225** (2027-01-01): [BACKPORT 2026.2][#36052] YSQL: Maintain indexes with a whole-row expression or predicate on UPDATE (#41295) (@dhruva4869)
+- **PR #42211** (2026-12-31): [BACKPORT 2026.1][#32277] build: Link shared libraries strictly on macOS to catch undefined symbols at build time (@arpang)
+- **PR #42210** (2026-12-31): [BACKPORT 2026.1][#31221] build: Fix macOS + llvm-installer + CMake 4 builds (@arpang)
+- **PR #42183** (2026-12-30): [PLAT-24442] YBA: Restore a missing import in UniverseDefinitionTaskParamsTest (@chidmuthu)
+- **PR #42173** (closed): [2026.2][PLAT-24760] YBA: Pick up Perf Advisor UI 1.0.192 (@Jethro-M)
 
 ---
 
@@ -3013,31 +2463,37 @@ The fix checks the deadline before each candidate check, as scans do: `ysql_scan
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTa
+## X. [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart
 
 **RULE**:
-When implementing operations in `src/yb/integration-tests/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51cbe1ec`: [#35857] DocDB: Judge master connectivity from heartbeat state instead of ListTabletServers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e0d814c`: [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/CMakeLists.txt`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-ADD_YB_TEST(connectivity_poller-itest)
+        // Update the customer task to a completed state. A task aborted by the YBA shutdown is
+        // left incomplete so that CustomerTaskManager.handleAllPendingTasks picks it up on
+        // startup, which resumes YBC backups and restores. Tasks that end otherwise during the
+        // shutdown drain are completed as usual.
+        boolean abortedByShutdown = isShutdown.get() && getTaskState() == TaskInfo.State.Aborted;
+        if (customerTask != null && !abortedByShutdown) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // Update the customer task to a completed state.
+        if (customerTask != null) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51cbe1ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e0d814c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

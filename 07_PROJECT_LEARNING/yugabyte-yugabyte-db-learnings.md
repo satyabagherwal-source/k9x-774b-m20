@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `a1d0853a`  
+> **Source Version**: `4e0d814c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T02:09:25.893Z  
+> **Timestamp**: 2027-01-02T14:06:55.248Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T02:09:25.887Z  
+> **Harvest Timestamp**: 2027-01-02T14:06:55.243Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10716 stars
+- **Stars / Engagement**: 10719 stars
 
 ---
 
@@ -2242,11 +2242,14 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #42243** (2027-01-02): **[PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart**
+  *Symptoms*: ## Summary  A YBC backup or restore that is running when YBA shuts down cleanly (`yba-ctl restart`, service stop, upgrade, pod restart) is supposed to be resumed when YBA starts again. Since PLAT-22390 (bd9726d2cd2) it stays aborted with "Platform shutdown", and its backup is marked Failed.  PLAT-22390 dropped the `!isShutdown.get()` check before `customerTask.markAsCompleted()` in `TaskExecutor.RunnableTask.run()`, so a task aborted by the shutdown gets a completion time. `CustomerTaskManager.handleAllPendingTasks` only picks up tasks with no completion time or in an incomplete state, so it skips the aborted task and never reaches the resume path.  This puts the check back, limited to tasks that end `Aborted` during the shutdown, so tasks that succeed, fail or pause while YBA drains are still completed. On startup, `handleAllPendingTasks` resumes YBC backups and restores, and marks the other aborted tasks completed before `handleAutoRetryAbortedTasks` runs, so auto-retry is unchanged.  Affects 2026.2 and the 2.31 builds that have bd9726d2cd2.  ## Test plan  - [x] `TaskExecutorTest.testShutdown` now checks that a task aborted by the shutdown keeps no completion time. It fails without this change. - [x] `TaskExecutorTest.testShutdownCompletesTaskThatSucceedsDuringDrain`: a task that succeeds during the drain still gets a completion time. It fails with an unconditional shutdown check. - [x] `TaskExecutorTest` (24) and `CustomerTaskManagerTest` (28 run, 4 ignored, including `tes
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/42243) <!-- Reviewable:end --> 
+  > AgentK has started reviewing this pull request — findings will be posted here shortly.  Pushes are not reviewed automatically. Comment `/agentk review` to ask for another pass — but please only after substantial changes, not on every small push, and not for a push that just addresses the review comments.
+
 - **Issue #42225** (2027-01-01): **[BACKPORT 2026.2][#36052] YSQL: Maintain indexes with a whole-row expression or predicate on UPDATE (#41295)**
   *Symptoms*: ## Summary  Fixes #36052.  An index whose expression or predicate references the whole row, such as `CREATE UNIQUE INDEX ON t (f(t))` or `CREATE INDEX ON t (k) WHERE t IS NOT NULL`, isn't maintained by an UPDATE that leaves the primary key alone. The index keeps the old key, so `yb_index_check` reports a mismatch, a partial index misses rows that start to match its predicate and keeps rows that stop, and a unique index misses duplicates.  To skip indexes an UPDATE doesn't change, YB intersects the updated columns with the columns each index reads. `YbComputeIndexExprOrPredicateAttrs` collects the columns of the expressions and predicate, and a whole-row reference shows up there as attribute 0, which no set of updated columns contains. Three decisions use it: the planner's single-row check (`has_applicable_indices` -> `CheckIndexForUpdate`), which also picks the single-row path because no index seems affected; the planner's check for other UPDATEs and `INSERT ... ON CONFLICT DO UPDATE` (`YbUpdateComputeIndexColumnReferences`); and the executor's check before an in-place index update (`CheckUpdateExprOrPred` in `execIndexing.c`), which also skips the unique recheck. PostgreSQL treats a whole-row reference as modified (`HeapDetermineColumnsInfo`).  `YbComputeIndexExprOrPredicateAttrs` now replaces a whole-row reference with every non-dropped column of the table, using `yb_expand_whole_row_attrs`, which moves from `costsize.c` to `pg_yb_utils.c` so both can use it. All three deci
-
-- **Issue #42211** (2026-12-31): **[BACKPORT 2026.1][#32277] build: Link shared libraries strictly on macOS to catch undefined symbols at build time**
-  *Symptoms*: Summary: On macOS a symbol referenced inside a shared library but defined nowhere was not caught at build time, only at runtime, because all shared libraries were linked with -undefined dynamic_lookup. macOS has no equivalent of -Wl,--no-allow-shlib-undefined, so the executable link does not re-check its shared libraries' undefined symbols either.  Link shared libraries strictly by default on macOS so each library resolves its symbols at its own link, which catches missing symbols at build time (matching Linux) and lets dyld use the chained-fixups load format. Declare the real link dependencies for libraries that previously relied on flat dynamic lookup to reach sibling libraries. Link the shared tcmalloc on macOS instead of force-loading the static archive: gperftools installs a malloc zone at load time, so its API symbols resolve at link time. Keep flat dynamic lookup, via the new yb_allow_flat_namespace_lookup helper, only for libraries that genuinely cannot link strictly: the PostgreSQL-plugin family that binds backend symbols at runtime (yb-cql, yb_pgwrapper), and libraries with mutual dependencies that cannot be expressed as link edges between shared libraries (yb_pggate_util with yb_dockv, tools_test_utils and yb_client_test_util with integration-tests). Re-enable flat dynamic lookup for the PostgreSQL shared modules, which are loaded into the backend and resolve its symbols at runtime.  This does not change process launch time: the slow launch on macOS is dominated by
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2263,924 +2266,170 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c3bad4d` (2026-12-31)
-**Commit Message**: [#36846,#41797] YSQL: Fix QPM memory leak for unhintable plans in SQL functions (#38113)
+### Incident Patch 1: `4e0d814c` (2027-01-02)
+**Commit Message**: [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart (#42243)
 
 ## Summary
 
-With `yb_pg_stat_plans_track = all` (the default), QPM's `ExecutorEnd`
-hook runs for each statement inside a SQL function the planner can't
-inline. On the PG15-based branches that have QPM (2025.2, 2026.1,
-2026.2), `fmgr_sql` runs those statements in the function's memory
-context, which lives until the outer statement ends. When QPM cannot
-generate hints for the plan (e.g. a body that is just an expression,
-planned as a bare `Result`), `ybGenerateHintStringBlock` leaked its two
-1 KB string buffers per plan block. No QPM entry was created, so every
-call regenerated the hint and leaked again: about 4 KB per call, or ~4
-GB per million rows for a bulk `INSERT ... SELECT` that calls such a
-function per row.
+A YBC backup or restore that is running when YBA shuts down cleanly
+(`yba-ctl restart`, service stop, upgrade, pod restart) is supposed to
+be resumed when YBA starts again. Since PLAT-22390 (bd9726d2cd2) it
+stays aborted with "Platform shutdown", and its backup is marked Failed.
 
-On master (PG19), `postquel_start` runs these statements in the caller's
-memory, which for `SELECT fn(i) FROM t` is the outer query's per-row
-memory, so the leak doesn't grow there. On master this PR is cleanup;
-the growth it fixes is on the release branches above.
+PLAT-22390 dropped the `!isShutdown.get()` check before
+`customerTask.markAsCompleted()` in `TaskExecutor.RunnableTask.run()`,
+so a task aborted by the shutdown gets a completion time.
+`CustomerTaskManager.handleAllPendingTasks` only picks up tasks with no
+completion time or in an incomplete state, so it skips the aborted task
+and never reaches the resume path.
 
-Changes:
+This puts the check back, limited to tasks that end `Aborted` during the
+shutdown, so tasks that succeed, fail or pause while YBA drains are
+still completed. On startup, `handleAllPendingTasks` resumes YBC backups
+and restores, and marks the other aborted tasks completed before
+`handleAutoRetryAbortedTasks` runs, so auto-retry is unchanged.
 
-- **Hint generator** (`planner.c`): `ybGenerateHintStringBlock` frees
-its buffers and lists on every path, n
+Affects 2026.2 and the 2.31 builds that have bd9726d2cd2.
 
-**File**: `src/postgres/src/backend/optimizer/plan/planner.c` (modified, +84/-97)
+## Test plan
+
+- [x] `TaskExecutorTest.testShutdown` n
+
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java` (modified, +6/-2)
 ```diff
-@@ -319,6 +319,14 @@ static void create_partial_unique_paths(PlannerInfo *root, RelOptInfo *input_rel
- 										SpecialJoinInfo *sjinfo, RelOptInfo *unique_rel);
- 
- /* YB declarations */
-+typedef struct YbRteSortKey
-+{
-+	RangeTblEntry *rte;
-+	char	   *relName;
-+	char	   *schemaName;
-+	char	   *aliasName;
-+} YbRteSortKey;
-+
- static void ybAppendHintNameDisplayText(char *name, StringInfoData *buf);
- static char *ybGenerateHintStringBlock(PlannedStmt *plannedStmt, Plan *plan,
- 									   int *maxBlockScanCnt);
-@@ -10011,7 +10019,6 @@ ybGenerateHintStringBlock(PlannedStmt *plannedStmt, Plan *plan, int *maxBlockSca
- 			}
- 
- 			appendStringInfoString(&leadingBuf, methodBuf.data);
--			pfree(methodBuf.data);
- 		}
- 
- 		if (subPlanHintStrings != NULL)
-@@ -10036,19 +10043,17 @@ ybGenerateHintStringBlock(PlannedStmt *plannedStmt, Plan *plan, int *maxBlockSca
- 				appendStringInfoString(&leadingBuf, subPlanHintStr);
- 				first = false;
- 			}
--
--			list_free_deep(subPlanHintStrings);
- 		}
- 
- 		if (leadingBuf.len > 0)
--		{
- 			hintStr = pstrdup(leadingBuf.data);
--			pfree(leadingBuf.data);
--		}
--
--		list_free(scanList);
- 	}
- 
-+	pfree(leadingBuf.data);
-+	pfree(methodBuf.data);
-+	list_free(scanList);
-+	list_free_deep(subPlanHintStrings);
-+
- 	return hintStr;
- }
- 
-@@ -11287,13 +11292,16 @@ ybPlanIdWalker(YbJumbleState *jstate, Plan *plan, bool isRoot)
- }
- 
- /*
-- * Compare range table entries for sorting.
-+ * Compare range table entries for sorting. The list elements are
-+ * YbRteSortKey.
-  */
- static int
- ybCmpRangeTblEntry(const ListCell *lc1, const ListCell *lc2)
- {
--	RangeTblEntry *rte1 = (RangeTblEntry *) lfirst(lc1);
--	RangeTblEntry *rte2 = (RangeTblEntry *) lfirst(lc2);
-+	YbRteSortKey *key1 = (YbRteSortKey *) lfirst(lc1);
-+	YbRteSortKey *key2 = (YbRteSortKey *) lfirst(lc2);
-+	RangeTblEntry *rte1 = key1->rte;
-+	RangeTblEntry *rte2 = key2->rte;
- 
- 	int cmp = 0;
- 
-@@ -11308,63 +11316,21 @@ ybCmpRangeTblEntry(const ListCell *lc1, const ListCell *lc2)
- 				 */
- 				if (rte1->relkind == RELKIND_RELATION && rte2->relkind == RELKIND_RELATION)
- 				{
--					/*
--					 * We expect the ybScannedObjectName fields to be non-NULL in most
--					 * cases. However, makeNode(RangeTblEntry) is called is many
--					 * places and there are no guarantees the field is set by all the
--					 * callers.
--					 */
--					 if (rte1->ybScannedObjectName == NULL && rte1->relid != InvalidOid)
--					{
--						char *relName = get_rel_name(rte1->relid);
--						if (relName != NULL)
--							rte1->ybScannedObjectName = pstrdup(relName);
--					}
--
--					if (rte2->ybScannedObjectName == NULL && rte2->relid != InvalidOid)
--					{
--						char *relName = get_rel_name(rte2->relid);
--						if (relName != NULL)
--							rte2->ybScannedObjectName = pstrdup(relName);
--					}
--
--					if (rte1->ybScannedObjectName != NULL &&
--						rte2->ybScannedObjectName != NULL)
--					{
--						cmp = strcmp(rte1->ybScannedObjectName, rte2->ybScannedObjectName);
--					}
-+					if (key1->relName != NULL && key2->relName != NULL)
-+						cmp = strcmp(key1->relName, key2->relName);
- 
- 					if (cmp == 0)
- 					{
--						char *schemaName1 = rte1->ybSchemaName;
--
--						if (schemaName1 == NULL)
--						{
--							Oid schemaOid1 = get_rel_namespace(rte1->relid);
--							schemaName1 = get_namespace_name(schemaOid1);
--							rte1->ybSchemaName = schemaName1;
--						}
--
--						char *schemaName2 = rte2->ybSchemaName;
--
--						if (schemaName2 == NULL)
--						{
--							Oid schemaOid2 = get_rel_namespace(rte2->relid);
--							schemaName2 = get_namespace_name(schemaOid2);
--							rte2->ybSchemaName = schemaName2;
--						}
--
--						if (schemaName1 != NULL && schemaName2 != NULL)
--							cmp = strcmp(schemaName1, schemaName2);
-+						if (key1->schemaName != NULL && key2->schemaName != NULL)
-+							cmp = strcmp(key1->schemaName, key2->schemaName);
- 
- 						if (cmp == 0)
- 						{
--							if (rte1->eref != NULL && rte1->eref->aliasname != NULL &&
--								rte2->eref != NULL && rte2->eref->aliasname != NULL)
-+							if (key1->aliasName != NULL && key2->aliasName != NULL)
- 								/*
- 								 * Compare the expanded reference names.
- 								 */
--								cmp = strcmp(rte1->eref->aliasname, rte2->eref->aliasname);
-+								cmp = strcmp(key1->aliasName, key2->aliasName);
- 							else if (rte1->alias != NULL &&
- 									rte1->alias->aliasname != NULL &&
- 									rte2->alias != NULL &&
-@@ -11390,12 +11356,11 @@ ybCmpRangeTblEntry(const ListCell *lc1, const ListCell *lc2)
- 					cmp = 1;
- 				else if (rte1->relkind != rte2->relkind)
- 					cmp = (rte1->relkind < rte2->relkind);
--				else if (rte1->eref != NULL && rte1->eref->aliasname != NULL &&
--						rte2->eref != NULL && rte2->eref->aliasname != NULL)
-+				else if (key1->aliasName != NULL && key2->aliasName != NULL)
- 					/*
- 					 * Compare the expanded reference names.
- 					 */
--					cmp = strcmp(rte1->eref->aliasname, rte2->eref->aliasname);
-+					cmp = strcmp(key1->aliasName, key2->aliasName);
- 				else if (rte1->alias != NULL && rte1->alias->aliasname != NU
-```
-
-**File**: `src/postgres/src/backend/utils/misc/yb_jumblefuncs.c` (modified, +5/-26)
-```diff
-@@ -28,6 +28,7 @@
- #include "nodes/extensible.h"
- #include "nodes/nodeFuncs.h"
- #include "nodes/plannodes.h"
-+#include "optimizer/planner.h"
- #include "parser/parsetree.h"
- #include "parser/scansup.h"
- #include "utils/lsyscache.h"
-@@ -4498,11 +4499,9 @@ _jumbleHash(YbJumbleState *jstate, Node *node)
- 	{
- 		char	   *skewTableName = expr->ybSkewTableName;
- 
-+		/* Don't store it on the node: the executor must not modify the plan. */
- 		if (skewTableName == NULL)
--		{
- 			skewTableName = get_rel_name(expr->skewTable);
--			expr->ybSkewTableName = skewTableName;
--		}
- 
- 		if (skewTableName != NULL)
- 			AppendJumble(jstate, (const unsigned char *) skewTableName,
-@@ -5977,28 +5976,14 @@ YbJumbleRangeTableList(YbJumbleState *jstate, List *rtable)
- 						AppendJumble(jstate, (const unsigned char *) &(rte->relid), sizeof(rte->relid));
- 					else
- 					{
--						char	   *relName = rte->ybScannedObjectName;
--
--						if (relName == NULL)
--						{
--							relName = get_rel_name(rte->relid);
--							rte->ybScannedObjectName = relName;
--						}
-+						char	   *relName = ybGetRteRelName(rte);
- 
- 						if (relName != NULL)
- 							AppendJumble(jstate, (const unsigned char *) relName, strlen(relName));
- 
- 						AppendJumble(jstate, (const unsigned char *) &rtIndex, sizeof(int));
- 
--						char	   *schemaName = rte->ybSchemaName;
--
--						if (schemaName == NULL)
--						{
--							Oid			schemaOid = get_rel_namespace(rte->relid);
--
--							schemaName = get_namespace_name(schemaOid);
--							rte->ybSchemaName = schemaName;
--						}
-+						char	   *schemaName = ybGetRteSchemaName(rte);
- 
- 						if (schemaName != NULL)
- 							AppendJumble(jstate, (const unsigned char *) schemaName, strlen(schemaName));
-@@ -6016,13 +6001,7 @@ YbJumbleRangeTableList(YbJumbleState *jstate, List *rtable)
- 						AppendJumble(jstate, (const unsigned char *) &(rte->relid), sizeof(rte->relid));
- 					else
- 					{
--						char	   *relName = rte->ybScannedObjectName;
--
--						if (relName == NULL && OidIsValid(rte->relid))
--						{
--							relName = get_rel_name(rte->relid);
--							rte->ybScannedObjectName = relName;
--						}
-+						char	   *relName = ybGetRteRelName(rte);
- 
- 						if (relName != NULL)
- 							AppendJumble(jstate, (const unsigned char *) relName, strlen(relName));
-```
-
-**File**: `src/postgres/src/backend/utils/misc/yb_qpm.c` (modified, +11/-0)
-```diff
-@@ -852,14 +852,25 @@ qpmProcess(QueryDesc *queryDesc)
- 		(yb_qpm_configuration.track_catalog_queries ||
- 		 !qpmReferencesCatalogRelation(queryDesc)))
- 	{
-+		MemoryContext oldContext;
-+
- 		CHECK_GLOBALS;
-+		/*
-+		 * The caller's context can outlive this execution, so allocate in the
-+		 * query's context, which standard_ExecutorEnd frees right after this
-+		 * hook.
-+		 */
-+		oldContext = MemoryContextSwitchTo(queryDesc->estate->es_query_cxt);
-+
- 		/*
- 		 * Insert or update an entry. query_instr->total is already final:
- 		 * ExecutorRun and ExecutorFinish start and stop the timer.
- 		 */
- 		qpmInsert(0, 0, queryDesc->plannedstmt->queryId, 0,
- 				  NULL, NULL, NULL,
- 				  queryDesc, NULL, NULL, 0.0, 0.0);
-+
-+		MemoryContextSwitchTo(oldContext);
- 	}
- }
+@@ -1337,9 +1337,13 @@ public void run() {
+         runnableTasks.remove(taskUUID);
+         // Empty the cache.
+         taskCache.clear();
+-        // Update the customer task to a completed state.
++        // Update the customer task to a completed state. A task aborted by the YBA shutdown is
++        // left incomplete so that CustomerTaskManager.handleAllPendingTasks picks it up on
++        // startup, which resumes YBC backups and restores. Tasks that end otherwise during the
++        // shutdown drain are completed as usual.
+         CustomerTask customerTask = CustomerTask.findByTaskUUID(taskUUID);
+-        if (customerTask != null) {
++        boolean abortedByShutdown = isShutdown.get() && getTaskState() == TaskInfo.State.Aborted;
++        if (customerTask != null && !abortedByShutdown) {
+           customerTask.markAsCompleted();
+         }
  
 ```
 
-**File**: `src/postgres/src/include/optimizer/planner.h` (modified, +2/-0)
+**File**: `managed/src/test/java/com/yugabyte/yw/commissioner/TaskExecutorTest.java` (modified, +62/-0)
 ```diff
-@@ -92,6 +92,8 @@ extern uint32 ybGetNextNodeUid(PlannerGlobal *glob);
- extern void ybInitHintedUids(PlannerGlobal *glob);
- extern bool ybIsHintedUid(PlannerGlobal *glob, uint32 uid);
- extern uint64 ybGetPlanId(PlannedStmt *plannedStmt);
-+extern char *ybGetRteRelName(RangeTblEntry *rte);
-+extern char *ybGetRteSchemaName(RangeTblEntry *rte);
- extern void ybGenerateHintStringOptions(StringInfo buf, List *optionsList, bool addParens);
- extern char *ybGetValueForOption(List *optionsList, char *name);
- extern int ybGetValueForMergeOption(List *optionsList);
-```
-
-**File**: `src/postgres/src/test/regress/expected/yb.orig.qpm.out` (modified, +126/-0)
-```diff
-@@ -364,3 +364,129 @@ SELECT * FROM yb_pg_stat_plans /* __YB_STAT_PLANS_SKIP */;
-     1 |      2 |       3 |      4 | Wed Jan 01 06:00:00 2025 PST | Thu Jan 02 06:00:00 2025 PST | Valid hint text |     1 |             1 |             1 |                      |            1 | Valid plan text
- (1 row)
+@@ -9,6 +9,7 @@
+ import static org.junit.Assert.assertEquals;
+ import static org.junit.Assert.assertFalse;
+ import static org.junit.Assert.assertNotNull;
++import static org.junit.Assert.assertNull;
+ import static org.junit.Assert.assertThrows;
+ import static org.junit.Assert.assertTrue;
+ import static org.junit.Assert.fail;
+@@ -43,6 +44,7 @@
+ import com.yugabyte.yw.commissioner.TaskExecutor.TaskExecutionListener;
+ import com.yugabyte.yw.common.CustomWsClientFactory;
+ import com.yugabyte.yw.common.CustomWsClientFactoryProvider;
++import com.yugabyte.yw.common.ModelFactory;
+ import com.yugabyte.yw.common.PlatformGuiceApplicationBaseTest;
+ import com.yugabyte.yw.common.PlatformServiceException;
+ import com.yugabyte.yw.common.RedactingService;
+@@ -53,6 +55,7 @@
+ import com.yugabyte.yw.common.config.DummyRuntimeConfigFactoryImpl;
+ import com.yugabyte.yw.common.config.RuntimeConfigFactory;
+ import com.yugabyte.yw.common.ha.PlatformReplicationManager;
++import com.yugabyte.yw.models.CustomerTask;
+ import com.yugabyte.yw.models.TaskInfo;
+ import com.yugabyte.yw.models.helpers.TaskType;
+ import com.yugabyte.yw.models.helpers.YBAError;
+@@ -637,6 +640,13 @@ public void testShutdown() throws InterruptedException {
  
-+--
-+-- QPM must not grow a non-inlined SQL function's memory context on every
-+-- call, whether or not it can hint the statement.  On PG15-based branches
-+-- these statements run in that context, which lives until the outer
-+-- statement ends; on master they run in the caller's per-row memory.
-+--
-+SET yb_pg_stat_plans_track = 'all';
-+SET pg_stat_statements.track = 'all';
-+DO $$ BEGIN PERFORM yb_pg_stat_plans_reset(NULL, NULL, NULL, NULL); END $$;
-+SELECT pg_stat_statements_reset() IS NOT NULL AS t;
-+ t 
-+---
-+ t
-+(1 row)
-+
-+CREATE TABLE qpm_fn_t (k INT PRIMARY KEY, v INT);
-+INSERT INTO qpm_fn_t SELECT i, i FROM generate_series(1, 10) AS i;
-+-- Multi-statement bodies keep the planner from inlining these functions.
-+CREATE FUNCTION qpm_unhintable_fn(i INT) RETURNS INT LANGUAGE sql AS $$
-+    SELECT 1;
-+    SELECT $1 + 1;
-+$$;
-+CREATE FUNCTION qpm_hintable_fn(i INT) RETURNS BIGINT LANGUAGE sql AS $$
-+    SELECT 1;
-+    SELECT count(*) FROM qpm_fn_t WHERE v = $1;
-+$$;
-+CREATE FUNCTION qpm_sql_function_bytes(fname TEXT) RETURNS BIGINT
-+LANGUAGE plpgsql AS $$
-+BEGIN
-+    RETURN (SELECT sum(total_bytes) FROM pg_backend_memory_contexts
-+            WHERE name = 'SQL function' AND ident = fname);
-+END;
-+$$;
-+-- Sample the function's context size after 500 and 5000 calls in one
-+-- statement.  OFFSET 0 keeps the subquery's target list, and so the order
-+-- in which its columns are evaluated, intact.
-+SELECT count(r) AS calls,
-+       max(b) FILTER (WHERE i = 5000) - max(b) FILTER (WHERE i = 500)
-+           < 1024 * 1024 AS memory_bounded
-+FROM (SELECT i, qpm_unhintable_fn(i) AS r,
-+             CASE WHEN i IN (500, 5000)
-+                  THEN qpm_sql_function_bytes('qpm_unhintable_fn') END AS b
-+      FROM generate_series(1, 5000) AS i OFFSET 0) s;
-+ calls | memory_bounded 
-+-------+----------------
-+  5000 | t
-+(1 row)
-+
-+SELECT count(r) AS calls,
-+       max(b) FILTER (WHERE i = 5000) - max(b) FILTER (WHERE i = 500)
-+           < 1024 * 1024 AS memory_bounded
-+FROM (SELECT i, qpm_hintable_fn(i) AS r,
-+             CASE WHEN i IN (500, 5000)
-+                  THEN qpm_sql_function_bytes('qpm_hintable_fn') END AS b
-+      FROM generate_series(1, 5000) AS i OFFSET 0) s;
-+ calls | memory_bounded 
-+-------+----------------
-+  5000 | t
-+(1 row)
-+
-+-- QPM tracks the hintable statement once per call and never tracks the
-+-- unhintable one.  The function's custom and generic plans are separate
-+-- QPM entries, so sum them.
-+SELECT pgss.query, pgss.calls AS pgss_calls, sum(qpm.calls) AS qpm_calls
-+FROM pg_stat_statements pgss
-+LEFT JOIN yb_pg_stat_plans qpm USING (queryid)
-+WHERE pgss.query LIKE 'SELECT count(*) FROM qpm_fn_t WHERE v = %'
-+   OR pgss.query LIKE 'SELECT $1 + %'
-+GROUP BY pgss.query, pgss.calls
-+ORDER BY pgss.query
-+/* __YB_STAT_PLANS_SKIP */;
-+                   query                    | pgss_calls | qpm_calls 
-+--------------------------------------------+------------+-----------
-+ SELECT $1 + $2                             |       5000 |          
-+ SELECT count(*) FROM qpm_fn_t WHERE v = $1 |       5000 |      5000
-+(2 rows)
-+
-+DROP FUNCTION qpm_sql_function_bytes(TEXT);
-+DROP FUNCTION qpm_hintable_fn(INT);
-+DROP FUNCTION qpm_unhintable_fn(INT);
-+DROP TABLE qpm_fn_t;
-+--
-+-- A cached plan keeps one plan id across executions.  Same-named tables in
-+-- two schemas make the plan id compare schema names.
-+--
-+CREATE SCHEMA qpm_s1;
-+CREATE SCHEMA qpm_s2;
-+CREATE TABLE qpm_s1.t (k INT PRIMARY KEY, v INT);
-+CREATE TABLE qpm_s2.t (k INT PRIMARY KEY, v INT);
-+SET plan_cache_mode = force_generic_plan;
-+PREPARE qpm_s(INT) AS
-+    SELECT count(*) FROM qpm_s1.t a JOIN qpm_s2.t b USING (k) WHERE a.v = $1;
-+EXECUTE qpm_s(1);
-+ count 
-+-------
-+     0
-+(1 row)
-+
-+EXECUTE qpm_s(2);
-+ count 
-+-------
-+     0
-+(1 row)
-+
-+EXECUTE qpm_s(3);
-+ count 
-+-------
-+     0
-+(1 row)
-+
-+SELECT pgss.calls AS pgss_calls, qpm.calls AS qpm_calls
-+FROM pg_stat_statements pgss
-+JOIN yb_pg_stat_plans qpm USING (queryid)
-+WHERE pgss.query LIKE '%qpm_s1.t a JOIN qpm_s2.t b%'
-+/* __YB_STAT_PLANS_SKIP */;
-+ pgss_calls | qpm_calls 
-+------------+-----------
-+          3 |         3
-+(1 row)
-+
-+DEALLOCATE qpm_s;
-+RESET plan_cache_mode;
-+DROP SCHEMA qpm_s1 CASCADE;
-+NOTICE:  drop cascades to table qpm_s1.t
-+DROP SCHEMA qpm_s2 CASCADE;
-+NOTICE:  drop cascades to table qpm_s2.t
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.qpm.sql` (modified, +94/-0)
-```diff
-@@ -275,3 +275,97 @@ SELECT 1;
- DROP TABLE t_simple;
+     RunnableTask taskRunner1 = taskExecutor.createRunnableTask(task, null);
+     UUID taskUUID = taskExecutor.submit(taskRunner1, executor);
++    CustomerTask.create(
++        ModelFactory.testCustomer(),
++        UUID.randomUUID(),
++        taskUUID,
++        CustomerTask.TargetType.Universe,
++        CustomerTask.TaskType.Create,
++        "Foo");
+     // Wait for the task to be running.
+     latch1.await();
+     // Submit executor service shutdown to mimic shutdown hook.
+@@ -655,6 +665,10 @@ public void testShutdown() throws InterruptedException {
+       TaskInfo taskInfo = TaskInfo.getOrBadRequest(taskUUID);
+       // Aborted due to shutdown.
+       assertEquals(TaskInfo.State.Aborted, taskInfo.getTaskState());
++      // The executor thread ends only after RunnableTask.run() has returned.
++      assertTrue(executor.awaitTermination(10, TimeUnit.SECONDS));
++      // Left incomplete for CustomerTaskManager.handleAllPendingTasks to resume on startup.
++      assertNull(CustomerTask.findByTaskUUID(taskUUID).getCompletionTime());
+       RunnableTask taskRunner2 = taskExecutor.createRunnableTask(task, null);
+       // This should get rejected as the executor is already shutdown.
+       assertThrows(
+@@ -667,6 +681,54 @@ public void testShutdown() throws InterruptedException {
+     }
+   }
  
- SELECT * FROM yb_pg_stat_plans /* __YB_STAT_PLANS_SKIP */;
++  @Test
++  public void testShutdownCompletesTaskThatSucceedsDuringDrain() throws InterruptedException {
++    ITask task = mockTaskCommon(false);
++    CountDownLatch latch1 = new CountDownLatch(1);
++    CountDownLatch latch2 = new CountDownLatch(1);
++    doAnswer(
++            inv -> {
++              latch1.countDown();
++              latch2.await();
++              return null;
++            })
++        .when(task)
++        .run();
++    ExecutorService executor = Executors.newFixedThreadPool(1);
++    RunnableTask taskRunner = taskExecutor.createRunnableTask(task, null);
++    UUID taskUUID = taskExecutor.submit(taskRunner, executor);
++    CustomerTask.create(
++        ModelFactory.testCustomer(),
++        UUID.randomUUID(),
++        taskUUID,
++        CustomerTask.TargetType.Universe,
++        CustomerTask.TaskType.Create,
++        "Foo");
++    latch1.await();
++    ShutdownHookHandler shutdownHookHandler = app.injector().instanceOf(ShutdownHookHandler.class);
++    try {
++      CompletableFuture.runAsync(
++          () ->
++              shutdownHookHandler.shutdownHooks(
++                  ShutdownHookHandler.ShutdownPhase.BEFORE_SERVICE_UNBIND));
++      Stopwatch watch = Stopwatch.createStarted();
++      while (!taskExecutor.isShutdown() && watch.elapsed().getSeconds() < 10) {
++        Thread.sleep(100);
++      }
++      assertTrue(taskExecutor.isShutdown());
++      // The task has no subtasks, so it finishes during the drain instead of being aborted.
++      latch2.countDown();
++      TaskInfo taskInfo = waitForTask(taskUUID);
++      assertEquals(TaskInfo.State.Success, taskInfo.getTaskState());
++      executor.shutdown();
++      // The executor thread ends only after RunnableTask.run() has returned.
++      assertTrue(executor.awaitTermination(10, TimeUnit.SECONDS));
++      assertNotNull(CustomerTask.findByTaskUUID(taskUUID).getCompletionTime());
++    } finally {
++      Util.resetYbaShutdownStarted();
++    }
++  }
 +
-+--
-+-- QPM must not grow a non-inlined SQL function's memory context on every
-+-- call, whether or not it can hint the statement.  On PG15-based branches
-+-- these statements run in that context, which lives until the outer
-+-- statement ends; on master they run in the caller's per-row memory.
-+--
-+SET yb_pg_stat_plans_track = 'all';
-+SET pg_stat_statements.track = 'all';
-+DO $$ BEGIN PERFORM yb_pg_stat_plans_reset(NULL, NULL, NULL, NULL); END $$;
-+SELECT pg_stat_statements_reset() IS NOT NULL AS t;
-+
-+CREATE TABLE qpm_fn_t (k INT PRIMARY KEY, v INT);
-+INSERT INTO qpm_fn_t SELECT i, i FROM generate_series(1, 10) AS i;
-+
-+-- Multi-statement bodies keep the planner from inlining these functions.
-+CREATE FUNCTION qpm_unhintable_fn(i INT) RETURNS INT LANGUAGE sql AS $$
-+    SELECT 1;
-+    SELECT $1 + 1;
-+$$;
-+CREATE FUNCTION qpm_hintable_fn(i INT) RETURNS BIGINT LANGUAGE sql AS $$
-+    SELECT 1;
-+    SELECT count(*) FROM qpm_fn_t WHERE v = $1;
-+$$;
-+
-+CREATE FUNCTION qpm_sql_function_bytes(fname TEXT) RETURNS BIGINT
-+LANGUAGE plpgsql AS $$
-+BEGIN
-+    RETURN (SELECT sum(total_bytes) FROM pg_backend_memory_contexts
-+            WHERE name = 'SQL function' AND ident = fname);
-+END;
-+$$;
-+
-+-- Sample the function's context size after 500 and 5000 calls in one
-+-- statement.  OFFSET 0 keeps the subquery's target list, and so the order
-+-- in which its columns are evaluated, intact.
-+SELECT count(r) AS calls,
-+       max(b) FILTER (WHERE i = 5000) - max(b) FILTER (WHERE i = 500)
-+           < 1024 * 1024 AS memory_bounded
-+FROM (SELECT i, qpm_unhintable_fn(i) AS r,
-+             CASE WHEN i IN (500, 5000)
-+                  THEN qpm_sql_function_bytes('qpm_unhintable_fn') END AS b
-+      FROM generate_series(1, 5000) AS i OFFSET 0) s;
-+
-+SELECT count(r) AS calls,
-+       max(b) FILTER (WHERE i = 5000) - max(b) FILTER (WHERE i = 500)
-+           < 1024 * 1024 AS memory_bounded
-+FROM (SELECT i, qpm_hintable_fn(i) AS r,
-+             CASE WHEN i IN (500, 5000)
-+                  THEN qpm_sql_function_bytes('qpm_hintable_fn') END AS b
-+      FROM generate_series(1, 5000) AS i OFFSET 0) s;
-+
-+-- QPM tracks the hintable statement once per call and never tracks the
-+-- unhintable one.  The function's custom and generic plans are separate
-+-- QPM entries, so sum them.
-+SELECT pgss.query, pgss.calls AS pgss_calls, sum(qpm.calls) AS qpm_calls
-+FROM pg_stat_statements pgss
-+LEFT JOIN yb_pg_stat_plans qpm USING (queryid)
-+WHERE pgss.query LIKE 'SELECT count(*) FROM qpm_fn_t WHERE v = %'
-+   OR pgss.query LIKE 'SELECT $1 + %'
-+GROUP BY pgss.query, pgss.calls
-+ORDER BY pgss.query
-+/* __YB_STAT_PLANS_SKIP */;
-+
-+DROP FUNCTION qpm_sql_function_bytes(TEXT);
-+DROP FUNCTION qpm_hintable_fn(INT);
-+DROP FUNCTION qpm_unhintable_fn(INT);
-+DROP TABLE qpm_fn_t;
-+
-+--
-+-- A cached plan keeps one plan id across executions.  Same-named tables in
-+-- two schemas make the plan id compare schema names.
-+--
-+CREATE SCHEMA qpm_s1;
-+CREATE SCHEMA qpm_s2;
-+CREATE TABLE qpm_s1.t (k INT PRIMARY KEY, v INT);
-+CREATE TABLE qpm_s2.t (k INT PRIMARY KEY, v INT);
-+SET plan_cache_mode = force_generic_plan;
-+PREPARE qpm_s(INT) AS
-+    SELECT count(*) FROM qpm_s1.t a JOIN qpm_s2.t b USING (k) WHERE a.v = $1;
-+EXECUTE qpm_s(1);
-+EXECUTE qpm_s(2);
-+EXECUTE qpm_s(3);
-+
-+SELECT pgss.calls AS pgss_calls, qpm.calls AS qpm_calls
-+FROM pg_stat_statements pgss
-+JOIN yb_pg_stat_plans qpm USING (queryid)
-+WHERE pgss.query LIKE '%qpm_s1.t a JOIN qpm_s2.t b%'
-+/* __YB_STAT_PLANS_SKIP */;
-+
-+DEALLOCATE qpm_s;
-+RESET plan_cache_mode;
-+DROP SCHEMA qpm_s1 CASCADE;
-+DROP SCHEMA qpm_s2 CASCADE;
-```
-
-**File**: `src/postgres/src/tools/pgindent/yb_typedefs.list` (modified, +1/-0)
-```diff
-@@ -215,6 +215,7 @@ YbRemovedAclKind
- YbResetBatchFn_t
- YbRetryKind
- YbRowBounds
-+YbRteSortKey
- YbRunWithPrefetcherContext
- YbSample
- YbSampleData
-```
-
----
-
-### Incident Patch 2: `e2da1b0a` (2026-12-31)
-**Commit Message**: [#33911] DocDB: Make pushed-down cbrt() match PostgreSQL in release builds (#41988)
-
-## Summary
-
-In the statically linked release `yb-server`, `cbrt()` and the `||/`
-operator evaluated by DocDB could differ in the last bit from
-PostgreSQL's
-result (about 41% of the integers from -10000 to 10000). A pushed-down
-filter then returned wrong rows, and a single-row
-`UPDATE t SET b = cbrt(a) WHERE k = 1` stored a different value than the
-same expression in a multi-row UPDATE.
-
-`libclockbound.a` is built from Rust, and the Rust `compiler_builtins`
-in it
-exports libm functions (`cbrt`, `sqrt`, `fma`, `fmod`, ...) as weak
-symbols.
-In a static link they take precedence over `libm.so`, so the YSQL
-backend
-code linked into `yb-server` called Rust's `cbrt()` while the `postgres`
-process called glibc's. Dynamically linked builds were not affected.
-
-## Fix
-
-`FindClockbound.cmake` now merges the archive into one object that
-exports
-only the three ClockBound functions we call (`clockbound_open`,
-`clockbound_now`, `clockbound_close`), and links that. Everything else
-in the
-Rust runtime becomes local, so every libm call outside ClockBound
-resolves to
-glibc. Doing this in our build needs no new third-p
-
-**File**: `cmake_modules/FindClockbound.cmake` (modified, +41/-0)
-```diff
-@@ -33,6 +33,47 @@ find_library(CLOCKBOUND_STATIC_LIB libclockbound.a
-   NO_CMAKE_SYSTEM_PATH
-   NO_SYSTEM_ENVIRONMENT_PATH)
- 
-+# clockbound is built from Rust, and its archive also exports the Rust runtime, including weak
-+# copies of libm functions (cbrt, sqrt, fma, fmod, ...).  In a static link (the LTO release
-+# yb-server), an object's weak definition beats libm.so, so YSQL backend code linked into the tablet
-+# server would call Rust's versions while the postgres process calls glibc's.  They differ: Rust's
-+# cbrt is correctly rounded and glibc's is not, so a pushed-down cbrt() disagreed with PostgreSQL in
-+# the last bit (#33911).  Merge the archive into one object that exports only the clockbound
-+# functions we call, and link that instead.
-+function(yb_export_only_clockbound_api)
-+  if(APPLE OR NOT CLOCKBOUND_STATIC_LIB)
-+    return()
-+  endif()
-+  set(find_args HINTS "$ENV{YB_LLVM_TOOLCHAIN_DIR}/bin" NO_CACHE REQUIRED)
-+  find_program(ld NAMES ld.lld ld ${find_args})
-+  find_program(objcopy NAMES llvm-objcopy objcopy ${find_args})
-+  find_program(ar NAMES llvm-ar ar ${find_args})
-+
-+  set(out_dir "${CMAKE_BINARY_DIR}/clockbound")
-+  set(out_lib "${out_dir}/libclockbound.a")
-+  set(obj "${out_dir}/clockbound.o")
-+  file(MAKE_DIRECTORY "${out_dir}")
-+  file(REMOVE "${out_lib}.tmp")
-+  execute_process(
-+    COMMAND "${ld}" -r --whole-archive "${CLOCKBOUND_STATIC_LIB}" -o "${obj}"
-+    COMMAND_ERROR_IS_FATAL ANY)
-+  execute_process(
-+    COMMAND "${objcopy}" --keep-global-symbol=clockbound_open --keep-global-symbol=clockbound_now
-+            --keep-global-symbol=clockbound_close "${obj}"
-+    COMMAND_ERROR_IS_FATAL ANY)
-+  execute_process(
-+    COMMAND "${ar}" rcsD "${out_lib}.tmp" "${obj}"
-+    COMMAND_ERROR_IS_FATAL ANY)
-+  # This runs at every configure; an unchanged library must not cause a relink.
-+  file(COPY_FILE "${out_lib}.tmp" "${out_lib}" ONLY_IF_DIFFERENT)
-+  file(REMOVE "${out_lib}.tmp" "${obj}")
-+
-+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CLOCKBOUND_STATIC_LIB}")
-+  set(CLOCKBOUND_STATIC_LIB "${out_lib}" PARENT_SCOPE)
-+endfunction()
-+
-+yb_export_only_clockbound_api()
-+
- include(FindPackageHandleStandardArgs)
- find_package_handle_standard_args(CLOCKBOUND REQUIRED_VARS
-   CLOCKBOUND_STATIC_LIB CLOCKBOUND_INCLUDE_DIR)
-```
-
-**File**: `src/postgres/src/test/regress/expected/yb.orig.pushdown_float_functions.out` (added, +112/-0)
-```diff
-@@ -0,0 +1,112 @@
-+--
-+-- Floating point functions must return the same value whether PostgreSQL or
-+-- DocDB evaluates them.
-+--
-+-- #33911: a release yb-tserver is statically linked, and took cbrt() from a
-+-- library linked into it instead of from libm. The last bit differed from
-+-- PostgreSQL's cbrt() for over 40% of the values below. Dynamically linked
-+-- builds use libm in both processes, so only a statically linked (LTO) build
-+-- tests this.
-+--
-+-- The tests compare results instead of printing them, because the last digits
-+-- depend on the platform's libm.
-+--
-+-- The stored results are computed by PostgreSQL.
-+SET yb_enable_expression_pushdown = off;
-+CREATE TABLE float_fn (k int PRIMARY KEY, x float8, cbrt_x float8, sqrt_x float8,
-+                       ln_x float8, exp_x float8, power_x float8, updated float8);
-+INSERT INTO float_fn
-+  SELECT g, g, cbrt(g::float8), sqrt(g::float8), ln(g::float8),
-+         exp(g::float8 / 100), power(g::float8, 0.3::float8), 0
-+  FROM generate_series(1, 2000) g;
-+--
-+-- Filters: no row differs from its own stored result.
-+--
-+SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
-+ count 
-+-------
-+     0
-+(1 row)
-+
-+SET yb_enable_expression_pushdown = on;
-+EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
-+                 QUERY PLAN                  
-+---------------------------------------------
-+ Finalize Aggregate
-+   ->  Seq Scan on float_fn
-+         Storage Filter: (cbrt(x) <> cbrt_x)
-+         Partial Aggregate: true
-+(4 rows)
-+
-+SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
-+ count 
-+-------
-+     0
-+(1 row)
-+
-+SELECT count(*) FROM float_fn WHERE cbrt(-x) <> -cbrt_x;
-+ count 
-+-------
-+     0
-+(1 row)
-+
-+EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn WHERE (||/ x) <> cbrt_x;
-+                 QUERY PLAN                  
-+---------------------------------------------
-+ Finalize Aggregate
-+   ->  Seq Scan on float_fn
-+         Storage Filter: ((||/ x) <> cbrt_x)
-+         Partial Aggregate: true
-+(4 rows)
-+
-+SELECT count(*) FROM float_fn WHERE (||/ x) <> cbrt_x;
-+ count 
-+-------
-+     0
-+(1 row)
-+
-+EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn
-+  WHERE sqrt(x) <> sqrt_x OR ln(x) <> ln_x OR exp(x / 100) <> exp_x
-+        OR power(x, 0.3::float8) <> power_x;
-+                                                                             QUERY PLAN                                                                              
-+---------------------------------------------------------------------------------------------------------------------------------------------------------------------
-+ Finalize Aggregate
-+   ->  Seq Scan on float_fn
-+         Storage Filter: ((sqrt(x) <> sqrt_x) OR (ln(x) <> ln_x) OR (exp((x / '100'::double precision)) <> exp_x) OR (power(x, '0.3'::double precision) <> power_x))
-+         Partial Aggregate: true
-+(4 rows)
-+
-+SELECT count(*) FROM float_fn
-+  WHERE sqrt(x) <> sqrt_x OR ln(x) <> ln_x OR exp(x / 100) <> exp_x
-+        OR power(x, 0.3::float8) <> power_x;
-+ count 
-+-------
-+     0
-+(1 row)
-+
-+--
-+-- Single-row UPDATE: DocDB computes the new value, and must store the one that
-+-- PostgreSQL computes.
-+--
-+EXPLAIN (COSTS OFF) UPDATE float_fn SET updated = cbrt(x) WHERE k = 1;
-+      QUERY PLAN       
-+-----------------------
-+ Update on float_fn
-+   ->  Result float_fn
-+(2 rows)
-+
-+DO $$
-+BEGIN
-+  FOR i IN 1..100 LOOP
-+    UPDATE float_fn SET updated = cbrt(x) WHERE k = i;
-+  END LOOP;
-+END $$;
-+SELECT count(*) AS updated_rows, count(*) FILTER (WHERE updated <> cbrt_x) AS mismatches
-+  FROM float_fn WHERE k <= 100;
-+ updated_rows | mismatches 
-+--------------+------------
-+          100 |          0
-+(1 row)
-+
-+RESET yb_enable_expression_pushdown;
-+DROP TABLE float_fn;
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.pushdown_float_functions.sql` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+--
-+-- Floating point functions must return the same value whether PostgreSQL or
-+-- DocDB evaluates them.
-+--
-+-- #33911: a release yb-tserver is statically linked, and took cbrt() from a
-+-- library linked into it instead of from libm. The last bit differed from
-+-- PostgreSQL's cbrt() for over 40% of the values below. Dynamically linked
-+-- builds use libm in both processes, so only a statically linked (LTO) build
-+-- tests this.
-+--
-+-- The tests compare results instead of printing them, because the last digits
-+-- depend on the platform's libm.
-+--
-+
-+-- The stored results are computed by PostgreSQL.
-+SET yb_enable_expression_pushdown = off;
-+CREATE TABLE float_fn (k int PRIMARY KEY, x float8, cbrt_x float8, sqrt_x float8,
-+                       ln_x float8, exp_x float8, power_x float8, updated float8);
-+INSERT INTO float_fn
-+  SELECT g, g, cbrt(g::float8), sqrt(g::float8), ln(g::float8),
-+         exp(g::float8 / 100), power(g::float8, 0.3::float8), 0
-+  FROM generate_series(1, 2000) g;
-+
-+--
-+-- Filters: no row differs from its own stored result.
-+--
-+SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
-+SET yb_enable_expression_pushdown = on;
-+EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
-+SELECT count(*) FROM float_fn WHERE cbrt(x) <> cbrt_x;
-+SELECT count(*) FROM float_fn WHERE cbrt(-x) <> -cbrt_x;
-+EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn WHERE (||/ x) <> cbrt_x;
-+SELECT count(*) FROM float_fn WHERE (||/ x) <> cbrt_x;
-+EXPLAIN (COSTS OFF) SELECT count(*) FROM float_fn
-+  WHERE sqrt(x) <> sqrt_x OR ln(x) <> ln_x OR exp(x / 100) <> exp_x
-+        OR power(x, 0.3::float8) <> power_x;
-+SELECT count(*) FROM float_fn
-+  WHERE sqrt(x) <> sqrt_x OR ln(x) <> ln_x OR exp(x / 100) <> exp_x
-+        OR power(x, 0.3::float8) <> power_x;
-+
-+--
-+-- Single-row UPDATE: DocDB computes the new value, and must store the one that
-+-- PostgreSQL computes.
-+--
-+EXPLAIN (COSTS OFF) UPDATE float_fn SET updated = cbrt(x) WHERE k = 1;
-+DO $$
-+BEGIN
-+  FOR i IN 1..100 LOOP
-+    UPDATE float_fn SET updated = cbrt(x) WHERE k = i;
-+  END LOOP;
-+END $$;
-+SELECT count(*) AS updated_rows, count(*) FILTER (WHERE updated <> cbrt_x) AS mismatches
-+  FROM float_fn WHERE k <= 100;
-+
-+RESET yb_enable_expression_pushdown;
-+DROP TABLE float_fn;
-```
-
-**File**: `src/postgres/src/test/regress/yb_pg_pushdown_serial_schedule` (modified, +1/-0)
-```diff
-@@ -6,3 +6,4 @@
- test: yb.orig.dml_single_row
- test: yb.orig.select_no_pushdown
- test: yb.orig.in_clause_pushdown
-+test: yb.orig.pushdown_float_functions
-```
-
----
-
-### Incident Patch 3: `488eee23` (2026-12-30)
-**Commit Message**: [#41644] YSQL: Fix spurious "column is not in index" query errors during concurrent DDL (#41645)
-
-## Summary
-
-A query could fail with `column is not in index` when a concurrent DDL invalidated the catalog cache while `SearchCatCacheList` or `SearchCatCacheMiss` was scanning a catalog through a secondary index. `ybc_systable_begin_default_scan` converted the caller's scan keys from table to index column numbers in place, so the retry passed already converted keys, and converting them a second time failed.
-
-The errors come from the pg19 merge (0aa2b9d4187374add8b5a461c2fcbf68a13a3c4d), which brought in upstream 811af9786b919d7acb22ea00ecb63f47de7942cd. The `catcache.c` part of that commit stops copying the keys again on each retry. It relies on the `genam.c` part, which stops `systable_beginscan()` from changing them, but that code does not run for YB relations: they branch off to `ybc_systable_beginscan()` first. #36174 tracks that bypass.
-
-`ybc_systable_begin_default_scan` now converts a copy and leaves the caller's keys unchanged, as upstream does. It keeps the copy until the scan ends, because `YbBeginScan()` keeps pointers to its keys. The header comment of `YbBeginScan()` now s
-
-**File**: `src/postgres/src/backend/access/yb_scan/yb_catalog_scan.c` (modified, +18/-2)
-```diff
-@@ -40,6 +40,7 @@ typedef struct YbDefaultSysScanData
- {
- 	YbSysScanBaseData base;
- 	YbOpaque	ybscan;
-+	ScanKey		index_keys;		/* referenced by ybscan; NULL if no index */
- } YbDefaultSysScanData;
- 
- typedef struct YbDefaultSysScanData *YbDefaultSysScan;
-@@ -287,6 +288,8 @@ ybc_systable_endscan(YbSysScanBaseData *default_scan)
- 	YbDefaultSysScan scan = (void *) default_scan;
- 
- 	ybc_free_ybscan(scan->ybscan);
-+	if (scan->index_keys)
-+		pfree(scan->index_keys);
- 	pfree(scan);
- }
- 
-@@ -304,6 +307,7 @@ ybc_systable_begin_default_scan(Relation relation,
- 								ScanKey keys)
- {
- 	Relation	index = NULL;
-+	ScanKey		index_keys = NULL;
- 
- 	/*
- 	 * Look up the index to scan with if we can. If the index is the primary key which is part
-@@ -328,9 +332,20 @@ ybc_systable_begin_default_scan(Relation relation,
- 			 *
- 			 * - When selecting using INDEX, the key values are bound to the IndexTable, so index attnum
- 			 *   must be used for bindings.
-+			 *
-+			 * - Convert a copy: since upstream 811af9786b919d7acb22ea00ecb63f47de7942cd,
-+			 *   systable_beginscan() does not change the caller's keys, and any caller may rely on that.
-+			 *   Unlike upstream, keep the copy until the scan ends: YbBeginScan() keeps pointers to it.
-+			 *
-+			 * TODO(#36174): remove this duplicate of the idxkey code in systable_beginscan(), needed only
-+			 * because YB catalog scans bypass that code.
- 			 */
-+			index_keys = palloc_array(ScanKeyData, nkeys);
- 			for (int i = 0; i < nkeys; ++i)
--				keys[i].sk_attno = YbGetIndexAttnum(index, keys[i].sk_attno);
-+			{
-+				index_keys[i] = keys[i];
-+				index_keys[i].sk_attno = YbGetIndexAttnum(index, keys[i].sk_attno);
-+			}
- 		}
- 	}
- 
-@@ -340,11 +355,12 @@ ybc_systable_begin_default_scan(Relation relation,
- 	 * In case of an index scan here, it would do a full scan and use local
- 	 * filtering.
- 	 */
-+	scan->index_keys = index_keys;
- 	scan->ybscan = YbBeginScan(relation,
- 							   index,
- 							   false,	/* xs_want_itup */
- 							   nkeys,
--							   keys,
-+							   index ? index_keys : keys,
- 							   NULL,	/* pg_scan_plan */
- 							   NULL,	/* rel_pushdown */
- 							   NULL,	/* idx_pushdown */
-```
-
-**File**: `src/postgres/src/backend/access/yb_scan/yb_scan_core.c` (modified, +4/-0)
-```diff
-@@ -3591,6 +3591,10 @@ YbPredetermineNeedsRecheck(Scan *scan,
-  *     - "index" if index (only) scan
-  *     Easy way to tell between the two cases is whether index is NULL.
-  *     Note: ybc_systable_beginscan can call for either case.
-+ *   - The scan keeps pointers to "keys" and does not modify them.  The caller
-+ *     must keep them valid until the scan ends.
-+ *     TODO(#42097): ybcinrescan does not ensure this when called through
-+ *     systable_beginscan_ordered, which frees its keys right after the rescan.
-  * - If "xs_want_itup" is true, Postgres layer is expecting an IndexTuple.
-  * - "rel_pushdown" defines expressions to push down to the targeted relation.
-  *   - sequential scan: table.
+   @Test
+   public void testRunnableTaskCallstack() {
+     // The creator callstack is only captured when DEBUG is enabled for the TaskExecutor logger
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #42243** (2027-01-02): [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart (@nkhogen)
 - **PR #42225** (2027-01-01): [BACKPORT 2026.2][#36052] YSQL: Maintain indexes with a whole-row expression or predicate on UPDATE (#41295) (@dhruva4869)
 - **PR #42211** (2026-12-31): [BACKPORT 2026.1][#32277] build: Link shared libraries strictly on macOS to catch undefined symbols at build time (@arpang)
 - **PR #42210** (2026-12-31): [BACKPORT 2026.1][#31221] build: Fix macOS + llvm-installer + CMake 4 builds (@arpang)
 - **PR #42183** (2026-12-30): [PLAT-24442] YBA: Restore a missing import in UniverseDefinitionTaskParamsTest (@chidmuthu)
 - **PR #42173** (closed): [2026.2][PLAT-24760] YBA: Pick up Perf Advisor UI 1.0.192 (@Jethro-M)
-- **PR #42169** (closed): [BACKPORT 2025.2.9][#33308] CDC: Adding support to create publication scoped slot (@devansh5398)
 
 ---
 
@@ -3200,92 +2449,34 @@ The errors come from the pg19 merge (0aa2b9d4187374add8b5a461c2fcbf68a13a3c4d), 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#36846,#41797] YSQL: Fix QPM memory leak for unhintable plans in SQL functions
+## X. [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/optimizer/plan/planner.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c3bad4d`: [#36846,#41797] YSQL: Fix QPM memory leak for unhintable plans in SQL functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e0d814c`: [PLAT-24765] YBA: Resume YBC backups and restores after a clean YBA restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/optimizer/plan/planner.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/src/main/java/com/yugabyte/yw/commissioner/TaskExecutor.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-typedef struct YbRteSortKey
-{
-	RangeTblEntry *rte;
-	char	   *relName;
-	char	   *schemaName;
-	char	   *aliasName;
-} YbRteSortKey;
-
-	pfree(leadingBuf.data);
-	pfree(methodBuf.data);
-	list_free(scanList);
-	list_free_deep(subPlanHintStrings);
-
- * Compare range table entries for sorting. The list elements are
- * YbRteSortKey.
-	YbRteSortKey *key1 = (YbRteSortKey *) lfirst(lc1);
-	YbRteSortKey *key2 = (YbRteSortKey *) lfirst(lc2);
-	RangeTblEntry *rte1 = key1->rte;
-	RangeTblEntry *rte2 = key2->rte;
-					if (key1->relName != NULL && key2->relName != NULL)
-						cmp = strcmp(key1->relName, key2->relName);
-						if (key1->schemaName != NULL && key2->schemaName != NULL)
-							cmp = strcmp(key1->schemaName, key2->schemaName);
-							if (key1->aliasName != NULL && key2->aliasName != NULL)
-								cmp = strcmp(key1->aliasName, key2->aliasName);
-				else if (key1->aliasName != NULL && key2->aliasName != NULL)
-					cmp = strcmp(key1->aliasName, key2->aliasName);
+        // Update the customer task to a completed state. A task aborted by the YBA shutdown is
+        // left incomplete so that CustomerTaskManager.handleAllPendingTasks picks it up on
+        // startup, which resumes YBC backups and restores. Tasks that end otherwise during the
+        // shutdown drain are completed as usual.
+        boolean abortedByShutdown = isShutdown.get() && getTaskState() == TaskInfo.State.Aborted;
+        if (customerTask != null && !abortedByShutdown) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-			pfree(methodBuf.data);
-
-			list_free_deep(subPlanHintStrings);
-		{
-			pfree(leadingBuf.data);
-		}
-
-		list_free(scanList);
- * Compare range table entries for sorting.
-	RangeTblEntry *rte1 = (RangeTblEntry *) lfirst(lc1);
-	RangeTblEntry *rte2 = (RangeTblEntry *) lfirst(lc2);
-					/*
-					 * We expect the ybScannedObjectName fields to be non-NULL in most
-					 * cases. However, makeNode(RangeTblEntry) is called is many
-					 * places and there are no guarantees the field is set by all the
-					 * callers.
-					 */
-					 if (rte1->ybScannedObjectName == NULL && rte1->relid != InvalidOid)
-					{
-						char *relName = get_rel_name(rte1->relid);
-						if (relName != NULL)
-							rte1->ybScannedObjectName = pstrdup(relName);
-					}
-
-					if (rte2->ybScannedObjectName == NULL && rte2->relid != InvalidOid)
-					{
-						char *relName = get_rel_name(rte2->relid);
-						if (relName != NULL)
-							rte2->ybScannedObjectName = pstrdup(relName);
-					}
-
-					if (rte1->ybScannedObjectName != NULL &&
-						rte2->ybScannedObjectName != NULL)
-					{
-						cmp = strcmp(rte1->ybScannedObjectName, rte2->ybScannedObjectName);
-					}
-						char *schemaName1 = rte1->ybSchemaName;
-
-						if (schemaName1 =
+        // Update the customer task to a completed state.
+        if (customerTask != null) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c3bad4d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e0d814c` are properly handled with clean fallback behavior.
