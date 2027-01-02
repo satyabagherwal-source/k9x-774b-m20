@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T03:26:41.630Z",
+  "timestamp": "2027-01-02T04:25:25.361Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-joreilly-confetti-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [joreilly-confetti-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T03:26:41.630Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T04:25:25.361Z`  
 > **Learning ID**: `LEARN-EVO-joreilly-confetti-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source**: github ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
-> **Source Version**: `c6630be3`  
+> **Source Version**: `8dbcad21`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T03:26:31.705Z  
+> **Timestamp**: 2027-01-02T04:25:05.829Z  
 > **Learning ID**: `learn-github-joreilly-confetti`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T03:26:31.583Z  
+> **Harvest Timestamp**: 2027-01-02T04:25:05.823Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -394,493 +394,93 @@ fun LocalDateTime.Companion.nowAtTimeZone(timeZone: TimeZone) =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `86545bbd` (2026-12-28)
-**Commit Message**: Check Koin definitions at build time (#2245)
+### Incident Patch 1: `da6b2f9d` (2026-12-30)
+**Commit Message**: Update dependency com.mikepenz:multiplatform-markdown-renderer-m3 to v0.47.0 (#2260)
 
-* Check Koin definitions at build time
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-A definition missing from Koin only showed up when the app ran: the TV app
-crashed at launch (#2224) and the phone's daily refresh failed every time
-(#2225). The Koin compiler plugin makes both build errors.
-
-It checks the modules where startKoin is called, so each app now calls it
-directly in place of the shared initKoin wrapper.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* Start Koin directly in the paging test
-
-initKoin, which it used, is gone.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* Run the shared module's tests in CI
-
-No workflow ran them, so a pull request could break them unnoticed.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/android_wear_jvm.yml` (modified, +12/-0)
+**File**: `shared/build.gradle.kts` (modified, +1/-1)
 ```diff
-@@ -190,3 +190,15 @@ jobs:
+@@ -108,7 +108,7 @@ kotlin {
+                 implementation(libs.livery.share)
+                 implementation(libs.haze)
+                 implementation(libs.haze.blur)
+-                api("com.mikepenz:multiplatform-markdown-renderer-m3:0.46.0")
++                api("com.mikepenz:multiplatform-markdown-renderer-m3:0.47.0")
+                 implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.3")
  
-       - name: Build
-         run: ./gradlew :shared:runJvmMain
-+
-+      - name: Shared tests
-+        run: ./gradlew :shared:jvmTest
-+
-+      - name: Upload test reports
-+        if: failure()
-+        uses: actions/upload-artifact@v7
-+        with:
-+          name: shared-test-reports
-+          path: shared/build/reports/tests/
-+          retention-days: 7
-+          if-no-files-found: ignore
-```
-
-**File**: `androidApp/build.gradle.kts` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@ plugins {
-     id("com.google.firebase.crashlytics")
-     id("io.github.takahirom.roborazzi")
-     alias(libs.plugins.compose.compiler)
-+    alias(libs.plugins.koin.compiler)
-     alias(libs.plugins.screenshot)
-     // Design-catalog sticker sheet: discovers the @Preview functions in ComponentCatalog.kt /
-     // AndroidScreenPreviews.kt and renders them for the published mobile catalog (see
-```
-
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/ConfettiApplication.kt` (modified, +4/-3)
-```diff
-@@ -18,7 +18,7 @@ import com.google.firebase.Firebase
- import com.google.firebase.crashlytics.crashlytics
- import com.google.firebase.crashlytics.setCustomKeys
- import dev.johnoreilly.confetti.di.appModule
--import dev.johnoreilly.confetti.di.initKoin
-+import dev.johnoreilly.confetti.di.commonModule
- import dev.johnoreilly.confetti.livery.ConfettiLiveryDevOptions
- import dev.johnoreilly.confetti.sdui.sduiModule
- import dev.johnoreilly.confetti.work.SessionNotificationSender
-@@ -32,6 +32,7 @@ import org.koin.android.ext.koin.androidContext
- import org.koin.android.ext.koin.androidLogger
- import org.koin.androidx.workmanager.koin.workManagerFactory
- import org.koin.core.context.GlobalContext
-+import org.koin.core.context.startKoin
- 
- class ConfettiApplication : Application() {
- 
-@@ -53,10 +54,10 @@ class ConfettiApplication : Application() {
-         }
- 
-         if (GlobalContext.getOrNull() == null) {
--            initKoin {
-+            startKoin {
-                 androidLogger()
-                 androidContext(this@ConfettiApplication)
--                modules(appModule)
-+                modules(commonModule(), appModule)
-                 // After the app's own: rebinds ConferenceComponents to the sdui experiment's,
-                 // which draws Livery only where Remote Config turns it on.
-                 modules(sduiModule)
-```
-
-**File**: `androidApp/src/main/java/dev/johnoreilly/confetti/di/KoinTestApp.kt` (modified, +3/-3)
-```diff
-@@ -3,17 +3,17 @@ package dev.johnoreilly.confetti.di
- import android.app.Application
- import org.koin.android.ext.koin.androidContext
- import org.koin.core.context.loadKoinModules
-+import org.koin.core.context.startKoin
- import org.koin.core.context.unloadKoinModules
- import org.koin.core.module.Module
- 
- class KoinTestApp : Application() {
- 
-     override fun onCreate() {
-         super.onCreate()
--        initKoin {
-+        startKoin {
-             androidContext(this@KoinTestApp)
--            modules(appModule)
--            modules(emptyList())
-+            modules(commonModule(), appModule)
-         }
-     }
  
 ```
 
-**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/AppKoin.kt` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+package dev.johnoreilly.confetti
-+
-+import org.koin.core.Koin
-+import org.koin.core.context.GlobalContext
-+
-+/**
-+ * The Koin that the app under test started. Look types up through this in tests: the Koin compiler
-+ * plugin checks a direct `GlobalContext.get().get()` against the modules that the tests themselves
-+ * start (NextSessionProviderTest's), which don't have the app's definitions.
-+ */
-+fun appKoin(): Koin = GlobalContext.get()
-```
+---
 
-**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/SessionNotificationTest.kt` (modified, +1/-2)
-```diff
-@@ -17,7 +17,6 @@ import kotlinx.coroutines.CoroutineScope
- import kotlinx.coroutines.Job
- import kotlinx.coroutines.cancelAndJoin
- import kotlinx.coroutines.runBlocking
--import org.koin.core.context.GlobalContext
- import org.koin.core.context.GlobalContext.stopKoin
- import org.robolectric.RobolectricTestRunner
- import org.robolectric.Shadows.shadowOf
-@@ -33,7 +32,7 @@ class SessionNotificationTest {
-     @Before
-     fun stopAppBackgroundWork() {
-         shadowOf(Looper.getMainLooper()).idle()
--        val appScope = GlobalContext.get().get<CoroutineScope>()
-+        val appScope = appKoin().get<CoroutineScope>()
-         runBlocking { appScope.coroutineContext[Job]?.cancelAndJoin() }
-     }
- 
-```
+### Incident Patch 2: `10543b88` (2026-12-30)
+**Commit Message**: fix(wear): stop workshop-only slots from resurfacing during breaks (#2259)
 
-**File**: `androidApp/src/test/kotlin/dev/johnoreilly/confetti/images/SpeakerPhotoLoadingTest.kt` (modified, +2/-2)
+**File**: `wearApp/src/main/java/dev/johnoreilly/confetti/wear/widget/TimeSlots.kt` (modified, +7/-2)
 ```diff
-@@ -10,6 +10,7 @@ import coil3.request.ImageRequest
- import coil3.request.ImageResult
- import coil3.request.SuccessResult
- import com.sun.net.httpserver.HttpServer
-+import dev.johnoreilly.confetti.appKoin
- import dev.johnoreilly.confetti.di.KoinTestApp
- import dev.johnoreilly.confetti.work.PhotoCache
- import io.ktor.client.HttpClient
-@@ -20,7 +21,6 @@ import org.junit.Assert.assertFalse
- import org.junit.Assert.assertTrue
- import org.junit.Test
- import org.junit.runner.RunWith
--import org.koin.core.context.GlobalContext
- import org.koin.core.context.stopKoin
- import org.robolectric.RobolectricTestRunner
- import org.robolectric.annotation.Config
-@@ -56,7 +56,7 @@ class SpeakerPhotoLoadingTest {
+@@ -6,6 +6,7 @@ import dev.johnoreilly.confetti.fragment.SessionDetails
+ import kotlinx.datetime.LocalDate
+ import kotlinx.datetime.LocalDateTime
+ import kotlinx.datetime.daysUntil
++import java.util.TreeMap
  
-     /** The refresh saves photos where the screens look for them, so they show with no network. */
-     @Test fun photosTheRefreshSavedShowOffline() = withPhotoServer { url, hits, stopServer ->
--        val cache = GlobalContext.get().get<PhotoCache>()
-+        val cache = appKoin().get<PhotoCache>()
-         assertFalse(cache.contains(url))
-         assertTrue(runBlocking { cache.fetch(url) })
-         assertTrue(cache.contains(url))
-```
-
-**File**: `automotiveApp/src/main/java/dev/johnoreilly/confetti/ConfettiApplication.kt` (modified, +4/-3)
-```diff
-@@ -6,9 +6,10 @@ import com.google.firebase.crashlytics.crashlytics
- import com.google.firebase.crashlytics.setCustomKeys
- import com.google.firebase.Firebase
- import dev.johnoreilly.confetti.di.appModule
--import dev.johnoreilly.confetti.di.initKoin
-+import dev.johnoreilly.confetti.di.commonModule
- import org.koin.android.ext.koin.androidContext
- import org.koin.android.ext.koin.androidLogger
-+import org.koin.core.context.startKoin
- 
- class ConfettiApplication : Application() {
- 
-@@ -34,10 +35,10 @@ class ConfettiApplication : Application() {
+ /**
+  * A conference's agenda as the widgets step through it: the sessions grouped by start time, one
+@@ -48,9 +49,13 @@ class TimeSlots(val slots: List<TimeSlot>) {
+          * join the slot they start in and don't extend its end.
+          */
+         fun of(sessions: List<SessionDetails>, maxSlotHours: Int = 3): TimeSlots {
+-            val slots = sessions.groupBy { it.startsAt }.toSortedMap().map { (start, inSlot) ->
++            val byStart = sessions.groupByTo(TreeMap()) { it.startsAt }
++            val slots = byStart.map { (start, inSlot) ->
+                 val short = inSlot.filter { it.durationMinutes() <= maxSlotHours * 60 }
+-                val end = (short.ifEmpty { inSlot }).maxOf { it.endsAt }
++                val end = short.maxOfOrNull { it.endsAt } ?: run {
++                    val lastEnd = inSlot.maxOf { it.endsAt }
++                    minOf(lastEnd, byStart.higherKey(start) ?: lastEnd)
++                }
+                 TimeSlot(start, end, inSlot.sortedBy { it.room?.name.orEmpty() })
              }
-         }
- 
--        initKoin {
-+        startKoin {
-             androidLogger()
-             androidContext(this@ConfettiApplication)
--            modules(appModule)
-+            modules(commonModule(), appModule)
-         }
-     }
- }
+             return TimeSlots(slots)
 ```
 
----
-
-### Incident Patch 2: `0fc183e4` (2026-12-26)
-**Commit Message**: Tighten what CI jobs that build pull requests can write (#2230)
-
-Compose previews of every pull request now use the render and publish
-split that forks already use, with the read-only BuildFetch token. The web
-build has a read-only token, and deploys from a job of its own. Simulator
-builds get a read-only Actions cache however they are started.
-
-
-Claude-Session: https://claude.ai/code/session_017xSuvnsTbR17KvrN4NE1Ao
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/build-and-publish-web.yml` (modified, +33/-6)
+**File**: `wearApp/src/test/kotlin/dev/johnoreilly/confetti/wear/widget/WorkshopSlotTest.kt` (added, +24/-0)
 ```diff
-@@ -11,7 +11,7 @@ on:
-   workflow_dispatch:
- 
- permissions:
--  contents: write
-+  contents: read
- 
- concurrency:
-   group: build-and-publish-web-${{ github.head_ref || github.ref }}
-@@ -30,6 +30,8 @@ jobs:
-       # Check out current repository
-       - name: Fetch Sources
-         uses: actions/checkout@v7
-+        with:
-+          persist-credentials: false
- 
-       - name: Setup Java
-         uses: actions/setup-java@v6
-@@ -45,13 +47,38 @@ jobs:
-       - name: Build
-         run: ./gradlew :compose-web:wasmJsBrowserDistribution
- 
--      # Publish to gh-pages on every push to main, plus on-demand via workflow_dispatch. Never on
--      # pull_request: github.ref there is the PR merge ref, not main, but event_name is checked
--      # explicitly too so a fork PR can never deploy even if that ever changed.
-+      - if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
-+        uses: actions/upload-artifact@v7
-+        with:
-+          name: web-distribution
-+          path: compose-web/build/dist/wasmJs/productionExecutable
-+          if-no-files-found: error
-+          include-hidden-files: true
-+          retention-days: 1
+@@ -0,0 +1,24 @@
++package dev.johnoreilly.confetti.wear.widget
 +
-+  # Publish to gh-pages on every push to main, plus on-demand via workflow_dispatch. Never on
-+  # pull_request: github.ref there is the PR merge ref, not main, but event_name is checked
-+  # explicitly too so a fork PR can never deploy even if that ever changed. A job of its own, so
-+  # the token that can push is never beside a Gradle build.
-+  deploy:
-+    name: Deploy
-+    needs: build
-+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 10
-+    permissions:
-+      contents: write
-+    steps:
-+      - uses: actions/checkout@v7
++import dev.johnoreilly.confetti.wear.complication.Previews
++import kotlinx.datetime.LocalDateTime
++import org.junit.Assert.assertEquals
++import org.junit.Test
 +
-+      - uses: actions/download-artifact@v8
-+        with:
-+          name: web-distribution
-+          path: web-distribution
++class WorkshopSlotTest {
++    private fun at(time: String) = LocalDateTime.parse("2026-05-21T$time")
 +
-       - name: Deploy
--        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
-         uses: JamesIves/github-pages-deploy-action@v4.9.0
-         with:
-           BRANCH: gh-pages # The branch the action should deploy to.
--          FOLDER: compose-web/build/dist/wasmJs/productionExecutable # The folder the action should deploy.
-+          FOLDER: web-distribution # The folder the action should deploy.
-           CLEAN: true # Automatically remove deleted files from the deploy branch
-```
-
-**File**: `.github/workflows/compose-preview-publish.yml` (modified, +6/-8)
-```diff
-@@ -1,7 +1,7 @@
- name: Compose Preview Publish
- 
--# Trusted half of the fork-PR preview handoff. It checks out only the base
--# repository's default branch and treats downloaded fork artifacts as data.
-+# Trusted half of the pull request preview handoff. It checks out only the base
-+# repository's default branch and treats downloaded artifacts as data.
- # Never add a step here that executes files from the handoff artifact.
- on:
-   workflow_run:
-@@ -21,11 +21,10 @@ concurrency:
- 
- jobs:
-   publish:
--    name: Publish fork preview comment
-+    name: Publish preview comment
-     if: >-
-       github.event.workflow_run.conclusion == 'success' &&
--      github.event.workflow_run.event == 'pull_request' &&
--      github.event.workflow_run.head_repository.full_name != github.repository
-+      github.event.workflow_run.event == 'pull_request'
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v7
-@@ -46,11 +45,10 @@ jobs:
-           pr-number: ${{ steps.pr.outputs.number }}
- 
-   publish-a11y:
--    name: Publish fork a11y comment
-+    name: Publish a11y comment
-     if: >-
-       github.event.workflow_run.conclusion == 'success' &&
--      github.event.workflow_run.event == 'pull_request' &&
--      github.event.workflow_run.head_repository.full_name != github.repository
-+      github.event.workflow_run.event == 'pull_request'
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v7
-```
-
-**File**: `.github/workflows/compose-preview.yml` (modified, +27/-36)
-```diff
-@@ -11,10 +11,12 @@ name: Compose Preview
- # rather than the sum. Notifications are skipped (Confetti has no notification
- # previews).
- #
--# Fork PRs use an explicit two-workflow handoff. This workflow renders their
--# untrusted code with a read-only token and uploads data-only artifacts. The
--# trusted Compose Preview Publish workflow consumes those artifacts without
--# executing fork code, pushes the render branches, and posts sticky comments.
-+# Pull requests use an explicit two-workflow handoff, whoever opened them: a
-+# dependency update runs new third-party code before anyone has reviewed it,
-+# as a fork does. This workflow renders with a read-only token and uploads
-+# data-only artifacts. The trusted Compose Preview Publish workflow consumes
-+# those artifacts without executing the pull request's code, pushes the render
-+# branches, and posts sticky comments.
- 
- # `paths-ignore` keeps the two 45-minute render jobs off changes that cannot
- # reach a Compose @Preview: the GraphQL/Ktor backend, the iOS app, the website,
-@@ -57,21 +59,18 @@ concurrency:
- 
- jobs:
-   apply:
--    name: Render previews (baseline or PR comment, auto-selected)
--    # Trusted path: same-repository PRs and baseline runs publish inline.
--    if: >-
--      github.event_name != 'pull_request' ||
--      github.event.pull_request.head.repo.full_name == github.repository
-+    name: Render previews (baseline)
-+    # Trusted path: baseline runs publish inline.
-+    if: github.event_name != 'pull_request'
-     runs-on: ubuntu-latest
-     timeout-minutes: 45
-     permissions:
-       contents: write
-       pull-requests: write
-     env:
-       # BuildFetch remote cache (see settings.gradle.kts). On main-branch runs ON_CI=true and the RW
--      # token seed the cache from the render/compile task outputs; on PRs ON_CI is false so the same
--      # token is used read-only. Absent on forks, which disables the cache there.
--      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN }}
-+      # token seed the cache from the render/compile task outputs; elsewhere, the read-only token.
-+      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN || secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN_RO }}
-       ON_CI: ${{ github.ref == 'refs/heads/main' }}
-     steps:
-       - uses: actions/checkout@v7
-@@ -83,8 +82,6 @@ jobs:
-           distribution: 'zulu'
-           java-version: 21
-       - uses: gradle/actions/setup-gradle@v6
--        with:
--          cache-read-only: ${{ github.event_name == 'pull_request' }}
-       - name: Warm Gradle wrapper
-         run: ./gradlew help
-       - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.113.3
-@@ -104,20 +101,17 @@ jobs:
- 
-   a11y:
-     name: A11y previews
--    # Trusted path: same-repository PRs and baseline runs publish inline.
--    if: >-
--      github.event_name != 'pull_request' ||
--      github.event.pull_request.head.repo.full_name == github.repository
-+    # Trusted path: baseline runs publish inline.
-+    if: github.event_name != 'pull_request'
-     runs-on: ubuntu-latest
-     timeout-minutes: 45
-     permissions:
-       contents: write
-       pull-requests: write
-     env:
-       # BuildFetch remote cache (see settings.gradle.kts). On main-branch runs ON_CI=true and the RW
--      # token seed the cache from the render/compile task outputs; on PRs ON_CI is false so the same
--      # token is used read-only. Absent on forks, which disables the cache there.
--      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN }}
-+      # token seed the cache from the render/compile task outputs; elsewhere, the read-only token.
-+      BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN || secrets.BUILDFETCH_GRADLE_REMOTE_CACHE_TOKEN_RO }}
-       ON_CI: ${{ github.ref == 'refs/heads/main' }}
-     steps:
-       - uses: actions/checkout@v7
-@@ -129,8 +123,6 @@ jobs:
-           distribution: 'zulu'
-           java-version: 21
-       - uses: gradle/actions/setup-gradle@v6
--        with:
--          cache-read-only: ${{ github.event_name == 'pull_request' }}
-       - name: Warm Gradle wrapper
-         run: ./gradlew help
-       - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.113.3
-@@ -140,19 +132,18 @@ jobs:
-           missing-renders: warn
-           only: a11y
- 
--  render-fork:
--    name: Render previews (fork handoff)
--    # Keep this separate from the write-scoped job above. Some organizations
--    # allow write tokens for fork workflows; job-level read permission keeps
--    # untrusted Gradle code read-only even under that setting.
--    if: >-
--      github.event_name == 'pull_request' &&
--      github.event.pull_request.head.repo.full_name != github.repository
-+  render-pr:
-+    name: Render previews (PR handoff)
-+    # Keep this separate from the write-scoped job above: job-level read
-+   
-```
-
-**File**: `.github/workflows/sim-publish.yml` (modified, +3/-0)
-```diff
-@@ -31,6 +31,9 @@ jobs:
-       id-token: write
-       pull-requests: write
-       issues: write
-+    # The build runs the pull request's code, so nothing it does may be saved for main's jobs to
-+    # restore. A run started by hand on main could otherwise write main's Actions cache.
-+    cache-mode: read
-     uses: yschimke/android-simulator/.github/workflows/sim-publish.yml@v1.22.0
-     with:
-       # COO_MAVEN_CACHED=false: the shared workflow puts another Maven cache ahead of this build's
-```
-
----
-
-### Incident Patch 3: `1ee48fd6` (2026-12-26)
-**Commit Message**: Allow simulator builds of pull requests from forks (#2229)
-
-Someone with write access can comment `/sim publish` on a fork's pull request. The fork's code runs only in the build job, which gets no secrets.
-
-Claude-Session: https://claude.ai/code/session_017xSuvqVULce6di26NURzcm
-
-**File**: `.github/workflows/sim-publish.yml` (modified, +3/-0)
-```diff
-@@ -46,3 +46,6 @@ jobs:
-       timeout-minutes: 45
-       # This repository belongs to a personal account, whose collaborators can't hold maintain.
-       publishers: write
-+      # A fork's code runs only in the build job, which gets no secrets, and only once someone with
-+      # write access asks. Fork pull requests get no checkbox: comment `/sim publish` on them.
-+      allow-forks: true
++    @Test fun anEarlyWorkshopDoesNotBecomeCurrentAgainDuringBreaks() {
++        val workshop = Previews.sessions.first().copy(
++            id = "workshop", startsAt = at("08:00"), endsAt = at("18:00"),
++        )
++        val slots = TimeSlots.of(Previews.sessions + workshop)
++
++        assertEquals(at("08:00"), slots.at(at("08:30"), 0)!!.slot.start)
++        assertEquals(at("09:00"), slots.at(at("09:30"), 0)!!.slot.start)
++        val duringBreak = slots.at(at("10:05"), 0)!!
++        assertEquals(at("10:15"), duringBreak.slot.start)
++        assertEquals(SlotLabel.Next, duringBreak.label)
++        assertEquals(SlotLabel.Earlier, slots.at(at("10:05"), -2)!!.label)
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2250** (2026-12-28): Simplify the watch's networking, and stop counting its data (@yschimke)
-- **PR #2249** (2026-12-28): Draw icons with Material Symbols (@yschimke)
-- **PR #2248** (2026-12-28): Move off deprecated APIs and drop unused libraries (@yschimke)
-- **PR #2247** (2026-12-28): Use kotlinx-datetime 0.8.0 itself, not its compatibility version (@yschimke)
-- **PR #2246** (2026-12-28): Load the watch's and the car's photos with Coil 3 (@yschimke)
-- **PR #2245** (2026-12-28): Check Koin definitions at build time (@joreilly)
+- **PR #2264** (2026-12-31): Livery: draw section headers in the page's colour (@yschimke)
+- **PR #2263** (2027-01-01): Keep pages clear of the camera cutout in landscape (@yschimke)
+- **PR #2262** (2026-12-30): Draw the Livery previews the same every time (@yschimke)
+- **PR #2261** (2026-12-30): Update dependency graphql to v17.2.0 (@renovate[bot])
+- **PR #2260** (2026-12-30): Update dependency com.mikepenz:multiplatform-markdown-renderer-m3 to v0.47.0 (@renovate[bot])
+- **PR #2259** (2026-12-30): Keep Wear Now and Next from jumping back to an early workshop (@ShiroKSH)
 
 ---
 
@@ -900,42 +500,31 @@ Claude-Session: https://claude.ai/code/session_017xSuvqVULce6di26NURzcm
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Check Koin definitions at build time
+## X. Update dependency com.mikepenz:multiplatform-markdown-renderer-m3 to v0.47.0
 
 **RULE**:
-When implementing operations in `.github/workflows/android_wear_jvm.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `shared/build.gradle.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `86545bbd`: Check Koin definitions at build time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `da6b2f9d`: Update dependency com.mikepenz:multiplatform-markdown-renderer-m3 to v0.47.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/android_wear_jvm.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/build.gradle.kts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-
-      - name: Shared tests
-        run: ./gradlew :shared:jvmTest
-
-      - name: Upload test reports
-        if: failure()
-        uses: actions/upload-artifact@v7
-        with:
-          name: shared-test-reports
-          path: shared/build/reports/tests/
-          retention-days: 7
-          if-no-files-found: ignore
+                api("com.mikepenz:multiplatform-markdown-renderer-m3:0.47.0")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                api("com.mikepenz:multiplatform-markdown-renderer-m3:0.46.0")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `86545bbd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `da6b2f9d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

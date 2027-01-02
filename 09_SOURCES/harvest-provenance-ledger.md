@@ -23567,3 +23567,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf` | `https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | `hf-nokeepa` | Multi-dimensional audit evidence | 2027-01-02T04:07:24.066Z |
 | `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `5886267f` | Multi-dimensional audit evidence | 2027-01-02T04:07:31.012Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `62fc2b18` | Multi-dimensional audit evidence | 2027-01-02T04:07:34.501Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214` | `hf-deepsee` | Multi-dimensional audit evidence | 2027-01-02T04:24:59.660Z |
+| `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `8dbcad21` | Multi-dimensional audit evidence | 2027-01-02T04:25:08.244Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `29187700` | Multi-dimensional audit evidence | 2027-01-02T04:25:18.188Z |

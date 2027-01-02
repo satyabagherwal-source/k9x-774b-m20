@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-JU0B",
-    "timestamp": "2026-12-31T02:13:43.979Z",
-    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-    "contentHash": "d15e569f6bf08431eeabf7ff5d0e2df48991805462fd3160529df477c49d99e1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-K08P",
-    "timestamp": "2026-12-31T02:13:52.057Z",
-    "repository": "i18next/react-i18next",
-    "learningId": "learn-github-i18next-react-i18next",
-    "contentHash": "0ecd04267ed7d187b16f61ba557507c590bcb43a5e123f858cbbdfe2fc4aadef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-K8LN",
-    "timestamp": "2026-12-31T02:14:02.891Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7f00ab1dca7ad2e849947028a0bb078bc51955dd39f940880deb8d64e13de470",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-9KJA",
     "timestamp": "2026-12-31T02:33:44.758Z",
     "repository": "PrunaAI/P-Image-OSS-Comfy",
@@ -7490,6 +7445,51 @@
     "repository": "prometheus/prometheus",
     "learningId": "learn-github-prometheus-prometheus",
     "contentHash": "2de7c56ff515d8b943a81110cda1f9a35f30dd067d9bab9e9dd50be7bd6ad829",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-4C91",
+    "timestamp": "2027-01-02T04:24:59.653Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
+    "contentHash": "2bdf8767098735f347f5d99ff16ccead5ac35c23bc53fb8a7c09d0c8867ac69d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-4IVH",
+    "timestamp": "2027-01-02T04:25:08.237Z",
+    "repository": "joreilly/Confetti",
+    "learningId": "learn-github-joreilly-confetti",
+    "contentHash": "93c3216c89cc3dd6888510963a24cda5440fb90c924c72ae4dbd639df3074ae7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-4QJP",
+    "timestamp": "2027-01-02T04:25:18.181Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "95fc15b10f0298e2de3566b824428d035964863f7a3094e830b5375c8f960e0f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

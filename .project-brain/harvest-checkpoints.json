@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T04:07:34.516Z",
+  "last_updated": "2027-01-02T04:25:18.201Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "1dfb217abf2446f8daf5127177071fa4f3f54fd57a72e3669f2f4842fac507f7",
-      "verified_at": "2027-01-02T02:15:58.007Z",
+      "content_hash": "95fc15b10f0298e2de3566b824428d035964863f7a3094e830b5375c8f960e0f",
+      "verified_at": "2027-01-02T04:25:18.200Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T02:15:58.007Z"
+      "last_updated": "2027-01-02T04:25:18.200Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -13372,14 +13372,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-joreilly-confetti",
-      "content_hash": "7975049ef3a964a7dcdd63a9c8e72f192026466fb4e5be52baad3c1029c7e8bc",
-      "verified_at": "2026-12-29T03:26:33.698Z",
+      "content_hash": "93c3216c89cc3dd6888510963a24cda5440fb90c924c72ae4dbd639df3074ae7",
+      "verified_at": "2027-01-02T04:25:08.257Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T03:26:33.698Z"
+      "last_updated": "2027-01-02T04:25:08.257Z"
     },
     "m0ntydad0n/pseo-engine-oss": {
       "repository": "m0ntydad0n/pseo-engine-oss",
@@ -22492,14 +22492,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
-      "content_hash": "ebe0d0aa0cfbc7855c052b22dfa783e6ca03007dad3802d2796819a4588796ae",
-      "verified_at": "2026-12-20T04:43:48.078Z",
+      "content_hash": "2bdf8767098735f347f5d99ff16ccead5ac35c23bc53fb8a7c09d0c8867ac69d",
+      "verified_at": "2027-01-02T04:24:59.673Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T04:43:48.078Z"
+      "last_updated": "2027-01-02T04:24:59.673Z"
     },
     "infinitary-labs/infinitary-apps": {
       "repository": "infinitary-labs/infinitary-apps",

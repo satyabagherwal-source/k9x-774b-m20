@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T04:07:39.533Z",
-    "lastVerified": "2027-01-02T04:07:39.533Z",
+    "lastChecked": "2027-01-02T04:25:23.211Z",
+    "lastVerified": "2027-01-02T04:25:23.211Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -337,22 +337,21 @@
     "lastVerified": "2027-01-01T12:24:03.363Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T03:20:08.541Z",
-    "lastVerified": "2027-01-02T03:20:08.541Z",
+    "lastChecked": "2027-01-02T04:25:15.758Z",
+    "lastVerified": "2027-01-02T04:25:15.758Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "1dfb217abf2446f8daf5127177071fa4f3f54fd57a72e3669f2f4842fac507f7",
+    "contentHash": "95fc15b10f0298e2de3566b824428d035964863f7a3094e830b5375c8f960e0f",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "eb03c647"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -520,9 +519,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2027-01-01T20:19:41.204Z",
+    "lastChecked": "2027-01-02T04:25:05.290Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2027-01-01T20:19:41.204Z"
+    "lastVerified": "2027-01-02T04:25:05.290Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -4178,16 +4177,16 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-31T17:48:07.004Z",
+    "lastChecked": "2027-01-02T04:25:07.793Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-31T17:48:07.004Z"
+    "lastVerified": "2027-01-02T04:25:07.793Z"
   },
   "chmln-sd": {
     "name": "sd",
     "officialUrl": "https://github.com/chmln/sd",
-    "lastChecked": "2026-12-31T04:03:05.461Z",
+    "lastChecked": "2027-01-02T04:24:55.303Z",
     "revisionIdentifier": "44febdf8",
-    "lastVerified": "2026-12-31T04:03:05.461Z"
+    "lastVerified": "2027-01-02T04:24:55.303Z"
   },
   "hf-hexgrad-kokoro-82m": {
     "name": "hexgrad/Kokoro-82M",
@@ -7229,12 +7228,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "fabio-rovai-open-ontologies": {
-    "name": "fabio-rovai/open-ontologies",
+    "name": "open-ontologies",
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T21:00:48.915Z",
-    "lastVerified": "2026-12-31T21:00:48.915Z",
+    "lastChecked": "2027-01-02T04:25:03.068Z",
+    "lastVerified": "2027-01-02T04:25:03.068Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -7243,7 +7242,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4be779da"
   },
   "libsql-libsql": {
     "name": "libsql",
@@ -10539,14 +10539,14 @@
     "officialUrl": "https://github.com/joreilly/Confetti",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-29T03:26:31.583Z",
-    "lastVerified": "2026-12-29T03:26:31.583Z",
+    "lastChecked": "2027-01-02T04:25:05.823Z",
+    "lastVerified": "2027-01-02T04:25:05.823Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-joreilly-confetti",
-    "contentHash": "7975049ef3a964a7dcdd63a9c8e72f192026466fb4e5be52baad3c1029c7e8bc",
+    "contentHash": "93c3216c89cc3dd6888510963a24cda5440fb90c924c72ae4dbd639df3074ae7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -17177,6 +17177,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
     "contentHash": "9b677dde699deaf97644fec4539347c8b676bad3a07b71ca827f9b3fb1b39b29",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-deepseek-ai-deepseek-v4.1-flash-1214": {
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T04:24:58.269Z",
+    "lastVerified": "2027-01-02T04:24:58.269Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
+    "contentHash": "2bdf8767098735f347f5d99ff16ccead5ac35c23bc53fb8a7c09d0c8867ac69d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

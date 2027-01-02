@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T04:07:45.480Z",
+  "last_updated": "2027-01-02T04:25:30.051Z",
   "total_records": 5215,
   "domains": {
     "A": {
@@ -18978,8 +18978,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d3fdf8fb758a4859889105458e399f475312336a117e3d49ca58e5a45438e536",
-      "created_at": "2027-01-02T02:15:58.910Z"
+      "content_hash": "f192283a673198d907b92e6630e5b74baff37fbccdbb7473b0d4fab3150aed50",
+      "created_at": "2027-01-02T04:25:19.298Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19038,8 +19038,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "4b4d48fe34318c390a7ec4081ffacb0e7e794ae5ee5ad5ec391fa3f817669096",
-      "created_at": "2027-01-02T02:16:20.258Z"
+      "content_hash": "660de49361a45caa59d1064e15191b6a5851f3887582cadcf879cadac06f2c0b",
+      "created_at": "2027-01-02T04:25:30.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -38717,8 +38717,8 @@
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "repository": "joreilly/Confetti",
-      "content_hash": "c8d55a6b1a9d456ecee7ffb3ba07bb3b38bd0aff52dc960978f7585d67e1c083",
-      "created_at": "2026-12-29T03:26:34.480Z"
+      "content_hash": "efa53f2f5616d8ddea0ad256fe3e815824fdb3920b0d9801d21b8151a80b955a",
+      "created_at": "2027-01-02T04:25:09.356Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-learnings-core-invariants",
@@ -38735,8 +38735,8 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-learnings-architecture-intelligence-joreilly-confetti-learning.md",
       "repository": "joreilly-confetti-learnings",
-      "content_hash": "32bea93ef554848ddce4a9aab21e414cd28a013d1cc51bb1e83c21d9da552672",
-      "created_at": "2026-12-29T03:26:42.226Z"
+      "content_hash": "a6d815db3e6f400ab0445976ccf8e509fae3748eb992a085720c3ce17690cf01",
+      "created_at": "2027-01-02T04:25:26.132Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-core-invariants",
@@ -73465,8 +73465,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1214 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1214-research-knowledge-intelligence-deepseek.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "content_hash": "43bdb44bbd640090b3297e872080bfee68caf0b8a8ad11207b706a9a546667d7",
-      "created_at": "2026-12-20T04:43:48.508Z"
+      "content_hash": "d5be4a4aa41c88bb636b4bc2b6ec13e7605853313284c3c08219627616028eb1",
+      "created_at": "2027-01-02T04:25:00.308Z"
     },
     "DOM-D-14AF18D0": {
       "record_id": "DOM-D-14AF18D0",
@@ -73516,8 +73516,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1214-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1214-learnings",
-      "content_hash": "5e2ab398b7b71358a8603247ec8d5c21e935c88990aecead3abb6007209fc5e2",
-      "created_at": "2026-12-20T04:43:59.841Z"
+      "content_hash": "50385c312868be961fa76ad7b4300b5e762453abc52e9e4519433524e20bf8a3",
+      "created_at": "2027-01-02T04:25:24.229Z"
     },
     "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrjackwills-oxker-core-invariants",
