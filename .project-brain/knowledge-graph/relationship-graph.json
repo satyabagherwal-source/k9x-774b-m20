@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-02T10:56:24.550Z",
+  "updated_at": "2027-01-02T11:44:42.149Z",
   "statistics": {
-    "total_nodes": 1367,
-    "total_edges": 472,
+    "total_nodes": 1368,
+    "total_edges": 473,
     "domain_distribution": {
-      "D": 629,
+      "D": 630,
       "M": 1,
       "H": 372,
       "J": 48,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 454,
+      "CONSTRAINED_BY_ARCHITECTURE": 455,
       "VERIFIED_BY_TEST": 11,
       "STYLED_BY_DESIGN": 7
     }
@@ -30465,6 +30465,29 @@
       ],
       "created_at": "2027-01-02T10:56:24.549Z",
       "updated_at": "2027-01-02T10:56:24.549Z"
+    },
+    "DOM-D-66A856D6": {
+      "id": "DOM-D-66A856D6",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): ego-ai/convo-behavior-v0",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ego-ai-convo-behavior-v0-learnings.md`  \n> **Source**: huggingface ([https://hugg -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ego-ai-convo-behavior-v0-learnings.md`  \n> **Source**: huggingface ([https://hugg",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-ego-ai-convo-behavior-v0/hf-ego-ai-convo-behavior-v0-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T11:44:04.540Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ego-ai-convo-behavior-v0)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2027-01-02T11:44:42.149Z",
+      "updated_at": "2027-01-02T11:44:42.149Z"
     }
   },
   "edges": [
@@ -35187,6 +35210,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-86657E1A [H] with Domain G",
       "created_at": "2027-01-02T10:56:24.550Z"
+    },
+    {
+      "id": "EDGE-0F32A77075A8",
+      "sourceId": "DOM-D-66A856D6",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-66A856D6 [D] with Domain M",
+      "created_at": "2027-01-02T11:44:42.149Z"
     }
   ]
 }

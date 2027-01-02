@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T11:22:16.256Z",
+  "last_updated": "2027-01-02T11:44:00.765Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -22987,14 +22987,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf",
-      "content_hash": "5164a2d6e14aa724f70ed1a026923430b46ac90dc7bc35105bf1ee3cb3e24c22",
-      "verified_at": "2026-12-20T07:18:35.313Z",
+      "content_hash": "d98b2ccf317e9a5bf315eeffce6ddf30f1955c19a18d668880e6a95c3c2971b9",
+      "verified_at": "2027-01-02T11:43:46.179Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T07:18:35.313Z"
+      "last_updated": "2027-01-02T11:43:46.179Z"
     },
     "meta-models/Muse-Glimmer-1.5-30B-GGUF": {
       "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
@@ -24210,6 +24210,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2027-01-02T11:20:37.355Z"
+    },
+    "ego-ai/convo-behavior-v0": {
+      "repository": "ego-ai/convo-behavior-v0",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ego-ai-convo-behavior-v0",
+      "content_hash": "f093f4b861f328900dbecf6aaee104000710d6c3ef2665b378d1b51bd52540ac",
+      "verified_at": "2027-01-02T11:44:00.764Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2027-01-02T11:44:00.764Z"
     }
   },
   "repos": {

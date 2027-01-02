@@ -23631,3 +23631,6 @@ Every entry in this ledger must capture:
 | `learn-github-chayanforyou-openscanner` | `https://github.com/chayanforyou/OpenScanner` | `17651159` | Multi-dimensional audit evidence | 2027-01-02T11:20:37.343Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `40a7690e` | Multi-dimensional audit evidence | 2027-01-02T11:20:49.348Z |
 | `learn-huggingface-generalreasoning-relic-y2k-20b-chat` | `https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat` | `hf-general` | Multi-dimensional audit evidence | 2027-01-02T11:22:16.244Z |
+| `learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-02T11:43:46.167Z |
+| `learn-huggingface-ego-ai-convo-behavior-v0` | `https://huggingface.co/ego-ai/convo-behavior-v0` | `hf-ego-ai-` | Multi-dimensional audit evidence | 2027-01-02T11:44:00.752Z |
+| `learn-dom-d-66a856d6` | `project://hf-ego-ai-convo-behavior-v0` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ego-ai-convo-behavior-v0-learnings.md` | 2027-01-02T11:44:42.155Z |

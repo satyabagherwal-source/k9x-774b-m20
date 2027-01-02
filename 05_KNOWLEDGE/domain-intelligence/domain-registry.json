@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T11:22:26.512Z",
-  "total_records": 5238,
+  "last_updated": "2027-01-02T11:44:49.360Z",
+  "total_records": 5241,
   "domains": {
     "A": {
       "total": 70,
@@ -161,7 +161,7 @@
       ]
     },
     "D": {
-      "total": 1640,
+      "total": 1643,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1802,7 +1802,10 @@
         "DOM-D-47A10592",
         "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-learnings-core-invariants",
-        "DOM-D-B6097320"
+        "DOM-D-B6097320",
+        "domain_intelligence-research-knowledge-intelligence-ego-ai-convo-behavior-v0-core-invariants",
+        "DOM-D-66A856D6",
+        "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-convo-behavior-v0-learnings-core-invar"
       ]
     },
     "E": {
@@ -81696,8 +81699,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-research-knowledge-intelligen.md",
       "repository": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
-      "content_hash": "fbcca0a62f84657c6f24f95cf84a6140bef914413699952e2e8995a40c83a404",
-      "created_at": "2026-12-20T07:18:35.793Z"
+      "content_hash": "65efd304be02c667da7554186500119e3e9e058f9c0a6cb83ad196f57dda44de",
+      "created_at": "2027-01-02T11:43:46.672Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gg",
@@ -81705,8 +81708,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf-learnings-research-knowledge-.md",
       "repository": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf-learnings",
-      "content_hash": "de368694fd9b57558254dd54aac9c3acc2dc9c48db8119108c3b8170b5cf7497",
-      "created_at": "2026-12-20T07:18:49.986Z"
+      "content_hash": "8b047b3275e670462cca7ca10382a6f1ef0c2df0f631c75696cbb547ddb9d048",
+      "created_at": "2027-01-02T11:44:44.584Z"
     },
     "domain_intelligence-design-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -86334,8 +86337,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2468f623c63b308e6b36e945f80361ce2833e6df90a6d6e4fc908acf6fcc4b2c",
-      "created_at": "2027-01-02T10:13:54.718Z"
+      "content_hash": "a80c2e3f10f2ff754d025d894c8206fd102d48092f347c71c4bc27642762a024",
+      "created_at": "2027-01-02T11:44:49.360Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -95779,6 +95782,66 @@
       "repository": "chayanforyou-openscanner-learnings",
       "content_hash": "04814070ee478eb4d0c3e76b1b8e8d4b906de789077275e595541cc4f3269dc9",
       "created_at": "2027-01-02T11:22:21.700Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ego-ai-convo-behavior-v0-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ego-ai-convo-behavior-v0-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ego-ai/convo-behavior-v0 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ego-ai-convo-behavior-v0-research-knowledge-intelligence-ego-ai-convo-behavio.md",
+      "repository": "ego-ai/convo-behavior-v0",
+      "content_hash": "a4b9e470e22d2605f9aff2e4a92e42bebafdcdd09e3c124b53270e51649edc24",
+      "created_at": "2027-01-02T11:44:01.254Z"
+    },
+    "DOM-D-66A856D6": {
+      "record_id": "DOM-D-66A856D6",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ego-ai/convo-behavior-v0",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ego-ai-convo-behavior-v0-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ego-ai/convo-behavior-v0](https://huggingface.co/ego-ai/convo-behavior-v0))  \n> **Source Version**: `hf-ego-ai-co`  \n> **License**: Open-Source  \n> *",
+      "content_hash": "2d546c04b9b7e0456e0470ff305b2b9fd5a5388c6887fb7c75a4006fac19ec5c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ego-ai-convo-behavior-v0-learnings.md`  \n> **Source**: huggingface ([https://hugg -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ego-ai-convo-behavior-v0-learnings.md`  \n> **Source**: huggingface ([https://hugg",
+      "provenance": {
+        "source_uri": "project://hf-ego-ai-convo-behavior-v0/hf-ego-ai-convo-behavior-v0-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T11:44:04.540Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ego-ai-convo-behavior-v0)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ego-ai-convo-behavior-v0"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T11:44:42.043Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-convo-behavior-v0-learnings-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-convo-behavior-v0-learnings-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ego-ai-convo-behavior-v0-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ego-ai-convo-behavior-v0-learnings-research-knowledge-intelligence-hf-ego-ai-.md",
+      "repository": "hf-ego-ai-convo-behavior-v0-learnings",
+      "content_hash": "7913b348e6065a85841e1253c5bc2b5c8186169667096e8185334e28f2a23e6f",
+      "created_at": "2027-01-02T11:44:43.219Z"
     }
   }
 }

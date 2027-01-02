@@ -15185,8 +15185,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-muse-glimmer-1.5-30b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "5164a2d6e14aa724f70ed1a026923430b46ac90dc7bc35105bf1ee3cb3e24c22",
-    "lastHarvestedAt": "2026-12-20T07:18:35.300Z",
+    "contentHash": "d98b2ccf317e9a5bf315eeffce6ddf30f1955c19a18d668880e6a95c3c2971b9",
+    "lastHarvestedAt": "2027-01-02T11:43:46.167Z",
     "learningId": "learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf"
   },
   "hf-meta-models-muse-glimmer-1.5-30b-gguf": {
@@ -16008,5 +16008,15 @@
     "contentHash": "28c993c64a85528c3688304620d42acb0b170d1f4bbd6ce66fb49f73f2d82e59",
     "lastHarvestedAt": "2027-01-02T11:20:37.343Z",
     "learningId": "learn-github-chayanforyou-openscanner"
+  },
+  "hf-ego-ai-convo-behavior-v0": {
+    "repository": "ego-ai/convo-behavior-v0",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ego-ai/convo-behavior-v0",
+    "sourceVersion": "hf-ego-ai-convo-behavior-v0",
+    "license": "Open-Source",
+    "contentHash": "f093f4b861f328900dbecf6aaee104000710d6c3ef2665b378d1b51bd52540ac",
+    "lastHarvestedAt": "2027-01-02T11:44:00.752Z",
+    "learningId": "learn-huggingface-ego-ai-convo-behavior-v0"
   }
 }
