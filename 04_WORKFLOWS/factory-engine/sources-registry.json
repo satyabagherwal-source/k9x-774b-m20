@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T17:14:33.421Z",
-    "lastVerified": "2027-01-02T17:14:33.421Z",
+    "lastChecked": "2027-01-02T17:32:18.469Z",
+    "lastVerified": "2027-01-02T17:32:18.469Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -342,12 +342,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T16:12:58.159Z",
-    "lastVerified": "2027-01-02T16:12:58.159Z",
+    "lastChecked": "2027-01-02T17:32:11.346Z",
+    "lastVerified": "2027-01-02T17:32:11.346Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ef1c7c92a040b2418ba9cc15d216ad9b27a45034a2063f94cbe015a1bff1e863",
+    "contentHash": "8f26df5a8b14cb0e065869bbe4c7a87c9c9feaae9845be53b80f054c595b04e8",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1526,9 +1526,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2027-01-02T07:27:05.690Z",
+    "lastChecked": "2027-01-02T17:32:01.571Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2027-01-02T07:27:05.690Z"
+    "lastVerified": "2027-01-02T17:32:01.571Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -3103,9 +3103,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2027-01-01T08:13:44.265Z",
+    "lastChecked": "2027-01-02T17:31:59.280Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2027-01-01T08:13:44.265Z"
+    "lastVerified": "2027-01-02T17:31:59.280Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -6491,9 +6491,9 @@
   "sentrux-sentrux": {
     "name": "sentrux",
     "officialUrl": "https://github.com/sentrux/sentrux",
-    "lastChecked": "2026-12-31T16:43:19.103Z",
+    "lastChecked": "2027-01-02T17:31:51.540Z",
     "revisionIdentifier": "6f8ff3c1",
-    "lastVerified": "2026-12-31T16:43:19.103Z"
+    "lastVerified": "2027-01-02T17:31:51.540Z"
   },
   "hf-qwen-qwen3-8b": {
     "name": "Qwen/Qwen3-8B",
@@ -6792,12 +6792,12 @@
     "revisionIdentifier": "7c57c7b0"
   },
   "vespa-engine-vespa": {
-    "name": "vespa-engine/vespa",
+    "name": "vespa",
     "officialUrl": "https://github.com/vespa-engine/vespa",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2027-01-01T04:59:14.550Z",
-    "lastVerified": "2027-01-01T04:59:14.550Z",
+    "lastChecked": "2027-01-02T17:32:04.065Z",
+    "lastVerified": "2027-01-02T17:32:04.065Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vespa-engine-vespa",
@@ -6806,7 +6806,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b803f93a"
   },
   "dalance-procs": {
     "name": "procs",
@@ -11415,9 +11416,9 @@
   "iziz-libphonenumber-ios": {
     "name": "libPhoneNumber-iOS",
     "officialUrl": "https://github.com/iziz/libPhoneNumber-iOS",
-    "lastChecked": "2026-12-29T16:30:51.838Z",
+    "lastChecked": "2027-01-02T17:31:56.806Z",
     "revisionIdentifier": "0bc0ab05",
-    "lastVerified": "2026-12-29T16:30:51.838Z"
+    "lastVerified": "2027-01-02T17:31:56.806Z"
   },
   "goose3-goose3": {
     "name": "goose3/goose3",
@@ -17999,6 +18000,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-hy4-1-flash",
     "contentHash": "a63ccf59bfb67e1ee49f6b3a4a598c0cf7ed4476b8b1f88e4768424f5fd1086e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-fermionresearch-neutrino-2": {
+    "name": "FermionResearch/Neutrino-2",
+    "officialUrl": "https://huggingface.co/FermionResearch/Neutrino-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T17:31:54.295Z",
+    "lastVerified": "2027-01-02T17:31:54.295Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fermionresearch-neutrino-2",
+    "contentHash": "b67ad4e5a6d5620276230cc719b5c4d3e5763dce74b0d0e9f2e5b532cbf56d87",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

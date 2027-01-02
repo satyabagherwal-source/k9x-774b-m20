@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-HJEJ",
-    "timestamp": "2026-12-31T13:23:47.707Z",
-    "repository": "Xudong-Huang/may",
-    "learningId": "learn-github-xudong-huang-may",
-    "contentHash": "20bdbca9e3825459673d13d8cfa090eb1ff3f8d27cdac31114a960a8e3557abb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-HPRO",
-    "timestamp": "2026-12-31T13:23:55.956Z",
-    "repository": "gocd/gocd",
-    "learningId": "learn-github-gocd-gocd",
-    "contentHash": "254bafb7db73402497f0a7c92d1ac63592c9a0cddb19252373cea6fb6f022462",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-JEOV",
     "timestamp": "2026-12-31T13:25:14.911Z",
     "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "Ataraxy-Labs/sem",
     "learningId": "learn-github-ataraxy-labs-sem",
     "contentHash": "5e15a4abb13b3728c767593d01cb068df124aa10eabf32f57f83fcd668c8c3e2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-8CBW",
+    "timestamp": "2027-01-02T17:31:55.628Z",
+    "repository": "FermionResearch/Neutrino-2",
+    "learningId": "learn-huggingface-fermionresearch-neutrino-2",
+    "contentHash": "b67ad4e5a6d5620276230cc719b5c4d3e5763dce74b0d0e9f2e5b532cbf56d87",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-8Q93",
+    "timestamp": "2027-01-02T17:32:13.671Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "8f26df5a8b14cb0e065869bbe4c7a87c9c9feaae9845be53b80f054c595b04e8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

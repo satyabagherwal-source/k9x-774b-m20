@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T17:15:24.158Z",
+  "last_updated": "2027-01-02T17:32:26.855Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2027-01-02T15:18:04.917Z",
+      "processed_at": "2027-01-02T17:32:23.804Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-02T16:13:07.239Z",
+      "processed_at": "2027-01-02T17:32:19.823Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5288,8 +5288,8 @@
       "staged_for_review": 1
     },
     "hf-fermionresearch-neutrino-2-learnings.md": {
-      "processed_at": "2026-12-24T15:31:18.929Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-02T17:32:18.734Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "mirabase-mirabase-learnings.md": {
@@ -5643,7 +5643,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15585,
+  "total_dossiers_evaluated": 15588,
   "total_canonical_promoted": 1353,
-  "total_staged_for_review": 11514
+  "total_staged_for_review": 11516
 }

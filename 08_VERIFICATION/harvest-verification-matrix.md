@@ -23647,3 +23647,5 @@
 | `CYCLE-20270102-LS0D` | `2027-01-02T17:14:22.861Z` | `tencent/Hy4.1-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4.1-flash-learnings.md` | Yes (`a63ccf59...`) |
 | `CYCLE-20270102-LTU5` | `2027-01-02T17:14:25.229Z` | `Ataraxy-Labs/sem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17133` | Yes (`5e15a4ab...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T17:15:17.414Z` | `hf-tencent-hy4.1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-59E5464E` [Domain D] | Yes (`19420486...`) |
+| `CYCLE-20270102-8CBW` | `2027-01-02T17:31:55.628Z` | `FermionResearch/Neutrino-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md` | Yes (`b67ad4e5...`) |
+| `CYCLE-20270102-8Q93` | `2027-01-02T17:32:13.671Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17134` | Yes (`8f26df5a...`) |

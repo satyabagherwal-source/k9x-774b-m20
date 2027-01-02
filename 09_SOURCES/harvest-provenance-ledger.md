@@ -23680,3 +23680,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy4-1-flash` | `https://huggingface.co/tencent/Hy4.1-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2027-01-02T17:14:22.867Z |
 | `learn-github-ataraxy-labs-sem` | `https://github.com/Ataraxy-Labs/sem` | `0979371c` | Multi-dimensional audit evidence | 2027-01-02T17:14:25.236Z |
 | `learn-dom-d-59e5464e` | `project://hf-tencent-hy4.1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-tencent-hy4.1-flash-learnings.md` | 2027-01-02T17:15:17.414Z |
+| `learn-huggingface-fermionresearch-neutrino-2` | `https://huggingface.co/FermionResearch/Neutrino-2` | `hf-fermion` | Multi-dimensional audit evidence | 2027-01-02T17:31:55.637Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3086deb9` | Multi-dimensional audit evidence | 2027-01-02T17:32:13.679Z |

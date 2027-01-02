@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "f02dc0e8",
+  "source_version": "3086deb9",
   "license": "Apache-2.0",
-  "timestamp": "2027-01-02T16:13:00.621Z",
+  "timestamp": "2027-01-02T17:32:14.120Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `f02dc0e8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T16:13:00.621Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3086deb9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T17:32:14.120Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T16:12:58.159Z  
+> **Harvest Timestamp**: 2027-01-02T17:32:11.346Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -929,327 +929,645 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f02dc0e8` (2027-01-02)
-**Commit Message**: Add ARC dataset for puzzle b6afb2da
+### Incident Patch 1: `3086deb9` (2027-01-02)
+**Commit Message**: Draft NUC 298 Reactive Factorials and Binomial Coefficients
 
-The dataset annotates the puzzle's two original training pairs and its
-test pair with one world model. Each object is one whole gray rectangle.
-It keeps its place and size, and its output state names a color for the
-corners, one for the sides and one for the inside.
+Category: Utility enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 2 of the six eligible categories
+in NUC 1's registry, p = 1/6, no redraw, on 02-Jan-2027. No stale Draft
+was found first: the one allocated Draft, NUC 293, had its latest claim
+10 hours before the draw.
+- No NUC proposes a factorial or a binomial coefficient, and no test,
+  source or document names Math.factorial or Math.comb.
+- At the accepted revision Math.factorial(5) and Math.comb(5, 2) raise
+  "TypeError: Math.factorial is not a function" and its Math.comb twin,
+  while reading either name without a call gives undefined, as it does
+  for every Math function.
 
-- arc/dataset/dataset.b6afb2da.json: 3 pairs with 6 instances, canvas
-  EXACT, one validation rule and one quote, its message.
-- arc/docs/datasets/b6afb2da.md: the dataset's page.
-- arc/dataset.pdf: regenerated, 165 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: b6afb2da is the default puzzle.
-- arc/docs/ARC-NUC-b6afb2da.md: the progress record.
+Requested change: Math.factorial(n), the product 1 * 2 * ... * n, and
+Math.comb(n, k), the number of ways to choose k of n items, following
+Python's math.factorial and math.comb for non-negative integers, with
+Math.factorial(0) = 1 and Math.comb(n, k) = 0 when k > n. Like the
+other Math functions, both recompute in a declaration when a name that
+they read changes. Only calls that raise an error today change. As a
+Utility enhancement in a continuous cycle, the tok
 
-The dataset grammar arc/arc.ebnf already fits. The dataset needs no
-Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
-spelling of its quote, so the round started no NUC.
-
-The scored live run of agentic with OpenCode exited with 0: an exact
-match. Nine of ten further runs were exact matches, and one
-ended without a prediction.
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
+**File**: `docs/category.json` (modified, +1/-1)
 ```diff
-@@ -219,6 +219,7 @@ env:
-     6e19193c
-     8d510a79
-     a48eeaf7
-+    b6afb2da
+@@ -16,7 +16,7 @@
+     "Populations": [162, 167, 172, 227]
+   },
+   "Utility enhancement": {
+-    "Math": [21, 22, 23, 33, 35, 36, 38, 39, 50, 56, 100, 138, 141, 142, 143, 146, 155, 159, 161, 233, 236, 246, 262],
++    "Math": [21, 22, 23, 33, 35, 36, 38, 39, 50, 56, 100, 138, 141, 142, 143, 146, 155, 159, 161, 233, 236, 246, 262, 298],
+     "List transformation and queries": [41, 58, 61, 71, 103, 105, 108, 129, 184, 190, 192, 197, 209, 211, 291],
+     "Aggregates and statistics": [68, 69, 73, 75, 77, 80, 84, 114, 123, 124, 208],
+     "Strings and text": [42, 111, 253, 272, 275, 276, 285, 288],
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -239,6 +239,7 @@ Created: 31-Jul-2026
+ | [285](nuc-0285.md) | Reactive Fixed-Decimal Number Text | Accepted |
+ | [288](nuc-0288.md) | Borrowed String Splits | Accepted |
+ | [291](nuc-0291.md) | List and Population Clusters | Accepted |
++| [298](nuc-0298.md) | Reactive Factorials and Binomial Coefficients | Draft |
  
- defaults:
-   run:
+ ### Reasoning enhancement
+ 
+@@ -654,6 +655,7 @@ Created: 31-Jul-2026
+ | [295](nuc-0295.md) | Look-Alike If Rules | Standards Track | Runtime features | Accepted |
+ | [296](nuc-0296.md) | Intermediate Results in Functions | Standards Track | Runtime features | Rejected: not backward compatible: with `def g()` of the lines `s = a` and `return s`, the lines `a = 3`, `g()`, `y = s + g()`, `a = 4` and `a = 5` give 9 for `y`, where the accepted revision gives 10, because the candidate takes what a call sets out of what a law follows, also where the law reads it itself |
+ | [297](nuc-0297.md) | Assertion Counts After Runs | Standards Track | Runtime features | Accepted |
++| [298](nuc-0298.md) | Reactive Factorials and Binomial Coefficients | Standards Track | Utility enhancement | Draft |
+ 
+ ## Copyright
+ 
 ```
 
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
+**File**: `docs/nuc-0298.md` (added, +87/-0)
 ```diff
-@@ -1,5 +1,5 @@
- {
--  "puzzle_id": "a48eeaf7",
-+  "puzzle_id": "b6afb2da",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
-```
-
-**File**: `arc/dataset/dataset.b6afb2da.json` (added, +275/-0)
-```diff
-@@ -0,0 +1,275 @@
-+{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
-+  "declarations": [
-+    "$Object.kind is l9100 if $Object.volume is $Object.width * $Object.height else unknown",
-+    "if $Object.kind is not l9100 or any part in Object: [part.x, part.y] in [[$Object.x + $Object.width, $Object.y], [$Object.x, $Object.y + $Object.height]]:\n    throw 'Object {{$Object.id}} must be one whole rectangle'",
-+    "if $Object.kind is l9100:\n    $Object.corner_color is 1\n    $Object.side_color is 4\n    $Object.inner_color is 2"
-+  ],
-+  "output_canvas": "EXACT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
-+        [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
-+        [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
-+        [0, 5, 5, 5, 5, 0, 5, 5, 5, 5],
-+        [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
-+        [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
-+        [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
-+        [0, 0, 0, 0, 0, 0, 5, 5, 5, 5]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 1, 4, 4, 1, 0, 0, 0, 0, 0],
-+        [0, 4, 2, 2, 4, 0, 0, 0, 0, 0],
-+        [0, 4, 2, 2, 4, 0, 0, 0, 0, 0],
-+        [0, 1, 4, 4, 1, 0, 1, 4, 4, 1],
-+        [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
-+        [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
-+        [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
-+        [0, 0, 0, 0, 0, 0, 1, 4, 4, 1]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o24bd3718869c",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
-+            [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
-+            [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
-+            [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 1, 4, 4, 1, 0, 0, 0, 0, 0],
-+            [0, 4, 2, 2, 4, 0, 0, 0, 0, 0],
-+            [0, 4, 2, 2, 4, 0, 0, 0, 0, 0],
-+            [0, 1, 4, 4, 1, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "implementation": "o24bd3718869c is Object(x=1, y=2, width=4, height=4, orientation=0, volume=16)",
-+          "input_value": {"height":4,"id":"o24bd3718869c","orientation":0,"volume":16,"width":4,"x":1,"y":2},
-+          "output_value": {"corner_color":1,"height":4,"id":"o24bd3718869c","inner_color":2,"kind":"l9100","orientation":0,"side_color":4,"volume":16,"width":4,"x":1,"y":2}
-+        },
-+        {
-+          "instance_name": "o26d2dba7a936",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
-+            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
-+            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
-+            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
-+            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 1, 4, 4, 1],
-+            [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
-+            [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
-+            [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
-+            [0, 0, 0, 0, 0, 0, 1, 4, 4, 1]
-+          ],
-+          "implementation": "o26d2dba7a936 is Object(x=6, y=5, width=4, height=5, orientation=0, volume=20)",
-+          "input_value": {"height":5,"id":"o26d2dba7a936","orientation":0,"volume":20,"width":4,"x":6,"y":5},
-+          "output_value": {"corner_color":1,"height":5,"id":"o26d2dba7a936","inner_color":2,"kind":"l9100","orientation":0,"side_color":4,"volume":20,"width":4,"x":6,"y":5}
-+        }
-+      ]
-+    },
-+    {
-+      "input_matrix": [
-+        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
-+        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
-+        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
-+        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
-+        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 5, 5, 5, 5, 5, 5],
-+        [0, 
-```
-
-**File**: `arc/docs/ARC-NUC-b6afb2da.md` (added, +146/-0)
-```diff
-@@ -0,0 +1,146 @@
-+# ARC-NUC-b6afb2da -- Rectangles Painted By Corner, Side And Inside
+@@ -0,0 +1,87 @@
++# NUC 298 -- Reactive Factorials and Binomial Coefficients
 +
-+Progress record for ARC training puzzle `b6afb2da`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/b6afb2da.json`](../data/training/b6afb2da.json) |
-+| Instruction dataset | [`dataset.b6afb2da.json`](../dataset/dataset.b6afb2da.json): the puzzle's 2 original training pairs and its test pair, 6 instances, two rectangles per pair; one rule decides each object's kind from its number of cells and its box; committed with this record |
-+| Output canvas | `EXACT` |
-+| Nucleoid enhancements | None |
-+| Solver changes | None applied; two are suggested, not applied, as in earlier records: naming an object's cells instead of typing a matrix, and a report of the cells that no matrix covers; see [Open items](#open-items) |
-+| Solver runs | 11 local runs of `agentic` on 2-Jan-2027 (UTC): the scored run, an exact match, and ten further runs, nine of them exact matches and one without a prediction |
-+| Updated | 2-Jan-2027 |
-+
-+## Puzzle
-+
-+Each of the two training inputs shows two solid gray rectangles. In the output
-+each of them keeps its place and its size but not its color: its four corner
-+cells are blue, the rest of its border is yellow, and its inside is red.
-+
-+`/arc-dataset` chose this puzzle by default, among the 236 training puzzles that
-+were available. Its largest training matrix has the fewest cells, 100. Among the
-+puzzles of that size its training matrices together have the fewest, 400, as
-+those of several others do, and it has the lowest ID of them.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** Two solid gray rectangles on a black grid. In the output both
-+  are painted like framed tiles.
-+- **Figures.** The two rectangles, four to six cells wide and three to six cells
-+  high.
-+- **Relations.** They lie apart from each other. Nothing in the picture ties one
-+  to the other.
-+- **Change.** Each rectangle keeps its place and its size. Where a cell lies in
-+  its rectangle decides its new color: corner, side or inside.
-+- **World model.** Each object is one whole rectangle. The whole grid as one
-+  object falls short, because its box and its number of cells do not say where
-+  the rectangles lie. Nothing finer is needed.
-+
-+## Dataset
-+
-+The dataset holds the two original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. The
-+class has only the six standard entries:
-+
-+```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
-+
-+$Object.kind is l9100 if $Object.volume is $Object.width * $Object.height else unknown
-+
-+if $Object.kind is not l9100 or any part in Object: [part.x, part.y] in [[$Object.x + $Object.width, $Object.y], [$Object.x, $Object.y + $Object.height]]:
-+    throw 'Object {{$Object.id}} must be one whole rectangle'
-+
-+if $Object.kind is l9100:
-+    $Object.corner_color is 1
-+    $Object.side_color is 4
-+    $Object.inner_color is 2
++```
++NUC: 298
++Title: Reactive Factorials and Binomial Coefficients
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Utility enhancement
++Created: 02-Jan-2027
 +```
 +
-+- **Kind.** `l9100` is a whole figure, here a rectangle that fills its box. It
-+  is the only kind, and everything else is `unknown`.
-+- **Validation.** Each object is one whole rectangle, because it is painted by
-+  its own box. Two rectangles described as one leave cells of their box empty. A
-+  rectangle cut into pieces has a piece right beside its first row or right
-+  below its first column, which the rule refuses.
-+- **Transformation.** Three colors, `corner_color`, `side_color` and
-+  `inner_color`, say how to paint every rectangle. Its place, size and number of
-+  cells stay.
++## Abstract
 +
-+The [dataset's page](datasets/b6afb2da.md) describes it in full. The
-+[dataset grammar](../arc.ebnf) already fits: all 2,549 programs of the 165
-+datasets derive from it, and each of its 129 narrowings refuses at least one.
++- Add two counting helpers to `Math`: `Math.factorial(n)`, the product
++  `1 * 2 * ... * n`, and `Math.comb(n, k)`, the binomial coefficient, the
++  number of ways to choose `k` of `n` items without regard to order.
 +
-+The worker ran 84 descriptions of the training inputs, 44 with at most one thing
-+wrong and 40 that cut a rectangle into finer pieces. The rules give no wrong
-+picture for any of them: 62 are refused, 14 still give the right output, and 8
-+lack a place, which the workbench refuses. Without the validation 60 of the 84
-+would give a wrong picture.
++  ```
++  n = 5
++  ways = Math.comb(n, 2)
++  orders = Math.factorial(n)
++  n = 6
++  ```
 +
-+## Runs
++  After the last line `ways` is `15` and `orders` is `720`: like the other
++  `Math` functions, both recompute when a name that they read changes.
++- They follow Python's `math.factorial` and `math.comb` for non-negative
++  integers: `Math.factorial(0)` is `1`, and `Math.comb(n, k)` is `0` when
++  `k` is greater than `n`. The proposal specifies what an argument outside
++  that domain gives, such as a negative number, a fraction or a text, and
++  what a result too large for a number gives, in line with the other
++  `Math` functions: today `Math.cube("a")` and `Math.gcd(1.5, 2)` give
++  `NaN`.
++- At the accepted revision both calls raise
++  `TypeError: Math.factorial is not a function` and
++  `TypeError: Math.comb is not a function`, while reading either name
++  without a call gives `undefined`, as it does for every `Math` function.
++  Only those calls change.
++- As a Utility enhancement in a continuous cycle, the token comparison is
++  required: each new case is compared with a behavior-equivalent accepted
++  counterpart, such as `[1, 2, 3, 4, 5].product()` for `Math.factorial(5)`.
 +
-+| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
-+| --- | --- | --- | --- | --- | --- | --- | --- |
-+| `run`, scored | 2-Jan-2027 15:25 | 0 | 0, an exact match | 473.8s | 63, 17 refused | 1,576,117 and 31,448 | $0.0261 |
-+| `further1` | 2-Jan-2027 15:33 | 1 | unknown | 321.2s | 48, 20 refused | 1,139,808 and 33,453 | $0.0275 |
-+| `further2` | 2-Jan-2027 15:33 | 0 | 0, an exact match | 97.4s | 21 | 406,970 and 4,573 | $0.0074 |
-+| `further3` | 2-Jan-2027 15:35 | 0 | 0, an exact match | 115.7s | 18 | 372,395 and 4,572 | $0.0085 |
-+| `further4` | 2-Jan-2027 15:40 | 0 | 0, an exact match | 208.2s | 35, 8 refused | 848,859 and 15,754 |
-```
-
-**File**: `arc/docs/datasets/b6afb2da.md` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+# Dataset b6afb2da
++## Motivation
 +
-+[Dataset](../../dataset/dataset.b6afb2da.json),
-+[progress record](../ARC-NUC-b6afb2da.md),
-+[what the datasets have in common](../../README.md#instruction-datasets)
++- Counting orders and selections is everyday arithmetic in the models
++  that Nucleoid describes: the orders of a queue, the pairs of a team, the
++  hands of a deck or the odds of an outcome.
++- Today a program writes a factorial as a list product,
++  `[1, 2, 3, 4, 5].product()`, which needs every factor written out, or
++  as a `reduce` over a list that it builds first, and a binomial
++  coefficient as a quotient of two such products, such as
++  `[4, 5].product() / [1, 2].product()` for `Math.comb(5, 2)`.
++- Python has `math.factorial` and `math.comb`, and `Math` already holds
++  other integer helpers of that kind, `Math.gcd` and `Math.lcm` of
++  [NUC 233](nuc-0233.md). Nucleoid's `Math` has no counterpart of the two.
++- A named helper states the count in one call, keeps a declaration
++  reactive when `n` or `k` changes, and needs no intermediate product,
++  which a quotient of factorials does and which outgrows the exact
++  integers of a number long before the coefficient does.
 +
-+`dataset.b6afb2da.json` annotates the two original training pairs from
-+`data\training\b6afb2da.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.b6afb2da.json`, six rectangle instances in
-+total, two per pair. Every input and output retains its original canvas, 10 by
-+10, cell for cell. Each input shows two full gray rectangles, four to six cells
-+wide and three to six high, apart from each other. In the output both keep their
-+place and their size, and the place of a cell in its rectangle decides its new
-+color: 1 in the four corners, 4 along the sides between them, and 2 inside.
++## Rationale
 +
-+The whole grid falls short as an object, because its box and volume do not say
-+where the rectangles lie. So each object is one rectangle, listed in reading
-+order, and nothing finer is needed. One `if` names the three colors:
++- Pending: the proposer completes this section.
 +
-+```nuc
-+if $Object.kind is l9100:
-+    $Object.corner_color is 1
-+    $Object.side_color is 4
-+    $Object.inner_color is 2
-+```
++## Specification
 +
-+The first two names are those of [`dataset.b60334d2.json`](b60334d2.md), and the
-+third is that of [`dataset.694f12f3.json`](694f12f3.md). There the larger
-+rectangle gets another color inside than the smaller one, while here every
-+rectangle gets the same three. No cell stays gray, so the class asks for no
-+color.
++- Pending: the proposer completes this section.
 +
-+The kind `l9100` is a whole figure, here a rectangle, because its volume is its
-+width times its height. The rules create only `kind` and the three colors. The
-+volume stays, because a repainted cell still counts. Orientation is 0 in every
-+state, because a rectangle is a block, and `output_canvas` is `EXACT`, which
-+keeps the empty cells around the rectangles. The rules were fixed from the
-+training pairs before the test pair was read, and they annotate it unchanged.
++## Errors
 +
-+The validation rule asks for one whole rectangle, because each object is painted
-+by its own box. Two rectangles described as one leave cells of their box empty.
-+If one were cut into smaller ones, each piece would get corners of its own.
-+However it is cut, the piece in its upper left corner has another that begins
-+right beside its first row or right below its first column, and the rule refuses
-+an object with such a neighbor. So it would also refuse two rectangles that
-+touch there, which no pair shows. Its message is the dataset's only quote.
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `3f8f2fb1` (2027-01-02)
-**Commit Message**: Resume NUC 297 Assertion Counts After Runs
+### Incident Patch 2: `5ee3af0f` (2027-01-02)
+**Commit Message**: NUC 297 Assertion Counts After Runs
 
-Renews the claim of the continuous /nuc-proposal cycle that allocated
-this NUC in 5c072b92 (2027-01-01T15:48:54Z) and is still completing
-it: its latest claim, 29187700 (2027-01-02T03:50:38Z), is more than
-12 hours old, past the 12-hour renewal point. The independent
-evaluation is done, and the cycle is checking the hard criteria on the
-tree integrated at main before it records the outcome. No other
-session has claimed the NUC, so the cycle keeps working against its
-pinned revision 5c072b92.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly from the six automatically selectable categories. The
+feature is brand new (new_feature), so the token comparison was skipped
+entirely (new_runtime_feature), as NUC 1's matrix requires; the skip is
+not a passing gate.
 
-The claim changes no file and records no outcome.
+The change: the command-line option --assertions. When a run reaches
+its end, it prints how many of the program's assertions ran and how
+many of those failed, as the last line of the run's standard error,
+before any session that -i opens: assertions: R ran, F failed, or with
+--error-format json {"failed":F,"kind":"AssertionCount","ran":R}.
+- An assertion is an assert(actual, expected) call or an assert:
+  statement, counted each time it runs, as Runtime::assertions_run()
+  counts it, so an assertion in a branch that is not taken shows as
+  never run. The option applies to files, standard input, -e texts and
+  JSON fact sources, with one count for the whole 
 
+**File**: `README.md` (modified, +1/-0)
+```diff
+@@ -391,6 +391,7 @@ Three parts of this repository work on that connection:
+ | `--now TIME` | [Fixes the clock](docs/README.md#fixed-runtime-clock-rust-library-and-command-line) that programs read |
+ | `--error-format json` | Prints each error and failed assertion as a [JSON line](docs/README.md#json-diagnostics) |
+ | `--error-trace` | Prints, below an error, the [rules and changes](docs/README.md#error-traces) that led to it |
++| `--assertions` | Prints, below the failed assertions, how many [assertions ran and failed](docs/README.md#assertion-counts-after-runs) |
+ 
+ ## Rust library embedding
+ 
+```
 
+**File**: `docs/README.md` (modified, +41/-1)
+```diff
+@@ -11597,7 +11597,10 @@ This document is licensed under the Apache License, Version 2.0. See
+   a run of one source, its `kind` and its `message`, and gives `line` and
+   `column` when the position is known. The kinds are `ReadError`,
+   `SyntaxError`, `ReferenceError`, `TypeError`, `Thrown`, `RenderError` for
+-  a result that `--json` cannot render, and `AssertionFailure`.
++  a result that `--json` cannot render, and `AssertionFailure`. The one
++  object without a `source` and a `message` is the count that
++  [`--assertions`](#assertion-counts-after-runs) adds, such as
++  `{"failed":1,"kind":"AssertionCount","ran":2}`, which covers every source.
+ - A thrown value carries `value`, and a failed assertion `expected` and
+   `actual`, as the JSON that `--json` prints for them, so
+   `assert("2", 2)` reports `"actual":"2","expected":2.0` where the text
+@@ -12000,3 +12003,40 @@ This document is licensed under the Apache License, Version 2.0. See
+   fact sources and programs. No syntax, option or command is added.
+   The [normative contract](../nucleoid.spec.md#json-fact-sources) gives the
+   values, the errors, the saved text and the limits.
++
++## Assertion counts after runs
++
++- [NUC 297](nuc-0297.md) shows how many of a program's assertions ran, as
++  test runners such as `cargo test` and pytest end with the number of tests
++  that passed and failed. A passing assertion prints nothing, and neither
++  does one that never runs, so `nucleoid --assertions checks.nuc` adds the
++  count to the run's standard error. For a `checks.nuc` that holds `x = 2`,
++  `assert(x, 2)`, `if x > 5:` with `assert(x, 9)` in its block,
++  `assert(x + 1, 4)` and `x * 10`, it prints `20` and, on standard error:
++
++  ```text
++  assertion failed: expected 4, got 3
++  assertions: 2 ran, 1 failed
++  ```
++
++- The assertion in the branch that is not taken has not run, so it is not
++  counted. An assertion counts each time it runs, in either spelling,
++  `assert(actual, expected)` or `assert: actual, expected`: in a function
++  at each call, in a loop at each pass, in a declaration each time its rule
++  runs again, and in work that is undone afterwards, such as a `try` body
++  or a `suppose` block. One count covers every source of the invocation,
++  files, `--stdin` and `-e` texts alike.
++- With `--error-format json`, the count is one more
++  [JSON line](#json-diagnostics),
++  `{"failed":1,"kind":"AssertionCount","ran":2}`, without a `source`.
++  Standard output and exit statuses do not change, so a failed assertion
++  still exits with status 1.
++- The count prints when `--state` would list the state, as the last line of
++  the run's standard error: after a run that reaches its end, failed
++  assertions included, and before the session of
++  [`-i`](#interactive-sessions-after-runs) opens. A run that ends in an
++  error, and `--check`, count nothing. Without a program, `--assertions` is
++  a usage error with exit status 2, and `--help` lists it after
++  `--error-trace`. The
++  [normative contract](../nucleoid.spec.md#assertion-counts-after-runs)
++  gives what counts and both formats.
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -174,7 +174,7 @@ Created: 31-Jul-2026
+ | [292](nuc-0292.md) | Growing Lists and Texts | Accepted |
+ | [295](nuc-0295.md) | Look-Alike If Rules | Accepted |
+ | [296](nuc-0296.md) | Intermediate Results in Functions | Rejected: not backward compatible: with `def g()` of the lines `s = a` and `return s`, the lines `a = 3`, `g()`, `y = s + g()`, `a = 4` and `a = 5` give 9 for `y`, where the accepted revision gives 10, because the candidate takes what a call sets out of what a law follows, also where the law reads it itself |
+-| [297](nuc-0297.md) | Assertion Counts After Runs | Draft |
++| [297](nuc-0297.md) | Assertion Counts After Runs | Accepted |
+ 
+ ### Utility enhancement
+ 
+@@ -653,7 +653,7 @@ Created: 31-Jul-2026
+ | [294](nuc-0294.md) | Generator Arguments | Standards Track | Language compatibility | Accepted |
+ | [295](nuc-0295.md) | Look-Alike If Rules | Standards Track | Runtime features | Accepted |
+ | [296](nuc-0296.md) | Intermediate Results in Functions | Standards Track | Runtime features | Rejected: not backward compatible: with `def g()` of the lines `s = a` and `return s`, the lines `a = 3`, `g()`, `y = s + g()`, `a = 4` and `a = 5` give 9 for `y`, where the accepted revision gives 10, because the candidate takes what a call sets out of what a law follows, also where the law reads it itself |
+-| [297](nuc-0297.md) | Assertion Counts After Runs | Standards Track | Runtime features | Draft |
++| [297](nuc-0297.md) | Assertion Counts After Runs | Standards Track | Runtime features | Accepted |
+ 
+ ## Copyright
+ 
+```
+
+**File**: `docs/nuc-0297.md` (modified, +974/-26)
+```diff
+@@ -4,17 +4,18 @@
+ NUC: 297
+ Title: Assertion Counts After Runs
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 01-Jan-2027
+ ```
+ 
+ ## Abstract
+ 
+-- Add the command-line option `--assertions`. When a program has run, it
+-  prints how many of its assertions ran and how many of those failed, as
+-  the last line on standard error.
++- Add the command-line option `--assertions`. When a run reaches its end,
++  it prints how many of the program's assertions ran and how many of
++  those failed, as the last line of the run's standard error, before any
++  session that `-i` opens.
+ 
+   ```
+   x = 2
+@@ -27,32 +28,33 @@ Created: 01-Jan-2027
+ 
+   `nucleoid --assertions checks.nuc` prints `20` on standard output and,
+   on standard error, `assertion failed: expected 4, got 3` as it does
+-  today, followed by a count such as `assertions: 2 ran, 1 failed`. The
++  today, followed by the count `assertions: 2 ran, 1 failed`. The
+   assertion in the branch that is not taken is not counted, so the count
+   shows that it never ran.
+ - An assertion is an `assert(actual, expected)` call or an `assert:`
+   statement of [NUC 45](nuc-0045.md), counted each time it runs, as the
+   Rust library's `Runtime::assertions_run()` counts it. With
+-  `--error-format json` the count is one more JSON line beside those of
+-  the failed assertions.
+-- The option applies to every run: a file, several files, standard input
+-  and `-e` texts, with one count for the whole invocation. It changes no
+-  result, no other output and no exit status: a failed assertion still
+-  makes the run exit with status 1.
+-- Without the option nothing changes. At the accepted revision
+-  `nucleoid --assertions checks.nuc` is refused with
+-  `error: unexpected argument '--assertions' found` and exit status 2, so
+-  only invocations that are refused today change.
++  `--error-format json` the count is one more JSON line after those of
++  the failed assertions, `{"failed":1,"kind":"AssertionCount","ran":2}`.
++- The option applies to every run: a file, several files, standard input,
++  `-e` texts and JSON fact sources, with one count for the whole
++  invocation. It changes no result, no other output and no exit status: a
++  failed assertion still makes the run exit with status 1, and a run that
++  ends in an error prints exactly what it prints without the option.
++- Without the option nothing changes but the one line that `--help` and
++  `-h` gain. At the accepted revision `nucleoid --assertions checks.nuc`
++  is refused with `error: unexpected argument '--assertions' found` and
++  exit status 2, so only invocations that are refused today change.
+ - As a brand-new Runtime feature in a continuous cycle, it skips the token
+   comparison entirely, as NUC 1's matrix requires; the skip is not a pass.
+ 
+ ## Motivation
+ 
+ - A passing assertion prints nothing, and neither does one that never
+   runs: in a branch that is not taken, in a function that is never
+-  called, after a top-level `return`, or in a loop over numbers, which
+-  visits no entry by design. A program whose checks never ran then looks
+-  exactly like one whose checks passed.
++  called, after a top-level `return`, or in a `for` loop over a list of
++  numbers, which visits no entry by design. A program whose checks never
++  ran then looks exactly like one whose checks passed.
+ - The repository's own suites guard against that: they compare
+   `Runtime::assertions_run()` with the number of `assert` calls in each
+   case and fail when fewer ran. The command line shows no such count, so
+@@ -61,29 +63,975 @@ Created: 01-Jan-2027
+ - Test runners such as `cargo test` and pytest end with the number of
+   tests that passed and failed. A Nucleoid file that holds assertions
+   serves as a test too, and the runtime counts its assertions already.
+-- The count is a report of the run, like `--state` of
+-  [NUC 238](nuc-0238.md) and the error traces of [NUC 258](nuc-0258.md):
+-  it adds no syntax, no name and no way for a program to read it.
++- The count is a report of the run, printed where the run's failed
++  assertions print, like `--state` of [NUC 238](nuc-0238.md) and the error
++  traces of [NUC 258](nuc-0258.md): it adds no syntax, no name and no way
++  for a program to read it.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **An option after the run, as `--state` is.** The count describes a
++  run, not the program, so the request belongs on the command line beside
++  `--state` and `--graph`, which already report on a run once it reaches
++  its end.
++  - A built-in such as `assertions()` would add a name that programs may
++    already give their own variables, functions and classes, and a
++    statement would add syntax. Either would change the result of the
++    program that uses it, and each program would have to be edited.
++  - A session command such as `.assertions` serves only sessions; it is
++    left for a later
+```
+
+**File**: `nucleoid.spec.md` (modified, +126/-6)
+```diff
+@@ -47735,13 +47735,15 @@ assert(solo.map(s -> s.node), ["alone"])
+   holds the result, the `--json` result and the `--graph` listing, and the
+   exit status are exactly those of `human`.
+ - **Members.**
+-  - `source`, a string, in every object, even when the run has one source:
+-    the source's name as the human format prints it, the path as given on
+-    the command line, displayed with any bytes that are not UTF-8 replaced
+-    by U+FFFD, `--stdin` for standard input, or `-e N` for the `N`th inline
+-    text.
++  - `source`, a string, in every object but the
++    [assertion count](#assertion-counts-after-runs), even when the run has
++    one source: the source's name as the human format prints it, the path
++    as given on the command line, displayed with any bytes that are not
++    UTF-8 replaced by U+FFFD, `--stdin` for standard input, or `-e N` for
++    the `N`th inline text.
+   - `kind`, a string: `ReadError`, `SyntaxError`, `ReferenceError`,
+-    `TypeError`, `Thrown`, `RenderError` or `AssertionFailure`.
++    `TypeError`, `Thrown`, `RenderError` or `AssertionFailure`, and
++    `AssertionCount` in the assertion count.
+   - `message`, a string: the diagnostic's text as the human format prints
+     it, without the source's name, the label that `kind` names and the
+     position.
+@@ -47783,6 +47785,12 @@ assert(solo.map(s -> s.node), ["alone"])
+     `check.nuc` prints
+     `{"actual":"2","expected":2.0,"kind":"AssertionFailure","message":"expected 2, got 2","source":"check.nuc"}`,
+     where the human format prints `assertion failed: expected 2, got 2`.
++- **The assertion count.** With
++  [`--assertions`](#assertion-counts-after-runs), a run that reaches its end
++  prints one more line after its failed assertions. It is no diagnostic:
++  with `json` it is `{"failed":F,"kind":"AssertionCount","ran":R}`, whose
++  members are `failed` and `ran`, JSON integers, and `kind`, and with
++  `human` it is `assertions: R ran, F failed`, without a source's name.
+ - **Values.** `value`, `expected` and `actual` hold the JSON that `--json`
+   prints for the value, `Runtime::serialize_json`: a number as a JSON
+   number, `3` as `3.0`, and NaN and the infinities as `null`; a string and
+@@ -49044,3 +49052,115 @@ assert(solo.map(s -> s.node), ["alone"])
+   command-line option or session command is added. `serde`, until now used
+   only by the tests and the build script, becomes a dependency of the
+   library.
++
++## Assertion counts after runs
++
++- [NUC 297](docs/nuc-0297.md) counts the assertions that a run carries out.
++  `nucleoid --assertions FILE` runs the program exactly as `nucleoid FILE`
++  runs it, prints the same output, and then prints on standard error how
++  many assertions ran and how many of them failed. A passing assertion and
++  one that never runs print nothing alike, so the count lets a script, a
++  test or a language model tell them apart.
++- **The option.** `--assertions` takes no value and may stand anywhere
++  among the options, before, between or after the sources. Given twice, it
++  is clap's usage error
++  `error: the argument '--assertions' cannot be used multiple times`, as
++  `--state` given twice is, with exit status 2. A file named `--assertions`
++  after `--` keeps running as a file, and `-e --assertions` and
++  `--eval=--assertions` keep running the inline text `--assertions`.
++- **What counts.** An assertion is a call of the built-in `assert`, written
++  `assert(actual, expected)` or, after [NUC 45](docs/nuc-0045.md),
++  `assert: actual, expected`. It counts each time it runs, as the Rust
++  library's `Runtime::assertions_run()` counts it, and the failed count is
++  the number of failed assertions that the run prints.
++  - An assertion runs at the top level, in a function each time the
++    function is called, in each pass of a loop, in a declaration each time
++    its rule runs again, and in an event rule each time its suite runs.
++    After `x = 1`, `c = assert(x, 1)`, `x = 2` and `x = 3`, the
++    declaration's assertion has run three times and failed twice.
++  - Work that is undone afterwards counts too, and its failed assertions
++    print as they do without the option: a `try` body whose error a
++    `catch` handles, a `suppose` block, the trials of `solve`, `maximize`
++    and `minimize` statements, and the propositions that `theorem` and
++    `example` statements decide.
++  - An assertion that does not run does not count: one in a branch that is
++    not taken, in a function that is never called, after a top-level
++    `return`, or in a loop that visits nothing, such as a `for` loop over a
++    list of numbers, which skips them. Nor does one that a `ways` query
++    evaluates while it looks for ways, which the query does not report as
++    failed either.
++  - Every failed assertion has run, so the failed count never exceeds the
++    count of the assertions that ran.
++- **When it prints.** The count prints exactly when `--state` lists the
++  state and `--graph` prints the logic grap
+```
+
+**File**: `src/assertion_count.rs` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++use std::fmt::{self, Display, Formatter};
++
++use nucleoid::Runtime;
++
++use super::diagnostics::ErrorFormat;
++
++const KIND: &str = "AssertionCount";
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct Count {
++    ran: usize,
++    failed: usize,
++}
++
++impl Count {
++    #[must_use]
++    fn new(runtime: &Runtime, failed: usize) -> Self {
++        let ran = runtime.assertions_run();
++        debug_assert!(failed <= ran);
++        Self { ran, failed }
++    }
++}
++
++pub(super) fn print(runtime: &Runtime, failed: usize, format: ErrorFormat) {
++    let count = Count::new(runtime, failed);
++    match format {
++        ErrorFormat::Human => eprintln!("{}", Text(count)),
++        ErrorFormat::Json => eprintln!("{}", Json(count)),
++    }
++}
++
++#[derive(Debug, Clone, Copy)]
++struct Text(Count);
++
++impl Display for Text {
++    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
++        let Count { ran, failed } = self.0;
++        write!(formatter, "assertions: {ran} ran, {failed} failed")
++    }
++}
++
++#[derive(Debug, Clone, Copy)]
++struct Json(Count);
++
++impl Display for Json {
++    fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
++        let Count { ran, failed } = self.0;
++        write!(
++            formatter,
++            "{{\"failed\":{failed},\"kind\":\"{KIND}\",\"ran\":{ran}}}"
++        )
++    }
++}
++
++#[cfg(test)]
++mod tests;
+```
+
+**File**: `src/assertion_count/tests.rs` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++use super::*;
++
++fn counted(source: &str) -> Count {
++    let mut runtime = Runtime::new();
++    runtime.run(source).unwrap();
++    let failed = runtime.take_assertions().len();
++    Count::new(&runtime, failed)
++}
++
++fn parsed(count: Count) -> serde_json::Value {
++    serde_json::from_str(&Json(count).to_string()).unwrap()
++}
++
++#[test]
++fn the_text_names_the_assertions_that_ran_and_failed() {
++    for (source, text) in [
++        ("x = 1", "assertions: 0 ran, 0 failed"),
++        ("assert(1, 1)", "assertions: 1 ran, 0 failed"),
++        ("assert(1, 2)\nassert: 2, 2", "assertions: 2 ran, 1 failed"),
++        (
++            "def f(n):\n    assert(n, 1)\n    return n\n[f(1), f(2), f(1)]",
++            "assertions: 3 ran, 1 failed",
++        ),
++        (
++            "n = 0\nwhile n < 50:\n    assert(n % 7 == 3, false)\n    n = n + 1",
++            "assertions: 50 ran, 7 failed",
++        ),
++    ] {
++        assert_eq!(Text(counted(source)).to_string(), text, "{source}");
++    }
++}
++
++#[test]
++fn the_json_line_holds_the_same_counts_as_integers() {
++    for source in [
++        "x = 1",
++        "assert(1, 2)",
++        "assert(1, 1)\nassert(2, 3)\nassert(4, 4)",
++    ] {
++        let count = counted(source);
++        let json = parsed(count);
++        assert_eq!(json["ran"].as_u64(), u64::try_from(count.ran).ok());
++        assert_eq!(json["failed"].as_u64(), u64::try_from(count.failed).ok());
++        assert_eq!(json["kind"], KIND);
++        assert_eq!(json.as_object().map(serde_json::Map::len), Some(3));
++    }
++}
++
++#[test]
++fn the_json_line_is_compact_with_its_members_in_alphabetical_order() {
++    for count in [
++        Count { ran: 0, failed: 0 },
++        Count { ran: 12, failed: 3 },
++        Count {
++            ran: usize::MAX,
++            failed: usize::MAX,
++        },
++    ] {
++        let line = Json(count).to_string();
++        assert_eq!(parsed(count).to_string(), line);
++        assert!(!line.contains(char::is_whitespace), "{line}");
++    }
++}
+```
+
+**File**: `src/main.rs` (modified, +14/-3)
+```diff
+@@ -42,6 +42,7 @@
+     )
+ )]
+ 
++mod assertion_count;
+ mod compiled_source;
+ mod continuation;
+ mod diagnostics;
+@@ -116,6 +117,9 @@ struct Cli {
+     #[arg(long, help = "Print the rules and changes that led to an error")]
+     error_trace: bool,
+ 
++    #[arg(long, help = "Print how many assertions ran and how many failed")]
++    assertions: bool,
++
+     #[arg(
+         long,
+         value_name = "TIME",
+@@ -162,7 +166,7 @@ struct Cli {
+ impl Cli {
+     fn parse_checked() -> Self {
+         let cli = Self::parse();
+-        if (cli.check || cli.state || cli.dot) && cli.origins().next().is_none() {
++        if (cli.check || cli.state || cli.dot || cli.assertions) && cli.origins().next().is_none() {
+             let mut command = Self::command();
+             if cli.check {
+                 command = command.mut_arg("check", |arg| arg.requires("file"));
+@@ -173,6 +177,9 @@ impl Cli {
+             if cli.dot {
+                 command = command.mut_arg("dot", |arg| arg.requires("file"));
+             }
++            if cli.assertions {
++                command = command.mut_arg("assertions", |arg| arg.requires("file"));
++            }
+             if let Err(error) = command.try_get_matches() {
+                 error.exit();
+             }
+@@ -205,7 +212,7 @@ fn main() -> ExitCode {
+ 
+     let origins: Vec<Origin<'_>> = cli.origins().collect();
+     if origins.is_empty() {
+-        debug_assert!(!cli.check && !cli.state && !cli.dot);
++        debug_assert!(!cli.check && !cli.state && !cli.dot && !cli.assertions);
+         return session(&mut runtime, &cli, Vec::new());
+     }
+ 
+@@ -411,7 +418,11 @@ fn run_all(
+     let code = match render(runtime, &value, cli.json) {
+         Ok(rendered) => {
+             print_output(runtime, &rendered, cli);
+-            report(runtime, &failures, diagnostics)
++            let code = report(runtime, &failures, diagnostics);
++            if cli.assertions {
++                assertion_count::print(runtime, failures.len(), cli.error_format);
++            }
++            code
+         }
+         Err(error) => {
+             diagnostics.render(origin, &error);
+```
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -1277,31 +1595,31 @@ The claim changes no file and records no outcome.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle b6afb2da
+## X. Draft NUC 298 Reactive Factorials and Binomial Coefficients
 
 **RULE**:
-When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/category.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f02dc0e8`: Add ARC dataset for puzzle b6afb2da. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3086deb9`: Draft NUC 298 Reactive Factorials and Binomial Coefficients. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/category.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    b6afb2da
+    "Math": [21, 22, 23, 33, 35, 36, 38, 39, 50, 56, 100, 138, 141, 142, 143, 146, 155, 159, 161, 233, 236, 246, 262, 298],
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    "Math": [21, 22, 23, 33, 35, 36, 38, 39, 50, 56, 100, 138, 141, 142, 143, 146, 155, 159, 161, 233, 236, 246, 262],
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f02dc0e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3086deb9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

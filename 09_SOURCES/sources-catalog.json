@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "f02dc0e8",
+    "sourceVersion": "3086deb9",
     "license": "Apache-2.0",
-    "contentHash": "ef1c7c92a040b2418ba9cc15d216ad9b27a45034a2063f94cbe015a1bff1e863",
-    "lastHarvestedAt": "2027-01-02T16:13:00.201Z",
+    "contentHash": "8f26df5a8b14cb0e065869bbe4c7a87c9c9feaae9845be53b80f054c595b04e8",
+    "lastHarvestedAt": "2027-01-02T17:32:13.679Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -15465,8 +15465,8 @@
     "sourceUrl": "https://huggingface.co/FermionResearch/Neutrino-2",
     "sourceVersion": "hf-fermionresearch-neutrino-2",
     "license": "Open-Source",
-    "contentHash": "cdc6e040608f8ead407d7a8a3c44d53a2e60af3675905edbbd6808a608037d09",
-    "lastHarvestedAt": "2026-12-24T15:30:30.709Z",
+    "contentHash": "b67ad4e5a6d5620276230cc719b5c4d3e5763dce74b0d0e9f2e5b532cbf56d87",
+    "lastHarvestedAt": "2027-01-02T17:31:55.637Z",
     "learningId": "learn-huggingface-fermionresearch-neutrino-2"
   },
   "mirabase-mirabase": {

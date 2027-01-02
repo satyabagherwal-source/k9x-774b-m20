@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T17:14:25.250Z",
+  "last_updated": "2027-01-02T17:32:13.692Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ef1c7c92a040b2418ba9cc15d216ad9b27a45034a2063f94cbe015a1bff1e863",
-      "verified_at": "2027-01-02T16:13:00.211Z",
+      "content_hash": "8f26df5a8b14cb0e065869bbe4c7a87c9c9feaae9845be53b80f054c595b04e8",
+      "verified_at": "2027-01-02T17:32:13.691Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T16:13:00.211Z"
+      "last_updated": "2027-01-02T17:32:13.691Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -23407,14 +23407,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fermionresearch-neutrino-2",
-      "content_hash": "cdc6e040608f8ead407d7a8a3c44d53a2e60af3675905edbbd6808a608037d09",
-      "verified_at": "2026-12-24T15:30:30.720Z",
+      "content_hash": "b67ad4e5a6d5620276230cc719b5c4d3e5763dce74b0d0e9f2e5b532cbf56d87",
+      "verified_at": "2027-01-02T17:31:55.650Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T15:30:30.720Z"
+      "last_updated": "2027-01-02T17:31:55.650Z"
     },
     "mirabase/mirabase": {
       "repository": "mirabase/mirabase",

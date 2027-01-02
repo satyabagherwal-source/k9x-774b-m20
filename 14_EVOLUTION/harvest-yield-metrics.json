@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T17:14:25.244Z",
-  "total_cycles_completed": 22155,
-  "total_learnings_persisted": 22155,
-  "total_rules_promoted": 18513,
+  "last_updated": "2027-01-02T17:32:13.687Z",
+  "total_cycles_completed": 22157,
+  "total_learnings_persisted": 22157,
+  "total_rules_promoted": 18514,
   "history": [
-    {
-      "timestamp": "2027-01-01T18:53:42.504Z",
-      "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-qwen4-35b-a3b-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T18:53:45.867Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T18:53:57.917Z",
       "repository": "lancedb/lancedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T17:14:25.244Z",
       "repository": "Ataraxy-Labs/sem",
       "learningId": "learn-github-ataraxy-labs-sem",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T17:31:55.647Z",
+      "repository": "FermionResearch/Neutrino-2",
+      "learningId": "learn-huggingface-fermionresearch-neutrino-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T17:32:13.687Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
