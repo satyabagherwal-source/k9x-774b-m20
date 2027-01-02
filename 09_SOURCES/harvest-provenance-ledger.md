@@ -23602,3 +23602,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-apple-flito` | `https://huggingface.co/apple/FLiTo` | `hf-apple-f` | Multi-dimensional audit evidence | 2027-01-02T08:00:18.705Z |
 | `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `bc99ec27` | Multi-dimensional audit evidence | 2027-01-02T08:00:30.076Z |
 | `learn-github-gluesql-gluesql` | `https://github.com/gluesql/gluesql` | `d3cb4b9f` | Multi-dimensional audit evidence | 2027-01-02T08:00:41.258Z |
+| `learn-github-erkamyaman-sleepytoken` | `https://github.com/erkamyaman/sleepytoken` | `53d09fa0` | Multi-dimensional audit evidence | 2027-01-02T08:24:57.733Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-02T08:28:09.309Z |
+| `learn-dom-j-cea17b01` | `project://erkamyaman-sleepytoken` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md` | 2027-01-02T08:28:56.802Z |

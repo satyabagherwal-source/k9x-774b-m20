@@ -15065,8 +15065,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "500421555bd12136b690576cdba325b5c717814374e6f846e43d0d8ea0d8f0a7",
-    "lastHarvestedAt": "2026-12-18T14:29:12.553Z",
+    "contentHash": "6812a9d0b40fb9b0276f86cdfd672d62286b2b1636d8d3d96757cb7669a9d658",
+    "lastHarvestedAt": "2027-01-02T08:28:09.309Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4"
   },
   "hf-meta-models-muse-glimmer-1.5-30b": {
@@ -15853,10 +15853,10 @@
     "repository": "erkamyaman/sleepytoken",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/sleepytoken",
-    "sourceVersion": "ede4a956",
+    "sourceVersion": "53d09fa0",
     "license": "MIT",
-    "contentHash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
-    "lastHarvestedAt": "2026-12-31T08:51:05.623Z",
+    "contentHash": "9241d31cc93aeb2c574b50f2d119b583d44b96a9e39cd469586c35523ea588f0",
+    "lastHarvestedAt": "2027-01-02T08:24:57.733Z",
     "learningId": "learn-github-erkamyaman-sleepytoken"
   },
   "fish2018-pansou": {

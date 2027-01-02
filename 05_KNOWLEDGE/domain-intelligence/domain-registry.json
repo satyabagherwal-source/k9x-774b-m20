@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T08:00:49.321Z",
-  "total_records": 5220,
+  "last_updated": "2027-01-02T08:29:05.118Z",
+  "total_records": 5223,
   "domains": {
     "A": {
       "total": 70,
@@ -4606,7 +4606,7 @@
       ]
     },
     "J": {
-      "total": 119,
+      "total": 120,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4726,11 +4726,12 @@
         "domain_intelligence-search-distribution-intelligence-topgrade-rs-topgrade-learnings-core-invariants",
         "DOM-J-95C40BF5",
         "domain_intelligence-search-distribution-intelligence-valeriansaliou-sonic-core-invariants",
-        "domain_intelligence-search-distribution-intelligence-valeriansaliou-sonic-learnings-core-invariants"
+        "domain_intelligence-search-distribution-intelligence-valeriansaliou-sonic-learnings-core-invariants",
+        "DOM-J-CEA17B01"
       ]
     },
     "K": {
-      "total": 449,
+      "total": 451,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5180,7 +5181,9 @@
         "domain_intelligence-quality-verification-intelligence-rainbow-me-rainbow-core-invariants",
         "domain_intelligence-quality-verification-intelligence-rainbow-me-rainbow-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-learnings-core-invarian"
       ]
     },
     "L": {
@@ -79299,8 +79302,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-research-knowledge-intelligence-.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
-      "content_hash": "ef007af0e7baed68925ce5e78e737cc5b9740e0cabe9d3a88e0f508441602831",
-      "created_at": "2026-12-18T14:29:12.934Z"
+      "content_hash": "0feabb0a5150dd2963a64688d69f2141a9707d24748cd8de128592232e24c3a3",
+      "created_at": "2027-01-02T08:28:09.925Z"
     },
     "DOM-D-3F68AB97": {
       "record_id": "DOM-D-3F68AB97",
@@ -79350,8 +79353,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-learnings-research-knowledge-int.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings",
-      "content_hash": "24efa5354c172dde79488274c632d6c551644aa4a7cc54e5c50b65f84bdab4f1",
-      "created_at": "2026-12-18T14:29:57.380Z"
+      "content_hash": "479ad166d53fa664e50d4a03c8690a2f999b0017a3d2fab08908d668241304df",
+      "created_at": "2027-01-02T08:29:01.978Z"
     },
     "DOM-D-79D6066F": {
       "record_id": "DOM-D-79D6066F",
@@ -86316,8 +86319,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3363129f216e3ebe1d67fee44d33f0367e57a78d1e9f0a556fbf432fda8d3aa6",
-      "created_at": "2027-01-02T06:07:55.391Z"
+      "content_hash": "1faed0f2bb7dad72e77224937051abef2a86960be7fe2cbd486dd116275c70bc",
+      "created_at": "2027-01-02T08:29:05.118Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -95425,6 +95428,58 @@
       "repository": "gluesql-gluesql-learnings",
       "content_hash": "9fd0e6d079a5b9ae90914536dfd2e4c2e4f22db564f91eb7445bfb30bfcb8ffb",
       "created_at": "2027-01-02T08:00:49.321Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: erkamyaman/sleepytoken Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-sleepytoken-quality-verification-intelligence-erkamyaman-sleepytoken-.md",
+      "repository": "erkamyaman/sleepytoken",
+      "content_hash": "a1591a62e9b75a33e3065d72a83cdf6a8ee2502c236e010a46735f9dee95f1da",
+      "created_at": "2027-01-02T08:25:00.119Z"
+    },
+    "DOM-J-CEA17B01": {
+      "record_id": "DOM-J-CEA17B01",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Trailing `.git` Suffix Bypassing Issue Blacklist (BUG-ST-02)",
+      "content": "Repository entity identifiers must undergo canonical normalization (case-folding, suffix stripping, scheme stripping) prior to set membership comparisons.",
+      "content_hash": "e594ecf6ca78a9f2985dbf0a957c1fd673b9a69e31c79dd9b4a33b2660afafa3",
+      "summary": "Failure to normalize git remote nomenclature by trimming the `.git` suffix before computing repo-issue tuple keys. -> Repository entity identifiers must undergo canonical normalization (case-folding, suffix stripping, scheme stripping) prior to set membershi",
+      "provenance": {
+        "source_uri": "project://erkamyaman-sleepytoken/erkamyaman-sleepytoken-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T08:28:13.223Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (erkamyaman-sleepytoken)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `1d4dd069`, PR #708 (`fix/skip-issues-git-suffix`). Unit test `tests::skipped_on` verifying `me/app.git#12`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T08:28:56.698Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-learnings-core-invarian": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-learnings-core-invarian",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: erkamyaman-sleepytoken-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-sleepytoken-learnings-quality-verification-intelligence-erkamyaman-sl.md",
+      "repository": "erkamyaman-sleepytoken-learnings",
+      "content_hash": "ba7a4d45e5c6bd9bf4eab1c9925dd497518f6a4c2fcd7ffc45cf70d75c8d7f6a",
+      "created_at": "2027-01-02T08:28:59.711Z"
     }
   }
 }

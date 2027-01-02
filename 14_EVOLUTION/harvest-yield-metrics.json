@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T08:00:41.266Z",
-  "total_cycles_completed": 22089,
-  "total_learnings_persisted": 22089,
-  "total_rules_promoted": 18460,
+  "last_updated": "2027-01-02T08:28:09.317Z",
+  "total_cycles_completed": 22091,
+  "total_learnings_persisted": 22091,
+  "total_rules_promoted": 18463,
   "history": [
-    {
-      "timestamp": "2027-01-01T11:23:02.982Z",
-      "repository": "sxyazi/yazi",
-      "learningId": "learn-github-sxyazi-yazi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T11:23:11.494Z",
-      "repository": "koderover/zadig",
-      "learningId": "learn-github-koderover-zadig",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T11:23:16.169Z",
       "repository": "Mintplex-Labs/anything-llm",
@@ -1403,6 +1389,20 @@
       "repository": "gluesql/gluesql",
       "learningId": "learn-github-gluesql-gluesql",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T08:24:57.921Z",
+      "repository": "erkamyaman/sleepytoken",
+      "learningId": "learn-github-erkamyaman-sleepytoken",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T08:28:09.317Z",
+      "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

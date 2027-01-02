@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T08:00:49.970Z",
+  "last_updated": "2027-01-02T08:29:06.086Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T05:10:42.231Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2027-01-02T06:07:53.393Z",
+      "processed_at": "2027-01-02T08:29:02.612Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5048,8 +5048,8 @@
       "staged_for_review": 0
     },
     "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md": {
-      "processed_at": "2026-12-18T14:29:56.755Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-02T08:29:01.171Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "microsoft-security-101-learnings.md": {
@@ -5548,7 +5548,7 @@
       "staged_for_review": 1
     },
     "erkamyaman-sleepytoken-learnings.md": {
-      "processed_at": "2026-12-31T08:51:48.910Z",
+      "processed_at": "2027-01-02T08:28:56.802Z",
       "promoted_canonical": 1,
       "staged_for_review": 1
     },
@@ -5628,7 +5628,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15507,
-  "total_canonical_promoted": 1341,
-  "total_staged_for_review": 11462
+  "total_dossiers_evaluated": 15510,
+  "total_canonical_promoted": 1342,
+  "total_staged_for_review": 11464
 }

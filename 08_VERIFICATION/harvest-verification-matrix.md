@@ -23569,3 +23569,6 @@
 | `CYCLE-20270102-T8NE` | `2027-01-02T08:00:18.698Z` | `apple/FLiTo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-flito-learnings.md` | Yes (`568a55b7...`) |
 | `CYCLE-20270102-THF9` | `2027-01-02T08:00:30.069Z` | `flux-iac/tofu-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17081` | Yes (`558c92f9...`) |
 | `CYCLE-20270102-TQ1T` | `2027-01-02T08:00:41.249Z` | `gluesql/gluesql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17082` | Yes (`963b3cc2...`) |
+| `CYCLE-20270102-OXVI` | `2027-01-02T08:24:57.726Z` | `erkamyaman/sleepytoken` | Commit diff / Patch analysis | `VERIFIED` | `Rule null, Rule 17083, Rule 17084` | Yes (`9241d31c...`) |
+| `CYCLE-20270102-T1P1` | `2027-01-02T08:28:09.301Z` | `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md` | Yes (`6812a9d0...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T08:28:56.802Z` | `erkamyaman-sleepytoken` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-CEA17B01` [Domain J] | Yes (`e594ecf6...`) |

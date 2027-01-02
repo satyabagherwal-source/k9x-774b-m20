@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-8Q62",
-    "timestamp": "2026-12-31T05:21:03.098Z",
-    "repository": "wcandillon/react-native-skia",
-    "learningId": "learn-github-wcandillon-react-native-skia",
-    "contentHash": "549b0bfccb00c7669448e3916d7174277ffd085e1d77540c524c17556d80d773",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-8VGV",
-    "timestamp": "2026-12-31T05:21:09.967Z",
-    "repository": "SeaQL/sea-orm",
-    "learningId": "learn-github-seaql-sea-orm",
-    "contentHash": "738ccfe4e39598eec0e6a844c304e0f2dd3e87b0b527060b781b13418b6d9a70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-VOG9",
     "timestamp": "2026-12-31T05:38:53.961Z",
     "repository": "Viggle/Viggle-Remake",
@@ -7492,6 +7462,36 @@
     "contentHash": "963b3cc2185cd86ded572afe5ac8da2c34d58678cb22c939acb078ed9bcac029",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-OXVI",
+    "timestamp": "2027-01-02T08:24:57.726Z",
+    "repository": "erkamyaman/sleepytoken",
+    "learningId": "learn-github-erkamyaman-sleepytoken",
+    "contentHash": "9241d31cc93aeb2c574b50f2d119b583d44b96a9e39cd469586c35523ea588f0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-T1P1",
+    "timestamp": "2027-01-02T08:28:09.301Z",
+    "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4",
+    "contentHash": "6812a9d0b40fb9b0276f86cdfd672d62286b2b1636d8d3d96757cb7669a9d658",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

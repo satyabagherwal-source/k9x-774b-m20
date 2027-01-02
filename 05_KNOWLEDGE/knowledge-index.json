@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T08:00:49.671Z",
+  "last_updated": "2027-01-02T08:29:05.641Z",
   "total_verified_learnings": 9475,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44159,
+  "total_items": 44168,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d807600ac134b110abcf679eb25f940954ac180778e1b65394b51078e8144d24",
+      "content_hash": "a65ffe12e85dcfff36663740f0a0f42cce9299dacfbd65d8f11a3a281c72896f",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T06:07:55.883Z"
+      "persisted_at": "2027-01-02T08:29:05.641Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -541085,7 +541085,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4",
-      "content_hash": "500421555bd12136b690576cdba325b5c717814374e6f846e43d0d8ea0d8f0a7",
+      "content_hash": "6812a9d0b40fb9b0276f86cdfd672d62286b2b1636d8d3d96757cb7669a9d658",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -541094,7 +541094,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T14:29:12.177Z",
+      "verified_at": "2027-01-02T08:28:08.764Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -541111,9 +541111,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4",
-      "content_hash": "ef007af0e7baed68925ce5e78e737cc5b9740e0cabe9d3a88e0f508441602831",
+      "content_hash": "0feabb0a5150dd2963a64688d69f2141a9707d24748cd8de128592232e24c3a3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T14:29:12.934Z"
+      "persisted_at": "2027-01-02T08:28:09.925Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4-",
@@ -541123,9 +541123,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "24efa5354c172dde79488274c632d6c551644aa4a7cc54e5c50b65f84bdab4f1",
+      "content_hash": "479ad166d53fa664e50d4a03c8690a2f999b0017a3d2fab08908d668241304df",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T14:29:57.380Z"
+      "persisted_at": "2027-01-02T08:29:01.978Z"
     },
     "rule-14803": {
       "learning_id": "rule-14803",
@@ -574742,9 +574742,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3363129f216e3ebe1d67fee44d33f0367e57a78d1e9f0a556fbf432fda8d3aa6",
+      "content_hash": "1faed0f2bb7dad72e77224937051abef2a86960be7fe2cbd486dd116275c70bc",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T06:07:55.391Z"
+      "persisted_at": "2027-01-02T08:29:05.118Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -607413,13 +607413,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3SRT-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U8BN-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7636cfb00ab4dea42ebe02ff34aa809108f7c62f30f62c602f1e1c227535f43a",
+      "content_hash": "e9723617eb86f1dbfd7befd1ee172fa827c793b1ae127673e1621bb75bd15cf8",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T07:12:32.106Z"
+      "persisted_at": "2027-01-02T08:29:04.548Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -612102,14 +612102,19 @@
       "slug": "erkamyaman-sleepytoken",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/sleepytoken",
-      "source_version": "ede4a956",
-      "content_hash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
+      "source_version": "53d09fa0",
+      "content_hash": "9241d31cc93aeb2c574b50f2d119b583d44b96a9e39cd469586c35523ea588f0",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md",
       "promoted_rules": [
         {
           "number": null,
           "title": "Windows npm Wrapper Bypass for Multiline Argument Passing",
+          "status": "WITHHELD_REJECT"
+        },
+        {
+          "number": null,
+          "title": "Windows NPM Shim Bypass for CLI Interprocess Spawning",
           "status": "WITHHELD_REJECT"
         },
         {
@@ -612121,6 +612126,16 @@
           "number": 16755,
           "title": "Graceful Broken-Pipe Presentation Sink Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17083,
+          "title": "Time-Zone Greedy Lookahead Disambiguation for AM/PM Matchers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17084,
+          "title": "Fault-Tolerant CLI Pipeline Stdout Drainage",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -612128,7 +612143,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T08:51:04.827Z",
+      "verified_at": "2027-01-02T08:24:57.182Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -612220,10 +612235,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-sleepytoken-verification-protocol-empirical-defect-shield-for-erkamya.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/sleepytoken",
       "repository": "erkamyaman/sleepytoken",
-      "source_version": "ede4a956",
-      "content_hash": "03435d920f76d58dff43c99c918a7d8c0129395f4ead6fb601824647a5c9990f",
+      "source_version": "53d09fa0",
+      "content_hash": "44aae51365be427613ddd1a6da17b65c405452697bcf99ff8aa3db79b45e9770",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T08:51:08.466Z"
+      "persisted_at": "2027-01-02T08:25:01.029Z"
     },
     "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-erkamyaman-sleepytoken-learnings-core-invari",
@@ -612245,9 +612260,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-sleepytoken-learnings",
       "repository": "erkamyaman-sleepytoken-learnings",
       "source_version": "HEAD",
-      "content_hash": "7db4f6a2ee2aea87b160ab4dbaa2f89a5ca2e7df3fed791191e64607025be5b6",
+      "content_hash": "447410a7b1ca47e7a3fe8a37ebdaef6fbe2483fe39b53869b0b4afed295cd965",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T08:51:51.996Z"
+      "persisted_at": "2027-01-02T08:29:00.663Z"
     },
     "rule-16756": {
       "learning_id": "rule-16756",
@@ -623915,6 +623930,118 @@
       "content_hash": "9fd0e6d079a5b9ae90914536dfd2e4c2e4f22db564f91eb7445bfb30bfcb8ffb",
       "domain_letter": "K",
       "persisted_at": "2027-01-02T08:00:49.321Z"
+    },
+    "rule-17083": {
+      "learning_id": "rule-17083",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17083,
+      "title": "Time-Zone Greedy Lookahead Disambiguation for AM/PM Matchers",
+      "source_url": "https://github.com/erkamyaman/sleepytoken",
+      "source_version": "53d09fa0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T08:24:57.182Z"
+    },
+    "rule-17084": {
+      "learning_id": "rule-17084",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17084,
+      "title": "Fault-Tolerant CLI Pipeline Stdout Drainage",
+      "source_url": "https://github.com/erkamyaman/sleepytoken",
+      "source_version": "53d09fa0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T08:24:57.182Z"
+    },
+    "candidate_directive-windows-npm-shim-bypass-for-cli-interprocess-spawning": {
+      "item_id": "candidate_directive-windows-npm-shim-bypass-for-cli-interprocess-spawning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U38Y-windows-npm-shim-bypass-for-cli-interprocess-spawning.md",
+      "title": "Windows NPM Shim Bypass for CLI Interprocess Spawning",
+      "repository": "erkamyaman-sleepytoken-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50720e693b3992f23704fe4d1900b356556b86ae70ad6d5fb1d2a945aae0ccfd",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T08:28:57.972Z"
+    },
+    "candidate_directive-time-zone-greedy-lookahead-disambiguation-for-am-pm-matchers": {
+      "item_id": "candidate_directive-time-zone-greedy-lookahead-disambiguation-for-am-pm-matchers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U38Y-time-zone-greedy-lookahead-disambiguation-for-am-pm-matchers.md",
+      "title": "Time-Zone Greedy Lookahead Disambiguation for AM/PM Matchers",
+      "repository": "erkamyaman-sleepytoken-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0bab42766769d246ef89a35e9954cc65bb2c8371e2ba27ab19ecd217b7059ffc",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T08:28:58.539Z"
+    },
+    "candidate_directive-fault-tolerant-cli-pipeline-stdout-drainage": {
+      "item_id": "candidate_directive-fault-tolerant-cli-pipeline-stdout-drainage",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U38Z-fault-tolerant-cli-pipeline-stdout-drainage.md",
+      "title": "Fault-Tolerant CLI Pipeline Stdout Drainage",
+      "repository": "erkamyaman-sleepytoken-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f59edd3901f4e989522af10af46870c45ee7992b9355c4bb256589f7aba66caf",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T08:28:59.137Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-sleepytoken-quality-verification-intelligence-erkamyaman-sleepytoken-.md",
+      "title": "Quality & Verification Intelligence: erkamyaman/sleepytoken Core Invariants",
+      "repository": "erkamyaman/sleepytoken",
+      "source_version": "53d09fa0",
+      "content_hash": "a1591a62e9b75a33e3065d72a83cdf6a8ee2502c236e010a46735f9dee95f1da",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T08:25:00.119Z"
+    },
+    "agent_contract-agent-contract-erkamyaman-sleepytoken-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-erkamyaman-sleepytoken-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/erkamyaman-sleepytoken-agent-contract-erkamyaman-sleepytoken-autonomous-speciali.md",
+      "title": "Agent Contract: erkamyaman/sleepytoken Autonomous Specialist Persona",
+      "repository": "erkamyaman/sleepytoken",
+      "source_version": "53d09fa0",
+      "content_hash": "5364f008896494ce6284403ae46e7dc68d189634e6c406f12fafc2bf6b188602",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T08:25:00.631Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-learnings-core-invarian": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-sleepytoken-learnings-quality-verification-intelligence-erkamyaman-sl.md",
+      "title": "Quality & Verification Intelligence: erkamyaman-sleepytoken-learnings Core Invariants",
+      "repository": "erkamyaman-sleepytoken-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ba7a4d45e5c6bd9bf4eab1c9925dd497518f6a4c2fcd7ffc45cf70d75c8d7f6a",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T08:28:59.711Z"
+    },
+    "agent_contract-agent-contract-erkamyaman-sleepytoken-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-erkamyaman-sleepytoken-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/erkamyaman-sleepytoken-learnings-agent-contract-erkamyaman-sleepytoken-learnings.md",
+      "title": "Agent Contract: erkamyaman-sleepytoken-learnings Autonomous Specialist Persona",
+      "repository": "erkamyaman-sleepytoken-learnings",
+      "source_version": "HEAD",
+      "content_hash": "16379aa47cc2cc48ae3685fb44aec3a725ef35649901b1abc6a2f0ad78b1acc6",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T08:29:00.223Z"
     }
   },
   "ai-builder-brain": {

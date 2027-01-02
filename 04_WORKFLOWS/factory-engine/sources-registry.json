@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T08:00:45.302Z",
-    "lastVerified": "2027-01-02T08:00:45.302Z",
+    "lastChecked": "2027-01-02T08:28:12.938Z",
+    "lastVerified": "2027-01-02T08:28:12.938Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,8 +183,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T06:57:50.717Z",
-    "lastVerified": "2027-01-02T06:57:50.717Z",
+    "lastChecked": "2027-01-02T08:23:17.944Z",
+    "lastVerified": "2027-01-02T08:23:17.944Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1072,12 +1072,12 @@
     "lastVerified": "2026-12-30T18:12:21.781Z"
   },
   "emberstack-kubernetes-reflector": {
-    "name": "emberstack/kubernetes-reflector",
+    "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
     "sourceType": "github",
     "technology": "C#",
-    "lastChecked": "2027-01-01T01:16:56.790Z",
-    "lastVerified": "2027-01-01T01:16:56.790Z",
+    "lastChecked": "2027-01-02T08:23:10.297Z",
+    "lastVerified": "2027-01-02T08:23:10.297Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-emberstack-kubernetes-reflector",
@@ -1086,7 +1086,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "47d94a8c"
   },
   "provablehq-snarkos": {
     "name": "snarkOS",
@@ -1787,8 +1788,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-02T00:31:40.794Z",
-    "lastVerified": "2027-01-02T00:31:40.794Z",
+    "lastChecked": "2027-01-02T08:23:12.821Z",
+    "lastVerified": "2027-01-02T08:23:12.821Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -5136,9 +5137,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-31T21:48:10.201Z",
+    "lastChecked": "2027-01-02T08:23:15.247Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-31T21:48:10.201Z"
+    "lastVerified": "2027-01-02T08:23:15.247Z"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
     "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -10823,9 +10824,9 @@
   "yannickl-dynamiccolor": {
     "name": "DynamicColor",
     "officialUrl": "https://github.com/yannickl/DynamicColor",
-    "lastChecked": "2026-12-29T07:28:41.292Z",
+    "lastChecked": "2027-01-02T08:23:07.736Z",
     "revisionIdentifier": "cf7c6eed",
-    "lastVerified": "2026-12-29T07:28:41.292Z"
+    "lastVerified": "2027-01-02T08:23:07.736Z"
   },
   "html5lib-html5lib-python": {
     "name": "html5lib-python",
@@ -14548,14 +14549,14 @@
     "officialUrl": "https://github.com/erkamyaman/sleepytoken",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T08:44:58.175Z",
-    "lastVerified": "2026-12-31T08:44:58.175Z",
+    "lastChecked": "2027-01-02T08:23:07.153Z",
+    "lastVerified": "2027-01-02T08:23:07.153Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-erkamyaman-sleepytoken",
-    "contentHash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
+    "contentHash": "9241d31cc93aeb2c574b50f2d119b583d44b96a9e39cd469586c35523ea588f0",
     "promotedRulesCount": 3,
-    "recentFixesCount": 22,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -17485,6 +17486,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-apple-flito",
     "contentHash": "568a55b7f00371b6511b1a23e2f4a0fb47bd2e4f1bd75ed3069a4319e2db4def",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4": {
+    "name": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T08:23:05.568Z",
+    "lastVerified": "2027-01-02T08:23:05.568Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4",
+    "contentHash": "6812a9d0b40fb9b0276f86cdfd672d62286b2b1636d8d3d96757cb7669a9d658",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

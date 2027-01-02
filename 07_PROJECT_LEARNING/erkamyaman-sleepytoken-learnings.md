@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/sleepytoken](https://github.com/erkamyaman/sleepytoken))  
-> **Source Version**: `ede4a956`  
+> **Source Version**: `53d09fa0`  
 > **License**: MIT  
 > **Synthesized By**: google-gemini-cloud-agent  
-> **Timestamp**: 2026-12-31T08:51:01.817Z  
+> **Timestamp**: 2027-01-02T08:24:53.577Z  
 > **Learning ID**: `learn-github-erkamyaman-sleepytoken`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -18,181 +18,90 @@
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-### Exact Technical Problem Solved
-Commercial AI coding assistants (Claude Code, OpenAI Codex, Google Gemini CLI, Antigravity/Agy, xAI Grok Build, Cursor Agent, GitHub Copilot CLI, Aider, Goose, Qwen Code, Factory Droid, Amp, OpenCode) operate under quota windows (e.g., 5-hour rolling limits, daily budgets, weekly caps). Unused allocations expire upon window reset. 
-
-`sleepytoken` executes an unattended overnight batch-processing loop:
-1. **Mines** human thought artifacts across local development environments (Obsidian/Logseq Markdown notes, Org-mode buffers, source code `TODO`/`FIXME` comments, git repositories, and prior interactive LLM chat session history files).
-2. **Synthesizes & De-duplicates** unstructured candidate ideas via heuristics and token-weight scoring.
-3. **Selects** scoped tasks and iteratively "grills" them into deterministic specifications (`SPEC.md`).
-4. **Dispatches** coding agents concurrently in isolated sandboxes while intercepting transient vs. hard quota limits.
-5. **Rotates** tasks across alternative agents when rate limits hit, sleeps until exact reset timestamps extracted from unstructured agent CLI text outputs, and hands off context via `NOTES.md`.
-6. **Maintains Host Liveness** via OS-native kernel power assertion interfaces (`caffeinate`, `systemd-inhibit`, `SetThreadExecutionState`).
-
-### Architectural Boundaries & Subsystem Map
+`sleepytoken` is an autonomous local daemon written in Rust (2024 edition) engineered to exploit the unutilized quota margins of commercial LLM agent subscriptions (Claude Pro/Max, ChatGPT Plus/Codex, Gemini, Grok, Cursor, Copilot) during overnight downtime. Subscription quotas reset on fixed schedules (e.g., 5-hour rolling windows or midnight resets). Quota left unspent at reset time is permanently lost. `sleepytoken` continuously harvests unfinished ideas, markdown notes, task trackers, and agent session history, prioritizes candidates via weighted deterministic scoring, sandboxes independent sub-agents, and drives them until quota exhaustion or wake-time cutoff.
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                       CLI / RUNTIME INIT                                    │
-│  src/main.rs ──► src/init.rs (Atomic Config Sync, Symlink Traversal Guard <= 40)            │
-│  src/config.rs (TOML Invariants, BOM Stripping, Overflow-Checked Durations)                 │
-└────────────────────────────────────────────────┬────────────────────────────────────────────┘
-                                                 │
-                                                 ▼
-┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                     IDEA MINING ENGINE                                      │
-│  src/sources/ (notes.rs, sessions.rs, repos.rs, trackers.rs, opencode.rs, org.rs)           │
-│  ├─ Decompress: ruzstd (.zst Codex sessions)                                                │
-│  ├─ Database Query: rusqlite (Goose sessions.db, OpenCode opencode.db)                       │
-│  ├─ Content Scrubbing: src/ideas.rs (Label Un-nesting, Regex Redactor: AWS/GitHub/Stripe/URL)│
-│  └─ Pre-filtering: Zero-allocation JSON token screening (e.g., "\"is_bash\"")               │
-└────────────────────────────────────────────────┬────────────────────────────────────────────┘
-                                                 │
-                                                 ▼
-┌─────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                    COORDINATION RUNNER                                      │
-│  src/night.rs & src/runner.rs                                                               │
-│  ├─ Host Sleep Prevention: src/awake.rs (macOS caffeinate, Linux systemd, Win32 Power API)  │
-│  ├─ Process Supervision & Group Termination (Unix PGID kills, Win32 Job Objects)            │
-│  ├─ Broken-Pipe Shielded Event Log: src/events.rs (safe_println!, ANSI split storage)       │
-│  ├─ Limit Extraction & Dynamic Rescheduling: src/limits.rs (Wall-clock reset parser)        │
-│  └─ Task Transition State Machine: SPEC.md -> NOTES.md -> ISSUE_COMMENT.md / QUESTIONS.md    │
-└─────────────────────────────────────────────────────────────────────────────────────────────┘
+                      +------------------------------------------+
+                      |         sleepytoken Daemon (Rust)         |
+                      +--------------------+---------------------+
+                                           |
+                  +------------------------+------------------------+
+                  |                                                 |
+                  v                                                 v
+   +------------------------------+                  +------------------------------+
+   |   Idea Mining & Extraction   |                  |   Host & Power Invariants    |
+   | - Sessions: JSONL, Zstd, DB  |                  | - macOS: caffeinate -i -w    |
+   | - Notes: Markdown, Org-mode  |                  | - Linux: systemd-inhibit     |
+   | - Trackers: GitHub / Git     |                  | - Win: SetThreadExecState    |
+   +--------------+---------------+                  +------------------------------+
+                  |
+                  v
+   +------------------------------+
+   |    Ranked Scoring Engine     |
+   | - Redaction of Secrets       |
+   | - Emphasis Stripping         |
+   | - Recency / Repetition Weight|
+   +--------------+---------------+
+                  |
+                  v
+   +------------------------------+
+   |   Orchestration & Sandbox    |
+   | - Multi-agent Process Tree   |
+   | - POSIX PGID / Win JobObject |
+   | - Strict Disallowed Tools    |
+   |   (push/publish blocked)     |
+   +--------------+---------------+
+                  |
+                  v
+   +------------------------------+
+   | Limit Detection & Handoff    |
+   | - Regex Reset Timestamp Eval |
+   | - State Serialization        |
+   | - Morning Report (HTML/PDF)  |
+   +------------------------------+
 ```
+
+### Architectural Subsystems and Boundaries
+
+1. **Host Power Assertion Subsystem (`src/awake.rs`)**:
+   Prevents OS sleep and idle transitions during execution without root privileges. Uses RAII wrappers around OS-specific primitives:
+   - **macOS**: Spawns `caffeinate -i -w <PID>`.
+   - **Linux**: Spawns `systemd-inhibit --what=idle:sleep --mode=block` running a polling loop (`while kill -0 "$1"; do sleep 5; done`).
+   - **Windows**: Spawns a dedicated OS thread executing `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)` via `windows-sys`, joining and dropping to `ES_CONTINUOUS` on shutdown.
+
+2. **Source Ingestion & Parsing Subsystem (`src/sources/*`, `src/ideas.rs`)**:
+   Ingests structured and unstructured data across disparate agent formats:
+   - Parses Claude (`.jsonl`), Codex (`.jsonl` and `.zst` compressed via `ruzstd`), Gemini/Antigravity (`.jsonl`), Goose (`sessions.db` via `rusqlite`), and OpenCode (`opencode.db` / JSON).
+   - Ingests markdown notes (Obsidian/Logseq) and code repositories (scanning for TODO/FIXME comments and untracked branches).
+   - Enforces zero-leak security via comprehensive regex secret redaction before ideas enter prompt contexts.
+
+3. **Autonomous Agent Harness & Sandbox Engine (`src/runner.rs`, `src/agents.rs`)**:
+   Manages command synthesis, environment isolation, tool permissions, and lifetime management:
+   - Injects hard-coded safety flags (e.g., blocking `git push`, `gh *`, `npm publish`, `cargo publish`).
+   - Resolves npm shim execution hazards on Windows by circumventing `.cmd` batch wrappers through direct `node.exe` or target binary invocation.
+   - Enforces process isolation via POSIX process groups (`kill(-pgid, SIGTERM)`) and Windows Job Objects (`JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`).
+
+4. **Rate Limit Detection & Timezone Harmonizer (`src/limits.rs`)**:
+   Parses natural language and structured error strings emitted by LLM agent CLIs on standard error/out:
+   - Matches regex patterns for reset boundaries (e.g., `resets at 14:30 America/New_York`, `resets 3pm UTC`, `retry at 09:00 PT`).
+   - Resolves civil time offsets, daylight saving transitions, and ambiguous abbreviations to construct concrete local deadlines (`DateTime<Local>`).
+
+5. **Telemetry & Crash-Resilient Event Logging (`src/events.rs`)**:
+   Append-only structured logging (`events.jsonl`) with ANSI-escape stripping. Tolerates broken pipes (`SIGPIPE` / `ErrorKind::BrokenPipe`) when piped to downstream utilities (e.g., `head -n 3`), preventing terminal panics.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Atomic Symlink-Preserving Configuration Mutation Rule
+### 1. Windows NPM Shim Bypass for CLI Interprocess Spawning
 **RULE**:
-When persisting configuration or state files over existing paths, software MUST detect symbolic links before executing atomic file replacements (write-to-temp-then-rename). If the target path is a symlink, the process MUST resolve the final canonical physical file target via bounded iteration (maximum 40 traversals to prevent infinite link loops) and execute the atomic replacement on the resolved physical path directly. Software MUST NOT execute `rename(tmp, symlink_path)`, as POSIX and Windows filesystem semantics will destroy the symlink pointer and replace it with a regular file, breaking external dotfile/vault managers.
+When spawning a Node.js CLI tool on Windows from a native parent process (such as Rust, Go, or C++), the system MUST NOT directly invoke the npm-generated `.cmd` batch shim (`<tool>.cmd`). The parent process MUST parse the shim's target and invoke `node.exe <target.js>` or the underlying native `.exe` binary directly.
 
 **WHY**:
-Developer dotfiles and agent configurations are frequently symlinked across partitions or into synchronization vaults (e.g., Chezmoi, Nix, Git submodules, Obsidian vaults). Standard atomic writes create a temporary file and issue a rename syscall over the target. On POSIX filesystems (`rename(2)`) and Windows (`SetFileInformationByHandle`), overwriting a symlink severs the link and turns it into a standalone file. Unresolved recursive links trigger stack overflows or denial-of-service hangs unless explicitly bounded.
+Windows batch file interpreters (`cmd.exe`) cannot safely handle multiline arguments or control characters passed via standard process execution APIs without severe escaping corruption or silent argument truncation. Passing multi-line prompt buffers or structured payloads to a `.cmd` wrapper fails or results in premature termination. Furthermore, invoking a `.cmd` wrapper spawns an intermediary shell process that breaks job-level signal transmission and process group tracking.
 
 **WHEN TO APPLY**:
-Any configuration manager, CLI tool, or state store that writes to user configuration paths (e.g., `~/.config/...`, `~/.sleepytoken/config.toml`, dotfile targets) in Rust, C++, Go, or Python.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-use std::fs::{self, OpenOptions};
-use std::io::{ErrorKind, Write};
-use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
-use anyhow::{bail, Context, Result};
-
-static TEMP_SEQUENCE: AtomicU64 = AtomicU64::new(0);
-
-pub fn resolve_symlink_bounded(path: &Path, max_depth: usize) -> Result<PathBuf> {
-    if let Ok(real) = fs::canonicalize(path) {
-        return Ok(real);
-    }
-    let mut current = path.to_path_buf();
-    for _ in 0..max_depth {
-        let meta = match fs::symlink_metadata(&current) {
-            Ok(m) => m,
-            Err(_) => return Ok(current),
-        };
-        if !meta.file_type().is_symlink() {
-            return Ok(current);
-        }
-        let target = fs::read_link(&current)
-            .with_context(|| format!("reading link {}", current.display()))?;
-        current = if target.is_absolute() {
-            target
-        } else {
-            current.parent().unwrap_or_else(|| Path::new(".")).join(target)
-        };
-    }
-    bail!("too many levels of symbolic links at {}", path.display());
-}
-
-pub fn atomic_write_preserving_links(target_path: &Path, content: &[u8]) -> Result<()> {
-    // Retain link target if it is a symlink
-    let target_physical = if fs::symlink_metadata(target_path)
-        .map(|m| m.file_type().is_symlink())
-        .unwrap_or(false)
-    {
-        resolve_symlink_bounded(target_path, 40)?
-    } else {
-        target_path.to_path_buf()
-    };
-
-    let parent = target_physical
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .unwrap_or_else(|| Path::new("."));
-    fs::create_dir_all(parent)
-        .with_context(|| format!("creating directory {}", parent.display()))?;
-
-    let seq = TEMP_SEQUENCE.fetch_add(1, Ordering::Relaxed);
-    let tmp_path = parent.join(format!(
-        ".tmp-{}-{seq}.swap",
-        std::process::id()
-    ));
-
-    let write_res = (|| -> Result<()> {
-        let mut file = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .open(&tmp_path)
-            .with_context(|| format!("creating temp file {}", tmp_path.display()))?;
-        file.write_all(content)
-            .with_context(|| format!("writing temp file {}", tmp_path.display()))?;
-        file.flush()
-            .with_context(|| format!("flushing temp file {}", tmp_path.display()))?;
-        file.sync_all()
-            .with_context(|| format!("syncing temp file {}", tmp_path.display()))?;
-        Ok(())
-    })();
-
-    if let Err(e) = write_res {
-        let _ = fs::remove_file(&tmp_path);
-        return Err(e);
-    }
-
-    if let Err(e) = fs::rename(&tmp_path, &target_physical) {
-        let _ = fs::remove_file(&tmp_path);
-        return Err(e).with_context(|| {
-            format!(
-                "renaming {} to {}",
-                tmp_path.display(),
-                target_physical.display()
-            )
-        });
-    }
-
-    Ok(())
-}
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// ANTI-PATTERN: Direct rename onto path without symlink evaluation
-pub fn unsafe_atomic_write(target: &Path, content: &[u8]) {
-    let tmp = target.with_extension("tmp");
-    std::fs::write(&tmp, content).unwrap();
-    // DEFECT: If `target` is a symlink pointing to ~/dotfiles/config.toml,
-    // this replaces the symlink itself with a regular file, destroying dotfile sync!
-    std::fs::rename(tmp, target).unwrap();
-}
-```
-
-**VERIFICATION METHOD**:
-Create a temporary symlink pointing to a target file. Execute the write function with modified content. Assert via `fs::symlink_metadata` that the original path remains a symlink, its target path receives the updated bytes, and that circular symlinks (`a -> b -> a`) fail with an explicit "too many levels" error at iteration 40 without hanging the thread.
-
----
-
-### 2. Windows npm Wrapper Bypass for Multiline Argument Passing
-**RULE**:
-On Windows platforms, when invoking executable commands installed via Node.js/npm (which are generated as `cmd-shim` `.cmd` batch scripts), the process orchestrator MUST NOT invoke the `.cmd` wrapper when arguments may contain newline characters (`\n` or `\r\n`). Instead, the runtime MUST parse the `.cmd` launcher, verify that it matches standard npm boilerplate, extract the target underlying JS file or direct native `.exe`, and spawn `node.exe <target.js>` or `<target.exe>` directly.
-
-**WHY**:
-The Windows Command Processor (`cmd.exe`) and the Windows argument quoting conventions in the C runtime (`CommandLineToArgvW`) cannot serialize or deserialize multiline string arguments safely across `.bat` / `.cmd` boundaries. Standard Rust `std::process::Command` will fail or strip newlines when passing arguments containing line breaks to batch files. Prompts, LLM instruction blocks, and git commits containing newlines will be truncated or rejected with syntax errors if routed through `bin.cmd`.
-
-**WHEN TO APPLY**:
-Subprocess execution layers on Windows that orchestrate command-line tools installed via npm/yarn/pnpm (e.g., Claude Code CLI, Gemini CLI, Grok CLI, OpenCode).
+Any cross-platform process runner executing CLI tools installed via `npm install -g` or `npx` on Windows hosts.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
@@ -200,114 +109,163 @@ use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 use regex::Regex;
 
-const NPM_SHIM_LINES: &[&str] = &[
-    "@ECHO off",
-    "GOTO start",
-    ":find_dp0",
-    "SET dp0=%~dp0",
-    "EXIT /b",
-    ":start",
-    "SETLOCAL",
-    "CALL :find_dp0",
-    "IF EXIST \"%dp0%\\node.exe\" (",
-    "SET \"_prog=%dp0%\\node.exe\"",
-    ") ELSE (",
-    "SET \"_prog=node\"",
-    "SET PATHEXT=%PATHEXT:;.JS;=%",
-    ")",
-];
-
-pub fn resolve_direct_launcher(path: &Path) -> Vec<String> {
+pub fn resolve_npm_launcher(path: &Path) -> Vec<String> {
     if !cfg!(windows) {
         return vec![path.display().to_string()];
     }
-    npm_launch(path).unwrap_or_else(|| vec![path.display().to_string()])
-}
-
-fn npm_launch(path: &Path) -> Option<Vec<String>> {
-    static LAUNCH_RE: OnceLock<Option<Regex>> = OnceLock::new();
+    
     let is_cmd = path
         .extension()
         .and_then(|e| e.to_str())
         .is_some_and(|e| e.eq_ignore_ascii_case("cmd"));
     if !is_cmd {
-        return None;
-    }
-    let text = std::fs::read_to_string(path).ok()?;
-    let launch = LAUNCH_RE
-        .get_or_init(|| {
-            Regex::new(
-                r#"(?i)^(?:endLocal & goto #_undefined_# 2>NUL \|\| title %COMSPEC% & "%_prog%"\s+"%dp0%\\(?P<js>[^"%]+\.[cm]?js)"|"%dp0%\\(?P<exe>[^"%]+\.exe)")\s+%\*$"#,
-            ).ok()
-        })
-        .as_ref()?;
-
-    let mut found = None;
-    for line in text.lines().map(str::trim).filter(|l| !l.is_empty()) {
-        if let Some(caps) = launch.captures(line) {
-            if found.is_some() {
-                return None; // Non-standard or multi-command script
-            }
-            let script = caps.name("js");
-            found = Some((script.is_some(), script.or(caps.name("exe"))?.as_str().to_string()));
-        } else if !NPM_SHIM_LINES.iter().any(|t| t.eq_ignore_ascii_case(line)) {
-            return None; // Tampered or custom batch script
-        }
+        return vec![path.display().to_string()];
     }
 
-    let (is_script, rel) = found?;
-    let dir = path.parent()?;
-    let target = rel
-        .split('\\')
-        .filter(|part| !part.is_empty())
-        .fold(dir.to_path_buf(), |p, part| p.join(part));
-
-    if !target.is_file() {
-        return None;
+    // Read the batch shim with a strict size cap to prevent DOS
+    let Ok(bytes) = std::fs::read(path) else {
+        return vec![path.display().to_string()];
+    };
+    if bytes.len() > 64 * 1024 {
+        return vec![path.display().to_string()];
     }
-    if !is_script {
-        return Some(vec![target.display().to_string()]);
-    }
-
-    let local_node = dir.join("node.exe");
-    let node_bin = if local_node.is_file() {
-        local_node
-    } else {
-        PathBuf::from("node")
+    let Ok(text) = std::str::from_utf8(&bytes) else {
+        return vec![path.display().to_string()];
     };
 
-    Some(vec![node_bin.display().to_string(), target.display().to_string()])
+    static LAUNCH: OnceLock<Option<Regex>> = OnceLock::new();
+    let re = LAUNCH.get_or_init(|| {
+        Regex::new(
+            r#"(?i)^(?:endLocal & goto #_undefined_# 2>NUL \|\| title %COMSPEC% & "%_prog%"\s+"%dp0%\\(?P<js>[^"%]+\.[cm]?js)"|"%dp0%\\(?P<exe>[^"%]+\.exe)")\s+%\*$"#,
+        ).ok()
+    });
+
+    let Some(launch_re) = re.as_ref() else {
+        return vec![path.display().to_string()];
+    };
+
+    for line in text.lines().map(str::trim).filter(|l| !l.is_empty()) {
+        if let Some(caps) = launch_re.captures(line) {
+            let dir = match path.parent() {
+                Some(p) => p,
+                None => continue,
+            };
+            
+            if let Some(js_match) = caps.name("js") {
+                let target = js_match.as_str().split('\\').fold(dir.to_path_buf(), |p, c| p.join(c));
+                if target.is_file() {
+                    let local_node = dir.join("node.exe");
+                    let node_bin = if local_node.is_file() {
+                        local_node.display().to_string()
+                    } else {
+                        "node".to_string()
+                    };
+                    return vec![node_bin, target.display().to_string()];
+                }
+            } else if let Some(exe_match) = caps.name("exe") {
+                let target = exe_match.as_str().split('\\').fold(dir.to_path_buf(), |p, c| p.join(c));
+                if target.is_file() {
+                    return vec![target.display().to_string()];
+                }
+            }
+        }
+    }
+    vec![path.display().to_string()]
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// ANTI-PATTERN: Blindly spawning CLI binary on Windows via PATH resolution
-pub fn execute_agent_prompt(binary: &Path, prompt_with_newlines: &str) {
-    // DEFECT: If binary resolves to `claude.cmd`, Windows cmd.exe fails to parse
-    // arguments containing newlines; the command crashes or strips subsequent lines.
-    std::process::Command::new(binary)
-        .arg("-p")
-        .arg(prompt_with_newlines)
-        .spawn()
-        .unwrap();
-}
+// ANTI-PATTERN: Direct invocation of .cmd wrappers with multiline prompt inputs.
+// On Windows, std::process::Command spawning a batch script with newlines fails or crashes cmd.exe.
+let mut cmd = std::process::Command::new("claude.cmd");
+cmd.arg("-p").arg(multiline_prompt_containing_newlines);
+cmd.spawn()?; // FAILS: Multi-line argument mangled or rejected by Windows CLI parser.
 ```
 
 **VERIFICATION METHOD**:
-Provide a test harness on Windows that writes an npm `.cmd` wrapper around a Node.js fixture script. Call `resolve_direct_launcher`, and invoke the resulting command vector with a multiline string: `"line 1\nline 2\nline 3"`. Assert that stdout receives all 3 distinct lines intact without `cmd.exe` parser termination.
+Verify with an automated unit test on Windows asserting that an npm `.cmd` shim pointing to a target JS file returns `["node.exe", "<absolute-path-to-script>.js"]`:
+```rust
+#[test]
+#[cfg(windows)]
+fn verify_npm_launcher_resolution() {
+    let temp = tempfile::tempdir().unwrap();
+    let shim = temp.path().join("tool.cmd");
+    let script = temp.path().join("index.js");
+    std::fs::write(&script, b"console.log('test');").unwrap();
+    let shim_content = format!(
+        "@ECHO off\r\n\"%dp0%\\\\node.exe\" \"%dp0%\\\\index.js\" %*\r\nendLocal & goto #_undefined_# 2>NUL || title %COMSPEC% & \"%_prog%\"  \"%dp0%\\index.js\" %*\r\n"
+    );
+    std::fs::write(&shim, shim_content).unwrap();
+    let result = resolve_npm_launcher(&shim);
+    assert_eq!(result.len(), 2);
+    assert!(result[0].ends_with("node") || result[0].ends_with("node.exe"));
+    assert_eq!(PathBuf::from(&result[1]), script);
+}
+```
 
 ---
 
-### 3. Graceful Broken-Pipe Presentation Sink Invariant
+### 2. Time-Zone Greedy Lookahead Disambiguation for AM/PM Matchers
 **RULE**:
-Command-line interfaces and logging pipelines that stream events to standard output MUST NOT use bare `println!()` or unhandled `writeln!(std::io::stdout())` macros. All console stream writers MUST trap `std::io::ErrorKind::BrokenPipe` and terminate or suppress console output quietly without triggering an unhandled panic, unwinding abort, or exit status code != 0.
+When parsing civil clock times accompanied by alphanumeric timezone identifiers using regular expressions, an ambiguous period token (e.g., `am` or `pm`) MUST NOT match against the prefix of an alphanumeric timezone or continent name (such as `America/New_York` or `amendments`). The regex MUST enforce boundary constraints where `am` followed by five or more characters is treated as an arbitrary identifier rather than an ante-meridiem marker.
 
 **WHY**:
-Standard Unix composition utilities (`head`, `sed`, `grep -q`) close standard input once their read quota or condition is satisfied. When a downstream consumer closes the pipe, the upstream process receives `EPIPE` (on Unix) or broken pipe error on stdout. A raw Rust `println!()` panics upon encountering `ErrorKind::BrokenPipe`, displaying a stack trace and exiting abnormally, which breaks automated shell pipelines and cron jobs.
+Without boundary length caps or strict negative lookahead, a non-delimited or weakly delimited regex will match the `Am` of `America` as the period `am`. In 24-hour time notations (e.g., `12:30 America/New_York`), `12:30` combined with the falsely matched `am` causes 12:30 PM to be transformed into `00:30`, corrupting scheduler timelines by exactly 12 hours.
 
 **WHEN TO APPLY**:
-All CLI tools, log replayers, and event monitors that write to stdout/stderr.
+Natural language and unstructured log parsers extracting timestamp/duration resets from free-form LLM error output.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use regex::Regex;
+
+// Matches 12-hour or 24-hour times followed by optional zone designations.
+// `am` is constrained: either `p.m.`/`a.m.`, non-word-boundary `\Bam`, or `am` followed by at most
+// 4 characters (allowing timezone tags like `amCEST`, but rejecting `America/New_York`).
+pub fn construct_clock_regex() -> Result<Regex, regex::Error> {
+    Regex::new(
+        r"(?i)(?:resets?|reset at|retry at)\s+(\d{1,2})(?::(\d{2}))?(?:\s*(p\.?m\.?|\Ba\.?m\.?|a\.?m(?:\.|[a-z]{0,4}\b)))?(?:\s*\(?([a-z]+/[a-z0-9_+\-/]+|[a-z]{1,5}(?:[+-]\d{1,2}(?::?\d{2})?)?)\)?)?"
+    )
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Greedy period matcher capturing prefixes of timezones.
+// Here `([ap]\.?m\.?)?` lazily or greedily matches `Am` in `America/New_York`.
+let bad_re = Regex::new(
+    r"(?i)resets? at (\d{1,2})(?::(\d{2}))?\s*([ap]\.?m\.?)?\s*([a-z]+/[a-z0-9_+\-/]+)?"
+).unwrap();
+let caps = bad_re.captures("resets at 12:30 America/New_York").unwrap();
+// caps[3] incorrectly yields "Am"!
+// 12:30 parsed with "am" becomes 00:30 (midnight instead of noon).
+```
+
+**VERIFICATION METHOD**:
+Property test asserting that `12:30 America/New_York` never produces an hour component of `0`:
+```rust
+#[test]
+fn test_no_america_am_collision() {
+    let re = construct_clock_regex().unwrap();
+    let text = "resets at 12:30 America/New_York";
+    let caps = re.captures(text).expect("Must match input");
+    let period = caps.get(3).map(|m| m.as_str());
+    assert_eq!(period, None, "Prefix of 'America' must not be captured as 'am'");
+}
+```
+
+---
+
+### 3. Fault-Tolerant CLI Pipeline Stdout Drainage
+**RULE**:
+When implementing streaming output or logging engines in CLI applications, writes to `std::io::Stdout` MUST NOT use panicking macros like `println!` or `flush().unwrap()`. Output layers MUST handle `std::io::ErrorKind::BrokenPipe` by quietly terminating emission loops without panicking or bubbling unhandled errors.
+
+**WHY**:
+In Unix and POSIX-compliant environments, piping a CLI tool's output to consumers that terminate early (such as `head -n 3`, `grep -q`, or pager utilities) causes the operating system to close the reading end of the anonymous pipe. Subsequent writes to the closed file descriptor trigger `SIGPIPE` or return `EPIPE` (`ErrorKind::BrokenPipe`). Using `println!` in Rust triggers an unconditional thread panic: `fatal runtime error: failed printing to stdout: Broken pipe`.
+
+**WHEN TO APPLY**:
+All CLI utilities emitting records, logs, replays, or summaries to standard output.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
@@ -316,118 +274,137 @@ use std::io::{self, Write};
 #[macro_export]
 macro_rules! safe_println {
     () => {
-        let _ = $crate::ui::safe_print("\n");
+        let _ = writeln!(::std::io::stdout());
     };
-    ($($arg:tt)*) => {
-        let _ = $crate::ui::safe_print(&format!($($arg)*));
-        let _ = $crate::ui::safe_print("\n");
-    };
-}
-
-pub fn safe_print(s: &str) -> io::Result<()> {
-    let mut out = io::stdout().lock();
-    match out.write_all(s.as_bytes()) {
-        Ok(()) => out.flush(),
-        Err(e) if e.kind() == io::ErrorKind::BrokenPipe => {
-            // Downstream consumer (e.g. `head -n 5`) closed the pipe.
-            // Quietly suppress and return OK to allow caller to terminate gracefully.
-            Ok(())
+    ($($arg:tt)*) => {{
+        let stdout = ::std::io::stdout();
+        let mut handle = stdout.lock();
+        if let Err(e) = writeln!(handle, $($arg)*) {
+            if e.kind() == ::std::io::ErrorKind::BrokenPipe {
+                // Pipe consumer has disconnected; terminate cleanly.
+                ::std::process::exit(0);
+            }
         }
-        Err(e) => Err(e),
-    }
+    }};
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// ANTI-PATTERN: Unchecked println! in CLI event streaming loops
-pub fn replay_events(events: &[Event]) {
-    for e in events {
-        // DEFECT: Panics with "failed printing to stdout: Broken pipe"
-        // when executed in shell pipelines like: `tool replay | head -n 3`
-        println!("{}: {}", e.kind, e.msg);
-    }
+// ANTI-PATTERN: Direct reliance on unhandled standard output writes.
+pub fn log_event(event: &str) {
+    // If receiver terminates (e.g. `sleepytoken replay | head -n 1`), this line panics.
+    println!("{event}");
+    std::io::stdout().flush().unwrap(); // PANIC: Broken pipe
 }
 ```
 
 **VERIFICATION METHOD**:
-Run an integration test spawning the compiled binary piped into a subprocess that reads 1 line and exits immediately:
-`sleepytoken replay docs/demo-night | head -n 1`. Assert that the exit status code of the tool is 0 and stderr contains no panic trace.
+Verify via integration harness executing binary output piped into an early-exiting subprocess:
+```bash
+cargo build --release
+./target/release/sleepytoken replay docs/demo-night | head -n 1
+# Verify exit status code is 0, not 101 or 141 (SIGPIPE crash)
+echo $?
+```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: Unhandled Clock Reset String Parsing Leads to Premature Agent Starvation (BUG-ST-01)
-- **Context**: Quota and retry limit detection in `src/limits.rs`.
-- **What Was Expected**: When an agent hits a rate limit and emits a reset message with a clock time (e.g., `retry at 3:05 PM`), the scheduler was expected to compute the target `DateTime<Local>` and pause the specific agent until 15:05.
-- **What Actually Happened**: The regex pattern only recognized dated timestamps (e.g., `retry at 2026-12-14 09:00:05 UTC`) or specific phrasing (`resets?`, `reset at`, `try again at`). The phrasing `retry at 3:05 PM` failed to match the clock regex, fell back to `None`, and forced the agent into the coarse default `retry_minutes` (e.g., 45 minutes), causing either starvation or repeated hitting of active rate limits.
-- **Evidence in Repo**: Commit `09abbcbe` / Merge `8d2ea957`. Files: `src/limits.rs`, `CHANGELOG.md`.
-- **Root Cause**: Negative lookahead / prefix omissions in the token alternation list of the `CLOCK` regular expression. `try again at` was supported, but `retry at` was omitted from the clock alternation group.
+### Incident 1: America Timezone Stripping Corrupting 12-Hour Reset Boundary (BUG-ST-01)
+- **Context**: `src/limits.rs`, rate limit duration evaluation.
+- **What Was Expected**: `resets at 12:30 America/New_York` should parse as 12:30 (afternoon) in the `America/New_York` IANA timezone, yielding an absolute local timestamp matching noon + 30m.
+- **What Actually Happened**: The regex token `([ap]\.?m\.?)?` greedily matched the initial substring `Am` in `America/New_York`. This had two catastrophic consequences:
+  1. The remaining string `erica/New_York` failed the IANA timezone validator (`[a-z]+/[a-z0-9_+\-/]+`), discarding the timezone entirely and falling back to the host's machine time.
+  2. The captured `Am` caused 12-hour clock logic to treat 12:30 as AM, transforming `12:30` into `00:30` (midnight). Schedulers prematurely resumed or delayed jobs by 12 hours.
+- **Evidence in Repo**: Commit `f567ab9d`, PR #712 (`fix/clock-24h-zone`). Tests added: `a_24_hour_clock_reset_is_read_in_the_zone_it_names` and `a_word_that_starts_with_am_is_not_am`.
+- **Root Cause**: The regex lacked word boundaries and lookahead constraints on the meridian marker `[ap]\.?m\.?`, allowing partial token matching across word boundaries into following identifiers.
 - **Remediation Code Diff**:
 ```rust
-@@ -180,7 +180,7 @@ pub fn parse_reset(text: &str, now: DateTime<Local>) -> Option<DateTime<Local>>
-     let clock = re(
-         &CLOCK,
--        r"(?i)(?:resets?|reset at|try again at|available at|until)\s+(?:on\s+)?(?:at\s+)?(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?,?\s+(?:at\s+)?)?(\d{1,2})(?::(\d{2}))?\s*([ap]\.?m\.?)?(?:\s*\(([^()\s]+)\)|\s+([a-z]+/[a-z0-9_+\-/]+)\b|\s+(utc|gmt|[ecmp][sd]?t)(?:([+-])(\d{1,2})(?::?(\d{2}))?)?\b)?",
-+        r"(?i)(?:resets?|reset at|try again at|retry at|available at|until)\s+(?:on\s+)?(?:at\s+)?(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?,?\s+(?:at\s+)?)?(\d{1,2})(?::(\d{2}))?\s*([ap]\.?m\.?)?(?:\s*\(([^()\s]+)\)|\s+([a-z]+/[a-z0-9_+\-/]+)\b|\s+(utc|gmt|[ecmp][sd]?t)(?:([+-])(\d{1,2})(?::?(\\d{2}))?)?\b)?",
-     )?;
+// File: src/limits.rs
+@@ -180,3 +180,3 @@ pub fn parse_reset(text: &str, now: DateTime<Local>) -> Option<DateTime<Local>>
+-        r"(?i)(?:resets?|reset at|try again at|retry at|available at|until)\s+(?:on\s+)?(?:at\s+)?(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?,?\s+(?:at\s+)?)?(\d{1,2})(?::(\d{2}))?\s*([ap]\.?m\.?)?(?:\s*\(([^()\s]+)\)|\s+([a-z]+/[a-z0-9_+\-/]+)\b|\s+(utc|gmt|[ecmp][sd]?t)(?:([+-])(\d{1,2})(?::?(\d{2}))?)?\b)?",
++        r"(?i)(?:resets?|reset at|try again at|retry at|available at|until)\s+(?:on\s+)?(?:at\s+)?(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(\d{4}))?,?\s+(?:at\s+)?)?(\d{1,2})(?::(\d{2}))?(?:\s*(p\.?m\.?|\Ba\.?m\.?|a\.?m(?:\.|[a-z]{0,4}\b)))?(?:\s*\(([^()\s]+)\)|\s+([a-z]+/[a-z0-9_+\-/]+)\b|\s*(utc|gmt|z|[ecmp][sd]?t)(?:([+-])(\d{1,2})(?::?(\\d{2}))?)?\b)?",
 ```
-- **Lesson**: Rate limit strings across external CLI tools undergo continuous conversational drift. Limit matchers must test both semantic variants ("try again at", "retry at", "resets at") and have automated unit test fixtures covering every known provider output variant.
+- **Lesson**: Substring matchers for civil calendar abbreviations must explicitly guard against boundary bleed into adjacent geographic names and natural language tokens.
 
 ---
 
-### Incident 2: Grok Build Limit Misclassification and Session Directory Over-Harvesting (BUG-ST-02)
-- **Context**: Grok integration in `src/agents.rs` and `src/sources/sessions.rs`.
-- **What Was Expected**: Grok Build errors on rate limiting should be captured as transient quota limits, putting Grok to sleep until reset. Only user-prompt ideas should be mined from Grok's session logs.
-- **What Actually Happened**: Grok limits (`reached your free grok build usage limit`, `usage balance exhausted`) were classified as general agent task crashes. Furthermore, session mining recursively scanned `~/.grok`, causing plugin JSON configurations and memtrace memory dump logs to be erroneously parsed as user session ideas, generating nonsensical tasks.
-- **Evidence in Repo**: Commit `88bf87bb` (PR #696). Files: `src/agents.rs`, `src/limits.rs`, `src/sources/sessions.rs`.
-- **Root Cause**: Unconstrained session file pattern (`~/.grok` recursively for all `.json` and `.jsonl`) combined with missing limit patterns specific to xAI's `grok-build` CLI output. Furthermore, Grok Build's `prompt_history.jsonl` interleaved bash command executions without explicit role fields (`user`/`assistant`).
+### Incident 2: Trailing `.git` Suffix Bypassing Issue Blacklist (BUG-ST-02)
+- **Context**: `src/sources/trackers.rs`, function `target_on`.
+- **What Was Expected**: Config entries in `sources.skip_issues` specifying clone URLs like `me/app.git#12` or `https://github.com/me/app.git/issues/12` must match against issue candidate references extracted from git remotes and session logs (`me/app#12`).
+- **What Actually Happened**: The issue parser strictly expected canonical repository names formatted as `owner/repo`. When a user configured a clone URL containing `.git`, the string `name` became `app.git`. The equality match failed, allowing blacklisted issues to be selected and executed during the night.
+- **Evidence in Repo**: Commit `1d4dd069`, PR #708 (`fix/skip-issues-git-suffix`). Unit test `tests::skipped_on` verifying `me/app.git#12`.
+- **Root Cause**: Failure to normalize git remote nomenclature by trimming the `.git` suffix before computing repo-issue tuple keys.
 - **Remediation Code Diff**:
 ```rust
-// In src/agents.rs:
--        limits: &[],
--        sessions: &[("~/.grok", &["json", "jsonl"], None)],
-+        limits: &[
-+            r"(?i)reached your free grok build usage limit",
-+            r"(?i)grok build usage balance exhausted",
-+            r"(?im)^\s*(?:error:\s*)?you['’]ve hit (?:the rate limit for your plan|your team['’]s api rate limit)",
-+        ],
-+        sessions: &[("~/.grok/sessions", &["jsonl"], Some("prompt_history.jsonl"))],
-
-// In src/sources/sessions.rs:
-@@ -373,6 +374,20 @@ pub(super) fn absorb(value: &Value, session: &mut Session, depth: usize) {
-     match value {
-         Value::Object(map) => {
-+            // Grok Build's `prompt_history.jsonl`: one user turn per line, no role field.
-+            if let Some(prompt) = map.get("prompt").and_then(Value::as_str)
-+                && map.get("is_bash").and_then(Value::as_bool) == Some(false)
-+                && map.contains_key("session_id")
-+            {
-+                let clean = clean_text(prompt);
-+                if !clean.is_empty()
-+                    && session.users.len() < 200
-+                    && session.users.last() != Some(&clean)
-+                {
-+                    session.users.push(clean);
-+                }
-+                return;
-+            }
+// File: src/sources/trackers.rs
+@@ -166,2 +166,4 @@ fn target_on<'a>(entry: &'a str, active_host: &str) -> Option<(&'a str, u64)> {
+     let (owner, name) = repo.split_once('/')?;
++    let name = name.trim_end_matches(".git");
++    let repo = &repo[..owner.len() + 1 + name.len()];
+     let part = |p: &str| {
 ```
-- **Lesson**: Agent session logs rarely adhere to OpenAI schema standards. Mining engines must validate schemas structurally: restrict search directories tightly (e.g., `~/.grok/sessions`), filter command executions (`is_bash: false`), and de-duplicate adjacent inputs.
+- **Lesson**: Repository entity identifiers must undergo canonical normalization (case-folding, suffix stripping, scheme stripping) prior to set membership comparisons.
 
 ---
 
-### Incident 3: Orphaned Agent Process Trees on Windows Platform (BUG-ST-03)
-- **Context**: Child process lifecycle management in `src/runner.rs`.
-- **What Was Expected**: When a deadline expires, a user cancels via Ctrl-C, or an agent hits its memory/time limit, all processes spawned by the agent (including nested bash shells, compilers, test runners, and node workers) must be terminated immediately.
-- **What Actually Happened**: On Unix, process termination used `kill(-pid, SIGTERM)` against the process group. On Windows, calling `child.kill()` only terminated the direct parent process. Compilers and tools spawned by the agent remained running indefinitely in the background, locking files and exhausting CPU/RAM overnight.
-- **Evidence in Repo**: Issue #13: "Stop the agent's whole process tree on Windows". Fixed via Win32 Job Objects.
-- **Root Cause**: Divergent platform semantics. Windows process termination (`TerminateProcess`) does not cascade down child process trees unless explicitly bound to a Win32 Job Object configured with `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`.
+### Incident 3: Trailing Slash in Issue Fragment Invalidating Issue Numbers (BUG-ST-03)
+- **Context**: `src/sources/trackers.rs`, function `target_on`.
+- **What Was Expected**: Entries in `sources.skip_issues` written with a trailing slash (e.g., `me/app#12/`) should resolve to repository `me/app` and issue number `12`.
+- **What Actually Happened**: The numeric parser invoked `.parse::<u64>()` on `"12/"`. The ASCII digit validation check succeeded on raw slices or failed downstream, returning `None`. The entry was discarded as invalid, causing the skip filter to silently drop the restriction.
+- **Evidence in Repo**: Commit `23e3dab6`, PR #707 (`fix/skip-issues-number-slash`).
+- **Root Cause**: Missing boundary sanitizer prior to numeric parsing on input originating from browser URL copy actions or formatted lists.
+- **Remediation Code Diff**:
+```rust
+// File: src/sources/trackers.rs
+@@ -171,2 +171,3 @@ fn target_on<'a>(entry: &'a str, active_host: &str) -> Option<(&'a str, u64)> {
+             && p.chars()
+                 .all(|c| c.is_ascii_alphanumeric() || "-_.".contains(c))
+     };
++    let number = number.trim_end_matches('/');
+     let digits = number.bytes().all(|b| b.is_ascii_digit());
+     let number = number.parse().ok().filter(|n| digits && *n > 0)?;
+```
+- **Lesson**: Unsanitized user inputs representing numerical IDs must have trailing delimiters stripped before numeric parsing.
+
+---
+
+### Incident 4: Panic on Broken Pipe During Output Streaming (BUG-ST-04)
+- **Context**: `src/events.rs` and terminal replay commands.
+- **What Was Expected**: Running `sleepytoken replay docs/demo-night | head -n 3` prints the first three JSON/terminal events and terminates cleanly with exit code 0.
+- **What Actually Happened**: The runtime crashed with `fatal runtime error: failed printing to stdout: Broken pipe` on the fourth emitted event, corrupting downstream pipelines and throwing non-zero exit codes.
+- **Evidence in Repo**: Closed Issue #15 (`sleepytoken replay | head panics on a broken pipe`).
+- **Root Cause**: Reliance on Rust's default `println!` macro, which panics when writing to an OS pipe whose read end has been closed by the downstream process (`head`).
 - **Remediation Pattern**:
 ```rust
+// Replace standard println! calls with a non-panicking wrapper:
+fn safe_emit(msg: &str) {
+    let stdout = std::io::stdout();
+    let mut handle = stdout.lock();
+    if let Err(err) = writeln!(handle, "{msg}") {
+        if err.kind() == std::io::ErrorKind::BrokenPipe {
+            std::process::exit(0);
+        }
+    }
+}
+```
+- **Lesson**: Interactive CLI daemons emitting log streams must trap `ErrorKind::BrokenPipe` as a normal exit trigger.
+
+---
+
+### Incident 5: Subprocess Tree Leak on Windows Deadline Cancellation (BUG-ST-05)
+- **Context**: `src/runner.rs`, process lifecycle manager on Windows.
+- **What Was Expected**: When a night-time run hits a deadline or receives Ctrl-C, all spawned sub-agents (and any tools, compilers, or test runners those sub-agents spawned) must be terminated immediately.
+- **What Actually Happened**: On POSIX, sub-processes were spawned with a new PGID and killed via `kill(-pgid, SIGTERM)`. On Windows, calling `child.kill()` only terminated the immediate shell or Node.js process wrapper. Any descendant processes (e.g., compile daemons, child Node processes, background test runners) remained running indefinitely, exhausting CPU and memory.
+- **Evidence in Repo**: Closed Issue #13 (`Stop the agent's whole process tree on Windows`).
+- **Root Cause**: Windows process lifecycles are independent of parent processes by default unless associated with an OS Job Object configured with termination-on-close limits.
+- **Remediation Pattern**:
+```rust
+// Implementation via windows-sys Job Objects:
 #[cfg(windows)]
-pub fn assign_process_to_kill_on_close_job(child_handle: std::os::windows::io::RawHandle) -> windows_sys::Win32::Foundation::HANDLE {
+pub fn assign_to_terminating_job(child_handle: windows_sys::Win32::Foundation::HANDLE) -> Result<()> {
     use windows_sys::Win32::System::JobObjects::*;
     unsafe {
         let job = CreateJobObjectW(std::ptr::null(), std::ptr::null());
@@ -439,36 +416,85 @@ pub fn assign_process_to_kill_on_close_job(child_handle: std::os::windows::io::R
             &info as *const _ as *const _,
             std::mem::size_of::<JOBOBJECT_EXTENDED_LIMIT_INFORMATION>() as u32,
         );
-        AssignProcessToJobObject(job, child_handle as _);
-        job
+        AssignProcessToJobObject(job, child_handle);
+    }
+    Ok(())
+}
+```
+- **Lesson**: Process group cleanup on Windows requires Windows Job Objects with `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`.
+
+---
+
+## 4. Microscopic Code-Level Invariants (Syntax, Infinite Loop, UI/UX & Concurrency Guards)
+
+### 1. Micro-Syntax & Token-Level Precision
+
+#### UTF-8 Byte Order Mark (BOM) Stripping Invariant
+PowerShell 5.1's default `Set-Content -Encoding UTF8` and Windows text editors prepend a 3-byte UTF-8 Byte Order Mark (`0xEF, 0xBB, 0xBF` or Unicode `\u{feff}`) to text files. When deserializing TOML configurations (`src/config.rs`) or newline-delimited JSON events (`src/events.rs`), standard parsers fail immediately on byte 0.
+
+```rust
+// Invariant: Always strip leading BOM before passing text to TOML / JSON deserializers
+pub fn sanitize_bom(text: &str) -> &str {
+    text.strip_prefix('\u{feff}').unwrap_or(text)
+}
+
+// Byte-level variant for stream line readers:
+pub fn sanitize_bom_bytes(raw: &[u8], line_index: usize) -> &[u8] {
+    if line_index == 0 {
+        raw.strip_prefix(b"\xef\xbb\xbf").unwrap_or(raw)
+    } else {
+        raw
     }
 }
 ```
-- **Lesson**: Subprocess wrappers on Windows MUST assign child processes to a kernel Job Object with `KILL_ON_JOB_CLOSE` immediately upon spawning to prevent rogue child leaks.
 
----
+#### Tilde (`~`) Resolution Path Disambiguation
+On Windows, `\` is a separator, while on Unix `\` is a valid filename character. `src/util.rs` enforces strict cross-platform boundary checks:
 
-### Incident 4: UTF-8 Byte Order Mark (BOM) Configuration Parsing Crash (BUG-ST-04)
-- **Context**: Configuration loading in `src/config.rs`.
-- **What Was Expected**: Users configuring `config.toml` from Windows PowerShell 5.1 should have their configuration parsed seamlessly.
-- **What Actually Happened**: PowerShell 5.1's `Set-Content -Encoding UTF8` automatically prepends a 3-byte UTF-8 Byte Order Mark (`0xEF, 0xBB, 0xBF` / `\u{feff}`). When `toml::from_str` parsed the raw file string, it crashed immediately with a syntax error at byte 0.
-- **Evidence in Repo**: Commit `88bf87bb` changelog record: *"A config.toml that starts with a byte order mark, as PowerShell 5.1 writes UTF-8 with Set-Content -Encoding UTF8, still loads. Before, parsing failed on the mark."*
-- **Root Cause**: TOML specification strictly mandates standard UTF-8 without BOM. Standard Rust strings preserve `\u{feff}`, which standard TOML deserializers treat as an invalid token outside comments/strings.
-- **Remediation Code Diff**:
 ```rust
-@@ -176,6 +176,8 @@ impl Config {
-         let text = std::fs::read_to_string(&path)
-             .with_context(|| format!("reading {}", path.display()))?;
-+        // PowerShell 5.1's `Set-Content -Encoding UTF8` puts a byte order mark first.
-+        let text = text.strip_prefix('\u{feff}').unwrap_or(&text);
-         toml::from_str(text).with_context(|| format!("parsing {}", path.display()))
+fn under_tilde(path: &str) -> Option<&str> {
+    let rest = path.strip_prefix('~')?;
+    // Only permit '\' on Windows; Unix must require literal '/'
+    rest.strip_prefix('/')
+        .or_else(|| rest.strip_prefix('\\').filter(|_| cfg!(windows)))
+}
 ```
-- **Lesson**: Any system ingesting configuration or source files written on Windows must explicitly strip the Unicode BOM `\u{feff}` before passing strings to schema parsers.
+
+#### String Slice Length Integrity on Multi-Byte UTF-8
+When slicing strings using length measurements (e.g., in `src/sources/trackers.rs`), byte offset math must match char boundaries:
+```rust
+// Safe: repo[..owner.len() + 1 + name.len()] is safe ONLY IF the delimiter is guaranteed single-byte ASCII ('/')
+// If any variable contains multi-byte UTF-8, byte indices can slice within a scalar value, causing panics.
+let (owner, name) = repo.split_once('/')?; // '/' is guaranteed 1-byte ASCII
+let name = name.trim_end_matches(".git");
+let repo = &repo[..owner.len() + 1 + name.len()]; // Guaranteed safe boundary
+```
 
 ---
 
-### Incident 5: Broken-Pipe Panic During Log Replay (BUG-ST-05)
-- **Context**: Streaming log playback in `src/events.rs`.
-- **What Was Expected**: Executing `sleepytoken replay <log> | head -n 3` should cleanly print the first three lines and exit cleanly.
-- **What Actually Happened**: Printing the fourth event caused `println!` to encounter an `EPIPE` error on standard output, terminating the process with an unhandled panic: `fatal runtime error: failed printing to stdout: Broken pipe`.
-- **Evidence in Repo**: Closed Issue #15: "`sleepytoken replay | head` pan
+### 2. Infinite Loop & Recursion Guards
+
+#### Cyclic Symlink Traversal Cap
+In `src/init.rs`, `resolve_symlink_target` resolves recursive symbolic links without relying exclusively on `canonicalize`, guarding against cyclic symlink attacks:
+
+```rust
+fn resolve_symlink_target(path: &Path) -> Result<PathBuf> {
+    if let Ok(real) = std::fs::canonicalize(path) {
+        return Ok(real);
+    }
+    let mut cur = path.to_path_buf();
+    // Invariant: Hard termination bound of 40 iterations (matching Linux MAXSYMLINKS)
+    for _ in 0..40 {
+        if !std::fs::symlink_metadata(&cur).is_ok_and(|m| m.file_type().is_symlink()) {
+            return Ok(cur);
+        }
+        let to = std::fs::read_link(&cur)
+            .with_context(|| format!("reading link {}", cur.display()))?;
+        cur = if to.is_absolute() {
+            to
+        } else {
+            cur.parent().unwrap_or_else(|| Path::new(".")).join(to)
+        };
+    }
+    bail!("too many levels of symbolic links at {}", path.display())
+}

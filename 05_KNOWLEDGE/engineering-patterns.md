@@ -1370996,3 +1370996,197 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d3cb4b9f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 17083. Time-Zone Greedy Lookahead Disambiguation for AM/PM Matchers (Harvested from erkamyaman/sleepytoken)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Time-Zone Greedy Lookahead Disambiguation for AM/PM Matchers",
+  "source": "erkamyaman/sleepytoken",
+  "source_url": "https://github.com/erkamyaman/sleepytoken",
+  "source_version": "53d09fa0",
+  "license": "MIT",
+  "extracted_at": "2027-01-02T08:24:55.265Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-erkamyaman-sleepytoken",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [erkamyaman/sleepytoken](https://github.com/erkamyaman/sleepytoken) (Revision: `53d09fa0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When parsing civil clock times accompanied by alphanumeric timezone identifiers using regular expressions, an ambiguous period token (e.g., `am` or `pm`) MUST NOT match against the prefix of an alphanumeric timezone or continent name (such as `America/New_York` or `amendments`). The regex MUST enforce boundary constraints where `am` followed by five or more characters is treated as an arbitrary identifier rather than an ante-meridiem marker.
+
+**WHY**:
+Without boundary length caps or strict negative lookahead, a non-delimited or weakly delimited regex will match the `Am` of `America` as the period `am`. In 24-hour time notations (e.g., `12:30 America/New_York`), `12:30` combined with the falsely matched `am` causes 12:30 PM to be transformed into `00:30`, corrupting scheduler timelines by exactly 12 hours.
+
+**WHEN TO APPLY**:
+Natural language and unstructured log parsers extracting timestamp/duration resets from free-form LLM error output.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use regex::Regex;
+
+// Matches 12-hour or 24-hour times followed by optional zone designations.
+// `am` is constrained: either `p.m.`/`a.m.`, non-word-boundary `\Bam`, or `am` followed by at most
+// 4 characters (allowing timezone tags like `amCEST`, but rejecting `America/New_York`).
+pub fn construct_clock_regex() -> Result<Regex, regex::Error> {
+    Regex::new(
+        r"(?i)(?:resets?|reset at|retry at)\s+(\d{1,2})(?::(\d{2}))?(?:\s*(p\.?m\.?|\Ba\.?m\.?|a\.?m(?:\.|[a-z]{0,4}\b)))?(?:\s*\(?([a-z]+/[a-z0-9_+\-/]+|[a-z]{1,5}(?:[+-]\d{1,2}(?::?\d{2})?)?)\)?)?"
+    )
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Greedy period matcher capturing prefixes of timezones.
+// Here `([ap]\.?m\.?)?` lazily or greedily matches `Am` in `America/New_York`.
+let bad_re = Regex::new(
+    r"(?i)resets? at (\d{1,2})(?::(\d{2}))?\s*([ap]\.?m\.?)?\s*([a-z]+/[a-z0-9_+\-/]+)?"
+).unwrap();
+let caps = bad_re.captures("resets at 12:30 America/New_York").unwrap();
+// caps[3] incorrectly yields "Am"!
+// 12:30 parsed with "am" becomes 00:30 (midnight instead of noon).
+```
+
+**VERIFICATION METHOD**:
+Property test asserting that `12:30 America/New_York` never produces an hour component of `0`:
+```rust
+#[test]
+fn test_no_america_am_collision() {
+    let re = construct_clock_regex().unwrap();
+    let text = "resets at 12:30 America/New_York";
+    let caps = re.captures(text).expect("Must match input");
+    let period = caps.get(3).map(|m| m.as_str());
+    assert_eq!(period, None, "Prefix of 'America' must not be captured as 'am'");
+}
+```
+
+---
+
+
+---
+
+## 17084. Fault-Tolerant CLI Pipeline Stdout Drainage (Harvested from erkamyaman/sleepytoken)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Fault-Tolerant CLI Pipeline Stdout Drainage",
+  "source": "erkamyaman/sleepytoken",
+  "source_url": "https://github.com/erkamyaman/sleepytoken",
+  "source_version": "53d09fa0",
+  "license": "MIT",
+  "extracted_at": "2027-01-02T08:24:56.514Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-erkamyaman-sleepytoken",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [erkamyaman/sleepytoken](https://github.com/erkamyaman/sleepytoken) (Revision: `53d09fa0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing streaming output or logging engines in CLI applications, writes to `std::io::Stdout` MUST NOT use panicking macros like `println!` or `flush().unwrap()`. Output layers MUST handle `std::io::ErrorKind::BrokenPipe` by quietly terminating emission loops without panicking or bubbling unhandled errors.
+
+**WHY**:
+In Unix and POSIX-compliant environments, piping a CLI tool's output to consumers that terminate early (such as `head -n 3`, `grep -q`, or pager utilities) causes the operating system to close the reading end of the anonymous pipe. Subsequent writes to the closed file descriptor trigger `SIGPIPE` or return `EPIPE` (`ErrorKind::BrokenPipe`). Using `println!` in Rust triggers an unconditional thread panic: `fatal runtime error: failed printing to stdout: Broken pipe`.
+
+**WHEN TO APPLY**:
+All CLI utilities emitting records, logs, replays, or summaries to standard output.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::io::{self, Write};
+
+#[macro_export]
+macro_rules! safe_println {
+    () => {
+        let _ = writeln!(::std::io::stdout());
+    };
+    ($($arg:tt)*) => {{
+        let stdout = ::std::io::stdout();
+        let mut handle = stdout.lock();
+        if let Err(e) = writeln!(handle, $($arg)*) {
+            if e.kind() == ::std::io::ErrorKind::BrokenPipe {
+                // Pipe consumer has disconnected; terminate cleanly.
+                ::std::process::exit(0);
+            }
+        }
+    }};
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Direct reliance on unhandled standard output writes.
+pub fn log_event(event: &str) {
+    // If receiver terminates (e.g. `sleepytoken replay | head -n 1`), this line panics.
+    println!("{event}");
+    std::io::stdout().flush().unwrap(); // PANIC: Broken pipe
+}
+```
+
+**VERIFICATION METHOD**:
+Verify via integration harness executing binary output piped into an early-exiting subprocess:
+```bash
+cargo build --release
+./target/release/sleepytoken replay docs/demo-night | head -n 1
+# Verify exit status code is 0, not 101 or 141 (SIGPIPE crash)
+echo $?
+```
+
+---

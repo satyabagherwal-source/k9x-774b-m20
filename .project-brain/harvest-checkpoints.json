@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T08:00:41.270Z",
+  "last_updated": "2027-01-02T08:28:09.322Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -22807,14 +22807,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4",
-      "content_hash": "500421555bd12136b690576cdba325b5c717814374e6f846e43d0d8ea0d8f0a7",
-      "verified_at": "2026-12-18T14:29:12.570Z",
+      "content_hash": "6812a9d0b40fb9b0276f86cdfd672d62286b2b1636d8d3d96757cb7669a9d658",
+      "verified_at": "2027-01-02T08:28:09.321Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T14:29:12.570Z"
+      "last_updated": "2027-01-02T08:28:09.321Z"
     },
     "meta-models/Muse-Glimmer-1.5-30B": {
       "repository": "meta-models/Muse-Glimmer-1.5-30B",
@@ -23992,14 +23992,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-erkamyaman-sleepytoken",
-      "content_hash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
-      "verified_at": "2026-12-31T08:51:05.859Z",
+      "content_hash": "9241d31cc93aeb2c574b50f2d119b583d44b96a9e39cd469586c35523ea588f0",
+      "verified_at": "2027-01-02T08:24:57.926Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T08:51:05.859Z"
+      "last_updated": "2027-01-02T08:24:57.926Z"
     },
     "fish2018/pansou": {
       "repository": "fish2018/pansou",
