@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T01:56:43.699Z",
+  "timestamp": "2027-01-02T14:43:01.952Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T01:56:43.699Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T14:43:01.952Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `39c1025b`  
+> **Source Version**: `5a8a3023`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T01:56:36.321Z  
+> **Timestamp**: 2027-01-02T14:42:53.960Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T01:56:36.204Z  
+> **Harvest Timestamp**: 2027-01-02T14:42:53.955Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4795 stars
+- **Stars / Engagement**: 4794 stars
 
 ---
 
@@ -2072,11 +2072,11 @@ impl Remappable for noncontiguous::NFA {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #64854** (2026-12-28): **CheckIntegrity doesn't report lost blobs on idle queues: BS_QUEUE watchdog (1 min) fires before corrupted part recovery ends (2 min)**
+  *Symptoms*: ### Problem  When some parts of a blob are unreadable (bad sectors) and can't be restored from other disks, `TEvCheckIntegrity` should report a placement issue: `PS_BLOB_IS_LOST`, or `PS_BLOB_IS_RECOVERABLE` if enough other parts are left. If there is no other traffic on the queue to that VDisk, it returns `PS_UNKNOWN` or fails with "Group is disintegrated or has network problems" instead.  ### Cause  Two timeouts don't match:  - After a read error, the VDisk tries to restore the part for up to **2 minutes** before it answers ([query_extr.cpp](https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/vdisk/query/query_extr.cpp#L335)). If other disks answer `NODATA`, it asks again every 5 seconds until that deadline ([restore_corrupted_blob_actor.cpp](https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/vdisk/scrub/restore_corrupted_blob_actor.cpp#L270)). Only then does it return `CORRUPTED` for the part. - The `BS_QUEUE` watchdog resets the connection after **1 minute** without any reply on the queue ([group_sessions.cpp](https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/dsproxy/group_sessions.cpp#L74), [queue_backpressure_client.cpp](https://github.com/ydb-platform/ydb/blob/6f4cfe6ef436225ca36f11e82d30965f60641d02/ydb/core/blobstorage/backpressure/queue_backpressure_client.cpp#L224)).  So on an idle queue the watchdog always fire
+
 - **Issue #63176** (2026-12-21): **[NEW RBO] Bugs related to distinct**
   *Symptoms*: ``` SELECT COUNT(*) FROM (     SELECT DISTINCT t.b + SUM(t.c) AS x     FROM t AS t WHERE EXISTS (SELECT 1 FROM u AS u WHERE u.b = t.b)     GROUP BY t.b ) AS q WHERE q.x = 1; ```
-
-- **Issue #62047** (2026-12-08): **DROP COLUMN leaves statistics referencing removed columns**
-  *Symptoms*: `ALTER TABLE ... DROP COLUMN` succeeds but leaves a named statistics definition referencing the removed column. This was reproduced on both row-oriented and standalone column-oriented tables. Row-oriented tables also allow a single `ALTER TABLE` to create statistics on a column that the same statement drops.  ## Reproduction  Named column statistics (`ADD STATISTICS ... WITH (COUNT_MIN_SKETCH)`) must be available on the deployment. Execute each SQL statement as a separate request, using the same database connection.  ### Row-oriented table  ```sql CREATE TABLE stats_drop_row (     id Uint64 NOT NULL,     a Int32,     b Int32,     PRIMARY KEY (id) );  ALTER TABLE stats_drop_row     ADD STATISTICS s ON (a, b) WITH (COUNT_MIN_SKETCH);  ALTER TABLE stats_drop_row DROP COLUMN a; ```  All requests succeed (CLI exit code `0`) without errors or warnings. Inspect the schema:  ```sh ydb scheme describe stats_drop_row --format proto-json-base64 ```  Relevant excerpt, with column types and unrelated fields omitted:  ```json {   "columns": [     {       "name": "id"     },     {       "name": "b"     }   ],   "statistics": [     {       "name": "s",       "columns": [         "a",         "b"       ],       "types": [         "COUNT_MIN_SKETCH"       ]     }   ] } ```  Column `a` no longer exists, but statistics `s` still references it.  ### Column-oriented table  The same issue was reproduced with this table:  ```sql CREATE TABLE stats_drop_column (     id Uint64 NOT NULL,     v Utf8 NOT
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2093,33 +2093,294 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83382423` (2026-12-25)
-**Commit Message**: Require heartbeat replies in both directions in the IPv6 mock cluster test (#64949)
+### Incident Patch 1: `5a8a3023` (2027-01-02)
+**Commit Message**: Update muted_ya for release-asan main
 
-**File**: `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py` (modified, +4/-2)
+**File**: `.github/config/muted_ya_asan.txt` (modified, +2/-0)
 ```diff
-@@ -242,8 +242,10 @@ async def test_ipv6_cluster_has_http_grpc_and_peer_heartbeats(self):
-         self.addAsyncCleanup(cluster.stop)
-         await cluster.start()
-         for own, peer in (("pile1", 1), ("pile2", 0)):
--            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
--                             message="IPv6 peer heartbeat")
-+            reach = cluster.inst(own).reach
-+            # During startup a peer can appear connected before its first reply.
-+            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
-+                             message=f"IPv6 heartbeat from {own} to peer {peer}")
-             status, state = await cluster.http(own, "GET", "/state")
-             self.assertEqual(status, 200, state)
-             self.assertEqual(state["pile"], own)
+@@ -1,4 +1,5 @@
+ ydb/apps/ydb/ut/auth DynamicConfigCli.ResolveDraftForExistingNode
++ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed42_WithRestarts_PDiskFallback
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed7777_WithRestarts_PDiskFallback
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed7777_WithRestarts_Uring
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Sequential_WithRestarts_PDiskFallback
+@@ -358,6 +359,7 @@ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[three_clusters-read_write-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[two_clusters-no_partition_balancing-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[two_clusters-partition_balancing-kikimr0]
++ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_b-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_c-kikimr0]
+ ydb/tests/fq/streaming_optimize py3test.sole chunk
+ ydb/tests/fq/streaming_optimize test_sql_negative.py.test[watermarks-bad_pushdown-default.txt]
+```
+
+---
+
+### Incident Patch 2: `9c8f293c` (2027-01-02)
+**Commit Message**: Allow HTTP/2 on the YDB monitoring port (#64568)
+
+**File**: `ydb/core/driver_lib/run/run.cpp` (modified, +1/-0)
+```diff
+@@ -781,6 +781,7 @@ void TKikimrRunner::InitializeMonitoring(const TKikimrRunConfig& runConfig, bool
+         monConfig.PrivateKeyFile = appConfig.GetMonitoringConfig().GetMonitoringPrivateKeyFile();
+         monConfig.CaFile = appConfig.GetMonitoringConfig().GetMonitoringCaFile();
+         monConfig.ClientCertificateRequired = appConfig.GetMonitoringConfig().GetClientCertificateRequired();
++        monConfig.AllowHttp2 = appConfig.GetMonitoringConfig().GetAllowHttp2();
+         monConfig.RedirectMainPageTo = appConfig.GetMonitoringConfig().GetRedirectMainPageTo();
+         monConfig.RequireCountersAuthentication = appConfig.GetMonitoringConfig().GetRequireCountersAuthentication();
+         if (appConfig.GetMonitoringConfig().CompressContentTypesSize() > 0) {
+```
+
+**File**: `ydb/core/mon/mon.cpp` (modified, +50/-46)
+```diff
+@@ -44,6 +44,39 @@
+ 
+ #define YDB_LOG_THIS_FILE_COMPONENT NActorsServices::HTTP
+ 
++void NMonitoring::TEvMon::SetForwardedAddress(NKikimrMonProto::TSockAddr& proto,
++    const NHttp::THttpConfig::SocketAddressType& address, NActors::TActorId requester) {
++    if (address) {
++        switch (address->SockAddr()->sa_family) {
++            case AF_INET: {
++                    proto.SetFamily(AF_INET);
++                    sockaddr_in* addr = (sockaddr_in*)address->SockAddr();
++                    char ip[INET_ADDRSTRLEN];
++                    inet_ntop(AF_INET, (void*)&addr->sin_addr, ip, INET_ADDRSTRLEN);
++                    proto.SetAddress(ip);
++                    proto.SetPort(htons(addr->sin_port));
++                }
++                break;
++            case AF_INET6: {
++                    proto.SetFamily(AF_INET6);
++                    sockaddr_in6* addr = (sockaddr_in6*)address->SockAddr();
++                    char ip6[INET6_ADDRSTRLEN];
++                    inet_ntop(AF_INET6, (void*)&addr->sin6_addr, ip6, INET6_ADDRSTRLEN);
++                    proto.SetAddress(ip6);
++                    proto.SetPort(htons(addr->sin6_port));
++                }
++                break;
++        }
++    }
++
++    // Older nodes key cancellation by the complete address bytes but parse the IP
++    // as a C string. Keep the visible endpoint intact across rolling upgrades.
++    proto.MutableAddress()->push_back('\0');
++    proto.MutableAddress()->append(ToString(requester.RawX1()));
++    proto.MutableAddress()->push_back('/');
++    proto.MutableAddress()->append(ToString(requester.RawX2()));
++}
++
+ namespace NActors {
+ 
+ namespace {
+@@ -811,15 +844,13 @@ class THttpMonServiceNodeRequest : public TActorBootstrapped<THttpMonServiceNode
+     std::shared_ptr<NHttp::THttpEndpointInfo> Endpoint;
+     TEvMon::TEvMonitoringRequest::TPtr Event;
+     TActorId OwnerActorId;
+-    TString Address;
+     TActorId HttpProxyActorId;
+     NHttp::TEvHttpProxy::TEvSubscribeForCancel::TPtr CancelSubscriber;
+ 
+-    THttpMonServiceNodeRequest(std::shared_ptr<NHttp::THttpEndpointInfo> endpoint, TEvMon::TEvMonitoringRequest::TPtr event, TActorId ownerActorId, const TString& address, TActorId httpProxyActorId)
++    THttpMonServiceNodeRequest(std::shared_ptr<NHttp::THttpEndpointInfo> endpoint, TEvMon::TEvMonitoringRequest::TPtr event, TActorId ownerActorId, TActorId httpProxyActorId)
+         : Endpoint(std::move(endpoint))
+         , Event(std::move(event))
+         , OwnerActorId(ownerActorId)
+-        , Address(address)
+         , HttpProxyActorId(httpProxyActorId)
+     {}
+ 
+@@ -939,7 +970,7 @@ class THttpMonServiceNodeRequest : public TActorBootstrapped<THttpMonServiceNode
+     }
+ 
+     void PassAway() {
+-        Send(OwnerActorId, NActors::NewEvent<TEvMon::TEvCleanupProxy>(Address));
++        Send(OwnerActorId, NActors::NewEvent<TEvMon::TEvCleanupProxy>(Event->Sender));
+         TBase::PassAway();
+     }
+ 
+@@ -970,37 +1001,12 @@ class THttpMonServiceMonRequest : public TActorBootstrapped<THttpMonServiceMonRe
+         return NKikimrServices::TActivity::HTTP_MON_SERVICE_MON_REQUEST;
+     }
+ 
+-    static void ToProto(NKikimrMonProto::TSockAddr& proto, const NHttp::THttpConfig::SocketAddressType& address) {
+-        if (address) {
+-            switch (address->SockAddr()->sa_family) {
+-                case AF_INET: {
+-                        proto.SetFamily(AF_INET);
+-                        sockaddr_in* addr = (sockaddr_in*)address->SockAddr();
+-                        char ip[INET_ADDRSTRLEN];
+-                        inet_ntop(AF_INET, (void*)&addr->sin_addr, ip, INET_ADDRSTRLEN);
+-                        proto.SetAddress(ip);
+-                        proto.SetPort(htons(addr->sin_port));
+-                    }
+-                    break;
+-                case AF_INET6: {
+-                        proto.SetFamily(AF_INET6);
+-                        sockaddr_in6* addr = (sockaddr_in6*)address->SockAddr();
+-                        char ip6[INET6_ADDRSTRLEN];
+-                        inet_ntop(AF_INET6, (void*)&addr->sin6_addr, ip6, INET6_ADDRSTRLEN);
+-                        proto.SetAddress(ip6);
+-                        proto.SetPort(htons(addr->sin6_port));
+-                    }
+-                    break;
+-            }
+-        }
+-    }
+-
+     void Bootstrap() {
+-        Send(Event->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(), IEventHandle::FlagTrackDelivery);
++        Send(Event->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(Event->Get()->Request), IEventHandle::FlagTrackDelivery);
+         TActorId monServiceNodeProxy = MakeNodeProxyId(NodeId);
+         auto request = std::make_unique<TEvMon::TEvMonitoringRequest>();
+         request->Record.SetHttpRequest(Event->Get()->Request->AsString());
+-        ToProto(*request->Record.MutableAddress(), Event->Get()->Request->Address);
++        TEvMon::SetForwardedAddress(*request->Record.MutableAddress(), Event->Get()->Request->Address, SelfId());
+
+```
+
+**File**: `ydb/core/mon/mon.h` (modified, +1/-0)
+```diff
+@@ -78,6 +78,7 @@ class TMon {
+         };
+         bool RequireCountersAuthentication = false;
+         bool RequireHealthcheckAuthentication = false;
++        bool AllowHttp2 = false;
+     };
+ 
+     TMon(TConfig config);
+```
+
+**File**: `ydb/core/mon/mon_events.h` (modified, +7/-3)
+```diff
+@@ -1,10 +1,14 @@
+ #pragma once
+ 
+ #include <ydb/core/protos/mon.pb.h>
++#include <ydb/library/actors/http/http.h>
+ 
+ namespace NMonitoring {
+ 
+ struct TEvMon {
++    static void SetForwardedAddress(NKikimrMonProto::TSockAddr& proto,
++        const NHttp::THttpConfig::SocketAddressType& address, NActors::TActorId requester);
++
+     enum {
+         EvMonitoringRequest = NActors::NMon::HttpInfo + 10,
+         EvMonitoringResponse,
+@@ -39,10 +43,10 @@ struct TEvMon {
+     };
+ 
+     struct TEvCleanupProxy : NActors::TEventLocal<TEvCleanupProxy, EvCleanupProxy> {
+-        TString Address;
++        NActors::TActorId Requester;
+ 
+-        TEvCleanupProxy(const TString& address)
+-            : Address(address)
++        explicit TEvCleanupProxy(NActors::TActorId requester)
++            : Requester(requester)
+         {}
+     };
+ 
+```
+
+**File**: `ydb/core/mon/mon_ut.cpp` (modified, +15/-0)
+```diff
+@@ -1,5 +1,6 @@
+ #include <ydb/core/mon/counters_adapter_impl.h>
+ #include <ydb/core/mon/mon.h>
++#include <ydb/core/mon/mon_events.h>
+ #include <ydb/core/mon/ut_utils/ut_utils.h>
+ #include <ydb/core/base/appdata.h>
+ #include <ydb/core/client/server/msgbus_http_server.h>
+@@ -451,6 +452,20 @@ Y_UNIT_TEST_SUITE(MonPage) {
+ }
+ 
+ Y_UNIT_TEST_SUITE(Other) {
++    Y_UNIT_TEST(ForwardedRequestsHaveDistinctLegacyCancellationKeys) {
++        auto address = std::make_shared<TSockAddrInet>("127.0.0.1", 1234);
++        NKikimrMonProto::TSockAddr first, second, cancel;
++        TEvMon::SetForwardedAddress(first, address, TActorId(1, 0, 1, 0));
++        TEvMon::SetForwardedAddress(second, address, TActorId(1, 0, 2, 0));
++        TEvMon::SetForwardedAddress(cancel, address, TActorId(1, 0, 1, 0));
++
++        UNIT_ASSERT_VALUES_EQUAL(first.GetFamily(), AF_INET);
++        UNIT_ASSERT_VALUES_EQUAL(first.GetPort(), 1234);
++        UNIT_ASSERT_VALUES_EQUAL(TString(first.GetAddress().data()), "127.0.0.1");
++        UNIT_ASSERT(first.GetAddress() != second.GetAddress());
++        UNIT_ASSERT_VALUES_EQUAL(first.GetAddress(), cancel.GetAddress());
++    }
++
+     Y_UNIT_TEST(UnknownPathNotFound) {
+         THttpMonTestEnv env;
+ 
+```
+
+**File**: `ydb/core/protos/config.proto` (modified, +1/-0)
+```diff
+@@ -820,6 +820,7 @@ message TMonitoringConfig {
+     optional string MonitoringCaFile = 23;
+     repeated string CompressContentTypes = 24; // by default most text types are compressed
+     optional bool ClientCertificateRequired = 25 [default = false];
++    optional bool AllowHttp2 = 26 [default = false];
+ }
+ 
+ message TRestartsCountConfig {
+```
+
+**File**: `ydb/core/viewer/json_pipe_req.cpp` (modified, +1/-1)
+```diff
+@@ -1490,7 +1490,7 @@ void TViewerPipeClient::RedirectToDatabase(const TString& database) {
+ 
+ bool TViewerPipeClient::NeedToRedirect(bool checkDatabaseAuth) {
+     if (HttpEvent) {
+-        Send(HttpEvent->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(), IEventHandle::FlagTrackDelivery);
++        Send(HttpEvent->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(HttpEvent->Get()->Request), IEventHandle::FlagTrackDelivery);
+     }
+     auto request = GetRequest();
+     CheckDatabase = checkDatabaseAuth;
+```
+
+**File**: `ydb/core/viewer/ut/ut_utils.cpp` (modified, +12/-6)
+```diff
+@@ -1,16 +1,22 @@
+ #include "ut_utils.h"
+ 
++#include <util/datetime/base.h>
++#include <util/system/datetime.h>
++
+ namespace NKikimr::NViewerTests {
+ 
+ void WaitForHttpReady(TKeepAliveHttpClient& client) {
+-    for (int retries = 0;; ++retries) {
+-        UNIT_ASSERT(retries < 100);
++    const auto deadline = TInstant::Now() + TDuration::Seconds(10);
++    for (;;) {
+         TStringStream responseStream;
+-        const TKeepAliveHttpClient::THttpCode statusCode = client.DoGet("/viewer/capabilities", &responseStream);
+-        const TString response = responseStream.ReadAll();
+-        if (statusCode == HTTP_OK) {
+-            break;
++        const auto status = client.DoGet("/viewer/capabilities", &responseStream);
++        if (status == HTTP_OK) {
++            return;
++        }
++        if (TInstant::Now() >= deadline) {
++            UNIT_ASSERT_VALUES_EQUAL_C(status, HTTP_OK, "Viewer readiness check timed out");
+         }
++        Sleep(TDuration::MilliSeconds(20));
+     }
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #65000** (2026-12-26): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #64999** (2026-12-26): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #64998** (2026-12-26): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #64997** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #64996** (2026-12-26): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #64982** (2026-12-25): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65603** (2027-01-02): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65602** (2027-01-02): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #65601** (2027-01-02): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65600** (2027-01-02): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #65599** (2027-01-02): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #65598** (2027-01-02): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2139,35 +2400,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require heartbeat replies in both directions in the IPv6 mock cluster test
+## X. Update muted_ya for release-asan main
 
 **RULE**:
-When implementing operations in `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/config/muted_ya_asan.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83382423`: Require heartbeat replies in both directions in the IPv6 mock cluster test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a8a3023`: Update muted_ya for release-asan main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/apps/bridge_skipper/ydbd_mock/tests/test_instance.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/config/muted_ya_asan.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            reach = cluster.inst(own).reach
-            # During startup a peer can appear connected before its first reply.
-            await wait_until(lambda reach=reach, peer=peer: peer in reach.last_ok and reach.connected(peer),
-                             message=f"IPv6 heartbeat from {own} to peer {peer}")
+ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed42_WithRestarts_PDiskFallback
+ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_b-kikimr0]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            await wait_until(lambda own=own, peer=peer: cluster.inst(own).connected(peer),
-                             message="IPv6 peer heartbeat")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83382423` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a8a3023` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

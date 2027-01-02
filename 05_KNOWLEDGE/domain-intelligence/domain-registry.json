@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T14:26:16.541Z",
+  "last_updated": "2027-01-02T14:43:04.872Z",
   "total_records": 5248,
   "domains": {
     "A": {
@@ -30235,8 +30235,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "06b8bdaa5a191028f34748887b7cdb8fad40b47ecb2de3e4fd87b9fb0338e25e",
-      "created_at": "2027-01-02T05:10:43.988Z"
+      "content_hash": "8c4a65028fdd4d6db65262ab6b9cd609c5a7bdf8fd893e5a724939440f9514b3",
+      "created_at": "2027-01-02T14:43:04.872Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -43757,8 +43757,8 @@
       "title": "Architecture Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-architecture-intelligence-ydb-platform-ydb-core-invariants.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "48108f635af768f84877d443b9347861ba27b7271594f014f98c5c26e6ff284c",
-      "created_at": "2026-12-30T15:44:52.639Z"
+      "content_hash": "6871084599657f25ac645a38984d6a6a7deb98f043b411427dfff4db6c673fd4",
+      "created_at": "2027-01-02T14:42:56.778Z"
     },
     "DOM-I-B48272D1": {
       "record_id": "DOM-I-B48272D1",
@@ -43800,8 +43800,8 @@
       "title": "Architecture Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-learnings-architecture-intelligence-ydb-platform-ydb-learnings-.md",
       "repository": "ydb-platform-ydb-learnings",
-      "content_hash": "02b85264457166b4cb78ef6b6f8e13571faebdaf2acbf084e5fdd7383bc8420c",
-      "created_at": "2026-12-26T01:56:44.409Z"
+      "content_hash": "a0238dd1ae1f49c5a4e05537e6cd5b8f80b74cfec475abdac16c816237a0800b",
+      "created_at": "2027-01-02T14:43:02.542Z"
     },
     "domain_intelligence-product-intelligence-kube-rs-kube-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-kube-rs-kube-core-invariants",
@@ -84445,8 +84445,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-research-knowledge-intelligence.md",
       "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
-      "content_hash": "35e54988a8bc8ade2a74066954ec7aa23790211e66580f7b82d62b2570a4db1c",
-      "created_at": "2026-12-22T15:40:44.893Z"
+      "content_hash": "1b43a71f7bf5c07e626b1372bbff424eeb29ec3df7ed0444e0fdb2d13f2d4257",
+      "created_at": "2027-01-02T14:42:39.711Z"
     },
     "domain_intelligence-architecture-intelligence-fission-fission-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fission-fission-core-invariants",
@@ -84463,8 +84463,8 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings",
-      "content_hash": "147ba0a64b0252b26128423589b83e75ad673245a84b98b0bd122cf532de07d9",
-      "created_at": "2026-12-22T15:41:01.845Z"
+      "content_hash": "444ceea06ec325e0fd341e5830576d1d91730412ca7c487d57a1103073371865",
+      "created_at": "2027-01-02T14:43:00.800Z"
     },
     "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants",

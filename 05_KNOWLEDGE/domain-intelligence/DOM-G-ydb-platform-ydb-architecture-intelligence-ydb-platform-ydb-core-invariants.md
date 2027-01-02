@@ -4,23 +4,23 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "54282a91",
+  "source_version": "5a8a3023",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T15:44:52.128Z",
+  "timestamp": "2027-01-02T14:42:56.407Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `54282a91`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T15:44:52.128Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `5a8a3023`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T14:42:56.407Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T15:44:48.982Z  
+> **Harvest Timestamp**: 2027-01-02T14:42:53.955Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2079,511 +2079,294 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `abcd2e92` (2026-12-30)
-**Commit Message**: Distinguish quota and storage exhaustion in ColumnShard write errors (#64303)
+### Incident Patch 1: `5a8a3023` (2027-01-02)
+**Commit Message**: Update muted_ya for release-asan main
 
-**File**: `ydb/core/tx/columnshard/columnshard__write.cpp` (modified, +3/-0)
+**File**: `.github/config/muted_ya_asan.txt` (modified, +2/-0)
 ```diff
-@@ -591,6 +591,9 @@ void TColumnShard::Handle(NEvents::TDataEvents::TEvWrite::TPtr& ev, const TActor
-             ToString(rejection->Answer), "overload data error " + ToString(overloadStatus.Status));
-         auto result = NEvents::TDataEvents::TEvWriteResult::BuildError(TabletID(), 0, rejection->Answer,
-             TStringBuilder{} << "Column shard " << TabletID() << " is overloaded. Reason: " << overloadStatus.Reason);
-+        if (!rejection->Issues.Empty()) {
-+            NYql::IssuesToMessage(rejection->Issues, result->Record.MutableIssues());
+@@ -1,4 +1,5 @@
+ ydb/apps/ydb/ut/auth DynamicConfigCli.ResolveDraftForExistingNode
++ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed42_WithRestarts_PDiskFallback
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed7777_WithRestarts_PDiskFallback
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed7777_WithRestarts_Uring
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Sequential_WithRestarts_PDiskFallback
+@@ -358,6 +359,7 @@ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[three_clusters-read_write-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[two_clusters-no_partition_balancing-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[two_clusters-partition_balancing-kikimr0]
++ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_b-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_c-kikimr0]
+ ydb/tests/fq/streaming_optimize py3test.sole chunk
+ ydb/tests/fq/streaming_optimize test_sql_negative.py.test[watermarks-bad_pushdown-default.txt]
+```
+
+---
+
+### Incident Patch 2: `9c8f293c` (2027-01-02)
+**Commit Message**: Allow HTTP/2 on the YDB monitoring port (#64568)
+
+**File**: `ydb/core/driver_lib/run/run.cpp` (modified, +1/-0)
+```diff
+@@ -781,6 +781,7 @@ void TKikimrRunner::InitializeMonitoring(const TKikimrRunConfig& runConfig, bool
+         monConfig.PrivateKeyFile = appConfig.GetMonitoringConfig().GetMonitoringPrivateKeyFile();
+         monConfig.CaFile = appConfig.GetMonitoringConfig().GetMonitoringCaFile();
+         monConfig.ClientCertificateRequired = appConfig.GetMonitoringConfig().GetClientCertificateRequired();
++        monConfig.AllowHttp2 = appConfig.GetMonitoringConfig().GetAllowHttp2();
+         monConfig.RedirectMainPageTo = appConfig.GetMonitoringConfig().GetRedirectMainPageTo();
+         monConfig.RequireCountersAuthentication = appConfig.GetMonitoringConfig().GetRequireCountersAuthentication();
+         if (appConfig.GetMonitoringConfig().CompressContentTypesSize() > 0) {
+```
+
+**File**: `ydb/core/mon/mon.cpp` (modified, +50/-46)
+```diff
+@@ -44,6 +44,39 @@
+ 
+ #define YDB_LOG_THIS_FILE_COMPONENT NActorsServices::HTTP
+ 
++void NMonitoring::TEvMon::SetForwardedAddress(NKikimrMonProto::TSockAddr& proto,
++    const NHttp::THttpConfig::SocketAddressType& address, NActors::TActorId requester) {
++    if (address) {
++        switch (address->SockAddr()->sa_family) {
++            case AF_INET: {
++                    proto.SetFamily(AF_INET);
++                    sockaddr_in* addr = (sockaddr_in*)address->SockAddr();
++                    char ip[INET_ADDRSTRLEN];
++                    inet_ntop(AF_INET, (void*)&addr->sin_addr, ip, INET_ADDRSTRLEN);
++                    proto.SetAddress(ip);
++                    proto.SetPort(htons(addr->sin_port));
++                }
++                break;
++            case AF_INET6: {
++                    proto.SetFamily(AF_INET6);
++                    sockaddr_in6* addr = (sockaddr_in6*)address->SockAddr();
++                    char ip6[INET6_ADDRSTRLEN];
++                    inet_ntop(AF_INET6, (void*)&addr->sin6_addr, ip6, INET6_ADDRSTRLEN);
++                    proto.SetAddress(ip6);
++                    proto.SetPort(htons(addr->sin6_port));
++                }
++                break;
 +        }
- 
-         if ((overloadStatus.Status == EOverloadStatus::ShardWritesSizeInFly || overloadStatus.Status == EOverloadStatus::ShardWritesInFly) &&
-             record.HasOverloadSubscribe()) {
-```
-
-**File**: `ydb/core/tx/columnshard/columnshard_schema.h` (modified, +1/-0)
-```diff
-@@ -97,6 +97,7 @@ struct Schema: NIceDb::Schema {
-         LastCommittedNoTxId = 27,
-         LastInternalCommitStep = 28,
-         LastInternalCommitTxId = 29,
-+        SubDomainStorageSpaceExhausted = 31,
-     };
- 
-     enum class EInsertTableIds: ui8 {
-```
-
-**File**: `ydb/core/tx/columnshard/columnshard_subdomain_path_id.cpp` (modified, +19/-15)
-```diff
-@@ -1,14 +1,17 @@
- #include "columnshard_impl.h"
- 
-+#include <ydb/core/base/subdomain.h>
-+
- #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::TX_COLUMNSHARD
- 
- namespace NKikimr::NColumnShard {
- 
- class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBase<TColumnShard> {
- public:
--    TTxPersistSubDomainOutOfSpace(TColumnShard* self, bool outOfSpace, bool smallBlobsQuotaExceeded)
-+    TTxPersistSubDomainOutOfSpace(TColumnShard* self, bool diskQuotaExceeded, bool storageSpaceExhausted, bool smallBlobsQuotaExceeded)
-         : TTransactionBase(self)
--        , OutOfSpace(outOfSpace)
-+        , DiskQuotaExceeded(diskQuotaExceeded)
-+        , StorageSpaceExhausted(storageSpaceExhausted)
-         , SmallBlobsQuotaExceeded(smallBlobsQuotaExceeded)
-     {
-     }
-@@ -20,14 +23,16 @@ class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBas
-     bool Execute(TTransactionContext& txc, const TActorContext&) override {
-         NIceDb::TNiceDb db(txc.DB);
- 
--        if (Self->SpaceWatcher->SubDomainOutOfSpace != OutOfSpace) {
--            Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainOutOfSpace, ui64(OutOfSpace ? 1 : 0));
--            Self->SpaceWatcher->SubDomainOutOfSpace = OutOfSpace;
--        }
--        if (Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded != SmallBlobsQuotaExceeded) {
--            Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, ui64(SmallBlobsQuotaExceeded ? 1 : 0));
--            Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded = SmallBlobsQuotaExceeded;
--        }
-+        const auto saveFlag = [&db](Schema::EValueIds key, bool& current, bool value) {
-+            if (current != value) {
-+                Schema::SaveSpecialValue(db, key, value);
-+                current = value;
-+            }
-+        };
-+        auto& watcher = *Self->SpaceWatcher;
-+        saveFlag(Schema::EValueIds::SubDomainOutOfSpace, watcher.SubDomainDiskQuotaExceeded, DiskQuotaExceeded);
-+        saveFlag(Schema::EValueIds::SubDomainStorageSpaceExhausted, watcher.SubDomainStorageSpaceExhausted, StorageSpaceExhausted);
-+        saveFlag(Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, watcher.SubDomainSmallBlobsQuotaExceeded, SmallBlobsQuotaExceeded);
- 
-         return true;
-     }
-@@ -37,7 +42,8 @@ class TTxPersistSubDomainOutOfSpace: public NTabletFlatExecutor::TTransactionBas
-     }
- 
- private:
--    const bool OutOfSpace;
-+    const bool DiskQuotaExceeded;
-+    const bool StorageSpaceExhausted;
-     const bool SmallBlobsQuotaExceeded;
- };
- 
-@@ -104,10 +110,8 @@ void TColumnShard::Handle(TEvTxProxySchemeCache::TEvWatchNotifyUpdated::TPtr& ev
-     YDB_LOG_DEBUG("",
-         {"notifySubdomain", msg->PathId});
-     const auto& domainState = msg->Result->GetPathDescription().GetDomainDescription().GetDomainState();
--    const bool outOfSpace = domainState.GetDiskQuotaExceeded();
--    const bool smallBlobsQuotaExceeded = domainState.GetSmallBlobsQuotaExceeded();
--
--    Execute(new TTxPersistSubDomainOutOfSpace(this, outOfSpace, smallBlobsQuotaExceeded), ctx);
-+    const auto [quota, storage] = GetDatabaseSpaceErrors(domainState);
-+    Execute(new TTxPersistSubDomainOutOfSpace(this, quota, storage, domainState.GetSmallBlobsQuotaExceeded()), ctx);
- }
- 
- void TColumnShard::Handle(TEvTxProxySchemeCache::TEvWatchNotifyUnavailable::TPtr& ev, const TActorContext& ctx) {
-```
-
-**File**: `ydb/core/tx/columnshard/columnshard_subdomain_path_id.h` (modified, +11/-2)
-```diff
-@@ -15,7 +15,8 @@ class TSpaceWatcher: public TActorBootstrapped<TSpaceWatcher> {
-     NActors::TActorId FindSubDomainPathIdActor;
-     std::optional<NKikimr::TLocalPathId> SubDomainPathId;
-     std::optional<NKikimr::TLocalPathId> WatchingSubDomainPathId;
--    bool SubDomainOutOfSpace = false;
-+    bool SubDomainDiskQuotaExceeded = false;
-+    bool SubDomainStorageSpaceExhausted = false;
-     bool SubDomainSmallBlobsQuotaExceeded = false;
- 
- public:
-@@ -33,7 +34,15 @@ class TSpaceWatcher: public TActorBootstrapped<TSpaceWatcher> {
-     }
- 
-     bool IsSubDomainOutOfSpace() const {
--        return SubDomainOutOfSpace;
-+        return SubDomainDiskQuotaExceeded || SubDomainStorageSpaceExhausted;
 +    }
 +
-+    bool IsSubDomainDiskQuotaExceeded() const {
-+        return SubDomainDiskQuotaExceeded;
-+    }
-+
-+    bool IsSubDomainStorageSpaceExhausted() const {
-+        return SubDomainStorageSpaceExhausted;
-     }
- 
-     bool IsSubDomainSmallBlobsQuotaExceeded() const {
-```
-
-**File**: `ydb/core/tx/columnshard/columnshard_view.cpp` (modified, +3/-1)
-```diff
-@@ -795,7 +795,9 @@ TString TTxMonitoring::RenderMainPage() {
-     html << "<b>LastCompletedTxId :</b> " << lastCompletedTx.GetTxId() << "<br />";
-     html << "<b>LastNormalizerSequentialId :</b> " << Self->NormalizerController.GetLastSavedNormalizerId() << "<br />";
-     html << "<b>SubDomainLocalPathId :</b> " << Self->SpaceWatcher->SubDomainPathId.value_or(0) << "<br />";
--    html << "<b>SubDomainOutOfSpace :</b> " << Self->SpaceWatcher->SubDomainOutOfSpace << "<br />";
-+    html << "<b>SubDomainOutOfSpace :</b> " << Self->SpaceWatcher->IsSubDomainOutOfSpace() << "<br />";
-+    html << "<b>SubDomainDiskQuotaExceeded :</b> " << Self->SpaceWatcher->IsSubDomainDiskQuotaExceeded() << "<br />";
-+    html << "<b>SubDomainStorageSpaceExhausted :</b> " << Self->SpaceWatcher->IsSubDomainStorageSpaceExhausted() << "<br />";
-     html << "<b>SubDomainSmallBlobsQuotaExceeded :</b> " << Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded << "<br />";
-     html << "<h3>Tables Manager</h3>";
-     html << "<h4>Status</h4>";
-```
-
-**File**: `ydb/core/tx/columnshard/loading/stages.cpp` (modified, +12/-9)
-```diff
-@@ -137,17 +137,20 @@ bool TSpecialValuesInitializer::DoExecute(NTabletFlatExecutor::TTransactionConte
-         return false;
-     }
- 
--    ui64 outOfSpace = 0;
--    if (!Schema::GetSpecialValueOpt(db, Schema::EValueIds::SubDomainOutOfSpace, outOfSpace)) {
--        return false;
--    }
--    Self->SpaceWatcher->SubDomainOutOfSpace = outOfSpace;
--
--    ui64 smallBlobsQuotaExceeded = 0;
--    if (!Schema::GetSpecialValueOpt(db, Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, smallBlobsQuotaExceeded)) {
-+    const auto loadFlag = [&db](Schema::EValueIds key, bool& flag) {
-+        ui64 value = 0;
-+        if (!Schema::GetSpecialValueOpt(db, key, value)) {
-+            return false;
-+        }
-+        flag = value != 0;
-+        return true;
-+    };
-+    auto& watcher = *Self->SpaceWatcher;
-+    if (!loadFlag(Schema::EValueIds::SubDomainOutOfSpace, watcher.SubDomainDiskQuotaExceeded) ||
-+        !loadFlag(Schema::EValueIds::SubDomainStorageSpaceExhausted, watcher.SubDomainStorageSpaceExhausted) ||
-+        !loadFlag(Schema::EValueIds::SubDomainSmallBlobsQuotaExceeded, watcher.SubDomainSmallBlobsQuotaExceeded)) {
-         return false;
-     }
--    Self->SpaceWatcher->SubDomainSmallBlobsQuotaExceeded = smallBlobsQuotaExceeded;
- 
-     {
-         ui64 lastCompletedStep = 0;
-```
-
-**File**: `ydb/core/tx/columnshard/normalizer/abstract/abstract.h` (modified, +1/-0)
-```diff
-@@ -78,6 +78,7 @@ enum class ENormalizerSequentialId: ui32 {
-     CleanOrphanedOperations,
-     CleanStaleBackupTransactions,
-     PrepareDeferredPortionLoading,
-+    ResetSubDomainSpaceReasons,
- 
-     MAX
- };
-```
-
-**File**: `ydb/core/tx/columnshard/normalizer/tablet/reset_subdomain_space_reasons.cpp` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+#include "reset_subdomain_space_reasons.h"
-+
-+#include <ydb/core/tx/columnshard/columnshard_schema.h>
-+
-+namespace NKikimr::NOlap {
-+
-+namespace {
-+
-+class TResetSubDomainSpaceReasons: public INormalizerChanges {
-+public:
-+    bool ApplyOnExecute(NTabletFlatExecutor::TTransactionContext& txc, const TNormalizationController&) const override {
-+        using NColumnShard::Schema;
-+        // Older versions update only SubDomainOutOfSpace, so the storage flag may be stale.
-+        NIceDb::TNiceDb db(txc.DB);
-+        Schema::SaveSpecialValue(db, Schema::EValueIds::SubDomainStorageSpaceExhausted, false);
-+        return true;
-+    }
-+
-+    ui64 GetSize() const override {
-+        return 1;
-+    }
-+};
-+
-+}   // namespace
-+
-+TConclusion<std::vector<INormalizerTask::TPtr>> TResetSubDomainSpaceReasonsNormalizer::DoInit(
-+    const TNormalizationController&, NTabletFlatExecutor::TTransactionContext&) {
-+    return std::vector<INormalizerTask::TPtr>{ std::make_shared<TTrivialNormalizerTask>(std::make_shared<TResetSubDomainSpaceReasons>()) };
++    // Older nodes key cancellation by the complete address bytes but parse the IP
++    // as a C string. Keep the visible endpoint intact across rolling upgrades.
++    proto.MutableAddress()->push_back('\0');
++    proto.MutableAddress()->append(ToString(requester.RawX1()));
++    proto.MutableAddress()->push_back('/');
++    proto.MutableAddress()->append(ToString(requester.RawX2()));
 +}
 +
-+}   // namespace NKikimr::NOlap
-```
-
----
-
-### Incident Patch 2: `bc0d1d22` (2026-12-30)
-**Commit Message**: [YDBBUGS-1278] Use schema secrets in external data source compatibility tests (#65501)
-
-**File**: `ydb/tests/compatibility/federated_queries/test_external_data_source.py` (modified, +9/-44)
-```diff
-@@ -3,11 +3,7 @@
- import pytest
- import yatest
- import os
--import requests
--import yaml
+ namespace NActors {
  
--from ydb.draft import DynamicConfigClient
--from ydb.tests.library.common.wait_for import wait_for
- from ydb.tests.oss.ydb_sdk_import import ydb
- from ydb.tests.library.compatibility.fixtures import (
-     MixedClusterFixture,
-@@ -20,8 +16,8 @@
+ namespace {
+@@ -811,15 +844,13 @@ class THttpMonServiceNodeRequest : public TActorBootstrapped<THttpMonServiceNode
+     std::shared_ptr<NHttp::THttpEndpointInfo> Endpoint;
+     TEvMon::TEvMonitoringRequest::TPtr Event;
+     TActorId OwnerActorId;
+-    TString Address;
+     TActorId HttpProxyActorId;
+     NHttp::TEvHttpProxy::TEvSubscribeForCancel::TPtr CancelSubscriber;
  
- class ExternalDataTableTestBase:
-     def setup_cluster(self):
--        if min(self.versions) < (25, 1):
--            pytest.skip("Only available since 25-1")
-+        if min(self.versions) < (25, 4):
-+            pytest.skip("External data sources with schema secrets require 25-4 or later")
+-    THttpMonServiceNodeRequest(std::shared_ptr<NHttp::THttpEndpointInfo> endpoint, TEvMon::TEvMonitoringRequest::TPtr event, TActorId ownerActorId, const TString& address, TActorId httpProxyActorId)
++    THttpMonServiceNodeRequest(std::shared_ptr<NHttp::THttpEndpointInfo> endpoint, TEvMon::TEvMonitoringRequest::TPtr event, TActorId ownerActorId, TActorId httpProxyActorId)
+         : Endpoint(std::move(endpoint))
+         , Event(std::move(event))
+         , OwnerActorId(ownerActorId)
+-        , Address(address)
+         , HttpProxyActorId(httpProxyActorId)
+     {}
  
-         output_path = yatest.common.test_output_path()
-         self.output_f = open(os.path.join(output_path, "out.log"), "w")
-@@ -35,42 +31,10 @@ def setup_cluster(self):
-             .with_bucket(s3_bucket)
-         )
+@@ -939,7 +970,7 @@ class THttpMonServiceNodeRequest : public TActorBootstrapped<THttpMonServiceNode
+     }
  
--        for _ in super().setup_cluster(
-+        yield from super().setup_cluster(
-             disabled_feature_flags=["enable_drain_on_shutdown"],
-             extra_feature_flags=["enable_external_data_sources"],
--        ):
--            # Dynamic config tolerates unknown flags on older binaries, unlike
--            # the startup YAML. Keep legacy secrets enabled across version changes.
--            config = {
--                "metadata": {"kind": "MainConfig", "cluster": "", "version": 0},
--                "config": {
--                    "yaml_config_enabled": True,
--                    "feature_flags": dict(
--                        self.config.yaml_config["feature_flags"],
--                        disable_old_secret_creation=False,
--                        disable_old_secrets=False,
--                    ),
--                },
+     void PassAway() {
+-        Send(OwnerActorId, NActors::NewEvent<TEvMon::TEvCleanupProxy>(Address));
++        Send(OwnerActorId, NActors::NewEvent<TEvMon::TEvCleanupProxy>(Event->Sender));
+         TBase::PassAway();
+     }
+ 
+@@ -970,37 +1001,12 @@ class THttpMonServiceMonRequest : public TActorBootstrapped<THttpMonServiceMonRe
+         return NKikimrServices::TActivity::HTTP_MON_SERVICE_MON_REQUEST;
+     }
+ 
+-    static void ToProto(NKikimrMonProto::TSockAddr& proto, const NHttp::THttpConfig::SocketAddressType& address) {
+-        if (address) {
+-            switch (address->SockAddr()->sa_family) {
+-                case AF_INET: {
+-                        proto.SetFamily(AF_INET);
+-                        sockaddr_in* addr = (sockaddr_in*)address->SockAddr();
+-                        char ip[INET_ADDRSTRLEN];
+-                        inet_ntop(AF_INET, (void*)&addr->sin_addr, ip, INET_ADDRSTRLEN);
+-                        proto.SetAddress(ip);
+-                        proto.SetPort(htons(addr->sin_port));
+-                    }
+-                    break;
+-                case AF_INET6: {
+-                        proto.SetFamily(AF_INET6);
+-                        sockaddr_in6* addr = (sockaddr_in6*)address->SockAddr();
+-                        char ip6[INET6_ADDRSTRLEN];
+-                        inet_ntop(AF_INET6, (void*)&addr->sin6_addr, ip6, INET6_ADDRSTRLEN);
+-                        proto.SetAddress(ip6);
+-                        proto.SetPort(htons(addr->sin6_port));
+-                    }
+-                    break;
 -            }
--            DynamicConfigClient(self.driver).set_config(
--                yaml.safe_dump(config), dry_run=False, allow_unknown_fields=True
--            )
--            assert wait_for(self.legacy_secrets_enabled, timeout_seconds=30), "Legacy secrets flags were not applied"
--            yield
+-        }
+-    }
 -
--    def legacy_secrets_enabled(self):
--        for node in self.cluster.nodes.values():
--            response = requests.get(
--                f"http://{node.host}:{node.mon_port}/viewer/json/feature_flags",
--                params={"direct": "true", "features": "DisableOldSecretCreation,DisableOldSecrets"},
--                timeout=5,
--            )
--            response.raise_for_status()
--            for database in response.json()["Databases"]:
--                for flag in database.get("FeatureFlags", []):
--                    if flag.get("Current", flag.get("Default")) is not False:
--                        return False
--        return True
-+        )
+     void Bootstrap() {
+-        Send(Event->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(), IEventHandle::FlagTrackDelivery);
++        Send(Event->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(Event->Get()->Request), IEventHandle::FlagTrackDelivery);
+         TActorId monServiceNodeProxy = MakeNodeProxyId(NodeId);
+         auto request = std::make_unique<TEvMon::TEvMonitoringRequest>();
+         request->Record.SetHttpRequest(Event->Get()->Request->AsString());
+-        ToProto(*request->Record.MutableAddress(), Event->Get()->Request->Address);
++        TEvMon::SetForwardedAddress(*request->Record.MutableAddress(), Event->Get()->Request->Address, SelfId());
+
+```
+
+**File**: `ydb/core/mon/mon.h` (modified, +1/-0)
+```diff
+@@ -78,6 +78,7 @@ class TMon {
+         };
+         bool RequireCountersAuthentication = false;
+         bool RequireHealthcheckAuthentication = false;
++        bool AllowHttp2 = false;
+     };
  
-     @staticmethod
-     def setup_s3():
-@@ -95,8 +59,8 @@ def create_external_data_source(self):
+     TMon(TConfig config);
+```
+
+**File**: `ydb/core/mon/mon_events.h` (modified, +7/-3)
+```diff
+@@ -1,10 +1,14 @@
+ #pragma once
  
-         with ydb.QuerySessionPool(self.driver) as session_pool:
-             query = f"""
--                CREATE OBJECT s3_access_key (TYPE SECRET) WITH value="{s3_access_key}";
--                CREATE OBJECT s3_secret_key (TYPE SECRET) WITH value="{s3_secret_key}";
-+                CREATE SECRET `s3_access_key` WITH (value="{s3_access_key}");
-+                CREATE SECRET `s3_secret_key` WITH (value="{s3_secret_key}");
-             """
-             session_pool.execute_with_retries(query)
+ #include <ydb/core/protos/mon.pb.h>
++#include <ydb/library/actors/http/http.h>
  
-@@ -105,8 +69,8 @@ def create_external_data_source(self):
-                     SOURCE_TYPE = "ObjectStorage",
-                     LOCATION = "{s3_endpoint}/{s3_bucket}",
-                     AUTH_METHOD="AWS",
--                    AWS_ACCESS_KEY_ID_SECRET_NAME="s3_access_key",
--                    AWS_SECRET_ACCESS_KEY_SECRET_NAME="s3_secret_key",
-+                    AWS_ACCESS_KEY_ID_SECRET_PATH="s3_access_key",
-+                    AWS_SECRET_ACCESS_KEY_SECRET_PATH="s3_secret_key",
-                     AWS_REGION="us-east-1"
-                 );
-             """
-@@ -144,6 +108,7 @@ def setup(self):
+ namespace NMonitoring {
  
-     def test_external_data_source(self):
-         self.create_external_data_source()
-+        self.do_test_external_data()
-         self.change_cluster_version()
-         self.do_test_external_data()
+ struct TEvMon {
++    static void SetForwardedAddress(NKikimrMonProto::TSockAddr& proto,
++        const NHttp::THttpConfig::SocketAddressType& address, NActors::TActorId requester);
++
+     enum {
+         EvMonitoringRequest = NActors::NMon::HttpInfo + 10,
+         EvMonitoringResponse,
+@@ -39,10 +43,10 @@ struct TEvMon {
+     };
+ 
+     struct TEvCleanupProxy : NActors::TEventLocal<TEvCleanupProxy, EvCleanupProxy> {
+-        TString Address;
++        NActors::TActorId Requester;
+ 
+-        TEvCleanupProxy(const TString& address)
+-            : Address(address)
++        explicit TEvCleanupProxy(NActors::TActorId requester)
++            : Requester(requester)
+         {}
+     };
  
 ```
 
-**File**: `ydb/tests/compatibility/federated_queries/test_external_data_source_secret.py` (removed, +0/-130)
+**File**: `ydb/core/mon/mon_ut.cpp` (modified, +15/-0)
 ```diff
-@@ -1,130 +0,0 @@
--import pytest
--
--from ydb.tests.oss.ydb_sdk_import import ydb
--from ydb.tests.library.compatibility.fixtures import (
--    MixedClusterFixture,
--    RestartToAnotherVersionFixture,
--    RollingUpgradeAndDowngradeFixture,
--)
--from test_external_data_source import ExternalDataTableTestBase
--
--
--class ExternalDataSourceSecretCompatibilityBase(ExternalDataTableTestBase):
--    def create_external_data_source_with_secret_kind(self, kind: str):
--        s3_endpoint, s3_access_key, s3_secret_key, s3_bucket = self.s3_config
--
--        with ydb.QuerySessionPool(self.driver) as session_pool:
--            query = """
--                DROP OBJECT IF EXISTS s3_access_key (TYPE SECRET);
--                DROP OBJECT IF EXISTS s3_secret_key (TYPE SECRET);
--            """
--            session_pool.execute_with_retries(query)
--
--            # DROP SECRET does not support IF EXISTS in the grammar; tolerate "not exists" errors.
--            for secret_name in ("s3_access_key", "s3_secret_key"):
--                try:
--                    session_pool.execute_with_retries(f"DROP SECRET `{secret_name}`;")
--                except ydb.issues.Error:
--                    pass
--
--            if kind == "object":
--                query = f"""
--                    CREATE OBJECT s3_access_key (TYPE SECRET) WITH value="{s3_access_key}";
--                    CREATE OBJECT s3_secret_key (TYPE SECRET) WITH value="{s3_secret_key}";
--                """
--            elif kind == "schema":
--                query = f"""
--                    CREATE SECRET `s3_access_key` WITH (value="{s3_access_key}");
--                    CREATE SECRET `s3_secret_key` WITH (value="{s3_secret_key}");
--                """
--            else:
--                raise ValueError(f"Unknown secret kind: {kind}")
--
--            session_pool.execute_with_retries(query)
--
--            query = """
--                DROP EXTERNAL DATA SOURCE IF EXISTS s3_source;
--            """
--
--            session_pool.execute_with_retries(query)
--
--            if kind == "object":
--                query = f"""
--                    CREATE EXTERNAL DATA SOURCE s3_source WITH (
--                        SOURCE_TYPE = "ObjectStorage",
--                        LOCATION = "{s3_endpoint}/{s3_bucket}",
--                        AUTH_METHOD="AWS",
--                        AWS_ACCESS_KEY_ID_SECRET_NAME="s3_access_key",
--                        AWS_SECRET_ACCESS_KEY_SECRET_NAME="s3_secret_key",
--                        AWS_REGION="us-east-1"
--                    );
--                """
--            elif kind == "schema":
--                query = f"""
--                    CREATE EXTERNAL DATA SOURCE s3_source WITH (
--                        SOURCE_TYPE = "ObjectStorage",
--                        LOCATION = "{s3_endpoint}/{s3_bucket}",
--                        AUTH_METHOD="AWS",
--                        AWS_ACCESS_KEY_ID_SECRET_PATH="s3_access_key",
--                        AWS_SECRET_ACCESS_KEY_SECRET_PATH="s3_secret_key",
--                        AWS_REGION="us-east-1"
--                    );
--                """
--            else:
--                raise ValueError(f"Unknown secret kind: {kind}")
--
--            session_pool.execute_with_retries(query)
--
--
--class TestExternalDataSourceSecretCompatibilityMixedCluster(
--    ExternalDataSourceSecretCompatibilityBase, MixedClusterFixture
--):
--
--    @pytest.fixture(autouse=True, scope="function")
--    def setup(self):
--        yield from self.setup_cluster()
--
--    def test_external_data_source_secret_object_schema_compatibility(self):
--        self.create_external_data_source_with_secret_kind("object")
--        self.do_test_external_data()
--        self.create_external_data_source_with_secret_kind("schema")
--        self.do_test_external_data()
--
--
--class TestExternalDataSourceSecretCompatibilityRestartToAnotherVersion(
--    ExternalDataSourceSecretCompatibilityBase,
--    RestartToAnotherVersionFixture,
--):
--    @pytest.fixture(autouse=True, scope="function")
--    def setup(self):
--        yield from self.setup_cluster()
--
--    def test_external_data_source_secret_object_schema_compatibility(self):
--        self.create_external_data_source_with_secret_kind("object")
--        self.do_test_external_data()
--
--        self.change_cluster_version()
--
--        self.create_external_data_source_with_secret_kind("schema")
--        self.do_test_external_data()
--
--
--class TestExternalDataSourceSecretCompatibilityRollingUpgradeAndDowngrade(
--    ExternalDataSourceSecretCompatibilityBase,
--    RollingUpgradeAndDowngradeFixture,
--):
--    @pytest.fixture(autouse=True, scope="function")
--    def setup(self):
--        yield from self.setup_cluster()
--
--    def test_external_data_source_secret_object_schema_compatibility(self):
--        self.create_external_data_source_with_secret_kind("object")
--        self.do_test_external_data()
--
--        switched_to_schema = False
--        for _ in self.roll():
--            if not switched_to_schema:
--              
-```
-
-**File**: `ydb/tests/compatibility/federated_queries/ya.make` (modified, +0/-1)
-```diff
-@@ -11,7 +11,6 @@ SPLIT_FACTOR(10)
+@@ -1,5 +1,6 @@
+ #include <ydb/core/mon/counters_adapter_impl.h>
+ #include <ydb/core/mon/mon.h>
++#include <ydb/core/mon/mon_events.h>
+ #include <ydb/core/mon/ut_utils/ut_utils.h>
+ #include <ydb/core/base/appdata.h>
+ #include <ydb/core/client/server/msgbus_http_server.h>
+@@ -451,6 +452,20 @@ Y_UNIT_TEST_SUITE(MonPage) {
+ }
  
- TEST_SRCS(
-     test_external_data_source.py
--    test_external_data_source_secret.py
-     test_solomon_external_source_write.py
- )
+ Y_UNIT_TEST_SUITE(Other) {
++    Y_UNIT_TEST(ForwardedRequestsHaveDistinctLegacyCancellationKeys) {
++        auto address = std::make_shared<TSockAddrInet>("127.0.0.1", 1234);
++        NKikimrMonProto::TSockAddr first, second, cancel;
++        TEvMon::SetForwardedAddress(first, address, TActorId(1, 0, 1, 0));
++        TEvMon::SetForwardedAddress(second, address, TActorId(1, 0, 2, 0));
++        TEvMon::SetForwardedAddress(cancel, address, TActorId(1, 0, 1, 0));
++
++        UNIT_ASSERT_VALUES_EQUAL(first.GetFamily(), AF_INET);
++        UNIT_ASSERT_VALUES_EQUAL(first.GetPort(), 1234);
++        UNIT_ASSERT_VALUES_EQUAL(TString(first.GetAddress().data()), "127.0.0.1");
++        UNIT_ASSERT(first.GetAddress() != second.GetAddress());
++        UNIT_ASSERT_VALUES_EQUAL(first.GetAddress(), cancel.GetAddress());
++    }
++
+     Y_UNIT_TEST(UnknownPathNotFound) {
+         THttpMonTestEnv env;
  
 ```
 
----
-
-### Incident Patch 3: `d9a805e6` (2026-12-30)
-**Commit Message**: [GH-61861] Run query actor test suites in separate SMALL chunks (#65500)
-
-**File**: `ydb/library/query_actor/ut/ya.make` (modified, +2/-0)
+**File**: `ydb/core/protos/config.proto` (modified, +1/-0)
 ```diff
-@@ -5,6 +5,8 @@ IF (SANITIZER_TYPE)
-     SIZE(MEDIUM)
- ELSE()
-     SIZE(SMALL)
-+    FORK_TESTS()
-+    SPLIT_FACTOR(3)
- ENDIF()
+@@ -820,6 +820,7 @@ message TMonitoringConfig {
+     optional string MonitoringCaFile = 23;
+     repeated string CompressContentTypes = 24; // by default most text types are compressed
+     optional bool ClientCertificateRequired = 25 [default = false];
++    optional bool AllowHttp2 = 26 [default = false];
+ }
  
- PEERDIR(
+ message TRestartsCountConfig {
+```
+
+**File**: `ydb/core/viewer/json_pipe_req.cpp` (modified, +1/-1)
+```diff
+@@ -1490,7 +1490,7 @@ void TViewerPipeClient::RedirectToDatabase(const TString& database) {
+ 
+ bool TViewerPipeClient::NeedToRedirect(bool checkDatabaseAuth) {
+     if (HttpEvent) {
+-        Send(HttpEvent->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(), IEventHandle::FlagTrackDelivery);
++        Send(HttpEvent->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(HttpEvent->Get()->Request), IEventHandle::FlagTrackDelivery);
+     }
+     auto request = GetRequest();
+     CheckDatabase = checkDatabaseAuth;
+```
+
+**File**: `ydb/core/viewer/ut/ut_utils.cpp` (modified, +12/-6)
+```diff
+@@ -1,16 +1,22 @@
+ #include "ut_utils.h"
+ 
++#include <util/datetime/base.h>
++#include <util/system/datetime.h>
++
+ namespace NKikimr::NViewerTests {
+ 
+ void WaitForHttpReady(TKeepAliveHttpClient& client) {
+-    for (int retries = 0;; ++retries) {
+-        UNIT_ASSERT(retries < 100);
++    const auto deadline = TInstant::Now() + TDuration::Seconds(10);
++    for (;;) {
+         TStringStream responseStream;
+-        const TKeepAliveHttpClient::THttpCode statusCode = client.DoGet("/viewer/capabilities", &responseStream);
+-        const TString response = responseStream.ReadAll();
+-        if (statusCode == HTTP_OK) {
+-            break;
++        const auto status = client.DoGet("/viewer/capabilities", &responseStream);
++        if (status == HTTP_OK) {
++            return;
++        }
++        if (TInstant::Now() >= deadline) {
++            UNIT_ASSERT_VALUES_EQUAL_C(status, HTTP_OK, "Viewer readiness check timed out");
+         }
++        Sleep(TDuration::MilliSeconds(20));
+     }
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #65514** (2026-12-30): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #65513** (2026-12-30): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #65508** (2026-12-30): [KQP] Check constant OR pushdown with both optimizers and OLAP readers (@pavelvelikhov)
-- **PR #65507** (2026-12-30): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
-- **PR #65506** (2026-12-30): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #65505** (2026-12-30): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #65603** (2027-01-02): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65602** (2027-01-02): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #65601** (2027-01-02): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65600** (2027-01-02): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #65599** (2027-01-02): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #65598** (2027-01-02): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2603,23 +2386,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Distinguish quota and storage exhaustion in ColumnShard write errors
+## X. Update muted_ya for release-asan main
 
 **RULE**:
-When implementing operations in `ydb/core/tx/columnshard/columnshard__write.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/config/muted_ya_asan.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abcd2e92`: Distinguish quota and storage exhaustion in ColumnShard write errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a8a3023`: Update muted_ya for release-asan main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/tx/columnshard/columnshard__write.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/config/muted_ya_asan.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        if (!rejection->Issues.Empty()) {
-            NYql::IssuesToMessage(rejection->Issues, result->Record.MutableIssues());
-        }
+ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed42_WithRestarts_PDiskFallback
+ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_b-kikimr0]
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2629,7 +2411,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abcd2e92` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a8a3023` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

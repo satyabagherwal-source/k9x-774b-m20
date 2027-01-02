@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T14:26:17.441Z",
+  "last_updated": "2027-01-02T14:43:05.814Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2027-01-02T05:10:42.231Z",
+      "processed_at": "2027-01-02T14:43:03.248Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -843,7 +843,7 @@
       "staged_for_review": 1
     },
     "ydb-platform-ydb-learnings.md": {
-      "processed_at": "2027-01-01T02:40:20.293Z",
+      "processed_at": "2027-01-02T14:43:01.236Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5213,7 +5213,7 @@
       "staged_for_review": 0
     },
     "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-22T15:41:01.098Z",
+      "processed_at": "2027-01-02T14:43:00.258Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5643,7 +5643,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15558,
+  "total_dossiers_evaluated": 15561,
   "total_canonical_promoted": 1351,
-  "total_staged_for_review": 11495
+  "total_staged_for_review": 11498
 }

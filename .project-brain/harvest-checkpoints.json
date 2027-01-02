@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T14:25:57.565Z",
+  "last_updated": "2027-01-02T14:42:56.009Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8257,14 +8257,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "2ea800c524bfb3aca3c64d45c16a7189fe0f6698028279c8760268fcc59f0ece",
-      "verified_at": "2027-01-01T02:40:12.802Z",
+      "content_hash": "eec7534794b90ad1302833b723249595d9d42bff468ea44937bb85918cc8d68b",
+      "verified_at": "2027-01-02T14:42:56.008Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T02:40:12.802Z"
+      "last_updated": "2027-01-02T14:42:56.008Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -23212,14 +23212,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
-      "content_hash": "968e7fc8cc3dba62735302fb70edcfa542deb7d92e4aecb5a152d1c3e3cbf9fd",
-      "verified_at": "2026-12-22T15:40:44.380Z",
+      "content_hash": "bf5284e57a6f6300197960543ba8ecd0a9c90fb4b25df303d027ae9da791355c",
+      "verified_at": "2027-01-02T14:42:39.305Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T15:40:44.380Z"
+      "last_updated": "2027-01-02T14:42:39.305Z"
     },
     "KingNish/Chotu-TTS-v0.3": {
       "repository": "KingNish/Chotu-TTS-v0.3",

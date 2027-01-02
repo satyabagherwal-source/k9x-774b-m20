@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T14:26:17.045Z",
+  "last_updated": "2027-01-02T14:43:05.529Z",
   "total_verified_learnings": 9479,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44289,
+  "total_items": 44292,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c75567dac22557579f630e371dd205057209cdeb0ae20778223e92edd4988192",
+      "content_hash": "0e7b560b27ddec73733f17164ac7ff6ea74eb34c65bf46eced8f3412a3068e9c",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T05:10:44.710Z"
+      "persisted_at": "2027-01-02T14:43:05.529Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -251749,8 +251749,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "b26735c0",
-      "content_hash": "2ea800c524bfb3aca3c64d45c16a7189fe0f6698028279c8760268fcc59f0ece",
+      "source_version": "5a8a3023",
+      "content_hash": "eec7534794b90ad1302833b723249595d9d42bff468ea44937bb85918cc8d68b",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -251933,6 +251933,11 @@
           "number": 16879,
           "title": "[Rust] Pass the macOS SDK to build scripts targeting macOS",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17125,
+          "title": "Update muted_ya for release-asan main",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251940,7 +251945,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T02:40:12.256Z",
+      "verified_at": "2027-01-02T14:42:55.485Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251994,10 +251999,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "b26735c0",
-      "content_hash": "1f21d871caaec06b8c94a054793f0452f6bbf062e6c3225835772e0dc051b8d8",
+      "source_version": "5a8a3023",
+      "content_hash": "4c4fda02e903bc8b42d6bcf82aeb9789d9f9fa299392f2d498e5f915ba724d3f",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T02:40:14.006Z"
+      "persisted_at": "2027-01-02T14:42:57.119Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -278703,9 +278708,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform-ydb-learnings",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c6f5ac5b3012f7668a92f1637d2fb1c50e00fe39818827751c9dad1df1293d3",
+      "content_hash": "8a731766d0caf703c15c3d50c9c01de516d624ce8f2042d9380f11d41bb32fa0",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T02:40:21.976Z"
+      "persisted_at": "2027-01-02T14:43:02.876Z"
     },
     "rule-8694": {
       "learning_id": "rule-8694",
@@ -301686,9 +301691,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "06b8bdaa5a191028f34748887b7cdb8fad40b47ecb2de3e4fd87b9fb0338e25e",
+      "content_hash": "8c4a65028fdd4d6db65262ab6b9cd609c5a7bdf8fd893e5a724939440f9514b3",
       "domain_letter": "A",
-      "persisted_at": "2027-01-02T05:10:43.988Z"
+      "persisted_at": "2027-01-02T14:43:04.872Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -359755,10 +359760,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-architecture-intelligence-ydb-platform-ydb-core-invariants.md",
       "title": "Architecture Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "54282a91",
-      "content_hash": "48108f635af768f84877d443b9347861ba27b7271594f014f98c5c26e6ff284c",
+      "source_version": "5a8a3023",
+      "content_hash": "6871084599657f25ac645a38984d6a6a7deb98f043b411427dfff4db6c673fd4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T15:44:52.639Z"
+      "persisted_at": "2027-01-02T14:42:56.778Z"
     },
     "candidate_directive-helm-introduce-netdevtracing-value-for-trace-netdev-flag": {
       "item_id": "candidate_directive-helm-introduce-netdevtracing-value-for-trace-netdev-flag",
@@ -359780,9 +359785,9 @@
       "title": "Architecture Intelligence: ydb-platform-ydb-learnings Core Invariants",
       "repository": "ydb-platform-ydb-learnings",
       "source_version": "HEAD",
-      "content_hash": "02b85264457166b4cb78ef6b6f8e13571faebdaf2acbf084e5fdd7383bc8420c",
+      "content_hash": "a0238dd1ae1f49c5a4e05537e6cd5b8f80b74cfec475abdac16c816237a0800b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-26T01:56:44.409Z"
+      "persisted_at": "2027-01-02T14:43:02.542Z"
     },
     "rule-10098": {
       "learning_id": "rule-10098",
@@ -478182,9 +478187,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "d76b56f61173147af6b2100c6c6a2ebf1753523d426117c8efcafbee02c2095a",
+      "content_hash": "7fafb471ece3f563911431a64b9da59d11d7c04a586eeb70c5c43b1221495040",
       "domain_letter": "A",
-      "persisted_at": "2027-01-02T05:10:44.378Z"
+      "persisted_at": "2027-01-02T14:43:05.216Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -565430,7 +565435,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf",
-      "content_hash": "968e7fc8cc3dba62735302fb70edcfa542deb7d92e4aecb5a152d1c3e3cbf9fd",
+      "content_hash": "bf5284e57a6f6300197960543ba8ecd0a9c90fb4b25df303d027ae9da791355c",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -565439,7 +565444,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T15:40:43.772Z",
+      "verified_at": "2027-01-02T14:42:38.801Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -565494,9 +565499,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "147ba0a64b0252b26128423589b83e75ad673245a84b98b0bd122cf532de07d9",
+      "content_hash": "444ceea06ec325e0fd341e5830576d1d91730412ca7c487d57a1103073371865",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T15:41:01.845Z"
+      "persisted_at": "2027-01-02T14:43:00.800Z"
     },
     "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-fission-fission-learnings-core-invariants",
@@ -609056,13 +609061,13 @@
       "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-R5GI-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-772Y-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "title": "triage-bot: Fix crash on inline comments without a user.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a3926fe2e617421e956877076e1f4e60270f43dd14034dea98c2d3e26b596bb",
+      "content_hash": "d597fd6403a000e8c7b70e3738aa8a7b7a90c01ea378cad0c2839ce766af82f4",
       "domain_letter": "A",
-      "persisted_at": "2027-01-02T05:10:43.554Z"
+      "persisted_at": "2027-01-02T14:43:04.475Z"
     },
     "rule-16669": {
       "learning_id": "rule-16669",
@@ -625827,6 +625832,44 @@
       "content_hash": "ff753e476ff9245bdfe7d29ddf717db95f20deb0d738c5a47e747989139d0225",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T14:26:16.045Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-research-knowledge-intelligence.md",
+      "title": "Research & Knowledge Intelligence: ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF Core Invariants",
+      "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf",
+      "content_hash": "1b43a71f7bf5c07e626b1372bbff424eeb29ec3df7ed0444e0fdb2d13f2d4257",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T14:42:39.711Z"
+    },
+    "rule-17125": {
+      "learning_id": "rule-17125",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17125,
+      "title": "Update muted_ya for release-asan main",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "5a8a3023",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T14:42:55.485Z"
+    },
+    "candidate_directive-update-muted_ya-for-release-asan-main": {
+      "item_id": "candidate_directive-update-muted_ya-for-release-asan-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-75AO-update-muted_ya-for-release-asan-main.md",
+      "title": "Update muted_ya for release-asan main",
+      "repository": "ydb-platform-ydb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be9a4b8ca26e436308c0b618c81993ea9ba8ac9e323b84f8107051093c4e73bf",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T14:43:02.161Z"
     }
   },
   "ai-builder-brain": {

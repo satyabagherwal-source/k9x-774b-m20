@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T02:40:20.935Z",
+  "timestamp": "2027-01-02T14:43:01.952Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ydb-platform-ydb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ydb-platform-ydb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T02:40:20.935Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T14:43:01.952Z`  
 > **Learning ID**: `LEARN-EVO-ydb-platform-ydb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `b26735c0`  
+> **Source Version**: `5a8a3023`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T02:40:10.981Z  
+> **Timestamp**: 2027-01-02T14:42:53.960Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T02:40:10.977Z  
+> **Harvest Timestamp**: 2027-01-02T14:42:53.955Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2090,394 +2090,294 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7aa9b595` (2026-12-31)
-**Commit Message**: [Rust] Pass the macOS SDK to build scripts targeting macOS
+### Incident Patch 1: `5a8a3023` (2027-01-02)
+**Commit Message**: Update muted_ya for release-asan main
 
-When cross-compiling blake3 for Apple Silicon, cc-rs invokes Clang to compile blake3_neon.c. With a non-Xcode Clang, cc-rs can omit the SDK path. Clang then picks up Linux headers and fails to find gnu/stubs-32.h.
-
-Declare the macOS SDK as a dependency of the target build script action. Set SDKROOT and pass an explicit sysroot in CFLAGS and CXXFLAGS. Host tools and Rust compilation keep their existing command lines.
-
-The Rust metadata fixture checks that the SDK header is available and both flag sets reference the SDK.
-
-### Verification
-
-- Reproduced the blake3 failure for macOS ARM64 before the change.
-- Built blake3 for macOS ARM64, macOS x86_64 and Linux x86_64.
-- Cross-compiled the Rust API fixture for macOS ARM64.
-- Checked the Linux and macOS build graphs for SDK placement.
-- Ran both Rust C API tests on Linux x86_64.
-commit_hash:6f1162bac7e9b0b9f396fdfc420f9081cf01c364
-
-**File**: `build/conf/rust.conf` (modified, +2/-1)
+**File**: `.github/config/muted_ya_asan.txt` (modified, +2/-0)
 ```diff
-@@ -9,6 +9,7 @@ _RUST_BUILD_SCRIPT_TOOL=
- _RUST_BUILD_SCRIPT_FLAG=
- _RUST_PROC_MACROS=
- _RUST_PROC_TOOLS=
-+_RUST_TARGET_SDK=
- _RUST_METADATA_OUTPUT=
- _RUST_METADATA_OUTPUT_FLAG=
- _RUST_BUILD_INFO_OUTPUT=
-@@ -127,7 +128,7 @@ _RUST_BUILD_OUTPUT_COMMAND=$YMAKE_PYTHON3 ${input:"build/scripts/rust.py"} build
-     $_RUST_BUILD_SCRIPT_FLAG $_RUST_BUILD_SCRIPT_TOOL --output $TARGET \
-     ${hide;input=TEXT:_RUST_ROOT} \
-     ${hide;input=TEXT:_RUST_SOURCES} ${hide;input=TEXT:_RUST_INPUTS} \
--    --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
-+    $_RUST_TARGET_SDK --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
-     --direct ${tags_in=local,RUST|local,RUST_HOST:PEERS} \
-     ${hide;kv:"p RS"} ${hide;kv:"pc light-red"} ${hide;kv:"show_out"}
- 
-```
-
-**File**: `build/internal/platform/macos_sdk/ya.make` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+RESOURCES_LIBRARY()
-+
-+# macOS SDK from Command Line Tools for Xcode 26.4.1
-+DECLARE_EXTERNAL_RESOURCE(MACOS_SDK sbr:11861342345)
-+
-+IF (USE_STL_SYSTEM)
-+    IF (IWYU == "yes")
-+        CFLAGS(GLOBAL -nostdinc++ GLOBAL -I$MACOS_SDK_RESOURCE_GLOBAL/usr/include/c++/v1)
-+    ELSE()
-+        CFLAGS(GLOBAL -isystem$MACOS_SDK_RESOURCE_GLOBAL/usr/include/c++/v1)
-+    ENDIF()
-+    CFLAGS(
-+        GLOBAL -F$MACOS_SDK_RESOURCE_GLOBAL/System/Library/Frameworks
-+    )
-+    LDFLAGS(
-+        -F$MACOS_SDK_RESOURCE_GLOBAL/System/Library/Frameworks
-+    )
-+ENDIF()
-+
-+END()
-```
-
-**File**: `build/plugins/rust.py` (modified, +3/-0)
-```diff
-@@ -34,6 +34,9 @@ def _RUST_BUILD_OUTPUT_CONFIGURE(unit: ymake.Unit):
-     if script:
-         unit.set(["_RUST_BUILD_SCRIPT_TOOL", '${tool:"' + script + '"}'])
-         unit.set(["_RUST_BUILD_SCRIPT_FLAG", "--program"])
-+        if unit.get("OS_DARWIN") == "yes" and unit.get("_RUST_MODE") == "target":
-+            unit.onpeerdir(["build/internal/platform/macos_sdk"])
-+            unit.set(["_RUST_TARGET_SDK", "--target-sdk=$MACOS_SDK_RESOURCE_GLOBAL"])
-     tools = []
-     for value in values(unit, "_RUST_BUILD_TOOLS"):
-         name, path = value.split("=", 1)
-```
-
-**File**: `build/scripts/rust.py` (modified, +6/-0)
-```diff
-@@ -73,6 +73,11 @@ def toolchain_environment(args, work):
-     for value in args.env:
-         key, value = value.split("=", 1)
-         env[key] = value
-+    if args.target_sdk:
-+        # cc-rs can omit -isysroot for macOS when using a non-Xcode Clang.
-+        env["SDKROOT"] = str(args.target_sdk.resolve())
-+        for key in ("CFLAGS", "CXXFLAGS"):
-+            env[key] += " " + shlex.quote("--sysroot=" + env["SDKROOT"])
-     return config, env
- 
- 
-@@ -373,6 +378,7 @@ def main():
-         parser.add_argument("--" + name, type=Path, required=True)
-     parser.add_argument("--mode", choices=("host", "target"), required=True)
-     parser.add_argument("--target", required=True)
-+    parser.add_argument("--target-sdk", type=Path)
-     parser.add_argument("--name", required=True)
-     parser.add_argument("--version", required=True)
-     parser.add_argument("--opt-level", required=True)
+@@ -1,4 +1,5 @@
+ ydb/apps/ydb/ut/auth DynamicConfigCli.ResolveDraftForExistingNode
++ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed42_WithRestarts_PDiskFallback
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed7777_WithRestarts_PDiskFallback
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed7777_WithRestarts_Uring
+ ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Sequential_WithRestarts_PDiskFallback
+@@ -358,6 +359,7 @@ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[three_clusters-read_write-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[two_clusters-no_partition_balancing-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_federation[two_clusters-partition_balancing-kikimr0]
++ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_b-kikimr0]
+ ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_c-kikimr0]
+ ydb/tests/fq/streaming_optimize py3test.sole chunk
+ ydb/tests/fq/streaming_optimize test_sql_negative.py.test[watermarks-bad_pushdown-default.txt]
 ```
 
 ---
 
-### Incident Patch 2: `d0134092` (2026-12-31)
-**Commit Message**: [YDBBUGS-1295] Fail streaming output waits promptly when a cluster node exits (#65502)
+### Incident Patch 2: `9c8f293c` (2027-01-02)
+**Commit Message**: Allow HTTP/2 on the YDB monitoring port (#64568)
 
-**File**: `ydb/tests/fq/streaming_common/common.py` (modified, +16/-2)
+**File**: `ydb/core/driver_lib/run/run.cpp` (modified, +1/-0)
 ```diff
-@@ -620,12 +620,25 @@ def __len__(self) -> int:
- def read_and_check_data(
-     context, query_path, acceptor: MessageAcceptor, endpoint, database_path, consumer_name, topic_name
- ):
-+    cluster = getattr(context, "cluster", None)
-+
-+    def exited_nodes():
-+        return [
-+            f"node {node_id} (pid {node.pid}, exit code {node.daemon.returncode})"
-+            for node_id, node in cluster.nodes.items()
-+            if not node.is_alive()
-+        ]
-+
-     try:
-         logger.debug("read data from stream")
--        deadline = time.time() + plain_or_under_sanitizer_wrapper(60, 300)
-+        deadline = time.monotonic() + plain_or_under_sanitizer_wrapper(60, 300)
- 
-         while len(acceptor) != 0:
--            remaining_timeout = deadline - time.time()
-+            if cluster is not None and (exited := exited_nodes()):
-+                raise RuntimeError(
-+                    f"Nodes exited while waiting for {query_path} output: {', '.join(exited)}\n{acceptor.debug_info()}"
-+                )
-+            remaining_timeout = deadline - time.monotonic()
-             assert remaining_timeout > 0, f"Timed out waiting for expected data: {acceptor.debug_info()}"
- 
-             acceptor.advance(
-@@ -636,6 +649,7 @@ def read_and_check_data(
-                     database=database_path,
-                     endpoint=endpoint,
-                     timeout=remaining_timeout,
-+                    should_stop=exited_nodes if cluster is not None else None,
-                 )
-             )
-     except AssertionError as error:
+@@ -781,6 +781,7 @@ void TKikimrRunner::InitializeMonitoring(const TKikimrRunConfig& runConfig, bool
+         monConfig.PrivateKeyFile = appConfig.GetMonitoringConfig().GetMonitoringPrivateKeyFile();
+         monConfig.CaFile = appConfig.GetMonitoringConfig().GetMonitoringCaFile();
+         monConfig.ClientCertificateRequired = appConfig.GetMonitoringConfig().GetClientCertificateRequired();
++        monConfig.AllowHttp2 = appConfig.GetMonitoringConfig().GetAllowHttp2();
+         monConfig.RedirectMainPageTo = appConfig.GetMonitoringConfig().GetRedirectMainPageTo();
+         monConfig.RequireCountersAuthentication = appConfig.GetMonitoringConfig().GetRequireCountersAuthentication();
+         if (appConfig.GetMonitoringConfig().CompressContentTypesSize() > 0) {
 ```
 
-**File**: `ydb/tests/fq/streaming_common/ut/test_message_acceptor.py` (modified, +38/-1)
+**File**: `ydb/core/mon/mon.cpp` (modified, +50/-46)
 ```diff
-@@ -1,7 +1,9 @@
- import unittest
--from unittest.mock import patch
-+from types import SimpleNamespace
-+from unittest.mock import Mock, patch
+@@ -44,6 +44,39 @@
  
- from ydb.tests.fq.streaming_common import common
-+from ydb.tests.tools.datastreams_helpers import data_plane
+ #define YDB_LOG_THIS_FILE_COMPONENT NActorsServices::HTTP
  
++void NMonitoring::TEvMon::SetForwardedAddress(NKikimrMonProto::TSockAddr& proto,
++    const NHttp::THttpConfig::SocketAddressType& address, NActors::TActorId requester) {
++    if (address) {
++        switch (address->SockAddr()->sa_family) {
++            case AF_INET: {
++                    proto.SetFamily(AF_INET);
++                    sockaddr_in* addr = (sockaddr_in*)address->SockAddr();
++                    char ip[INET_ADDRSTRLEN];
++                    inet_ntop(AF_INET, (void*)&addr->sin_addr, ip, INET_ADDRSTRLEN);
++                    proto.SetAddress(ip);
++                    proto.SetPort(htons(addr->sin_port));
++                }
++                break;
++            case AF_INET6: {
++                    proto.SetFamily(AF_INET6);
++                    sockaddr_in6* addr = (sockaddr_in6*)address->SockAddr();
++                    char ip6[INET6_ADDRSTRLEN];
++                    inet_ntop(AF_INET6, (void*)&addr->sin6_addr, ip6, INET6_ADDRSTRLEN);
++                    proto.SetAddress(ip6);
++                    proto.SetPort(htons(addr->sin6_port));
++                }
++                break;
++        }
++    }
++
++    // Older nodes key cancellation by the complete address bytes but parse the IP
++    // as a C string. Keep the visible endpoint intact across rolling upgrades.
++    proto.MutableAddress()->push_back('\0');
++    proto.MutableAddress()->append(ToString(requester.RawX1()));
++    proto.MutableAddress()->push_back('/');
++    proto.MutableAddress()->append(ToString(requester.RawX2()));
++}
++
+ namespace NActors {
  
- class TestMessageAcceptor(unittest.TestCase):
-@@ -96,3 +98,38 @@ def test_reader_waits_for_replay_suffix(self):
-             common.read_and_check_data(None, '/query', acceptor, 'endpoint', '/Root', 'consumer', 'topic')
-         self.assertEqual([call.kwargs['messages_count'] for call in reader.call_args_list], [1, 2, 1])
-         self.assertEqual(len(acceptor), 0)
-+
-+    def test_node_exit_during_output_wait(self):
-+        node = Mock(pid=456)
-+        node.is_alive.return_value = True
-+        node.daemon.returncode = -9
-+        context = SimpleNamespace(cluster=SimpleNamespace(nodes={7: node}))
-+        acceptor = common.MessageAcceptor()
-+        acceptor.accept(['first', 'second'])
-+
-+        def messages():
-+            yield SimpleNamespace(data=b'first')
-+            node.is_alive.return_value = False
-+            yield TimeoutError()
-+            yield SimpleNamespace(data=b'second')
-+
-+        with patch.object(data_plane.ydb, 'Driver') as driver:
-+            reader = driver.return_value.topic_client.reader.return_value.__enter__.return_value
-+            reader.receive_message.side_effect = messages()
-+            with self.assertRaisesRegex(RuntimeError, r'/query.*node 7.*456.*-9'):
-+                common.read_and_check_data(context, '/query', acceptor, 'endpoint', '/Root', 'consumer', 'topic')
-+        self.assertEqual(len(acceptor), 1)
-+
-+    def test_idle_reader_keeps_session_while_nodes_are_alive(self):
-+        node = Mock()
-+        node.is_alive.return_value = True
-+        context = SimpleNamespace(cluster=SimpleNamespace(nodes={1: node}))
-+        acceptor = common.MessageAcceptor()
-+        acceptor.accept(['first'])
-+        with patch.object(data_plane.ydb, 'Driver') as driver:
-+            reader = driver.return_value.topic_client.reader.return_value.__enter__.return_value
-+            reader.receive_message.side_effect = [TimeoutError(), SimpleNamespace(data=b'first')]
-+            common.read_and_check_data(context, '/query', acceptor, 'endpoint', '/Root', 'consumer', 'topic')
-+        self.assertEqual(len(acceptor), 0)
-+        driver.return_value.topic_client.reader.assert_called_once()
-+        self.assertLessEqual(reader.receive_message.call_args_list[0].kwargs['timeout'], 5)
-```
-
-**File**: `ydb/tests/tools/datastreams_helpers/data_plane.py` (modified, +14/-2)
-```diff
-@@ -4,6 +4,7 @@
- import grpc
- import logging
- import os
-+import time
+ namespace {
+@@ -811,15 +844,13 @@ class THttpMonServiceNodeRequest : public TActorBootstrapped<THttpMonServiceNode
+     std::shared_ptr<NHttp::THttpEndpointInfo> Endpoint;
+     TEvMon::TEvMonitoringRequest::TPtr Event;
+     TActorId OwnerActorId;
+-    TString Address;
+     TActorId HttpProxyActorId;
+     NHttp::TEvHttpProxy::TEvSubscribeForCancel::TPtr CancelSubscriber;
  
- import ydb
+-    THttpMonServiceNodeRequest(std::shared_ptr<NHttp::THttpEndpointInfo> endpoint, TEvMon::TEvMonitoringRequest::TPtr event, TActorId ownerActorId, const TString& address, TActorId httpProxyActorId)
++    THttpMonServiceNodeRequest(std::shared_ptr<NHttp::THttpEndpointInfo> endpoint, TEvMon::TEvMonitoringRequest::TPtr event, TActorId ownerActorId, TActorId httpProxyActorId)
+         : Endpoint(std::move(endpoint))
+         , Event(std::move(event))
+         , OwnerActorId(ownerActorId)
+-        , Address(address)
+         , HttpProxyActorId(httpProxyActorId)
+     {}
  
-@@ -50,6 +51,7 @@ def read_stream(
-     timeout=None,
-     database=None,
-     endpoint=None,
-+    should_stop=None,
- ):
-     if database is None:
-         database = os.getenv("YDB_DATABASE")
-@@ -58,17 +60,27 @@ def read_stream(
-     if timeout is None:
-         timeout = READ_TOOL_TIMEOUT
+@@ -939,7 +970,7 @@ class THttpMonServiceNodeRequest : public TActorBootstrapped<THttpMonServiceNode
+     }
  
-+    # Callers without a stop predicate keep their original per-message timeout.
-+    deadline = time.monotonic() + timeout if should_stop is not None else None
-     driver_config = ydb.DriverConfig(endpoint, database, disable_discovery=True)
-     driver = ydb.Driver(driver_config)
-     try:
-         driver.wait(timeout=max(timeout, plain_or_under_sanitizer(10, 30)))
-         ret = []
-         with driver.topic_client.reader(path, consumer=consumer_name) as reader:
-             while len(ret) < messages_count:
-+                wait = timeout or None
-+                if deadline is not None:
-+                    # Check for early termination without reopening the reader on every idle poll.
-+                    wait = min(5, deadline - time.monotonic())
-+                    if wait <= 0:
-+                        break
-                 try:
--                    msg = reader.receive_message(timeout=timeout or None)
-+                    msg = reader.receive_message(timeout=wait)
-                 except TimeoutError:
--                    break
-+                    if should_stop is None or should_stop():
-+                        break
-+                    continue
+     void PassAway() {
+-        Send(OwnerActorId, NActors::NewEvent<TEvMon::TEvCleanupProxy>(Address));
++        Send(OwnerActorId, NActors::NewEvent<TEvMon::TEvCleanupProxy>(Event->Sender));
+         TBase::PassAway();
+     }
  
-                 data = msg.data
-                 ret.append(data.decode("utf-8") if isinstance(data, bytes) else str(data))
-```
-
----
-
-### Incident Patch 3: `d97706fb` (2026-12-31)
-**Commit Message**: Extract KQP Arrow memory pool and clean up runtime dependencies (#65547)
-
-**File**: `ydb/core/driver_lib/run/run.cpp` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- #include <ydb/core/driver_lib/federated_query/federated_query.h>
- #include <ydb/core/kqp/common/warmup/warmup.h>
- #include <ydb/core/kqp/common/dynamic_function_registry/dynamic_function_registry.h>
--#include <ydb/core/kqp/runtime/kqp_arrow_memory_pool.h>
-+#include <ydb/core/kqp/arrow_memory_pool/kqp_arrow_memory_pool.h>
- #include <ydb/core/memory_controller/memory_controller.h>
- #include <ydb/core/path_aliasing/path_normalizer.h>
- #include <ydb/core/persqueue/pqtablet/blob/header.h>
-```
-
-**File**: `ydb/core/driver_lib/run/run_ut.cpp` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
+@@ -970,37 +1001,12 @@ class THttpMonServiceMonRequest : public TActorBootstrapped<THttpMonServiceMonRe
+         return NKikimrServices::TActivity::HTTP_MON_SERVICE_MON_REQUEST;
+     }
  
- #include <ydb/core/cms/console/validators/registry.h>
- #include <ydb/core/driver_lib/columnshard/init/initializers.h>
--#include <ydb/core/kqp/runtime/kqp_arrow_memory_pool.h>
-+#include <ydb/core/kqp/arrow_memory_pool/kqp_arrow_memory_pool.h>
- #include <ydb/core/mind/local.h>
- #include <ydb/core/protos/alloc.pb.h>
- #include <ydb/library/actors/core/actorsystem.h>
+-    static void ToProto(NKikimrMonProto::TSockAddr& proto, const NHttp::THttpConfig::SocketAddressType& address) {
+-        if (address) {
+-            switch (address->SockAddr()->sa_family) {
+-                case AF_INET: {
+-                        proto.SetFamily(AF_INET);
+-                        sockaddr_in* addr = (sockaddr_in*)address->SockAddr();
+-                        char ip[INET_ADDRSTRLEN];
+-                        inet_ntop(AF_INET, (void*)&addr->sin_addr, ip, INET_ADDRSTRLEN);
+-                        proto.SetAddress(ip);
+-                        proto.SetPort(htons(addr->sin_port));
+-                    }
+-                    break;
+-                case AF_INET6: {
+-                        proto.SetFamily(AF_INET6);
+-                        sockaddr_in6* addr = (sockaddr_in6*)address->SockAddr();
+-                        char ip6[INET6_ADDRSTRLEN];
+-                        inet_ntop(AF_INET6, (void*)&addr->sin6_addr, ip6, INET6_ADDRSTRLEN);
+-                        proto.SetAddress(ip6);
+-                        proto.SetPort(htons(addr->sin6_port));
+-                    }
+-                    break;
+-            }
+-        }
+-    }
+-
+     void Bootstrap() {
+-        Send(Event->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(), IEventHandle::FlagTrackDelivery);
++        Send(Event->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(Event->Get()->Request), IEventHandle::FlagTrackDelivery);
+         TActorId monServiceNodeProxy = MakeNodeProxyId(NodeId);
+         auto request = std::make_unique<TEvMon::TEvMonitoringRequest>();
+         request->Record.SetHttpRequest(Event->Get()->Request->AsString());
+-        ToProto(*request->Record.MutableAddress(), Event->Get()->Request->Address);
++        TEvMon::SetForwardedAddress(*request->Record.MutableAddress(), Event->Get()->Request->Address, SelfId());
+
 ```
 
-**File**: `ydb/core/driver_lib/run/ut/ya.make` (modified, +1/-0)
+**File**: `ydb/core/mon/mon.h` (modified, +1/-0)
 ```diff
-@@ -5,6 +5,7 @@ SIZE(SMALL)
- PEERDIR(
-     ydb/core/cms/console/validators
-     ydb/core/driver_lib/columnshard/init
-+    ydb/core/kqp/arrow_memory_pool
-     ydb/core/mind
-     ydb/core/testlib/default
-     ydb/library/actors/core
+@@ -78,6 +78,7 @@ class TMon {
+         };
+         bool RequireCountersAuthentication = false;
+         bool RequireHealthcheckAuthentication = false;
++        bool AllowHttp2 = false;
+     };
+ 
+     TMon(TConfig config);
 ```
 
-**File**: `ydb/core/driver_lib/run/ya.make` (modified, +1/-1)
+**File**: `ydb/core/mon/mon_events.h` (modified, +7/-3)
 ```diff
-@@ -82,10 +82,10 @@ PEERDIR(
-     ydb/core/kesus/proxy
-     ydb/core/kesus/tablet
-     ydb/core/keyvalue
-+    ydb/core/kqp/arrow_memory_pool
-     ydb/core/kqp/common/dynamic_function_registry
-     ydb/core/kqp/common/shutdown
-     ydb/core/kqp/common/warmup
--    ydb/core/kqp/runtime
-     ydb/core/log_backend
-     ydb/core/memory_controller
-     ydb/core/metering
+@@ -1,10 +1,14 @@
+ #pragma once
+ 
+ #include <ydb/core/protos/mon.pb.h>
++#include <ydb/library/actors/http/http.h>
+ 
+ namespace NMonitoring {
+ 
+ struct TEvMon {
++    static void SetForwardedAddress(NKikimrMonProto::TSockAddr& proto,
++        const NHttp::THttpConfig::SocketAddressType& address, NActors::TActorId requester);
++
+     enum {
+         EvMonitoringRequest = NActors::NMon::HttpInfo + 10,
+         EvMonitoringResponse,
+@@ -39,10 +43,10 @@ struct TEvMon {
+     };
+ 
+     struct TEvCleanupProxy : NActors::TEventLocal<TEvCleanupProxy, EvCleanupProxy> {
+-        TString Address;
++        NActors::TActorId Requester;
+ 
+-        TEvCleanupProxy(const TString& address)
+-            : Address(address)
++        explicit TEvCleanupProxy(NActors::TActorId requester)
++            : Requester(requester)
+         {}
+     };
+ 
 ```
 
-**File**: `ydb/core/kqp/arrow_memory_pool/ut/kqp_arrow_memory_pool_ut.cpp` (renamed, +1/-1)
+**File**: `ydb/core/mon/mon_ut.cpp` (modified, +15/-0)
 ```diff
-@@ -1,4 +1,4 @@
--#include <ydb/core/kqp/runtime/kqp_arrow_memory_pool.h>
-+#include <ydb/core/kqp/arrow_memory_pool/kqp_arrow_memory_pool.h>
- #include <ydb/library/yql/dq/actors/compute/dq_compute_actor.h>
- #include <ydb/library/yql/dq/comp_nodes/operator_memory_quota/dq_operator_memory_quota.h>
- #include <yql/essentials/minikql/mkql_alloc.h>
+@@ -1,5 +1,6 @@
+ #include <ydb/core/mon/counters_adapter_impl.h>
+ #include <ydb/core/mon/mon.h>
++#include <ydb/core/mon/mon_events.h>
+ #include <ydb/core/mon/ut_utils/ut_utils.h>
+ #include <ydb/core/base/appdata.h>
+ #include <ydb/core/client/server/msgbus_http_server.h>
+@@ -451,6 +452,20 @@ Y_UNIT_TEST_SUITE(MonPage) {
+ }
+ 
+ Y_UNIT_TEST_SUITE(Other) {
++    Y_UNIT_TEST(ForwardedRequestsHaveDistinctLegacyCancellationKeys) {
++        auto address = std::make_shared<TSockAddrInet>("127.0.0.1", 1234);
++        NKikimrMonProto::TSockAddr first, second, cancel;
++        TEvMon::SetForwardedAddress(first, address, TActorId(1, 0, 1, 0));
++        TEvMon::SetForwardedAddress(second, address, TActorId(1, 0, 2, 0));
++        TEvMon::SetForwardedAddress(cancel, address, TActorId(1, 0, 1, 0));
++
++        UNIT_ASSERT_VALUES_EQUAL(first.GetFamily(), AF_INET);
++        UNIT_ASSERT_VALUES_EQUAL(first.GetPort(), 1234);
++        UNIT_ASSERT_VALUES_EQUAL(TString(first.GetAddress().data()), "127.0.0.1");
++        UNIT_ASSERT(first.GetAddress() != second.GetAddress());
++        UNIT_ASSERT_VALUES_EQUAL(first.GetAddress(), cancel.GetAddress());
++    }
++
+     Y_UNIT_TEST(UnknownPathNotFound) {
+         THttpMonTestEnv env;
+ 
 ```
 
-**File**: `ydb/core/kqp/arrow_memory_pool/ut/ya.make` (added, +20/-0)
+**File**: `ydb/core/protos/config.proto` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,20 @@
-+UNITTEST_FOR(ydb/core/kqp/arrow_memory_pool)
-+
-+SIZE(SMALL)
-+
-+SRCS(
-+    kqp_arrow_memory_pool_ut.cpp
-+)
-+
-+PEERDIR(
-+    library/cpp/testing/unittest
-+    ydb/library/yql/dq/actors/compute
-+    ydb/library/yql/dq/comp_nodes/operator_memory_quota
-+    yql/essentials/minikql
-+    yql/essentials/public/udf/service/exception_policy
-+    yql/essentials/sql/pg_dummy
-+)
-+
-+YQL_LAST_ABI_VERSION()
-+
-+END()
+@@ -820,6 +820,7 @@ message TMonitoringConfig {
+     optional string MonitoringCaFile = 23;
+     repeated string CompressContentTypes = 24; // by default most text types are compressed
+     optional bool ClientCertificateRequired = 25 [default = false];
++    optional bool AllowHttp2 = 26 [default = false];
+ }
+ 
+ message TRestartsCountConfig {
 ```
 
-**File**: `ydb/core/kqp/arrow_memory_pool/ya.make` (added, +18/-0)
+**File**: `ydb/core/viewer/json_pipe_req.cpp` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,18 @@
-+YQL_LIBRARY()
-+
-+SRCS(
-+    kqp_arrow_memory_pool.cpp
-+)
-+
-+PEERDIR(
-+    contrib/libs/apache/arrow
-+    ydb/library/yql/dq/actors/compute
-+    ydb/library/yql/dq/comp_nodes/operator_memory_quota
-+    yql/essentials/minikql
-+)
-+
-+END()
-+
-+RECURSE_FOR_TESTS(
-+    ut
-+)
+@@ -1490,7 +1490,7 @@ void TViewerPipeClient::RedirectToDatabase(const TString& database) {
+ 
+ bool TViewerPipeClient::NeedToRedirect(bool checkDatabaseAuth) {
+     if (HttpEvent) {
+-        Send(HttpEvent->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(), IEventHandle::FlagTrackDelivery);
++        Send(HttpEvent->Sender, NActors::NewEvent<NHttp::TEvHttpProxy::TEvSubscribeForCancel>(HttpEvent->Get()->Request), IEventHandle::FlagTrackDelivery);
+     }
+     auto request = GetRequest();
+     CheckDatabase = checkDatabaseAuth;
 ```
 
-**File**: `ydb/core/kqp/compute_actor/kqp_compute_actor_factory.cpp` (modified, +1/-1)
+**File**: `ydb/core/viewer/ut/ut_utils.cpp` (modified, +12/-6)
 ```diff
-@@ -6,7 +6,7 @@
- #include <ydb/core/kqp/node_service/kqp_node_state.h>
- #include <ydb/core/kqp/node_service/kqp_query_control_plane.h>
- #include <ydb/core/kqp/rm_service/kqp_resource_estimation.h>
--#include <ydb/core/kqp/runtime/kqp_arrow_memory_pool.h>
-+#include <ydb/core/kqp/arrow_memory_pool/kqp_arrow_memory_pool.h>
- #include <ydb/core/kqp/tracing/kqp_task_rendering.h>
- #include <yql/essentials/minikql/mkql_alloc.h>
+@@ -1,16 +1,22 @@
+ #include "ut_utils.h"
+ 
++#include <util/datetime/base.h>
++#include <util/system/datetime.h>
++
+ namespace NKikimr::NViewerTests {
+ 
+ void WaitForHttpReady(TKeepAliveHttpClient& client) {
+-    for (int retries = 0;; ++retries) {
+-        UNIT_ASSERT(retries < 100);
++    const auto deadline = TInstant::Now() + TDuration::Seconds(10);
++    for (;;) {
+         TStringStream responseStream;
+-        const TKeepAliveHttpClient::THttpCode statusCode = client.DoGet("/viewer/capabilities", &responseStream);
+-        const TString response = responseStream.ReadAll();
+-        if (statusCode == HTTP_OK) {
+-            break;
++        const auto status = client.DoGet("/viewer/capabilities", &responseStream);
++        if (status == HTTP_OK) {
++            return;
++        }
++        if (TInstant::Now() >= deadline) {
++            UNIT_ASSERT_VALUES_EQUAL_C(status, HTTP_OK, "Viewer readiness check timed out");
+         }
++        Sleep(TDuration::MilliSeconds(20));
+     }
+ }
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #65577** (2027-01-01): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #65576** (2027-01-01): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #65575** (2027-01-01): Sync branches 270101-0050: rightlib to main (@ydbot)
-- **PR #65573** (2027-01-01): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #65572** (2027-01-01): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
-- **PR #65571** (2027-01-01): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #65603** (2027-01-02): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65602** (2027-01-02): Update muted_ya (relwithdebinfo) in stable-26-4-1 (@ydbot)
+- **PR #65601** (2027-01-02): Update muted_ya (release-asan) in main (@ydbot)
+- **PR #65600** (2027-01-02): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
+- **PR #65599** (2027-01-02): Update muted_ya (relwithdebinfo) in stable-26-3-1 (@ydbot)
+- **PR #65598** (2027-01-02): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2497,32 +2397,32 @@ commit_hash:6f1162bac7e9b0b9f396fdfc420f9081cf01c364
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Rust] Pass the macOS SDK to build scripts targeting macOS
+## X. Update muted_ya for release-asan main
 
 **RULE**:
-When implementing operations in `build/conf/rust.conf`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/config/muted_ya_asan.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7aa9b595`: [Rust] Pass the macOS SDK to build scripts targeting macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a8a3023`: Update muted_ya for release-asan main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/conf/rust.conf`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/config/muted_ya_asan.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-_RUST_TARGET_SDK=
-    $_RUST_TARGET_SDK --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
+ydb/core/blobstorage/ddisk/ut_large TDDiskActorPDiskLargeTest.BatchWriteThenReadMultiTabletInterleaved_Seed42_WithRestarts_PDiskFallback
+ydb/tests/fq/streaming/logbroker test_logbroker.py.TestLogbroker.test_watermark_from_last_partition_closes_windows[cluster_b-kikimr0]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7aa9b595` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a8a3023` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

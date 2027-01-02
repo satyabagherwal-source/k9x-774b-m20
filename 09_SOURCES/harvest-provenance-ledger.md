@@ -23657,3 +23657,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-comfy-tatami` | `https://huggingface.co/Comfy-Org/Comfy-Tatami` | `hf-comfy-o` | Multi-dimensional audit evidence | 2027-01-02T14:25:40.324Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `8f5af043` | Multi-dimensional audit evidence | 2027-01-02T14:25:55.880Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c02984bd` | Multi-dimensional audit evidence | 2027-01-02T14:25:57.538Z |
+| `learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-02T14:42:39.248Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `5a8a3023` | Multi-dimensional audit evidence | 2027-01-02T14:42:55.998Z |

@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T14:26:02.220Z",
-    "lastVerified": "2027-01-02T14:26:02.220Z",
+    "lastChecked": "2027-01-02T14:42:59.961Z",
+    "lastVerified": "2027-01-02T14:42:59.961Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-02T13:34:40.492Z",
+    "lastChecked": "2027-01-02T14:42:50.345Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-02T13:34:40.492Z"
+    "lastVerified": "2027-01-02T14:42:50.345Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -772,8 +772,8 @@
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2027-01-02T05:10:33.627Z",
-    "lastVerified": "2027-01-02T05:10:33.627Z",
+    "lastChecked": "2027-01-02T14:42:45.340Z",
+    "lastVerified": "2027-01-02T14:42:45.340Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chrispybacon-dev-dockflare",
@@ -2517,12 +2517,12 @@
     "lastVerified": "2026-12-30T23:04:00.561Z"
   },
   "goodrain-rainbond": {
-    "name": "goodrain/rainbond",
+    "name": "rainbond",
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T05:53:28.598Z",
-    "lastVerified": "2027-01-01T05:53:28.598Z",
+    "lastChecked": "2027-01-02T14:42:43.040Z",
+    "lastVerified": "2027-01-02T14:42:43.040Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
@@ -2531,7 +2531,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d6ca63ca"
   },
   "caviraoss-longmemory": {
     "name": "LongMemory",
@@ -5990,12 +5991,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nezhahq-nezha": {
-    "name": "nezhahq/nezha",
+    "name": "nezha",
     "officialUrl": "https://github.com/nezhahq/nezha",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T14:04:16.011Z",
-    "lastVerified": "2026-12-31T14:04:16.011Z",
+    "lastChecked": "2027-01-02T14:42:35.614Z",
+    "lastVerified": "2027-01-02T14:42:35.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nezhahq-nezha",
@@ -6004,7 +6005,8 @@
     "recentFixesCount": 7,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "84a466cd"
   },
   "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
     "name": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -6248,14 +6250,14 @@
     "officialUrl": "https://github.com/ydb-platform/ydb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2027-01-01T02:40:10.977Z",
-    "lastVerified": "2027-01-01T02:40:10.977Z",
+    "lastChecked": "2027-01-02T14:42:53.955Z",
+    "lastVerified": "2027-01-02T14:42:53.955Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "2ea800c524bfb3aca3c64d45c16a7189fe0f6698028279c8760268fcc59f0ece",
+    "contentHash": "eec7534794b90ad1302833b723249595d9d42bff468ea44937bb85918cc8d68b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11233,9 +11235,9 @@
   "ming1016-swiftpamphletapp": {
     "name": "SwiftPamphletApp",
     "officialUrl": "https://github.com/ming1016/SwiftPamphletApp",
-    "lastChecked": "2026-12-29T13:39:24.957Z",
+    "lastChecked": "2027-01-02T14:42:40.745Z",
     "revisionIdentifier": "0d07d106",
-    "lastVerified": "2026-12-29T13:39:24.957Z"
+    "lastVerified": "2027-01-02T14:42:40.745Z"
   },
   "aio-libs-aiohttp": {
     "name": "aio-libs/aiohttp",
@@ -17823,6 +17825,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-comfy-tatami",
     "contentHash": "5c3d7bf4877a9d96d7b7591557fbfe5c668e60b9a0e2ddf455cf7acc96125642",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T14:42:38.164Z",
+    "lastVerified": "2027-01-02T14:42:38.164Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
+    "contentHash": "bf5284e57a6f6300197960543ba8ecd0a9c90fb4b25df303d027ae9da791355c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
