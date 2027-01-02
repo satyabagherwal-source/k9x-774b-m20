@@ -9293,10 +9293,10 @@
     "repository": "buriy/python-readability",
     "platform": "github",
     "sourceUrl": "https://github.com/buriy/python-readability",
-    "sourceVersion": "06de6921",
+    "sourceVersion": "42281ab2",
     "license": "Apache-2.0",
-    "contentHash": "70113e2936a90e130f547e75e7cb0ff65f809c2e034f5357a8cf0f5841bff87d",
-    "lastHarvestedAt": "2026-12-26T07:20:25.291Z",
+    "contentHash": "71f4e5e3356d6c1baccf5b8581da1d5c1df9d48e8fa99dd713f33c6d14ada953",
+    "lastHarvestedAt": "2027-01-02T19:31:57.673Z",
     "learningId": "learn-github-buriy-python-readability"
   },
   "louis-cfm-coucou": {

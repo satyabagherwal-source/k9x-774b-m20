@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T19:10:23.107Z",
-  "total_cycles_completed": 22172,
-  "total_learnings_persisted": 22172,
-  "total_rules_promoted": 18524,
+  "last_updated": "2027-01-02T19:31:57.681Z",
+  "total_cycles_completed": 22173,
+  "total_learnings_persisted": 22173,
+  "total_rules_promoted": 18525,
   "history": [
-    {
-      "timestamp": "2027-01-01T20:36:32.805Z",
-      "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
-      "learningId": "learn-huggingface-sliderforthewin-looped-qwen4-35b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T20:36:33.934Z",
       "repository": "Kuddev/pebrel",
@@ -1402,6 +1395,13 @@
       "timestamp": "2027-01-02T19:10:23.107Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T19:31:57.681Z",
+      "repository": "buriy/python-readability",
+      "learningId": "learn-github-buriy-python-readability",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

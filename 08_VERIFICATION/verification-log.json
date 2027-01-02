@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-9G5V",
-    "timestamp": "2026-12-31T15:09:28.723Z",
-    "repository": "Abiray/MiniMax-H3-Image-GGUF",
-    "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
-    "contentHash": "c53985884fa44a9af1f25fd66e41e2991477190c8dc99ffcc299cfc0aa5405e3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-9N17",
     "timestamp": "2026-12-31T15:09:37.627Z",
     "repository": "callstack/agent-device",
@@ -7490,6 +7475,21 @@
     "repository": "ClickHouse/ClickHouse",
     "learningId": "learn-github-clickhouse-clickhouse",
     "contentHash": "24efcfad3d6461a7c86bf997c6508cc3ad7ce3dae7067f98155ccfb7abe49266",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-IPGJ",
+    "timestamp": "2027-01-02T19:31:57.667Z",
+    "repository": "buriy/python-readability",
+    "learningId": "learn-github-buriy-python-readability",
+    "contentHash": "71f4e5e3356d6c1baccf5b8581da1d5c1df9d48e8fa99dd713f33c6d14ada953",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

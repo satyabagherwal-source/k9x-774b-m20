@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T19:10:37.926Z",
+  "updated_at": "2027-01-02T19:32:07.886Z",
   "stats": {
-    "total_discovered": 25790,
-    "approved_pending_harvest": 24532,
+    "total_discovered": 25802,
+    "approved_pending_harvest": 24542,
     "harvested_count": 0,
-    "rejected_count": 1258,
+    "rejected_count": 1260,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24521,
+      "COMMUNITY_AND_EXPERT": 24533,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -558610,6 +558610,256 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
         "fileName": "mikelikesdesign-swiftui-experiments-learnings.md"
+      }
+    },
+    "SRC-C4B0EBA451AF": {
+      "id": "SRC-C4B0EBA451AF",
+      "url": "http://github.com/buriy/python-readability",
+      "title": "http://github.com/buriy/python-readability",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-02T19:32:04.732Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-B5444EE7916D": {
+      "id": "SRC-B5444EE7916D",
+      "url": "http://www.iana.org/domains/example",
+      "title": "http://www.iana.org/domains/example",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-02T19:32:05.120Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-C4D681FA27C8": {
+      "id": "SRC-C4D681FA27C8",
+      "url": "https://github.com/buriy/python-readability/issues/14",
+      "title": "https://github.com/buriy/python-readability/issues/14",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:05.533Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-129A33868456": {
+      "id": "SRC-129A33868456",
+      "url": "https://github.com/buriy/python-readability/issues/108",
+      "title": "https://github.com/buriy/python-readability/issues/108",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:05.780Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-4993DF1D6ED8": {
+      "id": "SRC-4993DF1D6ED8",
+      "url": "https://github.com/buriy/python-readability/issues/130",
+      "title": "https://github.com/buriy/python-readability/issues/130",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:06.047Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-34CED5BB87AA": {
+      "id": "SRC-34CED5BB87AA",
+      "url": "https://github.com/buriy/python-readability/issues/146",
+      "title": "https://github.com/buriy/python-readability/issues/146",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:06.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-E127F24577A5": {
+      "id": "SRC-E127F24577A5",
+      "url": "https://github.com/buriy/python-readability/issues/153",
+      "title": "https://github.com/buriy/python-readability/issues/153",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:06.558Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-C87BC6517435": {
+      "id": "SRC-C87BC6517435",
+      "url": "https://github.com/buriy/python-readability/issues/158",
+      "title": "https://github.com/buriy/python-readability/issues/158",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:06.877Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-6B8A810E6BB4": {
+      "id": "SRC-6B8A810E6BB4",
+      "url": "https://github.com/buriy/python-readability/issues/176",
+      "title": "https://github.com/buriy/python-readability/issues/176",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:07.126Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-40712DD23FE1": {
+      "id": "SRC-40712DD23FE1",
+      "url": "https://github.com/buriy/python-readability/issues/182",
+      "title": "https://github.com/buriy/python-readability/issues/182",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:07.375Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-DD1216042CFC": {
+      "id": "SRC-DD1216042CFC",
+      "url": "https://github.com/buriy/python-readability/issues/194",
+      "title": "https://github.com/buriy/python-readability/issues/194",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:07.639Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
+      }
+    },
+    "SRC-9A34B80C3A99": {
+      "id": "SRC-9A34B80C3A99",
+      "url": "https://github.com/buriy/python-readability/issues/196",
+      "title": "https://github.com/buriy/python-readability/issues/196",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T19:32:07.886Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
+        "fileName": "buriy-python-readability-learnings.md"
       }
     }
   }

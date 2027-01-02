@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T19:10:42.736Z",
+  "last_updated": "2027-01-02T19:32:15.530Z",
   "total_verified_learnings": 9482,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44351,
+  "total_items": 44353,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b5c767caa241240ca4d72c915d4a04cf4e91999fda1899c38ea103e96f754ca",
+      "content_hash": "9eabc18eb2c50ed1d50722885a66fcd2e6f2f16c7db4bbdd7a973c25fc6a32d6",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T18:17:53.245Z"
+      "persisted_at": "2027-01-02T19:32:12.578Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "98f0efbdde8666030b715673580c70d422c34ec53288ee2e8061cc1f075cb7e4",
+      "content_hash": "f2b41b6c53cb52eb4c0a3784ddb31f00a56206a66d65efcaee4c528a6638f46f",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T18:17:53.576Z"
+      "persisted_at": "2027-01-02T19:32:12.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -223865,9 +223865,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b5cb3e39cc8514966f171f960b3dbafb56783b433c1ef76d875cbc48a7afd14",
+      "content_hash": "04cbbc6af8d3e0ef6ff8537bf525a8fed90672626812dc574d79060961e52a08",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T20:07:48.386Z"
+      "persisted_at": "2027-01-02T19:32:15.051Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -223877,9 +223877,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad5f913c43b1cadaba8cbb34f7d1cf0bb5afd0f20e53f66b157ce27d0a767887",
+      "content_hash": "35a30c83a6023a3b49f6e52878d642e493a66bbc5a2d62f3b8dd0bf88c0cec4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T20:07:48.780Z"
+      "persisted_at": "2027-01-02T19:32:15.530Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -278835,9 +278835,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "81beff145e860b87eb8ba2c3566ed3f6ef6f22cad7d63e4ff28ab871ddb82b75",
+      "content_hash": "14f3dd9a57aac12bafa6c30b42cee6152d3a3f7ed0bb14f0a662e8713b6123e9",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T18:17:52.867Z"
+      "persisted_at": "2027-01-02T19:32:12.140Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -490742,13 +490742,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1DZ4-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J2FS-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "03f3df39269b61b3c6a1840d6234b35fa2f7c69c35f98bf6371baf4e8e86d19d",
+      "content_hash": "594351a13c18be8e5cf13832e888f6a4d4197340d86e223e62047c5d87aa614d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-29T20:07:47.969Z"
+      "persisted_at": "2027-01-02T19:32:14.489Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -556950,8 +556950,8 @@
       "slug": "buriy-python-readability",
       "platform": "github",
       "source_url": "https://github.com/buriy/python-readability",
-      "source_version": "06de6921",
-      "content_hash": "70113e2936a90e130f547e75e7cb0ff65f809c2e034f5357a8cf0f5841bff87d",
+      "source_version": "42281ab2",
+      "content_hash": "71f4e5e3356d6c1baccf5b8581da1d5c1df9d48e8fa99dd713f33c6d14ada953",
       "dossier_path": "07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/buriy-python-readability-learnings.md",
       "promoted_rules": [
@@ -556964,6 +556964,11 @@
           "number": 16013,
           "title": "Prepare 0.9.1 with formatted text",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "add pre-release checks",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -556971,7 +556976,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T07:20:24.657Z",
+      "verified_at": "2027-01-02T19:31:57.089Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -556999,10 +557004,10 @@
       "relative_path": "08_VERIFICATION/buriy-python-readability-verification-protocol-empirical-defect-shield-for-buriy.md",
       "title": "Verification Protocol: Empirical Defect Shield for buriy/python-readability",
       "repository": "buriy/python-readability",
-      "source_version": "2a2f5d20",
-      "content_hash": "4e876b724aa286d191a81b46f87f6e58a898507be94443cbff94781542587722",
+      "source_version": "42281ab2",
+      "content_hash": "5f2d1dbc8eae4e2ec16f7447d11022af39d89bbfa3963c85be3b94dccf5cdea6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-21T05:29:43.410Z"
+      "persisted_at": "2027-01-02T19:31:59.287Z"
     },
     "rule-15227": {
       "learning_id": "rule-15227",
@@ -557088,9 +557093,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for buriy-python-readability-learnings",
       "repository": "buriy-python-readability-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee72bf7e4cf63bd36052116c596cbe3eaaf54ef2b957b779925300770ca706fb",
+      "content_hash": "f62f1a42478db087102367153cac00b88786dc232b905f34a29ab2434c7599fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T07:21:17.590Z"
+      "persisted_at": "2027-01-02T19:32:09.548Z"
     },
     "rule-15229": {
       "learning_id": "rule-15229",
@@ -585634,10 +585639,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-buriy-python-readability-content-information-intelligence-buriy-python-readabili.md",
       "title": "Content & Information Intelligence: buriy/python-readability Core Invariants",
       "repository": "buriy/python-readability",
-      "source_version": "06de6921",
-      "content_hash": "24091cbbddcbdd80fd035e967e068badab6a4c0acb266c075ec13494996b452d",
+      "source_version": "42281ab2",
+      "content_hash": "6bc703dc73a4f2d7e2671f3522868e91ab6fe2566b656598fd19f07221273afa",
       "domain_letter": "I",
-      "persisted_at": "2026-12-26T07:20:26.388Z"
+      "persisted_at": "2027-01-02T19:31:58.783Z"
     },
     "rule-16014": {
       "learning_id": "rule-16014",
@@ -585697,9 +585702,9 @@
       "title": "Content & Information Intelligence: buriy-python-readability-learnings Core Invariants",
       "repository": "buriy-python-readability-learnings",
       "source_version": "HEAD",
-      "content_hash": "a764cbd6e70803e0d5d4fd1d7cf3132508cfe7f68ab44d3f4f808bbcde5ac23c",
+      "content_hash": "b64e74d72ce35bf37587aa6b0369f0f629f557461635a4a762887ed9a9b86ba4",
       "domain_letter": "I",
-      "persisted_at": "2026-12-26T07:21:17.079Z"
+      "persisted_at": "2027-01-02T19:32:09.051Z"
     },
     "rule-16015": {
       "learning_id": "rule-16015",
@@ -603583,13 +603588,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VFIO-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J07Q-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1591e5634304732d6a203a861887579456c71b964384fd278f1a1cd85e53e230",
+      "content_hash": "8b2ecf98b8d23014389b0e84c4e9276eb33fd216588f4914fdada7e90f9d5330",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T18:17:52.465Z"
+      "persisted_at": "2027-01-02T19:32:11.607Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -626756,6 +626761,30 @@
       "content_hash": "7d805d218685cdc590fc66c1b3b7e744e33614024b77b7a4d1068b23f5253e5f",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T19:10:41.611Z"
+    },
+    "candidate_directive-add-pre-release-checks": {
+      "item_id": "candidate_directive-add-pre-release-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IPUY-add-pre-release-checks.md",
+      "title": "add pre-release checks",
+      "repository": "buriy/python-readability",
+      "source_version": "42281ab2",
+      "content_hash": "e18a46c6ea17a6433a7774edc02351daf8d5d8813e8b2838a8c619c24a245255",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T19:31:58.187Z"
+    },
+    "candidate_directive-build-add-pre-release-checks": {
+      "item_id": "candidate_directive-build-add-pre-release-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IXVP-build-add-pre-release-checks.md",
+      "title": "Build: add pre-release checks",
+      "repository": "buriy-python-readability-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6cbd1a1561df2fb06c4cfb8bf5d5976e8389849acc39db9ed3c186aad2919642",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T19:32:08.582Z"
     }
   },
   "ai-builder-brain": {

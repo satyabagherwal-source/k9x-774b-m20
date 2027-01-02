@@ -23697,3 +23697,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-zyphra-zonos3-small` | `https://huggingface.co/Zyphra/ZONOS3-Small` | `hf-zyphra-` | Multi-dimensional audit evidence | 2027-01-02T19:10:05.147Z |
 | `learn-github-mikelikesdesign-swiftui-experiments` | `https://github.com/mikelikesdesign/SwiftUI-experiments` | `a2e06980` | Multi-dimensional audit evidence | 2027-01-02T19:10:13.411Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `ec6115df` | Multi-dimensional audit evidence | 2027-01-02T19:10:23.097Z |
+| `learn-github-buriy-python-readability` | `https://github.com/buriy/python-readability` | `42281ab2` | Multi-dimensional audit evidence | 2027-01-02T19:31:57.673Z |
