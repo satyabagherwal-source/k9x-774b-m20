@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T01:28:54.113Z",
+  "last_updated": "2027-01-02T01:44:49.412Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3682,14 +3682,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "10fa7e1fd3a14303a5dc765c76f3edcb85827fbb4d51e9a9b61aa0ac330a27d1",
-      "verified_at": "2027-01-02T00:31:52.207Z",
+      "content_hash": "ff2fc44761434c035750afc4e45b04961cbe418b3f93e3809c6db62e84ab1e95",
+      "verified_at": "2027-01-02T01:44:49.412Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T00:31:52.207Z"
+      "last_updated": "2027-01-02T01:44:49.412Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -6487,14 +6487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kuberwastaken-claurst",
-      "content_hash": "42d7c07b515dd66411f363f2e151138c5577f1fab7187c782100a418031145db",
-      "verified_at": "2026-12-15T03:24:30.092Z",
+      "content_hash": "cc395cfc56440a78a07bd75c2adff7929b79ff0c546772b4c029ef46d14007a6",
+      "verified_at": "2027-01-02T01:44:34.327Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T03:24:30.092Z"
+      "last_updated": "2027-01-02T01:44:34.327Z"
     },
     "aws-amplify/amplify-js": {
       "repository": "aws-amplify/amplify-js",
@@ -13102,14 +13102,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yshrsmz-buildkonfig",
-      "content_hash": "9e42e10374676fab61aea11b3da6587b3a0c2fc37b19e728f4ae238871ae6e11",
-      "verified_at": "2026-12-26T00:24:58.036Z",
+      "content_hash": "e4be9ca70c481dbfaf660de062b570b3b23e9b0cc9ce793b2357c6c9349ca6ca",
+      "verified_at": "2027-01-02T01:44:37.831Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T00:24:58.036Z"
+      "last_updated": "2027-01-02T01:44:37.831Z"
     },
     "aliarifsoydas/sitemap-checker": {
       "repository": "aliarifsoydas/sitemap-checker",
@@ -22177,14 +22177,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-magenta-realtime-3",
-      "content_hash": "20020ab4ae7a88226513b7c0e9e6aee411c94daf15952e3edc8b5e41f022d1c6",
-      "verified_at": "2026-12-18T16:47:21.446Z",
+      "content_hash": "0bc06da22205999fa993cd455a40930b25141462e44b5acf12bd2a8d40e366b8",
+      "verified_at": "2027-01-02T01:44:31.673Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T16:47:21.446Z"
+      "last_updated": "2027-01-02T01:44:31.673Z"
     },
     "Nexting-ai/nexting": {
       "repository": "Nexting-ai/nexting",

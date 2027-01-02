@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-S1OR",
-    "timestamp": "2026-12-30T23:04:09.867Z",
-    "repository": "goodrain/rainbond",
-    "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "590620c28ddeb0691ca4e1c0587776cb71e3782436744b4776dfbe442805dec6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-S56T",
-    "timestamp": "2026-12-30T23:04:14.405Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "6252cf3dc4c6bc8c60cac5416667d5bbb28a105f67fff3fd29adf00720551680",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-S77W",
-    "timestamp": "2026-12-30T23:04:17.036Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "b2ee73c611ba4d1f7473eab348441686b2b777796dbb5cb8c474ad512a70206f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-A53R",
-    "timestamp": "2026-12-30T23:18:14.103Z",
-    "repository": "xiaomi-research/Xiaomi-OCR-0",
-    "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-    "contentHash": "c4dca590d2b40e6d6a1e382788980ee274ecbf952aa350c895e18276428691c6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-AFU4",
     "timestamp": "2026-12-30T23:18:28.012Z",
     "repository": "authelia/authelia",
@@ -7492,6 +7432,66 @@
     "contentHash": "f37925bab78df9bd4b6529174d5e92457db9103b82e56ba44af580964977e9ef",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-DZ8N",
+    "timestamp": "2027-01-02T01:44:31.655Z",
+    "repository": "google/magenta-realtime-3",
+    "learningId": "learn-huggingface-google-magenta-realtime-3",
+    "contentHash": "0bc06da22205999fa993cd455a40930b25141462e44b5acf12bd2a8d40e366b8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-E1AG",
+    "timestamp": "2027-01-02T01:44:34.312Z",
+    "repository": "Kuberwastaken/claurst",
+    "learningId": "learn-github-kuberwastaken-claurst",
+    "contentHash": "cc395cfc56440a78a07bd75c2adff7929b79ff0c546772b4c029ef46d14007a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-E3ZR",
+    "timestamp": "2027-01-02T01:44:37.815Z",
+    "repository": "yshrsmz/BuildKonfig",
+    "learningId": "learn-github-yshrsmz-buildkonfig",
+    "contentHash": "e4be9ca70c481dbfaf660de062b570b3b23e9b0cc9ce793b2357c6c9349ca6ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-ECXG",
+    "timestamp": "2027-01-02T01:44:49.396Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "ff2fc44761434c035750afc4e45b04961cbe418b3f93e3809c6db62e84ab1e95",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

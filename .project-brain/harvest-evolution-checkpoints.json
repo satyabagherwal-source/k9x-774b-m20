@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T01:29:43.330Z",
+  "last_updated": "2027-01-02T01:44:58.504Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -1263,7 +1263,7 @@
       "staged_for_review": 1
     },
     "yshrsmz-buildkonfig-learnings.md": {
-      "processed_at": "2026-12-26T00:25:17.898Z",
+      "processed_at": "2027-01-02T01:44:56.853Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3733,7 +3733,7 @@
       "staged_for_review": 1
     },
     "kuberwastaken-claurst-learnings.md": {
-      "processed_at": "2026-12-15T03:24:39.542Z",
+      "processed_at": "2027-01-02T01:44:53.613Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4713,7 +4713,7 @@
       "staged_for_review": 0
     },
     "hf-google-magenta-realtime-3-learnings.md": {
-      "processed_at": "2026-12-18T16:47:38.044Z",
+      "processed_at": "2027-01-02T01:44:55.946Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5618,7 +5618,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15432,
+  "total_dossiers_evaluated": 15435,
   "total_canonical_promoted": 1338,
-  "total_staged_for_review": 11409
+  "total_staged_for_review": 11411
 }

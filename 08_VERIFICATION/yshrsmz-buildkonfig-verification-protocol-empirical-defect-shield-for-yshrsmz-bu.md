@@ -4,22 +4,22 @@
 {
   "source_repository": "yshrsmz/BuildKonfig",
   "source_url": "https://github.com/yshrsmz/BuildKonfig",
-  "source_version": "cf62f8a4",
+  "source_version": "8f6fd3ff",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T00:24:58.642Z",
+  "timestamp": "2027-01-02T01:44:38.220Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yshrsmz-buildkonfig",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig) (Revision: `cf62f8a4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T00:24:58.642Z`  
+> **Provenance**: Harvested from [yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig) (Revision: `8f6fd3ff`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T01:44:38.220Z`  
 > **Learning ID**: `learn-github-yshrsmz-buildkonfig`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yshrsmz/BuildKonfig` (Commit: `cf62f8a4`)
+- **Target Repository**: `yshrsmz/BuildKonfig` (Commit: `8f6fd3ff`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T00:24:56.093Z  
+> **Harvest Timestamp**: 2027-01-02T01:44:35.876Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -75,30 +75,65 @@ PROVENANCE_END -->
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf62f8a4` (2026-12-22)
-**Commit Message**: chore(deps): update gradle to v9.9.4 (#402)
+### Incident Patch 1: `bd4e741e` (2026-12-30)
+**Commit Message**: fix: reject nullable const fields before generating invalid Kotlin (#404)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+**File**: `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/FieldSpec.kt` (modified, +3/-0)
 ```diff
-@@ -1,6 +1,6 @@
- distributionBase=GRADLE_USER_HOME
- distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
- networkTimeout=10000
- retries=0
- retryBackOffMs=500
+@@ -16,6 +16,9 @@ data class FieldSpec(
+     init {
+         require(name.isNotEmpty()) { "buildConfigField name must not be empty" }
+         requireValidIdentifier("buildConfigField name", name)
++        require(!nullable || !const) {
++            "buildConfigField '$name' cannot be both nullable and const"
++        }
+     }
+ 
+     enum class Type(val _typeName: TypeName, val _template: String = "%L") {
+```
+
+**File**: `buildkonfig-compiler/src/test/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironmentTest.kt` (modified, +11/-0)
+```diff
+@@ -73,6 +73,17 @@ class BuildKonfigEnvironmentTest {
+         }
+     }
+ 
++    @Test
++    fun `nullable fields cannot be declared const`() {
++        val error = assertThrows(IllegalArgumentException::class.java) {
++            FieldSpec(FieldSpec.Type.STRING, "label", "value", nullable = true, const = true)
++        }
++
++        assertThat(error).hasMessageThat().contains("label")
++        assertThat(error).hasMessageThat().contains("nullable")
++        assertThat(error).hasMessageThat().contains("const")
++    }
++
+     @Test
+     fun `nullable and const fields are emitted with the right modifiers`() {
+         val outputDir = tempFolder.newFolder("commonMain")
+```
+
+**File**: `buildkonfig-gradle-plugin/src/main/kotlin/com/codingfeline/buildkonfig/gradle/TargetConfigDsl.kt` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ open class TargetConfigDsl @Inject constructor(
+         value: String
+     ) = registerField(FieldSpec(type, name, value, const = true))
+ 
+-    @Deprecated("Use buildConfigField(type, name, value, nullable = true, const = true) instead")
++    @Deprecated("Use buildConfigField(type, name, value, nullable = true) instead. Nullable fields cannot be const.")
+     @Suppress("unused")
+     fun buildConfigConstNullableField(
+         type: FieldSpec.Type,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #409** (2026-12-31): docs: add contribution rules for AI agents (@yshrsmz)
+- **PR #406** (closed): fix: reject field values that cannot compile when generating code (@yshrsmz)
+- **PR #404** (2026-12-30): fix: reject nullable const fields before generating invalid Kotlin (@ShiroKSH)
 - **PR #402** (2026-12-22): chore(deps): update gradle to v9.9.4 (@renovate[bot])
 - **PR #401** (2026-12-19): chore(deps): update dependency org.jetbrains.dokka to v2.3.1 (@renovate[bot])
 - **PR #400** (2026-12-19): feat: generate additional objects registered in konfigs (@yshrsmz)
-- **PR #399** (2026-12-12): refactor(plugin): model generated objects as a list of task inputs (@yshrsmz)
-- **PR #398** (2026-12-12): fix(compiler): fail the build when writing a generated file fails (@yshrsmz)
-- **PR #397** (closed): feat: support internal BuildKonfig fields (@mvanhorn)
 
 ---
 
@@ -118,31 +153,33 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update gradle to v9.9.4
+## X. reject nullable const fields before generating invalid Kotlin
 
 **RULE**:
-When implementing operations in `gradle/wrapper/gradle-wrapper.properties`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/FieldSpec.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf62f8a4`: deps): update gradle to v9.9.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bd4e741e`: reject nullable const fields before generating invalid Kotlin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/wrapper/gradle-wrapper.properties`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/FieldSpec.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip
+        require(!nullable || !const) {
+            "buildConfigField '$name' cannot be both nullable and const"
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-all.zip
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf62f8a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bd4e741e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

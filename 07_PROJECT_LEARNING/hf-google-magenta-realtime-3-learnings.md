@@ -3,7 +3,7 @@
 > **Source Version**: `hf-google-ma`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T16:47:20.220Z  
+> **Timestamp**: 2027-01-02T01:44:30.730Z  
 > **Learning ID**: `learn-huggingface-google-magenta-realtime-3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/magenta-realtime-3](https://huggingface.co/google/magenta-realtime-3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T16:47:20.042Z  
+> **Harvest Timestamp**: 2027-01-02T01:44:30.586Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: audio-to-audio
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 23630 downloads | 645 likes
+- **Stars / Engagement**: 94295 downloads | 737 likes
 
 ---
 

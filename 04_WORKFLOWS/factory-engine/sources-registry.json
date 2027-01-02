@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T01:28:58.474Z",
-    "lastVerified": "2027-01-02T01:28:58.474Z",
+    "lastChecked": "2027-01-02T01:44:53.327Z",
+    "lastVerified": "2027-01-02T01:44:53.327Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,14 +183,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T00:31:50.111Z",
-    "lastVerified": "2027-01-02T00:31:50.111Z",
+    "lastChecked": "2027-01-02T01:44:47.442Z",
+    "lastVerified": "2027-01-02T01:44:47.442Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "10fa7e1fd3a14303a5dc765c76f3edcb85827fbb4d51e9a9b61aa0ac330a27d1",
+    "contentHash": "ff2fc44761434c035750afc4e45b04961cbe418b3f93e3809c6db62e84ab1e95",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2125,9 +2125,9 @@
   "tailscale-tailscale": {
     "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
-    "lastChecked": "2027-01-01T17:20:16.876Z",
+    "lastChecked": "2027-01-02T01:44:37.934Z",
     "revisionIdentifier": "b3c6c817",
-    "lastVerified": "2027-01-01T17:20:16.876Z"
+    "lastVerified": "2027-01-02T01:44:37.934Z"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3572,9 +3572,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-31T14:54:53.403Z",
+    "lastChecked": "2027-01-02T01:44:40.340Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-31T14:54:53.403Z"
+    "lastVerified": "2027-01-02T01:44:40.340Z"
   },
   "sigoden-aichat": {
     "name": "aichat",
@@ -3642,11 +3642,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kuberwastaken-claurst": {
-    "name": "claurst",
+    "name": "Kuberwastaken/claurst",
     "officialUrl": "https://github.com/Kuberwastaken/claurst",
-    "lastChecked": "2026-12-31T01:19:18.035Z",
-    "revisionIdentifier": "79ab519c",
-    "lastVerified": "2026-12-31T01:19:18.035Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2027-01-02T01:44:32.194Z",
+    "lastVerified": "2027-01-02T01:44:32.194Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kuberwastaken-claurst",
+    "contentHash": "cc395cfc56440a78a07bd75c2adff7929b79ff0c546772b4c029ef46d14007a6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-google-electra-base-discriminator": {
     "name": "google/electra-base-discriminator",
@@ -6555,8 +6565,8 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T18:25:22.351Z",
-    "lastVerified": "2026-12-31T18:25:22.351Z",
+    "lastChecked": "2027-01-02T01:44:35.415Z",
+    "lastVerified": "2027-01-02T01:44:35.415Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
@@ -10323,11 +10333,21 @@
     "lastVerified": "2026-12-29T00:38:36.920Z"
   },
   "yshrsmz-buildkonfig": {
-    "name": "BuildKonfig",
+    "name": "yshrsmz/BuildKonfig",
     "officialUrl": "https://github.com/yshrsmz/BuildKonfig",
-    "lastChecked": "2026-12-29T00:38:39.423Z",
-    "revisionIdentifier": "cf62f8a4",
-    "lastVerified": "2026-12-29T00:38:39.423Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2027-01-02T01:44:35.876Z",
+    "lastVerified": "2027-01-02T01:44:35.876Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-yshrsmz-buildkonfig",
+    "contentHash": "e4be9ca70c481dbfaf660de062b570b3b23e9b0cc9ce793b2357c6c9349ca6ca",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "4mmar1mtiaz-seo-tools-by-ammar-imtiaz": {
     "name": "SEO-tools-by-Ammar-Imtiaz",
@@ -16949,6 +16969,23 @@
     "learningId": "learn-huggingface-bytedance-dreamlite2",
     "contentHash": "f37925bab78df9bd4b6529174d5e92457db9103b82e56ba44af580964977e9ef",
     "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-google-magenta-realtime-3": {
+    "name": "google/magenta-realtime-3",
+    "officialUrl": "https://huggingface.co/google/magenta-realtime-3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T01:44:30.586Z",
+    "lastVerified": "2027-01-02T01:44:30.586Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-magenta-realtime-3",
+    "contentHash": "0bc06da22205999fa993cd455a40930b25141462e44b5acf12bd2a8d40e366b8",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

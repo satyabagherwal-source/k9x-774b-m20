@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "e358da86",
+    "sourceVersion": "8b8c3333",
     "license": "NOASSERTION",
-    "contentHash": "10fa7e1fd3a14303a5dc765c76f3edcb85827fbb4d51e9a9b61aa0ac330a27d1",
-    "lastHarvestedAt": "2027-01-02T00:31:52.197Z",
+    "contentHash": "ff2fc44761434c035750afc4e45b04961cbe418b3f93e3809c6db62e84ab1e95",
+    "lastHarvestedAt": "2027-01-02T01:44:49.403Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -4243,10 +4243,10 @@
     "repository": "Kuberwastaken/claurst",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuberwastaken/claurst",
-    "sourceVersion": "79ab519c",
+    "sourceVersion": "290475f0",
     "license": "GPL-3.0",
-    "contentHash": "42d7c07b515dd66411f363f2e151138c5577f1fab7187c782100a418031145db",
-    "lastHarvestedAt": "2026-12-15T03:24:30.083Z",
+    "contentHash": "cc395cfc56440a78a07bd75c2adff7929b79ff0c546772b4c029ef46d14007a6",
+    "lastHarvestedAt": "2027-01-02T01:44:34.318Z",
     "learningId": "learn-github-kuberwastaken-claurst"
   },
   "aws-amplify-amplify-js": {
@@ -8703,10 +8703,10 @@
     "repository": "yshrsmz/BuildKonfig",
     "platform": "github",
     "sourceUrl": "https://github.com/yshrsmz/BuildKonfig",
-    "sourceVersion": "cf62f8a4",
+    "sourceVersion": "8f6fd3ff",
     "license": "Apache-2.0",
-    "contentHash": "9e42e10374676fab61aea11b3da6587b3a0c2fc37b19e728f4ae238871ae6e11",
-    "lastHarvestedAt": "2026-12-26T00:24:57.995Z",
+    "contentHash": "e4be9ca70c481dbfaf660de062b570b3b23e9b0cc9ce793b2357c6c9349ca6ca",
+    "lastHarvestedAt": "2027-01-02T01:44:37.822Z",
     "learningId": "learn-github-yshrsmz-buildkonfig"
   },
   "aliarifsoydas-sitemap-checker": {
@@ -14645,8 +14645,8 @@
     "sourceUrl": "https://huggingface.co/google/magenta-realtime-3",
     "sourceVersion": "hf-google-magenta-realtime-3",
     "license": "Open-Source",
-    "contentHash": "20020ab4ae7a88226513b7c0e9e6aee411c94daf15952e3edc8b5e41f022d1c6",
-    "lastHarvestedAt": "2026-12-18T16:47:21.423Z",
+    "contentHash": "0bc06da22205999fa993cd455a40930b25141462e44b5acf12bd2a8d40e366b8",
+    "lastHarvestedAt": "2027-01-02T01:44:31.663Z",
     "learningId": "learn-huggingface-google-magenta-realtime-3"
   },
   "nexting-ai-nexting": {

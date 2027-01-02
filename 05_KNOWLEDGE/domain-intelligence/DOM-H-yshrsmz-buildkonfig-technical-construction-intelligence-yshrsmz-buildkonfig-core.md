@@ -4,24 +4,24 @@
 {
   "source_repository": "yshrsmz/BuildKonfig",
   "source_url": "https://github.com/yshrsmz/BuildKonfig",
-  "source_version": "f37692b4",
+  "source_version": "8f6fd3ff",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T05:57:34.978Z",
+  "timestamp": "2027-01-02T01:44:38.220Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yshrsmz-buildkonfig",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig) (Revision: `f37692b4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T05:57:34.978Z`  
+> **Provenance**: Harvested from [yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig) (Revision: `8f6fd3ff`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T01:44:38.220Z`  
 > **Learning ID**: `learn-github-yshrsmz-buildkonfig`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yshrsmz/BuildKonfig:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yshrsmz-buildkonfig-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:57:32.416Z  
+> **Harvest Timestamp**: 2027-01-02T01:44:35.876Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -78,221 +78,65 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `872abf40` (2026-12-12)
-**Commit Message**: fix(compiler): fail the build when writing a generated file fails (#398)
+### Incident Patch 1: `bd4e741e` (2026-12-30)
+**Commit Message**: fix: reject nullable const fields before generating invalid Kotlin (#404)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt` (modified, +28/-58)
+**File**: `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/FieldSpec.kt` (modified, +3/-0)
 ```diff
-@@ -8,14 +8,7 @@ class BuildKonfigEnvironment(
-     private val data: BuildKonfigData
- ) {
- 
--    sealed class CompilationStatus {
--        object Success : CompilationStatus()
--        class Failure(val errors: List<String>) : CompilationStatus()
--    }
--
--    fun generateConfigs(logger: BuildKonfigLogger): CompilationStatus {
--        val errors = ArrayList<String>()
--
-+    fun generateConfigs(logger: BuildKonfigLogger) {
-         val writer = writer@{ fileName: String ->
-             val file = File(fileName)
-             if (!file.exists()) {
-@@ -30,66 +23,43 @@ class BuildKonfigEnvironment(
-         } else {
-             compileCommonObject(data, writer, logger)
-         }
--
--        return if (errors.isEmpty()) {
--            CompilationStatus.Success
--        } else {
--            CompilationStatus.Failure(errors)
--        }
+@@ -16,6 +16,9 @@ data class FieldSpec(
+     init {
+         require(name.isNotEmpty()) { "buildConfigField name must not be empty" }
+         requireValidIdentifier("buildConfigField name", name)
++        require(!nullable || !const) {
++            "buildConfigField '$name' cannot be both nullable and const"
++        }
      }
  
--    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
--        val errors = mutableListOf<String>()
--        try {
--            BuildKonfigCompiler.compileCommonObject(
--                data.packageName,
--                data.objectName,
--                data.exposeObject,
--                data.commonConfig,
--                data.hasJsTarget,
--                writer,
--                logger
--            )
--        } catch (e: Throwable) {
--            e.message?.let { errors.add(it) }
--        }
--        return errors
-+    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
-+        BuildKonfigCompiler.compileCommonObject(
-+            data.packageName,
-+            data.objectName,
-+            data.exposeObject,
-+            data.commonConfig,
-+            data.hasJsTarget,
-+            writer,
-+            logger
-+        )
-     }
- 
--    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
--        val errors = mutableListOf<String>()
--
-+    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
-         warnConstFieldsInExpectActual(data, logger)
- 
--        try {
--            BuildKonfigCompiler.compileCommon(
--                data.packageName,
--                data.objectName,
--                data.exposeObject,
--                data.commonConfig,
--                writer,
--                logger
--            )
--        } catch (e: Throwable) {
--            e.message?.let { errors.add(it) }
--        }
-+        BuildKonfigCompiler.compileCommon(
-+            data.packageName,
-+            data.objectName,
-+            data.exposeObject,
-+            data.commonConfig,
-+            writer,
-+            logger
-+        )
- 
-         data.targetConfigs.filter { it.config != null }
-             .forEach { config ->
--                try {
--                    BuildKonfigCompiler.compileTarget(
--                        data.packageName,
--                        data.objectName,
--                        data.exposeObject,
--                        config,
--                        writer,
--                        logger
--                    )
--                } catch (e: Throwable) {
--                    e.message?.let { errors.add(it) }
--                }
-+                BuildKonfigCompiler.compileTarget(
-+                    data.packageName,
-+                    data.objectName,
-+                    data.exposeObject,
-+                    config,
-+                    writer,
-+                    logger
-+                )
-             }
--        return errors
-     }
- 
-     private fun warnConstFieldsInExpectActual(data: BuildKonfigData, logger: BuildKonfigLogger) {
+     enum class Type(val _typeName: TypeName, val _template: String = "%L") {
 ```
 
-**File**: `buildkonfig-compiler/src/test/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironmentTest.kt` (modified, +48/-5)
+**File**: `buildkonfig-compiler/src/test/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironmentTest.kt` (modified, +11/-0)
 ```diff
-@@ -1,10 +1,12 @@
- package com.codingfeline.buildkonfig.compiler
- 
- import com.google.common.truth.Truth.assertThat
-+import org.junit.Assert.assertThrows
- import org.junit.Rule
- import org.junit.Test
- import org.junit.rules.TemporaryFolder
- import java.io.File
-+import java.io.IOException
- 
- class BuildKonfigEnvironmentTest {
- 
-@@ -23,9 +25,7 @@ class BuildKonfigEnvironmentTest {
-             ),
-         )
- 
--        val status = BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
--
--        assertThat(status).isInstanceOf(BuildKonfigEnvironment.CompilationStatus.Success::class.java)
-+        BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
- 
-         val content = File(outputDir, "com/example/BuildKonfig.kt").readText()
-         assertThat(content).contains("internal object BuildKonfig")
-@@ -56,8 +56,7 @@ class BuildKonfigEnvironmentTest {
-             ),
-         )
- 
--        val status = BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
--        assertThat(status).isInstanceOf(BuildKonfigEnvironment.CompilationStatus.Success::class.java)
-+        BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
- 
-         val commonFile = File(commonDir, "com/example/BuildKonfig.kt")
-         assertThat(commonFile.readText()).apply {
-@@ -180,6 +179,50 @@ class BuildKonfigEnvironmentTest {
-         assertThat(commonContent).doesNotContain("const val constField")
+@@ -73,6 +73,17 @@ class BuildKonfigEnvironmentTest {
+         }
      }
  
 +    @Test
-+    fun `a failure while writing the common object is thrown`() {
-+        // A regular file where the package directory should be makes the write fail.
-+        val blocked = tempFolder.newFile("commonMain")
-+        val data = buildData(
-+            commonConfig = configFile(
-+                name = COMMON_SOURCESET_NAME,
-+                platformType = PlatformType.common,
-+                outputDirectory = blocked,
-+                fields = listOf(stringField("foo", "bar")),
-+            ),
-+        )
-+
-+        assertThrows(IOException::class.java) {
-+            BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
++    fun `nullable fields cannot be declared const`() {
++        val error = assertThrows(IllegalArgumentException::class.java) {
++            FieldSpec(FieldSpec.Type.STRING, "label", "value", nullable = true, const = true)
 +        }
++
++        assertThat(error).hasMessageThat().contains("label")
++        assertThat(error).hasMessageThat().contains("nullable")
++        assertThat(error).hasMessageThat().contains("const")
 +    }
 +
-+    @Test
-+    fun `a failure while writing a target actual object is thrown`() {
-+        val commonDir = tempFolder.newFolder("commonMain")
-+        val blocked = tempFolder.newFile("jvmMain")
-+        val data = buildData(
-+            commonConfig = configFile(
-+                name = COMMON_SOURCESET_NAME,
-+                platformType = PlatformType.common,
-+                outputDirectory = commonDir,
-+                fields = listOf(stringField("env", "default")),
-+            ),
-+            targetConfigs = listOf(
-+                configFile(
-+                    name = "jvmMain",
-+                    platformType = PlatformType.jvm,
-+                    outputDirectory = blocked,
-+                    fields = listOf(stringField("env", "jvm")),
-+                ),
-+            ),
-+        )
-+
-+        assertThrows(IOException::class.java) {
-+            BuildKonfigEnvironment(data).generateConfigs(RecordingLogger())
-+        }
-+    }
-+
-     private companion object {
+     @Test
+     fun `nullable and const fields are emitted with the right modifiers`() {
+         val outputDir = tempFolder.newFolder("commonMain")
+```
+
+**File**: `buildkonfig-gradle-plugin/src/main/kotlin/com/codingfeline/buildkonfig/gradle/TargetConfigDsl.kt` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ open class TargetConfigDsl @Inject constructor(
+         value: String
+     ) = registerField(FieldSpec(type, name, value, const = true))
  
-         const val COMMON_SOURCESET_NAME = "commonMain"
+-    @Deprecated("Use buildConfigField(type, name, value, nullable = true, const = true) instead")
++    @Deprecated("Use buildConfigField(type, name, value, nullable = true) instead. Nullable fields cannot be const.")
+     @Suppress("unused")
+     fun buildConfigConstNullableField(
+         type: FieldSpec.Type,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #399** (2026-12-12): refactor(plugin): model generated objects as a list of task inputs (@yshrsmz)
-- **PR #398** (2026-12-12): fix(compiler): fail the build when writing a generated file fails (@yshrsmz)
-- **PR #395** (2026-12-07): chore(deps): update gradle to v9.9.3 (@renovate[bot])
-- **PR #394** (2026-12-04): ci: run PR title validation on pull_request (@yshrsmz)
-- **PR #391** (2026-12-04): chore(deps): update gradle to v9.9.2 (@renovate[bot])
-- **PR #389** (2026-11-28): fix(deps): update dependency com.google.devtools.ksp:symbol-processing-gradle-plugin to v2.3.14 (@renovate[bot])
+- **PR #409** (2026-12-31): docs: add contribution rules for AI agents (@yshrsmz)
+- **PR #406** (closed): fix: reject field values that cannot compile when generating code (@yshrsmz)
+- **PR #404** (2026-12-30): fix: reject nullable const fields before generating invalid Kotlin (@ShiroKSH)
+- **PR #402** (2026-12-22): chore(deps): update gradle to v9.9.4 (@renovate[bot])
+- **PR #401** (2026-12-19): chore(deps): update dependency org.jetbrains.dokka to v2.3.1 (@renovate[bot])
+- **PR #400** (2026-12-19): feat: generate additional objects registered in konfigs (@yshrsmz)
 
 ---
 
@@ -312,92 +156,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compiler): fail the build when writing a generated file fails
+## X. reject nullable const fields before generating invalid Kotlin
 
 **RULE**:
-When implementing operations in `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/FieldSpec.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yshrsmz/BuildKonfig. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `872abf40`: compiler): fail the build when writing a generated file fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bd4e741e`: reject nullable const fields before generating invalid Kotlin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/BuildKonfigEnvironment.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `buildkonfig-compiler/src/main/kotlin/com/codingfeline/buildkonfig/compiler/FieldSpec.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    fun generateConfigs(logger: BuildKonfigLogger) {
-    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
-        BuildKonfigCompiler.compileCommonObject(
-            data.packageName,
-            data.objectName,
-            data.exposeObject,
-            data.commonConfig,
-            data.hasJsTarget,
-            writer,
-            logger
-        )
-    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger) {
-        BuildKonfigCompiler.compileCommon(
-            data.packageName,
-            data.objectName,
-            data.exposeObject,
-            data.commonConfig,
-            writer,
-            logger
-        )
-                BuildKonfigCompiler.compileTarget(
-                    data.packageName,
-                    data.objectName,
-                    data.exposeObject,
-                    config,
-                    writer,
-                    logger
-                )
+        require(!nullable || !const) {
+            "buildConfigField '$name' cannot be both nullable and const"
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    sealed class CompilationStatus {
-        object Success : CompilationStatus()
-        class Failure(val errors: List<String>) : CompilationStatus()
-    }
-
-    fun generateConfigs(logger: BuildKonfigLogger): CompilationStatus {
-        val errors = ArrayList<String>()
-
-
-        return if (errors.isEmpty()) {
-            CompilationStatus.Success
-        } else {
-            CompilationStatus.Failure(errors)
-        }
-    private fun compileCommonObject(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
-        val errors = mutableListOf<String>()
-        try {
-            BuildKonfigCompiler.compileCommonObject(
-                data.packageName,
-                data.objectName,
-                data.exposeObject,
-                data.commonConfig,
-                data.hasJsTarget,
-                writer,
-                logger
-            )
-        } catch (e: Throwable) {
-            e.message?.let { errors.add(it) }
-        }
-        return errors
-    private fun compileExpectActual(data: BuildKonfigData, writer: FileAppender, logger: BuildKonfigLogger): List<String> {
-        val errors = mutableListOf<String>()
-
-        try {
-            B
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `872abf40` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bd4e741e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

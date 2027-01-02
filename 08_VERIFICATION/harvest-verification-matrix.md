@@ -23502,3 +23502,7 @@
 | `CYCLE-20270102-QSHH` | `2027-01-02T01:26:29.813Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17046` | Yes (`07212296...`) |
 | `CYCLE-20270102-TVT9` | `2027-01-02T01:28:54.093Z` | `ByteDance/DreamLite2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17047, Rule 17048` | Yes (`f37925ba...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T01:29:35.975Z` | `hf-bytedance-dreamlite2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D8F12795` [Domain H] | Yes (`f486cb51...`) |
+| `CYCLE-20270102-DZ8N` | `2027-01-02T01:44:31.655Z` | `google/magenta-realtime-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-magenta-realtime-3-learnings.md` | Yes (`0bc06da2...`) |
+| `CYCLE-20270102-E1AG` | `2027-01-02T01:44:34.312Z` | `Kuberwastaken/claurst` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17049` | Yes (`cc395cfc...`) |
+| `CYCLE-20270102-E3ZR` | `2027-01-02T01:44:37.815Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17050` | Yes (`e4be9ca7...`) |
+| `CYCLE-20270102-ECXG` | `2027-01-02T01:44:49.396Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17051` | Yes (`ff2fc447...`) |

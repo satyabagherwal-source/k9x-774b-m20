@@ -23535,3 +23535,7 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `f0266339` | Multi-dimensional audit evidence | 2027-01-02T01:26:29.821Z |
 | `learn-huggingface-bytedance-dreamlite2` | `https://huggingface.co/ByteDance/DreamLite2` | `hf-bytedan` | Multi-dimensional audit evidence | 2027-01-02T01:28:54.100Z |
 | `learn-dom-h-d8f12795` | `project://hf-bytedance-dreamlite2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bytedance-dreamlite2-learnings.md` | 2027-01-02T01:29:35.975Z |
+| `learn-huggingface-google-magenta-realtime-3` | `https://huggingface.co/google/magenta-realtime-3` | `hf-google-` | Multi-dimensional audit evidence | 2027-01-02T01:44:31.663Z |
+| `learn-github-kuberwastaken-claurst` | `https://github.com/Kuberwastaken/claurst` | `290475f0` | Multi-dimensional audit evidence | 2027-01-02T01:44:34.318Z |
+| `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `8f6fd3ff` | Multi-dimensional audit evidence | 2027-01-02T01:44:37.822Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8b8c3333` | Multi-dimensional audit evidence | 2027-01-02T01:44:49.403Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T01:29:42.568Z",
+  "last_updated": "2027-01-02T01:44:57.881Z",
   "total_records": 5210,
   "domains": {
     "A": {
@@ -15267,8 +15267,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "e7a38c450091c6fade667cb516dc2ba679d44185ebf73a16cd69081f393e5a81",
-      "created_at": "2027-01-01T22:15:55.300Z"
+      "content_hash": "2233d984c3d664cbf18af701daf2d17863a885fe2adb34bbb973b7b1cb030fef",
+      "created_at": "2027-01-02T01:44:50.168Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -43013,8 +43013,8 @@
       "title": "Content & Information Intelligence: Kuberwastaken/claurst Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kuberwastaken-claurst-content-information-intelligence-kuberwastaken-claurst-cor.md",
       "repository": "Kuberwastaken/claurst",
-      "content_hash": "d75f10fbf3b717c63a7bf5b5ac5c3dfdd6f4d4b0af08d83e0bed058b5e594160",
-      "created_at": "2026-12-15T03:24:30.706Z"
+      "content_hash": "6b0c018e3e8a5a1542ecd90ee00d1f4e015a86ae5dadacedb2045bf82d28a861",
+      "created_at": "2027-01-02T01:44:35.118Z"
     },
     "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-learnings-core-invariants",
@@ -43022,8 +43022,8 @@
       "title": "Content & Information Intelligence: kuberwastaken-claurst-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kuberwastaken-claurst-learnings-content-information-intelligence-kuberwastaken-c.md",
       "repository": "kuberwastaken-claurst-learnings",
-      "content_hash": "b4ab7deb4320ae46f471eacf28385fe1546a52d6fa3e38c9737dedc35afd365e",
-      "created_at": "2026-12-15T03:24:40.556Z"
+      "content_hash": "c081394a7fa37720b9d64f8c7a338fb735b105de97f4feb7e462fd5b15148da2",
+      "created_at": "2027-01-02T01:44:55.034Z"
     },
     "domain_intelligence-design-intelligence-black-forest-labs-flux-1-schnell-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-black-forest-labs-flux-1-schnell-core-invariants",
@@ -67700,8 +67700,8 @@
       "title": "Research & Knowledge Intelligence: google/magenta-realtime-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-magenta-realtime-3-research-knowledge-intelligence-google-magenta-real.md",
       "repository": "google/magenta-realtime-3",
-      "content_hash": "839fab8ddc403fd688fbafb62b175246985e83c19060864bb33dbc8e5366e8eb",
-      "created_at": "2026-12-18T16:47:21.900Z"
+      "content_hash": "38a63e375373d4998ae23759a825078f5c0b6428f8ee09c7a03ce26a47308b26",
+      "created_at": "2027-01-02T01:44:32.082Z"
     },
     "DOM-D-F2995BF4": {
       "record_id": "DOM-D-F2995BF4",
@@ -67802,8 +67802,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-magenta-realtime-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-magenta-realtime-3-learnings-research-knowledge-intelligence-hf-google.md",
       "repository": "hf-google-magenta-realtime-3-learnings",
-      "content_hash": "2bbe1bb989286cc0ded67a405e3ef2ef16a167209b9783b61e298adf306807c7",
-      "created_at": "2026-12-18T16:47:38.623Z"
+      "content_hash": "9cf6742e7b366a8e1f485367c45bfd75b86eaa61c09b5a58e2d671ac02b538a5",
+      "created_at": "2027-01-02T01:44:56.433Z"
     },
     "DOM-D-EA3F1454": {
       "record_id": "DOM-D-EA3F1454",
@@ -71372,8 +71372,8 @@
       "title": "Technical Construction Intelligence: yshrsmz/BuildKonfig Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yshrsmz-buildkonfig-technical-construction-intelligence-yshrsmz-buildkonfig-core.md",
       "repository": "yshrsmz/BuildKonfig",
-      "content_hash": "e5c374c3a16ba56b85312db1f45ff09663ba06c0959cf135dc7e1520e6a5acfd",
-      "created_at": "2026-12-13T05:57:35.431Z"
+      "content_hash": "aeb8847eec5fe2731f51c63d3296874e2ca2f7a868d1e64806ec089b7e9583d7",
+      "created_at": "2027-01-02T01:44:38.585Z"
     },
     "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants",
@@ -71438,8 +71438,8 @@
       "title": "Technical Construction Intelligence: yshrsmz-buildkonfig-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yshrsmz-buildkonfig-learnings-technical-construction-intelligence-yshrsmz-buildk.md",
       "repository": "yshrsmz-buildkonfig-learnings",
-      "content_hash": "4fa0bcd9dec9d36a746881c0ee76dbd3a3d5c340f3badf856053c68d13a8005b",
-      "created_at": "2026-12-13T05:58:32.055Z"
+      "content_hash": "e47fddf66a747b4105f7fa9d187db6508a805dd941fcf9319361fc9d2e04d7bd",
+      "created_at": "2027-01-02T01:44:57.881Z"
     },
     "DOM-D-ED791678": {
       "record_id": "DOM-D-ED791678",

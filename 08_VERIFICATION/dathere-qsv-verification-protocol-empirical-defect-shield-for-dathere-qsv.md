@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "e358da86",
+  "source_version": "8b8c3333",
   "license": "NOASSERTION",
-  "timestamp": "2027-01-02T00:31:52.625Z",
+  "timestamp": "2027-01-02T01:44:49.815Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e358da86`).  
-> **License**: NOASSERTION | **Timestamp**: `2027-01-02T00:31:52.625Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `8b8c3333`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-02T01:44:49.815Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `e358da86`)
+- **Target Repository**: `dathere/qsv` (Commit: `8b8c3333`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T00:31:50.111Z  
+> **Harvest Timestamp**: 2027-01-02T01:44:47.442Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2235,302 +2235,473 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e358da86` (2027-01-01)
-**Commit Message**: fix(schema, tojsonl): infer types for compressed, Parquet and stdin input (#5297)
+### Incident Patch 1: `8b8c3333` (2027-01-02)
+**Commit Message**: fix(sort): order natural sort prefixes and don't drop them with --unique (#5301)
 
-`schema` and `tojsonl` gave an empty schema or null values for compressed,
-Parquet and other converted input, and `schema` also for `-`. Both now infer
-types from the converted CSV or stdin, and fail if an input with columns has
-no stats.
+* fix(sort): order natural sort prefixes and don't drop them with --unique
 
-- `schema --polars` infers types for converted input, and rejects JSON/JSONL.
-- With QSV_STATSCACHE_MODE=none, `schema --polars`, `sqlp --cache-schema` and
-  `joinp --cache-schema` no longer use a schema without columns.
-- Existing Polars schema files without columns are ignored.
-- `schema` reads stdin with QSV_DEFAULT_DELIMITER and from a private copy, and
-  no longer empties or cuts short a stdin.csv it is reading.
-- The size of converted input is checked before converting it.
+* docs: add PR number to the changelog
 
-Fixes #5296
+* docs: say which rows sort --natural --unique dropped
 
-Co-authored-by: jzps333 <[REDACTED_EMAIL]>
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/qsv/qsv-schema.json` (modified, +1/-1)
+---------
+
+Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -64,7 +64,7 @@
+@@ -116,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `describegpt`: with `QSV_STATSCACHE_MODE=none`, it still wrote a stats cache beside the input, replacing one that was already there. `profile --infer` did too, as it runs `describegpt`. It now leaves no stats cache in this mode, and doesn't use or change an existing one. To do so, it copies the input to the temp directory when that is on another file system, which needs as much free space there as the input's size ([#5306](https://github.com/dathere/qsv/pull/5306)).
+ - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+ - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
++- `sort --natural` puts a value before longer values that start with it (`Ann` before `Anna`). They counted as equal, so their order was wrong, `--unique` kept only the first of them, and `sortcheck --natural` accepted any order. The same happened with numbers past `i64`, and with cells such as `01a1` and `1a01` ([#5301](https://github.com/dathere/qsv/pull/5301)).
+ - `dedup -N` and `sort -N --unique` no longer delete rows that differ when a compared column holds text. Two text cells counted as equal and the columns after them were ignored, so `dedup -N` on `pen,10`, `pen,9` and `ink,2` kept one row. Text still sorts before numbers, but `sort -N` now puts text cells in byte order instead of input order, and `sortcheck -N` checks that order ([#5300](https://github.com/dathere/qsv/pull/5300)).
+ - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+```
+
+**File**: `src/cmd/sort.rs` (modified, +18/-11)
+```diff
+@@ -665,8 +665,11 @@ fn compare_natural_bytes(a: &[u8], b: &[u8], ignore_case: bool) -> Ordering {
+     let mut num_comparison;
+     let mut char_comparison;
+ 
+-    let mut a_num;
+-    let mut b_num;
++    // Which side first wrote an equal number with fewer leading zeros. Only a tie-breaker.
++    let mut zeros_comparison = Ordering::Equal;
++
++    let mut a_digits;
++    let mut b_digits;
+     let mut a_end;
+     let mut b_end;
+ 
+@@ -679,13 +682,14 @@ fn compare_natural_bytes(a: &[u8], b: &[u8], ignore_case: bool) -> Ordering {
+ 
+         // If both are ASCII digits, collect the full numbers and compare them
+         if a_byte.is_ascii_digit() && b_byte.is_ascii_digit() {
+-            (a_num, a_end) = collect_number_from_bytes(a, a_pos);
+-            (b_num, b_end) = collect_number_from_bytes(b, b_pos);
++            (a_digits, a_end) = collect_digits(a, a_pos);
++            (b_digits, b_end) = collect_digits(b, b_pos);
+ 
+-            num_comparison = a_num.cmp(&b_num);
++            num_comparison = compare_digits(a_digits, b_digits);
+             if num_comparison != Ordering::Equal {
+                 return num_comparison;
+             }
++            zeros_comparison = zeros_comparison.then((a_end - a_pos).cmp(&(b_end - b_pos)));
+ 
+             a_pos = a_end;
+             b_pos = b_end;
+@@ -717,22 +721,25 @@ fn compare_natural_bytes(a: &[u8], b: &[u8], ignore_case: bool) -> Ordering {
+         }
+     }
+ 
+-    // If we've exhausted one string but not the other
+-    a_pos.cmp(&b_pos)
++    // If we've exhausted one string but not the other, the exhausted one comes first
++    (a.len() - a_pos)
++        .cmp(&(b.len() - b_pos))
++        .then(zeros_comparison)
+ }
+ 
++/// The digits of the number at `start` without leading zeros, and where it ends.
+ #[inline]
+-fn collect_number_from_bytes(bytes: &[u8], start: usize) -> (i64, usize) {
++fn collect_digits(bytes: &[u8], start: usize) -> (&[u8], usize) {
+     let mut pos = start;
+ 
+     // Find the end of the digit sequence
+     while pos < bytes.len() && bytes[pos].is_ascii_digit() {
+         pos += 1;
+     }
+ 
+-    // Parse the number using SIMD-optimized parsing
+-    let num = atoi_simd::parse::<i64, false, false>(&bytes[start..pos]).unwrap_or(0);
+-    (num, pos)
++    let digits = &bytes[start..pos];
++    let zeros = digits.iter().take_while(|b| **b == b'0').count();
++    (&digits[zeros..], pos)
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `tests/test_sort.rs` (modified, +65/-0)
+```diff
+@@ -920,3 +920,68 @@ fn sort_numeric_unique_keeps_distinct_text() {
+     ];
+     assert_eq!(got, expected);
+ }
++
++#[test]
++fn sort_natural_unique_keeps_names_that_start_alike() {
++    let wrk = Workdir::new("sort_natural_unique_keeps_names_that_start_alike");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["name"],
++            svec!["Annabel"],
++            svec!["file10"],
++            svec!["Ann"],
++            svec!["file"],
++            svec!["Anna"],
++            svec!["file9"],
++            svec!["Ann"],
++        ],
++    );
++
++    let mut cmd = wrk.command("sort");
++    cmd.args(["--natural", "-u"]).arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["name"],
++        svec!["Ann"],
++        svec!["Anna"],
++        svec!["Annabel"],
++        svec!["file"],
++        svec!["file9"],
++        svec!["file10"],
++    ];
++    assert_eq!(got, expected);
++}
++
++#[test]
++fn sort_natural_unique_keeps_long_and_zero_padded_numbers() {
++    let wrk = Workdir::new("sort_natural_unique_keeps_long_and_zero_padded_numbers");
++
++    // Past i64, and two cells whose numbers are all equal.
++    let long = format!("id{}", "9".repeat(20));
++    let longer = format!("id1{}", "0".repeat(20));
++    wrk.create(
++        "in.csv",
++        vec![
++            vec!["id".to_string()],
++            vec![longer.clone()],
++            vec!["id01-1".to_string()],
++            vec![long.clone()],
++            vec!["id1-01".to_string()],
++        ],
++    );
++
++    let mut cmd = wrk.command("sort");
++    cmd.args(["--natural", "-u"]).arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        vec!["id".to_string()],
++        vec!["id1-01".to_string()],
++        vec!["id01-1".to_string()],
++        vec![long],
++        vec![longer],
++    ];
++    assert_eq!(got, expected);
++}
+```
+
+**File**: `tests/test_sortcheck.rs` (modified, +10/-0)
+```diff
+@@ -837,3 +837,13 @@ fn sortcheck_numeric_checks_the_order_of_text_cells() {
+     cmd.arg("--numeric").arg("unsorted.csv");
+     wrk.assert_err(&mut cmd);
+ }
++
++#[test]
++fn sortcheck_natural_rejects_a_prefix_after_the_longer_name() {
++    let wrk = Workdir::new("sortcheck_natural_rejects_a_prefix_after_the_longer_name");
++    wrk.create("in.csv", vec![svec!["name"], svec!["Anna"], svec!["Ann"]]);
++
++    let mut cmd = wrk.command("sortcheck");
++    cmd.arg("--natural").arg("in.csv");
++    wrk.assert_err(&mut cmd);
++}
+```
+
+---
+
+### Incident Patch 2: `834db1a6` (2027-01-02)
+**Commit Message**: fix(sort, dedup): compare text cells in numeric mode (#5300)
+
+`dedup -N` and `sort -N --unique` deleted rows that weren't duplicates when a
+compared column held text: two text cells counted as equal, and the columns
+after them were never compared.
+
+Text cells now compare as bytes among themselves, and still sort before
+numbers, so `sort -N` puts them in byte order instead of input order.
+`sortcheck -N` checks that order, and its help text says so.
+
+Co-authored-by: prygw <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `.claude/skills/qsv/qsv-sortcheck.json` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@
        {
-         "flag": "--polars",
+         "flag": "--ignore-case",
          "type": "flag",
--        "description": "Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported), and cannot be combined with the --stdout option."
-+        "description": "Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported) that is not JSON/JSONL, and cannot be combined with the --stdout option."
+-        "description": "Compare strings disregarding case. Ignored under pure numeric comparison (i.e. --numeric without --natural), since numeric comparison is case-insensitive by definition."
++        "description": "Compare strings disregarding case. Ignored under pure numeric comparison (i.e. --numeric without --natural), which compares cells that aren't numbers as bytes."
        },
        {
-         "flag": "--prefer-dmy",
+         "flag": "--json",
 ```
 
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -107,6 +107,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- `schema` and `tojsonl` gave an empty schema or null values for gzip, zlib, zst, Parquet, Arrow, Avro and JSON/JSONL files, and `schema` also for zip files and `-`. They now infer types from the converted file or stdin, and fail if an input with columns has no stats. `schema < stdin.csv` no longer empties that file, and `cat stdin.csv | qsv schema` no longer cuts a large one short ([#5296](https://github.com/dathere/qsv/issues/5296)).
-+- `schema --polars` wrote a Polars schema with no columns for those same formats. It now infers the types from the converted file, and rejects JSON/JSONL files, as the types could make them unreadable. With `QSV_STATSCACHE_MODE=none` it did so for any file, which also made `sqlp --cache-schema` return no rows and `joinp --cache-schema` fail. Existing `.pschema.json` files with no columns are now ignored ([#5297](https://github.com/dathere/qsv/pull/5297)).
-+- `schema`: stdin is now read with `QSV_DEFAULT_DELIMITER`, and from a private copy, so runs in the same directory no longer mix up their data. The stats cache of stdin is no longer left beside `stdin.csv` ([#5297](https://github.com/dathere/qsv/pull/5297)).
- - `profile` and `viz smart`: with `QSV_STATSCACHE_MODE=none`, `profile` wrote a profile with no stats and a `column_count` of 0, with exit code 0, and `viz smart` failed with a message that blamed the input format. They now compute the stats they need, without using or leaving a stats cache. In this mode, `viz smart --smarter` and `--bivariate` skip `moarstats` with a note, as it needs the stats cache ([#5305](https://github.com/dathere/qsv/pull/5305)).
- - `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
- - `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
+@@ -116,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `describegpt`: with `QSV_STATSCACHE_MODE=none`, it still wrote a stats cache beside the input, replacing one that was already there. `profile --infer` did too, as it runs `describegpt`. It now leaves no stats cache in this mode, and doesn't use or change an existing one. To do so, it copies the input to the temp directory when that is on another file system, which needs as much free space there as the input's size ([#5306](https://github.com/dathere/qsv/pull/5306)).
+ - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
+ - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
++- `dedup -N` and `sort -N --unique` no longer delete rows that differ when a compared column holds text. Two text cells counted as equal and the columns after them were ignored, so `dedup -N` on `pen,10`, `pen,9` and `ink,2` kept one row. Text still sorts before numbers, but `sort -N` now puts text cells in byte order instead of input order, and `sortcheck -N` checks that order ([#5300](https://github.com/dathere/qsv/pull/5300)).
+ - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+ - `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
 ```
 
-**File**: `docs/help/schema.md` (modified, +1/-1)
+**File**: `docs/help/sortcheck.md` (modified, +1/-1)
 ```diff
-@@ -97,7 +97,7 @@ qsv schema --help
- | &nbsp;`‑‑stdout`&nbsp; | flag | Send generated JSON schema file to stdout instead. |  |
- | &nbsp;`‑j,`<br>`‑‑jobs`&nbsp; | string | The number of jobs to run in parallel. When not set, the number of jobs is set to the number of CPUs detected. |  |
- | &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to &lt;file&gt; instead of using the default filename. For JSON Schema, the default is &lt;input&gt;.schema.json. For Polars schema, the default is &lt;input&gt;.pschema.json. |  |
--| &nbsp;`‑‑polars`&nbsp; | flag | Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported), and cannot be combined with the --stdout option. |  |
-+| &nbsp;`‑‑polars`&nbsp; | flag | Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported) that is not JSON/JSONL, and cannot be combined with the --stdout option. |  |
- 
- <a name="common-options"></a>
- 
+@@ -93,7 +93,7 @@ qsv sortcheck --help
+ | &nbsp;`‑s,`<br>`‑‑select`&nbsp; | string | Select a subset of columns to check for sort. See 'qsv select --help' for the format details. |  |
+ | &nbsp;`‑N,`<br>`‑‑numeric`&nbsp; | flag | Compare according to string numerical value. |  |
+ | &nbsp;`‑‑natural`&nbsp; | flag | Compare using natural sort order (e.g. item1 < item2 < item10). Takes precedence over --numeric. Composes with --ignore-case. |  |
+-| &nbsp;`‑i,`<br>`‑‑ignore‑case`&nbsp; | flag | Compare strings disregarding case. Ignored under pure numeric comparison (i.e. --numeric without --natural), since numeric comparison is case-insensitive by definition. |  |
++| &nbsp;`‑i,`<br>`‑‑ignore‑case`&nbsp; | flag | Compare strings disregarding case. Ignored under pure numeric comparison (i.e. --numeric without --natural), which compares cells that aren't numbers as bytes. |  |
+ | &nbsp;`‑‑all`&nbsp; | flag | Check all records. Do not stop/short-circuit the check on the first unsorted record. |  |
+ | &nbsp;`‑‑json`&nbsp; | flag | Return results in JSON format, scanning --all records. The JSON result has the following properties - sorted (boolean), record_count (number), unsorted_breaks (number) & dupe_count (number). Unsorted breaks count the number of times two consecutive rows are unsorted (i.e. n row > n+1 row). Dupe count is the number of times two consecutive rows are equal. Note that dupe count does not apply if the file is not sorted and is set to -1. |  |
+ | &nbsp;`‑‑pretty‑json`&nbsp; | flag | Same as --json but in pretty JSON format. |  |
 ```
 
-**File**: `src/cmd/schema.rs` (modified, +76/-15)
+**File**: `src/cmd/sort.rs` (modified, +42/-23)
 ```diff
-@@ -114,8 +114,8 @@ Schema options:
-                                This option is only available if the `polars` feature is enabled.
-                                The generated Polars schema will be written to a file with the
-                                `.pschema.json` suffix appended to the input filename.
--                               Requires an input file (stdin is not supported), and
--                               cannot be combined with the --stdout option.
-+                               Requires an input file (stdin is not supported) that is
-+                               not JSON/JSONL, and cannot be combined with the --stdout option.
+@@ -316,7 +316,9 @@ where
+     }
+ }
  
- Common options:
-     -h, --help                 Display this message
-@@ -152,7 +152,7 @@ use stats::Frequencies;
- use crate::{
-     CliResult,
-     cmd::stats::StatsData,
--    config::Config,
-+    config::{Config, Delimiter, STDIN_SPOOL, SpecialFormat, get_special_format},
-     regex_oncelock,
-     util::{self, StatsMode},
- };
-@@ -169,8 +169,21 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                 "--stdout is not supported with --polars. Use --output instead."
-             );
-         }
--        if let Some(input) = args.arg_input {
-+        if let Some(input) = args.arg_input
-+            && input != "-"
-+        {
-             let input_path = Path::new(&input);
-+            // qsv reads JSON/JSONL files with the Polars schema beside them, and types inferred
-+            // from the converted CSV can make them unreadable (e.g. an integer type for "00501")
-+            if matches!(
-+                get_special_format(input_path),
-+                SpecialFormat::Json | SpecialFormat::Jsonl
-+            ) {
-+                return fail_incorrectusage_clierror!(
-+                    "--polars does not support JSON/JSONL input. Convert it to CSV first."
-+                );
-+            }
-+            let read_path = resolve_input(&input, args.flag_delimiter, args.flag_memcheck)?;
-             let schema_file = if let Some(output) = args.flag_output {
-                 PathBuf::from(output)
-             } else {
-@@ -179,7 +192,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-             if util::infer_polars_schema(
-                 args.flag_delimiter,
-                 log::log_enabled!(log::Level::Debug),
--                input_path,
-+                Path::new(&read_path),
-                 &schema_file,
-                 args.flag_prefer_dmy,
-             )? {
-@@ -204,25 +217,41 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     // We use a fixed "stdin.csv" filename instead of a temporary file with random characters
-     // so the name of the generated schema.json file is readable and predictable
-     // (stdin.csv.schema.json)
--    let (input_path, input_filename) = if let Some(ref input) = args.arg_input {
-+    let stdin_tmpdir;
-+    let (input_path, input_filename, read_path) = if let Some(ref input) = args.arg_input
-+        && input != "-"
-+    {
-         let Some(filename) = Path::new(&input).file_name() else {
-             return fail_incorrectusage_clierror!("<input> must be a file path: {input}");
-         };
-         let filename = filename.to_string_lossy().to_string();
--        (input.clone(), filename)
-+        (input.clone(), filename, input.clone())
-     } else {
--        let mut stdin_file = File::create(STDIN_CSV)?;
--        let stdin = std::io::stdin();
--        let mut stdin_handle = stdin.lock();
--        std::io::copy(&mut stdin_handle, &mut stdin_file)?;
--        drop(stdin_handle);
--        args.arg_input = Some(STDIN_CSV.to_string());
--        (STDIN_CSV.to_string(), STDIN_CSV.to_string())
-+        // read all of stdin before writing stdin.csv, as it may come from that very file
-+        stdin_tmpdir = tempfile::tempdir()?;
-+        let spool = stdin_tmpdir.path().join(STDIN_CSV);
-+        std::io::copy(&mut std::io::stdin().lock(), &mut File::create(&spool)?)?;
-+        // so `Config` reads it with stdin's delimiter, not the one its extension implies
-+        let _ = STDIN_SPOOL.set(spool.canonicalize()?);
-+        // with `< stdin.csv`, leave the file alone: stdin may have been past its start
-+        if util::check_not_input(None, Path::new(STDIN_CSV)).is_ok() {
-+            std::io::copy(&mut File::open(&spool)?, &mut File::create(STDIN_CSV)?)?;
-+        }
-+        // read the private copy, as another qsv can replace stdin.csv at any time
-+        (
-+            STDIN_CSV.to_string(),
-+            STDIN_CSV.to_string(),
-+            spool.to_string_lossy().into_owned(),
-+        )
-     };
+-/// Try parsing `a` and `b` as numbers when ordering
++/// Try parsing `a` and `b` as numbers when ordering. Cells that aren't numbers come
++/// before those that are and compare as bytes among themselves, so that two rows are
++/// only equal when all of their cells are.
+ #[inline]
+ pub fn iter_cmp_num<'a, L, R>(mut a: L, mut b: R) -> Ordering
+ where
+@@ -328,7 +330,7 @@ where
+             (None, None) => return Ordering::Equal,
+             (None, _) => return Ordering::Less,
+             (_, None) => return Ordering::Greater,
+-            (Some(x), Some(y)) => match compare_num(x, y) {
++            (Some(x), Some(y)) => match compare_cells(x, y) {
+                 Ordering::Equal => (),
+                 non_eq => return non_eq,
+             },
+@@ -418,6 +420,22 @@ where
+     }
+ }
  
-+    // read from the converted file, but name the schema after the input
-+    let read_path = resolve_input(&read_path, args.flag_delimiter, args.flag_memcheck)?;
-+    args.arg_input = Some(read_path.clone());
++#[derive(Clone, Copy)]
++enum Cell<'a> {
++    Text(&'a [u8]),
++    Num(Number<'a>),
++}
 +
-     // we're loading the entire file into memory, we need to check avail mem
-     util::mem_file_check(
--        &std::path::PathBuf::from(&input_path),
-+        &std::path::PathBuf::from(&read_path),
-         false,
-
-```
-
-**File**: `src/cmd/tojsonl.rs` (modified, +2/-1)
-```diff
-@@ -65,7 +65,7 @@ use serde::Deserialize;
- use serde_json::Value;
- use strum_macros::EnumString;
- 
--use super::schema::infer_schema_from_stats;
-+use super::schema::{infer_schema_from_stats, resolve_input};
- use crate::{
-     CliError, CliResult,
-     config::{Config, Delimiter},
-@@ -120,6 +120,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         .into_os_string()
-         .into_string()
-         .unwrap();
-+    let input_filename = resolve_input(&input_filename, args.flag_delimiter, args.flag_memcheck)?;
-     let conf = Config::new(Some(&input_filename)).delimiter(args.flag_delimiter);
- 
-     // we're loading the entire file into memory, we need to check avail mem
-```
-
-**File**: `src/cmd/writestat.rs` (modified, +4/-0)
-```diff
-@@ -1581,6 +1581,10 @@ enum StatsTypes {
++#[inline]
++fn compare_cells(a: Cell, b: Cell) -> Ordering {
++    match (a, b) {
++        (Cell::Num(x), Cell::Num(y)) => compare_num(x, y),
++        (Cell::Text(x), Cell::Text(y)) => x.cmp(y),
++        (Cell::Text(_), Cell::Num(_)) => Ordering::Less,
++        (Cell::Num(_), Cell::Text(_)) => Ordering::Greater,
++    }
++}
++
+ #[derive(Clone, Copy, PartialEq)]
+ enum Number<'a> {
+     /// An integer that fits in `i128`, which covers every `i64` and `u64` value.
+@@ -608,30 +626,31 @@ fn big_int(bytes: &[u8]) -> Option<Number<'_>> {
  }
  
- fn stats_dtypes_from(input: &Path, delim: u8, force: bool) -> StatsTypes {
-+    // polars can infer the types instead, so don't compute stats just for this
-+    if util::stats_cache_disabled() {
-+        return StatsTypes::Unavailable;
-+    }
-     let Ok(pattern_columns) = crate::select::SelectColumns::parse("") else {
-         return StatsTypes::Unavailable;
-     };
-```
-
-**File**: `src/util/special_format.rs` (modified, +18/-2)
-```diff
-@@ -64,7 +64,8 @@ fn load_schema_from_file(path: &Path) -> Result<Option<Arc<Schema>>, Box<dyn std
-         let mut schema_json = String::with_capacity(100);
-         buf_reader.read_to_string(&mut schema_json)?;
-         let schema: Schema = serde_json::from_str(&schema_json)?;
--        Ok(Some(Arc::new(schema)))
-+        // one without columns would drop all the data (see `pschema_is_current`)
-+        Ok((!schema.is_empty()).then(|| Arc::new(schema)))
-     } else {
-         Ok(None)
-     }
-@@ -494,7 +495,11 @@ pub fn pschema_path(canonical_input: &Path) -> PathBuf {
- pub fn pschema_is_current(input: &Path, schema_file: &Path) -> bool {
-     let mtime = |p: &Path| std::fs::metadata(p).and_then(|m| m.modified()).ok();
-     match (mtime(schema_file), mtime(input)) {
--        (Some(schema), Some(input)) => schema >= input,
-+        // qsv 30.0.0 could write a schema without columns, which would drop all the data. An
-+        // unreadable schema is left for the caller to report
-+        (Some(schema), Some(input)) => {
-+            schema >= input && read_pschema(schema_file).map_or(true, |schema| !schema.is_empty())
-+        },
-         _ => false,
+ #[inline]
+-fn next_num<'a, X>(xs: &mut X) -> Option<Number<'a>>
++fn next_num<'a, X>(xs: &mut X) -> Option<Cell<'a>>
+ where
+     X: Iterator<Item = &'a [u8]>,
+ {
+-    match xs.next() {
+-        Some(bytes) => {
+-            // `atoi_simd` is the fast path for the common case; anything past `i64`
+-            // goes through the standard parser so `u64` and `i128` values keep their
+-            // precision instead of degrading to `f64`.
+-            if let Ok(i) = atoi_simd::parse::<i64, false, false>(bytes) {
+-                Some(Number::Int(i128::from(i)))
+-            } else if let Some(i) = from_utf8(bytes).ok().and_then(|s| s.parse::<i128>().ok()) {
+-                Some(Number::Int(i))
+-            } else if let Some(big) = big_int(bytes) {
+-                Some(big)
+-            } else {
+-                // If parsing as an integer failed, try parsing as f64
+-                from_utf8(bytes)
+-                    .ok()
+-                    .and_then(|s| s.parse::<f64>().ok())
+-                    .map(Number::Float)
+-            }
+-        },
+-        None => None,
++    xs.next()
++        .map(|bytes| parse_num(bytes).map_or(Cell::Text(bytes), Cell::Num))
++}
++
++#[inline]
++fn parse_num(bytes: &[u8]) -> Option<Number<'_>> {
++    // `atoi_simd` is the fast path for the common case; anything past `i64`
++    // goes through the standard parser so `u64` and `i128` values keep their
++    // precision instead of degrading to `f64`.
++    if let Ok(i) = atoi_simd::parse::<i64, false, false>(bytes) {
++        Some(Number::Int(i128::from(i)))
++    } else if let Some(i) = from_utf8(bytes).ok().and_then(|s| s.parse::<i128>().ok()) {
++        Some(Number::Int(i))
++    } else if let Some(big) = big_int(bytes) {
++        Some(big)
++    } else {
++        // If parsing as an integer failed, try parsing as f64
++        from_utf8(bytes)
++            .ok()
++            .and_then(|s| s.parse::<f64>().ok())
++            .map(Number::Float)
      }
  }
-@@ -641,6 +646,17 @@ pub fn infer_polars_schema(
-         flag_output:          None,
-     };
-     let (csv_fields, csv_stats) = get_stats_records(&schema_args, StatsMode::PolarsSchema)?;
-+    // no stats is only right for an input without columns; reading any other with an empty schema
-+    // would drop all its data
-+    if csv_fields.is_empty()
-+        && !Config::new(Some(&table_str))
-+            .delimiter(delimiter)
-+            .reader()?
-+            .byte_headers()?
-+            .is_empty()
-+    {
-+        return Ok(false);
-+    }
-     let mut schema = polars::prelude::Schema::with_capacity(csv_stats.len());
  
-     // stats min/max of date columns are normalised to RFC3339, so whether polars
 ```
 
-**File**: `src/util/stats_cache.rs` (modified, +15/-6)
+**File**: `src/cmd/sortcheck.rs` (modified, +1/-1)
 ```diff
-@@ -606,12 +606,17 @@ pub fn get_stats_records_flexible(
-         );
-     }
- 
--    // The callers of these modes (`schema` and `tojsonl`; `profile` and `viz smart`) can't work
--    // without stats, so with "none" compute them anyway, but without reading, writing or removing
--    // any cache file.
-+    // The callers of these modes (`schema` and `tojsonl`; `profile` and `viz smart`; `schema
-+    // --polars` and `--cache-schema`) can't work without stats, so with "none" compute them anyway,
-+    // but without reading, writing or removing any cache file.
-     let cache_disabled = stats_cache_disabled();
--    let bypass_cache =
--        cache_disabled && matches!(requested_mode, StatsMode::Schema | StatsMode::ProfileSchema);
-+    let needs_stats = match requested_mode {
-+        StatsMode::Schema | StatsMode::ProfileSchema => true,
-+        #[cfg(feature = "polars")]
-+        StatsMode::PolarsSchema => true,
-+        _ => false,
-+    };
-+    let bypass_cache = cache_disabled && needs_stats;
- 
-     if requested_mode == StatsMode::None
-         || (cache_disabled && !bypass_cache)
-@@ -888,7 +893,11 @@ pub fn get_stats_records_flexible(
-         // Sniffing samples an indexed file throughout, but the child only sees stdin, which has no
-         // index, so sniff the file here. A list that can't be passed as an argument (it starts
-         // with a dash, or has the tab the arguments are split on) is left for the child to sniff.
--        let sniffed_whitelist = if bypass_cache && dates_whitelist.eq_ignore_ascii_case("sniff") {
-+        // The Polars schema mode only infers the dates of a list it was given.
-+        let sniffed_whitelist = if bypass_cache
-+            && matches!(requested_mode, StatsMode::Schema | StatsMode::ProfileSchema)
-+            && dates_whitelist.eq_ignore_ascii_case("sniff")
-+        {
-             crate::cmd::stats::resolve_sniff_whitelist(Path::new(input_path))
-                 .ok()
-                 .filter(|list| !list.starts_with('-') && !list.contains('\t'))
+@@ -59,7 +59,7 @@ sort options:
+                             Takes precedence over --numeric. Composes with --ignore-case.
+     -i, --ignore-case       Compare strings disregarding case. Ignored under pure
+                             numeric comparison (i.e. --numeric without --natural),
+-                            since numeric comparison is case-insensitive by definition.
++                            which compares cells that aren't numbers as bytes.
+     --all                   Check all records. Do not stop/short-circuit the check
+                             on the first unsorted record.
+     --json                  Return results in JSON format, scanning --all records.
+```
+
+**File**: `tests/test_dedup.rs` (modified, +29/-0)
+```diff
+@@ -474,3 +474,32 @@ fn dedup_numeric_big_integer_against_float() {
+     let expected = vec![vec!["n".to_string()], vec![float], vec![next]];
+     assert_eq!(got, expected);
+ }
++
++#[test]
++fn dedup_numeric_keeps_rows_that_differ_after_a_text_cell() {
++    let wrk = Workdir::new("dedup_numeric_keeps_rows_that_differ_after_a_text_cell");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["product", "size"],
++            svec!["pen", "10"],
++            svec!["pen", "9"],
++            svec!["ink", "10"],
++            svec!["ink", "2"],
++            svec!["pen", "10"],
++        ],
++    );
++
++    let mut cmd = wrk.command("dedup");
++    cmd.arg("-N").arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["product", "size"],
++        svec!["ink", "2"],
++        svec!["ink", "10"],
++        svec!["pen", "9"],
++        svec!["pen", "10"],
++    ];
++    assert_eq!(got, expected);
++}
+```
+
+**File**: `tests/test_sort.rs` (modified, +32/-0)
+```diff
+@@ -888,3 +888,35 @@ fn sort_numeric_negative_between_i64_and_u64() {
+     ];
+     assert_eq!(got, expected);
+ }
++
++#[test]
++fn sort_numeric_unique_keeps_distinct_text() {
++    let wrk = Workdir::new("sort_numeric_unique_keeps_distinct_text");
++    wrk.create(
++        "in.csv",
++        vec![
++            svec!["id"],
++            svec!["100"],
++            svec!["B22"],
++            svec!["A17"],
++            svec!["9"],
++            svec!["N/A"],
++            svec!["A17"],
++            svec!["100.0"],
++        ],
++    );
++
++    let mut cmd = wrk.command("sort");
++    cmd.args(["-N", "-u"]).arg("in.csv");
++
++    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
++    let expected = vec![
++        svec!["id"],
++        svec!["A17"],
++        svec!["B22"],
++        svec!["N/A"],
++        svec!["9"],
++        svec!["100"],
++    ];
++    assert_eq!(got, expected);
++}
+```
+
+**File**: `tests/test_sortcheck.rs` (modified, +21/-0)
+```diff
+@@ -816,3 +816,24 @@ fn sortcheck_numeric_big_integer_against_float() {
+     cmd.arg("--numeric").arg("unsorted.csv");
+     wrk.assert_err(&mut cmd);
+ }
++
++#[test]
++fn sortcheck_numeric_checks_the_order_of_text_cells() {
++    let wrk = Workdir::new("sortcheck_numeric_checks_the_order_of_text_cells");
++    wrk.create(
++        "sorted.csv",
++        vec![svec!["id"], svec!["A17"], svec!["B22"], svec!["9"]],
++    );
++    wrk.create(
++        "unsorted.csv",
++        vec![svec!["id"], svec!["B22"], svec!["A17"], svec!["9"]],
++    );
++
++    let mut cmd = wrk.command("sortcheck");
++    cmd.arg("--numeric").arg("sorted.csv");
++    wrk.assert_success(&mut cmd);
++
++    let mut cmd = wrk.command("sortcheck");
++    cmd.arg("--numeric").arg("unsorted.csv");
++    wrk.assert_err(&mut cmd);
++}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5306** (2027-01-01): fix(describegpt): leave no stats cache with QSV_STATSCACHE_MODE=none (@jqnatividad)
 - **PR #5305** (2027-01-01): fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none (@jqnatividad)
 - **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
+- **PR #5301** (2027-01-02): fix(sort): order natural sort prefixes and don't drop them with --unique (@prygw)
+- **PR #5300** (2027-01-02): fix(sort, dedup): compare text cells in numeric mode (@prygw)
 - **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
-- **PR #5297** (2027-01-01): fix(schema, tojsonl): infer types for compressed, Parquet and stdin input (@jzps333)
-- **PR #5295** (2027-01-01): fix(jsonl): warn about fields that aren't in the first line (@prygw)
 
 ---
 
@@ -2550,31 +2721,31 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. schema, tojsonl): infer types for compressed, Parquet and stdin input
+## X. sort): order natural sort prefixes and don't drop them with --unique
 
 **RULE**:
-When implementing operations in `.claude/skills/qsv/qsv-schema.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e358da86`: schema, tojsonl): infer types for compressed, Parquet and stdin input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b8c3333`: sort): order natural sort prefixes and don't drop them with --unique. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-schema.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        "description": "Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported) that is not JSON/JSONL, and cannot be combined with the --stdout option."
+- `sort --natural` puts a value before longer values that start with it (`Ann` before `Anna`). They counted as equal, so their order was wrong, `--unique` kept only the first of them, and `sortcheck --natural` accepted any order. The same happened with numbers past `i64`, and with cells such as `01a1` and `1a01` ([#5301](https://github.com/dathere/qsv/pull/5301)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        "description": "Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported), and cannot be combined with the --stdout option."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e358da86` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b8c3333` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

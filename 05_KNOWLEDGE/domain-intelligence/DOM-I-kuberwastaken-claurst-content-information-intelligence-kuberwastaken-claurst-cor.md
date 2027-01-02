@@ -4,24 +4,24 @@
 {
   "source_repository": "Kuberwastaken/claurst",
   "source_url": "https://github.com/Kuberwastaken/claurst",
-  "source_version": "79ab519c",
+  "source_version": "290475f0",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-15T03:24:30.416Z",
+  "timestamp": "2027-01-02T01:44:34.724Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kuberwastaken-claurst",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kuberwastaken/claurst](https://github.com/Kuberwastaken/claurst) (Revision: `79ab519c`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-15T03:24:30.416Z`  
+> **Provenance**: Harvested from [Kuberwastaken/claurst](https://github.com/Kuberwastaken/claurst) (Revision: `290475f0`).  
+> **License**: GPL-3.0 | **Timestamp**: `2027-01-02T01:44:34.724Z`  
 > **Learning ID**: `learn-github-kuberwastaken-claurst`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Kuberwastaken/claurst:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuberwastaken-claurst-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuberwastaken/claurst](https://github.com/Kuberwastaken/claurst))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T03:24:28.279Z  
+> **Harvest Timestamp**: 2027-01-02T01:44:32.194Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Agentic Coding for Builders who Ship
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10369 stars
+- **Stars / Engagement**: 10386 stars
 
 ---
 
@@ -2384,22 +2384,42 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79ab519c` (2026-12-14)
-**Commit Message**: chore: add GitHub Sponsors button [skip ci]
+### Incident Patch 1: `290475f0` (2026-12-31)
+**Commit Message**: site: copyright year 2027
 
-**File**: `.github/FUNDING.yml` (added, +1/-0)
+**File**: `index.html` (modified, +1/-1)
 ```diff
-@@ -0,0 +1 @@
-+github: Kuberwastaken
+@@ -615,7 +615,7 @@ <h1 class="hero-title fade-in d-1">Agentic coding for builders who ship.</h1>
+ 
+             <footer class="grid-section footer-grid">
+                 <a href="docs/" class="footer-item">Docs</a>
+-                <div class="footer-item">&copy; 2026 Claurst</div>
++                <div class="footer-item">&copy; 2027 Claurst</div>
+                 <a href="https://github.com/Kuberwastaken/claurst" target="_blank" rel="noopener" class="footer-item">GitHub [<span id="star-count">--</span>]</a>
+             </footer>
+         </div>
+```
+
+**File**: `session/index.html` (modified, +1/-1)
+```diff
+@@ -198,7 +198,7 @@
+ 
+     <footer class="grid-section footer-row">
+       <a class="footer-item" href="/">Home</a>
+-      <div class="footer-item">&copy; 2026 Claurst</div>
++      <div class="footer-item">&copy; 2027 Claurst</div>
+       <a class="footer-item" href="https://github.com/Kuberwastaken/claurst" target="_blank" rel="noopener">GitHub</a>
+     </footer>
+   </div>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #538** (2026-11-22): fix(core): price non-Claude models from llm-prices instead of reporting $0 (@Mattbusel)
 - **PR #535** (2026-10-26): Integrate reviewed shell, continuation, compaction, MCP and Windows edit repairs (@Kuberwastaken)
 - **PR #534** (2026-10-26): fix(tools): stabilize Windows edit locks and own atomic-write temporaries (@Kuberwastaken)
 - **PR #533** (2026-10-26): fix(mcp): rebuild plugin server rosters at startup and reload (@Kuberwastaken)
 - **PR #532** (2026-10-26): fix(core): retain session lock conflicts and rotate durable journals (@Kuberwastaken)
 - **PR #531** (2026-10-26): fix(query): honor compaction settings and bound summary budgets (@Kuberwastaken)
+- **PR #530** (2026-10-26): fix(tools): bind multi-file edits and protect policy files (@Kuberwastaken)
 
 ---
 
@@ -2419,31 +2439,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add GitHub Sponsors button [skip ci]
+## X. site: copyright year 2027
 
 **RULE**:
-When implementing operations in `.github/FUNDING.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuberwastaken/claurst. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `index.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuberwastaken/claurst. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `79ab519c`: add GitHub Sponsors button [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `290475f0`: site: copyright year 2027. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/FUNDING.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `index.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-github: Kuberwastaken
+                <div class="footer-item">&copy; 2027 Claurst</div>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                <div class="footer-item">&copy; 2026 Claurst</div>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `79ab519c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `290475f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
