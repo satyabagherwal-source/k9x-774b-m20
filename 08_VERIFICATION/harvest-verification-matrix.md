@@ -23497,3 +23497,8 @@
 | `CYCLE-20270102-78OI` | `2027-01-02T01:11:17.682Z` | `Nanbeige/Nanbeige4.3-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md` | Yes (`5252e359...`) |
 | `CYCLE-20270102-7I6L` | `2027-01-02T01:11:29.997Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17043` | Yes (`7e01d720...`) |
 | `CYCLE-20270102-7MN1` | `2027-01-02T01:11:35.773Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17044` | Yes (`d48559fd...`) |
+| `CYCLE-20270102-QGFT` | `2027-01-02T01:26:14.201Z` | `ideogram-ai/Ideogram-4.6-dev-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md` | Yes (`f2ddf9e2...`) |
+| `CYCLE-20270102-QLZ7` | `2027-01-02T01:26:21.379Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17045` | Yes (`4562fc04...`) |
+| `CYCLE-20270102-QSHH` | `2027-01-02T01:26:29.813Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17046` | Yes (`07212296...`) |
+| `CYCLE-20270102-TVT9` | `2027-01-02T01:28:54.093Z` | `ByteDance/DreamLite2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17047, Rule 17048` | Yes (`f37925ba...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T01:29:35.975Z` | `hf-bytedance-dreamlite2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D8F12795` [Domain H] | Yes (`f486cb51...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T01:11:49.655Z",
-  "total_verified_learnings": 9472,
+  "last_updated": "2027-01-02T01:29:42.977Z",
+  "total_verified_learnings": 9473,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44062,
+  "total_items": 44075,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -230775,8 +230775,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "69bf822f",
-      "content_hash": "d5a522964afbdb074b3291f7b7fd982cf5497461e5ae959bac00e8636e3bc68f",
+      "source_version": "f0266339",
+      "content_hash": "072122960ae5744d6d8395cfaa1c008b747d3b917392c2a3ff5de8f21ecf0d06",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -230974,6 +230974,11 @@
           "number": 16802,
           "title": "prevent MemCache callback deadlocks during path deletion",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17046,
+          "title": "system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230981,7 +230986,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T14:35:23.044Z",
+      "verified_at": "2027-01-02T01:26:29.292Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231023,10 +231028,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-technical-construction-intelligence-matrixorigin-matrixon.md",
       "title": "Technical Construction Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "9e6e3482",
-      "content_hash": "45252114f9907a108a1095aebf81a89044b81f21ad01a1abf5845f4871ad9139",
+      "source_version": "f0266339",
+      "content_hash": "6afa1892d77afb5cbc30acec65f2eb80a12a5eb501eaa851202ac8631b51db31",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T23:35:10.917Z"
+      "persisted_at": "2027-01-02T01:26:30.654Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone",
@@ -231035,10 +231040,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "69bf822f",
-      "content_hash": "ab5a328d6d663190b7c3c693f9c54a004dc96913af0b8fd5eaf7ace117287fc9",
+      "source_version": "f0266339",
+      "content_hash": "8e95c1559acbe889f20695d29babebd9521d0154c14dd6ae969a7624648c59f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T14:35:24.644Z"
+      "persisted_at": "2027-01-02T01:26:31.013Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -278607,8 +278612,8 @@
       "slug": "prof18-feed-flow",
       "platform": "github",
       "source_url": "https://github.com/prof18/feed-flow",
-      "source_version": "4faa5970",
-      "content_hash": "c789c25b906a3a4d9a832ce31774daaa927e5b76b2ba9874b4bd10bba8d7306d",
+      "source_version": "d0dc5465",
+      "content_hash": "4562fc0472eae58437e994bbb26ee1cbcde1a6abb153c8e29a7ff2743b9edd47",
       "dossier_path": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prof18-feed-flow-learnings.md",
       "promoted_rules": [
@@ -278671,6 +278676,11 @@
           "number": 16339,
           "title": "Swift strict concurrency warnings in the iOS app",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17045,
+          "title": "Keep iOS screens from crashing when a shared object is missing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278678,7 +278688,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T00:21:10.974Z",
+      "verified_at": "2027-01-02T01:26:20.921Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278720,10 +278730,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "repository": "prof18/feed-flow",
-      "source_version": "4faa5970",
-      "content_hash": "166d35e9ce501948d21122d945c26ad1454c7b1327e945a67b710ab34ae0949f",
+      "source_version": "d0dc5465",
+      "content_hash": "9cdb8960e5681f638d5adbf9ebbeff4fc7cfcf65f8ee7cdee67daf0f7625d93f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T00:21:12.580Z"
+      "persisted_at": "2027-01-02T01:26:22.227Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow",
@@ -278732,10 +278742,10 @@
       "relative_path": "08_VERIFICATION/prof18-feed-flow-verification-protocol-empirical-defect-shield-for-prof18-feed-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for prof18/feed-flow",
       "repository": "prof18/feed-flow",
-      "source_version": "4faa5970",
-      "content_hash": "c28c523e7dc28c97276689b3abb5f0f8e766dcb4a2b9f94fe2deb4cae2cb4075",
+      "source_version": "d0dc5465",
+      "content_hash": "db34ad0cbc0f4fa73421171e3a72fb736553bb347391baad59b2883033dd1106",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:21:13.109Z"
+      "persisted_at": "2027-01-02T01:26:22.654Z"
     },
     "rule-8696": {
       "learning_id": "rule-8696",
@@ -278823,9 +278833,9 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "912a4aebe39cab84654530cb2a6036cf2f67309cd93e059f310ae77a830d381b",
+      "content_hash": "f4417a05a0314e53364acf79e0d8b007e780ec2ecbae6eb04e08d6ce72327b01",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T00:21:30.704Z"
+      "persisted_at": "2027-01-02T01:29:42.568Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prof18-feed-flow-learnings",
@@ -278835,9 +278845,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prof18-feed-flow-learnings",
       "repository": "prof18-feed-flow-learnings",
       "source_version": "HEAD",
-      "content_hash": "aa836f738ba07d379614f0a43892b7ca58ecce1dd27fde78ecbdfd2d55ab1640",
+      "content_hash": "c4a49f895b4620ac6ce9af7008d92e3d5d05a5a4c38f6344b871e8b093b407b2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:21:31.167Z"
+      "persisted_at": "2027-01-02T01:29:42.977Z"
     },
     "learn-github-crawlcove-robots-txt-tester": {
       "learning_id": "learn-github-crawlcove-robots-txt-tester",
@@ -485971,7 +485981,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
       "source_version": "hf-ideogram-ai-ideogram-4.6-dev-comfy",
-      "content_hash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
+      "content_hash": "f2ddf9e2b4045a23889d408e0459b8f241633c4ba9e12dc97046d2e8d2e6c407",
       "dossier_path": "07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md",
       "promoted_rules": [],
@@ -485980,7 +485990,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T16:31:47.666Z",
+      "verified_at": "2027-01-02T01:26:13.671Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -485997,9 +486007,9 @@
       "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev-Comfy Core Invariants",
       "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
       "source_version": "hf-ideogram-ai-ideogram-4.6-dev-comfy",
-      "content_hash": "54c31ccf59f1deeffb98f4c23d6668cf3c2380b4c78e1968e892abb31d578664",
+      "content_hash": "99ba0ffcd32b4264178328ff7f666490e3e717c411dce1c56736006df631dc69",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T16:31:48.504Z"
+      "persisted_at": "2027-01-02T01:26:14.630Z"
     },
     "learn-huggingface-google-magenta-realtime-3": {
       "learning_id": "learn-huggingface-google-magenta-realtime-3",
@@ -486074,9 +486084,9 @@
       "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings Core Invariants",
       "repository": "hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "44ac82d7fc29b6b8a2f34f19776d0104bb4c506ea2a1bcd5ac541bfdd024c94b",
+      "content_hash": "03624f95298f2daf130a0454144d565e51465d86ad9cac9d5a319a6674217d47",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T16:32:11.482Z"
+      "persisted_at": "2027-01-02T01:29:40.480Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-magenta-realtime-3-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-magenta-realtime-3-learnings-core-inva",
@@ -622438,6 +622448,196 @@
       "content_hash": "af8e0664b449eb0319f7ef2734f3e446daf52adb9d9a277672731d714a9162d2",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T01:11:48.054Z"
+    },
+    "rule-17045": {
+      "learning_id": "rule-17045",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17045,
+      "title": "Keep iOS screens from crashing when a shared object is missing",
+      "source_url": "https://github.com/prof18/feed-flow",
+      "source_version": "d0dc5465",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T01:26:20.921Z"
+    },
+    "candidate_directive-keep-ios-screens-from-crashing-when-a-shared-object-is-missing": {
+      "item_id": "candidate_directive-keep-ios-screens-from-crashing-when-a-shared-object-is-missing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWV5-keep-ios-screens-from-crashing-when-a-shared-object-is-missing.md",
+      "title": "Keep iOS screens from crashing when a shared object is missing",
+      "repository": "prof18-feed-flow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "12d87cfdaefb279df1875b36bac68d7405d4112c107ec4f4d11e2bd6429e4c54",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T01:29:42.114Z"
+    },
+    "rule-17046": {
+      "learning_id": "rule-17046",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17046,
+      "title": "system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datal",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "f0266339",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T01:26:29.292Z"
+    },
+    "candidate_directive-system-fulltext2-harden-load-budget-v6-decode-bounds-include-metadata-datal": {
+      "item_id": "candidate_directive-system-fulltext2-harden-load-budget-v6-decode-bounds-include-metadata-datal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QSTP-system-fulltext2-harden-load-budget-v6-decode-bounds-include-metadata-datal.md",
+      "title": "system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datal",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "f0266339",
+      "content_hash": "3eb392f57e6f1af1c2e94d45017bea720f628fde2ecaabdff822eb7edd60b827",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T01:26:30.254Z"
+    },
+    "learn-huggingface-bytedance-dreamlite2": {
+      "learning_id": "learn-huggingface-bytedance-dreamlite2",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ByteDance/DreamLite2",
+      "repository": "ByteDance/DreamLite2",
+      "slug": "hf-bytedance-dreamlite2",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ByteDance/DreamLite2",
+      "source_version": "hf-bytedance-dreamlite2",
+      "content_hash": "f37925bab78df9bd4b6529174d5e92457db9103b82e56ba44af580964977e9ef",
+      "dossier_path": "07_PROJECT_LEARNING/hf-bytedance-dreamlite2-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-bytedance-dreamlite2-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 17047,
+          "title": "Fixed-Budget Distilled Diffusion Pipeline Branch Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17048,
+          "title": "Upstream Cross-Package Schema Pinning for Dynamic Conditional Encoders",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2027-01-02T01:28:53.649Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-17047": {
+      "learning_id": "rule-17047",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17047,
+      "title": "Fixed-Budget Distilled Diffusion Pipeline Branch Invariant",
+      "source_url": "https://huggingface.co/ByteDance/DreamLite2",
+      "source_version": "hf-bytedance-dreamlite2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T01:28:53.649Z"
+    },
+    "rule-17048": {
+      "learning_id": "rule-17048",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17048,
+      "title": "Upstream Cross-Package Schema Pinning for Dynamic Conditional Encoders",
+      "source_url": "https://huggingface.co/ByteDance/DreamLite2",
+      "source_version": "hf-bytedance-dreamlite2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T01:28:53.649Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bytedance-dreamlite2-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-bytedance-dreamlite2-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bytedance-dreamlite2-technical-construction-intelligence-bytedance-dreamlite2.md",
+      "title": "Technical Construction Intelligence: ByteDance/DreamLite2 Core Invariants",
+      "repository": "ByteDance/DreamLite2",
+      "source_version": "hf-bytedance-dreamlite2",
+      "content_hash": "c595085615cde0c40d43193c9a9718321551ce77ef49c769983ff17933bcc3f2",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T01:28:54.864Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bytedance-dreamlite2": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bytedance-dreamlite2",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-bytedance-dreamlite2-verification-protocol-empirical-defect-shield-for-byteda.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ByteDance/DreamLite2",
+      "repository": "ByteDance/DreamLite2",
+      "source_version": "hf-bytedance-dreamlite2",
+      "content_hash": "25b095530b39966bba2c3544658e2f113792c61e01f71627b2bfebcbc369eeca",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T01:28:55.281Z"
+    },
+    "candidate_directive-fixed-budget-distilled-diffusion-pipeline-branch-invariant": {
+      "item_id": "candidate_directive-fixed-budget-distilled-diffusion-pipeline-branch-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-USQQ-fixed-budget-distilled-diffusion-pipeline-branch-invariant.md",
+      "title": "Fixed-Budget Distilled Diffusion Pipeline Branch Invariant",
+      "repository": "hf-bytedance-dreamlite2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9502240946d227ea27c1d01ae74e558dbdb65fe49962b968e3aae4351baad39a",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T01:29:36.772Z"
+    },
+    "candidate_directive-upstream-cross-package-schema-pinning-for-dynamic-conditional-encoders": {
+      "item_id": "candidate_directive-upstream-cross-package-schema-pinning-for-dynamic-conditional-encoders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-USQR-upstream-cross-package-schema-pinning-for-dynamic-conditional-encoders.md",
+      "title": "Upstream Cross-Package Schema Pinning for Dynamic Conditional Encoders",
+      "repository": "hf-bytedance-dreamlite2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c119632a3a37c4a6e0fc3b5a9777e89b26821c2d5ea5bb48d66a43a1b73a6e43",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T01:29:37.228Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-bytedance-dreamlite2-learnings-core-invar": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-bytedance-dreamlite2-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bytedance-dreamlite2-learnings-technical-construction-intelligence-hf-bytedan.md",
+      "title": "Technical Construction Intelligence: hf-bytedance-dreamlite2-learnings Core Invariants",
+      "repository": "hf-bytedance-dreamlite2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "64974c8f8d9324a0f832a5e204fa21cb5a11e8e87274b9ceb945467c2364158b",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T01:29:37.706Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-bytedance-dreamlite2-learni": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-bytedance-dreamlite2-learni",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-bytedance-dreamlite2-learnings-verification-protocol-empirical-defect-shield-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-bytedance-dreamlite2-learnings",
+      "repository": "hf-bytedance-dreamlite2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dbae80efaab6227c3a0297fd24155e14d5b72b5180b59a805230456054773b9c",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T01:29:38.126Z"
     }
   },
   "ai-builder-brain": {

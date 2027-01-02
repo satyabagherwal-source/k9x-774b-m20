@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T01:11:35.791Z",
-  "total_cycles_completed": 22021,
-  "total_learnings_persisted": 22021,
-  "total_rules_promoted": 18420,
+  "last_updated": "2027-01-02T01:28:54.109Z",
+  "total_cycles_completed": 22025,
+  "total_learnings_persisted": 22025,
+  "total_rules_promoted": 18424,
   "history": [
-    {
-      "timestamp": "2027-01-01T04:41:37.274Z",
-      "repository": "thaw-app/Thaw",
-      "learningId": "learn-github-thaw-app-thaw",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T04:59:01.802Z",
-      "repository": "MemTensor/MemT-1.0-Pro",
-      "learningId": "learn-huggingface-memtensor-memt-1-0-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T04:59:17.023Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T05:13:45.970Z",
-      "repository": "inclusionAI/LingSante-3.1-air-VL",
-      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T05:13:48.776Z",
       "repository": "vercel-labs/agent-desktop",
@@ -1403,6 +1375,34 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T01:26:14.217Z",
+      "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T01:26:21.395Z",
+      "repository": "prof18/feed-flow",
+      "learningId": "learn-github-prof18-feed-flow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T01:26:29.828Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T01:28:54.109Z",
+      "repository": "ByteDance/DreamLite2",
+      "learningId": "learn-huggingface-bytedance-dreamlite2",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

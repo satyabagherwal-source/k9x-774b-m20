@@ -23530,3 +23530,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nanbeige-nanbeige4-3-3b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-3B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2027-01-02T01:11:17.690Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `79a5df08` | Multi-dimensional audit evidence | 2027-01-02T01:11:30.006Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e25d2088` | Multi-dimensional audit evidence | 2027-01-02T01:11:35.781Z |
+| `learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy` | `https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy` | `hf-ideogra` | Multi-dimensional audit evidence | 2027-01-02T01:26:14.209Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `d0dc5465` | Multi-dimensional audit evidence | 2027-01-02T01:26:21.387Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `f0266339` | Multi-dimensional audit evidence | 2027-01-02T01:26:29.821Z |
+| `learn-huggingface-bytedance-dreamlite2` | `https://huggingface.co/ByteDance/DreamLite2` | `hf-bytedan` | Multi-dimensional audit evidence | 2027-01-02T01:28:54.100Z |
+| `learn-dom-h-d8f12795` | `project://hf-bytedance-dreamlite2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bytedance-dreamlite2-learnings.md` | 2027-01-02T01:29:35.975Z |

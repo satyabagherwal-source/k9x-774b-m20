@@ -4,22 +4,22 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "69bf822f",
+  "source_version": "f0266339",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T14:35:23.939Z",
+  "timestamp": "2027-01-02T01:26:30.254Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `69bf822f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T14:35:23.939Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `f0266339`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T01:26:30.254Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `matrixorigin/matrixone` (Commit: `69bf822f`)
+- **Target Repository**: `matrixorigin/matrixone` (Commit: `f0266339`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T14:35:21.570Z  
+> **Harvest Timestamp**: 2027-01-02T01:26:27.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2078 stars
+- **Stars / Engagement**: 2079 stars
 
 ---
 
@@ -2200,802 +2200,571 @@ func IndexParamsToStringList(indexParams string) (string, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c27fbd86` (2026-12-31)
-**Commit Message**: fix(fileservice): prevent MemCache callback deadlocks during path deletion (#36424)
+### Incident Patch 1: `70e3b3c6` (2027-01-01)
+**Commit Message**: fix(system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datalink errors, and deep pagination (#37199)
 
 ## What type of PR is this?
 
-- [ ] API-change
 - [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Fixes #36335
+issue #36819
 
 ## What this PR does / why we need it:
 
-A PostSet callback that deleted its own path could wait for itself. A
-PostEvict callback reading the same range could also join an in-flight
-read that was waiting for the callback to finish.
+Hardens five `FULLTEXT2` boundary, codec, schema-metadata, datalink
+error-classification, and deep-pagination defects on `main` (Refs
+#36510, #36521; separate `4.2-dev` tracking in #37106).
 
-Keep the public CacheCallbacks API so consumers can continue using it.
-The in-tree remote-cache hooks only enqueue gossip hints. I found no
-production use requiring recursive access. Callbacks must stay short and
-must not call into the file service or its caches.
+### Changes
 
-Use 256 shards to serialize delivery per exact key. No callback runs
-with a shard locked. A concurrent insert records only its sequence and
-returns, allowing merged reads to finish even when both callbacks are
-installed. The previous owner can announce a replacement only if it is
-still current. The cache retains it for delivery without recording a
-hit. Removed generations do not accumulate. A self-delete defers
-evict
+1. **Saturating memory budget & cgroup quota normalization
+(`pkg/common/system/system.go`, `pkg/fulltext2/storage.go`)**:
+- Forward-ports saturating `availHeapBudget()` and pre-multiply `ndoc`
+overflow checks from `4.2-dev` `#36521` into
+`checkBaseLoadBudgetWithMem` and `tailLoadBudget`, preventing
+`MemoryTotal() == 0` underflow and `int64` multiplication wraparound.
+- Normalizes cgroup v1 `PAGE_COUNTER_MAX` sentinel values across 4/16/64
+KiB page sizes, saturates `MemoryAvailable()` against `uint64`
+underflow, and preserves a known container quota on transient cgroup
+read errors or `limit <= 0`.
+2. **V6 `docmap` / `INCLUDE` / CDC pre-allocation bounds & WAND
+partial-decode error propagation (`pkg/fulltext2/serialize.go`,
+`segment.g
 
-**File**: `docs/design/20261126-fileservice-cache-v2.md` (modified, +33/-3)
+**File**: `pkg/common/system/init_output_test.go` (modified, +45/-6)
 ```diff
-@@ -573,9 +573,39 @@ its leader's caller code ends with its own context.
-   bf8b28a928, a `Read` served whole by the memory cache (4 KiB entries, 256 objects or one,
-   1 to 12 CPUs, 6 runs each, Apple M2 Max) took about 1% longer. A slow read delays only
-   the completion of deletes of its own object. Memory-cache callbacks (`PostSet`,
--  `PostEvict`) run under per-key callback locks, as on main: a callback that deletes an
--  object whose removal notifies under the lock it holds waits for itself. No caller in
--  the repository sets these callbacks. Not taken: `Delete` waiting for the reads (a cache
-+  `PostEvict`) are serialized per exact key only while that key is active. With no
-+  `PostSet`, insertion returns immediately and never waits for an eviction callback.
-+  With both callbacks, waiting for an earlier notification during insertion
-+  would let a nested read wait on the very I/O merge whose leader is publishing
-+  the value. This also affects followers that joined before the cache update.
-+  Instead, 256 shards track active keys. The owner runs callbacks outside the
-+  shard lock. A concurrent insertion records only its sequence and returns,
-+  leaving the leader free to complete the merge. At handoff the owner retains
-+  the replacement under the cache index lock only if that sequence is current.
-+  It releases that reference after notification. This lookup does not affect
-+  admission or eviction priority. Superseded values cannot build up a backlog.
-+  Removing the generation being announced marks it for eviction after the
-+  last set callback, unless the key has since been replaced. The initial
-+  notification borrows the caller's reference. Eviction-only removals retain
-+  synchronous backpressure. The last owner clears the state and wakes any
-+  waiters, including during panic or `Goexit`.
-+  Callbacks must be short and must not call back into the file service or
-+  its caches. The self-delete and nested-read tests defend against specific
-+  cycles, not arbitrary reentrancy (for example, recursively removing the
-+  same key from an eviction-only callback can still wait on itself).
-+  `CacheConfig.SetRemoteCacheCallback` does nothing unless `RemoteCacheEnabled` is true
-+  and `KeyRouterFactory` is non-nil. When enabled, it initializes the key router once and
-+  appends two routing callbacks: `PostSet` queues `gossip.Operation_Set`, and `PostEvict`
-+  queues `gossip.Operation_Delete`; neither callback reads the file service. `KeyRouter`
-+  appends these notices to a local queue and the gossip worker forwards them later, so the
-+  route is an asynchronous hint rather than an ordering or durability guarantee. A full
-+  queue can drop a notice; a stale route, miss, error, or timeout only loses the remote-cache
-+  shortcut and the reader falls back to storage. A nil router returned by the factory queues
-+  nothing. `createFileServiceWithCreator` in `cmd/mo-service/config.go` and
-+  `createFileService` in `pkg/embed/config.go` invoke this setup for every configured file
-+  service before constructing it. These built-in callbacks do not recursively mutate the
-+  local cache.
-+  Not taken: `Delete` waiting for the reads (a cache
-   callback that deletes the same object would wait for the read that runs it; reviewed
-   2026-12-04), and a generation check under the memory cache's own lock (a change to
-   s3fifo's insert path; reviewed 2026-12-04).
-```
-
-**File**: `pkg/fileservice/cache.go` (modified, +4/-0)
-```diff
-@@ -337,6 +337,10 @@ func ServiceMetricScope(serviceType, nodeUUID string) string {
- 	return serviceType + "/" + nodeUUID
- }
+@@ -76,30 +76,69 @@ func TestInitQuotaFailuresGoToStderr(t *testing.T) {
  
-+// CacheCallbacks are short-lived notifications. Callbacks must not call
-+// into the file service or its caches, or wait for other I/O. Queue work
-+// elsewhere. Data is borrowed for the duration of each callback. A concurrent
-+// replacement may return before its PostSet runs and is skipped if superseded.
- type CacheCallbacks struct {
- 	PostGet   []CacheCallbackFunc
- 	PostSet   []CacheCallbackFunc
-```
-
-**File**: `pkg/fileservice/mem_cache.go` (modified, +148/-29)
-```diff
-@@ -42,11 +42,11 @@ type memoryCacheBacking interface {
- }
- 
- type MemCache struct {
--	reads       cacheReads
--	cache       memoryCacheBacking
--	counterSets []*perfcounter.CounterSet
--	callbacksMu [256]sync.Mutex
--	postGet     []CacheCallbackFunc
-+	reads          cacheReads
-+	cache          memoryCacheBacking
-+	counterSets    []*perfcounter.CounterSet
-+	callbackShards [256]memCacheCallbackShard
-+	postGet        []CacheCallbackFunc
- 
- 	// allocator is dedicated to this cache. Do not use DefaultCacheDataAllocator
- 	// here: that would merge unrelated FileService caches into one allocator
-@@ -158,8 +158,6 @@ type memoryCacheMetricKey struct {
- 	name  string
- }
- 
--var memCacheCallbackSeed = maphash.MakeSeed()
--
- var (
- 	memCachePressureMu        sync.Mutex
- 	memCachePressureTargets   = make(map[string]memCachePressureTargetState)
-@@ -273,8 +271,147 @@ func recomputeMemoryCachePressureTargetLocked(now int64) (int64, int64) {
- 	return percent, deadline
- }
- 
--func (m *MemCache) callbacksLock(key fscache.CacheKey) *sync.Mutex {
--	return &m.callbacksMu[maphash.Comparable(memCacheCallbackSeed, key)%uint64(len(m.callbacksMu))]
-+var memCacheCallbackSeed = maphash.MakeSeed()
-+
-+type memCacheCallbackShard struct {
-+	sync.Mutex
-+	active map[fscache.CacheKey]memCacheCallbackState
-+}
-+
-+// A map entry designates one owner for this key. Only the newest replacement
-+// can still be present after that owner returns. Remember its sequence, never
-+// the buffer: a slow callback must not keep evicted replacements alive.
-+type memCacheCallbackState struct {
-+	setSeq  uint64 // zero during PostEvict
-+	removed bool
-+	pending uint64
-+	done    chan struct{} // only for contended, eviction-only notifications
-+}
-+
-+func (m *MemCache) callbackShard(key fscache.CacheKey) *memCacheCallbackShard {
-+	return &m.callbackShards[maphash.Comparable(memCacheCallbackSeed, key)%uint64(len(m.callbackShards))]
-+}
-+
-+func (m *MemCache) notifyPostSet(cache *s3fifo.DataCache, callbacks *CacheCallbacks, key fscache.CacheKey, value fscache.Data, seq uint64) {
-+	shard := m.callbackShard(key)
-+	shard.Lock()
-+	if current, ok := cache.CurrentSeq(key); !ok || current != seq {
-+		shard.Unlock()
-+		return
-+	}
-+	if s, busy := shard.active[key]; busy {
-+		// Never block the read publishing this value. A callback may
-+		// already be waiting on that read's I/O merge generation.
-+		s.pending = seq
-+		shard.active[key] = s
-+		shard.Unlock()
-+		return
-+	}
-+	if shard.active == nil {
-+		shard.active = make(map[fscache.CacheKey]memCacheCallbackState)
-+	}
-+	shard.active[key] = memCacheCallbackState{setSeq: seq}
-+	shard.Unlock()
-+	shard.deliver(cache, callbacks, key, value, true)
-+}
-+
-+func (m *MemCache) notifyPostEvict(cache *s3fifo.DataCache, callbacks *CacheCallbacks, key fscache.CacheKey, value fscache.Data, seq uint64) {
-+	shard := m.callbackShard(key)
-+	shard.Lock()
-+	for {
-+		s, busy := shard.active[key]
-+		if !busy {
-+			break
-+		}
-+		if len(callbacks.PostSet) > 0 {
-+			// An unannounced replacement needs no eviction. Its sequence
-+			// will fail the owner's check at handoff.
-+			if seq == s.setSeq {
-+				s.removed = true
-+				shard.active[key] = s
-+			}
-+			shard.Unlock()
-+			return
-+		}
-+		// Eviction-only callbacks receive synchronous backpressure.
-+		if s.done == nil {
-+			s.done = make(chan struct{})
-+			shard.active[key] = s
-+		}
-+		shard.Unlock()
-+		<-s.done
-+		shard.Lock()
-+	}
-+	if current, ok := cache.CurrentSeq(key); ok && current != seq {
-+		shard.Unlock()
-+		return
-+	}
-+	if shard.active == nil {
-+		shard.active = make(map[fscache.CacheKey]memCacheCallbackState)
-+	}
-+	shard.active[key] = memCacheCallbackState{}
-+	shard.Unlock()
-+	shard.deliver(cache, callbacks, key, value, false)
-+}
-+
-+// The initial value is borrowed from OnInsert or OnRemove. Subsequent
-+// values are retained at handoff. Drain iteratively even under heavy churn.
-+func (shard *memCacheCallbackShard) deliver(cache *s3fifo.DataCache, callbacks *CacheCallbacks, key fscache.CacheKey, value fscache.Data, set bool) {
-+	retained := false
-+	for value != nil {
-+		value = shard.deliverOne(cache, callbacks, key, value, set, retained)
-+		set, retained = true, true
-+	}
-+}
-+
-+func (shard *memCacheCallbackShard) deliverOne(cache *s3fifo.DataCache, callbacks *CacheCallbacks, key fscache.CacheKey, value fscache.Data, set, retained bool) (next fscache.Data) {
-+	if retained {
-+		defer value.Release()
-+	}
-+	// A callback may panic or call Goexit. Always complete the handoff,
-+	// including a self-delete. A replacement has its own reference.
-+	returned := false
-+	defer func() {
-+		next = shard.handoff(cache, callbacks, key, value)
-+		if !returned && next != nil {
-+			defer next.Release()
-+			shard.deliver(cache, callbacks, key, next, true)
-+		}
-+	}()
-+	fns := callbacks.PostEvict
-+	if set {
-+		fns = callbacks.PostSet
-+	}
-+	for _, fn := range fns {
-+		fn(key, value)
-+	}
-+	returned = true
-+	return nil
-+}
-+
-+func (shard *memCacheCallbackShard) handoff(cache *s3fifo.DataCache, callbacks *CacheCallbacks, key fsc
-```
-
-**File**: `pkg/fileservice/mem_cache_callbacks_test.go` (added, +658/-0)
-```diff
-@@ -0,0 +1,658 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package fileservice
-+
-+import (
-+	"context"
-+	"fmt"
-+	"hash/maphash"
-+	"runtime"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
-+	"github.com/matrixorigin/matrixone/pkg/fileservice/s3fifo"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func newCallbackTestVector(cache *MemCache, path, text string) *IOVector {
-+	return &IOVector{FilePath: path, Entries: []IOEntry{{
-+		Size: int64(len(text)), CachedData: cache.CopyToCacheData(context.Background(), []byte(text)),
-+	}}}
-+}
-+
-+func TestMemCachePostEvictOnly(t *testing.T) {
-+	ctx := context.Background()
-+	var events []string
-+	cache := NewMemCache(fscache.ConstCapacity(1024), &CacheCallbacks{
-+		PostEvict: []CacheCallbackFunc{func(_ fscache.CacheKey, value fscache.Data) {
-+			require.Equal(t, int32(2), value.(*Bytes).refs.Load())
-+			events = append(events, "evict:"+string(value.Bytes()))
-+		}},
-+	}, nil, "")
-+	defer cache.Close(ctx)
-+	v := newCallbackTestVector(cache, "object", "x")
-+	defer v.Release()
-+	require.NoError(t, cache.Update(ctx, v, false))
-+	require.Empty(t, events)
-+	require.NoError(t, cache.DeletePaths(ctx, []string{"object"}))
-+	require.Equal(t, []string{"evict:x"}, events)
-+	require.Equal(t, int32(1), v.Entries[0].CachedData.(*Bytes).refs.Load())
-+}
-+
-+func TestMemCacheCallbackSelfDelete(t *testing.T) {
-+	for _, tc := range []struct {
-+		name           string
-+		withPostEvict  bool
-+		emptyPostEvict bool
-+	}{
-+		{name: "post_set_only"},
-+		{name: "post_set_and_evict", withPostEvict: true},
-+		{name: "empty_post_evict", withPostEvict: true, emptyPostEvict: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctx := context.Background()
-+			var events []string
-+			var data *Bytes
-+			var cache *MemCache
-+			callbacks := &CacheCallbacks{PostSet: []CacheCallbackFunc{func(k fscache.CacheKey, _ fscache.Data) {
-+				events = append(events, "set:start")
-+				require.NoError(t, cache.DeletePaths(ctx, []string{k.Path}))
-+				require.Equal(t, int32(1), data.refs.Load())
-+				events = append(events, "set:end")
-+			}}}
-+			if tc.withPostEvict {
-+				callbacks.PostEvict = []CacheCallbackFunc{func(_ fscache.CacheKey, value fscache.Data) {
-+					if tc.emptyPostEvict {
-+						return
-+					}
-+					require.Same(t, data, value)
-+					require.Equal(t, int32(1), data.refs.Load())
-+					require.Equal(t, []byte("x"), value.Bytes())
-+					events = append(events, "evict")
-+				}}
-+			}
-+			cache = NewMemCache(fscache.ConstCapacity(1024), callbacks, nil, "")
-+			defer cache.Close(ctx)
-+			v := newCallbackTestVector(cache, "object", "x")
-+			data = v.Entries[0].CachedData.(*Bytes)
-+			released := false
-+			defer func() {
-+				if !released {
-+					v.Release()
-+				}
-+			}()
-+			require.NoError(t, cache.Update(ctx, v, false))
-+			wantEvents := []string{"set:start", "set:end"}
-+			if tc.withPostEvict && !tc.emptyPostEvict {
-+				wantEvents = append(wantEvents, "evict")
-+			}
-+			require.Equal(t, wantEvents, events)
-+			require.Equal(t, int32(1), data.refs.Load())
-+			v.Release()
-+			released = true
-+			require.Zero(t, data.refs.Load())
-+		})
-+	}
-+}
-+
-+func TestMemCacheCallbackPanicReleasesPending(t *testing.T) {
-+	for _, tc := range []struct {
-+		name             string
-+		panicInPostSet   bool
-+		panicInPostEvict bool
-+		goexit           bool
-+	}{
-+		{name: "post_set", panicInPostSet: true},
-+		{name: "post_set_goexit", panicInPostSet: true, goexit: true},
-+		{name: "post_evict", panicInPostEvict: true},
-+		{name: "post_set_and_post_evict", panicInPostSet: true, panicInPostEvict: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctx := context.Background()
-+			var cache *MemCache
-+			var events []string
-+			postSetArmed := true
-+			postEvictArmed := true
-+			cache = NewMemCache(fscache.ConstCapacity(1024), &CacheCallbacks{
-+				PostSet: []CacheCallbackFunc{func(k fscache.CacheKey, _ fscache.Data) {
-+					if k.Path != "object" || !postSetArmed {
-+						return
-+					}
-+					postSetArmed = false
-+					require.NoError(t, cache.DeletePaths(ctx, []string{k.Path, "other"}))
-+					if tc.panicInPostSet {
-+						if tc.goexit {
-+							runtime.Goexit()
-+						}
-+						panic("post-set panic")
-+					}
-+				}},
-+				PostEvict: []CacheCallbackFunc{func(k fscache.CacheKey, _ fscache.Data) {
-+					events = append(events, "evict:"+k.Path)
-+					if k.Path == "object" && tc.panicInPostEvict && postEvictArmed {
-+	
-```
-
-**File**: `pkg/fileservice/mem_cache_test.go` (modified, +57/-46)
-```diff
-@@ -1109,58 +1109,59 @@ func TestMemCacheSkipsStalePostEvictAfterReinsert(t *testing.T) {
- 	}
- }
- 
--// A removal notified after its key was set again is stale and not passed on: the key's
--// notification lock is held while the removal and the reinsert both happen, so the removal is
--// delivered after the reinsert is cached.
-+// Removing the active PostSet generation defers its eviction. A replacement
-+// published before handoff makes that deferred eviction stale.
- func TestMemCacheSuppressesStaleEvictNotice(t *testing.T) {
--	ctx := context.Background()
--	var mu sync.Mutex
--	events := make(map[fscache.CacheKey][]string)
--	record := func(event string) CacheCallbackFunc {
--		return func(key fscache.CacheKey, _ fscache.Data) {
--			mu.Lock()
--			events[key] = append(events[key], event)
--			mu.Unlock()
--		}
--	}
--	cache := NewMemCache(
-+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-+	defer cancel()
-+	key := fscache.CacheKey{Path: "foo", Offset: 0, Sz: 1}
-+	events := make(chan string, 4)
-+	var workers sync.WaitGroup
-+	secondSetDone := make(chan error, 1)
-+	var firstSet atomic.Bool
-+	var cache *MemCache
-+	cache = NewMemCache(
- 		fscache.ConstCapacity(1<<20),
- 		&CacheCallbacks{
--			PostSet:   []CacheCallbackFunc{record("set")},
--			PostEvict: []CacheCallbackFunc{record("evict")},
-+			PostSet: []CacheCallbackFunc{func(key fscache.CacheKey, _ fscache.Data) {
-+				events <- "set"
-+				if !firstSet.CompareAndSwap(false, true) {
-+					return
-+				}
-+				cache.cache.DeletePaths(ctx, []string{key.Path})
-+				workers.Go(func() {
-+					_, err := cache.cache.Set(ctx, key, staticTestData([]byte("c")))
-+					secondSetDone <- err
-+				})
-+				require.Eventually(t, func() bool {
-+					_, cached := cache.cache.(*s3fifo.DataCache).CurrentSeq(key)
-+					return cached
-+				}, 5*time.Second, time.Millisecond, "key set again")
-+			}},
-+			PostEvict: []CacheCallbackFunc{func(fscache.CacheKey, fscache.Data) {
-+				events <- "evict"
-+			}},
+ 	for _, tc := range []struct {
+ 		name    string
++		initMem uint64
+ 		src     quotaSources
+ 		want    string
+ 		wantCPU int32
+ 		wantMem uint64
+ 	}{
+ 		{
+-			name: "container without controllers or host stats",
+-			src:  quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: failHost},
++			name:    "container without controllers or host stats",
++			initMem: 0,
++			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: failHost},
+ 			want: "matrixone: failed to get cgroup cpu stats: no cgroup controller\n" +
+ 				"matrixone: failed to get cgroup mem limit: no cgroup controller\n" +
+ 				"matrixone: failed to get host memory stats: no host memory stats\n",
+ 			wantCPU: 3,
+-			wantMem: 5,
++			wantMem: 0,
++		},
++		{
++			name:    "container without controllers falls back to host memory at init",
++			initMem: 0,
++			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
++			want: "matrixone: failed to get cgroup cpu stats: no cgroup controller\n" +
++				"matrixone: failed to get cgroup mem limit: no cgroup controller\n",
++			wantCPU: 3,
++			wantMem: NormalizeMemoryCapacity(hostTotal),
  		},
- 		nil,
- 		"",
- 	)
- 	defer cache.Close(ctx)
--
--	key := fscache.CacheKey{Path: "foo", Offset: 0, Sz: 1}
-+	defer workers.Wait()
- 	requireDataCacheSet(t, cache.cache, ctx, key, staticTestData([]byte("a")))
--	cached := func() bool {
--		_, ok := cache.cache.(*s3fifo.DataCache).CurrentSeq(key)
--		return ok
-+	select {
-+	case err := <-secondSetDone:
-+		require.NoError(t, err)
-+	case <-ctx.Done():
-+		t.Fatal("replacement Set did not finish")
+ 		{
+-			name: "container without controllers falls back to host memory",
+-			src:  quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
++			name:    "container preserves known quota on transient cgroup read error",
++			initMem: 4 << 30,
++			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
+ 			want: "matrixone: failed to get cgroup cpu stats: no cgroup controller\n" +
+ 				"matrixone: failed to get cgroup mem limit: no cgroup controller\n",
+ 			wantCPU: 3,
++			wantMem: 4 << 30,
++		},
++		{
++			name:    "container preserves known quota on zero cgroup reading",
++			initMem: 4 << 30,
++			src: quotaSources{
++				inContainer: true,
++				cpuStats:    failCPU,
++				memLimit:    func(int) (int64, error) { return 0, nil },
++				hostMemory:  host,
++			},
++			want:    "matrixone: failed to get cgroup cpu stats: no cgroup controller\n",
++			wantCPU: 3,
++			wantMem: 4 << 30,
++		},
++		{
++			name:    "container explicit unlimited cgroup falls back to host memory",
++			initMem: 4 << 30,
++			src: quotaSources{
++				inContainer: true,
++				cpuStats:    failCPU,
++				memLimit:    func(int) (int64, error) { return int64(cgroupV1Unlimited), nil },
++				hostMemory:  host,
++			},
++			want:    "matrixone: failed to get cgroup cpu stats: no cgroup controller\n",
++			wantCPU: 3,
+ 			wantMem: NormalizeMemoryCapacity(hostTotal),
+ 		},
+ 		{
+ 			name:    "host without memory stats",
++			initMem: 5,
+ 			src:     quotaSources{hostMemory: failHost},
+ 			want:    "matrixone: failed to get host memory stats: no host memory stats\n",
+ 			wantCPU: int32(runtime.NumCPU()),
+@@ -108,7 +147,7 @@ func TestInitQuotaFailuresGoToStderr(t *testing.T) {
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			cpuNum.Store(3)
+-			memoryTotal.Store(5)
++			memoryTotal.Store(tc.initMem)
+ 			var stderr bytes.Buffer
+ 			refreshQuotaConfigFrom(tc.src, stderrQuotaReport(&stderr))
+ 			require.Equal(t, tc.want, stderr.String())
+```
+
+**File**: `pkg/common/system/system.go` (modified, +49/-19)
+```diff
+@@ -105,7 +105,25 @@ func CgroupMemoryLimit() uint64 {
+ // physical host cannot have a finite memory capacity anywhere near this
+ // sentinel, so values at or above it are unambiguously invalid for sizing.
+ func NormalizeMemoryCapacity(limit uint64) uint64 {
+-	if limit == 0 || limit >= cgroupV1Unlimited {
++	return normalizeMemoryCapacity(limit, uint64(os.Getpagesize()))
++}
++
++func normalizeMemoryCapacity(limit, pageSize uint64) uint64 {
++	if limit == 0 {
++		return 0
 +	}
-+	require.Len(t, events, 2)
-+	require.Equal(t, "set", <-events)
-+	require.Equal(t, "set", <-events)
-+	select {
-+	case event := <-events:
-+		t.Fatalf("stale eviction was delivered: %s", event)
-+	default:
++	if pageSize == 0 || pageSize&(pageSize-1) != 0 {
++		pageSize = 4096
++	}
++	// cgroup v1 PAGE_COUNTER_MAX in bytes is LONG_MAX rounded down to the
++	// kernel page boundary (4 KiB, 16 KiB, or 64 KiB). Cap against both
++	// the runtime page size and the 4 KiB sentinel so values at or above
++	// either unlimited marker are normalized to 0.
++	unlimited := uint64(math.MaxInt64) &^ (pageSize - 1)
++	if unlimited > cgroupV1Unlimited {
++		unlimited = cgroupV1Unlimited
++	}
++	if limit >= unlimited {
+ 		return 0
  	}
--
--	lock := cache.callbacksLock(key)
--	lock.Lock()
--	var wg sync.WaitGroup
--	wg.Add(2)
--	go func() {
--		defer wg.Done()
--		cache.cache.DeletePaths(ctx, []string{key.Path})
--	}()
--	require.Eventually(t, func() bool { return !cached() }, 5*time.Second, time.Millisecond, "key removed")
--	go func() {
--		defer wg.Done()
--		_, _ = cache.cache.Set(ctx, key, staticTestData([]byte("c")))
--	}()
--	require.Eventually(t, cached, 5*time.Second, time.Millisecond, "key set again")
--	lock.Unlock()
--	wg.Wait()
--
--	mu.Lock()
--	defer mu.Unlock()
--	assert.Equal(t, []string{"set", "set"}, events[key], "the stale removal is not passed on")
+ 	return limit
+@@ -119,7 +137,7 @@ func NormalizeMemoryCapacity(limit uint64) uint64 {
+ // limit, and MemoryAvailableIncludingCache's second tier still derived a budget
+ // from it.
+ func normalizeCgroupLimit(limit int64) uint64 {
+-	if limit <= 0 || uint64(limit) >= cgroupV1Unlimited {
++	if limit <= 0 {
+ 		return 0
+ 	}
+ 	return NormalizeMemoryCapacity(uint64(limit))
+@@ -458,7 +476,7 @@ func MemoryAvailable() uint64 {
+ 			logutil.Errorf("failed to get memory usage: %v", err)
+ 			return 0
+ 		}
+-		return memoryTotal.Load() - uint64(used)
++		return saturatingAvailableMemory(memoryTotal.Load(), used)
+ 	}
+ 	mem, err := hostMemoryStats()
+ 	if err != nil {
+@@ -467,6 +485,13 @@ func MemoryAvailable() uint64 {
+ 	return mem.Free
  }
  
- func TestMemCacheSerializesSameKeyCallbacks(t *testing.T) {
-@@ -1220,22 +1221,32 @@ func TestMemCacheSerializesSameKeyCallbacks(t *testing.T) {
- 	}()
++func saturatingAvailableMemory(total uint64, used int64) uint64 {
++	if used < 0 || uint64(used) >= total {
++		return 0
++	}
++	return total - uint64(used)
++}
++
+ // MemoryAvailableIncludingCache returns memory that could be allocated on this
+ // node after reclaiming clean file cache, without swapping anonymous memory.
+ // This is the number to use for sizing bulk
+@@ -793,27 +818,32 @@ func refreshQuotaConfigFrom(src quotaSources, report quotaReport) {
+ 			}
+ 		}
+ 		limit, err := src.memLimit(pid)
+-		if err != nil {
+-			report("cgroup mem limit", err)
+-			if total, ok := hostMemoryTotal(); ok {
+-				if normalized := NormalizeMemoryCapacity(total); normalized > 0 {
+-					memoryTotal.Store(normalized)
+-				}
++		if err != nil || limit <= 0 {
++			if err != nil {
++				report("cgroup mem limit", err)
+ 			}
+-		} else {
+-			if normalized := normalizeCgroupLimit(limit); normalized > 0 {
+-				memoryTotal.Store(normalized)
+-			} else {
+-				// An unlimited cgroup is not a 9.2 EB machine. Keep the host
+-				// capacity as the total so automatic consumers still have a
+-				// finite sizing input; CgroupMemoryLimit independently remains
+-				// zero and therefore does not impose a bound.
++			// Transient cgroup read errors and zero/negative readings must
++			// preserve an already-discovered container quota. Only fall back
++			// to host memory during initial bootstrap (memoryTotal == 0).
++			if memoryTotal.Load() == 0 {
+ 				if total, ok := hostMemoryTotal(); ok {
+-					if effective := effectiveContainerMemoryTotal(limit, total); effective > 0 {
+-						memoryTotal.Store(effective)
++					if normalized := NormalizeMemoryCapacity(total); normalized > 0 {
++						memoryTotal.CompareAndSwap(0, normalized)
+ 					}
+ 				}
+ 			}
++		} else if normalized := normalizeCgroupLimit(limit); normalized > 0 {
++			memoryTotal.Store(normalized)
++		} else {
++			// An unlimited cgroup is not a 9.2 EB machine. Keep the host
++			// capacity as the total so automatic consumers still have a
++			// finite sizing input; CgroupMemoryLimit independently remains
++			// zero and therefore does not impose a bound.
++			if total, ok := hostMemoryTotal(); ok {
++				if effective := effectiveContainerMemoryTotal(limit, total); effective > 0 {
++					memoryTotal.Store(effective)
++				}
++			}
+ 		}
+ 	} else {
+ 		cpuNum.Store(int32(runtime.NumCPU()))
+```
+
+**File**: `pkg/common/system/system_test.go` (modified, +17/-0)
+```diff
+@@ -656,3 +656,20 @@ func TestProcessResidentMemory(t *testing.T) {
+ 	require.True(t, ok)
+ 	require.NotZero(t, resident)
+ }
++
++func TestSaturatingAvailableMemory(t *testing.T) {
++	require.Equal(t, uint64(0), saturatingAvailableMemory(8<<30, -1))
++	require.Equal(t, uint64(0), saturatingAvailableMemory(8<<30, 8<<30))
++	require.Equal(t, uint64(0), saturatingAvailableMemory(8<<30, (8<<30)+1))
++	require.Equal(t, uint64(0), saturatingAvailableMemory(0, 1024))
++	require.Equal(t, uint64(3<<30), saturatingAvailableMemory(8<<30, 5<<30))
++}
++
++func TestNormalizeMemoryCapacityPageBoundaries(t *testing.T) {
++	for _, pageSize := range []uint64{4096, 16384, 65536} {
++		sentinel := uint64(1<<63-1) &^ (pageSize - 1)
++		require.Zero(t, normalizeMemoryCapacity(sentinel, pageSize), "pageSize=%d", pageSize)
++		require.Zero(t, normalizeMemoryCapacity(uint64(1<<63-1), pageSize), "pageSize=%d", pageSize)
++		require.Equal(t, uint64(8<<30), normalizeMemoryCapacity(8<<30, pageSize), "pageSize=%d", pageSize)
++	}
++}
+```
+
+**File**: `pkg/datalink/datalink.go` (modified, +1/-1)
+```diff
+@@ -137,7 +137,7 @@ func readBytes(r io.ReadCloser, limit int) ([]byte, error) {
+ 		return nil, err
+ 	}
+ 	if len(data) > limit {
+-		return nil, moerr.NewInternalErrorNoCtx("Data too long for blob")
++		return nil, moerr.NewDataTruncatedNoCtx("blob", "Data too long for blob")
+ 	}
+ 	if closeErr != nil {
+ 		return nil, closeErr
+```
+
+**File**: `pkg/datalink/docx/docx.go` (modified, +33/-13)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"bufio"
+ 	"bytes"
+ 	"encoding/xml"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"strings"
+@@ -31,12 +32,12 @@ func ParseText(filename string) (string, error) {
  
- 	<-evictStarted
-+	// Make the replacement win admission. The cache can now evict
-+	// unannounced replacements before the original callback returns.
-+	for range 10 {
-+		if d, ok := cache.cache.Get(ctx, key1); ok {
-+			d.Release()
+ 	doc, err := openWordFile(filename)
+ 	if err != nil {
+-		return "", moerr.NewInternalErrorNoCtx(fmt.Sprintf("Error opening file %s - %s", filename, err))
++		return "", moerr.NewInvalidInputNoCtx(fmt.Sprintf("Error opening file %s - %s", filename, err))
+ 	}
+ 
+ 	docx, err := Parse(doc)
+ 	if err != nil {
+-		return "", moerr.NewInternalErrorNoCtx(fmt.Sprintf("Error parsing %s - %s", filename, err))
++		return "", moerr.NewInvalidInputNoCtx(fmt.Sprintf("Error parsing %s - %s", filename, err))
+ 	}
+ 
+ 	return docx.AsText(), nil
+@@ -104,7 +105,7 @@ func ParseTextFromReader(reader io.ReaderAt, size int64) (string, error) {
+ 
+ 	docx, err := Parse(doc)
+ 	if err != nil {
+-		return "", moerr.NewInternalErrorNoCtx(fmt.Sprintf("Error parsing %s", err))
++		return "", moerr.NewInvalidInputNoCtx(fmt.Sprintf("Error parsing %s", err))
+ 	}
+ 
+ 	return docx.AsText(), nil
+@@ -154,21 +155,40 @@ func GetPlainText(data []byte) ([]byte, error) {
+ func GetPlainTextLimited(data []byte, limit int) ([]byte, error) {
+ 	z, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+ 	if err != nil {
+-		return nil, err
++		return nil, wrapDocxInputError(err)
+ 	}
+ 	for _, f := range z.File {
+ 		if f.Name == "word/document.xml" {
+ 			r, err := f.Open()
+ 			if err != nil {
+-				return nil, err
++				return nil, wrapDocxInputError(err)
+ 			}
+ 			defer r.Close()
+-			return readText(r, limit)
++			out, err := readText(r, limit)
++			if err != nil {
++				return nil, wrapDocxInputError(err)
++			}
++			return out, nil
+ 		}
+ 	}
+ 	return nil, nil
+ }
+ 
++// wrapDocxInputError normalizes non-moerr parse/decompression failures on
++// already-downloaded DOCX bytes into ErrInvalidInput so truncated XML or
++// deflate streams ("unexpected EOF") are not misclassified as transient
++// network read errors by downstream datalink retry logic.
++func wrapDocxInputError(err error) error {
++	if err == nil {
++		return nil
++	}
++	var moErr *moerr.Error
++	if errors.As(err, &moErr) {
++		return err
++	}
++	return moerr.NewInvalidInputNoCtx(err.Error())
++}
++
+ const wordXMLChunkBytes, maxWordXMLMarkupBytes, maxWordXMLDepth = 32 << 10, 4 << 20, 16 << 10
+ 
+ type entityGuard struct {
+@@ -199,7 +219,7 @@ func (g *entityGuard) step(r *bufio.Reader, b byte) (byte, error) {
+ 		g.state = 4
+ 	}
+ 	if g.length++; g.length > 64 {
+-		return 0, moerr.NewInternalErrorNoCtx("invalid XML character entity")
++		return 0, moerr.NewInvalidInputNoCtx("invalid XML character entity")
+ 	}
+ 	return b, nil
+ }
+@@ -291,7 +311,7 @@ func (r *wordXMLInput) ReadByte() (byte, error) {
+ 		q := r.quote
+ 		r.quote = 0
+ 		if r.markupBytes += 48; r.markupBytes > maxWordXMLMarkupBytes {
+-			return 0, moerr.NewInternalErrorNoCtx("word xml markup too large")
++			return 0, moerr.NewInvalidInputNoCtx("word xml markup too large")
+ 		} else if err := validateAttrValue(r.Reader, q); err != nil {
+ 			return 0, err
+ 		}
+@@ -349,7 +369,7 @@ func (r *wordXMLInput) ReadByte() (byte, error) {
+ 		}
+ 	}
+ 	if r.markupBytes++; r.markupBytes > maxWordXMLMarkupBytes {
+-		return 0, moerr.NewInternalErrorNoCtx("word xml markup too large")
++		return 0, moerr.NewInvalidInputNoCtx("word xml markup too large")
+ 	}
+ 	return r.emit(b)
+ }
+@@ -413,7 +433,7 @@ func validateAttrValue(r *bufio.Reader, q byte) error {
+ 	for {
+ 		b, err := r.ReadByte()
+ 		if err == io.EOF {
+-			return moerr.NewInternalErrorNoCtx("unexpected EOF in XML attribute")
++			return moerr.NewInvalidInputNoCtx("unexpected EOF in XML attribute")
+ 		} else if err != nil {
+ 			return err
+ 		}
+@@ -479,9 +499,9 @@ func readText(r io.Reader, limit int) ([]byte, error) {
+ 			frames = append(frames, sp-baseSP)
+ 			depth := len(frames)
+ 			if depth > maxWordXMLDepth {
+-				return nil, moerr.NewInternalErrorNoCtx("word xml nesting too deep")
++				return nil, moerr.NewInvalidInputNoCtx("word xml nesting too deep")
+ 			} else if pinned > maxWordXMLMarkupBytes {
+-				return nil, moerr.NewInternalErrorNoCtx("word xml markup too large")
++				return nil, moerr.NewInvalidInputNoCtx("word xml markup too large")
+ 			}
+ 			if paragraph == 0 && t.Name.Local == "p" {
+ 				paragraph = depth
+@@ -510,7 +530,7 @@ func readText(r io.Reader, limit int) ([]byte, error) {
+ 			sp, frames = sp-frames[depth-1], frames[:depth-1]
+ 		}
+ 		if len(part) > limit-out.Len() {
+-			return nil, moerr.NewInternalErrorNoCtx("Data too long for blob")
++			return nil, moerr.NewDataTruncatedNoCtx("blob", "Data too long for blob")
+ 		}
+ 		out.Write(part)
+ 	}
+```
+
+**File**: `pkg/datalink/pdf/pdf.go` (modified, +34/-5)
+```diff
+@@ -17,6 +17,7 @@ import (
+ 	"bufio"
+ 	"bytes"
+ 	"context"
++	"errors"
+ 	"io"
+ 	"os/exec"
+ 	"strconv"
+@@ -95,7 +96,7 @@ func (t *limitedText) write(s string, limit int) error {
+ 			n = 0
+ 		}
+ 		if len(strings.TrimRightFunc(s, unicode.IsSpace)) > n {
+-			return moerr.NewInternalErrorNoCtx("Data too long for blob")
++			return moerr.NewDataTruncatedNoCtx("blob", "Data too long for blob")
+ 		}
+ 		for n > 0 && !utf8.RuneStart(s[n]) {
+ 			n--
+@@ -118,7 +119,14 @@ func readPages(ctx context.Context, data []byte, limit int) ([]byte, error) {
+ 	var buf limitedText
+ 	pdfr, err := gopdf.NewReader(bytes.NewReader(data), int64(len(data)))
+ 	if err != nil {
+-		return nil, err
++		if ctx != nil && ctx.Err() != nil {
++			return nil, ctx.Err()
 +		}
-+	}
- 	secondSetDone := make(chan error, 1)
- 	go func() {
- 		_, err := cache.cache.Set(ctx, key1, staticTestData([]byte("c")))
- 		secondSetDone <- err
- 	}()
- 
-+	// The publisher must be free to finish its I/O merge, but its
-+	// notification must still follow the in-progress eviction.
- 	select {
- 	case err := <-secondSetDone:
- 		assert.NoError(t, err)
--		t.Fatal("same-key post-set callback was not serialized behind post-evict")
--	default:
-+	case <-time.After(5 * time.Second):
-+		close(evictUnblock)
-+		t.Fatal("same-key publication waited for PostEvict")
++		var moErr *moerr.Error
++		if errors.As(err, &moErr) {
++			return nil, err
++		}
++		return nil, moerr.NewInvalidInputNoCtx(err.Error())
  	}
--
-+	assert.Empty(t, events)
- 	close(evictUnblock)
- 	assert.NoError(t, <-firstSetDone)
--	assert.NoError(t, <-secondSetDone)
-+	require.Len(t, events, 2)
- 	assert.Equal(t, "evict", <-events)
- 	assert.Equal(t, "set", <-events)
- }
-```
-
-**File**: `pkg/fileservice/post_evict_nested_read_test.go` (added, +259/-0)
-```diff
-@@ -0,0 +1,259 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package fileservice
-+
-+import (
-+	"bytes"
-+	"context"
-+	"io"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
-+	"github.com/matrixorigin/matrixone/pkg/util/toml"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+const evictNestedReadPolicy = SkipFullFilePreloads | SkipMemoryCacheReads
-+
-+func newEvictNestedVector(cached bool) *IOVector {
-+	entry := IOEntry{Offset: 1, Size: 2}
-+	if cached {
-+		entry.ToCacheData = CacheOriginalData
-+	}
-+	return &IOVector{FilePath: "object", Policy: evictNestedReadPolicy, Entries: []IOEntry{entry}}
-+}
-+
-+func evictNestedCached(ctx context.Context, fs FileService) bool {
-+	probe := &IOVector{FilePath: "object", Entries: []IOEntry{{Offset: 1, Size: 2}}}
-+	defer probe.Release()
-+	return TryReadMemoryCache(ctx, fs, probe)
-+}
-+
-+type evictNestedResult struct {
-+	err    error
-+	data   []byte
-+	cached bool
-+}
-+
-+func awaitEvictNested[T any](t *testing.T, ctx context.Context, done <-chan T) T {
-+	t.Helper()
-+	select {
-+	case result := <-done:
-+		return result
-+	case <-ctx.Done():
-+		t.Fatalf("nested-read scenario did not reach its next transition: %v", ctx.Err())
-+		var zero T
-+		return zero
-+	}
-+}
-+
-+func TestLocalFSPostEvictNestedReadDuringUpdate(t *testing.T) {
-+	testPostEvictRead(t, true, false, false)
-+}
-+
-+func TestS3FSPostEvictNestedReadJoinedBeforeUpdate(t *testing.T) {
-+	testPostEvictRead(t, false, true, false)
-+}
-+
-+func TestMemoryCachePostEvictOnlyCallbackReadDoesNotJoinCacheUpdate(t *testing.T) {
-+	testPostEvictRead(t, false, false, false)
-+}
-+
-+func TestLocalFSPostEvictNestedReadWithPostSet(t *testing.T) {
-+	testPostEvictRead(t, true, false, true)
-+}
-+
-+func TestS3FSPostEvictNestedReadWithPostSet(t *testing.T) {
-+	testPostEvictRead(t, false, true, true)
-+}
-+
-+// In the pre-publication case the callback must join the merge before the
-+// leader can update the cache. In the other cases it starts after publication.
-+func testPostEvictRead(t *testing.T, local, beforeUpdate, withPostSet bool) {
-+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
-+	defer cancel()
-+	callbackStarted := make(chan struct{})
-+	startNested := make(chan struct{})
-+	nestedDone := make(chan evictNestedResult, 1)
-+	outerDone := make(chan error, 1)
-+	evictDone := make(chan error, 1)
-+	nestedWait := WithEventLogger(ctx)
-+	var callbackOnce sync.Once
-+	var fs FileService
-+	callbacks := CacheCallbacks{PostEvict: []CacheCallbackFunc{func(fscache.CacheKey, fscache.Data) {
-+		callbackOnce.Do(func() {
-+			close(callbackStarted)
-+			select {
-+			case <-startNested:
-+			case <-ctx.Done():
-+				nestedDone <- evictNestedResult{err: ctx.Err()}
-+				return
-+			}
-+			nestedCtx, nestedCancel := context.WithTimeout(nestedWait, 8*time.Second)
-+			defer nestedCancel()
-+
-+			vector := newEvictNestedVector(false)
-+			err := fs.Read(nestedCtx, vector)
-+			result := evictNestedResult{err: err, cached: vector.Entries[0].CachedData != nil}
-+			if result.cached {
-+				result.data = bytes.Clone(vector.Entries[0].CachedData.Bytes())
-+			} else {
-+				result.data = bytes.Clone(vector.Entries[0].Data)
-+			}
-+			vector.Release()
-+			nestedDone <- result
-+		})
-+	}}}
-+	var sets atomic.Int32
-+	if withPostSet {
-+		callbacks.PostSet = []CacheCallbackFunc{func(fscache.CacheKey, fscache.Data) { sets.Add(1) }}
-+	}
-+	var mem *MemCache
-+	gate := &evictReadStorage{outerStarted: make(chan struct{}), releaseOuter: make(chan struct{})}
-+	release := sync.OnceFunc(func() { close(gate.releaseOuter) })
-+	if local {
-+		l, err := NewLocalFS(ctx, "local", t.TempDir(), CacheConfig{MemoryCapacity: ptrTo(toml.ByteSize(64 << 20)), CacheCallbacks: callbacks}, nil)
-+		require.NoError(t, err)
-+		fs, mem = l, l.memCache
-+	} else {
-+		f, err := NewS3FS(ctx, ObjectStorageArguments{Name: "s3", Endpoint: "disk", Bucket: t.TempDir()}, CacheConfig{
-+			DiskCapacity: ptrTo[toml.ByteSize](0), MemoryCapacity: ptrTo(toml.ByteSize(64 << 20)), CacheCallbacks: callbacks,
-+		}, nil, false, false)
-+		require.NoError(t, err)
-+		fs, mem = f, f.memCache
-+	}
-+	start := sync.OnceFunc(func() { close(startNested) })
-+	var workers sync.WaitGroup
-+	var outer, warm *IOVector
-+	outerReleased := false
-+	warmReleased := false
-+	t.Cleanup(func() {
-+		start()
-+		release()
-+		cancel()
-+		done := make(chan struct{})
-+		go func() {
-+			workers.Wait()
-+			close(done)
-+		}()
-+		select {
-+		case <-done:
-+			
-```
-
-**File**: `pkg/fileservice/s3_fs_test.go` (modified, +20/-10)
-```diff
-@@ -2630,6 +2630,21 @@ func TestNewS3NoDefaultCredential(t *testing.T) {
- 	assert.True(t, strings.Contains(err.Error(), "no valid credentials"))
+ 
+ 	npage := pdfr.NumPage()
+@@ -158,10 +166,16 @@ func GetPlainTextLimited(ctx context.Context, data []byte, limit int) ([]byte, e
+ 	cmd.Stdin = bytes.NewReader(data)
+ 	stdout, err := cmd.StdoutPipe()
+ 	if err != nil {
+-		return nil, err
++		if parentCtx.Err() != nil {
++			return nil, parentCtx.Err()
++		}
++		return nil, moerr.NewInternalErrorf(parentCtx, "error executing pdftotext binary: %v", err)
+ 	}
+ 	if err := cmd.Start(); err != nil {
+-		return nil, err
++		if parentCtx.Err() != nil {
++			return nil, parentCtx.Err()
++		}
++		return nil, moerr.NewInternalErrorf(parentCtx, "error executing pdftotext binary: %v", err)
+ 	}
+ 	out, err := readTSV(stdout, limit)
+ 	if err != nil {
+@@ -178,11 +192,26 @@ func GetPlainTextLimited(ctx context.Context, data []byte, limit int) ([]byte, e
+ 		if parentCtx.Err() != nil {
+ 			return nil, parentCtx.Err()
+ 		}
++		var exitErr *exec.ExitError
++		if errors.As(waitErr, &exitErr) && isPdftotextInputError(exitErr) {
++			return nil, moerr.NewInvalidInputf(parentCtx, "error executing pdftotext binary: %v", waitErr)
++		}
+ 		return nil, moerr.NewInternalErrorf(parentCtx, "error executing pdftotext binary: %v", waitErr)
+ 	}
+ 	return out, nil
  }
  
-+func loggedMergeWait(ctx context.Context) bool {
-+	waiterLogger := ctx.Value(EventLoggerKey).(*eventLogger)
-+	waiterLogger.mu.Lock()
-+	defer waiterLogger.mu.Unlock()
-+	if waiterLogger.events == nil {
++func isPdftotextInputError(exitErr *exec.ExitError) bool {
++	if exitErr == nil {
 +		return false
 +	}
-+	for _, ev := range *waiterLogger.events {
-+		if ev.ev == str_ioMerger_Merge_wait {
-+			return true
-+		}
++	code := exitErr.ExitCode()
++	if code > 0 && code < 126 {
++		return true
 +	}
-+	return false
++	return isPdftotextCrashSignal(exitErr.ProcessState)
 +}
 +
- func TestS3FSIOMerger(t *testing.T) {
- 	ctx := context.Background()
- 
-@@ -2738,16 +2753,8 @@ func TestS3FSIOMerger(t *testing.T) {
- 
- 	waiterCtx := WithEventLogger(readCtx)
- 	startRead(waiterCtx)
--	waiterLogger := waiterCtx.Value(EventLoggerKey).(*eventLogger)
- 	require.Eventually(t, func() bool {
--		waiterLogger.mu.Lock()
--		defer waiterLogger.mu.Unlock()
--		for _, ev := range *waiterLogger.events {
--			if ev.ev == str_ioMerger_Merge_wait {
--				return true
--			}
--		}
--		return false
-+		return loggedMergeWait(waiterCtx)
- 	}, 5*time.Second, time.Millisecond)
- 
- 	releaseUpdate()
-@@ -6376,7 +6383,10 @@ func TestMemoryCacheCallbackCanDeleteItsObject(t *testing.T) {
- 			fs, err = NewS3FS(ctx, ObjectStorageArguments{Name: "s3", Endpoint: "disk", Bucket: t.TempDir()}, CacheConfig{
- 				DiskCapacity:   ptrTo[toml.ByteSize](0),
- 				MemoryCapacity: ptrTo[toml.ByteSize](64 << 20),
--				CacheCallbacks: CacheCallbacks{PostSet: []CacheCallbackFunc{callback}},
-+				CacheCallbacks: CacheCallbacks{
-+					PostSet:   []CacheCallbackFunc{callback},
-+					PostEvict: []CacheCallbackFunc{func(fscache.CacheKey, fscache.Data) {}},
-+				},
- 			}, nil, false, false)
- 			require.NoError(t, err)
- 			defer fs.Close(ctx)
+ func readTSV(r io.Reader, limit int) ([]byte, error) {
+ 	scanner := bufio.NewScanner(r)
+ 	scanner.Buffer(nil, limit+bufio.MaxScanTokenSize)
+@@ -192,7 +221,7 @@ func readTSV(r io.Reader, limit int) ([]byte, error) {
+ 	for scanner.Scan() {
+ 		fields := bytes.Fields(scanner.Bytes())
+ 		if len(fields) < 11 {
+-			return nil, moerr.NewInternalErrorNoCtx("invalid pdftotext row")
++			return nil, moerr.NewInvalidInputNoCtx("invalid pdftotext row")
+ 		}
+ 		n, err := strconv.Atoi(string(fields[1]))
+ 		if err != nil {
 ```
 
-**File**: `pkg/fileservice/s3fifo/data_cache.go` (modified, +15/-0)
+**File**: `pkg/datalink/pdf/pdf_test.go` (modified, +24/-0)
 ```diff
-@@ -105,6 +105,21 @@ func (d *DataCache) Used() int64 { return d.c.Used() }
- 
- func (d *DataCache) Available() int64 { return max(d.c.Capacity()-d.c.Used(), 0) }
- 
-+// RetainIfCurrent borrows a specific insertion for a deferred notification
-+// without recording a cache hit or changing its eviction priority. The caller
-+// must release a non-nil result.
-+func (d *DataCache) RetainIfCurrent(key fscache.CacheKey, seq uint64) fscache.Data {
-+	hash := d.c.opts.Hash(key)
-+	ix := d.c.indexOf(hash)
-+	ix.mu.Lock()
-+	defer ix.mu.Unlock()
-+	if e := ix.lookup(hash, key); e != nil && e.seq == seq {
-+		e.value.Retain()
-+		return e.value.Data
-+	}
-+	return nil
+@@ -253,4 +253,28 @@ func TestGetPlainTextLimitedCancelPartialRow(t *testing.T) {
+ 	}
+ 	_, err = GetPlainTextLimited(t.Context(), []byte("%PDF-1.4"), 4)
+ 	require.ErrorContains(t, err, "Data too long for blob")
++	require.True(t, moerr.IsMoErrCode(err, moerr.ErrDataTruncated), "%v", err)
 +}
 +
- // CurrentSeq returns the sequence number of key's cached data.
- func (d *DataCache) CurrentSeq(key fscache.CacheKey) (uint64, bool) { return d.c.CurrentSeq(key) }
- 
++func TestGetPlainTextLimitedPdfToTextExitCodeClassification(t *testing.T) {
++	defer reset(PDFTOTEXT_EXISTS)
++	PDFTOTEXT_EXISTS = true
++	origCmd := pdftotext_command
++	t.Cleanup(func() { pdftotext_command = origCmd })
++
++	// Non-zero Poppler exit code (e.g. exit 1 / 99) -> deterministic ErrInvalidInput.
++	pdftotext_command = func(ctx context.Context) *exec.Cmd {
++		return exec.CommandContext(ctx, "sh", "-c", "exit 1")
++	}
++	_, err := GetPlainTextLimited(t.Context(), []byte("%PDF-1.4"), 64)
++	require.Error(t, err)
++	require.True(t, moerr.IsMoErrCode(err, moerr.ErrInvalidInput), "expected ErrInvalidInput for exit 1, got %v", err)
++
++	// Loader/missing binary exit code (127) -> retryable ErrInternal.
++	pdftotext_command = func(ctx context.Context) *exec.Cmd {
++		return exec.CommandContext(ctx, "sh", "-c", "exit 127")
++	}
++	_, err = GetPlainTextLimited(t.Context(), []byte("%PDF-1.4"), 64)
++	require.Error(t, err)
++	require.True(t, moerr.IsMoErrCode(err, moerr.ErrInternal), "expected ErrInternal for exit 127, got %v", err)
+ }
+```
+
+**File**: `pkg/datalink/pdf/signal_other.go` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//go:build !unix
++
++package pdf
++
++import "os"
++
++func isPdftotextCrashSignal(*os.ProcessState) bool {
++	return false
++}
 ```
 
 ---
 
-### Incident Patch 2: `2b31afcf` (2026-12-31)
-**Commit Message**: fix(colexec): exclude NULL slots from reused hash-build filters (#37140)
+### Incident Patch 2: `46719cdc` (2027-01-01)
+**Commit Message**: fix(gc): restore retained PITR ownership history (#36644)
 
 ## What type of PR is this?
 
@@ -3009,759 +2778,1033 @@ evict
 
 ## Which issue(s) this PR fixes:
 
-Fixes #37116.
+Fixes #36390.
 
 ## What this PR does / why we need it:
 
-Reusing a prepared join can leave old group IDs in the hash iterator's
-NULL slots. The non-primary-key runtime-filter collector could select
-one of those slots and advance its last-seen group ID, omitting a valid
-key that is present in the JoinMap. A subsequent outer join then loses a
-real match; predicates on the resulting NULL can also make UPDATE,
-DELETE, and INSERT SELECT affect an extra row.
+An appendable `mo_tables` object may receive rows between the
+checkpoints that report its creation and retirement. Processing object
+events alone can miss a DROP. After restart, GC may then select data
+still protected by PITR.
 
-Require the current insertion's validity mask before selecting a
-representative row or advancing the group ID. This preserves iterator
-reuse, primary-key paths, and existing filter limits without adding
-allocations. Add operator regressions for repeated builds, NULL
-positions, all-NULL recovery, duplicate and string keys, and
-insertion-unit boundaries. The prepared-statement SQL regression checks
-reads, affected-row counts, rollback, commit, and visibility from an
-independent conne
+- Use the checkpoint kind to derive the last included timestamp. A
+global ending at `G` covers through `G.Prev()`. An incremental,
+compacted or backup checkpoint includes its end. Keep the physical
+checkpoint marker unchanged. GC persists the inclusive cut in its window
+and catalog pair, so cold replay can process a DROP at `G` even after
+the global has gone. A protected checkpoint stops the scan before a
+later eligible one can advance the watermark.
+- Apply catalog rows through the checkpoint boundary. Persist references
+to objects with later commits. Defer a future delete until it is due. A
+missing target for a due incremental delete fails the scan and leaves
+the 
 
-**File**: `pkg/sql/colexec/hashbuild/build_test.go` (modified, +169/-0)
+**File**: `pkg/backup/backup_test.go` (modified, +38/-0)
 ```diff
-@@ -44,6 +44,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/index"
- 	"github.com/matrixorigin/matrixone/pkg/vm/message"
- 	"github.com/matrixorigin/matrixone/pkg/vm/process"
-+	"github.com/stretchr/testify/assert"
+@@ -1032,6 +1032,7 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 
+ 	var sourceGlobalLSN uint64
+ 	var sourceGlobalEnd types.TS
++	allowScan := func(*checkpoint.CheckpointEntry) bool { return true }
+ 	const udfSource = "def f(ctx): return 1"
+ 	digest := udf.PythonInlineArtifactDigest("f", udfSource)
+ 	artifact := path.Join(udf.PythonArtifactDirectory, "7", digest)
+@@ -1076,6 +1077,15 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 				require.NoError(t, rel.Append(ctx, rows))
+ 				require.NoError(t, txn.Commit(ctx))
+ 			}()
++			// Leave disk GC one incremental behind the global checkpoint at the
++			// backup cut. Restore must carry the remaining checkpoint scan inputs.
++			if offset == 0 {
++				require.NoError(t, source.DB.ForceCheckpoint(ctx, source.TxnMgr.Now()))
++				cleaner := source.DiskCleaner.GetCleaner()
++				cleaner.EnableGC()
++				require.NoError(t, cleaner.Process(ctx, allowScan))
++				require.NotNil(t, cleaner.GetScanWaterMark())
++			}
+ 		}
+ 		require.NoError(t, source.ForceGlobalCheckpoint(ctx, source.TxnMgr.Now(), time.Second))
+ 		global := source.BGCheckpointRunner.MaxGlobalCheckpoint()
+@@ -1097,6 +1107,7 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 		locations := []string{backupTime.Format(time.DateTime), globalBackup}
+ 		seen := make(map[string]bool)
+ 		compacted := source.BGCheckpointRunner.GetCompacted()
++		require.Nil(t, compacted)
+ 		for _, entry := range source.BGCheckpointRunner.GetAllCheckpointsForBackup(compacted) {
+ 			name := entry.GetLocation().Name().String()
+ 			if !seen[name] {
+@@ -1125,6 +1136,14 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 		require.NoError(t, err)
+ 		manifestRows, err := fromCsvBytes(manifest)
+ 		require.NoError(t, err)
++		incrementals := source.BGCheckpointRunner.GetAllIncrementalCheckpoints()
++		require.GreaterOrEqual(t, len(incrementals), 2)
++		for _, entry := range incrementals {
++			name := entry.GetLocation().Name().String()
++			checksum, err := checksumFile(ctx, opts.Fs, name)
++			require.NoError(t, err)
++			require.Equal(t, fmt.Sprintf("%x", checksum), csvFieldForPath(t, manifestRows, name, 2))
++		}
+ 		for name, value := range pythonObjects {
+ 			checksum, err := checksumFile(ctx, opts.Fs, name)
+ 			require.NoError(t, err)
+@@ -1156,6 +1175,16 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 		require.Equal(t, value, string(got))
+ 	}
+ 	restored.BindSchema(schema)
++	// The inherited GC window is ahead of its catalog pair. Recover the
++	// catalog in memory, then publish a newer global before GC can scan.
++	checkReplay := func() {
++		t.Helper()
++		cleaner := restored.DiskCleaner.GetCleaner()
++		require.NoError(t, cleaner.Replay(ctx))
++		require.NotNil(t, cleaner.GetScanWaterMark())
++		require.Equal(t, sourceGlobalEnd.Prev(), cleaner.GetScanWaterMark().GetEnd())
++	}
++	checkReplay()
+ 	require.NoError(t, restored.ForceGlobalCheckpoint(ctx, restored.TxnMgr.Now(), time.Second))
+ 	global := restored.BGCheckpointRunner.MaxGlobalCheckpoint()
+ 	predecessor := restored.BGCheckpointRunner.MaxIncrementalCheckpoint()
+@@ -1226,6 +1255,15 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 	require.Equal(t, globalEnd, incremental.GetStart())
+ 	require.Equal(t, incrementalEnd, incremental.GetEnd())
+ 	require.Equal(t, incrementalLSN, incremental.LSN())
++
++	// Cold replay must stop at the inherited cut, even with a newer global
++	// available. Only a successful scan may advance it to the latest ICKP.
++	checkReplay()
++	cleaner := restored.DiskCleaner.GetCleaner()
++	cleaner.EnableGC()
++	require.NoError(t, cleaner.Process(ctx, allowScan))
++	require.Equal(t, incrementalEnd, cleaner.GetScanWaterMark().GetEnd())
++	require.NotNil(t, cleaner.GetCheckpointGCWaterMark())
+ 	txn, rel := restored.GetRelation()
+ 	readComplete := false
+ 	defer func() {
+```
+
+**File**: `pkg/backup/catalog_history.go` (modified, +162/-0)
+```diff
+@@ -26,13 +26,175 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+ 	"github.com/matrixorigin/matrixone/pkg/fileservice"
++	"github.com/matrixorigin/matrixone/pkg/objectio"
+ 	"github.com/matrixorigin/matrixone/pkg/objectio/ioutil"
+ 	"github.com/matrixorigin/matrixone/pkg/util/executor"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/checkpoint"
++	gc "github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/gc/v3"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logtail"
+ )
+ 
++type backupCheckpoints struct {
++	entries     []*checkpoint.CheckpointEntry
++	compacted   *checkpoint.CheckpointEntry
++	rootThrough types.TS
++}
++
++func readBackupCheckpoints(
++	ctx context.Context, sid string, dst fileservice.FileService, copied []*taeFile,
++) (backupCheckpoints, error) {
++	var replay backupCheckpoints
++	metas := make([]ioutil.TSRangeFile, 0, len(copied))
++	for _, file := range copied {
++		meta := ioutil.DecodeCKPMetaName(path.Base(file.path))
++		if meta.IsMetadataFile() || meta.IsCompactExt() {
++			metas = append(metas, meta)
++		}
++	}
++	slices.SortFunc(metas, func(a, b ioutil.TSRangeFile) int {
++		return a.GetEnd().Compare(b.GetEnd())
++	})
++	seen := make(map[string]struct{})
++	for _, meta := range metas {
++		entries, err := checkpoint.ReadEntriesFromMeta(
++			ctx, sid, ioutil.GetCheckpointDir(), meta.GetName(), 0, nil, engine.CheckpointAllocator, dst,
++		)
++		if err != nil {
++			return backupCheckpoints{}, err
++		}
++		if meta.IsCompactExt() {
++			found := false
++			for _, entry := range entries {
++				entryEnd := entry.GetEnd()
++				if !entry.IsFinished() || !entry.IsCompact() || !entryEnd.EQ(meta.GetEnd()) {
++					continue
++				}
++				found = true
++				// Metadata is ordered by end timestamp.
++				replay.compacted = entry
++				break
++			}
++			if !found {
++				return backupCheckpoints{}, moerr.NewInternalErrorf(ctx, "missing compacted checkpoint in %s", meta.GetName())
++			}
++			continue
++		}
++		for _, entry := range entries {
++			if !entry.IsFinished() {
++				continue
++			}
++			// Only the full checkpoint's own metadata establishes the cut.
++			// Later files can also mention older globals. The first ICKP
++			// starts at zero, but unlike a global it includes its end.
++			if start, end := entry.GetStart(), entry.GetEnd(); meta.RangeEqual(&start, &end) && start.IsEmpty() {
++				replay.rootThrough = entry.GetInclusiveEnd()
++			}
++			if !entry.IsIncremental() && !entry.IsBackup() {
++				continue
++			}
++			loc := entry.GetLocation()
++			if loc.IsEmpty() {
++				return backupCheckpoints{}, moerr.NewInternalError(ctx, "missing checkpoint location for GC replay")
++			}
++			key := loc.Name().String()
++			if _, ok := seen[key]; ok {
++				continue
++			}
++			seen[key] = struct{}{}
++			replay.entries = append(replay.entries, entry)
++		}
++	}
++	if replay.compacted != nil {
++		if end := replay.compacted.GetInclusiveEnd(); end.GT(&replay.rootThrough) {
++			replay.rootThrough = end
++		}
++	}
++	slices.SortFunc(replay.entries, func(a, b *checkpoint.CheckpointEntry) int {
++		aEnd, bEnd := a.GetEnd(), b.GetEnd()
++		if cmp := aEnd.Compare(&bEnd); cmp != 0 {
++			return cmp
++		}
++		aStart, bStart := a.GetStart(), b.GetStart()
++		return aStart.Compare(&bStart)
++	})
++	return replay, nil
++}
++
++func pendingCatalogLocations(
++	ctx context.Context, fs fileservice.FileService, catalog gc.CatalogFiles, files []*taeFile,
++) ([]objectio.Location, error) {
++	if catalog.Snapshot.GetName() == "" {
++		return nil, nil
++	}
++	for _, meta := range []ioutil.TSRangeFile{catalog.Snapshot, catalog.Account} {
++		name := meta.GetGCFullName()
++		if !slices.ContainsFunc(files, func(file *taeFile) bool { return file.path == name }) {
++			return nil, moerr.NewInternalErrorf(ctx, "missing GC catalog metadata %s", name)
++		}
++	}
++	return logtail.LoadPendingCatalogLocations(ctx, catalog.Snapshot.GetGCFullName(), fs)
++}
++
++func (checkpoints backupCheckpoints) addReplayFiles(
++	ctx context.Context, src, dst fileservice.FileService,
++	catalog gc.CatalogFiles, gcFiles []*taeFile, files logtail.BackupFiles,
++) error {
++	through := *catalog.Snapshot.GetEnd()
++	baseline := through
++	var compactedEnd types.TS
++	if checkpoints.compacted != nil {
++		compactedEnd = checkpoints.compacted.GetEnd()
++	}
++	if checkpoints.rootThrough.GT(&baseline) {
++		baseline = checkpoints.rootThrough
++	}
++	if err := catalog.ValidateHistory(ctx, baseline, checkpoints.entries); err != nil {
++		return err
++	}
++	pending, err := pendingCatalogLocations(ctx, dst, catalog, gcFiles)
++	if err != nil {
++		return err
++	}
++	for _, loc := range pending {
++		files.Require(loc)
++	}
++
++	if compactedEnd.GT(&through) {
++		loc := checkpoints.compacted.GetLocation()
++		if loc.IsEmpty() {
++			return moerr.NewInternalError(ctx, "missing compacted checkpoint location for GC replay")
++		}
++		if err := logtail.VisitGCBackupFiles(
++			ctx, src, loc, checkpoints.compacted.GetVersion(), l
+```
+
+**File**: `pkg/backup/tae.go` (modified, +84/-53)
+```diff
+@@ -439,7 +439,7 @@ func execBackup(
+ 	// Pin the metadata and copy the exact predecessor's history before the
+ 	// potentially long data copy. These root-level index objects are not part
+ 	// of LoadCheckpointEntriesFromKey or the ckp directory itself.
+-	checkpointMetaFiles, minTs, err := copyFiles.copyCheckpointDir(ctx, sid, srcFs, dstFs, "ckp", start, files)
++	checkpointMetaFiles, _, err := copyFiles.copyCheckpointDir(ctx, sid, srcFs, dstFs, "ckp", start, files)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -449,6 +449,10 @@ func execBackup(
+ 	if err != nil {
+ 		return err
+ 	}
++	checkpoints, err := readBackupCheckpoints(ctx, sid, dstFs, checkpointMetaFiles)
++	if err != nil {
++		return err
++	}
+ 
+ 	if pitr != nil {
+ 		if err := addPITRPrefix(ctx, sid, dstFs, checkpointMetaFiles, pitr, start); err != nil {
+@@ -458,6 +462,13 @@ func execBackup(
+ 			return err
+ 		}
+ 	}
++	gcFiles, catalog, err := copyFiles.copyGCDir(ctx, srcFs, dstFs, "gc", start, checkpoints.rootThrough)
++	if err != nil {
++		return err
++	}
++	if err = checkpoints.addReplayFiles(ctx, srcFs, dstFs, catalog, gcFiles, logtail.BackupFiles(files)); err != nil {
++		return err
++	}
+ 	dstHave, err := loadLocalResumeObjects(ctx, dstFs, files, globalIndex)
+ 	if err != nil {
+ 		return err
+@@ -481,13 +492,8 @@ func execBackup(
+ 		return err
+ 	}
+ 	taeFileList = append(taeFileList, artifactFiles...)
+-	// copy gc meta
+-	sizeList, err := copyFiles.copyGCDir(ctx, srcFs, dstFs, "gc", start, minTs)
+-	if err != nil {
+-		return err
+-	}
+ 	copyDuration += time.Since(startTime)
+-	taeFileList = append(taeFileList, sizeList...)
++	taeFileList = append(taeFileList, gcFiles...)
+ 	startTime = time.Now()
+ 	if trimString != "" {
+ 		cnLocation, err := objectio.StringToLocation(cnLoc)
+@@ -892,71 +898,48 @@ func CopyGCDir(
+ 	dir string,
+ 	backup, min types.TS,
+ ) ([]*taeFile, error) {
+-	return (backupFileCopier{}).copyGCDir(ctx, srcFs, dstFs, dir, backup, min)
++	files, _, err := (backupFileCopier{}).copyGCDir(ctx, srcFs, dstFs, dir, backup, min)
++	return files, err
+ }
+ 
+ func (c backupFileCopier) copyGCDir(
+ 	ctx context.Context,
+ 	srcFs, dstFs fileservice.FileService,
+ 	dir string,
+ 	backup, min types.TS,
+-) ([]*taeFile, error) {
++) ([]*taeFile, gc.CatalogFiles, error) {
+ 	var checksum []byte
++	var catalog gc.CatalogFiles
+ 
+ 	metaFiles, files, err := listBackupMetaFiles(ctx, srcFs, dir, backup)
+ 	if err != nil {
+-		return nil, err
++		return nil, gc.CatalogFiles{}, err
+ 	}
+ 	taeFiles := make([]*taeFile, 0, len(files))
+-	copyFiles := make([]ioutil.TSRangeFile, 0)
++	var copyFiles []ioutil.TSRangeFile
++	var scanned gc.WindowRange
++	var hasWindow bool
+ 	for _, metaFile := range metaFiles {
+-		if metaFile.IsAcctExt() || metaFile.IsSnapshotExt() {
+-			file, err := c.copyMetaFile(ctx, srcFs, dstFs, dir, backup, files[metaFile.GetIdx()])
+-			if err != nil {
+-				return nil, err
+-			}
+-			taeFiles = append(taeFiles, file)
+-			continue
+-		}
+ 		if !metaFile.IsCKPFile() && !metaFile.IsFullGCExt() {
+ 			continue
+ 		}
++		hasWindow = true
+ 		window := gc.NewGCWindow(engine.DebugAllocator, srcFs)
+-		err = window.ReadTable(ctx, metaFile.GetGCFullName(), srcFs)
+-		if err != nil {
+-			return nil, err
++		if err := window.ReadTable(ctx, metaFile.GetGCFullName(), srcFs); err != nil {
++			return nil, gc.CatalogFiles{}, err
+ 		}
+-		defer window.Close()
+-		objects := window.GetObjectStats()
+-		filesList := make([]*taeFile, 0)
+-		needCopy := true
+-		for _, object := range objects {
+-			objectName := object.ObjectName().String()
+-			checksum, err = c.copyFileWithRetry(ctx, srcFs, dstFs, objectName, "")
+-			if err != nil {
+-				if !moerr.IsMoErrCode(err, moerr.ErrFileNotFound) {
+-					return nil, err
+-				}
+-				logutil.Warnf("[Backup] copy file %v failed", objectName)
+-				needCopy = false
+-				break
+-			}
+-			entry, err := dstFs.StatFile(ctx, objectName)
+-			if err != nil {
+-				return nil, err
+-			}
+-			filesList = append(filesList, &taeFile{
+-				path:     objectName,
+-				size:     entry.Size,
+-				checksum: checksum,
+-				needCopy: true,
+-				ts:       backup,
+-			})
++		windowRange := window.Range()
++		filesList, needCopy, err := c.copyGCWindowObjects(ctx, srcFs, dstFs, window.GetObjectStats(), backup)
++		window.Close()
++		if err != nil {
++			return nil, gc.CatalogFiles{}, err
+ 		}
+-		if needCopy {
+-			copyFiles = append(copyFiles, metaFile)
+-			taeFiles = append(taeFiles, filesList...)
++		if !needCopy {
++			continue
+ 		}
++		scanned.Merge(windowRange)
++		copyFiles = append(copyFiles, metaFile)
++		taeFiles = append(taeFiles, filesList...)
+ 	}
+ 
+ 	for i, metaFile := range copyFiles {
+@@ -972,7 +955,7 @@ func (c backupFileCopier) copyGCDir(
+ 		}
+ 		checksum, err = c.copyFileWithRetry(ctx, srcFs, dstFs, metaFile.GetName(), dir, name)
+ 		if err != nil {
+-			return nil, err
++			return nil, gc.CatalogFiles{}, err
+ 		}
+ 		taeFiles = append(taeFiles, &taeFile{
+ 			path:     dir + string(os.PathSeparator) + name,
+@@ -982,7 +965,55 @@ func (c backupFileCopier) copyGCDir(
+ 			ts:       backup,
+ 		})
+ 	}
+-	return taeFile
+```
+
+**File**: `pkg/backup/tae_gc_test.go` (modified, +282/-0)
+```diff
+@@ -17,9 +17,11 @@ package backup
+ import (
+ 	"context"
+ 	"errors"
++	"path"
+ 	"strconv"
+ 	"testing"
+ 
++	"github.com/matrixorigin/matrixone/pkg/catalog"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/container/batch"
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+@@ -28,7 +30,10 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/objectio"
+ 	"github.com/matrixorigin/matrixone/pkg/objectio/ioutil"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/ckputil"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/checkpoint"
+ 	gc "github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/gc/v3"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logtail"
  	"github.com/stretchr/testify/require"
  )
  
-@@ -847,6 +848,174 @@ func TestHashBuildRuntimeFilterLimitFailsOpenWithoutLosingJoinKeys(
- 	require.Zero(t, tc.proc.Mp().CurrNB())
+@@ -152,6 +157,283 @@ func TestCopyGCDirPropagatesObjectCopyFailure(t *testing.T) {
+ 	}
  }
  
-+func TestHashBuildRuntimeFilterReuseSkipsNullGroups(t *testing.T) {
-+	type generation struct {
-+		name   string
-+		keys   []int32
-+		nulls  []uint64
-+		filter []int32
++func TestBackupRetainsCompactedCatalogForRebuild(t *testing.T) {
++	ctx := t.Context()
++	fs := newBackupMemoryFS(t, "compacted")
++	defer fs.Close(context.Background())
++	end := types.BuildTS(30, 0)
++	name := path.Clean(ioutil.EncodeCompactCKPMetadataFullName(types.TS{}, end))
++	mp := engine.CheckpointAllocator
++	bat := ckputil.NewObjectListBatch(mp)
++	defer bat.Clean(mp)
++	packer := types.NewPacker()
++	defer packer.Close()
++	segment := objectio.NewSegmentid()
++	add := func(kind int8, appendable, retired bool) string {
++		t.Helper()
++		id := *objectio.BuildObjectName(segment, uint16(bat.Vecs[0].Length())).ObjectId()
++		stats := objectio.NewObjectStatsWithObjectID(&id, appendable, false, false)
++		require.NoError(t, objectio.SetObjectStatsBlkCnt(stats, 1))
++		packer.Reset()
++		ckputil.EncodeCluser(packer, catalog.MO_TABLES_ID, kind, &id, false)
++		var drop types.TS
++		if retired {
++			drop = types.BuildTS(28, 0)
++		}
++		for i, value := range []any{uint32(0), uint64(catalog.MO_CATALOG_ID), uint64(catalog.MO_TABLES_ID),
++			kind, stats[:], types.BuildTS(1, 0), drop, packer.Bytes()} {
++			require.NoError(t, vector.AppendAny(bat.Vecs[i], value, false, mp))
++		}
++		return stats.ObjectName().String()
 +	}
-+
-+	distinct := make([]int32, hashmap.UnitLimit)
-+	for i := range distinct {
-+		distinct[i] = int32(i + 1)
++	appendable := add(ckputil.ObjectType_Data, true, true)
++	retired := add(ckputil.ObjectType_Data, false, true)
++	liveMask := add(ckputil.ObjectType_Tombstone, false, false)
++	retiredMask := add(ckputil.ObjectType_Tombstone, false, true)
++	bat.SetRowCount(4)
++	sinker := ckputil.NewDataSinker(mp, fs)
++	defer sinker.Close()
++	require.NoError(t, sinker.Write(ctx, bat))
++	data := logtail.NewCheckpointDataWithSinker(sinker, mp)
++	index, _, err := data.Sync(ctx, fs)
++	require.NoError(t, err)
++	writeBackupCheckpointMetadata(t, fs, types.TS{}, end, index, checkpoint.ET_Compacted)
++	checkpoints, err := readBackupCheckpoints(ctx, "", fs, []*taeFile{{path: name}})
++	require.NoError(t, err)
++	// A crash before the first account file must leave backup dependent on
++	// checkpoint history alone. The orphan is neither read nor copied.
++	dst := newBackupMemoryFS(t, "gc-rebuild")
++	defer dst.Close(context.Background())
++	snapshot := ioutil.MakeGCFullName(ioutil.EncodeSnapshotMetadataName(types.TS{}, end))
++	require.NoError(t, writeFile(ctx, fs, snapshot, []byte("unpublished")))
++	gcFiles, catalogState, err := (backupFileCopier{}).copyGCDir(ctx, fs, dst, "gc", end, types.TS{})
++	require.NoError(t, err)
++	require.Empty(t, gcFiles)
++	files := logtail.BackupFiles{}
++	require.ErrorContains(t, (backupCheckpoints{}).addReplayFiles(ctx, fs, dst, catalogState, gcFiles, files), "incomplete GC catalog history")
++	require.Empty(t, files)
++	require.NoError(t, checkpoints.addReplayFiles(ctx, fs, dst, catalogState, gcFiles, files))
++	for _, key := range []string{index.Name().String(), appendable, retired, liveMask} {
++		require.Contains(t, files, key)
++		require.True(t, files[key].NeedCopy)
 +	}
-+	acrossUnits := make([]int32, hashmap.UnitLimit+2)
-+	for i := range acrossUnits {
-+		acrossUnits[i] = 2
-+	}
-+	acrossUnits[0], acrossUnits[hashmap.UnitLimit], acrossUnits[hashmap.UnitLimit+1] = -1, -1, 9
++	require.NotContains(t, files, retiredMask)
 +
-+	first := generation{name: "first", keys: []int32{2, 9}, filter: []int32{2, 9}}
-+	leading := generation{name: "leading null", keys: []int32{2, 9}, nulls: []uint64{0}, filter: []int32{9}}
-+	for _, scenario := range []struct {
-+		name        string
-+		typ         types.Type
-+		generations []generation
-+	}{
-+		{"reuse", types.T_int32.ToType(), []generation{
-+			first, leading,
-+			{name: "repeat leading null", keys: leading.keys, nulls: leading.nulls, filter: leading.filter},
-+			{name: "restore", keys: first.keys, filter: first.filter},
-+		}},
-+		{"fresh leading null", types.T_int32.ToType(), []generation{leading}},
-+		{"all null and recover", types.T_int32.ToType(), []generation{
-+			first,
-+			{name: "all null", keys: []int32{2, 9}, nulls: []uint64{0, 1}},
-+			{name: "duplicate after null", keys: []int32{7, 7}, filter: []int32{7}},
-+		}},
-+		{"middle and trailing nulls", types.T_int32.ToType(), []generation{
-+			{name: "distinct", keys: []int32{2, 9, 5, 6}, filter: []int32{2, 9, 5, 6}},
-+			{name: "middle null", keys: []int32{2, 9, 5, 5}, nulls: []uint64{1}, filter: []int32{2, 5}},
-+			{name: "restore distinct", keys: []int32{2, 9, 5, 6}, filter: []int32{2, 9, 5, 6}},
-+			{name: "trailing null", keys: []int32{2, 5, 5, 6}, nulls: []uint64{3}, filter: []int32{2, 5}},
-+		}},
-+		{"varchar reuse", types.T_varchar.ToType(), []generation{first, leading}},
-+		{"unit boundary", types.T_int32.ToType(), []generation{
-+			{name: "distinct first unit", keys: distinct, filter: distinct},
-+			{name: "null in each unit", keys: acrossUnits, nulls: []uint64{0, hashmap.UnitLimit}, filter: []int32{2, 9}},
-+		}},
-+	} {
-+		t.Run(scenario.name, func(t *testing.T) {
-+			typ := scenario.typ
-+			tc := newTestCase(t, []types.Type{typ}, []*plan.Expr{newExpr(0, typ)})
-+			pool := tc.proc.Mp()
-+			t.Cleanup(func() {
-+				tc.arg.Free(tc.proc, false, nil)
-+				tc.proc.Free()
-+				require.Zero(t, pool.CurrNB())
-+			})
-+			tc.arg.NeedBatches = true
-+			tc.arg.NeedAllocateSels = true
-+			tc.arg.RuntimeFilterSpec = rawRuntimeFilterSpec(tc.arg.JoinMapTag+1, 2*hashmap.UnitLimit, typ)
-+
-+			stringKeys := func(keys []int32) []string {
-+				result := make([]string, len(keys))
-+				for i, key := range keys {
-+					result[i] = fmt.Sprint(key)
-+				}
-+				return result
-+			}
-+			makeKeys := func(keys []int32, nulls []uint64) *vector.Vector {
-+				if typ.Oid == types.T_varchar {
-+					return testutil.MakeVarcharVector(stringKeys(keys), nulls, pool)
-+				}
-+				return testutil.MakeInt32Vector(keys, nulls, pool)
-+			}
-+
-+			var cached hashmap.Iterator
-+			for _, run := range scenario.generations {
-+				t.Run(run.name, func(t *testing.T) {
-+					board := tc.proc.GetMessageBoard()
-+					board.BeforeRunonce()
-+					defer func() { tc.proc.SetMessageBoard(board.Reset()) }()
-+					input := batch.NewWithSize(1)
-+					input.Vecs[0] = makeKeys(run.keys, run.nulls)
-+					input.SetRowCount(len(run.keys))
-+					mock := colexec.NewMockOperator().WithBatchs([]*batch.Batch{input})
-+					defer mock.Free(tc.proc, false, nil)
-+					tc.arg.SetChildren([]vm.Operator{mock})
-+					defer tc.arg.Reset(tc.proc, false, nil)
-+					require.NoError(t, tc.arg.Prepare(tc.proc))
-+					result, err := vm.Exec(tc.arg, tc.proc)
-+					require.NoError(t, err)
-+					require.Equal(t, vm.ExecStop, result.Status)
-+
-+					builder := &tc.arg.ctr.hashmapBuilder
-+					iter := builder.cachedIntIterator
-+					if typ.Oid == types.T_varchar {
-+						iter = builder.cachedStrIterator
-+					}
-+					require.NotNil(t, iter)
-+					if cached != nil {
-+						require.Same(t, cached, iter)
-+					}
-+					cached = iter
-+
-+					// Verify the actual hash table independently of the optional filter.
-+					receiver := message.NewMessageReceiver([]int32{tc.arg.JoinMapTag}, message.AddrBroadCastOnCurrentCN(), board)
-+					msgs, done, err := receiver.ReceiveMessage(false, tc.proc.Ctx)
-+					require.NoError(t, err)
-+					require.False(t, done)
-+					require.Len(t, msgs, 1)
-+					join := msgs[0].(message.JoinMapMsg).Result
-+					require.True(t, join.IsSuccess())
-+					joinMap := join.JoinMap()
-+					require.NotNil(t, joinMap)
-+					defe
++	// An incremental suffix needs only appendable mo_tables data. The global
++	// checkpoint remains the normal restore root and does not supply this suffix.
++	globalEnd := types.BuildTS(10, 0)
++	global := path.Clean(ioutil.EncodeCKPMetadataFullName(types.TS{}, globalEnd))
++	incremental := path.Clean(ioutil.EncodeCKPMetadataFullName(globalEnd, end))
++	writeBackupCheckpointMetadata(t, fs, types.TS{}, globalEnd, index, checkpoint.ET_Global)
++	writeBackupCheckpointMetadata(t, fs, globalEnd, end, index, checkpoint.ET_Incremental)
++	checkpoints, err = readBackupCheckpoints(ctx, "", fs, []*taeFile{{path: global}, {path: incremental}})
++	require.NoError(t, err)
++	gap := backupCheckpoints{rootThrough: checkpoints.rootThrough, entries: []*checkpoint.CheckpointEntry{
++		checkpoint.NewCheckpointEntry("", globalEnd.Next(), end, checkpoint.ET_Incremental),
++	}}
++	require.ErrorContains(t, gap.addReplayFiles(ctx, fs, dst, gc.CatalogFiles{}, nil, nil), "GC catalog history gap")
++	files = logtail.BackupFiles{}
++	require.NoError(t, checkpoints.addReplayFiles(ctx, fs, fs, gc.CatalogFiles{}, nil, files))
++	require.Contains(t, files, app
 ```
 
-**File**: `pkg/sql/colexec/hashbuild/hashmap.go` (modified, +2/-1)
+**File**: `pkg/objectio/read_sub_block_test.go` (modified, +74/-0)
 ```diff
-@@ -1116,7 +1116,8 @@ buildUnits:
- 				}
- 				newSels := hb.uniqueSels[:0]
- 				for j, v := range vals[:n] {
--					if v > vOld {
-+					// NULL rows can retain group IDs from a previous insert.
-+					if zvals[j] != 0 && v > vOld {
- 						newSels = append(newSels, int64(vecIdx2+j))
- 						vOld = v
- 					}
+@@ -22,8 +22,12 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
+ 	"github.com/matrixorigin/matrixone/pkg/fileservice"
+ 	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
++	"github.com/matrixorigin/matrixone/pkg/util/toml"
+ )
+ 
+ // failingReadFS fails its read number failAt, counted from 0, after that read has
+@@ -111,3 +115,73 @@ func TestReadSubBlockReleasesEarlierBlocksOnError(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestReadSubBlockHonorsDataCachePolicy(t *testing.T) {
++	ctx := t.Context()
++	mp := mpool.MustNewZero()
++	defer mpool.DeleteMPool(mp)
++	defer func() { require.Zero(t, mp.CurrNB()) }()
++	dir := t.TempDir()
++	capacity := toml.ByteSize(1 << 20)
++	cached, err := fileservice.NewLocalFS(
++		ctx, "shared", dir, fileservice.CacheConfig{MemoryCapacity: &capacity}, nil,
++	)
++	require.NoError(t, err)
++	defer cached.Close(ctx)
++	publisher, err := fileservice.NewLocalFS(ctx, "shared", dir, fileservice.DisabledCacheConfig, nil)
++	require.NoError(t, err)
++	defer publisher.Close(ctx)
++
++	const name = "gc/window.snap"
++	var metaExtent Extent
++	write := func(owner uint64) {
++		t.Helper()
++		columns := []types.Type{types.T_uint64.ToType()}
++		base := batch.NewWithTypes(columns, mp)
++		defer base.Clean(mp)
++		require.NoError(t, vector.AppendFixed[uint64](base.Vecs[0], 0, false, mp))
++		base.SetRowCount(1)
++
++		links := batch.NewWithTypes(columns, mp)
++		defer links.Clean(mp)
++		require.NoError(t, vector.AppendFixed[uint64](links.Vecs[0], owner, false, mp))
++		links.SetRowCount(1)
++
++		writer, err := NewObjectWriterSpecial(WriterGC, name, publisher)
++		require.NoError(t, err)
++		_, err = writer.WriteWithoutSeqnum(base)
++		require.NoError(t, err)
++		_, _, err = writer.WriteSubBlock(links, ConvertToSchemaType(0))
++		require.NoError(t, err)
++		written, err := writer.WriteEnd(ctx)
++		require.NoError(t, err)
++		metaExtent = written[0].BlockHeader().MetaLocation()
++	}
++	read := func(policy fileservice.Policy, want uint64) {
++		t.Helper()
++		reader, err := NewObjectReaderWithStr(name, cached,
++			WithMetaCachePolicyOption(fileservice.SkipAllCache),
++			WithDataCachePolicyOption(policy),
++		)
++		require.NoError(t, err)
++		reader.CacheMetaExtent(&metaExtent)
++		vecs, err := reader.ReadSubBlock(ctx, []uint16{0}, nil, 0, mp)
++		for i := range vecs {
++			defer ReleaseIOVector(&vecs[i])
++		}
++		require.NoError(t, err)
++		require.Len(t, vecs, 1)
++		require.Equal(t, policy, vecs[0].Policy)
++		require.Len(t, vecs[0].Entries, 1)
++		data, err := DecodeCached(vecs[0].Entries[0].CachedData, mp)
++		require.NoError(t, err)
++		decoded := data.(*vector.Vector)
++		defer decoded.Free(mp)
++		require.Equal(t, want, vector.GetFixedAtWithTypeCheck[uint64](decoded, 0))
++	}
++
++	write(1001)
++	read(0, 1001)
++	write(1002)
++	read(fileservice.SkipAllCache, 1002)
++}
 ```
 
-**File**: `test/distributed/cases/prepare/prepared_left_join_runtime_filter.result` (added, +159/-0)
+**File**: `pkg/objectio/reader.go` (modified, +7/-5)
 ```diff
-@@ -0,0 +1,159 @@
-+DROP DATABASE IF EXISTS prepared_left_join_runtime_filter;
-+CREATE DATABASE prepared_left_join_runtime_filter;
-+USE prepared_left_join_runtime_filter;
-+CREATE TABLE a(i INT PRIMARY KEY, k INT, v INT);
-+CREATE TABLE b(j INT PRIMARY KEY, l INT);
-+CREATE TABLE c(m INT);
-+CREATE TABLE dest(i INT,j INT,m INT);
-+INSERT INTO a VALUES (1,1,0),(5,2,0);
-+INSERT INTO b VALUES (2,1),(9,2);
-+INSERT INTO c VALUES (5),(6),(9);
-+PREPARE st FROM 'SELECT a.i,b.j,c.m FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m ORDER BY a.i';
-+SET @x=0;
-+EXECUTE st USING @x;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  2  ¦  null  𝄀
-+5  ¦  9  ¦  9
-+SET @x=3;
-+EXECUTE st USING @x;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  null  ¦  null  𝄀
-+5  ¦  9  ¦  9
-+SET @x=3;
-+EXECUTE st USING @x;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  null  ¦  null  𝄀
-+5  ¦  9  ¦  9
-+SET @x=0;
-+EXECUTE st USING @x;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  2  ¦  null  𝄀
-+5  ¦  9  ¦  9
-+SET @x=9;
-+EXECUTE st USING @x;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  null  ¦  null  𝄀
-+5  ¦  null  ¦  null
-+SET @x=3;
-+EXECUTE st USING @x;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  null  ¦  null  𝄀
-+5  ¦  9  ¦  9
-+DEALLOCATE PREPARE st;
-+SELECT a.i,b.j,c.m FROM a LEFT JOIN b ON a.k=b.l AND b.j>3 LEFT JOIN c ON b.j=c.m ORDER BY a.i;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  null  ¦  null  𝄀
-+5  ¦  9  ¦  9
-+PREPARE st FROM 'SELECT a.i,b.j,c.m FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m ORDER BY a.i';
-+SET @x=3;
-+EXECUTE st USING @x;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  null  ¦  null  𝄀
-+5  ¦  9  ¦  9
-+DEALLOCATE PREPARE st;
-+PREPARE st FROM 'SELECT COUNT(c.m) FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m';
-+SET @x=0;
-+EXECUTE st USING @x;
-+➤ COUNT(c.m)[-5,64,0]  𝄀
-+1
-+SET @x=3;
-+EXECUTE st USING @x;
-+➤ COUNT(c.m)[-5,64,0]  𝄀
-+1
-+SET @x=3;
-+EXECUTE st USING @x;
-+➤ COUNT(c.m)[-5,64,0]  𝄀
-+1
-+SET @x=0;
-+EXECUTE st USING @x;
-+➤ COUNT(c.m)[-5,64,0]  𝄀
-+1
-+SET @x=9;
-+EXECUTE st USING @x;
-+➤ COUNT(c.m)[-5,64,0]  𝄀
-+0
-+SET @x=3;
-+EXECUTE st USING @x;
-+➤ COUNT(c.m)[-5,64,0]  𝄀
-+1
-+DEALLOCATE PREPARE st;
-+PREPARE st FROM 'INSERT INTO dest SELECT a.i,b.j,c.m FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m WHERE c.m IS NULL';
-+BEGIN;
-+SET @x=0;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+➤ ROW_COUNT()[-5,64,0]  𝄀
-+1
-+ROLLBACK;
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+➤ i[4,32,0]  ¦  k[4,32,0]  ¦  v[4,32,0]  𝄀
-+1  ¦  1  ¦  0  𝄀
-+5  ¦  2  ¦  0
-+SELECT * FROM dest ORDER BY i;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]
-+BEGIN;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+➤ ROW_COUNT()[-5,64,0]  𝄀
-+1
-+COMMIT;
-+DEALLOCATE PREPARE st;
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM dest ORDER BY i;
-+➤ i[4,32,0]  ¦  j[4,32,0]  ¦  m[4,32,0]  𝄀
-+1  ¦  null  ¦  null
-+PREPARE st FROM 'UPDATE a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m SET a.v=a.v+1 WHERE c.m IS NULL';
-+BEGIN;
-+SET @x=0;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+➤ ROW_COUNT()[-5,64,0]  𝄀
-+1
-+ROLLBACK;
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+➤ i[4,32,0]  ¦  k[4,32,0]  ¦  v[4,32,0]  𝄀
-+1  ¦  1  ¦  0  𝄀
-+5  ¦  2  ¦  0
-+BEGIN;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+➤ ROW_COUNT()[-5,64,0]  𝄀
-+1
-+COMMIT;
-+DEALLOCATE PREPARE st;
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+➤ i[4,32,0]  ¦  k[4,32,0]  ¦  v[4,32,0]  𝄀
-+1  ¦  1  ¦  1  𝄀
-+5  ¦  2  ¦  0
-+UPDATE a SET v=0 WHERE i=1;
-+PREPARE st FROM 'DELETE a FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m WHERE c.m IS NULL';
-+BEGIN;
-+SET @x=0;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+➤ ROW_COUNT()[-5,64,0]  𝄀
-+1
-+ROLLBACK;
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+➤ i[4,32,0]  ¦  k[4,32,0]  ¦  v[4,32,0]  𝄀
-+1  ¦  1  ¦  0  𝄀
-+5  ¦  2  ¦  0
-+BEGIN;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+➤ ROW_COUNT()[-5,64,0]  𝄀
-+1
-+COMMIT;
-+DEALLOCATE PREPARE st;
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+➤ i[4,32,0]  ¦  k[4,32,0]  ¦  v[4,32,0]  𝄀
-+5  ¦  2  ¦  0
-+DROP DATABASE prepared_left_join_runtime_filter;
+@@ -182,15 +182,17 @@ func (r *objectReaderV1) ReadSubBlock(
+ 	}
+ 	meta, _ := metaHeader.SubMeta(blk)
+ 	ioVecs = make([]fileservice.IOVector, 0, meta.BlockCount())
++	start := meta.BlockHeader().StartID()
+ 	for i := uint32(0); i < meta.BlockCount(); i++ {
+-		var ioVec fileservice.IOVector
+-		ioVec, err = ReadOneBlockWithMeta(ctx, &meta, r.name, meta.BlockHeader().StartID()+uint16(i), idxs, typs, m, r.fs, columnCacheConstructorFactory, fileservice.Policy(0))
+-		if err != nil {
+-			// The caller gets nothing to release, so drop the blocks read before.
++		ioVec, readErr := ReadOneBlockWithMeta(
++			ctx, &meta, r.name, start+uint16(i), idxs, typs, m, r.fs,
++			columnCacheConstructorFactory, r.dataReadPolicy,
++		)
++		if readErr != nil {
+ 			for j := range ioVecs {
+ 				ReleaseIOVector(&ioVecs[j])
+ 			}
+-			return nil, err
++			return nil, readErr
+ 		}
+ 		ioVecs = append(ioVecs, ioVec)
+ 	}
 ```
 
-**File**: `test/distributed/cases/prepare/prepared_left_join_runtime_filter.sql` (added, +117/-0)
+**File**: `pkg/vm/engine/tae/db/checkpoint/chain_test.go` (modified, +50/-0)
 ```diff
-@@ -0,0 +1,117 @@
-+DROP DATABASE IF EXISTS prepared_left_join_runtime_filter;
-+CREATE DATABASE prepared_left_join_runtime_filter;
-+USE prepared_left_join_runtime_filter;
-+CREATE TABLE a(i INT PRIMARY KEY, k INT, v INT);
-+CREATE TABLE b(j INT PRIMARY KEY, l INT);
-+CREATE TABLE c(m INT);
-+CREATE TABLE dest(i INT,j INT,m INT);
-+INSERT INTO a VALUES (1,1,0),(5,2,0);
-+INSERT INTO b VALUES (2,1),(9,2);
-+INSERT INTO c VALUES (5),(6),(9);
+@@ -57,3 +57,53 @@ func TestCheckpointChain(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+-- Reuse one statement across matched, unmatched, and recovered inputs.
-+PREPARE st FROM 'SELECT a.i,b.j,c.m FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m ORDER BY a.i';
-+SET @x=0;
-+EXECUTE st USING @x;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SET @x=0;
-+EXECUTE st USING @x;
-+SET @x=9;
-+EXECUTE st USING @x;
-+SET @x=3;
-+EXECUTE st USING @x;
-+DEALLOCATE PREPARE st;
-+SELECT a.i,b.j,c.m FROM a LEFT JOIN b ON a.k=b.l AND b.j>3 LEFT JOIN c ON b.j=c.m ORDER BY a.i;
-+PREPARE st FROM 'SELECT a.i,b.j,c.m FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m ORDER BY a.i';
-+SET @x=3;
-+EXECUTE st USING @x;
-+DEALLOCATE PREPARE st;
++func TestGlobalBoundarySingleton(t *testing.T) {
++	store := newRunnerStore("", 0, 0)
++	r := &runner{store: store}
++	g := types.BuildTS(20, 1)
++	entry := func(kind EntryType, start, end types.TS) *CheckpointEntry {
++		return NewCheckpointEntry("", start, end, kind, WithStateEntryOption(ST_Finished))
++	}
++	global := entry(ET_Global, types.TS{}, g)
++	store.AddGCKPFinishedEntry(global)
++	require.Len(t, r.CheckpointsUpTo(g.Prev()), 1)
++	require.Empty(t, r.CheckpointsUpTo(g))
++	first := entry(ET_Incremental, g, g)
++	store.AddNewIncrementalEntry(first)
++	require.Equal(t, []*CheckpointEntry{global, first}, store.GetAllCheckpointsForBackup(nil))
++	require.Len(t, r.CheckpointsUpTo(g), 2)
++	require.Len(t, r.FinishedCheckpoints(), 2)
++	require.Equal(t, []*CheckpointEntry{first}, r.ICKPSeekLT(g.Prev(), 1))
++	require.Empty(t, r.ICKPSeekLT(g, 1))
++	compact := entry(ET_Compacted, types.TS{}, g)
++	require.Equal(t, []*CheckpointEntry{compact, global}, store.GetAllCheckpointsForBackup(compact))
++}
 +
-+-- Check the joined column through an independent aggregate.
-+PREPARE st FROM 'SELECT COUNT(c.m) FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m';
-+SET @x=0;
-+EXECUTE st USING @x;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SET @x=0;
-+EXECUTE st USING @x;
-+SET @x=9;
-+EXECUTE st USING @x;
-+SET @x=3;
-+EXECUTE st USING @x;
-+DEALLOCATE PREPARE st;
++func TestHistoricalCheckpointCut(t *testing.T) {
++	store := newRunnerStore("", 0, 0)
++	r := &runner{store: store}
++	a, b, c := types.BuildTS(10, 0), types.BuildTS(20, 0), types.BuildTS(30, 0)
++	finished := WithStateEntryOption(ST_Finished)
++	tail := NewCheckpointEntry("", a.Next(), b, ET_Incremental, finished)
++	store.AddNewIncrementalEntry(tail)
++	store.AddNewIncrementalEntry(NewCheckpointEntry("", b.Next(), c, ET_Incremental, finished))
 +
-+-- INSERT SELECT reuses the same statement after rollback. A separate session reads the results.
-+PREPARE st FROM 'INSERT INTO dest SELECT a.i,b.j,c.m FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m WHERE c.m IS NULL';
-+BEGIN;
-+SET @x=0;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+ROLLBACK;
-+-- @session:id=1{
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+SELECT * FROM dest ORDER BY i;
-+-- @session}
-+BEGIN;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+COMMIT;
-+DEALLOCATE PREPARE st;
-+-- @session:id=1{
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM dest ORDER BY i;
-+-- @session}
++	// A catalog at a can use the retained suffix without the prefix needed
++	// for a full table lookup. A later checkpoint cannot fill that prefix.
++	pending := NewCheckpointEntry("", types.TS{}, b.Next(), ET_Global)
++	require.True(t, store.AddGCKPIntent(pending))
++	require.Equal(t, []*CheckpointEntry{tail}, r.CheckpointsForReplay(a, b))
++	require.Empty(t, r.CheckpointsUpTo(b))
++	require.True(t, store.RemoveGCKPIntent())
 +
-+-- UPDATE reuses the same statement after rollback. A separate session reads the results.
-+PREPARE st FROM 'UPDATE a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m SET a.v=a.v+1 WHERE c.m IS NULL';
-+BEGIN;
-+SET @x=0;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+ROLLBACK;
-+-- @session:id=2{
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+-- @session}
-+BEGIN;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+COMMIT;
-+DEALLOCATE PREPARE st;
-+-- @session:id=2{
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+-- @session}
-+UPDATE a SET v=0 WHERE i=1;
++	first := NewCheckpointEntry("", types.TS{}, a.Next(), ET_Global, finished)
++	latest := NewCheckpointEntry("", types.TS{}, c.Next(), ET_Global, finished)
++	store.AddGCKPFinishedEntry(first)
++	store.AddGCKPFinishedEntry(latest)
++	require.Equal(t, []*CheckpointEntry{first}, r.CheckpointsForReplay(types.TS{}, a))
++	require.Len(t, r.CheckpointsUpTo(a), 1)
++	require.Equal(t, []*CheckpointEntry{first, tail}, r.CheckpointsForReplay(types.TS{}, b))
++	require.Len(t, r.CheckpointsUpTo(b), 2)
++	require.Equal(t, []*CheckpointEntry{latest}, store.GetAllCheckpointsForBackup(nil))
++}
+```
+
+**File**: `pkg/vm/engine/tae/db/checkpoint/entry.go` (modified, +10/-0)
+```diff
+@@ -224,6 +224,16 @@ func (e *CheckpointEntry) LSN() uint64 {
+ 
+ func (e *CheckpointEntry) GetStart() types.TS { return e.start }
+ func (e *CheckpointEntry) GetEnd() types.TS   { return e.end }
 +
-+-- DELETE reuses the same statement after rollback. A separate session reads the results.
-+PREPARE st FROM 'DELETE a FROM a LEFT JOIN b ON a.k=b.l AND b.j>? LEFT JOIN c ON b.j=c.m WHERE c.m IS NULL';
-+BEGIN;
-+SET @x=0;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+ROLLBACK;
-+-- @session:id=3{
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+-- @session}
-+BEGIN;
-+SET @x=3;
-+EXECUTE st USING @x;
-+SELECT ROW_COUNT();
-+COMMIT;
-+DEALLOCATE PREPARE st;
-+-- @session:id=3{
-+USE prepared_left_join_runtime_filter;
-+SELECT * FROM a ORDER BY i;
-+-- @session}
++// GetInclusiveEnd returns the last timestamp covered by this checkpoint.
++// A global checkpoint stores the first timestamp of its successor in end.
++func (e *CheckpointEntry) GetInclusiveEnd() types.TS {
++	if e.IsGlobal() {
++		return e.end.Prev()
++	}
++	return e.end
++}
 +
-+DROP DATABASE prepared_left_join_runtime_filter;
+ func (e *CheckpointEntry) GetState() State {
+ 	e.RLock()
+ 	defer e.RUnlock()
 ```
 
 ---
 
-### Incident Patch 3: `7c313373` (2026-12-31)
-**Commit Message**: fix(sql): require COPY for ADD FOREIGN KEY and align legacy DML column order on evolved tables (#37132)
+### Incident Patch 3: `3fd85ef4` (2027-01-01)
+**Commit Message**: feat(security): use mutual TLS between CNs and check their compute group (#37233)
 
 ## What type of PR is this?
 
-- [x] BUG
+- [ ] API-change
+- [ ] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [x] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-issue #33035
+issue #37189
 
 ## What this PR does / why we need it:
 
-Follow-up fix to `#36522` and `#37117` addressing two related
-schema-evolution defects surfaced by deep audit on tables where Instant
-`ADD COLUMN` places new visible columns after hidden key/cluster columns
-(`__mo_cpkey_col`, `__mo_cluster_by`):
+It answers the open question of the design, connections between CNs, in
+two steps. Both are in `docs/design/tn_connection_security.md`.
 
-1. **Schema-evolved `ALTER TABLE ... ADD FOREIGN KEY` guard
-(`pkg/sql/plan/build_alter_table.go`, `pkg/sql/compile/ddl.go`)**:
-- `resolveAlterTableAlgorithm` classified `*tree.ForeignKey` as
-`AlterTable_INPLACE` even on schema-evolved tables, and
-`compile/ddl.go`'s `AlterTable_Action_AddFk` lacked a live-relation
-`SchemaEvolved` guard. An evolved table could acquire a foreign key
-in-place while retaining non-canonical column order, violating v1's
-scope boundary and triggering legacy FK action column-order mismatches.
-- Fix: require `plan.AlterTable_COPY` for `*tree.ForeignKey` in
-`resolveAlterTableAlgorithm` when
-`features.IsSchemaEvolved(tableDef.FeatureFlag)` (automatically
-rebuilding to canonical layout and 
+**Step 1: mutual TLS between all CNs.** The pipeline, lock, query and
+shard listeners of a CN follow the same rule as the TN: plain from
+`trusted-networks`, mutual TLS from any other address. CNs use the
+certificates that they already have.
 
-**File**: `pkg/sql/compile/alter_test.go` (modified, +1/-0)
+**Step 2: the compute group in the certificate.** The certificate of a
+CN with a group also has a URI, for example
+`matrixone://compute-group/acc1/analytics`. It is checked in three
+places:
+
+- A CN whose certificate is for another group does not start.
+- HAKeeper refuses its heartbeat, so it does not join.
+- Both sides of a pipeline connection must be in the same group.
+
+Locks, `KILL`, `mo_ctl` and shards cross groups, so only the role is
+checked there. CNs without a group need nothing new. With
+
+**File**: `cmd/mo-service/main.go` (modified, +7/-0)
 ```diff
-@@ -1362,6 +1362,7 @@ func TestAlterTableInplacePersistsAddFkBindingToDurableRelationRequest(t *testin
- 		db.EXPECT().GetDatabaseId(gomock.Any()).Return("1").AnyTimes()
- 		rel.EXPECT().GetTableID(gomock.Any()).Return(uint64(100)).AnyTimes()
- 		rel.EXPECT().GetExtraInfo().Return(&api.SchemaExtra{}).AnyTimes()
-+		rel.EXPECT().GetTableDef(gomock.Any()).Return(nil).AnyTimes()
- 		// The in-place consumer resolves the relation's owning database for
- 		// the durable request identity before assembling UpdateConstraint.
- 		rel.EXPECT().GetDBID(gomock.Any()).Return(uint64(1)).AnyTimes()
-```
-
-**File**: `pkg/sql/compile/ddl.go` (modified, +25/-0)
-```diff
-@@ -1390,6 +1390,9 @@ func (s *Scope) alterTableInplace(c *Compile, cleanup *alterAutoIncrementResetCl
- 				extra.IndexTables = newIndexes
- 			}
- 		case *plan.AlterTable_Action_AddFk:
-+			if err := checkLiveRelationSchemaEvolvedAddFkAllowed(c.proc.Ctx, rel, oTableDef); err != nil {
-+				return err
-+			}
- 			hasUpdateConstraints = true
- 			oTableDef.Fkeys = append(oTableDef.Fkeys, nil)
- 			copy(oTableDef.Fkeys[addedForeignKeyCount+1:], oTableDef.Fkeys[addedForeignKeyCount:])
-@@ -5618,6 +5621,28 @@ func WithRestoreCloneReceipt(ctx context.Context, receipt *RestoreCloneReceipt)
- 	return context.WithValue(ctx, restoreCloneReceiptKey{}, receipt)
- }
- 
-+func checkLiveRelationSchemaEvolvedAddFkAllowed(
-+	ctx context.Context,
-+	rel engine.Relation,
-+	tableDef *plan.TableDef,
-+) error {
-+	if !isRelationSchemaEvolved(ctx, rel, tableDef) {
-+		return nil
-+	}
-+	name := ""
-+	if tableDef != nil {
-+		name = tableDef.Name
-+	}
-+	if name == "" && rel != nil {
-+		name = rel.GetTableName()
-+	}
-+	return moerr.NewNotSupportedf(
-+		ctx,
-+		"adding foreign key in-place on schema-evolved table %q is not supported in v1 (run ALTER TABLE %s ALGORITHM=COPY first)",
-+		name, name,
-+	)
-+}
-+
- func checkLiveRelationSchemaEvolvedAddIndexAllowed(
- 	ctx context.Context,
- 	rel engine.Relation,
-```
-
-**File**: `pkg/sql/compile/schema_evolution_pr2b1_test.go` (modified, +20/-0)
-```diff
-@@ -74,3 +74,23 @@ func TestCheckLiveRelationSchemaEvolvedAddIndexAllowed(t *testing.T) {
- 		require.NoError(t, checkLiveRelationSchemaEvolvedAddIndexAllowed(ctx, livePlainRel, stalePlanDef, idx))
- 	}
- }
-+
-+func TestCheckLiveRelationSchemaEvolvedAddFkAllowed(t *testing.T) {
-+	ctx := context.Background()
-+	stalePlanDef := &plan.TableDef{Name: "t_live_evolved"}
-+	liveEvolvedRel := &stubEvolvedIndexRelation{
-+		name:  "t_live_evolved",
-+		extra: &api.SchemaExtra{FeatureFlag: features.SchemaEvolved},
-+		def:   &plan.TableDef{Name: "t_live_evolved", FeatureFlag: features.SchemaEvolved},
-+	}
-+	livePlainRel := &stubEvolvedIndexRelation{
-+		name:  "t_live_plain",
-+		extra: &api.SchemaExtra{},
-+		def:   &plan.TableDef{Name: "t_live_plain"},
-+	}
-+
-+	err := checkLiveRelationSchemaEvolvedAddFkAllowed(ctx, liveEvolvedRel, stalePlanDef)
-+	require.Error(t, err)
-+	require.ErrorContains(t, err, "ALGORITHM=COPY")
-+	require.NoError(t, checkLiveRelationSchemaEvolvedAddFkAllowed(ctx, livePlainRel, stalePlanDef))
-+}
-```
-
-**File**: `pkg/sql/plan/build_alter_table.go` (modified, +5/-1)
-```diff
-@@ -1952,7 +1952,11 @@ Loop:
- 			case *tree.PrimaryKeyIndex:
- 				algorithm = plan.AlterTable_COPY
- 			case *tree.ForeignKey:
--				algorithm = plan.AlterTable_INPLACE
-+				if tableDef != nil && features.IsSchemaEvolved(tableDef.FeatureFlag) {
-+					algorithm = plan.AlterTable_COPY
-+				} else {
-+					algorithm = plan.AlterTable_INPLACE
-+				}
- 			case *tree.UniqueIndex:
- 				algorithm = plan.AlterTable_INPLACE
- 			case *tree.Index:
-```
-
-**File**: `pkg/sql/plan/build_delete_fk.go` (modified, +2/-2)
-```diff
-@@ -559,7 +559,7 @@ func (target *deleteSetNullTarget) buildUpdate(
- 			update.updateColPosMap[col.Name] = pos
- 			projection = append(projection, value)
+@@ -36,6 +36,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/cnservice"
+ 	"github.com/matrixorigin/matrixone/pkg/common/malloc"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/morpc"
+ 	"github.com/matrixorigin/matrixone/pkg/common/runtime"
+ 	"github.com/matrixorigin/matrixone/pkg/common/stopper"
+ 	"github.com/matrixorigin/matrixone/pkg/common/system"
+@@ -302,7 +303,13 @@ func startService(
+ 		if err != nil {
+ 			return err
  		}
--		if col.Name != catalog.Row_ID && col.Name != catalog.CPrimaryKeyColName {
-+		if !isLegacyUpdateExcludedHiddenCol(col) {
- 			update.insertColPos = append(update.insertColPos, pos)
- 		}
- 	}
-@@ -847,7 +847,7 @@ func appendRecomputeGeneratedColumnsProject(
- func rebuildInsertColPos(table *TableDef, updateColPosMap map[string]int) []int {
- 	insertColPos := make([]int, 0, len(table.Cols))
- 	for i, col := range table.Cols {
--		if col.Name == catalog.Row_ID || col.Name == catalog.CPrimaryKeyColName {
-+		if isLegacyUpdateExcludedHiddenCol(col) {
- 			continue
- 		}
- 		if pos, ok := updateColPosMap[col.Name]; ok {
-```
-
-**File**: `pkg/sql/plan/build_dml_util.go` (modified, +149/-9)
-```diff
-@@ -187,6 +187,7 @@ func buildInsertPlans(
- 	insertWithoutUniqueKeyMap map[string]bool,
- 	ifInsertFromUniqueColMap map[string]bool,
- 	loadConstraintIgnore bool,
-+	catalogCols []*ColDef,
- ) error {
- 
- 	var err error
-@@ -211,7 +212,7 @@ func buildInsertPlans(
- 	}
- 
- 	// add plan: -> preinsert -> sink
--	lastNodeId = appendPreInsertNode(builder, bindCtx, objRef, tableDef, lastNodeId, false)
-+	lastNodeId, _ = appendPreInsertNode(builder, bindCtx, objRef, tableDef, lastNodeId, false, catalogCols)
- 	asyncColumns, err := asyncDatalinkColumns(tableDef)
- 	if err != nil {
- 		return err
-@@ -337,7 +338,7 @@ func buildUpdatePlans(ctx CompilerContext, builder *QueryBuilder, bindCtx *BindC
- 	newCols := make([]*ColDef, 0, len(updatePlanCtx.tableDef.Cols))
- 	oldRowIdPos := len(updatePlanCtx.tableDef.Cols) - 1
- 	for _, col := range updatePlanCtx.tableDef.Cols {
--		if col.Hidden && col.Name != catalog.FakePrimaryKeyColName && !isFunctionalColumn(col) {
-+		if isLegacyUpdateExcludedHiddenCol(col) {
- 			continue
- 		}
- 		newCols = append(newCols, col)
-@@ -363,12 +364,13 @@ func buildUpdatePlans(ctx CompilerContext, builder *QueryBuilder, bindCtx *BindC
- 	}
- 	lastNodeId = builder.appendNode(projectNode, bindCtx)
- 	//append preinsert node
--	lastNodeId = appendPreInsertNode(builder, bindCtx, updatePlanCtx.objRef, insertTable, lastNodeId, true)
-+	var preInsertNodeId int32
-+	lastNodeId, preInsertNodeId = appendPreInsertNode(builder, bindCtx, updatePlanCtx.objRef, insertTable, lastNodeId, true, updatePlanCtx.tableDef.Cols)
- 	if updatePlanCtx.preserveUpdateSourceProjection {
- 		if builder.preservePreInsertProjection == nil {
- 			builder.preservePreInsertProjection = make(map[int32]struct{})
- 		}
--		builder.preservePreInsertProjection[lastNodeId] = struct{}{}
-+		builder.preservePreInsertProjection[preInsertNodeId] = struct{}{}
- 	}
- 
- 	asyncColumns, err := asyncDatalinkColumns(insertTable)
-@@ -612,7 +614,7 @@ func appendSelfReferOnUpdateCascadeRoots(
- 
- 	visiblePos := 0
- 	for oldPos, col := range tableDef.Cols {
--		if col.Hidden && col.Name != catalog.FakePrimaryKeyColName && !isFunctionalColumn(col) {
-+		if isLegacyUpdateExcludedHiddenCol(col) {
- 			continue
- 		}
- 		if pos, updated := updatePlanCtx.updateColPosMap[col.Name]; updated {
-@@ -1604,7 +1606,7 @@ func buildDeletePlans(ctx CompilerContext, builder *QueryBuilder, bindCtx *BindC
- 					}
- 
- 					for idx, col := range childTableDef.Cols {
--						if col.Name != catalog.Row_ID && col.Name != catalog.CPrimaryKeyColName {
-+						if !isLegacyUpdateExcludedHiddenCol(col) {
- 							if pos, ok := updateChildColPosMap[col.Name]; ok {
- 								insertColPos = append(insertColPos, pos)
- 							} else {
-@@ -3511,10 +3513,18 @@ func makeClusterByExpr(tableDef *plan.TableDef, name2ColIndex map[string]int32)
- 	}
- }
- 
-+// isLegacyUpdateExcludedHiddenCol reports whether col is omitted from the
-+// pre-insert input of legacy buildUpdatePlans (synthetic hidden keys such as
-+// __mo_cpkey_col and __mo_cluster_by, and __mo_rowid). Fake primary keys and
-+// hidden functional-index backing columns remain in the input stream.
-+func isLegacyUpdateExcludedHiddenCol(col *ColDef) bool {
-+	return col.Hidden && col.Name != catalog.FakePrimaryKeyColName && !isFunctionalColumn(col)
-+}
-+
- // appendPreInsertNode  append preinsert node
- func appendPreInsertNode(builder *QueryBuilder, bindCtx *BindContext,
- 	objRef *ObjectRef, tableDef *TableDef,
--	lastNodeId int32, isUpdate bool) int32 {
-+	lastNodeId int32, isUpdate bool, catalogCols []*ColDef) (int32, int32) {
- 
- 	preInsertProjection := getProjectionByLastNode(builder, lastNodeId)
- 	hiddenColumnTyp, hiddenColumnName := getHiddenColumnForPreInsert(tableDef)
-@@ -3560,7 +3570,9 @@ func appendPreInsertNode(builder *QueryBuilder, bindCtx *BindContext,
- 			ClusterByExpr: makeClusterByExpr(tableDef, name2ColIndex),
- 		},
- 	}
--	lastNodeId = builder.appendNode(preInsertNode, bindCtx)
-+	preInsertColCount := len(tableDef.Cols)
-+	preInsertNodeId := builder.appendNode(preInsertNode, bindCtx)
-+	lastNodeId = preInsertNodeId
- 
- 	// append hidden column to tableDef
- 	if tableDef.Pkey != nil && tableDef.Pkey.PkeyColName == catalog.CPrimaryKeyColName {
-@@ -3570,6 +3582,13 @@ func appendPreInsertNode(builder *QueryBuilder, bindCtx *BindContext,
- 		tableDef.Cols = append(tableDef.Cols, tableDef.ClusterBy.CompCbkeyCol)
- 	}
- 
-+	// On schema-evolved tables, hidden key/cluster columns can precede newly
-+	// instant-added visible columns in catalog order, whereas PRE_INSERT always
-+	// appends synthesized cpkey/cbkey columns at the tail of its output batch.
-+	// Project back into physical catalog order when they differ so downstream
-+	// lock, index, insert, and S3-writer nodes stay aligned with TN.
-+	lastNodeId = reorderLegacyPreInsertCols(builder, bindCtx, tableDef, lastNodeId, preInsertColCount, preInsertProjection, isUpdate, catalogCols)
-+
- 	if !isUpdate {
- 		if lockNodeId, ok := appendLockNode(
- 			builder,
-@@ -3584,7 +3603,128 @@ func appendPreInsertNode(builder *QueryBuilder, bindCtx *B
-```
-
-**File**: `pkg/sql/plan/build_insert.go` (modified, +5/-1)
-```diff
-@@ -208,7 +208,11 @@ func buildInsert(stmt *tree.Insert, ctx CompilerContext, isReplace bool, isPrepa
- 		}
- 		query.StmtType = plan.Query_INSERT
- 	} else {
--		err = buildInsertPlans(ctx, builder, bindCtx, stmt, objRef, tableDef, rewriteInfo.rootId, ifExistAutoPkCol, insertWithoutUniqueKeyMap, ifInsertFromUniqueColMap, false)
-+		var rawCols []*ColDef
-+		if len(tblInfo.rawCols) > 0 {
-+			rawCols = tblInfo.rawCols[0]
++		// These clients only connect to other CNs.
++		security, err := morpc.NewCNSecurity(cfg.CN.Security, func(string) bool { return false })
++		if err != nil {
++			return err
 +		}
-+		err = buildInsertPlans(ctx, builder, bindCtx, stmt, objRef, tableDef, rewriteInfo.rootId, ifExistAutoPkCol, insertWithoutUniqueKeyMap, ifInsertFromUniqueColMap, false, rawCols)
- 		if err != nil {
- 			return nil, err
- 		}
+ 		for i := range cfg.FileServices {
++			security.Apply(&cfg.FileServices[i].Cache.RPC)
+ 			cfg.FileServices[i].Cache.KeyRouterFactory = gossipNode.DistKeyCacheGetter()
+ 			cfg.FileServices[i].Cache.QueryClient, err = qclient.NewQueryClient(
+ 				cfg.CN.UUID, cfg.FileServices[i].Cache.RPC,
 ```
 
-**File**: `pkg/sql/plan/build_load.go` (modified, +1/-1)
+**File**: `docs/design/cn_compute_group.md` (modified, +3/-0)
 ```diff
-@@ -839,7 +839,7 @@ func buildLoad(stmt *tree.Load, ctx CompilerContext, isPrepareStmt bool) (*Plan,
- 			return nil, err
+@@ -33,6 +33,9 @@ compute-group-account = "acc1"   # optional
+   "Joining and leaving".
+ - The identity is the pair (account, group). Two accounts can both have an
+   `analytics` group, and these share no CN.
++- With mutual TLS, the certificate of the CN must also name the group, see
++  [the design](tn_connection_security.md#step-2-the-compute-group-in-the-certificate).
++  Otherwise the config file alone decides.
+ - The values are read once at startup. No command changes them; `mo_ctl` label
+   updates do not touch them. To move a CN, change the file and restart it.
+ - Group names use letters, digits, `_` and `-`, up to 64 characters, and are
+```
+
+**File**: `docs/design/tn_connection_security.md` (modified, +133/-49)
+```diff
+@@ -6,17 +6,16 @@
+ ## Goal
+ 
+ Today the RPC connections between nodes are plain TCP, without encryption or
+-authentication. The TN and the log service, which runs HAKeeper, should accept
+-two kinds of connections:
++authentication. The TN, the log service, which runs HAKeeper, and the CNs should
++accept two kinds of connections:
+ 
+ 1. From a **trusted network**: no encryption and no authentication, as today.
+ 2. From **any other address**: encrypted, and both sides prove who they are.
+ 
+ A cluster that configures nothing behaves exactly as it does today.
+ 
+-The first part of this document is the design.
+-[Connections between CNs](#open-question-connections-between-cns) are an open
+-question. The last part,
++The first part of this document is the design. The rules for a CN that connects to
++another CN are in [Connections between CNs](#connections-between-cns). The last part,
+ [How to get a certificate](#how-to-get-a-certificate), is for operators.
+ 
+ ## Configuration
+@@ -43,10 +42,12 @@ cert-file = "/etc/mo/tls/cn.crt"
+ key-file  = "/etc/mo/tls/cn.key"
+ ```
+ 
+-A proxy has the three files in `[proxy.security]`. A CN or proxy inside a trusted
++A proxy has the three files in `[proxy.security]`. If only some CNs have files, the
++CNs with files and the proxies with files also need `trusted-networks`, see
++[Connections between CNs](#connections-between-cns). A CN or proxy inside a trusted
+ network needs no configuration.
+ 
+-What the TN and the log service accept:
++What the TN, the log service and a CN accept:
+ 
+ | `trusted-networks` | Certificate files | Trusted address | Other address |
+ |---|---|---|---|
+@@ -63,8 +64,7 @@ What the TN and the log service accept:
+   connections.
+ - The three files belong together. A service does not start if only some of them
+   are set, if a file cannot be loaded, or if an entry of `trusted-networks` is
+-  invalid. `trusted-networks` in `[cn.security]` or `[proxy.security]` is also an
+-  error.
++  invalid.
+ 
+ ## Authentication
+ 
+@@ -114,9 +114,7 @@ first request to a `discovery-address`.
+ 
+ The TN also opens connections to CNs, mainly to the lock service. They carry the
+ same kind of data, so they follow the same rule: **plain if the address of the CN
+-is in `trusted-networks`, otherwise TLS**. For this, a CN with certificate files
+-accepts TLS on its lock, query and shard listeners. It still accepts plain
+-connections there, because the other CNs use them.
++is in `trusted-networks`, otherwise TLS**.
+ 
+ ## How it works
+ 
+@@ -153,16 +151,19 @@ The choice is made when a connection is opened:
+ 
+ - The transaction and logtail clients of a CN only talk to the TN. With
+   certificate files they always use TLS.
+-- The lock, query and shard clients of a CN talk to the TN and to other CNs. They
+-  use TLS if the address belongs to a TN in the cluster information.
++- The lock, query and shard clients of a CN talk to the TN and to other CNs. If the
++  address belongs to a TN in the cluster information, they expect the certificate
++  of a TN, otherwise that of a CN. The pipeline client and the client of the remote
++  file cache only talk to CNs.
+ - The clients of HAKeeper and the log only talk to the log service. With
+   certificate files, CNs and proxies always use TLS for them.
+ - The clients of the TN and of the log nodes compare the address with
+   `trusted-networks`. A host name is resolved first, and all of its addresses must
+   be trusted. Otherwise, and if it cannot be resolved, they use TLS.
+ 
+-There is no fallback from TLS to plain. If the handshake fails, the connection
+-fails.
++There is no fallback from TLS to plain, except between CNs and from a proxy to a CN
++[at a trusted address](#step-1-mutual-tls-between-all-cns). Otherwise, if the
++handshake fails, the connection fails.
+ 
+ ### Certificate files
+ 
+@@ -187,12 +188,15 @@ service uses.
+    now accepts plain and TLS connections from every IPv4 and IPv6 address. With
+    only the first entry, a client that connects over IPv6 without TLS is refused.
+ 3. On each CN and proxy outside the trusted networks, set the certificate files
+-   and restart it. It now uses TLS.
+-4. Look for `rpc connection accepted` with `"tls": false` in the log of the TN and
+-   the log nodes. These should come only from the networks to be trusted.
++   and the same `trusted-networks` as in step 2, and restart it. It now uses TLS to
++   every node that supports it. CNs with a compute group need the group in their
++   certificate.
++4. Look for `rpc connection accepted` with `"tls": false` in the log of the TN, the
++   log nodes and the CNs. These should come only from the networks to be trusted.
++   The TN still uses plain connections to CNs until step 5.
+    If nodes have IPv4 and IPv6 addresses, look for both.
+-5. Set `trusted-networks` to its final value on the TN and the log nodes, and
+-   restart them one after the other. A trusted node with both kinds of address
++5. Set `trusted-networks` to its final value, and restart the nodes one after the
++   other:
+```
+
+**File**: `pkg/cnservice/cnclient/client.go` (modified, +1/-0)
+```diff
+@@ -112,6 +112,7 @@ func NewPipelineClient(
+ 		// on earlier backends for this CN. Retry the first timeout promptly.
+ 		morpc.WithBackendInitialDialTimeout(cfg.ConnectAttemptTimeout),
+ 		morpc.WithBackendLogger(logger),
++		morpc.WithBackendSecurity(cfg.Security),
+ 	)
+ 
+ 	clientOptions := make([]morpc.ClientOption, 0, 2)
+```
+
+**File**: `pkg/cnservice/cnclient/types.go` (modified, +2/-0)
+```diff
+@@ -57,6 +57,8 @@ type PipelineConfig struct {
+ 	WriteBufferSize int
+ 	// RPC rpc config
+ 	RPC rpc.Config
++	// Security sets which connections use mutual TLS.
++	Security *morpc.Security
+ }
+ 
+ // PipelineClient pipeline client
+```
+
+**File**: `pkg/cnservice/server.go` (modified, +7/-2)
+```diff
+@@ -101,6 +101,10 @@ func NewService(
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	group := morpc.CertGroup{Account: cfg.ComputeGroupAccount, Name: cfg.ComputeGroup}
++	if err := security.CheckOwnGroup(group); err != nil {
++		return nil, err
++	}
+ 	security.Apply(&cfg.RPC)
+ 
+ 	//set frontend parameters
+@@ -284,7 +288,8 @@ func NewService(
+ 				}
+ 			}),
+ 		),
+-		morpc.WithServerDisableAutoCancelContext())
++		morpc.WithServerDisableAutoCancelContext(),
++		morpc.WithServerSecurity(security.ForQueries(group)))
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -295,7 +300,7 @@ func NewService(
+ 	c, err := cnclient.NewPipelineClient(
+ 		cfg.UUID,
+ 		srv.pipelineServiceServiceAddr(),
+-		&cnclient.PipelineConfig{RPC: cfg.RPC},
++		&cnclient.PipelineConfig{RPC: cfg.RPC, Security: security.ForQueries(group)},
+ 	)
+ 	if err != nil {
+ 		return nil, err
+```
+
+**File**: `pkg/cnservice/types.go` (modified, +1/-1)
+```diff
+@@ -233,7 +233,7 @@ type Config struct {
+ 	// RPC rpc config used to build txn sender
+ 	RPC rpc.Config `toml:"rpc"`
+ 
+-	// Security has the certificate files for mutual TLS with the TN.
++	// Security sets which connections from and to this CN use mutual TLS.
+ 	Security morpc.SecurityConfig `toml:"security"`
+ 
+ 	// Cluster configuration
+```
+
+**File**: `pkg/common/morpc/backend.go` (modified, +14/-1)
+```diff
+@@ -220,6 +220,7 @@ type remoteBackend struct {
+ 	rateLimitLogger *logutil.RateLimitedLogger
+ 	codec           Codec
+ 	conn            goetty.IOSession
++	plainOptions    []goetty.Option // for a plain connection if the remote has no TLS
+ 	writeC          chan *Future
+ 	waitWriteC      chan struct{}
+ 	stopWriteC      chan struct{}
+@@ -355,10 +356,13 @@ func NewRemoteBackend(
+ 		rb.options.goettyOptions = append(rb.options.goettyOptions,
+ 			goetty.WithSessionDisableAutoResetInBuffer())
+ 	}
+-	if secure, err := rb.options.security.clientOption(remote); err != nil {
++	if secure, plainFallback, err := rb.options.security.clientOption(remote); err != nil {
+ 		rb.logger.Error("connect to remote failed", append(rb.logFields(), zap.Error(err))...)
+ 		return nil, err
+ 	} else if secure != nil {
++		if plainFallback {
++			rb.plainOptions = rb.options.goettyOptions
++		}
+ 		// The slice can be shared with the backends of other addresses.
+ 		rb.options.goettyOptions = append(slices.Clone(rb.options.goettyOptions), secure)
+ 	}
+@@ -1348,6 +1352,15 @@ func (rb *remoteBackend) resetConn(phase connectPhase) error {
+ 			retryWait = connectRetryTick
  		}
- 	} else {
--		err = buildInsertPlans(ctx, builder, bindCtx, nil, objRef, newTableDef, lastNodeId, ifExistAutoPkCol, nil, nil, tree.IsIgnoreStatement(stmt))
-+		err = buildInsertPlans(ctx, builder, bindCtx, nil, objRef, newTableDef, lastNodeId, ifExistAutoPkCol, nil, nil, tree.IsIgnoreStatement(stmt), rawTableDef.Cols)
- 		if err != nil {
- 			return nil, err
- 		}
+ 		err := rb.conn.Connect(rb.remote, attemptTimeout)
++		if err != nil && phase == initialConnect && rb.plainOptions != nil && hasNoTLS(err) {
++			// No other goroutine uses the backend yet.
++			rb.logger.Info("remote has no TLS, use a plain connection to the trusted address",
++				append(rb.logFields(), zap.NamedError("handshake", err))...)
++			_ = rb.conn.Close()
++			rb.conn = goetty.NewIOSession(rb.plainOptions...)
++			rb.plainOptions = nil
++			err = rb.conn.Connect(rb.remote, attemptTimeout)
++		}
+ 		finished := rb.options.connectNow()
+ 		rb.metrics.observeConnectAttempt(phase, finished.Sub(dialStart), err)
+ 		attemptFields := func() []zap.Field {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #37142** (2026-12-31): test: release read vectors in spill and mixed stream tests (@XuPeng-SH)
-- **PR #37140** (2026-12-31): fix(colexec): exclude NULL slots from reused hash-build filters (@ck89119)
-- **PR #37137** (2026-12-31): docs(colexec): explain when ARM64 scans probe four Bloom keys at a time (@zuyu)
-- **PR #37134** (2026-12-31): test(dml): isolate checkpoint merge scenario and cleanup deadlines (@XuPeng-SH)
-- **PR #37133** (2026-12-31): test(cdc): arm rollback failure before starting the change stream on 4.2-dev (@XuPeng-SH)
-- **PR #37132** (2026-12-31): fix(sql): require COPY for ADD FOREIGN KEY and align legacy DML column order on evolved tables (@VioletQwQ-0)
+- **PR #37307** (2027-01-02): [4.2-dev] tae: keep GC protection until a table drop commits (@XuPeng-SH)
+- **PR #37306** (2027-01-01): [4.2-dev] test: consolidate CCPR iteration fixtures and verify retry state (@XuPeng-SH)
+- **PR #37305** (2027-01-01): [4.2-dev] publication: respect the GC retention period for dropped CCPR logs (@XuPeng-SH)
+- **PR #37303** (2027-01-01): [4.2-dev] perf(disttae): refresh each statistics key once and reduce changed-table allocations (@XuPeng-SH)
+- **PR #37301** (2027-01-01): [4.2-dev] fix: keep healthy SHOW PROCESSLIST sessions visible during CN outages (@XuPeng-SH)
+- **PR #37300** (2027-01-01): fix(sql): relay unpartitioned S3 UPDATE changed-row counts (@ck89119)
 
 ---
 
@@ -3781,48 +3824,65 @@ rebuilding to canonical layout and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fileservice): prevent MemCache callback deadlocks during path deletion
+## X. system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datal
 
 **RULE**:
-When implementing operations in `docs/design/20261126-fileservice-cache-v2.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/common/system/init_output_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c27fbd86`: fileservice): prevent MemCache callback deadlocks during path deletion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70e3b3c6`: system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datalink errors, and deep pagination. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design/20261126-fileservice-cache-v2.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/common/system/init_output_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  `PostEvict`) are serialized per exact key only while that key is active. With no
-  `PostSet`, insertion returns immediately and never waits for an eviction callback.
-  With both callbacks, waiting for an earlier notification during insertion
-  would let a nested read wait on the very I/O merge whose leader is publishing
-  the value. This also affects followers that joined before the cache update.
-  Instead, 256 shards track active keys. The owner runs callbacks outside the
-  shard lock. A concurrent insertion records only its sequence and returns,
-  leaving the leader free to complete the merge. At handoff the owner retains
-  the replacement under the cache index lock only if that sequence is current.
-  It releases that reference after notification. This lookup does not affect
-  admission or eviction priority. Superseded values cannot build up a backlog.
-  Removing the generation being announced marks it for eviction after the
-  last set callback, unless the key has since been replaced. The initial
-  notification borrows the caller's reference. Eviction-only removals retain
-  synchronous backpressure. The last owner clears the state and wakes any
-  waiters, including during panic
+		initMem uint64
+			name:    "container without controllers or host stats",
+			initMem: 0,
+			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: failHost},
+			wantMem: 0,
+		},
+		{
+			name:    "container without controllers falls back to host memory at init",
+			initMem: 0,
+			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
+			want: "matrixone: failed to get cgroup cpu stats: no cgroup controller\n" +
+				"matrixone: failed to get cgroup mem limit: no cgroup controller\n",
+			wantCPU: 3,
+			wantMem: NormalizeMemoryCapacity(hostTotal),
+			name:    "container preserves known quota on transient cgroup read error",
+			initMem: 4 << 30,
+			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
+			wantMem: 4 << 30,
+		},
+		{
+			name:    "container preserves known quota on zero cgroup reading",
+			initMem: 4 << 30,
+			src: quotaSources{
+				inContainer: true,
+				cpuStats:    failCPU,
+				memLimit:    func(int) (int64, error) { return 0, nil },
+				hostMemory:  host,
+			},
+			want:    "matrixone: failed to get cgroup cpu stats: no cgroup controller\n",
+			want
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  `PostEvict`) run under per-key callback locks, as on main: a callback that deletes an
-  object whose removal notifies under the lock it holds waits for itself. No caller in
-  the repository sets these callbacks. Not taken: `Delete` waiting for the reads (a cache
+			name: "container without controllers or host stats",
+			src:  quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: failHost},
+			wantMem: 5,
+			name: "container without controllers falls back to host memory",
+			src:  quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
+			memoryTotal.Store(5)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c27fbd86` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70e3b3c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

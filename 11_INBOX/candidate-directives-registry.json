@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T01:11:48.054Z",
+  "last_updated": "2027-01-02T01:29:42.114Z",
   "directives": [
     {
       "id": "CD-001",
@@ -215417,6 +215417,68 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-754B33-add-arc-dataset-for-puzzle-a1570a43.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-UWV5",
+      "directive_title": "Keep iOS screens from crashing when a shared object is missing",
+      "source_repo": "prof18-feed-flow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UWV5-keep-ios-screens-from-crashing-when-a-shared-object-is-missing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-QSTP",
+      "directive_title": "system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datal",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "f0266339",
+      "staged_file": "11_INBOX/candidate-directives/CD-QSTP-system-fulltext2-harden-load-budget-v6-decode-bounds-include-metadata-datal.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-5762B4",
+      "directive_title": "Upstream Class Resolution Failure on Qwen3_5 Multimodal Backbone (BUG-DL2-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-bytedance-dreamlite2",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5762B4-upstream-class-resolution-failure-on-qwe.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-USQQ",
+      "directive_title": "Fixed-Budget Distilled Diffusion Pipeline Branch Invariant",
+      "source_repo": "hf-bytedance-dreamlite2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-USQQ-fixed-budget-distilled-diffusion-pipeline-branch-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-USQR",
+      "directive_title": "Upstream Cross-Package Schema Pinning for Dynamic Conditional Encoders",
+      "source_repo": "hf-bytedance-dreamlite2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-USQR-upstream-cross-package-schema-pinning-for-dynamic-conditional-encoders.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-441B14",
+      "directive_title": "Keep iOS screens from crashing when a shared object is missing",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "prof18-feed-flow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-441B14-keep-ios-screens-from-crashing-when-a-sh.md",
       "staged_date": "2027-01-02"
     }
   ]

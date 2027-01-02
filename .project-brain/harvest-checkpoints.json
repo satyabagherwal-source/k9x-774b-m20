@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T01:11:35.797Z",
+  "last_updated": "2027-01-02T01:28:54.113Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4882,14 +4882,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "d5a522964afbdb074b3291f7b7fd982cf5497461e5ae959bac00e8636e3bc68f",
-      "verified_at": "2026-12-31T14:35:23.525Z",
+      "content_hash": "072122960ae5744d6d8395cfaa1c008b747d3b917392c2a3ff5de8f21ecf0d06",
+      "verified_at": "2027-01-02T01:26:29.831Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T14:35:23.525Z"
+      "last_updated": "2027-01-02T01:26:29.831Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -13042,14 +13042,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "c789c25b906a3a4d9a832ce31774daaa927e5b76b2ba9874b4bd10bba8d7306d",
-      "verified_at": "2026-12-29T00:21:11.591Z",
+      "content_hash": "4562fc0472eae58437e994bbb26ee1cbcde1a6abb153c8e29a7ff2743b9edd47",
+      "verified_at": "2027-01-02T01:26:21.398Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T00:21:11.591Z"
+      "last_updated": "2027-01-02T01:26:21.398Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",
@@ -22162,14 +22162,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
-      "content_hash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
-      "verified_at": "2026-12-18T16:31:48.101Z",
+      "content_hash": "f2ddf9e2b4045a23889d408e0459b8f241633c4ba9e12dc97046d2e8d2e6c407",
+      "verified_at": "2027-01-02T01:26:14.220Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T16:31:48.101Z"
+      "last_updated": "2027-01-02T01:26:14.220Z"
     },
     "google/magenta-realtime-3": {
       "repository": "google/magenta-realtime-3",
@@ -24150,6 +24150,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2027-01-01T23:40:31.170Z"
+    },
+    "ByteDance/DreamLite2": {
+      "repository": "ByteDance/DreamLite2",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-bytedance-dreamlite2",
+      "content_hash": "f37925bab78df9bd4b6529174d5e92457db9103b82e56ba44af580964977e9ef",
+      "verified_at": "2027-01-02T01:28:54.112Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2027-01-02T01:28:54.112Z"
     }
   },
   "repos": {

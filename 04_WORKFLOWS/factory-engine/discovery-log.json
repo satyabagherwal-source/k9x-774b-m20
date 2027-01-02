@@ -25633,5 +25633,17 @@
     "downloads": 0,
     "qualityScore": 2740,
     "discoveredAt": "2027-01-01T23:38:16.134Z"
+  },
+  {
+    "name": "ByteDance/DreamLite2",
+    "fullName": "ByteDance/DreamLite2",
+    "url": "https://huggingface.co/ByteDance/DreamLite2",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ByteDance/DreamLite2 (201 likes, 0 downloads)",
+    "likes": 201,
+    "downloads": 0,
+    "qualityScore": 2010,
+    "discoveredAt": "2027-01-02T01:23:57.213Z"
   }
 ]

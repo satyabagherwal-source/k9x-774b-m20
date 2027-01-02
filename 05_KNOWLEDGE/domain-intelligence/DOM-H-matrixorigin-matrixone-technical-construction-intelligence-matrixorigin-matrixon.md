@@ -4,24 +4,24 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "9e6e3482",
+  "source_version": "f0266339",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-26T23:35:10.563Z",
+  "timestamp": "2027-01-02T01:26:30.253Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `9e6e3482`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-26T23:35:10.563Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `f0266339`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T01:26:30.253Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matrixorigin/matrixone:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T23:35:08.282Z  
+> **Harvest Timestamp**: 2027-01-02T01:26:27.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2077 stars
+- **Stars / Engagement**: 2079 stars
 
 ---
 
@@ -2203,1280 +2203,542 @@ func IndexParamsToStringList(indexParams string) (string, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1b4fe3f8` (2026-12-26)
-**Commit Message**: fix(sql): round decimal text assigned to integer columns in strict mode (#36137)
+### Incident Patch 1: `70e3b3c6` (2027-01-01)
+**Commit Message**: fix(system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datalink errors, and deep pagination (#37199)
 
 ## What type of PR is this?
 
-- [ ] API-change
 - [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Fixes #33141
+issue #36819
 
 ## What this PR does / why we need it:
 
-Strict INSERT SELECT and JOIN UPDATE rejected numeric strings such as
-`1.5` and `1e2` when assigning them to integer columns. Non-strict
-assignment rounded fractional inputs silently.
+Hardens five `FULLTEXT2` boundary, codec, schema-metadata, datalink
+error-classification, and deep-pagination defects on `main` (Refs
+#36510, #36521; separate `4.2-dev` tracking in #37106).
 
-Use the existing exact decimal parser for complete numeric text in both
-modes. Round ties away from zero and emit Note 1265 when conversion
-discards a nonzero fraction. Exact integers such as `100e-2` need no
-note. Keep strict errors for malformed text and overflow, and preserve
-the existing clipping and suffix warnings in non-strict and IGNORE
-assignments. Explicit CAST and external file parsing keep their existing
-behavior.
+### Changes
 
-The prepared-statement tests now distinguish text `2.5` (stored as 3)
-from `float64(2.5)` (stored as 2). They also check that malformed and
-out-of-range values leave no row and that the statement can be reused
-after each error. Under IGNORE, `12.9` produces Note 1
+1. **Saturating memory budget & cgroup quota normalization
+(`pkg/common/system/system.go`, `pkg/fulltext2/storage.go`)**:
+- Forward-ports saturating `availHeapBudget()` and pre-multiply `ndoc`
+overflow checks from `4.2-dev` `#36521` into
+`checkBaseLoadBudgetWithMem` and `tailLoadBudget`, preventing
+`MemoryTotal() == 0` underflow and `int64` multiplication wraparound.
+- Normalizes cgroup v1 `PAGE_COUNTER_MAX` sentinel values across 4/16/64
+KiB page sizes, saturates `MemoryAvailable()` against `uint64`
+underflow, and preserves a known container quota on transient cgroup
+read errors or `limit <= 0`.
+2. **V6 `docmap` / `INCLUDE` / CDC pre-allocation bounds & WAND
+partial-decode error propagation (`pkg/fulltext2/serialize.go`,
+`segment.g
 
-**File**: `pkg/sql/plan/function/func_cast.go` (modified, +70/-39)
+**File**: `pkg/common/system/init_output_test.go` (modified, +45/-6)
 ```diff
-@@ -7825,6 +7825,7 @@ func strToSignedWithProc[T constraints.Signed](
- 	var i uint64
- 	var l = uint64(length)
- 	isBinary := to.ArgumentIsBin(0)
-+	// Complete decimal and scientific character input uses the assignment contract.
- 	if mode.isAssignment() {
- 		bitSize = integerAssignmentBitSize(to.GetType(), bitSize)
- 		if isBinary && IsBinaryCharacterType(from.GetType()) {
-@@ -7879,15 +7880,18 @@ func strToSignedWithProc[T constraints.Signed](
- 					if moerr.IsMoErrCode(err, moerr.ErrOutOfRange) {
- 						return err
- 					}
--					if (mode == castModeAssignmentIgnore || (mode == castModeAssignment && !isStrictSqlMode(proc))) &&
--						!isBinary && !isAssignmentSpecialNumericSyntax(s) {
--						if prefix, hasPrefix, truncated, prefixErr := assignmentIntegerPrefix(s); hasPrefix {
-+					if mode.isAssignment() && !isBinary && !isAssignmentSpecialNumericSyntax(s) {
-+						adjustAssignment := mode == castModeAssignmentIgnore ||
-+							(mode == castModeAssignment && !isStrictSqlMode(proc))
-+						if prefix, hasPrefix, truncated, adjusted, prefixErr := assignmentIntegerPrefix(s); hasPrefix {
- 							if prefixErr == nil {
- 								var prefixed int64
- 								prefixed, prefixErr = parseSignedCastString(prefix, bitSize)
--								if prefixErr == nil {
-+								if prefixErr == nil && (adjustAssignment || !truncated) {
- 									if truncated {
- 										appendTruncatedAssignmentConversionWarning(proc, "INTEGER", s)
-+									} else if adjusted {
-+										appendAdjustedAssignmentConversionNote(proc, "INTEGER", s)
- 									}
- 									result = T(prefixed)
- 									if err = to.Append(result, false); err != nil {
-@@ -7896,7 +7900,7 @@ func strToSignedWithProc[T constraints.Signed](
- 									continue
- 								}
- 							}
--							if errors.Is(prefixErr, strconv.ErrRange) {
-+							if adjustAssignment && errors.Is(prefixErr, strconv.ErrRange) {
- 								clipped := int64(maxBitValue(bitSize - 1))
- 								if strings.HasPrefix(prefix, "-") {
- 									clipped = -int64(uint64(1) << (bitSize - 1))
-@@ -7907,8 +7911,10 @@ func strToSignedWithProc[T constraints.Signed](
- 								}
- 								continue
- 							}
--							err = prefixErr
--						} else if isIntegerLexicalConversionError(err) {
-+							if adjustAssignment || !truncated {
-+								err = prefixErr
-+							}
-+						} else if adjustAssignment && isIntegerLexicalConversionError(err) {
- 							appendInvalidAssignmentConversionWarning(proc, "INTEGER", s)
- 							result = 0
- 							if err = to.Append(result, false); err != nil {
-@@ -8172,6 +8178,19 @@ func appendTruncatedAssignmentConversionWarning(proc *process.Process, targetTyp
- 	)
- }
+@@ -76,30 +76,69 @@ func TestInitQuotaFailuresGoToStderr(t *testing.T) {
  
-+func appendAdjustedAssignmentConversionNote(proc *process.Process, targetType, value string) {
-+	if proc == nil {
-+		return
-+	}
-+	message := util.Abbreviate(fmt.Sprintf("Data truncated for %s value: '%-.128s'", targetType, value), -1)
-+	if appender, ok := proc.GetWarningSink().(process.NoteDiagnosticAppender); ok {
-+		appender.AppendNoteDiagnostic(moerr.WARN_DATA_TRUNCATED, message)
-+		return
-+	}
-+	// Legacy sinks cannot retain the note level; keep the diagnostic visible.
-+	appendTruncatedAssignmentConversionWarning(proc, targetType, value)
-+}
-+
- func appendTemporalAssignmentConversionWarning(proc *process.Process, targetType, value string) {
- 	if proc == nil {
- 		return
-@@ -8191,47 +8210,48 @@ func appendTemporalAssignmentConversionWarning(proc *process.Process, targetType
- // numeric. The shared parser keeps precision beyond float64 and bounds work by
- // input length, even for large exponents.
- func ParseDecimalInteger(value string) (string, error) {
--	integer, hasPrefix, truncated, err := assignmentIntegerPrefix(value)
-+	integer, hasPrefix, truncated, _, err := assignmentIntegerPrefix(value)
- 	if !hasPrefix || truncated {
- 		return "", strconv.ErrSyntax
- 	}
- 	return integer, err
- }
- 
- // assignmentIntegerPrefix returns the exact decimal prefix rounded to an
--// integer using assignment semantics and whether a non-whitespace suffix is
--// discarded. It is intentionally separate from leadingDecimalIntegerPrefix,
--// which serves explicit casts and truncates at the decimal point. hasPrefix
--// distinguishes lexical values such as "abc" from numeric values that round
--// to zero.
--func assignmentIntegerPrefix(s string) (integer string, hasPrefix, truncated bool, err error) {
-+// integer using assignment semantics, whether a non-whitespace suffix is
-+// discarded, and whether rounding discards a nonzero fraction. It is
-+// intentionally separate from leadingDecimalIntegerPrefix, which serves
-+// explicit casts and truncates at the decimal point. hasPrefix distinguishes
-+// lexical values such as "abc" from numeric values that round to zero.
-+func assignmentIntegerPrefix(s string) (integer string, hasPrefix, truncated, adjusted bool, err error) {
- 	prefix, negative, ok := scanDecimalFloatPrefix(s)
- 	if !ok {
--		return "", false, false, nil
-+		return "", false, false, false, nil
- 	}
- 	prefixEnd := skipASCIISpace(s, 0) + len(prefix)
- 	truncated = ski
-```
-
-**File**: `pkg/sql/plan/function/func_cast_ignore_test.go` (modified, +112/-2)
-```diff
-@@ -55,6 +55,41 @@ func runAssignmentIgnoreStringCast(t *testing.T, sourceType, targetType types.Ty
- 	return result, session, nil
- }
- 
-+func runAssignmentStringCast(t *testing.T, targetType types.Type,
-+	values []string, nulls []bool, sqlMode string) (*vector.Vector, *numericWarningSession, error) {
-+	t.Helper()
-+	session := &numericWarningSession{}
-+	proc := newMemoryFunctionTestProcess(t)
-+	t.Cleanup(func() {
-+		proc.Free()
-+		require.Zero(t, proc.Mp().CurrNB())
-+	})
-+	proc.Session = session
-+	proc.SetResolveVariableFunc(func(name string, _, _ bool) (interface{}, error) {
-+		if name == "sql_mode" {
-+			return sqlMode, nil
-+		}
-+		return nil, nil
-+	})
-+	tc := NewFunctionTestCase(
-+		proc,
-+		[]FunctionTestInput{
-+			NewFunctionTestInput(types.T_varchar.ToType(), values, nulls),
-+			NewFunctionTestInput(targetType, emptyCastTargetValues(targetType), nil),
+ 	for _, tc := range []struct {
+ 		name    string
++		initMem uint64
+ 		src     quotaSources
+ 		want    string
+ 		wantCPU int32
+ 		wantMem uint64
+ 	}{
+ 		{
+-			name: "container without controllers or host stats",
+-			src:  quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: failHost},
++			name:    "container without controllers or host stats",
++			initMem: 0,
++			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: failHost},
+ 			want: "matrixone: failed to get cgroup cpu stats: no cgroup controller\n" +
+ 				"matrixone: failed to get cgroup mem limit: no cgroup controller\n" +
+ 				"matrixone: failed to get host memory stats: no host memory stats\n",
+ 			wantCPU: 3,
+-			wantMem: 5,
++			wantMem: 0,
 +		},
-+		NewFunctionTestResult(targetType, false, nil, nil),
-+		NewAssignCast,
-+	)
-+	t.Cleanup(tc.Free)
-+	result, err := tc.DebugRun()
-+	if err != nil {
-+		return nil, session, err
-+	}
-+	require.Equal(t, targetType, *result.GetType())
-+	require.Equal(t, len(values), result.Length())
-+	return result, session, nil
-+}
-+
- func emptyCastTargetValues(typ types.Type) any {
- 	switch typ.Oid {
- 	case types.T_int8:
-@@ -121,7 +156,7 @@ func TestAssignmentIgnoreAdjustsLexicalNumericAndTemporalValues(t *testing.T) {
- 			stripWarningMessages(session.warnings))
- 	})
- 
--	t.Run("complete unsigned decimal and exponent do not warn", func(t *testing.T) {
-+	t.Run("complete unsigned values note only fractional adjustment", func(t *testing.T) {
- 		result, session, err := runAssignmentIgnoreStringCast(
- 			t, types.T_varchar.ToType(), types.T_uint32.ToType(),
- 			[]string{"12.9", "1e2", "12.9tail", "1e2tail"}, nil, false)
-@@ -131,6 +166,8 @@ func TestAssignmentIgnoreAdjustsLexicalNumericAndTemporalValues(t *testing.T) {
- 			{code: moerr.WARN_DATA_TRUNCATED},
- 			{code: moerr.WARN_DATA_TRUNCATED},
- 		}, stripWarningMessages(session.warnings))
-+		require.Equal(t, []numericWarning{{code: moerr.WARN_DATA_TRUNCATED}},
-+			stripWarningMessages(session.notes))
- 	})
- 
- 	t.Run("fraction and exponent numeric prefixes round", func(t *testing.T) {
-@@ -146,6 +183,8 @@ func TestAssignmentIgnoreAdjustsLexicalNumericAndTemporalValues(t *testing.T) {
- 			{code: moerr.WARN_DATA_TRUNCATED},
- 			{code: moerr.WARN_DATA_TRUNCATED},
- 		}, stripWarningMessages(session.warnings))
-+		require.Equal(t, []numericWarning{{code: moerr.WARN_DATA_TRUNCATED}},
-+			stripWarningMessages(session.notes))
- 	})
- 
- 	t.Run("unsigned negative clips to zero", func(t *testing.T) {
-@@ -511,7 +550,7 @@ func TestAssignmentPrefixClassification(t *testing.T) {
- 		{value: "abc", hasIntegerPrefix: false, hasDecimalPrefix: false},
++		{
++			name:    "container without controllers falls back to host memory at init",
++			initMem: 0,
++			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
++			want: "matrixone: failed to get cgroup cpu stats: no cgroup controller\n" +
++				"matrixone: failed to get cgroup mem limit: no cgroup controller\n",
++			wantCPU: 3,
++			wantMem: NormalizeMemoryCapacity(hostTotal),
+ 		},
+ 		{
+-			name: "container without controllers falls back to host memory",
+-			src:  quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
++			name:    "container preserves known quota on transient cgroup read error",
++			initMem: 4 << 30,
++			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
+ 			want: "matrixone: failed to get cgroup cpu stats: no cgroup controller\n" +
+ 				"matrixone: failed to get cgroup mem limit: no cgroup controller\n",
+ 			wantCPU: 3,
++			wantMem: 4 << 30,
++		},
++		{
++			name:    "container preserves known quota on zero cgroup reading",
++			initMem: 4 << 30,
++			src: quotaSources{
++				inContainer: true,
++				cpuStats:    failCPU,
++				memLimit:    func(int) (int64, error) { return 0, nil },
++				hostMemory:  host,
++			},
++			want:    "matrixone: failed to get cgroup cpu stats: no cgroup controller\n",
++			wantCPU: 3,
++			wantMem: 4 << 30,
++		},
++		{
++			name:    "container explicit unlimited cgroup falls back to host memory",
++			initMem: 4 << 30,
++			src: quotaSources{
++				inContainer: true,
++				cpuStats:    failCPU,
++				memLimit:    func(int) (int64, error) { return int64(cgroupV1Unlimited), nil },
++				hostMemory:  host,
++			},
++			want:    "matrixone: failed to get cgroup cpu stats: no cgroup controller\n",
++			wantCPU: 3,
+ 			wantMem: NormalizeMemoryCapacity(hostTotal),
+ 		},
+ 		{
+ 			name:    "host without memory stats",
++			initMem: 5,
+ 			src:     quotaSources{hostMemory: failHost},
+ 			want:    "matrixone: failed to get host memory stats: no host memory stats\n",
+ 			wantCPU: int32(runtime.NumCPU()),
+@@ -108,7 +147,7 @@ func TestInitQuotaFailuresGoToStderr(t *testing.T) {
  	} {
- 		t.Run(tc.value, func(t *testing.T) {
--			integerPrefix, hasIntegerPrefix, truncated, err := assignmentIntegerPrefix(tc.value)
-+			integerPrefix, hasIntegerPrefix, truncated, _, err := assignmentIntegerPrefix(tc.value)
- 			require.NoError(t, err)
- 			require.Equal(t, tc.hasIntegerPrefix, hasIntegerPrefix)
- 			require.Equal(t, tc.truncated, truncated)
-@@ -553,6 +592,77 @@ func TestAssignmentIgnoreClipsRoundedStringToIntegerBounds(t *testing.T) {
- 	}
- }
- 
-+func TestAssignmentDecimalTextSQLModes(t *testing.T) {
-+	for _, sqlMode := range []string{"STRICT_TRANS_TABLES", ""} {
-+		name := "nonstrict"
-+		if sqlMode != "" {
-+			name = "strict"
-+		}
-+		t.Run(name+"/signed", func(t *testing.T) {
-+			result, session, err := runAssignmentStringCast(t, types.T_int64.ToType(),
-+				[]string{"1.5", "-1.5", "2.5", "1e2", "1.0", "100e-2", "1.4"}, nil, sqlMode)
-+			require.NoError(t, err)
-+			require.Equal(t, []int64{2, -2, 3, 100, 1, 1, 1},
-+				vector.MustFixedColWithTypeCheck[int64](result))
-+			require.Empty(t, session.warnings)
-+			require.Equal(t, []numericWarning{
-+				{code: moerr.WARN_DATA_TRUNCATED},
-+				{code: moerr.WARN_DATA_TRUNCATED},
-+				{code: moerr.WARN_DATA_TRUNCATED},
-+				{code: moerr.WARN_DATA_TRUNCATED},
-+			}, stripWarningMessages(session.notes))
-+		})
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			cpuNum.Store(3)
+-			memoryTotal.Store(5)
++			memoryTotal.Store(tc.initMem)
+ 			var stderr bytes.Buffer
+ 			refreshQuotaConfigFrom(tc.src, stderrQuotaReport(&stderr))
+ 			require.Equal(t, tc.want, stderr.String())
+```
+
+**File**: `pkg/common/system/system.go` (modified, +49/-19)
+```diff
+@@ -105,7 +105,25 @@ func CgroupMemoryLimit() uint64 {
+ // physical host cannot have a finite memory capacity anywhere near this
+ // sentinel, so values at or above it are unambiguously invalid for sizing.
+ func NormalizeMemoryCapacity(limit uint64) uint64 {
+-	if limit == 0 || limit >= cgroupV1Unlimited {
++	return normalizeMemoryCapacity(limit, uint64(os.Getpagesize()))
++}
 +
-+		t.Run(name+"/unsigned", func(t *testing.T) {
-+			result, session, err := runAssignmentStringCast(t, types.T_uint64.ToType(),
-+				[]string{"1.5", "2.5", "1e2", "1.0", "100e-2", "1.4"}, nil, sqlMode)
-+			require.NoError(t, err)
-+			require.Equal(t, []uint64{2, 3, 100, 1, 1, 1},
-+				vector.MustFixedColWithTypeCheck[uint64](result))
-+			require.Empty(t, session.warnings)
-+			require.Equal(t, []numericWarning{
-+				{code: moerr.WARN_DATA_TRUNCATED},
-+				{code: moerr.WARN_DATA_TRUNCATED},
-+				{code: moerr.WARN_DATA_TRUNCATED},
-+			}, stripWarningMessages(session.notes))
-+		})
++func normalizeMemoryCapacity(limit, pageSize uint64) uint64 {
++	if limit == 0 {
++		return 0
 +	}
-+}
-+
-+func TestAssignmentDecimalTextStrictControls(t *testing.T) {
-+	for _, tc := range []struct {
-+		name   string
-+		target types.Type
-+		value  string
-+	}{
-+		{name: "signed suffix", target: types.T_int64.ToType(), value: "1.5tail"},
-+		{name: "signed invalid", target: types.T_int64.ToType(), value: "abc"},
-+		{name: "signed rounded overflow", target: types.T_in
-```
-
-**File**: `pkg/sql/plan/function/func_explicit_cast_test.go` (modified, +5/-0)
-```diff
-@@ -430,6 +430,7 @@ type numericWarning struct {
- 
- type numericWarningSession struct {
- 	warnings []numericWarning
-+	notes    []numericWarning
++	if pageSize == 0 || pageSize&(pageSize-1) != 0 {
++		pageSize = 4096
++	}
++	// cgroup v1 PAGE_COUNTER_MAX in bytes is LONG_MAX rounded down to the
++	// kernel page boundary (4 KiB, 16 KiB, or 64 KiB). Cap against both
++	// the runtime page size and the 4 KiB sentinel so values at or above
++	// either unlimited marker are normalized to 0.
++	unlimited := uint64(math.MaxInt64) &^ (pageSize - 1)
++	if unlimited > cgroupV1Unlimited {
++		unlimited = cgroupV1Unlimited
++	}
++	if limit >= unlimited {
+ 		return 0
+ 	}
+ 	return limit
+@@ -119,7 +137,7 @@ func NormalizeMemoryCapacity(limit uint64) uint64 {
+ // limit, and MemoryAvailableIncludingCache's second tier still derived a budget
+ // from it.
+ func normalizeCgroupLimit(limit int64) uint64 {
+-	if limit <= 0 || uint64(limit) >= cgroupV1Unlimited {
++	if limit <= 0 {
+ 		return 0
+ 	}
+ 	return NormalizeMemoryCapacity(uint64(limit))
+@@ -458,7 +476,7 @@ func MemoryAvailable() uint64 {
+ 			logutil.Errorf("failed to get memory usage: %v", err)
+ 			return 0
+ 		}
+-		return memoryTotal.Load() - uint64(used)
++		return saturatingAvailableMemory(memoryTotal.Load(), used)
+ 	}
+ 	mem, err := hostMemoryStats()
+ 	if err != nil {
+@@ -467,6 +485,13 @@ func MemoryAvailable() uint64 {
+ 	return mem.Free
  }
  
- func (*numericWarningSession) GetTempTable(string, string) (string, bool) { return "", false }
-@@ -441,6 +442,10 @@ func (s *numericWarningSession) AppendWarningDiagnostic(code uint16, msg string)
- 	s.warnings = append(s.warnings, numericWarning{code: code, msg: msg})
- }
- 
-+func (s *numericWarningSession) AppendNoteDiagnostic(code uint16, msg string) {
-+	s.notes = append(s.notes, numericWarning{code: code, msg: msg})
++func saturatingAvailableMemory(total uint64, used int64) uint64 {
++	if used < 0 || uint64(used) >= total {
++		return 0
++	}
++	return total - uint64(used)
 +}
 +
- func TestNumericStringPrefixWarning(t *testing.T) {
- 	session := &numericWarningSession{}
- 	proc := &process.Process{Session: session}
-```
-
-**File**: `pkg/tests/issues/issue_28469_test.go` (modified, +17/-5)
-```diff
-@@ -106,13 +106,16 @@ func TestIssue28469IntegerAssignment(t *testing.T) {
+ // MemoryAvailableIncludingCache returns memory that could be allocated on this
+ // node after reclaiming clean file cache, without swapping anonymous memory.
+ // This is the number to use for sizing bulk
+@@ -793,27 +818,32 @@ func refreshQuotaConfigFrom(src quotaSources, report quotaReport) {
  			}
- 			mustExec(t, ctx, conn, "delete from dst where id=1")
- 			_, err = stmt.ExecContext(ctx, "2.5")
--			require.Error(t, err)
-+			require.NoError(t, err)
- 			var count int
- 			require.NoError(t, conn.QueryRowContext(ctx, "select count(*) from dst").Scan(&count))
--			require.Zero(t, count)
-+			require.Equal(t, 1, count)
-+			var got int64
-+			require.NoError(t, conn.QueryRowContext(ctx, "select v from dst").Scan(&got))
-+			require.Equal(t, int64(3), got)
-+			mustExec(t, ctx, conn, "delete from dst where id=1")
- 			_, err = stmt.ExecContext(ctx, float64(-2.5))
- 			require.NoError(t, err)
--			var got int64
- 			require.NoError(t, conn.QueryRowContext(ctx, "select v from dst").Scan(&got))
- 			require.Equal(t, int64(-2), got)
- 		})
-@@ -135,22 +138,31 @@ func TestIssue28469IntegerAssignment(t *testing.T) {
- 				{name: "integer_again", v: int64(127), u: uint64(math.MaxUint64), wantV: 127, wantU: math.MaxUint64},
- 				{name: "null", wantNull: true},
- 				{name: "string", v: "7", u: "8", wantV: 7, wantU: 8},
--				{name: "string_fraction", v: "2.5", u: int64(9), wantError: true},
-+				{name: "string_fraction", v: "2.5", u: "2.5", wantV: 3, wantU: 3},
-+				{name: "string_malformed", v: "malformed", u: int64(1), wantError: true},
- 				{name: "signed_overflow", v: int64(128), u: uint64(0), wantError: true},
- 				{name: "unsigned_underflow", v: int64(1), u: int64(-1), wantError: true},
-+				{name: "unsigned_overflow", v: int64(1), u: "1e100", wantError: true},
- 				{name: "recover", v: int64(9), u: uint64(9), wantV: 9, wantU: 9},
- 			} {
- 				t.Run(tc.name, func(t *testing.T) {
- 					mustExec(t, ctx, conn, "delete from integer_reuse where id=1")
- 					_, err := stmt.ExecContext(ctx, tc.v, tc.u)
- 					if tc.wantError {
- 						require.Error(t, err)
--						if tc.name == "signed_overflow" || tc.name == "unsigned_underflow" {
-+						if tc.name == "signed_overflow" || tc.name == "unsigned_underflow" || tc.name == "unsigned_overflow" {
- 							require.ErrorContains(t, err, "out of range")
- 						}
- 						var changed int
- 						require.NoError(t, conn.QueryRowContext(ctx, "select count(*) from integer_reuse").Scan(&changed))
- 						require.Zero(t, changed)
-+						_, err = stmt.ExecContext(ctx, int64(9), uint64(9))
-+						require.NoError(t, err)
-+						var recoveredV int64
-+						var recoveredU uint64
-+						require.NoError(t, conn.QueryRowContext(ctx, "select v,u from integer_reuse where id=1").Scan(&recoveredV, &recoveredU))
-+						require.Equal(t, int64(9), recoveredV)
-+						require.Equal(t, uint64(9), recoveredU)
- 						return
+ 		}
+ 		limit, err := src.memLimit(pid)
+-		if err != nil {
+-			report("cgroup mem limit", err)
+-			if total, ok := hostMemoryTotal(); ok {
+-				if normalized := NormalizeMemoryCapacity(total); normalized > 0 {
+-					memoryTotal.Store(normalized)
+-				}
++		if err != nil || limit <= 0 {
++			if err != nil {
++				report("cgroup mem limit", err)
+ 			}
+-		} else {
+-			if normalized := normalizeCgroupLimit(limit); normalized > 0 {
+-				memoryTotal.Store(normalized)
+-			} else {
+-				// An unlimited cgroup is not a 9.2 EB machine. Keep the host
+-				// capacity as the total so automatic consumers still have a
+-				// finite sizing input; CgroupMemoryLimit independently remains
+-				// zero and therefore does not impose a bound.
++			// Transient cgroup read errors and zero/negative readings must
++			// preserve an already-discovered container quota. Only fall back
++			// to host memory during initial bootstrap (memoryTotal == 0).
++			if memoryTotal.Load() == 0 {
+ 				if total, ok := hostMemoryTotal(); ok {
+-					if effective := effectiveContainerMemoryTotal(limit, total); effective > 0 {
+-						memoryTotal.Store(effective)
++					if normalized := NormalizeMemoryCapacity(total); normalized > 0 {
++						memoryTotal.CompareAndSwap(0, normalized)
  					}
- 					require.NoError(t, err)
-```
-
-**File**: `pkg/tests/issues/issue_28680_test.go` (modified, +12/-2)
-```diff
-@@ -114,7 +114,7 @@ func TestIssue28680IgnoreConversionExecutionBoundaries(t *testing.T) {
- 		requireWarningCodes(t, ctx, conn, map[uint16]int{1265: 1})
- 		_, err = insertStmt.ExecContext(ctx, 5, "12.9", "1.25", "2024-01-04")
- 		require.NoError(t, err)
--		requireNoWarnings(t, ctx, conn)
-+		requireNoteCodes(t, ctx, conn, map[uint16]int{1265: 1})
- 		_, err = insertStmt.ExecContext(ctx, 6, "12.9tail", "1.25", "2024-01-05")
- 		require.NoError(t, err)
- 		requireWarningCodes(t, ctx, conn, map[uint16]int{1265: 1})
-@@ -345,6 +345,16 @@ func requireNoWarnings(t *testing.T, ctx context.Context, conn *sql.Conn) {
- }
- 
- func requireWarningCodes(t *testing.T, ctx context.Context, conn *sql.Conn, want map[uint16]int) {
-+	t.Helper()
-+	requireDiagnosticCodes(t, ctx, conn, "Warning", want)
-+}
-+
-+func requireNoteCodes(t *testing.T, ctx context.Context, conn *sql.Conn, want map[uint16]int) {
-+	t.Helper()
-+	requireDiagnosticCodes(t, ctx, conn, "Note", want)
-+}
-+
-+func requireDiagnosticCodes(t *testing.T, ctx context.Context, conn *sql.Conn, wantLevel string, want map[uint16]int) {
- 	t.Helper()
- 	rows, err := conn.QueryContext(ctx, "show warnings")
- 	require.NoError(t, err)
-@@ -355,7 +365,7 @@ func requireWarningCodes(t *testing.T, ctx context.Context, conn *sql.Conn, want
- 		var level, message string
- 		var code uint16
- 		require.NoError(t, rows.Scan(&level, &code, &message))
--		require.Equal(t, "Warning", level)
-+		require.Equal(t, wantLevel, level)
- 		got[code]++
- 	}
- 	require.NoError(t, rows.Err())
-```
-
-**File**: `test/distributed/cases/dml/insert/issue_33141_integer_text_assignment.result` (added, +319/-0)
-```diff
-@@ -0,0 +1,319 @@
-+drop database if exists issue_33141_integer_text_assignment;
-+create database issue_33141_integer_text_assignment;
-+use issue_33141_integer_text_assignment;
-+set @issue_33141_saved_mode=@@session.sql_mode;
-+create table int_text_src(id int primary key, s varchar(64));
-+insert into int_text_src values
-+(1,'1.5'),(2,'-1.5'),(3,'2.5'),(4,'1e2'),(5,'1.0'),(6,'100e-2'),
-+(7,null),(8,'1.5tail'),(9,'abc'),(10,'127.5'),(11,'-0.5'),
-+(12,'0x10'),(13,'0b10'),(14,'9007199254740992.6'),
-+(15,'9223372036854775807.4'),(16,'-9223372036854775808.4'),
-+(17,'18446744073709551615.4'),(18,'9223372036854775807.5'),
-+(19,'18446744073709551615.5');
-+create table int_text_dst(id int primary key, i bigint, u bigint unsigned);
-+create table int_text_upd(id int primary key, i bigint default 0, u bigint unsigned default 0);
-+insert into int_text_upd(id) select id from int_text_src;
-+create table int_text_tiny(id int primary key, i tinyint, u tinyint unsigned);
-+select cast('1.5' as signed) as si,cast('1.5' as unsigned) as ui,cast('1e2' as signed) as se;
-+➤ si[-5,64,0]  ¦  ui[-5,64,0]  ¦  se[-5,64,0]  𝄀
-+1  ¦  1  ¦  1
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]
-+set sql_mode='STRICT_TRANS_TABLES';
-+insert into int_text_dst(id,i) select id,s from int_text_src where id in (1,2,3) order by id;
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '1.5'  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '-1.5'  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '2.5'
-+insert into int_text_dst(id,u) select id+100,s from int_text_src where id in (1,3) order by id;
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '1.5'  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '2.5'
-+insert into int_text_dst(id,i,u) select id,s,s from int_text_src where id=4;
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]
-+insert into int_text_dst(id,i,u) select id,s,s from int_text_src where id in (5,6,7,12,13) order by id;
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]
-+select id,i,u from int_text_dst order by id;
-+➤ id[4,32,0]  ¦  i[-5,64,0]  ¦  u[-5,64,0]  𝄀
-+1  ¦  2  ¦  null  𝄀
-+2  ¦  -2  ¦  null  𝄀
-+3  ¦  3  ¦  null  𝄀
-+4  ¦  100  ¦  100  𝄀
-+5  ¦  1  ¦  1  𝄀
-+6  ¦  1  ¦  1  𝄀
-+7  ¦  null  ¦  null  𝄀
-+12  ¦  16  ¦  16  𝄀
-+13  ¦  2  ¦  2  𝄀
-+101  ¦  null  ¦  2  𝄀
-+103  ¦  null  ¦  3
-+update int_text_upd d join int_text_src s on d.id=s.id set d.i=s.s where s.id in (1,2,3);
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '1.5'  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '-1.5'  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '2.5'
-+update int_text_upd d join int_text_src s on d.id=s.id set d.u=s.s where s.id in (1,3);
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '1.5'  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '2.5'
-+update int_text_upd d join int_text_src s on d.id=s.id set d.i=s.s,d.u=s.s where s.id=4;
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]
-+select id,i,u from int_text_upd where id<=4 order by id;
-+➤ id[4,32,0]  ¦  i[-5,64,0]  ¦  u[-5,64,0]  𝄀
-+1  ¦  2  ¦  2  𝄀
-+2  ¦  -2  ¦  0  𝄀
-+3  ¦  3  ¦  3  𝄀
-+4  ¦  100  ¦  100
-+insert into int_text_dst(id,i) select id,s from int_text_src where id in (14,15,16) order by id;
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '9007199254740992.6'  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '9223372036854775807.4'  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '-9223372036854775808.4'
-+insert into int_text_dst(id,u) select id,s from int_text_src where id=17;
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]  𝄀
-+Note  ¦  1265  ¦  Data truncated for INTEGER value: '18446744073709551615.4'
-+select id,i,u from int_text_dst where id between 14 and 17 order by id;
-+➤ id[4,32,0]  ¦  i[-5,64,0]  ¦  u[-5,64,0]  𝄀
-+14  ¦  9007199254740993  ¦  null  𝄀
-+15  ¦  9223372036854775807  ¦  null  𝄀
-+16  ¦  -9223372036854775808  ¦  null  𝄀
-+17  ¦  null  ¦  18446744073709551615
-+insert into int_text_dst(id,i) select id,s from int_text_src where id=18;
-+Data truncation: data out of range: data type int64, value '9223372036854775807.5'
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]  𝄀
-+Error  ¦  1690  ¦  data out of range: data type int64, value '9223372036854775807.5'
-+insert into int_text_dst(id,u) select id,s from int_text_src where id=19;
-+Data truncation: data out of range: data type uint64, value '18446744073709551615.5'
-+show warnings;
-+➤ Level[12,0,0]  ¦  Code[5,0,0]  ¦  Message[12,0,0]  𝄀
-+Error  ¦  1690  ¦  data 
-```
-
-**File**: `test/distributed/cases/dml/insert/issue_33141_integer_text_assignment.sql` (added, +163/-0)
-```diff
-@@ -0,0 +1,163 @@
-+-- @suite
-+-- @case
-+-- @desc: strict and non-strict DML round complete decimal/scientific text assigned to integers
-+-- @label:bvt
-+
-+drop database if exists issue_33141_integer_text_assignment;
-+create database issue_33141_integer_text_assignment;
-+use issue_33141_integer_text_assignment;
-+set @issue_33141_saved_mode=@@session.sql_mode;
-+
-+create table int_text_src(id int primary key, s varchar(64));
-+insert into int_text_src values
-+(1,'1.5'),(2,'-1.5'),(3,'2.5'),(4,'1e2'),(5,'1.0'),(6,'100e-2'),
-+(7,null),(8,'1.5tail'),(9,'abc'),(10,'127.5'),(11,'-0.5'),
-+(12,'0x10'),(13,'0b10'),(14,'9007199254740992.6'),
-+(15,'9223372036854775807.4'),(16,'-9223372036854775808.4'),
-+(17,'18446744073709551615.4'),(18,'9223372036854775807.5'),
-+(19,'18446744073709551615.5');
-+create table int_text_dst(id int primary key, i bigint, u bigint unsigned);
-+create table int_text_upd(id int primary key, i bigint default 0, u bigint unsigned default 0);
-+insert into int_text_upd(id) select id from int_text_src;
-+create table int_text_tiny(id int primary key, i tinyint, u tinyint unsigned);
-+
-+-- Explicit CAST keeps its independent expression semantics.
-+select cast('1.5' as signed) as si,cast('1.5' as unsigned) as ui,cast('1e2' as signed) as se;
-+show warnings;
-+
-+-- Strict INSERT SELECT accepts complete numeric text and warns only for adjustments.
-+set sql_mode='STRICT_TRANS_TABLES';
-+insert into int_text_dst(id,i) select id,s from int_text_src where id in (1,2,3) order by id;
-+show warnings;
-+insert into int_text_dst(id,u) select id+100,s from int_text_src where id in (1,3) order by id;
-+show warnings;
-+insert into int_text_dst(id,i,u) select id,s,s from int_text_src where id=4;
-+show warnings;
-+insert into int_text_dst(id,i,u) select id,s,s from int_text_src where id in (5,6,7,12,13) order by id;
-+show warnings;
-+select id,i,u from int_text_dst order by id;
-+
-+-- Strict JOIN UPDATE uses the same assignment conversion and diagnostics.
-+update int_text_upd d join int_text_src s on d.id=s.id set d.i=s.s where s.id in (1,2,3);
-+show warnings;
-+update int_text_upd d join int_text_src s on d.id=s.id set d.u=s.s where s.id in (1,3);
-+show warnings;
-+update int_text_upd d join int_text_src s on d.id=s.id set d.i=s.s,d.u=s.s where s.id=4;
-+show warnings;
-+select id,i,u from int_text_upd where id<=4 order by id;
-+
-+-- Exact rounding remains precise beyond float64 and at signed/unsigned extrema.
-+insert into int_text_dst(id,i) select id,s from int_text_src where id in (14,15,16) order by id;
-+show warnings;
-+insert into int_text_dst(id,u) select id,s from int_text_src where id=17;
-+show warnings;
-+select id,i,u from int_text_dst where id between 14 and 17 order by id;
-+
-+-- Strict overflow and negative unsigned assignments still fail without partial rows.
-+insert into int_text_dst(id,i) select id,s from int_text_src where id=18;
-+show warnings;
-+insert into int_text_dst(id,u) select id,s from int_text_src where id=19;
-+show warnings;
-+insert into int_text_tiny(id,i) select id,s from int_text_src where id=10;
-+show warnings;
-+insert into int_text_tiny(id,u) select id,s from int_text_src where id=11;
-+show warnings;
-+select count(*) as strict_range_rows from int_text_dst where id in (18,19);
-+select count(*) as strict_tiny_rows from int_text_tiny;
-+
-+-- Strict invalid/suffix policy and statement rollback remain intact.
-+insert into int_text_dst(id,i) select id,s from int_text_src where id=8;
-+show warnings;
-+insert into int_text_dst(id,i) select id,s from int_text_src where id=9;
-+show warnings;
-+insert into int_text_dst(id,i) select id+200,s from int_text_src where id in (1,8) order by id;
-+show warnings;
-+select count(*) as strict_rollback_rows from int_text_dst where id>=200;
-+update int_text_upd d join int_text_src s on d.id=s.id set d.i=s.s where s.id=8;
-+show warnings;
-+update int_text_upd set i=99 where id=1;
-+update int_text_upd d join int_text_src s on d.id=s.id set d.i=s.s where s.id in (1,8);
-+select id,i from int_text_upd where id in (1,8) order by id;
-+
-+-- Non-strict INSERT SELECT and JOIN UPDATE expose the same adjusted values.
-+set sql_mode='';
-+truncate table int_text_dst;
-+update int_text_upd set i=0,u=0;
-+insert into int_text_dst(id,i) select id,s from int_text_src where id in (1,2,3) order by id;
-+show warnings;
-+insert into int_text_dst(id,u) select id+100,s from int_text_src where id in (1,3) order by id;
-+show warnings;
-+insert into int_text_dst(id,i,u) select id,s,s from int_text_src where id=4;
-+show warnings;
-+select id,i,u from int_text_dst order by id;
-+update int_text_upd d join int_text_src s on d.id=s.id set d.i=s.s where s.id in (1,2,3);
-+show warnings;
-+update int_text_upd d join int_text_src s on d.id=s.id set d.u=s.s where s.id in (1,3);
-+show warnings;
-+update int_text_upd d join int_text_src s on d.id=s.id set d.i=s.s,d.u=s.s where s.id=4;
-+show warnings;
-+select id,i,u from int_text_upd where id<=4 order by id;
-+
-+-- Non-strict suffix, invalid, overflow and negative unsigned policies
-```
-
----
-
-### Incident Patch 2: `c9bdbfb1` (2026-12-26)
-**Commit Message**: fix(sql): guard outer MIN/MAX preaggregation with analyzed key coverage (#36231)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [x] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #36189
-
-## What this PR does / why we need it:
-
-The cost model from #36027 assumed uniform key overlap. Even with equal
-distinct counts and identical bounds, two sparse sets can have very few
-keys in common. Preaggregating the entire fact table then does much more
-work than joining first.
-
-### Planning with exact membership
-
-- Collect exact key membership before row sampling in the existing
-ANALYZE scan. Require complete block and row coverage. Track at most two
-integer columns, preferring a single-column primary key. Each bitmap
-covers a span of up to 65,536 values. An eight-worker single-column pass
-reserves up to 120 KiB. The existing 16 KiB protobuf budget gives
-frequency records priority.
-- For unfiltered MIN/MAX joins to that primary key, require coverage of
-every non-NULL fact key. Count unmatched preserved rows in the
-join-first aggregate and include a NULL group when costing
-preaggregation. Require the for
-
-**File**: `pkg/common/hashmap/inthashmap_test.go` (modified, +167/-0)
-```diff
-@@ -642,3 +642,170 @@ func TestIntHashMap_MarshalUnmarshal(t *testing.T) {
- 	})
- 
- }
-+
-+// A preview is speculative until commit. An absent proposed group may occur
-+// more than once and precede the next accepted key. Its ID must never leak
-+// into the dense mapping, even if the same unit is retried.
-+func TestPreviewMatchedIntGroups(t *testing.T) {
-+	for _, direct := range []bool{false, true} {
-+		t.Run(map[bool]string{false: "hash", true: "direct"}[direct], func(t *testing.T) {
-+			mp := mpool.MustNewZero()
-+			defer func() { require.Zero(t, mp.CurrNB()) }()
-+			g, err := NewIntHashMap(false, mp)
-+			require.NoError(t, err)
-+			defer g.Free()
-+			if direct {
-+				require.NoError(t, g.EnableDirectIndex())
-+			}
-+			b, err := NewIntHashMap(false, mp)
-+			require.NoError(t, err)
-+			defer b.Free()
-+			vec := vector.NewVec(types.T_int64.ToType(), mp)
-+			defer vec.Free(mp)
-+			for _, k := range []int64{7, 0, 9, 5, -11, 0, 7, -11, 9, 0, 4, 5, 7, 4, -11, 9, 7} {
-+				require.NoError(t, vector.AppendFixed(vec, k, false, mp))
-+			}
-+			v := []*vector.Vector{vec}
-+			group, build := g.NewTransactionalIterator(), b.NewIterator()
-+			_, _, err = build.Insert(0, 4, v)
-+			require.NoError(t, err)
-+			_, _, err = group.Insert(0, 1, v)
-+			require.NoError(t, err)
-+			var plan InsertPlan
-+			for range 2 {
-+				matched, missed, err := PreviewMatchedIntGroups(group, build, 4, 9, v, g.GroupCount(), &plan)
-+				require.NoError(t, err)
-+				require.Equal(t, 3, missed)
-+				require.Equal(t, []uint64{2, 3, 2, 4}, matched)
-+				require.Equal(t, uint64(1), g.GroupCount())
-+				require.Equal(t, uint64(3), plan.NewGroups())
-+				require.True(t, plan.complete, "space is available for all verified proposals")
-+				require.Equal(t, []uint64{0, 2, 1, 0, 3, 2, 0, 4, 1}, plan.Values())
-+				require.Equal(t, []uint8{0, 1, 0, 0, 1, 0, 0, 1, 0}, plan.Inserted())
-+			}
-+			ids, _, err := group.CommitPreview(&plan)
-+			require.NoError(t, err)
-+			require.Equal(t, []uint64{0, 2, 1, 0, 3, 2, 0, 4, 1}, ids)
-+			require.Equal(t, uint64(4), g.GroupCount())
-+			for _, tc := range []struct {
-+				start, missed int
-+				want          []uint64
-+			}{{13, 2, []uint64{0, 0}}, {15, 0, []uint64{3, 1}}, {0, 0, []uint64{1, 2, 3, 4}}} {
-+				_, missed, err := PreviewMatchedIntGroups(group, build, tc.start, len(tc.want), v, g.GroupCount(), &plan)
-+				require.NoError(t, err)
-+				require.Equal(t, tc.missed, missed)
-+				require.Zero(t, plan.NewGroups())
-+				ids, _, err = group.CommitPreview(&plan)
-+				require.NoError(t, err)
-+				require.Equal(t, tc.want, ids)
-+				require.Equal(t, uint64(4), g.GroupCount())
-+			}
-+		})
-+	}
-+}
-+
-+func TestPreviewMatchedIntGroupsDirectMigration(t *testing.T) {
-+	mp := mpool.MustNewZero()
-+	defer func() { require.Zero(t, mp.CurrNB()) }()
-+	g, err := NewIntHashMap(false, mp)
-+	require.NoError(t, err)
-+	defer g.Free()
-+	require.NoError(t, g.EnableDirectIndex())
-+	b, err := NewIntHashMap(false, mp)
-+	require.NoError(t, err)
-+	defer b.Free()
-+	k := vector.NewVec(types.T_uint64.ToType(), mp)
-+	defer k.Free(mp)
-+	require.NoError(t, vector.AppendFixedList(k, []uint64{0, 1 << 61, 42, 42, 42, 42, 0, 0, 1 << 61, 42, 0, 0, 42, 42}, nil, mp))
-+	vecs := []*vector.Vector{k}
-+	group, build := g.NewTransactionalIterator(), b.NewIterator()
-+	_, _, err = build.Insert(0, 2, vecs)
-+	require.NoError(t, err)
-+	var plan InsertPlan
-+	_, missed, err := PreviewMatchedIntGroups(group, build, 2, 12, vecs, 0, &plan)
-+	require.NoError(t, err)
-+	require.Equal(t, 7, missed)
-+	require.Equal(t, []uint64{0, 0, 0, 0, 1, 1, 2, 0, 1, 1, 0, 0}, plan.Values())
-+	require.Equal(t, []uint8{0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0}, plan.Inserted())
-+	ids, _, err := group.CommitPreview(&plan)
-+	require.NoError(t, err)
-+	require.False(t, g.DirectIndexed())
-+	require.Equal(t, []uint64{0, 0, 0, 0, 1, 1, 2, 0, 1, 1, 0, 0}, ids)
-+	ids, _, err = group.Find(0, 3, vecs)
-+	require.NoError(t, err)
-+	require.Equal(t, []uint64{1, 2, 0}, ids)
-+}
-+
-+// The group table grows independently of the already-built index. The
-+// selection includes repeated rejected rows, collisions and arbitrary order.
-+func TestPreviewMatchedIntGroupsResize(t *testing.T) {
-+	mp := mpool.MustNewZero()
-+	defer func() { require.Zero(t, mp.CurrNB()) }()
-+	group, err := NewIntHashMap(false, mp)
-+	require.NoError(t, err)
-+	defer group.Free()
-+	build, err := NewIntHashMap(false, mp)
-+	require.NoError(t, err)
-+	defer build.Free()
-+	g, b := group.NewTransactionalIterator(), build.NewIterator()
-+	v := vector.NewVec(types.T_int64.ToType(), mp)
-+	defer v.Free(mp)
-+	vecs := []*vector.Vector{v}
-+	const keys = 32 * UnitLimit
-+	for i := 0; i < keys; i++ {
-+		require.NoError(t, vector.AppendFixed(v, int64(keys-1-i), false, mp))
-+	}
-+	for i := 0; i < keys; i += UnitLimit {
-+		_, _, err = b.Insert(i, UnitLimit, vecs)
-+		require.NoError(t, err)
-+	}
-+	want := make(map[int64]uint64)
-+	var plan InsertPlan
-+	for start := 0; start < 2*keys; start += UnitLimit {
-+		out := make([]uint64, UnitLimit)
-+		missing := 0
-+		for j := range ou
-```
-
-**File**: `pkg/common/hashmap/iterator.go` (modified, +160/-0)
-```diff
-@@ -846,6 +846,166 @@ func (itr *transactionalIntIterator) Preflight(
- 	return nil
- }
- 
-+// SupportsIntKeyLookup checks the encoding before a consumer accepts a batch
-+// whose new groups must be validated against this index.
-+func SupportsIntKeyLookup(build Iterator) bool {
-+	b, ok := build.(*intHashMapIterator)
-+	return ok && b != nil && b.mp != nil && !b.mp.hasNull
-+}
-+
-+// PreviewMatchedIntGroups admits only keys in build. Committed groups must
-+// be a subset of build. The returned build ordinals identify
-+// newly matched keys and are borrowed until the next build lookup.
-+// Plan values always belong to the grouping map, never the build map.
-+func PreviewMatchedIntGroups(
-+	groups TransactionalIterator, build Iterator, start, count int, vecs []*vector.Vector, base uint64, plan *InsertPlan,
-+) ([]uint64, int, error) {
-+	plan.reset()
-+	g, ok := groups.(*transactionalIntIterator)
-+	if plan == nil || !ok || g == nil || g.intHashMapIterator == nil || g.mp == nil || g.mp.hasNull ||
-+		!SupportsIntKeyLookup(build) || g.intHashMapIterator == build || g.mp.rows != base ||
-+		len(vecs) != 1 || vecs[0] == nil || !vecs[0].GetType().Oid.IsInteger() ||
-+		vecs[0].IsDict() || vecs[0].HasNull() {
-+		return nil, 0, mpool.ErrAllocationAccountInvalid
-+	}
-+	ids, valid, err := g.Find(start, count, vecs)
-+	if err != nil {
-+		return nil, 0, err
-+	}
-+	b := build.(*intHashMapIterator)
-+	b.ensureCapacity(count)
-+	n, runs := b.collectUnresolved(g.keys[:count], ids)
-+	plan.direct = g.mp.direct != nil
-+	clear(plan.inserted[:count])
-+	matched, missed := 0, 0
-+	if n > 0 {
-+		b.findEncodedKeys(n)
-+		// Compact only verified matches into the front of the lookup
-+		// scratch. Keep the original positions to scatter the group IDs.
-+		for i, id := range b.values[:n] {
-+			row := b.keyOffs[i]
-+			if runs {
-+				end := uint32(b.zValues[i])
-+				if id == 0 {
-+					clear(valid[row:end])
-+					missed += int(end - row)
-+					continue
-+				}
-+				b.zValues[matched] = int64(end)
-+			} else if id == 0 {
-+				valid[row] = 0
-+				missed++
-+				continue
-+			}
-+			b.values[matched], b.keyOffs[matched] = id, row
-+			matched++
-+		}
-+	}
-+	plan.count, plan.base, plan.epoch = count, base, g.epoch
-+	plan.complete, plan.version = true, g.mp.hashMap.Version()
-+	if matched > 0 {
-+		// The two maps have unrelated IDs. Reuse lookup scratch to plan
-+		// only verified proposals, keeping the build ordinals for the join.
-+		proposals := b.hashes[:matched]
-+		var first [UnitLimit]uint8
-+		if !plan.direct {
-+			for i, row := range b.keyOffs[:matched] {
-+				b.keys[i] = g.hashes[row]
-+			}
-+			plan.newGroups, plan.version, plan.complete, err = g.mp.hashMap.PlanInsertBatch(
-+				matched, base, nil, b.keys[:matched], nil, proposals,
-+				plan.slots[:matched], first[:matched], false, true)
-+			if err != nil {
-+				return nil, 0, err
-+			}
-+		}
-+		if plan.direct || !plan.complete {
-+			// A unique build ordinal is an exact key identity. Direct plans
-+			// need no collision slots. A full hash table resolves them on resize.
-+			clear(proposals)
-+			plan.newGroups, err = previewMissingIntHashes(base, nil, b.values[:matched], proposals, first[:matched], false)
-+			if err != nil {
-+				return nil, 0, err
-+			}
-+		}
-+		// Row numbers are increasing and row >= i. Expand backwards so
-+		// scattering slots cannot overwrite another proposal's source.
-+		for i := matched - 1; i >= 0; i-- {
-+			row := b.keyOffs[i]
-+			ids[row], plan.inserted[row] = proposals[i], first[i]
-+			plan.slots[row] = plan.slots[i]
-+			if runs {
-+				for j := int64(row) + 1; j < b.zValues[i]; j++ {
-+					ids[j] = proposals[i]
-+				}
-+			}
-+		}
-+		if plan.direct {
-+			copy(plan.slots[:count], g.keys[:count])
-+		}
-+	}
-+	plan.intOwner, plan.ready = g, true
-+	return b.values[:matched], missed, nil
-+}
-+
-+func sameFourKeys(v *[4]uint64, key uint64) bool {
-+	return (v[0]^key)|(v[1]^key)|(v[2]^key)|(v[3]^key) == 0
-+}
-+
-+// collectUnresolved gathers keys and positions for a single bounded lookup.
-+func (itr *intHashMapIterator) collectUnresolved(keys, ids []uint64) (int, bool) {
-+	// Equal adjacent keys share a Group ID or one unresolved lookup.
-+	// A constant first block selects the encoding, never the result.
-+	if len(keys) >= 4 && sameFourKeys((*[4]uint64)(keys), keys[0]) {
-+		n := 0
-+		for start := 0; start < len(keys); {
-+			end := start + 1
-+			for end+4 <= len(keys) {
-+				v := (*[4]uint64)(keys[end : end+4])
-+				if !sameFourKeys(v, keys[start]) {
-+					break
-+				}
-+				end += 4
-+			}
-+			for end < len(keys) && keys[end] == keys[start] {
-+				end++
-+			}
-+			if ids[start] == 0 {
-+				itr.keys[n], itr.keyOffs[n], itr.zValues[n] = keys[start], uint32(start), int64(end)
-+				n++
-+			}
-+			start = end
-+		}
-+		return n, true
-+	}
-+	n := 0
-+	collect := func(i int, id uint64) {
-+		// Reuse the unclaimed slot until the next hole. The write is
-+		// unconditional to avoid branching on randomly interleaved hits.
-+		itr.keys[n], itr.keyOffs[n] = keys[i], uint32(i)
-+		if id == 0 {
-+			n++
-+		}
-+	}
-+	i := 0
-+	for ; i
-```
-
-**File**: `pkg/container/hashtable/int64_hash_map.go` (modified, +7/-1)
-```diff
-@@ -603,7 +603,13 @@ func (ht *Int64HashMap) FindBatch(n int, hashes []uint64, keysPtr unsafe.Pointer
- 		for i, hash := range hashes {
- 			for idx := hash & mask; ; idx = (idx + 1) & mask {
- 				cell := &cells[idx]
--				if cell.Key == hash || cell.Mapped == 0 {
-+				// A hit and an empty cell both finish the lookup. Use
-+				// one comparison even when hits and misses alternate.
-+				key := cell.Key
-+				if cell.Mapped == 0 {
-+					key = hash
-+				}
-+				if key == hash {
- 					values[i] = cell.Mapped
- 					break
  				}
+ 			}
++		} else if normalized := normalizeCgroupLimit(limit); normalized > 0 {
++			memoryTotal.Store(normalized)
++		} else {
++			// An unlimited cgroup is not a 9.2 EB machine. Keep the host
++			// capacity as the total so automatic consumers still have a
++			// finite sizing input; CgroupMemoryLimit independently remains
++			// zero and therefore does not impose a bound.
++			if total, ok := hostMemoryTotal(); ok {
++				if effective := effectiveContainerMemoryTotal(limit, total); effective > 0 {
++					memoryTotal.Store(effective)
++				}
++			}
+ 		}
+ 	} else {
+ 		cpuNum.Store(int32(runtime.NumCPU()))
 ```
 
-**File**: `pkg/container/hashtable/int64_prefetch_test.go` (modified, +16/-2)
+**File**: `pkg/common/system/system_test.go` (modified, +17/-0)
 ```diff
-@@ -109,13 +109,27 @@ func TestInt64HashMapPrefetchedFindSegmentLayouts(t *testing.T) {
- 	before := append([]Int64HashMapCell(nil), cells...)
- 	ht := Int64HashMap{mp: mp, blockCellCntBits: 3, cellCntMask: 15, cellCnt: 16, elemCnt: 5}
- 	ht.cells = [][]Int64HashMapCell{cells[:8], cells[8:]}
--	hashes := []uint64{15, 31, 47, 63, 7, 23, 39, 15, 1}
-+	hashes := []uint64{15, 31, 47, 63, 7, 23, 39, 15, 1, 0, 16}
- 	for _, group := range []int{1, 2, 3, maxProbeGroup} {
- 		got := make([]uint64, len(hashes))
- 		ht.findBatchPrefetched(hashes, got, group)
--		require.Equal(t, []uint64{1, 2, 3, 0, 4, 5, 0, 1, 0}, got, "group %d", group)
-+		require.Equal(t, []uint64{1, 2, 3, 0, 4, 5, 0, 1, 0, 0, 0}, got, "group %d", group)
- 	}
- 	require.Equal(t, before, cells)
+@@ -656,3 +656,20 @@ func TestProcessResidentMemory(t *testing.T) {
+ 	require.True(t, ok)
+ 	require.NotZero(t, resident)
+ }
 +
-+	// The single-block loop must also walk past occupied, unequal keys
-+	// after wrapping, including when the sought hash itself is zero.
-+	ht.blockCellCntBits = 4
-+	ht.cells = [][]Int64HashMapCell{cells}
-+	want, got := make([]uint64, len(hashes)), make([]uint64, len(hashes))
-+	for _, mapped := range []uint64{0, 6} {
-+		cells[2] = Int64HashMapCell{Key: 0, Mapped: mapped}
-+		copy(before, cells)
-+		ht.findBatchByCell(hashes, want)
-+		ht.FindBatch(len(hashes), hashes, nil, got)
-+		require.Equal(t, want, got)
-+		require.Equal(t, before, cells)
++func TestSaturatingAvailableMemory(t *testing.T) {
++	require.Equal(t, uint64(0), saturatingAvailableMemory(8<<30, -1))
++	require.Equal(t, uint64(0), saturatingAvailableMemory(8<<30, 8<<30))
++	require.Equal(t, uint64(0), saturatingAvailableMemory(8<<30, (8<<30)+1))
++	require.Equal(t, uint64(0), saturatingAvailableMemory(0, 1024))
++	require.Equal(t, uint64(3<<30), saturatingAvailableMemory(8<<30, 5<<30))
++}
++
++func TestNormalizeMemoryCapacityPageBoundaries(t *testing.T) {
++	for _, pageSize := range []uint64{4096, 16384, 65536} {
++		sentinel := uint64(1<<63-1) &^ (pageSize - 1)
++		require.Zero(t, normalizeMemoryCapacity(sentinel, pageSize), "pageSize=%d", pageSize)
++		require.Zero(t, normalizeMemoryCapacity(uint64(1<<63-1), pageSize), "pageSize=%d", pageSize)
++		require.Equal(t, uint64(8<<30), normalizeMemoryCapacity(8<<30, pageSize), "pageSize=%d", pageSize)
 +	}
- }
- 
- // BenchmarkInt64HashMapProbe looks up present keys in random order, 256 at
++}
 ```
 
-**File**: `pkg/pb/statsinfo/statsinfo.go` (modified, +1/-0)
+**File**: `pkg/datalink/datalink.go` (modified, +1/-1)
 ```diff
-@@ -22,6 +22,7 @@ import (
- const (
- 	ExactJoinDistributionVersion uint32 = 1
- 	ExactJoinMaxColumns                 = 4
-+	ExactJoinMaxProtoBytes              = 16 << 10
- 	ExactJoinMaxRows             uint64 = 100000
- )
- 
+@@ -137,7 +137,7 @@ func readBytes(r io.ReadCloser, limit int) ([]byte, error) {
+ 		return nil, err
+ 	}
+ 	if len(data) > limit {
+-		return nil, moerr.NewInternalErrorNoCtx("Data too long for blob")
++		return nil, moerr.NewDataTruncatedNoCtx("blob", "Data too long for blob")
+ 	}
+ 	if closeErr != nil {
+ 		return nil, closeErr
 ```
 
-**File**: `pkg/pb/statsinfo/statsinfo.pb.go` (modified, +641/-89)
+**File**: `pkg/datalink/docx/docx.go` (modified, +33/-13)
 ```diff
-@@ -672,19 +672,126 @@ func (m *JoinPairDistribution) GetValues() []*JoinPairFrequency {
- 	return nil
+@@ -19,6 +19,7 @@ import (
+ 	"bufio"
+ 	"bytes"
+ 	"encoding/xml"
++	"errors"
+ 	"fmt"
+ 	"io"
+ 	"strings"
+@@ -31,12 +32,12 @@ func ParseText(filename string) (string, error) {
+ 
+ 	doc, err := openWordFile(filename)
+ 	if err != nil {
+-		return "", moerr.NewInternalErrorNoCtx(fmt.Sprintf("Error opening file %s - %s", filename, err))
++		return "", moerr.NewInvalidInputNoCtx(fmt.Sprintf("Error opening file %s - %s", filename, err))
+ 	}
+ 
+ 	docx, err := Parse(doc)
+ 	if err != nil {
+-		return "", moerr.NewInternalErrorNoCtx(fmt.Sprintf("Error parsing %s - %s", filename, err))
++		return "", moerr.NewInvalidInputNoCtx(fmt.Sprintf("Error parsing %s - %s", filename, err))
+ 	}
+ 
+ 	return docx.AsText(), nil
+@@ -104,7 +105,7 @@ func ParseTextFromReader(reader io.ReaderAt, size int64) (string, error) {
+ 
+ 	docx, err := Parse(doc)
+ 	if err != nil {
+-		return "", moerr.NewInternalErrorNoCtx(fmt.Sprintf("Error parsing %s", err))
++		return "", moerr.NewInvalidInputNoCtx(fmt.Sprintf("Error parsing %s", err))
+ 	}
+ 
+ 	return docx.AsText(), nil
+@@ -154,21 +155,40 @@ func GetPlainText(data []byte) ([]byte, error) {
+ func GetPlainTextLimited(data []byte, limit int) ([]byte, error) {
+ 	z, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+ 	if err != nil {
+-		return nil, err
++		return nil, wrapDocxInputError(err)
+ 	}
+ 	for _, f := range z.File {
+ 		if f.Name == "word/document.xml" {
+ 			r, err := f.Open()
+ 			if err != nil {
+-				return nil, err
++				return nil, wrapDocxInputError(err)
+ 			}
+ 			defer r.Close()
+-			return readText(r, limit)
++			out, err := readText(r, limit)
++			if err != nil {
++				return nil, wrapDocxInputError(err)
++			}
++			return out, nil
+ 		}
+ 	}
+ 	return nil, nil
  }
  
-+// Exact membership of every visible non-NULL integer in one analyzed column.
-+// Base is the minimum after flipping the type's sign bit for signed keys.
-+// Bit i (least significant first) represents Base + i.
-+type IntegerDomain struct {
-+	Name        string `protobuf:"bytes,1,opt,name=Name,proto3" json:"Name,omitempty"`
-+	Seqnum      uint32 `protobuf:"varint,2,opt,name=Seqnum,proto3" json:"Seqnum,omitempty"`
-+	TypeId      uint32 `protobuf:"varint,3,opt,name=TypeId,proto3" json:"TypeId,omitempty"`
-+	Base        uint64 `protobuf:"fixed64,4,opt,name=Base,proto3" json:"Base,omitempty"`
-+	Span        uint32 `protobuf:"varint,5,opt,name=Span,proto3" json:"Span,omitempty"`
-+	Bitmap      []byte `protobuf:"bytes,6,opt,name=Bitmap,proto3" json:"Bitmap,omitempty"`
-+	NullRows    uint64 `protobuf:"varint,7,opt,name=NullRows,proto3" json:"NullRows,omitempty"`
-+	NonNullRows uint64 `protobuf:"varint,8,opt,name=NonNullRows,proto3" json:"NonNullRows,omitempty"`
++// wrapDocxInputError normalizes non-moerr parse/decompression failures on
++// already-downloaded DOCX bytes into ErrInvalidInput so truncated XML or
++// deflate streams ("unexpected EOF") are not misclassified as transient
++// network read errors by downstream datalink retry logic.
++func wrapDocxInputError(err error) error {
++	if err == nil {
++		return nil
++	}
++	var moErr *moerr.Error
++	if errors.As(err, &moErr) {
++		return err
++	}
++	return moerr.NewInvalidInputNoCtx(err.Error())
 +}
 +
-+func (m *IntegerDomain) Reset()         { *m = IntegerDomain{} }
-+func (m *IntegerDomain) String() string { return proto.CompactTextString(m) }
-+func (*IntegerDomain) ProtoMessage()    {}
-+func (*IntegerDomain) Descriptor() ([]byte, []int) {
-+	return fileDescriptor_a3f8e561c9795adb, []int{7}
-+}
-+func (m *IntegerDomain) XXX_Unmarshal(b []byte) error {
-+	return m.Unmarshal(b)
-+}
-+func (m *IntegerDomain) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-+	if deterministic {
-+		return xxx_messageInfo_IntegerDomain.Marshal(b, m, deterministic)
-+	} else {
-+		b = b[:cap(b)]
-+		n, err := m.MarshalToSizedBuffer(b)
-+		if err != nil {
+ const wordXMLChunkBytes, maxWordXMLMarkupBytes, maxWordXMLDepth = 32 << 10, 4 << 20, 16 << 10
+ 
+ type entityGuard struct {
+@@ -199,7 +219,7 @@ func (g *entityGuard) step(r *bufio.Reader, b byte) (byte, error) {
+ 		g.state = 4
+ 	}
+ 	if g.length++; g.length > 64 {
+-		return 0, moerr.NewInternalErrorNoCtx("invalid XML character entity")
++		return 0, moerr.NewInvalidInputNoCtx("invalid XML character entity")
+ 	}
+ 	return b, nil
+ }
+@@ -291,7 +311,7 @@ func (r *wordXMLInput) ReadByte() (byte, error) {
+ 		q := r.quote
+ 		r.quote = 0
+ 		if r.markupBytes += 48; r.markupBytes > maxWordXMLMarkupBytes {
+-			return 0, moerr.NewInternalErrorNoCtx("word xml markup too large")
++			return 0, moerr.NewInvalidInputNoCtx("word xml markup too large")
+ 		} else if err := validateAttrValue(r.Reader, q); err != nil {
+ 			return 0, err
+ 		}
+@@ -349,7 +369,7 @@ func (r *wordXMLInput) ReadByte() (byte, error) {
+ 		}
+ 	}
+ 	if r.markupBytes++; r.markupBytes > maxWordXMLMarkupBytes {
+-		return 0, moerr.NewInternalErrorNoCtx("word xml markup too large")
++		return 0, moerr.NewInvalidInputNoCtx("word xml markup too large")
+ 	}
+ 	return r.emit(b)
+ }
+@@ -413,7 +433,7 @@ func validateAttrValue(r *bufio.Reader, q byte) error {
+ 	for {
+ 		b, err := r.ReadByte()
+ 		if err == io.EOF {
+-			return moerr.NewInternalErrorNoCtx("unexpected EOF in XML attribute")
++			return moerr.NewInvalidInputNoCtx("unexpected EOF in XML attribute")
+ 		} else if err != nil {
+ 			return err
+ 		}
+@@ -479,9 +499,9 @@ func readText(r io.Reader, limit int) ([]byte, error) {
+ 			frames = append(frames, sp-baseSP)
+ 			depth := len(frames)
+ 			if depth > maxWordXMLDepth {
+-				return nil, moerr.NewInternalErrorNoCtx("word xml nesting too deep")
++				return nil, moerr.NewInvalidInputNoCtx("word xml nesting too deep")
+ 			} else if pinned > maxWordXMLMarkupBytes {
+-				return nil, moerr.NewInternalErrorNoCtx("word xml markup too large")
++				return nil, moerr.NewInvalidInputNoCtx("word xml markup too large")
+ 			}
+ 			if paragraph == 0 && t.Name.Local == "p" {
+ 				paragraph = depth
+@@ -510,7 +530,7 @@ func readText(r io.Reader, limit int) ([]byte, error) {
+ 			sp, frames = sp-frames[depth-1], frames[:depth-1]
+ 		}
+ 		if len(part) > limit-out.Len() {
+-			return nil, moerr.NewInternalErrorNoCtx("Data too long for blob")
++			return nil, moerr.NewDataTruncatedNoCtx("blob", "Data too long for blob")
+ 		}
+ 		out.Write(part)
+ 	}
+```
+
+**File**: `pkg/datalink/pdf/pdf.go` (modified, +34/-5)
+```diff
+@@ -17,6 +17,7 @@ import (
+ 	"bufio"
+ 	"bytes"
+ 	"context"
++	"errors"
+ 	"io"
+ 	"os/exec"
+ 	"strconv"
+@@ -95,7 +96,7 @@ func (t *limitedText) write(s string, limit int) error {
+ 			n = 0
+ 		}
+ 		if len(strings.TrimRightFunc(s, unicode.IsSpace)) > n {
+-			return moerr.NewInternalErrorNoCtx("Data too long for blob")
++			return moerr.NewDataTruncatedNoCtx("blob", "Data too long for blob")
+ 		}
+ 		for n > 0 && !utf8.RuneStart(s[n]) {
+ 			n--
+@@ -118,7 +119,14 @@ func readPages(ctx context.Context, data []byte, limit int) ([]byte, error) {
+ 	var buf limitedText
+ 	pdfr, err := gopdf.NewReader(bytes.NewReader(data), int64(len(data)))
+ 	if err != nil {
+-		return nil, err
++		if ctx != nil && ctx.Err() != nil {
++			return nil, ctx.Err()
++		}
++		var moErr *moerr.Error
++		if errors.As(err, &moErr) {
 +			return nil, err
 +		}
-+		return b[:n], nil
-+	}
-+}
-+func (m *IntegerDomain) XXX_Merge(src proto.Message) {
-+	xxx_messageInfo_IntegerDomain.Merge(m, src)
-+}
-+func (m *IntegerDomain) XXX_Size() int {
-+	return m.ProtoSize()
-+}
-+func (m *IntegerDomain) XXX_DiscardUnknown() {
-+	xxx_messageInfo_IntegerDomain.DiscardUnknown(m)
-+}
-+
-+var xxx_messageInfo_IntegerDomain proto.InternalMessageInfo
-+
-+func (m *IntegerDomain) GetName() string {
-+	if m != nil {
-+		return m.Name
-+	}
-+	return ""
-+}
-+
-+func (m *IntegerDomain) GetSeqnum() uint32 {
-+	if m != nil {
-+		return m.Seqnum
-+	}
-+	return 0
-+}
-+
-+func (m *IntegerDomain) GetTypeId() uint32 {
-+	if m != nil {
-+		return m.TypeId
-+	}
-+	return 0
-+}
-+
-+func (m *IntegerDomain) GetBase() uint64 {
-+	if m != nil {
-+		return m.Base
-+	}
-+	return 0
-+}
-+
-+func (m *IntegerDomain) GetSpan() uint32 {
-+	if m != nil {
-+		return m.Span
-+	}
-+	return 0
-+}
-+
-+func (m *IntegerDomain) GetBitmap() []byte {
-+	if m != nil {
-+		return m.Bitmap
-+	}
-+	return nil
-+}
-+
-+func (m *IntegerDomain) GetNullRows() uint64 {
-+	if m != nil {
-+		return m.NullRows
-+	}
-+	return 0
-+}
-+
-+func (m *IntegerDomain) GetNonNullRows() uint64 {
-+	if m != nil {
-+		return m.NonNullRows
-+	}
-+	return 0
-+}
-+
- type ExactJoinDistribution struct {
- 	Version        uint32                    `protobuf:"varint,1,opt,name=Version,proto3" json:"Version,omitempty"`
- 	TableVersion   uint32                    `protobuf:"varint,2,opt,name=TableVersion,proto3" json:"TableVersion,omitempty"`
- 	PopulationRows uint64                    `protobuf:"varint,3,opt,name=PopulationRows,proto3" json:"PopulationRows,omitempty"`
- 	Columns        []*JoinColumnDistribution `protobuf:"bytes,4,rep,name=Columns,proto3" json:"Columns,omitempty"`
- 	Pairs          []*JoinPairDistribution   `protobuf:"bytes,5,rep,name=Pairs,proto3" json:"Pairs,omitempty"`
-+	// Exclusive ANALYZE snapshot (types.TS), only for integer membership.
-+	IntegerDomainSnapshot []byte `protobuf:"bytes,6,opt,name=IntegerDomainSnapshot,proto3" json:"IntegerDomainSnapshot,omitempty"`
-+	// Independent of frequency admission and ordinary row sampling.
-+	IntegerDomains []*IntegerDomain `protobuf:"bytes,7,rep,name=IntegerDomains,proto3" json:"IntegerDomains,omitempty"`
- }
++		return nil, moerr.NewInvalidInputNoCtx(err.Error())
+ 	}
  
- func (m *ExactJoinDistribution) Reset()         { *m = ExactJoinDistribution{} }
- func (m *ExactJoinDistribution) String() string { return proto.CompactTextString(m) }
- func (*ExactJoinDistribution) ProtoMessage()    {}
- func (*ExactJoinDistribution) Descriptor() ([]byte, []int) {
--	return fileDescriptor_a3f8e561c9795adb, []int{7}
-+	return fileDescriptor_a3f8e561c9795adb, []int{8}
- }
- func (m *ExactJoinDistribution) XXX_Unmarshal(b []byte) error {
- 	return m.Unmarshal(b)
-@@ -748,6 +855,20 @@ func (m *ExactJoinDistribution) GetPairs() []*JoinPairDistribution {
- 	return nil
- }
- 
-+func (m *ExactJoinDistribution) GetIntegerDomainSnapshot() []byte {
-+	if m != nil {
-+		return m.IntegerDomainSnapshot
-+	}
-+	return nil
-+}
-+
-+func (m *ExactJoinDistribution) GetIntegerDomains() []*IntegerDomain {
-+	if m != nil {
-+		return m.IntegerDomains
-+	}
-+	return nil
-+}
-+
- type StatsInfo struct {
- 	NdvMap               map[string]float64                `protobuf:"bytes,1,rep,name=NdvMap,proto3" json:"NdvMap,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protob
-```
-
-**File**: `pkg/sql/colexec/group/exec2.go` (modified, +49/-7)
-```diff
-@@ -31,6 +31,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
- 	"github.com/matrixorigin/matrixone/pkg/sql/colexec/aggexec"
- 	"github.com/matrixorigin/matrixone/pkg/sql/colexec/hashbuild"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec/hashjoin"
- 	"github.com/matrixorigin/matrixone/pkg/sql/colexec/shuffle"
- 	"github.com/matrixorigin/matrixone/pkg/vm"
- 	"github.com/matrixorigin/matrixone/pkg/vm/process"
-@@ -439,6 +440,24 @@ func GetKeyWidth(id types.T, width0 int32, nullable bool) (width int) {
- 	return width
- }
- 
-+// Only a directly consuming MIN/MAX can admit probe keys in its own
-+// insert preview. Recheck eligibility after each flush.
-+func (group *Group) nextInput(proc *process.Process) (vm.CallResult, *hashjoin.ExtremumProbe, error) {
-+	child := group.GetChildren(0)
-+	if j, ok := child.(*hashjoin.HashJoin); ok && group.ctr.mtyp == H8 && !group.ctr.keyNullable &&
-+		!group.ctr.isSpilling() && len(group.ctr.spillBkts) == 0 &&
-+		group.membership == nil && len(group.GroupBy) == 1 &&
-+		len(group.GroupByHashKey) == 0 && !group.ProducesGroupingSets() && len(group.Aggs) == 1 {
-+		a := &group.Aggs[0]
-+		if (a.GetAggID() == aggexec.AggIdOfMin || a.GetAggID() == aggexec.AggIdOfMax) && !a.IsDistinct() &&
-+			len(a.GetExtraConfig()) == 0 && len(a.GetArgExpressions()) == 1 {
-+			return j.CallForExtremum(proc, group.OpAnalyzer, group.GroupBy[0], a.GetArgExpressions()[0])
+ 	npage := pdfr.NumPage()
+@@ -158,10 +166,16 @@ func GetPlainTextLimited(ctx context.Context, data []byte, limit int) ([]byte, e
+ 	cmd.Stdin = bytes.NewReader(data)
+ 	stdout, err := cmd.StdoutPipe()
+ 	if err != nil {
+-		return nil, err
++		if parentCtx.Err() != nil {
++			return nil, parentCtx.Err()
 +		}
-+	}
-+	r, err := vm.ChildrenCall(child, proc, group.OpAnalyzer)
-+	return r, nil, err
-+}
-+
- // main entry of the group operator.
- func (group *Group) Call(
- 	proc *process.Process,
-@@ -468,15 +487,18 @@ func (group *Group) Call(
- 
- 		// receive all data, loop till exhuasted.
- 		for !group.ctr.inputDone {
--			var r vm.CallResult
--			r, err = vm.ChildrenCall(group.GetChildren(0), proc, group.OpAnalyzer)
-+			r, probe, err := group.nextInput(proc)
- 			if err != nil {
- 				return vm.CancelResult, err
- 			}
- 			if r.Status == vm.ExecYield {
- 				return r, nil
- 			}
- 
-+			if probe != nil {
-+				r.Batch = probe.Input
-+			}
-+
- 			// all handled, going to eval mode.
- 			//
- 			// XXX: Note that this test, r.Batch == nil is treated as ExecStop.
-@@ -491,7 +513,6 @@ func (group *Group) Call(
- 				group.ctr.inputDone = true
- 			}
- 
--			// empty batch, skip.
- 			if r.Batch == nil || r.Batch.IsEmpty() {
- 				continue
- 			}
-@@ -517,7 +538,7 @@ func (group *Group) Call(
- 					continue
- 				}
- 			}
--			needSpill, err = group.buildOneBatch(proc, input)
-+			needSpill, err = group.buildInput(proc, input, probe)
- 			if err != nil {
- 				return vm.CancelResult, err
- 			}
-@@ -662,6 +683,10 @@ func (ctr *container) previewGroups(start, count int, keys []*vector.Vector, has
++		return nil, moerr.NewInternalErrorf(parentCtx, "error executing pdftotext binary: %v", err)
+ 	}
+ 	if err := cmd.Start(); err != nil {
+-		return nil, err
++		if parentCtx.Err() != nil {
++			return nil, parentCtx.Err()
++		}
++		return nil, moerr.NewInternalErrorf(parentCtx, "error executing pdftotext binary: %v", err)
+ 	}
+ 	out, err := readTSV(stdout, limit)
+ 	if err != nil {
+@@ -178,11 +192,26 @@ func GetPlainTextLimited(ctx context.Context, data []byte, limit int) ([]byte, e
+ 		if parentCtx.Err() != nil {
+ 			return nil, parentCtx.Err()
+ 		}
++		var exitErr *exec.ExitError
++		if errors.As(waitErr, &exitErr) && isPdftotextInputError(exitErr) {
++			return nil, moerr.NewInvalidInputf(parentCtx, "error executing pdftotext binary: %v", waitErr)
++		}
+ 		return nil, moerr.NewInternalErrorf(parentCtx, "error executing pdftotext binary: %v", waitErr)
+ 	}
+ 	return out, nil
  }
  
- func (group *Group) buildOneBatch(proc *process.Process, bat *batch.Batch) (bool, error) {
-+	return group.buildInput(proc, bat, nil)
++func isPdftotextInputError(exitErr *exec.ExitError) bool {
++	if exitErr == nil {
++		return false
++	}
++	code := exitErr.ExitCode()
++	if code > 0 && code < 126 {
++		return true
++	}
++	return isPdftotextCrashSignal(exitErr.ProcessState)
 +}
 +
-+func (group *Group) buildInput(proc *process.Process, bat *batch.Batch, probe *hashjoin.ExtremumProbe) (bool, error) {
- 	var err error
- 	inputRowBase := group.ctr.inputRowCount
- 	if group.hasGroupConcat() && bat != nil && bat.RowCount() > 0 {
-@@ -742,6 +767,7 @@ func (group *Group) buildOneBatch(proc *process.Process, bat *batch.Batch) (bool
- 		// here is a strange loop.   our hash table exposed something called
- 		// hashmap.UnitLimit -- which limits per iteration insert mini batch size.
- 		count := bat.RowCount()
-+		accepted := count
- 		var hashes []uint64
- 		if group.NumChildren() == 1 {
- 			if child, ok := group.GetChildren(0).(*shuffle.Shuffle); ok {
-@@ -784,6 +810,7 @@ func (group *Group) buildOneBatch(proc *process.Process, bat *batch.Batch) (bool
- 						hashBytesBefore = group.ctr.hr.Hash.Size()
- 					}
- 				}
-+				missed := 0
- 				if err == nil {
- 					hashKeyVecs := group.ctr.hashKeyVectors(
- 						group.ctr.groupByEvaluate.Vec)
-@@ -792,7 +819,12 @@ func (group *Group) buildOneBatch(proc *process.Process, bat *batch.Batch) (bool
- 						preview, compact, err = group.ctr.previewCompactGroups(hashKeyVecs, i, n)
- 					}
- 					if err == nil && !compact {
--						err = group.ctr.previewGroups(i, n, hashKeyVecs, hashes)
-+						if probe != nil {
-+							hr := &group.ctr.hr
-+							missed, err = probe.Preview(hr.TxnItr, i, n, hashKeyVecs, hr.Hash.GroupCount(), &hr.insertPlan)
-+						} else {
-+							err = group.ctr.previewGroups(i, n, hashKeyVecs, hashes)
-+						}
- 						if err == nil {
- 							preview.values = group.ctr.hr.insertPlan.Values()
- 							preview.inserted = group.ctr.hr.insertPlan.Inserted()
-@@ -896,6 +928,7 @@ func (group *Group) buildOneBatch(proc *process.Process, bat *batch.Batch) (bool
- 						if group.membership != nil {
- 							group.observeMembership(i, aggregateGroups)
- 						}
-+						accepted -= missed
- 						if preview.existingOnly {
- 							compactHitRows += int64(n)
- 						} else {
-@@ -946,7 +979,16 @@ func (group *Group) buildOneBatch(proc *process.Process, bat *batch.Batch) (bool
- 		// Spill replay may split one logical batch into dozens of tiny
- 		// records. Use the existing chunk check between normal-sized
+ func readTSV(r io.Reader, limit int) ([]byte, error) {
+ 	scanner := bufio.NewScanner(r)
+ 	scanner.Buffer(nil, limit+bufio.MaxScanTokenSize)
+@@ -192,7 +221,7 @@ func readTSV(r io.Reader, limit int) ([]byte, error) {
+ 	for scanner.Scan() {
+ 		fields := bytes.Fields(scanner.Bytes())
+ 		if len(fields) < 11 {
+-			return nil, moerr.NewInternalErrorNoCtx("invalid pdftotext row")
++			return nil, moerr.NewInvalidInputNoCtx("invalid pdftotext row")
+ 		}
+ 		n, err := strconv.Atoi(string(fields[1]))
+ 		if err != nil {
 ```
 
-**File**: `pkg/sql/colexec/group/resident_extremum_test.go` (added, +187/-0)
+**File**: `pkg/datalink/pdf/pdf_test.go` (modified, +24/-0)
 ```diff
-@@ -0,0 +1,187 @@
+@@ -253,4 +253,28 @@ func TestGetPlainTextLimitedCancelPartialRow(t *testing.T) {
+ 	}
+ 	_, err = GetPlainTextLimited(t.Context(), []byte("%PDF-1.4"), 4)
+ 	require.ErrorContains(t, err, "Data too long for blob")
++	require.True(t, moerr.IsMoErrCode(err, moerr.ErrDataTruncated), "%v", err)
++}
++
++func TestGetPlainTextLimitedPdfToTextExitCodeClassification(t *testing.T) {
++	defer reset(PDFTOTEXT_EXISTS)
++	PDFTOTEXT_EXISTS = true
++	origCmd := pdftotext_command
++	t.Cleanup(func() { pdftotext_command = origCmd })
++
++	// Non-zero Poppler exit code (e.g. exit 1 / 99) -> deterministic ErrInvalidInput.
++	pdftotext_command = func(ctx context.Context) *exec.Cmd {
++		return exec.CommandContext(ctx, "sh", "-c", "exit 1")
++	}
++	_, err := GetPlainTextLimited(t.Context(), []byte("%PDF-1.4"), 64)
++	require.Error(t, err)
++	require.True(t, moerr.IsMoErrCode(err, moerr.ErrInvalidInput), "expected ErrInvalidInput for exit 1, got %v", err)
++
++	// Loader/missing binary exit code (127) -> retryable ErrInternal.
++	pdftotext_command = func(ctx context.Context) *exec.Cmd {
++		return exec.CommandContext(ctx, "sh", "-c", "exit 127")
++	}
++	_, err = GetPlainTextLimited(t.Context(), []byte("%PDF-1.4"), 64)
++	require.Error(t, err)
++	require.True(t, moerr.IsMoErrCode(err, moerr.ErrInternal), "expected ErrInternal for exit 127, got %v", err)
+ }
+```
+
+**File**: `pkg/datalink/pdf/signal_other.go` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
 +// Copyright 2026 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -3491,460 +2753,1061 @@ preaggregation. Require the for
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package group
++//go:build !unix
 +
-+import (
-+	"testing"
++package pdf
 +
-+	"github.com/matrixorigin/matrixone/pkg/common/hashmap"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++import "os"
++
++func isPdftotextCrashSignal(*os.ProcessState) bool {
++	return false
++}
+```
+
+---
+
+### Incident Patch 2: `46719cdc` (2027-01-01)
+**Commit Message**: fix(gc): restore retained PITR ownership history (#36644)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+Fixes #36390.
+
+## What this PR does / why we need it:
+
+An appendable `mo_tables` object may receive rows between the
+checkpoints that report its creation and retirement. Processing object
+events alone can miss a DROP. After restart, GC may then select data
+still protected by PITR.
+
+- Use the checkpoint kind to derive the last included timestamp. A
+global ending at `G` covers through `G.Prev()`. An incremental,
+compacted or backup checkpoint includes its end. Keep the physical
+checkpoint marker unchanged. GC persists the inclusive cut in its window
+and catalog pair, so cold replay can process a DROP at `G` even after
+the global has gone. A protected checkpoint stops the scan before a
+later eligible one can advance the watermark.
+- Apply catalog rows through the checkpoint boundary. Persist references
+to objects with later commits. Defer a future delete until it is due. A
+missing target for a due incremental delete fails the scan and leaves
+the 
+
+**File**: `pkg/backup/backup_test.go` (modified, +38/-0)
+```diff
+@@ -1032,6 +1032,7 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 
+ 	var sourceGlobalLSN uint64
+ 	var sourceGlobalEnd types.TS
++	allowScan := func(*checkpoint.CheckpointEntry) bool { return true }
+ 	const udfSource = "def f(ctx): return 1"
+ 	digest := udf.PythonInlineArtifactDigest("f", udfSource)
+ 	artifact := path.Join(udf.PythonArtifactDirectory, "7", digest)
+@@ -1076,6 +1077,15 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 				require.NoError(t, rel.Append(ctx, rows))
+ 				require.NoError(t, txn.Commit(ctx))
+ 			}()
++			// Leave disk GC one incremental behind the global checkpoint at the
++			// backup cut. Restore must carry the remaining checkpoint scan inputs.
++			if offset == 0 {
++				require.NoError(t, source.DB.ForceCheckpoint(ctx, source.TxnMgr.Now()))
++				cleaner := source.DiskCleaner.GetCleaner()
++				cleaner.EnableGC()
++				require.NoError(t, cleaner.Process(ctx, allowScan))
++				require.NotNil(t, cleaner.GetScanWaterMark())
++			}
+ 		}
+ 		require.NoError(t, source.ForceGlobalCheckpoint(ctx, source.TxnMgr.Now(), time.Second))
+ 		global := source.BGCheckpointRunner.MaxGlobalCheckpoint()
+@@ -1097,6 +1107,7 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 		locations := []string{backupTime.Format(time.DateTime), globalBackup}
+ 		seen := make(map[string]bool)
+ 		compacted := source.BGCheckpointRunner.GetCompacted()
++		require.Nil(t, compacted)
+ 		for _, entry := range source.BGCheckpointRunner.GetAllCheckpointsForBackup(compacted) {
+ 			name := entry.GetLocation().Name().String()
+ 			if !seen[name] {
+@@ -1125,6 +1136,14 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 		require.NoError(t, err)
+ 		manifestRows, err := fromCsvBytes(manifest)
+ 		require.NoError(t, err)
++		incrementals := source.BGCheckpointRunner.GetAllIncrementalCheckpoints()
++		require.GreaterOrEqual(t, len(incrementals), 2)
++		for _, entry := range incrementals {
++			name := entry.GetLocation().Name().String()
++			checksum, err := checksumFile(ctx, opts.Fs, name)
++			require.NoError(t, err)
++			require.Equal(t, fmt.Sprintf("%x", checksum), csvFieldForPath(t, manifestRows, name, 2))
++		}
+ 		for name, value := range pythonObjects {
+ 			checksum, err := checksumFile(ctx, opts.Fs, name)
+ 			require.NoError(t, err)
+@@ -1156,6 +1175,16 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 		require.Equal(t, value, string(got))
+ 	}
+ 	restored.BindSchema(schema)
++	// The inherited GC window is ahead of its catalog pair. Recover the
++	// catalog in memory, then publish a newer global before GC can scan.
++	checkReplay := func() {
++		t.Helper()
++		cleaner := restored.DiskCleaner.GetCleaner()
++		require.NoError(t, cleaner.Replay(ctx))
++		require.NotNil(t, cleaner.GetScanWaterMark())
++		require.Equal(t, sourceGlobalEnd.Prev(), cleaner.GetScanWaterMark().GetEnd())
++	}
++	checkReplay()
+ 	require.NoError(t, restored.ForceGlobalCheckpoint(ctx, restored.TxnMgr.Now(), time.Second))
+ 	global := restored.BGCheckpointRunner.MaxGlobalCheckpoint()
+ 	predecessor := restored.BGCheckpointRunner.MaxIncrementalCheckpoint()
+@@ -1226,6 +1255,15 @@ func TestBackupRestoreGlobalCheckpointWithFreshWAL(t *testing.T) {
+ 	require.Equal(t, globalEnd, incremental.GetStart())
+ 	require.Equal(t, incrementalEnd, incremental.GetEnd())
+ 	require.Equal(t, incrementalLSN, incremental.LSN())
++
++	// Cold replay must stop at the inherited cut, even with a newer global
++	// available. Only a successful scan may advance it to the latest ICKP.
++	checkReplay()
++	cleaner := restored.DiskCleaner.GetCleaner()
++	cleaner.EnableGC()
++	require.NoError(t, cleaner.Process(ctx, allowScan))
++	require.Equal(t, incrementalEnd, cleaner.GetScanWaterMark().GetEnd())
++	require.NotNil(t, cleaner.GetCheckpointGCWaterMark())
+ 	txn, rel := restored.GetRelation()
+ 	readComplete := false
+ 	defer func() {
+```
+
+**File**: `pkg/backup/catalog_history.go` (modified, +162/-0)
+```diff
+@@ -26,13 +26,175 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+ 	"github.com/matrixorigin/matrixone/pkg/fileservice"
++	"github.com/matrixorigin/matrixone/pkg/objectio"
+ 	"github.com/matrixorigin/matrixone/pkg/objectio/ioutil"
+ 	"github.com/matrixorigin/matrixone/pkg/util/executor"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/checkpoint"
++	gc "github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/gc/v3"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logtail"
+ )
+ 
++type backupCheckpoints struct {
++	entries     []*checkpoint.CheckpointEntry
++	compacted   *checkpoint.CheckpointEntry
++	rootThrough types.TS
++}
++
++func readBackupCheckpoints(
++	ctx context.Context, sid string, dst fileservice.FileService, copied []*taeFile,
++) (backupCheckpoints, error) {
++	var replay backupCheckpoints
++	metas := make([]ioutil.TSRangeFile, 0, len(copied))
++	for _, file := range copied {
++		meta := ioutil.DecodeCKPMetaName(path.Base(file.path))
++		if meta.IsMetadataFile() || meta.IsCompactExt() {
++			metas = append(metas, meta)
++		}
++	}
++	slices.SortFunc(metas, func(a, b ioutil.TSRangeFile) int {
++		return a.GetEnd().Compare(b.GetEnd())
++	})
++	seen := make(map[string]struct{})
++	for _, meta := range metas {
++		entries, err := checkpoint.ReadEntriesFromMeta(
++			ctx, sid, ioutil.GetCheckpointDir(), meta.GetName(), 0, nil, engine.CheckpointAllocator, dst,
++		)
++		if err != nil {
++			return backupCheckpoints{}, err
++		}
++		if meta.IsCompactExt() {
++			found := false
++			for _, entry := range entries {
++				entryEnd := entry.GetEnd()
++				if !entry.IsFinished() || !entry.IsCompact() || !entryEnd.EQ(meta.GetEnd()) {
++					continue
++				}
++				found = true
++				// Metadata is ordered by end timestamp.
++				replay.compacted = entry
++				break
++			}
++			if !found {
++				return backupCheckpoints{}, moerr.NewInternalErrorf(ctx, "missing compacted checkpoint in %s", meta.GetName())
++			}
++			continue
++		}
++		for _, entry := range entries {
++			if !entry.IsFinished() {
++				continue
++			}
++			// Only the full checkpoint's own metadata establishes the cut.
++			// Later files can also mention older globals. The first ICKP
++			// starts at zero, but unlike a global it includes its end.
++			if start, end := entry.GetStart(), entry.GetEnd(); meta.RangeEqual(&start, &end) && start.IsEmpty() {
++				replay.rootThrough = entry.GetInclusiveEnd()
++			}
++			if !entry.IsIncremental() && !entry.IsBackup() {
++				continue
++			}
++			loc := entry.GetLocation()
++			if loc.IsEmpty() {
++				return backupCheckpoints{}, moerr.NewInternalError(ctx, "missing checkpoint location for GC replay")
++			}
++			key := loc.Name().String()
++			if _, ok := seen[key]; ok {
++				continue
++			}
++			seen[key] = struct{}{}
++			replay.entries = append(replay.entries, entry)
++		}
++	}
++	if replay.compacted != nil {
++		if end := replay.compacted.GetInclusiveEnd(); end.GT(&replay.rootThrough) {
++			replay.rootThrough = end
++		}
++	}
++	slices.SortFunc(replay.entries, func(a, b *checkpoint.CheckpointEntry) int {
++		aEnd, bEnd := a.GetEnd(), b.GetEnd()
++		if cmp := aEnd.Compare(&bEnd); cmp != 0 {
++			return cmp
++		}
++		aStart, bStart := a.GetStart(), b.GetStart()
++		return aStart.Compare(&bStart)
++	})
++	return replay, nil
++}
++
++func pendingCatalogLocations(
++	ctx context.Context, fs fileservice.FileService, catalog gc.CatalogFiles, files []*taeFile,
++) ([]objectio.Location, error) {
++	if catalog.Snapshot.GetName() == "" {
++		return nil, nil
++	}
++	for _, meta := range []ioutil.TSRangeFile{catalog.Snapshot, catalog.Account} {
++		name := meta.GetGCFullName()
++		if !slices.ContainsFunc(files, func(file *taeFile) bool { return file.path == name }) {
++			return nil, moerr.NewInternalErrorf(ctx, "missing GC catalog metadata %s", name)
++		}
++	}
++	return logtail.LoadPendingCatalogLocations(ctx, catalog.Snapshot.GetGCFullName(), fs)
++}
++
++func (checkpoints backupCheckpoints) addReplayFiles(
++	ctx context.Context, src, dst fileservice.FileService,
++	catalog gc.CatalogFiles, gcFiles []*taeFile, files logtail.BackupFiles,
++) error {
++	through := *catalog.Snapshot.GetEnd()
++	baseline := through
++	var compactedEnd types.TS
++	if checkpoints.compacted != nil {
++		compactedEnd = checkpoints.compacted.GetEnd()
++	}
++	if checkpoints.rootThrough.GT(&baseline) {
++		baseline = checkpoints.rootThrough
++	}
++	if err := catalog.ValidateHistory(ctx, baseline, checkpoints.entries); err != nil {
++		return err
++	}
++	pending, err := pendingCatalogLocations(ctx, dst, catalog, gcFiles)
++	if err != nil {
++		return err
++	}
++	for _, loc := range pending {
++		files.Require(loc)
++	}
++
++	if compactedEnd.GT(&through) {
++		loc := checkpoints.compacted.GetLocation()
++		if loc.IsEmpty() {
++			return moerr.NewInternalError(ctx, "missing compacted checkpoint location for GC replay")
++		}
++		if err := logtail.VisitGCBackupFiles(
++			ctx, src, loc, checkpoints.compacted.GetVersion(), l
+```
+
+**File**: `pkg/backup/tae.go` (modified, +84/-53)
+```diff
+@@ -439,7 +439,7 @@ func execBackup(
+ 	// Pin the metadata and copy the exact predecessor's history before the
+ 	// potentially long data copy. These root-level index objects are not part
+ 	// of LoadCheckpointEntriesFromKey or the ckp directory itself.
+-	checkpointMetaFiles, minTs, err := copyFiles.copyCheckpointDir(ctx, sid, srcFs, dstFs, "ckp", start, files)
++	checkpointMetaFiles, _, err := copyFiles.copyCheckpointDir(ctx, sid, srcFs, dstFs, "ckp", start, files)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -449,6 +449,10 @@ func execBackup(
+ 	if err != nil {
+ 		return err
+ 	}
++	checkpoints, err := readBackupCheckpoints(ctx, sid, dstFs, checkpointMetaFiles)
++	if err != nil {
++		return err
++	}
+ 
+ 	if pitr != nil {
+ 		if err := addPITRPrefix(ctx, sid, dstFs, checkpointMetaFiles, pitr, start); err != nil {
+@@ -458,6 +462,13 @@ func execBackup(
+ 			return err
+ 		}
+ 	}
++	gcFiles, catalog, err := copyFiles.copyGCDir(ctx, srcFs, dstFs, "gc", start, checkpoints.rootThrough)
++	if err != nil {
++		return err
++	}
++	if err = checkpoints.addReplayFiles(ctx, srcFs, dstFs, catalog, gcFiles, logtail.BackupFiles(files)); err != nil {
++		return err
++	}
+ 	dstHave, err := loadLocalResumeObjects(ctx, dstFs, files, globalIndex)
+ 	if err != nil {
+ 		return err
+@@ -481,13 +492,8 @@ func execBackup(
+ 		return err
+ 	}
+ 	taeFileList = append(taeFileList, artifactFiles...)
+-	// copy gc meta
+-	sizeList, err := copyFiles.copyGCDir(ctx, srcFs, dstFs, "gc", start, minTs)
+-	if err != nil {
+-		return err
+-	}
+ 	copyDuration += time.Since(startTime)
+-	taeFileList = append(taeFileList, sizeList...)
++	taeFileList = append(taeFileList, gcFiles...)
+ 	startTime = time.Now()
+ 	if trimString != "" {
+ 		cnLocation, err := objectio.StringToLocation(cnLoc)
+@@ -892,71 +898,48 @@ func CopyGCDir(
+ 	dir string,
+ 	backup, min types.TS,
+ ) ([]*taeFile, error) {
+-	return (backupFileCopier{}).copyGCDir(ctx, srcFs, dstFs, dir, backup, min)
++	files, _, err := (backupFileCopier{}).copyGCDir(ctx, srcFs, dstFs, dir, backup, min)
++	return files, err
+ }
+ 
+ func (c backupFileCopier) copyGCDir(
+ 	ctx context.Context,
+ 	srcFs, dstFs fileservice.FileService,
+ 	dir string,
+ 	backup, min types.TS,
+-) ([]*taeFile, error) {
++) ([]*taeFile, gc.CatalogFiles, error) {
+ 	var checksum []byte
++	var catalog gc.CatalogFiles
+ 
+ 	metaFiles, files, err := listBackupMetaFiles(ctx, srcFs, dir, backup)
+ 	if err != nil {
+-		return nil, err
++		return nil, gc.CatalogFiles{}, err
+ 	}
+ 	taeFiles := make([]*taeFile, 0, len(files))
+-	copyFiles := make([]ioutil.TSRangeFile, 0)
++	var copyFiles []ioutil.TSRangeFile
++	var scanned gc.WindowRange
++	var hasWindow bool
+ 	for _, metaFile := range metaFiles {
+-		if metaFile.IsAcctExt() || metaFile.IsSnapshotExt() {
+-			file, err := c.copyMetaFile(ctx, srcFs, dstFs, dir, backup, files[metaFile.GetIdx()])
+-			if err != nil {
+-				return nil, err
+-			}
+-			taeFiles = append(taeFiles, file)
+-			continue
+-		}
+ 		if !metaFile.IsCKPFile() && !metaFile.IsFullGCExt() {
+ 			continue
+ 		}
++		hasWindow = true
+ 		window := gc.NewGCWindow(engine.DebugAllocator, srcFs)
+-		err = window.ReadTable(ctx, metaFile.GetGCFullName(), srcFs)
+-		if err != nil {
+-			return nil, err
++		if err := window.ReadTable(ctx, metaFile.GetGCFullName(), srcFs); err != nil {
++			return nil, gc.CatalogFiles{}, err
+ 		}
+-		defer window.Close()
+-		objects := window.GetObjectStats()
+-		filesList := make([]*taeFile, 0)
+-		needCopy := true
+-		for _, object := range objects {
+-			objectName := object.ObjectName().String()
+-			checksum, err = c.copyFileWithRetry(ctx, srcFs, dstFs, objectName, "")
+-			if err != nil {
+-				if !moerr.IsMoErrCode(err, moerr.ErrFileNotFound) {
+-					return nil, err
+-				}
+-				logutil.Warnf("[Backup] copy file %v failed", objectName)
+-				needCopy = false
+-				break
+-			}
+-			entry, err := dstFs.StatFile(ctx, objectName)
+-			if err != nil {
+-				return nil, err
+-			}
+-			filesList = append(filesList, &taeFile{
+-				path:     objectName,
+-				size:     entry.Size,
+-				checksum: checksum,
+-				needCopy: true,
+-				ts:       backup,
+-			})
++		windowRange := window.Range()
++		filesList, needCopy, err := c.copyGCWindowObjects(ctx, srcFs, dstFs, window.GetObjectStats(), backup)
++		window.Close()
++		if err != nil {
++			return nil, gc.CatalogFiles{}, err
+ 		}
+-		if needCopy {
+-			copyFiles = append(copyFiles, metaFile)
+-			taeFiles = append(taeFiles, filesList...)
++		if !needCopy {
++			continue
+ 		}
++		scanned.Merge(windowRange)
++		copyFiles = append(copyFiles, metaFile)
++		taeFiles = append(taeFiles, filesList...)
+ 	}
+ 
+ 	for i, metaFile := range copyFiles {
+@@ -972,7 +955,7 @@ func (c backupFileCopier) copyGCDir(
+ 		}
+ 		checksum, err = c.copyFileWithRetry(ctx, srcFs, dstFs, metaFile.GetName(), dir, name)
+ 		if err != nil {
+-			return nil, err
++			return nil, gc.CatalogFiles{}, err
+ 		}
+ 		taeFiles = append(taeFiles, &taeFile{
+ 			path:     dir + string(os.PathSeparator) + name,
+@@ -982,7 +965,55 @@ func (c backupFileCopier) copyGCDir(
+ 			ts:       backup,
+ 		})
+ 	}
+-	return taeFile
+```
+
+**File**: `pkg/backup/tae_gc_test.go` (modified, +282/-0)
+```diff
+@@ -17,9 +17,11 @@ package backup
+ import (
+ 	"context"
+ 	"errors"
++	"path"
+ 	"strconv"
+ 	"testing"
+ 
++	"github.com/matrixorigin/matrixone/pkg/catalog"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/container/batch"
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+@@ -28,7 +30,10 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/objectio"
+ 	"github.com/matrixorigin/matrixone/pkg/objectio/ioutil"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/engine"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/ckputil"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/checkpoint"
+ 	gc "github.com/matrixorigin/matrixone/pkg/vm/engine/tae/db/gc/v3"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine/tae/logtail"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -152,6 +157,283 @@ func TestCopyGCDirPropagatesObjectCopyFailure(t *testing.T) {
+ 	}
+ }
+ 
++func TestBackupRetainsCompactedCatalogForRebuild(t *testing.T) {
++	ctx := t.Context()
++	fs := newBackupMemoryFS(t, "compacted")
++	defer fs.Close(context.Background())
++	end := types.BuildTS(30, 0)
++	name := path.Clean(ioutil.EncodeCompactCKPMetadataFullName(types.TS{}, end))
++	mp := engine.CheckpointAllocator
++	bat := ckputil.NewObjectListBatch(mp)
++	defer bat.Clean(mp)
++	packer := types.NewPacker()
++	defer packer.Close()
++	segment := objectio.NewSegmentid()
++	add := func(kind int8, appendable, retired bool) string {
++		t.Helper()
++		id := *objectio.BuildObjectName(segment, uint16(bat.Vecs[0].Length())).ObjectId()
++		stats := objectio.NewObjectStatsWithObjectID(&id, appendable, false, false)
++		require.NoError(t, objectio.SetObjectStatsBlkCnt(stats, 1))
++		packer.Reset()
++		ckputil.EncodeCluser(packer, catalog.MO_TABLES_ID, kind, &id, false)
++		var drop types.TS
++		if retired {
++			drop = types.BuildTS(28, 0)
++		}
++		for i, value := range []any{uint32(0), uint64(catalog.MO_CATALOG_ID), uint64(catalog.MO_TABLES_ID),
++			kind, stats[:], types.BuildTS(1, 0), drop, packer.Bytes()} {
++			require.NoError(t, vector.AppendAny(bat.Vecs[i], value, false, mp))
++		}
++		return stats.ObjectName().String()
++	}
++	appendable := add(ckputil.ObjectType_Data, true, true)
++	retired := add(ckputil.ObjectType_Data, false, true)
++	liveMask := add(ckputil.ObjectType_Tombstone, false, false)
++	retiredMask := add(ckputil.ObjectType_Tombstone, false, true)
++	bat.SetRowCount(4)
++	sinker := ckputil.NewDataSinker(mp, fs)
++	defer sinker.Close()
++	require.NoError(t, sinker.Write(ctx, bat))
++	data := logtail.NewCheckpointDataWithSinker(sinker, mp)
++	index, _, err := data.Sync(ctx, fs)
++	require.NoError(t, err)
++	writeBackupCheckpointMetadata(t, fs, types.TS{}, end, index, checkpoint.ET_Compacted)
++	checkpoints, err := readBackupCheckpoints(ctx, "", fs, []*taeFile{{path: name}})
++	require.NoError(t, err)
++	// A crash before the first account file must leave backup dependent on
++	// checkpoint history alone. The orphan is neither read nor copied.
++	dst := newBackupMemoryFS(t, "gc-rebuild")
++	defer dst.Close(context.Background())
++	snapshot := ioutil.MakeGCFullName(ioutil.EncodeSnapshotMetadataName(types.TS{}, end))
++	require.NoError(t, writeFile(ctx, fs, snapshot, []byte("unpublished")))
++	gcFiles, catalogState, err := (backupFileCopier{}).copyGCDir(ctx, fs, dst, "gc", end, types.TS{})
++	require.NoError(t, err)
++	require.Empty(t, gcFiles)
++	files := logtail.BackupFiles{}
++	require.ErrorContains(t, (backupCheckpoints{}).addReplayFiles(ctx, fs, dst, catalogState, gcFiles, files), "incomplete GC catalog history")
++	require.Empty(t, files)
++	require.NoError(t, checkpoints.addReplayFiles(ctx, fs, dst, catalogState, gcFiles, files))
++	for _, key := range []string{index.Name().String(), appendable, retired, liveMask} {
++		require.Contains(t, files, key)
++		require.True(t, files[key].NeedCopy)
++	}
++	require.NotContains(t, files, retiredMask)
++
++	// An incremental suffix needs only appendable mo_tables data. The global
++	// checkpoint remains the normal restore root and does not supply this suffix.
++	globalEnd := types.BuildTS(10, 0)
++	global := path.Clean(ioutil.EncodeCKPMetadataFullName(types.TS{}, globalEnd))
++	incremental := path.Clean(ioutil.EncodeCKPMetadataFullName(globalEnd, end))
++	writeBackupCheckpointMetadata(t, fs, types.TS{}, globalEnd, index, checkpoint.ET_Global)
++	writeBackupCheckpointMetadata(t, fs, globalEnd, end, index, checkpoint.ET_Incremental)
++	checkpoints, err = readBackupCheckpoints(ctx, "", fs, []*taeFile{{path: global}, {path: incremental}})
++	require.NoError(t, err)
++	gap := backupCheckpoints{rootThrough: checkpoints.rootThrough, entries: []*checkpoint.CheckpointEntry{
++		checkpoint.NewCheckpointEntry("", globalEnd.Next(), end, checkpoint.ET_Incremental),
++	}}
++	require.ErrorContains(t, gap.addReplayFiles(ctx, fs, dst, gc.CatalogFiles{}, nil, nil), "GC catalog history gap")
++	files = logtail.BackupFiles{}
++	require.NoError(t, checkpoints.addReplayFiles(ctx, fs, fs, gc.CatalogFiles{}, nil, files))
++	require.Contains(t, files, app
+```
+
+**File**: `pkg/objectio/read_sub_block_test.go` (modified, +74/-0)
+```diff
+@@ -22,8 +22,12 @@ import (
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
 +	"github.com/matrixorigin/matrixone/pkg/container/batch"
 +	"github.com/matrixorigin/matrixone/pkg/container/types"
 +	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec/aggexec"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec/hashbuild"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec/hashjoin"
-+	"github.com/matrixorigin/matrixone/pkg/testutil"
-+	"github.com/matrixorigin/matrixone/pkg/vm"
-+	"github.com/matrixorigin/matrixone/pkg/vm/message"
-+	"github.com/stretchr/testify/require"
-+)
+ 	"github.com/matrixorigin/matrixone/pkg/fileservice"
+ 	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
++	"github.com/matrixorigin/matrixone/pkg/util/toml"
+ )
+ 
+ // failingReadFS fails its read number failAt, counted from 0, after that read has
+@@ -111,3 +115,73 @@ func TestReadSubBlockReleasesEarlierBlocksOnError(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+type rejectExtremumUnit struct {
-+	aggexec.GroupAggFuncExec
-+	rejected bool
-+}
++func TestReadSubBlockHonorsDataCachePolicy(t *testing.T) {
++	ctx := t.Context()
++	mp := mpool.MustNewZero()
++	defer mpool.DeleteMPool(mp)
++	defer func() { require.Zero(t, mp.CurrNB()) }()
++	dir := t.TempDir()
++	capacity := toml.ByteSize(1 << 20)
++	cached, err := fileservice.NewLocalFS(
++		ctx, "shared", dir, fileservice.CacheConfig{MemoryCapacity: &capacity}, nil,
++	)
++	require.NoError(t, err)
++	defer cached.Close(ctx)
++	publisher, err := fileservice.NewLocalFS(ctx, "shared", dir, fileservice.DisabledCacheConfig, nil)
++	require.NoError(t, err)
++	defer publisher.Close(ctx)
 +
-+func (a *rejectExtremumUnit) PreflightBatchFill(offset int, ids []uint64, args []*vector.Vector) error {
-+	if offset == hashmap.UnitLimit && !a.rejected {
-+		a.rejected = true
-+		return mpool.ErrAllocationAccountCapacity
++	const name = "gc/window.snap"
++	var metaExtent Extent
++	write := func(owner uint64) {
++		t.Helper()
++		columns := []types.Type{types.T_uint64.ToType()}
++		base := batch.NewWithTypes(columns, mp)
++		defer base.Clean(mp)
++		require.NoError(t, vector.AppendFixed[uint64](base.Vecs[0], 0, false, mp))
++		base.SetRowCount(1)
++
++		links := batch.NewWithTypes(columns, mp)
++		defer links.Clean(mp)
++		require.NoError(t, vector.AppendFixed[uint64](links.Vecs[0], owner, false, mp))
++		links.SetRowCount(1)
++
++		writer, err := NewObjectWriterSpecial(WriterGC, name, publisher)
++		require.NoError(t, err)
++		_, err = writer.WriteWithoutSeqnum(base)
++		require.NoError(t, err)
++		_, _, err = writer.WriteSubBlock(links, ConvertToSchemaType(0))
++		require.NoError(t, err)
++		written, err := writer.WriteEnd(ctx)
++		require.NoError(t, err)
++		metaExtent = written[0].BlockHeader().MetaLocation()
 +	}
-+	return a.GroupAggFuncExec.PreflightBatchFill(offset, ids, args)
-+}
-+
-+func TestResidentExtremumJoin(t *testing.T) {
-+	t.Run("final", func(t *testing.T) { testResidentExtremumJoin(t, true, 0, false) })
-+	t.Run("partial", func(t *testing.T) { testResidentExtremumJoin(t, false, 0, false) })
-+	t.Run("flush after third group", func(t *testing.T) { testResidentExtremumJoin(t, false, 3, false) })
-+	t.Run("capacity retry", func(t *testing.T) { testResidentExtremumJoin(t, true, 0, true) })
-+}
-+
-+func testResidentExtremumJoin(t *testing.T, final bool, spillMem int64, retry bool) {
-+	proc := testutil.NewProcess(t)
-+	t.Cleanup(proc.Free)
-+	proc.SetMessageBoard(message.NewMessageBoard())
-+	key := colExpr(0, types.T_int32)
-+	key.Typ.NotNullable = true
-+	measure := colExpr(1, types.T_int32)
-+	g := newGroupOp(proc, []*plan.Expr{key}, []aggexec.AggFuncExecExpression{
-+		aggexec.MakeAggFunctionExpression(aggexec.AggIdOfMin, false, []*plan.Expr{measure}, nil),
-+	})
-+	g.NeedEval = final
-+	g.SpillMem = spillMem
-+	alloc := installGroupTestAllocation(t, g, proc, 64<<20)
-+	build := &hashbuild.HashBuild{NeedHashMap: true, Conditions: []*plan.Expr{key}, NeedBatches: true, HashOnPK: true, JoinMapTag: 1, JoinMapRefCnt: 1}
-+	typ := types.T_int32.ToType()
-+	j := &hashjoin.HashJoin{
-+		JoinType: plan.Node_RIGHT, IsRightJoin: true, HashOnPK: true, EqConds: [][]*plan.Expr{{key}, {key}},
-+		LeftTypes: []types.Type{typ, typ}, RightTypes: []types.Type{typ},
-+		ResultCols: []colexec.ResultPos{{Rel: 1, Pos: 0}, {Rel: 0, Pos: 1}}, JoinMapTag: 1, NumCPU: 1, IsMerger: true,
-+	}
-+	t.Cleanup(func() {
-+		g.Free(proc, false, nil)
-+		j.Reset(proc, false, nil)
-+		build.Reset(proc, false, nil)
-+		j.Free(proc, false, nil)
-+		build.Free(proc, false, nil)
-+		colexec.FreeMockChildren(j)
-+		colexec.FreeMockChildren(build)
-+		finalizeGroupTestAllocation(t, g, alloc)
-+	})
-+	require.NoError(t, build.SetAllocationAccount(alloc.account))
-+	require.NoError(t, j.SetAllocationAccount(alloc.account))
-+	input := func(keys, vals []int32) *batch.Batch {
-+		b := batch.NewWithSize(1)
-+		b.Vecs[0] = testutil.MakeInt32Vector(keys, nil, proc.Mp())
-+		if vals != nil {
-+			b.Vecs = append(b.Vecs, testutil.MakeInt32Vector(vals, nil, proc.Mp()))
++	read := func(policy fileservice.Policy, want uint64) {
++		t.Helper()
++		reader, err := NewObjectReaderWithStr(name, cached,
++			WithMetaCachePolicyOption(fileservice.SkipAllCache),
++			WithDataCachePolicyOption(policy),
++		)
++		require.NoError(t, err)
++		reader.CacheMetaExtent(&metaExtent)
++		vecs, err := reader.ReadSubBlock(ctx, []uint16{0}, nil, 0, mp)
++		for i := range vecs {
++			defer ReleaseIOVector(&vecs[i])
 +		}
-+		b.SetRowCount(len(keys))
-+		return b
++		require.NoError(t, err)
++		require.Len(t, vecs, 1)
++		require.Equal(t, policy, vecs[0].Policy)
++		require.Len(t, vecs[0].Entries, 1)
++		data, err := DecodeCached(vecs[0].Entries[0].CachedData, mp)
++		require.NoError(t, err)
++		decoded := data.(*vector.Vector)
++		defer decoded.Free(mp)
++		require.Equal(t, want, vector.GetFixedAtWithTypeCheck[uint64](decoded, 0))
 +	}
-+	build.AppendChild(colexec.NewMockOperator().WithBatchs([]*batch.Batch{input([]int32{0, 1, 2, 3, 5, 6}, nil)}))
-+	// Seed key 1, mix in a miss, then introduce key 2 after a committed
-+	// prefix. Key 3 is null-extended only at finalization.
-+	keys, vals := make([]int32, hashmap.UnitLimit+1), make([]int32, hashmap.UnitLimit+1)
-+	for i := range keys {
-+		keys[i], vals[i] = 1, 50
++
++	write(1001)
++	read(0, 1001)
++	write(1002)
++	read(fileservice.SkipAllCache, 1002)
++}
+```
+
+**File**: `pkg/objectio/reader.go` (modified, +7/-5)
+```diff
+@@ -182,15 +182,17 @@ func (r *objectReaderV1) ReadSubBlock(
+ 	}
+ 	meta, _ := metaHeader.SubMeta(blk)
+ 	ioVecs = make([]fileservice.IOVector, 0, meta.BlockCount())
++	start := meta.BlockHeader().StartID()
+ 	for i := uint32(0); i < meta.BlockCount(); i++ {
+-		var ioVec fileservice.IOVector
+-		ioVec, err = ReadOneBlockWithMeta(ctx, &meta, r.name, meta.BlockHeader().StartID()+uint16(i), idxs, typs, m, r.fs, columnCacheConstructorFactory, fileservice.Policy(0))
+-		if err != nil {
+-			// The caller gets nothing to release, so drop the blocks read before.
++		ioVec, readErr := ReadOneBlockWithMeta(
++			ctx, &meta, r.name, start+uint16(i), idxs, typs, m, r.fs,
++			columnCacheConstructorFactory, r.dataReadPolicy,
++		)
++		if readErr != nil {
+ 			for j := range ioVecs {
+ 				ReleaseIOVector(&ioVecs[j])
+ 			}
+-			return nil, err
++			return nil, readErr
+ 		}
+ 		ioVecs = append(ioVecs, ioVec)
+ 	}
+```
+
+**File**: `pkg/vm/engine/tae/db/checkpoint/chain_test.go` (modified, +50/-0)
+```diff
+@@ -57,3 +57,53 @@ func TestCheckpointChain(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestGlobalBoundarySingleton(t *testing.T) {
++	store := newRunnerStore("", 0, 0)
++	r := &runner{store: store}
++	g := types.BuildTS(20, 1)
++	entry := func(kind EntryType, start, end types.TS) *CheckpointEntry {
++		return NewCheckpointEntry("", start, end, kind, WithStateEntryOption(ST_Finished))
 +	}
-+	keys[0], vals[0] = 4, -10
-+	vals[1] = 2
-+	keys[hashmap.UnitLimit], vals[hashmap.UnitLimit] = 2, 7
-+	// A NULL encoded as zero must never update the real group for 0.
-+	tail := input([]int32{1, 2, 0, 0}, []int32{3, 4, -99, 5})
-+	tail.Vecs[0].GetNulls().Add(2)
-+	// A whole batch of previously unseen keys matches. The next one
-+	// misses on its last run and must use ordinary outer-join semantics.
-+	runs := make([]int32, 2*hashmap.UnitLimit)
-+	payload := make([]int32, len(runs))
-+	for i := range runs {
-+		runs[i], payload[i] = 5, int32(len(runs)-i)
++	global := entry(ET_Global, types.TS{}, g)
++	store.AddGCKPFinishedEntry(global)
++	require.Len(t, r.CheckpointsUpTo(g.Prev()), 1)
++	require.Empty(t, r.CheckpointsUpTo(g))
++	first := entry(ET_Incremental, g, g)
++	store.AddNewIncrementalEntry(first)
++	require.Equal(t, []*CheckpointEntry{global, first}, store.GetAllCheckpointsForBackup(nil))
++	require.Len(t, r.CheckpointsUpTo(g), 2)
++	require.Len(t, r.FinishedCheckpoints(), 2)
++	require.Equal(t, []*CheckpointEntry{first}, r.ICKPSeekLT(g.Prev(), 1))
++	require.Empty(t, r.ICKPSeekLT(g, 1))
++	compact := entry(ET_Compacted, types.TS{}, g)
++	require.Equal(t, []*CheckpointEntry{compact, global}, store.GetAllCheckpointsForBackup(compact))
++}
++
++func TestHistoricalCheckpointCut(t *testing.T) {
++	store := newRunnerStore("", 0, 0)
++	r := &runner{store: store}
++	a, b, c := types.BuildTS(10, 0), types.BuildTS(20, 0), types.BuildTS(30, 0)
++	finished := WithStateEntryOption(ST_Finished)
++	tail := NewCheckpointEntry("", a.Next(), b, ET_Incremental, finished)
++	store.AddNewIncrementalEntry(tail)
++	store.AddNewIncrementalEntry(NewCheckpointEntry("", b.Next(), c, ET_Incremental, finished))
++
++	// A catalog at a can use the retained suffix without the prefix needed
++	// for a full table lookup. A later checkpoint cannot fill that prefix.
++	pending := NewCheckpointEntry("", types.TS{}, b.Next(), ET_Global)
++	require.True(t, store.AddGCKPIntent(pending))
++	require.Equal(t, []*CheckpointEntry{tail}, r.CheckpointsForReplay(a, b))
++	require.Empty(t, r.CheckpointsUpTo(b))
++	require.True(t, store.RemoveGCKPIntent())
++
++	first := NewCheckpointEntry("", types.TS{}, a.Next(), ET_Global, finished)
++	latest := NewCheckpointEntry("", types.TS{}, c.Next(), ET_Global, finished)
++	store.AddGCKPFinishedEntry(first)
++	store.AddGCKPFinishedEntry(latest)
++	require.Equal(t, []*CheckpointEntry{first}, r.CheckpointsForReplay(types.TS{}, a))
++	require.Len(t, r.CheckpointsUpTo(a), 1)
++	require.Equal(t, []*CheckpointEntry{first, tail}, r.CheckpointsForReplay(types.TS{}, b))
++	require.Len(t, r.CheckpointsUpTo(b), 2)
++	require.Equal(t, []*CheckpointEntry{latest}, store.GetAllCheckpointsForBackup(nil))
++}
+```
+
+**File**: `pkg/vm/engine/tae/db/checkpoint/entry.go` (modified, +10/-0)
+```diff
+@@ -224,6 +224,16 @@ func (e *CheckpointEntry) LSN() uint64 {
+ 
+ func (e *CheckpointEntry) GetStart() types.TS { return e.start }
+ func (e *CheckpointEntry) GetEnd() types.TS   { return e.end }
++
++// GetInclusiveEnd returns the last timestamp covered by this checkpoint.
++// A global checkpoint stores the first timestamp of its successor in end.
++func (e *CheckpointEntry) GetInclusiveEnd() types.TS {
++	if e.IsGlobal() {
++		return e.end.Prev()
 +	}
-+	all := input(runs, payload)
-+	for i := range 
++	return e.end
++}
++
+ func (e *CheckpointEntry) GetState() State {
+ 	e.RLock()
+ 	defer e.RUnlock()
 ```
 
 ---
 
-### Incident Patch 3: `a179c7e0` (2026-12-26)
-**Commit Message**: fix(sql): broadcast constant DECIMAL arithmetic results across LoopJoin rows (#36268)
+### Incident Patch 3: `3fd85ef4` (2027-01-01)
+**Commit Message**: feat(security): use mutual TLS between CNs and check their compute group (#37233)
 
 ## What type of PR is this?
 
 - [ ] API-change
-- [x] BUG
+- [ ] BUG
 - [ ] Improvement
 - [ ] Documentation
-- [ ] Feature
+- [x] Feature
 - [ ] Test and CI
 - [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-Fixes #34731
+issue #37189
 
 ## What this PR does / why we need it:
 
-LoopJoin evaluates both bounds of a correlated DECIMAL range over a
-batch of candidate rows. When both operands are constant, the arithmetic
-kernel writes only one result. Reading the remaining slots caused the
-reported query to return 10, NULL and NULL instead of 30, 70 and 40.
+It answers the open question of the design, connections between CNs, in
+two steps. Both are in `docs/design/tn_connection_security.md`.
 
-Compute the scalar with a separate NULL bitmap and copy its value or
-NULL to each unmasked row. This also handles a masked first row. Keep
-the existing error handling and the vector path for nonconstant inputs.
+**Step 1: mutual TLS between all CNs.** The pipeline, lock, query and
+shard listeners of a CN follow the same rule as the TN: plain from
+`trusted-networks`, mutual TLS from any other address. CNs use the
+certificates that they already have.
 
-### Validation
+**Step 2: the compute group in the certificate.** The certificate of a
+CN with a group also has a URI, for example
+`matrixone://compute-group/acc1/analytics`. It is checked in three
+places:
 
-- Built the native dependencies and ran CGO tests on
-`824cf1a6cc815af021bb6cfe09af74da3f5c2009`. All 29 focused tests and
-subtests passed three times. The complete function and loopjoin suites
-passed with 16,910 named tests and subtests and no skips. Formatting and
-go vet passed.
-- Three runs on a fresh server returned 30, 70 and 40, matching the
-literal controls.
+- A CN whose certificate is for another group does not start.
+- HAKeeper refuses its heartbeat, so it does not join.
+- Both sides of a pipeline connection must be in the same group.
 
-**File**: `pkg/sql/plan/function/baseTemplate.go` (modified, +29/-1)
+Locks, `KILL`, `mo_ctl` and shards cross groups, so only the role is
+checked there. CNs without a group need nothing new. With
+
+**File**: `cmd/mo-service/main.go` (modified, +7/-0)
 ```diff
-@@ -103,7 +103,35 @@ func decimalBatchArith[TIn templateDec, TOut templateDecOut](parameters []*vecto
- 	} else {
- 		v2 = p2.UnSafeGetAllValue()
- 	}
--	err := arithFn(v1, v2, rss, scale1, scale2, rsNull)
-+	var err error
-+	if c1 && c2 && length > 1 {
-+		// A mask on logical row zero must not suppress a value needed elsewhere.
-+		// Track kernel-generated NULLs independently from that existing mask.
-+		var value [1]TOut
-+		kernelNulls, nullErr := nulls.NewWithSize(1, proc.Mp())
-+		if nullErr != nil {
-+			return nullErr
+@@ -36,6 +36,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/cnservice"
+ 	"github.com/matrixorigin/matrixone/pkg/common/malloc"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/morpc"
+ 	"github.com/matrixorigin/matrixone/pkg/common/runtime"
+ 	"github.com/matrixorigin/matrixone/pkg/common/stopper"
+ 	"github.com/matrixorigin/matrixone/pkg/common/system"
+@@ -302,7 +303,13 @@ func startService(
+ 		if err != nil {
+ 			return err
+ 		}
++		// These clients only connect to other CNs.
++		security, err := morpc.NewCNSecurity(cfg.CN.Security, func(string) bool { return false })
++		if err != nil {
++			return err
 +		}
-+		defer kernelNulls.Free()
-+		err = arithFn(v1, v2, value[:], scale1, scale2, kernelNulls)
-+		if err == nil {
-+			if kernelNulls.Contains(0) {
-+				for row := 0; row < length; row++ {
-+					if !rsNull.Contains(uint64(row)) {
-+						rsNull.Add(uint64(row))
-+					}
-+				}
-+			} else {
-+				for row := 0; row < length; row++ {
-+					if !rsNull.Contains(uint64(row)) {
-+						rss[row] = value[0]
-+					}
-+				}
-+			}
-+		}
-+	} else {
-+		err = arithFn(v1, v2, rss, scale1, scale2, rsNull)
-+	}
+ 		for i := range cfg.FileServices {
++			security.Apply(&cfg.FileServices[i].Cache.RPC)
+ 			cfg.FileServices[i].Cache.KeyRouterFactory = gossipNode.DistKeyCacheGetter()
+ 			cfg.FileServices[i].Cache.QueryClient, err = qclient.NewQueryClient(
+ 				cfg.CN.UUID, cfg.FileServices[i].Cache.RPC,
+```
+
+**File**: `docs/design/cn_compute_group.md` (modified, +3/-0)
+```diff
+@@ -33,6 +33,9 @@ compute-group-account = "acc1"   # optional
+   "Joining and leaving".
+ - The identity is the pair (account, group). Two accounts can both have an
+   `analytics` group, and these share no CN.
++- With mutual TLS, the certificate of the CN must also name the group, see
++  [the design](tn_connection_security.md#step-2-the-compute-group-in-the-certificate).
++  Otherwise the config file alone decides.
+ - The values are read once at startup. No command changes them; `mo_ctl` label
+   updates do not touch them. To move a CN, change the file and restart it.
+ - Group names use letters, digits, `_` and `-`, up to 64 characters, and are
+```
+
+**File**: `docs/design/tn_connection_security.md` (modified, +133/-49)
+```diff
+@@ -6,17 +6,16 @@
+ ## Goal
+ 
+ Today the RPC connections between nodes are plain TCP, without encryption or
+-authentication. The TN and the log service, which runs HAKeeper, should accept
+-two kinds of connections:
++authentication. The TN, the log service, which runs HAKeeper, and the CNs should
++accept two kinds of connections:
+ 
+ 1. From a **trusted network**: no encryption and no authentication, as today.
+ 2. From **any other address**: encrypted, and both sides prove who they are.
+ 
+ A cluster that configures nothing behaves exactly as it does today.
+ 
+-The first part of this document is the design.
+-[Connections between CNs](#open-question-connections-between-cns) are an open
+-question. The last part,
++The first part of this document is the design. The rules for a CN that connects to
++another CN are in [Connections between CNs](#connections-between-cns). The last part,
+ [How to get a certificate](#how-to-get-a-certificate), is for operators.
+ 
+ ## Configuration
+@@ -43,10 +42,12 @@ cert-file = "/etc/mo/tls/cn.crt"
+ key-file  = "/etc/mo/tls/cn.key"
+ ```
+ 
+-A proxy has the three files in `[proxy.security]`. A CN or proxy inside a trusted
++A proxy has the three files in `[proxy.security]`. If only some CNs have files, the
++CNs with files and the proxies with files also need `trusted-networks`, see
++[Connections between CNs](#connections-between-cns). A CN or proxy inside a trusted
+ network needs no configuration.
+ 
+-What the TN and the log service accept:
++What the TN, the log service and a CN accept:
+ 
+ | `trusted-networks` | Certificate files | Trusted address | Other address |
+ |---|---|---|---|
+@@ -63,8 +64,7 @@ What the TN and the log service accept:
+   connections.
+ - The three files belong together. A service does not start if only some of them
+   are set, if a file cannot be loaded, or if an entry of `trusted-networks` is
+-  invalid. `trusted-networks` in `[cn.security]` or `[proxy.security]` is also an
+-  error.
++  invalid.
+ 
+ ## Authentication
+ 
+@@ -114,9 +114,7 @@ first request to a `discovery-address`.
+ 
+ The TN also opens connections to CNs, mainly to the lock service. They carry the
+ same kind of data, so they follow the same rule: **plain if the address of the CN
+-is in `trusted-networks`, otherwise TLS**. For this, a CN with certificate files
+-accepts TLS on its lock, query and shard listeners. It still accepts plain
+-connections there, because the other CNs use them.
++is in `trusted-networks`, otherwise TLS**.
+ 
+ ## How it works
+ 
+@@ -153,16 +151,19 @@ The choice is made when a connection is opened:
+ 
+ - The transaction and logtail clients of a CN only talk to the TN. With
+   certificate files they always use TLS.
+-- The lock, query and shard clients of a CN talk to the TN and to other CNs. They
+-  use TLS if the address belongs to a TN in the cluster information.
++- The lock, query and shard clients of a CN talk to the TN and to other CNs. If the
++  address belongs to a TN in the cluster information, they expect the certificate
++  of a TN, otherwise that of a CN. The pipeline client and the client of the remote
++  file cache only talk to CNs.
+ - The clients of HAKeeper and the log only talk to the log service. With
+   certificate files, CNs and proxies always use TLS for them.
+ - The clients of the TN and of the log nodes compare the address with
+   `trusted-networks`. A host name is resolved first, and all of its addresses must
+   be trusted. Otherwise, and if it cannot be resolved, they use TLS.
+ 
+-There is no fallback from TLS to plain. If the handshake fails, the connection
+-fails.
++There is no fallback from TLS to plain, except between CNs and from a proxy to a CN
++[at a trusted address](#step-1-mutual-tls-between-all-cns). Otherwise, if the
++handshake fails, the connection fails.
+ 
+ ### Certificate files
+ 
+@@ -187,12 +188,15 @@ service uses.
+    now accepts plain and TLS connections from every IPv4 and IPv6 address. With
+    only the first entry, a client that connects over IPv6 without TLS is refused.
+ 3. On each CN and proxy outside the trusted networks, set the certificate files
+-   and restart it. It now uses TLS.
+-4. Look for `rpc connection accepted` with `"tls": false` in the log of the TN and
+-   the log nodes. These should come only from the networks to be trusted.
++   and the same `trusted-networks` as in step 2, and restart it. It now uses TLS to
++   every node that supports it. CNs with a compute group need the group in their
++   certificate.
++4. Look for `rpc connection accepted` with `"tls": false` in the log of the TN, the
++   log nodes and the CNs. These should come only from the networks to be trusted.
++   The TN still uses plain connections to CNs until step 5.
+    If nodes have IPv4 and IPv6 addresses, look for both.
+-5. Set `trusted-networks` to its final value on the TN and the log nodes, and
+-   restart them one after the other. A trusted node with both kinds of address
++5. Set `trusted-networks` to its final value, and restart the nodes one after the
++   other:
+```
+
+**File**: `pkg/cnservice/cnclient/client.go` (modified, +1/-0)
+```diff
+@@ -112,6 +112,7 @@ func NewPipelineClient(
+ 		// on earlier backends for this CN. Retry the first timeout promptly.
+ 		morpc.WithBackendInitialDialTimeout(cfg.ConnectAttemptTimeout),
+ 		morpc.WithBackendLogger(logger),
++		morpc.WithBackendSecurity(cfg.Security),
+ 	)
+ 
+ 	clientOptions := make([]morpc.ClientOption, 0, 2)
+```
+
+**File**: `pkg/cnservice/cnclient/types.go` (modified, +2/-0)
+```diff
+@@ -57,6 +57,8 @@ type PipelineConfig struct {
+ 	WriteBufferSize int
+ 	// RPC rpc config
+ 	RPC rpc.Config
++	// Security sets which connections use mutual TLS.
++	Security *morpc.Security
+ }
+ 
+ // PipelineClient pipeline client
+```
+
+**File**: `pkg/cnservice/server.go` (modified, +7/-2)
+```diff
+@@ -101,6 +101,10 @@ func NewService(
  	if err != nil {
- 		if moerr.IsMoErrCode(err, moerr.ErrInvalidInput) {
- 			return moerr.NewOutOfRange(proc.Ctx, "DECIMAL", err.Error())
+ 		return nil, err
+ 	}
++	group := morpc.CertGroup{Account: cfg.ComputeGroupAccount, Name: cfg.ComputeGroup}
++	if err := security.CheckOwnGroup(group); err != nil {
++		return nil, err
++	}
+ 	security.Apply(&cfg.RPC)
+ 
+ 	//set frontend parameters
+@@ -284,7 +288,8 @@ func NewService(
+ 				}
+ 			}),
+ 		),
+-		morpc.WithServerDisableAutoCancelContext())
++		morpc.WithServerDisableAutoCancelContext(),
++		morpc.WithServerSecurity(security.ForQueries(group)))
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -295,7 +300,7 @@ func NewService(
+ 	c, err := cnclient.NewPipelineClient(
+ 		cfg.UUID,
+ 		srv.pipelineServiceServiceAddr(),
+-		&cnclient.PipelineConfig{RPC: cfg.RPC},
++		&cnclient.PipelineConfig{RPC: cfg.RPC, Security: security.ForQueries(group)},
+ 	)
+ 	if err != nil {
+ 		return nil, err
 ```
 
-**File**: `pkg/sql/plan/function/decimal_batch_arith_test.go` (added, +353/-0)
+**File**: `pkg/cnservice/types.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,353 @@
-+// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package function
-+
-+import (
-+	"math"
-+	"testing"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/container/nulls"
-+	"github.com/matrixorigin/matrixone/pkg/container/types"
-+	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/matrixorigin/matrixone/pkg/testutil"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+type decimalBinaryBatchKernel[T templateDec] func(
-+	v1, v2, rs []T, scale1, scale2 int32, rsnull *nulls.Nulls) error
-+
-+func checkDecimalConstantBatch[T templateDec](
-+	t *testing.T,
-+	leftType, rightType, resultType types.Type,
-+	left, right, want, poison T,
-+	length int,
-+	kernel decimalBinaryBatchKernel[T],
-+) {
-+	t.Helper()
-+	proc := testutil.NewProcess(t)
-+	leftVec, err := vector.NewConstFixed(leftType, left, length, proc.Mp())
-+	require.NoError(t, err)
-+	defer leftVec.Free(proc.Mp())
-+	rightVec, err := vector.NewConstFixed(rightType, right, length, proc.Mp())
-+	require.NoError(t, err)
-+	defer rightVec.Free(proc.Mp())
-+	result := vector.NewFunctionResultWrapper(resultType, proc.Mp())
-+	defer result.Free()
-+
-+	// Reuse the same result allocation to catch stale values in unwritten slots.
-+	for round := 0; round < 2; round++ {
-+		require.NoError(t, result.PreExtendAndReset(length))
-+		values := vector.MustFixedColNoTypeCheck[T](result.GetResultVector())
-+		for i := range values {
-+			values[i] = poison
+@@ -233,7 +233,7 @@ type Config struct {
+ 	// RPC rpc config used to build txn sender
+ 	RPC rpc.Config `toml:"rpc"`
+ 
+-	// Security has the certificate files for mutual TLS with the TN.
++	// Security sets which connections from and to this CN use mutual TLS.
+ 	Security morpc.SecurityConfig `toml:"security"`
+ 
+ 	// Cluster configuration
+```
+
+**File**: `pkg/common/morpc/backend.go` (modified, +14/-1)
+```diff
+@@ -220,6 +220,7 @@ type remoteBackend struct {
+ 	rateLimitLogger *logutil.RateLimitedLogger
+ 	codec           Codec
+ 	conn            goetty.IOSession
++	plainOptions    []goetty.Option // for a plain connection if the remote has no TLS
+ 	writeC          chan *Future
+ 	waitWriteC      chan struct{}
+ 	stopWriteC      chan struct{}
+@@ -355,10 +356,13 @@ func NewRemoteBackend(
+ 		rb.options.goettyOptions = append(rb.options.goettyOptions,
+ 			goetty.WithSessionDisableAutoResetInBuffer())
+ 	}
+-	if secure, err := rb.options.security.clientOption(remote); err != nil {
++	if secure, plainFallback, err := rb.options.security.clientOption(remote); err != nil {
+ 		rb.logger.Error("connect to remote failed", append(rb.logFields(), zap.Error(err))...)
+ 		return nil, err
+ 	} else if secure != nil {
++		if plainFallback {
++			rb.plainOptions = rb.options.goettyOptions
 +		}
-+		err = decimalBatchArith[T, T](
-+			[]*vector.Vector{leftVec, rightVec}, result, proc, length, kernel)
-+		require.NoError(t, err)
-+		for row, value := range values {
-+			require.Equal(t, want, value, "round %d row %d", round, row)
+ 		// The slice can be shared with the backends of other addresses.
+ 		rb.options.goettyOptions = append(slices.Clone(rb.options.goettyOptions), secure)
+ 	}
+@@ -1348,6 +1352,15 @@ func (rb *remoteBackend) resetConn(phase connectPhase) error {
+ 			retryWait = connectRetryTick
+ 		}
+ 		err := rb.conn.Connect(rb.remote, attemptTimeout)
++		if err != nil && phase == initialConnect && rb.plainOptions != nil && hasNoTLS(err) {
++			// No other goroutine uses the backend yet.
++			rb.logger.Info("remote has no TLS, use a plain connection to the trusted address",
++				append(rb.logFields(), zap.NamedError("handshake", err))...)
++			_ = rb.conn.Close()
++			rb.conn = goetty.NewIOSession(rb.plainOptions...)
++			rb.plainOptions = nil
++			err = rb.conn.Connect(rb.remote, attemptTimeout)
 +		}
-+	}
-+}
-+
-+func TestDecimalBatchArithTwoConstants(t *testing.T) {
-+	d64Type := func(scale int32) types.Type {
-+		return types.New(types.T_decimal64, 18, scale)
-+	}
-+	d128Type := func(scale int32) types.Type {
-+		return types.New(types.T_decimal128, 38, scale)
-+	}
-+	d256Type := func(scale int32) types.Type {
-+		return types.New(types.T_decimal256, 65, scale)
-+	}
-+
-+	t.Run("d64_add_same_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d64Type(2), d64Type(2), d64Type(2),
-+			types.Decimal64(1000), types.Decimal64(25), types.Decimal64(1025),
-+			types.Decimal64(math.MaxUint64), 3, d64Add)
-+	})
-+	t.Run("d64_add_mixed_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d64Type(1), d64Type(2), d64Type(2),
-+			types.Decimal64(100), types.Decimal64(25), types.Decimal64(1025),
-+			types.Decimal64(math.MaxUint64), 3, d64Add)
-+	})
-+	t.Run("d64_sub_same_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d64Type(2), d64Type(2), d64Type(2),
-+			types.Decimal64(1000), types.Decimal64(25), types.Decimal64(975),
-+			types.Decimal64(math.MaxUint64), 3, d64Sub)
-+	})
-+	t.Run("d64_sub_mixed_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d64Type(1), d64Type(2), d64Type(2),
-+			types.Decimal64(100), types.Decimal64(25), types.Decimal64(975),
-+			types.Decimal64(math.MaxUint64), 3, d64Sub)
-+	})
-+	t.Run("d128_add_same_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d128Type(2), d128Type(2), d128Type(2),
-+			types.Decimal128{B0_63: 1000}, types.Decimal128{B0_63: 25},
-+			types.Decimal128{B0_63: 1025},
-+			types.Decimal128{B0_63: math.MaxUint64, B64_127: math.MaxUint64}, 3, d128Add)
-+	})
-+	t.Run("d128_add_mixed_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d128Type(1), d128Type(2), d128Type(2),
-+			types.Decimal128{B0_63: 100}, types.Decimal128{B0_63: 25},
-+			types.Decimal128{B0_63: 1025},
-+			types.Decimal128{B0_63: math.MaxUint64, B64_127: math.MaxUint64}, 3, d128Add)
-+	})
-+	t.Run("d128_sub_same_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d128Type(2), d128Type(2), d128Type(2),
-+			types.Decimal128{B0_63: 1000}, types.Decimal128{B0_63: 25},
-+			types.Decimal128{B0_63: 975},
-+			types.Decimal128{B0_63: math.MaxUint64, B64_127: math.MaxUint64}, 3, d128Sub)
-+	})
-+	t.Run("d128_sub_mixed_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d128Type(1), d128Type(2), d128Type(2),
-+			types.Decimal128{B0_63: 100}, types.Decimal128{B0_63: 25},
-+			types.Decimal128{B0_63: 975},
-+			types.Decimal128{B0_63: math.MaxUint64, B64_127: math.MaxUint64}, 3, d128Sub)
-+	})
-+	t.Run("d256_add_same_scale", func(t *testing.T) {
-+		checkDecimalConstantBatch(t, d256Type(2), d256Type(2), d256Type(2),
-+			types.Decimal256{B0_63: 1000}, types
-```
-
-**File**: `test/distributed/cases/join/issue_34731_decimal_loopjoin.result` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+drop database if exists issue_34731_decimal_loopjoin;
-+create database issue_34731_decimal_loopjoin;
-+use issue_34731_decimal_loopjoin;
-+create table a (id int primary key, decv decimal(10,2));
-+create table b (id int primary key, decv decimal(10,2), v int);
-+insert into a values (1,10.00),(2,20.00),(3,30.00);
-+insert into b values (1,10.00,10),(2,11.00,20),(3,20.00,30),(4,21.00,40),(5,30.00,15),(6,31.00,25);
-+select a.id, (select sum(b.v) from b where b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50) as s from a order by a.id;
-+➤ id[4,32,0]  ¦  s[3,32,0]  𝄀
-+1  ¦  30  𝄀
-+2  ¦  70  𝄀
-+3  ¦  40
-+select a.id, (select sum(b.v) from b where b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50) as s from a order by a.id;
-+➤ id[4,32,0]  ¦  s[3,32,0]  𝄀
-+1  ¦  30  𝄀
-+2  ¦  70  𝄀
-+3  ¦  40
-+select sum(v) as s_30 from b where decv >= 8.75 and decv <= 12.50;
-+➤ s_30[3,32,0]  𝄀
-+30
-+select sum(v) as s_70 from b where decv >= 18.75 and decv <= 22.50;
-+➤ s_70[3,32,0]  𝄀
-+70
-+select sum(v) as s_40 from b where decv >= 28.75 and decv <= 32.50;
-+➤ s_40[3,32,0]  𝄀
-+40
-+select a.id as a_id, b.id as b_id from a join b on b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50 order by a.id, b.id;
-+➤ a_id[4,32,0]  ¦  b_id[4,32,0]  𝄀
-+1  ¦  1  𝄀
-+1  ¦  2  𝄀
-+2  ¦  3  𝄀
-+2  ¦  4  𝄀
-+3  ¦  5  𝄀
-+3  ¦  6
-+select count(*) as pairs from a join b on b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50;
-+➤ pairs[-5,64,0]  𝄀
-+6
-+select a.id, (select sum(b.v) from b where b.v > 10 and b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50) as s from a order by a.id;
-+➤ id[4,32,0]  ¦  s[3,32,0]  𝄀
-+1  ¦  20  𝄀
-+2  ¦  70  𝄀
-+3  ¦  40
-+select id, decv + 1.25 as plus_same, decv - 1.25 as minus_same from a order by id;
-+➤ id[4,32,0]  ¦  plus_same[3,18,2]  ¦  minus_same[3,18,2]  𝄀
-+1  ¦  11.25  ¦  8.75  𝄀
-+2  ¦  21.25  ¦  18.75  𝄀
-+3  ¦  31.25  ¦  28.75
-+select id, decv + cast(1.2 as decimal(10,1)) as plus_mixed, decv - cast(1.2 as decimal(10,1)) as minus_mixed from a order by id;
-+➤ id[4,32,0]  ¦  plus_mixed[3,18,2]  ¦  minus_mixed[3,18,2]  𝄀
-+1  ¦  11.20  ¦  8.80  𝄀
-+2  ¦  21.20  ¦  18.80  𝄀
-+3  ¦  31.20  ¦  28.80
-+insert into a values (4,null);
-+select a.id, (select sum(b.v) from b where b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50) as s from a where id = 4;
-+➤ id[4,32,0]  ¦  s[3,32,0]  𝄀
-+4  ¦  null
-+create table a_single (id int primary key, decv decimal(10,2));
-+insert into a_single values (1,10.00);
-+select a_single.id, (select sum(b.v) from b where b.decv >= a_single.decv - 1.25 and b.decv <= a_single.decv + 2.50) as s from a_single;
-+➤ id[4,32,0]  ¦  s[3,32,0]  𝄀
-+1  ¦  30
-+create table a_empty (id int primary key, decv decimal(10,2));
-+select a_empty.id, (select sum(b.v) from b where b.decv >= a_empty.decv - 1.25 and b.decv <= a_empty.decv + 2.50) as s from a_empty;
-+➤ id[4,32,0]  ¦  s[3,32,0]
-+select count(*) as empty_pairs from a_empty join b on b.decv >= a_empty.decv - 1.25 and b.decv <= a_empty.decv + 2.50;
-+➤ empty_pairs[-5,64,0]  𝄀
-+0
-+select id, decv from a order by id;
-+➤ id[4,32,0]  ¦  decv[3,10,2]  𝄀
-+1  ¦  10.00  𝄀
-+2  ¦  20.00  𝄀
-+3  ¦  30.00  𝄀
-+4  ¦  null
-+select id, decv, v from b order by id;
-+➤ id[4,32,0]  ¦  decv[3,10,2]  ¦  v[4,32,0]  𝄀
-+1  ¦  10.00  ¦  10  𝄀
-+2  ¦  11.00  ¦  20  𝄀
-+3  ¦  20.00  ¦  30  𝄀
-+4  ¦  21.00  ¦  40  𝄀
-+5  ¦  30.00  ¦  15  𝄀
-+6  ¦  31.00  ¦  25
-+drop database issue_34731_decimal_loopjoin;
-```
-
-**File**: `test/distributed/cases/join/issue_34731_decimal_loopjoin.sql` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+drop database if exists issue_34731_decimal_loopjoin;
-+create database issue_34731_decimal_loopjoin;
-+use issue_34731_decimal_loopjoin;
-+create table a (id int primary key, decv decimal(10,2));
-+create table b (id int primary key, decv decimal(10,2), v int);
-+insert into a values (1,10.00),(2,20.00),(3,30.00);
-+insert into b values (1,10.00,10),(2,11.00,20),(3,20.00,30),(4,21.00,40),(5,30.00,15),(6,31.00,25);
-+
-+-- Correlated non-equi LoopJoin and same-session result reuse.
-+select a.id, (select sum(b.v) from b where b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50) as s from a order by a.id;
-+select a.id, (select sum(b.v) from b where b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50) as s from a order by a.id;
-+
-+-- Independent literal controls and all direct join pairs.
-+select sum(v) as s_30 from b where decv >= 8.75 and decv <= 12.50;
-+select sum(v) as s_70 from b where decv >= 18.75 and decv <= 22.50;
-+select sum(v) as s_40 from b where decv >= 28.75 and decv <= 32.50;
-+select a.id as a_id, b.id as b_id from a join b on b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50 order by a.id, b.id;
-+select count(*) as pairs from a join b on b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50;
-+
-+-- Build-side selection: b.id=1 is filtered out, so later rows must be valid.
-+select a.id, (select sum(b.v) from b where b.v > 10 and b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50) as s from a order by a.id;
-+
-+-- Same- and mixed-scale add/subtract controls.
-+select id, decv + 1.25 as plus_same, decv - 1.25 as minus_same from a order by id;
-+select id, decv + cast(1.2 as decimal(10,1)) as plus_mixed, decv - cast(1.2 as decimal(10,1)) as minus_mixed from a order by id;
-+
-+-- NULL, empty, and single-row outer inputs.
-+insert into a values (4,null);
-+select a.id, (select sum(b.v) from b where b.decv >= a.decv - 1.25 and b.decv <= a.decv + 2.50) as s from a where id = 4;
-+create table a_single (id int primary key, decv decimal(10,2));
-+insert into a_single values (1,10.00);
-+select a_single.id, (select sum(b.v) from b where b.decv >= a_single.decv - 1.25 and b.decv <= a_single.decv + 2.50) as s from a_single;
-+create table a_empty (id int primary key, decv decimal(10,2));
-+select a_empty.id, (select sum(b.v) from b where b.decv >= a_empty.decv - 1.25 and b.decv <= a_empty.decv + 2.50) as s from a_empty;
-+select count(*) as empty_pairs from a_empty join b on b.decv >= a_empty.decv - 1.25 and b.decv <= a_empty.decv + 2.50;
-+
-+-- Source data remains unchanged after the expression evaluations.
-+select id, decv from a order by id;
-+select id, decv, v from b order by id;
-+drop database issue_34731_decimal_loopjoin;
+ 		finished := rb.options.connectNow()
+ 		rb.metrics.observeConnectAttempt(phase, finished.Sub(dialStart), err)
+ 		attemptFields := func() []zap.Field {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #36327** (2026-12-26): perf(colexec): reduce locking when joins build Bloom filters (TPC-H Q8) (@zuyu)
-- **PR #36317** (2026-12-26): fix(python): separate query sources, joined filters and bulk write targets (@XuPeng-SH)
-- **PR #36313** (2026-12-26): fix(frontend): allow late first bytes from active proxy peers (@Ariznawlll)
-- **PR #36311** (closed): test(python): preserve snapshot timestamps at the UTC second boundary (@MatrixAdventurer)
-- **PR #36307** (closed): docs(python): correct the PITR policy manager example (@MatrixAdventurer)
-- **PR #36304** (closed): fix(python): reject missing SELECT sources before dispatch (@MatrixAdventurer)
+- **PR #37307** (2027-01-02): [4.2-dev] tae: keep GC protection until a table drop commits (@XuPeng-SH)
+- **PR #37306** (2027-01-01): [4.2-dev] test: consolidate CCPR iteration fixtures and verify retry state (@XuPeng-SH)
+- **PR #37305** (2027-01-01): [4.2-dev] publication: respect the GC retention period for dropped CCPR logs (@XuPeng-SH)
+- **PR #37303** (2027-01-01): [4.2-dev] perf(disttae): refresh each statistics key once and reduce changed-table allocations (@XuPeng-SH)
+- **PR #37301** (2027-01-01): [4.2-dev] fix: keep healthy SHOW PROCESSLIST sessions visible during CN outages (@XuPeng-SH)
+- **PR #37300** (2027-01-01): fix(sql): relay unpartitioned S3 UPDATE changed-row counts (@ck89119)
 
 ---
 
@@ -3964,67 +3827,65 @@ literal controls.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sql): round decimal text assigned to integer columns in strict mode
+## X. system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datal
 
 **RULE**:
-When implementing operations in `pkg/sql/plan/function/func_cast.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/common/system/init_output_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1b4fe3f8`: sql): round decimal text assigned to integer columns in strict mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70e3b3c6`: system,fulltext2): harden load budget, V6 decode bounds, INCLUDE metadata, datalink errors, and deep pagination. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sql/plan/function/func_cast.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/common/system/init_output_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Complete decimal and scientific character input uses the assignment contract.
-					if mode.isAssignment() && !isBinary && !isAssignmentSpecialNumericSyntax(s) {
-						adjustAssignment := mode == castModeAssignmentIgnore ||
-							(mode == castModeAssignment && !isStrictSqlMode(proc))
-						if prefix, hasPrefix, truncated, adjusted, prefixErr := assignmentIntegerPrefix(s); hasPrefix {
-								if prefixErr == nil && (adjustAssignment || !truncated) {
-									} else if adjusted {
-										appendAdjustedAssignmentConversionNote(proc, "INTEGER", s)
-							if adjustAssignment && errors.Is(prefixErr, strconv.ErrRange) {
-							if adjustAssignment || !truncated {
-								err = prefixErr
-							}
-						} else if adjustAssignment && isIntegerLexicalConversionError(err) {
-func appendAdjustedAssignmentConversionNote(proc *process.Process, targetType, value string) {
-	if proc == nil {
-		return
-	}
-	message := util.Abbreviate(fmt.Sprintf("Data truncated for %s value: '%-.128s'", targetType, value), -1)
-	if appender, ok := proc.GetWarningSink().(process.NoteDiagnosticAppender); ok {
-		appender.AppendNoteDiagnostic(moerr.WARN_DATA_TRUNCATED, message)
-		return
-	}
-	// Legacy sinks cannot retain
+		initMem uint64
+			name:    "container without controllers or host stats",
+			initMem: 0,
+			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: failHost},
+			wantMem: 0,
+		},
+		{
+			name:    "container without controllers falls back to host memory at init",
+			initMem: 0,
+			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
+			want: "matrixone: failed to get cgroup cpu stats: no cgroup controller\n" +
+				"matrixone: failed to get cgroup mem limit: no cgroup controller\n",
+			wantCPU: 3,
+			wantMem: NormalizeMemoryCapacity(hostTotal),
+			name:    "container preserves known quota on transient cgroup read error",
+			initMem: 4 << 30,
+			src:     quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
+			wantMem: 4 << 30,
+		},
+		{
+			name:    "container preserves known quota on zero cgroup reading",
+			initMem: 4 << 30,
+			src: quotaSources{
+				inContainer: true,
+				cpuStats:    failCPU,
+				memLimit:    func(int) (int64, error) { return 0, nil },
+				hostMemory:  host,
+			},
+			want:    "matrixone: failed to get cgroup cpu stats: no cgroup controller\n",
+			want
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-					if (mode == castModeAssignmentIgnore || (mode == castModeAssignment && !isStrictSqlMode(proc))) &&
-						!isBinary && !isAssignmentSpecialNumericSyntax(s) {
-						if prefix, hasPrefix, truncated, prefixErr := assignmentIntegerPrefix(s); hasPrefix {
-								if prefixErr == nil {
-							if errors.Is(prefixErr, strconv.ErrRange) {
-							err = prefixErr
-						} else if isIntegerLexicalConversionError(err) {
-	integer, hasPrefix, truncated, err := assignmentIntegerPrefix(value)
-// integer using assignment semantics and whether a non-whitespace suffix is
-// discarded. It is intentionally separate from leadingDecimalIntegerPrefix,
-// which serves explicit casts and truncates at the decimal point. hasPrefix
-// distinguishes lexical values such as "abc" from numeric values that round
-// to zero.
-func assignmentIntegerPrefix(s string) (integer string, hasPrefix, truncated bool, err error) {
-		return "", false, false, nil
+			name: "container without controllers or host stats",
+			src:  quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: failHost},
+			wantMem: 5,
+			name: "container without controllers falls back to host memory",
+			src:  quotaSources{inContainer: true, cpuStats: failCPU, memLimit: failMem, hostMemory: host},
+			memoryTotal.Store(5)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1b4fe3f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70e3b3c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

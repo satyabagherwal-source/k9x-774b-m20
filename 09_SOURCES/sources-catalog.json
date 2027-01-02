@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "69bf822f",
+    "sourceVersion": "f0266339",
     "license": "Apache-2.0",
-    "contentHash": "d5a522964afbdb074b3291f7b7fd982cf5497461e5ae959bac00e8636e3bc68f",
-    "lastHarvestedAt": "2026-12-31T14:35:23.515Z",
+    "contentHash": "072122960ae5744d6d8395cfaa1c008b747d3b917392c2a3ff5de8f21ecf0d06",
+    "lastHarvestedAt": "2027-01-02T01:26:29.821Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "4faa5970",
+    "sourceVersion": "d0dc5465",
     "license": "Apache-2.0",
-    "contentHash": "c789c25b906a3a4d9a832ce31774daaa927e5b76b2ba9874b4bd10bba8d7306d",
-    "lastHarvestedAt": "2026-12-29T00:21:11.579Z",
+    "contentHash": "4562fc0472eae58437e994bbb26ee1cbcde1a6abb153c8e29a7ff2743b9edd47",
+    "lastHarvestedAt": "2027-01-02T01:26:21.387Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {
@@ -14635,8 +14635,8 @@
     "sourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
     "sourceVersion": "hf-ideogram-ai-ideogram-4.6-dev-comfy",
     "license": "Open-Source",
-    "contentHash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
-    "lastHarvestedAt": "2026-12-18T16:31:48.083Z",
+    "contentHash": "f2ddf9e2b4045a23889d408e0459b8f241633c4ba9e12dc97046d2e8d2e6c407",
+    "lastHarvestedAt": "2027-01-02T01:26:14.209Z",
     "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy"
   },
   "hf-google-magenta-realtime-3": {
@@ -15968,5 +15968,15 @@
     "contentHash": "63209a5e2d9f34c57655aa4c2f07b7d79e8e9d4b09247215239bc8139676361c",
     "lastHarvestedAt": "2027-01-01T23:40:31.156Z",
     "learningId": "learn-huggingface-alissonerdx-magi-2-comfyui"
+  },
+  "hf-bytedance-dreamlite2": {
+    "repository": "ByteDance/DreamLite2",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ByteDance/DreamLite2",
+    "sourceVersion": "hf-bytedance-dreamlite2",
+    "license": "Open-Source",
+    "contentHash": "f37925bab78df9bd4b6529174d5e92457db9103b82e56ba44af580964977e9ef",
+    "lastHarvestedAt": "2027-01-02T01:28:54.100Z",
+    "learningId": "learn-huggingface-bytedance-dreamlite2"
   }
 }

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-6FAT",
-    "timestamp": "2026-12-30T22:47:21.077Z",
-    "repository": "LiquidAI/d1-2B",
-    "learningId": "learn-huggingface-liquidai-d1-2b",
-    "contentHash": "f06cde58e7a70304ee944a4b23ecd2b3d0cb77205a43bd9dbfce5ba954b2a6c1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-6H8D",
-    "timestamp": "2026-12-30T22:47:23.581Z",
-    "repository": "Orange-OpenSource/hurl",
-    "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "98972586b163c38f3226355c99d51cfae47697c402fd5511d79fa5a05578d5f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-6OQ7",
-    "timestamp": "2026-12-30T22:47:33.295Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "8321a27a1d610632f9269b4e9499f547989363f8c1f512a0c623fcdaa71b28e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-RTCH",
-    "timestamp": "2026-12-30T23:03:59.057Z",
-    "repository": "SulphurAI/Sulphur-3",
-    "learningId": "learn-huggingface-fusioncow-sulphur-3",
-    "contentHash": "36db377929a34bc7b14b7543d1aafe35476dab16c8462565ba692d0664bc2733",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-S1OR",
     "timestamp": "2026-12-30T23:04:09.867Z",
     "repository": "goodrain/rainbond",
@@ -7492,6 +7432,66 @@
     "contentHash": "d48559fdccf326fe5d262b613a4898f9966ea0fde53d7118abdd0cc3c353b799",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-QGFT",
+    "timestamp": "2027-01-02T01:26:14.201Z",
+    "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
+    "contentHash": "f2ddf9e2b4045a23889d408e0459b8f241633c4ba9e12dc97046d2e8d2e6c407",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-QLZ7",
+    "timestamp": "2027-01-02T01:26:21.379Z",
+    "repository": "prof18/feed-flow",
+    "learningId": "learn-github-prof18-feed-flow",
+    "contentHash": "4562fc0472eae58437e994bbb26ee1cbcde1a6abb153c8e29a7ff2743b9edd47",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-QSHH",
+    "timestamp": "2027-01-02T01:26:29.813Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "072122960ae5744d6d8395cfaa1c008b747d3b917392c2a3ff5de8f21ecf0d06",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-TVT9",
+    "timestamp": "2027-01-02T01:28:54.093Z",
+    "repository": "ByteDance/DreamLite2",
+    "learningId": "learn-huggingface-bytedance-dreamlite2",
+    "contentHash": "f37925bab78df9bd4b6529174d5e92457db9103b82e56ba44af580964977e9ef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T01:11:48.675Z",
-  "total_records": 5207,
+  "last_updated": "2027-01-02T01:29:42.568Z",
+  "total_records": 5210,
   "domains": {
     "A": {
       "total": 68,
@@ -2838,7 +2838,7 @@
       ]
     },
     "H": {
-      "total": 1437,
+      "total": 1440,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4276,7 +4276,10 @@
         "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-core-invariants",
         "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-learnings-core-i",
         "domain_intelligence-technical-construction-intelligence-ekzhang-bore-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-ekzhang-bore-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-ekzhang-bore-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-bytedance-dreamlite2-core-invariants",
+        "DOM-H-D8F12795",
+        "domain_intelligence-technical-construction-intelligence-hf-bytedance-dreamlite2-learnings-core-invar"
       ]
     },
     "I": {
@@ -15930,8 +15933,8 @@
       "title": "Technical Construction Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-technical-construction-intelligence-matrixorigin-matrixon.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "45252114f9907a108a1095aebf81a89044b81f21ad01a1abf5845f4871ad9139",
-      "created_at": "2026-12-26T23:35:10.917Z"
+      "content_hash": "6afa1892d77afb5cbc30acec65f2eb80a12a5eb501eaa851202ac8631b51db31",
+      "created_at": "2027-01-02T01:26:30.654Z"
     },
     "domain_intelligence-technical-construction-intelligence-openai-gpt-oss-20b-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openai-gpt-oss-20b-core-invariants",
@@ -26387,8 +26390,8 @@
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "repository": "prof18/feed-flow",
-      "content_hash": "166d35e9ce501948d21122d945c26ad1454c7b1327e945a67b710ab34ae0949f",
-      "created_at": "2026-12-29T00:21:12.580Z"
+      "content_hash": "9cdb8960e5681f638d5adbf9ebbeff4fc7cfcf65f8ee7cdee67daf0f7625d93f",
+      "created_at": "2027-01-02T01:26:22.227Z"
     },
     "DOM-H-78B796D1": {
       "record_id": "DOM-H-78B796D1",
@@ -26430,8 +26433,8 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-learnings-technical-construction-intelligence-prof18-feed-flow-.md",
       "repository": "prof18-feed-flow-learnings",
-      "content_hash": "912a4aebe39cab84654530cb2a6036cf2f67309cd93e059f310ae77a830d381b",
-      "created_at": "2026-12-29T00:21:30.704Z"
+      "content_hash": "f4417a05a0314e53364acf79e0d8b007e780ec2ecbae6eb04e08d6ce72327b01",
+      "created_at": "2027-01-02T01:29:42.568Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants",
@@ -67688,8 +67691,8 @@
       "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-comfy-research-knowledge-intelligence-ideogram-a.md",
       "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-      "content_hash": "54c31ccf59f1deeffb98f4c23d6668cf3c2380b4c78e1968e892abb31d578664",
-      "created_at": "2026-12-18T16:31:48.504Z"
+      "content_hash": "99ba0ffcd32b4264178328ff7f666490e3e717c411dce1c56736006df631dc69",
+      "created_at": "2027-01-02T01:26:14.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-magenta-realtime-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-magenta-realtime-3-core-invariants",
@@ -67748,8 +67751,8 @@
       "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-comfy-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings",
-      "content_hash": "44ac82d7fc29b6b8a2f34f19776d0104bb4c506ea2a1bcd5ac541bfdd024c94b",
-      "created_at": "2026-12-18T16:32:11.482Z"
+      "content_hash": "03624f95298f2daf130a0454144d565e51465d86ad9cac9d5a319a6674217d47",
+      "created_at": "2027-01-02T01:29:40.480Z"
     },
     "DOM-D-228D0FAC": {
       "record_id": "DOM-D-228D0FAC",
@@ -95171,6 +95174,58 @@
       "repository": "ekzhang-bore-learnings",
       "content_hash": "7f8c1ac42d0b61f68743fb961c09691eadcdefbcb9a12cf965844ba1f5d2102a",
       "created_at": "2027-01-02T00:53:04.687Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bytedance-dreamlite2-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-bytedance-dreamlite2-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ByteDance/DreamLite2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bytedance-dreamlite2-technical-construction-intelligence-bytedance-dreamlite2.md",
+      "repository": "ByteDance/DreamLite2",
+      "content_hash": "c595085615cde0c40d43193c9a9718321551ce77ef49c769983ff17933bcc3f2",
+      "created_at": "2027-01-02T01:28:54.864Z"
+    },
+    "DOM-H-D8F12795": {
+      "record_id": "DOM-H-D8F12795",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Three-Branch Guidance Memory Spike on Mobile Latent Buffers (BUG-DL2-02)",
+      "content": "In multi-branch guidance systems, dynamic execution paths must switch between batched matrix multiplication (for compute-rich servers) and sequential accumulation (for memory-constrained edge runtimes) to avoid activation memory blowups.",
+      "content_hash": "f486cb51578259fb4809a182b004a2ca1822b66ea0cedb5044d02a3820d8d343",
+      "summary": "Memory consumption in DiT self-attention scales as $\\mathcal{O}((B \\cdot K) \\cdot L^2)$ where $K=3$ branches and $L = (H/p) \\times (W/p)$ pa -> In multi-branch guidance systems, dynamic execution paths must switch between batched matrix multiplication (for compute-rich servers) and s",
+      "provenance": {
+        "source_uri": "project://hf-bytedance-dreamlite2/hf-bytedance-dreamlite2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T01:28:58.700Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-bytedance-dreamlite2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Architectural bifurcation between `DreamLite2-base` (which maintains 3-branch CFG over 20 steps) and `DreamLite2-mobile` (which explicitly drops CFG entirely down to a single conditional branch with 4 steps)."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T01:29:35.905Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-bytedance-dreamlite2-learnings-core-invar": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-bytedance-dreamlite2-learnings-core-invar",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-bytedance-dreamlite2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bytedance-dreamlite2-learnings-technical-construction-intelligence-hf-bytedan.md",
+      "repository": "hf-bytedance-dreamlite2-learnings",
+      "content_hash": "64974c8f8d9324a0f832a5e204fa21cb5a11e8e87274b9ceb945467c2364158b",
+      "created_at": "2027-01-02T01:29:37.706Z"
     }
   }
 }

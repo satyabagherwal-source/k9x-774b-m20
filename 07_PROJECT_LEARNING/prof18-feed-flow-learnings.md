@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source**: github ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
-> **Source Version**: `4faa5970`  
+> **Source Version**: `d0dc5465`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T00:21:09.233Z  
+> **Timestamp**: 2027-01-02T01:26:19.298Z  
 > **Learning ID**: `learn-github-prof18-feed-flow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T00:21:09.227Z  
+> **Harvest Timestamp**: 2027-01-02T01:26:19.294Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1445 stars
+- **Stars / Engagement**: 1450 stars
 
 ---
 
@@ -686,794 +686,430 @@ suspend fun LazyStaggeredGridState.scrollToItemConditionally(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `698e991b` (2026-12-24)
-**Commit Message**: Fix Swift strict concurrency warnings in the iOS app
+### Incident Patch 1: `988d4a4d` (2027-01-01)
+**Commit Message**: Keep iOS screens from crashing when a shared object is missing
 
-**File**: `iosApp/ShareExtension/ShareView.swift` (modified, +4/-3)
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -170,20 +170,21 @@ struct ShareView: View {
-             return
-         }
-         let errorMessage = feedFlowStrings.errorFeedAdd
--        let viewModel = vmStoreOwner.instance
-         let extractionId = UUID()
-         self.extractionId = extractionId
- 
-         extractionProgress = attachment.loadObject(ofClass: NSURL.self) { item, error in
-+            let url = (item as? NSURL) as URL?
-+            let failed = error != nil
-             DispatchQueue.main.async {
-                 guard self.extractionId == extractionId else { return }
-                 self.extractionProgress = nil
--                guard error == nil, let sharedURL = item as? NSURL else {
-+                guard !failed, let url else {
-                     self.uiState = .error(message: errorMessage)
-                     return
-                 }
--                let url = sharedURL as URL
- 
-+                let viewModel = self.vmStoreOwner.instance
-                 viewModel.updateFeedUrlTextFieldValue(feedUrlTextFieldValue: url.absoluteString)
-                 viewModel.addFeed()
-             }
-```
-
-**File**: `iosApp/Source/Accounts/Dropbox/Data/DropboxDataSourceIos.swift` (modified, +3/-1)
-```diff
-@@ -8,7 +8,8 @@
- 
- import FeedFlowKit
- import Foundation
--import SwiftyDropbox
-+// Not proven safe: the SDK's static clients are unsynchronized, and sign-out can overlap a sync on another thread.
-+@preconcurrency import SwiftyDropbox
- import UIKit
- 
- class DropboxDataSourceIos: DropboxDataSource {
-@@ -190,6 +191,7 @@ class DropboxDataSourceIos: DropboxDataSource {
-         }
-     }
- 
-+    @MainActor
-     static func startAuth() {
-         let scopeRequest = ScopeRequest(
-             scopeType: .user,
-```
-
-**File**: `iosApp/Source/Accounts/GoogleDrive/Data/GoogleDrivePlatformClient.swift` (modified, +23/-12)
-```diff
-@@ -6,38 +6,49 @@
- //  Copyright © 2025 FeedFlow. All rights reserved.
- //
- 
--import FeedFlowKit
-+// Safe: Kotlin callbacks can run on any thread; their imported types only lack @Sendable.
-+@preconcurrency import FeedFlowKit
- import Foundation
- import GoogleAPIClientForREST_Drive
- import GoogleSignIn
- 
--class GoogleDrivePlatformClient: GoogleDrivePlatformClientIos {
--    private var service: GoogleDriveServiceClient?
-+// Safe: all mutable state is read and written under interactiveSignInLock.
-+class GoogleDrivePlatformClient: GoogleDrivePlatformClientIos, @unchecked Sendable {
-+    private var lockedService: GoogleDriveServiceClient?
-+    private var service: GoogleDriveServiceClient? {
-+        get { interactiveSignInLock.withLock { lockedService } }
-+        set {
-+            var previous = newValue
-+            interactiveSignInLock.withLock { swap(&previous, &lockedService) }
-+        }
-+    }
- 
-     /// GoogleSignIn keeps one set of in-flight options, so a silent restore started by a background
-     /// sync while the consent screen is open would replace them and drop the sign-in result.
-     private let interactiveSignInLock = NSLock()
-     private var isInteractiveSignInActive = false
- 
-     init(service: GoogleDriveServiceClient? = nil) {
--        self.service = service
-+        lockedService = service
-     }
- 
--    func authenticate(onResult: @escaping (KotlinBoolean) -> Void) {
-+    func authenticate(onResult: @escaping @Sendable (KotlinBoolean) -> Void) {
-         #if APP_EXTENSION
-             print("Google Drive authorization is not supported in app extensions")
-             onResult(KotlinBoolean(value: false))
-         #else
--            guard let rootVC = UIApplication.shared.connectedScenes
--                .compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController })
--                .first
--            else {
-+            // Safe: only the connect button of the sync screen calls this, on the main thread.
-+            guard let rootVC = MainActor.assumeIsolated({
-+                UIApplication.shared.connectedScenes
-+                    .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }
-+                    .first
-+            }) else {
-                 onResult(KotlinBoolean(value: false))
-                 return
-             }
- 
-             setInteractiveSignInActive(true)
--            let onResult: (KotlinBoolean) -> Void = { [weak self] success in
-+            let onResult: @Sendable (KotlinBoolean) -> Void = { [weak self] success in
-                 self?.setInteractiveSignInActive(false)
-                 onResult(success)
-             }
-@@ -66,7 +77,7 @@ class GoogleDrivePlatformClient: GoogleDrivePlatformClientIos {
-         #endif
-     }
- 
--    func restorePreviousSignIn(onResult: @escaping (KotlinBoolean) -> Void) {
-+    func restorePreviousSignIn(onResult: @escaping @Sendable (KotlinBoolean) -> Void) {
-         if interactiveSignInLock.withLock({ isInteractiveSignInActive }) {
-             onResult(KotlinBoolean(value: false))
-             return
-@@ -452,7 +463,7 @@ private extension GoogleDrivePlatformClient {
-         func requestDriveScope(
-             for user: GIDGoogleUser,
-             presenting rootVC: UIViewController,
--            onResult: @escaping (KotlinBoolean) -> Void
-+            onResult: @escaping @Sendable (KotlinBoolean) -> Void
-         ) {
-             user.addScopes(GoogleDriveScope.required, presenting: rootVC) { [weak self] result, error in
-                 guard let self else {
-```
-
-**File**: `iosApp/Source/App/BackgroundTaskCompletion.swift` (modified, +2/-2)
-```diff
-@@ -9,9 +9,9 @@ final class BackgroundTaskCompletion: @unchecked Sendable {
- 
-     private let lock = NSLock()
-     private var didComplete = false
--    private let complete: (Bool) -> Void
-+    private let complete: @Sendable (Bool) -> Void
- 
--    init(complete: @escaping (Bool) -> Void) {
-+    init(complete: @escaping @Sendable (Bool) -> Void) {
-         self.complete = complete
-     }
+@@ -149,7 +149,7 @@ Generic patterns (Screen/ScreenContent split, ViewModel shape, events, SwiftUI f
+ - **Android:** wrapper `androidApp/.../android/<feature>/XxxScreen.android.kt`, route (`@Serializable ... : NavKey`) in `androidApp/.../android/Screen.kt`, `entry<Route>` in `MainActivity.FeedFlowNavigation()`. Go back with `popBackStackOrFinish(backStack)` (the `navigateBack` lambda).
+ - **Desktop:** wrapper `desktopApp/.../desktop/<feature>/XxxScreen.desktop.kt`. In-window pages get a `NavKey` in `desktopApp/.../desktop/Screen.kt` and an `entry<Route>` in `screens()` in `desktop/main/MainWindow.kt`. Preferences go in the Settings window and other detail pages are dialog windows instead (see "Desktop screens/windows").
+ - **ViewModel scope:** no Navigation 3 ViewModel entry decorator is installed, so `koinViewModel()` inside an entry is scoped to the Activity/window. The ViewModel outlives the screen and is reused next time; reset per-screen state explicitly (as `SearchScreen` does with `resetSearch()`).
+-- **iOS:** `iosApp/Source/<Feature>/XxxScreen.swift` + `XxxScreenContent.swift`. Add a case to `CommonViewRoute` (`iosApp/Source/App/Model/CommonViewRoute.swift`) and handle it in the `.navigationDestination(for: CommonViewRoute.self)` of `RegularView.swift`, the single root layout for iPhone, iPad and iPhone Duo. Navigate with `appState.navigate(route:)`. Enqueue errors in `appState.snackbarQueue`. The scene presents them above navigation. Apply `.snackbarPresentationSurface(in: appState)` once at the content root of each app-owned sheet or cover so it can display the scene's banner.
++- **iOS:** `iosApp/Source/<Feature>/XxxScreen.swift` + `XxxScreenContent.swift`. Add a case to `CommonViewRoute` (`iosApp/Source/App/Model/CommonViewRoute.swift`) and handle it in the `.navigationDestination(for: CommonViewRoute.self)` of `RegularView.swift`, the single root layout for iPhone, iPad and iPhone Duo. Navigate with `appState.navigate(route:)`. Enqueue errors in `appState.snackbarQueue`. The scene presents them above navigation. Apply `.snackbarPresentationSurface(in: appState)` once at the content root of each app-owned sheet or cover so it can display the scene's banner. Read shared objects by key path (`@Environment(\.appState)`, `\.browserSelector`, `\.audioPlaybackController`), and still inject them at each sheet, cover, pushed screen and split-view column.
+ - **Strings:** `LocalFeedFlowStrings.current` in Compose, `feedFlowStrings` in Swift.
+ - **No SwiftUI previews:** the Kotlin framework can't load in Xcode previews.
  
 ```
 
-**File**: `iosApp/Source/App/FeedFlowApp.swift` (modified, +14/-8)
+**File**: `iosApp/.swiftlint.yml` (modified, +7/-0)
 ```diff
-@@ -1,5 +1,6 @@
- import BackgroundTasks
--import FeedFlowKit
-+// Safe: the Kotlin objects captured by Sendable closures here are only used on the main actor.
-+@preconcurrency import FeedFlowKit
- import FirebaseCore
- import FirebaseCrashlytics
- import Foundation
-@@ -64,19 +65,22 @@ struct FeedFlowApp: App {
-         BGTaskScheduler.shared.register(
-             forTaskWithIdentifier: identifier,
-             using: nil
--        ) { task in
-+        ) { @Sendable task in
-+            // Safe: setTaskCompleted runs at most once, behind BackgroundTaskCompletion's lock; BGTask accepts calls from any thread.
-+            nonisolated(unsafe) let task = task
-             BackgroundRefreshScheduler.schedule()
+@@ -121,6 +121,13 @@ large_tuple:
+   warning: 3
+   error: 4
  
-             let completion = BackgroundTaskCompletion { success in
-                 task.setTaskCompleted(success: success)
-             }
++custom_rules:
++  crashing_environment_object:
++    name: "Crashing environment read"
++    regex: '@Environment\(\s*[A-Z]\w*\.self\s*\)'
++    message: "Crashes when the object is missing. Read it by key path, as in @Environment(\\.appState)."
++    severity: error
++
+ # Custom reporter (optional)
+ reporter: "xcode"
  
-+            @Sendable
-             func finish(success: Bool) {
-                 completion.finish(success: success)
-             }
- 
--            let backgroundTask = Task {
--                await pauseLiveQueriesUnlessActive()
-+            let backgroundTask = Task { @MainActor in
-+                pauseLiveQueriesUnlessActive()
-                 let repo = Deps.shared.getSerialFeedFetcherRepository()
-                 var fetchSucceeded = false
- 
-@@ -112,7 +116,7 @@ struct FeedFlowApp: App {
-                                 let notifications = Deps.shared.getArticleNotificationRepository()
-                                 let pending = try await notifications.pendingArticles()
-                                 let notifier = IOSArticleNotifier(strings: feedFlowStrings)
--                                try await notifier.showArticleNotifications(articles: pending) { ids in
-+                                try await notifier.showArticleNotifications(articles: pending) { @MainActor ids in
-                                     try await notifications.acknowledge(ids: ids)
-                                 }
-                             } catch {
-@@ -139,7 +143,7 @@ struct FeedFlowApp: App {
-                 finish(success: fetchSucceeded)
-             }
- 
--            task.expirationHandler = {
-+            task.expirationHandler = { @Sendable in
-                 backgroundTask.cancel()
-                 completion.finishAfterGracePeriod()
-             }
-@@ -345,13 +349,15 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
-         return true
-     }
- 
--    func userNotificationCenter(
-+    nonisolated func userNotificationCenter(
-         _: UNUserNotificationCenter,
-         didReceive response: UNNotificationResponse,
-         withCompletionHandler completionHandler: @escaping () -> Void
-     ) {
-         let userInfo = response.notification.request.content.userInfo
-         let url = (userInfo["url"] as? String).flatMap(URL.init(string:))
-+        // Safe: only the main-actor task below uses the handler, once.
-+        nonisolated(unsafe) let completionHandler = completionHandler
-         Task { @MainActor in
-             if let url {
-                 NotificationDeepLinkStore.shared.enqueue(url)
-@@ -360,7 +366,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
-         }
-     }
- 
--    func userNotificationCenter(
-+    nonisolated func userNotificationCenter(
-         _: UNUserNotificationCenter,
-         willPresent _: UNNotification,
-         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
 ```
 
-**File**: `iosApp/Source/Audio/AudioPlaybackController.swift` (modified, +8/-4)
+**File**: `iosApp/Source/Accounts/AccountRow.swift` (modified, +1/-1)
 ```diff
-@@ -32,15 +32,19 @@ final class AudioPlaybackController {
-     @ObservationIgnored let positionStore: AudioPlaybackPositionStore
-     @ObservationIgnored var wantsPlayback = false
-     @ObservationIgnored var resumeAfterInterruption = false
--    @ObservationIgnored var systemObservers: [NSObjectProtocol] = []
--    @ObservationIgnored var remoteTargets: [(MPRemoteCommand, Any)] = []
-+    // Safe: only changed on the main actor, and deinit has exclusive access.
-+    @ObservationIgnored nonisolated(unsafe) var systemObservers: [NSObjectProtocol] = []
-+    // Safe: only changed on the main actor, and deinit has exclusive access.
-+    @ObservationIgnored nonisolated(unsafe) var remoteTargets: [(MPRemoteCommand, Any)] = []
-     @ObservationIgnored var artwork: MPMediaItemArtwork?
-     @ObservationIgnored var artworkTask: Task<Void, Never>?
-     @ObservationIgnored private var statusObserver: NSKeyValueObservation?
-     @ObservationIgnored private var durationObserver: NSKeyValueObservation?
-     @ObservationIgnored private var playbackObserver: NSKeyValueObservation?
--    @ObservationIgnored private var timeObserver: Any?
--    @ObservationIgnored private var itemObservers: [NSObjectProtocol] = []
-+    // Safe: only changed on the main actor, and deinit has exclusive access.
-+    @ObservationIgnored private nonisolated(unsafe) var timeObserver: Any?
-+    // Safe: only changed on the main actor, and deinit has exclusive access.
-+    @ObservationIgnored private nonisolated(unsafe) var itemObservers: [NSObjectProtocol] = []
-     @ObservationIgnored private var lastSavedAt = 0.0
-     @ObservationIgnored private var isSeeking = false
-     @ObservationIgnored private var seekID = UUID()
+@@ -7,7 +7,7 @@ import FeedFlowKit
+ import SwiftUI
+ 
+ struct AccountRow: View {
+-    @Environment(AppState.self)
++    @Environment(\.appState)
+     private var appState
+ 
+     let account: SyncAccounts
 ```
 
-**File**: `iosApp/Source/Audio/QueuedSpeechItem.swift` (modified, +4/-3)
+**File**: `iosApp/Source/Accounts/Bazqux/BazquxSyncScreen.swift` (modified, +1/-1)
 ```diff
-@@ -13,13 +13,14 @@ final class QueuedSpeechItem {
-     let item: AVPlayerItem
-     let segment: Int
-     private var statusObserver: NSKeyValueObservation?
--    private var observers: [NSObjectProtocol] = []
-+    // Safe: only changed on the main actor, and deinit has exclusive access.
-+    private nonisolated(unsafe) var observers: [NSObjectProtocol] = []
+@@ -10,7 +10,7 @@ import FeedFlowKit
+ import SwiftUI
  
--    init(url: URL, segment: Int, onEvent: @escaping @MainActor (QueuedSpeechItem, Event) -> Void) {
-+    init(url: URL, segment: Int, onEvent: @escaping @MainActor @Sendable (QueuedSpeechItem, Event) -> Void) {
-         item = AVPlayerItem(url: url)
-         item.audioTimePitchAlgorithm = .spectral
-         self.segment = segment
--        let send: @MainActor (Event) -> Void = { [weak self] event in
-+        let send: @MainActor @Sendable (Event) -> Void = { [weak self] event in
-             guard let self else { return }
-             onEvent(self, event)
-         }
+ struct BazquxSyncScreen: View {
+-    @Environment(AppState.self)
++    @Environment(\.appState)
+     private var appState
+     @StateObject private var vmStoreOwner = VMStoreOwner<BazquxSyncViewModel>(
+         Deps.shared.getBazquxSyncViewModel()
 ```
 
-**File**: `iosApp/Source/Audio/SpeechAudioGenerator.swift` (modified, +1/-1)
+**File**: `iosApp/Source/Accounts/Dropbox/DropboxSyncScreen.swift` (modified, +1/-1)
 ```diff
-@@ -171,7 +171,7 @@ final class SpeechAudioGenerator: SpeechAudioGenerating {
-     }
+@@ -11,7 +11,7 @@ import Foundation
+ import SwiftUI
  
-     /// Voice discovery can synchronously wait on system services; keep it off the main actor.
--    private func withTimeout<T: Sendable>(_ operation: @escaping @MainActor () async throws -> T) async throws -> T {
-+    private func withTimeout<T: Sendable>(_ operation: @escaping @MainActor @Sendable () async throws -> T) async throws -> T {
-         try await withThrowingTaskGroup(of: T.self) { group in
-             group.addTask { try await operation() }
-             group.addTask {
+ struct DropboxSyncScreen: View {
+-    @Environment(AppState.self)
++    @Environment(\.appState)
+     private var appState
+ 
+     @StateObject private var vmStoreOwner = VMStoreOwner<DropboxSyncViewModel>(Deps.shared.getDropboxSyncViewModel())
+```
+
+**File**: `iosApp/Source/Accounts/Dropbox/DropboxSyncScreenContent.swift` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ import FeedFlowKit
+ import SwiftUI
+ 
+ struct DropboxSyncScreenContent: View {
+-    @Environment(AppState.self)
++    @Environment(\.appState)
+     private var appState
+ 
+     var connectionState: AccountConnectionUiState
+```
+
+**File**: `iosApp/Source/Accounts/Feedbin/FeedbinSyncScreen.swift` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ import FeedFlowKit
+ import SwiftUI
+ 
+ struct FeedbinSyncScreen: View {
+-    @Environment(AppState.self)
++    @Environment(\.appState)
+     private var appState
+     @StateObject private var vmStoreOwner = VMStoreOwner<FeedbinSyncViewModel>(
+         Deps.shared.getFeedbinSyncViewModel()
+```
+
+**File**: `iosApp/Source/Accounts/FreshRss/FreshRssSyncScreen.swift` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ import FeedFlowKit
+ import SwiftUI
+ 
+ struct FreshRssSyncScreen: View {
+-    @Environment(AppState.self)
++    @Environment(\.appState)
+     private var appState
+     @StateObject private var vmStoreOwner = VMStoreOwner<FreshRssSyncViewModel>(
+         Deps.shared.getFreshRssSyncViewModel()
 ```
 
 ---
 
-### Incident Patch 2: `8b123f0b` (2026-12-27)
-**Commit Message**: Add a tip page to the Mac App Store build's Settings
+### Incident Patch 2: `926c354b` (2027-01-01)
+**Commit Message**: Give every iOS sheet its AppState so background updates on iPad can't crash
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/di/DI.kt` (modified, +3/-0)
+**File**: `AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,7 @@ import com.prof18.feedflow.desktop.DesktopConfig
- import com.prof18.feedflow.desktop.purchases.PurchaseStore
- import com.prof18.feedflow.desktop.purchases.RevenueCatPurchaseStore
- import com.prof18.feedflow.desktop.telemetry.TelemetryDeckClient
-+import com.prof18.feedflow.desktop.tips.TipsViewModel
- import com.prof18.feedflow.desktop.ui.coilImageLoader
- import com.prof18.feedflow.desktop.ui.imageCacheDirectory
- import com.prof18.feedflow.desktop.utils.isMacAppStoreBuild
-@@ -14,6 +15,7 @@ import com.prof18.feedflow.shared.di.initKoinDesktop
- import com.prof18.feedflow.shared.domain.notification.Notifier
- import io.ktor.client.HttpClient
- import org.koin.core.Koin
-+import org.koin.core.module.dsl.viewModel
- import org.koin.dsl.module
- import java.io.File
- 
-@@ -80,6 +82,7 @@ object DI {
-                     dispatcherProvider = get(),
-                 )
-             }
-+            viewModel { TipsViewModel(store = get()) }
-         }
-     }
- }
-```
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/main/MainWindow.kt` (modified, +6/-0)
-```diff
-@@ -62,6 +62,7 @@ import com.prof18.feedflow.desktop.home.menubar.FeedFlowMenuBar
- import com.prof18.feedflow.desktop.home.menubar.MenuBarActions
- import com.prof18.feedflow.desktop.home.menubar.MenuBarState
- import com.prof18.feedflow.desktop.home.rememberDesktopHomeListStateStore
-+import com.prof18.feedflow.desktop.purchases.PurchaseStore
- import com.prof18.feedflow.desktop.reaadermode.ReaderModeScreen
- import com.prof18.feedflow.desktop.requestMainWindowActivation
- import com.prof18.feedflow.desktop.settings.DesktopSettingsCategory
-@@ -70,6 +71,7 @@ import com.prof18.feedflow.desktop.settings.SettingsWindow
- import com.prof18.feedflow.desktop.shortcuts.KeyboardShortcutsWindow
- import com.prof18.feedflow.desktop.startup.addFeedLinkInbox
- import com.prof18.feedflow.desktop.testing.MainWindowE2eIds
-+import com.prof18.feedflow.desktop.tips.TipsViewModel
- import com.prof18.feedflow.desktop.toReaderMode
- import com.prof18.feedflow.desktop.ui.DesktopFeedbackDuration
- import com.prof18.feedflow.desktop.ui.DesktopFeedbackResult
-@@ -278,6 +280,9 @@ private fun FrameWindowScope.MainWindowContent(
-     isMainWindowShowing: Boolean,
- ) {
-     val homeViewModel = koinViewModel<HomeViewModel>()
-+    // Lives here, not in the Settings window, so closing Settings doesn't drop the result of a running purchase.
-+    val canSellTips = remember { DI.koin.getOrNull<PurchaseStore>() != null }
-+    val tipsViewModel = if (canSellTips) koinViewModel<TipsViewModel>() else null
-     val homeListStateStore = rememberDesktopHomeListStateStore()
- 
-     SideEffect(Unit) {
-@@ -350,6 +355,7 @@ private fun FrameWindowScope.MainWindowContent(
-                     homeViewModel::deleteOldFeedItemsFromAllFeeds,
-                 ),
-                 canClearOldArticles = commands.bulkActionsEnabled,
-+                tipsViewModel = tipsViewModel,
-             )
-         }
+@@ -149,7 +149,7 @@ Generic patterns (Screen/ScreenContent split, ViewModel shape, events, SwiftUI f
+ - **Android:** wrapper `androidApp/.../android/<feature>/XxxScreen.android.kt`, route (`@Serializable ... : NavKey`) in `androidApp/.../android/Screen.kt`, `entry<Route>` in `MainActivity.FeedFlowNavigation()`. Go back with `popBackStackOrFinish(backStack)` (the `navigateBack` lambda).
+ - **Desktop:** wrapper `desktopApp/.../desktop/<feature>/XxxScreen.desktop.kt`. In-window pages get a `NavKey` in `desktopApp/.../desktop/Screen.kt` and an `entry<Route>` in `screens()` in `desktop/main/MainWindow.kt`. Preferences go in the Settings window and other detail pages are dialog windows instead (see "Desktop screens/windows").
+ - **ViewModel scope:** no Navigation 3 ViewModel entry decorator is installed, so `koinViewModel()` inside an entry is scoped to the Activity/window. The ViewModel outlives the screen and is reused next time; reset per-screen state explicitly (as `SearchScreen` does with `resetSearch()`).
+-- **iOS:** `iosApp/Source/<Feature>/XxxScreen.swift` + `XxxScreenContent.swift`. Add a case to `CommonViewRoute` (`iosApp/Source/App/Model/CommonViewRoute.swift`) and handle it in the `.navigationDestination(for: CommonViewRoute.self)` of `RegularView.swift`, the single root layout for iPhone, iPad and iPhone Duo. Navigate with `appState.navigate(route:)`. Enqueue errors in `appState.snackbarQueue`. The scene presents them above navigation. Apply `.snackbarPresentationSurface()` once at the content root of each app-owned sheet or cover so it can display the scene's banner.
++- **iOS:** `iosApp/Source/<Feature>/XxxScreen.swift` + `XxxScreenContent.swift`. Add a case to `CommonViewRoute` (`iosApp/Source/App/Model/CommonViewRoute.swift`) and handle it in the `.navigationDestination(for: CommonViewRoute.self)` of `RegularView.swift`, the single root layout for iPhone, iPad and iPhone Duo. Navigate with `appState.navigate(route:)`. Enqueue errors in `appState.snackbarQueue`. The scene presents them above navigation. Apply `.snackbarPresentationSurface(in: appState)` once at the content root of each app-owned sheet or cover so it can display the scene's banner.
+ - **Strings:** `LocalFeedFlowStrings.current` in Compose, `feedFlowStrings` in Swift.
+ - **No SwiftUI previews:** the Kotlin framework can't load in Xcode previews.
  
 ```
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/purchases/PurchaseStore.kt` (modified, +11/-1)
+**File**: `iosApp/Source/Accounts/AccountRow.swift` (modified, +4/-1)
 ```diff
-@@ -9,4 +9,14 @@ internal interface PurchaseStore {
+@@ -7,6 +7,9 @@ import FeedFlowKit
+ import SwiftUI
  
- internal data class StorePackage(val id: String, val title: String, val price: String)
- 
--internal enum class PurchaseResult { PURCHASED, PENDING, CANCELLED, FAILED }
-+internal enum class PurchaseResult {
-+    PURCHASED,
-+    PENDING,
-+    CANCELLED,
+ struct AccountRow: View {
++    @Environment(AppState.self)
++    private var appState
 +
-+    /** The purchase never started, so nothing was charged. */
-+    UNAVAILABLE,
+     let account: SyncAccounts
+     let connectedAccount: SyncAccounts
+ 
+@@ -58,7 +61,7 @@ struct AccountRow: View {
+         destination: some View,
+         @ViewBuilder icon: () -> some View
+     ) -> some View {
+-        NavigationLink(destination: destination) {
++        NavigationLink(destination: destination.environment(appState)) {
+             HStack {
+                 Label {
+                     Text(name)
+```
+
+**File**: `iosApp/Source/App/Drawer/Components/CategoryDialogs.swift` (modified, +4/-1)
+```diff
+@@ -28,6 +28,9 @@ struct DeleteCategoryDialog: View {
+ }
+ 
+ struct EditCategoryDialog: View {
++    @Environment(AppState.self)
++    private var appState
 +
-+    /** Something went wrong, possibly after the App Store took the payment. */
-+    FAILED,
-+}
-```
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/purchases/RevenueCatPurchaseStore.kt` (modified, +1/-0)
-```diff
-@@ -43,6 +43,7 @@ internal class RevenueCatPurchaseStore(
-             "purchased" -> PurchaseResult.PURCHASED
-             "pending" -> PurchaseResult.PENDING
-             "cancelled" -> PurchaseResult.CANCELLED
-+            "unavailable" -> PurchaseResult.UNAVAILABLE
-             else -> PurchaseResult.FAILED
-         }
- 
-```
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/settings/DesktopSettingsCategory.kt` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@ internal enum class DesktopSettingsCategory {
-     STORAGE,
-     FEED_LIST,
-     READING,
-+    SUPPORT,
-     ABOUT,
- }
- 
-```
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/settings/SettingsComponents.kt` (modified, +5/-1)
-```diff
-@@ -39,6 +39,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
- import androidx.compose.material.icons.automirrored.outlined.Feed
- import androidx.compose.material.icons.automirrored.outlined.ViewList
- import androidx.compose.material.icons.outlined.AutoStories
-+import androidx.compose.material.icons.outlined.FavoriteBorder
- import androidx.compose.material.icons.outlined.Info
- import androidx.compose.material.icons.outlined.Storage
- import androidx.compose.material.icons.outlined.Sync
-@@ -115,16 +116,18 @@ internal fun SettingsContent(
-     searchEntries: List<SettingsSearchEntry> = emptyList(),
-     searchState: TextFieldState = rememberTextFieldState(),
-     searchFocusRequester: FocusRequester = remember { FocusRequester() },
-+    isSupportVisible: Boolean = false,
-     content: @Composable (DesktopSettingsCategory) -> Unit,
- ) {
-     val strings = LocalFeedFlowStrings.current
--    val categories = listOf(
-+    val categories = listOfNotNull(
-         DesktopSettingsCategory.GENERAL to strings.settingsAppTitle,
-         DesktopSettingsCategory.FEEDS to strings.feedsTitle,
-         DesktopSettingsCategory.SYNC to strings.settingsSyncAndRefresh,
-         DesktopSettingsCategory.STORAGE to strings.settingsStorage,
-         DesktopSettingsCategory.FEED_LIST to strings.settingsFeedListTitle,
-         DesktopSettingsCategory.READING to strings.settingsReadingTitle,
-+        (DesktopSettingsCategory.SUPPORT to strings.supportTheProject).takeIf { isSupportVisible },
-         DesktopSettingsCategory.ABOUT to strings.settingsAboutAndHelp,
-     )
-     val categoryListState = rememberSingleSelectionLazyListState(initialSelectedKey = initialCategory)
-@@ -288,6 +291,7 @@ private fun DesktopSettingsCategory.icon(): ImageVector = when (this) {
-     DesktopSettingsCategory.STORAGE -> Icons.Outlined.Storage
-     DesktopSettingsCategory.FEED_LIST -> Icons.AutoMirrored.Outlined.ViewList
-     DesktopSettingsCategory.READING -> Icons.Outlined.AutoStories
-+    DesktopSettingsCategory.SUPPORT -> Icons.Outlined.FavoriteBorder
-     DesktopSettingsCategory.ABOUT -> Icons.Outlined.Info
- }
- 
-```
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/settings/SettingsWindow.kt` (modified, +6/-0)
-```diff
-@@ -36,6 +36,8 @@ import com.prof18.feedflow.desktop.settings.blocked.BlockedWordsScreen
- import com.prof18.feedflow.desktop.settings.blocked.rememberBlockedWordDraft
- import com.prof18.feedflow.desktop.settings.search.isSettingsSearchShortcut
- import com.prof18.feedflow.desktop.settings.search.settingsSearchIndex
-+import com.prof18.feedflow.desktop.tips.SupportPane
-+import com.prof18.feedflow.desktop.tips.TipsViewModel
- import com.prof18.feedflow.desktop.ui.LocalFeedFlowStrings
- import com.prof18.feedflow.desktop.ui.components.DesktopDialogWindow
- import com.prof18.feedflow.shared.data.DesktopHomeSettingsRepository
-@@ -79,6 +81,7 @@ internal fun SettingsWindow(
-     triggerFeedFetch: () -> Unit,
-     onClearOldArticles: () -> Unit,
-     canClearOldArticles: Boolean,
-+    tipsViewModel: TipsViewModel?,
- ) {
-     val searchFocusRequester = remember { FocusRequester() }
-     val searchState = rememberTextFieldState()
-@@ -135,6 +138,7 @@ internal fun SettingsWindow(
-                 supportedAccounts = supportedAccounts,
-                 isCrashReportingAvailable = appConfig.appEnvironment.isRelease(),
-                 isGridToggleVisible = isGridToggleVisible,
-+                isSupportVisible = tipsViewModel != null,
-             )
-         }
-         CompositionLocalProvider(LocalSettingsBackDispatcher provides backDispatcher) {
-@@ -147,6 +151,7 @@ internal fun SettingsWindow(
-                 searchEntries = searchEntries,
-                 searchState = searchState,
-                 searchFocusRequester = searchFocusRequester,
-+                isSupportVisible = tipsViewModel != null,
-             ) { category ->
-                 when (category) {
-                     DesktopSettingsCategory.GENERAL -> GeneralPane(
-@@ -234,6 +239,7 @@ internal fun SettingsWindow(
-                         onClearOldArticles = onClearOldArticles,
-                         canClearOldArticles = canClearOldArticles,
+     @Binding var categoryToEdit: EditCategoryRequest?
+     @Binding var editedCategoryName: String
+     let validateCategoryName: (String, CategoryName) -> CategoryNameValidationResult
+@@ -50,7 +53,7 @@ struct EditCategoryDialog: View {
+                             categoryToEdit = nil
+                         }
                      )
-+                    DesktopSettingsCategory.SUPPORT -> tipsViewModel?.let { SupportPane(it) }
-                     DesktopSettingsCategory.ABOUT -> AboutPane(
-                         isCrashReportingEnabled = settingsState.isCrashReportingEnabled,
-                         onCrashReportingToggled = { enabled ->
+-                    .snackbarPresentationSurface()
++                    .snackbarPresentationSurface(in: appState)
+                 }
+             )
+     }
 ```
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/settings/search/SettingsSearchIndex.kt` (modified, +3/-0)
+**File**: `iosApp/Source/App/Drawer/SidebarDrawer.swift` (modified, +2/-2)
 ```diff
-@@ -19,6 +19,7 @@ internal fun settingsSearchIndex(
-     supportedAccounts: List<SyncAccounts>,
-     isCrashReportingAvailable: Boolean,
-     isGridToggleVisible: Boolean,
-+    isSupportVisible: Boolean = false,
- ): List<SettingsSearchEntry> = buildList {
-     fun page(category: DesktopSettingsCategory, pageTitle: String, title: String = pageTitle) =
-         add(SettingsSearchEntry(category, title, pageTitle))
-@@ -186,6 +187,8 @@ internal fun settingsSearchIndex(
-         strings.settingsClearImageCache,
-     )
- 
-+    if (isSupportVisible) page(DesktopSettingsCategory.SUPPORT, strings.supportTheProject)
-+
-     val about = strings.settingsAboutAndHelp
-     page(DesktopSettingsCategory.ABOUT, about)
-     rows(DesktopSettingsCategory.ABOUT, about, strings.settingsHelpTitle, strings.reportIssueButton)
+@@ -202,7 +202,7 @@ struct SidebarDrawer: View {
+             )
+             .sheet(isPresented: $showFeedSuggestionsSheet) {
+                 FeedSuggestionsScreen()
+-                    .snackbarPresentationSurface()
++                    .snackbarPresentationSurface(in: appState)
+             }
+             .onChange(of: appState.addFeedLinkRevision) {
+                 closeSheets()
+@@ -217,7 +217,7 @@ struct SidebarDrawer: View {
+                         categoryVMStoreOwner.instance.saveCategory()
+                     }
+                 )
+-                .snackbarPresentationSurface()
++                .snackbarPresentationSurface(in: appState)
+             }
+             .task {
+                 for await _ in categoryVMStoreOwner.instance.categoryChangedState {
+```
+
+**File**: `iosApp/Source/App/RegularView.swift` (modified, +4/-4)
+```diff
+@@ -231,7 +231,7 @@ struct RegularView: View {
+                 .environment(browserSelector)
+                 .toggleStyle(BlueToggleStyle())
+                 .showsMenuScreen(.addFeed, in: appState)
+-                .snackbarPresentationSurface()
++                .snackbarPresentationSurface(in: appState)
+             }
+             .modifier(AddFeedLinkPresenter(addFeedSheet: $addFeedSheet, closeOtherSheets: closeSheetsForAddFeedLink))
+             .sheet(isPresented: $showSidebarSettingsSheet) {
+@@ -242,7 +242,7 @@ struct RegularView: View {
+                 .environment(browserSelector)
+                 .preferredColorScheme(appState.colorScheme)
+                 .showsMenuScreen(.settings, in: appState)
+-                .snackbarPresentationSurface()
++                .snackbarPresentationSurface(in: appState)
+             }
+             .sheet(isPresented: $showImportExportSheet) {
+                 NavigationStack {
+@@ -253,7 +253,7 @@ struct RegularView: View {
+                 }
+                 .environment(appState)
+                 .showsMenuScreen(.importExport, in: appState)
+-                .snackbarPresentationSurface()
++                .snackbarPresentationSurface(in: appState)
+             }
+             .sheet(item: $feedSourceToEdit) { item in
+                 NavigationStack {
+@@ -263,7 +263,7 @@ struct RegularView: View {
+                 .environment(browserSelector)
+                 .toggleStyle(BlueToggleStyle())
+                 .showsMenuScreen(.feedSettings, in: appState)
+-                .snackbarPresentationSurface()
++                .snackbarPresentationSurface(in: appState)
+             }
+             .modifier(bulkActionDialogs)
+             .onChange(of: appState.menuRequest) { _, request in
+```
+
+**File**: `iosApp/Source/Home/HomeScreenContent.swift` (modified, +2/-2)
+```diff
+@@ -149,15 +149,15 @@ struct HomeContent: View {
+         .sheet(item: $sheetToShow) { item in
+             sheetContent(item)
+                 .showsMenuScreen(item.menuAction, in: appState)
+-                .snackbarPresentationSurface()
++                .snackbarPresentationSurface(in: appState)
+         }
+         .sheet(isPresented: $showViewOptionsSheet) {
+             HomeViewOptionsSheet(
+                 state: viewMenuState,
+                 onFeedOrderChange: onFeedOrderChange,
+                 onShowReadArticlesTimelineChange: onShowReadArticlesTimelineChange
+             )
+-            .snackbarPresentationSurface()
++            .snackbarPresentationSurface(in: appState)
+         }
+         .onReceive(NotificationCenter.default.publisher(
+             for: .didReceiveNotificationDeepLink,
+```
+
+**File**: `iosApp/Source/ReaderMode/ReaderImageViewerPresenter.swift` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ struct ReaderImageViewerPresenter: ViewModifier {
+                         )
+                     }
+                 }
+-                .snackbarPresentationSurface()
++                .snackbarPresentationSurface(in: appState)
+             }
+     }
+ }
+```
+
+**File**: `iosApp/Source/ReaderMode/ReaderModeScreen.swift` (modified, +1/-1)
+```diff
+@@ -159,7 +159,7 @@ struct ReaderModeScreen: View {
+                 linkOpener.openArticle(url)
+             },
+             isBottomAccessoryVisible: audioPlayback.episode != nil,
+-            textSettingsModifier: SnackbarPresentationSurfaceModifier(),
++            textSettingsModifier: SnackbarPresentationSurfaceModifier(appState: appState),
+             bottomAccessory: {
+                 AudioPlayerAccessory(
+                     openExternal: openAudioExternally,
 ```
 
 ---
 
-### Incident Patch 3: `679b80ae` (2026-12-27)
-**Commit Message**: Build a RevenueCat purchase library into the Mac App Store app
+### Incident Patch 3: `9515380c` (2026-12-29)
+**Commit Message**: Keep the desktop app from crashing when an update replaces it while it runs
 
-**File**: `.gitignore` (modified, +2/-0)
+**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/ui/components/FeedFlowTheme.kt` (modified, +11/-0)
 ```diff
-@@ -117,6 +117,8 @@ bin/
- /desktopApp/src/jvmMain/resources/credentials.json
- /desktopApp/embedded.provisionprofile
- /desktopApp/runtime.provisionprofile
-+/desktopApp/resources-sandbox/macos-arm64/libfeedflowstore.dylib
-+/desktopApp/store-macos/.build/
- /website/public/
- /.kotlin/
- /play_config.json
-```
-
-**File**: `desktopApp/build.gradle.kts` (modified, +53/-0)
-```diff
-@@ -484,6 +484,55 @@ val macExtraPlistKeys: String
-         </array>
-     """.trimIndent()
+@@ -1,7 +1,9 @@
+ package com.prof18.feedflow.desktop.ui.components
  
-+// The App Store build buys through RevenueCat's Swift SDK, built from store-macos. No other build has it.
-+val storeBundleDir = layout.buildDirectory.dir("store-bundle")
-+if (isAppStoreRelease) {
-+    val buildStoreLibrary = tasks.register("buildStoreLibrary") {
-+        val packageDir = project.file("store-macos")
-+        val scratchDir = layout.buildDirectory.dir("store-macos")
-+        val library = project.file("resources-sandbox/macos-arm64/libfeedflowstore.dylib")
-+        val bundleDir = storeBundleDir
-+        inputs.file(packageDir.resolve("Package.swift"))
-+        inputs.dir(packageDir.resolve("Sources"))
-+        outputs.file(library)
-+        outputs.dir(bundleDir)
-+        doLast {
-+            fun run(vararg command: String): String {
-+                val process = ProcessBuilder(*command).redirectErrorStream(true).start()
-+                val output = process.inputStream.bufferedReader().readText()
-+                val result = process.waitFor()
-+                if (result != 0) throw GradleException("${command.first()} failed with exit code $result:\n$output")
-+                return output
-+            }
-+
-+            val scratch = scratchDir.get().asFile
-+            run(
-+                "swift", "build", "-c", "release",
-+                "--package-path", packageDir.absolutePath,
-+                "--scratch-path", scratch.absolutePath,
-+            )
-+            val products = scratch.resolve("release")
-+            products.resolve(library.name).copyTo(library, overwrite = true)
-+            run("strip", "-x", library.absolutePath)
-+            // Swift adds the path of the local Xcode, which does not exist on other Macs.
-+            run("otool", "-l", library.absolutePath).lines()
-+                .mapNotNull { Regex("""^\s*path (.*\.xctoolchain.*) \(offset \d+\)$""").find(it)?.groupValues?.get(1) }
-+                .forEach { run("install_name_tool", "-delete_rpath", it, library.absolutePath) }
-+            // The edits above break the signature. Compose signs again with the store certificate.
-+            run("codesign", "--force", "--sign", "-", library.absolutePath)
-+
-+            // The SDK stops the app when this bundle is missing from Contents/Resources.
-+            val bundle = products.resolve("RevenueCat_RevenueCat.bundle")
-+            if (!bundle.isDirectory) throw GradleException("$bundle is missing")
-+            val target = bundleDir.get().asFile
-+            target.deleteRecursively()
-+            bundle.copyRecursively(target.resolve(bundle.name))
-+        }
-+    }
-+    tasks.matching { it.name == "prepareAppResources" }
-+        .configureEach { dependsOn(buildStoreLibrary) }
-+}
-+
- // Copy the Liquid Glass asset catalog (Assets.car) into Contents/Resources/ of the
- // packaged .app. macOS 26's CFBundleIconName lookup requires Assets.car at that
- // bundle-level path. jpackage / Compose don't know about this file, so we copy it
-@@ -504,11 +553,13 @@ val copyAssetsCarDebug = tasks.register("copyAssetsCarDebug") {
-     val assetsCarFile = assetsCarSource
-     val identity = macCodesignIdentity
-     val entitlements = macEntitlementsFile
-+    val storeBundle = if (isAppStoreRelease) storeBundleDir.map { it.dir("RevenueCat_RevenueCat.bundle") } else null
-     doLast {
-         val appDir = appDirProvider.get().asFile
-         val target = appDir.resolve("Contents/Resources/Assets.car")
-         target.parentFile.mkdirs()
-         assetsCarFile.copyTo(target, overwrite = true)
-+        storeBundle?.get()?.asFile?.let { it.copyRecursively(target.resolveSibling(it.name), overwrite = true) }
-         // Re-sign only if the bundle was signed in the first place (local dev
-         // builds may skip signing when no identity is available).
-         if (appDir.resolve("Contents/_CodeSignature").exists()) {
-@@ -533,11 +584,13 @@ val copyAssetsCarRelease = tasks.register("copyAssetsCarRelease") {
-     val assetsCarFile = assetsCarSource
-     val identity = macCodesignIdentity
-     val entitlements = macEntitlementsFile
-+    val storeBundle = if (isAppStoreRelease) storeBundleDir.map { it.dir("RevenueCat_RevenueCat.bundle") } else null
-     doLast {
-         val appDir = appDirProvider.get().asFile
-         val target = appDir.resolve("Contents/Resources/Assets.car")
-         target.parentFile.mkdirs()
-         assetsCarFile.copyTo(target, overwrite = true)
-+        storeBundle?.get()?.asFile?.let { it.copyRecursively(target.resolveSibling(it.name), overwrite = true) }
-         // Re-sign only if the bundle was signed in the first place (local dev
-         // builds may skip signing when no identity is available).
-         if (appDir.resolve("Contents/_CodeSignature").exists()) {
-```
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/prof18/feedflow/desktop/Main.kt` (modified, +2/-0)
-```diff
-@@ -533,6 +533,7 @@ internal fun createAppConfig(properties: Properties, isIcloudEnabled: Boolean):
-         isIcloudEnabled = isIcloudEnabled,
-         isDropboxEnabled = dropboxKey != null,
-         isGoogleDriveEnabled = !isFlatpak,
-+        revenueCatKey = properties["revenuecat_key"]?.toString()?.takeIf { it.isNotBlank() },
-     )
- }
- 
-@@ -597,6 +598,7 @@ data class DesktopConfig(
-     val isIcloudEnabled: Boolean,
-     val isDropboxEnabled: Boolean,
-     val isGoogleDriveEnabled: Boolean,
-+    val revenueCatKey: String?,
- )
- 
- private fun installMacOpenUriHandler() {
-```
-
-**File**: `desktopApp/src/jvmTest/kotlin/com/prof18/feedflow/desktop/DesktopConfigTest.kt` (modified, +8/-0)
-```diff
-@@ -3,6 +3,7 @@ package com.prof18.feedflow.desktop
- import java.util.Properties
- import kotlin.test.Test
- import kotlin.test.assertEquals
-+import kotlin.test.assertNull
- import kotlin.test.assertTrue
- 
- class DesktopConfigTest {
-@@ -20,4 +21,11 @@ class DesktopConfigTest {
- 
-         assertEquals("2.0.0", createAppConfig(properties, isIcloudEnabled = false).version)
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.remember
+ import androidx.compose.ui.graphics.Color
++import com.intellij.platform.icons.IconManager
+ import com.prof18.feedflow.desktop.ui.rememberDesktopDarkTheme
+ import org.jetbrains.jewel.foundation.GlobalColors
+ import org.jetbrains.jewel.foundation.TextColors
+@@ -19,6 +21,7 @@ internal fun FeedFlowTheme(
+     useOledTheme: Boolean = false,
+     content: @Composable () -> Unit,
+ ) {
++    remember { keepJewelIconManagerLoaded() }
+     val effectiveDarkTheme = darkTheme || useOledTheme
+     val background = desktopPanelBackground(darkTheme, useOledTheme)
+     val sidebarBackground = when {
+@@ -56,6 +59,14 @@ internal fun FeedFlowTheme(
      }
-+
-+    @Test
-+    fun `a blank RevenueCat key counts as no key`() {
-+        val properties = Properties().apply { setProperty("revenuecat_key", " ") }
-+
-+        assertNull(createAppConfig(properties, isIcloudEnabled = false).revenueCatKey)
-+    }
  }
+ 
++/**
++ * Jewel looks its icon manager up in the app's jars every time a theme is composed. An update that replaces the app
++ * while it runs removes those jars, so keep the instance found by the first theme, at startup.
++ */
++private fun keepJewelIconManagerLoaded() {
++    IconManager.activate(IconManager.getInstance())
++}
++
+ internal fun desktopPanelBackground(darkTheme: Boolean, useOledTheme: Boolean): Color = when {
+     useOledTheme -> Color.Black
+     darkTheme -> Color(color = 0xFF1E1F22)
 ```
 
-**File**: `desktopApp/store-macos/Package.swift` (added, +20/-0)
+**File**: `desktopApp/src/jvmTest/kotlin/com/prof18/feedflow/desktop/ui/components/DesktopThemeTest.kt` (modified, +47/-0)
 ```diff
-@@ -0,0 +1,20 @@
-+// swift-tools-version:5.9
-+import PackageDescription
-+
-+let package = Package(
-+    name: "FeedFlowStore",
-+    platforms: [.macOS(.v12)],
-+    products: [
-+        .library(name: "feedflowstore", type: .dynamic, targets: ["FeedFlowStore"]),
-+    ],
-+    dependencies: [
-+        // Keep the version equal to the one in iosApp/project.yml.
-+        .package(url: "https://github.com/RevenueCat/purchases-ios-spm.git", exact: "5.114.0"),
-+    ],
-+    targets: [
-+        .target(
-+            name: "FeedFlowStore",
-+            dependencies: [.product(name: "RevenueCat", package: "purchases-ios-spm")]
-+        ),
-+    ]
-+)
-```
-
-**File**: `desktopApp/store-macos/Sources/FeedFlowStore/FeedFlowStore.swift` (added, +83/-0)
-```diff
-@@ -0,0 +1,83 @@
-+import Foundation
-+import RevenueCat
-+
-+/// Receives one UTF-8 JSON string, on any thread. The string is valid only during the call.
-+public typealias StoreReply = @convention(c) (UnsafePointer<CChar>) -> Void
-+
-+private struct Reply: Sendable {
-+    let callback: StoreReply
-+
-+    init(_ callback: @escaping StoreReply) {
-+        self.callback = callback
-+    }
-+
-+    func send(status: String, packages: [[String: String]]? = nil) {
-+        var reply: [String: Any] = ["status": status]
-+        reply["packages"] = packages
-+        guard let data = try? JSONSerialization.data(withJSONObject: reply) else { return }
-+        String(decoding: data, as: UTF8.self).withCString { callback($0) }
-+    }
-+}
-+
-+/// An empty id means the current offering.
-+private func loadOffering(_ id: String) async throws -> Offering? {
-+    let offerings = try await Purchases.shared.offerings()
-+    return id.isEmpty ? offerings.current : offerings.offering(identifier: id)
-+}
-+
-+@_cdecl("feedflow_store_start")
-+public func startStore(_ apiKey: UnsafePointer<CChar>) {
-+    guard !Purchases.isConfigured else { return }
-+    Purchases.configure(
-+        with: Configuration.Builder(withAPIKey: String(cString: apiKey))
-+            .with(storeKitVersion: .storeKit2)
-+    )
-+}
-+
-+@_cdecl("feedflow_store_load")
-+public func loadPackages(_ offering: UnsafePointer<CChar>, _ callback: @escaping StoreReply) {
-+    let offeringId = String(cString: offering)
-+    let reply = Reply(callback)
-+    // Purchases.shared stops the app when it is not configured.
-+    guard Purchases.isConfigured else { return reply.send(status: "unavailable") }
-+    Task {
-+        guard let packages = try? await loadOffering(offeringId)?.availablePackages, !packages.isEmpty else {
-+            return reply.send(status: "unavailable")
-+        }
-+        reply.send(status: "ok", packages: packages.map {
-+            [
-+                "id": $0.identifier,
-+                "title": $0.storeProduct.localizedTitle,
-+                "price": $0.storeProduct.localizedPriceString,
-+            ]
-+        })
-+    }
-+}
-+
-+@_cdecl("feedflow_store_buy")
-+public func buyPackage(
-+    _ offering: UnsafePointer<CChar>,
-+    _ package: UnsafePointer<CChar>,
-+    _ callback: @escaping StoreReply
-+) {
-+    let offeringId = String(cString: offering)
-+    let packageId = String(cString: package)
-+    let reply = Reply(callback)
-+    guard Purchases.isConfigured else { return reply.send(status: "unavailable") }
-+    Task { @MainActor in
-+        do {
-+            let packages = try await loadOffering(offeringId)?.availablePackages
-+            guard let package = packages?.first(where: { $0.identifier == packageId }) else {
-+                return reply.send(status: "unavailable")
+@@ -1,6 +1,7 @@
+ package com.prof18.feedflow.desktop.ui.components
+ 
+ import androidx.compose.foundation.background
++import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.runtime.SideEffect
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+@@ -12,9 +13,13 @@ import androidx.compose.ui.test.assertIsFocused
+ import androidx.compose.ui.test.captureToImage
+ import androidx.compose.ui.test.junit4.v2.createComposeRule
+ import androidx.compose.ui.test.onNodeWithTag
++import androidx.compose.ui.test.onNodeWithText
+ import androidx.compose.ui.test.requestFocus
+ import androidx.compose.ui.text.TextStyle
+ import androidx.compose.ui.unit.dp
++import com.prof18.feedflow.desktop.main.BackupInProgressScreen
++import com.prof18.feedflow.desktop.ui.LocalFeedFlowStrings
++import com.prof18.feedflow.i18n.EnFeedFlowStrings
+ import org.jetbrains.jewel.foundation.theme.JewelTheme
+ import org.jetbrains.jewel.intui.standalone.theme.IntUiTheme
+ import org.jetbrains.jewel.ui.component.OutlinedButton
+@@ -24,6 +29,10 @@ import org.jetbrains.jewel.ui.component.styling.SliderStyle
+ import org.jetbrains.jewel.ui.theme.sliderStyle
+ import org.junit.Rule
+ import org.junit.Test
++import java.net.URI
++import java.net.URL
++import java.util.Collections
++import java.util.Enumeration
+ import kotlin.test.assertEquals
+ import kotlin.test.assertNotEquals
+ import kotlin.test.assertNotNull
+@@ -113,6 +122,38 @@ class DesktopThemeTest {
+         }
+     }
+ 
++    @Test
++    fun `theme changes and the backup screen still show after an update removed the app's jars`() {
++        val darkTheme = mutableStateOf(false)
++        val showBackup = mutableStateOf(false)
++        var observedDark: Boolean? = null
++        rule.setContent {
++            FeedFlowTheme(darkTheme = darkTheme.value) {
++                val isDark = JewelTheme.isDark
++                SideEffect { observedDark = isDark }
++                if (showBackup.value) {
++                    CompositionLocalProvider(LocalFeedFlowStrings provides EnFeedFlowStrings) {
++                        BackupInProgressScreen(isDarkTheme = true, useOledTheme = false, onQuitNow = {})
++                    }
++                }
 +            }
-+            let result = try await Purchases.shared.purchase(package: package)
-+            reply.send(status: result.userCancelled ? "cancelled" : "purchased")
-+        } catch ErrorCode.purchaseCancelledError {
-+            reply.send(status: "cancelled")
-+        } catch ErrorCode.paymentPendingError {
-+            reply.send(status: "pending")
-+        } catch {
-+            reply.send(status: "failed")
++        }
++        rule.waitForIdle()
++
++        val uiThread = rule.runOnIdle { Thread.currentThread() }
++        val appClassLoader = uiThread.contextClassLoader
++        uiThread.contextClassLoader = RemovedJarsClassLoader(appClassLoader)
++        try {
++            rule.runOnIdle { darkTheme.value = true }
++            rule.runOnIdle { assertEquals(true, observedDark) }
++
++            rule.runOnIdle { showBackup.value = true }
++            rule.onNodeWithText(EnFeedFlowStrings.feedSyncInProgress).assertExists()
++        } finally {
++            uiThread.contextClassLoader = appClassLoader
 +        }
 +    }
++
+     @Test
+     fun `chrome font and its license are present for offline rendering`() {
+         listOf("fonts/IBMPlexSans.ttf", "fonts/OFL.txt").forEach { path ->
+@@ -146,6 +187,12 @@ class DesktopThemeTest {
+     }
+ }
+ 
++/** Finds service files like the packaged app does after an update: in jars that are no longer on disk. */
++private class RemovedJarsClassLoader(parent: ClassLoader) : ClassLoader(parent) {
++    override fun getResources(name: String): Enumeration<URL> =
++        Collections.enumeration(listOf(URI("jar:file:/removed-by-update/app.jar!/$name").toURL()))
 +}
++
+ private enum class ThemeMode { Light, Dark, Oled }
+ 
+ private data class ThemeObservation(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1847** (2026-12-28): Keep the letter Â in article and feed titles (@prof18)
-- **PR #1846** (2026-12-26): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1845** (2026-12-26): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1842** (2026-12-25): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1841** (2026-12-24): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1839** (2026-12-24): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1866** (2027-01-01): Keep iOS screens from crashing when a shared object is missing (@prof18)
+- **PR #1865** (2027-01-01): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1862** (2027-01-01): Give every iOS sheet its AppState so background updates on iPad can't crash (@prof18)
+- **PR #1861** (2027-01-01): Delete old articles in short transactions that stop when the iOS background time runs out (@prof18)
+- **PR #1860** (2027-01-01): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1859** (2027-01-01): Follow the desktop's dark preference with the System theme on Linux (@prof18)
 
 ---
 
@@ -1493,33 +1129,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Swift strict concurrency warnings in the iOS app
+## X. Keep iOS screens from crashing when a shared object is missing
 
 **RULE**:
-When implementing operations in `iosApp/ShareExtension/ShareView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `698e991b`: Swift strict concurrency warnings in the iOS app. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `988d4a4d`: Keep iOS screens from crashing when a shared object is missing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `iosApp/ShareExtension/ShareView.swift`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-            let url = (item as? NSURL) as URL?
-            let failed = error != nil
-                guard !failed, let url else {
-                let viewModel = self.vmStoreOwner.instance
+- **iOS:** `iosApp/Source/<Feature>/XxxScreen.swift` + `XxxScreenContent.swift`. Add a case to `CommonViewRoute` (`iosApp/Source/App/Model/CommonViewRoute.swift`) and handle it in the `.navigationDestination(for: CommonViewRoute.self)` of `RegularView.swift`, the single root layout for iPhone, iPad and iPhone Duo. Navigate with `appState.navigate(route:)`. Enqueue errors in `appState.snackbarQueue`. The scene presents them above navigation. Apply `.snackbarPresentationSurface(in: appState)` once at the content root of each app-owned sheet or cover so it can display the scene's banner. Read shared objects by key path (`@Environment(\.appState)`, `\.browserSelector`, `\.audioPlaybackController`), and still inject them at each sheet, cover, pushed screen and split-view column.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        let viewModel = vmStoreOwner.instance
-                guard error == nil, let sharedURL = item as? NSURL else {
-                let url = sharedURL as URL
+- **iOS:** `iosApp/Source/<Feature>/XxxScreen.swift` + `XxxScreenContent.swift`. Add a case to `CommonViewRoute` (`iosApp/Source/App/Model/CommonViewRoute.swift`) and handle it in the `.navigationDestination(for: CommonViewRoute.self)` of `RegularView.swift`, the single root layout for iPhone, iPad and iPhone Duo. Navigate with `appState.navigate(route:)`. Enqueue errors in `appState.snackbarQueue`. The scene presents them above navigation. Apply `.snackbarPresentationSurface(in: appState)` once at the content root of each app-owned sheet or cover so it can display the scene's banner.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `698e991b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `988d4a4d` are properly handled with clean fallback behavior.
