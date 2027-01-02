@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T07:59:56.045Z",
+  "timestamp": "2027-01-02T12:53:21.870Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-systran-faster-whisper-small-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-systran-faster-whisper-small-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T07:59:56.045Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T12:53:21.870Z`  
 > **Learning ID**: `LEARN-EVO-hf-systran-faster-whisper-small-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-systran-f`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T07:59:01.444Z  
+> **Timestamp**: 2027-01-02T12:53:04.798Z  
 > **Learning ID**: `learn-huggingface-systran-faster-whisper-small`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Systran/faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T07:59:01.306Z  
+> **Harvest Timestamp**: 2027-01-02T12:53:04.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10951486 downloads | 101 likes
+- **Stars / Engagement**: 13426229 downloads | 119 likes
 
 ---
 

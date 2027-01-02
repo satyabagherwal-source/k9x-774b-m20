@@ -23608,3 +23608,5 @@
 | `CYCLE-20270102-2Y77` | `2027-01-02T12:19:48.259Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17111` | Yes (`c3ad4334...`) |
 | `CYCLE-20270102-49ZQ` | `2027-01-02T12:20:50.198Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17112` | Yes (`77853415...`) |
 | `CYCLE-20270102-7T47` | `2027-01-02T12:23:34.951Z` | `jesdga/Mistral-5-Nano-Basalt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17113, Rule 17114, Rule 17115` | Yes (`13212a0b...`) |
+| `CYCLE-20270102-9RPS` | `2027-01-02T12:53:06.064Z` | `Systran/faster-whisper-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md` | Yes (`e9d1e1f8...`) |
+| `CYCLE-20270102-9ZY3` | `2027-01-02T12:53:16.731Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17116` | Yes (`0af59fc1...`) |

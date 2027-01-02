@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T12:23:46.962Z",
+  "last_updated": "2027-01-02T12:53:27.999Z",
   "total_records": 5247,
   "domains": {
     "A": {
@@ -26418,8 +26418,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "05659ee1b8dd37b6e6bdd5d20cf59c02b131d8a96e85661195aa805d3175c15b",
-      "created_at": "2027-01-02T09:52:32.896Z"
+      "content_hash": "ab2bb50236d98bbdfa12dca4f56fdb9e05c265a4f1fd00e16d92d835a6de5f89",
+      "created_at": "2027-01-02T12:53:27.999Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -82773,8 +82773,8 @@
       "title": "Research & Knowledge Intelligence: Systran/faster-whisper-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-systran-faster-whisper-small-research-knowledge-intelligence-systran-faster-w.md",
       "repository": "Systran/faster-whisper-small",
-      "content_hash": "96ac006dec07cd9fcba5cd943b7cd361bf7c52549f52a8f3fd83b8aa75ff45cf",
-      "created_at": "2026-12-21T07:59:02.937Z"
+      "content_hash": "a7161f4ef509f57ea8f2209f2bf73acadaf9403e5fde7d93521964891b49b9eb",
+      "created_at": "2027-01-02T12:53:06.571Z"
     },
     "DOM-D-41463284": {
       "record_id": "DOM-D-41463284",
@@ -82824,8 +82824,8 @@
       "title": "Research & Knowledge Intelligence: hf-systran-faster-whisper-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-systran-faster-whisper-small-learnings-research-knowledge-intelligence-hf-sys.md",
       "repository": "hf-systran-faster-whisper-small-learnings",
-      "content_hash": "ac8a4b274626af056296b597af207ac7b1330a567d3d26d521e59136e7ae5bb5",
-      "created_at": "2026-12-21T07:59:56.227Z"
+      "content_hash": "c2329dc44f08ef88c597d83f3b20fdb658b85e547b64ecfa55191e8ce3b7bd41",
+      "created_at": "2027-01-02T12:53:22.104Z"
     },
     "DOM-D-2007C062": {
       "record_id": "DOM-D-2007C062",
@@ -84453,8 +84453,8 @@
       "title": "Architecture Intelligence: fission/fission Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-architecture-intelligence-fission-fission-core-invariants.md",
       "repository": "fission/fission",
-      "content_hash": "5208b074119ed00802831b60b61a8644b2fd557030be4308126d22a3f25c8783",
-      "created_at": "2027-01-01T04:09:52.268Z"
+      "content_hash": "0085113159f212bc3190df1cb148d7c701f78037e7ae3fea2222ea7a547be087",
+      "created_at": "2027-01-02T12:53:17.778Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
@@ -84471,8 +84471,8 @@
       "title": "Architecture Intelligence: fission-fission-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fission-fission-learnings-architecture-intelligence-fission-fission-learnings-co.md",
       "repository": "fission-fission-learnings",
-      "content_hash": "361d9620a0d908a9fbd11d132152612301262f9e766447010dd968da99650f45",
-      "created_at": "2026-12-30T21:20:56.435Z"
+      "content_hash": "b2d51b8f18b2ec8f76b6f50a006d45450df6b2a91b4f36e83de3116dcb630840",
+      "created_at": "2027-01-02T12:53:24.905Z"
     },
     "domain_intelligence-design-intelligence-veirt-weathr-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-veirt-weathr-core-invariants",

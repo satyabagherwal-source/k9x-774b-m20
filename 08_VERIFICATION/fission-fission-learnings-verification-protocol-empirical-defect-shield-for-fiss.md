@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-30T21:20:55.851Z",
+  "timestamp": "2027-01-02T12:53:24.084Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fission-fission-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fission-fission-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-30T21:20:55.851Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T12:53:24.084Z`  
 > **Learning ID**: `LEARN-EVO-fission-fission-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `5aaeb080`  
+> **Source Version**: `289a27e6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-30T21:20:43.014Z  
+> **Timestamp**: 2027-01-02T12:53:14.351Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T21:20:43.008Z  
+> **Harvest Timestamp**: 2027-01-02T12:53:14.345Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8960 stars
+- **Stars / Engagement**: 8962 stars
 
 ---
 
@@ -93,6 +93,9 @@ const (
 	// PackageConditionReferencesUpdating is present while the builder manager
 	// propagates a deployment to Functions. It survives interrupted rollouts.
 	PackageConditionReferencesUpdating = "ReferencesUpdating"
+	// PackageConditionFunctionReadinessPending survives a restart between
+	// recording a Package result and notifying its dependent Functions.
+	PackageConditionFunctionReadinessPending = "FunctionReadinessPending"
 	// PackageConditionOCIPublished reports the RFC-0012 producer outcome:
 	// True = the build was published as a digest-pinned OCI image; False
 	// with reason OCIPublishDegraded = the push failed and the build fell
@@ -242,11 +245,7 @@ const (
 	TimeTriggerReasonCronRegistered = "CronRegistered"
 	TimeTriggerReasonInvalidCron    = "InvalidCron" // cron failed the robfig/cron parser (CEL cannot express it)
 
-	// MessageQueueTrigger condition reasons
-	MessageQueueTriggerReasonSubscribed      = "Subscribed"
-	MessageQueueTriggerReasonSubscribeFailed = "SubscribeFailed"
-	// MessageQueueTriggerReasonNotOwned: the head that held this trigger's
-	// subscription 
+	// MessageQueueTrigger condition reas
 ```
 
 ### Core Architecture Module: `pkg/apis/core/v1/const.go`
@@ -971,392 +970,429 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `815464e6` (2026-12-30)
-**Commit Message**: CLI: follow a package build observed before the first watch poll (#3863)
+### Incident Patch 1: `e8a2be37` (2027-01-01)
+**Commit Message**: benchmark: wait for package status and bind resource cleanup to UIDs (#3888)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `docs/rfc/specs/README.md` (modified, +3/-3)
+**File**: `docs/rfc/specs/README.md` (modified, +11/-1)
 ```diff
-@@ -287,9 +287,9 @@ The negative controls overwrite active work or a result, keep an obsolete attemp
- The model cannot distinguish identical terminal results with no change in recorded build evidence.
+@@ -10,6 +10,7 @@ The text after the colon names the expected violation.
+ | Spec | Models | For |
+ |------|--------|-----|
+ | [`benchcalls.tla`](benchcalls.tla) · [checks](benchcalls.checks) | API call counts across process restarts and stale scrapes | RFC-0020 benchmarks |
++| [`benchsetup.tla`](benchsetup.tla) · [checks](benchsetup.checks) | Package readiness and replacement during benchmark setup and cleanup | RFC-0020 benchmarks |
+ | [`benchrun.tla`](benchrun.tla) · [checks](benchrun.checks) | Scenario deadlines, cancellation and checkpoint replacement | RFC-0020 benchmarks |
+ | [`webhookcert.tla`](webhookcert.tla) · [checks](webhookcert.checks) | Webhook certificate reuse and independent reloads | RFC-0028 Helm upgrades |
+ | [`queue.tla`](queue.tla) · [checks](queue.checks) | Queue lease/settle lifecycle: visibility timeout, re-lease, epoch-guarded ack/nack | RFC-0021 `Queue`, RFC-0024 dispatcher |
+@@ -260,7 +261,16 @@ Its negative controls sum before checking identity, reuse a cached sample or omi
+ `TestReadAPICounters` and `TestAPICountersDelta` check the pod proxy and comparison rules.
+ The model excludes concurrent background traffic and the time between individual pod reads.
  
- The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
--The command can queue a build or attach to an existing one.
--The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
--`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
-+The command can queue a build or observe one during lookup or polling.
-+The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget a build seen during lookup or polling.
-+`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment`, `TestUpdateWatchFastFailure`, `TestUpdateWatchObservedBuild` and `TestCreateWatchExistingBuild` exercise these cases.
- A UID identifies an object across builder writes.
- It cannot distinguish successive builds of that same object between polls.
- The model excludes the shared builder log stream.
+-`benchrun` models three scenarios so a crash can interrupt replacement of the first checkpoint.
++`benchsetup` models one literal package with a persisted or controller-supplied status.
++It checks the observation used to start a scenario and the UID used during detached cleanup.
++A package can be replaced after the readiness decision.
++The model does not assume atomic creation of the Function and Package.
++`TestCodePackageSetup` exercises the corresponding harness operations.
++
++The `benchsetup-early` and `benchsetup-identity` controls violate `ValidSample` by accepting an unready or changed package.
++The `benchsetup-name` control violates `KeepReplacement` by deleting a replacement during cleanup.
++
++The `benchrun` model covers three scenarios so a crash can interrupt replacement of the first checkpoint.
+ The negative checks truncate the previous snapshot, accept a late sample or start work after observing parent cancellation.
+ `TestScenarioTimeout` and `TestRunCancellation` exercise the corresponding Go paths.
+ The model assumes atomic same-directory rename and excludes storage failure and drivers that ignore cancellation.
 ```
 
-**File**: `docs/rfc/specs/pkgwatch-clock.cfg` (modified, +1/-0)
+**File**: `docs/rfc/specs/benchsetup-early.cfg` (added, +4/-0)
 ```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = TRUE
-     RememberWrite = FALSE
-     RememberPending = TRUE
-+    RememberLookup = TRUE
- INVARIANT ReportQueued
-```
-
-**File**: `docs/rfc/specs/pkgwatch-delete.cfg` (modified, +1/-0)
-```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = FALSE
-     RememberWrite = TRUE
-     RememberPending = TRUE
-+    RememberLookup = TRUE
- INVARIANT RejectDeletion
-```
-
-**File**: `docs/rfc/specs/pkgwatch-lookup.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
+@@ -0,0 +1,4 @@
 +INIT Init
 +NEXT Next
-+CONSTANTS
-+    CheckUID = TRUE
-+    CheckDeletion = TRUE
-+    RememberWrite = TRUE
-+    RememberPending = TRUE
-+    RememberLookup = FALSE
-+INVARIANT FollowLookup
++CONSTANT Fault = "early"
++INVARIANT ValidSample
 ```
 
-**File**: `docs/rfc/specs/pkgwatch-pending.cfg` (modified, +1/-0)
+**File**: `docs/rfc/specs/benchsetup-identity.cfg` (added, +4/-0)
 ```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = TRUE
-     RememberWrite = TRUE
-     RememberPending = FALSE
-+    RememberLookup = TRUE
- INVARIANT FollowExisting
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "identity"
++INVARIANT ValidSample
 ```
 
-**File**: `docs/rfc/specs/pkgwatch-uid.cfg` (modified, +1/-0)
+**File**: `docs/rfc/specs/benchsetup-name.cfg` (added, +4/-0)
 ```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = TRUE
-     RememberWrite = TRUE
-     RememberPending = TRUE
-+    RememberLookup = TRUE
- INVARIANT RejectReplacement
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "name"
++INVARIANT KeepReplacement
 ```
 
-**File**: `docs/rfc/specs/pkgwatch.cfg` (modified, +2/-1)
+**File**: `docs/rfc/specs/benchsetup.cfg` (added, +4/-0)
 ```diff
-@@ -5,4 +5,5 @@ CONSTANTS
-     CheckDeletion = TRUE
-     RememberWrite = TRUE
-     RememberPending = TRUE
--INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting IgnoreHistory KeepSuccess
-+    RememberLookup = TRUE
-+INVARIANT RejectReplacement RejectDeletion ReportQueued FollowExisting FollowLookup IgnoreHistory KeepSuccess
+@@ -0,0 +1,4 @@
++SPECIFICATION Spec
++CONSTANT Fault = "off"
++INVARIANTS ValidSample KeepReplacement
++PROPERTY Settles
 ```
 
-**File**: `docs/rfc/specs/pkgwatch.checks` (modified, +1/-0)
+**File**: `docs/rfc/specs/benchsetup.checks` (added, +3/-0)
 ```diff
-@@ -2,3 +2,4 @@ pkgwatch-uid:RejectReplacement
- pkgwatch-delete:RejectDeletion
- pkgwatch-clock:ReportQueued
- pkgwatch-pending:FollowExisting
-+pkgwatch-lookup:FollowLookup
+@@ -0,0 +1,3 @@
++benchsetup-early:ValidSample
++benchsetup-identity:ValidSample
++benchsetup-name:KeepReplacement
+```
+
+**File**: `docs/rfc/specs/benchsetup.tla` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++-------------------------- MODULE benchsetup --------------------------
++(* A literal package can retain status on create or wait for the builder.
++   A same-name replacement can arrive before observation or during cleanup.
++   Admission here is the decision at the observed snapshot. *)
++CONSTANT Fault
++VARIABLES phase, status, identity, badSample, harmed
++vars == <<phase,status,identity,badSample,harmed>>
++Init ==
++    /\ phase = "waiting" /\ status \in {"empty","ready"}
++    /\ identity = "original" /\ badSample = FALSE /\ harmed = FALSE
++Controller ==
++    /\ phase = "waiting" /\ status = "empty"
++    /\ status' \in {"ready","failed"}
++    /\ UNCHANGED <<phase,identity,badSample,harmed>>
++Edit ==
++    /\ phase = "waiting" /\ identity = "original"
++    /\ identity' \in {"changed","deleting"}
++    /\ UNCHANGED <<phase,status,badSample,harmed>>
++Replace ==
++    /\ phase # "done" /\ identity # "other"
++    /\ identity' = "other" /\ status' = "ready"
++    /\ UNCHANGED <<phase,badSample,harmed>>
++Observe ==
++    /\ phase = "waiting"
++    /\ status # "empty" \/ identity # "original" \/ Fault = "early"
++    /\ LET allowed == (identity = "original" \/ Fault = "identity")
++                      /\ (status = "ready" \/ Fault = "early")
++       IN /\ badSample' = (allowed /\ (identity # "original" \/ status # "ready"))
++          /\ phase' = IF allowed THEN "accepted" ELSE "cleanup"
++    /\ UNCHANGED <<status,identity,harmed>>
++Timeout ==
++    /\ phase = "waiting" /\ phase' = "cleanup"
++    /\ UNCHANGED <<status,identity,badSample,harmed>>
++Finish ==
++    /\ phase = "accepted" /\ phase' = "cleanup"
++    /\ UNCHANGED <<status,identity,badSample,harmed>>
++Cleanup ==
++    /\ phase = "cleanup" /\ phase' = "done"
++    /\ harmed' = (identity = "other" /\ Fault = "name")
++    /\ UNCHANGED <<status,identity,badSample>>
++Next == Controller \/ Edit \/ Replace \/ Observe \/ Timeout \/ Finish \/ Cleanup
++Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
++ValidSample == ~badSample
++KeepReplacement == ~harmed
++Settles == <>(phase = "done")
++=======================================================================
+```
+
+**File**: `test/benchmark/README.md` (modified, +12/-0)
+```diff
+@@ -34,6 +34,18 @@ cd test/benchmark
+ go build -o fission-benchmark ./cmd/fission-benchmark
+ ```
+ 
++## Package setup and cleanup
++
++For literal code, the harness waits up to 30 seconds for a usable deployment before it creates the Function.
++The builder manager initializes package status when the API server strips it on creation.
++The harness accepts a ready status returned by older clusters on creation.
++Package setup runs before the first HTTP request.
++The source build scenario keeps its two-second sampling interval and permits the builder to publish its deployment.
++
++The harness records the UID returned by each scoped resource creation.
++If another object takes the same name, Kubernetes rejects cleanup of the replacement.
++The scope still attempts its other cleanup actions.
++
+ ## Time limits and interrupted runs
+ 
+ Use `--scenario-timeout` to limit one scenario, including all repetitions.
 ```
 
 ---
 
-### Incident Patch 2: `031a3e5b` (2026-12-30)
-**Commit Message**: Track package build requests across manager retries and CLI watches (#3862)
+### Incident Patch 2: `cc2b9420` (2027-01-02)
+**Commit Message**: router: retire idle sockets before the Node keep-alive timeout (#3897)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-**File**: `crds/v1/fission.io_packages.yaml` (modified, +5/-0)
+**File**: `docs/rfc/0014-router-hot-path-efficiency.md` (modified, +7/-4)
 ```diff
-@@ -334,6 +334,11 @@ spec:
-                   BuildAttemptID identifies the manager attempt that owns a running
-                   build. A restart replaces it even when the inputs are identical.
-                 type: string
-+              buildRequestID:
-+                description: |-
-+                  BuildRequestID identifies one queued build through manager restarts
-+                  and completion. Prebuilt packages and older clusters can omit it.
-+                type: string
-               buildlog:
-                 description: BuildLog stores build log during the compilation.
-                 type: string
-```
-
-**File**: `docs/rfc/specs/README.md` (modified, +9/-0)
-```diff
-@@ -52,6 +52,7 @@ The text after the colon names the expected violation.
- | [`funcdispatch.tla`](funcdispatch.tla) · [checks](funcdispatch.checks) | Function deletion, backend transitions and finalizer retries | Executor |
- | [`specwrite.tla`](specwrite.tla) · [checks](specwrite.checks) | Spec update and Package build conflicts | CLI |
- | [`specprune.tla`](specprune.tla) · [checks](specprune.checks) | Spec adoption, prune selection and delete preconditions | CLI |
-+| [`buildrequest.tla`](buildrequest.tla) · [checks](buildrequest.checks) | Package request identity across retries and watches | CLI and builder manager |
- | [`pkgstatus.tla`](pkgstatus.tla) · [checks](pkgstatus.checks) | Package build requests and prebuilt status changes | CLI |
- | [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
- | [`functionedit.tla`](functionedit.tla) · [checks](functionedit.checks) | Function edits after a conflict with an optional Package write | CLI |
-@@ -269,6 +270,14 @@ The negative checks broaden adoption, allow an empty deployment UID, accept a re
- `TestSpecPruneOwnership` and `TestSpecPruneConflict` cover the selection and retry paths.
- The model assumes one competing write and excludes explicit deletion by name.
+@@ -66,7 +66,11 @@ Sizing (the current `MaxIdleConns: 100` never mattered because the transport nev
  
-+The `buildrequest` model holds generation, timestamp, log and conditions fixed across two failures.
-+It checks that restarting a manager preserves the request and that a stale retry cannot overwrite a later failure.
-+A watcher follows the request from the status response or the first read.
-+Five negative controls remove ID rotation, preservation, initial binding, watch validation or retry validation.
-+The model assumes the CRD stores request IDs and writers assign unique IDs.
-+`TestBuildAttemptAPI` also checks older schemas that discard them.
-+A CLI that has already seen an ID stops if a writer drops it.
+ - `MaxIdleConnsPerHost`: new env `ROUTER_ROUND_TRIP_MAX_IDLE_CONNS_PER_HOST`, default 32 — each poolmgr pod is its own host (`ip:8888`), and the Go default of 2 would throttle per-pod reuse well below `requestsPerPod` ceilings.
+ - `MaxIdleConns`: 1024 (explicit bound for fd hygiene).
+-- `IdleConnTimeout`: 90s → **30s**, shorter than the poolmgr idle-reap window (120s), bounding how long a pooled conn can outlive its pod.
++- The router retires idle connections after **4s**.
++  The [Node 22 server](https://github.com/nodejs/node/blob/v22.x/lib/_http_server.js) advertises a 5s idle timeout and adds a 1s buffer before closing the socket.
++  In [the workflow integration run](https://github.com/fission/fission/actions/runs/53242616749/job/164881192576), a POST reused a socket after 6000 ms idle and failed with a broken pipe.
++  Retiring idle connections early reduces this risk without replaying a POST.
++  Sparse traffic can require more dials.
+ 
+ **Pooled conns vs dead pods** is the one real behavioral shift: today a dead pod fails at dial (refused/timeout → quarantine/retry ladder); with pooling, a stale conn fails at write/read instead.
+ Graceful reaps send FIN, which evicts the conn from the pool before reuse; the residual race is covered by Go's automatic retry of replayable requests on a reused-conn failure; a non-replayable POST surfaces the error to the caller (a 500 via the proxy error handler, logged with a distinct 'pooled connection failed mid-request' line; bare EOF is included in that class — Go deliberately does not retry possibly-executed requests) — documented and pinned by unit tests.
+@@ -105,7 +109,7 @@ Behavior delta: N informer `Get`s per rebuild instead of cache hits — in-memor
+ |---|---|---|
+ | `ROUTER_ROUND_TRIP_MAX_IDLE_CONNS_PER_HOST` | 32 | new; tuning, not gating |
+ | `ROUTER_ROUND_TRIP_DISABLE_KEEP_ALIVE` | false | pre-existing; becomes the meaningful escape hatch |
+-| `IdleConnTimeout` | 30s | internal constant, rationale documented |
++| `IdleConnTimeout` | 4s | internal constant, rationale documented |
+ 
+ No new feature gate: the change is internal, and the keep-alive escape hatch already exists.
+ 
+@@ -154,12 +158,11 @@ As designed; independent of phases 1–2 (sequenced last to keep perf-sensitive
+ ## Open questions
+ 
+ - Should `MaxIdleConnsPerHost` derive from poolmgr `requestsPerPod` ceilings instead of a flat default?
+-- Is the 30s `IdleConnTimeout` right once RFC-0002's drain-aware reaping (unlabel → grace → delete) is considered — should it key off the drain grace floor (30s) explicitly?
+ 
+ ## Risks (top 3, with mitigations)
+ 
+ 1. **Pooled conns to dead pods change the error mode** (highest): write/read failures replace dial failures for stale conns.
+-   Mitigations: FIN-driven pool eviction covers graceful reaps; 30s idle timeout; TCP keepalive; Go's replayable-request auto-retry; the integration test above; the `disableKeepAlive` escape hatch.
++   Mitigations: FIN-driven pool eviction covers graceful reaps; 4s idle timeout; TCP keepalive; Go's replayable-request auto-retry; the integration test above; the `disableKeepAlive` escape hatch.
+ 2. **Dial-ladder semantic drift**: mitigated by the context-value design (ladder values unchanged), the classification pin test, and the frozen transport test matrices.
+ 3. **Pool sizing wrong by default**: too low throttles hot pods, too high holds fds across thousands of pods — mitigated by the env knob and k6 evidence before/after.
+ 
+```
+
+**File**: `pkg/router/transport.go` (modified, +4/-4)
+```diff
+@@ -558,10 +558,10 @@ const (
+ 	// (which throttles reuse and caps RPS); override via
+ 	// ROUTER_ROUND_TRIP_MAX_IDLE_CONNS_PER_HOST.
+ 	defaultMaxIdleConnsPerHost = 256
+-	// transportIdleConnTimeout is deliberately shorter than the poolmgr idle
+-	// reap window (120s) and aligned with the RFC-0002 drain grace floor
+-	// (30s), bounding how long a pooled connection can outlive its pod.
+-	transportIdleConnTimeout = 30 * time.Second
++	// Retire idle sockets before Node's 5s keep-alive timeout. A POST
++	// racing the peer close can fail after a partial write and cannot
++	// safely be replayed. Active requests are unaffected.
++	transportIdleConnTimeout = 4 * time.Second
+ 	// defaultDialTimeout caps a dial whose request context carries no
+ 	// dialTimeoutKey. RoundTrip always sets the key; this is the defensive
+ 	// bound for any future caller that forgets — without it, a streaming
+```
+
+**File**: `pkg/router/transport_test.go` (modified, +51/-0)
+```diff
+@@ -5,6 +5,7 @@
+ package router
+ 
+ import (
++	"bufio"
+ 	"context"
+ 	"errors"
+ 	"io"
+@@ -675,3 +676,53 @@ func TestServiceRefusalLastAttempt(t *testing.T) {
+ 		})
+ 	}
+ }
 +
- The `pkgstatus` model starts after a Package spec write and holds UID and generation fixed.
- A builder or metadata writer can race the first read or the status commit.
- A new failure can have the same timestamp and a newer observed generation.
-```
-
-**File**: `docs/rfc/specs/buildrequest-bind.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = TRUE
-+    Bind = FALSE
-+    CheckWatch = TRUE
-+    CheckRetry = TRUE
-+INVARIANT OwnResult
-```
-
-**File**: `docs/rfc/specs/buildrequest-checkretry.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = TRUE
-+    Bind = TRUE
-+    CheckWatch = TRUE
-+    CheckRetry = FALSE
-+INVARIANT KeepFailure
-```
-
-**File**: `docs/rfc/specs/buildrequest-checkwatch.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = TRUE
-+    Bind = TRUE
-+    CheckWatch = FALSE
-+    CheckRetry = TRUE
-+INVARIANT OwnResult
-```
-
-**File**: `docs/rfc/specs/buildrequest-preserve.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = FALSE
-+    Bind = TRUE
-+    CheckWatch = TRUE
-+    CheckRetry = TRUE
-+INVARIANT Stable
-```
-
-**File**: `docs/rfc/specs/buildrequest-rotate.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = FALSE
-+    Preserve = TRUE
-+    Bind = TRUE
-+    CheckWatch = TRUE
-+    CheckRetry = TRUE
-+INVARIANT KeepFailure
-```
-
-**File**: `docs/rfc/specs/buildrequest.cfg` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Rotate = TRUE
-+    Preserve = TRUE
-+    Bind = TRUE
-+    CheckWatch = TRUE
-+    CheckRetry = TRUE
-+INVARIANT Stable OwnResult KeepFailure
++// Keep the peer open so a server FIN cannot hide use of an expired socket.
++func TestRuntimeIdleConnection(t *testing.T) {
++	t.Parallel()
++	synctest.Test(t, func(t *testing.T) {
++		params := newTestParams(1, 1)
++		tr, _ := params.sharedTransport()
++		defer tr.CloseIdleConnections()
++		var dials atomic.Int32
++		tr.DialContext = func(context.Context, string, string) (net.Conn, error) {
++			dials.Add(1)
++			client, server := net.Pipe()
++			go func() {
++				defer server.Close()
++				reader := bufio.NewReader(server)
++				for {
++					req, err := http.ReadRequest(reader)
++					if err != nil {
++						return
++					}
++					_, err = io.Copy(io.Discard, req.Body)
++					_ = req.Body.Close()
++					if !assert.NoError(t, err) {
++						return
++					}
++					if _, err := io.WriteString(server, "HTTP/1.1 204 No Content\r\n\r\n"); !assert.NoError(t, err) {
++						return
++					}
++				}
++			}()
++			return client, nil
++		}
++		post := func() {
++			t.Helper()
++			req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, "http://runtime:8888/", strings.NewReader("{}"))
++			require.NoError(t, err)
++			resp, err := tr.RoundTrip(req)
++			require.NoError(t, err)
++			require.NoError(t, resp.Body.Close())
++			require.Equal(t, http.StatusNoContent, resp.StatusCode)
++		}
++		post()
++		time.Sleep(time.Second)
++		post()
++		assert.Equal(t, int32(1), dials.Load(), "reuse the warm socket")
++		time.Sleep(5 * time.Second)
++		post()
++		assert.Equal(t, int32(2), dials.Load(), "dial before Node can close the idle socket")
++	})
++}
 ```
 
 ---
 
-### Incident Patch 3: `a2787f1b` (2026-12-30)
-**Commit Message**: cli: preserve active Package builds and newer results during status retries (#3861)
-
-* spec: model Package status conflicts during CLI updates
+### Incident Patch 3: `2d7a5eee` (2027-01-02)
+**Commit Message**: benchmark: require complete route responses and count failed cold attempts (#3896)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* cli: preserve concurrent Package builds across status conflicts
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `docs/rfc/specs/README.md` (modified, +9/-0)
+**File**: `docs/rfc/specs/README.md` (modified, +8/-0)
 ```diff
-@@ -52,6 +52,7 @@ The text after the colon names the expected violation.
- | [`funcdispatch.tla`](funcdispatch.tla) · [checks](funcdispatch.checks) | Function deletion, backend transitions and finalizer retries | Executor |
- | [`specwrite.tla`](specwrite.tla) · [checks](specwrite.checks) | Spec update and Package build conflicts | CLI |
- | [`specprune.tla`](specprune.tla) · [checks](specprune.checks) | Spec adoption, prune selection and delete preconditions | CLI |
-+| [`pkgstatus.tla`](pkgstatus.tla) · [checks](pkgstatus.checks) | Package build requests and prebuilt status changes | CLI |
- | [`pkgwatch.tla`](pkgwatch.tla) · [checks](pkgwatch.checks) | Package identity and build completion during a CLI watch | CLI |
- | [`functionedit.tla`](functionedit.tla) · [checks](functionedit.checks) | Function edits after a conflict with an optional Package write | CLI |
- | [`routeedit.tla`](routeedit.tla) · [checks](routeedit.checks) | Partial HTTP trigger edits and duplicate checks on retry | CLI |
-@@ -268,6 +269,14 @@ The negative checks broaden adoption, allow an empty deployment UID, accept a re
- `TestSpecPruneOwnership` and `TestSpecPruneConflict` cover the selection and retry paths.
- The model assumes one competing write and excludes explicit deletion by name.
+@@ -9,6 +9,7 @@ The text after the colon names the expected violation.
  
-+The `pkgstatus` model starts after a Package spec write and holds UID and generation fixed.
-+A builder or metadata writer can race the first read or the status commit.
-+A new failure can have the same timestamp and a newer observed generation.
-+An older CRD may discard the attempt ID, so a changed resource version invalidates a running build in that case.
-+The negative controls overwrite active work or a result, keep an obsolete attempt ID, or leave readiness stale.
-+`TestPackageStatusRace` and `TestSpecWritePackageStatus` exercise both CLI paths.
-+The model cannot distinguish identical terminal results with no change in recorded build evidence.
+ | Spec | Models | For |
+ |------|--------|-----|
++| [`benchprobe.tla`](benchprobe.tla) · [checks](benchprobe.checks) | Route readiness and cold-start timing | RFC-0020 benchmarks |
+ | [`benchcalls.tla`](benchcalls.tla) · [checks](benchcalls.checks) | API call counts across process restarts and stale scrapes | RFC-0020 benchmarks |
+ | [`benchsetup.tla`](benchsetup.tla) · [checks](benchsetup.checks) | Package readiness and replacement during benchmark setup and cleanup | RFC-0020 benchmarks |
+ | [`benchrun.tla`](benchrun.tla) · [checks](benchrun.checks) | Scenario deadlines, cancellation and checkpoint replacement | RFC-0020 benchmarks |
+@@ -267,6 +268,13 @@ See `TestFunctionCacheMiss`, `TestFunctionCleanupRetry`, `TestFunctionDeleteAfte
+ 
+ ## Benchmark progress
+ 
++`benchprobe` checks up to four attempts with equal durations.
++It accepts only a complete 2xx before the deadline and excludes only leading 404 responses.
++Negative controls accept a partial response, a redirect or a late success, or discard a disconnect.
++`TestProbeTiming` checks unequal durations and retry delays.
++`TestColdStartProbe` checks the HTTP behavior.
++The model excludes retries inside the HTTP transport.
 +
- The `pkgwatch` model checks a terminal Package read before or after the watcher observes a pending build.
- The command can queue a build or attach to an existing one.
- The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
+ `benchcalls` checks two pods with independent counters and process identities.
+ Each series present at the first read must still exist and must not decrease.
+ A new series contributes its full value.
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-legacy.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/benchprobe-late.cfg` (added, +4/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,4 @@
 +INIT Init
 +NEXT Next
-+CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = FALSE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT KeepAttempt
++CONSTANT Fault = "late"
++INVARIANT Direct
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-orphan.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/benchprobe-partial.cfg` (added, +4/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,4 @@
 +INIT Init
 +NEXT Next
-+CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = FALSE
-+    SetReady = TRUE
-+INVARIANT NoOrphan
++CONSTANT Fault = "partial"
++INVARIANT Direct
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-ready.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/benchprobe-redirect.cfg` (added, +4/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,4 @@
 +INIT Init
 +NEXT Next
-+CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = FALSE
-+INVARIANT ReadyMatches
++CONSTANT Fault = "redirect"
++INVARIANT Direct
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-restart.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/benchprobe-reset.cfg` (added, +4/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,4 @@
 +INIT Init
 +NEXT Next
-+CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = FALSE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT KeepAttempt
++CONSTANT Fault = "reset"
++INVARIANT Timed
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-result.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/benchprobe.cfg` (added, +4/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = FALSE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT KeepResult
+@@ -0,0 +1,4 @@
++SPECIFICATION Spec
++CONSTANT Fault = "none"
++INVARIANTS Direct Timed Complete
++PROPERTY Terminates
 ```
 
-**File**: `docs/rfc/specs/pkgstatus-running.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/benchprobe.checks` (added, +4/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    JoinBuild = FALSE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT FollowRunning
+@@ -0,0 +1,4 @@
++benchprobe-partial:Direct
++benchprobe-redirect:Direct
++benchprobe-late:Direct
++benchprobe-reset:Timed
 ```
 
-**File**: `docs/rfc/specs/pkgstatus.cfg` (added, +10/-0)
+**File**: `docs/rfc/specs/benchprobe.tla` (added, +39/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    JoinBuild = TRUE
-+    GuardResult = TRUE
-+    GuardAttempt = TRUE
-+    GuardLegacy = TRUE
-+    ClearAttempt = TRUE
-+    SetReady = TRUE
-+INVARIANT FollowRunning KeepResult KeepAttempt NoOrphan ReadyMatches AllowMetadata
+@@ -0,0 +1,39 @@
++------------------------- MODULE benchprobe -------------------------
++EXTENDS Naturals, Sequences
++(* One tick per attempt, including the wait before the next attempt.
++   "late" represents a complete response after the context expired.
++   The history is a reference trace, independent of the timer. *)
++CONSTANT Fault
++VARIABLES history, origin, phase, latency
++vars == <<history, origin, phase, latency>>
++Outcomes == {"404", "disconnect", "5xx", "partial", "redirect", "ok", "late"}
++Limit == 4
++Init == /\ history = <<>>
++        /\ origin = 0
++        /\ phase = "waiting"
++        /\ latency = 0
++
++Attempt(r) ==
++    LET i == Len(history) + 1
++        skip == r = "404" \/ (Fault = "reset" /\ r = "disconnect")
++        start == IF origin = 0 /\ ~skip THEN i ELSE origin
++        accept == r = "ok" \/ (Fault = r /\ r \in {"partial", "redirect", "late"})
++    IN /\ phase = "waiting"
++       /\ history' = Append(history, r)
++       /\ origin' = start
++       /\ phase' = CASE accept -> "sample"
++                     [] r = "late" \/ i = Limit -> "timeout"
++                     [] OTHER -> "waiting"
++       /\ latency' = IF accept THEN i + 1 - start ELSE 0
++
++Next == \E r \in Outcomes : Attempt(r)
++Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
++Direct == phase = "sample" => history[Len(history)] = "ok"
++Timed == phase = "sample" =>
++    \E i \in 1..Len(history) :
++        /\ history[i] # "404"
++        /\ \A j \in 1..(i-1) : history[j] = "404"
++        /\ latency = Len(history) + 1 - i
++Complete == phase = "timeout" => latency = 0 /\ "ok" \notin {history[i] : i \in 1..Len(history)}
++Terminates == <>(phase # "waiting")
++=====================================================================
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3864** (2026-12-30): Keep Function readiness on the correct generation during package publication (@sanketsudake)
-- **PR #3863** (2026-12-30): Follow package builds that finish before the first CLI watch poll (@sanketsudake)
-- **PR #3862** (2026-12-30): Track package build requests across manager retries and CLI watches (@sanketsudake)
-- **PR #3861** (2026-12-30): cli: preserve active Package builds and newer results during status retries (@sanketsudake)
-- **PR #3860** (2026-12-30): cli: guard alias rollback and wait for the written generation (@sanketsudake)
-- **PR #3859** (2026-12-30): Prevent duplicate runtime loads after lost replies and redirects (@sanketsudake)
+- **PR #3899** (2027-01-02): poolmgr: count outstanding warm-ups against provisioned demand (@sanketsudake)
+- **PR #3898** (2027-01-02): benchmark: match router logging across candidate and release runs (@sanketsudake)
+- **PR #3897** (2027-01-02): router: retire idle sockets before the Node keep-alive timeout (@sanketsudake)
+- **PR #3896** (2027-01-02): benchmark: require complete route responses and count failed cold attempts (@sanketsudake)
+- **PR #3895** (2027-01-02): benchmark: avoid HTTPRoute discovery retries without Gateway API (@sanketsudake)
+- **PR #3894** (2027-01-02): router: report admission only for installed, unshadowed routes (@sanketsudake)
 
 ---
 
@@ -1376,13 +1412,13 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CLI: follow a package build observed before the first watch poll
+## X. benchmark: wait for package status and bind resource cleanup to UIDs
 
 **RULE**:
 When implementing operations in `docs/rfc/specs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `815464e6`: CLI: follow a package build observed before the first watch poll. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e8a2be37`: benchmark: wait for package status and bind resource cleanup to UIDs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfc/specs/README.md`.
@@ -1390,21 +1426,27 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The command can queue a build or observe one during lookup or polling.
-The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget a build seen during lookup or polling.
-`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment`, `TestUpdateWatchFastFailure`, `TestUpdateWatchObservedBuild` and `TestCreateWatchExistingBuild` exercise these cases.
+| [`benchsetup.tla`](benchsetup.tla) · [checks](benchsetup.checks) | Package readiness and replacement during benchmark setup and cleanup | RFC-0020 benchmarks |
+`benchsetup` models one literal package with a persisted or controller-supplied status.
+It checks the observation used to start a scenario and the UID used during detached cleanup.
+A package can be replaced after the readiness decision.
+The model does not assume atomic creation of the Function and Package.
+`TestCodePackageSetup` exercises the corresponding harness operations.
+
+The `benchsetup-early` and `benchsetup-identity` controls violate `ValidSample` by accepting an unready or changed package.
+The `benchsetup-name` control violates `KeepReplacement` by deleting a replacement during cleanup.
+
+The `benchrun` model covers three scenarios so a crash can interrupt replacement of the first checkpoint.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-The command can queue a build or attach to an existing one.
-The negative checks accept a replacement, accept a deleting Package, miss a fast failure or forget an earlier pending observation.
-`TestWatchPackageBuildIdentity`, `TestWatchPackageBuildAttachment` and `TestUpdateWatchFastFailure` exercise these cases.
+`benchrun` models three scenarios so a crash can interrupt replacement of the first checkpoint.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `815464e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e8a2be37` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

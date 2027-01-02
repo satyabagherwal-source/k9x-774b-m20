@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T12:02:53.950Z",
+  "updated_at": "2027-01-02T12:53:23.690Z",
   "stats": {
-    "total_discovered": 25672,
-    "approved_pending_harvest": 24417,
+    "total_discovered": 25675,
+    "approved_pending_harvest": 24419,
     "harvested_count": 0,
-    "rejected_count": 1255,
+    "rejected_count": 1256,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24405,
+      "COMMUNITY_AND_EXPERT": 24408,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -556035,6 +556035,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authelia-authelia-learnings.md",
         "fileName": "authelia-authelia-learnings.md"
+      }
+    },
+    "SRC-5BAC0A79535A": {
+      "id": "SRC-5BAC0A79535A",
+      "url": "https://github.com/nodejs/node/blob/v22.x/lib/_http_server.js",
+      "title": "https://github.com/nodejs/node/blob/v22.x/lib/_http_server.js",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T12:53:23.120Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fission-fission-learnings.md",
+        "fileName": "fission-fission-learnings.md"
+      }
+    },
+    "SRC-908C476A356A": {
+      "id": "SRC-908C476A356A",
+      "url": "https://github.com/fission/fission/actions/runs/53242616749/job/164881192576",
+      "title": "https://github.com/fission/fission/actions/runs/53242616749/job/164881192576",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T12:53:23.392Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fission-fission-learnings.md",
+        "fileName": "fission-fission-learnings.md"
+      }
+    },
+    "SRC-E9B208B8261D": {
+      "id": "SRC-E9B208B8261D",
+      "url": "http://runtime:8888/",
+      "title": "http://runtime:8888/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2027-01-02T12:53:23.690Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fission-fission-learnings.md",
+        "fileName": "fission-fission-learnings.md"
       }
     }
   }

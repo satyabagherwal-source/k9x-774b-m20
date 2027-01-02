@@ -23641,3 +23641,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b0b2f953` | Multi-dimensional audit evidence | 2027-01-02T12:19:48.264Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `c6be47dc` | Multi-dimensional audit evidence | 2027-01-02T12:20:50.203Z |
 | `learn-huggingface-jesdga-mistral-5-nano-basalt` | `https://huggingface.co/jesdga/Mistral-5-Nano-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2027-01-02T12:23:34.956Z |
+| `learn-huggingface-systran-faster-whisper-small` | `https://huggingface.co/Systran/faster-whisper-small` | `hf-systran` | Multi-dimensional audit evidence | 2027-01-02T12:53:06.073Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `289a27e6` | Multi-dimensional audit evidence | 2027-01-02T12:53:16.742Z |

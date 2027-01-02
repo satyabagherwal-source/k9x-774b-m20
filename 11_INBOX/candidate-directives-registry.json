@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T12:23:46.510Z",
+  "last_updated": "2027-01-02T12:53:27.443Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-TKFZ",
+      "id": "CD-A87M",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TKFZ-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-A87M-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -216896,6 +216896,37 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C08301-add-arc-dataset-for-puzzle-694f12f3.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-A0CF",
+      "directive_title": "wait for package status and bind resource cleanup to UIDs",
+      "source_repo": "fission/fission",
+      "source_commit": "289a27e6",
+      "staged_file": "11_INBOX/candidate-directives/CD-A0CF-wait-for-package-status-and-bind-resource-cleanup-to-uids.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-A5SS",
+      "directive_title": "benchmark: wait for package status and bind resource cleanup to UIDs",
+      "source_repo": "fission-fission-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A5SS-benchmark-wait-for-package-status-and-bind-resource-cleanup-to-uids.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-CC5831",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CC5831-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2027-01-02"
     }
   ]

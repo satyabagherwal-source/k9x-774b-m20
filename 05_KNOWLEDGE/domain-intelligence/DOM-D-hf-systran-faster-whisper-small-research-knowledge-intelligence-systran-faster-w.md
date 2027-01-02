@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Systran/faster-whisper-small",
   "source_version": "hf-systran-faster-whisper-small",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T07:59:02.936Z",
+  "timestamp": "2027-01-02T12:53:06.570Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-systran-faster-whisper-small",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Systran/faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small) (Revision: `hf-systran`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T07:59:02.936Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T12:53:06.570Z`  
 > **Learning ID**: `learn-huggingface-systran-faster-whisper-small`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-systran-faster-whisper-small-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Systran/faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T07:59:01.306Z  
+> **Harvest Timestamp**: 2027-01-02T12:53:04.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 10951486 downloads | 101 likes
+- **Stars / Engagement**: 13426229 downloads | 119 likes
 
 ---
 

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T12:23:34.963Z",
-  "total_cycles_completed": 22119,
-  "total_learnings_persisted": 22119,
-  "total_rules_promoted": 18494,
+  "last_updated": "2027-01-02T12:53:16.750Z",
+  "total_cycles_completed": 22121,
+  "total_learnings_persisted": 22121,
+  "total_rules_promoted": 18495,
   "history": [
-    {
-      "timestamp": "2027-01-01T15:27:43.704Z",
-      "repository": "caveman-so/caveling-2-mini",
-      "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T15:27:45.581Z",
-      "repository": "ducaale/xh",
-      "learningId": "learn-github-ducaale-xh",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T15:28:01.034Z",
       "repository": "dathere/qsv",
@@ -1403,6 +1389,20 @@
       "repository": "jesdga/Mistral-5-Nano-Basalt",
       "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T12:53:06.083Z",
+      "repository": "Systran/faster-whisper-small",
+      "learningId": "learn-huggingface-systran-faster-whisper-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T12:53:16.750Z",
+      "repository": "fission/fission",
+      "learningId": "learn-github-fission-fission",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

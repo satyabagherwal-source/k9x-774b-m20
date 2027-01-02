@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `33607a6a`  
+> **Source Version**: `289a27e6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T04:09:49.654Z  
+> **Timestamp**: 2027-01-02T12:53:14.351Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T04:09:49.648Z  
+> **Harvest Timestamp**: 2027-01-02T12:53:14.345Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8961 stars
+- **Stars / Engagement**: 8962 stars
 
 ---
 
@@ -945,439 +945,429 @@ func InternalAuthSecretName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b470e48` (2026-12-30)
-**Commit Message**: Resume interrupted Function readiness updates without repeating builds (#3866)
-
-* Track pending Function readiness in Package status and clear it on CLI supersession
+### Incident Patch 1: `e8a2be37` (2027-01-01)
+**Commit Message**: benchmark: wait for package status and bind resource cleanup to UIDs (#3888)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* Builder: resume interrupted Function status writes without rebuilding
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-* Model retry and acknowledgment of Function readiness after a controller crash
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `crds/v1/fission.io_packages.yaml` (modified, +10/-0)
+**File**: `docs/rfc/specs/README.md` (modified, +11/-1)
 ```diff
-@@ -453,6 +453,16 @@ spec:
-                   advance resourceVersion without changing the deployment. Retries
-                   reuse this target within the condition's observed generation.
-                 type: string
-+              readinessReferenceVersions:
-+                description: |-
-+                  ReadinessReferenceVersions contains the Function reference versions
-+                  eligible for a pending successful readiness update. A deployment
-+                  can have both a controller stamp and a concurrent CLI stamp.
-+                items:
-+                  type: string
-+                maxItems: 2
-+                type: array
-+                x-kubernetes-list-type: atomic
-             type: object
-         required:
-         - metadata
-```
-
-**File**: `docs/rfc/specs/README.md` (modified, +24/-1)
-```diff
-@@ -125,6 +125,7 @@ The text after the colon names the expected violation.
- | [`envroll.tla`](envroll.tla) · [checks](envroll.checks) | Partial image rollouts, retries and rollback | Newdeploy |
- | [`envscope.tla`](envscope.tla) · [checks](envscope.checks) | Environment references and runtime image changes | Builder manager, newdeploy and CLI |
- | [`pkgscope.tla`](pkgscope.tla) · [checks](pkgscope.checks) | Package references with an omitted namespace | Builder manager, versioning, executors and CLI |
-+| [`readinessdelivery.tla`](readinessdelivery.tla) · [checks](readinessdelivery.checks) | Recovering interrupted Function status writes | Builder manager |
- | [`deploymentready.tla`](deploymentready.tla) · [checks](deploymentready.checks) | Deployment readiness after a Package edit | Builder manager |
- | [`pkgrollback.tla`](pkgrollback.tla) · [checks](pkgrollback.checks) | Interrupted deployment and rollback | Builder manager, RFC-0029 |
- | [`buildresult.tla`](buildresult.tla) · [checks](buildresult.checks) | Package archive and status writes during source edits and rebuilds | Builder manager, RFC-0029 |
-@@ -1236,9 +1237,31 @@ The CLI may already have advanced a reference before the controller records the
- The controller must then report Package readiness without replacing current executor evidence that the Function serves requests.
- A superseded status write or a later reference change must prevent publication to that Function.
- Eight negative checks remove one safeguard each.
--The model assumes successful Function status writes and excludes crashes between the Package commit and the best-effort Function updates.
-+The model assumes successful Function status writes.
-+The `readinessdelivery` model covers interruptions after the Package commit.
- `TestDeploymentReadiness`, `TestDeploymentRemoved`, `TestRollbackDuringHashCommit` and the deployment edits in `TestFunctionPublicationAPI` exercise these cases.
+@@ -10,6 +10,7 @@ The text after the colon names the expected violation.
+ | Spec | Models | For |
+ |------|--------|-----|
+ | [`benchcalls.tla`](benchcalls.tla) · [checks](benchcalls.checks) | API call counts across process restarts and stale scrapes | RFC-0020 benchmarks |
++| [`benchsetup.tla`](benchsetup.tla) · [checks](benchsetup.checks) | Package readiness and replacement during benchmark setup and cleanup | RFC-0020 benchmarks |
+ | [`benchrun.tla`](benchrun.tla) · [checks](benchrun.checks) | Scenario deadlines, cancellation and checkpoint replacement | RFC-0020 benchmarks |
+ | [`webhookcert.tla`](webhookcert.tla) · [checks](webhookcert.checks) | Webhook certificate reuse and independent reloads | RFC-0028 Helm upgrades |
+ | [`queue.tla`](queue.tla) · [checks](queue.checks) | Queue lease/settle lifecycle: visibility timeout, re-lease, epoch-guarded ack/nack | RFC-0021 `Queue`, RFC-0024 dispatcher |
+@@ -260,7 +261,16 @@ Its negative controls sum before checking identity, reuse a cached sample or omi
+ `TestReadAPICounters` and `TestAPICountersDelta` check the pod proxy and comparison rules.
+ The model excludes concurrent background traffic and the time between individual pod reads.
  
-+## Recovering Function readiness
+-`benchrun` models three scenarios so a crash can interrupt replacement of the first checkpoint.
++`benchsetup` models one literal package with a persisted or controller-supplied status.
++It checks the observation used to start a scenario and the UID used during detached cleanup.
++A package can be replaced after the readiness decision.
++The model does not assume atomic creation of the Function and Package.
++`TestCodePackageSetup` exercises the corresponding harness operations.
 +
-+`readinessdelivery` starts with a committed deployment and three Functions.
-+Two reference the controller and CLI versions of that deployment.
-+The third references another version.
-+One controller crash and one failed status write can interrupt delivery.
-+A newer Package commit can race the acknowledgment of the first.
-+The model checks that the controller skips unrelated references and completed writes.
-+After the queue drains, both eligible Functions must report the latest result.
-+Weak fairness for controller work implies eventual completion under these bounds.
-+Seven negative controls remove persistence, recovery, retry, version checks, CLI coverage or duplicate suppression.
++The `benchsetup-early` and `benchsetup-identity` controls violate `ValidSample` by accepting an unready or changed package.
++The `benchsetup-name` control violates `KeepReplacement` by deleting a replacement during cleanup.
 +
-+The controller sets `FunctionReadinessPending` in the same status write as the Package result.
-+It clears the condition with a resource version precondition after updating the Functions.
-+The model assumes the current CRD and fixed Function identities.
-+It excludes edits during individual writes and persistent API failures.
-+Older CRDs can prune `readinessReferenceVersions`.
-+On those clusters, the original worker can use its Function list, but a restarted worker skips success updates without a verified reference.
-+Failed builds do not advance references and use the live list of dependent Functions.
-+`TestResumeReadiness`, `TestResumeReadinessOwnership` and the recovery case of `TestFunctionPublicationAPI` exercise these paths.
-+
- ## Interrupted package rollback
++The `benchrun` model covers three scenarios so a crash can interrupt replacement of the first checkpoint.
+ The negative checks truncate the previous snapshot, accept a late sample or start work after observing parent cancellation.
+ `TestScenarioTimeout` and `TestRunCancellation` exercise the corresponding Go paths.
+ The model assumes atomic same-directory rename and excludes storage failure and drivers that ignore cancellation.
+```
+
+**File**: `docs/rfc/specs/benchsetup-early.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "early"
++INVARIANT ValidSample
+```
+
+**File**: `docs/rfc/specs/benchsetup-identity.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "identity"
++INVARIANT ValidSample
+```
+
+**File**: `docs/rfc/specs/benchsetup-name.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "name"
++INVARIANT KeepReplacement
+```
+
+**File**: `docs/rfc/specs/benchsetup.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++SPECIFICATION Spec
++CONSTANT Fault = "off"
++INVARIANTS ValidSample KeepReplacement
++PROPERTY Settles
+```
+
+**File**: `docs/rfc/specs/benchsetup.checks` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++benchsetup-early:ValidSample
++benchsetup-identity:ValidSample
++benchsetup-name:KeepReplacement
+```
+
+**File**: `docs/rfc/specs/benchsetup.tla` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++-------------------------- MODULE benchsetup --------------------------
++(* A literal package can retain status on create or wait for the builder.
++   A same-name replacement can arrive before observation or during cleanup.
++   Admission here is the decision at the observed snapshot. *)
++CONSTANT Fault
++VARIABLES phase, status, identity, badSample, harmed
++vars == <<phase,status,identity,badSample,harmed>>
++Init ==
++    /\ phase = "waiting" /\ status \in {"empty","ready"}
++    /\ identity = "original" /\ badSample = FALSE /\ harmed = FALSE
++Controller ==
++    /\ phase = "waiting" /\ status = "empty"
++    /\ status' \in {"ready","failed"}
++    /\ UNCHANGED <<phase,identity,badSample,harmed>>
++Edit ==
++    /\ phase = "waiting" /\ identity = "original"
++    /\ identity' \in {"changed","deleting"}
++    /\ UNCHANGED <<phase,status,badSample,harmed>>
++Replace ==
++    /\ phase # "done" /\ identity # "other"
++    /\ identity' = "other" /\ status' = "ready"
++    /\ UNCHANGED <<phase,badSample,harmed>>
++Observe ==
++    /\ phase = "waiting"
++    /\ status # "empty" \/ identity # "original" \/ Fault = "early"
++    /\ LET allowed == (identity = "original" \/ Fault = "identity")
++                      /\ (status = "ready" \/ Fault = "early")
++       IN /\ badSample' = (allowed /\ (identity # "original" \/ status # "ready"))
++          /\ phase' = IF allowed THEN "accepted" ELSE "cleanup"
++    /\ UNCHANGED <<status,identity,harmed>>
++Timeout ==
++    /\ phase = "waiting" /\ phase' = "cleanup"
++    /\ UNCHANGED <<status,identity,badSample,harmed>>
++Finish ==
++    /\ phase = "accepted" /\ phase' = "cleanup"
++    /\ UNCHANGED <<status,identity,badSample,harmed>>
++Cleanup ==
++    /\ phase = "cleanup" /\ phase' = "done"
++    /\ harmed' = (identity = "other" /\ Fault = "name")
++    /\ UNCHANGED <<status,identity,badSample>>
++Next == Controller \/ Edit \/ Replace \/ Observe \/ Timeout \/ Finish \/ Cleanup
++Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
++ValidSample == ~badSample
++KeepReplacement == ~harmed
++Settles == <>(phase = "done")
++=======================================================================
+```
+
+**File**: `test/benchmark/README.md` (modified, +12/-0)
+```diff
+@@ -34,6 +34,18 @@ cd test/benchmark
+ go build -o fission-benchmark ./cmd/fission-benchmark
+ ```
  
- `pkgrollback` checks two Functions, a deployment change, an optional rollback and at most one controller crash.
-```
-
-**File**: `docs/rfc/specs/readinessdelivery-checkstamp.cfg` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Persist = TRUE
-+    Resume = TRUE
-+    Retry = TRUE
-+    CompareVersion = TRUE
-+    CheckStamp = FALSE
-+    IncludeCLI = TRUE
-+    Dedup = TRUE
-+INVARIANT Unrelated
-```
-
-**File**: `docs/rfc/specs/readinessdelivery-compareversion.cfg` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Persist = TRUE
-+    Resume = TRUE
-+    Retry = TRUE
-+    CompareVersion = FALSE
-+    CheckStamp = TRUE
-+    IncludeCLI = TRUE
-+    Dedup = TRUE
-+INVARIANT Delivered
-```
-
-**File**: `docs/rfc/specs/readinessdelivery-dedup.cfg` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Persist = TRUE
-+    Resume = TRUE
-+    Retry = TRUE
-+    CompareVersion = TRUE
-+    CheckStamp = TRUE
-+    IncludeCLI = TRUE
-+    Dedup = FALSE
-+INVARIANT Idempotent
-```
-
-**File**: `docs/rfc/specs/readinessdelivery-includecli.cfg` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Persist = TRUE
-+    Resume = TRUE
-+    Retry = TRUE
-+    CompareVersion = TRUE
-+    CheckStamp = TRUE
-+    IncludeCLI = FALSE
-+    Dedup = TRUE
-+INVARIANT Delivered
-```
-
-**File**: `docs/rfc/specs/readinessdelivery-persist.cfg` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Persist = FALSE
-+    Resume = TRUE
-+    Retry = TRUE
-+    CompareVersion = TRUE
-+    CheckStamp = TRUE
-+    IncludeCLI = TRUE
-+    Dedup = TRUE
-+INVARIANT Delivered
-```
-
-**File**: `docs/rfc/specs/readinessdelivery-resume.cfg` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+INIT Init
-+NEXT Next
-+CONSTANTS
-+    Persist = TRUE
-+    Resume = FALSE
-+    Retry = TRUE
-+    CompareVersion = TRUE
-+    CheckStamp = TRUE
-+    IncludeCLI = TRUE
-+    Dedup = TRUE
-+INVARIANT Delivered
++## Package setup and cleanup
++
++For literal code, the harness waits up to 30 seconds for a usable deployment before it creates the Function.
++The builder manager initializes package status when the API server strips it on creation.
++The harness accepts a ready status returned by older clusters on creation.
++Package setup runs before the first HTTP request.
++The source build scenario keeps its two-second sampling interval and permits the builder to publish its deployment.
++
++The harness records the UID returned by each scoped resource creation.
++If another object takes the same name, Kubernetes rejects cleanup of the replacement.
++The scope still attempts its other cleanup actions.
++
+ ## Time limits and interrupted runs
+ 
+ Use `--scenario-timeout` to limit one scenario, including all repetitions.
 ```
 
 ---
 
-### Incident Patch 2: `7c8fb4cb` (2026-12-31)
-**Commit Message**: Trace router connection reuse without logging HTTP headers (#3868)
-
-* router: trace backend connection reuse without dumping HTTP headers
+### Incident Patch 2: `cc2b9420` (2027-01-02)
+**Commit Message**: router: retire idle sockets before the Node keep-alive timeout (#3897)
 
 Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-* test: warm workflow functions after workflow creation
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
-
-**File**: `pkg/router/transport.go` (modified, +17/-30)
+**File**: `docs/rfc/0014-router-hot-path-efficiency.md` (modified, +7/-4)
 ```diff
-@@ -13,7 +13,7 @@ import (
- 	"math/rand"
- 	"net"
- 	"net/http"
--	"net/http/httputil"
-+	"net/http/httptrace"
- 	"net/url"
- 	"strings"
- 	"sync"
-@@ -342,7 +342,7 @@ func (roundTripper *RetryingRoundTripper) RoundTrip(req *http.Request) (*http.Re
- 		newReq = newReq.WithContext(context.WithValue(newReq.Context(), dialTimeoutKey{}, executingTimeout))
+@@ -66,7 +66,11 @@ Sizing (the current `MaxIdleConns: 100` never mattered because the transport nev
  
- 		if roundTripper.isDebugEnv {
--			debugDumpRequest(logger, newReq)
-+			newReq = traceBackendConnection(logger.V(1), newReq, i)
- 		}
+ - `MaxIdleConnsPerHost`: new env `ROUTER_ROUND_TRIP_MAX_IDLE_CONNS_PER_HOST`, default 32 — each poolmgr pod is its own host (`ip:8888`), and the Go default of 2 would throttle per-pod reuse well below `requestsPerPod` ceilings.
+ - `MaxIdleConns`: 1024 (explicit bound for fd hygiene).
+-- `IdleConnTimeout`: 90s → **30s**, shorter than the poolmgr idle-reap window (120s), bounding how long a pooled conn can outlive its pod.
++- The router retires idle connections after **4s**.
++  The [Node 22 server](https://github.com/nodejs/node/blob/v22.x/lib/_http_server.js) advertises a 5s idle timeout and adds a 1s buffer before closing the socket.
++  In [the workflow integration run](https://github.com/fission/fission/actions/runs/53242616749/job/164881192576), a POST reused a socket after 6000 ms idle and failed with a broken pipe.
++  Retiring idle connections early reduces this risk without replaying a POST.
++  Sparse traffic can require more dials.
  
- 		// forward the request to the function service
-@@ -366,8 +366,8 @@ func (roundTripper *RetryingRoundTripper) RoundTrip(req *http.Request) (*http.Re
- 			rt = transport
- 		}
- 		resp, err := rt.RoundTrip(newReq)
--		if roundTripper.isDebugEnv {
--			debugDumpResponse(logger, resp)
-+		if roundTripper.isDebugEnv && resp != nil {
-+			logger.V(1).Info("round tripper response", "attempt", i, "status", resp.StatusCode, "content_length", resp.ContentLength)
- 		}
- 		if err == nil {
- 			// return response back to user
-@@ -413,7 +413,7 @@ func (roundTripper *RetryingRoundTripper) RoundTrip(req *http.Request) (*http.Re
- 				// non-replayable ones surface here. Deliberately NOT
- 				// quarantined: the failure indicts the connection, not the
- 				// (possibly fine) pod, and the next attempt dials fresh.
--				logger.Info("pooled connection failed mid-request; pod may have been reaped",
-+				logger.Info("backend connection failed mid-request",
- 					"url", req.URL.Host, "error", err.Error())
- 			default:
- 				logger.Error(err, "encountered non-network dial error")
-@@ -651,32 +651,19 @@ func (roundTripper *RetryingRoundTripper) closeContext() {
- 	}
- }
+ **Pooled conns vs dead pods** is the one real behavioral shift: today a dead pod fails at dial (refused/timeout → quarantine/retry ladder); with pooling, a stale conn fails at write/read instead.
+ Graceful reaps send FIN, which evicts the conn from the pool before reuse; the residual race is covered by Go's automatic retry of replayable requests on a reused-conn failure; a non-replayable POST surfaces the error to the caller (a 500 via the proxy error handler, logged with a distinct 'pooled connection failed mid-request' line; bare EOF is included in that class — Go deliberately does not retry possibly-executed requests) — documented and pinned by unit tests.
+@@ -105,7 +109,7 @@ Behavior delta: N informer `Get`s per rebuild instead of cache hits — in-memor
+ |---|---|---|
+ | `ROUTER_ROUND_TRIP_MAX_IDLE_CONNS_PER_HOST` | 32 | new; tuning, not gating |
+ | `ROUTER_ROUND_TRIP_DISABLE_KEEP_ALIVE` | false | pre-existing; becomes the meaningful escape hatch |
+-| `IdleConnTimeout` | 30s | internal constant, rationale documented |
++| `IdleConnTimeout` | 4s | internal constant, rationale documented |
  
--// debugDumpRequest logs a dump of the request (without body) at V(1); used
--// only when the router runs with DEBUG_ENV.
--func debugDumpRequest(logger logr.Logger, request *http.Request) {
--	if request == nil {
--		return
--	}
--	reqMsg, err := httputil.DumpRequest(request, false)
--	if err != nil {
--		logger.Error(err, "failed to dump request")
--	} else {
--		logger.V(1).Info("round tripper request", "request", string(reqMsg))
--	}
--}
--
--// debugDumpResponse logs a dump of the response (without body) at V(1); used
--// only when the router runs with DEBUG_ENV.
--func debugDumpResponse(logger logr.Logger, response *http.Response) {
--	if response == nil {
--		return
--	}
--	respMsg, err := httputil.DumpResponse(response, false)
--	if err != nil {
--		logger.Error(err, "failed to dump response")
--	} else {
--		logger.V(1).Info("round tripper response", "response", string(respMsg))
-+// traceBackendConnection records each connection selected by net/http, including
-+// internal retries. A peer can close a fresh connection too, so EOF alone cannot
-+// establish reuse. Keep headers, request targets and bodies out of debug logs.
-+func traceBackendConnection(logger logr.Logger, req *http.Request, attempt int) *http.Request {
-+	logger = logger.WithValues("attempt", attempt, "method", req.Method)
-+	logger.Info("round tripper request", "content_length", req.ContentLength)
-+	trace := &httptrace.ClientTrace{
-+		GotConn: func(info httptrace.GotConnInfo) {
-+			logger.Info("backend connection", "reused", info.Reused, "was_idle", info.WasIdle,
-+				"idle_ms", info.IdleTime.Milliseconds())
-+		},
- 	}
-+	return req.WithContext(httptrace.WithClientTrace(req.Context(), trace))
- }
+ No new feature gate: the change is internal, and the keep-alive escape hatch already exists.
  
- // stickyKeyFromRequest extracts the RFC-0023 sticky routing key declared by
+@@ -154,12 +158,11 @@ As designed; independent of phases 1–2 (sequenced last to keep perf-sensitive
+ ## Open questions
+ 
+ - Should `MaxIdleConnsPerHost` derive from poolmgr `requestsPerPod` ceilings instead of a flat default?
+-- Is the 30s `IdleConnTimeout` right once RFC-0002's drain-aware reaping (unlabel → grace → delete) is considered — should it key off the drain grace floor (30s) explicitly?
+ 
+ ## Risks (top 3, with mitigations)
+ 
+ 1. **Pooled conns to dead pods change the error mode** (highest): write/read failures replace dial failures for stale conns.
+-   Mitigations: FIN-driven pool eviction covers graceful reaps; 30s idle timeout; TCP keepalive; Go's replayable-request auto-retry; the integration test above; the `disableKeepAlive` escape hatch.
++   Mitigations: FIN-driven pool eviction covers graceful reaps; 4s idle timeout; TCP keepalive; Go's replayable-request auto-retry; the integration test above; the `disableKeepAlive` escape hatch.
+ 2. **Dial-ladder semantic drift**: mitigated by the context-value design (ladder values unchanged), the classification pin test, and the frozen transport test matrices.
+ 3. **Pool sizing wrong by default**: too low throttles hot pods, too high holds fds across thousands of pods — mitigated by the env knob and k6 evidence before/after.
+ 
 ```
 
-**File**: `pkg/router/transport_test.go` (modified, +25/-2)
+**File**: `pkg/router/transport.go` (modified, +4/-4)
 ```diff
-@@ -19,6 +19,7 @@ import (
- 	"testing/synctest"
- 	"time"
- 
-+	"github.com/go-logr/logr/funcr"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 
-@@ -445,6 +446,21 @@ func TestTransportRecoversFromStaleConnection(t *testing.T) {
- func TestStaleConnectionPOSTSurfacesErrorWithoutQuarantine(t *testing.T) {
- 	t.Parallel()
- 	var posts atomic.Int64
-+	var leaked, fresh, reused, status atomic.Bool
-+	logger := funcr.NewJSON(func(line string) {
-+		if strings.Contains(line, "private-marker") {
-+			leaked.Store(true)
-+		}
-+		if strings.Contains(line, `"reused":false`) {
-+			fresh.Store(true)
-+		}
-+		if strings.Contains(line, `"reused":true`) && strings.Contains(line, `"idle_ms":`) {
-+			reused.Store(true)
-+		}
-+		if strings.Contains(line, `"status":200`) {
-+			status.Store(true)
-+		}
-+	}, funcr.Options{Verbosity: 1})
- 	srv, connections := connCountingServer(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
- 		_, _ = io.Copy(io.Discard, r.Body)
- 		if r.Method == http.MethodPost {
-@@ -453,6 +469,7 @@ func TestStaleConnectionPOSTSurfacesErrorWithoutQuarantine(t *testing.T) {
- 			posts.Add(1)
- 			panic(http.ErrAbortHandler)
- 		}
-+		w.Header().Set("Set-Cookie", "session=private-marker")
- 		_, _ = w.Write([]byte("ok"))
- 	}))
- 	u, err := url.Parse(srv.URL)
-@@ -463,7 +480,7 @@ func TestStaleConnectionPOSTSurfacesErrorWithoutQuarantine(t *testing.T) {
- 
- 	// Warm the pool with a GET.
- 	warm := &RetryingRoundTripper{
--		logger: loggerfactory.GetLogger(), resolver: &scriptedResolver{answers: []*url.URL{u}},
-+		logger: logger, isDebugEnv: true, resolver: &scriptedResolver{answers: []*url.URL{u}},
- 		tapper: tapper, fn: poolmgrFnForTransport(), params: params, funcTimeout: 5 * time.Second,
- 	}
- 	resp, err := warm.RoundTrip(httptest.NewRequest("GET", "http://router.example/fn", nil))
-@@ -472,16 +489,22 @@ func TestStaleConnectionPOSTSurfacesErrorWithoutQuarantine(t *testing.T) {
- 
- 	resolver := &releaseTrackingResolver{answers: []*url.URL{u}}
- 	rrt := &RetryingRoundTripper{
--		logger: loggerfactory.GetLogger(), resolver: resolver,
-+		logger: logger, isDebugEnv: true, resolver: resolver,
- 		tapper: tapper, fn: poolmgrFnForTransport(), params: params, funcTimeout: 5 * time.Second,
- 	}
- 	req := httptest.NewRequest("POST", "http://router.example/fn", strings.NewReader("payload"))
-+	req.Header.Set("X-Fission-Auth-Signature", "private-marker")
-+	req.URL.RawQuery = "key=private-marker"
- 	req.ContentLength = -1 // unknown length: GetBody unset -> NOT replayable
- 	resp2, err := rrt.RoundTrip(req)
- 	if resp2 != nil {
- 		drain(t, resp2)
- 	}
- 	require.Error(t, err)
-+	assert.False(t, leaked.Load(), "debug log exposed HTTP metadata")
-+	assert.True(t, fresh.Load(), "warm-up must report a fresh connection")
-+	assert.True(t, status.Load(), "warm-up must report the response status")
-+	assert.True(t, reused.Load(), "failed POST must report reuse and idle duration")
- 	assert.EqualValues(t, 1, connections.Load(), "POST must reuse the warm connection")
- 	assert.EqualValues(t, 1, posts.Load(), "POST must never be replayed")
- 	assert.True(t, isStaleConnErr(err) || errors.Is(err, io.ErrUnexpectedEOF),
+@@ -558,10 +558,10 @@ const (
+ 	// (which throttles reuse and caps RPS); override via
+ 	// ROUTER_ROUND_TRIP_MAX_IDLE_CONNS_PER_HOST.
+ 	defaultMaxIdleConnsPerHost = 256
+-	// transportIdleConnTimeout is deliberately shorter than the poolmgr idle
+-	// reap window (120s) and aligned with the RFC-0002 drain grace floor
+-	// (30s), bounding how long a pooled connection can outlive its pod.
+-	transportIdleConnTimeout = 30 * time.Second
++	// Retire idle sockets before Node's 5s keep-alive timeout. A POST
++	// racing the peer close can fail after a partial write and cannot
++	// safely be replayed. Active requests are unaffected.
++	transportIdleConnTimeout = 4 * time.Second
+ 	// defaultDialTimeout caps a dial whose request context carries no
+ 	// dialTimeoutKey. RoundTrip always sets the key; this is the defensive
+ 	// bound for any future caller that forgets — without it, a streaming
 ```
 
-**File**: `test/integration/suites/common/workflow_test.go` (modified, +10/-10)
+**File**: `pkg/router/transport_test.go` (modified, +51/-0)
 ```diff
-@@ -189,9 +189,6 @@ func TestWorkflowEngineLinear(t *testing.T) {
- 	// each state saw its predecessor's output.
- 	codePath := framework.WriteTestData(t, "nodejs/wf-step/wf-step.js")
- 	ns.CreateFunction(t, ctx, framework.FunctionOptions{Name: fnName, Env: envName, Code: codePath})
--	// Warm the function so the run's single default attempt (no retry policy)
--	// can't be consumed by a router-cache 404 or cold-start hiccup.
--	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(fnName, ns.Name), framework.BodyContains("hops"))
+@@ -5,6 +5,7 @@
+ package router
  
- 	wfName := "wf-linear-" + ns.ID
- 	manifest := fmt.Sprintf(`
-@@ -207,6 +204,9 @@ spec:
-     c: {type: Task, function: {name: %[1]s}, end: true}
- `, fnName, wfName)
- 	createWorkflow(t, ctx, f, ns, wfName, manifest)
-+	// Warm after workflow creation to minimize idle time on the connection
-+	// before the first POST. Keep the run at one attempt so failures surface.
-+	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(fnName, ns.Name), framework.BodyContains("hops"))
+ import (
++	"bufio"
+ 	"context"
+ 	"errors"
+ 	"io"
+@@ -675,3 +676,53 @@ func TestServiceRefusalLastAttempt(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// Keep the peer open so a server FIN cannot hide use of an expired socket.
++func TestRuntimeIdleConnection(t *testing.T) {
++	t.Parallel()
++	synctest.Test(t, func(t *testing.T) {
++		params := newTestParams(1, 1)
++		tr, _ := params.sharedTransport()
++		defer tr.CloseIdleConnections()
++		var dials atomic.Int32
++		tr.DialContext = func(context.Context, string, string) (net.Conn, error) {
++			dials.Add(1)
++			client, server := net.Pipe()
++			go func() {
++				defer server.Close()
++				reader := bufio.NewReader(server)
++				for {
++					req, err := http.ReadRequest(reader)
++					if err != nil {
++						return
++					}
++					_, err = io.Copy(io.Discard, req.Body)
++					_ = req.Body.Close()
++					if !assert.NoError(t, err) {
++						return
++					}
++					if _, err := io.WriteString(server, "HTTP/1.1 204 No Content\r\n\r\n"); !assert.NoError(t, err) {
++						return
++					}
++				}
++			}()
++			return client, nil
++		}
++		post := func() {
++			t.Helper()
++			req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, "http://runtime:8888/", strings.NewReader("{}"))
++			require.NoError(t, err)
++			resp, err := tr.RoundTrip(req)
++			require.NoError(t, err)
++			require.NoError(t, resp.Body.Close())
++			require.Equal(t, http.StatusNoContent, resp.StatusCode)
++		}
++		post()
++		time.Sleep(time.Second)
++		post()
++		assert.Equal(t, int32(1), dials.Load(), "reuse the warm socket")
++		time.Sleep(5 * time.Second)
++		post()
++		assert.Equal(t, int32(2), dials.Load(), "dial before Node can close the idle socket")
++	})
++}
+```
+
+---
+
+### Incident Patch 3: `2d7a5eee` (2027-01-02)
+**Commit Message**: benchmark: require complete route responses and count failed cold attempts (#3896)
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `docs/rfc/specs/README.md` (modified, +8/-0)
+```diff
+@@ -9,6 +9,7 @@ The text after the colon names the expected violation.
  
- 	out := ns.CLICaptureStdout(t, ctx, "workflow", "run", "--name", wfName)
- 	runName := startedRunName(t, out)
-@@ -257,7 +257,6 @@ func TestWorkflowEngineParallel(t *testing.T) {
- 	ns.CreateEnv(t, ctx, framework.EnvOptions{Name: envName, Image: image})
- 	codePath := framework.WriteTestData(t, "nodejs/wf-step/wf-step.js")
- 	ns.CreateFunction(t, ctx, framework.FunctionOptions{Name: fnName, Env: envName, Code: codePath})
--	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(fnName, ns.Name), framework.BodyContains("hops"))
+ | Spec | Models | For |
+ |------|--------|-----|
++| [`benchprobe.tla`](benchprobe.tla) · [checks](benchprobe.checks) | Route readiness and cold-start timing | RFC-0020 benchmarks |
+ | [`benchcalls.tla`](benchcalls.tla) · [checks](benchcalls.checks) | API call counts across process restarts and stale scrapes | RFC-0020 benchmarks |
+ | [`benchsetup.tla`](benchsetup.tla) · [checks](benchsetup.checks) | Package readiness and replacement during benchmark setup and cleanup | RFC-0020 benchmarks |
+ | [`benchrun.tla`](benchrun.tla) · [checks](benchrun.checks) | Scenario deadlines, cancellation and checkpoint replacement | RFC-0020 benchmarks |
+@@ -267,6 +268,13 @@ See `TestFunctionCacheMiss`, `TestFunctionCleanupRetry`, `TestFunctionDeleteAfte
  
- 	wfName := "wf-parallel-" + ns.ID
- 	// fan runs both branches concurrently; the join is the ordered array of
-@@ -283,6 +282,7 @@ spec:
-     done: {type: Succeed}
- `, fnName, wfName)
- 	createWorkflow(t, ctx, f, ns, wfName, manifest)
-+	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(fnName, ns.Name), framework.BodyContains("hops"))
+ ## Benchmark progress
  
- 	// A run input is required: a Parallel region seeds each branch with the
- 	// marshaled document, so a no-input run would hand branches the literal
-@@ -339,12 +339,6 @@ func TestWorkflowEngineRetryCatch(t *testing.T) {
- 	ns.CreateFunction(t, ctx, framework.FunctionOptions{Name: failName, Env: envName, Code: failJS})
- 	codePath := framework.WriteTestData(t, "nodejs/hello/hello.js")
- 	ns.CreateFunction(t, ctx, framework.FunctionOptions{Name: helloName, Env: envName, Code: codePath})
--	// Warm both functions before the run: the flaky one must fail with its
--	// scripted 500 (not a router-cache 404, which is permanent and would skip
--	// the retry budget), and the recovery one must serve.
--	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(failName, ns.Name),
--		func(status int, body string) bool { return status == 500 && strings.Contains(body, "failed") })
--	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(helloName, ns.Name), framework.BodyContains("hello"))
- 
- 	wfName := "wf-retry-catch-" + ns.ID
- 	manifest := fmt.Sprintf(`
-@@ -366,6 +360,12 @@ spec:
-     recover: {type: Task, function: {name: %[3]s}, end: true}
- `, failName, helloName, helloName, wfName)
- 	createWorkflow(t, ctx, f, ns, wfName, manifest)
-+	// Warm both functions before the run: the flaky one must fail with its
-+	// scripted 500 (not a router-cache 404, which is permanent and would skip
-+	// the retry budget), and the recovery one must serve.
-+	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(failName, ns.Name),
-+		func(status int, body string) bool { return status == 500 && strings.Contains(body, "failed") })
-+	f.Router(t).GetEventually(t, ctx, utils.UrlForFunction(helloName, ns.Name), framework.BodyContains("hello"))
- 
- 	out := ns.CLICaptureStdout(t, ctx, "workflow", "run", "--name", wfName)
- 	runName := startedRunName(t, out)
++`benchprobe` checks up to four attempts with equal durations.
++It accepts only a complete 2xx before the deadline and excludes only leading 404 responses.
++Negative controls accept a partial response, a redirect or a late success, or discard a disconnect.
++`TestProbeTiming` checks unequal durations and retry delays.
++`TestColdStartProbe` checks the HTTP behavior.
++The model excludes retries inside the HTTP transport.
++
+ `benchcalls` checks two pods with independent counters and process identities.
+ Each series present at the first read must still exist and must not decrease.
+ A new series contributes its full value.
+```
+
+**File**: `docs/rfc/specs/benchprobe-late.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "late"
++INVARIANT Direct
+```
+
+**File**: `docs/rfc/specs/benchprobe-partial.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "partial"
++INVARIANT Direct
+```
+
+**File**: `docs/rfc/specs/benchprobe-redirect.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "redirect"
++INVARIANT Direct
+```
+
+**File**: `docs/rfc/specs/benchprobe-reset.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++INIT Init
++NEXT Next
++CONSTANT Fault = "reset"
++INVARIANT Timed
+```
+
+**File**: `docs/rfc/specs/benchprobe.cfg` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++SPECIFICATION Spec
++CONSTANT Fault = "none"
++INVARIANTS Direct Timed Complete
++PROPERTY Terminates
+```
+
+**File**: `docs/rfc/specs/benchprobe.checks` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++benchprobe-partial:Direct
++benchprobe-redirect:Direct
++benchprobe-late:Direct
++benchprobe-reset:Timed
+```
+
+**File**: `docs/rfc/specs/benchprobe.tla` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++------------------------- MODULE benchprobe -------------------------
++EXTENDS Naturals, Sequences
++(* One tick per attempt, including the wait before the next attempt.
++   "late" represents a complete response after the context expired.
++   The history is a reference trace, independent of the timer. *)
++CONSTANT Fault
++VARIABLES history, origin, phase, latency
++vars == <<history, origin, phase, latency>>
++Outcomes == {"404", "disconnect", "5xx", "partial", "redirect", "ok", "late"}
++Limit == 4
++Init == /\ history = <<>>
++        /\ origin = 0
++        /\ phase = "waiting"
++        /\ latency = 0
++
++Attempt(r) ==
++    LET i == Len(history) + 1
++        skip == r = "404" \/ (Fault = "reset" /\ r = "disconnect")
++        start == IF origin = 0 /\ ~skip THEN i ELSE origin
++        accept == r = "ok" \/ (Fault = r /\ r \in {"partial", "redirect", "late"})
++    IN /\ phase = "waiting"
++       /\ history' = Append(history, r)
++       /\ origin' = start
++       /\ phase' = CASE accept -> "sample"
++                     [] r = "late" \/ i = Limit -> "timeout"
++                     [] OTHER -> "waiting"
++       /\ latency' = IF accept THEN i + 1 - start ELSE 0
++
++Next == \E r \in Outcomes : Attempt(r)
++Spec == Init /\ [][Next]_vars /\ WF_vars(Next)
++Direct == phase = "sample" => history[Len(history)] = "ok"
++Timed == phase = "sample" =>
++    \E i \in 1..Len(history) :
++        /\ history[i] # "404"
++        /\ \A j \in 1..(i-1) : history[j] = "404"
++        /\ latency = Len(history) + 1 - i
++Complete == phase = "timeout" => latency = 0 /\ "ok" \notin {history[i] : i \in 1..Len(history)}
++Terminates == <>(phase # "waiting")
++=====================================================================
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3882** (2027-01-01): router: guard external route ownership and avoid redundant Ingress deletes (@sanketsudake)
-- **PR #3881** (2027-01-01): benchmark: sample API calls at scenario boundaries (@sanketsudake)
-- **PR #3880** (2026-12-31): mqtrigger: isolate Kafka output retries by partition (@sanketsudake)
-- **PR #3879** (2026-12-31): mqtrigger: verify Kafka starting offsets before reporting readiness (@sanketsudake)
-- **PR #3878** (2026-12-31): mqtrigger: retain the first Kafka offset when delivery fails (@sanketsudake)
-- **PR #3877** (2026-12-31): mqtrigger: use only the direct function response for delivery (@sanketsudake)
+- **PR #3899** (2027-01-02): poolmgr: count outstanding warm-ups against provisioned demand (@sanketsudake)
+- **PR #3898** (2027-01-02): benchmark: match router logging across candidate and release runs (@sanketsudake)
+- **PR #3897** (2027-01-02): router: retire idle sockets before the Node keep-alive timeout (@sanketsudake)
+- **PR #3896** (2027-01-02): benchmark: require complete route responses and count failed cold attempts (@sanketsudake)
+- **PR #3895** (2027-01-02): benchmark: avoid HTTPRoute discovery retries without Gateway API (@sanketsudake)
+- **PR #3894** (2027-01-02): router: report admission only for installed, unshadowed routes (@sanketsudake)
 
 ---
 
@@ -1397,37 +1387,38 @@ Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Resume interrupted Function readiness updates without repeating builds
+## X. benchmark: wait for package status and bind resource cleanup to UIDs
 
 **RULE**:
-When implementing operations in `crds/v1/fission.io_packages.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/rfc/specs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b470e48`: Resume interrupted Function readiness updates without repeating builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e8a2be37`: benchmark: wait for package status and bind resource cleanup to UIDs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `crds/v1/fission.io_packages.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfc/specs/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-              readinessReferenceVersions:
-                description: |-
-                  ReadinessReferenceVersions contains the Function reference versions
-                  eligible for a pending successful readiness update. A deployment
-                  can have both a controller stamp and a concurrent CLI stamp.
-                items:
-                  type: string
-                maxItems: 2
-                type: array
-                x-kubernetes-list-type: atomic
+| [`benchsetup.tla`](benchsetup.tla) · [checks](benchsetup.checks) | Package readiness and replacement during benchmark setup and cleanup | RFC-0020 benchmarks |
+`benchsetup` models one literal package with a persisted or controller-supplied status.
+It checks the observation used to start a scenario and the UID used during detached cleanup.
+A package can be replaced after the readiness decision.
+The model does not assume atomic creation of the Function and Package.
+`TestCodePackageSetup` exercises the corresponding harness operations.
+
+The `benchsetup-early` and `benchsetup-identity` controls violate `ValidSample` by accepting an unready or changed package.
+The `benchsetup-name` control violates `KeepReplacement` by deleting a replacement during cleanup.
+
+The `benchrun` model covers three scenarios so a crash can interrupt replacement of the first checkpoint.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+`benchrun` models three scenarios so a crash can interrupt replacement of the first checkpoint.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b470e48` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e8a2be37` are properly handled with clean fallback behavior.

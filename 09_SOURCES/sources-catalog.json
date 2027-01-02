@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "33607a6a",
+    "sourceVersion": "289a27e6",
     "license": "Apache-2.0",
-    "contentHash": "58daaf1d8360d752d2dc471525f09315922b77d2c3aaef073698af9dcdb0bdb2",
-    "lastHarvestedAt": "2027-01-01T04:09:51.448Z",
+    "contentHash": "0af59fc116b4755f77364cb3d204cf5e3ce48e5e4394ebba114fec71da867f7d",
+    "lastHarvestedAt": "2027-01-02T12:53:16.742Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -15255,8 +15255,8 @@
     "sourceUrl": "https://huggingface.co/Systran/faster-whisper-small",
     "sourceVersion": "hf-systran-faster-whisper-small",
     "license": "Open-Source",
-    "contentHash": "b72e4b34404d93046cdd16f845e6044ad342c3be950ac2a26ffaa16ca57b6ae9",
-    "lastHarvestedAt": "2026-12-21T07:59:02.456Z",
+    "contentHash": "e9d1e1f8b795ceae7d3d0627ce846e0d8c02c75538559f40cc5c075074ced546",
+    "lastHarvestedAt": "2027-01-02T12:53:06.073Z",
     "learningId": "learn-huggingface-systran-faster-whisper-small"
   },
   "stencil-hq-tern": {
