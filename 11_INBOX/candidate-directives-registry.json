@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T02:00:25.877Z",
+  "last_updated": "2027-01-02T02:16:19.742Z",
   "directives": [
     {
       "id": "CD-001",
@@ -215563,6 +215563,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BF20C5-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-ISUN",
+      "directive_title": "build(deps-dev): bump the tox group with 2 updates",
+      "source_repo": "mitmproxy-mitmproxy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ISUN-build-deps-dev-bump-the-tox-group-with-2-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IVJ1",
+      "directive_title": "Add ARC dataset for puzzle 5168d44c",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IVJ1-add-arc-dataset-for-puzzle-5168d44c.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A30228",
+      "directive_title": "build(deps-dev): bump the tox group with 2 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mitmproxy-mitmproxy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A30228-build-deps-dev-bump-the-tox-group-with-2.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-D3819A",
+      "directive_title": "Add ARC dataset for puzzle 5168d44c",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D3819A-add-arc-dataset-for-puzzle-5168d44c.md",
       "staged_date": "2027-01-02"
     }
   ]

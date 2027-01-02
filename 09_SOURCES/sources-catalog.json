@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "e25d2088",
+    "sourceVersion": "eb03c647",
     "license": "Apache-2.0",
-    "contentHash": "d48559fdccf326fe5d262b613a4898f9966ea0fde53d7118abdd0cc3c353b799",
-    "lastHarvestedAt": "2027-01-02T01:11:35.781Z",
+    "contentHash": "1dfb217abf2446f8daf5127177071fa4f3f54fd57a72e3669f2f4842fac507f7",
+    "lastHarvestedAt": "2027-01-02T02:15:57.996Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3403,10 +3403,10 @@
     "repository": "mitmproxy/mitmproxy",
     "platform": "github",
     "sourceUrl": "https://github.com/mitmproxy/mitmproxy",
-    "sourceVersion": "42bdf41b",
+    "sourceVersion": "6bcc80a8",
     "license": "MIT",
-    "contentHash": "d601a9fa6181d21489dda5f96a4629d1ebede7a7bc74bc20c8d3b280498155a6",
-    "lastHarvestedAt": "2027-01-01T17:57:36.223Z",
+    "contentHash": "4ed8ae33c0e838f7b40e17c8d1fac23af6da6c8b96de2960f3df4153a21257d2",
+    "lastHarvestedAt": "2027-01-02T02:15:53.525Z",
     "learningId": "learn-github-mitmproxy-mitmproxy"
   },
   "parthsarthi03-raptor": {
@@ -14705,8 +14705,8 @@
     "sourceUrl": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash",
     "sourceVersion": "hf-ace-music-ace-music-v1-flash",
     "license": "Open-Source",
-    "contentHash": "ff463254584bcbd0640dacc06fb9ea8556f2e6431f00a0ad5c33471d970b4361",
-    "lastHarvestedAt": "2026-12-18T17:21:52.898Z",
+    "contentHash": "c0ddbb9c045179233a184de5cfd30cf55e74f3978140cd519f1d1388d2199ccd",
+    "lastHarvestedAt": "2027-01-02T02:15:41.102Z",
     "learningId": "learn-huggingface-ace-music-ace-music-v1-flash"
   },
   "anshpay-simbox": {

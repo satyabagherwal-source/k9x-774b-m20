@@ -23541,3 +23541,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8b8c3333` | Multi-dimensional audit evidence | 2027-01-02T01:44:49.403Z |
 | `learn-huggingface-facebook-universal-brain-base` | `https://huggingface.co/facebook/universal-brain-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2027-01-02T01:59:57.014Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `33d328b3` | Multi-dimensional audit evidence | 2027-01-02T02:00:11.963Z |
+| `learn-huggingface-ace-music-ace-music-v1-flash` | `https://huggingface.co/ACE-Music/ACE-Music-V1-Flash` | `hf-ace-mus` | Multi-dimensional audit evidence | 2027-01-02T02:15:41.102Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `6bcc80a8` | Multi-dimensional audit evidence | 2027-01-02T02:15:53.525Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `eb03c647` | Multi-dimensional audit evidence | 2027-01-02T02:15:57.996Z |

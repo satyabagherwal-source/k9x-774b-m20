@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-TJZQ",
-    "timestamp": "2026-12-30T23:33:19.862Z",
-    "repository": "ClementTsang/bottom",
-    "learningId": "learn-github-clementtsang-bottom",
-    "contentHash": "cf80d79e028382f2f2f7f9b28f0087b50eae559498c2be8f36e5e9bd7851fefb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-D90W",
-    "timestamp": "2026-12-30T23:48:38.768Z",
-    "repository": "pyannote/speaker-diarization-3.1",
-    "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
-    "contentHash": "8dbb6d2f4a941392580fd68def7022e4e254c48c1f01ca67466291467582e89c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-DGRZ",
-    "timestamp": "2026-12-30T23:48:48.815Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "3253e839a735fd05e4b7a1ac840cebf843bc1b2fb1ee64cbbd505125fec43fb9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-DKDM",
     "timestamp": "2026-12-30T23:48:53.482Z",
     "repository": "rerun-io/rerun",
@@ -7490,6 +7445,51 @@
     "repository": "doobidoo/mcp-memory-service",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
     "contentHash": "831f7576860f30cbc9ee5b8d696b9ceadb3799322554be7fe7f7070d729e47de",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-I1PI",
+    "timestamp": "2027-01-02T02:15:41.094Z",
+    "repository": "ACE-Music/ACE-Music-V1-Flash",
+    "learningId": "learn-huggingface-ace-music-ace-music-v1-flash",
+    "contentHash": "c0ddbb9c045179233a184de5cfd30cf55e74f3978140cd519f1d1388d2199ccd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-IBAL",
+    "timestamp": "2027-01-02T02:15:53.517Z",
+    "repository": "mitmproxy/mitmproxy",
+    "learningId": "learn-github-mitmproxy-mitmproxy",
+    "contentHash": "4ed8ae33c0e838f7b40e17c8d1fac23af6da6c8b96de2960f3df4153a21257d2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-IEQS",
+    "timestamp": "2027-01-02T02:15:57.988Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "1dfb217abf2446f8daf5127177071fa4f3f54fd57a72e3669f2f4842fac507f7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

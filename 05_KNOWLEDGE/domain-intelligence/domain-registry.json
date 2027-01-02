@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T02:00:26.402Z",
+  "last_updated": "2027-01-02T02:16:20.258Z",
   "total_records": 5210,
   "domains": {
     "A": {
@@ -11202,8 +11202,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "509f1a37601a87a001a2afb79204a9b986c158ac1ef32a46223b12eda573249a",
-      "created_at": "2027-01-01T17:57:37.350Z"
+      "content_hash": "18cdd29a27e43ff9a6a40d64fd17f5675204d8a3bff465d83d9ed662478241a0",
+      "created_at": "2027-01-02T02:15:54.563Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -11280,8 +11280,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "6d67a89e9a2015b95f84ebe6c340a60fb3adeca49f7a7712a92187b12cbb19fa",
-      "created_at": "2027-01-01T17:57:47.760Z"
+      "content_hash": "a38f8ce0459c1c8bc425b8c727dd1f4be5744ff1434171c8be29bfcba8b9d1eb",
+      "created_at": "2027-01-02T02:16:16.783Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -18973,8 +18973,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "33eacddd0ef403876db32848c2700e04b13e608a57013039a7db2b9d8de338be",
-      "created_at": "2027-01-02T01:11:36.971Z"
+      "content_hash": "d3fdf8fb758a4859889105458e399f475312336a117e3d49ca58e5a45438e536",
+      "created_at": "2027-01-02T02:15:58.910Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19033,8 +19033,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "0e231dcf1b576cffada6a706186aefdfc7bbf1fd0da30766a689772cfee1f32c",
-      "created_at": "2027-01-02T01:11:48.675Z"
+      "content_hash": "4b4d48fe34318c390a7ec4081ffacb0e7e794ae5ee5ad5ec391fa3f817669096",
+      "created_at": "2027-01-02T02:16:20.258Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -69469,8 +69469,8 @@
       "title": "Research & Knowledge Intelligence: ACE-Music/ACE-Music-V1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ace-music-ace-music-v1-flash-research-knowledge-intelligence-ace-music-ace-mu.md",
       "repository": "ACE-Music/ACE-Music-V1-Flash",
-      "content_hash": "9ff99896593fb1a3fc958c8029e3b4698474587ab23eefde37408b46cfa0f15c",
-      "created_at": "2026-12-18T17:21:53.252Z"
+      "content_hash": "2aa6788bfb7c6c710ec44cb0b32d0254b48c93f7cde20d11c4bd1440a9eff3d7",
+      "created_at": "2027-01-02T02:15:41.581Z"
     },
     "domain_intelligence-architecture-intelligence-anshpay-simbox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-anshpay-simbox-core-invariants",
@@ -69529,8 +69529,8 @@
       "title": "Research & Knowledge Intelligence: hf-ace-music-ace-music-v1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ace-music-ace-music-v1-flash-learnings-research-knowledge-intelligence-hf-ace.md",
       "repository": "hf-ace-music-ace-music-v1-flash-learnings",
-      "content_hash": "52906914b96cfc9c915bbc918770740fac9a85f209d04888a1ea65fb0abf772b",
-      "created_at": "2026-12-18T17:22:05.063Z"
+      "content_hash": "9b9302ec76fdc665e58eef847b1496068bc9fbcc846aa175268d8055566f9fc4",
+      "created_at": "2027-01-02T02:16:03.580Z"
     },
     "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-anshpay-simbox-learnings-core-invariants",
