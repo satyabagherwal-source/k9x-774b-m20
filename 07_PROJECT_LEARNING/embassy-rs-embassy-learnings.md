@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `210c6ec7`  
+> **Source Version**: `27fa6888`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T07:52:36.504Z  
+> **Timestamp**: 2027-01-02T07:44:38.198Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T07:52:36.497Z  
+> **Harvest Timestamp**: 2027-01-02T07:44:38.192Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10284 stars
+- **Stars / Engagement**: 10292 stars
 
 ---
 
@@ -1589,11 +1589,14 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7904** (2026-12-29): **rename parameters in AON timer (non breaking) **
-  *Symptoms*: rename parameters in AON timer from milliseconds to ticks for compatibility with future timer hardware support files using other hardware and/or allowing for tick frequencies other than 1 MHz (only renaming: no danger to break anything)
+- **Issue #7912** (2026-12-31): **sync/zerocopy_channel: panic on poll after Ready in send()/receive()**
+  *Symptoms*: Sender::send() and Receiver::receive() return a poll_fn future whose output (SendSlot / ReceiveSlot) borrows from the outer `&mut self`, not from the poll. PollFn runs its closure on every poll, and push_index() / pop_index() keep returning the same index until send_done() / receive_done() is called. So if the future is polled again after it returns Ready, it hands out a second live `&mut T` to the same slot.  That is undefined behaviour reachable from safe code. Future::poll must never allow that, even when it is called after completion. A test that polls twice shows that writes through the second slot change the first, and Miri (Stacked Borrows) flags it on main (210c6ec7).  Fix this with a `done` flag captured in the closure that panics if not from the poll. PollFn runs its closure on every poll, and push_index() / pop_index() keep returning the same index until send_done() / receive_done() is called. So if the future is polled again after it returns Ready, it hands out a second live `&mut T` to the same slot.  That is undefined behaviour reachable from safe code. Future::poll must never allow that, even when it is called after completion. A test that polls twice shows that writes through the second slot change the first, and Miri (Stacked Borrows) flags it on main (210c6ec7).  Fix this with a `done` flag captured in the closure that panics if the future is polled after it has returned Ready. The future stays Unpin and the public signatures are unchanged.  Making these `as
 
-- **Issue #7903** (2026-12-28): **msp: fix ADC sample time reads and writes**
-  *Symptoms*: `CTL0.ENC` must be 0 to write `SCOMP0` or `SCOMP1`, so wait for `ENC` to clear before writing. Also fix `scomp1()` to read `SCOMP1` instead of `SCOMP0`.
+- **Issue #7911** (2026-12-31): **nrf: apply workaround for nRF52 anomaly 246**
+  *Symptoms*: workaround for anomaly 246. nrf52 series consumes extra power on system ON idle after cpu and dma access same memory.
+  **Post-Mortem & Fix Analysis**:
+  > 👋 Hi @kumbung01, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read! 
+  > The [anomaly 246 for nRF52840 rev 3](https://docs.nordicsemi.com/r/bundle/errata_nrf52840_rev3/page/err/nrf52840/rev3/latest/anomaly_840_246.html).  The change is good, ~~and we should apply it~~. Only a changelog note is missing.  However I have a hard time parsing the anomaly text to completely understand what is going on. I would love to see this anomaly and fix verified/measured.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1610,195 +1613,294 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `210c6ec7` (2026-12-29)
-**Commit Message**: Merge pull request #7904 from mschnell1/rename-parameters-in-aon-timer
+### Incident Patch 1: `6ddc320b` (2026-12-31)
+**Commit Message**: sync/zerocopy_channel: panic on poll after Ready in send()/receive()
 
-rename parameters in AON timer (non breaking)
+Sender::send() and Receiver::receive() return a poll_fn future whose
+output (SendSlot / ReceiveSlot) borrows from the outer `&mut self`,
+not from the poll. PollFn runs its closure on every poll, and
+push_index() / pop_index() keep returning the same index until
+send_done() / receive_done() is called. So if the future is polled
+again after it returns Ready, it hands out a second live `&mut T` to
+the same slot.
 
-**File**: `embassy-rp/src/aon_timer/mod.rs` (modified, +15/-15)
+That is undefined behaviour reachable from safe code. Future::poll
+must never allow that, even when it is called after completion. A
+test that polls twice shows that writes through the second slot
+change the first, and Miri (Stacked Borrows) flags it on main
+(210c6ec7).
+
+Fix this with a `done` flag captured in the closure that panics if
+the future is polled after it has returned Ready. The future stays
+Unpin and the public signatures are unchanged.
+
+Making these `async fn` would also fix it. It was not done because it
+changes the return type and makes the future !Unpin, which would
+break callers.
+
+Add two #[should_panic] regression tests, one for send() and one for
+receive().
+
+This continues the soundness w
+
+**File**: `embassy-sync/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -312,10 +312,10 @@ impl<'d> AonTimer<'d> {
-         powman.timer().read().run()
+@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `OnceLock::get_or_init()` panics if the initialization function initializes the same `OnceLock`, instead of overwriting the value it set.
+ - Fix `LazyLock` running its initialization function again when that function accesses the same `LazyLock`, and dropping it twice when it panics. Accessing the `LazyLock` from its initialization function, or after it panicked, now panics.
+ - Breaking: implement `Clone` for `RwLockReadGuard`. (`guard.clone()` no longer clones the value, but the guard itself)
++- Fix `zerocopy_channel::Channel`: `Sender::send()` and `Receiver::receive()` now panic when polled after completion, instead of handing out a second mutable reference to the same slot value.
+ 
+ ## 0.9.0 - 2026-12-07
+ 
+```
+
+**File**: `embassy-sync/src/zerocopy_channel.rs` (modified, +59/-10)
+```diff
+@@ -147,12 +147,17 @@ impl<'a, M: RawMutex, T> Sender<'a, M, T> {
+ 
+     /// Asynchronously send a value over the channel.
+     pub fn send(&mut self) -> impl Future<Output = SendSlot<'_, M, T>> {
+-        poll_fn(|cx| {
++        let mut done = false;
++        poll_fn(move |cx| {
++            assert!(!done, "`send()` future polled after completion");
+             self.channel.state.lock(|s| match s.push_index() {
+-                Some(i) => Poll::Ready(SendSlot {
+-                    value: unsafe { &mut *self.channel.buf.add(i) },
+-                    state: &self.channel.state,
+-                }),
++                Some(i) => {
++                    done = true;
++                    Poll::Ready(SendSlot {
++                        value: unsafe { &mut *self.channel.buf.add(i) },
++                        state: &self.channel.state,
++                    })
++                }
+                 None => {
+                     s.receive_waker.register(cx.waker());
+                     Poll::Pending
+@@ -247,12 +252,17 @@ impl<'a, M: RawMutex, T> Receiver<'a, M, T> {
+ 
+     /// Asynchronously receive a value over the channel.
+     pub fn receive(&mut self) -> impl Future<Output = ReceiveSlot<'_, M, T>> {
+-        poll_fn(|cx| {
++        let mut done = false;
++        poll_fn(move |cx| {
++            assert!(!done, "`receive()` future polled after completion");
+             self.channel.state.lock(|s| match s.pop_index() {
+-                Some(i) => Poll::Ready(ReceiveSlot {
+-                    value: unsafe { &mut *self.channel.buf.add(i) },
+-                    state: &self.channel.state,
+-                }),
++                Some(i) => {
++                    done = true;
++                    Poll::Ready(ReceiveSlot {
++                        value: unsafe { &mut *self.channel.buf.add(i) },
++                        state: &self.channel.state,
++                    })
++                }
+                 None => {
+                     s.send_waker.register(cx.waker());
+                     Poll::Pending
+@@ -395,3 +405,42 @@ impl State {
+         self.receive_waker.wake();
      }
- 
--    /// Read the current counter value in milliseconds
-+    /// Read the current counter value in ticks
-     ///
-     /// This reads the 64-bit counter value with rollover protection.
--    /// The value represents milliseconds since the counter was last set.
-+    /// The value represents ticks since the counter was last set.
-     pub fn now(&self) -> u64 {
-         let powman = pac::POWMAN;
-         // Read with rollover protection: read upper, lower, upper again
-@@ -332,32 +332,32 @@ impl<'d> AonTimer<'d> {
-         }
-     }
- 
--    /// Set the counter value in milliseconds
-+    /// Set the counter value in ticks
-     ///
--    /// This allows you to initialize the counter to any value (e.g., milliseconds since epoch,
-+    /// This allows you to initialize the counter to any value (e.g., ticks since epoch,
-     /// or 0 to start counting from boot).
-     ///
-     /// Note: Timer must be stopped before calling this function.
--    pub fn set_counter(&mut self, value_ms: u64) {
-+    pub fn set_counter(&mut self, value_ticks: u64) {
-         if self.is_running() {
-             panic!("timer must be stopped before setting counter");
-         }
-         let powman = pac::POWMAN;
-         powman.set_time_15to0().write(|w| {
--            w.0 = ((value_ms & 0xFFFF) as u32) | POWMAN_PASSWORD;
-+            w.0 = ((value_ticks & 0xFFFF) as u32) | POWMAN_PASSWORD;
-         });
-         powman.set_time_31to16().write(|w| {
--            w.0 = (((value_ms >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-+            w.0 = (((value_ticks >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-         });
-         powman.set_time_47to32().write(|w| {
--            w.0 = (((value_ms >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-+            w.0 = (((value_ticks >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-         });
-         powman.set_time_63to48().write(|w| {
--            w.0 = (((value_ms >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-+            w.0 = (((value_ticks >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-         });
-     }
- 
--    /// Set an alarm for a specific counter value (in milliseconds)
-+    /// Set an alarm for a specific counter value (in ticks)
-     ///
-     /// The alarm will fire when the counter reaches this value.
-     /// Returns an error if the alarm time is in the past.
-@@ -367,14 +367,14 @@ impl<'d> AonTimer<'d> {
-     /// - `DormantOnly`: Alarm triggers power-up from DORMANT mode
-     /// - `Both`: Alarm triggers both interrupt and power-up wake
-     /// - `Disabled`: Alarm flag is set but no wake occurs
--    pub fn set_alarm(&mut self, alarm_ms: u64) -> Result<(), Error> {
--        let current_ms = self.now();
--        if alarm_ms <= current_ms {
-+    pub fn set_alarm(&mut self, alarm_ticks: u64) -> Result<(), Error> {
-+        let current_ticks = self.now();
-+        if alarm_ticks <= current_ticks {
-             return Err(Error::AlarmInPast);
-         }
- 
-         self.disable_alarm();
--        self.set_alarm_value(alarm_ms);
-+        self.set_alarm_value(alarm_ticks);
-         self.clear_alarm();
- 
-         match self.config.alarm_wake_mode {
-@@ -415,7 +415,7 @@ impl<'d> AonTimer<'d> {
-         powman.inte().modify(|w| w.set_timer(false));
-     }
- 
--    /// Set the internal alarm value in milliseconds
-+    /// Set the internal alarm value in ticks
-     #[inline(always)]
-     fn set_alarm_value(&mut self, value: u64) {
-         let powman = pac::POWMAN;
+ }
++
++#[cfg(test)]
++mod tests {
++    use core::future::Future;
++    use core::pin::pin;
++    use core::task::{Context, Poll, Waker};
++
++    use super::*;
++    use crate::blocking_mutex::raw::NoopRawMutex;
++
++    #[test]
++    #[should_panic(expected = "polled after completion")]
++    fn send_poll_after_ready() {
++        let mut buf = [0u32; 1];
++        let mut channel = Channel::<NoopRawMutex, u32>::new(&mut buf);
++        let (mut tx, _rx) = channel.split();
++        let mut fut = pin!(tx.send());
++        let mut cx = Context::from_waker(Waker::noop());
++        let Poll::Ready(_a) = fut.as_mut().poll(&mut cx) else {
++            panic!("send() should be ready");
++        };
++        let _ = fut.as_mut().poll(&mut cx);
++    }
++
++    #[test]
++    #[should_panic(expected = "polled after completion")]
++    fn receive_poll_after_ready() {
++        let mut buf = [0u32; 1];
++        let mut channel = Channel::<NoopRawMutex, u32>::new(&mut buf);
++        let (mut tx, mut rx) = channel.split();
++        tx.try_send().unwrap().send_done();
++        let mut fut = pin!(rx.receive());
++        let mut cx = Context::from_waker(Waker::noop());
++        let Poll::Ready(_a) = fut.as_mut().poll(&mut cx) else {
++            panic!("receive() should be ready");
++        };
++        let _ = fut.as_mut().poll(&mut cx);
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `fa6dc0b2` (2026-12-29)
-**Commit Message**: rename parameters in AON timer from milliseconds to ticks for compatibility with future timer hardware support files using other hardware and/or allowing for tick frequencies other than 1 MHz (only renaming: no danger to break anything)
+### Incident Patch 2: `1e05210c` (2026-12-31)
+**Commit Message**: Merge pull request #7912 from bluerise/fix/zerocopy-poll-after-ready
 
-**File**: `embassy-rp/src/aon_timer/mod.rs` (modified, +15/-15)
+sync/zerocopy_channel: panic on poll after Ready in send()/receive()
+
+**File**: `embassy-sync/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -312,10 +312,10 @@ impl<'d> AonTimer<'d> {
-         powman.timer().read().run()
-     }
+@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `OnceLock::get_or_init()` panics if the initialization function initializes the same `OnceLock`, instead of overwriting the value it set.
+ - Fix `LazyLock` running its initialization function again when that function accesses the same `LazyLock`, and dropping it twice when it panics. Accessing the `LazyLock` from its initialization function, or after it panicked, now panics.
+ - Breaking: implement `Clone` for `RwLockReadGuard`. (`guard.clone()` no longer clones the value, but the guard itself)
++- Fix `zerocopy_channel::Channel`: `Sender::send()` and `Receiver::receive()` now panic when polled after completion, instead of handing out a second mutable reference to the same slot value.
  
--    /// Read the current counter value in milliseconds
-+    /// Read the current counter value in ticks
-     ///
-     /// This reads the 64-bit counter value with rollover protection.
--    /// The value represents milliseconds since the counter was last set.
-+    /// The value represents ticks since the counter was last set.
-     pub fn now(&self) -> u64 {
-         let powman = pac::POWMAN;
-         // Read with rollover protection: read upper, lower, upper again
-@@ -332,32 +332,32 @@ impl<'d> AonTimer<'d> {
+ ## 0.9.0 - 2026-12-07
+ 
+```
+
+**File**: `embassy-sync/src/zerocopy_channel.rs` (modified, +59/-10)
+```diff
+@@ -147,12 +147,17 @@ impl<'a, M: RawMutex, T> Sender<'a, M, T> {
+ 
+     /// Asynchronously send a value over the channel.
+     pub fn send(&mut self) -> impl Future<Output = SendSlot<'_, M, T>> {
+-        poll_fn(|cx| {
++        let mut done = false;
++        poll_fn(move |cx| {
++            assert!(!done, "`send()` future polled after completion");
+             self.channel.state.lock(|s| match s.push_index() {
+-                Some(i) => Poll::Ready(SendSlot {
+-                    value: unsafe { &mut *self.channel.buf.add(i) },
+-                    state: &self.channel.state,
+-                }),
++                Some(i) => {
++                    done = true;
++                    Poll::Ready(SendSlot {
++                        value: unsafe { &mut *self.channel.buf.add(i) },
++                        state: &self.channel.state,
++                    })
++                }
+                 None => {
+                     s.receive_waker.register(cx.waker());
+                     Poll::Pending
+@@ -247,12 +252,17 @@ impl<'a, M: RawMutex, T> Receiver<'a, M, T> {
+ 
+     /// Asynchronously receive a value over the channel.
+     pub fn receive(&mut self) -> impl Future<Output = ReceiveSlot<'_, M, T>> {
+-        poll_fn(|cx| {
++        let mut done = false;
++        poll_fn(move |cx| {
++            assert!(!done, "`receive()` future polled after completion");
+             self.channel.state.lock(|s| match s.pop_index() {
+-                Some(i) => Poll::Ready(ReceiveSlot {
+-                    value: unsafe { &mut *self.channel.buf.add(i) },
+-                    state: &self.channel.state,
+-                }),
++                Some(i) => {
++                    done = true;
++                    Poll::Ready(ReceiveSlot {
++                        value: unsafe { &mut *self.channel.buf.add(i) },
++                        state: &self.channel.state,
++                    })
++                }
+                 None => {
+                     s.send_waker.register(cx.waker());
+                     Poll::Pending
+@@ -395,3 +405,42 @@ impl State {
+         self.receive_waker.wake();
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use core::future::Future;
++    use core::pin::pin;
++    use core::task::{Context, Poll, Waker};
++
++    use super::*;
++    use crate::blocking_mutex::raw::NoopRawMutex;
++
++    #[test]
++    #[should_panic(expected = "polled after completion")]
++    fn send_poll_after_ready() {
++        let mut buf = [0u32; 1];
++        let mut channel = Channel::<NoopRawMutex, u32>::new(&mut buf);
++        let (mut tx, _rx) = channel.split();
++        let mut fut = pin!(tx.send());
++        let mut cx = Context::from_waker(Waker::noop());
++        let Poll::Ready(_a) = fut.as_mut().poll(&mut cx) else {
++            panic!("send() should be ready");
++        };
++        let _ = fut.as_mut().poll(&mut cx);
++    }
++
++    #[test]
++    #[should_panic(expected = "polled after completion")]
++    fn receive_poll_after_ready() {
++        let mut buf = [0u32; 1];
++        let mut channel = Channel::<NoopRawMutex, u32>::new(&mut buf);
++        let (mut tx, mut rx) = channel.split();
++        tx.try_send().unwrap().send_done();
++        let mut fut = pin!(rx.receive());
++        let mut cx = Context::from_waker(Waker::noop());
++        let Poll::Ready(_a) = fut.as_mut().poll(&mut cx) else {
++            panic!("receive() should be ready");
++        };
++        let _ = fut.as_mut().poll(&mut cx);
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `6387e632` (2026-12-31)
+**Commit Message**: fix) fix anomaly 246
+
+workaround for anomaly 246.
+nrf52 series consumes extra power on system ON idle after cpu and dma access same memory.
+
+**File**: `embassy-nrf/src/lib.rs` (modified, +15/-0)
+```diff
+@@ -922,6 +922,21 @@ pub fn init(config: config::Config) -> Peripherals {
          }
      }
  
--    /// Set the counter value in milliseconds
-+    /// Set the counter value in ticks
-     ///
--    /// This allows you to initialize the counter to any value (e.g., milliseconds since epoch,
-+    /// This allows you to initialize the counter to any value (e.g., ticks since epoch,
-     /// or 0 to start counting from boot).
-     ///
-     /// Note: Timer must be stopped before calling this function.
--    pub fn set_counter(&mut self, value_ms: u64) {
-+    pub fn set_counter(&mut self, value_ticks: u64) {
-         if self.is_running() {
-             panic!("timer must be stopped before setting counter");
-         }
-         let powman = pac::POWMAN;
-         powman.set_time_15to0().write(|w| {
--            w.0 = ((value_ms & 0xFFFF) as u32) | POWMAN_PASSWORD;
-+            w.0 = ((value_ticks & 0xFFFF) as u32) | POWMAN_PASSWORD;
-         });
-         powman.set_time_31to16().write(|w| {
--            w.0 = (((value_ms >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-+            w.0 = (((value_ticks >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-         });
-         powman.set_time_47to32().write(|w| {
--            w.0 = (((value_ms >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-+            w.0 = (((value_ticks >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-         });
-         powman.set_time_63to48().write(|w| {
--            w.0 = (((value_ms >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-+            w.0 = (((value_ticks >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-         });
-     }
- 
--    /// Set an alarm for a specific counter value (in milliseconds)
-+    /// Set an alarm for a specific counter value (in ticks)
-     ///
-     /// The alarm will fire when the counter reaches this value.
-     /// Returns an error if the alarm time is in the past.
-@@ -367,14 +367,14 @@ impl<'d> AonTimer<'d> {
-     /// - `DormantOnly`: Alarm triggers power-up from DORMANT mode
-     /// - `Both`: Alarm triggers both interrupt and power-up wake
-     /// - `Disabled`: Alarm flag is set but no wake occurs
--    pub fn set_alarm(&mut self, alarm_ms: u64) -> Result<(), Error> {
--        let current_ms = self.now();
--        if alarm_ms <= current_ms {
-+    pub fn set_alarm(&mut self, alarm_ticks: u64) -> Result<(), Error> {
-+        let current_ticks = self.now();
-+        if alarm_ticks <= current_ticks {
-             return Err(Error::AlarmInPast);
-         }
- 
-         self.disable_alarm();
--        self.set_alarm_value(alarm_ms);
-+        self.set_alarm_value(alarm_ticks);
-         self.clear_alarm();
- 
-         match self.config.alarm_wake_mode {
-@@ -415,7 +415,7 @@ impl<'d> AonTimer<'d> {
-         powman.inte().modify(|w| w.set_timer(false));
-     }
- 
--    /// Set the internal alarm value in milliseconds
-+    /// Set the internal alarm value in ticks
-     #[inline(always)]
-     fn set_alarm_value(&mut self, value: u64) {
-         let powman = pac::POWMAN;
++    // Workaround for anomaly 246 "System: Intermittent extra current consumption when going to
++    // sleep" (around 350 uA in System ON Idle). Applies to all revisions of every nRF52 except
++    // the nRF52832 (nrfx mdk nrf52_erratas.h). Costs up to 40 uA while the 16 MHz clock is in use.
++    #[cfg(any(
++        feature = "nrf52805",
++        feature = "nrf52810",
++        feature = "nrf52811",
++        feature = "nrf52820",
++        feature = "nrf52833",
++        feature = "nrf52840"
++    ))]
++    unsafe {
++        (0x4007_AC84 as *mut u32).write_volatile(0x0000_0002);
++    }
++
+     // Workaround for anomaly 66
+     #[cfg(feature = "_nrf52")]
+     {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7912** (2026-12-31): sync/zerocopy_channel: panic on poll after Ready in send()/receive() (@bluerise)
+- **PR #7911** (2026-12-31): nrf: apply workaround for nRF52 anomaly 246 (@kumbung01)
 - **PR #7904** (2026-12-29): rename parameters in AON timer (non breaking)  (@mschnell1)
 - **PR #7903** (2026-12-28): msp: fix ADC sample time reads and writes (@Ramla-I)
 - **PR #7900** (2026-12-27): nrf/nfct: fix panic on received frames longer than the buffer (@timrid)
 - **PR #7898** (2026-12-26): stm32: generate triggers as enums instead of unit structs. (@Dirbaio)
-- **PR #7897** (2026-12-26): ci: stricter janitor, checks deps and default features (@Dirbaio)
-- **PR #7896** (2026-12-26): tests: move perf-server to its own repo. (@Dirbaio)
 
 ---
 
@@ -1818,56 +1920,28 @@ rename parameters in AON timer (non breaking)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mod.rs
+## X. sync/zerocopy_channel: panic on poll after Ready in send()/receive()
 
 **RULE**:
-When implementing operations in `embassy-rp/src/aon_timer/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-sync/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `210c6ec7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ddc320b`: sync/zerocopy_channel: panic on poll after Ready in send()/receive(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-rp/src/aon_timer/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-sync/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Read the current counter value in ticks
-    /// The value represents ticks since the counter was last set.
-    /// Set the counter value in ticks
-    /// This allows you to initialize the counter to any value (e.g., ticks since epoch,
-    pub fn set_counter(&mut self, value_ticks: u64) {
-            w.0 = ((value_ticks & 0xFFFF) as u32) | POWMAN_PASSWORD;
-            w.0 = (((value_ticks >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-            w.0 = (((value_ticks >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-            w.0 = (((value_ticks >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-    /// Set an alarm for a specific counter value (in ticks)
-    pub fn set_alarm(&mut self, alarm_ticks: u64) -> Result<(), Error> {
-        let current_ticks = self.now();
-        if alarm_ticks <= current_ticks {
-        self.set_alarm_value(alarm_ticks);
-    /// Set the internal alarm value in ticks
+- Fix `zerocopy_channel::Channel`: `Sender::send()` and `Receiver::receive()` now panic when polled after completion, instead of handing out a second mutable reference to the same slot value.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// Read the current counter value in milliseconds
-    /// The value represents milliseconds since the counter was last set.
-    /// Set the counter value in milliseconds
-    /// This allows you to initialize the counter to any value (e.g., milliseconds since epoch,
-    pub fn set_counter(&mut self, value_ms: u64) {
-            w.0 = ((value_ms & 0xFFFF) as u32) | POWMAN_PASSWORD;
-            w.0 = (((value_ms >> 16) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-            w.0 = (((value_ms >> 32) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-            w.0 = (((value_ms >> 48) & 0xFFFF) as u32) | POWMAN_PASSWORD;
-    /// Set an alarm for a specific counter value (in milliseconds)
-    pub fn set_alarm(&mut self, alarm_ms: u64) -> Result<(), Error> {
-        let current_ms = self.now();
-        if alarm_ms <= current_ms {
-        self.set_alarm_value(alarm_ms);
-    /// Set the internal alarm value in milliseconds
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `210c6ec7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ddc320b` are properly handled with clean fallback behavior.

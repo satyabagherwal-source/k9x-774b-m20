@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "210c6ec7",
+    "sourceVersion": "27fa6888",
     "license": "Apache-2.0",
-    "contentHash": "2095df214162010ce00abdb3c5f74915d83eb16773071897e17a3ba15b80e611",
-    "lastHarvestedAt": "2026-12-31T07:52:38.310Z",
+    "contentHash": "2fbef351d874317d8d94e204117bb34411ba54884041def2912a9d6a863a7b86",
+    "lastHarvestedAt": "2027-01-02T07:44:40.651Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -9153,10 +9153,10 @@
     "repository": "duongductrong/Snapzy",
     "platform": "github",
     "sourceUrl": "https://github.com/duongductrong/Snapzy",
-    "sourceVersion": "9c3b0497",
+    "sourceVersion": "b7645614",
     "license": "BSD-3-Clause",
-    "contentHash": "9ef5eeaee3ee5e969486ec90b7c7802d6cb34e401775f61fbc07682870c21582",
-    "lastHarvestedAt": "2026-12-26T06:47:53.241Z",
+    "contentHash": "753e695f533a5945bf4c1aaaa5b079127677ae7cee74a993447cbead6f59af5e",
+    "lastHarvestedAt": "2027-01-02T07:44:45.777Z",
     "learningId": "learn-github-duongductrong-snapzy"
   },
   "scrapy-plugins-scrapy-deltafetch": {
@@ -15035,8 +15035,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
     "sourceVersion": "hf-mistralai-nemochonk-flash-422b-a24b-preview",
     "license": "Open-Source",
-    "contentHash": "aa3bf917db2ca608b002a96a18cab77510fc439d2202757faa0349e31c5159dc",
-    "lastHarvestedAt": "2026-12-17T20:24:49.995Z",
+    "contentHash": "09c38c201a3b423b4a10527ccb8d3dd2fdb4eda9e11dc3b5a46c916c8581d670",
+    "lastHarvestedAt": "2027-01-02T07:44:36.293Z",
     "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview"
   },
   "hf-apple-flito": {

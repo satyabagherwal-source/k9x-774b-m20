@@ -23596,3 +23596,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview` | `https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview` | `hf-mistral` | Multi-dimensional audit evidence | 2027-01-02T07:26:59.329Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `3b4a6adc` | Multi-dimensional audit evidence | 2027-01-02T07:27:13.004Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `37f8ad97` | Multi-dimensional audit evidence | 2027-01-02T07:27:16.278Z |
+| `learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview` | `https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview` | `hf-mistral` | Multi-dimensional audit evidence | 2027-01-02T07:44:36.293Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `27fa6888` | Multi-dimensional audit evidence | 2027-01-02T07:44:40.651Z |
+| `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `b7645614` | Multi-dimensional audit evidence | 2027-01-02T07:44:45.777Z |

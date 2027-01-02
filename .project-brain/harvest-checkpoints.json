@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T07:27:16.289Z",
+  "last_updated": "2027-01-02T07:44:45.791Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8137,14 +8137,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "2095df214162010ce00abdb3c5f74915d83eb16773071897e17a3ba15b80e611",
-      "verified_at": "2026-12-31T07:52:38.323Z",
+      "content_hash": "2fbef351d874317d8d94e204117bb34411ba54884041def2912a9d6a863a7b86",
+      "verified_at": "2027-01-02T07:44:40.663Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T07:52:38.323Z"
+      "last_updated": "2027-01-02T07:44:40.663Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",
@@ -13777,14 +13777,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duongductrong-snapzy",
-      "content_hash": "9ef5eeaee3ee5e969486ec90b7c7802d6cb34e401775f61fbc07682870c21582",
-      "verified_at": "2026-12-26T06:47:53.253Z",
+      "content_hash": "753e695f533a5945bf4c1aaaa5b079127677ae7cee74a993447cbead6f59af5e",
+      "verified_at": "2027-01-02T07:44:45.790Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T06:47:53.253Z"
+      "last_updated": "2027-01-02T07:44:45.790Z"
     },
     "scrapy-plugins/scrapy-deltafetch": {
       "repository": "scrapy-plugins/scrapy-deltafetch",
@@ -22762,14 +22762,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
-      "content_hash": "aa3bf917db2ca608b002a96a18cab77510fc439d2202757faa0349e31c5159dc",
-      "verified_at": "2026-12-17T20:24:50.018Z",
+      "content_hash": "09c38c201a3b423b4a10527ccb8d3dd2fdb4eda9e11dc3b5a46c916c8581d670",
+      "verified_at": "2027-01-02T07:44:36.310Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T20:24:50.018Z"
+      "last_updated": "2027-01-02T07:44:36.310Z"
     },
     "apple/FLiTo": {
       "repository": "apple/FLiTo",

@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T07:27:20.610Z",
-    "lastVerified": "2027-01-02T07:27:20.610Z",
+    "lastChecked": "2027-01-02T07:44:50.400Z",
+    "lastVerified": "2027-01-02T07:44:50.400Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -929,9 +929,9 @@
   "kong-kubernetes-ingress-controller": {
     "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "lastChecked": "2027-01-01T00:42:28.465Z",
+    "lastChecked": "2027-01-02T07:44:40.230Z",
     "revisionIdentifier": "d543d21a",
-    "lastVerified": "2027-01-01T00:42:28.465Z"
+    "lastVerified": "2027-01-02T07:44:40.230Z"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -1608,9 +1608,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2027-01-01T23:59:01.688Z",
+    "lastChecked": "2027-01-02T07:44:42.536Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2027-01-01T23:59:01.688Z"
+    "lastVerified": "2027-01-02T07:44:42.536Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4937,14 +4937,14 @@
     "officialUrl": "https://github.com/embassy-rs/embassy",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T07:52:36.497Z",
-    "lastVerified": "2026-12-31T07:52:36.497Z",
+    "lastChecked": "2027-01-02T07:44:38.192Z",
+    "lastVerified": "2027-01-02T07:44:38.192Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "2095df214162010ce00abdb3c5f74915d83eb16773071897e17a3ba15b80e611",
+    "contentHash": "2fbef351d874317d8d94e204117bb34411ba54884041def2912a9d6a863a7b86",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4983,9 +4983,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-31T21:16:12.075Z",
+    "lastChecked": "2027-01-02T07:44:44.992Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-31T21:16:12.075Z"
+    "lastVerified": "2027-01-02T07:44:44.992Z"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -10753,11 +10753,21 @@
     "lastVerified": "2026-12-29T07:03:57.493Z"
   },
   "duongductrong-snapzy": {
-    "name": "Snapzy",
+    "name": "duongductrong/Snapzy",
     "officialUrl": "https://github.com/duongductrong/Snapzy",
-    "lastChecked": "2026-12-29T07:03:59.741Z",
-    "revisionIdentifier": "9c3b0497",
-    "lastVerified": "2026-12-29T07:03:59.741Z"
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2027-01-02T07:44:43.247Z",
+    "lastVerified": "2027-01-02T07:44:43.247Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-duongductrong-snapzy",
+    "contentHash": "753e695f533a5945bf4c1aaaa5b079127677ae7cee74a993447cbead6f59af5e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "archivebox-archivebox": {
     "name": "ArchiveBox/ArchiveBox",
@@ -17431,6 +17441,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
     "contentHash": "ef2526ee6151cdf8741e294aba4d05557f20f8cdd5e9e4ffb955e5e161e2cc90",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-mistralai-nemochonk-flash-422b-a24b-preview": {
+    "name": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "officialUrl": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T07:44:34.935Z",
+    "lastVerified": "2027-01-02T07:44:34.935Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
+    "contentHash": "09c38c201a3b423b4a10527ccb8d3dd2fdb4eda9e11dc3b5a46c916c8581d670",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

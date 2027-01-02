@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T20:25:49.541Z",
+  "timestamp": "2027-01-02T07:44:53.914Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T20:25:49.541Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T07:44:53.914Z`  
 > **Learning ID**: `LEARN-EVO-hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-mistralai`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T20:24:48.976Z  
+> **Timestamp**: 2027-01-02T07:44:35.065Z  
 > **Learning ID**: `learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T20:24:48.860Z  
+> **Harvest Timestamp**: 2027-01-02T07:44:34.935Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `mistralai/NemoChonk-Flash-422B-A24B-Preview`
-- **Description**: ML Foundation Model
+- **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 195 likes
+- **Stars / Engagement**: 15606 downloads | 1246 likes
 
 ---
 

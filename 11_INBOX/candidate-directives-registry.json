@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T07:27:25.759Z",
+  "last_updated": "2027-01-02T07:44:55.496Z",
   "directives": [
     {
       "id": "CD-001",
@@ -216260,6 +216260,46 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-16BBA6-add-arc-dataset-for-puzzle-48d8fb45.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-9DN4",
+      "directive_title": "sync/zerocopy_channel: panic on poll after Ready in send()/receive()",
+      "source_repo": "embassy-rs-embassy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9DN4-sync-zerocopy_channel-panic-on-poll-after-ready-in-send-receive.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9GAV",
+      "directive_title": "handle TOML edge cases and restore default Smart Element shortcut",
+      "source_repo": "duongductrong-snapzy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9GAV-handle-toml-edge-cases-and-restore-default-smart-element-shortcut.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-38DDCF",
+      "directive_title": "sync/zerocopy_channel: panic on poll after Ready in send()/receive()",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "embassy-rs-embassy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-38DDCF-sync-zerocopy-channel-panic-on-poll-afte.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-CEDF34",
+      "directive_title": "handle TOML edge cases and restore default Smart Element shortcut",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duongductrong-snapzy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CEDF34-handle-toml-edge-cases-and-restore-defau.md",
       "staged_date": "2027-01-02"
     }
   ]

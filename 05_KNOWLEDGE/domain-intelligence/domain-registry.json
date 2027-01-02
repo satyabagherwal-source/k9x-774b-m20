@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T07:27:26.175Z",
+  "last_updated": "2027-01-02T07:44:56.029Z",
   "total_records": 5218,
   "domains": {
     "A": {
@@ -13031,8 +13031,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "4657ad4671ce12f4ccefcd0e5da0e09889571f55590b7b8befd86bca1ae76929",
-      "created_at": "2026-12-31T07:52:39.484Z"
+      "content_hash": "2761cc089c221ae3f8c82774c36ae527b0a3b2444ed09e20b114e344f8c3c0ea",
+      "created_at": "2027-01-02T07:44:41.784Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -13076,8 +13076,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "8fe9b443f215934559db1ff34ce4ec8f1f08ffe081a0ae731f2e03d0dc1cab49",
-      "created_at": "2026-12-31T07:53:01.217Z"
+      "content_hash": "0f375cac9133a3c021bb40638a1179812409e17123dfc2655f11c8155d76a9da",
+      "created_at": "2027-01-02T07:44:52.580Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -43579,8 +43579,8 @@
       "title": "Architecture Intelligence: duongductrong/Snapzy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duongductrong-snapzy-architecture-intelligence-duongductrong-snapzy-core-invaria.md",
       "repository": "duongductrong/Snapzy",
-      "content_hash": "75e370a52c530a37e61bd4e0b402e5a6ba2563b53943d651749d7afba74b38cf",
-      "created_at": "2026-12-18T20:48:15.212Z"
+      "content_hash": "cb7b1a2c08fa0314c4455c935ea2abed6161c53585b0a2c495d0c0f2e924b5ce",
+      "created_at": "2027-01-02T07:44:46.909Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-learnings-core-invariants",
@@ -43588,8 +43588,8 @@
       "title": "Architecture Intelligence: duongductrong-snapzy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duongductrong-snapzy-learnings-architecture-intelligence-duongductrong-snapzy-le.md",
       "repository": "duongductrong-snapzy-learnings",
-      "content_hash": "2aec90b3615a0fef7fb686b5cfe495997863d20a1a6caa0f457b3b85a1705022",
-      "created_at": "2026-12-18T20:48:22.474Z"
+      "content_hash": "663da7c3d2196ad7b2a8ded26d36fbd8f68346cf260c55bace65f369a970c589",
+      "created_at": "2027-01-02T07:44:56.029Z"
     },
     "DOM-D-9A12E1C8": {
       "record_id": "DOM-D-9A12E1C8",
@@ -78160,8 +78160,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/NemoChonk-Flash-422B-A24B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-flash-422b-a24b-preview-research-knowledge-intelligence-m.md",
       "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "content_hash": "f46ebd26fd81e579d63dd584ed2a268da50a6ace2cf562199b848add65c7b6e9",
-      "created_at": "2026-12-17T20:24:50.426Z"
+      "content_hash": "45c94e24e0224b0b8ec7236e04d2ef7c6971c4db37a267865b7dde53066f4ce2",
+      "created_at": "2027-01-02T07:44:36.929Z"
     },
     "DOM-D-FA0FADDF": {
       "record_id": "DOM-D-FA0FADDF",
@@ -78211,8 +78211,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings-research-knowledge-inte.md",
       "repository": "hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings",
-      "content_hash": "bdddd21979721e0d5c3c7d3ae3e6a1e21e485ef33d092e49334834149660a6a5",
-      "created_at": "2026-12-17T20:25:49.709Z"
+      "content_hash": "26382834f56c43e78f6c77f11fa134bbea0456f1c8348b5b86b038792d0de983",
+      "created_at": "2027-01-02T07:44:54.141Z"
     },
     "domain_intelligence-content-information-intelligence-indexable-inc-blaze-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-indexable-inc-blaze-core-invariants",

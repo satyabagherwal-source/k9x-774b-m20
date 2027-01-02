@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T07:27:16.285Z",
-  "total_cycles_completed": 22083,
-  "total_learnings_persisted": 22083,
-  "total_rules_promoted": 18456,
+  "last_updated": "2027-01-02T07:44:45.786Z",
+  "total_cycles_completed": 22086,
+  "total_learnings_persisted": 22086,
+  "total_rules_promoted": 18458,
   "history": [
-    {
-      "timestamp": "2027-01-01T10:31:45.258Z",
-      "repository": "sheprd-labs/sheprd",
-      "learningId": "learn-github-sheprd-labs-sheprd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T10:32:41.301Z",
-      "repository": "ibm-granite/granite-docling-v2-2b",
-      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T10:49:48.918Z",
-      "repository": "rtk-ai/rtk",
-      "learningId": "learn-github-rtk-ai-rtk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T10:49:59.530Z",
       "repository": "ShayanAbbas1/dbdelve",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T07:27:16.285Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T07:44:36.305Z",
+      "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T07:44:40.659Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T07:44:45.786Z",
+      "repository": "duongductrong/Snapzy",
+      "learningId": "learn-github-duongductrong-snapzy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

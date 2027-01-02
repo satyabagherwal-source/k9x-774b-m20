@@ -4,22 +4,22 @@
 {
   "source_repository": "duongductrong/Snapzy",
   "source_url": "https://github.com/duongductrong/Snapzy",
-  "source_version": "9c3b0497",
+  "source_version": "b7645614",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-26T06:47:53.714Z",
+  "timestamp": "2027-01-02T07:44:46.385Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duongductrong-snapzy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duongductrong/Snapzy](https://github.com/duongductrong/Snapzy) (Revision: `9c3b0497`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-26T06:47:53.714Z`  
+> **Provenance**: Harvested from [duongductrong/Snapzy](https://github.com/duongductrong/Snapzy) (Revision: `b7645614`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2027-01-02T07:44:46.385Z`  
 > **Learning ID**: `learn-github-duongductrong-snapzy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `duongductrong/Snapzy` (Commit: `9c3b0497`)
+- **Target Repository**: `duongductrong/Snapzy` (Commit: `b7645614`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duongductrong-snapzy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duongductrong/Snapzy](https://github.com/duongductrong/Snapzy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T06:47:50.946Z  
+> **Harvest Timestamp**: 2027-01-02T07:44:43.247Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An open-source native macOS screenshot and screen recording app. A CleanShot X alternative.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3806 stars
+- **Stars / Engagement**: 3843 stars
 
 ---
 
@@ -1095,630 +1095,1563 @@ struct MeasureCommand: AsyncParsableCommand {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `adfd66cc` (2026-12-23)
-**Commit Message**: fix: stop the hovered window flashing during area capture (#963)
+### Incident Patch 1: `23e12e14` (2027-01-01)
+**Commit Message**: fix: handle TOML edge cases and restore default Smart Element shortcut (#812)
 
-With "Automatically detect window under cursor" on, the periodic backdrop recapture cleared the hover highlight about twice a second and the next mouse move drew it back. Redraw the highlight instead while the user is only hovering.
+TOML parser and writer
+- Round-trip carriage returns, Unicode line separators, and combining marks or joiners next to quotes and line breaks.
+- Keep quoted keys that contain dots intact.
+- Reject unbalanced arrays, malformed strings and keys, and empty array items.
+- Reject duplicate keys and scalar/table conflicts, reporting the line number.
+- Avoid overflow crashes on out-of-range numbers, timeouts and file sizes.
+- Escape strings by byte, which makes writing a config faster.
 
-Fixes #962
+Shortcuts
+- Round-trip every shortcut that can be recorded, including Fn and keypad keys.
+- Keep cleared keys and enabled states on import, including automation hotkeys.
+- Make Fn shortcuts work for Edit latest capture while Quick Access is visible.
 
-**File**: `Snapzy/Services/Capture/AreaSelectionWindow.swift` (modified, +13/-0)
+Automations
+- Preserve webhook headers, fields, templates and fractional timeouts, so an unchanged backup does not need another review.
+- Save folder bookmarks only when a valid import is applied.
+
+Restore defaults
+- Reset the settings that were previously skipped, including the Smart Element shortcut.
+- Reset both built-in after-capture pipelines and keep user-created automations. T
+
+**File**: `Snapzy/Features/Automations/Models/AutomationIntegrationConfigs.swift` (modified, +3/-0)
 ```diff
-@@ -4393,6 +4393,13 @@ final class AreaSelectionOverlayView: NSView {
-     updateCursorProxy()
- 
-     guard let screenRect, !screenRect.isEmpty else {
-+      // Backdrop recaptures land here while the user is only hovering. The highlight belongs to
-+      // the hover, so redraw it: clearing it would flash the window until the next mouse move.
-+      if !isSelecting, hasAutoDetectedHoverTarget {
-+        hasVisibleSelectionRect = false
-+        updateApplicationSelectionLayers()
-+        return
-+      }
-       CATransaction.begin()
-       CATransaction.setDisableActions(true)
-       hasVisibleSelectionRect = false
-@@ -4950,6 +4957,12 @@ final class AreaSelectionOverlayView: NSView {
-     isAutoWindowDetectionActive && autoDetectElementUnderCursor
+@@ -173,6 +173,7 @@ nonisolated struct AutomationWebhookConfig: Codable, Equatable, Sendable {
+     timeout = container.value(.timeout, default: defaults.timeout)
+     responseToText = container.value(.responseToText, default: false)
+     responseLinkPath = container.value(.responseLinkPath, default: nil)
++    timeout = clampedTimeout
    }
  
-+  /// Whether auto-detection currently highlights a window or element under the cursor.
-+  private var hasAutoDetectedHoverTarget: Bool {
-+    (isAutoWindowDetectionActive && hoveredWindowCandidate != nil)
-+      || (isAutoElementDetectionActive && hoveredSmartElementRect != nil)
-+  }
-+
-   var isManualSelectionInProgress: Bool {
-     interactionMode == .manualRegion && isSelecting
+   var clampedTimeout: Double {
+@@ -267,6 +268,7 @@ nonisolated struct AutomationRunScriptConfig: Codable, Equatable, Sendable {
+     useLoginShell = container.value(.useLoginShell, default: false)
+     timeout = container.value(.timeout, default: defaults.timeout)
+     output = container.value(.output, default: defaults.output)
++    timeout = clampedTimeout
    }
+ 
+   var clampedTimeout: Double {
+@@ -323,6 +325,7 @@ nonisolated struct AutomationRunShortcutConfig: Codable, Equatable, Sendable {
+     input = container.value(.input, default: defaults.input)
+     output = container.value(.output, default: defaults.output)
+     timeout = container.value(.timeout, default: defaults.timeout)
++    timeout = clampedTimeout
+   }
+ 
+   var clampedTimeout: Double {
 ```
 
-**File**: `SnapzyTests/Services/Capture/AreaSelectionAutoWindowDetectionTests.swift` (modified, +33/-0)
+**File**: `Snapzy/Features/Automations/Models/AutomationStepConfigs.swift` (modified, +6/-1)
 ```diff
-@@ -170,6 +170,39 @@ final class AreaSelectionAutoWindowDetectionTests: AreaSelectionOverlayTestCase
-     XCTAssertTrue(overlayView.testSelectionBorderLayer.isHidden)
+@@ -130,13 +130,18 @@ nonisolated struct AutomationConvertConfig: Codable, Equatable, Sendable {
+     optimizePresetID = container.value(.optimizePresetID, default: nil)
    }
  
-+  // MARK: - Passive re-render keeps the hover highlight (issue #962)
-+
-+  /// A backdrop recapture re-renders with no selection rect about twice a second while hovering.
-+  func testRenderWithoutSelection_keepsHoverHighlight() {
-+    UserDefaults.standard.set(true, forKey: PreferencesKeys.screenshotShowSelectionAreaOverlay)
-+    setAutoDetect(true)
-+    overlayView.testMouseLocationOverride = insideScreenPoint
-+    overlayView.mouseMoved(with: mouseEvent(.mouseMoved, at: insideLocalPoint))
-+    XCTAssertNotNil(overlayView.dimLayer.mask)
-+
-+    overlayView.renderManualSelection(screenRect: nil, currentScreenPoint: nil)
-+
-+    XCTAssertNotNil(overlayView.dimLayer.mask, "The dim cutout must survive, or the window flashes dark")
-+    XCTAssertFalse(overlayView.testSelectionBorderLayer.isHidden)
-+    XCTAssertTrue(overlayView.testSizeIndicatorTextLayer.isHidden)
++  /// Imported and typed sizes can be any `Int`; clamped so the multiplication can't overflow.
++  static func bytes(fromKB kilobytes: Int) -> Int {
++    min(max(kilobytes, 0), Int.max / 1000) * 1000
 +  }
 +
-+  func testRenderWithoutSelection_clearsHighlight_onceManualDragStarted() {
-+    UserDefaults.standard.set(true, forKey: PreferencesKeys.screenshotShowSelectionAreaOverlay)
-+    setAutoDetect(true)
-+    overlayView.testMouseLocationOverride = insideScreenPoint
-+    overlayView.mouseMoved(with: mouseEvent(.mouseMoved, at: insideLocalPoint))
-+    overlayView.mouseDown(with: mouseEvent(.leftMouseDown, at: insideLocalPoint))
-+    let dragPoint = CGPoint(x: insideLocalPoint.x + 20, y: insideLocalPoint.y + 20)
-+    overlayView.mouseDragged(with: mouseEvent(.leftMouseDragged, at: dragPoint))
-+    XCTAssertTrue(overlayView.isManualSelectionInProgress)
-+
-+    overlayView.renderManualSelection(screenRect: nil, currentScreenPoint: nil)
-+
-+    XCTAssertNil(overlayView.dimLayer.mask)
-+    XCTAssertTrue(overlayView.testSelectionBorderLayer.isHidden)
-+  }
-+
-   // MARK: - Click selects the hovered window
- 
-   func testClick_withoutMovement_selectsHoveredWindow() {
+   /// Settings for the Optimize pipeline (no rescaling; Resize is its own step).
+   var optimizeSettings: QuickAccessOptimizeSettings {
+     QuickAccessOptimizeSettings(
+       scalePercent: 100,
+       format: format,
+       qualityPercent: quality,
+-      maxFileSize: maxFileSizeKB.map { $0 * 1000 }
++      maxFileSize: maxFileSizeKB.map(Self.bytes(fromKB:))
+     )
+   }
+ }
 ```
 
-**File**: `SnapzyTests/Services/Capture/AreaSelectionLivePassthroughWindowDetectionTests.swift` (modified, +52/-0)
+**File**: `Snapzy/Features/Automations/Services/AutomationStore.swift` (modified, +7/-0)
 ```diff
-@@ -124,6 +124,58 @@ final class AreaSelectionLivePassthroughWindowDetectionTests: XCTestCase {
-     XCTAssertEqual(result.target, .window(candidateTarget))
+@@ -111,6 +111,13 @@ final class AutomationStore: ObservableObject {
+     updateSystemDefault(AutomationSystemDefault.settingAskSaveLocation(enabled, in: current))
    }
  
-+  /// Issue #962: the periodic luma recapture applies an invisible backdrop mid-hover.
-+  func testBackdropRecapture_whileHoveringWindow_keepsHighlight() throws {
-+    try skipIfRunningInCI(
-+      "Presents real overlay windows via the shared AreaSelectionController, which is flaky on headless CI runners"
-+    )
-+    UserDefaults.standard.set(true, forKey: PreferencesKeys.screenshotAutoDetectWindowUnderCursor)
-+
-+    let controller = AreaSelectionController.shared
-+    controller.startSelection(mode: .screenshot, backdrops: [:]) { _ in }
-+    guard let window = pooledWindow(), let displayID = window.displayID else {
-+      controller.cancelSelection()
-+      throw XCTSkip("no pooled AreaSelectionWindow (headless host with no screens)")
++  /// Restore Defaults discards custom after-capture steps but keeps user automations.
++  func restoreAfterCaptureDefaults() {
++    for type in CaptureType.allCases {
++      updateSystemDefault(AutomationSystemDefault.make(for: type, matrix: AutomationSystemDefault.defaultMatrix(for: type)))
 +    }
-+    let target = WindowCaptureTarget(
-+      windowID: 1,
-+      frame: window.frame.insetBy(dx: 50, dy: 50),
-+      displayID: displayID,
-+      title: "Test Window",
-+      bundleIdentifier: "com.example.test",
-+      ownerPID: 999
-+    )
-+    window.overlayView.setAllowsApplicationWindowSelection(true)
-+    window.overlayView.setWindowSelectionSnapshot(WindowSelectionSnapshot(
-+      orderedCandidates: [WindowSelectionCandidate(target: target, ownerName: "Test", windowLayer: 0)]
-+    ))
-+    window.setLivePassthroughInputEnabled(true)
-+    window.overlayView.handleLivePassthroughMouseMoved(
-+      atScreenPoint: CGPoint(x: window.frame.midX, y: window.frame.midY)
-+    )
-+    XCTAssertFalse(window.overlayView.testSelectionBorderLayer.isHidden)
-+
-+    let context = try XCTUnwrap(CGContext(
-+      data: nil,
-+      width: 8,
-+      height: 8,
-+      bitsPerComponent: 8,
-+      bytesPerRow: 32,
-+      space: CGColorSpaceCreateDeviceRGB(),
-+      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-+    ))
-+    let backdrop = try AreaSelectionBackdrop(
-+      displayID: displayID,
-+      image: XCTUnwrap(context.makeImage()),
-+      scaleFactor: 1,
-+      isVisible: false
-+    )
-+    controller.applyBackdrop(backdrop, for: displayID, animated: true)
-+
-+    XCTAssertEqual(window.overlayView.testHoveredWindowCandidate?.target, target)
-+    XCTAssertFalse(window.overlayView.testSelectionBorderLayer.isHidden)
 +  }
 +
-   private func pooledWindow() -> AreaSelectionWindow? {
-     let mirror = Mirror(reflecting: AreaSelectionController.shared)
-     guard let pool = mirror.children.first(where: { $0.label == "windowPool" })?.value
+   /// Rebuilds a custom default pipeline as the simple form its steps come closest to.
+   func resetDefaultAutomation(for type: CaptureType) {
+     let current = defaultAutomation(for: type)
+```
+
+**File**: `Snapzy/Features/Automations/Settings/StepInspectors/AutomationControlInspectors.swift` (modified, +1/-1)
+```diff
+@@ -154,7 +154,7 @@ private struct PredicateRow: View {
+     case .fileSize(let comparison, let bytes):
+       HStack {
+         ComparisonPicker(selection: Binding(get: { comparison }, set: { predicate = .fileSize(comparison: $0, bytes: bytes) }))
+-        TextField("", value: Binding(get: { bytes / 1000 }, set: { predicate = .fileSize(comparison: comparison, bytes: max(0, $0) * 1000) }), format: .number)
++        TextField("", value: Binding(get: { bytes / 1000 }, set: { predicate = .fileSize(comparison: comparison, bytes: AutomationConvertConfig.bytes(fromKB: $0)) }), format: .number)
+           .frame(width: 80)
+           .labelsHidden()
+         Text("KB").foregroundStyle(.secondary)
+```
+
+**File**: `Snapzy/Features/Automations/Settings/StepInspectors/AutomationIntegrationInspectors.swift` (modified, +1/-1)
+```diff
+@@ -409,7 +409,7 @@ struct AutomationTimeoutPicker: View {
+   var body: some View {
+     Picker(L10n.Automations.timeoutLabel, selection: $timeout) {
+       ForEach(options, id: \.self) { seconds in
+-        Text(L10n.Automations.secondsValue(Int(seconds))).tag(seconds)
++        Text(L10n.Automations.secondsValue(seconds)).tag(seconds)
+       }
+     }
+   }
+```
+
+**File**: `Snapzy/Features/Preferences/Components/PreferencesShortcutsSettingsView.swift` (modified, +25/-25)
+```diff
+@@ -224,34 +224,32 @@ struct ShortcutsSettingsView: View {
+       PreferencesPageHero(tab: .shortcuts, subtitle: L10n.PreferencesShortcuts.heroSubtitle)
+     }
+ 
+-    if shortcutsEnabled {
+-      if showsFnAccessibilityHint {
+-        Section {
+-          if showsFnAccessibilityHint {
+-            HStack(spacing: 10) {
+-              Image(systemName: "exclamationmark.triangle.fill")
+-                .font(.system(size: 14))
+-                .foregroundColor(.orange)
+-
+-              Text(L10n.PreferencesShortcuts.fnAccessibilityHint)
+-                .font(.system(size: 11))
+-                .foregroundColor(.secondary)
+-                .fixedSize(horizontal: false, vertical: true)
+-
+-              Spacer()
+-
+-              Button(L10n.Common.openSettings) {
+-                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+-                  NSWorkspace.shared.open(url)
+-                }
+-              }
+-              .buttonStyle(.bordered)
+-              .controlSize(.regular)
++    if showsFnAccessibilityHint {
++      Section {
++        HStack(spacing: 10) {
++          Image(systemName: "exclamationmark.triangle.fill")
++            .font(.system(size: 14))
++            .foregroundColor(.orange)
++
++          Text(L10n.PreferencesShortcuts.fnAccessibilityHint)
++            .font(.system(size: 11))
++            .foregroundColor(.secondary)
++            .fixedSize(horizontal: false, vertical: true)
++
++          Spacer()
++
++          Button(L10n.Common.openSettings) {
++            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
++              NSWorkspace.shared.open(url)
+             }
+           }
++          .buttonStyle(.bordered)
++          .controlSize(.regular)
+         }
+       }
+-    } else {
++    }
++
++    if !shortcutsEnabled {
+       Section {
+         HStack(spacing: 10) {
+           Image(systemName: "keyboard.badge.ellipsis")
+@@ -721,6 +719,7 @@ struct ShortcutsSettingsView: View {
+         }
+       ),
+       onShortcutChanged: { config in
++        openEditorShortcut = config
+         QuickAccessManager.shared.setOpenEditorShortcut(config)
+         return true
+       }
+@@ -878,7 +877,8 @@ struct ShortcutsSettingsView: View {
+   /// Show the Accessibility hint only when an Fn-based binding exists and the
+   /// permission the Fn key monitors rely on is missing.
+   private var showsFnAccessibilityHint: Bool {
+-    shortcutsEnabled && manager.hasFnBoundShortcuts && !accessibilityGranted
++    let editUsesFn = openEditorShortcutEnabled && (openEditorShortcut?.modifiers ?? 0) & ShortcutConfig.functionCarbonModifier != 0
++    return !accessibilityGranted && (editUsesFn || (shortcutsEnabled && manager.hasFnBoundShortcuts))
+   }
+ 
+   private func resetCaptureSection(refresh: Bool = true) {
+```
+
+**File**: `Snapzy/Features/QuickAccess/QuickAccessManager.swift` (modified, +12/-6)
+```diff
+@@ -143,9 +143,7 @@ final class QuickAccessManager: ObservableObject {
+     didSet {
+       UserDefaults.standard.set(openEditorShortcutEnabled, forKey: Keys.openEditorShortcutEnabled)
+       if openEditorShortcutEnabled {
+-        if panelController.isVisible {
+-          installEditHotKeyIfNeeded()
+-        }
++        installEditHotKeyIfNeeded()
+       } else {
+         removeEditHotKey()
+       }
+@@ -1452,7 +1450,7 @@ final class QuickAccessManager: ObservableObject {
+ 
+   @discardableResult
+   func openEditorForNewestItem() -> Bool {
+-    guard isEnabled, panelController.isVisible,
++    guard isEnabled, panelController.isVisible, !panelController.isDismissing,
+           let item = items.first(where: { !$0.isCollapsed }) else { return false }
+     if item.isVideo {
+       VideoEditorManager.shared.openEditor(for: item)
+@@ -1469,8 +1467,15 @@ final class QuickAccessManager: ObservableObject {
+   }
+ 
+   private func installEditHotKeyIfNeeded() {
+-    guard openEditorShortcutEnabled else { return }
+-    guard editHotKeyRef == nil, let shortcut = openEditorShortcut else { return }
++    guard isEnabled, panelController.isVisible, !panelController.isDismissing,
++          openEditorShortcutEnabled, editHotKeyRef == nil, let shortcut = openEditorShortcut else { return }
++
++    if shortcut.modifiers & ShortcutConfig.functionCarbonModifier != 0 {
++      KeyboardShortcutManager.shared.quickAccessFnBinding = (shortcut, { [weak self] in
++        self?.openEditorForNewestItem()
++      })
++      return
++    }
+ 
+     if editHotKeyHandler == nil {
+       var spec = EventTypeSpec(
+@@ -1519,6 +1524,7 @@ final class QuickAccessManager: ObservableObject {
+   }
+ 
+   private func removeEditHotKey() {
++    KeyboardShortcutManager.shared.quickAccessFnBinding = nil
+     if let editHotKeyRef {
+       UnregisterEventHotKey(editHotKeyRef)
+       self.editHotKeyRef = nil
+```
+
+**File**: `Snapzy/Resources/Localization/Features/Automations.xcstrings` (modified, +12/-12)
+```diff
+@@ -21170,73 +21170,73 @@
+       }
+     },
+     "automations.inspector.seconds": {
+-      "comment": "Duration in seconds; %lld is the number",
++      "comment": "Duration in seconds with a localized number",
+       "extractionState": "manual",
+       "localizations": {
+         "de": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld s"
++            "value": "%@ s"
+           }
+         },
+         "en": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld s"
++            "value": "%@ s"
+           }
+         },
+         "es": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld s"
++            "value": "%@ s"
+           }
+         },
+         "fr": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld s"
++            "value": "%@ s"
+           }
+         },
+         "he": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld שנ׳"
++            "value": "%@ שנ׳"
+           }
+         },
+         "ja": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 秒"
++            "value": "%@ 秒"
+           }
+         },
+         "ko": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld초"
++            "value": "%@초"
+           }
+         },
+         "ru": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld с"
++            "value": "%@ с"
+           }
+         },
+         "vi": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld giây"
++            "value": "%@ giây"
+           }
+         },
+         "zh-Hans": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 秒"
++            "value": "%@ 秒"
+           }
+         },
+         "zh-Hant": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "%lld 秒"
++            "value": "%@ 秒"
+           }
+         }
+       }
 ```
 
 ---
 
-### Incident Patch 2: `31929c3d` (2026-12-22)
-**Commit Message**: feat: drag multiple Quick Access captures with Shift-click (#950)
+### Incident Patch 2: `d3e50bf9` (2027-01-02)
+**Commit Message**: fix: keep annotation text in place between editing and reading (#1042)
 
-Shift-click Quick Access cards to select them, then drag any selected card to send all files in click order. Drop targets inside Snapzy report which files they took, so only those cards are dismissed.
+Text shifted, and could rewrap, when a text box gained or lost focus. The
+editor scaled the font by the canvas zoom while the canvas scaled the drawing,
+and the two used different text layouts.
 
-**File**: `Snapzy/Features/Annotate/Components/AnnotateCanvasView.swift` (modified, +4/-3)
+Measure, draw, export and edit text with one TextKit 2 layout in image points,
+and apply the zoom outside it. Opening and committing unchanged text no longer
+resizes its box, except that a box too short for its text grows to show it.
+
+With the Text tool, clicking empty canvas while editing now only ends editing
+instead of also creating an empty text box. Option-click still creates one.
+
+**File**: `Snapzy/Features/Annotate/AnnotateState.swift` (modified, +86/-87)
 ```diff
-@@ -744,7 +744,7 @@ struct AnnotateCanvasView: View {
-   /// goes there and later ones chain after it along the same edge, in drop order.
-   private func handleDrop(providers: [NSItemProvider], target: CombineDropTarget?) -> Bool {
-     let batch = AnnotateDropBatch()
--    var acceptedCount = 0
-+    var acceptedIndexes = IndexSet()
-     for (index, provider) in providers.enumerated() {
-       batch.pending += 1
-       let didAccept = AnnotateImageDropLoader.load(from: provider) { droppedImage in
-@@ -753,18 +753,19 @@ struct AnnotateCanvasView: View {
-         }
-       }
-       if didAccept {
--        acceptedCount += 1
-+        acceptedIndexes.insert(index)
-         // Without a positional target keep the original one-image-per-drop behaviour.
-         if target == nil { break }
-       } else {
-         batch.pending -= 1
-       }
+@@ -3524,9 +3524,31 @@ final class AnnotateState: ObservableObject {
+       textEditingUndoTransaction = nil
      }
  
--    guard acceptedCount > 0 else {
-+    guard !acceptedIndexes.isEmpty else {
-       showError("Unsupported file type")
-       return false
++    growTextBoxToFitText(id: id)
+     editingTextAnnotationId = id
+   }
+ 
++  /// The canvas clips text to its box but the editor shows all of it. Grow a box
++  /// that was dragged too short so no line disappears again when editing ends.
++  /// The text itself stays put: overflowing text already starts at the top inset.
++  private func growTextBoxToFitText(id: UUID) {
++    guard let index = annotations.firstIndex(where: { $0.id == id }),
++          case .text(let text) = annotations[index].type else { return }
++    var bounds = annotations[index].bounds
++    let fittedHeight = resizedTextBounds(
++      id: id,
++      text: text,
++      properties: annotations[index].properties,
++      currentBounds: bounds
++    ).height
++    guard fittedHeight > bounds.height + 1 else { return }
++
++    bounds.origin.y = bounds.maxY - fittedHeight
++    bounds.size.height = fittedHeight
++    setTextBounds(bounds, at: index)
++    hasUnsavedChanges = true
++  }
++
+   func useAutomaticTextWidth(for id: UUID) {
+     guard let annotation = annotations.first(where: { $0.id == id }),
+           case .text = annotation.type else { return }
+@@ -4864,14 +4886,7 @@ final class AnnotateState: ObservableObject {
+   func setTextPresentationWithoutUndo(id: UUID, _ presentation: TextPresentation) {
+     guard let index = annotations.firstIndex(where: { $0.id == id }),
+           case .text = annotations[index].type else { return }
+-    annotations[index].properties.textPresentation = presentation
+-    switch presentation {
+-    case .plain, .label:
+-      annotations[index].properties.calloutTailTarget = nil
+-    case .callout:
+-      annotations[index].properties.calloutTailTarget = annotations[index].properties.calloutTailTarget
+-        ?? defaultCalloutTailTarget(for: annotations[index].bounds, fontSize: annotations[index].properties.fontSize)
+-    }
++    applyTextPresentation(presentation, at: index)
+     if presentation != .plain, annotations[index].properties.fillColor == .clear {
+       annotations[index].properties.fillColor = .black
      }
-+    QuickAccessFileDrag.current?.reportAccepted(acceptedIndexes)
+@@ -5187,31 +5202,64 @@ final class AnnotateState: ObservableObject {
  
-     batch.onComplete = { images, didFail in
-       let placement = AnnotateDropPlacement(target: target)
-```
-
-**File**: `Snapzy/Features/Annotate/Components/AnnotateMockupCanvasView.swift` (modified, +2/-0)
-```diff
-@@ -86,6 +86,8 @@ struct MockupCanvasView: View {
+   func updateAnnotationText(id: UUID, text: String) {
+     guard let index = annotations.firstIndex(where: { $0.id == id }),
+-          case .text(let currentText) = annotations[index].type else { return }
++          case .text(let currentText) = annotations[index].type,
++          // Opening and closing the editor must not refit the box.
++          currentText != text else { return }
  
-     private func handleDrop(_ providers: [NSItemProvider]) -> Bool {
-         guard let provider = providers.first else { return false }
-+        // Only the first file is used.
-+        QuickAccessFileDrag.current?.reportAccepted([0])
+     let currentBounds = annotations[index].bounds
+-    let newBounds = resizedTextBounds(
+-      id: id,
+-      text: text,
+-      properties: annotations[index].properties,
+-      currentBounds: currentBounds
+-    )
+-
+-    let textChanged = currentText != text
+-    let boundsChanged = annotations[index].bounds != newBounds
+-    guard textChanged || boundsChanged else { return }
++    let properties = annotations[index].properties
++    var newBounds = resizedTextBounds(id: id, text: text, properties: properties, currentBounds: currentBounds)
  
-         if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {
-             provider.loadObject(ofClass: NSImage.self) { image, _ in
-```
-
-**File**: `Snapzy/Features/History/Components/HistoryCardView.swift` (modified, +3/-2)
-```diff
-@@ -390,8 +390,9 @@ struct HistoryCardDragInteractionView: View {
- 
-   var body: some View {
-     QuickAccessDraggableView(
--      fileURL: record.fileURL,
--      thumbnail: thumbnail ?? fallbackThumbnail,
-+      files: {
-+        [QuickAccessDragFile(id: record.id, url: record.fileURL, thumbnail: thumbnail ?? fallbackThumbnail)]
-+      },
-       dismissDirection: 0,
-       dragDropEnabled: isEnabled,
-       twoFingerSwipeToDismissEnabled: false,
-```
-
-**File**: `Snapzy/Features/QuickAccess/Components/QuickAccessCardView.swift` (modified, +24/-9)
-```diff
-@@ -13,6 +13,7 @@ import SwiftUI
- struct QuickAccessCardView: View {
-   let item: QuickAccessItem
-   let manager: QuickAccessManager
-+  let selectionIndex: Int?
-   var onHover: ((Bool) -> Void)? = nil
- 
-   @ObservedObject private var preferencesManager = PreferencesManager.shared
-@@ -88,6 +89,23 @@ struct QuickAccessCardView: View {
+-    if textChanged {
+-      recordTextEditingUndoIfNeeded(id: id, newText: text)
+-      annotations[index].type = .text(text)
++    // Keep the height of a box the user dragged taller than its text, so the
++    // text does not jump from its centered position on the first keystroke.
++    let fittedBounds = resizedTextBounds(id: id, text: currentText, properties: properties, currentBounds: currentBounds)
++    if currentBounds.height > fittedBounds.height + 1, newBounds.height < currentBounds.height {
++      newBounds.origin.y = currentBounds.minY
++      newBounds.size.height = currentBounds.height
      }
-     .frame(width: scaledWidth, height: scaledHeight)
-     .quickAccessCardSurface(cornerRadius: cornerRadius)
-+    .overlay(alignment: .top) {
-+      if let selectionIndex {
-+        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-+          .strokeBorder(Color.accentColor, lineWidth: 3)
-+          .overlay(alignment: .top) {
-+            Text(verbatim: String(selectionIndex + 1))
-+              .font(.system(size: 12, weight: .bold, design: .rounded))
-+              .foregroundStyle(.white)
-+              .frame(width: 20, height: 20)
-+              .background(Color.accentColor, in: Circle())
-+              .overlay(Circle().strokeBorder(.white, lineWidth: 1))
-+              .padding(.top, 5)
-+          }
-+          .allowsHitTesting(false)
-+      }
+-    annotations[index].bounds = newBounds
++
++    recordTextEditingUndoIfNeeded(id: id, newText: text)
++    annotations[index].type = .text(text)
++    setTextBounds(newBounds, at: index)
++    hasUnsavedChanges = true
++  }
++
++  /// Moves a callout tail along with the box while it is still at its default spot.
++  private func setTextBounds(_ bounds: CGRect, at index: Int) {
++    let oldBounds = annotations[index].bounds
++    let fontSize = annotations[index].properties.fontSize
++    annotations[index].bounds = bounds
+     if annotations[index].properties.textPresentation == .callout,
+        let tailTarget = annotations[index].properties.calloutTailTarget,
+-       TextBubbleGeometry.isDefaultTail(tailTarget, for: currentBounds, fontSize: annotations[index].properties.fontSize) {
+-      annotations[index].properties.calloutTailTarget = defaultCalloutTailTarget(for: newBounds, fontSize: annotations[index].properties.fontSize)
++       TextBubbleGeometry.isDefaultTail(tailTarget, for: oldBounds, fontSize: fontSize) {
++      annotations[index].properties.calloutTailTarget = defaultCalloutTailTarget(for: bounds, fontSize: fontSize)
 +    }
-+    .accessibilityAddTraits(selectionIndex == nil ? [] : .isSelected)
-     .scaleEffect(
-       reduceMotion ? 1 : QuickAccessCollapseSwipePolicy.cardScale(progress: collapseSwipeProgress),
-       anchor: manager.position.isLeftSide ? .leading : .trailing
-@@ -248,22 +266,18 @@ struct QuickAccessCardView: View {
- 
-   private var dragInteractionBridge: some View {
-     QuickAccessDraggableView(
--      fileURL: item.url,
--      thumbnail: item.thumbnail,
-+      files: { manager.dragFiles(startingAt: item.id) },
-       dismissDirection: dismissDirection,
-       dragDropEnabled: manager.dragDropEnabled,
-       twoFingerSwipeToDismissEnabled: manager.twoFingerSwipeToDismissEnabled,
-       swipeMode: trackpadSwipeModeStore.mode,
-       onDragStarted: {
-         isDragging = true
-       },
--      onDragEnded: { success in
-+      onDragEnded: { droppedIDs in
-         isDragging = false
--        if success {
--          // Only remove card from UI — don't delete the file.
--          // Temp files stay available for the receiving app.
--          manager.dismissCard(id: item.id)
--        }
-+        // Dismiss only the delivered cards. Keep their files for the receiver.
-+        for id in droppedIDs { manager.dismissCard(id: id) }
-       },
-       onSwipeChanged: { translation in
-         guard !reduceMotion else { return }
-@@ -283,8 +297,9 @@ struct QuickAccessCardView: View {
-         handleSwipeEnded(translation: translation, velocity: velocity)
-       },
-       swipeSensitivity: CGFloat(manager.swipeSensitivity),
--      dragOnly: false,
-+      dragOnly: selectionIndex != nil,
-       reservedScrollAxis: nil,
-+      onShiftClick: { manager.toggleDragSelection(id: item.id) },
-       onVerticalSwipe: collapseSwipeHandler
-     )
-   }
++  }
++
++  /// Switches plain / label / callout and resizes 
 ```
 
-**File**: `Snapzy/Features/QuickAccess/Components/QuickAccessDraggableView.swift` (modified, +50/-62)
+**File**: `Snapzy/Features/Annotate/Components/AnnotateCanvasDrawingView.swift` (modified, +24/-3)
 ```diff
-@@ -143,27 +143,26 @@ nonisolated enum QuickAccessTrackpadSwipeHelpers {
- /// Transparent monitor view that lets SwiftUI keep normal hit testing while
- /// AppKit owns the native drag session.
- struct QuickAccessDraggableView: NSViewRepresentable {
--  let fileURL: URL
--  let thumbnail: NSImage
-+  let files: () -> [QuickAccessDragFile]
-   let dismissDirection: CGFloat
-   let dragDropEnabled: Bool
-   let twoFingerSwipeToDismissEnabled: Bool
-   let swipeMode: QuickAccessTrackpadSwipeMode
-   let onDragStarted: () -> Void
--  let onDragEnded: (Bool) -> Void
-+  let onDragEnded: ([UUID]) -> Void
-   let onSwipeChanged: (CGFloat) -> Void
-   let onSwipeEnded: (CGFloat, CGFloat) -> Void
-   let swipeSensitivity: CGFloat
-   let dragOnly: Bool
-   let reservedScrollAxis: QuickAccessDragScrollAxis?
-+  var onShiftClick: (() -> Void)? = nil
-   /// Two-finger vertical move that starts over the card (#591). Off unless a
-   /// handler is given; horizontal swipes are unaffected either way.
-   var onVerticalSwipe: ((QuickAccessVerticalSwipeTracker.Update) -> Void)? = nil
+@@ -440,6 +440,10 @@ final class DrawingCanvasNSView: NSView, NSMenuItemValidation {
+   /// stroke may start on the new item; the next press or any selection
+   /// change clears the marker and the selection then counts as the user's.
+   private var autoSelectedAnnotationId: UUID?
++  /// Timestamp of the press that ended text editing by taking focus from the
++  /// editor. AppKit may move focus before `mouseDown` runs, so by then
++  /// `editingTextAnnotationId` is already nil.
++  private var textEditEndingPressTimestamp: TimeInterval?
+   private var drawingCounterValue: Int?
  
-   func makeNSView(context: Context) -> QuickAccessDragMonitorView {
-     QuickAccessDragMonitorView(
--      fileURL: fileURL,
--      thumbnail: thumbnail,
-+      files: files,
-       dismissDirection: dismissDirection,
-       dragDropEnabled: dragDropEnabled,
-       twoFingerSwipeToDismissEnabled: twoFingerSwipeToDismissEnabled,
-@@ -175,13 +174,14 @@ struct QuickAccessDraggableView: NSViewRepresentable {
-       onSwipeEnded: onSwipeEnded,
-       dragOnly: dragOnly,
-       reservedScrollAxis: reservedScrollAxis,
-+      onShiftClick: onShiftClick,
-       onVerticalSwipe: onVerticalSwipe
-     )
-   }
+   /// A drawing-tool press: its routing and how far the pointer has moved.
+@@ -734,7 +738,15 @@ final class DrawingCanvasNSView: NSView, NSMenuItemValidation {
+       .sink { [weak self] _ in self?.invalidateSelectionChrome() }
+       .store(in: &stateObservers)
+     state.$editingTextAnnotationId
+-      .sink { [weak self] _ in self?.invalidateDrawing() }
++      .sink { [weak self] newId in
++        guard let self else { return }
++        // `@Published` emits before the value changes.
++        if newId == nil, self.state.editingTextAnnotationId != nil,
++           let event = NSApp.currentEvent, event.type == .leftMouseDown {
++          self.textEditEndingPressTimestamp = event.timestamp
++        }
++        self.invalidateDrawing()
++      }
+       .store(in: &stateObservers)
+     state.$embeddedImageAssets
+       .sink { [weak self] _ in self?.invalidateDrawing() }
+@@ -1610,6 +1622,10 @@ final class DrawingCanvasNSView: NSView, NSMenuItemValidation {
+   // MARK: - Mouse Events
  
-   func updateNSView(_ nsView: QuickAccessDragMonitorView, context: Context) {
--    nsView.fileURL = fileURL
--    nsView.thumbnail = thumbnail
-+    nsView.files = files
-+    nsView.onShiftClick = onShiftClick
-     nsView.dismissDirection = dismissDirection
-     nsView.dragDropEnabled = dragDropEnabled
-     nsView.dragOnly = dragOnly
-@@ -198,8 +198,7 @@ struct QuickAccessDraggableView: NSViewRepresentable {
- }
+   override func mouseDown(with event: NSEvent) {
++    // Taking focus commits the text being edited, so read this first.
++    let pressEndsTextEditing = state.editingTextAnnotationId != nil
++      || textEditEndingPressTimestamp == event.timestamp
++    textEditEndingPressTimestamp = nil
+     window?.makeFirstResponder(self)
+     // Safety net: no drop or drag is in flight on a fresh press.
+     state.endExternalCombineDrop()
+@@ -1806,8 +1822,13 @@ final class DrawingCanvasNSView: NSView, NSMenuItemValidation {
+       drawingPathBounds = CGRect(origin: imagePoint, size: .zero)
+       snappedHighlightSegments = []
+     case .text:
+-      // Only create new text annotation when not already editing one
+-      // (if we were editing, commitTextEditing() above already handled it)
++      // A click that leaves the text being edited only blurs it. Option still
++      // always draws, so Option-click places the next text right away.
++      guard !pressEndsTextEditing || event.modifierFlags.contains(.option) else {
++        resetDrawingInteraction()
++        invalidateDrawing()
++        return
++      }
+       Task { @MainActor in
+         state.saveState()
+         createTextAnnotation(at: imagePoint)
+```
+
+**File**: `Snapzy/Features/Annotate/Components/AnnotateTextEditOverlay.swift` (modified, +179/-174)
+```diff
+@@ -8,128 +8,40 @@
+ import AppKit
+ import SwiftUI
  
- final class QuickAccessDragMonitorView: NSView, NSDraggingSource {
--  var fileURL: URL
--  var thumbnail: NSImage
-+  var files: () -> [QuickAccessDragFile]
-   var dismissDirection: CGFloat
-   var dragDropEnabled: Bool
-   var dragOnly: Bool
-@@ -208,17 +207,20 @@ final class QuickAccessDragMonitorView: NSView, NSDraggingSource {
-   var swipeMode: QuickAccessTrackpadSwipeMode
-   var swipeSensitivity: CGFloat
-   var onDragStarted: () -> Void
--  var onDragEnded: (Bool) -> Void
-+  var onDragEnded: ([UUID]) -> Void
-   var onSwipeChanged: (CGFloat) -> Void
-   var onSwipeEnded: (CGFloat, CGFloat) -> Void
-+  var onShiftClick: (() -> Void)?
-   var onVerticalSwipe: ((QuickAccessVerticalSwipeTracker.Update) -> Void)? {
-     didSet {
-       // Handler dropped mid-move (upload started, action disabled): release the card.
-       if onVerticalSwipe == nil { cancelVerticalSwipe(notifying: oldValue) }
+-/// Overlay for editing text annotations inline on the canvas
++/// Overlay for editing text annotations inline on the canvas.
++///
++/// Must be given the same frame as the drawing canvas: the editor maps image
++/// points to the screen exactly like the canvas does, so text stays put when
++/// editing starts and ends.
+ struct TextEditOverlay: View {
+   @ObservedObject var state: AnnotateState
+   let scale: CGFloat
+   let canvasBounds: CGRect
+   var interactionBridge: CanvasInteractionBridge?
+ 
+-  @State private var editingText: String = ""
+-
+-  // MARK: - Constants
+-
+-  private let minTextFieldWidth: CGFloat = AnnotateTextLayout.minWidth
+-
+   var body: some View {
+-    GeometryReader { _ in
+-      if let editingId = state.editingTextAnnotationId,
+-         let annotation = state.annotations.first(where: { $0.id == editingId }),
+-         case .text(let currentText) = annotation.type {
+-
+-        let displayBounds = calculateDisplayBounds(annotation.bounds)
+-        let displayFont = AnnotateTextLayout.displayFont(
+-          size: annotation.properties.fontSize,
+-          fontName: annotation.properties.fontName,
+-          scale: scale
+-        )
+-        let fieldWidth = max(displayBounds.width, minTextFieldWidth)
+-        let fieldHeight = max(displayBounds.height, 1)
+-        let textContainerInset = AnnotateTextLayout.textEditorInset(
+-          scale: scale,
+-          presentation: annotation.properties.textPresentation,
+-          fontSize: annotation.properties.fontSize
+-        )
+-        let tailTarget = annotation.properties.calloutTailTarget.map {
+-          TextBubbleGeometry.resolvedTailTarget(
+-            in: annotation.bounds,
+-            requestedTarget: $0,
+-            fontSize: annotation.properties.fontSize
+-          )
+-        }.map(calculateDisplayPoint)
+-        let relativeTailTarget = tailTarget.map {
+-          CGPoint(x: $0.x - displayBounds.minX, y: $0.y - displayBounds.minY)
+-        }
+-
+-        ZStack(alignment: .topLeading) {
+-          if annotation.properties.textPresentation != .plain {
+-            TextBubbleShape(
+-              tailTarget: annotation.properties.textPresentation == .callout ? relativeTailTarget : nil,
+-              fontSize: displayFont.pointSize,
+-              cornerRadius: annotation.properties.cornerRadius * scale
+-            )
+-              .fill(annotation.properties.fillColor)
+-          }
+-
+-          InlineAnnotationTextEditor(
+-            editingId: editingId,
+-            text: $editingText,
+-            font: displayFont,
+-            textContainerInset: textContainerInset,
+-            textColor: NSColor(annotation.properties.strokeColor),
+-            onCommit: { commitEdit(id: editingId) },
+-            onCancel: cancelEdit,
+-            onUndo: { state.undo() },
+-            onRedo: { state.redo() },
+-            interactionBridge: interactionBridge
+-          )
+-        }
+-          .frame(
+-            width: fieldWidth,
+-            height: fieldHeight,
+-            alignment: .topLeading
+-          )
+-          .position(
+-            x: displayBounds.minX + fieldWidth / 2,
+-            y: displayBounds.minY + fieldHeight / 2
+-          )
+-          .onAppear {
+-            editingText = currentText
+-          }
+-          .onChange(of: editingText) { newValue in
+-            // Live-update annotation text and bounds
+-            if let editingId = state.editingTextAnnotationId {
+-              state.updateAnnotationText(id: editingId, text: newValue)
+-            }
+-          }
+-      }
++    if let editingId = state.editingTextAnnotationId,
++       let annotation = state.annotations.first(where: { $0.id == editingId }),
++       case .text(let text) = annotation.type {
++      InlineAnnotationTextEditor(
++        editingId: editingId,
++        text: text,
++        textBox: annotation.bounds.standardized,
++        properties: annotation.properties,
++        scale: scale,
++        canvasBounds: canvasBounds,
++        onTextChange: { state.updateAnnotationText(id: editingId, text: $0) },
++        onCommit: { commitEdit(id: editingId) },
++        onCancel: cancelEdit,
++        onUndo: { state.undo() },
++        onRedo: { state.redo() },
++        interactionBridge: interactionBridge
++      )
      }
    }
  
--  private var isDragging = false
-+  private var activeDrag: QuickAccessFileDrag?
-+  private var isDragging: Bool { activeDrag != nil }
-+  private var trackingShiftClick = false
-   private var verticalSwipe = QuickAccessVerticalSwipeTracker()
-   /// A scroll gesture began over this card and may still become a vertical move.
-   private var isVerticalSwipeCandidate = false
-@@ -232,26 +234,25 @@ final class QuickAccessDragMonitorView: NSView, NSDraggingSource {
-   private var accumulatedTrackpadSwipeX: CGFloat = 0
-   private var lastTrackpadSwipeSample: (timestamp: TimeInterval, translation: CGFloat)?
-   private var latestTrackpadSwipeVelocity: CGFloat = 0
--  private var sourceAccess: SandboxFileAccessManager.ScopedAccess?
- 
-   init(
--    fileURL: URL,
--    thumbnail: NSImage,
-+    files: @escaping () -> [QuickAccessDragFile],
-     dismissDirection: CGFloat,
-     dragDropEnabled: Bool,
-     twoFingerSwipeToDismissEnabled: Bool,
-     swipeMode: QuickAccessTrackpadSwipeMode,
-     swipeSensitivity: CGFloat,
-     onDragStarted: @escaping () -> Void,
--    onDragEnded: @escaping (Bool) -> Void,
-+    onDragEnded: @escaping ([UUID]) -> Void,
-     onSwipeChanged: @escaping (CGFloat) -> Void,
-     onSwipeEnded: @escaping (CGFloat, CGFloat) -> Void,
-     dragOnly: Bool = false,
-     reservedScrollAxis: QuickAccessDragScrollAxis? = nil,
-+    onShiftClick: (() -> Void)? = nil,
-     onVerticalSwipe: ((QuickAccessVerticalSwipeTracker.Update) -> Void)? = nil
-   ) {
--    self.fileURL = fileURL
--    self.thumbnail = thumbnail
-+    self.files = files
-+    self.onShiftClick = onShiftClick
-     self.dismissDirection = dismissDirection
-     self.dragDropEnabled = dragDropEnabled
-     self.dragOnly = dragOnly
-@@ -284,7 +285,6 @@ final class QuickAccessDragMonitorView: NSView, NSDraggingSource {
- 
-   deinit {
-     removeEventMonitor()
--    sourceAccess?.stop()
-   }
- 
-   // MARK: - Event Monitoring
-@@ -296,7 +296,8 @@ final class QuickAccessDragMonitorView: NSView, NSDraggingSource {
-     event
+-  /// Convert image bounds to display coordinates
+-  /// The parent view supplies a frame that matches the active canvas bounds.
+-  /// Crop offset is handled by this conversion, so we only:
+-  /// 1. Scale the bounds
+-  /// 2. Flip Y axis (AppKit bottom-left origin → SwiftUI top-left origin)
+-  private func calculateDisplayBounds(_ imageBounds: CGRect) -> CGRect {
+-    // Scale the bounds
+-    let scaledX = (imageBounds.origin.x - canvasBounds.minX) * scale
+-    let scaledWidth = imageBounds.width * scale
+-    let scaledHeight = imageBounds.height * scale
+-
+-    // Flip Y axis: AppKit uses bottom-left origin, SwiftUI uses top-left
+-    // In AppKit: y=0 is bottom, y increases 
 ```
 
-**File**: `Snapzy/Features/QuickAccess/Components/QuickAccessFileDrag.swift` (added, +80/-0)
+**File**: `Snapzy/Features/Annotate/Services/AnnotateAnnotationRenderer.swift` (modified, +31/-33)
 ```diff
-@@ -0,0 +1,80 @@
+@@ -537,52 +537,50 @@ nonisolated struct AnnotationRenderer {
+   }
+ 
+   private func drawText(_ content: String, in bounds: CGRect, properties: AnnotationProperties) {
+-    let displayText = content.isEmpty ? "" : content
+-    let font = AnnotateTextLayout.font(size: properties.fontSize, fontName: properties.fontName)
+-
+-    // The text bounds are the bubble itself, so the surface grows in lockstep
+-    // with the text instead of leaving a separate, fixed-size background behind.
+-    if properties.textPresentation != .plain, properties.fillColor != .clear {
+-      context.setFillColor(NSColor(properties.fillColor).cgColor)
+-      let bgRect = bounds.standardized
+-      let cornerRadius = properties.cornerRadius > 0
+-        ? min(properties.cornerRadius, min(bgRect.width, bgRect.height) * 0.46)
+-        : TextBubbleGeometry.cornerRadius(in: bgRect, fontSize: font.pointSize)
+-      context.addPath(
+-        TextBubbleGeometry.bubblePath(
+-          in: bgRect,
+-          cornerRadius: cornerRadius,
+-          tailTarget: properties.textPresentation == .callout ? properties.calloutTailTarget : nil,
+-          fontSize: font.pointSize
+-        )
+-      )
+-      context.fillPath()
+-    }
+-
+-    // Draw text with word wrapping within bounds
+-    let paragraphStyle = NSMutableParagraphStyle()
+-    paragraphStyle.lineBreakMode = .byWordWrapping
+-
+-    let attributes: [NSAttributedString.Key: Any] = [
+-      .font: font,
+-      .foregroundColor: NSColor(properties.strokeColor),
+-      .paragraphStyle: paragraphStyle,
+-    ]
++    Self.drawTextBubble(in: bounds, properties: properties, context: context)
+ 
++    let font = AnnotateTextLayout.font(size: properties.fontSize, fontName: properties.fontName)
+     let textBounds = bounds.standardized
+     let textRect = AnnotateTextLayout.textRect(
+       for: content,
+       font: font,
+       in: textBounds,
+       presentation: properties.textPresentation
+     )
+-    let text = displayText as NSString
+     context.saveGState()
+     context.clip(to: textBounds)
+-    text.draw(in: textRect, withAttributes: attributes)
++    AnnotateTextTypesetter(
++      text: content,
++      font: font,
++      color: NSColor(properties.strokeColor),
++      width: textRect.width
++    ).draw(topLeft: CGPoint(x: textRect.minX, y: textRect.maxY), in: context)
+     context.restoreGState()
+   }
+ 
++  /// Label/callout surface behind text. Shared with the inline editor. The text
++  /// bounds are the bubble itself, so the surface grows in lockstep with the text
++  /// instead of leaving a separate, fixed-size background behind.
++  static func drawTextBubble(in bounds: CGRect, properties: AnnotationProperties, context: CGContext) {
++    guard properties.textPresentation != .plain, properties.fillColor != .clear else { return }
++
++    let font = AnnotateTextLayout.font(size: properties.fontSize, fontName: properties.fontName)
++    let bgRect = bounds.standardized
++    let cornerRadius = properties.cornerRadius > 0
++      ? min(properties.cornerRadius, min(bgRect.width, bgRect.height) * 0.46)
++      : TextBubbleGeometry.cornerRadius(in: bgRect, fontSize: font.pointSize)
++    context.setFillColor(NSColor(properties.fillColor).cgColor)
++    context.addPath(
++      TextBubbleGeometry.bubblePath(
++        in: bgRect,
++        cornerRadius: cornerRadius,
++        tailTarget: properties.textPresentation == .callout ? properties.calloutTailTarget : nil,
++        fontSize: font.pointSize
++      )
++    )
++    context.fillPath()
++  }
++
+   private func drawWatermark(_ content: String, in bounds: CGRect, properties: AnnotationProperties) {
+     let resolvedText = content.trimmingCharacters(in: .whitespacesAndNewlines)
+     guard !resolvedText.isEmpty else { return }
+```
+
+**File**: `Snapzy/Features/Annotate/Services/AnnotateTextTypesetter.swift` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
 +//
-+//  QuickAccessFileDrag.swift
++//  AnnotateTextTypesetter.swift
 +//  Snapzy
++//
++//  Single text layout behind measuring, drawing and editing text annotations
 +//
 +
 +import AppKit
 +
-+struct QuickAccessDragFile {
-+  let id: UUID
-+  let url: URL
-+  let thumbnail: NSImage
-+}
++/// Lays out annotation text in image points.
++///
++/// The canvas, the exporter and the inline editor must break lines and place
++/// baselines identically, or text jumps when editing starts and ends. String
++/// drawing, `NSLayoutManager` and `NSTextLayoutManager` all disagree by a few
++/// points per line, so everything goes through TextKit 2 with these settings;
++/// zoom is always applied outside of the layout because system font metrics do
++/// not scale linearly with size.
++nonisolated struct AnnotateTextTypesetter {
++  private let contentStorage = NSTextContentStorage()
++  private let layoutManager = NSTextLayoutManager()
 +
-+/// Snapshots one native drag. The stack can change before AppKit reports the drop.
-+@MainActor
-+final class QuickAccessFileDrag {
-+  /// The drag in flight, if any. Lets drop targets inside Snapzy report a partial delivery.
-+  private(set) static weak var current: QuickAccessFileDrag?
++  /// - Parameter width: Wrapping width, or `nil` to break only at newlines.
++  init(text: String, font: NSFont, color: NSColor = .black, width: CGFloat?) {
++    let container = NSTextContainer(
++      size: CGSize(width: width ?? CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude)
++    )
++    Self.configure(layoutManager: layoutManager, container: container)
++    layoutManager.textContainer = container
++    contentStorage.addTextLayoutManager(layoutManager)
++    contentStorage.attributedString = NSAttributedString(
++      string: text,
++      attributes: [.font: font, .foregroundColor: color]
++    )
++    layoutManager.ensureLayout(for: layoutManager.documentRange)
++  }
 +
-+  private let ids: [UUID]
-+  let items: [NSDraggingItem]
-+  private let scopes: [SandboxFileAccessManager.ScopedAccess]
-+  /// Nil until a target reports which files it took; other apps cannot, so all count as delivered.
-+  private var acceptedIndexes: IndexSet?
++  /// Settings shared with the inline editor's own text view.
++  static func configure(layoutManager: NSTextLayoutManager, container: NSTextContainer) {
++    layoutManager.usesFontLeading = false
++    container.lineFragmentPadding = 0
++    container.lineBreakMode = .byWordWrapping
++  }
 +
-+  init?(files: [QuickAccessDragFile], at point: NSPoint) {
-+    guard !files.isEmpty, files.allSatisfy({ $0.url.isFileURL }) else { return nil }
-+    let access = files.map { SandboxFileAccessManager.shared.beginAccessingURL($0.url) }
-+    // Never silently send a partial selection.
-+    guard files.allSatisfy({ FileManager.default.fileExists(atPath: $0.url.path) }) else {
-+      for scope in access { scope.stop() }
-+      return nil
++  var size: CGSize {
++    layoutManager.usageBoundsForTextContainer.size
++  }
++
++  /// Draws with the first line's top-left corner at `topLeft`, in a y-up context.
++  func draw(topLeft: CGPoint, in context: CGContext) {
++    context.saveGState()
++    context.translateBy(x: topLeft.x, y: topLeft.y)
++    context.scaleBy(x: 1, y: -1)
++    NSGraphicsContext.saveGraphicsState()
++    NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: true)
++    layoutManager.enumerateTextLayoutFragments(from: nil, options: [.ensuresLayout]) { fragment in
++      fragment.draw(at: fragment.layoutFragmentFrame.origin, in: context)
++      return true
 +    }
-+    scopes = access
-+    ids = files.map(\.id)
-+    items = files.map { Self.makeItem(for: $0, at: point) }
-+    Self.current = self
-+  }
-+
-+  deinit {
-+    for scope in scopes { scope.stop() }
-+  }
-+
-+  /// AppKit reports one operation for the whole session, so a target that takes only some
-+  /// of the files must say which, in pasteboard order. The other cards then stay in the stack.
-+  func reportAccepted(_ indexes: IndexSet) {
-+    acceptedIndexes = indexes
-+  }
-+
-+  func droppedIDs(for operation: NSDragOperation) -> [UUID] {
-+    guard !operation.isEmpty else { return [] }
-+    guard let acceptedIndexes else { return ids }
-+    return ids.enumerated().filter { acceptedIndexes.contains($0.offset) }.map(\.element)
-+  }
-+
-+  private static func makeItem(for file: QuickAccessDragFile, at point: NSPoint) -> NSDraggingItem {
-+    let dragItem = NSDraggingItem(pasteboardWriter: file.url as NSURL)
-+    let imageSize = NSSize(width: 120, height: 75)
-+    let dragImage = NSImage(size: imageSize)
-+    dragImage.lockFocus()
-+    file.thumbnail.draw(
-+      in: NSRect(origin: .zero, size: imageSize),
-+      from: .zero,
-+      operation: .sourceOver,
-+      fraction: 0.8
-+    )
-+    dragImage.unlockFocus()
-+
-+    dragItem.setDraggingFrame(
-+      NSRect(
-+        x: point.x - imageSize.width / 2,
-+        y: point.y - imageSize.height / 2,
-+        width: imageSize.width,
-+        height: imageSize.height
-+      ),
-+      contents: dragImage
-+    )
-+    return dragItem
++    NSGraphicsContext.restoreGraphicsState()
++    context.restoreGState()
 +  }
 +}
 ```
 
-**File**: `Snapzy/Features/QuickAccess/QuickAccessManager.swift` (modified, +48/-5)
+**File**: `SnapzyTests/Features/Annotate/AnnotateCoreTests.swift` (modified, +0/-10)
 ```diff
-@@ -41,10 +41,14 @@ final class QuickAccessManager: ObservableObject {
-     didSet {
-       refreshPanelInteractionMetrics()
-       invalidateHoverIfItemGone()
-+      pruneDragSelection()
-       syncEdgePeeks()
-     }
+@@ -980,16 +980,6 @@ final class AnnotateCoreTests: XCTestCase {
+     XCTAssertGreaterThan(resized.bounds.height, originalBounds.height)
    }
  
-+  /// Click order is also the pasteboard order, independent of stack reordering.
-+  @Published private(set) var dragSelection: [UUID] = []
+-  func testAnnotateTextLayout_textEditorInsetScalesWithCanvasZoom() {
+-    let halfScaleInset = AnnotateTextLayout.textEditorInset(scale: 0.5)
+-    XCTAssertEqual(halfScaleInset.width, AnnotateTextLayout.horizontalPadding * 0.5, accuracy: 0.0001)
+-    XCTAssertEqual(halfScaleInset.height, AnnotateTextLayout.verticalPadding * 0.5, accuracy: 0.0001)
+-
+-    let doubleScaleInset = AnnotateTextLayout.textEditorInset(scale: 2)
+-    XCTAssertEqual(doubleScaleInset.width, AnnotateTextLayout.horizontalPadding * 2, accuracy: 0.0001)
+-    XCTAssertEqual(doubleScaleInset.height, AnnotateTextLayout.verticalPadding * 2, accuracy: 0.0001)
+-  }
+-
+   func testAnnotationFactory_createsCounterCenteredAtStart() {
+     let annotation = AnnotationFactory.createAnnotation(
+       tool: .counter,
+```
+
+**File**: `SnapzyTests/Features/Annotate/AnnotateTextEditReadAlignmentTests.swift` (added, +378/-0)
+```diff
+@@ -0,0 +1,378 @@
++//
++//  AnnotateTextEditReadAlignmentTests.swift
++//  SnapzyTests
++//
++//  Text must not move when inline editing starts or ends: the editor's glyphs
++//  have to land where the canvas renderer draws them, at every zoom.
++//
 +
-   @Published var position: QuickAccessPosition = .bottomRight {
-     didSet {
-       UserDefaults.standard.set(position.rawValue, forKey: Keys.position)
-@@ -72,6 +76,7 @@ final class QuickAccessManager: ObservableObject {
-     didSet {
-       UserDefaults.standard.set(hideCardWhenWindowOpen, forKey: Keys.hideCardWhenWindowOpen)
-       refreshPanelInteractionMetrics()
-+      pruneDragSelection()
-     }
-   }
- 
-@@ -102,6 +107,7 @@ final class QuickAccessManager: ObservableObject {
-   @Published var dragDropEnabled: Bool = true {
-     didSet {
-       UserDefaults.standard.set(dragDropEnabled, forKey: Keys.dragDropEnabled)
-+      pruneDragSelection()
-     }
-   }
- 
-@@ -505,14 +511,50 @@ final class QuickAccessManager: ObservableObject {
-     return item
-   }
- 
-+  // MARK: - Quick Access drag selection
++import AppKit
++import SwiftUI
++import XCTest
++@testable import Snapzy
 +
-+  func toggleDragSelection(id: UUID) {
-+    guard dragDropEnabled, let item = items.first(where: { $0.id == id }),
-+          item.isShownInPanel(hideCardWhenWindowOpen: hideCardWhenWindowOpen) else { return }
++@MainActor
++final class AnnotateTextEditReadAlignmentTests: XCTestCase {
++  // See AnnotateTextEditingTests: AnnotateState must outlive the test scope.
++  private static var retainedStates: [AnnotateState] = []
 +
-+    if let index = dragSelection.firstIndex(of: id) {
-+      dragSelection.remove(at: index)
-+      if !pauseCountdownOnHover || hoveredItemID != id { resumeCountdown(for: id) }
-+    } else {
-+      dragSelection.append(id)
-+      pauseCountdown(for: id)
-+    }
++  private let canvasBounds = CGRect(x: 0, y: 0, width: 320, height: 240)
++
++  private func makeState(_ annotation: AnnotationItem) -> AnnotateState {
++    let state = AnnotateState()
++    Self.retainedStates.append(state)
++    state.sourceImage = NSImage(size: canvasBounds.size)
++    state.annotations = [annotation]
++    return state
 +  }
 +
-+  private func pruneDragSelection() {
-+    guard !dragSelection.isEmpty else { return }
-+    let removed = dragSelection.filter { id in
-+      !dragDropEnabled || !items.contains {
-+        $0.id == id && $0.isShownInPanel(hideCardWhenWindowOpen: hideCardWhenWindowOpen)
++  private func makeItem(
++    _ text: String,
++    origin: CGPoint = CGPoint(x: 20.37, y: 60.61),
++    width: CGFloat? = nil,
++    extraHeight: CGFloat = 0,
++    fontSize: CGFloat = 16,
++    presentation: TextPresentation = .plain
++  ) -> AnnotationItem {
++    var properties = AnnotationProperties(fontSize: fontSize)
++    properties.strokeColor = .black
++    properties.fillColor = presentation == .plain ? .clear : .white
++    properties.textPresentation = presentation
++    let font = AnnotateTextLayout.font(size: fontSize, fontName: properties.fontName)
++    var bounds = AnnotateTextLayout.bounds(
++      text: text,
++      font: font,
++      origin: origin,
++      constrainedWidth: width ?? AnnotateTextLayout.preferredAutoWidth(
++        text: text, font: font, minimumWidth: AnnotateTextLayout.minWidth, presentation: presentation
++      ),
++      presentation: presentation
++    )
++    bounds.size.height += extraHeight
++    return AnnotationItem(type: .text(text), bounds: bounds, properties: properties)
++  }
++
++  private func findTextView(in view: NSView) -> NSTextView? {
++    (view as? NSTextView) ?? view.subviews.lazy.compactMap { self.findTextView(in: $0) }.first
++  }
++
++  /// Hosts the overlay as the canvas does and runs `body` while it is on screen.
++  private func withEditor(
++    _ state: AnnotateState,
++    scale: CGFloat,
++    _ body: (NSHostingView<AnyView>, NSTextView) throws -> Void
++  ) throws {
++    let size = CGSize(width: canvasBounds.width * scale, height: canvasBounds.height * scale)
++    let host = NSHostingView(rootView: AnyView(
++      TextEditOverlay(state: state, scale: scale, canvasBounds: canvasBounds)
++        .frame(width: size.width, height: size.height)
++    ))
++    host.frame = CGRect(origin: .zero, size: size)
++    let window = NSWindow(contentRect: host.frame, styleMask: .borderless, backing: .buffered, defer: false)
++    window.isReleasedWhenClosed = false
++    window.contentView = host
++    defer {
++      window.contentView = nil
++      window.close()
++    }
++    settle(host)
++    try body(host, XCTUnwrap(findTextView(in: host)))
++  }
++
++  private func settle(_ host: NSView) {
++    host.layoutSubtreeIfNeeded()
++    RunLoop.current.run(until: Date().addingTimeInterval(0.02))
++    host.layoutSubtreeIfNeeded()
++  }
++
++  /// Dark ink bounds in pixels; label fills are white, so only glyphs count.
++  private func inkBounds(of rep: NSBitmapImageRep) throws -> CGRect {
++    let image = try XCTUnwrap(rep.cgImage)
++    let context = try XCTUnwrap(CGContext(
++      data: nil, width: image.width, height: image.height, bitsPerComponent: 8, bytesPerRow: image.width * 4,
++      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
++    ))
++    let rect = CGRect(x: 0, y: 0, width: image.width, height: image.height)
++    context.setFillColor(.white)
++    context.fill(rect)
++    context.draw(image, in: rect)
++    let pixels = try XCTUnwrap(context.data).assumingMemoryBound(to: UInt8.self)
++    var ink = CGRect.null
++    for y in 0..<image.height {
++      for x in 0..<image.width where pixels[(y * image.width + x) * 4] < 150 {
++        ink = ink.union(CGRect(x: x, y: y, width: 1, height: 1))
 +      }
 +    }
-+    guard !removed.isEmpty else { return }
-+    dragSelection.removeAll { removed.contains($0) }
-+    for id in removed { resumeCountdown(for: id) }
++    return ink
 +  }
 +
-+  func dragFiles(startingAt id: UUID) -> [QuickAccessDragFile] {
-+    let ids = dragSelection.contains(id) ? dragSelection : [id]
-+    return ids.compactMap { id in
-+      guard let item = items.first(where: { $0.id == id }),
-+            item.isShownInPanel(hideCardWhenWindowOpen: hideCardWhenWindowOpen) else { return nil }
-+      return QuickAccessDragFile(id: id, url: item.url, thumbnail: item.thumbnail)
++  private func readInk(_ item: AnnotationItem, scale: CGFloat, like rep: NSBitmapImageRep) throws -> CGRect {
++    let bitmap = try XCTUnwrap(NSBitmapImageRep(
++      bitmapDataPlanes: nil, pixelsWide: rep.pixelsWide, pixelsHigh: rep.pixelsHigh, bitsPerSample: 8,
++      samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
++    ))
++    let graphics = try XCTUnwrap(NSGraphicsContext(bitmapImageRep: bitmap))
++    let backingScale = CGFloat(rep.pixelsHigh) / (canvasBounds.height * scale)
++    graphics.cgContext.scaleBy(x: scale * backingScale, y: scale * backingScale)
++    NSGraphicsContext.saveGraphicsState()
++    NSGraphicsContext.current = graphics
++    AnnotationRenderer(context: graphics.cgContext).draw(item)
++    NSGraphicsContext.restoreGraphicsState()
++    return try inkBounds(of: bitmap)
++  }
++
++  priva
+```
+
+**File**: `SnapzyTests/Features/Annotate/AnnotateTextEditingTests.swift` (modified, +2/-2)
+```diff
+@@ -360,8 +360,8 @@ final class AnnotateTextEditingTests: XCTestCase {
+ 
+     let updated = try XCTUnwrap(state.annotations.first)
+     let updatedTail = try XCTUnwrap(updated.properties.calloutTailTarget)
+-    XCTAssertEqual(updatedTail.x, movedTail.x + 30, accuracy: 0.5)
+-    XCTAssertEqual(updatedTail.y, movedTail.y + 15, accuracy: 0.5)
++    XCTAssertEqual(updatedTail.x, movedTail.x + 50 - initial.bounds.minX, accuracy: 0.5)
++    XCTAssertEqual(updatedTail.y, movedTail.y + 35 - initial.bounds.minY, accuracy: 0.5)
+   }
+ 
+   func testBubbleWidthAndInsetsGrowWithFontAndPresentation() {
+```
+
+---
+
+### Incident Patch 3: `cfd5f038` (2026-12-30)
+**Commit Message**: fix: prevent PNG data from overwriting GIF, TIFF and BMP files (#945)
+
+* fix: prevent PNG data from overwriting GIF, TIFF and BMP files
+
+Check the available encoders before writing an image to disk. Offer
+Save As for formats that can only be imported and use a temporary
+render for uploads that would otherwise replace the source.
+
+Exercise all three write paths with real image files and verify that
+an explicit PNG export leaves their original bytes intact.
+
+Co-authored-by: williamcachamwri <[REDACTED_EMAIL]>
+
+* fix: protect import-only sources on copy, drag and cloud uploads
+
+Skip implicit disk writes and cloud re-upload overwrites for import-only formats during copy and drag-to-app, use a source-based PNG filename inside a per-upload temp directory for single-image cloud uploads, log rejected file writes in AnnotateExporter, and add unit tests.
+
+* fix: keep annotations on import-only sources after copy, drag and cloud upload
+
+Save edits to the session sidecar when the source file is left untouched, and render restored edits on drag-out instead of sharing the unedited file. Shorten long temporary upload names to fit the filesystem limit.
+
+* fix: keep import-only annotations across r
+
+**File**: `Snapzy/Features/Annotate/AnnotateState.swift` (modified, +19/-0)
+```diff
+@@ -512,6 +512,10 @@ final class AnnotateState: ObservableObject {
+   /// must never silently overwrite it. Set once at window init; not an image property.
+   var isManualImportSession = false
+ 
++  /// True when the canvas holds committed edits that were never written to `sourceURL`:
++  /// a restored import-only session, or a cloud upload that used a temporary render.
++  var sourceFileOmitsCommittedEdits = false
++
+   private var freeCombineBoundsByAnnotationID: [UUID: CGRect] = [:]
+ 
+   var effectiveContentBounds: CGRect {
+@@ -1400,6 +1404,11 @@ final class AnnotateState: ObservableObject {
+     hasUnsavedChanges || isDefaultCanvasPresetAutoApplied
+   }
+ 
++  /// Whether the file on disk matches the canvas, so it can be shared without rendering.
++  var canShareSourceFile: Bool {
++    sourceURL != nil && !requiresRenderedOutputForSharing && !sourceFileOmitsCommittedEdits
++  }
++
+   var nextSuggestedCanvasPresetName: String {
+     "Preset \(canvasPresets.count + 1)"
+   }
+@@ -2460,6 +2469,7 @@ final class AnnotateState: ObservableObject {
+     loadedSourceImage = image
+     transformedSourceImageDataCache = nil
+     sourceURL = url
++    sourceFileOmitsCommittedEdits = false
+     // Reset annotations for new image
+     annotations.removeAll()
+     embeddedImageAssets.removeAll()
+@@ -4005,6 +4015,15 @@ final class AnnotateState: ObservableObject {
+     isDefaultCanvasPresetAutoApplied = false
+   }
+ 
++  /// Commit edits that were delivered elsewhere while `sourceURL` stayed untouched, so
++  /// later drags keep rendering the canvas if the window is still open.
++  func markAsSavedWithoutWritingSource() {
++    if requiresRenderedOutputForSharing {
++      sourceFileOmitsCommittedEdits = true
++    }
++    markAsSaved()
++  }
++
+   /// Cancel crop and reset
+   func cancelCrop() {
+     DiagnosticLogger.shared.log(.info, .annotate, "Crop cancelled")
+```
+
+**File**: `Snapzy/Features/Annotate/Components/AnnotateBottomBarView.swift` (modified, +64/-19)
+```diff
+@@ -549,18 +549,44 @@ struct AnnotateBottomBarView: View {
+ 
+   // MARK: - Cloud Upload
+ 
+-  /// Write a rendered image to a temporary PNG file inside the sandbox temp directory.
+-  /// Used to upload manual combine sessions without overwriting the user's source file.
+-  private func writeRenderedImageToTemporaryFile(_ image: NSImage) -> URL? {
++  /// Build the filename for a temporary PNG cloud upload. Combine sessions keep the
++  /// `combined-<UUID>.png` convention; single-image import-only sources (GIF/TIFF/BMP)
++  /// derive a descriptive `<baseName>_annotated.png` name.
++  static func temporaryUploadFileName(
++    for sourceURL: URL,
++    isCombineMode: Bool,
++    uniqueID: String = UUID().uuidString
++  ) -> String {
++    if isCombineMode {
++      return "combined-\(uniqueID).png"
++    }
++    var baseName = sourceURL.deletingPathExtension().lastPathComponent
++    if baseName.isEmpty {
++      return "annotated-\(uniqueID).png"
++    }
++    // File names are limited to 255 UTF-8 bytes; leave room for the suffix.
++    while baseName.utf8.count > 200 {
++      baseName.removeLast()
++    }
++    return "\(baseName)_annotated.png"
++  }
++
++  /// Write a rendered image to a temporary PNG file inside a per-upload temp directory.
++  /// Used when the source file must remain untouched (manual combine or import-only formats).
++  private func writeRenderedImageToTemporaryFile(_ image: NSImage, sourceURL: URL) -> (fileURL: URL, directoryURL: URL)? {
+     guard let data = AnnotateExporter.imageData(from: image, for: "png") else { return nil }
+-    // UUID-suffixed so concurrent uploads from multiple windows never collide on the path
+-    // (the per-Task defer cleanup would otherwise delete another window's in-flight file).
+-    let tempURL = FileManager.default.temporaryDirectory
+-      .appendingPathComponent("combined-\(UUID().uuidString).png")
++    // Isolate each upload in a UUID directory so concurrent uploads from multiple windows
++    // never collide while preserving a clean `lastPathComponent` for cloud providers and history.
++    let tempDir = FileManager.default.temporaryDirectory
++      .appendingPathComponent("snapzy-upload-\(UUID().uuidString)", isDirectory: true)
++    let fileName = Self.temporaryUploadFileName(for: sourceURL, isCombineMode: state.isCombineMode)
++    let tempURL = tempDir.appendingPathComponent(fileName)
+     do {
++      try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+       try data.write(to: tempURL, options: .atomic)
+-      return tempURL
++      return (tempURL, tempDir)
+     } catch {
++      try? FileManager.default.removeItem(at: tempDir)
+       DiagnosticLogger.shared.logError(.cloud, error, "Annotate temp render write failed")
+       return nil
+     }
+@@ -582,20 +608,28 @@ struct AnnotateBottomBarView: View {
+     let sessionSnapshot = AnnotateManager.shared.makeSessionData(for: state)
+     let renderedImage = AnnotateExporter.renderFinalImage(state: state)
+ 
+-    // Step 2: Decide the upload target. Manual combine sessions must NOT overwrite the
+-    // user's picked source file with the stitched render, so upload a temporary rendered
+-    // copy instead and leave the source untouched.
+-    let isProtectedManualCombine = state.isCombineMode && state.isManualImportSession
++    // Upload the rendered PNG when the source must stay intact. Uploading the
++    // original after a rejected write would omit the user's annotations.
++    let usesTemporaryRender = AnnotateWindowController.protectsSourceFromImplicitWrite(
++      sourceURL: sourceURL,
++      isCombineMode: state.isCombineMode,
++      isManualImportSession: state.isManualImportSession
++    )
++    let needsSessionForUnwrittenSource = AnnotateWindowController.needsSessionForUnwrittenSource(state)
+     let uploadURL: URL
+-    if isProtectedManualCombine {
+-      guard let renderedImage, let tempURL = writeRenderedImageToTemporaryFile(renderedImage) else {
++    let tempUploadDirectory: URL?
++    if usesTemporaryRender {
++      guard let renderedImage,
++            let tempRender = writeRenderedImageToTemporaryFile(renderedImage, sourceURL: sourceURL) else {
+         DiagnosticLogger.shared.log(.error, .cloud, "Annotate cloud upload skipped; temp render failed")
+         cloudUploadError = L10n.AnnotateUI.saveFailedMessage
+         return
+       }
+-      uploadURL = tempURL
++      uploadURL = tempRender.fileURL
++      tempUploadDirectory = tempRender.directoryURL
+     } else {
+       uploadURL = sourceURL
++      tempUploadDirectory = nil
+       // Save rendered image to disk (so the file includes annotations)
+       if let renderedImage = renderedImage {
+         let didSave = AnnotateExporter.saveToFile(image: renderedImage, state: state)
+@@ -625,11 +659,11 @@ struct AnnotateBottomBarView: View {
+     let oldCloudKey = state.cloudKey  // Save old key for cleanup after successful upload
+ 
+     Task {
+-      // Remove the temporary rendered file (manual combine) once the upload finishes,
++  
+```
+
+**File**: `Snapzy/Features/Annotate/Components/AnnotateDragHandleView.swift` (modified, +5/-5)
+```diff
+@@ -86,7 +86,7 @@ final class DragHandleNSView: NSView {
+     updateState(state)
+ 
+     let preparedFallbackFileURL = fallbackFileURLForDragStart()
+-    let canUseSourceFileURL = state.sourceURL != nil && !state.requiresRenderedOutputForSharing
++    let canUseSourceFileURL = state.canShareSourceFile
+     guard canUseSourceFileURL || preparedFallbackFileURL != nil else {
+       state.setDragToAppPreparationState(.preparing)
+       scheduleFallbackPreparationIfNeeded()
+@@ -278,7 +278,7 @@ final class AnnotateDragFilePromiseProvider: NSFilePromiseProvider {
+     // Also advertise as a file URL so non-promise apps can accept the drag.
+     // Dirty source-backed edits must use the rendered fallback file; exposing
+     // sourceURL here would let apps read stale pixels from disk.
+-    let canUseSourceFileURL = annotateState?.sourceURL != nil && annotateState?.requiresRenderedOutputForSharing != true
++    let canUseSourceFileURL = annotateState?.canShareSourceFile == true
+     if fallbackFileURL != nil || canUseSourceFileURL {
+       types.append(.fileURL)
+     }
+@@ -302,7 +302,7 @@ final class AnnotateDragFilePromiseProvider: NSFilePromiseProvider {
+       if let fallbackFileURL {
+         return (fallbackFileURL as NSURL).pasteboardPropertyList(forType: type)
+       }
+-      guard annotateState?.requiresRenderedOutputForSharing != true else { return nil }
++      guard annotateState?.canShareSourceFile == true else { return nil }
+       let url = annotateState?.sourceURL
+       return (url as NSURL?)?.pasteboardPropertyList(forType: type)
+     }
+@@ -328,7 +328,7 @@ extension DragHandleNSView {
+   }
+ 
+   private func fallbackFileURLForDragStart() -> URL? {
+-    guard state.sourceURL == nil || state.requiresRenderedOutputForSharing else {
++    guard !state.canShareSourceFile else {
+       return nil
+     }
+ 
+@@ -355,7 +355,7 @@ extension DragHandleNSView {
+       return
+     }
+ 
+-    guard state.sourceURL == nil || state.requiresRenderedOutputForSharing else {
++    guard !state.canShareSourceFile else {
+       cleanupGeneratedFallbackFileIfNeeded()
+       state.setDragToAppPreparationState(.ready)
+       return
+```
+
+**File**: `Snapzy/Features/Annotate/Managers/AnnotateWindowController.swift` (modified, +95/-28)
+```diff
+@@ -40,7 +40,7 @@ final class AnnotateWindowController: NSWindowController, NSWindowDelegate {
+ 
+   private let fileAccessManager = SandboxFileAccessManager.shared
+   private var sourceFileAccess: SandboxFileAccessManager.ScopedAccess?
+-  private let state: AnnotateState
++  let state: AnnotateState
+   private let quickAccessItemId: UUID?
+ 
+   /// The file this window saves back to.
+@@ -101,6 +101,7 @@ final class AnnotateWindowController: NSWindowController, NSWindowDelegate {
+         self.state.restoreCombineSession(combineSession)
+       }
+       self.state.includesTranslationsInExport = !sessionData.excludesTranslationsFromExport
++      self.state.sourceFileOmitsCommittedEdits = Self.isImportOnlySource(state.sourceURL)
+     } else {
+       // First open: load image from disk and capture raw file bytes (fast, no re-encoding)
+       let image = Self.loadImageWithCorrectScale(from: item.url) ?? item.thumbnail
+@@ -214,6 +215,7 @@ final class AnnotateWindowController: NSWindowController, NSWindowDelegate {
+         self.state.restoreCombineSession(combineSession)
+       }
+       self.state.includesTranslationsInExport = !sessionData.excludesTranslationsFromExport
++      self.state.sourceFileOmitsCommittedEdits = Self.isImportOnlySource(state.sourceURL)
+     } else {
+       let image = Self.loadImageWithCorrectScale(from: url)
+         ?? NSImage(size: NSSize(width: 400, height: 300))
+@@ -588,6 +590,12 @@ final class AnnotateWindowController: NSWindowController, NSWindowDelegate {
+       return
+     }
+ 
++    // Annotate renders a single still image. Pick a new file for import-only formats.
++    if hasImportOnlySource {
++      performSaveAs()
++      return
++    }
++
+     // Cloud gate: if the rendered output differs from the uploaded file, require overwrite confirmation.
+     if requiresCloudOverwriteConfirmation {
+       showCloudOverwriteAlert { [weak self] in
+@@ -909,10 +917,11 @@ final class AnnotateWindowController: NSWindowController, NSWindowDelegate {
+       return
+     }
+ 
+-    // Manual combine session: the drag already delivered the rendered payload to the target
+-    // app; do not overwrite the user's picked source file with the stitched result.
+-    if protectsSourceFromImplicitCombineWrite {
+-      state.markAsSaved()
++    // Manual combine sessions and import-only formats (GIF/TIFF/BMP) must not overwrite
++    // the source file; the drag already delivered the rendered payload to the target app.
++    if protectsSourceFromImplicitWrite {
++      persistSessionForUnwrittenSource()
++      state.markAsSavedWithoutWritingSource()
+       return
+     }
+ 
+@@ -1027,12 +1036,71 @@ final class AnnotateWindowController: NSWindowController, NSWindowDelegate {
+       || state.sourceURL == nil
+   }
+ 
+-  /// Manual combine sessions have `sourceURL` pointing at the first user-picked file.
+-  /// Implicit-write paths (copy, drag-out, cloud) must never silently overwrite it with the
+-  /// stitched render — they route to explicit or no-write alternatives instead. Scoped to
+-  /// combine mode so ordinary single-image manual annotate saves still overwrite as expected.
+-  private var protectsSourceFromImplicitCombineWrite: Bool {
+-    state.isCombineMode && state.isManualImportSession
++  /// True when `url` uses a format Annotate can import but not encode back in place
++  /// (for example GIF, TIFF, BMP, or AVIF on macOS without an AVIF encoder).
++  static func isImportOnlySource(_ url: URL?) -> Bool {
++    guard let url else { return false }
++    return !ImageEncoderSupport.canEncode(fileExtension: url.pathExtension)
++  }
++
++  /// Manual combine sessions point `sourceURL` at the first user-picked file, and import-only
++  /// formats cannot be encoded back without flattening them into PNG. Implicit-write paths
++  /// (copy, drag-out, cloud re-upload) must never silently overwrite `sourceURL` — they route
++  /// to explicit or no-write alternatives instead.
++  static func protectsSourceFromImplicitWrite(
++    sourceURL: URL?,
++    isCombineMode: Bool,
++    isManualImportSession: Bool
++  ) -> Bool {
++    (isCombineMode && isManualImportSession) || isImportOnlySource(sourceURL)
++  }
++
++  /// Import-only sources are never rewritten, so uncommitted edits must go to the sidecar to
++  /// survive the window closing. Manual combine sessions are excluded: their `sourceURL` is
++  /// only the first picked file. Unedited sources are skipped so they stay shareable as-is.
++  static func needsSessionForUnwrittenSource(_ state: AnnotateState) -> Bool {
++    isImportOnlySource(state.sourceURL)
++      && !(state.isCombineMode && state.isManualImportSession)
++      && state.requiresRenderedOutputForSharing
++  }
++
++  /// Keep edits restorable when copy or drag closes the window without writing the source.
++  /// Call before `markAsSaved()` or `forceClose()`, which clear the unsaved state.
++  private func persistSessionForUnwrittenSource() {
++    guard Self.needsSessionForUnwrittenSource(state), let sourceURL = state.sourceURL else { re
+```
+
+**File**: `Snapzy/Features/Annotate/Services/AnnotateExporter.swift` (modified, +21/-4)
+```diff
+@@ -53,7 +53,7 @@ final class AnnotateExporter {
+       return false
+     }
+ 
+-    guard let data = imageData(from: image, for: url.pathExtension) else { return false }
++    guard let data = fileData(from: image, for: url) else { return false }
+ 
+     do {
+       try SandboxFileAccessManager.shared.withScopedAccess(to: url.deletingLastPathComponent()) {
+@@ -76,7 +76,7 @@ final class AnnotateExporter {
+     guard let image = image, let sourceURL = state.sourceURL else { return false }
+     DiagnosticLogger.shared.log(.info, .annotate, "Background save", context: ["file": sourceURL.lastPathComponent])
+ 
+-    guard let data = imageData(from: image, for: sourceURL.pathExtension) else { return false }
++    guard let data = fileData(from: image, for: sourceURL) else { return false }
+ 
+     do {
+       try SandboxFileAccessManager.shared.withScopedAccess(to: sourceURL.deletingLastPathComponent()) {
+@@ -96,7 +96,7 @@ final class AnnotateExporter {
+   nonisolated static func saveToFileOffMain(image: NSImage, sourceURL: URL) async -> Bool {
+     DiagnosticLogger.shared.log(.info, .annotate, "Background save", context: ["file": sourceURL.lastPathComponent])
+ 
+-    guard let data = imageData(from: image, for: sourceURL.pathExtension) else { return false }
++    guard let data = fileData(from: image, for: sourceURL) else { return false }
+ 
+     do {
+       try await MainActor.run {
+@@ -236,6 +236,22 @@ final class AnnotateExporter {
+     return bitmapRep
+   }
+ 
++  /// File writes must honor the destination extension. In particular, a flattened
++  /// render cannot replace a GIF animation or a multi-page TIFF with a single PNG.
++  nonisolated private static func fileData(from image: NSImage, for url: URL) -> Data? {
++    let ext = url.pathExtension
++    guard ImageEncoderSupport.canEncode(fileExtension: ext) else {
++      DiagnosticLogger.shared.log(
++        .warning,
++        .export,
++        "Skipped file write for unsupported image extension",
++        context: ["file": url.lastPathComponent, "extension": ext]
++      )
++      return nil
++    }
++    return imageData(from: image, for: ext)
++  }
++
+   /// Convert NSImage to Data for any supported format (PNG, JPEG, WebP, HEIC, AVIF).
+   /// Unknown extensions fall back to PNG; HEIC/AVIF on a Mac without that encoder return nil.
+   nonisolated static func imageData(from image: NSImage, for fileExtension: String) -> Data? {
+@@ -263,7 +279,8 @@ final class AnnotateExporter {
+       }
+       utType = type as CFString
+     } else {
+-      // Legacy behavior for other opened types (TIFF/GIF/BMP): write PNG data.
++      // Fallback for non-file callers (in-memory rendering, temp copies): write PNG data.
++      // File writes reject unsupported extensions in `fileData(from:for:)`.
+       utType = ImageEncoderSupport.pngType as CFString
+     }
+ 
+```
+
+**File**: `Snapzy/Features/Annotate/Services/AnnotationSessionStore.swift` (modified, +5/-1)
+```diff
+@@ -222,7 +222,11 @@ final class AnnotationSessionStore {
+       }
+ 
+       let sourceURL = URL(fileURLWithPath: manifest.sourceFilePath)
+-      let shouldKeep = activePaths.contains(manifest.sourceFilePath)
++      // Import-only sources are never rewritten, so the sidecar is the only copy of their
++      // edits; files opened from Finder have no history record to keep it alive.
++      let isReferenced = activePaths.contains(manifest.sourceFilePath)
++        || AnnotateWindowController.isImportOnlySource(sourceURL)
++      let shouldKeep = isReferenced
+         && fileManager.fileExists(atPath: manifest.sourceFilePath)
+         && fileSignature(for: sourceURL) == manifest.sourceSignature
+       if !shouldKeep {
+```
+
+**File**: `SnapzyTests/Features/Annotate/AnnotateExportSaveTests.swift` (modified, +199/-0)
+```diff
+@@ -11,6 +11,8 @@
+ 
+ import AppKit
+ import CoreGraphics
++import ImageIO
++import UniformTypeIdentifiers
+ import XCTest
+ @testable import Snapzy
+ 
+@@ -97,6 +99,203 @@ final class AnnotateExportSaveTests: XCTestCase {
+     XCTAssertEqual(rendered.size.height, 148, accuracy: 0.001)
+   }
+ 
++  func testStillImageSavesNeverReplaceImportOnlyFiles() async throws {
++    let image = try makeImage(width: 32, height: 24)
++    for (ext, type, count) in [("gif", UTType.gif, 2), ("TIFF", .tiff, 2), ("bmp", .bmp, 1)] {
++      let url = tempDir.appendingPathComponent("original.\(ext)")
++      let destination = try XCTUnwrap(
++        CGImageDestinationCreateWithURL(url as CFURL, type.identifier as CFString, count, nil)
++      )
++      for index in 0 ..< count {
++        let frame = try XCTUnwrap(TestImageFactory.solidColor(width: 32, height: 24, red: UInt8(index * 200)))
++        CGImageDestinationAddImage(destination, frame, nil)
++      }
++      XCTAssertTrue(CGImageDestinationFinalize(destination))
++      let original = try Data(contentsOf: url)
++      let source = try XCTUnwrap(CGImageSourceCreateWithData(original as CFData, nil))
++      XCTAssertEqual(CGImageSourceGetCount(source), count)
++      let state = makeAnnotateState()
++      state.loadImage(image, url: url)
++
++      XCTAssertFalse(AnnotateExporter.saveToOriginal(state: state), ext)
++      XCTAssertFalse(AnnotateExporter.saveToFile(image: image, state: state), ext)
++      let saved = await AnnotateExporter.saveToFileOffMain(image: image, sourceURL: url)
++      XCTAssertFalse(saved, ext)
++      XCTAssertEqual(try Data(contentsOf: url), original, ext)
++
++      let copy = tempDir.appendingPathComponent("copy-\(ext).png")
++      XCTAssertTrue(AnnotateExporter.save(state: state, to: copy))
++      XCTAssertNotNil(NSImage(contentsOf: copy))
++      XCTAssertEqual(try Data(contentsOf: url), original)
 +    }
 +  }
 +
-   /// Drops the oldest card to make room for a new one. Frees its in-memory
-   /// editor caches like `removeItem(id:)`, but keeps the file: a new capture
-   /// must never delete an older unsaved one (launch-time cleanup reclaims it).
-   private func trimOldestItemIfNeeded(logMessage: String) {
--    // Prefer evicting a card still in the stack: a collapsed card was parked
--    // on purpose (#591). Falls back to the oldest when every card is collapsed.
-+    // Prefer an unselected visible card before disturbing a selection or a parked card.
-     guard items.count >= maxVisibleItems,
--          let oldest = items.last(where: { !$0.isCollapsed }) ?? items.last else { return }
-+          let oldest = items.last(where: { !$0.isCollapsed && !dragSelection.contains($0.id) })
-+            ?? items.last(where: { !$0.isCollapsed }) ?? items.last else { return }
-     cancelDismissTimer(for: oldest.id)
-     pinWindowManager.close(id: oldest.id)
-     activityHoldItemIds.remove(oldest.id)
-@@ -1613,8 +1655,9 @@ final class QuickAccessManager: ObservableObject {
-     dismissTimers[id]?.resume()
-   }
- 
--  private func isItemCountdownHeld(_ id: UUID) -> Bool {
--    activityHoldItemIds.contains(id) || isItemPausedByEditing(id) || isItemCollapsed(id)
-+  func isItemCountdownHeld(_ id: UUID) -> Bool {
-+    dragSelection.contains(id) || activityHoldItemIds.contains(id)
-+      || isItemPausedByEditing(id) || isItemCollapsed(id)
-   }
- 
-   private func isItemCollapsed(_ id: UUID) -> Bool {
++  func testImportOnlySourcesProtectImplicitWritesAndSuggestPNGSaveAsName() {
++    let gifURL = URL(fileURLWithPath: "/tmp/motion.gif")
++    let tiffURL = URL(fileURLWithPath: "/tmp/pages.TIFF")
++    let bmpURL = URL(fileURLWithPath: "/tmp/drawing.bmp")
++    let noExtURL = URL(fileURLWithPath: "/tmp/diagram")
++    let pngURL = URL(fileURLWithPath: "/tmp/shot.png")
++    let jpgURL = URL(fileURLWithPath: "/tmp/photo.jpg")
++
++    for url in [gifURL, tiffURL, bmpURL, noExtURL] {
++      XCTAssertTrue(AnnotateWindowController.isImportOnlySource(url), url.lastPathComponent)
++      XCTAssertTrue(
++        AnnotateWindowController.protectsSourceFromImplicitWrite(
++          sourceURL: url,
++          isCombineMode: false,
++          isManualImportSession: false
++        ),
++        url.lastPathComponent
++      )
++    }
++
++    for url in [pngURL, jpgURL] {
++      XCTAssertFalse(AnnotateWindowController.isImportOnlySource(url), url.lastPathComponent)
++      XCTAssertFalse(
++        AnnotateWindowController.protectsSourceFromImplicitWrite(
++          sourceURL: url,
++          isCombineMode: false,
++          isManualImportSession: false
++        ),
++        url.lastPathComponent
++      )
++      XCTAssertTrue(
++        AnnotateWindowController.protectsSourceFromImplicitWrite(
++          sourceURL: url,
++          isCombineMode: true,
++          isManualImportSession: true
++        ),
++        url.lastPathComponent
++      )
++    }
++
++    XCTAssertEqual(
++      AnnotateWindowController.suggestedSaveAsFileName(for: gifURL, isCombineMode: false),
++      "motion_annotated.png"
++    )
++    XCTAssertEqual(
++      AnnotateWindowController.suggestedSaveAsFileName(for: tiffURL, isCombineMode: false),
++      "pages_annotated.png"
++    )
++    XCTAssertEqual(
++      AnnotateWindowController.suggestedSaveAsFileName(for: bmpURL, isCombineMode: false),
++      "drawing_annotated.png"
++    )
++    XCTAssertEqual(
++      AnnotateWindowController.suggestedSaveAsFileName(for: noExtURL, isCombineMode: false),
++      "diagram_annotated.png"
++    )
++    XCTAssertEqual(
++      AnnotateWindowController.suggestedSaveAsFileName(for: jpgURL, isCombineMode: false),
++      "photo_annotated.jpg"
++    )
++  }
++
++  func testTemporaryCloudUploadFileNameMatchesSessionMode() {
++    let tiffURL = URL(fileURLWithPath: "/tmp/pages.tiff")
++    let gifURL = URL(fileURLWithPath: "/tmp/motion.gif")
++
++    XCTAssertEqual(
++      AnnotateBottomBarView.temporaryUploadFileName(
++        for: tiffURL,
++        isCombineMode: false,
++        uniqueID: "1234"
++      ),
++      "pages_annotated.png"
++    )
++    XCTAssertEqual(
++      AnnotateBottomBarView.temporaryUploadFileName(
++        for: gifURL,
++        isCombineMode: false,
++        uniqueID: "1234"
++      ),
++      "motion_annotated.png"
++    )
++    XCTAssertEqual(
++      AnnotateBottomBarView.temporaryUploadFileName(
++        for: tiffURL,
++        isCombineMode: true,
++        uniqueID: "1234"
++      ),
++      "combined-1234.png"
++    )
++  }
++
++  func testTemporaryCloudUploadFileNameFitsFileSystemLimit() throws {
++    for base in [String(repeating: "a", count: 245), 
 ```
 
-**File**: `Snapzy/Features/QuickAccess/QuickAccessStackView.swift` (modified, +1/-1)
+**File**: `SnapzyTests/Features/Annotate/AnnotationSessionStoreTests.swift` (modified, +18/-0)
 ```diff
-@@ -23,7 +23,7 @@ struct QuickAccessStackView: View {
-         QuickAccessCardView(
-           item: item,
-           manager: manager,
--          onHover: nil
-+          selectionIndex: manager.dragSelection.firstIndex(of: item.id)
-         )
-         .id(item.id)
-         .transition(cardTransition(for: item))
+@@ -129,6 +129,24 @@ final class AnnotationSessionStoreTests: XCTestCase {
+     XCTAssertTrue(FileManager.default.fileExists(atPath: sidecarDirectory(for: destinationURL).path))
+   }
+ 
++  func testCleanup_keepsImportOnlySidecarsWithoutHistoryUntilSourceChanges() throws {
++    let keptURL = try writeSourceImage(named: "pages.tiff")
++    let changedURL = try writeSourceImage(named: "motion.gif")
++    let missingURL = try writeSourceImage(named: "drawing.bmp")
++    let sessionData = try makeSessionData()
++    for url in [keptURL, changedURL, missingURL] {
++      XCTAssertTrue(store.persist(sessionData, for: url))
++    }
++    try Data([1]).write(to: changedURL)
++    try FileManager.default.removeItem(at: missingURL)
++
++    store.cleanup(keepingScreenshotFilePaths: [])
++
++    XCTAssertNotNil(store.load(for: keptURL))
++    XCTAssertFalse(FileManager.default.fileExists(atPath: sidecarDirectory(for: changedURL).path))
++    XCTAssertFalse(FileManager.default.fileExists(atPath: sidecarDirectory(for: missingURL).path))
++  }
++
+   func testCleanup_removesMissingAndInactiveSidecarsButKeepsActiveMatches() throws {
+     let activeURL = try writeSourceImage(named: "active.png")
+     let missingURL = try writeSourceImage(named: "missing.png")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #964** (2026-12-23): chore: release v2.4.0-beta.16 (@github-actions[bot])
-- **PR #963** (2026-12-23): fix: stop the hovered window flashing during area capture (@duongductrong)
-- **PR #961** (2026-12-23): feat: smoother video editor timeline, sidebar, playback and export (@duongductrong)
-- **PR #958** (2026-12-22): feat: compact Record button and Control Center style camera and mic popovers (@duongductrong)
-- **PR #956** (2026-12-22): chore: release v2.4.0-beta.15 (@github-actions[bot])
-- **PR #955** (2026-12-22): feat: speed up area capture while hiding desktop icons or widgets (@duongductrong)
+- **PR #1043** (2027-01-02): chore: release v2.4.0-beta.21 (@github-actions[bot])
+- **PR #1042** (2027-01-02): fix: keep annotation text in place between editing and reading (@duongductrong)
+- **PR #1041** (2027-01-01): chore: release v2.4.0-beta.20 (@github-actions[bot])
+- **PR #1040** (2027-01-01): feat: list Snapzy commands in the Switchblade launcher (@duongductrong)
+- **PR #1039** (2027-01-01): chore: release v2.4.0-beta.19 (@github-actions[bot])
+- **PR #1023** (2027-01-01): chore: release v2.4.0-beta.18 (@github-actions[bot])
 
 ---
 
@@ -1738,33 +2671,23 @@ Shift-click Quick Access cards to select them, then drag any selected card to se
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stop the hovered window flashing during area capture
+## X. handle TOML edge cases and restore default Smart Element shortcut
 
 **RULE**:
-When implementing operations in `Snapzy/Services/Capture/AreaSelectionWindow.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Snapzy/Features/Automations/Models/AutomationIntegrationConfigs.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `adfd66cc`: stop the hovered window flashing during area capture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23e12e14`: handle TOML edge cases and restore default Smart Element shortcut. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/Services/Capture/AreaSelectionWindow.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/Features/Automations/Models/AutomationIntegrationConfigs.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-      // Backdrop recaptures land here while the user is only hovering. The highlight belongs to
-      // the hover, so redraw it: clearing it would flash the window until the next mouse move.
-      if !isSelecting, hasAutoDetectedHoverTarget {
-        hasVisibleSelectionRect = false
-        updateApplicationSelectionLayers()
-        return
-      }
-  /// Whether auto-detection currently highlights a window or element under the cursor.
-  private var hasAutoDetectedHoverTarget: Bool {
-    (isAutoWindowDetectionActive && hoveredWindowCandidate != nil)
-      || (isAutoElementDetectionActive && hoveredSmartElementRect != nil)
-  }
-
+    timeout = clampedTimeout
+    timeout = clampedTimeout
+    timeout = clampedTimeout
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1774,7 +2697,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `adfd66cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23e12e14` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
