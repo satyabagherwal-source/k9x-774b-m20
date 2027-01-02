@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T14:07:36.167Z",
+  "last_updated": "2027-01-02T14:26:16.541Z",
   "total_records": 5248,
   "domains": {
     "A": {
@@ -15305,8 +15305,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "0527124a8bb6e7b7e276fe108fa05c01525a2c170b245a522e1579a09465466e",
-      "created_at": "2027-01-02T13:20:39.978Z"
+      "content_hash": "58bdee374feba50db49c54ba47cdb5274f0c9faa0bae0af04b726aa79340f134",
+      "created_at": "2027-01-02T14:25:58.604Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15374,8 +15374,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "0811069302de7b00519872550430b3bb0e9d373c028ee785b6e85d3da069388b",
-      "created_at": "2027-01-02T13:20:57.505Z"
+      "content_hash": "caec2ad762cb16bc3efc5bd091adb510a4856cb5f4d05ff3cf85b8ee97392113",
+      "created_at": "2027-01-02T14:26:16.541Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -20235,8 +20235,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "84a8672d83be63e24005314f8242407591ed2301f6d128ce8070c3d2ce2ee8d5",
-      "created_at": "2026-12-30T15:27:17.604Z"
+      "content_hash": "8ddd510ab17ec09dde028c7cc22dfca9229a3c8ad46e69b0a3543a50ff2a78f0",
+      "created_at": "2027-01-02T14:25:56.891Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -20304,8 +20304,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "ecacbace21dc204dc4b55ae9671a954f876ca6da82894ec4872b1cb3e2edebc8",
-      "created_at": "2026-12-29T02:58:42.196Z"
+      "content_hash": "609e69ff079f7f32a64b28db95b2c51049384a204cb0e95510fef43445ffdf4a",
+      "created_at": "2027-01-02T14:26:05.347Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -84385,8 +84385,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Comfy-Tatami Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-comfy-tatami-research-knowledge-intelligence-comfy-org-comfy-tatami.md",
       "repository": "Comfy-Org/Comfy-Tatami",
-      "content_hash": "605615a1fd3baba1af8bee797bab3d7b77ac5bf9e5d1491a6c8470f537831af1",
-      "created_at": "2026-12-22T14:59:38.846Z"
+      "content_hash": "726ef83765669719e321f2fcc80491f2351040397d4c3ff09f88765bcdb29ada",
+      "created_at": "2027-01-02T14:25:40.869Z"
     },
     "DOM-D-5D578361": {
       "record_id": "DOM-D-5D578361",
@@ -84436,8 +84436,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-comfy-tatami-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-comfy-tatami-learnings-research-knowledge-intelligence-hf-comfy-org.md",
       "repository": "hf-comfy-org-comfy-tatami-learnings",
-      "content_hash": "0f106f637642d0505ec779191488114c0cd88ec86d81e2da75a06f2e6088c505",
-      "created_at": "2026-12-22T15:00:40.117Z"
+      "content_hash": "1b9824f9f50347d1f65bddf6166146d34ceeb57a1b87fec9c215c569f10eeb36",
+      "created_at": "2027-01-02T14:26:03.150Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf-co",

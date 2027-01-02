@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T14:06:57.040Z",
-  "total_cycles_completed": 22131,
-  "total_learnings_persisted": 22131,
-  "total_rules_promoted": 18501,
+  "last_updated": "2027-01-02T14:25:57.546Z",
+  "total_cycles_completed": 22134,
+  "total_learnings_persisted": 22134,
+  "total_rules_promoted": 18503,
   "history": [
-    {
-      "timestamp": "2027-01-01T16:29:40.341Z",
-      "repository": "maziyarpanahi/openmed",
-      "learningId": "learn-github-maziyarpanahi-openmed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T16:29:46.638Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T16:29:49.664Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T16:44:37.127Z",
       "repository": "google/medgemma-2-26B-A4B-it",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T14:06:57.040Z",
       "repository": "yugabyte/yugabyte-db",
       "learningId": "learn-github-yugabyte-yugabyte-db",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T14:25:40.333Z",
+      "repository": "Comfy-Org/Comfy-Tatami",
+      "learningId": "learn-huggingface-comfy-org-comfy-tatami",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T14:25:55.889Z",
+      "repository": "GreptimeTeam/greptimedb",
+      "learningId": "learn-github-greptimeteam-greptimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T14:25:57.546Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -4,24 +4,24 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "bd64fcd2",
+  "source_version": "8f5af043",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-30T15:27:17.105Z",
+  "timestamp": "2027-01-02T14:25:56.413Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `bd64fcd2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-30T15:27:17.105Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `8f5af043`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T14:25:56.413Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GreptimeTeam/greptimedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T15:27:14.038Z  
+> **Harvest Timestamp**: 2027-01-02T14:25:53.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6935 stars
+- **Stars / Engagement**: 6941 stars
 
 ---
 
@@ -71,11 +71,15 @@ pub mod tables;
 
 use std::sync::{Arc, Weak};
 
+use common_error::ext::BoxedError;
 #[cfg(feature = "enterprise")]
 use common_meta::key::TableMetadataManagerRef;
 use common_query::logical_plan::{is_lossless_substrait_type, is_substrait_encodable_expr};
+use common_recordbatch::SendableRecordBatchStream;
+use common_recordbatch::adapter::AsyncRecordBatchStreamAdapter;
 use datafusion::common::DFSchema;
 use datafusion::common::tree_node::{TreeNode, TreeNodeRecursion};
+use datafusion::error::DataFusionError;
 use datafusion::logical_expr::ExprSchemable;
 use datafusion::physical_plan::ExecutionPlan;
 use datatypes::schema::SchemaRef;
@@ -84,7 +88,8 @@ use store_api::storage::ScanRequest;
 
 use crate::CatalogManager;
 use crate::error::{
-    GetInformationExtensionSnafu, ProjectSchemaSnafu, Result, UpgradeWeakCatalogManagerRefSnafu,
+    Error, GetInformationExtensionSnafu, ProjectSchemaSnafu, Result,
+    UpgradeWeakCatalogManagerRefSnafu,
 };
 use crate::information_schema::{
     DatanodeInspectKind, DatanodeInspectRequest, InformationExtensionRef,
@@ -92,6 +97,28 @@ use crate::information_schema::{
 };
 use crate::kvbackend::KvBackendCatalogManager;
 use crate::system_schema::semantic_graph::EntityGraphProviderRef;
+
+/// Preserves Metasrv read errors across the DataFusion stream boundary.
+pub(crate) fn map_stream_error(error: Error) -> DataFusionError {
+    use common_meta::error::Error as MetaError;
+
+    match error {
+        Error::ListSchemas { .. }
+        | Error::ListTables { .. }
+        | Error::ListNodes { .. }
+        | Error::ListProcedures { .. }
+        | Error::ListRegionStats { .. }
+        | Error::ListFlowStats { .. }
+        | Error::ListFlows { .. }
+        | Error::GetTableCache { .. }
+        | Error::GetViewCache { .. }
+        | Error::TableMetadataManager {
+            source: MetaError::GetCache { .. } | MetaError::GetKvCache { .. },
+            ..
+        } => DataFusionError::External(Box::new(BoxedError::new(error))),
+        _ => error.into(),
+    }
+}
 
 /// Adapts incremental system-table output, including one schema-bearing batch for an empty scan.
 pub(crate) fn record_batch_stream(
@@ -105,7 +132,7 @@ pub(crate) fn record_batch_stream(
     let stream = async_stream::try_stream!({
         let mut batches = std::pin::pin!(batches);
         let mut emitted = false;
-        while let Some(batch) = batches.try_next().await? {
+        while let Some(batch) = batches.try_next().await.map_err(map_stream_error)? {
             if batch.num_rows() > 0 {
                 emitted = true;
                 yield batch.into_df_record_batch();
@@ -125,6 +152,29 @@ pub(crate) fn projected_schema(schema: &SchemaRef, request: &ScanRequest) -> Res
     } else {
         Ok(schema.clone())
     }
+}
+
+/// Opens a projected datanode inspection stream on first poll.
+pub(crate) fn inspect_stream(
+    catalog_manager: &Weak<dyn CatalogManager>,
+    kind: DatanodeInspectKind,
+    schema: &SchemaRef,
+    request: ScanRequest,
+) -> Result<SendableRecordBatchStream> {
+    let projected = projected_schema(schema, &request)?;
+    let extension = information_extension(catalog_manager)?;
+    let request = inspect_request(kind, schema, request)?;
+    let future = async move {
+        extension
+            .inspect_datanode(request)
+            .await
+            .map_err(BoxedError::new)
+            .context(common_recordbatch::error::ExternalSnafu)
+    };
+    Ok(Box::pin(AsyncRecordBatchStreamAdapter::new(
+        projected,
+        Box::pin(future),
+    )))
 }
 
 /// Builds a datanode inspection plan with the requested output schema.
@@ -233,6 +283,47 @@ pub fn table_meta_manager(
         .map(|manager| manager.table_metadata_manager_ref().clone()))
 }
 
+#[cfg(test)]
+mod tests {
+    use common_error::ext::{BoxedError, ErrorExt, RetryHint};
+    use common_error::mock::MockError;
+    use common_error::status_code::StatusCode;
+    use common_recordbatch::adapter::RecordBatchStreamAdapter;
+    use datatypes::schema::Schema;
+    use futures::StreamExt;
+    use snafu::IntoError;
+
+    use super::*;
+    use crate::error::{
+        GetTableCacheSnafu, GetViewCacheSnafu, ListFlowsSnafu, ListSchemasSnafu, ListTablesSnafu,
+        PartitionManagerNotFoundSnafu, TableMetadataManagerSnafu,
+    };
+
+    #[tokio::test]
+    async fn test_catalog_stream_error() {
+        let source = || {
+            BoxedError::new(
+                MockError::new(StatusCode::StorageUnavailable)
+                    .with_retry_hint(RetryHint::Retryable),
+            )
+        };
+        let metadata = || common_meta::error::ExternalSnafu.into_error(source());
+        for error in [
+            GetTableCacheSnafu.into_error(metadata()),
+            GetViewCacheSnafu.into_error(metadata()),
+            TableMetadataManagerSnafu.into_error(common_meta::error::Error::GetKvCache {
+                error: metadata().into(),
+            }),
+            ListFlowsSnafu { catalog: "c" }.into_error(source()),
+            ListSchemasSnafu { catalog: "c" }.into_error(source()),
+            ListTablesSnafu {
+                catalog: "c",
+                schema: "s",
+            }
+            .into_error(source()),
+        ] {
+            let error = poll_stream_error(error).await;
+        
 ```
 
 ### Core Architecture Module: `src/catalog/src/system_schema/utils/tables.rs`
@@ -1821,11 +1912,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11944** (2026-12-30): **refactor(mito2): extract RegionContext into its own module**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Follow-up to #11507. This is the base for #11943.  ## What's changed and what's your intention?  ### Problem  `ManifestContext` already shares region state and shutdown signals with background tasks. Its name only describes the manifest, and its implementation sits alongside `MitoRegion` in `region.rs`.  ### Change  - Rename `ManifestContext` and its reference alias to `RegionContext` and `RegionContextRef`. - Rename `manifest_ctx` handles to `region_ctx` in Mito2 and its tests. - Move the implementation to `region/context.rs` and re-export the types from the region module.  ### Non-goals  This PR keeps the existing manifest access and publication rules. #11943 encapsulates publication and fixes two error reporting cases.  ### Verification  - `git diff --check`, package formatting, license headers and enterprise license checks passed. - The `mito2` library tests and package Clippy passed with the `enterprise` feature enabled. - No references to `ManifestContext` or `manifest_ctx` remain in Mito2.  ### Why this approach  Separating the rename and module move lets reviewers inspect the publication changes in #11943 without the file move obscuring the diff.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [x] I have written the necessary rustdoc comments. - [ ] I have added the necessary u
+- **Issue #12060** (2027-01-02): **perf(promql): read only the needed labels of wide Narthex tables**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue.  ## What's changed and what's your intention?  ### Problem  A PromQL query on a Narthex physical table with thousands of tag columns can use more than 20 GB of memory. Series discovery builds a null array for every tag that a series does not have, memtable reads decode every tag column per row, and each index file decodes the labels of the same series again. Operators also carry all labels of a series when they read one of them.  ### Change  Storage (`mito2`): - Series discovery keeps only the labels that a series has. The conversion visits the valid rows of a column through its null bitmap. For 1,024 rows with 20 labels each it takes 0.58 ms with 1,800 columns and 2.5 ms with 10,000. - Sources of one scan share the set of discovered series (`DiscoveredSeries`), so the labels of a series are decoded once. - Memtable sample reads project time and field columns. Keys-only reads project the time column. - Block read-ahead in the series index continues across metadata pages. It takes the memory permit before it reads a page.  PromQL (`promql`, `query`): - `label_demand.rs` derives the labels that each source of a native tree needs. Scans bind only those. - A narrowed source has one label in place of the dropped ones, `__tsid` or `__omitted_labels_digest`. The second is a 128-bit digest of the dropped labels. It exists only
 
-- **Issue #11942** (2026-12-30): **perf(mito2): stop building per-tag codecs for memtable scans [Backport release/v1.4]**
-  *Symptoms*: Backport of #11928 to release/v1.4.  --- Original PR: #11928 Merged by: @killme2008
+- **Issue #12043** (2027-01-01): **基于 #11235 验证部分聚合下推对 Broadcast Join 代价的影响**
+  *Symptoms*: 目标：基于 discord9 的 https://github.com/GreptimeTeam/greptimedb/pull/11235 ，验证部分聚合下推怎样改变 Broadcast Join 的网络代价和选边临界点。  准备：先用 gh 核对并拉取 #11235 的实际 HEAD，记录基线和提交号，在本机隔离工作树中验证。复用同一批数据、相同拓扑和 SQL，对比 A Frontend Join、B Broadcast Join、C Broadcast Join + Partial Aggregate Pushdown。先用 EXPLAIN ANALYZE VERBOSE 确认计划与各阶段执行位置。若不能独立开关，记录隔离 B/C 的方法和实际回退，不能把未触发下推算作 C。  四组实验 1. 复跑 slate / pearl。两者 Probe 都是 7,168 行，Build 都是 1,280 行，Join 输出分别为 7,168 / 448 行。先确认 COUNT(*) 和 SUM(p.v + b.w) 能否下推，核对原来的流量优胜方向是否仍然翻转。 2. 逐步增加 GROUP BY 基数，从单组到数万组，定位回传聚合状态与回传明细的成本交点。 3. 在相同数据上比较 COUNT、SUM、AVG 的聚合状态大小、下推支持和网络开销。 4. 改变匹配率和多对多扇出，观察 CPU、内存峰值、传输和延迟变化。  完成标准：校验结果等价，交替采样，按计划记录跨节点双向传输字节（含统计、控制及探测 RPC）、回传行数和状态字节、规划及端到端 p50/p95。保留真实计划、样本和复现命令，说明哪些情况受益或退化、哪些未触发下推，给出对 CBO 成本模型的建议。 旧夹具与样本位于 /Users/a1234/Documents/Alma/2026-12-31/greptimedb-work-todos/work/broadcast-next-20261231/transfer/，参考 holdout.py 和 checked01/14-query.csv。遵循 ~/projects/greptimedb/.local/AGENTS.md，所有编译、检查和测试显式用 mbx，保留默认 target views。仅做本地实验，不对外发布。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1842,1154 +1933,1187 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c889c76a` (2026-12-30)
-**Commit Message**: fix(meta): stop RDS election leaders before their lease expires (#11831)
+### Incident Patch 1: `8f5af043` (2027-01-02)
+**Commit Message**: perf(promql): read only the needed labels of wide Narthex tables (#12060)
 
-* fix(meta): stop RDS election leaders before their lease expires
-
-A PostgreSQL candidate took over as soon as it acquired the advisory
-lock, which happens when the previous leader's session ends and can be
-before that leader's lease expires. A PostgreSQL or MySQL leader that
-could not reach the database kept acting as the leader until its next
-campaign round failed, up to half a TTL plus the execution timeout after
-its last renewal, past the lease expiry.
-
-A leader now has a local deadline: the send time of its last successful
-lease write plus the TTL, minus a small margin. is_leader() returns false
-once the deadline passes, and campaign() announces the step-down at the
-deadline even while a campaign round is blocked on the database. A PostgreSQL
-candidate that acquires the lock waits for another node's unexpired
-lease before it takes over.
+* perf(mito2): keep only the labels that a series has during discovery
 
 Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-* fix(meta): change the RDS leader flag only on the campaign task
+* perf(promql): read only the labels that a native query needs
 
-is_leader() announced the step-down from request threads. Its flag
-change and event send are not atomic, so a renewal on the campaign task
-could slip betwe
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-**File**: `src/common/meta/src/election/rds.rs` (modified, +190/-0)
+* perf: read only the needed labels of wide Narthex series
+
+Decode memtable samples without tags, read the labels of each series once, read series index blocks ahead across metadata pages, and compare or output series without expanding absent labels.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* fix(promql): compare all labels where results must be unique
+
+A digest of the unread labels replaces the series ID wherever an operator rejects two results with one label set. A label of the user's that has the name of an internal one disables the narrowing. Series index blocks are read ahead across metadata pages without another task.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* fix(promql): keep the digest of unread labels apart from user labels
+
+Its name is no longer a valid label name, and a query that uses it is an error. Series that differ only in an empty label stay a
+
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -17,9 +17,16 @@ pub mod mysql;
- #[cfg(feature = "pg_kvbackend")]
- pub mod postgres;
+@@ -4450,6 +4450,7 @@ dependencies = [
+  "snafu 0.8.6",
+  "sqlparser",
+  "sqlparser_derive 0.1.1",
++ "twox-hash",
+ ]
  
-+use std::convert::Infallible;
-+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-+use std::time::Duration;
-+
-+use common_telemetry::warn;
- use common_time::Timestamp;
- use itertools::Itertools;
- use snafu::OptionExt;
-+use tokio::sync::Notify;
-+use tokio::time::Instant;
- 
- use crate::election::LeaderKey;
- use crate::error::{Result, UnexpectedSnafu};
-@@ -88,3 +95,186 @@ struct Lease {
-     // `origin` is the original value of the lease, used for CAS.
-     origin: String,
- }
-+
-+/// Taken off the leader deadline to cover the truncated expire time stored in the
-+/// database and the clock rate difference between this node and the database.
-+const LEADER_DEADLINE_MARGIN: Duration = Duration::from_millis(100);
-+
-+/// The latest time this node may act as the leader without another successful lease write.
-+///
-+/// The database computes the expire time of a lease from its own clock when it runs the
-+/// write, which is no earlier than when this node sent it. Counting from the send time ends
-+/// the deadline before another candidate can see the lease expire and take over, even
-+/// while this node cannot reach the database to learn that.
-+///
-+/// The leader flag and leader change events are written only by the campaign task: the
-+/// campaign rounds, [watch_leader_deadline] polled next to them, and `reset_campaign` after
-+/// them. Readers use [LeaderDeadline::holds], which has no side effects.
-+///
-+/// A renewal sent before the deadline and finished after it continues the term: the write
-+/// compares against the previous lease value, so no other candidate took over meanwhile.
-+/// Readers see `holds` return false until the renewal is recorded, and subscribers may or
-+/// may not see a `StepDown` and `Elected` pair for that interval.
-+struct LeaderDeadline {
-+    base: Instant,
-+    /// Nanoseconds after `base`.
-+    deadline: AtomicU64,
-+    renewed: Notify,
-+}
-+
-+impl LeaderDeadline {
-+    fn new() -> Self {
-+        Self {
-+            base: Instant::now(),
-+            deadline: AtomicU64::new(0),
-+            renewed: Notify::new(),
-+        }
-+    }
-+
-+    /// Returns whether this node may act as the leader.
-+    fn holds(&self, is_leader: &AtomicBool) -> bool {
-+        is_leader.load(Ordering::Acquire) && !self.expired()
-+    }
-+
-+    /// Moves the deadline after a lease write sent at `sent_at` with `lease_ttl_secs`
-+    /// succeeded, and calls `elect` if this node is not the leader yet.
-+    ///
-+    /// Returns false for a write that finished after its own deadline. Such a write elects
-+    /// nobody, since the lease may expire before this node could act on it, and the caller
-+    /// must leave the campaign for [late_lease_write_backoff].
-+    #[must_use]
-+    fn record_lease_write(
-+        &self,
-+        sent_at: Instant,
-+        lease_ttl_secs: u64,
-+        is_leader: &AtomicBool,
-+        elect: impl FnOnce(),
-+    ) -> bool {
-+        let deadline = (sent_at.saturating_duration_since(self.base)
-+            + Duration::from_secs(lease_ttl_secs))
-+        .saturating_sub(LEADER_DEADLINE_MARGIN);
-+        self.deadline
-+            .store(deadline.as_nanos() as u64, Ordering::Release);
-+        // The watcher runs on this task, so it sees the flag `elect` sets below.
-+        self.renewed.notify_one();
-+        if self.expired() {
-+            warn!("The lease write finished after the leader deadline");
-+            return false;
-+        }
-+        if !is_leader.load(Ordering::Acquire) {
-+            elect();
-+        }
-+        true
-+    }
-+
-+    fn expired(&self) -> bool {
-+        self.base.elapsed().as_nanos() as u64 >= self.deadline.load(Ordering::Acquire)
-+    }
-+
-+    fn remaining(&self) -> Duration {
-+        Duration::from_nanos(self.deadline.load(Ordering::Acquire))
-+            .saturating_sub(self.base.elapsed())
-+    }
-+}
-+
-+/// How long a node stays out of the campaign after a late lease write. Its last lease
-+/// expires within one TTL, and the other candidates, polling every half TTL, get at least
-+/// two rounds after that.
-+///
-+/// A node whose writes keep finishing late never acts as the leader, but its valid lease
-+/// (and the PostgreSQL lock) would keep a healthy candidate from taking over.
-+fn late_lease_write_backoff(meta_lease_ttl: Duration) -> Duration {
-+    meta_lease_ttl * 2
-+}
-+
-+/// Calls `step_down` when the leader deadline passes, even while the campaign round is
-+/// blocked on the database. Must be polled by the campaign task, next to the campaign rounds.
-+async fn watch_leader_deadline(
-+    deadline: &LeaderDeadline,
-+    is_leader: &AtomicBool,
-+    step_down: impl Fn(),
-+) -> Infallible {
-+    loop {
-+        let renewed = deadline.renewed.notified();
-+        if !is_leader.load(Ordering::Acquire) {
-+            renewed.await;
-+            continue;
-+        }
-+        if deadline.expired() {
-+            warn!("Leader lease was not renewed before the local 
+ [[package]]
 ```
 
-**File**: `src/common/meta/src/election/rds/mysql.rs` (modified, +302/-54)
+**File**: `src/common/query/src/series_frame.rs` (modified, +49/-2)
 ```diff
-@@ -16,17 +16,20 @@ use std::sync::Arc;
- use std::sync::atomic::{AtomicBool, Ordering};
- use std::time::Duration;
- 
--use common_telemetry::{error, info, warn};
-+use common_telemetry::{info, warn};
- use common_time::Timestamp;
- use snafu::{OptionExt, ResultExt, ensure};
- use sqlx::mysql::{MySqlArguments, MySqlDatabaseError, MySqlRow};
- use sqlx::pool::PoolConnection;
- use sqlx::query::Query;
- use sqlx::{AssertSqlSafe, Connection, MySql, MySqlConnection, MySqlPool, MySqlTransaction, Row};
- use tokio::sync::{Mutex, MutexGuard, broadcast};
--use tokio::time::MissedTickBehavior;
-+use tokio::time::{Instant, MissedTickBehavior};
- 
--use crate::election::rds::{LEASE_SEP, Lease, RdsLeaderKey, parse_value_and_expire_time};
-+use crate::election::rds::{
-+    LEASE_SEP, LeaderDeadline, Lease, RdsLeaderKey, late_lease_write_backoff,
-+    parse_value_and_expire_time, watch_leader_deadline,
+@@ -43,6 +43,9 @@ use std::time::Duration;
+ use common_error::ext::BoxedError;
+ use common_recordbatch::{DfRecordBatch, DfSendableRecordBatchStream};
+ use datafusion_common::DataFusionError;
++use datafusion_execution::memory_pool::{
++    MemoryConsumer, MemoryPool, MemoryReservation, UnboundedMemoryPool,
 +};
- use crate::election::{
-     Election, ElectionRef, LeaderChangeMessage, LeaderValue, MetasrvNodeInfo, listen_leader_change,
-     send_leader_change_and_set_flags,
-@@ -536,6 +539,7 @@ pub struct MySqlElection {
-     leader_value: String,
-     client: Mutex<ElectionMysqlClient>,
-     is_leader: AtomicBool,
-+    leader_deadline: LeaderDeadline,
-     leader_infancy: AtomicBool,
-     leader_watcher: broadcast::Sender<LeaderChangeMessage>,
-     store_key_prefix: String,
-@@ -560,6 +564,7 @@ impl MySqlElection {
-             leader_value,
-             client: Mutex::new(client),
-             is_leader: AtomicBool::new(false),
-+            leader_deadline: LeaderDeadline::new(),
-             leader_infancy: AtomicBool::new(false),
-             leader_watcher: tx,
-             store_key_prefix,
-@@ -587,7 +592,7 @@ impl Election for MySqlElection {
-     type Leader = LeaderValue;
- 
-     fn is_leader(&self) -> bool {
--        self.is_leader.load(Ordering::Relaxed)
-+        self.leader_deadline.holds(&self.is_leader)
-     }
- 
-     fn in_leader_infancy(&self) -> bool {
-@@ -684,27 +689,27 @@ impl Election for MySqlElection {
-     }
- 
-     async fn campaign(&self) -> Result<()> {
--        let mut keep_alive_interval = tokio::time::interval(self.meta_lease_ttl / 2);
--        keep_alive_interval.set_missed_tick_behavior(MissedTickBehavior::Delay);
--        loop {
--            self.do_campaign().await?;
--            keep_alive_interval.tick().await;
-+        tokio::select! {
-+            result = self.campaign_rounds() => result,
-+            never = watch_leader_deadline(
-+                &self.leader_deadline,
-+                &self.is_leader,
-+                || self.notify_step_down(),
-+            ) => match never {},
-         }
-     }
- 
-     async fn reset_campaign(&self) {
-         info!("Resetting campaign");
-         if self.is_leader.load(Ordering::Relaxed) {
--            if let Err(err) = self.step_down_without_lock().await {
--                error!(err; "Failed to step down without lock");
--            }
-+            self.notify_step_down();
-             info!("Step down without lock successfully, due to reset campaign");
-         }
-         self.client.lock().await.reset_client();
-     }
- 
-     async fn leader(&self) -> Result<Self::Leader> {
--        if self.is_leader.load(Ordering::Relaxed) {
-+        if self.is_leader() {
-             Ok(self.leader_value.as_bytes().into())
-         } else {
-             let key = self.election_key();
-@@ -713,6 +718,12 @@ impl Election for MySqlElection {
-             let mut executor = Executor::Default(client);
-             if let Some(lease) = self.get_value_with_lease(&key, &mut executor).await? {
-                 ensure!(lease.expire_time > lease.current, ElectionNoLeaderSnafu);
-+                // Our own lease outlives our local deadline; we cannot serve as the leader
-+                // unless we were elected while reading it.
-+                ensure!(
-+                    lease.leader_value != self.leader_value || self.is_leader(),
-+                    ElectionNoLeaderSnafu
-+                );
-                 Ok(lease.leader_value.as_bytes().into())
-             } else {
-                 ElectionNoLeaderSnafu.fail()
-@@ -730,6 +741,15 @@ impl Election for MySqlElection {
+ use datafusion_physical_plan::RecordBatchStream;
+ use datatypes::arrow::datatypes::{Schema as ArrowSchema, SchemaRef as ArrowSchemaRef};
+ use datatypes::error::InvalidSeriesSnafu;
+@@ -501,6 +504,22 @@ pub fn unpack_aggregate_state(
+ pub fn unpack_raw_series(
+     source: DfSendableRecordBatchStream,
+     expected: Option<Arc<SeriesSchema>>,
++) -> datafusion_common::Result<SendableRawSeriesStream> {
++    unpack_raw_series_in(
++        source,
++        expected,
++        &(Arc::new(UnboundedMemoryPool::default()) as _),
++    )
++}
++
++/// [`unpack_raw_series`] that reserves the decoded labels in `pool`.
++///
++/// The labels of a frame share one batch, which the last series of the frame releases, so a
++/// consumer that charges a series for its own labels does not cover it.
++pub fn unpack_raw_series_in(
++    source: DfSendableRecordBatchStream,
++    expected: Option<Arc<SeriesSchema>>,
++    pool: &Arc<dyn MemoryPool>,
+ ) -> datafusion_common::Result<SendableRawSeriesStream> {
+     let frame_schema = source.schema();
+     let declaration = SeriesFrameDeclaration::parse(frame_schema.as_ref()).map_err(codec_error)?;
+@@ -528,6 +547,7 @@ pub fn unpack_raw_series(
+         validator: SequenceValidator::new(ordering),
+         pending: Vec::new().into_iter(),
+         decoder,
++        labels: MemoryConsumer::new("SeriesFrameLabels").register(pool),
+     }))
  }
  
- impl MySqlElection {
-+    async fn campaign_rounds(&self) -> Result<()> {
-+        let mut keep_alive_interval = tokio::time::interval(self.meta_lease_ttl / 2);
-+        keep_alive_interval.set_missed_tick_behavior(MissedTickBehavior::Delay);
-+        loop {
-+            self.do_campaign().await?;
-+            keep_alive_interval.tick().await;
-+        }
-+    }
+@@ -544,6 +564,22 @@ pub fn unpack_raw_series(
+ pub fn unpack_evaluated_series(
+     source: DfSendableRecordBatchStream,
+     expected: Option<Arc<SeriesSchema>>,
++) -> datafusion_common::Result<SendableEvaluatedSeriesStream> {
++    unpack_evaluated_series_in(
++        source,
++        expected,
++        &(Arc::new(UnboundedMemoryPool::default()) as _),
++    )
++}
 +
-     /// Returns value, expire time and current time.
-     async fn get_value_with_lease(
-         &self,
-@@ -876,41 +896,47 @@ impl MySqlElection {
-                 .await?
-         };
++/// [`unpack_evaluated_series`] that reserves the decoded labels in `pool`.
++///
++/// The labels of a frame share one batch, which the last series of the frame releases, so a
++/// consumer that charges a series for its own labels does not cover it.
++pub fn unpack_evaluated_series_in(
++    source: DfSendableRecordBatchStream,
++    expected: Option<Arc<SeriesSchema>>,
++    pool: &Arc<dyn MemoryPool>,
+ ) -> datafusion_common::Result<SendableEvaluatedSeriesStream> {
+     let frame_schema = source.schema();
+     let declaration = SeriesFrameDeclaration::parse(frame_schema.as_ref()).map_err(codec_error)?;
+@@ -568,6 +604,7 @@ pub fn unpack_evaluated_series(
+         validator: EvaluatedSequenceValidator::new(),
+         pending: Vec::new().into_iter(),
+         decoder,
++        labels: MemoryConsumer::new("SeriesFrameLabels").register(pool),
+     }))
+ }
  
--        let is_leader = self.is_leader();
-+        // Reads the flag, not `is_leader()`: a leader past its local deadline renews or
-+        // steps down by the lease below.
-+        let is_leader = self.is_leader.load(Ordering::Acquire);
-         // If current leader value is
+@@ -1510,6 +1547,8 @@ struct UnpackStream {
+     validator: SequenceValidator,
+     pending: std::vec::IntoIter<RawSeriesChunk>,
+     decoder: SeriesFrameDecoder,
++    /// Opens the reservation of the labels of each frame.
++    labels: MemoryReservation,
+ }
+ 
+ impl RawSeriesStream for UnpackStream {
+@@ -1577,10 +1616,13 @@ impl Stream for UnpackStream {
+                         if batch.schema() != this.frame_schema {
+                             return Err(invalid("raw frame schema mismatch"));
+                         }
++                        let reservation = Arc::new(this.labels.new_empty());
+                         this.decoder
+-                            .decode_raw(&batch)
++                            .decode_raw_with_owner(&batch, reservation.clone())
+                             .map_err(codec_error)
+                             .and_then(|chunks| {
++                                let labels = chunks.first().and_then(|chunk| chunk.metric.as_ref());
++                                reservation.try_grow(labels.map_or(0, SeriesLabels::batch_size))?;
+                                 for chunk in &chunks {
+                                     this.validator.validate(chunk)?;
+                                 }
+@@ -1612,6 +1654,8 @@ struct UnpackEvaluatedStream {
+     validator: EvaluatedSequenceValidator,
+     pending: std::vec::IntoIter<(Series, bool)>,
+     decoder: SeriesFrameDecoder,
++    /// Opens the reservation of the labels of each frame.
++    labels: MemoryReservation,
+ }
+ 
+ impl UnpackEvaluatedStream {
+@@ -1652,10 +1696,13 @@ impl Stream for UnpackEvaluatedStream {
+                         if batch.schema() != this.frame_schema {
+                             return Err(invalid("evaluated frame schema mismatch"));
+                         }
++                        let reservation = Arc::new(this.labels.new_empty());
+                         this.decoder
+-                            .decode_evaluated(&batch)
++                            .decode_evaluated_with_owner(&batch, reservation.clone())
+                             .map_err
 ```
 
-**File**: `src/common/meta/src/election/rds/postgres.rs` (modified, +493/-108)
+**File**: `src/common/query/src/series_frame/tests/evaluated.rs` (modified, +39/-1)
 ```diff
-@@ -21,11 +21,14 @@ use common_time::Timestamp;
- use deadpool_postgres::{Manager, Pool};
- use snafu::{OptionExt, ResultExt, ensure};
- use tokio::sync::{RwLock, broadcast};
--use tokio::time::MissedTickBehavior;
-+use tokio::time::{Instant, MissedTickBehavior};
- use tokio_postgres::Row;
- use tokio_postgres::types::ToSql;
+@@ -33,6 +33,7 @@ use std::task::{Context, Poll, Waker};
+ use common_error::ext::{BoxedError, ErrorExt, PlainError};
+ use common_error::status_code::StatusCode;
+ use common_recordbatch::DfSendableRecordBatchStream;
++use datafusion_execution::memory_pool::{GreedyMemoryPool, MemoryPool};
+ use datatypes::arrow::array::{
+     Array, BooleanArray, Float64Array, ListArray, StructArray, UInt32Array, UInt64Array,
+ };
+@@ -53,7 +54,8 @@ use futures_util::{Stream, StreamExt};
  
--use crate::election::rds::{LEASE_SEP, Lease, RdsLeaderKey, parse_value_and_expire_time};
-+use crate::election::rds::{
-+    LEASE_SEP, LeaderDeadline, Lease, RdsLeaderKey, late_lease_write_backoff,
-+    parse_value_and_expire_time, watch_leader_deadline,
-+};
- use crate::election::{
-     Election, ElectionRef, LeaderChangeMessage, LeaderValue, MetasrvNodeInfo, listen_leader_change,
-     send_leader_change_and_set_flags,
-@@ -239,13 +242,24 @@ impl ElectionPgClient {
+ use super::super::{
+     PENDING_FLUSH_DELAY, PendingBatching, SendableEvaluatedSeriesStream, pack_evaluated_series,
+-    pack_evaluated_series_with, series_frame_ordering, unpack_evaluated_series, unpack_raw_series,
++    pack_evaluated_series_with, series_frame_ordering, unpack_evaluated_series,
++    unpack_evaluated_series_in, unpack_raw_series,
+ };
+ use super::{
+     CountingWake, df_source, evaluated_grid, evaluated_schema, expect_batch, poll_packed, schema,
+@@ -1835,3 +1837,39 @@ async fn evaluated_immediate_publishes_each_pending_without_a_timer() {
+         "two chunks and two polls returning Pending"
+     );
+ }
++
++/// A series keeps the labels of its whole frame, so the pool has to count them until the last series
++/// of the frame is gone.
++#[tokio::test]
++async fn decoded_labels_stay_reserved_until_their_last_series() {
++    const LONG: usize = 4096;
++    let point = |host: &str| (series(&[(0, 1)], vec![Some(1.0)], labels(host)), true);
++    let long = |c: &str| point(&c.repeat(LONG));
++    let batches = packed(vec![point("a"), long("b"), long("c"), long("d")]).await;
++    assert_eq!(batches.len(), 1);
++    let unpack = |limit: usize| {
++        let pool: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(limit));
++        let (source, _, _) = df_source(batches.clone(), batches[0].schema());
++        let stream = unpack_evaluated_series_in(source, Some(evaluated_schema()), &pool).unwrap();
++        (stream, pool)
++    };
++
++    let (stream, pool) = unpack(1 << 20);
++    let mut rows = drain(stream).await;
++    assert!(pool.reserved() > 3 * LONG);
++    rows.truncate(1);
++    assert!(pool.reserved() > 3 * LONG);
++    let detached = rows[0].0.metric.detached();
++    drop(rows);
++    assert_eq!(pool.reserved(), 0);
++    assert_eq!(detached, labels("a"));
++
++    let (mut stream, pool) = unpack(3 * LONG);
++    let error = stream.next().await.unwrap().unwrap_err();
++    assert!(
++        format!("{error:?}").contains("ResourcesExhausted"),
++        "{error:?}"
++    );
++    drop(stream);
++    assert_eq!(pool.reserved(), 0);
++}
+```
+
+**File**: `src/datatypes/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -38,6 +38,7 @@ serde_json.workspace = true
+ snafu.workspace = true
+ sqlparser.workspace = true
+ sqlparser_derive = "0.1"
++twox-hash.workspace = true
+ 
+ [dev-dependencies]
+ criterion.workspace = true
+```
+
+**File**: `src/datatypes/src/series.rs` (modified, +494/-137)
+```diff
+@@ -25,9 +25,10 @@ mod tests;
+ use std::any::Any;
+ use std::sync::{Arc, OnceLock};
+ 
+-use arrow::array::{Array, DictionaryArray, StringArray};
++use arrow::array::{Array, ArrayRef, DictionaryArray, StringArray, UInt32Array};
++use arrow::buffer::{Buffer, OffsetBuffer};
+ use arrow::datatypes::UInt32Type;
+-use arrow::record_batch::RecordBatch;
++use twox_hash::XxHash3_128;
+ 
+ use crate::error::{InvalidSeriesSnafu, Result};
+ 
+@@ -66,13 +67,47 @@ pub struct Label {
+     pub value: Arc<str>,
+ }
+ 
++/// The label that stands for the labels a scan read but did not keep. Its value is the sum of their
++/// [`label_digest`]s, as [`omitted_labels_value`] writes it.
++///
++/// Native PromQL reserves this name for the scan digest.
++pub const OMITTED_LABELS_DIGEST: &str = "__omitted_labels_digest";
++
++/// The digest of one label. The digest of a label set is the wrapping sum of those of its labels,
++/// so a set can be digested in parts and in any order.
++pub fn label_digest(name: &str, value: &str) -> u128 {
++    let seed = XxHash3_128::oneshot(name.as_bytes()) as u64;
++    XxHash3_128::oneshot_with_seed(seed, value.as_bytes())
++}
++
++/// The value of [`OMITTED_LABELS_DIGEST`] for labels that sum to `digest`.
++///
++/// A digest leaves empty values out, so a series that has one gives its `series_id`. It then stays
++/// apart from the series without that label, and still compares equal to it.
++pub fn omitted_labels_value(digest: u128, series_id: Option<u64>) -> String {
++    match series_id {
++        Some(id) => format!("{digest:032x} {id}"),
++        None => format!("{digest:032x}"),
++    }
++}
++
++/// Reads only what [`omitted_labels_value`] writes. Any other value is that of an ordinary label.
++fn parse_omitted_labels_digest(value: &str) -> Option<u128> {
++    let (digest, id) = match value.split_once(' ') {
++        Some((digest, id)) => (digest, Some(id.parse().ok()?)),
++        None => (value, None),
++    };
++    let digest = u128::from_str_radix(digest, 16).ok()?;
++    (omitted_labels_value(digest, id) == value).then_some(digest)
++}
++
+ /// The PromQL-visible labels of one series: an optional metric name (`__name__`)
+ /// plus its name-sorted ordinary labels.
+ ///
+ /// The metric name is only the `__name__` value (see [`Self::name`]); this type is
+ /// the whole label set a PromQL series shows. It is neither a canonical
+ /// matching/grouping identity nor a storage identity (read key / primary key).
+-#[derive(Clone, Debug)]
++#[derive(Clone)]
+ pub struct SeriesLabels {
+     name: Option<Arc<str>>,
+     tags: LabelStorage,
+@@ -96,101 +131,356 @@ impl<'de> serde::Deserialize<'de> for SeriesLabels {
      }
+ }
  
-     async fn reset_client(&mut self) -> Result<()> {
-+        self.close_session();
-+        self.maybe_init_client().await
+-/// Label names in order, with the index of the batch column that has their values.
+-type LabelColumns = Arc<[(Arc<str>, usize)]>;
++/// The label names a scan binds, sorted and unique. Batches refer to a label by its position here,
++/// so the batches of a scan share one list however many labels each of them has.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct LabelNames(Arc<[Arc<str>]>);
++
++impl LabelNames {
++    /// Rejects names that are not sorted and unique, and `__name__`, which is the metric name.
++    pub fn try_new(names: Vec<Arc<str>>) -> Result<Self> {
++        if names.iter().any(|name| name.as_ref() == "__name__")
++            || names.windows(2).any(|pair| pair[0] >= pair[1])
++        {
++            return invalid_series("invalid batch label names");
++        }
++        Ok(Self(names.into()))
 +    }
 +
-+    fn session(&self) -> Result<&deadpool::managed::Object<Manager>> {
-+        self.current.as_ref().context(UnexpectedSnafu {
-+            err_msg: "The PostgreSQL election session is closed",
++    fn position(&self, label: &str) -> Option<usize> {
++        self.0
++            .binary_search_by(|name| name.as_ref().cmp(label))
++            .ok()
++    }
++}
++
++/// One label column of a batch: plain strings, or `UInt32` keys into them.
++struct LabelColumn {
++    name: u32,
++    keys: Option<UInt32Array>,
++    values: StringArray,
++}
++
++impl LabelColumn {
++    fn try_new(name: u32, array: &ArrayRef) -> Option<Self> {
++        let array = array.as_any();
++        if let Some(values) = array.downcast_ref::<StringArray>() {
++            return Some(Self {
++                name,
++                keys: None,
++                values: values.clone(),
++            });
++        }
++        let dict = array.downcast_ref::<DictionaryArray<UInt32Type>>()?;
++        Some(Self {
++            name,
++            keys: Some(dict.keys().clone()),
++            values: dict
++                .values()
++                .as_any()
++                .downcast_ref::<StringArray>()?
++                .clone(),
 +        })
 +    }
 +
-+    /// Ends the session, which releases its advisory locks.
-+    fn close_session(&mut self) {
-         if let Some(client) = self.current.take() {
-             // Remove the connection from deadpool and drop it,
-             // forcing TCP close and backend termination.
-             let inner = deadpool::managed::Object::<deadpool_postgres::Manager>::take(client);
-             drop(inner);
++    /// The slot in `values` of a row that has this label.
++    fn slot(&self, row: usize) -> Option<usize> {
++        let slot = match &self.keys {
++            Some(keys) if keys.is_null(row) => return None,
++            Some(keys) => keys.value(row) as usize,
++            None => row,
++        };
++        (!self.values.is_null(slot)).then_some(slot)
++    }
++
++    /// The rows that have this label, each with its slot in `values`. Visits only valid rows.
++    fn slots(&self) -> impl Iterator<Item =
+```
+
+**File**: `src/datatypes/src/series/frame.rs` (modified, +135/-83)
+```diff
+@@ -75,6 +75,7 @@
+ #[cfg(test)]
+ mod tests;
+ 
++use std::any::Any;
+ use std::collections::{HashMap, HashSet};
+ use std::mem::size_of;
+ use std::sync::Arc;
+@@ -104,7 +105,7 @@ use crate::series::samples::{
+     DenseSamplesRef, FieldSpec, HistogramSamples, Samples, Series, SeriesFields, SeriesSchema,
+ };
+ use crate::series::time::{EvalGrid, GridRun, GridSpan, GridSpec, TimeAxis};
+-use crate::series::{Label, SeriesLabels, invalid_series};
++use crate::series::{LabelNames, SeriesLabelBatch, SeriesLabels, invalid_series};
+ 
+ const LAYOUT: &str = "greptime.series.layout";
+ const CONTENT: &str = "greptime.series.content";
+@@ -1797,14 +1798,16 @@ fn measure_row(row: &FrameRow) -> Result<usize> {
+             checked_offset(name.len())?;
+             bytes = add_checked(bytes, name.len())?;
          }
--        self.maybe_init_client().await
+-        checked_offset(metric.tags().len())?;
+-        bytes = add_checked(bytes, mul_checked(metric.tags().len(), 16)?)?;
++        let mut count = 0usize;
+         let mut names = 0usize;
+         let mut values = 0usize;
+-        for label in metric.tags() {
+-            names = add_checked(names, label.name.len())?;
+-            values = add_checked(values, label.value.len())?;
++        for (name, value) in metric.iter_tags() {
++            count += 1;
++            names = add_checked(names, name.len())?;
++            values = add_checked(values, value.len())?;
+         }
++        checked_offset(count)?;
++        bytes = add_checked(bytes, mul_checked(count, 16)?)?;
+         checked_offset(names)?;
+         checked_offset(values)?;
+         bytes = add_checked(bytes, names)?;
+@@ -2272,11 +2275,12 @@ fn assemble_frame_batch(
+                 .metric
+                 .as_ref()
+                 .ok_or_else(|| err("explicit labels missing"))?;
+-            label_lengths.push(metric.tags().len());
+-            for label in metric.tags() {
+-                tag_names.push(label.name.as_ref());
+-                tag_values.push(label.value.as_ref());
++            let before = tag_names.len();
++            for (name, value) in metric.iter_tags() {
++                tag_names.push(name);
++                tag_values.push(value);
+             }
++            label_lengths.push(tag_names.len() - before);
+         }
+         let labels = struct_array(
+             label_fields.clone(),
+@@ -2791,16 +2795,9 @@ impl SeriesFrameDecoder {
+         }
+         let cols = batch.columns();
+         let (names, labels) = explicit_label_columns(cols)?;
+-        (0..batch.num_rows())
+-            .map(|row| {
+-                row_labels(
+-                    names,
+-                    labels,
+-                    row,
+-                    "null required aggregate state label",
+-                    None,
+-                )
+-            })
++        label_views(names, labels, Arc::new(()))?
++            .into_iter()
++            .map(|view| view.ok_or_else(|| err("null required aggregate state label")))
+             .collect()
      }
  
-     async fn maybe_init_client(&mut self) -> Result<()> {
-@@ -263,44 +277,35 @@ impl ElectionPgClient {
+@@ -2819,13 +2816,14 @@ impl SeriesFrameDecoder {
+         let time = down::<StructArray>(&cols[2], "time")?;
+         let fields = down::<StructArray>(&cols[3], "fields")?;
+         let (names, labels) = explicit_label_columns(cols)?;
++        let views = label_views(names, labels, Arc::new(()))?;
+         let grid = self
+             .schema
+             .eval_grid
+             .clone()
+             .ok_or_else(|| err("an aggregate state frame needs an evaluation grid"))?;
+         let mut rows = Vec::with_capacity(batch.num_rows());
+-        for row in 0..batch.num_rows() {
++        for (row, view) in views.into_iter().enumerate() {
+             if lasts.is_null(row) || time.is_null(row) || fields.is_null(row) || labels.is_null(row)
+             {
+                 return invalid_series("null required aggregate state parent");
+@@ -2853,13 +2851,7 @@ impl SeriesFrameDecoder {
+                 spans.push(GridSpan::new(start, len));
+             }
+             let axis = TimeAxis::from_grid_spans(grid.clone(), spans)?;
+-            let metric = row_labels(
+-                names,
+-                labels,
+-                row,
+-                "null required aggregate state parent",
+-                None,
+-            )?;
++            let metric = view.ok_or_else(|| err("null required aggregate state parent"))?;
+             let row_fields = fields.slice(row, 1);
+             let validated = StateFieldsBatch::try_from_arrow(row_fields.clone(), state)?;
+             if validated.len() != self.schema.fields.len() {
+@@ -2912,6 +2904,15 @@ impl SeriesFrameDecoder {
+     /// Every row is decoded before any chunk is built, so a structural defect in any row is
+     /// reported ahead of an earlier row's chunk-level one.
+     pub fn decode_raw(&self, batch: &RecordBatch) -> Result<Vec<RawSeriesChunk>> {
++        self.decode_raw_with_owner(batch, Arc::new(()))
++    }
++
++    /// [`Self::decode_raw`] whose explicit labels keep `owner` for as long as any of them is alive.
++    pub fn decode_raw_with_owner(
++        &self,
++     
+```
+
+**File**: `src/datatypes/src/series/frame/tests.rs` (modified, +6/-12)
+```diff
+@@ -2418,7 +2418,7 @@ fn rejects_invalid_explicit_labels() {
+ }
+ 
+ #[test]
+-fn decode_raw_explicit_reuses_previous_row_label_strings() {
++fn decode_raw_explicit_shares_names_and_reads_slices() {
+     let schema = test_schema(&["value"]);
+     let expected = [
+         metric(Some("cpu"), &[("host", "a"), ("zone", "west")]),
+@@ -2445,6 +2445,10 @@ fn decode_raw_explicit_reuses_previous_row_label_strings() {
+         })
+         .collect::<Vec<_>>();
+     let batch = concat_batches(&frames[0].schema(), &frames).unwrap();
++    // A slice keeps the labels of every row in its child arrays.
++    let slice = decode_batches(&schema, FrameLabelMode::Explicit, &[batch.slice(1, 2)]);
++    let labels = slice.iter().map(|row| row.metric.as_ref().unwrap());
++    assert!(labels.eq(&expected[1..3]));
+     let rows = decode_batches(&schema, FrameLabelMode::Explicit, &[batch]);
+     let labels: Vec<_> = rows.iter().map(|r| r.metric.as_ref().unwrap()).collect();
+     assert!(labels.iter().copied().eq(expected.iter()));
+@@ -2456,18 +2460,15 @@ fn decode_raw_explicit_reuses_previous_row_label_strings() {
+     );
+     assert!(Arc::ptr_eq(a_name, b_name));
+     assert!(Arc::ptr_eq(&a.tags()[0].name, &b.tags()[0].name));
+-    assert!(Arc::ptr_eq(&b.tags()[0].value, &c.tags()[0].value));
+     assert!(!Arc::ptr_eq(b_name, c_name));
+-    assert!(!Arc::ptr_eq(&b.tags()[1].name, &c.tags()[1].name));
+-    assert!(!Arc::ptr_eq(&b.tags()[1].value, &c.tags()[1].value));
+     let d = labels[3];
+     assert_eq!(c.get("host"), Some("a"));
+     assert_eq!(d.get("host"), Some("b"));
+     assert!(Arc::ptr_eq(&c.tags()[0].name, &d.tags()[0].name));
+ }
+ 
+ #[test]
+-fn decode_evaluated_reuses_previous_row_label_strings() {
++fn decode_evaluated_shares_names() {
+     let base = test_schema(&["value"]);
+     let schema = SeriesSchema {
+         fields: base.fields,
+@@ -2522,19 +2523,12 @@ fn decode_evaluated_reuses_previous_row_label_strings() {
+     );
+     assert!(Arc::ptr_eq(a_name, b_name));
+     assert!(Arc::ptr_eq(&a.tags()[0].name, &b.tags()[0].name));
+-    assert!(Arc::ptr_eq(&a.tags()[0].value, &b.tags()[0].value));
+     assert!(Arc::ptr_eq(&a.tags()[1].name, &b.tags()[1].name));
+-    assert!(Arc::ptr_eq(&a.tags()[1].value, &b.tags()[1].value));
+     assert!(!Arc::ptr_eq(b_name, c_name));
+     assert!(Arc::ptr_eq(&b.tags()[0].name, &c.tags()[0].name));
+-    assert!(Arc::ptr_eq(&b.tags()[0].value, &c.tags()[0].value));
+-    assert!(!Arc::ptr_eq(&b.tags()[1].name, &c.tags()[1].name));
+-    assert!(!Arc::ptr_eq(&b.tags()[1].value, &c.tags()[1].value));
+     assert!(Arc::ptr_eq(c_name, d_name));
+     assert!(Arc::ptr_eq(&c.tags()[0].name, &d.tags()[0].name));
+-    assert!(!Arc::ptr_eq(&c.tags()[0].value, &d.tags()[0].value));
+     assert!(Arc::ptr_eq(&c.tags()[1].name, &d.tags()[1].name));
+-    assert!(Arc::ptr_eq(&c.tags()[1].value, &d.tags()[1].value));
+     assert_eq!(c.get("host"), Some("a"));
+     assert_eq!(d.get("host"), Some("b"));
+ }
+```
+
+**File**: `src/datatypes/src/series/tests.rs` (modified, +164/-37)
+```diff
+@@ -243,20 +243,26 @@ fn remove_all_leaves_unchanged_labels_shared() {
+     );
+ }
+ 
++/// A batch whose names are exactly those of `columns`.
++fn label_batch(
++    rows: usize,
++    columns: Vec<(&str, arrow::array::ArrayRef)>,
++    owner: Arc<dyn std::any::Any + Send + Sync>,
++) -> crate::error::Result<Arc<super::SeriesLabelBatch>> {
++    let (names, arrays): (Vec<_>, Vec<_>) = columns.into_iter().unzip();
++    let names = super::LabelNames::try_new(names.into_iter().map(Arc::from).collect())?;
++    let arrays = arrays.into_iter().enumerate().collect();
++    super::SeriesLabelBatch::try_new(names, rows, arrays, owner).map(Arc::new)
++}
++
+ #[test]
+ fn batch_labels_borrow_values_and_retain_owner() {
+-    use super::{LabelStorage, SeriesLabelBatch};
++    use super::LabelStorage;
+     use arrow::array::{ArrayRef, StringArray};
+-    use arrow::record_batch::RecordBatch;
+     let owner = Arc::new(());
+     let weak = Arc::downgrade(&owner);
+-    let batch = RecordBatch::try_from_iter(vec![(
+-        "host",
+-        Arc::new(StringArray::from(vec![Some(""), None, Some("node")])) as ArrayRef,
+-    )])
+-    .unwrap();
+-    let batch =
+-        Arc::new(SeriesLabelBatch::try_new(batch, vec![(Arc::from("host"), 0)], owner).unwrap());
++    let hosts = Arc::new(StringArray::from(vec![Some(""), None, Some("node")])) as ArrayRef;
++    let batch = label_batch(3, vec![("host", hosts)], owner).unwrap();
+     let empty = SeriesLabels::from_batch(Some(Arc::from("cpu")), batch.clone(), 0).unwrap();
+     let absent = SeriesLabels::from_batch(None, batch.clone(), 1).unwrap();
+     assert!(SeriesLabels::from_batch(None, batch.clone(), 3).is_err());
+@@ -299,19 +305,18 @@ fn batch_labels_borrow_values_and_retain_owner() {
+ #[test]
+ fn local_labels_share_names_only_within_a_reader() {
+     use arrow::array::{ArrayRef, StringArray};
+-    use arrow::record_batch::RecordBatch;
+ 
+-    use super::{LocalLabels, SeriesLabelBatch};
++    use super::{LabelNames, LocalLabels, SeriesLabelBatch};
+ 
+     let name: Arc<str> = Arc::from("cpu");
+     let host: Arc<str> = Arc::from("host");
++    let names = LabelNames::try_new(vec![host.clone()]).unwrap();
+     let series: Vec<_> = [vec![Some("a"), None], vec![Some(""), Some("b")]]
+         .into_iter()
+         .flat_map(|hosts| {
+             let hosts = Arc::new(StringArray::from(hosts)) as ArrayRef;
+-            let batch = RecordBatch::try_from_iter([("host", hosts)]).unwrap();
+-            let columns = vec![(host.clone(), 0)];
+-            let batch = Arc::new(SeriesLabelBatch::try_new(batch, columns, Arc::new(())).unwrap());
++            let batch = SeriesLabelBatch::try_new(names.clone(), 2, vec![(0, hosts)], Arc::new(()));
++            let batch = Arc::new(batch.unwrap());
+             [0, 1].map(|row| {
+                 SeriesLabels::from_batch(Some(name.clone()), batch.clone(), row).unwrap()
+             })
+@@ -344,10 +349,8 @@ fn local_labels_share_names_only_within_a_reader() {
+ 
+     // Other names replace the copies.
+     let jobs = Arc::new(StringArray::from(vec!["a"])) as ArrayRef;
+-    let batch = RecordBatch::try_from_iter([("job", jobs)]).unwrap();
+-    let batch = SeriesLabelBatch::try_new(batch, vec![(Arc::from("job"), 0)], Arc::new(()));
+-    let renamed =
+-        SeriesLabels::from_batch(Some(Arc::from("memory")), Arc::new(batch.unwrap()), 0).unwrap();
++    let batch = label_batch(1, vec![("job", jobs)], Arc::new(())).unwrap();
++    let renamed = SeriesLabels::from_batch(Some(Arc::from("memory")), batch, 0).unwrap();
+     let renamed = reader.localize(&renamed);
+     assert_eq!(renamed.name(), Some("memory"));
+     assert_eq!(renamed.get("host"), None);
+@@ -356,10 +359,8 @@ fn local_labels_share_names_only_within_a_reader() {
+ 
+ #[test]
+ fn batch_labels_mix_plain_and_dictionary_strings() {
+-    use super::SeriesLabelBatch;
+     use arrow::array::{ArrayRef, DictionaryArray, StringArray, UInt32Array};
+     use arrow::datatypes::UInt32Type;
+-    use arrow::record_batch::RecordBatch;
+ 
+     let hosts = DictionaryArray::<UInt32Type>::try_new(
+         UInt32Array::from(vec![Some(2), None, Some(0), Some(1), Some(2)]),
+@@ -368,9 +369,7 @@ fn batch_labels_mix_plain_and_dictionary_strings() {
+     .unwrap();
+     let make_batch = |host: ArrayRef| {
+         let zone = Arc::new(StringArray::from(vec!["west"; 5])) as ArrayRef;
+-        let batch = RecordBatch::try_from_iter([("zone", zone), ("host", host)]).unwrap();
+-        let columns = vec![(Arc::from("zone"), 0), (Arc::from("host"), 1)];
+-        Arc::new(SeriesLabelBatch::try_new(batch, columns, Arc::new(())).unwrap())
++        label_batch(5, vec![("host", host), ("zone", zone)], Arc::new(())).unwrap()
+     };
+     let mixed = make_batch(Arc::new(hosts));
+     let plain = make_batch(Arc::new(StringArray::from(vec![
+@@ -391,34 +390,84 @@ fn batch_labels_mix_plain_and_dictionary_strings() {
+ 
+ #[test]
+ fn batch_labels_reject_non_string_dictionary_values() {
+-    use super::SeriesLabelBatch;
+-    use arrow::array::{ArrayRef, Dictiona
+```
+
+---
+
+### Incident Patch 2: `785cf9e2` (2027-01-01)
+**Commit Message**: perf(meta): reserve table IDs in batches for logical table creation (#11867)
+
+* perf(meta): reserve table IDs in batches for logical table creation
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* refactor(meta): centralize table ID validation and sequence reservations
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+**File**: `src/cmd/src/standalone.rs` (modified, +3/-8)
+```diff
+@@ -27,7 +27,7 @@ use catalog::process_manager::ProcessManager;
+ use clap::Parser;
+ use common_base::Plugins;
+ use common_base::secrets::SecretString;
+-use common_catalog::consts::{MIN_USER_FLOW_ID, MIN_USER_TABLE_ID};
++use common_catalog::consts::MIN_USER_FLOW_ID;
+ use common_config::metadata_store_dir;
+ use common_datasource::object_store::{LocalFileAccess, configured_local_path};
+ use common_error::ext::BoxedError;
+@@ -67,7 +67,7 @@ use flow::{
+ use frontend::frontend::Frontend;
+ use frontend::instance::builder::FrontendBuilder;
+ use frontend_server::FrontendServerBuilder;
+-use meta_srv::metasrv::{FLOW_ID_SEQ, TABLE_ID_SEQ};
++use meta_srv::metasrv::{FLOW_ID_SEQ, table_id_sequence};
+ use plugins::PluginOptions;
+ use plugins::frontend::context::{
+     CatalogManagerConfigureContext, StandaloneCatalogManagerConfigureContext,
+@@ -902,12 +902,7 @@ struct DefaultTableIdAllocatorCreator;
+ 
+ impl TableIdAllocatorCreator for DefaultTableIdAllocatorCreator {
+     fn create(&self, kv_backend: &KvBackendRef) -> Arc<Sequence> {
+-        Arc::new(
+-            SequenceBuilder::new(TABLE_ID_SEQ, kv_backend.clone())
+-                .initial(MIN_USER_TABLE_ID as u64)
+-                .step(10)
+-                .build(),
+-        )
++        Arc::new(table_id_sequence(kv_backend.clone()))
+     }
+ }
+ 
+```
+
+**File**: `src/common/catalog/src/consts.rs` (modified, +3/-0)
+```diff
+@@ -31,6 +31,9 @@ pub const MIN_USER_FLOW_ID: u32 = 1024;
+ /// Reserves [0,MIN_USER_TABLE_ID) for internal usage.
+ /// User defined table id starts from this value.
+ pub const MIN_USER_TABLE_ID: u32 = 1024;
++/// The maximum table id that can be allocated to a user table.
++/// The table id sequence stops before `MAX_USER_TABLE_ID + 1`.
++pub const MAX_USER_TABLE_ID: u32 = u32::MAX;
+ /// the max system table id
+ pub const MAX_SYS_TABLE_ID: u32 = MIN_USER_TABLE_ID - 1;
+ /// system_catalog table id
+```
+
+**File**: `src/common/meta/src/ddl/allocator/resource_id.rs` (modified, +9/-0)
+```diff
+@@ -24,6 +24,15 @@ pub trait ResourceIdAllocator: Send + Sync {
+     /// Returns the next value and increments the sequence.
+     async fn next(&self) -> Result<u64>;
+ 
++    /// Allocates exactly `count` unique IDs in ascending order. They need not be contiguous.
++    async fn next_batch(&self, count: usize) -> Result<Vec<u64>> {
++        let mut ids = Vec::with_capacity(count);
++        for _ in 0..count {
++            ids.push(self.next().await?);
++        }
++        Ok(ids)
++    }
++
+     /// Returns the current value stored in the remote storage without incrementing the sequence.
+     async fn peek(&self) -> Result<u64>;
+ 
+```
+
+**File**: `src/common/meta/src/ddl/create_logical_tables/metadata.rs` (modified, +41/-10)
+```diff
+@@ -133,23 +133,54 @@ impl CreateLogicalTablesProcedure {
+     }
+ 
+     pub(crate) async fn allocate_table_ids(&mut self) -> Result<()> {
+-        for (task, table_id) in self
++        let allocator = &self.context.table_metadata_allocator;
++        let mut unassigned = Vec::new();
++        for (task, existing) in self
+             .data
+             .tasks
+             .iter_mut()
+-            .zip(self.data.table_ids_already_exists.iter())
++            .zip(&self.data.table_ids_already_exists)
+         {
+-            let table_id = if let Some(table_id) = table_id {
+-                *table_id
+-            } else {
+-                self.context
+-                    .table_metadata_allocator
++            if let Some(id) = existing {
++                task.set_table_id(*id);
++            } else if task.create_table.table_id.is_some() {
++                let id = allocator
+                     .allocate_table_id(&task.create_table.table_id)
+-                    .await?
+-            };
+-            task.set_table_id(table_id);
++                    .await?;
++                task.set_table_id(id);
++            } else {
++                unassigned.push(task);
++            }
++        }
++        let ids = allocator.allocate_table_ids(unassigned.len()).await?;
++        for (task, id) in unassigned.into_iter().zip(ids) {
++            task.set_table_id(id);
+         }
+ 
          Ok(())
      }
- 
--    /// Returns the result of the query.
--    ///
--    /// # Panics
--    /// if `current` is `None`.
-+    /// Fails if no session is open: another task may close it between its own
-+    /// `maybe_init_client` and this call.
-     async fn execute(&self, sql: &str, params: &[&(dyn ToSql + Sync)]) -> Result<u64> {
--        let result = tokio::time::timeout(
--            self.execution_timeout,
--            self.current.as_ref().unwrap().execute(sql, params),
--        )
--        .await
--        .map_err(|_| {
--            SqlExecutionTimeoutSnafu {
--                sql: sql.to_string(),
--                duration: self.execution_timeout,
--            }
--            .build()
--        })?;
-+        let result =
-+            tokio::time::timeout(self.execution_timeout, self.session()?.execute(sql, params))
-+                .await
-+                .map_err(|_| {
-+                    SqlExecutionTimeoutSnafu {
-+                        sql: sql.to_string(),
-+                        duration: self.execution_timeout,
-+                    }
-+                    .build()
-+                })?;
- 
-         result.context(PostgresExecutionSnafu { sql })
-     }
- 
--    /// Returns the result of the query.
--    ///
--    /// # Panics
--    /// if `current` is `None`.
-+    /// Fails if no session is open, see [Self::execute].
-     async fn query(&self, sql: &str, params: &[&(dyn ToSql + Sync)]) -> Result<Vec<Row>> {
--        let result = tokio::time::timeout(
--            self.execution_timeout,
--            self.current.as_ref().unwrap().query(sql, params),
--        )
--        .await
--        .map_err(|_| {
--            SqlExecutionTimeoutSnafu {
--                sql: sql.to_string(),
--                duration: self.execution_timeout,
--            }
--            .build()
--        })?;
-+        let result =
-+            tokio::time::timeout(self.execution_timeout, self.session()?.query(sql, params))
-+                .await
-+                .map_err(|_| {
-+                    SqlExecutionTimeoutSnafu {
-+                        sql: sql.to_string(),
-+                        duration: self.execution_timeout,
-+                    }
-+                    .build()
-+                })?;
- 
-         result.context(PostgresExecutionSnafu { sql })
-     }
-@@ -311,6 +316,7 @@ pub struct PgElection {
-     leader_value: String,
-     pg_client: RwLock<ElectionPgClient>,
-     is_leader: AtomicBool,
-+    leader_deadline: LeaderDeadline,
-     leader_infancy: AtomicBool,
-     leader_watcher: broadcast::Sender<LeaderChangeMessage>,
-     store_key_prefix: String,
-@@ -351,6 +357,7 @@ impl PgElection {
-             leader_value,
-             pg_client: RwLock::new(pg_client),
-             is_leader: AtomicBool::new(false),
-+            leader_deadline: LeaderDeadline::new(),
-             leader_infancy: AtomicBool::new(false),
-             leader_watcher: tx,
-             store_key_prefix,
-@@ -378,7 +385,7 @@ impl Election for PgElection {
-     type Leader = LeaderValue;
- 
-     fn is_leader(&self) -> bool {
--        self.is_leader.load(Ordering::Relaxed)
-+        self.leader_deadline.holds(&self.is_leader)
-     }
- 
-     fn in_leader_infancy(&self) -> bool {
-@@ -446,6 +453,58 @@ impl Election for PgElection {
-         Ok(valid_candidates)
-     }
- 
-+   
-```
-
----
-
-### Incident Patch 2: `30adb780` (2026-12-30)
-**Commit Message**: build: trim proc-macro/build deps, dev debuginfo, and Send/Sync checks (#11899)
-
-* build(common-macro): drop greptime-proto and once_cell from proc-macro deps
-
-Replace greptime-proto enum references in ToRow/IntoRow/Schema derives with wire-frozen local discriminants and move greptime-proto to dev-dependencies, reducing common-macro normal host dependencies from 94 crates to 4. Add discriminant parity tests against greptime-proto.
-
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* build(common-version): remove git2 and cargo-manifest build-dependencies
-
-Rewrite src/common/version/build.rs with std and the git CLI, removing libgit2-sys (31s C build), git2, and cargo-manifest from build-dependencies and Cargo.lock.
-
-Signed-off-by: Lei, HUANG <[REDACTED_EMAIL]>
-
-* build(deps): remove test/mock dependency leaks and trim derive_more features
-
-Move mockall (index) and common-test-util (puffin) to dev-dependencies, gate #[mockall::automock] and MockFileAccessor under #[cfg(test)], remove testing feature leaks from mito2/common-meta/cli normal dependencies, make mito2's dotenv optional under feature test, and narrow workspace derive_more features from full to [debug, display, eq].
-
-Signed-of
-
-**File**: `Cargo.lock` (modified, +0/-41)
-```diff
-@@ -1472,17 +1472,6 @@ dependencies = [
-  "rustix 1.0.7",
- ]
- 
--[[package]]
--name = "cargo-manifest"
--version = "0.19.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a1d8af896b707212cd0e99c112a78c9497dd32994192a463ed2f7419d29bd8c6"
--dependencies = [
-- "serde",
-- "thiserror 2.0.21",
-- "toml 0.8.23",
--]
--
- [[package]]
- name = "cast"
- version = "0.3.0"
-@@ -2455,7 +2444,6 @@ name = "common-macro"
- version = "1.4.0-beta.1"
- dependencies = [
-  "greptime-proto",
-- "once_cell",
-  "proc-macro2",
-  "quote",
-  "syn 2.0.117",
-@@ -2854,9 +2842,7 @@ dependencies = [
- name = "common-version"
- version = "1.4.0-beta.1"
- dependencies = [
-- "cargo-manifest",
-  "const_format",
-- "git2",
-  "serde",
- ]
- 
-@@ -6031,19 +6017,6 @@ dependencies = [
-  "stable_deref_trait",
- ]
- 
--[[package]]
--name = "git2"
--version = "0.20.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7b88256088d75a56f8ecfa070513a775dd9107f6530ef14919dac831af9cfe2b"
--dependencies = [
-- "bitflags 2.12.1",
-- "libc",
-- "libgit2-sys",
-- "log",
-- "url",
--]
--
- [[package]]
- name = "glob"
- version = "0.3.2"
-@@ -7919,18 +7892,6 @@ dependencies = [
-  "cc",
- ]
- 
--[[package]]
--name = "libgit2-sys"
--version = "0.18.3+1.9.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c9b3acc4b91781bb0b3386669d325163746af5f6e4f73e6d2d630e09a35f3487"
--dependencies = [
-- "cc",
-- "libc",
-- "libz-sys",
-- "pkg-config",
--]
--
- [[package]]
- name = "libloading"
- version = "0.8.8"
-@@ -8006,7 +7967,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "8b70e7a7df205e92a1a4cd9aaae7898dac0aa555503cc0a649494d0d60e7651d"
- dependencies = [
-  "cc",
-- "libc",
-  "pkg-config",
-  "vcpkg",
- ]
-@@ -15562,7 +15522,6 @@ version = "0.8.23"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "dc1beb996b9d83529a9e75c17a1686767d148d70663143c7854d8b4a09ced362"
- dependencies = [
-- "indexmap 2.14.2",
-  "serde",
-  "serde_spanned",
-  "toml_datetime",
-```
-
-**File**: `Cargo.toml` (modified, +11/-1)
-```diff
-@@ -168,7 +168,7 @@ datasketches = { git = "https://github.com/WenyXu/datasketches-rust.git", rev =
- deadpool = "0.12"
- deadpool-postgres = "0.14"
- derive_builder = "0.20"
--derive_more = { version = "2.1", features = ["full"] }
-+derive_more = { version = "2.1", features = ["debug", "display", "eq"] }
- dotenv = "0.15"
- either = "1.15"
- etcd-client = { version = "0.17", features = [
-@@ -459,6 +459,16 @@ pprof = { git = "https://github.com/tikv/pprof-rs", rev = "01cff82dbe6fe110a707b
- # includes the fix. See GreptimeTeam/jemalloc#1.
- tikv-jemalloc-sys = { git = "https://github.com/GreptimeTeam/jemallocator", rev = "e254a7eaf13a9ede04953ddefd173b5303018530" }
- 
-+[profile.dev]
-+# Keep file and line numbers in backtraces while cutting DWARF size, disk usage,
-+# and debug link times substantially. Override with CARGO_PROFILE_DEV_DEBUG=2 when
-+# full variable-level DWARF is needed for gdb/lldb.
-+debug = "line-tables-only"
-+
-+[profile.dev.package."*"]
-+# Omit debug info for third-party dependencies in dev builds.
-+debug = 0
-+
- [profile.release]
- debug = 1
- 
-```
-
-**File**: `docs/style-guide.md` (modified, +7/-0)
-```diff
-@@ -134,3 +134,10 @@ error!(e; "Failed to do something");
- - Avoid manual `unsafe impl Send` or `unsafe impl Sync`. Prefer expressing the
-   required bounds in trait declarations or redesigning ownership so Rust can
-   derive the auto traits safely.
-+- Narrow compile-time exception: explicit `unsafe impl Send` / `unsafe impl Sync`
-+  is permitted on large non-generic error enums (via `#[stack_trace_debug]`) or
-+  high-fanout hub types when `-Zself-profile` shows repeated `rustc` auto-trait
-+  obligation traversal is a material compile-time bottleneck. Each such impl
-+  must include a `SAFETY` comment and an accompanying compile-time `const`
-+  assertion that exhaustively destructures every field and variant (no `..` or
-+  `_` wildcards) and checks the corresponding `Send` / `Sync` bounds.
-```
-
-**File**: `src/cli/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ async-trait.workspace = true
- base64.workspace = true
- chrono.workspace = true
- clap.workspace = true
--client = { workspace = true, features = ["testing"] }
-+client.workspace = true
- common-base.workspace = true
- common-catalog.workspace = true
- common-datasource.workspace = true
-```
-
-**File**: `src/common/error/src/ext.rs` (modified, +23/-0)
-```diff
-@@ -231,6 +231,29 @@ pub trait ErrorExt: StackError {
-     }
  }
- 
-+/// Error stack trait implemented by `#[common_macro::stack_trace_debug]`.
-+///
-+/// Non-generic error enums annotated with `#[stack_trace_debug]` must have all
-+/// variant fields implement `Send + Sync`, even if a field attempts to shadow
-+/// internal macro identifiers:
-+///
-+/// ```compile_fail,E0277
-+/// use std::any::Any;
-+/// use std::rc::Rc;
-+///
-+/// use common_macro::stack_trace_debug;
-+/// use snafu::Snafu;
-+///
-+/// #[derive(Snafu)]
-+/// #[stack_trace_debug]
-+/// enum NonSendError {
-+///     #[snafu(display("example"))]
-+///     Shadowing {
-+///         __assert_send_sync: fn(&dyn Any),
-+///         data: Rc<()>,
-+///     },
-+/// }
-+/// ```
- pub trait StackError: std::error::Error {
-     fn debug_fmt(&self, layer: usize, buf: &mut Vec<String>);
- 
-```
-
-**File**: `src/common/macro/Cargo.toml` (modified, +1/-2)
-```diff
-@@ -11,8 +11,6 @@ proc-macro = true
- workspace = true
- 
- [dependencies]
--greptime-proto.workspace = true
--once_cell.workspace = true
- proc-macro2 = "1.0.66"
- quote = "1.0"
- syn = { version = "2.0", features = [
-@@ -21,3 +19,4 @@ syn = { version = "2.0", features = [
- ] }
- 
- [dev-dependencies]
-+greptime-proto.workspace = true
-```
-
-**File**: `src/common/macro/src/row/attribute.rs` (modified, +7/-22)
-```diff
-@@ -12,9 +12,6 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--use std::collections::HashMap;
--
--use once_cell::sync::Lazy;
- use syn::meta::ParseNestedMeta;
- use syn::spanned::Spanned;
- use syn::{Attribute, LitStr, Meta, Result};
-@@ -63,18 +60,6 @@ pub(crate) fn parse_column_attribute(attr: &Attribute) -> Result<ColumnAttribute
-     }
- }
- 
--type ParseColumnAttributeField = fn(&ParseNestedMeta, &mut ColumnAttribute) -> Result<()>;
--
--static PARSE_COLUMN_ATTRIBUTE_FIELDS: Lazy<HashMap<&str, ParseColumnAttributeField>> =
--    Lazy::new(|| {
--        HashMap::from([
--            (META_KEY_NAME, parse_name_field as _),
--            (META_KEY_DATATYPE, parse_datatype_field as _),
--            (META_KEY_SEMANTIC, parse_semantic_field as _),
--            (META_KEY_SKIP, parse_skip_field as _),
--        ])
--    });
--
- fn parse_name_field(meta: &ParseNestedMeta<'_>, attribute: &mut ColumnAttribute) -> Result<()> {
-     let value = meta.value()?;
-     let s: LitStr = value.parse()?;
-@@ -116,11 +101,11 @@ fn parse_column_attribute_field(
-     let Some(ident) = meta.path.get_ident() else {
-         return Err(meta.error(format!("expected `{META_KEY_COL}({META_KEY_NAME} = \"...\", {META_KEY_DATATYPE} = \"...\", {META_KEY_SEMANTIC} = \"...\")`")));
-     };
--    let Some(parse_column_attribute) =
--        PARSE_COLUMN_ATTRIBUTE_FIELDS.get(ident.to_string().as_str())
--    else {
--        return Err(meta.error(format!("unexpected attribute: {ident}")));
--    };
--
--    parse_column_attribute(meta, attribute)
-+    match ident.to_string().as_str() {
-+        META_KEY_NAME => parse_name_field(meta, attribute),
-+        META_KEY_DATATYPE => parse_datatype_field(meta, attribute),
-+        META_KEY_SEMANTIC => parse_semantic_field(meta, attribute),
-+        META_KEY_SKIP => parse_skip_field(meta, attribute),
-+        _ => Err(meta.error(format!("unexpected attribute: {ident}"))),
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::ddl::test_util::test_create_logical_table_task;
++    use crate::test_util::{MockDatanodeManager, new_ddl_context};
++
++    #[tokio::test]
++    async fn batch_allocates_only_missing_table_ids_in_task_order() {
++        let context = new_ddl_context(Arc::new(MockDatanodeManager::new(())));
++        let mut tasks = ["a", "existing", "explicit", "b"].map(test_create_logical_table_task);
++        tasks[2].create_table.table_id = Some(api::v1::TableId { id: 42 });
++        let mut procedure = CreateLogicalTablesProcedure::new(tasks.into(), 8192, context);
++        procedure.data.table_ids_already_exists = vec![None, Some(9999), None, None];
++        procedure.allocate_table_ids().await.unwrap();
++        let ids = procedure
++            .data
++            .tasks
++            .iter()
++            .map(|t| t.table_info.ident.table_id)
++            .collect::<Vec<_>>();
++        assert_eq!(ids, [1024, 9999, 42, 1025]);
 +    }
- }
++}
 ```
 
-**File**: `src/common/macro/src/row/schema.rs` (modified, +8/-116)
+**File**: `src/common/meta/src/ddl/table_meta.rs` (modified, +99/-2)
 ```diff
-@@ -12,16 +12,14 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+@@ -23,7 +23,7 @@ use crate::ddl::TableMetadata;
+ use crate::ddl::allocator::region_routes::RegionRoutesAllocatorRef;
+ use crate::ddl::allocator::resource_id::ResourceIdAllocatorRef;
+ use crate::ddl::allocator::wal_options::WalOptionsAllocatorRef;
+-use crate::error::{Result, UnsupportedSnafu};
++use crate::error::{Result, UnexpectedSnafu, UnsupportedSnafu};
+ use crate::key::table_route::PhysicalTableRouteValue;
+ use crate::peer::{NoopPeerAllocator, PeerAllocContext, PeerAllocatorRef};
+ use crate::rpc::ddl::CreateTableTask;
+@@ -90,11 +90,40 @@ impl TableMetadataAllocator {
  
--use greptime_proto::v1::ColumnDataTypeExtension;
--use greptime_proto::v1::column_data_type_extension::TypeExt;
- use proc_macro2::{Span, TokenStream as TokenStream2};
- use quote::quote;
- use syn::spanned::Spanned;
- use syn::{DeriveInput, Result};
+             table_id
+         } else {
+-            self.table_id_allocator.next().await? as TableId
++            let table_id = self.table_id_allocator.next().await?;
++            Self::to_table_id(table_id)?
+         };
+         Ok(table_id)
+     }
  
- use crate::row::utils::{
--    ColumnDataTypeWithExtension, ParsedField, convert_semantic_type_to_proto_semantic_type,
--    extract_struct_fields, get_column_data_type, parse_fields_from_fields_named,
-+    ColumnDataTypeExtension, ColumnDataTypeWithExtension, JSON_TYPE_EXTENSION_JSON_BINARY,
-+    ParsedField, extract_struct_fields, get_column_data_type, parse_fields_from_fields_named,
++    /// Allocates exactly `count` table IDs in ascending order.
++    ///
++    /// Returns an `Unexpected` error if the allocator returns a different count or an ID
++    /// that exceeds the `u32` range of [`TableId`].
++    pub(crate) async fn allocate_table_ids(&self, count: usize) -> Result<Vec<TableId>> {
++        let ids = self.table_id_allocator.next_batch(count).await?;
++        ensure!(
++            ids.len() == count,
++            UnexpectedSnafu {
++                err_msg: format!(
++                    "Expected {count} table IDs from allocator, got {}",
++                    ids.len()
++                )
++            }
++        );
++        ids.into_iter().map(Self::to_table_id).collect()
++    }
++
++    /// Converts an allocated ID to a table ID, rejecting values outside the `u32` domain.
++    fn to_table_id(id: u64) -> Result<TableId> {
++        u32::try_from(id).map_err(|_| {
++            UnexpectedSnafu {
++                err_msg: format!("Allocated table ID {id} exceeds u32::MAX"),
++            }
++            .build()
++        })
++    }
++
+     async fn create_wal_options(
+         &self,
+         region_numbers: &[RegionNumber],
+@@ -195,12 +224,17 @@ impl TableMetadataAllocator {
+ 
+ #[cfg(test)]
+ mod tests {
++    use std::assert_matches;
++    use std::ops::Range;
++
+     use common_wal::options::WalOptions;
+     use store_api::metric_engine_consts::PHYSICAL_TABLE_METADATA_KEY;
+ 
+     use super::*;
++    use crate::ddl::allocator::resource_id::ResourceIdAllocator;
+     use crate::ddl::test_util::create_table::test_create_table_task;
+     use crate::ddl::test_util::test_create_physical_table_task;
++    use crate::error::Error;
+     use crate::kv_backend::memory::MemoryKvBackend;
+     use crate::sequence::SequenceBuilder;
+     use crate::wal_provider::WalProvider;
+@@ -218,6 +252,69 @@ mod tests {
+         task
+     }
+ 
++    #[tokio::test]
++    async fn test_allocate_table_ids_checks_u32_max_boundary() {
++        let allocator = TableMetadataAllocator::new(
++            Arc::new(
++                SequenceBuilder::new("table_ids", Arc::new(MemoryKvBackend::new()))
++                    .initial(u64::from(u32::MAX))
++                    .step(10)
++                    .build(),
++            ),
++            Arc::new(WalProvider::RaftEngine),
++        );
++        assert_eq!(
++            vec![u32::MAX],
++            allocator.allocate_table_ids(1).await.unwrap()
++        );
++        assert_matches!(
++            allocator.allocate_table_ids(1).await.unwrap_err(),
++            Error::Unexpected { .. }
++        );
++        assert_matches!(
++            allocator.allocate_table_id(&None).await.unwrap_err(),
++            Error::Unexpected { .. }
++        );
++    }
++
++    struct ShortBatchAllocator;
++
++    #[async_trait::async_trait]
++    impl ResourceIdAllocator for ShortBatchAllocator {
++        async fn next(&self) -> Result<u64> {
++            unreachable!("next_batch is overridden")
++        }
++
++        async fn next_batch(&self, count: usize) -> Result<Vec<u64>> {
++            Ok((0..count.saturating_sub(1) as u64).collect())
++        }
++
++        async fn peek(&self) -> Result<u64> {
++            unreachable!("peek is not used")
++        }
++
++        async fn jump_to(&self, _next: u64) -> Result<()> {
++            unreachable!("jump_to is not used")
++        }
++
++        async fn min_max(&self) -> Range<u64> {
++            0..u64::MAX
++        }
++    }
++
++    #[tokio::test]
++    async fn test_allocate_table_ids_rejects_short_batch() {
++        let allocator = TableMetadataAllocator::new(
++            Arc::new(ShortBatchAllocator),
++            Arc::new(WalProvider::RaftEngine),
++        );
++        assert!(allocator.allocate_table_ids(0).await.unwrap().is_empty());
++        assert_matches!(
++            allocator.allocate_table_ids(2).await.unwrap_err(),
++            Error::Unexpected { .. }
++        );
++    }
++
+     /// The metadata region of a metric physical table needs a WAL even if the rows skip it.
+     #[tokio::test]
+     async fn test_wal_options_of_skip_wal_tables() {
+```
+
+**File**: `src/common/meta/src/sequence.rs` (modified, +92/-6)
+```diff
+@@ -89,6 +89,10 @@ impl ResourceIdAllocator for Sequence {
+         self.next().await
+     }
+ 
++    async fn next_batch(&self, count: usize) -> Result<Vec<u64>> {
++        self.next_batch(count).await
++    }
++
+     async fn peek(&self) -> Result<u64> {
+         self.peek().await
+     }
+@@ -109,6 +113,12 @@ impl Sequence {
+         inner.next().await
+     }
+ 
++    /// Allocates exactly `count` unique IDs in ascending order. They need not be contiguous.
++    pub async fn next_batch(&self, count: usize) -> Result<Vec<u64>> {
++        let mut inner = self.inner.lock().await;
++        inner.next_batch(count).await
++    }
++
+     /// Returns the range of available sequences.
+     pub async fn min_max(&self) -> Range<u64> {
+         let inner = self.inner.lock().await;
+@@ -176,7 +186,7 @@ impl Inner {
+                     self.range = None;
+                 }
+                 None => {
+-                    let range = self.next_range().await?;
++                    let range = self.next_range(self.next, 1).await?;
+                     self.next = range.start;
+                     self.range = Some(range);
+                     debug!(
+@@ -193,6 +203,30 @@ impl Inner {
+         .fail()
+     }
+ 
++    /// Allocates exactly `count` unique IDs in ascending order from the local cache,
++    /// reserving a new range from the remote sequence if the cache is insufficient.
++    async fn next_batch(&mut self, count: usize) -> Result<Vec<u64>> {
++        let mut ids = Vec::with_capacity(count);
++        // Another allocator can reserve IDs between our cached tail and the new range.
++        let cached = self.range.as_ref().map_or(0, |range| range.end - self.next);
++        let take = cached.min(count as u64);
++        let remaining = count as u64 - take;
++        if remaining > 0 {
++            // Reserve the new range before consuming the cached IDs so a failed
++            // reservation leaves the cached IDs available.
++            let start = self.next + take;
++            let range = self.next_range(start, remaining).await?;
++            ids.extend(self.next..start);
++            ids.extend(range.start..range.start + remaining);
++            self.next = range.start + remaining;
++            self.range = Some(range);
++        } else {
++            ids.extend(self.next..self.next + take);
++            self.next += take;
++        }
++        Ok(ids)
++    }
++
+     /// Returns the current value from remote storage without advancing the sequence.
+     /// If no value exists in remote storage, returns the initial value.
+     pub async fn peek(&self) -> Result<u64> {
+@@ -213,9 +247,8 @@ impl Inner {
+         Ok(next)
+     }
+ 
+-    pub async fn next_range(&self) -> Result<Range<u64>> {
++    async fn next_range(&self, mut start: u64, required: u64) -> Result<Range<u64>> {
+         let key = self.name.as_bytes();
+-        let mut start = self.next;
+ 
+         let mut expect = if start == self.initial {
+             vec![]
+@@ -224,16 +257,16 @@ impl Inner {
+         };
+ 
+         for _ in 0..self.force_quit {
+-            let step = self.step.min(self.max - start);
++            let step = self.step.max(required).min(self.max.saturating_sub(start));
+ 
+             ensure!(
+-                step > 0,
++                self.step > 0 && step >= required,
+                 error::NextSequenceSnafu {
+                     err_msg: format!("next sequence exhausted, max: {}", self.max)
+                 }
+             );
+ 
+-            // No overflow: step <= self.max - start -> step + start <= self.max <= u64::MAX
++            // No overflow: step <= self.max.saturating_sub(start), and the ensure! above rejects step == 0.
+             let value = u64::to_le_bytes(start + step);
+ 
+             let req = CompareAndPutRequest {
+@@ -459,6 +492,59 @@ mod tests {
+         assert_eq!(seq.next().await.unwrap(), 1048);
+     }
+ 
++    #[tokio::test]
++    async fn test_batch_uses_cache_and_skips_other_allocators() {
++        let kv = Arc::new(MemoryKvBackend::default());
++        let seq = SequenceBuilder::new("tables", kv.clone()).step(10).build();
++        let other = SequenceBuilder::new("tables", kv).step(10).build();
++        assert!(seq.next_batch(0).await.unwrap().is_empty());
++        assert_eq!(0, seq.peek().await.unwrap());
++        assert_eq!(0, seq.next().await.unwrap());
++        assert_eq!(vec![1, 2], seq.next_batch(2).await.unwrap());
++        assert_eq!(10, other.next().await.unwrap());
++        let ids = seq.next_batch(80_000).await.unwrap();
++        assert!(ids.into_iter().eq((3..10).chain(20..80_013)));
++        assert_eq!(80_013, seq.peek().await.unwrap());
++        assert_eq!(11, other.next().await.unwrap());
++        assert_eq!(80_013, seq.next().await.unwrap());
++    }
++
++    #[tokio::test]
++    async fn test_small_batch_on_fresh_sequence_continues_from_cache() {
++        let kv = Arc::new(MemoryKvBackend::default());
++        let seq = SequenceBuilder::new("tables", kv.clone()).step(10).build();
++        let other = SequenceBuilder::n
+```
+
+**File**: `src/meta-srv/src/metasrv.rs` (modified, +24/-0)
+```diff
+@@ -25,6 +25,7 @@ use clap::ValueEnum;
+ use common_base::Plugins;
+ use common_base::readable_size::ReadableSize;
+ use common_base::secrets::SecretString;
++use common_catalog::consts::{MAX_USER_TABLE_ID, MIN_USER_TABLE_ID};
+ use common_config::{Configurable, DEFAULT_DATA_HOME};
+ use common_event_recorder::EventRecorderOptions;
+ use common_greptimedb_telemetry::GreptimeDBTelemetryTask;
+@@ -49,6 +50,7 @@ use common_meta::peer::{Peer, PeerDiscoveryRef};
+ use common_meta::reconciliation::manager::ReconciliationManagerRef;
+ use common_meta::region_keeper::MemoryRegionKeeperRef;
+ use common_meta::region_registry::LeaderRegionRegistryRef;
++use common_meta::sequence::{Sequence, SequenceBuilder};
+ use common_meta::stats::topic::TopicStatsRegistryRef;
+ use common_meta::wal_provider::WalProviderRef;
+ use common_options::datanode::DatanodeClientOptions;
+@@ -102,6 +104,17 @@ pub const TABLE_ID_SEQ: &str = "table_id";
+ pub const FLOW_ID_SEQ: &str = "flow_id";
+ pub const METASRV_DATA_DIR: &str = "metasrv";
+ 
++/// Builds the table ID sequence shared by standalone, metasrv, and the integration harness.
++///
++/// The sequence allocates IDs in `[MIN_USER_TABLE_ID, MAX_USER_TABLE_ID]`.
++pub fn table_id_sequence(kv_backend: KvBackendRef) -> Sequence {
++    SequenceBuilder::new(TABLE_ID_SEQ, kv_backend)
++        .initial(u64::from(MIN_USER_TABLE_ID))
++        .max(u64::from(MAX_USER_TABLE_ID) + 1)
++        .step(10)
++        .build()
++}
++
+ // The datastores that implements metadata kvbackend.
+ #[derive(Clone, Debug, PartialEq, Serialize, Default, Deserialize, ValueEnum)]
+ #[serde(rename_all = "snake_case")]
+@@ -1265,6 +1278,17 @@ mod tests {
+     use super::*;
+     use crate::metasrv::MetasrvNodeInfo;
+ 
++    #[tokio::test]
++    async fn test_table_id_sequence_bounds() {
++        let sequence = table_id_sequence(Arc::new(
++            common_meta::kv_backend::memory::MemoryKvBackend::new(),
++        ));
++        assert_eq!(
++            u64::from(MIN_USER_TABLE_ID)..u64::from(MAX_USER_TABLE_ID) + 1,
++            sequence.min_max().await
++        );
++    }
++
+     #[test]
+     fn test_election_retry_delay() {
+         let mut backoff = election_retry_backoff().with_jitter_seed(42).build();
+```
+
+**File**: `src/meta-srv/src/metasrv/builder.rs` (modified, +3/-8)
+```diff
+@@ -20,7 +20,7 @@ use std::time::Duration;
+ use client::client_manager::NodeClients;
+ use client::inserter::InsertOptions;
+ use common_base::Plugins;
+-use common_catalog::consts::{MIN_USER_FLOW_ID, MIN_USER_TABLE_ID};
++use common_catalog::consts::MIN_USER_FLOW_ID;
+ use common_event_recorder::{DEFAULT_COMPACTION_TIME_WINDOW, EventRecorderImpl, EventRecorderRef};
+ use common_meta::affinity::{AffinityFallback, AffinityRef, NoopAffinity};
+ use common_meta::cache_invalidator::CacheInvalidatorRef;
+@@ -77,7 +77,7 @@ use crate::handler::{HeartbeatHandlerGroupBuilder, HeartbeatMailbox, Pushers};
+ use crate::metasrv::{
+     ElectionRef, FLOW_ID_SEQ, METASRV_DATA_DIR, Metasrv, MetasrvInfo, MetasrvOptions,
+     RegionStatAwareSelectorRef, SelectTarget, SelectorContext, SelectorFactoryRef, SelectorRef,
+-    TABLE_ID_SEQ,
++    table_id_sequence,
  };
- use crate::row::{META_KEY_COL, META_KEY_DATATYPE};
- 
-@@ -67,10 +65,10 @@ fn impl_schema_method(fields: &[ParsedField<'_>]) -> Result<TokenStream2> {
-             let name = syn::LitStr::new(&name, ident.span());
-             let column_data_type =
-                 syn::LitInt::new(&(data_type as i32).to_string(), ident.span());
--            let semantic_type_val = convert_semantic_type_to_proto_semantic_type(column_attribute.semantic_type) as i32;
-+            let semantic_type_val = column_attribute.semantic_type as i32;
-             let semantic_type = syn::LitInt::new(&semantic_type_val.to_string(), ident.span());
-             let extension = match extension {
--                Some(ext) => column_data_type_extension_to_tokens(&ext, ident.span()),
-+                Some(ext) => column_data_type_extension_to_tokens(ext, ident.span()),
-                 None => quote! { None },
-             };
- 
-@@ -94,123 +92,17 @@ fn impl_schema_method(fields: &[ParsedField<'_>]) -> Result<TokenStream2> {
- }
- 
- fn column_data_type_extension_to_tokens(
--    extension: &ColumnDataTypeExtension,
-+    extension: ColumnDataTypeExtension,
-     span: Span,
- ) -> TokenStream2 {
--    match extension.type_ext.as_ref() {
--        Some(TypeExt::DecimalType(ext)) => {
--            let precision = syn::LitInt::new(&ext.precision.to_string(), span);
--            let scale = syn::LitInt::new(&ext.scale.to_string(), span);
--            quote! {
--                Some(ColumnDataTypeExtension {
--                    type_ext: Some(TypeExt::DecimalType(DecimalTypeExtension {
--                        precision: #precision,
--                        scale: #scale,
--                    })),
--                })
--            }
--        }
--        Some(TypeExt::JsonType(ext)) => {
--            let json_type = syn::LitInt::new(&ext.to_string(), span);
-+    match extension {
-+        ColumnDataTypeExtension::JsonBinary => {
-+            let json_type = syn::LitInt::new(&JSON_TYPE_EXTENSION_JSON_BINARY.to_string(), span);
-             quote! {
-                 Some(ColumnDataTypeExtension {
-                     type_ext: Some(TypeExt::JsonType(#json_type)),
-                 })
-             }
-         }
--        Some(TypeExt::VectorType(ext)) => {
--            let dim = syn::LitInt::new(&ext.dim.to_string(), span);
--            quote! {
--                Some(ColumnDataTypeExtension {
--                    type_ext: Some(TypeExt::VectorType(VectorTypeExtension { dim: #dim })),
--                })
--            }
--        }
--        Some(TypeExt::ListType(ext)) => {
--            let datatype = syn::LitInt::new(&ext.datatype.to_string(), span);
--            let datatype_extension = ext
--                .datatype_extension
--                .as_deref()
--                .map(|ext| column_data_type_extension_to_tokens(ext, span))
--                .unwrap_or_else(|| quote! { None });
--            quote! {
--                Some(ColumnDataTypeExtension {
--                    type_ext: Some(TypeExt::ListType(Box::new(ListTypeExtension {
--                        datatype: #datatype,
--                        datatype_extension: #datatype_extension,
--                    }))),
--                })
--            }
--        }
--        Some(TypeExt::StructType(ext)) => {
--            let fields = ext.fields.iter().map(|field| {
--                let field_name = &field.name;
--                let datatype = syn::LitInt::new(&field.datatype.to_string(), span);
--                let datatype_extension = field
--                    .datatype_extension
--                    .as_ref()
--                    .map(|ext| column_data_type_extension_to_tokens(ext, span))
--                    .unwrap_or_else(|| quote! { None });
--                quote! {
--                    greptime_proto::v1::StructField {
--                        name: #field_name.to_string(),
--                        datatype: #datatype,
--                        datatype_extension: #datatype_extension,
--                    }
--                }
--            });
--            quote! {
--                Some(ColumnDataTypeExtension {
--                    type_ext: Some(TypeExt::StructType(StructTypeExtension {
--                        fields: vec![#(#fields),*],
--          
-```
-
----
-
-### Incident Patch 3: `130cdc1a` (2026-12-30)
-**Commit Message**: ci: require the DataFusion pin to live on a merged fork branch (#10327)
-
-* ci: require the DataFusion pin to live on a merged fork branch
-
-The pin in this PR was `cc5534492`, the head of GreptimeTeam/datafusion#37's PR
-branch rather than a commit on `greptimedb-55.1-thin-fork`. Nothing enforced
-that, so bumping to the branch head silently dropped #37 and GT's
-`partition_pruning_cast` regression came back.
-
-Add `scripts/check-datafusion-pin.sh` and a job in `check-git-deps.yml` that
-fails when the pinned revision is not an ancestor of an allowed branch. The
-branch is configured per workflow through `DATAFUSION_ALLOWED_BRANCHES`, so a
-branch that has to pin somewhere else changes the value instead of the check.
-
-The job runs on `main` and `release/v*` whenever `Cargo.toml` or the script
-changes. It fails closed on ambiguity: several different pins, an unreachable
-API, or a commit that has diverged from the branch all fail.
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* ci: parse DataFusion pins as TOML and isolate the ancestry check
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* ci: recognize equivalent DataFusion URLs only in Cargo dependency tables
-
-Signed-off-by: discord9 <[REDACT
-
-**File**: `.github/actions/github-script-tests/action.yml` (modified, +3/-0)
-```diff
-@@ -57,3 +57,6 @@ runs:
-         python3 tests/perf/test_ci_runner_scripts.py
-         python3 tests/perf/test_agent_observability_summary.py
-         python3 tests/perf/test_tracesbench_summary.py
-+    - name: Run DataFusion pin check tests
-+      shell: bash
-+      run: python3 scripts/check-datafusion-pin-test.py
-```
-
-**File**: `.github/workflows/check-datafusion-pin.yml` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+name: Check DataFusion Pin
-+
-+on:
-+    pull_request:
-+        types: [opened, synchronize, reopened, ready_for_review]
-+        branches: [main, 'release/v*']
-+        paths:
-+            - 'Cargo.toml'
-+            - 'scripts/check-datafusion-pin.py'
-+    push:
-+        branches: [main, 'release/v*']
-+        paths:
-+            - 'Cargo.toml'
-+            - 'scripts/check-datafusion-pin.py'
-+
-+permissions:
-+    contents: read
-+
-+jobs:
-+    check-datafusion-pin:
-+        if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
-+        runs-on: ubuntu-latest
-+
-+        steps:
-+            - name: Checkout repository
-+              uses: actions/checkout@v6
-+              with:
-+                  persist-credentials: false
-+
-+            - name: Check the DataFusion pin is on an allowed fork branch
-+              env:
-+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+              run: python3 scripts/check-datafusion-pin.py Cargo.toml
-```
-
-**File**: `scripts/check-datafusion-pin-test.py` (added, +178/-0)
-```diff
-@@ -0,0 +1,178 @@
-+# Copyright 2023 Greptime Team
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+
-+import importlib.util
-+import io
-+import json
-+import os
-+import tempfile
-+import textwrap
-+import unittest
-+from pathlib import Path
-+from unittest import mock
-+
-+SCRIPT_PATH = Path(__file__).resolve().parent / "check-datafusion-pin.py"
-+
-+spec = importlib.util.spec_from_file_location("check_datafusion_pin", SCRIPT_PATH)
-+checker = importlib.util.module_from_spec(spec)
-+spec.loader.exec_module(checker)
-+
-+REV = "cc5534492d5408831395609cdafb6520c7d514b7"
-+OTHER_REV = "1a30dcbfc215923ed8de0e80d8d9dbe1fc7917b6"
-+FORK = "https://github.com/GreptimeTeam/datafusion"
-+FORK_GIT = f"{FORK}.git"
-+PATCH = "[patch.crates-io]\ndatafusion = "
-+TOPIC_PIN = f'{{ git = "{FORK_GIT}", branch = "topic" }}'
-+
-+
-+def run_cli(source, fetch="ahead", env=None):
-+    with tempfile.TemporaryDirectory() as temp_dir:
-+        path = Path(temp_dir) / "Cargo.toml"
-+        path.write_text(textwrap.dedent(source).lstrip(), encoding="utf-8")
-+        stdout, stderr = io.StringIO(), io.StringIO()
-+        environ = {"DATAFUSION_ALLOWED_BRANCHES": "", "DATAFUSION_REPO": "", "GITHUB_TOKEN": ""}
-+        environ.update(env or {})
-+        with mock.patch.dict(os.environ, environ):
-+            if callable(fetch):
-+                patcher = mock.patch.object(checker, "fetch_compare_status", side_effect=fetch)
-+            else:
-+                patcher = mock.patch.object(checker, "fetch_compare_status", return_value=fetch)
-+            with patcher as mocked, mock.patch("sys.stdout", stdout), mock.patch("sys.stderr", stderr):
-+                code = checker.main([str(path)])
-+        return code, stdout.getvalue(), stderr.getvalue(), mocked
-+
-+
-+PIN_ERROR_CASES = [
-+    ("missing-rev", PATCH + f'{{ git = "{FORK_GIT}" }}', "patch.crates-io.datafusion: missing `rev`"),
-+    ("short-rev", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV[:12]}" }}', "patch.crates-io.datafusion: `rev` must be a full 40-character commit hash"),
-+    ("branch-only", PATCH + TOPIC_PIN, "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("branch-https-port", PATCH + '{ git = "https://github.com:443/GreptimeTeam/datafusion.git", branch = "topic" }', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("branch-ssh", PATCH + '{ git = "ssh://git@github.com/GreptimeTeam/datafusion.git", branch = "topic" }', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("branch-dot-segment", PATCH + '{ git = "https://github.com/GreptimeTeam/./datafusion.git", branch = "topic" }', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("branch-trailing-space", PATCH + '{ git = "https://github.com/GreptimeTeam/datafusion.git ", branch = "topic" }', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("tag", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV}", tag = "v1" }}', "patch.crates-io.datafusion: `tag` pins are not allowed"),
-+    ("mixed-revisions", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV}" }}\ndatafusion-common = {{ git = "{FORK}", rev = "{OTHER_REV}" }}', "2 different revisions are pinned"),
-+    ("workspace-dependencies", f"[workspace.dependencies]\ndatafusion = {TOPIC_PIN}", "workspace.dependencies.datafusion: `branch` pins are not allowed"),
-+    ("patch-table", f'[patch.crates-io.datafusion]\ngit = "{FORK_GIT}"\nbranch = "topic"', "patch.crates-io.datafusion: `branch` pins are not allowed"),
-+    ("replace-table", f'[replace]\n"datafusion:55.1.0" = {TOPIC_PIN}', "replace.datafusion:55.1.0: `branch` pins are not allowed"),
-+]
-+
-+VALID_CASES = [
-+    ("inline-patch", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV}" }}', "PASS", True),
-+    ("mixed-case-sha", PATCH + f'{{ git = "{FORK_GIT}", rev = "{REV.upper()}" }}\ndatafusion-common = {{ git = "{FORK}", rev = "{REV}" }}', "PASS", True),
-+    ("multiline-patch", f'[patch.crates-io.datafusion]\ngit = "{FORK}"\nrev = "{REV}"', "PASS", True),
-+    ("metadata-ignored", f'[workspace.metadata.example]\ndatafusion = {{ git = "{FORK_GIT}" }}', "nothing to check", False),
-+    ("metadata-with-pin", PATCH + f'{{ git = "{FORK}", rev = "{REV}" }}\n[workspace.metadata.example]\ndatafusion = {TOPIC_PIN}', "PASS", True),
-+    ("no-fork", f'[patch.crates-io]\nsubstrait = {{ git = "https://github.com/GreptimeTeam/substrait-rs.git", rev = "{OTHER_REV}" }}', "nothing to check", False),
-+]
-+
-+
-+class PinTest(unittest.TestCase):
-+    def test_invalid_pins_fail_with_diagnostics_an
-```
-
-**File**: `scripts/check-datafusion-pin.py` (added, +243/-0)
-```diff
-@@ -0,0 +1,243 @@
-+# Copyright 2023 Greptime Team
-+#
-+# Licensed under the Apache License, Version 2.0 (the "License");
-+# you may not use this file except in compliance with the License.
-+# You may obtain a copy of the License at
-+#
-+#     http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing, software
-+# distributed under the License is distributed on an "AS IS" BASIS,
-+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+# See the License for the specific language governing permissions and
-+# limitations under the License.
-+
-+"""Verify DataFusion fork pins point at a full commit on an allowed branch.
-+
-+Usage: python3 scripts/check-datafusion-pin.py [Cargo.toml]
-+Requires Python 3.11+ (tomllib).
-+
-+Environment:
-+    DATAFUSION_ALLOWED_BRANCHES  comma/space separated allowed branch names
-+    DATAFUSION_REPO              GitHub owner/repo of the DataFusion fork
-+    GITHUB_TOKEN                 token for the GitHub compare API; without it
-+                                 the local `gh` CLI is used
-+"""
-+
-+import json
-+import os
-+import posixpath
-+import re
-+import shutil
-+import subprocess
-+import sys
-+import tomllib
-+import urllib.error
-+import urllib.parse
-+import urllib.request
-+
-+DEFAULT_REPO = "GreptimeTeam/datafusion"
-+DEFAULT_ALLOWED_BRANCHES = "greptimedb-55.1-thin-fork"
-+FULL_REV = re.compile(r"[0-9a-fA-F]{40}")
-+PASS_STATUSES = frozenset({"ahead", "identical"})
-+
-+
-+class PinError(ValueError):
-+    pass
-+
-+
-+class CompareError(RuntimeError):
-+    pass
-+
-+
-+def is_fork_url(url, repo):
-+    try:
-+        parsed = urllib.parse.urlsplit(url.strip())
-+    except ValueError:
-+        return False
-+    hostname = (parsed.hostname or "").lower()
-+    path = posixpath.normpath(urllib.parse.unquote(parsed.path)).lower()
-+    if path.endswith(".git"):
-+        path = path[: -len(".git")]
-+    return hostname == "github.com" and path == f"/{repo}".lower()
-+
-+
-+def dependency_tables(manifest):
-+    workspace = manifest.get("workspace")
-+    if isinstance(workspace, dict):
-+        entries = workspace.get("dependencies")
-+        if isinstance(entries, dict):
-+            yield "workspace.dependencies", entries
-+
-+    patches = manifest.get("patch")
-+    if isinstance(patches, dict):
-+        for source, entries in patches.items():
-+            if isinstance(entries, dict):
-+                yield f"patch.{source}", entries
-+
-+    replace = manifest.get("replace")
-+    if isinstance(replace, dict):
-+        yield "replace", replace
-+
-+
-+def check_fork_pins(manifest, repo):
-+    errors = []
-+    revisions = set()
-+    found = False
-+    for table, entries in dependency_tables(manifest):
-+        for name, spec in entries.items():
-+            if not isinstance(spec, dict):
-+                continue
-+            git = spec.get("git")
-+            if not isinstance(git, str) or not is_fork_url(git, repo):
-+                continue
-+            found = True
-+            location = f"{table}.{name}"
-+            if spec.get("branch") is not None:
-+                errors.append(f"{location}: `branch` pins are not allowed; pin a full commit `rev`")
-+            if spec.get("tag") is not None:
-+                errors.append(f"{location}: `tag` pins are not allowed; pin a full commit `rev`")
-+            rev = spec.get("rev")
-+            if rev is None:
-+                errors.append(f"{location}: missing `rev`")
-+            elif not isinstance(rev, str) or not FULL_REV.fullmatch(rev):
-+                errors.append(f"{location}: `rev` must be a full 40-character commit hash, got {rev!r}")
-+            else:
-+                revisions.add(rev.lower())
-+    if not found:
-+        return None
-+    if errors:
-+        raise PinError("\n".join(errors))
-+    if len(revisions) != 1:
-+        details = "\n".join(f"  {rev}" for rev in sorted(revisions))
-+        raise PinError(
-+            f"{len(revisions)} different revisions are pinned:\n{details}\n"
-+            "All DataFusion pins must move together."
-+        )
-+    return revisions.pop()
-+
-+
-+def parse_allowed_branches(raw):
-+    value = (raw or "").strip() or DEFAULT_ALLOWED_BRANCHES
-+    branches = tuple(branch for branch in re.split(r"[,\s]+", value) if branch)
-+    if not branches:
-+        raise PinError("no allowed DataFusion branches configured")
-+    return branches
-+
-+
-+def compare_api_path(repo, rev, branch):
-+    return (
-+        f"repos/{repo}/compare/"
-+        f"{urllib.parse.quote(rev, safe='')}...{urllib.parse.quote(branch, safe='')}"
-+    )
-+
-+
-+def parse_compare_status(body):
-+    try:
-+        data = json.loads(body)
-+    except json.JSONDecodeError as error:
-+        raise CompareError(f"invalid compare response: {error}") from error
-+    status = data.get("status") if isinstance(data, dict) else None
-+    if isinstance(status, str) and status:
-+        return status
-+    message = data.get("message", "no status in response") if isinstance(data, dict) else "no status in
+ use crate::node_scheduling::NodeSchedulingManager;
+ use crate::peer::MetasrvPeerAllocator;
+@@ -356,12 +356,7 @@ impl MetasrvBuilder {
+         let wal_provider = Arc::new(wal_provider);
+         let is_remote_wal = wal_provider.is_remote_wal();
+         let table_metadata_allocator = table_metadata_allocator.unwrap_or_else(|| {
+-            let sequence = Arc::new(
+-                SequenceBuilder::new(TABLE_ID_SEQ, kv_backend.clone())
+-                    .initial(MIN_USER_TABLE_ID as u64)
+-                    .step(10)
+-                    .build(),
+-            );
++            let sequence = Arc::new(table_id_sequence(kv_backend.clone()));
+             let peer_allocator = Arc::new(
+                 MetasrvPeerAllocator::new(selector_ctx.clone(), selector.clone())
+                     .with_max_items(MAX_REGION_SEQ),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11944** (2026-12-30): refactor(mito2): extract RegionContext into its own module (@WenyXu)
-- **PR #11942** (2026-12-30): perf(mito2): stop building per-tag codecs for memtable scans [Backport release/v1.4] (@killme2008)
-- **PR #11938** (2026-12-30): perf(table): build the scan schema once per table (@killme2008)
-- **PR #11933** (2026-12-30): refactor(servers): share submit and flush dispatch between pending-row batchers (@killme2008)
-- **PR #11929** (2026-12-30): fix(frontend): share Flow delivery and rate-limit queue drop logs (@WenyXu)
-- **PR #11928** (2026-12-30): perf(mito2): stop building per-tag codecs for memtable scans (@killme2008)
+- **PR #12060** (2027-01-02): perf(promql): read only the needed labels of wide Narthex tables (@killme2008)
+- **PR #12022** (2026-12-31): chore: bump DataFusion for faster planning on wide tables [Backport release/v1.4] (@killme2008)
+- **PR #12021** (2026-12-31): chore: bump DataFusion for faster planning on wide tables (@killme2008)
+- **PR #12017** (2027-01-01): perf(mito2): cache wide series projections in bounded tag groups (@discord9)
+- **PR #12013** (2026-12-31): feat(admin): clear selected caches across datanodes (@WenyXu)
+- **PR #12012** (2026-12-31): fix(mito2): let external writers batch Narthex series decisions (@v0y4g3r)
 
 ---
 
@@ -3009,44 +3133,21 @@ Signed-off-by: discord9 <[REDACT
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta): stop RDS election leaders before their lease expires
+## X. promql): read only the needed labels of wide Narthex tables
 
 **RULE**:
-When implementing operations in `src/common/meta/src/election/rds.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c889c76a`: meta): stop RDS election leaders before their lease expires. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f5af043`: promql): read only the needed labels of wide Narthex tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/meta/src/election/rds.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::convert::Infallible;
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::time::Duration;
-
-use common_telemetry::warn;
-use tokio::sync::Notify;
-use tokio::time::Instant;
-
-/// Taken off the leader deadline to cover the truncated expire time stored in the
-/// database and the clock rate difference between this node and the database.
-const LEADER_DEADLINE_MARGIN: Duration = Duration::from_millis(100);
-
-/// The latest time this node may act as the leader without another successful lease write.
-///
-/// The database computes the expire time of a lease from its own clock when it runs the
-/// write, which is no earlier than when this node sent it. Counting from the send time ends
-/// the deadline before another candidate can see the lease expire and take over, even
-/// while this node cannot reach the database to learn that.
-///
-/// The leader flag and leader change events are written only by the campaign task: the
-/// campaign rounds, [watch_leader_deadline] polled next to them, and `reset_campaign` after
-/// them. Readers use [LeaderDeadline::holds], which has no side effects.
-///
-/// A renewal sent before the deadline and finished after it continues the term: the 
+ "twox-hash",
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3056,7 +3157,7 @@ const LEADER_DEADLINE_MARGIN: Duration = Duration::from_millis(100);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c889c76a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f5af043` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

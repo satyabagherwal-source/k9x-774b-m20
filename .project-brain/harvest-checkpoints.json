@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T14:06:57.043Z",
+  "last_updated": "2027-01-02T14:25:57.565Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3682,14 +3682,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "4de67abe97c069d7ef64a5196c9e2f9e9308c662605e17c0285b66791e1012ca",
-      "verified_at": "2027-01-02T13:20:38.856Z",
+      "content_hash": "431b36dbc9ed0cebafbd184fef5a607344c7d08a05d3534198e2fcc05352ce8c",
+      "verified_at": "2027-01-02T14:25:57.564Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T13:20:38.856Z"
+      "last_updated": "2027-01-02T14:25:57.564Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -8182,14 +8182,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "dca23b2c0860b8f1df846e7f5184c6ecb75172033a9626b265b691bdf1a44b2b",
-      "verified_at": "2027-01-01T02:26:55.814Z",
+      "content_hash": "f2ab1411dcee740116b3a41d367d42f217cdb53479112798e3c901fcb488cfc2",
+      "verified_at": "2027-01-02T14:25:55.893Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T02:26:55.814Z"
+      "last_updated": "2027-01-02T14:25:55.893Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -23197,14 +23197,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-comfy-tatami",
-      "content_hash": "08c86c3519f087d3500d4c141dcbd6b2de672245fefb2d51f9798ec4a66e4ea9",
-      "verified_at": "2026-12-22T14:59:38.313Z",
+      "content_hash": "5c3d7bf4877a9d96d7b7591557fbfe5c668e60b9a0e2ddf455cf7acc96125642",
+      "verified_at": "2027-01-02T14:25:40.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T14:59:38.313Z"
+      "last_updated": "2027-01-02T14:25:40.336Z"
     },
     "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",

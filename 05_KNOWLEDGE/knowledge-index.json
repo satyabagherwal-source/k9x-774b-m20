@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T14:07:36.640Z",
+  "last_updated": "2027-01-02T14:26:17.045Z",
   "total_verified_learnings": 9479,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44284,
+  "total_items": 44289,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "9255d57b",
-      "content_hash": "a4f6a5a1367ba85ce630c4962018812b584ebb6e933b39f4c1e586c9afa13d51",
+      "source_version": "c02984bd",
+      "content_hash": "d7df635196380a9bed3f0a25a668fe0edd23278f834ddd73aaafa9a7ace5ad6b",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T13:20:40.459Z"
+      "persisted_at": "2027-01-02T14:25:59.255Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "a35b56ec3a053a462fa942ae2376101f4a9ca58dcd4a3e563aebd841388548aa",
+      "content_hash": "3868efd28d668024b532ee13dab3448a1035cc383f9462d2c0cd6fd3f049a2a4",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T13:20:57.960Z"
+      "persisted_at": "2027-01-02T14:26:17.045Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -228052,10 +228052,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "9255d57b",
-      "content_hash": "0527124a8bb6e7b7e276fe108fa05c01525a2c170b245a522e1579a09465466e",
+      "source_version": "c02984bd",
+      "content_hash": "58bdee374feba50db49c54ba47cdb5274f0c9faa0bae0af04b726aa79340f134",
       "domain_letter": "G",
-      "persisted_at": "2027-01-02T13:20:39.978Z"
+      "persisted_at": "2027-01-02T14:25:58.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -228125,9 +228125,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "0811069302de7b00519872550430b3bb0e9d373c028ee785b6e85d3da069388b",
+      "content_hash": "caec2ad762cb16bc3efc5bd091adb510a4856cb5f4d05ff3cf85b8ee97392113",
       "domain_letter": "G",
-      "persisted_at": "2027-01-02T13:20:57.505Z"
+      "persisted_at": "2027-01-02T14:26:16.541Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -251053,8 +251053,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "bd64fcd2",
-      "content_hash": "316e1c4a542b02d06345af4ff4f16c734264c8c0f3b26f5737de2fc39f72a8ec",
+      "source_version": "8f5af043",
+      "content_hash": "f2ab1411dcee740116b3a41d367d42f217cdb53479112798e3c901fcb488cfc2",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -251242,6 +251242,11 @@
           "number": 16637,
           "title": "stop RDS election leaders before their lease expires",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17123,
+          "title": "read only the needed labels of wide Narthex tables",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251249,7 +251254,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-30T15:27:15.889Z",
+      "verified_at": "2027-01-02T14:25:55.268Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251291,10 +251296,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "bd64fcd2",
-      "content_hash": "84a8672d83be63e24005314f8242407591ed2301f6d128ce8070c3d2ce2ee8d5",
+      "source_version": "8f5af043",
+      "content_hash": "8ddd510ab17ec09dde028c7cc22dfca9229a3c8ad46e69b0a3543a50ff2a78f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-30T15:27:17.604Z"
+      "persisted_at": "2027-01-02T14:25:56.891Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -251303,10 +251308,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "bd64fcd2",
-      "content_hash": "77c363e8ffb38a40ce013b65ed994b35c531e7fdb78c816761f13c619aae5303",
+      "source_version": "8f5af043",
+      "content_hash": "6c53015deaccd46d5a822e80c78e22dd7224b1c91a30ae96dd7cdde2e4ec7e0c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T15:27:18.056Z"
+      "persisted_at": "2027-01-02T14:25:57.560Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -251364,9 +251369,9 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecacbace21dc204dc4b55ae9671a954f876ca6da82894ec4872b1cb3e2edebc8",
+      "content_hash": "609e69ff079f7f32a64b28db95b2c51049384a204cb0e95510fef43445ffdf4a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T02:58:42.196Z"
+      "persisted_at": "2027-01-02T14:26:05.347Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb-learni",
@@ -251376,9 +251381,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c462d74410781e9175bc09ece746d088a4b9b9d8ac45e68cf5639ab1a36b9a49",
+      "content_hash": "32c2f5c44156b7e24a57d4425c445cbcc086758febce8d255a963ceed1ffaaa3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:58:42.627Z"
+      "persisted_at": "2027-01-02T14:26:05.822Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -565246,7 +565251,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Comfy-Tatami",
       "source_version": "hf-comfy-org-comfy-tatami",
-      "content_hash": "08c86c3519f087d3500d4c141dcbd6b2de672245fefb2d51f9798ec4a66e4ea9",
+      "content_hash": "5c3d7bf4877a9d96d7b7591557fbfe5c668e60b9a0e2ddf455cf7acc96125642",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md",
       "promoted_rules": [],
@@ -565255,7 +565260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T14:59:37.813Z",
+      "verified_at": "2027-01-02T14:25:39.736Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -565272,9 +565277,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Comfy-Tatami Core Invariants",
       "repository": "Comfy-Org/Comfy-Tatami",
       "source_version": "hf-comfy-org-comfy-tatami",
-      "content_hash": "605615a1fd3baba1af8bee797bab3d7b77ac5bf9e5d1491a6c8470f537831af1",
+      "content_hash": "726ef83765669719e321f2fcc80491f2351040397d4c3ff09f88765bcdb29ada",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T14:59:38.846Z"
+      "persisted_at": "2027-01-02T14:25:40.869Z"
     },
     "rule-15456": {
       "learning_id": "rule-15456",
@@ -565310,9 +565315,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-comfy-tatami-learnings Core Invariants",
       "repository": "hf-comfy-org-comfy-tatami-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f106f637642d0505ec779191488114c0cd88ec86d81e2da75a06f2e6088c505",
+      "content_hash": "1b9824f9f50347d1f65bddf6166146d34ceeb57a1b87fec9c215c569f10eeb36",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T15:00:40.117Z"
+      "persisted_at": "2027-01-02T14:26:03.150Z"
     },
     "rule-15457": {
       "learning_id": "rule-15457",
@@ -625760,6 +625765,68 @@
       "content_hash": "3d47d58a49bda409b645c0952d0600adf913f58e5607a76d49c4fd3c7666d215",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T14:07:32.867Z"
+    },
+    "rule-17123": {
+      "learning_id": "rule-17123",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17123,
+      "title": "read only the needed labels of wide Narthex tables",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "8f5af043",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T14:25:55.268Z"
+    },
+    "candidate_directive-read-only-the-needed-labels-of-wide-narthex-tables": {
+      "item_id": "candidate_directive-read-only-the-needed-labels-of-wide-narthex-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L5TP-read-only-the-needed-labels-of-wide-narthex-tables.md",
+      "title": "read only the needed labels of wide Narthex tables",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "8f5af043",
+      "content_hash": "2a4d32aa6aa205102318706f50897e779539e4092b34613a5710cb804498c0ff",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T14:25:56.414Z"
+    },
+    "candidate_directive-support-policy-glob-override-npm-dependabot-quieter-devskim": {
+      "item_id": "candidate_directive-support-policy-glob-override-npm-dependabot-quieter-devskim",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L73Z-support-policy-glob-override-npm-dependabot-quieter-devskim.md",
+      "title": "support policy, glob override, npm Dependabot, quieter DevSkim",
+      "repository": "dathere/qsv",
+      "source_version": "c02984bd",
+      "content_hash": "6608006ce3f569a1491b56c97122bb0d47f98f664dfd68b17013a2ed28274767",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T14:25:58.081Z"
+    },
+    "candidate_directive-promql-read-only-the-needed-labels-of-wide-narthex-tables": {
+      "item_id": "candidate_directive-promql-read-only-the-needed-labels-of-wide-narthex-tables",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LCBD-promql-read-only-the-needed-labels-of-wide-narthex-tables.md",
+      "title": "promql): read only the needed labels of wide Narthex tables",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "14c70824a065117c82303e96d3c320cfe8823e5bc601f98c8f5b5d001dd2d008",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T14:26:04.826Z"
+    },
+    "candidate_directive-security-support-policy-glob-override-npm-dependabot-quieter-devskim": {
+      "item_id": "candidate_directive-security-support-policy-glob-override-npm-dependabot-quieter-devskim",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LKZ0-security-support-policy-glob-override-npm-dependabot-quieter-devskim.md",
+      "title": "security): support policy, glob override, npm Dependabot, quieter DevSkim",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff753e476ff9245bdfe7d29ddf717db95f20deb0d738c5a47e747989139d0225",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T14:26:16.045Z"
     }
   },
   "ai-builder-brain": {

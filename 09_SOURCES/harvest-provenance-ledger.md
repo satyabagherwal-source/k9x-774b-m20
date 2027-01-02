@@ -23654,3 +23654,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4` | `https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-02T14:06:40.403Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `4e0d814c` | Multi-dimensional audit evidence | 2027-01-02T14:06:57.034Z |
 | `learn-dom-l-86381b2c` | `project://yugabyte-yugabyte-db` | `4e0d814c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md` | 2027-01-02T14:07:30.826Z |
+| `learn-huggingface-comfy-org-comfy-tatami` | `https://huggingface.co/Comfy-Org/Comfy-Tatami` | `hf-comfy-o` | Multi-dimensional audit evidence | 2027-01-02T14:25:40.324Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `8f5af043` | Multi-dimensional audit evidence | 2027-01-02T14:25:55.880Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c02984bd` | Multi-dimensional audit evidence | 2027-01-02T14:25:57.538Z |

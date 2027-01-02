@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-884K",
-    "timestamp": "2026-12-31T10:00:35.876Z",
-    "repository": "Cactus-Compute/mirage",
-    "learningId": "learn-huggingface-cactus-compute-mirage",
-    "contentHash": "18a6d7cc1b21a0642dd690e22db7cba77d99b5bf2472c6559e2016d7078282ea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-8I85",
-    "timestamp": "2026-12-31T10:00:48.965Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "641886287e4cef4328b93626675115cc409475c57b43ede8db8a6e41cd04eef4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-RYR5",
-    "timestamp": "2026-12-31T10:15:56.849Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "ad2200d481f16fdcd621202c1dc2954d5604355a1cd437f3b0ffd9d10c564c94",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-RZYI",
     "timestamp": "2026-12-31T10:15:58.410Z",
     "repository": "pulumi/pulumi",
@@ -7490,6 +7445,51 @@
     "repository": "yugabyte/yugabyte-db",
     "learningId": "learn-github-yugabyte-yugabyte-db",
     "contentHash": "d83c913771063eb12a6ac7c69c020faf6808dc6c21ea2159cca5cdb3aa59df61",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-KTEK",
+    "timestamp": "2027-01-02T14:25:40.316Z",
+    "repository": "Comfy-Org/Comfy-Tatami",
+    "learningId": "learn-huggingface-comfy-org-comfy-tatami",
+    "contentHash": "5c3d7bf4877a9d96d7b7591557fbfe5c668e60b9a0e2ddf455cf7acc96125642",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-L5EO",
+    "timestamp": "2027-01-02T14:25:55.872Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "f2ab1411dcee740116b3a41d367d42f217cdb53479112798e3c901fcb488cfc2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-L6OS",
+    "timestamp": "2027-01-02T14:25:57.532Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "431b36dbc9ed0cebafbd184fef5a607344c7d08a05d3534198e2fcc05352ce8c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

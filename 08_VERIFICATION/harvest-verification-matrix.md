@@ -23621,3 +23621,6 @@
 | `CYCLE-20270102-WDU6` | `2027-01-02T14:06:40.398Z` | `nvidia/Qwen4-35B-A3B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen4-35b-a3b-nvfp4-learnings.md` | Yes (`a555414f...`) |
 | `CYCLE-20270102-WQO5` | `2027-01-02T14:06:57.029Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17122` | Yes (`d83c9137...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T14:07:30.826Z` | `yugabyte-yugabyte-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-86381B2C` [Domain L] | Yes (`fde58c0d...`) |
+| `CYCLE-20270102-KTEK` | `2027-01-02T14:25:40.316Z` | `Comfy-Org/Comfy-Tatami` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-comfy-tatami-learnings.md` | Yes (`5c3d7bf4...`) |
+| `CYCLE-20270102-L5EO` | `2027-01-02T14:25:55.872Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17123` | Yes (`f2ab1411...`) |
+| `CYCLE-20270102-L6OS` | `2027-01-02T14:25:57.532Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17124` | Yes (`431b36db...`) |

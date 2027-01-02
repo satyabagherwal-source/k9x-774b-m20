@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T14:07:37.038Z",
+  "last_updated": "2027-01-02T14:26:17.441Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T05:10:42.231Z",
@@ -748,7 +748,7 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2027-01-02T13:20:51.220Z",
+      "processed_at": "2027-01-02T14:26:06.330Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -838,7 +838,7 @@
       "staged_for_review": 0
     },
     "greptimeteam-greptimedb-learnings.md": {
-      "processed_at": "2026-12-29T02:58:39.982Z",
+      "processed_at": "2027-01-02T14:26:03.689Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5208,8 +5208,8 @@
       "staged_for_review": 0
     },
     "hf-comfy-org-comfy-tatami-learnings.md": {
-      "processed_at": "2026-12-22T15:00:39.221Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-02T14:26:02.508Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf-learnings.md": {
@@ -5643,7 +5643,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15555,
+  "total_dossiers_evaluated": 15558,
   "total_canonical_promoted": 1351,
-  "total_staged_for_review": 11493
+  "total_staged_for_review": 11495
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T02:58:41.588Z",
+  "timestamp": "2027-01-02T14:26:04.593Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T02:58:41.588Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T14:26:04.593Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from greptimeteam-greptimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `ada76552`  
+> **Source Version**: `8f5af043`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T02:58:27.029Z  
+> **Timestamp**: 2027-01-02T14:25:53.622Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T02:58:27.024Z  
+> **Harvest Timestamp**: 2027-01-02T14:25:53.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6929 stars
+- **Stars / Engagement**: 6941 stars
 
 ---
 
@@ -85,11 +85,15 @@ pub mod tables;
 
 use std::sync::{Arc, Weak};
 
+use common_error::ext::BoxedError;
 #[cfg(feature = "enterprise")]
 use common_meta::key::TableMetadataManagerRef;
 use common_query::logical_plan::{is_lossless_substrait_type, is_substrait_encodable_expr};
+use common_recordbatch::SendableRecordBatchStream;
+use common_recordbatch::adapter::AsyncRecordBatchStreamAdapter;
 use datafusion::common::DFSchema;
 use datafusion::common::tree_node::{TreeNode, TreeNodeRecursion};
+use datafusion::error::DataFusionError;
 use datafusion::logical_expr::ExprSchemable;
 use datafusion::physical_plan::ExecutionPlan;
 use datatypes::schema::SchemaRef;
@@ -98,7 +102,8 @@ use store_api::storage::ScanRequest;
 
 use crate::CatalogManager;
 use crate::error::{
-    GetInformationExtensionSnafu, ProjectSchemaSnafu, Result, UpgradeWeakCatalogManagerRefSnafu,
+    Error, GetInformationExtensionSnafu, ProjectSchemaSnafu, Result,
+    UpgradeWeakCatalogManagerRefSnafu,
 };
 use crate::information_schema::{
     DatanodeInspectKind, DatanodeInspectRequest, InformationExtensionRef,
@@ -106,6 +111,28 @@ use crate::information_schema::{
 };
 use crate::kvbackend::KvBackendCatalogManager;
 use crate::system_schema::semantic_graph::EntityGraphProviderRef;
+
+/// Preserves Metasrv read errors across the DataFusion stream boundary.
+pub(crate) fn map_stream_error(error: Error) -> DataFusionError {
+    use common_meta::error::Error as MetaError;
+
+    match error {
+        Error::ListSchemas { .. }
+        | Error::ListTables { .. }
+        | Error::ListNodes { .. }
+        | Error::ListProcedures { .. }
+        | Error::ListRegionStats { .. }
+        | Error::ListFlowStats { .. }
+        | Error::ListFlows { .. }
+        | Error::GetTableCache { .. }
+        | Error::GetViewCache { .. }
+        | Error::TableMetadataManager {
+            source: MetaError::GetCache { .. } | MetaError::GetKvCache { .. },
+            ..
+        } => DataFusionError::External(Box::new(BoxedError::new(error))),
+        _ => error.into(),
+    }
+}
 
 /// Adapts incremental system-table output, including one schema-bearing batch for an empty scan.
 pub(crate) fn record_batch_stream(
@@ -119,7 +146,7 @@ pub(crate) fn record_batch_stream(
     let stream = async_stream::try_stream!({
         let mut batches = std::pin::pin!(batches);
         let mut emitted = false;
-        while let Some(batch) = batches.try_next().await? {
+        while let Some(batch) = batches.try_next().await.map_err(map_stream_error)? {
             if batch.num_rows() > 0 {
                 emitted = true;
                 yield batch.into_df_record_batch();
@@ -139,6 +166,29 @@ pub(crate) fn projected_schema(schema: &SchemaRef, request: &ScanRequest) -> Res
     } else {
         Ok(schema.clone())
     }
+}
+
+/// Opens a projected datanode inspection stream on first poll.
+pub(crate) fn inspect_stream(
+    catalog_manager: &Weak<dyn CatalogManager>,
+    kind: DatanodeInspectKind,
+    schema: &SchemaRef,
+    request: ScanRequest,
+) -> Result<SendableRecordBatchStream> {
+    let projected = projected_schema(schema, &request)?;
+    let extension = information_extension(catalog_manager)?;
+    let request = inspect_request(kind, schema, request)?;
+    let future = async move {
+        extension
+            .inspect_datanode(request)
+            .await
+            .map_err(BoxedError::new)
+            .context(common_recordbatch::error::ExternalSnafu)
+    };
+    Ok(Box::pin(AsyncRecordBatchStreamAdapter::new(
+        projected,
+        Box::pin(future),
+    )))
 }
 
 /// Builds a datanode inspection plan with the requested output schema.
@@ -247,6 +297,47 @@ pub fn table_meta_manager(
         .map(|manager| manager.table_metadata_manager_ref().clone()))
 }
 
+#[cfg(test)]
+mod tests {
+    use common_error::ext::{BoxedError, ErrorExt, RetryHint};
+    use common_error::mock::MockError;
+    use common_error::status_code::StatusCode;
+    use common_recordbatch::adapter::RecordBatchStreamAdapter;
+    use datatypes::schema::Schema;
+    use futures::StreamExt;
+    use snafu::IntoError;
+
+    use super::*;
+    use crate::error::{
+        GetTableCacheSnafu, GetViewCacheSnafu, ListFlowsSnafu, ListSchemasSnafu, ListTablesSnafu,
+        PartitionManagerNotFoundSnafu, TableMetadataManagerSnafu,
+    };
+
+    #[tokio::test]
+    async fn test_catalog_stream_error() {
+        let source = || {
+            BoxedError::new(
+                MockError::new(StatusCode::StorageUnavailable)
+                    .with_retry_hint(RetryHint::Retryable),
+            )
+        };
+        let metadata = || common_meta::error::ExternalSnafu.into_error(source());
+        for error in [
+            GetTableCacheSnafu.into_error(metadata()),
+            GetViewCacheSnafu.into_error(metadata()),
+            TableMetadataManagerSnafu.into_error(common_meta::error::Error::GetKvCache {
+                error: metadata().into(),
+            }),
+            ListFlowsSnafu { catalog: "c" }.into_error(source()),
+            ListSchemasSnafu { catalog: "c" }.into_error(source()),
+            ListTablesSnafu {
+                catalog: "c",
+                schema: "s",
+            }
+            .into_error(source()),
+        ] {
+            let error = poll_stream_error(error).await;
+        
 ```
 
 ### Core Architecture Module: `src/catalog/src/system_schema/utils/tables.rs`
@@ -1570,10 +1661,13 @@ mod tests {
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+use std::future::Future;
 use std::hash::Hash;
+use std::time::Duration;
 
 use dashmap::DashMap;
 use dashmap::mapref::entry::Entry;
+use tokio::sync::broadcast;
 use tokio::sync::mpsc::{self, Receiver, Sender};
 
 /// Registers worker senders by key, without owning workers or their execution.
@@ -1650,6 +1744,79 @@ impl<K: Eq + Hash, T> WorkerRegistry<K, T> {
         }
     }
 
+    /// Enqueues an item, retrying with the original payload if a worker retires.
+    /// The callback starts the worker synchronously so cancellation cannot strand its receiver.
+    ///
+    /// # Panics
+    ///
+    /// Panics when creating or replacing a worker if `capacity` is zero or exceeds
+    /// [`tokio::sync::Semaphore::MAX_PERMITS`].
+    pub async fn submit(
+        &self,
+        key: &K,
+        capacity: usize,
+        mut item: T,
+        mut start: impl FnMut(Sender<T>, Receiver<T>),
+    ) where
+        K: Clone,
+    {
+        loop {
+            let (tx, rx) = self.get_or_create(key.clone(), capacity).await;
+            if let Some(rx) = rx {
+                start(tx.clone(), rx);
+            }
+            match tx.send(item).await {
+                Ok(()) => return,
+                Err(err) => item = err.0,
+            }
+        }
+    }
+
+    /// Executes one batch at a time, taking up to the channel capacity without
+    /// waiting for more items. Submissions during execution form the next batch.
+    ///
+    /// Signal shutdown after stopping submissions. A signal or a closed
+    /// shutdown channel closes admission and drains accepted sends, including
+    /// outstanding permits, without interrupting an executing batch.
+    ///
+    /// On idle expiry, reserving the whole channel excludes both queued items
+    /// and outstanding send permits. Close it while holding the reservation so
+    /// a replacement can never execute alongside a draining worker.
+    pub async fn run_serial_worker<F, Fut>(
+        &self,
+        key: K,
+        tx: Sender<T>,
+        mut rx: Receiver<T>,
+        idle_timeout: Duration,
+        mut shutdown: broadcast::Receiver<()>,
+        mut execute: F,
+    ) where
+        F: FnMut(Vec<T>) -> Fut,
+        Fut: Future<Output = ()>,
+    {
+        let capacity = tx.max_capacity();
+        loop {
+            let mut batch = Vec::new();
+            tokio::select! {
+                biased;
+                _ = shutdown.recv(), if !rx.is_closed() => rx.close(),
+                count = rx.recv_many(&mut batch, capacity) => {
+                    if count == 0 {
+                        break;
+                    }
+                    execute(batch).await;
+                }
+                _ = tokio::time::sleep(idle_timeout), if !rx.is_closed() => {
+                    if let Ok(_reservation) = tx.try_reserve_many(capacity) {
+                        rx.close();
+                        break;
+                    }
+                }
+            }
+        }
+        self.remove_if_same(&key, &tx).await;
+    }
+
     /// Removes the key only if it still points to this worker's channel.
     pub async fn remove_if_same(&self, key: &K, tx: &Sender<T>) -> bool {
         self.workers
@@ -1671,10 +1838,28 @@ impl<K: Eq + Hash, T> WorkerRegistry<K, T> {
 mod tests {
     use std::sync::Arc;
     use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::time::Duration;
 
-    use tokio::sync::{Barrier, mpsc};
+    use tokio::sync::{Barrier, broadcast, mpsc};
 
     use crate::worker_registry::WorkerRegistry;
+
+    #[tokio::test]
+    async fn test_submit_retries_after_blocked_send_loses_receiver() {
+        let workers = WorkerRegistry::new();
+        let (old, receiver) = workers.get_or_create(1, 1).await;
+        old.send(1).await.unwrap();
+        let mut replacement = None;
+        {
+            let send = workers.submit(&1, 1, 2, |_, rx| replacement = Some(rx));
+            tokio::pin!(send);
+            assert!(futures::poll!(&mut send).is_pending());
+            drop(receiver);
+            send.await;
+        }
+        assert_eq!(replacement.unwrap().recv().await, Some(2));
+        assert!(!workers.remove_if_same(&1, &old).await);
+    }
 
     #[tokio::test]
     async fn test_live_lookup_uses_read_lock() {
@@ -1732,83 +1917,7 @@ mod tests {
         assert!(registry.get(&"table").await.is_none());
         // Closed entries remain accounted until replacement or explicit removal.
         assert_eq!(1, registry.len().await);
-        let (second, _receiver) = mpsc::channel(1);
-        registry
-            .get_or_insert_with("table", || second.clone())
-            .await;
-        assert!(!registry.remove_if_same(&"table", &first).await);
-        assert!(registry.get(&"table").await.unwrap().same_channel(&second));
-        assert_eq!(1, registry.len().await);
-        assert!(registry.remove_if_same(&"table", &second).await);
-    }
-
-    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    async fn test_concurrent_lookup_initializes_once() {
-        let registry = Arc::new(WorkerRegistry::<_, ()>::new());
-        let barrier = Arc::new(Barrier::new(3));
-        let count = Arc::new(AtomicUsize::new(0));
-        let mut tasks = Vec::new();
-        for _ in 0..2 {
-            let registry = registry.clone();
-            let barrier = barrier.clone();
-            let count = count.clone();
-            tasks.push(tokio::spawn(async move {
-                barrier.wait().await;
-                let mut receiver = None;
-                let tx = registry
-                    .get_or_insert_with(1, || {
-                        count.fetch_add(1, Ordering::Relaxed);
-                        let (tx, rx) = mpsc::channel(1);
-                        receiver = Some(rx);
-                        tx
-                    })
-                    .await;
-                // Keep the newly created receiver alive while both lookups run.
-                barrier.wait().await;
-                (tx, receiver)
-            }));
-        }
-        barrier.wait().await;
-        barrier.wait().await;
-        let first = tasks.remove(0).await.unwrap();
-        let second = tasks.remove(0).await.unwrap();
-        assert!(first.0.same_channel(&second.0));
-        assert_eq!(1, count.load(Ordering::Relaxed));
-        assert_eq!(1, registry.len().await);
-    }
-    #[tokio::test]
-    async fn test_channel_creation_replacement_and_cleanup() {
-        let registry = WorkerRegistry::<_, usize>::new();
-        let (first, receiver) = registry.get_or_create(1, 2).await;
-        let mut receiver = receiver.unwrap();
-        let (reused, absent) = registry.get_or_create(1, 3).await;
-        assert!(absent.is_none());
-        assert!(first.same_channel(&reused));
-        assert_eq!(2, reused.max_capacity());
-        first.send(7).await.unwrap();
-        assert_eq!(Some(7), receiver.recv().await);
-        receiver.close();
-        let (replacement, receiver) = registry.get_or_create(1, 3).await;
-        assert!(receiver.is_some());
-        assert_eq!(3, replacement.max_capacity());
-        assert!(!first.same_channel(&replacement));
-        assert!(!registry.remove_if_same(&1, &first).await);
-        assert!(registry.get(&1).await.unwrap().same_channel(&replacement));
-        assert!(registry.remove_if_same(&1, &replacement).await);
-    }
-
-    #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    async fn test_concurrent_channel_creation_returns_one_receiver() {
-        let registry = Arc::new(WorkerRegistry::<_, ()>::new());
-        let barrier = Arc::new(Barrier::new(3));
-        let mut tasks = Vec::new();
-        for _ in 0..2 {
-            let registry = registry.clone();
-            let barrier = barrier.clone();
-            tasks.push(tokio::spawn(async move {
-                barrier.wait().await;
-                let channel = registry.get_or_create(1, 2).await;
-                
+        let (second, _receiver) = mpsc::chann
 ```
 
 
@@ -1817,13 +1926,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11787** (2026-12-29): **fix(servers): restore beta.3 COPY OUT behavior on v1.4**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  #11635, #11726  ## What's changed and what's your intention?  ### Problem  After #11726, PostgreSQL `COPY TO STDOUT` sends the requested header as a separate `CopyData` message. pgwire 0.42.2 counts it as a row. An empty CSV export with `HEADER true` reports `COPY 1`.  ### Change  Restore the PostgreSQL COPY OUT handler and encoder from `8a0ec226`. Keep the other five protocol fixes from #11726.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | CSV with `HEADER true` and N data rows | Header included, `COPY N+1` | No header, `COPY N` | | CSV or text with a custom `DELIMITER` | Requested delimiter | Default delimiter | | Duplicate or unsupported options | Explicit validation | Only the first modern `FORMAT` is used; legacy syntax can fail on reparse |  ### Storage format or public API changes  **Storage/API impact:** PostgreSQL client output options revert to the published beta.3 behavior.  | Compatibility | Result | Evidence | | --- | --- | --- | | Upgrade: this version reads data written before this PR | Unchanged | Only PostgreSQL output handling changes | | Downgrade: the previous version reads data written after this PR | Unchanged | No storage writes in the diff | | Mixed-version cluster during a rolling upgrade | COPY output varies by frontend | Not verified in a mixed cluster | | Wire protocol between old a
+- **Issue #12060** (2027-01-02): **perf(promql): read only the needed labels of wide Narthex tables**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue.  ## What's changed and what's your intention?  ### Problem  A PromQL query on a Narthex physical table with thousands of tag columns can use more than 20 GB of memory. Series discovery builds a null array for every tag that a series does not have, memtable reads decode every tag column per row, and each index file decodes the labels of the same series again. Operators also carry all labels of a series when they read one of them.  ### Change  Storage (`mito2`): - Series discovery keeps only the labels that a series has. The conversion visits the valid rows of a column through its null bitmap. For 1,024 rows with 20 labels each it takes 0.58 ms with 1,800 columns and 2.5 ms with 10,000. - Sources of one scan share the set of discovered series (`DiscoveredSeries`), so the labels of a series are decoded once. - Memtable sample reads project time and field columns. Keys-only reads project the time column. - Block read-ahead in the series index continues across metadata pages. It takes the memory permit before it reads a page.  PromQL (`promql`, `query`): - `label_demand.rs` derives the labels that each source of a native tree needs. Scans bind only those. - A narrowed source has one label in place of the dropped ones, `__tsid` or `__omitted_labels_digest`. The second is a 128-bit digest of the dropped labels. It exists only
 
-- **Issue #11774** (2026-12-28): **perf(query): backport memory pool and PromQL contention fixes to v1.4**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Part of #11635. Backports #11662, #11698, #11676, #11699 and #11705 to `release/v1.4`.  ## What's changed and what's your intention?  ### Problem  Parallel scans contend on shared pool counters, label names and the log-level lock. PromQL range windows repeat boundary searches across adjacent steps.  ### Change  - Shard consumer tracking and stripe unbounded pool accounting. Keep both unbounded pool types eligible for Narthex scan paths. - Give each reader local label names. Check the previous step's sample count against the new window boundaries before falling back to search. - Avoid taking the log-level lock on span entry and exit. - Charge greedy reservations in batches and reclaim unused stocks before refusing a reservation. The fair policy still uses DataFusion's fair pool.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | Starting from the four example configs | Query pool limited to 50% | Unlimited unless configured explicitly. Set `query.memory_pool_size` to retain a limit and allow spilling. | | Pool usage gauge | One shared counter | Sum of striped counters, not an atomic snapshot during concurrent updates |  ### Storage format or public API changes  **Storage/API impact:** The example settings change. Configuration keys and runtime defaults stay the same.  | Compatibility | Result | Evidence | | --- | --
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-open-limit --> > [!WARNING] > @discord9 has **9** open non-draft pull requests in this repository, over the limit of **8**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 11111: feat\(mito2\)\: use regex branches in fulltext OR pruning](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11111) - [PR 11511: fix\(frontend\)\: respect cancellation in PromQL rollup cache reads](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11511) - [PR 11525: perf\(servers\)\: encode Prometheus matrix JSON with millisecond timestamps](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11525) - [PR 11596: perf\(datatypes\)\: reuse label strings across adjacent evaluated frame rows](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11596) - [PR 11642: perf\(promql\)\: batch evaluated frames across short upstream stalls](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11642) - [PR 11654: perf\(pro
+- **Issue #12043** (2027-01-01): **基于 #11235 验证部分聚合下推对 Broadcast Join 代价的影响**
+  *Symptoms*: 目标：基于 discord9 的 https://github.com/GreptimeTeam/greptimedb/pull/11235 ，验证部分聚合下推怎样改变 Broadcast Join 的网络代价和选边临界点。  准备：先用 gh 核对并拉取 #11235 的实际 HEAD，记录基线和提交号，在本机隔离工作树中验证。复用同一批数据、相同拓扑和 SQL，对比 A Frontend Join、B Broadcast Join、C Broadcast Join + Partial Aggregate Pushdown。先用 EXPLAIN ANALYZE VERBOSE 确认计划与各阶段执行位置。若不能独立开关，记录隔离 B/C 的方法和实际回退，不能把未触发下推算作 C。  四组实验 1. 复跑 slate / pearl。两者 Probe 都是 7,168 行，Build 都是 1,280 行，Join 输出分别为 7,168 / 448 行。先确认 COUNT(*) 和 SUM(p.v + b.w) 能否下推，核对原来的流量优胜方向是否仍然翻转。 2. 逐步增加 GROUP BY 基数，从单组到数万组，定位回传聚合状态与回传明细的成本交点。 3. 在相同数据上比较 COUNT、SUM、AVG 的聚合状态大小、下推支持和网络开销。 4. 改变匹配率和多对多扇出，观察 CPU、内存峰值、传输和延迟变化。  完成标准：校验结果等价，交替采样，按计划记录跨节点双向传输字节（含统计、控制及探测 RPC）、回传行数和状态字节、规划及端到端 p50/p95。保留真实计划、样本和复现命令，说明哪些情况受益或退化、哪些未触发下推，给出对 CBO 成本模型的建议。 旧夹具与样本位于 /Users/a1234/Documents/Alma/2026-12-31/greptimedb-work-todos/work/broadcast-next-20261231/transfer/，参考 holdout.py 和 checked01/14-query.csv。遵循 ~/projects/greptimedb/.local/AGENTS.md，所有编译、检查和测试显式用 mbx，保留默认 target views。仅做本地实验，不对外发布。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1840,769 +1947,1187 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f039589a` (2026-12-28)
-**Commit Message**: fix(log-store): flush by the size of the object store WAL history (#11651)
+### Incident Patch 1: `8f5af043` (2027-01-02)
+**Commit Message**: perf(promql): read only the needed labels of wide Narthex tables (#12060)
 
-* fix(log-store): flush by the size of the object store WAL history
+* perf(mito2): keep only the labels that a series has during discovery
 
-The engine was asked to flush the regions that pin old WAL objects only above
-1,200 retained objects. The store keeps the footer of every retained object in
-memory, one entry per segment, so what a history costs depends on the number
-of regions per object as well.
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-Regions are now also flush candidates once the newest objects hold more than
-2^20 descriptors, one per object and one per segment. The rule on objects is
-unchanged.
+* perf(promql): read only the labels that a native query needs
 
-A flush cannot release every history, for example that of a dropped region
-whose release was lost. Once the objects from the reclaim boundary on hold
-more than 2^20 descriptors and the boundary has not moved for five minutes,
-the store now warns, at most once a minute while it indexes objects, and names
-regions with a live segment in the object at the boundary.
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+* perf: read only the needed labels of wide Narthex series
 
-* fix(log-store): count the object store WAL history without a scan
+Decode memtable samples without tags, read the labels of each series once, read series index blocks ahead across metadata pages, and compare or output series without expanding absent labels.
 
-The check for a long history summed the footers of every object from the
-reclaim boundary on. It runs on the actor before the waiters of an index
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-**File**: `docs/rfcs/2026-09-06-object-store-wal.md` (modified, +1/-1)
+* fix(promql): compare all labels where results must be unique
+
+A digest of the unread labels replaces the series ID wherever an operator rejects two results with one label set. A label of the user's that has the name of an internal one disables the narrowing. Series index blocks are read ahead across metadata pages without another task.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* fix(promql): keep the digest of unread labels apart from user labels
+
+Its name is no longer a valid label name, and a query that uses it is an error. Series that differ only in an empty label stay a
+
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -388,7 +388,7 @@ Simpler catalog, but every region then produces its own timer-driven object, so
- - Write latency under the `durable` mode is the time until the batch seals (up to `flush_interval`, 100 ms by default), plus waiting for every earlier object, plus one PUT. A serial writer waits for the next seal, so its extra latency over Raft Engine is the interval minus the base insert cost modulo the interval, and concurrency does not close the gap: measured within one session on a laptop it was about 23% of throughput at concurrency 1 and about 28% at concurrency 8, and on S3 against Raft Engine on a local NVMe store the `durable` mode reached 31% of Raft Engine's throughput at concurrency 1 and 54% at concurrency 8, a serial writer being bound to one batch per interval, while the `enqueued` mode matched it, see *Write path measurements* and *Cloud write path measurements*.
- - Every object costs a request. Timer-triggered sealing creates at most one object per interval per node, ten per second at the default; the `enqueued` mode can seal earlier when the unpersisted backlog reaches a threshold, and the batch seals on size only when the admitted bytes reach `max_batch_bytes` before the next tick. Under sustained load on S3 the timer ceiling was reached, about 600 creates per minute per node, about $0.18 per node-hour at the S3 standard list price.
- - Garbage collection keeps every object at or above the reclaim boundary, so a region that is written but rarely flushed, or never flushed, holds the boundary at its first object and keeps every later object the prefix shares with other regions; recovery time grows with the number of retained objects. An idle prefix advances its durable boundary when another object is sealed. A permanent release seals immediately; a pending bounded release lets a timer tick seal a release-only object even without appends.
--- A dropped region stays unreleased, and holds the reclaim boundary for good, after a crash between the deletion of its table's metadata and a durable release record, or after a crash that follows a failed release before any later create succeeds; `indexed_objects` then only grows. The first window is a gap of the drop procedure for every WAL provider, issue #9577. See *Entry ids*.
-+- A dropped region stays unreleased, and holds the reclaim boundary for good, after a crash between the deletion of its table's metadata and a durable release record, or after a crash that follows a failed release before any later create succeeds; `indexed_objects` then only grows. Once the objects from the reclaim boundary on hold more than 2^20 objects and segments together and the boundary has not moved for five minutes, the store also logs a warning, at most once a minute, that names up to ten regions with a live segment in the object at the boundary. It checks on every tick of `flush_interval` and when it indexes an object, so the warning does not need new writes. The first window is a gap of the drop procedure for every WAL provider, issue #9577. See *Entry ids*.
- - A permanent release costs one object of its own and waits for every object sealed before it, in the `enqueued` mode as well, so dropping a region waits for the uploads ahead of its release record; when they fail, or the store is stopped or poisoned, the drop succeeds all the same and logs the failure; a stopped or poisoned store leaves the region unreleased.
- - Every open of the store writes one start object without segments, one extra PUT per open, and every object carries a 54-byte header. Orphans, the objects of failed batches that were stored anyway, hold storage together with the rows Mito wrote again after those failures until garbage collection deletes them.
- - Object-sequence-major entry ids consume 20 bits per object for positions, which caps a region at about a million entries per object; the batch seals when the cap is reached. Sequence numbers are 44 bits wide as a result, enough for one object per second for half a million years.
+@@ -4450,6 +4450,7 @@ dependencies = [
+  "snafu 0.8.6",
+  "sqlparser",
+  "sqlparser_derive 0.1.1",
++ "twox-hash",
+ ]
+ 
+ [[package]]
 ```
 
-**File**: `src/log-store/src/object_store_wal/catalog.rs` (modified, +308/-47)
+**File**: `src/common/query/src/series_frame.rs` (modified, +49/-2)
 ```diff
-@@ -14,7 +14,7 @@
- 
- //! In-memory index over the footers of the objects of one WAL prefix.
- 
--use std::collections::{BTreeMap, HashMap, HashSet};
-+use std::collections::{BTreeMap, HashMap};
- use std::ops::Bound::{Excluded, Included, Unbounded};
- 
- use snafu::{OptionExt, ensure};
-@@ -27,12 +27,26 @@ use crate::error::{
- use crate::object_store_wal::batch::{OBJECT_SEQ_LIMIT, sequence_floor};
- use crate::object_store_wal::format::{FooterEntry, RELEASE_REGION_ID};
- 
-+/// The footer of an indexed object and its place among the
-+/// [descriptors](ObjectCatalog::descriptors_from) of the index.
-+#[derive(Debug)]
-+struct IndexedObject {
-+    footer: Vec<FooterEntry>,
-+    /// The difference between the positions of two indexed objects is the
-+    /// number of descriptors of the objects from the lower one up to the
-+    /// higher one, excluding the higher one. It includes the objects removed
-+    /// between the two, so that a removal moves no position.
-+    descriptor_position: usize,
+@@ -43,6 +43,9 @@ use std::time::Duration;
+ use common_error::ext::BoxedError;
+ use common_recordbatch::{DfRecordBatch, DfSendableRecordBatchStream};
+ use datafusion_common::DataFusionError;
++use datafusion_execution::memory_pool::{
++    MemoryConsumer, MemoryPool, MemoryReservation, UnboundedMemoryPool,
++};
+ use datafusion_physical_plan::RecordBatchStream;
+ use datatypes::arrow::datatypes::{Schema as ArrowSchema, SchemaRef as ArrowSchemaRef};
+ use datatypes::error::InvalidSeriesSnafu;
+@@ -501,6 +504,22 @@ pub fn unpack_aggregate_state(
+ pub fn unpack_raw_series(
+     source: DfSendableRecordBatchStream,
+     expected: Option<Arc<SeriesSchema>>,
++) -> datafusion_common::Result<SendableRawSeriesStream> {
++    unpack_raw_series_in(
++        source,
++        expected,
++        &(Arc::new(UnboundedMemoryPool::default()) as _),
++    )
 +}
 +
- /// Indexes objects by sequence and, per region, the objects that hold entries
- /// of that region, and counts the live segments of every object under the
- /// obsolete watermarks.
- #[derive(Debug, Default)]
- pub(crate) struct ObjectCatalog {
--    objects: BTreeMap<u64, Vec<FooterEntry>>,
-+    objects: BTreeMap<u64, IndexedObject>,
-+    /// The descriptor position after the last indexed object.
-+    descriptor_end: usize,
-     /// The objects that hold a segment of the region, as the sequence and
-     /// the footer entry of the segment, keyed by the largest entry id of the
-     /// segment. The entry ranges of a region increase strictly with the
-@@ -139,15 +153,30 @@ impl ObjectCatalog {
-                 .and_modify(|max| *max = (*max).max(entry.max_entry_id))
-                 .or_insert(entry.max_entry_id);
-         }
--        self.objects.insert(object_seq, footer);
-+        // Recovery and the writer index objects in sequence order, so no
-+        // position moves.
-+        let descriptors = 1 + footer.len();
-+        let mut descriptor_position = self.descriptor_end;
-+        for (_, above) in self.objects.range_mut(object_seq..).rev() {
-+            descriptor_position = above.descriptor_position;
-+            above.descriptor_position += descriptors;
-+        }
-+        self.descriptor_end += descriptors;
-+        self.objects.insert(
-+            object_seq,
-+            IndexedObject {
-+                footer,
-+                descriptor_position,
-+            },
-+        );
-         Ok(())
-     }
++/// [`unpack_raw_series`] that reserves the decoded labels in `pool`.
++///
++/// The labels of a frame share one batch, which the last series of the frame releases, so a
++/// consumer that charges a series for its own labels does not cover it.
++pub fn unpack_raw_series_in(
++    source: DfSendableRecordBatchStream,
++    expected: Option<Arc<SeriesSchema>>,
++    pool: &Arc<dyn MemoryPool>,
+ ) -> datafusion_common::Result<SendableRawSeriesStream> {
+     let frame_schema = source.schema();
+     let declaration = SeriesFrameDeclaration::parse(frame_schema.as_ref()).map_err(codec_error)?;
+@@ -528,6 +547,7 @@ pub fn unpack_raw_series(
+         validator: SequenceValidator::new(ordering),
+         pending: Vec::new().into_iter(),
+         decoder,
++        labels: MemoryConsumer::new("SeriesFrameLabels").register(pool),
+     }))
+ }
  
-     /// Removes the object `object_seq` from the index once it was deleted and
-     /// returns the footer it held, or `None` if it was not indexed. The
-     /// largest entry id of every region it held is kept.
-     pub(crate) fn remove_object(&mut self, object_seq: u64) -> Option<Vec<FooterEntry>> {
--        let footer = self.objects.remove(&object_seq)?;
-+        let footer = self.objects.remove(&object_seq)?.footer;
-         self.live_segments.remove(&object_seq);
-         for entry in &footer {
-             if let Some(objects) = self.regions.get_mut(&entry.region_id) {
-@@ -311,37 +340,102 @@ impl ObjectCatalog {
-     }
+@@ -544,6 +564,22 @@ pub fn unpack_raw_series(
+ pub fn unpack_evaluated_series(
+     source: DfSendableRecordBatchStream,
+     expected: Option<Arc<SeriesSchema>>,
++) -> datafusion_common::Result<SendableEvaluatedSeriesStream> {
++    unpack_evaluated_series_in(
++        source,
++        expected,
++        &(Arc::new(UnboundedMemoryPool::default()) as _),
++    )
++}
++
++/// [`unpack_evaluated_series`] that reserves the decoded labels in `pool`.
++///
++/// The labels of a frame share one batch, which the last series of the frame releases, so a
++/// consumer that charges a series for its own labels does not cover it.
++pub fn unpack_evaluated_series_in(
++    source: DfSendableRecordBatchStream,
++    expected: Option<Arc<SeriesSchema>>,
++    pool: &Arc<dyn MemoryPool>,
+ ) -> datafusion_common::Result<SendableEvaluatedSeriesStream> {
+     let frame_schema = source.schema();
+     let declaration = SeriesFrameDeclaration::parse(frame_schema.as_ref()).map_err(codec_error)?;
+@@ -568,6 +604,7 @@ pub fn unpack_evaluated_series(
+         validator: EvaluatedSequenceValidator::new(),
+         pending: Vec::new().into_iter(),
+         decoder,
++        labels: MemoryConsumer::new("SeriesFrameLabels").register(pool),
+     }))
+ }
  
-     /// Returns live regions blocking reclamation of objects older than the
--    /// newest `limit` objects. Already reclaimable objects awaiting deletion
--    /// do not cause more flushes. Sequence gaps do not count as objects.
--    /// Regions are deduplicated in order of the oldest object they pin.
--    pub(crate) fn flush_candidates(&self, limit: usize) -> Vec<RegionId> {
--        let Some((&last, _)) = self.objects.iter().rev().nth(limit) else {
-+    /// newest objects that number at most `max_objects` and hold at most
-+    /// `max_descriptors` [descriptors](Self::descriptors_from) together, each
-+    /// paired with the oldest object it pins, in no particular order. Already
-+    /// reclaimable objects awaiting deletion do not cause more flushes.
-+    /// Sequence gaps do not count as objects. The cost is a walk over the
-+    /// newest objects and, if an older object holds a live segment, a lookup
-+    /// per region, whatever the number of older objects. The store then sorts
-+    /// the candidates with [`oldest_pinned_first`], after it releases the
-+    /// lock on the catalog.
-+    pub(crate) fn flush_candidates(
-+        &self,
-+        max_objects: usize,
-+        max_descriptors: usize,
-+    ) -> Vec<(u64, RegionId)> {
-+        // Below a removed object the count can be too high, but those objects
-+        // are below the reclaim boundary and pin no region.
-+        let first_exceeding =
-+            self.objects
-+                .iter()
-+                .rev()
-+                .enumerate()
-+                .find(|(newer_objects, (_, object))| {
-+                    *newer_objects >= max_objects
-+                        || self.descriptor_end - object.descriptor_position > max_descriptors
-+                });
-+        let Some((_, (&last, _))) = first_exceeding else {
-             
+@@ -1510,6 +1547,8 @@ struct UnpackStream {
+     validator: SequenceValidator,
+     pending: std::vec::IntoIter<RawSeriesChunk>,
+     decoder: SeriesFrameDecoder,
++    /// Opens the reservation of the labels of each frame.
++    labels: MemoryReservation,
+ }
+ 
+ impl RawSeriesStream for UnpackStream {
+@@ -1577,10 +1616,13 @@ impl Stream for UnpackStream {
+                         if batch.schema() != this.frame_schema {
+                             return Err(invalid("raw frame schema mismatch"));
+                         }
++                        let reservation = Arc::new(this.labels.new_empty());
+                         this.decoder
+-                            .decode_raw(&batch)
++                            .decode_raw_with_owner(&batch, reservation.clone())
+                             .map_err(codec_error)
+                             .and_then(|chunks| {
++                                let labels = chunks.first().and_then(|chunk| chunk.metric.as_ref());
++                                reservation.try_grow(labels.map_or(0, SeriesLabels::batch_size))?;
+                                 for chunk in &chunks {
+                                     this.validator.validate(chunk)?;
+                                 }
+@@ -1612,6 +1654,8 @@ struct UnpackEvaluatedStream {
+     validator: EvaluatedSequenceValidator,
+     pending: std::vec::IntoIter<(Series, bool)>,
+     decoder: SeriesFrameDecoder,
++    /// Opens the reservation of the labels of each frame.
++    labels: MemoryReservation,
+ }
+ 
+ impl UnpackEvaluatedStream {
+@@ -1652,10 +1696,13 @@ impl Stream for UnpackEvaluatedStream {
+                         if batch.schema() != this.frame_schema {
+                             return Err(invalid("evaluated frame schema mismatch"));
+                         }
++                        let reservation = Arc::new(this.labels.new_empty());
+                         this.decoder
+-                            .decode_evaluated(&batch)
++                            .decode_evaluated_with_owner(&batch, reservation.clone())
+                             .map_err
 ```
 
-**File**: `src/log-store/src/object_store_wal/store.rs` (modified, +400/-9)
+**File**: `src/common/query/src/series_frame/tests/evaluated.rs` (modified, +39/-1)
 ```diff
-@@ -69,7 +69,7 @@ use crate::metrics::{
-     METRIC_OBJECT_STORE_WAL_UNPERSISTED_BYTES, init_object_store_wal_metrics,
+@@ -33,6 +33,7 @@ use std::task::{Context, Poll, Waker};
+ use common_error::ext::{BoxedError, ErrorExt, PlainError};
+ use common_error::status_code::StatusCode;
+ use common_recordbatch::DfSendableRecordBatchStream;
++use datafusion_execution::memory_pool::{GreedyMemoryPool, MemoryPool};
+ use datatypes::arrow::array::{
+     Array, BooleanArray, Float64Array, ListArray, StructArray, UInt32Array, UInt64Array,
  };
- use crate::object_store_wal::batch::{OBJECT_SEQ_LIMIT, OpenBatch, entry_id, sequence_floor};
--use crate::object_store_wal::catalog::ObjectCatalog;
-+use crate::object_store_wal::catalog::{ObjectCatalog, oldest_pinned_first};
- use crate::object_store_wal::format::{
-     ChainLink, EncodedObject, FooterEntry, HEADER_LEN, Header, RELEASE_REGION_ID, Record, Release,
-     decode_header, decode_releases, decode_segment, encode_object, encode_releases, object_len,
-@@ -95,8 +95,20 @@ const CREATE_RETRY_DELAY: Duration = Duration::from_millis(100);
- /// rollback retaining releases. Both double from [`CREATE_RETRY_DELAY`].
- /// The cap bounds recovery delay after storage becomes available.
- const MAX_FAILING_RETRY_DELAY: Duration = Duration::from_secs(30);
--/// Minimum interval between repeated warnings about upload failures or retained releases.
-+/// Minimum interval between repeated warnings about upload failures, retained
-+/// releases or a long history.
- const FAILING_LOG_INTERVAL: Duration = Duration::from_secs(60);
-+/// Descriptors, see [`ObjectCatalog::descriptors_from`], that the newest
-+/// objects may hold before the regions of older objects become flush
-+/// candidates. The catalog keeps every descriptor in memory, so objects of
-+/// many regions ask for flushes earlier. The unit tests of this crate use a
-+/// value that a few objects reach.
-+const FLUSH_DESCRIPTOR_THRESHOLD: usize = if cfg!(test) { 8 } else { 1 << 20 };
-+/// Time without a move of the reclaim boundary after which the store warns
-+/// about a history above [`FLUSH_DESCRIPTOR_THRESHOLD`].
-+const LONG_HISTORY_STALL: Duration = Duration::from_secs(300);
-+/// Regions that the warning about a long history lists at most.
-+const MAX_LOGGED_REGIONS: usize = 10;
- /// Number of sealed batches that may wait to be created or indexed. One
- /// admission can seal two batches, the open batch before an append that would
- /// exhaust its positions and the append's own batch, so the actor admits an
-@@ -472,13 +484,15 @@ impl ObjectStoreLogStore {
-             epoch,
-             last_indexed: start,
-             reclaim_boundary: writer_reclaim_boundary,
-+            reclaim_boundary_moved_at: Instant::now(),
-             durable_reclaim_boundary: reclaim_boundary,
-             unindexed: unindexed.into_iter().chain(moved_past).collect(),
-             pending_releases: BTreeMap::new(),
-             handoff_waiters: Vec::new(),
-             deferred_handoffs: HashMap::new(),
-             release_retry: RetryBackoff::default(),
-             release_retry_logged_at: None,
-+            long_history_warned_at: None,
-             creating: HashSet::new(),
-             deleting: deleting.clone(),
-             deletes: FuturesUnordered::new(),
-@@ -496,6 +510,8 @@ impl ObjectStoreLogStore {
-             parked_creates: Arc::new(parked_creates_tx),
-             #[cfg(any(test, feature = "testing"))]
-             durability_waits: durability_waits_tx,
-+            #[cfg(test)]
-+            long_history_clock_offset: Duration::ZERO,
-         };
-         #[cfg(test)]
-         LIVE_ACTORS.fetch_add(1, Ordering::SeqCst);
-@@ -593,10 +609,15 @@ impl ObjectStoreLogStore {
-     /// obsolete only in memory, see [`obsolete`](LogStore::obsolete), is listed
-     /// again by a store opened later.
-     pub fn unreleased_regions(&self) -> UnreleasedRegions {
--        let catalog = self.catalog.read().unwrap_or_else(PoisonError::into_inner);
-+        // Limits of zero select every region with a live segment. The sort
-+        // runs without the guard, as in `flush_candidates`.
-+        let (candidates, entry_id_bound) = {
-+            let catalog = self.catalog.read().unwrap_or_else(PoisonError::into_inner);
-+            (catalog.flush_candidates(0, 0), catalog.max_entry_id())
-+        };
-         UnreleasedRegions {
--            region_ids: catalog.live_regions(),
--            entry_id_bound: catalog.max_entry_id(),
-+            region_ids: oldest_pinned_first(candidates),
-+            entry_id_bound,
-         }
-     }
+@@ -53,7 +54,8 @@ use futures_util::{Stream, StreamExt};
  
-@@ -1087,16 +1108,20 @@ impl LogStore for ObjectStoreLogStore {
-     }
- 
-     fn flush_candidates(&self) -> Vec<RegionId> {
--        // A soft threshold: closed regions and recovery retention can still
-+        // Soft thresholds: closed regions and recovery retention can still
-         // pin objects. The engine decides which candidates it can flush.
-         const FLUSH_OBJECT_THRESHOLD: usize = 1_200;
-         if self.stopped.load(Ordering::Acquire) {
-             return Vec::new();
-         }
--        self.catalog
-+        // The sort runs without the guard, which the actor waits for to index
-+        // an object.
-+        let candidates = self
-+            .catalog
-             .read()
-             .unwrap_or_else(PoisonError::into_inner)
--            .flush_candidates(FLUSH_OBJECT_THRESHOLD)
-+            .flush_candidates(FLUSH_OBJECT_T
+ use super::super::{
+     PENDING_FLUSH_DELAY, PendingBatching, SendableEvaluatedSeriesStream, pack_evaluated_series,
+-    pack_evaluated_series_with, series_frame_ordering, unpack_evaluated_series, unpack_raw_series,
++    pack_evaluated_series_with, series_frame_ordering, unpack_evaluated_series,
++    unpack_evaluated_series_in, unpack_raw_series,
+ };
+ use super::{
+     CountingWake, df_source, evaluated_grid, evaluated_schema, expect_batch, poll_packed, schema,
+@@ -1835,3 +1837,39 @@ async fn evaluated_immediate_publishes_each_pending_without_a_timer() {
+         "two chunks and two polls returning Pending"
+     );
+ }
++
++/// A series keeps the labels of its whole frame, so the pool has to count them until the last series
++/// of the frame is gone.
++#[tokio::test]
++async fn decoded_labels_stay_reserved_until_their_last_series() {
++    const LONG: usize = 4096;
++    let point = |host: &str| (series(&[(0, 1)], vec![Some(1.0)], labels(host)), true);
++    let long = |c: &str| point(&c.repeat(LONG));
++    let batches = packed(vec![point("a"), long("b"), long("c"), long("d")]).await;
++    assert_eq!(batches.len(), 1);
++    let unpack = |limit: usize| {
++        let pool: Arc<dyn MemoryPool> = Arc::new(GreedyMemoryPool::new(limit));
++        let (source, _, _) = df_source(batches.clone(), batches[0].schema());
++        let stream = unpack_evaluated_series_in(source, Some(evaluated_schema()), &pool).unwrap();
++        (stream, pool)
++    };
++
++    let (stream, pool) = unpack(1 << 20);
++    let mut rows = drain(stream).await;
++    assert!(pool.reserved() > 3 * LONG);
++    rows.truncate(1);
++    assert!(pool.reserved() > 3 * LONG);
++    let detached = rows[0].0.metric.detached();
++    drop(rows);
++    assert_eq!(pool.reserved(), 0);
++    assert_eq!(detached, labels("a"));
++
++    let (mut stream, pool) = unpack(3 * LONG);
++    let error = stream.next().await.unwrap().unwrap_err();
++    assert!(
++        format!("{error:?}").contains("ResourcesExhausted"),
++        "{error:?}"
++    );
++    drop(stream);
++    assert_eq!(pool.reserved(), 0);
++}
 ```
 
----
-
-### Incident Patch 2: `8fa5676e` (2026-12-28)
-**Commit Message**: fix(mito2): answer a write with success only after it is published (#11637)
-
-* fix(mito2): answer a write with success only after it is published
-
-A write notifier answered its waiter when it was dropped, with success
-unless an error was set or the thread was panicking. A write context
-dropped before its rows reached the memtable, for example when the future
-that owns it is cancelled while the WAL submission is suspended, reported
-the write as successful.
-
-Send success after the memtables are written and the sequence is
-published, and fail any waiter whose notifier is dropped before that.
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-* test(mito2): drop memtable assertions that cannot fail
-
-The cancellation tests build their version control with `EmptyMemtable`,
-which reports empty whatever is written to it.
-
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-* test(mito2): check the error of a failed write and drop the WAL queue sizes
-
-A dropped write now always answers with an error, so the tests of failed
-writes passed even if the original error was lost. They now check that the
-waiter gets the error that was set, or the `BuildEntry` error of its region.
-
-`test_cancelled_object_wal_subm
-
-**File**: `src/mito2/src/region_write_ctx.rs` (modified, +68/-29)
+**File**: `src/datatypes/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -42,7 +42,8 @@ use crate::region::version::{VersionControlData, VersionControlRef, VersionRef};
- use crate::request::OptionOutputTx;
- use crate::wal::{EntryId, WalWriter};
+@@ -38,6 +38,7 @@ serde_json.workspace = true
+ snafu.workspace = true
+ sqlparser.workspace = true
+ sqlparser_derive = "0.1"
++twox-hash.workspace = true
  
--/// Notifier to notify write result on drop.
-+/// Answers the waiter of a write: with its result once the write is published, or with an error
-+/// if it is dropped before that.
- struct WriteNotify {
-     /// Error to send to the waiter.
-     err: Option<Arc<Error>>,
-@@ -77,16 +78,19 @@ impl WriteNotify {
+ [dev-dependencies]
+ criterion.workspace = true
+```
+
+**File**: `src/datatypes/src/series.rs` (modified, +494/-137)
+```diff
+@@ -25,9 +25,10 @@ mod tests;
+ use std::any::Any;
+ use std::sync::{Arc, OnceLock};
  
- impl Drop for WriteNotify {
-     fn drop(&mut self) {
--        // A panic may have interrupted the write, so it must not be reported as written.
--        if self.err.is_none() && std::thread::panicking() {
--            self.err = Some(Arc::new(
--                UnexpectedSnafu {
--                    reason: "the write was interrupted by a panic",
--                }
--                .build(),
--            ));
-+        // The sender is still here only if the write was dropped before publication, for example
-+        // by a cancelled submission or a panic.
-+        if let Some(sender) = self.sender.take_inner() {
-+            let err = self.err.take().unwrap_or_else(|| {
-+                Arc::new(
-+                    UnexpectedSnafu {
-+                        reason: "the write was interrupted before publication",
-+                    }
-+                    .build(),
-+                )
-+            });
-+            sender.send(Err(err).context(WriteGroupSnafu));
-         }
--        self.notify_result();
+-use arrow::array::{Array, DictionaryArray, StringArray};
++use arrow::array::{Array, ArrayRef, DictionaryArray, StringArray, UInt32Array};
++use arrow::buffer::{Buffer, OffsetBuffer};
+ use arrow::datatypes::UInt32Type;
+-use arrow::record_batch::RecordBatch;
++use twox_hash::XxHash3_128;
+ 
+ use crate::error::{InvalidSeriesSnafu, Result};
+ 
+@@ -66,13 +67,47 @@ pub struct Label {
+     pub value: Arc<str>,
+ }
+ 
++/// The label that stands for the labels a scan read but did not keep. Its value is the sum of their
++/// [`label_digest`]s, as [`omitted_labels_value`] writes it.
++///
++/// Native PromQL reserves this name for the scan digest.
++pub const OMITTED_LABELS_DIGEST: &str = "__omitted_labels_digest";
++
++/// The digest of one label. The digest of a label set is the wrapping sum of those of its labels,
++/// so a set can be digested in parts and in any order.
++pub fn label_digest(name: &str, value: &str) -> u128 {
++    let seed = XxHash3_128::oneshot(name.as_bytes()) as u64;
++    XxHash3_128::oneshot_with_seed(seed, value.as_bytes())
++}
++
++/// The value of [`OMITTED_LABELS_DIGEST`] for labels that sum to `digest`.
++///
++/// A digest leaves empty values out, so a series that has one gives its `series_id`. It then stays
++/// apart from the series without that label, and still compares equal to it.
++pub fn omitted_labels_value(digest: u128, series_id: Option<u64>) -> String {
++    match series_id {
++        Some(id) => format!("{digest:032x} {id}"),
++        None => format!("{digest:032x}"),
++    }
++}
++
++/// Reads only what [`omitted_labels_value`] writes. Any other value is that of an ordinary label.
++fn parse_omitted_labels_digest(value: &str) -> Option<u128> {
++    let (digest, id) = match value.split_once(' ') {
++        Some((digest, id)) => (digest, Some(id.parse().ok()?)),
++        None => (value, None),
++    };
++    let digest = u128::from_str_radix(digest, 16).ok()?;
++    (omitted_labels_value(digest, id) == value).then_some(digest)
++}
++
+ /// The PromQL-visible labels of one series: an optional metric name (`__name__`)
+ /// plus its name-sorted ordinary labels.
+ ///
+ /// The metric name is only the `__name__` value (see [`Self::name`]); this type is
+ /// the whole label set a PromQL series shows. It is neither a canonical
+ /// matching/grouping identity nor a storage identity (read key / primary key).
+-#[derive(Clone, Debug)]
++#[derive(Clone)]
+ pub struct SeriesLabels {
+     name: Option<Arc<str>>,
+     tags: LabelStorage,
+@@ -96,101 +131,356 @@ impl<'de> serde::Deserialize<'de> for SeriesLabels {
      }
  }
  
-@@ -317,19 +321,18 @@ impl RegionWriteCtx {
- 
-     /// Sets error for all notifiers. The writes still go to the memtables.
-     pub(crate) fn fail_waiters(&mut self, err: Arc<Error>) {
--        // Set error for all notifiers.
--        for notify in self
--            .wal_notifiers
--            .iter_mut()
--            .chain(self.memtable_mutations.iter_mut().map(|(_, notify)| notify))
--        {
--            notify.err = Some(err.clone());
--        }
--        for notify in &mut self.bulk_notifiers {
-+        for notify in self.notifiers_mut() {
-             notify.err = Some(err.clone());
-         }
-     }
- 
-+    fn notifiers_mut(&mut self) -> impl Iterator<Item = &mut WriteNotify> {
-+        self.wal_notifiers
-+            .iter_mut()
-+            .chain(self.memtable_mutations.iter_mut().map(|(_, notify)| notify))
-+            .chain(&mut self.bulk_notifiers)
-+    }
+-/// Label names in order, with the index of the batch column that has their values.
+-type LabelColumns = Arc<[(Arc<str>, usize)]>;
++/// The label names a scan binds, sorted and unique. Batches refer to a label by its position here,
++/// so the batches of a scan share one list however many labels each of them has.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct LabelNames(Arc<[Arc<str>]>);
 +
-     /// Returns whether the write operation is already marked as failed.
-     pub(crate) fn is_failed(&self) -> bool {
-         self.failed
-@@ -346,7 +349,8 @@ impl RegionWriteCtx {
-         self.next_entry_id
-     }
- 
--    /// Installs ordinary and bulk writes, then publishes their sequence and entry ID.
-+    /// Installs ordinary and bulk writes, publishes their sequence and entry ID, and then answers
-+    /// the waiters.
-     pub(crate) async fn write_memtables(&mut self) {
-         if self.failed {
-             return;
-@@ -391,6 +395,9 @@ impl RegionWriteCtx {
-             }
-         }
-         self.publish_sequence_and_entry_id();
-+        for notify in self.notifiers_mut() {
-+            notify.notify_result();
++impl LabelNames {
++    /// Rejects names that are not sorted and unique, and `__name__`, which is the metric name.
++    pub fn try_new(names: Vec<Arc<str>>) -> Result<Self> {
++        if names.iter().any(|name| name.as_ref() == "__name__")
++            || names.windows(2).any(|pair| pair[0] >= pair[1])
++        {
++            return invalid_series("invalid batch label names");
 +        }
-     }
- 
-     fn is_skip_wal_write(&self, request_skip_wal: bool) -> bool {
-@@ -726,8 +733,25 @@ pub(crate) mod test_hooks {
-     use store_api::storage::RegionId;
-     use tokio::sync::watch;
- 
-+    use crate::error::{Error, Result};
-     use crate::region::version::VersionControlRef;
- 
-+    /// Asserts that `result` is the error of a write dropped before publication.
-+    pub(crate) fn assert_interrupted<T: std::fmt::Debug>(result: Result<T>) {
-+        let error = result.unwrap_err();
-+        let Error::WriteGroup { source, .. } = &error else {
-+            panic!("unexpected error: {error:?}");
-+        };
-+        assert!(
-+            matches!(
-+                source.as_ref(),
-+                Error::Unexpected { reason, .. }
-+                    if reason == "the write was interrupted before publication"
-+            ),
-+            "unexpected error: {source:?}"
-+        );
++        Ok(Self(names.into()))
 +    }
 +
-     /// Channels of an armed bulk-install barrier; dropping the senders (by
-     /// disarming) unblocks writes paused on it.
-     struct ActiveBarrier {
-@@ -885,7 +909,7 @@ mod tests {
-             panic!("interrupt the write");
-         }))
-         .unwrap_err();
--        assert!(rx.blocking_recv().unwrap().is_err());
-+        test_hooks::assert_interrupted(rx.blocking_recv().unwrap());
-     }
- 
-     #[test]
-@@ -1047,14 +1071,30 @@ mod tests {
-         assert_eq!(ctx.memtable_mutations.len(), 1);
-         assert_eq!(ctx.next_entry_id(), 1);
-         assert_eq!(ctx.next_sequence, 3);
--        ctx.set_error(Arc::new(
-+        let error = Arc::new(
-             UnexpectedSnafu {
-                 reason: "wal failed".to_string(),
-             }
-             .build(),
--        ));
-+        );
-+        ctx.set_error(error.clone());
-         drop(ctx);
--        assert!(rx.blocking_recv().unwrap().is_err());
-+        check_waiter_error(rx, &e
++    fn position(&self, label: &str) -> Option<usize> {
++        self.0
++            .binary_search_by(|name| name.as_ref().cmp(label))
++            .ok()
++    }
++}
++
++/// One label column of a batch: plain strings, or `UInt32` keys into them.
++struct LabelColumn {
++    name: u32,
++    keys: Option<UInt32Array>,
++    values: StringArray,
++}
++
++impl LabelColumn {
++    fn try_new(name: u32, array: &ArrayRef) -> Option<Self> {
++        let array = array.as_any();
++        if let Some(values) = array.downcast_ref::<StringArray>() {
++            return Some(Self {
++                name,
++                keys: None,
++                values: values.clone(),
++            });
++        }
++        let dict = array.downcast_ref::<DictionaryArray<UInt32Type>>()?;
++        Some(Self {
++            name,
++            keys: Some(dict.keys().clone()),
++            values: dict
++                .values()
++                .as_any()
++                .downcast_ref::<StringArray>()?
++                .clone(),
++        })
++    }
++
++    /// The slot in `values` of a row that has this label.
++    fn slot(&self, row: usize) -> Option<usize> {
++        let slot = match &self.keys {
++            Some(keys) if keys.is_null(row) => return None,
++            Some(keys) => keys.value(row) as usize,
++            None => row,
++        };
++        (!self.values.is_null(slot)).then_some(slot)
++    }
++
++    /// The rows that have this label, each with its slot in `values`. Visits only valid rows.
++    fn slots(&self) -> impl Iterator<Item =
 ```
 
-**File**: `src/mito2/src/worker/handle_write.rs` (modified, +176/-3)
+**File**: `src/datatypes/src/series/frame.rs` (modified, +135/-83)
 ```diff
-@@ -1334,6 +1334,7 @@ pub(crate) mod tests {
+@@ -75,6 +75,7 @@
+ #[cfg(test)]
+ mod tests;
  
-     use super::*;
-     use crate::memtable::bulk::part::BulkPart;
-+    use crate::region_write_ctx::test_hooks::assert_interrupted;
-     use crate::request::OptionOutputTx;
-     use crate::test_util::ts_ms_value;
-     use crate::test_util::version_util::VersionControlBuilder;
-@@ -1510,10 +1511,24 @@ pub(crate) mod tests {
-         skip_wal: bool,
-     ) -> (RegionWriteCtx, oneshot::Receiver<Result<AffectedRows>>) {
-         let version_control = Arc::new(VersionControlBuilder::new().build());
--        let mut ctx = RegionWriteCtx::new(
-+        new_region_ctx_with_provider(
-             region_id,
-             &version_control,
-             Provider::raft_engine_provider(region_id.as_u64()),
-+            skip_wal,
-+        )
-+    }
-+
-+    fn new_region_ctx_with_provider(
-+        region_id: RegionId,
-+        version_control: &crate::region::version::VersionControlRef,
-+        provider: Provider,
-+        skip_wal: bool,
-+    ) -> (RegionWriteCtx, oneshot::Receiver<Result<AffectedRows>>) {
-+        let mut ctx = RegionWriteCtx::new(
-+            region_id,
-+            version_control,
-+            provider,
-             None,
-             WriteSource::Request,
-         );
-@@ -1542,6 +1557,147 @@ pub(crate) mod tests {
-         (ctx, rx)
++use std::any::Any;
+ use std::collections::{HashMap, HashSet};
+ use std::mem::size_of;
+ use std::sync::Arc;
+@@ -104,7 +105,7 @@ use crate::series::samples::{
+     DenseSamplesRef, FieldSpec, HistogramSamples, Samples, Series, SeriesFields, SeriesSchema,
+ };
+ use crate::series::time::{EvalGrid, GridRun, GridSpan, GridSpec, TimeAxis};
+-use crate::series::{Label, SeriesLabels, invalid_series};
++use crate::series::{LabelNames, SeriesLabelBatch, SeriesLabels, invalid_series};
+ 
+ const LAYOUT: &str = "greptime.series.layout";
+ const CONTENT: &str = "greptime.series.content";
+@@ -1797,14 +1798,16 @@ fn measure_row(row: &FrameRow) -> Result<usize> {
+             checked_offset(name.len())?;
+             bytes = add_checked(bytes, name.len())?;
+         }
+-        checked_offset(metric.tags().len())?;
+-        bytes = add_checked(bytes, mul_checked(metric.tags().len(), 16)?)?;
++        let mut count = 0usize;
+         let mut names = 0usize;
+         let mut values = 0usize;
+-        for label in metric.tags() {
+-            names = add_checked(names, label.name.len())?;
+-            values = add_checked(values, label.value.len())?;
++        for (name, value) in metric.iter_tags() {
++            count += 1;
++            names = add_checked(names, name.len())?;
++            values = add_checked(values, value.len())?;
+         }
++        checked_offset(count)?;
++        bytes = add_checked(bytes, mul_checked(count, 16)?)?;
+         checked_offset(names)?;
+         checked_offset(values)?;
+         bytes = add_checked(bytes, names)?;
+@@ -2272,11 +2275,12 @@ fn assemble_frame_batch(
+                 .metric
+                 .as_ref()
+                 .ok_or_else(|| err("explicit labels missing"))?;
+-            label_lengths.push(metric.tags().len());
+-            for label in metric.tags() {
+-                tag_names.push(label.name.as_ref());
+-                tag_values.push(label.value.as_ref());
++            let before = tag_names.len();
++            for (name, value) in metric.iter_tags() {
++                tag_names.push(name);
++                tag_values.push(value);
+             }
++            label_lengths.push(tag_names.len() - before);
+         }
+         let labels = struct_array(
+             label_fields.clone(),
+@@ -2791,16 +2795,9 @@ impl SeriesFrameDecoder {
+         }
+         let cols = batch.columns();
+         let (names, labels) = explicit_label_columns(cols)?;
+-        (0..batch.num_rows())
+-            .map(|row| {
+-                row_labels(
+-                    names,
+-                    labels,
+-                    row,
+-                    "null required aggregate state label",
+-                    None,
+-                )
+-            })
++        label_views(names, labels, Arc::new(()))?
++            .into_iter()
++            .map(|view| view.ok_or_else(|| err("null required aggregate state label")))
+             .collect()
      }
  
-+    #[tokio::test]
-+    async fn test_cancelled_submit_cannot_acknowledge_a_write() {
-+        let id = RegionId::new(1, 1);
-+        let (release, held) = oneshot::channel();
-+        let store = Arc::new(MockLogStore {
-+            held_submit: std::sync::Mutex::new(Some(held)),
-+            ..Default::default()
-+        });
-+        let wal = Wal::new(store.clone());
-+        let (ctx, row_rx) = new_region_ctx(id, false);
-+        let vc = ctx.version_control().clone();
-+        let other = RegionId::new(1, 2);
-+        let other_vc = Arc::new(VersionControlBuilder::new().build());
-+        let mut bulk = RegionWriteCtx::new(
-+            other,
-+            &other_vc,
-+            Provider::object_store_provider(other, "wal".into()),
-+            None,
-+            WriteSource::Request,
-+        );
-+        let (tx, bulk_rx) = oneshot::channel();
-+        assert!(bulk.push_bulk(OptionOutputTx::from(tx), new_bulk_part(2), None, false));
-+        let submission = async move {
-+            let mut contexts = HashMap::from([(id, ctx), (other, bulk)]);
-+            submit_wal(&wal, &mut contexts).await
-+        };
-+        // Poll up to the suspended submit and cancel the owner of both contexts.
-+        assert!(submission.now_or_never().is_none());
-+        assert!(store.held_submit.lock().unwrap().is_none());
-+        assert!(release.send(()).is_err());
-+        for v in [&vc, &other_vc] {
-+            assert_eq!(0, v.committed_sequence());
-+        }
-+        for result in [row_rx.await.unwrap(), bulk_rx.await.unwrap()] {
-+            assert_interrupted(result);
-+        }
+@@ -2819,13 +2816,14 @@ impl SeriesFrameDecoder {
+         let time = down::<StructArray>(&cols[2], "time")?;
+         let fields = down::<StructArray>(&cols[3], "fields")?;
+         let (names, labels) = explicit_label_columns(cols)?;
++        let views = label_views(names, labels, Arc::new(()))?;
+         let grid = self
+             .schema
+             .eval_grid
+             .clone()
+             .ok_or_else(|| err("an aggregate state frame needs an evaluation grid"))?;
+         let mut rows = Vec::with_capacity(batch.num_rows());
+-        for row in 0..batch.num_rows() {
++        for (row, view) in views.into_iter().enumerate() {
+             if lasts.is_null(row) || time.is_null(row) || fields.is_null(row) || labels.is_null(row)
+             {
+                 return invalid_series("null required aggregate state parent");
+@@ -2853,13 +2851,7 @@ impl SeriesFrameDecoder {
+                 spans.push(GridSpan::new(start, len));
+             }
+             let axis = TimeAxis::from_grid_spans(grid.clone(), spans)?;
+-            let metric = row_labels(
+-                names,
+-                labels,
+-                row,
+-                "null required aggregate state parent",
+-                None,
+-            )?;
++            let metric = view.ok_or_else(|| err("null required aggregate state parent"))?;
+             let row_fields = fields.slice(row, 1);
+             let validated = StateFieldsBatch::try_from_arrow(row_fields.clone(), state)?;
+             if validated.len() != self.schema.fields.len() {
+@@ -2912,6 +2904,15 @@ impl SeriesFrameDecoder {
+     /// Every row is decoded before any chunk is built, so a structural defect in any row is
+     /// reported ahead of an earlier row's chunk-level one.
+     pub fn decode_raw(&self, batch: &RecordBatch) -> Result<Vec<RawSeriesChunk>> {
++        self.decode_raw_with_owner(batch, Arc::new(()))
 +    }
 +
-+    #[tokio::test]
-+    async fn test_cancelled_install_cannot_acknowledge_a_write() {
-+        let id = RegionId::new(1, 1);
-+        let vc = Arc::new(VersionControlBuilder::new().build());
-+        let mut ctx = RegionWriteCtx::new(
-+            id,
-+            &vc,
-+            Provider::object_store_provider(id, "wal".into()),
-+            None,
-+            WriteSource::Request,
-+        );
-+        let (tx, rx) = oneshot::channel();
-+        assert!(ctx.push_bulk(OptionOutputTx::from(tx), new_bulk_part(2), None, false));
-+        let wal = Wal::new(Arc::new(MockLogStore::default()));
-+        let mut contexts = HashMap::from([(id, ctx)]);
-+        let ticket = submit_ticket(&wal, &mut contexts).await;
-+        assert!(complete_wal(ticket.await, &mut contexts));
-+        let _barrier =
-+            crate::region_write_ctx::test_hooks::arm_bulk_install_barrier(id, vc.clone());
-+        let mut ctx = contexts.remove(&id).unwrap();
-+        assert!(ctx.write_memtables().now_or_never().is_none());
-+        drop(ctx);
-+        assert_eq!(0, vc.committed_sequence());
-+        assert_interrupted(rx.await.unwrap());
-+    }
++    /// [`Self::decode_raw`] whose explicit labels keep `owner` for as long as any of them is alive.
++    pub fn decode_raw_with_owner(
++        &self,
++     
+```
+
+**File**: `src/datatypes/src/series/frame/tests.rs` (modified, +6/-12)
+```diff
+@@ -2418,7 +2418,7 @@ fn rejects_invalid_explicit_labels() {
+ }
+ 
+ #[test]
+-fn decode_raw_explicit_reuses_previous_row_label_strings() {
++fn decode_raw_explicit_shares_names_and_reads_slices() {
+     let schema = test_schema(&["value"]);
+     let expected = [
+         metric(Some("cpu"), &[("host", "a"), ("zone", "west")]),
+@@ -2445,6 +2445,10 @@ fn decode_raw_explicit_reuses_previous_row_label_strings() {
+         })
+         .collect::<Vec<_>>();
+     let batch = concat_batches(&frames[0].schema(), &frames).unwrap();
++    // A slice keeps the labels of every row in its child arrays.
++    let slice = decode_batches(&schema, FrameLabelMode::Explicit, &[batch.slice(1, 2)]);
++    let labels = slice.iter().map(|row| row.metric.as_ref().unwrap());
++    assert!(labels.eq(&expected[1..3]));
+     let rows = decode_batches(&schema, FrameLabelMode::Explicit, &[batch]);
+     let labels: Vec<_> = rows.iter().map(|r| r.metric.as_ref().unwrap()).collect();
+     assert!(labels.iter().copied().eq(expected.iter()));
+@@ -2456,18 +2460,15 @@ fn decode_raw_explicit_reuses_previous_row_label_strings() {
+     );
+     assert!(Arc::ptr_eq(a_name, b_name));
+     assert!(Arc::ptr_eq(&a.tags()[0].name, &b.tags()[0].name));
+-    assert!(Arc::ptr_eq(&b.tags()[0].value, &c.tags()[0].value));
+     assert!(!Arc::ptr_eq(b_name, c_name));
+-    assert!(!Arc::ptr_eq(&b.tags()[1].name, &c.tags()[1].name));
+-    assert!(!Arc::ptr_eq(&b.tags()[1].value, &c.tags()[1].value));
+     let d = labels[3];
+     assert_eq!(c.get("host"), Some("a"));
+     assert_eq!(d.get("host"), Some("b"));
+     assert!(Arc::ptr_eq(&c.tags()[0].name, &d.tags()[0].name));
+ }
+ 
+ #[test]
+-fn decode_evaluated_reuses_previous_row_label_strings() {
++fn decode_evaluated_shares_names() {
+     let base = test_schema(&["value"]);
+     let schema = SeriesSchema {
+         fields: base.fields,
+@@ -2522,19 +2523,12 @@ fn decode_evaluated_reuses_previous_row_label_strings() {
+     );
+     assert!(Arc::ptr_eq(a_name, b_name));
+     assert!(Arc::ptr_eq(&a.tags()[0].name, &b.tags()[0].name));
+-    assert!(Arc::ptr_eq(&a.tags()[0].value, &b.tags()[0].value));
+     assert!(Arc::ptr_eq(&a.tags()[1].name, &b.tags()[1].name));
+-    assert!(Arc::ptr_eq(&a.tags()[1].value, &b.tags()[1].value));
+     assert!(!Arc::ptr_eq(b_name, c_name));
+     assert!(Arc::ptr_eq(&b.tags()[0].name, &c.tags()[0].name));
+-    assert!(Arc::ptr_eq(&b.tags()[0].value, &c.tags()[0].value));
+-    assert!(!Arc::ptr_eq(&b.tags()[1].name, &c.tags()[1].name));
+-    assert!(!Arc::ptr_eq(&b.tags()[1].value, &c.tags()[1].value));
+     assert!(Arc::ptr_eq(c_name, d_name));
+     assert!(Arc::ptr_eq(&c.tags()[0].name, &d.tags()[0].name));
+-    assert!(!Arc::ptr_eq(&c.tags()[0].value, &d.tags()[0].value));
+     assert!(Arc::ptr_eq(&c.tags()[1].name, &d.tags()[1].name));
+-    assert!(Arc::ptr_eq(&c.tags()[1].value, &d.tags()[1].value));
+     assert_eq!(c.get("host"), Some("a"));
+     assert_eq!(d.get("host"), Some("b"));
+ }
+```
+
+**File**: `src/datatypes/src/series/tests.rs` (modified, +164/-37)
+```diff
+@@ -243,20 +243,26 @@ fn remove_all_leaves_unchanged_labels_shared() {
+     );
+ }
+ 
++/// A batch whose names are exactly those of `columns`.
++fn label_batch(
++    rows: usize,
++    columns: Vec<(&str, arrow::array::ArrayRef)>,
++    owner: Arc<dyn std::any::Any + Send + Sync>,
++) -> crate::error::Result<Arc<super::SeriesLabelBatch>> {
++    let (names, arrays): (Vec<_>, Vec<_>) = columns.into_iter().unzip();
++    let names = super::LabelNames::try_new(names.into_iter().map(Arc::from).collect())?;
++    let arrays = arrays.into_iter().enumerate().collect();
++    super::SeriesLabelBatch::try_new(names, rows, arrays, owner).map(Arc::new)
++}
 +
-+    #[tokio::test]
-+    async fn test_cancelled_object_wal_submit_does_not_reply_success() {
-+        use common_base::readable_size::ReadableSize;
-+        use common_wal::config::object_store::FIXED_DIRECTORY_GENERATION;
-+        use log_store::ObjectStoreLogStore;
-+        use object_store::ObjectStore;
-+        use object_store::services::Memory;
-+
-+        use crate::engine::object_store_wal_test::{stored_entry_ids, wal_config};
-+
-+        let mut config = wal_config();
-+        config.max_batch_bytes = ReadableSize(1);
-+        let prefix = config.node_prefix(0, FIXED_DIRECTORY_GENERATION);
-+        let backend = ObjectStore::new(Memory::default()).unwrap();
-+        let store =
-+            ObjectStoreLogStore::try_new(backend.clone(), &config, 0, FIXED_DIRECTORY_GENERATION)
-+                .await
-+                .unwrap();
-+        let wal = Wal::new(store.clone());
-+        store.hold_creates();
-+       
+ #[test]
+ fn batch_labels_borrow_values_and_retain_owner() {
+-    use super::{LabelStorage, SeriesLabelBatch};
++    use super::LabelStorage;
+     use arrow::array::{ArrayRef, StringArray};
+-    use arrow::record_batch::RecordBatch;
+     let owner = Arc::new(());
+     let weak = Arc::downgrade(&owner);
+-    let batch = RecordBatch::try_from_iter(vec![(
+-        "host",
+-        Arc::new(StringArray::from(vec![Some(""), None, Some("node")])) as ArrayRef,
+-    )])
+-    .unwrap();
+-    let batch =
+-        Arc::new(SeriesLabelBatch::try_new(batch, vec![(Arc::from("host"), 0)], owner).unwrap());
++    let hosts = Arc::new(StringArray::from(vec![Some(""), None, Some("node")])) as ArrayRef;
++    let batch = label_batch(3, vec![("host", hosts)], owner).unwrap();
+     let empty = SeriesLabels::from_batch(Some(Arc::from("cpu")), batch.clone(), 0).unwrap();
+     let absent = SeriesLabels::from_batch(None, batch.clone(), 1).unwrap();
+     assert!(SeriesLabels::from_batch(None, batch.clone(), 3).is_err());
+@@ -299,19 +305,18 @@ fn batch_labels_borrow_values_and_retain_owner() {
+ #[test]
+ fn local_labels_share_names_only_within_a_reader() {
+     use arrow::array::{ArrayRef, StringArray};
+-    use arrow::record_batch::RecordBatch;
+ 
+-    use super::{LocalLabels, SeriesLabelBatch};
++    use super::{LabelNames, LocalLabels, SeriesLabelBatch};
+ 
+     let name: Arc<str> = Arc::from("cpu");
+     let host: Arc<str> = Arc::from("host");
++    let names = LabelNames::try_new(vec![host.clone()]).unwrap();
+     let series: Vec<_> = [vec![Some("a"), None], vec![Some(""), Some("b")]]
+         .into_iter()
+         .flat_map(|hosts| {
+             let hosts = Arc::new(StringArray::from(hosts)) as ArrayRef;
+-            let batch = RecordBatch::try_from_iter([("host", hosts)]).unwrap();
+-            let columns = vec![(host.clone(), 0)];
+-            let batch = Arc::new(SeriesLabelBatch::try_new(batch, columns, Arc::new(())).unwrap());
++            let batch = SeriesLabelBatch::try_new(names.clone(), 2, vec![(0, hosts)], Arc::new(()));
++            let batch = Arc::new(batch.unwrap());
+             [0, 1].map(|row| {
+                 SeriesLabels::from_batch(Some(name.clone()), batch.clone(), row).unwrap()
+             })
+@@ -344,10 +349,8 @@ fn local_labels_share_names_only_within_a_reader() {
+ 
+     // Other names replace the copies.
+     let jobs = Arc::new(StringArray::from(vec!["a"])) as ArrayRef;
+-    let batch = RecordBatch::try_from_iter([("job", jobs)]).unwrap();
+-    let batch = SeriesLabelBatch::try_new(batch, vec![(Arc::from("job"), 0)], Arc::new(()));
+-    let renamed =
+-        SeriesLabels::from_batch(Some(Arc::from("memory")), Arc::new(batch.unwrap()), 0).unwrap();
++    let batch = label_batch(1, vec![("job", jobs)], Arc::new(())).unwrap();
++    let renamed = SeriesLabels::from_batch(Some(Arc::from("memory")), batch, 0).unwrap();
+     let renamed = reader.localize(&renamed);
+     assert_eq!(renamed.name(), Some("memory"));
+     assert_eq!(renamed.get("host"), None);
+@@ -356,10 +359,8 @@ fn local_labels_share_names_only_within_a_reader() {
+ 
+ #[test]
+ fn batch_labels_mix_plain_and_dictionary_strings() {
+-    use super::SeriesLabelBatch;
+     use arrow::array::{ArrayRef, DictionaryArray, StringArray, UInt32Array};
+     use arrow::datatypes::UInt32Type;
+-    use arrow::record_batch::RecordBatch;
+ 
+     let hosts = DictionaryArray::<UInt32Type>::try_new(
+         UInt32Array::from(vec![Some(2), None, Some(0), Some(1), Some(2)]),
+@@ -368,9 +369,7 @@ fn batch_labels_mix_plain_and_dictionary_strings() {
+     .unwrap();
+     let make_batch = |host: ArrayRef| {
+         let zone = Arc::new(StringArray::from(vec!["west"; 5])) as ArrayRef;
+-        let batch = RecordBatch::try_from_iter([("zone", zone), ("host", host)]).unwrap();
+-        let columns = vec![(Arc::from("zone"), 0), (Arc::from("host"), 1)];
+-        Arc::new(SeriesLabelBatch::try_new(batch, columns, Arc::new(())).unwrap())
++        label_batch(5, vec![("host", host), ("zone", zone)], Arc::new(())).unwrap()
+     };
+     let mixed = make_batch(Arc::new(hosts));
+     let plain = make_batch(Arc::new(StringArray::from(vec![
+@@ -391,34 +390,84 @@ fn batch_labels_mix_plain_and_dictionary_strings() {
+ 
+ #[test]
+ fn batch_labels_reject_non_string_dictionary_values() {
+-    use super::SeriesLabelBatch;
+-    use arrow::array::{ArrayRef, Dictiona
 ```
 
 ---
 
-### Incident Patch 3: `163f6f3b` (2026-12-28)
-**Commit Message**: fix(log-store): bound the pending bytes of durable object WAL appends (#11656)
+### Incident Patch 2: `785cf9e2` (2027-01-01)
+**Commit Message**: perf(meta): reserve table IDs in batches for logical table creation (#11867)
 
-* fix(log-store): bound the pending bytes of durable object WAL appends
+* perf(meta): reserve table IDs in batches for logical table creation
 
-The `durable` mode of the object store WAL bounded the appends waiting for
-upload by count only, so the memory they held grew with their size.
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-Each store now has a budget of 128 MiB, in estimated entry bytes, for its
-`durable` appends. An append takes its bytes before it is queued and waits
-while the budget is short. The bytes return once the append is answered and
-no create holds them. An append larger than the whole budget waits for all
-of it and goes alone, so the pending entries of a store hold at most 128
-MiB, or one append when that append alone is larger.
+* refactor(meta): centralize table ID validation and sequence reservations
 
-An append that waits fails once the store is stopped or records a terminal
-error, and with the lease error while the store lacks the I/O permission.
-The wait counts in the stall metrics.
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+---------
 
-* fix(log-store): fail waiting WAL appends on lease expiry and the last sequence
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-An expired lease rolls back the open batch, which returns its bytes to the
-append budget. An append that waited for them got them and was queued,
-although the sto
-
-**File**: `docs/rfcs/2026-09-06-object-store-wal.md` (modified, +10/-3)
+**File**: `src/cmd/src/standalone.rs` (modified, +3/-8)
 ```diff
-@@ -124,7 +124,7 @@ The store then selects the history it replays from the headers. An object's link
+@@ -27,7 +27,7 @@ use catalog::process_manager::ProcessManager;
+ use clap::Parser;
+ use common_base::Plugins;
+ use common_base::secrets::SecretString;
+-use common_catalog::consts::{MIN_USER_FLOW_ID, MIN_USER_TABLE_ID};
++use common_catalog::consts::MIN_USER_FLOW_ID;
+ use common_config::metadata_store_dir;
+ use common_datasource::object_store::{LocalFileAccess, configured_local_path};
+ use common_error::ext::BoxedError;
+@@ -67,7 +67,7 @@ use flow::{
+ use frontend::frontend::Frontend;
+ use frontend::instance::builder::FrontendBuilder;
+ use frontend_server::FrontendServerBuilder;
+-use meta_srv::metasrv::{FLOW_ID_SEQ, TABLE_ID_SEQ};
++use meta_srv::metasrv::{FLOW_ID_SEQ, table_id_sequence};
+ use plugins::PluginOptions;
+ use plugins::frontend::context::{
+     CatalogManagerConfigureContext, StandaloneCatalogManagerConfigureContext,
+@@ -902,12 +902,7 @@ struct DefaultTableIdAllocatorCreator;
  
- Before it admits any append, the store writes a start object: an object without segments at the next sequence, which is above every listed object, orphans included, linked to the tip, or to nothing on an empty prefix. The instance's epoch is the sequence of its start object plus one, and every object the instance writes carries it. The conditional create assigns each sequence to exactly one object, so no two instances share an epoch; and the start sequence is above every object present at open, including the start objects of every earlier instance, so the epoch of every later instance is greater than that of any object an earlier instance ever writes, including one whose create lands after that instance stopped or crashed, and such an object never becomes the tip. Only once the start object is created does the store accept appends, and the first batch links to it. If the sequence turns out to be taken, the store reads the object there: an object of an earlier epoch is stale, and the start object moves to the next sequence, taking the epoch that sequence gives; an object of the same or a later epoch means another writer, and construction fails with a conflict error that is not retried; an object with identical content, which another open of the same prefix has just written, fails construction with a retryable error, so that the next attempt lists it and starts above it. A create whose outcome is unknown fails construction with a retryable error too: an object it may have left is listed by the next attempt, which therefore starts above it. Two assumptions remain. Listing the prefix is strongly consistent, so an open sees every start object that was durable before it listed; this holds for S3, GCS, Azure Blob Storage and MinIO, and an S3-compatible store without it is not supported. And one process at a time opens a prefix: two processes opening it concurrently either contend for the same start sequence, where the conditional create lets one through and fails the other's construction, or, if one of them listed a late object the other did not, start under different sequences and epochs and both proceed until their sequences meet, where the writer that meets the other's object follows the conflict rules under *Writing* and the *Failure matrix*: in the `durable` mode an object of an earlier epoch fails its batch and one of a later epoch poisons it, and in the `enqueued` mode any conflict poisons it, so which writer is poisoned depends on who observes the collision, not on the epochs alone; the store does not fence concurrent writers beyond that, and in cluster mode the generation in the key prefix does.
+ impl TableIdAllocatorCreator for DefaultTableIdAllocatorCreator {
+     fn create(&self, kv_backend: &KvBackendRef) -> Arc<Sequence> {
+-        Arc::new(
+-            SequenceBuilder::new(TABLE_ID_SEQ, kv_backend.clone())
+-                .initial(MIN_USER_TABLE_ID as u64)
+-                .step(10)
+-                .build(),
+-        )
++        Arc::new(table_id_sequence(kv_backend.clone()))
+     }
+ }
  
--**Writing.** One background actor per store admits appended entries into a single open batch and assigns entry ids as described under *Entry ids* above. The batch is sealed when its estimated size reaches `max_batch_bytes` or when `flush_interval` elapses with entries in it; a timer tick on an empty batch creates nothing. Sealing encodes the batch under the next sequence number and hands it to a pipelined uploader: the actor keeps admitting entries into the next batch while uploads are in flight, and up to four conditional creates run at a time, started in sequence order. At most eight sealed batches wait to be indexed: once seven do, which leaves no room for the two one admission can seal, the next append is held back in both acknowledgement modes until a batch is indexed, and later appends wait behind it. Every sealed batch is encoded with the store's epoch and a link to its pipeline predecessor: the last batch sealed before it that is not indexed yet, or, when there is none, the last indexed object, which after opening is the start object. A link to the last indexed object while an earlier batch is still uploading would let a later chain skip that batch once it is acknowledged. Batches are indexed in sequence order in both acknowledgement modes: a created object is not indexed until every earlier batch is. The rest of this paragraph is `durable` mode behaviour; the `enqueued` mode, whose appends have already returned, is described under *Acknowledgement*. In the `durable` mode a batch is acknowledged when it is indexed, so a batch whose object is durable is not acknowledged until every earlier batch is durable too, and the acknowledged prefix of a region's history never has a missing predecessor. When a create fails transiently, every batch that is not indexed fails at once, including batches whose objects were already created and batches whose creates are still in flight. Their sequence numbers are never handed out again, the next batch links to the last indexed object, and the store keeps serving. A create still in flight completes later and finds no batch to acknowledge, so whatever it stored is an orphan. The next object acknowledged links past every failed batch, and from then on recovery replays none
 ```
 
-**File**: `src/log-store/src/metrics.rs` (modified, +35/-19)
+**File**: `src/common/catalog/src/consts.rs` (modified, +3/-0)
 ```diff
-@@ -195,6 +195,17 @@ object_store_wal_metrics! {
-     )
-     .unwrap();
+@@ -31,6 +31,9 @@ pub const MIN_USER_FLOW_ID: u32 = 1024;
+ /// Reserves [0,MIN_USER_TABLE_ID) for internal usage.
+ /// User defined table id starts from this value.
+ pub const MIN_USER_TABLE_ID: u32 = 1024;
++/// The maximum table id that can be allocated to a user table.
++/// The table id sequence stops before `MAX_USER_TABLE_ID + 1`.
++pub const MAX_USER_TABLE_ID: u32 = u32::MAX;
+ /// the max system table id
+ pub const MAX_SYS_TABLE_ID: u32 = MIN_USER_TABLE_ID - 1;
+ /// system_catalog table id
+```
+
+**File**: `src/common/meta/src/ddl/allocator/resource_id.rs` (modified, +9/-0)
+```diff
+@@ -24,6 +24,15 @@ pub trait ResourceIdAllocator: Send + Sync {
+     /// Returns the next value and increments the sequence.
+     async fn next(&self) -> Result<u64>;
  
-+    /// Estimated bytes charged for the pending `durable` appends of the object
-+    /// store logstore, from when an append takes them until it is answered and
-+    /// no create holds them. The pending entries of a store hold at most 128
-+    /// MiB, or one append when that append alone is larger, which is charged,
-+    /// and shown, as 128 MiB.
-+    pub static ref METRIC_OBJECT_STORE_WAL_PENDING_APPEND_BYTES: IntGauge = register_int_gauge!(
-+        "greptime_logstore_object_store_wal_pending_append_bytes",
-+        "object store logstore estimated bytes charged for pending durable appends, at most 128 MiB per store, which is also the charge of one larger append",
-+    )
-+    .unwrap();
++    /// Allocates exactly `count` unique IDs in ascending order. They need not be contiguous.
++    async fn next_batch(&self, count: usize) -> Result<Vec<u64>> {
++        let mut ids = Vec::with_capacity(count);
++        for _ in 0..count {
++            ids.push(self.next().await?);
++        }
++        Ok(ids)
++    }
 +
-     /// Bytes of the object store logstore in the `enqueued` mode that are not
-     /// durable and indexed yet, the open batch included. Appends of a store
-     /// stall once its backlog reaches `max_unpersisted_bytes`.
-@@ -205,13 +216,17 @@ object_store_wal_metrics! {
-     .unwrap();
+     /// Returns the current value stored in the remote storage without incrementing the sequence.
+     async fn peek(&self) -> Result<u64>;
  
-     /// How long the object store logstore takes to acknowledge an append in
--    /// the `durable` mode: from just before the append is queued until the
--    /// store answers it, whenever the caller polls its ticket. The store skips
--    /// the sample if it finds the ticket dropped just before it answers.
-+    /// the `durable` mode: from just before the append takes its bytes from
-+    /// the budget, which it may wait for, until the store answers it, whenever
-+    /// the caller polls its ticket. The store skips the sample if it finds the
-+    /// ticket dropped just before it answers.
-     ///
--    /// The wait is one seal plus every earlier object plus one create, so with
--    /// the default 100ms flush interval it sits in the tens of milliseconds;
--    /// the buckets straddle that and leave room for a stalled uploader.
-+    /// Without admission pressure the wait is one seal plus every earlier
-+    /// object plus one create, so with the default 100ms flush interval it sits
-+    /// in the tens of milliseconds; the buckets straddle that and leave room
-+    /// for a stalled uploader. An append that waits for the budget adds that
-+    /// wait, which can take the seal and the create of the batches that hold
-+    /// the bytes, before the wait for its own seal starts.
-     pub static ref METRIC_OBJECT_STORE_WAL_APPEND_ACK_SECONDS: Histogram = register_histogram!(
-         "greptime_logstore_object_store_wal_append_ack_seconds",
-         "object store logstore seconds an append waits for its acknowledgement in the durable mode",
-@@ -339,27 +354,28 @@ object_store_wal_metrics! {
-     )
-     .unwrap();
- 
--    /// Counter of appends the object store logstore held back until an upload
--    /// completed: in either mode because the sealed batches waiting to become
--    /// durable left no room for another, and in the `enqueued` mode also
--    /// because the unpersisted backlog reached a threshold. Either says the
--    /// write rate is above what the uploads sustain.
-+    /// Counter of appends the object store logstore held back: in either mode
-+    /// because the sealed batches waiting to become durable left no room for
-+    /// another, in the `durable` mode also because the pending appends left too
-+    /// little of their 128 MiB, and in the `enqueued` mode also because the
-+    /// unpersisted backlog reached a threshold. A `durable` append held back for
-+    /// both reasons counts twice.
-     pub static ref METRIC_OBJECT_STORE_WAL_STALLED_APPENDS_TOTAL: IntCounter = register_int_counter!(
-         "greptime_logstore_object_store_wal_stalled_appends_total",
--        "object store logstore appends stalled by full sealed batches or the backlog thresholds total",
-+        "object store logstore appends stalled by full sealed batches, the byte limit of pending durable appends or the backlog thresholds total",
-     )
-     .unwrap();
- 
--    /// How long such an append stays held back, until it is admitted or until
--    /// it is refused, a stop, a terminal error or the teardown of the store
--    /// releasing it included, which is the latency the `enqueued` mode pays
--    /// once the backlog is at a threshold.
-+    /// How long such an append stays held back, until it is admitted or has
-+    /// its bytes, or until it is refused, a stop, a terminal error, a lost I/O
-+    /// permission or the teardown of the store releasing it included, which is
-+    /// the latency the `enqueued` mode pays once the backlog is at a threshold.
-     ///
--    /// A stalled append waits for one upload to complete, so the buckets run
--    /// from 5ms to half a minute of a struggling object store.
-+    /// A stalled append mostly waits for one upload to complete, so the buckets
-+    /// run from 5ms to half a minute of a struggling object store.
-     pub static ref METRIC_OBJECT_STORE_WAL_STALLED_APPEND_SECONDS: Histogram = register_histogram!(
-         "greptime_logstore_o
 ```
 
-**File**: `src/log-store/src/object_store_wal/store.rs` (modified, +690/-17)
+**File**: `src/common/meta/src/ddl/create_logical_tables/metadata.rs` (modified, +41/-10)
 ```diff
-@@ -18,7 +18,8 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
- use std::fmt;
- #[cfg(any(test, feature = "testing"))]
- use std::ops::Range;
--use std::sync::atomic::{AtomicBool, Ordering};
-+use std::pin::pin;
-+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
- use std::sync::{Arc, Mutex, OnceLock, PoisonError, RwLock};
- use std::time::{Duration, Instant};
+@@ -133,23 +133,54 @@ impl CreateLogicalTablesProcedure {
+     }
  
-@@ -41,7 +42,7 @@ use store_api::logstore::{
-     SendableEntryStream, SendableRegionEntryStream,
- };
- use store_api::storage::RegionId;
--use tokio::sync::{Semaphore, mpsc, oneshot, watch};
-+use tokio::sync::{OwnedSemaphorePermit, Semaphore, TryAcquireError, mpsc, oneshot, watch};
- use tokio::time::MissedTickBehavior;
+     pub(crate) async fn allocate_table_ids(&mut self) -> Result<()> {
+-        for (task, table_id) in self
++        let allocator = &self.context.table_metadata_allocator;
++        let mut unassigned = Vec::new();
++        for (task, existing) in self
+             .data
+             .tasks
+             .iter_mut()
+-            .zip(self.data.table_ids_already_exists.iter())
++            .zip(&self.data.table_ids_already_exists)
+         {
+-            let table_id = if let Some(table_id) = table_id {
+-                *table_id
+-            } else {
+-                self.context
+-                    .table_metadata_allocator
++            if let Some(id) = existing {
++                task.set_table_id(*id);
++            } else if task.create_table.table_id.is_some() {
++                let id = allocator
+                     .allocate_table_id(&task.create_table.table_id)
+-                    .await?
+-            };
+-            task.set_table_id(table_id);
++                    .await?;
++                task.set_table_id(id);
++            } else {
++                unassigned.push(task);
++            }
++        }
++        let ids = allocator.allocate_table_ids(unassigned.len()).await?;
++        for (task, id) in unassigned.into_iter().zip(ids) {
++            task.set_table_id(id);
+         }
  
- use crate::error::{
-@@ -60,13 +61,14 @@ use crate::metrics::{
-     METRIC_OBJECT_STORE_WAL_INDEXED_BYTES, METRIC_OBJECT_STORE_WAL_INDEXED_OBJECTS,
-     METRIC_OBJECT_STORE_WAL_IO_PERMISSION_UNAVAILABLE,
-     METRIC_OBJECT_STORE_WAL_MISSING_HISTORY_ACCEPTED_TOTAL, METRIC_OBJECT_STORE_WAL_OBJECT_BYTES,
--    METRIC_OBJECT_STORE_WAL_OBJECT_ENTRIES, METRIC_OBJECT_STORE_WAL_POISONED_TOTAL,
--    METRIC_OBJECT_STORE_WAL_READ_SECONDS, METRIC_OBJECT_STORE_WAL_RECOVERED_OBJECTS_TOTAL,
--    METRIC_OBJECT_STORE_WAL_RECOVERY_SECONDS, METRIC_OBJECT_STORE_WAL_REJECTED_APPENDS_TOTAL,
--    METRIC_OBJECT_STORE_WAL_RELEASE_RECORDS_TOTAL, METRIC_OBJECT_STORE_WAL_SEAL_TO_DURABLE_SECONDS,
--    METRIC_OBJECT_STORE_WAL_SEALED_BATCHES, METRIC_OBJECT_STORE_WAL_SKIPPED_SEGMENTS_TOTAL,
--    METRIC_OBJECT_STORE_WAL_STALLED_APPEND_SECONDS, METRIC_OBJECT_STORE_WAL_STALLED_APPENDS_TOTAL,
--    METRIC_OBJECT_STORE_WAL_UNPERSISTED_BYTES, init_object_store_wal_metrics,
-+    METRIC_OBJECT_STORE_WAL_OBJECT_ENTRIES, METRIC_OBJECT_STORE_WAL_PENDING_APPEND_BYTES,
-+    METRIC_OBJECT_STORE_WAL_POISONED_TOTAL, METRIC_OBJECT_STORE_WAL_READ_SECONDS,
-+    METRIC_OBJECT_STORE_WAL_RECOVERED_OBJECTS_TOTAL, METRIC_OBJECT_STORE_WAL_RECOVERY_SECONDS,
-+    METRIC_OBJECT_STORE_WAL_REJECTED_APPENDS_TOTAL, METRIC_OBJECT_STORE_WAL_RELEASE_RECORDS_TOTAL,
-+    METRIC_OBJECT_STORE_WAL_SEAL_TO_DURABLE_SECONDS, METRIC_OBJECT_STORE_WAL_SEALED_BATCHES,
-+    METRIC_OBJECT_STORE_WAL_SKIPPED_SEGMENTS_TOTAL, METRIC_OBJECT_STORE_WAL_STALLED_APPEND_SECONDS,
-+    METRIC_OBJECT_STORE_WAL_STALLED_APPENDS_TOTAL, METRIC_OBJECT_STORE_WAL_UNPERSISTED_BYTES,
-+    init_object_store_wal_metrics,
+         Ok(())
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::ddl::test_util::test_create_logical_table_task;
++    use crate::test_util::{MockDatanodeManager, new_ddl_context};
++
++    #[tokio::test]
++    async fn batch_allocates_only_missing_table_ids_in_task_order() {
++        let context = new_ddl_context(Arc::new(MockDatanodeManager::new(())));
++        let mut tasks = ["a", "existing", "explicit", "b"].map(test_create_logical_table_task);
++        tasks[2].create_table.table_id = Some(api::v1::TableId { id: 42 });
++        let mut procedure = CreateLogicalTablesProcedure::new(tasks.into(), 8192, context);
++        procedure.data.table_ids_already_exists = vec![None, Some(9999), None, None];
++        procedure.allocate_table_ids().await.unwrap();
++        let ids = procedure
++            .data
++            .tasks
++            .iter()
++            .map(|t| t.table_info.ident.table_id)
++            .collect::<Vec<_>>();
++        assert_eq!(ids, [1024, 9999, 42, 1025]);
++    }
++}
+```
+
+**File**: `src/common/meta/src/ddl/table_meta.rs` (modified, +99/-2)
+```diff
+@@ -23,7 +23,7 @@ use crate::ddl::TableMetadata;
+ use crate::ddl::allocator::region_routes::RegionRoutesAllocatorRef;
+ use crate::ddl::allocator::resource_id::ResourceIdAllocatorRef;
+ use crate::ddl::allocator::wal_options::WalOptionsAllocatorRef;
+-use crate::error::{Result, UnsupportedSnafu};
++use crate::error::{Result, UnexpectedSnafu, UnsupportedSnafu};
+ use crate::key::table_route::PhysicalTableRouteValue;
+ use crate::peer::{NoopPeerAllocator, PeerAllocContext, PeerAllocatorRef};
+ use crate::rpc::ddl::CreateTableTask;
+@@ -90,11 +90,40 @@ impl TableMetadataAllocator {
+ 
+             table_id
+         } else {
+-            self.table_id_allocator.next().await? as TableId
++            let table_id = self.table_id_allocator.next().await?;
++            Self::to_table_id(table_id)?
+         };
+         Ok(table_id)
+     }
+ 
++    /// Allocates exactly `count` table IDs in ascending order.
++    ///
++    /// Returns an `Unexpected` error if the allocator returns a different count or an ID
++    /// that exceeds the `u32` range of [`TableId`].
++    pub(crate) async fn allocate_table_ids(&self, count: usize) -> Result<Vec<TableId>> {
++        let ids = self.table_id_allocator.next_batch(count).await?;
++        ensure!(
++            ids.len() == count,
++            UnexpectedSnafu {
++                err_msg: format!(
++                    "Expected {count} table IDs from allocator, got {}",
++                    ids.len()
++                )
++            }
++        );
++        ids.into_iter().map(Self::to_table_id).collect()
++    }
++
++    /// Converts an allocated ID to a table ID, rejecting values outside the `u32` domain.
++    fn to_table_id(id: u64) -> Result<TableId> {
++        u32::try_from(id).map_err(|_| {
++            UnexpectedSnafu {
++                err_msg: format!("Allocated table ID {id} exceeds u32::MAX"),
++            }
++            .build()
++        })
++    }
++
+     async fn create_wal_options(
+         &self,
+         region_numbers: &[RegionNumber],
+@@ -195,12 +224,17 @@ impl TableMetadataAllocator {
+ 
+ #[cfg(test)]
+ mod tests {
++    use std::assert_matches;
++    use std::ops::Range;
++
+     use common_wal::options::WalOptions;
+     use store_api::metric_engine_consts::PHYSICAL_TABLE_METADATA_KEY;
+ 
+     use super::*;
++    use crate::ddl::allocator::resource_id::ResourceIdAllocator;
+     use crate::ddl::test_util::create_table::test_create_table_task;
+     use crate::ddl::test_util::test_create_physical_table_task;
++    use crate::error::Error;
+     use crate::kv_backend::memory::MemoryKvBackend;
+     use crate::sequence::SequenceBuilder;
+     use crate::wal_provider::WalProvider;
+@@ -218,6 +252,69 @@ mod tests {
+         task
+     }
+ 
++    #[tokio::test]
++    async fn test_allocate_table_ids_checks_u32_max_boundary() {
++        let allocator = TableMetadataAllocator::new(
++            Arc::new(
++                SequenceBuilder::new("table_ids", Arc::new(MemoryKvBackend::new()))
++                    .initial(u64::from(u32::MAX))
++                    .step(10)
++                    .build(),
++            ),
++            Arc::new(WalProvider::RaftEngine),
++        );
++        assert_eq!(
++            vec![u32::MAX],
++            allocator.allocate_table_ids(1).await.unwrap()
++        );
++        assert_matches!(
++            allocator.allocate_table_ids(1).await.unwrap_err(),
++            Error::Unexpected { .. }
++        );
++        assert_matches!(
++            allocator.allocate_table_id(&None).await.unwrap_err(),
++            Error::Unexpected { .. }
++        );
++    }
++
++    struct ShortBatchAllocator;
++
++    #[async_trait::async_trait]
++    impl ResourceIdAllocator for ShortBatchAllocator {
++        async fn next(&self) -> Result<u64> {
++            unreachable!("next_batch is overridden")
++        }
++
++        async fn next_batch(&self, count: usize) -> Result<Vec<u64>> {
++            Ok((0..count.saturating_sub(1) as u64).collect())
++        }
++
++        async fn peek(&self) -> Result<u64> {
++            unreachable!("peek is not used")
++        }
++
++        async fn jump_to(&self, _next: u64) -> Result<()> {
++            unreachable!("jump_to is not used")
++        }
++
++        async fn min_max(&self) -> Range<u64> {
++            0..u64::MAX
++        }
++    }
++
++    #[tokio::test]
++    async fn test_allocate_table_ids_rejects_short_batch() {
++        let allocator = TableMetadataAllocator::new(
++            Arc::new(ShortBatchAllocator),
++            Arc::new(WalProvider::RaftEngine),
++        );
++        assert!(allocator.allocate_table_ids(0).await.unwrap().is_empty());
++        assert_matches!(
++            allocator.allocate_table_ids(2).await.unwrap_err(),
++            Error::Unexpected { .. }
++        );
++    }
++
+     /// The metadata region of a metric physical table needs a WAL even if the rows skip it.
+     #[tokio::test]
+     async fn test_wal_options_of_skip_wal_tables() {
+```
+
+**File**: `src/common/meta/src/sequence.rs` (modified, +92/-6)
+```diff
+@@ -89,6 +89,10 @@ impl ResourceIdAllocator for Sequence {
+         self.next().await
+     }
+ 
++    async fn next_batch(&self, count: usize) -> Result<Vec<u64>> {
++        self.next_batch(count).await
++    }
++
+     async fn peek(&self) -> Result<u64> {
+         self.peek().await
+     }
+@@ -109,6 +113,12 @@ impl Sequence {
+         inner.next().await
+     }
+ 
++    /// Allocates exactly `count` unique IDs in ascending order. They need not be contiguous.
++    pub async fn next_batch(&self, count: usize) -> Result<Vec<u64>> {
++        let mut inner = self.inner.lock().await;
++        inner.next_batch(count).await
++    }
++
+     /// Returns the range of available sequences.
+     pub async fn min_max(&self) -> Range<u64> {
+         let inner = self.inner.lock().await;
+@@ -176,7 +186,7 @@ impl Inner {
+                     self.range = None;
+                 }
+                 None => {
+-                    let range = self.next_range().await?;
++                    let range = self.next_range(self.next, 1).await?;
+                     self.next = range.start;
+                     self.range = Some(range);
+                     debug!(
+@@ -193,6 +203,30 @@ impl Inner {
+         .fail()
+     }
+ 
++    /// Allocates exactly `count` unique IDs in ascending order from the local cache,
++    /// reserving a new range from the remote sequence if the cache is insufficient.
++    async fn next_batch(&mut self, count: usize) -> Result<Vec<u64>> {
++        let mut ids = Vec::with_capacity(count);
++        // Another allocator can reserve IDs between our cached tail and the new range.
++        let cached = self.range.as_ref().map_or(0, |range| range.end - self.next);
++        let take = cached.min(count as u64);
++        let remaining = count as u64 - take;
++        if remaining > 0 {
++            // Reserve the new range before consuming the cached IDs so a failed
++            // reservation leaves the cached IDs available.
++            let start = self.next + take;
++            let range = self.next_range(start, remaining).await?;
++            ids.extend(self.next..start);
++            ids.extend(range.start..range.start + remaining);
++            self.next = range.start + remaining;
++            self.range = Some(range);
++        } else {
++            ids.extend(self.next..self.next + take);
++            self.next += take;
++        }
++        Ok(ids)
++    }
++
+     /// Returns the current value from remote storage without advancing the sequence.
+     /// If no value exists in remote storage, returns the initial value.
+     pub async fn peek(&self) -> Result<u64> {
+@@ -213,9 +247,8 @@ impl Inner {
+         Ok(next)
+     }
+ 
+-    pub async fn next_range(&self) -> Result<Range<u64>> {
++    async fn next_range(&self, mut start: u64, required: u64) -> Result<Range<u64>> {
+         let key = self.name.as_bytes();
+-        let mut start = self.next;
+ 
+         let mut expect = if start == self.initial {
+             vec![]
+@@ -224,16 +257,16 @@ impl Inner {
+         };
+ 
+         for _ in 0..self.force_quit {
+-            let step = self.step.min(self.max - start);
++            let step = self.step.max(required).min(self.max.saturating_sub(start));
+ 
+             ensure!(
+-                step > 0,
++                self.step > 0 && step >= required,
+                 error::NextSequenceSnafu {
+                     err_msg: format!("next sequence exhausted, max: {}", self.max)
+                 }
+             );
+ 
+-            // No overflow: step <= self.max - start -> step + start <= self.max <= u64::MAX
++            // No overflow: step <= self.max.saturating_sub(start), and the ensure! above rejects step == 0.
+             let value = u64::to_le_bytes(start + step);
+ 
+             let req = CompareAndPutRequest {
+@@ -459,6 +492,59 @@ mod tests {
+         assert_eq!(seq.next().await.unwrap(), 1048);
+     }
+ 
++    #[tokio::test]
++    async fn test_batch_uses_cache_and_skips_other_allocators() {
++        let kv = Arc::new(MemoryKvBackend::default());
++        let seq = SequenceBuilder::new("tables", kv.clone()).step(10).build();
++        let other = SequenceBuilder::new("tables", kv).step(10).build();
++        assert!(seq.next_batch(0).await.unwrap().is_empty());
++        assert_eq!(0, seq.peek().await.unwrap());
++        assert_eq!(0, seq.next().await.unwrap());
++        assert_eq!(vec![1, 2], seq.next_batch(2).await.unwrap());
++        assert_eq!(10, other.next().await.unwrap());
++        let ids = seq.next_batch(80_000).await.unwrap();
++        assert!(ids.into_iter().eq((3..10).chain(20..80_013)));
++        assert_eq!(80_013, seq.peek().await.unwrap());
++        assert_eq!(11, other.next().await.unwrap());
++        assert_eq!(80_013, seq.next().await.unwrap());
++    }
++
++    #[tokio::test]
++    async fn test_small_batch_on_fresh_sequence_continues_from_cache() {
++        let kv = Arc::new(MemoryKvBackend::default());
++        let seq = SequenceBuilder::new("tables", kv.clone()).step(10).build();
++        let other = SequenceBuilder::n
+```
+
+**File**: `src/meta-srv/src/metasrv.rs` (modified, +24/-0)
+```diff
+@@ -25,6 +25,7 @@ use clap::ValueEnum;
+ use common_base::Plugins;
+ use common_base::readable_size::ReadableSize;
+ use common_base::secrets::SecretString;
++use common_catalog::consts::{MAX_USER_TABLE_ID, MIN_USER_TABLE_ID};
+ use common_config::{Configurable, DEFAULT_DATA_HOME};
+ use common_event_recorder::EventRecorderOptions;
+ use common_greptimedb_telemetry::GreptimeDBTelemetryTask;
+@@ -49,6 +50,7 @@ use common_meta::peer::{Peer, PeerDiscoveryRef};
+ use common_meta::reconciliation::manager::ReconciliationManagerRef;
+ use common_meta::region_keeper::MemoryRegionKeeperRef;
+ use common_meta::region_registry::LeaderRegionRegistryRef;
++use common_meta::sequence::{Sequence, SequenceBuilder};
+ use common_meta::stats::topic::TopicStatsRegistryRef;
+ use common_meta::wal_provider::WalProviderRef;
+ use common_options::datanode::DatanodeClientOptions;
+@@ -102,6 +104,17 @@ pub const TABLE_ID_SEQ: &str = "table_id";
+ pub const FLOW_ID_SEQ: &str = "flow_id";
+ pub const METASRV_DATA_DIR: &str = "metasrv";
+ 
++/// Builds the table ID sequence shared by standalone, metasrv, and the integration harness.
++///
++/// The sequence allocates IDs in `[MIN_USER_TABLE_ID, MAX_USER_TABLE_ID]`.
++pub fn table_id_sequence(kv_backend: KvBackendRef) -> Sequence {
++    SequenceBuilder::new(TABLE_ID_SEQ, kv_backend)
++        .initial(u64::from(MIN_USER_TABLE_ID))
++        .max(u64::from(MAX_USER_TABLE_ID) + 1)
++        .step(10)
++        .build()
++}
++
+ // The datastores that implements metadata kvbackend.
+ #[derive(Clone, Debug, PartialEq, Serialize, Default, Deserialize, ValueEnum)]
+ #[serde(rename_all = "snake_case")]
+@@ -1265,6 +1278,17 @@ mod tests {
+     use super::*;
+     use crate::metasrv::MetasrvNodeInfo;
+ 
++    #[tokio::test]
++    async fn test_table_id_sequence_bounds() {
++        let sequence = table_id_sequence(Arc::new(
++            common_meta::kv_backend::memory::MemoryKvBackend::new(),
++        ));
++        assert_eq!(
++            u64::from(MIN_USER_TABLE_ID)..u64::from(MAX_USER_TABLE_ID) + 1,
++            sequence.min_max().await
++        );
++    }
++
+     #[test]
+     fn test_election_retry_delay() {
+         let mut backoff = election_retry_backoff().with_jitter_seed(42).build();
+```
+
+**File**: `src/meta-srv/src/metasrv/builder.rs` (modified, +3/-8)
+```diff
+@@ -20,7 +20,7 @@ use std::time::Duration;
+ use client::client_manager::NodeClients;
+ use client::inserter::InsertOptions;
+ use common_base::Plugins;
+-use common_catalog::consts::{MIN_USER_FLOW_ID, MIN_USER_TABLE_ID};
++use common_catalog::consts::MIN_USER_FLOW_ID;
+ use common_event_recorder::{DEFAULT_COMPACTION_TIME_WINDOW, EventRecorderImpl, EventRecorderRef};
+ use common_meta::affinity::{AffinityFallback, AffinityRef, NoopAffinity};
+ use common_meta::cache_invalidator::CacheInvalidatorRef;
+@@ -77,7 +77,7 @@ use crate::handler::{HeartbeatHandlerGroupBuilder, HeartbeatMailbox, Pushers};
+ use crate::metasrv::{
+     ElectionRef, FLOW_ID_SEQ, METASRV_DATA_DIR, Metasrv, MetasrvInfo, MetasrvOptions,
+     RegionStatAwareSelectorRef, SelectTarget, SelectorContext, SelectorFactoryRef, SelectorRef,
+-    TABLE_ID_SEQ,
++    table_id_sequence,
  };
- use crate::object_store_wal::batch::{OBJECT_SEQ_LIMIT, OpenBatch, entry_id, sequence_floor};
- use crate::object_store_wal::catalog::{ObjectCatalog, oldest_pinned_first};
-@@ -86,6 +88,12 @@ use crate::object_store_wal::{
- const COMMAND_BUFFER: usize = 1024;
- /// Appends queued for the actor; a caller beyond them waits to send.
- const APPEND_BUFFER: usize = 16;
-+/// Bound of the entries the pending `durable` appends of a store hold, in
-+/// estimated bytes: at most these, or one append when that append alone is
-+/// larger. An append is pending from when its bytes are taken until it is
-+/// answered and no create holds them, and one that does not fit waits. A larger
-+/// append waits until no other is pending.
-+const MAX_PENDING_APPEND_BYTES: usize = 128 * 1024 * 1024;
- const MAX_IN_FLIGHT_CREATES: usize = 4;
- const MAX_IN_FLIGHT_DELETES: usize = 4;
- /// Delay before retrying a transiently failed enqueued create, and the initial
-@@ -136,9 +144,10 @@ const RECOVERY_CONCURRENCY: usize = 64;
- /// indexed, so an acknowledged entry never has a missing predecessor; in the
- /// `enqueued` mode it returns on admission and the object is created in the
- /// background. While [`MAX_SEALED_BATCHES`] batches
--/// wait to become durable no append is admitted, and in the `enqueued` mode
--/// appends are rejected while the object store refuses the backlog with an
--/// error that requires intervention. A segment that a read cannot
-+/// wait to become durable no append is admitted, in the `durable` mode an
-+/// append waits while the pending ones leave it too little of 128 MiB, and in
-+/// the `enqueued` mode appends are rejected while the object store refuses the
-+/// backlog with an error that requires intervention. A segment that a read cannot
- /// decode is handled as `on_corrupted_segment` says. Objects below the reclaim
- /// boundary of the last indexed object are deleted in the background. A
- /// permanent release (`release_region` or `obsolete_all`) seals an object at
-@@ -177,6 +186,13 @@ pub struct ObjectStoreLogStore {
-     /// standalone stores and installed by a metasrv-controlled datanode.
-     io_permit: IoPermitSlot,
-     command_tx: mpsc::Sender<Command>,
-+    /// Bytes the `durable` appends may hold, see [`MAX_PENDING_APPEND_BYTES`].
-+    /// Closed once the store is stopped or records a terminal error.
-+    append_budget: Arc<Semaphore>,
-+    /// How often the actor failed its unindexed work for lack of the I/O
-+    /// permission. A change fails the appends that wait for the budget, as
-+    /// the expiry fails the append the actor holds back.
-+    lease_expirations: Arc<AtomicU64>,
-     a
+ use crate::node_scheduling::NodeSchedulingManager;
+ use crate::peer::MetasrvPeerAllocator;
+@@ -356,12 +356,7 @@ impl MetasrvBuilder {
+         let wal_provider = Arc::new(wal_provider);
+         let is_remote_wal = wal_provider.is_remote_wal();
+         let table_metadata_allocator = table_metadata_allocator.unwrap_or_else(|| {
+-            let sequence = Arc::new(
+-                SequenceBuilder::new(TABLE_ID_SEQ, kv_backend.clone())
+-                    .initial(MIN_USER_TABLE_ID as u64)
+-                    .step(10)
+-                    .build(),
+-            );
++            let sequence = Arc::new(table_id_sequence(kv_backend.clone()));
+             let peer_allocator = Arc::new(
+                 MetasrvPeerAllocator::new(selector_ctx.clone(), selector.clone())
+                     .with_max_items(MAX_REGION_SEQ),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11787** (closed): fix(servers): restore beta.3 COPY OUT behavior on v1.4 (@discord9)
-- **PR #11774** (2026-12-28): perf(query): backport memory pool and PromQL contention fixes to v1.4 (@discord9)
-- **PR #11773** (2026-12-28): fix(mito2): backport expression-based Parquet mask keys to v1.4 (@discord9)
-- **PR #11770** (2026-12-28): fix(catalog): expose sketch indexes in information_schema.statistics (@WenyXu)
-- **PR #11768** (2026-12-28): feat(mito2): backport Narthex reads, encoding and routing to v1.4 (@discord9)
-- **PR #11759** (2026-12-28): feat(query): allow region handlers to retry a stream before the first batch (@WenyXu)
+- **PR #12060** (2027-01-02): perf(promql): read only the needed labels of wide Narthex tables (@killme2008)
+- **PR #12022** (2026-12-31): chore: bump DataFusion for faster planning on wide tables [Backport release/v1.4] (@killme2008)
+- **PR #12021** (2026-12-31): chore: bump DataFusion for faster planning on wide tables (@killme2008)
+- **PR #12017** (2027-01-01): perf(mito2): cache wide series projections in bounded tag groups (@discord9)
+- **PR #12013** (2026-12-31): feat(admin): clear selected caches across datanodes (@WenyXu)
+- **PR #12012** (2026-12-31): fix(mito2): let external writers batch Narthex series decisions (@v0y4g3r)
 
 ---
 
@@ -2622,31 +3147,31 @@ although the sto
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. log-store): flush by the size of the object store WAL history
+## X. promql): read only the needed labels of wide Narthex tables
 
 **RULE**:
-When implementing operations in `docs/rfcs/2026-09-06-object-store-wal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f039589a`: log-store): flush by the size of the object store WAL history. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f5af043`: promql): read only the needed labels of wide Narthex tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rfcs/2026-09-06-object-store-wal.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- A dropped region stays unreleased, and holds the reclaim boundary for good, after a crash between the deletion of its table's metadata and a durable release record, or after a crash that follows a failed release before any later create succeeds; `indexed_objects` then only grows. Once the objects from the reclaim boundary on hold more than 2^20 objects and segments together and the boundary has not moved for five minutes, the store also logs a warning, at most once a minute, that names up to ten regions with a live segment in the object at the boundary. It checks on every tick of `flush_interval` and when it indexes an object, so the warning does not need new writes. The first window is a gap of the drop procedure for every WAL provider, issue #9577. See *Entry ids*.
+ "twox-hash",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- A dropped region stays unreleased, and holds the reclaim boundary for good, after a crash between the deletion of its table's metadata and a durable release record, or after a crash that follows a failed release before any later create succeeds; `indexed_objects` then only grows. The first window is a gap of the drop procedure for every WAL provider, issue #9577. See *Entry ids*.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f039589a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f5af043` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

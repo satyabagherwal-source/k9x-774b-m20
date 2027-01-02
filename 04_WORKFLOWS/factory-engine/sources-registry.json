@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T14:07:01.177Z",
-    "lastVerified": "2027-01-02T14:07:01.177Z",
+    "lastChecked": "2027-01-02T14:26:02.220Z",
+    "lastVerified": "2027-01-02T14:26:02.220Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,14 +183,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T13:20:36.269Z",
-    "lastVerified": "2027-01-02T13:20:36.269Z",
+    "lastChecked": "2027-01-02T14:25:55.175Z",
+    "lastVerified": "2027-01-02T14:25:55.175Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "4de67abe97c069d7ef64a5196c9e2f9e9308c662605e17c0285b66791e1012ca",
+    "contentHash": "431b36dbc9ed0cebafbd184fef5a607344c7d08a05d3534198e2fcc05352ce8c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -667,8 +667,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T04:55:41.630Z",
-    "lastVerified": "2027-01-02T04:55:41.630Z",
+    "lastChecked": "2027-01-02T14:25:46.061Z",
+    "lastVerified": "2027-01-02T14:25:46.061Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -2447,9 +2447,9 @@
   "nats-io-nats.go": {
     "name": "nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
-    "lastChecked": "2027-01-01T05:35:14.059Z",
+    "lastChecked": "2027-01-02T14:25:43.815Z",
     "revisionIdentifier": "bb9a25c9",
-    "lastVerified": "2027-01-01T05:35:14.059Z"
+    "lastVerified": "2027-01-02T14:25:43.815Z"
   },
   "authelia-authelia": {
     "name": "authelia/authelia",
@@ -5926,9 +5926,9 @@
   "gotham-rs-gotham": {
     "name": "gotham",
     "officialUrl": "https://github.com/gotham-rs/gotham",
-    "lastChecked": "2026-12-31T13:47:23.654Z",
+    "lastChecked": "2027-01-02T14:25:36.080Z",
     "revisionIdentifier": "53fe844b",
-    "lastVerified": "2026-12-31T13:47:23.654Z"
+    "lastVerified": "2027-01-02T14:25:36.080Z"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -6182,14 +6182,14 @@
     "officialUrl": "https://github.com/GreptimeTeam/greptimedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T02:26:54.492Z",
-    "lastVerified": "2027-01-01T02:26:54.492Z",
+    "lastChecked": "2027-01-02T14:25:53.616Z",
+    "lastVerified": "2027-01-02T14:25:53.616Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "dca23b2c0860b8f1df846e7f5184c6ecb75172033a9626b265b691bdf1a44b2b",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 12,
+    "contentHash": "f2ab1411dcee740116b3a41d367d42f217cdb53479112798e3c901fcb488cfc2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11219,9 +11219,9 @@
   "superhighfives-pika": {
     "name": "pika",
     "officialUrl": "https://github.com/superhighfives/pika",
-    "lastChecked": "2026-12-29T13:17:53.525Z",
+    "lastChecked": "2027-01-02T14:25:41.516Z",
     "revisionIdentifier": "180651dc",
-    "lastVerified": "2026-12-29T13:17:53.525Z"
+    "lastVerified": "2027-01-02T14:25:41.516Z"
   },
   "encode-httpx": {
     "name": "httpx",
@@ -17806,6 +17806,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-qwen4-35b-a3b-nvfp4",
     "contentHash": "a555414fb03b235ba94b871a5956b859db890f1a8250a2a4f1ac248e207b379b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-comfy-tatami": {
+    "name": "Comfy-Org/Comfy-Tatami",
+    "officialUrl": "https://huggingface.co/Comfy-Org/Comfy-Tatami",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T14:25:39.015Z",
+    "lastVerified": "2027-01-02T14:25:39.015Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-comfy-tatami",
+    "contentHash": "5c3d7bf4877a9d96d7b7591557fbfe5c668e60b9a0e2ddf455cf7acc96125642",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

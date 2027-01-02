@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "9255d57b",
+    "sourceVersion": "c02984bd",
     "license": "NOASSERTION",
-    "contentHash": "4de67abe97c069d7ef64a5196c9e2f9e9308c662605e17c0285b66791e1012ca",
-    "lastHarvestedAt": "2027-01-02T13:20:38.841Z",
+    "contentHash": "431b36dbc9ed0cebafbd184fef5a607344c7d08a05d3534198e2fcc05352ce8c",
+    "lastHarvestedAt": "2027-01-02T14:25:57.538Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "c1d27758",
+    "sourceVersion": "8f5af043",
     "license": "Apache-2.0",
-    "contentHash": "dca23b2c0860b8f1df846e7f5184c6ecb75172033a9626b265b691bdf1a44b2b",
-    "lastHarvestedAt": "2027-01-01T02:26:55.796Z",
+    "contentHash": "f2ab1411dcee740116b3a41d367d42f217cdb53479112798e3c901fcb488cfc2",
+    "lastHarvestedAt": "2027-01-02T14:25:55.880Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -15325,8 +15325,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Comfy-Tatami",
     "sourceVersion": "hf-comfy-org-comfy-tatami",
     "license": "Open-Source",
-    "contentHash": "08c86c3519f087d3500d4c141dcbd6b2de672245fefb2d51f9798ec4a66e4ea9",
-    "lastHarvestedAt": "2026-12-22T14:59:38.300Z",
+    "contentHash": "5c3d7bf4877a9d96d7b7591557fbfe5c668e60b9a0e2ddf455cf7acc96125642",
+    "lastHarvestedAt": "2027-01-02T14:25:40.324Z",
     "learningId": "learn-huggingface-comfy-org-comfy-tatami"
   },
   "hf-ista-daslab-muse-glimmer-1.5-30b-gsq-rco-gguf": {
