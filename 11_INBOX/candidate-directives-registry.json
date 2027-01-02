@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T03:05:14.766Z",
+  "last_updated": "2027-01-02T03:20:13.121Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-PXPL",
+      "id": "CD-T1DS",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_repo": "zseven-w-op-studio-learnings",
+      "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-PXPL-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-T1DS-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -215703,6 +215703,35 @@
       "source_repo": "authelia-authelia",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2A664C-build-deps-update-axllent-mailpit-docker.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-SYWF",
+      "directive_title": "clippy lints for Rust 1.101.0",
+      "source_repo": "fujiapple852-trippy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SYWF-clippy-lints-for-rust-1-101-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-4A54E0",
+      "directive_title": "clippy lints for Rust 1.101.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "fujiapple852-trippy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4A54E0-clippy-lints-for-rust-1-101-0.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-33DA1B",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-33DA1B-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2027-01-02"
     }
   ]

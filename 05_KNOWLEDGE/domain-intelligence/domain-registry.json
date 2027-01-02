@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T03:05:15.199Z",
+  "last_updated": "2027-01-02T03:20:13.522Z",
   "total_records": 5213,
   "domains": {
     "A": {
@@ -24305,8 +24305,8 @@
       "title": "Quality & Verification Intelligence: fujiapple852/trippy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-quality-verification-intelligence-fujiapple852-trippy-core-i.md",
       "repository": "fujiapple852/trippy",
-      "content_hash": "457ffeb01ce8e89973e098009f3c96052fef13e77cf148926880df89557e2ad5",
-      "created_at": "2026-12-16T20:48:34.133Z"
+      "content_hash": "520d6151b8a1c2844715a1d24b4358b3987a17a8c8e11972f0c76c749aedf42d",
+      "created_at": "2027-01-02T03:20:01.240Z"
     },
     "domain_intelligence-quality-verification-intelligence-fujiapple852-trippy-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fujiapple852-trippy-learnings-core-invariants",
@@ -24314,8 +24314,8 @@
       "title": "Quality & Verification Intelligence: fujiapple852-trippy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-learnings-quality-verification-intelligence-fujiapple852-tri.md",
       "repository": "fujiapple852-trippy-learnings",
-      "content_hash": "c7f95fcc2920d1d65bfd4af7d191aa1b01092b3f29a1e8bad0876aa803b92d59",
-      "created_at": "2026-12-16T20:48:53.201Z"
+      "content_hash": "74174792e959888f2d89dd5ccc504ae664fecaa4dfc5bd9114acf43c3e829908",
+      "created_at": "2027-01-02T03:20:10.296Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-vl-2b-core-invariants",
@@ -71038,8 +71038,8 @@
       "title": "Research & Knowledge Intelligence: facebook/grog3d Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-grog3d-research-knowledge-intelligence-facebook-grog3d-core-invarian.md",
       "repository": "facebook/grog3d",
-      "content_hash": "722b7515f32aa7d40ffa0a92f6877f27d3fd18a7759705a3b3e6ec2479f080af",
-      "created_at": "2026-12-18T18:37:35.972Z"
+      "content_hash": "9cb55a799de35405b9ed42c984c7627157922b3c85e613434a4293597ffe8f21",
+      "created_at": "2027-01-02T03:19:58.029Z"
     },
     "DOM-D-0EEB89B7": {
       "record_id": "DOM-D-0EEB89B7",
@@ -71089,8 +71089,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-grog3d-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-grog3d-learnings-research-knowledge-intelligence-hf-facebook-grog3d-.md",
       "repository": "hf-facebook-grog3d-learnings",
-      "content_hash": "f62ab953d981f12a6acb4e1e3b57c211d71b40a7255a90db297172e72d8853ee",
-      "created_at": "2026-12-18T18:37:56.406Z"
+      "content_hash": "21a97282e0aab3d7c7006559fa2f8550e7fa622c85987bb68745ec392a484da1",
+      "created_at": "2027-01-02T03:20:11.475Z"
     },
     "DOM-K-AC3C0E39": {
       "record_id": "DOM-K-AC3C0E39",
@@ -86309,8 +86309,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "681074c956d59eddcb857f5974fd24a897848c1f2196a21dd33148451713d196",
-      "created_at": "2027-01-02T02:00:26.402Z"
+      "content_hash": "73f3a0dfd8c1de1bbe7159dde9dbe479b58272fc1a690a5fae6163e15a347a1e",
+      "created_at": "2027-01-02T03:20:13.522Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

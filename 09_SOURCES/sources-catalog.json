@@ -4493,10 +4493,10 @@
     "repository": "fujiapple852/trippy",
     "platform": "github",
     "sourceUrl": "https://github.com/fujiapple852/trippy",
-    "sourceVersion": "0a164711",
+    "sourceVersion": "69758842",
     "license": "Apache-2.0",
-    "contentHash": "954683045a4176cafaa57b957515bdd7ac0e5af7b5286553f91c8fdac89928d3",
-    "lastHarvestedAt": "2026-12-16T20:48:33.221Z",
+    "contentHash": "3bbdf439ea346ba321c9ed6ce2424bdbc748378ff5a01f546375fbe750e0e38b",
+    "lastHarvestedAt": "2027-01-02T03:20:00.320Z",
     "learningId": "learn-github-fujiapple852-trippy"
   },
   "builderio-builder": {
@@ -14795,8 +14795,8 @@
     "sourceUrl": "https://huggingface.co/facebook/grog3d",
     "sourceVersion": "hf-facebook-grog3d",
     "license": "Open-Source",
-    "contentHash": "23f43af5f85bc668e6a7c7f0eacdba77df8046869987d61b93e8101b96507c54",
-    "lastHarvestedAt": "2026-12-18T18:37:35.517Z",
+    "contentHash": "d4317c0bf3d952fe26ed87c9ef0e81d51bc591762e1fba8026d78fcf3f39f735",
+    "lastHarvestedAt": "2027-01-02T03:19:57.547Z",
     "learningId": "learn-huggingface-facebook-grog3d"
   },
   "hf-bilgem-ai-bilge-9b-base": {

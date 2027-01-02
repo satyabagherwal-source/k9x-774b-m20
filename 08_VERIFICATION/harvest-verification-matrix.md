@@ -23521,3 +23521,5 @@
 | `CYCLE-20270102-8RFB` | `2027-01-02T03:04:27.095Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17058` | Yes (`65bd21d1...`) |
 | `CYCLE-20270102-8S7O` | `2027-01-02T03:04:28.116Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17059` | Yes (`45e498f6...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T03:05:07.270Z` | `hf-pewdsiepie-ajax-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-75BFD1EC` [Domain D] | Yes (`b37640eb...`) |
+| `CYCLE-20270102-SPCY` | `2027-01-02T03:19:57.538Z` | `facebook/grog3d` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md` | Yes (`d4317c0b...`) |
+| `CYCLE-20270102-SRI1` | `2027-01-02T03:20:00.313Z` | `fujiapple852/trippy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17060` | Yes (`3bbdf439...`) |

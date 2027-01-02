@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-WKS3",
-    "timestamp": "2026-12-31T00:31:40.083Z",
-    "repository": "meilisearch/meilisearch",
-    "learningId": "learn-github-meilisearch-meilisearch",
-    "contentHash": "c846290b140e2e84768ead8e6d2e121ec3d85669c01bdedf27b91260dbeed752",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-EQ6C",
-    "timestamp": "2026-12-31T00:45:46.884Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
-    "contentHash": "7bda7ffdb95d75f85ca93c775c02fd77304d65514e3e9a154c3173a16383a946",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-EXV3",
     "timestamp": "2026-12-31T00:45:56.847Z",
     "repository": "beclab/Olares",
@@ -7490,6 +7460,36 @@
     "repository": "authelia/authelia",
     "learningId": "learn-github-authelia-authelia",
     "contentHash": "45e498f6380509555b1db17ff516ad08086ad0dd61e06a9f83f5d22847cd7ba6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-SPCY",
+    "timestamp": "2027-01-02T03:19:57.538Z",
+    "repository": "facebook/grog3d",
+    "learningId": "learn-huggingface-facebook-grog3d",
+    "contentHash": "d4317c0bf3d952fe26ed87c9ef0e81d51bc591762e1fba8026d78fcf3f39f735",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-SRI1",
+    "timestamp": "2027-01-02T03:20:00.313Z",
+    "repository": "fujiapple852/trippy",
+    "learningId": "learn-github-fujiapple852-trippy",
+    "contentHash": "3bbdf439ea346ba321c9ed6ce2424bdbc748378ff5a01f546375fbe750e0e38b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

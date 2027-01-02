@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T03:05:15.600Z",
+  "last_updated": "2027-01-02T03:20:13.869Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44101,
+  "total_items": 44103,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "909a53b041a432ce857e5639035f267226d877cf237b1541550c74e027b5a018",
+      "content_hash": "634bcd6c0e89e20f387b1dd83af5e82d06283eac74c6776d8ef5a30124d47a35",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T02:00:26.886Z"
+      "persisted_at": "2027-01-02T03:20:13.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -269675,8 +269675,8 @@
       "slug": "fujiapple852-trippy",
       "platform": "github",
       "source_url": "https://github.com/fujiapple852/trippy",
-      "source_version": "0a164711",
-      "content_hash": "954683045a4176cafaa57b957515bdd7ac0e5af7b5286553f91c8fdac89928d3",
+      "source_version": "69758842",
+      "content_hash": "3bbdf439ea346ba321c9ed6ce2424bdbc748378ff5a01f546375fbe750e0e38b",
       "dossier_path": "07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fujiapple852-trippy-learnings.md",
       "promoted_rules": [
@@ -269699,6 +269699,11 @@
           "number": 14478,
           "title": "bump jiff from 1.1.0 to 1.1.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17060,
+          "title": "clippy lints for Rust 1.101.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269706,7 +269711,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T20:48:32.765Z",
+      "verified_at": "2027-01-02T03:19:59.864Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269748,10 +269753,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fujiapple852-trippy-quality-verification-intelligence-fujiapple852-trippy-core-i.md",
       "title": "Quality & Verification Intelligence: fujiapple852/trippy Core Invariants",
       "repository": "fujiapple852/trippy",
-      "source_version": "0a164711",
-      "content_hash": "457ffeb01ce8e89973e098009f3c96052fef13e77cf148926880df89557e2ad5",
+      "source_version": "69758842",
+      "content_hash": "520d6151b8a1c2844715a1d24b4358b3987a17a8c8e11972f0c76c749aedf42d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:48:34.133Z"
+      "persisted_at": "2027-01-02T03:20:01.240Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy",
@@ -269760,10 +269765,10 @@
       "relative_path": "08_VERIFICATION/fujiapple852-trippy-verification-protocol-empirical-defect-shield-for-fujiapple8.md",
       "title": "Verification Protocol: Empirical Defect Shield for fujiapple852/trippy",
       "repository": "fujiapple852/trippy",
-      "source_version": "0a164711",
-      "content_hash": "152ff55797dd86b061147069acba84001221fb767fbecc88333932fa05df9f4e",
+      "source_version": "69758842",
+      "content_hash": "026c3ee3073a469a8fb5b245b8266d4ee80cc661507d632a6449da193a629acf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:48:34.656Z"
+      "persisted_at": "2027-01-02T03:20:01.672Z"
     },
     "rule-8616": {
       "learning_id": "rule-8616",
@@ -269825,9 +269830,9 @@
       "title": "Quality & Verification Intelligence: fujiapple852-trippy-learnings Core Invariants",
       "repository": "fujiapple852-trippy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7f95fcc2920d1d65bfd4af7d191aa1b01092b3f29a1e8bad0876aa803b92d59",
+      "content_hash": "74174792e959888f2d89dd5ccc504ae664fecaa4dfc5bd9114acf43c3e829908",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:48:53.201Z"
+      "persisted_at": "2027-01-02T03:20:10.296Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fujiapple852-trippy-learnings",
@@ -269837,9 +269842,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fujiapple852-trippy-learnings",
       "repository": "fujiapple852-trippy-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fe099e1a412fe0badc36ed716b60a12a686b299a535e140566aee11fde39f20",
+      "content_hash": "d8b67368281a7e4ce7ae3d8788000bf3c87293cd1c2ca6f61276b2cae553f3ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:48:53.586Z"
+      "persisted_at": "2027-01-02T03:20:10.650Z"
     },
     "candidate_directive-statistics-keep-same-upper-groups-together-at-global-histogram-cuts": {
       "item_id": "candidate_directive-statistics-keep-same-upper-groups-together-at-global-histogram-cuts",
@@ -501772,7 +501777,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/grog3d",
       "source_version": "hf-facebook-grog3d",
-      "content_hash": "23f43af5f85bc668e6a7c7f0eacdba77df8046869987d61b93e8101b96507c54",
+      "content_hash": "d4317c0bf3d952fe26ed87c9ef0e81d51bc591762e1fba8026d78fcf3f39f735",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md",
       "promoted_rules": [],
@@ -501781,7 +501786,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:37:34.984Z",
+      "verified_at": "2027-01-02T03:19:57.077Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -501798,9 +501803,9 @@
       "title": "Research & Knowledge Intelligence: facebook/grog3d Core Invariants",
       "repository": "facebook/grog3d",
       "source_version": "hf-facebook-grog3d",
-      "content_hash": "722b7515f32aa7d40ffa0a92f6877f27d3fd18a7759705a3b3e6ec2479f080af",
+      "content_hash": "9cb55a799de35405b9ed42c984c7627157922b3c85e613434a4293597ffe8f21",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T18:37:35.972Z"
+      "persisted_at": "2027-01-02T03:19:58.029Z"
     },
     "rule-13767": {
       "learning_id": "rule-13767",
@@ -501836,9 +501841,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-grog3d-learnings Core Invariants",
       "repository": "hf-facebook-grog3d-learnings",
       "source_version": "HEAD",
-      "content_hash": "f62ab953d981f12a6acb4e1e3b57c211d71b40a7255a90db297172e72d8853ee",
+      "content_hash": "21a97282e0aab3d7c7006559fa2f8550e7fa622c85987bb68745ec392a484da1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T18:37:56.406Z"
+      "persisted_at": "2027-01-02T03:20:11.475Z"
     },
     "candidate_directive-server-serve-sep-2640-skills": {
       "item_id": "candidate_directive-server-serve-sep-2640-skills",
@@ -574637,9 +574642,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "681074c956d59eddcb857f5974fd24a897848c1f2196a21dd33148451713d196",
+      "content_hash": "73f3a0dfd8c1de1bbe7159dde9dbe479b58272fc1a690a5fae6163e15a347a1e",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T02:00:26.402Z"
+      "persisted_at": "2027-01-02T03:20:13.522Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -607308,13 +607313,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PXPL-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T1DS-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fde64c16316eb596ee9ce014e6388afbbe0ef9231394f3202f5e0dc88ea122e5",
+      "content_hash": "22fbc3ac7eec79a8ca34612fcc104ed41a78c0854177a92ba9e62c7aae5bf13d",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T02:49:48.778Z"
+      "persisted_at": "2027-01-02T03:20:13.121Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -623042,6 +623047,32 @@
       "content_hash": "ec4053acc6f1574f79af1d0daca2c9e0cd312701e336ddd797ecc4a968b9b824",
       "domain_letter": "D",
       "persisted_at": "2027-01-02T03:05:08.049Z"
+    },
+    "rule-17060": {
+      "learning_id": "rule-17060",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17060,
+      "title": "clippy lints for Rust 1.101.0",
+      "source_url": "https://github.com/fujiapple852/trippy",
+      "source_version": "69758842",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T03:19:59.864Z"
+    },
+    "candidate_directive-clippy-lints-for-rust-1-101-0": {
+      "item_id": "candidate_directive-clippy-lints-for-rust-1-101-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SYWF-clippy-lints-for-rust-1-101-0.md",
+      "title": "clippy lints for Rust 1.101.0",
+      "repository": "fujiapple852-trippy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3fcb61f9e2edda237f6d9542e95b1835485920700b36b8fe68004b7b843ae089",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T03:20:09.904Z"
     }
   },
   "ai-builder-brain": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T03:05:15.941Z",
+  "last_updated": "2027-01-02T03:20:14.165Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2027-01-02T02:00:24.414Z",
+      "processed_at": "2027-01-02T03:20:11.900Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2978,7 +2978,7 @@
       "staged_for_review": 1
     },
     "fujiapple852-trippy-learnings.md": {
-      "processed_at": "2026-12-16T20:48:50.785Z",
+      "processed_at": "2027-01-02T03:20:08.860Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4813,7 +4813,7 @@
       "staged_for_review": 1
     },
     "hf-facebook-grog3d-learnings.md": {
-      "processed_at": "2026-12-18T18:37:55.853Z",
+      "processed_at": "2027-01-02T03:20:10.988Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5623,7 +5623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15450,
+  "total_dossiers_evaluated": 15453,
   "total_canonical_promoted": 1339,
-  "total_staged_for_review": 11420
+  "total_staged_for_review": 11422
 }
