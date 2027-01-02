@@ -23682,3 +23682,4 @@ Every entry in this ledger must capture:
 | `learn-dom-d-59e5464e` | `project://hf-tencent-hy4.1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-tencent-hy4.1-flash-learnings.md` | 2027-01-02T17:15:17.414Z |
 | `learn-huggingface-fermionresearch-neutrino-2` | `https://huggingface.co/FermionResearch/Neutrino-2` | `hf-fermion` | Multi-dimensional audit evidence | 2027-01-02T17:31:55.637Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3086deb9` | Multi-dimensional audit evidence | 2027-01-02T17:32:13.679Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-02T17:48:55.087Z |

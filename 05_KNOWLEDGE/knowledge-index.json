@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T17:32:26.495Z",
+  "last_updated": "2027-01-02T17:49:13.063Z",
   "total_verified_learnings": 9480,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44320,
+  "total_items": 44322,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad176d4f889eb0d80fa115b49886dd0805f11be554583b527e892061d9b5acc5",
+      "content_hash": "d04d4fba5db1c353c1e0e28dc9e0fb81b46ada99540dff3769d247e1da53c40b",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T17:15:23.679Z"
+      "persisted_at": "2027-01-02T17:49:13.063Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -551324,9 +551324,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "adf60d28d9467805865290b9b67f67c09d0230331de30a198ae98579cca2def7",
+      "content_hash": "be47f4c74c567587927a0aad96f539d8261ef84df1380c503f27cbe2f2c8a92b",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T15:00:21.020Z"
+      "persisted_at": "2027-01-02T17:49:10.097Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -574946,9 +574946,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "02a688ee08a05ecde910b54449ee00387a32b2e68787e474f1c188cbcd672836",
+      "content_hash": "4718bed099560a32b7e1fcd3ba8a381e1d9397054b9bd55bb3400a57452ef98a",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T17:15:23.066Z"
+      "persisted_at": "2027-01-02T17:49:12.589Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -580249,7 +580249,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
-      "content_hash": "96f9bc77ff9b4c7035f1b7bb99b339314d300b7fb61cd7c5fedba075b29f0b46",
+      "content_hash": "484f774a6f82463df6ad368f0f39edd42603aba088598118b656d3cdb391de3a",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -580274,7 +580274,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-25T08:35:55.657Z",
+      "verified_at": "2027-01-02T17:48:54.498Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -607622,13 +607622,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N0M6-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UK20-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "440ee860df7990bb43fb25f01a13ddc1cd59ea947c0be8263b03f98e631055e2",
+      "content_hash": "9fa31f2010d5cf0e13e13ce8ca8fe2d1269a3088d3fe3b152a72cabad6b69622",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T17:15:20.672Z"
+      "persisted_at": "2027-01-02T17:49:12.073Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -607638,9 +607638,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c6b0faef299d24cb7071a2990bc1f8a62fe1f2c990bea6092a2f8630c377f31",
+      "content_hash": "6be1670b98a5154908f2dad6544e75e1828972eec005cc42336167217e84281b",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T15:00:20.660Z"
+      "persisted_at": "2027-01-02T17:49:09.586Z"
     },
     "rule-16621": {
       "learning_id": "rule-16621",
@@ -626284,6 +626284,30 @@
       "content_hash": "d561fd93b6f46af7643c1424924c173bcbb6e6f2c47ced89fc2ee3b0cb6f4ce3",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T17:32:21.893Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-ggu": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-ggu",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-research-knowledge-intellig.md",
+      "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF Core Invariants",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
+      "content_hash": "67576eb8b2788375ecaa1a56adac78ed18caa20b98ac9a2e2d4c957bca97574f",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T17:48:55.543Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-learnings-research-knowledg.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ffcbaabbbfb11af9b86d415ad24fae29d08d78e71e070d249493c62eeed0899d",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T17:49:07.078Z"
     }
   },
   "ai-builder-brain": {

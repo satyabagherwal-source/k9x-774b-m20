@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-02T16:27:33.865Z",
-    "lastVerified": "2027-01-02T16:27:33.865Z",
+    "lastChecked": "2027-01-02T17:49:06.176Z",
+    "lastVerified": "2027-01-02T17:49:06.176Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T17:32:18.469Z",
-    "lastVerified": "2027-01-02T17:32:18.469Z",
+    "lastChecked": "2027-01-02T17:49:06.187Z",
+    "lastVerified": "2027-01-02T17:49:06.187Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1608,9 +1608,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2027-01-02T07:44:42.536Z",
+    "lastChecked": "2027-01-02T17:49:01.193Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2027-01-02T07:44:42.536Z"
+    "lastVerified": "2027-01-02T17:49:01.193Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -3158,9 +3158,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2027-01-01T08:37:55.115Z",
+    "lastChecked": "2027-01-02T17:48:58.695Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2027-01-01T08:37:55.115Z"
+    "lastVerified": "2027-01-02T17:48:58.695Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -6558,9 +6558,9 @@
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
     "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
-    "lastChecked": "2026-12-31T16:58:32.693Z",
+    "lastChecked": "2027-01-02T17:48:51.195Z",
     "revisionIdentifier": "1e910a8c",
-    "lastVerified": "2026-12-31T16:58:32.693Z"
+    "lastVerified": "2027-01-02T17:48:51.195Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",
@@ -6850,9 +6850,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2027-01-01T05:13:54.513Z",
+    "lastChecked": "2027-01-02T17:49:03.722Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2027-01-01T05:13:54.513Z"
+    "lastVerified": "2027-01-02T17:49:03.722Z"
   },
   "ynqa-jnv": {
     "name": "jnv",
@@ -11440,9 +11440,9 @@
   "kartiklabhshetwar-better-shot": {
     "name": "better-shot",
     "officialUrl": "https://github.com/KartikLabhshetwar/better-shot",
-    "lastChecked": "2026-12-29T16:48:34.267Z",
+    "lastChecked": "2027-01-02T17:48:56.639Z",
     "revisionIdentifier": "0e005e9c",
-    "lastVerified": "2026-12-29T16:48:34.267Z"
+    "lastVerified": "2027-01-02T17:48:56.639Z"
   },
   "mozilla-readability": {
     "name": "readability",
@@ -18017,6 +18017,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fermionresearch-neutrino-2",
     "contentHash": "b67ad4e5a6d5620276230cc719b5c4d3e5763dce74b0d0e9f2e5b532cbf56d87",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T17:48:53.785Z",
+    "lastVerified": "2027-01-02T17:48:53.785Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf",
+    "contentHash": "484f774a6f82463df6ad368f0f39edd42603aba088598118b656d3cdb391de3a",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

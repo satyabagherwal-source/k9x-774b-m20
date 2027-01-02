@@ -23649,3 +23649,4 @@
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T17:15:17.414Z` | `hf-tencent-hy4.1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-59E5464E` [Domain D] | Yes (`19420486...`) |
 | `CYCLE-20270102-8CBW` | `2027-01-02T17:31:55.628Z` | `FermionResearch/Neutrino-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-neutrino-2-learnings.md` | Yes (`b67ad4e5...`) |
 | `CYCLE-20270102-8Q93` | `2027-01-02T17:32:13.671Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17134` | Yes (`8f26df5a...`) |
+| `CYCLE-20270102-U6XZ` | `2027-01-02T17:48:55.079Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings.md` | Yes (`484f774a...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T17:32:25.630Z",
-  "total_records": 5255,
+  "last_updated": "2027-01-02T17:49:12.589Z",
+  "total_records": 5257,
   "domains": {
     "A": {
       "total": 70,
@@ -161,7 +161,7 @@
       ]
     },
     "D": {
-      "total": 1650,
+      "total": 1652,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1812,7 +1812,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-l",
         "domain_intelligence-research-knowledge-intelligence-tencent-hy4-1-flash-core-invariants",
         "DOM-D-59E5464E",
-        "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-ggu",
+        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-"
       ]
     },
     "E": {
@@ -86351,8 +86353,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "02a688ee08a05ecde910b54449ee00387a32b2e68787e474f1c188cbcd672836",
-      "created_at": "2027-01-02T17:15:23.066Z"
+      "content_hash": "4718bed099560a32b7e1fcd3ba8a381e1d9397054b9bd55bb3400a57452ef98a",
+      "created_at": "2027-01-02T17:49:12.589Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -92297,8 +92299,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "4c6b0faef299d24cb7071a2990bc1f8a62fe1f2c990bea6092a2f8630c377f31",
-      "created_at": "2027-01-02T15:00:20.660Z"
+      "content_hash": "6be1670b98a5154908f2dad6544e75e1828972eec005cc42336167217e84281b",
+      "created_at": "2027-01-02T17:49:09.586Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
@@ -96131,6 +96133,24 @@
       "repository": "hf-tencent-hy4.1-flash-learnings",
       "content_hash": "531d1b6beb4ffd9a18e043059c92c54110e70cf8202f42d8e8c3e5b6eb95a581",
       "created_at": "2027-01-02T17:15:18.167Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-ggu": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-ggu",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-research-knowledge-intellig.md",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "content_hash": "67576eb8b2788375ecaa1a56adac78ed18caa20b98ac9a2e2d4c957bca97574f",
+      "created_at": "2027-01-02T17:48:55.543Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf-learnings-research-knowledg.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
+      "content_hash": "ffcbaabbbfb11af9b86d415ad24fae29d08d78e71e070d249493c62eeed0899d",
+      "created_at": "2027-01-02T17:49:07.078Z"
     }
   }
 }

@@ -15505,8 +15505,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "96f9bc77ff9b4c7035f1b7bb99b339314d300b7fb61cd7c5fedba075b29f0b46",
-    "lastHarvestedAt": "2026-12-25T08:35:56.287Z",
+    "contentHash": "484f774a6f82463df6ad368f0f39edd42603aba088598118b656d3cdb391de3a",
+    "lastHarvestedAt": "2027-01-02T17:48:55.087Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-gguf"
   },
   "xingrui7878-crypto-lokospace-ai-desktop": {
