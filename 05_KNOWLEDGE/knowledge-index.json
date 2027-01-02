@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T03:50:42.088Z",
+  "last_updated": "2027-01-02T04:07:46.027Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44107,
+  "total_items": 44111,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220140,8 +220140,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "cd2d6af3",
-      "content_hash": "c66a64e1a892cc155de10984b6158de0d5e2ab78ae145bb9cebee6bc9e37054b",
+      "source_version": "62fc2b18",
+      "content_hash": "2de7c56ff515d8b943a81110cda1f9a35f30dd067d9bab9e9dd50be7bd6ad829",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -220309,6 +220309,11 @@
           "number": 16648,
           "title": "update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptrace",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 17064,
+          "title": "Empirical Invariant Guard in urlStateEncoding.test.ts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220316,7 +220321,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T20:45:46.862Z",
+      "verified_at": "2027-01-02T04:07:33.798Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220358,10 +220363,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "cd2d6af3",
-      "content_hash": "a79f2992b62feb8b0a40f677c293ee69901df17f09c8dac07106cd1875ce2cbd",
+      "source_version": "62fc2b18",
+      "content_hash": "214a356fea745fd4fd7bc8b243c43286bf71a38562d047a02d13bd177f2e4135",
       "domain_letter": "I",
-      "persisted_at": "2026-12-31T20:45:48.513Z"
+      "persisted_at": "2027-01-02T04:07:35.864Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -220370,10 +220375,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "cd2d6af3",
-      "content_hash": "b7ee0ad3e8fd536737e8b4075761099ee1feab4bb46cda7ad4938077072955c3",
+      "source_version": "62fc2b18",
+      "content_hash": "fe016a6ed824c32877de510746063451e779b7f88d480dc203b30b920fb22a39",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T20:45:49.000Z"
+      "persisted_at": "2027-01-02T04:07:36.460Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -280680,8 +280685,8 @@
       "slug": "kamgurgul-cpu-info",
       "platform": "github",
       "source_url": "https://github.com/kamgurgul/cpu-info",
-      "source_version": "27ad94f8",
-      "content_hash": "2c4c94e468570f98e3bd20d5826632c2becf578e5bfd2cda1939876195bc192e",
+      "source_version": "5886267f",
+      "content_hash": "6408aaa3bc723a420546a6081ee1e89b751ab8c7d86ce48a224302ef7e942a09",
       "dossier_path": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "promoted_rules": [
@@ -280714,6 +280719,11 @@
           "number": 16363,
           "title": "Add temperature history graph, floating monitor, storage system space, and proce",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17063,
+          "title": "favicon link path in index.html",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -280721,7 +280731,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T03:12:27.950Z",
+      "verified_at": "2027-01-02T04:07:30.403Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -281031,9 +281041,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul-cpu-info-learnings",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "13477d267ef36eb01417224cd9f98219fef6ffcb984cedfe53bb9b4683879d5f",
+      "content_hash": "6dc004bdce89b0677df8d8ca68613232b0bba2f470d46ce69e4b57e2ff91bbdf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T03:12:50.106Z"
+      "persisted_at": "2027-01-02T04:07:43.405Z"
     },
     "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases",
@@ -284382,9 +284392,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e3955189e43c4fa9968d899588b3a116ab4eddfa7d593d294e35716bb3fa866",
+      "content_hash": "0941c05c967ad9b8dd77311533a99ec73db32b9936d75527b7e2df1183d5ac45",
       "domain_letter": "I",
-      "persisted_at": "2026-12-31T20:45:54.974Z"
+      "persisted_at": "2027-01-02T04:07:45.480Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -284394,9 +284404,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed2a02bd5858ec6ac1beb247c0a781579a682166cda44f818ebbe73aa66dfee7",
+      "content_hash": "1032aea5b29acd9652c8903bfa870f07a04f885383a98bfc11f0684436a3fd43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T20:45:55.440Z"
+      "persisted_at": "2027-01-02T04:07:46.027Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -334824,10 +334834,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-architecture-intelligence-kamgurgul-cpu-info-core-invariants.md",
       "title": "Architecture Intelligence: kamgurgul/cpu-info Core Invariants",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "a6a38404",
-      "content_hash": "685fa97222426d7a662ed36dedea060d8851811c630eaefaf5710ef8458a8b56",
+      "source_version": "5886267f",
+      "content_hash": "15ec42a6c89cb939d279794f3c6796cd062cc5ae3948e8591d47b058cabee867",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T03:37:10.593Z"
+      "persisted_at": "2027-01-02T04:07:32.302Z"
     },
     "rule-9553": {
       "learning_id": "rule-9553",
@@ -335004,9 +335014,9 @@
       "title": "Architecture Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb54542b65f29c59a6ec2e12499b7cd209dcd87cf7e0b20a44e8a68626dacb62",
+      "content_hash": "1c53c4594afd80afcc17e32d2e34f51fe0135d07dcdcd6c0c151e0cfe98b88fe",
       "domain_letter": "G",
-      "persisted_at": "2026-12-22T03:37:16.858Z"
+      "persisted_at": "2027-01-02T04:07:42.864Z"
     },
     "learn-github-kianuni-erosion-cn": {
       "learning_id": "learn-github-kianuni-erosion-cn",
@@ -508125,7 +508135,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
       "source_version": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
-      "content_hash": "37e4246622602fc6091c70866768e1181b64f32f8a03a5f469804b49706f5294",
+      "content_hash": "9b677dde699deaf97644fec4539347c8b676bad3a07b71ca827f9b3fb1b39b29",
       "dossier_path": "07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md",
       "promoted_rules": [],
@@ -508134,7 +508144,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T00:13:15.915Z",
+      "verified_at": "2027-01-02T04:07:23.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -508151,9 +508161,9 @@
       "title": "Research & Knowledge Intelligence: nokeepai/Qwen4-35B-A3B-Unbound-GGUF Core Invariants",
       "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
       "source_version": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
-      "content_hash": "fba3eecac890f5897aeb767379e86c5157eda4a3445a4992af5a9805284ad542",
+      "content_hash": "3e153e0121c8db53945cee1926a7e69f3c2f672d3a0bd7c6d469e3496d3d84ad",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T00:13:16.712Z"
+      "persisted_at": "2027-01-02T04:07:24.717Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
@@ -508163,9 +508173,9 @@
       "title": "Research & Knowledge Intelligence: hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings Core Invariants",
       "repository": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e361cc8dd13acfc9b22c764e3c51da80d24440076a25aed51e758de7cbe45e89",
+      "content_hash": "6deda13396b36c0217598b1b9d755173e14d1bcad4d062ccd8229ed63628154c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T00:13:28.460Z"
+      "persisted_at": "2027-01-02T04:07:40.568Z"
     },
     "learn-github-pamburus-hl": {
       "learning_id": "learn-github-pamburus-hl",
@@ -623135,6 +623145,58 @@
       "content_hash": "c9ff0a7e8f5dd872c7bdacfde63040933ab83a077fb18261cf0ce053811a9c3c",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T03:49:56.709Z"
+    },
+    "rule-17063": {
+      "learning_id": "rule-17063",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17063,
+      "title": "favicon link path in index.html",
+      "source_url": "https://github.com/kamgurgul/cpu-info",
+      "source_version": "5886267f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T04:07:30.403Z"
+    },
+    "candidate_directive-favicon-link-path-in-index-html": {
+      "item_id": "candidate_directive-favicon-link-path-in-index-html",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I3UF-favicon-link-path-in-index-html.md",
+      "title": "favicon link path in index.html",
+      "repository": "kamgurgul-cpu-info-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b98a2b76e15bb9b685f39d346745c4f81dba1ef425055113901fdb282fae0d0c",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T04:07:42.327Z"
+    },
+    "rule-17064": {
+      "learning_id": "rule-17064",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17064,
+      "title": "Empirical Invariant Guard in urlStateEncoding.test.ts",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "62fc2b18",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T04:07:33.798Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-urlstateencoding-test-ts": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-urlstateencoding-test-ts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I5SP-empirical-invariant-guard-in-urlstateencoding-test-ts.md",
+      "title": "Empirical Invariant Guard in urlStateEncoding.test.ts",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9dde95f9873a9868e79f2d5cf8eff1b4eb7712bce6f81313ea059584d1a77e4c",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T04:07:44.858Z"
     }
   },
   "ai-builder-brain": {

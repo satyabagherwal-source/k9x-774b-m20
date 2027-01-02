@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-B8VN",
-    "timestamp": "2026-12-31T01:39:03.731Z",
-    "repository": "Nasiko-Labs/nasiko",
-    "learningId": "learn-github-nasiko-labs-nasiko",
-    "contentHash": "e4c96ccfd654387d6742cf38118dd7941a5dc6dfce478b2d805bbefb7182fd3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-BD8U",
-    "timestamp": "2026-12-31T01:39:09.390Z",
-    "repository": "RunanywhereAI/runanywhere-sdks",
-    "learningId": "learn-github-runanywhereai-runanywhere-sdks",
-    "contentHash": "29237a679049bcf2c02fd80118a9671665445c2c0be27f560a635e6569e44617",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-TF2I",
-    "timestamp": "2026-12-31T01:53:11.562Z",
-    "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-    "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
-    "contentHash": "6a84acfe310c01a982ae1436392e7f4fe24ce4ac3a61bf0f25766a2669885a00",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-JU0B",
     "timestamp": "2026-12-31T02:13:43.979Z",
     "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "0b77045656a4bb15a8c860e99c0402f1d5d8b46d77a81f2d9a575c5cc81ab4a2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-HPQY",
+    "timestamp": "2027-01-02T04:07:24.058Z",
+    "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+    "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
+    "contentHash": "9b677dde699deaf97644fec4539347c8b676bad3a07b71ca827f9b3fb1b39b29",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-HV3W",
+    "timestamp": "2027-01-02T04:07:31.004Z",
+    "repository": "kamgurgul/cpu-info",
+    "learningId": "learn-github-kamgurgul-cpu-info",
+    "contentHash": "6408aaa3bc723a420546a6081ee1e89b751ab8c7d86ce48a224302ef7e942a09",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-HXSU",
+    "timestamp": "2027-01-02T04:07:34.494Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "2de7c56ff515d8b943a81110cda1f9a35f30dd067d9bab9e9dd50be7bd6ad829",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

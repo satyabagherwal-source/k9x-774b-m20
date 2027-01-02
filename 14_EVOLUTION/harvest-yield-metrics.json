@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T03:49:56.267Z",
-  "total_cycles_completed": 22051,
-  "total_learnings_persisted": 22051,
-  "total_rules_promoted": 18438,
+  "last_updated": "2027-01-02T04:07:34.511Z",
+  "total_cycles_completed": 22054,
+  "total_learnings_persisted": 22054,
+  "total_rules_promoted": 18440,
   "history": [
-    {
-      "timestamp": "2027-01-01T07:09:47.343Z",
-      "repository": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-inkling-2-mini-gsq-rco-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T07:26:08.936Z",
-      "repository": "inclusionAI/Ming-Image-0.2-Design",
-      "learningId": "learn-huggingface-inclusionai-ming-image-0-2-design",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T07:26:10.250Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T07:26:22.627Z",
       "repository": "Open-Source-Legal/OpenContracts",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T03:49:56.267Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T04:07:24.075Z",
+      "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
+      "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T04:07:31.021Z",
+      "repository": "kamgurgul/cpu-info",
+      "learningId": "learn-github-kamgurgul-cpu-info",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T04:07:34.511Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

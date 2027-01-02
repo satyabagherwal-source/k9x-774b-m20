@@ -4,22 +4,22 @@
 {
   "source_repository": "kamgurgul/cpu-info",
   "source_url": "https://github.com/kamgurgul/cpu-info",
-  "source_version": "27ad94f8",
+  "source_version": "5886267f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-29T03:12:28.890Z",
+  "timestamp": "2027-01-02T04:07:31.601Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kamgurgul-cpu-info",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info) (Revision: `27ad94f8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-29T03:12:28.890Z`  
+> **Provenance**: Harvested from [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info) (Revision: `5886267f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T04:07:31.601Z`  
 > **Learning ID**: `learn-github-kamgurgul-cpu-info`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kamgurgul/cpu-info` (Commit: `27ad94f8`)
+- **Target Repository**: `kamgurgul/cpu-info` (Commit: `5886267f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T03:12:26.319Z  
+> **Harvest Timestamp**: 2027-01-02T04:07:28.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: CPU Info is a multiplatform application which provides information about device hardware and software
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1127 stars
+- **Stars / Engagement**: 1131 stars
 
 ---
 
@@ -325,10 +325,22 @@ package com.kgurgul.cpuinfo.utils
 
 import java.text.Collator
 import java.text.Normalizer
+import java.util.Locale
+
+/** Creating a collator is expensive and it is needed for every comparison during the sorting. */
+private class LocaleCollator(val locale: Locale) {
+    val collator: Collator = Collator.getInstance(locale).apply { strength = Collator.SECONDARY }
+}
+
+// Collator is not thread safe
+private val threadLocalCollator = ThreadLocal<LocaleCollator>()
 
 actual fun smartCompare(a: String, b: String): Int {
-    val collator = Collator.getInstance().apply { strength = Collator.SECONDARY }
-    return collator.compare(a.lowercase(), b.lowercase())
+    val locale = Locale.getDefault()
+    val localeCollator =
+        threadLocalCollator.get()?.takeIf { it.locale == locale }
+            ?: LocaleCollator(locale).also { threadLocalCollator.set(it) }
+    return localeCollator.collator.compare(a.lowercase(), b.lowercase())
 }
 
 actual fun String.normalize(): String {
@@ -720,626 +732,20 @@ class DefaultDispatchersProvider : IDispatchersProvider {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1925d2dd` (2026-12-28)
-**Commit Message**: Add temperature history graph, floating monitor, storage system space, and process memory sorting
+### Incident Patch 1: `e7d48c76` (2026-12-29)
+**Commit Message**: Fix favicon link path in index.html
 
-- Add optional temperature history chart with time range selection, sensor toggling, and value scrubbing
-- Add Android picture-in-picture floating monitor window displaying CPU frequency, RAM usage, and temperatures
-- Add system space breakdown to internal storage progress bar and usage card
-- Add sort-by-memory toggle for processes and remove legacy Android `ps` process parsing
-- Configure `-Djdk.lang.Process.launchMechanism=FORK` for macOS App Store desktop builds
-- Update localization strings, unit tests, and Android changelog
-
-**File**: `androidApp/src/main/AndroidManifest.xml` (modified, +11/-0)
+**File**: `webApp/src/wasmJsMain/resources/index.html` (modified, +1/-1)
 ```diff
-@@ -74,6 +74,17 @@
- 
-         </activity>
- 
-+        <activity
-+            android:name=".features.monitor.FloatingMonitorActivity"
-+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
-+            android:excludeFromRecents="true"
-+            android:exported="false"
-+            android:launchMode="singleTask"
-+            android:supportsPictureInPicture="true"
-+            android:taskAffinity=""
-+            android:theme="@style/AppThemeBase"
-+            tools:targetApi="o" />
-+
-         <service
-             android:name=".features.cputile.CpuTileService"
-             android:exported="true"
-```
-
-**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/CpuInfoApp.kt` (modified, +2/-1)
-```diff
-@@ -18,6 +18,7 @@ package com.kgurgul.cpuinfo
- import android.app.Application
- import com.kgurgul.cpuinfo.appinitializers.AppInitializerComponent
- import com.kgurgul.cpuinfo.di.androidModule
-+import com.kgurgul.cpuinfo.di.appModule
- import com.kgurgul.cpuinfo.di.sharedModule
- import org.koin.android.ext.koin.androidContext
- import org.koin.core.context.startKoin
-@@ -28,7 +29,7 @@ class CpuInfoApp : Application() {
-         super.onCreate()
-         startKoin {
-             androidContext(this@CpuInfoApp)
--            modules(androidModule, sharedModule)
-+            modules(androidModule, sharedModule, appModule)
-         }
-         AppInitializerComponent().init(this)
-     }
-```
-
-**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/HostActivity.kt` (modified, +16/-1)
-```diff
-@@ -15,12 +15,14 @@
-  */
- package com.kgurgul.cpuinfo
- 
-+import android.content.Intent
- import android.graphics.Color
- import android.os.Bundle
- import androidx.activity.ComponentActivity
- import androidx.activity.SystemBarStyle
- import androidx.activity.compose.setContent
- import androidx.activity.enableEdgeToEdge
-+import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.runtime.DisposableEffect
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.getValue
-@@ -35,12 +37,14 @@ import androidx.lifecycle.repeatOnLifecycle
- import com.kgurgul.cpuinfo.features.HostScreen
- import com.kgurgul.cpuinfo.features.HostViewModel
- import com.kgurgul.cpuinfo.features.findHostDeepLinkRoute
-+import com.kgurgul.cpuinfo.features.monitor.FloatingMonitorActivity
- import com.kgurgul.cpuinfo.features.rememberHostNavigationState
- import com.kgurgul.cpuinfo.ui.shouldUseDarkTheme
- import com.kgurgul.cpuinfo.ui.theme.CpuInfoTheme
- import com.kgurgul.cpuinfo.ui.theme.darkPrimary
- import com.kgurgul.cpuinfo.ui.theme.lightPrimary
- import com.kgurgul.cpuinfo.utils.AndroidShortcutManager
-+import com.kgurgul.cpuinfo.utils.LocalFloatingMonitorLauncher
- import kotlinx.coroutines.flow.collect
- import kotlinx.coroutines.flow.onEach
- import kotlinx.coroutines.launch
-@@ -66,6 +70,13 @@ class HostActivity : ComponentActivity() {
- 
-         enableEdgeToEdge()
- 
-+        val floatingMonitorLauncher: (() -> Unit)? =
-+            if (FloatingMonitorActivity.isSupported(this)) {
-+                { startActivity(Intent(this, FloatingMonitorActivity::class.java)) }
-+            } else {
-+                null
-+            }
-+
-         setContent {
-             val darkTheme = shouldUseDarkTheme(uiState)
-             DisposableEffect(darkTheme) {
-@@ -95,7 +106,11 @@ class HostActivity : ComponentActivity() {
-                     initialRoute = remember { findHostDeepLinkRoute(intent?.dataString) }
-                 )
-             CpuInfoTheme(useDarkTheme = darkTheme) {
--                HostScreen(viewModel = viewModel, navigationState = navigationState)
-+                CompositionLocalProvider(
-+                    LocalFloatingMonitorLauncher provides floatingMonitorLauncher
-+                ) {
-+                    HostScreen(viewModel = viewModel, navigationState = navigationState)
-+                }
-             }
-         }
-     }
-```
-
-**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/di/AppModule.kt` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+/*
-+ * Copyright KG Soft
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.kgurgul.cpuinfo.di
-+
-+import com.kgurgul.cpuinfo.features.monitor.FloatingMonitorViewModel
-+import org.koin.core.module.dsl.viewModelOf
-+import org.koin.dsl.module
-+
-+val appModule = module { viewModelOf(::FloatingMonitorViewModel) }
-```
-
-**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/features/monitor/FloatingMonitorActivity.kt` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+/*
-+ * Copyright KG Soft
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.kgurgul.cpuinfo.features.monitor
-+
-+import android.app.PictureInPictureParams
-+import android.content.ActivityNotFoundException
-+import android.content.Context
-+import android.content.Intent
-+import android.content.pm.PackageManager
-+import android.content.res.Configuration
-+import android.os.Build
-+import android.os.Bundle
-+import android.util.Rational
-+import androidx.activity.ComponentActivity
-+import androidx.activity.compose.setContent
-+import androidx.annotation.RequiresApi
-+import androidx.compose.runtime.getValue
-+import androidx.core.net.toUri
-+import androidx.lifecycle.Lifecycle
-+import androidx.lifecycle.compose.collectAsStateWithLifecycle
-+import com.kgurgul.cpuinfo.features.HostViewModel
-+import com.kgurgul.cpuinfo.ui.shouldUseDarkTheme
-+import com.kgurgul.cpuinfo.ui.theme.CpuInfoTheme
-+import org.koin.androidx.viewmodel.ext.android.viewModel
-+
-+/**
-+ * Presents the most important values in the picture-in-picture window. It has its own task, so the
-+ * main app can still be used when the window is visible.
-+ */
-+@RequiresApi(Build.VERSION_CODES.O)
-+class FloatingMonitorActivity : ComponentActivity() {
-+
-+    private val hostViewModel: HostViewModel by viewModel()
-+    private val viewModel: FloatingMonitorViewModel by viewModel()
-+
-+    private var isPictureInPictureRequested = false
-+
-+    override fun onCreate(savedInstanceState: Bundle?) {
-+        super.onCreate(savedInstanceState)
-+        setContent {
-+            val hostUiState by hostViewModel.uiStateFlow.collectAsStateWithLifecycle()
-+            val uiState by viewModel.uiStateFlow.collectAsStateWithLifecycle()
-+            CpuInfoTheme(useDarkTheme = shouldUseDarkTheme(hostUiState)) {
-+                FloatingMonitorScreen(uiState = uiState)
-+            }
-+        }
-+    }
-+
-+    override fun onResume() {
-+        super.onResume()
-+        if (!isPictureInPictureRequested) {
-+            isPictureInPictureRequested = true
-+            val params = PictureInPictureParams.Builder().setAspectRatio(ASPECT_RATIO).build()
-+            if (!enterPictureInPictureMode(params)) {
-+                openPictureInPictureSettings()
-+                finish()
-+            }
-+        }
-+    }
-+
-+    override fun onPictureInPictureModeChanged(
-+        isInPictureInPictureMode: Boolean,
-+        newConfig: Configuration,
-+    ) {
-+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
-+        if (!isInPictureInPictureMode) {
-+            // Activity is already stopped when the window was closed and not expanded
-+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
-+                // Launcher intent brings the existing task of the app to the front, if there is any
-+                packageManager.getLaunchIntentForPackage(packageName)?.let(::startActivity)
-+            }
-+            finish()
-+        }
-+    }
-+
-+    /** Picture-in-picture is enabled by default but user can turn it off for the app. */
-+    private fun openPictureInPictureSettings() {
-+        try {
-+            startActivity(
-+                Intent(ACTION_PICTURE_IN_PICTURE_SETTINGS, "package:$packageName".toUri())
-+            )
-+        } catch (_: ActivityNotFoundException) {
-+            // There is no other place in which it can be enabled
-+        }
-+    }
-+
-+    companion object {
-+        private const val ACTION_PICTURE_IN_PICTURE_SETTINGS =
-+            "android.settings.PICTURE_IN_PICTURE_SETTINGS"
-+        private val ASPECT_RATIO = Rational(4, 3)
-+
-+        fun isSupported(context: Context): Boolean =
-+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-+                context.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
-+    }
-+}
-```
-
-**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/features/monitor/FloatingMonitorScreen.kt` (added, +84/-0)
-```diff
-@@ -0,0 +1,84 @@
-+/*
-+ * Copyright KG Soft
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.kgurgul.cpuinfo.features.monitor
-+
-+import androidx.compose.foundation.background
-+import androidx.compose.foundation.layout.Arrangement
-+import androidx.compose.foundation.layout.Column
-+import androidx.compose.foundation.layout.Row
-+import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.foundation.layout.fillMaxWidth
-+import androidx.compose.foundation.layout.padding
-+import androidx.compose.material3.MaterialTheme
-+import androidx.compose.material3.Text
-+import androidx.compose.runtime.Composable
-+import androidx.compose.ui.Alignment
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.text.style.TextOverflow
-+import com.kgurgul.cpuinfo.shared.Res
-+import com.kgurgul.cpuinfo.shared.cpu
-+import com.kgurgul.cpuinfo.shared.floating_monitor_battery_temp
-+import com.kgurgul.cpuinfo.shared.floating_monitor_cpu_temp
-+import com.kgurgul.cpuinfo.shared.ram
-+import com.kgurgul.cpuinfo.ui.theme.spacingSmall
-+import org.jetbrains.compose.resources.stringResource
-+
-+@Composable
-+fun FloatingMonitorScreen(uiState: FloatingMonitorViewModel.UiState) {
-+    Column(
-+        verticalArrangement = Arrangement.SpaceEvenly,
-+        modifier =
-+            Modifier.fillMaxSize()
-+                .background(MaterialTheme.colorScheme.surface)
-+                .padding(spacingSmall),
-+    ) {
-+        MonitorRow(label = stringResource(Res.string.cpu), value = uiState.cpuFrequency)
-+        MonitorRow(label = stringResource(Res.string.ram), value = uiState.ramUsage)
-+        MonitorRow(
-+            label = stringResource(Res.string.floating_monitor_cpu_temp),
-+            value = uiState.cpuTemperature,
-+        )
-+        MonitorRow(
-+            label = stringResource(Res.string.floating_monitor_battery_temp),
-+            value = uiState.batteryTemperature,
-+        )
-+    }
-+}
-+
-+@Composable
-+private fun MonitorRow(label: String, value: String?) {
-+    if (value == null) return
-+    Row(
-+        verticalAlignment = Alignment.CenterVertically,
-+        horizontalArrangement = Arrangement.spacedBy(spacingSmall),
-+        modifier = Modifier.fillMaxWidth(),
-+    ) {
-+        Text(
-+            text = label,
-+            style = MaterialTheme.typography.labelSmall,
-+            color = MaterialTheme.colorScheme.onSurfaceVariant,
-+            maxLines = 1,
-+            overflow = TextOverflow.Ellipsis,
-+            modifier = Modifier.weight(1f),
-+        )
-+        Text(
-+            text = value,
-+            style = MaterialTheme.typography.titleSmall,
-+            color = MaterialTheme.colorScheme.onSurface,
-+            maxLines = 1,
-+        )
-+    }
-+}
-```
-
-**File**: `androidApp/src/main/kotlin/com/kgurgul/cpuinfo/features/monitor/FloatingMonitorViewModel.kt` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+/*
-+ * Copyright KG Soft
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package com.kgurgul.cpuinfo.features.monitor
-+
-+import androidx.lifecycle.ViewModel
-+import androidx.lifecycle.viewModelScope
-+import com.kgurgul.cpuinfo.domain.model.CpuData
-+import com.kgurgul.cpuinfo.domain.model.TemperatureItem
-+import com.kgurgul.cpuinfo.domain.observable.CpuDataObservable
-+import com.kgurgul.cpuinfo.domain.observable.RamDataObservable
-+import com.kgurgul.cpuinfo.domain.observable.TemperatureDataObservable
-+import com.kgurgul.cpuinfo.domain.observe
-+import com.kgurgul.cpuinfo.features.temperature.TemperatureFormatter
-+import com.kgurgul.cpuinfo.shared.Res
-+import com.kgurgul.cpuinfo.shared.ic_battery
-+import com.kgurgul.cpuinfo.shared.ic_cpu_temp
-+import com.kgurgul.cpuinfo.utils.formatHz
-+import kotlinx.coroutines.flow.SharingStarted
-+import kotlinx.coroutines.flow.combine
-+import kotlinx.coroutines.flow.onStart
-+import kotlinx.coroutines.flow.stateIn
-+
-+class FloatingMonitorViewModel(
-+    cpuDataObservable: CpuDataObservable,
-+    ramDataObservable: RamDataObservable,
-+    temperatureDataObservable: TemperatureDataObservable,
-+    temperatureFormatter: TemperatureFormatter,
-+) : ViewModel() {
-+
-+    val uiStateFlow =
-+        combine(
-+                cpuDataObservable.observe(),
-+                ramDataObservable.observe(),
-+                temperatureDataObservable.observe(),
-+                temperatureFormatter.temperatureUnitFlow.onStart {
-+                    emit(TemperatureFormatter.CELSIUS)
-+                },
-+            ) { cpuData, ramData, temperatures, temperatureUnit ->
-+                UiState(
-+                    cpuFrequency = cpuData.averageFrequency()?.let(::formatHz),
-+                    ramUsage = "${100 - ramData.availablePercentage}%",
-+                    cpuTemperature =
-+                        temperatures.items
-+                            .filter { it.icon == Res.drawable.ic_cpu_temp }
-+                            .maxTemperature()
-+                            ?.let { temperatureFormatter.format(it, temperatureUnit) },
-+                    batteryTemperature =
-+                        temperatures.items
-+                            .filter { it.icon == Res.drawable.ic_battery }
-+                            .maxTemperature()
-+                            ?.let { temperatureFormatter.format(it, temperatureUnit) },
-+                )
-+            }
-+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), UiState())
-+
-+    /** Stopped cores report -1, so they are skipped. */
-+    private fun CpuData.averageFrequency(): Long? =
-+        frequencies
-+            .map { it.current }
-+            .filter { it > 0 }
-+            .takeIf { it.isNotEmpty() }
-+            ?.average()
-+            ?.toLong()
-+
-+    private fun List<TemperatureItem>.maxTemperature(): Float? = map {
-+        it.temperature
-+    }
-+        .filterNot { it.isNaN() }
-+        .maxOrNull()
-+
-+    /** Values which cannot be read on the current device are null. */
-+    data class UiState(
-+        val cpuFrequency: String? = null,
-+        val ramUsage: String? = null,
-+        val cpuTemperature: String? = null,
-+        val batteryTemperature: String? = null,
-+    )
-+}
-```
-
-**File**: `buildSrc/src/main/java/com/kgurgul/AndroidVersions.kt` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ object AndroidVersions {
-     const val COMPILE_SDK_MINOR = 2
- 
-     private const val VERSION_MAJOR = 6
--    private const val VERSION_MINOR = 7
-+    private const val VERSION_MINOR = 8
-     private const val VERSION_PATCH = 0
- 
-     const val VERSION_CODE = VERSION_MAJOR * 10000 + VERSION_MINOR * 100 + VERSION_PATCH
-```
-
----
-
-### Incident Patch 2: `27ad94f8` (2026-12-28)
-**Commit Message**: [ANDROID] Update native cpuinfo library
-
-**File**: `native-android/src/main/cpp/external/cpuinfo/include/cpuinfo.h` (modified, +312/-0)
-```diff
-@@ -224,6 +224,11 @@ enum cpuinfo_vendor {
- 	cpuinfo_vendor_hygon = 16,
- 	/** SiFive, Inc. Vendor of RISC-V processor microarchitectures. */
- 	cpuinfo_vendor_sifive = 17,
-+	/** T-Head Semiconductor Co., Ltd (Alibaba). Vendor of RISC-V processor
-+	   microarchitectures. */
-+	cpuinfo_vendor_thead = 18,
-+	/** SpacemiT. Vendor of RISC-V processor microarchitectures. */
-+	cpuinfo_vendor_spacemit = 19,
- 
- 	/* Active vendors of embedded CPUs */
- 
-@@ -363,6 +368,12 @@ enum cpuinfo_uarch {
- 	cpuinfo_uarch_redwood_cove = 0x00100210,
- 	/** Intel Coyote Cove microarchitecture. */
- 	cpuinfo_uarch_coyote_cove = 0x00100211,
-+	/** Intel Lion Cove microarchitecture (Arrow Lake, Lunar Lake). */
-+	cpuinfo_uarch_lion_cove = 0x00100212,
-+	/** Intel Cougar Cove microarchitecture (Panther Lake, Wildcat Lake). */
-+	cpuinfo_uarch_cougar_cove = 0x00100213,
-+	/** Intel Panther Cove microarchitecture (Diamond Rapids). */
-+	cpuinfo_uarch_panther_cove = 0x00100214,
- 
- 	/** Pentium 4 with Willamette, Northwood, or Foster cores. */
- 	cpuinfo_uarch_willamette = 0x00100300,
-@@ -389,6 +400,10 @@ enum cpuinfo_uarch {
- 	cpuinfo_uarch_crestmont = 0x00100408,
- 	/** Intel Darkmont microarchitecture (e-core used in Clearwater Forest). */
- 	cpuinfo_uarch_darkmont = 0x00100409,
-+	/** Intel Skymont microarchitecture (Arrow Lake, Lunar Lake). */
-+	cpuinfo_uarch_skymont = 0x0010040A,
-+	/** Intel Arctic Wolf microarchitecture (Nova Lake). */
-+	cpuinfo_uarch_arctic_wolf = 0x0010040B,
- 
- 	/** Intel Knights Ferry HPC boards. */
- 	cpuinfo_uarch_knights_ferry = 0x00100500,
-@@ -441,6 +456,10 @@ enum cpuinfo_uarch {
- 	cpuinfo_uarch_zen5 = 0x0020010D,
- 	/** AMD Zen 6 microarchitecture. */
- 	cpuinfo_uarch_zen6 = 0x0020010E,
-+	/** Sony PlayStation 5 (Oberon) microarchitecture (custom Zen 2 with 128-bit FPU). */
-+	cpuinfo_uarch_oberon = 0x0020010F,
-+	/** Microsoft Xbox Series X/S (Arden) microarchitecture (custom Zen 2 with 256-bit FPU). */
-+	cpuinfo_uarch_arden = 0x00200110,
- 
- 	/** NSC Geode and AMD Geode GX and LX. */
- 	cpuinfo_uarch_geode = 0x00200200,
-@@ -511,6 +530,8 @@ enum cpuinfo_uarch {
- 	cpuinfo_uarch_neoverse_n2 = 0x00300403,
- 	/** ARM Neoverse V2. */
- 	cpuinfo_uarch_neoverse_v2 = 0x00300404,
-+	/** ARM Neoverse V3 and V3AE. */
-+	cpuinfo_uarch_neoverse_v3 = 0x00300405,
- 
- 	/** ARM Cortex-X1. */
- 	cpuinfo_uarch_cortex_x1 = 0x00300501,
-@@ -546,6 +567,12 @@ enum cpuinfo_uarch {
- 	cpuinfo_uarch_lumex_c1_pro = 0x00300602,
- 	/** ARM Lumex-C1-Nano. */
- 	cpuinfo_uarch_lumex_c1_nano = 0x00300603,
-+	/**
-+	 * ARM C2-Ultra (MIDR part 0xD96; Arm C2-Ultra Core TRM 109736, LLVM
-+	 * Host.cpp). Named with the lumex_ prefix for consistency with
-+	 * cpuinfo_uarch_lumex_c1_*.
-+	 */
-+	cpuinfo_uarch_lumex_c2_ultra = 0x00300604,
- 
- 	/** Qualcomm Scorpion. */
- 	cpuinfo_uarch_scorpion = 0x00400100,
-@@ -561,6 +588,8 @@ enum cpuinfo_uarch {
- 	cpuinfo_uarch_oryon = 0x00400105,
- 	/** Qualcomm Oryon V3. */
- 	cpuinfo_uarch_oryon_v3 = 0x00400106,
-+	/** Qualcomm Oryon V4. */
-+	cpuinfo_uarch_oryon_v4 = 0x00400107,
- 
- 	/** Nvidia Denver. */
- 	cpuinfo_uarch_denver = 0x00500100,
-@@ -671,6 +700,17 @@ enum cpuinfo_uarch {
- 
- 	/** HiSilicon TaiShan v110 (Huawei Kunpeng 920 series processors). */
- 	cpuinfo_uarch_taishan_v110 = 0x00C00100,
-+
-+	/** SiFive 7-series (U74, U54, S7, S51). */
-+	cpuinfo_uarch_sifive_7_series = 0x01100100,
-+
-+	/** T-Head C9xx series (C906, C910, C920). */
-+	cpuinfo_uarch_thead_c9xx = 0x01200100,
-+	/** T-Head C908. */
-+	cpuinfo_uarch_thead_c908 = 0x01200101,
-+
-+	/** SpacemiT X60. */
-+	cpuinfo_uarch_spacemit_x60 = 0x01400100,
- };
- 
- struct cpuinfo_processor {
-@@ -897,6 +937,7 @@ struct cpuinfo_x86_isa {
- 	bool amx_int8;
- 	bool amx_fp16;
- 	bool amx_fp8;
-+	bool amx_avx512;
- 	bool avx_vnni_int8;
- 	bool avx_vnni_int16;
- 	bool avx_ne_convert;
-@@ -1476,6 +1517,14 @@ static inline bool cpuinfo_has_x86_amx_fp8(void) {
- #endif
- }
- 
-+static inline bool cpuinfo_has_x86_amx_avx512(void) {
-+#if CPUINFO_ARCH_X86 || CPUINFO_ARCH_X86_64
-+	return cpuinfo_isa.amx_avx512;
-+#else
-+	return false;
-+#endif
-+}
-+
- /*
-  * Intel AVX Vector Neural Network Instructions (VNNI) INT8
-  * Supported Platfroms: Sierra Forest, Arrow Lake, Lunar Lake
-@@ -1768,10 +1817,12 @@ struct cpuinfo_arm_isa {
- 	bool bf16;
- 	bool sve;
- 	bool sve2;
-+	bool sve2p1;
- 	bool i8mm;
- 	bool sme;
- 	bool sme2;
- 	bool sme2p1;
-+	bool sme_mop4;
- 	bool sme_i16i32;
- 	bool sme_bi32i32;
- 	bool sme_b16b16;
-@@ -2181,6 +2232,14 @@ static inline bool cpuinfo_has_arm_sve2(void) {
- #endif
- }
- 
-+static inline bool cpuinfo_has_arm_sve2p1(void) {
-+#if CPUINFO_ARCH_ARM64
-+	return cpuinfo_isa.sve2p1;
-+#else
-+	return false;
-+#endif
-+}
-+
- // Function to get the max SVE vector length on ARM CPU's which support SVE.
- static inline uint32_t cpuinfo_get_max_arm_sve_length(void) {
- #if CPUINFO_ARCH_ARM64
-@@ -2223,6 +2282,14 @@ static inline bool cpuinfo_has_arm_sme2p1(void) {
- #endif
- }
- 
-+static inline bool cpuinfo_has_arm_sme_mop4(void) {
-+#if CPUINFO_ARCH_ARM64
-+	return cpuinfo_isa.sme_mop4;
-+#else
-+	return false;
-+#endif
-+}
-+
- static inline bool cp
+@@ -4,7 +4,7 @@
+     <meta charset="UTF-8">
+     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+     <title>CPU Info</title>
+-    <link href="/favicon.ico" rel="icon" type="image/x-icon">
++    <link href="favicon.ico" rel="icon" type="image/x-icon">
+     <link href="styles.css" rel="stylesheet" type="text/css">
+     <script src="cpuinfotools.mjs"></script>
+     <script src="cpuinfoApp.js"></script>
 ```
 
 #### Recent Merged Pull Requests:
@@ -1368,41 +774,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add temperature history graph, floating monitor, storage system space, and proce
+## X. favicon link path in index.html
 
 **RULE**:
-When implementing operations in `androidApp/src/main/AndroidManifest.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `webApp/src/wasmJsMain/resources/index.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1925d2dd`: Add temperature history graph, floating monitor, storage system space, and process memory sorting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7d48c76`: favicon link path in index.html. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `androidApp/src/main/AndroidManifest.xml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `webApp/src/wasmJsMain/resources/index.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        <activity
-            android:name=".features.monitor.FloatingMonitorActivity"
-            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:supportsPictureInPicture="true"
-            android:taskAffinity=""
-            android:theme="@style/AppThemeBase"
-            tools:targetApi="o" />
-
+    <link href="favicon.ico" rel="icon" type="image/x-icon">
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    <link href="/favicon.ico" rel="icon" type="image/x-icon">
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1925d2dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7d48c76` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

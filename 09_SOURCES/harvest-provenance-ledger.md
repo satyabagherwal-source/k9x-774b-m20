@@ -23564,3 +23564,6 @@ Every entry in this ledger must capture:
 | `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `5a99f9e0` | Multi-dimensional audit evidence | 2027-01-02T03:49:46.156Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c630efb1` | Multi-dimensional audit evidence | 2027-01-02T03:49:56.260Z |
 | `learn-dom-d-47a10592` | `project://mufeedvh-code2prompt` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md` | 2027-01-02T03:50:36.106Z |
+| `learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf` | `https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | `hf-nokeepa` | Multi-dimensional audit evidence | 2027-01-02T04:07:24.066Z |
+| `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `5886267f` | Multi-dimensional audit evidence | 2027-01-02T04:07:31.012Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `62fc2b18` | Multi-dimensional audit evidence | 2027-01-02T04:07:34.501Z |

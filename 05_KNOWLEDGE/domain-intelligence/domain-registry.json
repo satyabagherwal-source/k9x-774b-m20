@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T03:50:41.598Z",
+  "last_updated": "2027-01-02T04:07:45.480Z",
   "total_records": 5215,
   "domains": {
     "A": {
@@ -13961,8 +13961,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "a79f2992b62feb8b0a40f677c293ee69901df17f09c8dac07106cd1875ce2cbd",
-      "created_at": "2026-12-31T20:45:48.513Z"
+      "content_hash": "214a356fea745fd4fd7bc8b243c43286bf71a38562d047a02d13bd177f2e4135",
+      "created_at": "2027-01-02T04:07:35.864Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -27278,8 +27278,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "0e3955189e43c4fa9968d899588b3a116ab4eddfa7d593d294e35716bb3fa866",
-      "created_at": "2026-12-31T20:45:54.974Z"
+      "content_hash": "0941c05c967ad9b8dd77311533a99ec73db32b9936d75527b7e2df1183d5ac45",
+      "created_at": "2027-01-02T04:07:45.480Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -38690,8 +38690,8 @@
       "title": "Architecture Intelligence: kamgurgul/cpu-info Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-architecture-intelligence-kamgurgul-cpu-info-core-invariants.md",
       "repository": "kamgurgul/cpu-info",
-      "content_hash": "685fa97222426d7a662ed36dedea060d8851811c630eaefaf5710ef8458a8b56",
-      "created_at": "2026-12-22T03:37:10.593Z"
+      "content_hash": "15ec42a6c89cb939d279794f3c6796cd062cc5ae3948e8591d47b058cabee867",
+      "created_at": "2027-01-02T04:07:32.302Z"
     },
     "domain_intelligence-architecture-intelligence-kamgurgul-cpu-info-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kamgurgul-cpu-info-learnings-core-invariants",
@@ -38699,8 +38699,8 @@
       "title": "Architecture Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kamgurgul-cpu-info-learnings-architecture-intelligence-kamgurgul-cpu-info-learni.md",
       "repository": "kamgurgul-cpu-info-learnings",
-      "content_hash": "cb54542b65f29c59a6ec2e12499b7cd209dcd87cf7e0b20a44e8a68626dacb62",
-      "created_at": "2026-12-22T03:37:16.858Z"
+      "content_hash": "1c53c4594afd80afcc17e32d2e34f51fe0135d07dcdcd6c0c151e0cfe98b88fe",
+      "created_at": "2027-01-02T04:07:42.864Z"
     },
     "domain_intelligence-design-intelligence-kianuni-erosion-cn-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kianuni-erosion-cn-core-invariants",
@@ -72717,8 +72717,8 @@
       "title": "Research & Knowledge Intelligence: nokeepai/Qwen4-35B-A3B-Unbound-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-research-knowledge-intelligence-nokeepai-.md",
       "repository": "nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
-      "content_hash": "fba3eecac890f5897aeb767379e86c5157eda4a3445a4992af5a9805284ad542",
-      "created_at": "2026-12-20T00:13:16.712Z"
+      "content_hash": "3e153e0121c8db53945cee1926a7e69f3c2f672d3a0bd7c6d469e3496d3d84ad",
+      "created_at": "2027-01-02T04:07:24.717Z"
     },
     "DOM-D-72D0B4C0": {
       "record_id": "DOM-D-72D0B4C0",
@@ -72768,8 +72768,8 @@
       "title": "Research & Knowledge Intelligence: hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings-research-knowledge-intelligence.md",
       "repository": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings",
-      "content_hash": "e361cc8dd13acfc9b22c764e3c51da80d24440076a25aed51e758de7cbe45e89",
-      "created_at": "2026-12-20T00:13:28.460Z"
+      "content_hash": "6deda13396b36c0217598b1b9d755173e14d1bcad4d062ccd8229ed63628154c",
+      "created_at": "2027-01-02T04:07:40.568Z"
     },
     "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pamburus-hl-core-invariants",

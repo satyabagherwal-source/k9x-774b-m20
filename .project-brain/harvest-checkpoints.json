@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T03:49:56.271Z",
+  "last_updated": "2027-01-02T04:07:34.516Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9712,14 +9712,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "c66a64e1a892cc155de10984b6158de0d5e2ab78ae145bb9cebee6bc9e37054b",
-      "verified_at": "2026-12-31T20:45:47.411Z",
+      "content_hash": "2de7c56ff515d8b943a81110cda1f9a35f30dd067d9bab9e9dd50be7bd6ad829",
+      "verified_at": "2027-01-02T04:07:34.515Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T20:45:47.411Z"
+      "last_updated": "2027-01-02T04:07:34.515Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -13312,14 +13312,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kamgurgul-cpu-info",
-      "content_hash": "2c4c94e468570f98e3bd20d5826632c2becf578e5bfd2cda1939876195bc192e",
-      "verified_at": "2026-12-29T03:12:28.475Z",
+      "content_hash": "6408aaa3bc723a420546a6081ee1e89b751ab8c7d86ce48a224302ef7e942a09",
+      "verified_at": "2027-01-02T04:07:31.026Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T03:12:28.475Z"
+      "last_updated": "2027-01-02T04:07:31.026Z"
     },
     "ugolbck/seofordev": {
       "repository": "ugolbck/seofordev",
@@ -22477,14 +22477,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf",
-      "content_hash": "37e4246622602fc6091c70866768e1181b64f32f8a03a5f469804b49706f5294",
-      "verified_at": "2026-12-20T00:13:16.335Z",
+      "content_hash": "9b677dde699deaf97644fec4539347c8b676bad3a07b71ca827f9b3fb1b39b29",
+      "verified_at": "2027-01-02T04:07:24.079Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T00:13:16.335Z"
+      "last_updated": "2027-01-02T04:07:24.080Z"
     },
     "deepseek-ai/DeepSeek-V4.1-Flash-1214": {
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",

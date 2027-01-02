@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "cd2d6af3",
+    "sourceVersion": "62fc2b18",
     "license": "Apache-2.0",
-    "contentHash": "c66a64e1a892cc155de10984b6158de0d5e2ab78ae145bb9cebee6bc9e37054b",
-    "lastHarvestedAt": "2026-12-31T20:45:47.398Z",
+    "contentHash": "2de7c56ff515d8b943a81110cda1f9a35f30dd067d9bab9e9dd50be7bd6ad829",
+    "lastHarvestedAt": "2027-01-02T04:07:34.501Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -8843,10 +8843,10 @@
     "repository": "kamgurgul/cpu-info",
     "platform": "github",
     "sourceUrl": "https://github.com/kamgurgul/cpu-info",
-    "sourceVersion": "27ad94f8",
+    "sourceVersion": "5886267f",
     "license": "Apache-2.0",
-    "contentHash": "2c4c94e468570f98e3bd20d5826632c2becf578e5bfd2cda1939876195bc192e",
-    "lastHarvestedAt": "2026-12-29T03:12:28.464Z",
+    "contentHash": "6408aaa3bc723a420546a6081ee1e89b751ab8c7d86ce48a224302ef7e942a09",
+    "lastHarvestedAt": "2027-01-02T04:07:31.012Z",
     "learningId": "learn-github-kamgurgul-cpu-info"
   },
   "ugolbck-seofordev": {
@@ -14845,8 +14845,8 @@
     "sourceUrl": "https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF",
     "sourceVersion": "hf-nokeepai-qwen4-35b-a3b-unbound-gguf",
     "license": "Open-Source",
-    "contentHash": "37e4246622602fc6091c70866768e1181b64f32f8a03a5f469804b49706f5294",
-    "lastHarvestedAt": "2026-12-20T00:13:16.317Z",
+    "contentHash": "9b677dde699deaf97644fec4539347c8b676bad3a07b71ca827f9b3fb1b39b29",
+    "lastHarvestedAt": "2027-01-02T04:07:24.066Z",
     "learningId": "learn-huggingface-nokeepai-qwen4-35b-a3b-unbound-gguf"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1214": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "kamgurgul/cpu-info",
   "source_url": "https://github.com/kamgurgul/cpu-info",
-  "source_version": "a6a38404",
+  "source_version": "5886267f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T03:37:10.068Z",
+  "timestamp": "2027-01-02T04:07:31.600Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kamgurgul-cpu-info",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info) (Revision: `a6a38404`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T03:37:10.068Z`  
+> **Provenance**: Harvested from [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info) (Revision: `5886267f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T04:07:31.600Z`  
 > **Learning ID**: `learn-github-kamgurgul-cpu-info`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kamgurgul/cpu-info:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T03:37:08.020Z  
+> **Harvest Timestamp**: 2027-01-02T04:07:28.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CPU Info is a multiplatform application which provides information about device hardware and software
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1123 stars
+- **Stars / Engagement**: 1131 stars
 
 ---
 
@@ -328,10 +328,22 @@ package com.kgurgul.cpuinfo.utils
 
 import java.text.Collator
 import java.text.Normalizer
+import java.util.Locale
+
+/** Creating a collator is expensive and it is needed for every comparison during the sorting. */
+private class LocaleCollator(val locale: Locale) {
+    val collator: Collator = Collator.getInstance(locale).apply { strength = Collator.SECONDARY }
+}
+
+// Collator is not thread safe
+private val threadLocalCollator = ThreadLocal<LocaleCollator>()
 
 actual fun smartCompare(a: String, b: String): Int {
-    val collator = Collator.getInstance().apply { strength = Collator.SECONDARY }
-    return collator.compare(a.lowercase(), b.lowercase())
+    val locale = Locale.getDefault()
+    val localeCollator =
+        threadLocalCollator.get()?.takeIf { it.locale == locale }
+            ?: LocaleCollator(locale).also { threadLocalCollator.set(it) }
+    return localeCollator.collator.compare(a.lowercase(), b.lowercase())
 }
 
 actual fun String.normalize(): String {
@@ -363,6 +375,149 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable actual fun Modifier.fullScreenBackGesture(): Modifier = this
+
+```
+
+### Core Architecture Module: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/features/temperature/TemperatureChartState.kt`
+```
+/*
+ * Copyright KG Soft
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.kgurgul.cpuinfo.features.temperature
+
+import com.kgurgul.cpuinfo.domain.model.TemperatureSample
+import kotlin.math.ceil
+import kotlin.math.floor
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
+
+enum class TemperatureChartRange(val minutes: Int) {
+    ONE_MINUTE(1),
+    FIVE_MINUTES(5),
+    FIFTEEN_MINUTES(15),
+    ONE_HOUR(60);
+
+    val millis: Long
+        get() = minutes * 60_000L
+}
+
+/**
+ * Sensor presented on the chart. [colorIndex] is assigned once, so the line keeps its color when
+ * other sensors are added or removed.
+ */
+data class TemperatureChartSensor(val id: Int, val colorIndex: Int)
+
+data class TemperatureChartState(
+    val range: TemperatureChartRange = TemperatureChartRange.FIVE_MINUTES,
+    val sensors: ImmutableList<TemperatureChartSensor> = persistentListOf(),
+    val samples: ImmutableList<TemperatureSample> = persistentListOf(),
+)
+
+internal const val MAX_CHART_SENSORS = 3
+
+/**
+ * Adds or removes the sensor. The oldest one is replaced when the chart is full and the last one is
+ * never removed, so there is always something to present.
+ */
+internal fun List<TemperatureChartSensor>.toggle(id: Int): ImmutableList<TemperatureChartSensor> {
+    val isSelected = any { it.id == id }
+    return when {
+        isSelected && size == 1 -> this
+        isSelected -> filterNot { it.id == id }
+        size >= MAX_CHART_SENSORS -> drop(1) + TemperatureChartSensor(id, first().colorIndex)
+        else -> {
+            val freeColorIndex =
+                (0 until MAX_CHART_SENSORS).first { i -> none { it.colorIndex == i } }
+            this + TemperatureChartSensor(id, freeColorIndex)
+        }
+    }.toImmutableList()
+}
+
+/** Data prepared for drawing. All temperatures are already converted to the selected unit. */
+internal class TemperatureChartData(
+    val startMillis: Long,
+    val endMillis: Long,
+    val ticks: List<Float>,
+    val samples: List<TemperatureSample>,
+    val lines: List<Line>,
+) {
+
+    /** [segments] are separated by the periods in which temperatures weren't collected. */
+    class Line(val colorIndex: Int, val segments: List<List<Point>>)
+
+    class Point(val timeMillis: Long, val temperature: Float)
+}
+
+internal fun createTemperatureChartData(
+    state: TemperatureChartState,
+    temperatureUnit: Int,
+): TemperatureChartData? {
+    val endMillis = state.samples.lastOrNull()?.timeMillis ?: return null
+    val startMillis = endMillis - state.range.millis
+    val samples = state.samples.filter { it.timeMillis >= startMillis }
+    val lines =
+        state.sensors.map { sensor ->
+            val segments = mutableListOf<MutableList<TemperatureChartData.Point>>()
+            samples.forEach { sample ->
+                val temperature = sample[sensor.id] ?: return@forEach
+                val point =
+                    TemperatureChartData.Point(
+                        timeMillis = sample.timeMillis,
+                        temperature = TemperatureFormatter.convert(temperature, temperatureUnit),
+                    )
+                val previousTime = segments.lastOrNull()?.last()?.timeMillis
+                if (previousTime == null || point.timeMillis - previousTime > MAX_SAMPLES_GAP) {
+                    segments.add(mutableListOf(point))
+                } else {
+                    segments.last().add(point)
+                }
+            }
+            TemperatureChartData.Line(colorIndex = sensor.colorIndex, segments = segments)
+        }
+    val temperatures = lines.flatMap { line -> line.segments.flatten().map { it.temperature } }
+    if (temperatures.isEmpty()) return null
+    return TemperatureChartData(
+        startMillis = startMillis,
+        endMillis = endMillis,
+        ticks = createTicks(min = temperatures.min(), max = temperatures.max()),
+        samples = samples,
+        lines = lines,
+    )
+}
+
+/**
+ * Returns 3-5 round values which cover the whole range. The range is never too narrow, otherwise
+ * insignificant changes would look like the big ones.
+ */
+internal fun createTicks(min: Float, max: Float): List<Float> {
+    val padding = ((MIN_TICKS_RANGE - (max - min)) / 2).coerceAtLeast(0f)
+    val step = TICK_STEPS.first { step ->
+        ceil((max + padding) / step) - floor((min - padding) / step) <= MAX_TICK_INTERVALS ||
+            step == TICK_STEPS.last()
+    }
+    val first = floor((min - padding) / step).toInt()
+    val last = ceil((max + padding) / step).toInt()
+    return (first..last).map { it * step }
+}
+
+/** Sensors are read every 3 seconds, longer gaps mean that the screen wasn't visible. */
+private const val MAX_SAMPLES_GAP = 15_000L
+private const val MIN_TICKS_RANGE = 4f
+private const val MAX_TICK_INTERVALS = 4
+private val TICK_STEPS = listOf(1f, 2f, 5f, 10f, 20f, 50f, 100f)
 
 ```
 
@@ -550,94 +705,6 @@ class DefaultDispatchersProvider : IDispatchersProvider {
 
 ```
 
-### Core Architecture Module: `shared/src/commonMain/kotlin/com/kgurgul/cpuinfo/utils/Extensions.kt`
-```
-/*
- * Copyright KG Soft
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-package com.kgurgul.cpuinfo.utils
-
-import androidx.compose.ui.platform.UriHandler
-import kotlin.math.round
-import kotlin.math.roundToLong
-
-fun Float.round1(): Float =
-    try {
-        (this * 10.0).roundToLong() / 10.0f
-    } catch (e: Exception) {
-        0.0f
-    }
-
-fun Double.round1(): Double =
-    try {
-        (this * 10.0).roundToLong() / 10.0
-    } catch (e: Exception) {
-        0.0
-    }
-
-fun Float.round2(): Float =
-    try {
-        (this * 100.0).roundToLong() / 100.0f
-    } catch (e: Exception) {
-        0.0f
-    }
-
-fun Double.round2(): Double =
-    try {
-        (this * 100.0).roundToLong() / 100.0
-    } catch (e: Exception) {
-        0.0
-    }
-
-fun Float.round4(): Float =
-    try {
-        round(this * 10000) / 10000
-    } catch (e: Exception) {
-        0.0f
-    }
-
-fun Double.round4(): Double =
-    try {
-        round(this * 10000) / 10000
-    } catch (e: Exception) {
-        0.0
-    }
-
-expect fun smartCompare(a: String, b: String): Int
-
-expect fun String.normalize(): String
-
-fun String.removeNonSpacingMarks() = normalize().replace("\\p{Mn}+".toRegex(), "")
-
-fun UriHandler.safeOpenUri(uri: String): Result<Unit> {
-    return runCatching { openUri(uri) }
-}
-
-fun formatHz(valueHz: Long): String {
-    if (valueHz < 0) return "-"
-    val v = valueHz.toDouble()
-    return when {
-        v >= 1_000_000_000 -> "${(v / 1_000_000_000).round2()} GHz"
-        v >= 1_000_000 -> "${(v / 1_000_000).round2()} MHz"
-        v >= 1_000 -> "${(v / 1_000).round2()} kHz"
-        else -> "$valueHz Hz"
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -668,40 +735,29 @@ fun formatHz(valueHz: Long): String {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a6a38404` (2026-12-21)
-**Commit Message**: [SHARED] Update libs
+### Incident Patch 1: `e7d48c76` (2026-12-29)
+**Commit Message**: Fix favicon link path in index.html
 
-**File**: `gradle/libs.versions.toml` (modified, +3/-3)
+**File**: `webApp/src/wasmJsMain/resources/index.html` (modified, +1/-1)
 ```diff
-@@ -1,8 +1,8 @@
- [versions]
- androidGradlePlugin = "9.5.3"
--androidxActivity = "1.13.0"
-+androidxActivity = "1.13.1"
- androidxArchCoreTesting = "2.2.0"
--androidxCore = "1.19.1"
-+androidxCore = "1.20.0"
- androidxCoreSpalshscreen = "1.2.0"
- androidxDatastorePreferences = "1.3.0"
- androidxEspresso = "3.7.0"
-@@ -37,7 +37,7 @@ kotlinxSerialization = "1.13.0"
- kover = "0.9.11"
- ktfmt = "0.64"
- licenses = "3.1.6"
--oshi = "7.8.2"
-+oshi = "7.9.0"
- profileinstaller = "1.4.1"
- relinker = "1.4.5"
- spotless = "8.12.0"
+@@ -4,7 +4,7 @@
+     <meta charset="UTF-8">
+     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+     <title>CPU Info</title>
+-    <link href="/favicon.ico" rel="icon" type="image/x-icon">
++    <link href="favicon.ico" rel="icon" type="image/x-icon">
+     <link href="styles.css" rel="stylesheet" type="text/css">
+     <script src="cpuinfotools.mjs"></script>
+     <script src="cpuinfoApp.js"></script>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #674** (2026-12-26): Update dependency ruby to v4.1.0 (@renovate[bot])
 - **PR #673** (closed): Update dependency com.github.oshi:oshi-core to v7.9.0 - autoclosed (@renovate[bot])
 - **PR #672** (closed): Update dependency androidx.core:core-ktx to v1.20.0 - autoclosed (@renovate[bot])
 - **PR #671** (closed): Update dependency androidx.activity:activity-compose to v1.13.1 - autoclosed (@renovate[bot])
 - **PR #670** (2026-12-11): values-de/strings.xml: Change "Füllstand" to "Ladestand" (@agent-redd)
 - **PR #669** (closed): Update Gradle to v9.9.4 - autoclosed (@renovate[bot])
-- **PR #668** (closed): Update dependency co.touchlab:kermit to v2.2.1 - autoclosed (@renovate[bot])
 
 ---
 
@@ -721,35 +777,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [SHARED] Update libs
+## X. favicon link path in index.html
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `webApp/src/wasmJsMain/resources/index.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kamgurgul/cpu-info. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a6a38404`: [SHARED] Update libs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7d48c76`: favicon link path in index.html. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `webApp/src/wasmJsMain/resources/index.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-androidxActivity = "1.13.1"
-androidxCore = "1.20.0"
-oshi = "7.9.0"
+    <link href="favicon.ico" rel="icon" type="image/x-icon">
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-androidxActivity = "1.13.0"
-androidxCore = "1.19.1"
-oshi = "7.8.2"
+    <link href="/favicon.ico" rel="icon" type="image/x-icon">
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a6a38404` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7d48c76` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T20:45:54.182Z",
+  "timestamp": "2027-01-02T04:07:44.618Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T20:45:54.182Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T04:07:44.618Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `cd2d6af3`  
+> **Source Version**: `62fc2b18`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T20:45:45.606Z  
+> **Timestamp**: 2027-01-02T04:07:31.579Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T20:45:45.600Z  
+> **Harvest Timestamp**: 2027-01-02T04:07:31.572Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68591 stars
+- **Stars / Engagement**: 68635 stars
 
 ---
 
@@ -1826,369 +1826,299 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd2d6af3` (2026-12-31)
-**Commit Message**: fix(deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [security] (#21096)
+### Incident Patch 1: `62fc2b18` (2027-01-01)
+**Commit Message**: Merge pull request #20447 from Seemanshi2104/ui/ignore-invalid-query-timestamps
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+ui: ignore invalid timestamps in query URLs
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `web/ui/mantine-ui/src/pages/query/urlStateEncoding.test.ts` (modified, +25/-0)
 ```diff
-@@ -85,7 +85,7 @@ require (
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
- 	go.opentelemetry.io/otel v1.48.0
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0
--	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
-+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0
- 	go.opentelemetry.io/otel/metric v1.48.0
- 	go.opentelemetry.io/otel/sdk v1.48.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -595,8 +595,8 @@ go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
- go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
--go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 h1:UFpxOpYPmMNUtOWhdb+nC1WELIgVf8z9higURrbzYU4=
--go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0/go.mod h1:YBGjxe3lt0jtXoEXxGrGhv/jM7oUBUDVK7zhAvNyEjc=
-+go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0 h1:/OfvskqWS/gpFk8Uoj9uY1eUS3Ib39LR7CXOxp1RS5E=
-+go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0/go.mod h1:Az3TuNq1sgPO6CMdWq0jyHloxQmWuou1gHr/JV8ieJU=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0 h1:VU+LgQ5ZCS4JUr8xFjkSDRHVGgtbP8uKDG1XiQvwFFg=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0/go.mod h1:/XhwmD+kqbGuJZrNYKdkuP6ysLv9FBVfps7XEb4hPCc=
- go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
-```
-
----
-
-### Incident Patch 2: `b541432b` (2026-12-31)
-**Commit Message**: fix(deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to v1.48.0 [security] (#21097)
-
-* Update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp to v1.48.0 [SECURITY]
-* tracing: bump semconv to v1.45.0 to match OTel SDK schema
-
----------
-
-Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: Arve Knudsen <[REDACTED_EMAIL]>
-
-**File**: `documentation/examples/remote_storage/go.mod` (modified, +6/-6)
-```diff
-@@ -82,7 +82,7 @@ require (
- 	github.com/prometheus/sigv4 v0.5.0 // indirect
- 	github.com/puzpuzpuz/xsync/v4 v4.5.0 // indirect
- 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
--	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
-+	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
- 	go.opentelemetry.io/collector/component v1.72.0 // indirect
- 	go.opentelemetry.io/collector/confmap v1.72.0 // indirect
- 	go.opentelemetry.io/collector/consumer v1.72.0 // indirect
-@@ -97,10 +97,10 @@ require (
- 	go.opentelemetry.io/collector/processor/xprocessor v0.166.0 // indirect
- 	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0 // indirect
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 // indirect
--	go.opentelemetry.io/otel v1.47.0 // indirect
--	go.opentelemetry.io/otel/log v1.47.0 // indirect
--	go.opentelemetry.io/otel/metric v1.47.0 // indirect
--	go.opentelemetry.io/otel/trace v1.47.0 // indirect
-+	go.opentelemetry.io/otel v1.48.0 // indirect
-+	go.opentelemetry.io/otel/log v1.48.0 // indirect
-+	go.opentelemetry.io/otel/metric v1.48.0 // indirect
-+	go.opentelemetry.io/otel/trace v1.48.0 // indirect
- 	go.uber.org/atomic v1.12.0 // indirect
- 	go.uber.org/goleak v1.3.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
-@@ -115,7 +115,7 @@ require (
- 	golang.org/x/text v0.45.0 // indirect
- 	golang.org/x/time v0.16.0 // indirect
- 	google.golang.org/api v0.317.0 // indirect
--	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
- 	google.golang.org/grpc v1.85.0 // indirect
- 	google.golang.org/protobuf v1.36.12 // indirect
- 	k8s.io/apimachinery v0.37.3 // indirect
-```
-
-**File**: `documentation/examples/remote_storage/go.sum` (modified, +14/-14)
-```diff
-@@ -363,8 +363,8 @@ github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78 h1:ilQV1hzziu+LLM3zU
- github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78/go.mod h1:aL8wCCfTfSfmXjznFBSZNN13rSJjlIOI1fUNAtF7rmI=
- github.com/yuin/goldmark v1.1.27/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=
- github.com/yuin/goldmark v1.2.1/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=
--go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
--go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
-+go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
-+go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
- go.opentelemetry.io/collector/component v1.72.0 h1:bAD/qOQK0JVnk+RRJWznM3LPlD+WPSw0/YzFfCLtu8I=
- go.opentelemetry.io/collector/component v1.72.0/go.mod h1:YxS2wDBHMzI+I4NiPydER7phHkYk7eyiUt8yI+Ih8PE=
- go.opentelemetry.io/collector/component/componentstatus v0.166.0 h1:F3agfZS6XjTKWQbxgKxwexhtKjlNlqk1s1TLeKr04xk=
-@@ -405,18 +405,18 @@ go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.
- go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0/go.mod h1:3pjFS5EnOVfjvYO6/NMdtJFHFQR+8uiGtrZ965nZP4w=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 h1:LxwW/9ctSCv+QkE/cLR7M91ZIkXNMqJtEMi1vCw9U8s=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0/go.mod h1:tOsftB4SslBwwErVEPaenU2RpThXWPIU8DoJHEC4dyw=
--go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
--go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
--go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
--go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
--go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
--go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
--go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
--go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
-+go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
-+go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
-+go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
-+go.opentelemetry.io/otel/log v1.48.0/go.mod h1:J2AqJn5ckRJ/7/gAyI1tvhuy/kjMuKrbnDZ7mkkHPE8=
-+go.opentelemetry.io/otel/metric v1.48.0 h1:cnE2xH39/AzZLwuCs5Z8f0y92kdskuAz25cSU+tCXiA=
-+go.opentelemetry.io/otel/metric v1.48.0/go.mod h1:sgzQ/mqhJzbrA2xUtO3Bh7bqoDwZxtuE1tXBJfS9Lhw=
-+go.opentelemetry.io/otel/sdk v1.48.0 h1:qlsDCB0xHG2Fp0MRlPAIoK/I7aMKKJJJCbLfY7U7uQI=
-+go.opentelemetry.io/otel/sdk v1.48.0/go.mod h1:FrKDqW0po4chr9XJ48sR8borRbMZ/ym10xrMWQETzFM=
- go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
- go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
--go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
--go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
-+go.opentelemetry.io/otel/trace v1.48.0 h1:iHfNaHEbGEuR+KbEI9A53POz65oqZN4Et+QcRma2iGk=
-+go.opentelemetry.io/otel/trace v1.48.0/go.mod h1:bwi5DwkYvU0t4AhGnAkfZ4YJDQosiB0zKnba7+bxvTU=
- go.opentelemetry.io/proto/slim/otlp v1.11.1 h1:qf2OA3kQcIDXh3q7b6kc0IzRe8BFXlVIlH5uaOACrVQ=
- go.opentelemetry.io/proto/slim/otlp v1.11.1/go.mod h1:15pWfj6/rYjQzyrC3ZGQoZ0rNgLqI/Lk+jFgYgV4UIE=
- go.opentelemetry.io/proto/slim/otlp/collector/profiles/v1development v0.4.1 h1:pgPIbi29ViNY/gE//bHlHuLyqHE+PDhhw7jAhItWIaM=
-@@ -489,8 +489,8 @@ google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941 h1:CXq2XEi5aEyLjjP
- google.golang.org/genproto v0.0.0-20261012220534-4341edf3f941/go.mod h1:3gK0ehnhP0V7/x3ypGoLyT3d0n6TSi/EcsphIjHrcz4=
- google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972 h1:gCcQH4NWwNzKNSZECKA7HFLmPqPzLjpi1wdn/9jHybE=
- google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972/go.mod h1:T2EZt+uhefg9Jhmovc6NLhtwf6cJnFAk1UDcWG5zS9k=
--google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 h1:FCWn4wv5of/ooWpbWDIeOXqI3+h2MGnV7SvvcJ8f+bQ=
--google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
-+google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 h1:+HvG6t+1Owr+0YLuHo6vnpgP1MvAqlpovMQ2QIMKNsg=
-+google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972/go.mod h1:OaIUM3+LpYcK2GXM4FTmhWoIq371Owdr+Cc7/BsYHHc=
- google.golang.org/grpc v1.85.0 h1:BPBCfuVRQ1qvBhKDOq9uvQllMvO59rKsYhXpp7Dd8vw=
- google.golang.org/grpc v1.85.0/go.mod h1:0rQrOD58yjal/0EaVbGBANind
-```
-
-**File**: `go.mod` (modified, +10/-9)
-```diff
-@@ -83,13 +83,13 @@ require (
- 	go.opentelemetry.io/collector/processor v1.72.0
- 	go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0
--	go.opentelemetry.io/otel v1.47.0
--	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0
-+	go.opentelemetry.io/otel v1.48.0
-+	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0
- 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
--	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0
--	go.opentelemetry.io/otel/metric v1.47.0
--	go.opentelemetry.io/otel/sdk v1.47.0
--	go.opentelemetry.io/otel/trace v1.47.0
-+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0
-+	go.opentelemetry.io/otel/metric v1.48.0
-+	go.opentelemetry.io/otel/sdk v1.48.0
-+	go.opentelemetry.io/otel/trace v1.48.0
- 	go.uber.org/atomic v1.12.0
- 	go.uber.org/automaxprocs v1.6.0
- 	go.uber.org/goleak v1.3.0
-@@ -111,6 +111,7 @@ require (
- )
+@@ -18,6 +18,10 @@ describe("parseTime", () => {
+   test("parses date with different time values", () => {
+     expect(parseTime("2024-06-15 23:59:59")).toBe(1718495999000);
+   });
++
++  test("returns null for invalid date strings", () => {
++    expect(parseTime("invalid")).toBeNull();
++  });
+ });
  
- require (
-+	github.com/cenkalti/backoff/v7 v7.0.3 // indirect
- 	github.com/go-openapi/swag/pools v0.29.2 // indirect
- 	github.com/gofrs/flock v0.13.1 // indirect
- 	github.com/hashicorp/go-metrics v0.6.0 // indirect
-@@ -123,7 +124,7 @@ require (
- 	go.opentelemetry.io/collector/pdata/pprofile v0.166.0 // indirect
- 	go.opentelemetry.io/collector/pdata/xpdata v0.166.0 // indirect
- 	go.opentelemetry.io/collector/processor/xprocessor v0.166.0 // indirect
--	go.opentelemetry.io/otel/log v1.47.0 // indirect
-+	go.opentelemetry.io/otel/log v1.48.0 // indirect
- 	gopkg.in/yaml.v3 v3.0.1 // indirect
- )
+ describe("formatTime", () => {
+@@ -38,6 +42,10 @@ describe("parseTime and formatTime roundtrip", () => {
+   test("roundtrip preserves time", () => {
+     const original = "2024-03-20 15:45:30";
+     const timestamp = parseTime(original);
++    expect(timestamp).not.toBeNull();
++    if (timestamp === null) {
++      return;
++    }
+     expect(formatTime(timestamp)).toBe(original);
+   });
+ });
+@@ -195,6 +203,23 @@ describe("decodePanelOptionsFromURLParams", () => {
+     expect(panels[0].visualizer.endTime).toBe(1705321845000);
+   });
  
-@@ -245,7 +246,7 @@ require (
- 	github.com/stretchr/objx v0.5.3 // indirect
- 	github.com/x448/float16 v0.8.4 // indirect
- 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
--	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
-+	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
- 	go.opentelemetry.io/collector/confmap v1.72.0 // indirect
- 	go.opentelemetry.io/collector/featuregate v1.72.0 // indirect
- 	go.opentelemetry.io/collector/pipeline v1.72.0 // indirect
-@@ -256,7 +257,7 @@ require (
- 	golang.org/x/net v0.65.0 // indirect
- 	golang.org/x/term v0.49.0 // indirect
- 	golang.org/x/time v0.16.0
--	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2 // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261202194610-22e8acf14972 // indirect
- 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
- 	gopkg.in/ini.v1 v1.67.2 // indirect
++  test.each(["end_input", "moment_input"])(
++    "ignores an invalid %s parameter",
++    (parameter) => {
++      const panels = decodePanelOptionsFromURLParams(
++        `g0.expr=up&g0.${parameter}=invalid`
++      );
++      expect(panels[0].visualizer.endTime).toBeNull();
++    }
++  );
++
++  test("does not let invalid moment_input override end_input", () => {
++    const panels = decodePanelOptionsFromURLParams(
++      "g0.expr=up&g0.end_input=2024-01-15%2012%3A30%3A45&g0.moment_input=invalid"
++    );
++    expect(panels[0].visualizer.endTime).toBe(1705321845000);
++  });
++
+   describe("legacy step_input parameter", () => {
+     test("decodes positive step_input as custom resolution", () => {
+       const panels = decodePanelOptionsFromURLParams(
 ```
 
-**File**: `go.sum` (modified, +22/-20)
+**File**: `web/ui/mantine-ui/src/pages/query/urlStateEncoding.ts` (modified, +11/-4)
 ```diff
-@@ -103,6 +103,8 @@ github.com/buger/jsonparser v1.6.1 h1:I0phFv0PlbLHnM7TZAVjZ2MJ2/eWRTDyuO7GLR98IE
- github.com/buger/jsonparser v1.6.1/go.mod h1:6RYKKt7H4d4+iWqouImQ9R2FZql3VbhNgx27UK13J/0=
- github.com/cenkalti/backoff/v5 v5.0.3 h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=
- github.com/cenkalti/backoff/v5 v5.0.3/go.mod h1:rkhZdG3JZukswDf7f0cwqPNk4K0sa+F97BxZthm/crw=
-+github.com/cenkalti/backoff/v7 v7.0.3 h1:oJlXCmDgfNcGYViwioz1cZ1kHebejP4OLfJ/gqMQVWA=
-+github.com/cenkalti/backoff/v7 v7.0.3/go.mod h1:qcKBGwsu4hpxHtQ8tWYsQ+ifzx2+sS+Xx/3jfe30lI8=
- github.com/cespare/xxhash/v2 v2.1.1/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
- github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
- github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
-@@ -547,8 +549,8 @@ github.com/youmark/pkcs8 v0.0.0-20240726163527-a2c0da244d78/go.mod h1:aL8wCCfTfS
- github.com/yuin/goldmark v1.1.27/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=
- github.com/yuin/goldmark v1.2.1/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=
- github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
--go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
--go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
-+go.opentelemetry.io/auto/sdk v1.2.2 h1:ErNn7NW2t1F9CFBLb9iyPMyLRbcEd07l5m/StCe9AEE=
-+go.opentelemetry.io/auto/sdk v1.2.2/go.mod h1:Ca3X8ec6gdTYjAirla//dnp05ECtQPfN4Ut74OJLVsQ=
- go.opentelemetry.io/collector/component v1.72.0 h1:bAD/qOQK0JVnk+RRJWznM3LPlD+WPSw0/YzFfCLtu8I=
- go.opentelemetry.io/collector/component v1.72.0/go.mod h1:YxS2wDBHMzI+I4NiPydER7phHkYk7eyiUt8yI+Ih8PE=
- go.opentelemetry.io/collector/component/componentstatus v0.166.0 h1:F3agfZS6XjTKWQbxgKxwexhtKjlNlqk1s1TLeKr04xk=
-@@ -589,24 +591,24 @@ go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.
- go.opentelemetry.io/contrib/instrumentation/net/http/httptrace/otelhttptrace v0.72.0/go.mod h1:3pjFS5EnOVfjvYO6/NMdtJFHFQR+8uiGtrZ965nZP4w=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 h1:LxwW/9ctSCv+QkE/cLR7M91ZIkXNMqJtEMi1vCw9U8s=
- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0/go.mod h1:tOsftB4SslBwwErVEPaenU2RpThXWPIU8DoJHEC4dyw=
--go.opentelemetry.io/otel v1.47.0 h1:j7ALJ/zgkS7Z6aeJW09p8VC9804bC+PpeTfCD4XPnOM=
--go.opentelemetry.io/otel v1.47.0/go.mod h1:8wS9O2qfXrYrzp6hIF/HOYJJf/wIhFPhR2xLuP+iXQU=
--go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 h1:julhjPeUH/q/7hinbSdDdqt5h7Zw9YWmRlWRhI0jd54=
--go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0/go.mod h1:Ao2mz688LH/tFf0yMAenidq6k2YNSx6SIY2q6jDACck=
-+go.opentelemetry.io/otel v1.48.0 h1:+B+p9J2Mt8jNFzbQddQzBt5dcwIzjYZVeRE1pPaTI6Y=
-+go.opentelemetry.io/otel v1.48.0/go.mod h1:eZOWPvdtyhR+5xJ4z53+JXD94Kb6ulSVbRYF5s3Ez9s=
-+go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0 h1:CuXLX0J8TrokZ6C1XmBYlJgQzVl2GTtMcY5jE23t/hg=
-+go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0/go.mod h1:OyW2/YjD4TPITIypYuWhLzJ7ko8A9NBPWfxUp36FPr8=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 h1:UFpxOpYPmMNUtOWhdb+nC1WELIgVf8z9higURrbzYU4=
- go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0/go.mod h1:YBGjxe3lt0jtXoEXxGrGhv/jM7oUBUDVK7zhAvNyEjc=
--go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0 h1:aXZXsZ012wOgVkqaiQv+Z/d8V0xKjmg70F6m4CE94lc=
--go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.47.0/go.mod h1:ziu1gUIJhAaxM3EV1e3Ralk5AAyL1UOYz3lJJ4VSI38=
--go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lqCcI=
--go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
--go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
--go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
--go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
--go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
--go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
--go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
--go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
--go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
-+go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0 h1:VU+LgQ5ZCS4JUr8xFjkSDRHVGgtbP8uKDG1XiQvwFFg=
-+go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp v1.48.0/go.mod h1:/XhwmD+kqbGuJZrNYKdkuP6ysLv9FBVfps7XEb4hPCc=
-+go.opentelemetry.io/otel/log v1.48.0 h1:End7kfHjTOT7m2aQxasIeXyk03VkGja8OLy/z11DzOw=
-+go.opentelemetry.io/otel/log v1.48.0/go.mod h1:J2AqJn5ckRJ/7/gAyI1tvhuy/kjMuKrbnDZ7mkkHPE8=
-+go.opentelemetry.io/ot
-```
-
-**File**: `tracing/tracing.go` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@ import (
- 	"go.opentelemetry.io/otel/propagation"
- 	"go.opentelemetry.io/otel/sdk/resource"
- 	tracesdk "go.opentelemetry.io/otel/sdk/trace"
--	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
-+	semconv "go.opentelemetry.io/otel/semconv/v1.45.0"
- 	"go.opentelemetry.io/otel/trace"
- 	"go.opentelemetry.io/otel/trace/noop"
- 	"google.golang.org/grpc/credentials"
+@@ -9,8 +9,9 @@ import {
+   parsePrometheusDuration,
+ } from "../../lib/formatTime";
+ 
+-export function parseTime(timeText: string): number {
+-  return dayjs.utc(timeText).valueOf();
++export function parseTime(timeText: string): number | null {
++  const parsedTime = dayjs.utc(timeText);
++  return parsedTime.isValid() ? parsedTime.valueOf() : null;
+ }
+ 
+ export const decodePanelOptionsFromURLParams = (query: string): Panel[] => {
+@@ -73,7 +74,10 @@ export const decodePanelOptionsFromURLParams = (query: string): Panel[] => {
+         parsePrometheusDuration(value) || panel.visualizer.range;
+     });
+     decodeSetting("end_input", (value) => {
+-      panel.visualizer.endTime = parseTime(value);
++      const endTime = parseTime(value);
++      if (endTime !== null) {
++        panel.visualizer.endTime = endTime;
++      }
+     });
+     // Legacy "step_input" parameter, overridden below by
+     // "res_type" / "res_density" / "res_step" if present.
+@@ -117,7 +121,10 @@ export const decodePanelOptionsFromURLParams = (query: string): Panel[] => {
+       }
+     });
+     decodeSetting("moment_input", (value) => {
+-      panel.visualizer.endTime = parseTime(value);
++      const endTime = parseTime(value);
++      if (endTime !== null) {
++        panel.visualizer.endTime = endTime;
++      }
+     });
+ 
+     panels.push(panel);
 ```
 
 ---
 
-### Incident Patch 3: `a25ab310` (2026-12-31)
-**Commit Message**: chore(deps): update dependency http-proxy-middleware to v4.2.2 [security] (#20667)
+### Incident Patch 2: `0335bd2c` (2027-01-01)
+**Commit Message**: tsdb/record: preserve prefixes when encoding custom-only histograms (#19936)
 
-* chore(deps): update dependency http-proxy-middleware to v4.2.2 [security]
-* chore(deps): update transitive http-proxy-middleware to 2.0.12 [security]
+Signed-off-by: Inanna Malick <[REDACTED_EMAIL]>
 
----------
-
-Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-Co-authored-by: Arve Knudsen <[REDACTED_EMAIL]>
-
-**File**: `web/ui/react-app/pnpm-lock.yaml` (modified, +12/-12)
+**File**: `tsdb/record/record.go` (modified, +4/-4)
 ```diff
-@@ -73,7 +73,7 @@ importers:
-         version: 9.5.0(react@18.3.1)
-       http-proxy-middleware:
-         specifier: ^4.2.0
--        version: 4.2.0(supports-color@8.1.1)
-+        version: 4.2.2(supports-color@8.1.1)
-       jquery:
-         specifier: ^3.7.1
-         version: 3.8.0
-@@ -3570,17 +3570,17 @@ packages:
-     resolution: {integrity: sha512-k0zdNgqWTGA6aeIRVpvfVob4fL52dTfaehylg0Y4UvSySvOq/Y+BOyPrgpUrA7HylqvU8vIZGsRuXmspskV0Tg==}
-     engines: {node: '>= 6'}
+@@ -1227,9 +1227,9 @@ func (*Encoder) histogramSamplesV1(histograms []RefHistogramSample, b []byte) ([
+ 		EncodeHistogram(&buf, h.H)
+ 	}
  
--  http-proxy-middleware@2.0.9:
--    resolution: {integrity: sha512-c1IyJYLYppU574+YI7R4QyX2ystMtVXZwIdzazUIPIJsHuWNd+mho2j+bKoHftndicGj9yh+xjd+l0yj7VeT1Q==}
-+  http-proxy-middleware@2.0.12:
-+    resolution: {integrity: sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==}
-     engines: {node: '>=12.0.0'}
-     peerDependencies:
-       '@types/express': ^4.17.13
-     peerDependenciesMeta:
-       '@types/express':
-         optional: true
+-	// Reset buffer if only custom bucket histograms existed in list of histogram samples.
++	// Discard only the new record if all samples use custom buckets.
+ 	if len(histograms) == len(customBucketHistograms) {
+-		buf.Reset()
++		buf.B = buf.B[:len(b)]
+ 	}
  
--  http-proxy-middleware@4.2.0:
--    resolution: {integrity: sha512-ZA+oNOoM+GLoFTIzhkJptVQov73Srep2LBqhF8hG8CIPKO3nam1jonXVQ/QUH8RbwsmaaVz2SOJdzBNBHNtKbw==}
-+  http-proxy-middleware@4.2.2:
-+    resolution: {integrity: sha512-GHP6tbjWsdSZbWSyqYvwPwoR76ozJ2IccVYoBR702N9vfqO0KBIwJ9vkDRErxwbb5Z6ej2Wn+9D/YitlUTseSQ==}
-     engines: {node: ^22.15.0 || ^24.0.0 || >=26.0.0}
+ 	return buf.Get(), customBucketHistograms
+@@ -1377,9 +1377,9 @@ func (*Encoder) floatHistogramSamplesV1(histograms []RefFloatHistogramSample, b
+ 		EncodeFloatHistogram(&buf, h.FH)
+ 	}
  
-   http-proxy@1.18.1:
-@@ -3591,8 +3591,8 @@ packages:
-     resolution: {integrity: sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==}
-     engines: {node: '>= 6'}
+-	// Reset buffer if only custom bucket histograms existed in list of histogram samples
++	// Discard only the new record if all samples use custom buckets.
+ 	if len(histograms) == len(customBucketsFloatHistograms) {
+-		buf.Reset()
++		buf.B = buf.B[:len(b)]
+ 	}
  
--  httpxy@0.5.5:
--    resolution: {integrity: sha512-uDjmnPyp1q4Sgzf3w+J/Fc6UqcCEj0x4Wjp7OqK5dGhNeDgpyrAmnS6ey8QWrX3SWDon2DMKf9sBa5X9+CVyMA==}
-+  httpxy@0.5.6:
-+    resolution: {integrity: sha512-iqc3nOxvNb5FxbhJozt8wNmHgjlmk4zzba512jMEXVwHCEBCbGAj49eGfy5PI8ts3/LFSFq8siiSNqwfY1AlfQ==}
+ 	return buf.Get(), customBucketsFloatHistograms
+```
+
+**File**: `tsdb/record/record_test.go` (modified, +53/-16)
+```diff
+@@ -374,22 +374,51 @@ func TestRecord_EncodeDecode(t *testing.T) {
+ 		})
+ 	}
  
-   human-signals@2.1.0:
-     resolution: {integrity: sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==}
-@@ -10438,7 +10438,7 @@ snapshots:
-     transitivePeerDependencies:
-       - supports-color
+-	// When all histograms are custom-bucket, V1 HistogramSamples must return an
+-	// empty buffer (buf.Reset path) and pass every sample through as custom.
++	// When all histograms are custom-bucket, V1 HistogramSamples must discard only
++	// the new record, preserving any caller prefix, and pass every sample through as custom.
++	allCustomPrefixes := []struct {
++		name      string
++		newPrefix func() []byte
++		want      []byte
++	}{
++		{
++			name:      "nil",
++			newPrefix: func() []byte { return nil },
++		},
++		{
++			name:      "tight prefix",
++			newPrefix: func() []byte { return []byte{0xca, 0xfe} },
++			want:      []byte{0xca, 0xfe},
++		},
++		{
++			name:      "spare capacity prefix",
++			newPrefix: func() []byte { return append(make([]byte, 0, 2+17), 0xca, 0xfe) },
++			want:      []byte{0xca, 0xfe},
++		},
++	}
++
+ 	t.Run("V1 int-histogram all custom bucket", func(t *testing.T) {
+ 		encV1 := Encoder{}
+ 		allCustom := []RefHistogramSample{
+ 			{Ref: 56, T: 1234, H: histograms[2].H},
+ 			{Ref: 67, T: 5678, H: histograms[2].H},
+ 		}
+-		histBuf, customBuckets := encV1.HistogramSamples(allCustom, nil)
+-		require.Empty(t, histBuf, "regular histogram buffer must be empty when all samples are custom bucket")
+-		require.Equal(t, allCustom, customBuckets)
++		for _, tc := range allCustomPrefixes {
++			t.Run(tc.name, func(t *testing.T) {
++				histBuf, customBuckets := encV1.HistogramSamples(allCustom, tc.newPrefix())
++				if len(tc.want) == 0 {
++					require.Empty(t, histBuf, "regular histogram buffer must be empty when all samples are custom bucket")
++				} else {
++					require.Equal(t, tc.want, histBuf, "caller prefix must be preserved when all samples are custom bucket")
++				}
++				require.Equal(t, allCustom, customBuckets)
  
--  http-proxy-middleware@2.0.9(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1)):
-+  http-proxy-middleware@2.0.12(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1)):
-     dependencies:
-       '@types/http-proxy': 1.17.17
-       http-proxy: 1.18.1(debug@4.4.3(supports-color@8.1.1))
-@@ -10450,10 +10450,10 @@ snapshots:
-     transitivePeerDependencies:
-       - debug
+-		customBuf := encV1.CustomBucketsHistogramSamples(customBuckets, nil)
+-		decoded, err := dec.HistogramSamples(customBuf, nil)
+-		require.NoError(t, err)
+-		require.Equal(t, allCustom, decoded)
++				customBuf := encV1.CustomBucketsHistogramSamples(customBuckets, nil)
++				decoded, err := dec.HistogramSamples(customBuf, nil)
++				require.NoError(t, err)
++				require.Equal(t, allCustom, decoded)
++			})
++		}
+ 	})
  
--  http-proxy-middleware@4.2.0(supports-color@8.1.1):
-+  http-proxy-middleware@4.2.2(supports-color@8.1.1):
-     dependencies:
-       debug: 4.4.3(supports-color@8.1.1)
--      httpxy: 0.5.5
-+      httpxy: 0.5.6
-       is-glob: 4.0.3
-       is-plain-obj: 4.1.0
-       micromatch: 4.0.8
-@@ -10475,7 +10475,7 @@ snapshots:
-     transitivePeerDependencies:
-       - supports-color
+ 	t.Run("V1 float-histogram all custom bucket", func(t *testing.T) {
+@@ -398,14 +427,22 @@ func TestRecord_EncodeDecode(t *testing.T) {
+ 			{Ref: 56, T: 1234, FH: histograms[2].H.ToFloat(nil)},
+ 			{Ref: 67, T: 5678, FH: histograms[2].H.ToFloat(nil)},
+ 		}
+-		floatBuf, customBucketsFloat := encV1.FloatHistogramSamples(allCustomFloat, nil)
+-		require.Empty(t, floatBuf, "regular float histogram buffer must be empty when all samples are custom bucket")
+-		require.Equal(t, allCustomFloat, customBucketsFloat)
++		for _, tc := range allCustomPrefixes {
++			t.Run(tc.name, func(t *testing.T) {
++				floatBuf, customBucketsFloat := encV1.FloatHistogramSamples(allCustomFloat, tc.newPrefix())
++				if len(tc.want) == 0 {
++					require.Empty(t, floatBuf, "regular float histogram buffer must be empty when all samples are custom bucket")
++				} else {
++					require.Equal(t, tc.want, floatBuf, "caller prefix must be preserved when all samples are custom bucket")
++				}
++				require.Equal(t, allCustomFloat, customBucketsFloat)
  
--  httpxy@0.5.5: {}
-+  httpxy@0.5.6: {}
+-		customFloatBuf := encV1.CustomBucketsFloatHistogramSamples(customBucketsFloat, nil)
+-		decoded, err := dec.FloatHistogramSamples(customFloatBuf, nil)
+-		require.NoError(t, err)
+-		require.Equal(t, allCustomFloat, decoded)
++				customFloatBuf := encV1.CustomBucketsFloatHistogramSamples(customBucketsFloat, nil)
++				decoded, err := dec.FloatHistogramSamples(customFloatBuf, nil)
++				require.NoError(t, err)
++				require.Equal(t, allCustomFloat, decoded)
++			})
++		}
+ 	})
  
-   human-signals@2.1.0: {}
+ 	// Backward compat: V1-encoded histograms decode with ST=0.
+```
+
+**File**: `tsdb/wlog/checkpoint_test.go` (modified, +59/-0)
+```diff
+@@ -852,6 +852,65 @@ func TestCheckpoint_Tombstones(t *testing.T) {
+ func TestCheckpointV2HistogramsToV1(t *testing.T) {
+ 	t.Parallel()
  
-@@ -13452,7 +13452,7 @@ snapshots:
-       express: 4.22.2(supports-color@8.1.1)
-       graceful-fs: 4.2.11
-       html-entities: 2.6.0
--      http-proxy-middleware: 2.0.9(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1))
-+      http-proxy-middleware: 2.0.12(@types/express@4.17.25)(debug@4.4.3(supports-color@8.1.1))
-       ipaddr.js: 2.4.0
-       launch-editor: 2.13.2
-       open: 8.4.2
++	// Converting a custom-only V2 record must retain earlier batched records.
++	for _, floating := range []bool{false, true} {
++		for _, nameLength := range []int{1, 100} {
++			t.Run(fmt.Sprintf("custom-only/float=%t/nameLength=%d", floating, nameLength), func(t *testing.T) {
++				dir := t.TempDir()
++				encoder := record.Encoder{EnableSTStorage: true}
++				series := []record.RefSeries{{Ref: 1, Labels: labels.FromStrings("__name__", strings.Repeat("a", nameLength))}}
++				w, err := NewSize(nil, nil, dir, 128*1024, compression.None)
++				require.NoError(t, err)
++				require.NoError(t, w.Log(encoder.Series(series, nil)))
++				var wire []byte
++				if floating {
++					input := []record.RefFloatHistogramSample{{Ref: 1, T: 10, FH: &histogram.FloatHistogram{Schema: histogram.CustomBucketsSchema, Count: 1, Sum: 0.5, PositiveSpans: []histogram.Span{{Length: 1}}, PositiveBuckets: []float64{1}, CustomValues: []float64{1}}}}
++					require.NoError(t, input[0].FH.Validate())
++					wire, _ = encoder.FloatHistogramSamples(input, nil)
++				} else {
++					input := []record.RefHistogramSample{{Ref: 1, T: 10, H: &histogram.Histogram{Schema: histogram.CustomBucketsSchema, Count: 1, Sum: 0.5, PositiveSpans: []histogram.Span{{Length: 1}}, PositiveBuckets: []int64{1}, CustomValues: []float64{1}}}}
++					require.NoError(t, input[0].H.Validate())
++					wire, _ = encoder.HistogramSamples(input, nil)
++				}
++				require.NoError(t, w.Log(wire))
++				require.NoError(t, w.Close())
++				w, err = NewSize(nil, nil, dir, 128*1024, compression.None)
++				require.NoError(t, err)
++				t.Cleanup(func() { require.NoError(t, w.Close()) })
++				require.NotPanics(t, func() {
++					_, err = Checkpoint(promslog.NewNopLogger(), w, 0, 0, func(chunks.HeadSeriesRef) bool { return true }, 0, false)
++				})
++				require.NoError(t, err)
++				sr, err := NewSegmentsReader(CheckpointDir(dir, 0))
++				require.NoError(t, err)
++				t.Cleanup(func() { require.NoError(t, sr.Close()) })
++				reader := NewReader(sr)
++				decoder := record.NewDecoder(labels.NewSymbolTable(), promslog.NewNopLogger())
++				require.True(t, reader.Next())
++				require.Equal(t, record.MinValidTime, decoder.Type(reader.Record()))
++				require.True(t, reader.Next())
++				require.Equal(t, record.Series, decoder.Type(reader.Record()))
++				gotSeries, err := decoder.Series(reader.Record(), nil)
++				require.NoError(t, err)
++				require.Equal(t, series, gotSeries)
++				require.True(t, reader.Next())
++				if floating {
++					require.Equal(t, record.CustomBucketsFloatHistogramSamples, decoder.Type(reader.Record()))
++					got, err := decoder.FloatHistogramSamples(reader.Record(), nil)
++					require.NoError(t, err)
++					require.Equal(t, []record.RefFloatHistogramSample{{Ref: 1, T: 10, FH: &histogram.FloatHistogram{Schema: histogram.CustomBucketsSchema, Count: 1, Sum: 0.5, PositiveSpans: []histogram.Span{{Length: 1}}, PositiveBuckets: []float64{1}, CustomValues: []float64{1}}}}, got)
++				} else {
++					require.Equal(t, record.CustomBucketsHistogramSamples, decoder.Type(reader.Record()))
++					got, err := decoder.HistogramSamples(reader.Record(), nil)
++					require.NoError(t, err)
++					require.Equal(t, []record.RefHistogramSample{{Ref: 1, T: 10, H: &histogram.Histogram{Schema: histogram.CustomBucketsSchema, Count: 1, Sum: 0.5, PositiveSpans: []histogram.Span{{Length: 1}}, PositiveBuckets: []int64{1}, CustomValues: []float64{1}}}}, got)
++				}
++				require.False(t, reader.Next())
++				require.NoError(t, reader.Err())
++			})
++		}
++	}
++
+ 	expH := &histogram.Histogram{
+ 		Count: 5, ZeroCount: 2, ZeroThreshold: 0.001, Sum: 18.4, Schema: 1,
+ 		PositiveSpans:   []histogram.Span{{Offset: 0, Length: 2}, {Offset: 1, Length: 2}},
 ```
 
 #### Recent Merged Pull Requests:
@@ -2217,31 +2147,55 @@ Co-authored-by: Arve Knudsen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptrace
+## X. Empirical Invariant Guard in urlStateEncoding.test.ts
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/ui/mantine-ui/src/pages/query/urlStateEncoding.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd2d6af3`: deps): update module go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc to v1.48.0 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `62fc2b18`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/ui/mantine-ui/src/pages/query/urlStateEncoding.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0
+
+  test("returns null for invalid date strings", () => {
+    expect(parseTime("invalid")).toBeNull();
+  });
+    expect(timestamp).not.toBeNull();
+    if (timestamp === null) {
+      return;
+    }
+  test.each(["end_input", "moment_input"])(
+    "ignores an invalid %s parameter",
+    (parameter) => {
+      const panels = decodePanelOptionsFromURLParams(
+        `g0.expr=up&g0.${parameter}=invalid`
+      );
+      expect(panels[0].visualizer.endTime).toBeNull();
+    }
+  );
+
+  test("does not let invalid moment_input override end_input", () => {
+    const panels = decodePanelOptionsFromURLParams(
+      "g0.expr=up&g0.end_input=2024-01-15%2012%3A30%3A45&g0.moment_input=invalid"
+    );
+    expect(panels[0].visualizer.endTime).toBe(1705321845000);
+  });
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd2d6af3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `62fc2b18` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

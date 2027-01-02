@@ -23531,3 +23531,6 @@
 | `CYCLE-20270102-V1GN` | `2027-01-02T03:49:46.151Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17061` | Yes (`441417b8...`) |
 | `CYCLE-20270102-V99B` | `2027-01-02T03:49:56.255Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17062` | Yes (`0b770456...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T03:50:36.106Z` | `mufeedvh-code2prompt` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-47A10592` [Domain D] | Yes (`5c43d771...`) |
+| `CYCLE-20270102-HPQY` | `2027-01-02T04:07:24.058Z` | `nokeepai/Qwen4-35B-A3B-Unbound-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nokeepai-qwen4-35b-a3b-unbound-gguf-learnings.md` | Yes (`9b677dde...`) |
+| `CYCLE-20270102-HV3W` | `2027-01-02T04:07:31.004Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17063` | Yes (`6408aaa3...`) |
+| `CYCLE-20270102-HXSU` | `2027-01-02T04:07:34.494Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17064` | Yes (`2de7c56f...`) |
