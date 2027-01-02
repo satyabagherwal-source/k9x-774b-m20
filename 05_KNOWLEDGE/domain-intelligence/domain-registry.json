@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T07:12:32.531Z",
+  "last_updated": "2027-01-02T07:27:26.175Z",
   "total_records": 5218,
   "domains": {
     "A": {
@@ -18288,8 +18288,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "6731aa8f261d3659191cd72a7a0812690bd24f80464e63fd9f18eac9aaa229a2",
-      "created_at": "2026-12-31T21:00:58.001Z"
+      "content_hash": "6e3ddacfad9e22fefeddf140513f86e3cfbe09f7598a1f5676226ead5e82d568",
+      "created_at": "2027-01-02T07:27:13.867Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -18981,8 +18981,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "5eb4a780c4e3bd3d740f263c9b67b34c32d47449ca930f5e11b109898c43d619",
-      "created_at": "2027-01-02T06:22:28.828Z"
+      "content_hash": "1b466066424b64e542ad19b554a1824c46108054c3dc4a1a068bc4d67b3261d6",
+      "created_at": "2027-01-02T07:27:17.101Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19041,8 +19041,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "1d791f83102474f9d2678b70c1fac0464d816d79299a2ba719961d98eedea1f9",
-      "created_at": "2027-01-02T06:22:37.544Z"
+      "content_hash": "35718f717f57a43b15ac57863f183a610b4139b0978f1010443d2d6322bd404c",
+      "created_at": "2027-01-02T07:27:26.175Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -25658,8 +25658,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "e845a9e411b7019601b54387060bea7644a0b2fcf2263c92a814831481ee0c69",
-      "created_at": "2026-12-31T21:01:07.168Z"
+      "content_hash": "558fa54b26f8fa34b9db2213063234ebc9dcec007442675491d488ca9a2dde5d",
+      "created_at": "2027-01-02T07:27:23.211Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",
@@ -78028,8 +78028,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/NemoChonk-Nano-95B-A7B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-nano-95b-a7b-preview-research-knowledge-intelligence-mist.md",
       "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "content_hash": "47b2b94378b1de5fc721f3de630d971c767df4a2f5e23c651d5ee8f36551a18b",
-      "created_at": "2026-12-17T18:14:03.234Z"
+      "content_hash": "33423b8753b847262220f8a48accd644e497febb12c33569815595b83528df41",
+      "created_at": "2027-01-02T07:26:59.772Z"
     },
     "DOM-D-AC8B8D93": {
       "record_id": "DOM-D-AC8B8D93",
@@ -78079,8 +78079,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings-research-knowledge-intelli.md",
       "repository": "hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings",
-      "content_hash": "0bc82d588eeca6c4cc4a4b6167c96afd0c94c3a2d8229af1e75f3947364df209",
-      "created_at": "2026-12-17T18:14:58.251Z"
+      "content_hash": "d164b83d1bc03b1bc34180211462ee57c3b4c229c23946250bccf4e04403dd5c",
+      "created_at": "2027-01-02T07:27:21.379Z"
     },
     "domain_intelligence-design-intelligence-touchlab-kampkit-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-touchlab-kampkit-core-invariants",

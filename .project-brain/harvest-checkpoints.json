@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T07:12:15.551Z",
+  "last_updated": "2027-01-02T07:27:16.289Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "23966e3ec6704419fbb55d8e86d5ecce80190210a102d50ca737228aa863c726",
-      "verified_at": "2027-01-02T06:22:28.046Z",
+      "content_hash": "96e02c27605f00881f83b0c6c2ebd6654bff670cbb63838415dc709afb093106",
+      "verified_at": "2027-01-02T07:27:16.288Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T06:22:28.046Z"
+      "last_updated": "2027-01-02T07:27:16.288Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -6982,14 +6982,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "07079886c06883805ccc413cf38ea803d18f356e6cd92be7413246c21e954100",
-      "verified_at": "2026-12-31T21:00:57.041Z",
+      "content_hash": "7e321d3ca25a19d9d98bc240fa664c7f94cb1f124e2fff3022b2ffc32a4a2bac",
+      "verified_at": "2027-01-02T07:27:13.013Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T21:00:57.041Z"
+      "last_updated": "2027-01-02T07:27:13.013Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -22732,14 +22732,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
-      "content_hash": "cddfed278c1fbab2ebc3c8cc6d519af25d814926f9b8ba7963f3a48879ca9244",
-      "verified_at": "2026-12-17T18:14:02.855Z",
+      "content_hash": "ef2526ee6151cdf8741e294aba4d05557f20f8cdd5e9e4ffb955e5e161e2cc90",
+      "verified_at": "2027-01-02T07:26:59.340Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:14:02.855Z"
+      "last_updated": "2027-01-02T07:26:59.340Z"
     },
     "kubai087/kubai-icons": {
       "repository": "kubai087/kubai-icons",

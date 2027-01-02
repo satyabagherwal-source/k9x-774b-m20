@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a216cfbf",
+    "sourceVersion": "37f8ad97",
     "license": "Apache-2.0",
-    "contentHash": "23966e3ec6704419fbb55d8e86d5ecce80190210a102d50ca737228aa863c726",
-    "lastHarvestedAt": "2027-01-02T06:22:28.036Z",
+    "contentHash": "96e02c27605f00881f83b0c6c2ebd6654bff670cbb63838415dc709afb093106",
+    "lastHarvestedAt": "2027-01-02T07:27:16.278Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "6097b74b",
+    "sourceVersion": "3b4a6adc",
     "license": "Apache-2.0",
-    "contentHash": "07079886c06883805ccc413cf38ea803d18f356e6cd92be7413246c21e954100",
-    "lastHarvestedAt": "2026-12-31T21:00:57.029Z",
+    "contentHash": "7e321d3ca25a19d9d98bc240fa664c7f94cb1f124e2fff3022b2ffc32a4a2bac",
+    "lastHarvestedAt": "2027-01-02T07:27:13.004Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -15015,8 +15015,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
     "sourceVersion": "hf-mistralai-nemochonk-nano-95b-a7b-preview",
     "license": "Open-Source",
-    "contentHash": "cddfed278c1fbab2ebc3c8cc6d519af25d814926f9b8ba7963f3a48879ca9244",
-    "lastHarvestedAt": "2026-12-17T18:14:02.834Z",
+    "contentHash": "ef2526ee6151cdf8741e294aba4d05557f20f8cdd5e9e4ffb955e5e161e2cc90",
+    "lastHarvestedAt": "2027-01-02T07:26:59.329Z",
     "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview"
   },
   "kubai087-kubai-icons": {

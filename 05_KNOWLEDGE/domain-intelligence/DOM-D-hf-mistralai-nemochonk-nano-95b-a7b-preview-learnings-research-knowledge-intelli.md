@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T18:14:58.052Z",
+  "timestamp": "2027-01-02T07:27:21.171Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T18:14:58.052Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T07:27:21.171Z`  
 > **Learning ID**: `LEARN-EVO-hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-mistralai`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T18:14:01.939Z  
+> **Timestamp**: 2027-01-02T07:26:58.310Z  
 > **Learning ID**: `learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:14:01.686Z  
+> **Harvest Timestamp**: 2027-01-02T07:26:58.203Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `mistralai/NemoChonk-Nano-95B-A7B-Preview`
-- **Description**: ML Foundation Model
+- **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 270 likes
+- **Stars / Engagement**: 66182 downloads | 3383 likes
 
 ---
 

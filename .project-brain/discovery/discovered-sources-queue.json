@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T06:57:52.646Z",
+  "updated_at": "2027-01-02T07:27:22.297Z",
   "stats": {
-    "total_discovered": 25604,
-    "approved_pending_harvest": 24353,
+    "total_discovered": 25605,
+    "approved_pending_harvest": 24354,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24339,
+      "COMMUNITY_AND_EXPERT": 24340,
       "OFFICIAL_DOCUMENTATION": 725,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -554567,6 +554567,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aloxaf-silicon-learnings.md",
         "fileName": "aloxaf-silicon-learnings.md"
+      }
+    },
+    "SRC-82ACDDA4ECC3": {
+      "id": "SRC-82ACDDA4ECC3",
+      "url": "https://github.com/slatedb/slatedb/issues/2326",
+      "title": "https://github.com/slatedb/slatedb/issues/2326",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T07:27:22.297Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
+        "fileName": "slatedb-slatedb-learnings.md"
       }
     }
   }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-GW5I",
-    "timestamp": "2026-12-31T04:31:24.870Z",
-    "repository": "baidu/ERNIE-5.5-Flash-Base",
-    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
-    "contentHash": "3c31c1aef8a7b81e0e3b82be38ff3eca176e85c178962810fa68a626bf4abe9a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-H9KK",
-    "timestamp": "2026-12-31T04:31:42.260Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "36b68b5ab527b880959ac3b3b7b66c44aaae23a35500621c5f93a8ed624b3e0c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-XDXQ",
-    "timestamp": "2026-12-31T04:44:14.414Z",
-    "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
-    "contentHash": "bad877b3242c4604784d22be8703b7b7c0e797d4fb32ca152ecca764110c3183",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-XFSW",
     "timestamp": "2026-12-31T04:44:16.832Z",
     "repository": "ejbills/DockDoor",
@@ -7492,6 +7447,51 @@
     "contentHash": "98482eb7903f3cf34576673ac274b5f704f89d88bd9909ab3923c48f18b80058",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-MDX6",
+    "timestamp": "2027-01-02T07:26:59.322Z",
+    "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
+    "contentHash": "ef2526ee6151cdf8741e294aba4d05557f20f8cdd5e9e4ffb955e5e161e2cc90",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-MOH1",
+    "timestamp": "2027-01-02T07:27:12.997Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "7e321d3ca25a19d9d98bc240fa664c7f94cb1f124e2fff3022b2ffc32a4a2bac",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-MQZY",
+    "timestamp": "2027-01-02T07:27:16.270Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "96e02c27605f00881f83b0c6c2ebd6654bff670cbb63838415dc709afb093106",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

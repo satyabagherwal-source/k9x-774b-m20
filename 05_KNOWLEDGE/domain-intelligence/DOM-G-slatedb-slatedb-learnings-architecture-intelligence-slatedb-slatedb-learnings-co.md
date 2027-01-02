@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T21:01:06.448Z",
+  "timestamp": "2027-01-02T07:27:22.601Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-slatedb-slatedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [slatedb-slatedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T21:01:06.448Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T07:27:22.601Z`  
 > **Learning ID**: `LEARN-EVO-slatedb-slatedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from slatedb-slatedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source**: github ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
-> **Source Version**: `6097b74b`  
+> **Source Version**: `3b4a6adc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T21:00:54.821Z  
+> **Timestamp**: 2027-01-02T07:27:11.566Z  
 > **Learning ID**: `learn-github-slatedb-slatedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T21:00:54.814Z  
+> **Harvest Timestamp**: 2027-01-02T07:27:11.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3956 stars
+- **Stars / Engagement**: 3959 stars
 
 ---
 
@@ -2376,523 +2376,21 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `631ed59a` (2026-12-30)
-**Commit Message**: Fix panic in scans between two adjacent keys (#2439)
+### Incident Patch 1: `3b4a6adc` (2027-01-02)
+**Commit Message**: Update VOUCHED list
 
-**File**: `slatedb/src/bytes_range.rs` (modified, +17/-1)
+https://github.com/slatedb/slatedb/issues/2326#issuecomment-8297835907
+
+**File**: `.github/VOUCHED.td` (modified, +1/-0)
 ```diff
-@@ -142,9 +142,14 @@ impl RangeBounds<Bytes> for BytesRange {
- }
- 
- impl BytesRange {
-+    /// Build a `BytesRange`. Panics when the start key is after the end key, or when the keys are
-+    /// equal and a bound is `Excluded`.
-+    ///
-+    /// Ordered bounds that hold no key, such as `(Excluded("k"), Excluded("k\0"))`, do not
-+    /// panic. A scan over them returns no rows.
-     pub(crate) fn new(start_bound: Bound<Bytes>, end_bound: Bound<Bytes>) -> Self {
-         let inner = ComparableRange::new(start_bound, end_bound);
--        assert!(inner.non_empty(), "Range must be non-empty");
-+        assert!(inner.is_ordered(), "Range must be non-empty");
-         Self { inner }
-     }
- 
-@@ -348,6 +353,17 @@ pub(crate) mod tests {
-         assert!(BytesRange::try_new(Excluded(a), Included(next)).is_some());
-     }
- 
-+    #[test]
-+    fn test_new_accepts_excluded_bounds_with_no_key_between() {
-+        let range = BytesRange::new(
-+            Excluded(Bytes::from_static(b"k")),
-+            Excluded(Bytes::from_static(b"k\0")),
-+        );
-+        assert!(!range.non_empty());
-+        assert!(!range.intersects(&BytesRange::unbounded()));
-+        assert_eq!(range.intersect(&BytesRange::unbounded()), None);
-+    }
-+
-     #[test]
-     fn test_from_prefix_and_subrange_full_subrange_equals_from_prefix() {
-         proptest!(|(prefix in arbitrary::bytes(8))| {
-```
-
-**File**: `slatedb/src/clone.rs` (modified, +57/-1)
-```diff
-@@ -322,7 +322,12 @@ async fn build_source<R: RangeBounds<Bytes> + Clone>(
-     let mut manifest_at_checkpoint = manifest_store.read_manifest(checkpoint.manifest_id).await?;
- 
-     let range: Option<BytesRange> = match (source.projection_range.clone(), projection_range) {
--        (Some(l), Some(r)) => to_byte_range(&l).intersect(&to_byte_range(r)),
-+        // `None` applies no projection, so an empty intersection must stay an empty range.
-+        (Some(l), Some(r)) => Some(
-+            to_byte_range(&l)
-+                .intersect(&to_byte_range(r))
-+                .unwrap_or_else(BytesRange::new_empty),
-+        ),
-         (Some(l), None) => Some(to_byte_range(&l)),
-         (None, Some(r)) => Some(to_byte_range(r)),
-         (None, None) => None,
-@@ -2332,6 +2337,57 @@ mod tests {
-         clone_db.close().await.unwrap();
-     }
- 
-+    #[rstest::rstest]
-+    #[case::disjoint_ranges(
-+        (Bound::Unbounded, Bound::Excluded(Bytes::from_static(b"bbb"))),
-+        (Bound::Included(Bytes::from_static(b"bbb")), Bound::Unbounded),
-+    )]
-+    #[case::adjacent_keys(
-+        // No key lies between "aaa-001" and "aaa-001\0".
-+        (
-+            Bound::Excluded(Bytes::from_static(b"aaa-001")),
-+            Bound::Excluded(Bytes::from_static(b"aaa-001\0")),
-+        ),
-+        (Bound::Unbounded, Bound::Unbounded),
-+    )]
-+    #[tokio::test]
-+    async fn should_create_empty_clone_when_projection_ranges_share_no_key(
-+        #[case] source_range: (Bound<Bytes>, Bound<Bytes>),
-+        #[case] clone_range: (Bound<Bytes>, Bound<Bytes>),
-+        #[values(false, true)] with_segment_filter: bool,
-+    ) {
-+        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-+        let parent_path = Path::from("/tmp/test_parent_empty_projection");
-+        let clone_path = Path::from("/tmp/test_clone_empty_projection");
-+        let extractor = Arc::new(test_utils::FixedThreeBytePrefixExtractor);
-+
-+        build_segmented_parent(
-+            &parent_path,
-+            object_store.clone(),
-+            extractor.clone(),
-+            Settings::default(),
-+            &segmented_table(),
-+        )
-+        .await;
-+
-+        let mut builder = crate::db::builder::CloneBuilder::new(
-+            clone_path.clone(),
-+            CloneSourceSpec::new(parent_path).with_projection_range(source_range),
-+            object_store.clone(),
-+        )
-+        .with_projection_range(Some(clone_range));
-+        if with_segment_filter {
-+            builder = builder.with_segment_filter(|_| true);
-+        }
-+        builder.build().await.unwrap();
-+
-+        let clone_db =
-+            open_segmented_clone(&clone_path, object_store, extractor, Settings::default()).await;
-+        let mut iter = clone_db.scan(..).await.unwrap();
-+        assert_eq!(iter.next().await.unwrap(), None);
-+        clone_db.close().await.unwrap();
-+    }
-+
-     #[tokio::test]
-     async fn should_clone_segmented_db() {
-         let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-```
-
-**File**: `slatedb/src/comparable_range.rs` (modified, +38/-3)
-```diff
-@@ -203,17 +203,27 @@ impl RangeKey for &[u8] {
-     }
- }
- 
--fn bounds_non_empty<T: RangeKey>(start: &Bound<T>, end: &Bound<T>) -> bool {
-+/// Whether the bounds are in order. They are not when the start key is after the end key, or when
-+/// the keys are equal and a bound is `Excluded`. Ordered bounds can still hold no key, see
-+/// [`bounds_non_empty`].
-+fn bounds_ordered<T: Ord>(start: &Bound<T>, end: &Bound<T>) -> bool {
-     match (start, end) {
-         (Bound::Included(a), Bound::Included(b)) => a <= b,
-         (Bound::Included(a), Bound::Excluded(b)) => a < b,
--        // `a < b` is not enough: no key lies between `a` and the next key after it.
--        (Bound::Excluded(a), Bound::Excluded(b)) => a < b && !b.is_next_key_after(a),
-+        (Bound::Excluded(a), Bound::Excluded(b)) => a < b,
-         (Bound::Excluded(a), Bound::Included(b)) => a < b,
-         (Bound::Unbounded, _) | (_, Bound::Unbounded) => true,
-     }
- }
- 
-+fn bounds_non_empty<T: RangeKey>(start: &Bound<T>, end: &Bound<T>) -> bool {
-+    match (start, end) {
-+        // No key lies between `a` and the next key after it.
-+        (Bound::Excluded(a), Bound::Excluded(b)) if b.is_next_key_after(a) => false,
-+        _ => bounds_ordered(start, end),
-+    }
-+}
-+
- #[derive(Debug, Eq, PartialEq, Ord, PartialOrd)]
- pub(crate) struct ComparableRange<T: Ord> {
-     start: StartBound<T>,
-@@ -237,6 +247,10 @@ impl<T: Ord> ComparableRange<T> {
-         bounds_non_empty(&max_start.inner, &min_end.inner)
-     }
- 
-+    pub(crate) fn is_ordered(&self) -> bool {
-+        bounds_ordered(&self.start.inner, &self.end.inner)
-+    }
-+
-     pub(crate) fn non_empty(&self) -> bool
-     where
-         T: RangeKey,
-@@ -501,4 +515,25 @@ pub(crate) mod tests {
-         let before_next = ComparableRange::new(Bound::Unbounded, Bound::Excluded(next()));
-         assert_eq!(after_b.intersect(&before_next), None);
-     }
-+
-+    #[test]
-+    fn test_is_ordered() {
-+        let k = || Bytes::from_static(b"k");
-+        let next = || Bytes::from_static(b"k\0");
-+        // Each case is (start, end, is_ordered, non_empty).
-+        let cases = vec![
-+            // Only these bounds are in order and hold no key.
-+            (Bound::Excluded(k()), Bound::Excluded(next()), true, false),
-+            (Bound::Included(k()), Bound::Included(k()), true, true),
-+            (Bound::Included(k()), Bound::Excluded(k()), false, false),
-+            (Bound::Excluded(k()), Bound::Included(k()), false, false),
-+            (Bound::Excluded(k()), Bound::Excluded(k()), false, false),
-+            (Bound::Included(next()), Bound::Included(k()), false, false),
-+        ];
-+        for (start, end, is_ordered, non_empty) in cases {
-+            let range = ComparableRange::new(start, end);
-+            assert_eq!(range.is_ordered(), is_ordered, "{range:?}");
-+            assert_eq!(range.non_empty(), non_empty, "{range:?}");
-+        }
-+    }
- }
-```
-
-**File**: `slatedb/src/db.rs` (modified, +81/-1)
-```diff
-@@ -2301,7 +2301,7 @@ mod tests {
-         HistogramFn, MetricValue, MetricsRecorder, NoopMetricsRecorder, UpDownCounterFn,
-     };
-     use std::collections::BTreeMap;
--    use std::collections::Bound::Included;
-+    use std::collections::Bound::{Excluded, Included};
-     use std::sync::atomic::{AtomicBool, Ordering};
-     use std::time::Duration;
-     use tokio::runtime::Runtime;
-@@ -2600,6 +2600,86 @@ mod tests {
-         kv_store.close().await.unwrap();
-     }
- 
-+    async fn assert_no_rows_between_adjacent_keys<R: DbReadOps + Sync>(reader: &R) {
-+        // No key lies between "k" and "k\0".
-+        let range = (Excluded(b"k".as_slice()), Excluded(b"k\0".as_slice()));
-+        let subrange = (Excluded(b"".as_slice()), Excluded(b"\0".as_slice()));
-+        for order in [IterationOrder::Ascending, IterationOrder::Descending] {
-+            let options = ScanOptions::default().with_order(order);
-+            let mut iter = reader.scan_with_options(range, &options).await.unwrap();
-+            assert_eq!(iter.next().await.unwrap(), None);
-+
-+            let mut iter = reader
-+                .scan_prefix_with_options(b"k", subrange, &options)
-+                .await
-+                .unwrap();
-+            assert_eq!(iter.next().await.unwrap(), None);
-+        }
-+    }
-+
-+    #[tokio::test]
-+    async fn test_scan_between_adjacent_keys_returns_no_rows() {
-+        let path = "/tmp/test_scan_between_adjacent_keys";
-+        let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-+        let db = Db::builder(path, object_store.clone())
-+            .with_settings(test_db_options(0, 1024, None))
-+            .build()
-+            .await
-+            .unwrap();
-+
-+        // Put both keys in an L0 SST, in the memtable, and in the write batch of a transaction.
-+        db.put(b"k", b"v0").await.unwrap();
-+        db.put(b"k\0", b"v0").await.unwrap();
-+        db.flush_with_options(FlushOptions {
-+            flush_type: FlushType::MemTable,
-+        })
-+        .await
-+        .unwrap();
-+        db.put(b"k", b"v1").await.unwrap();
-+        db.put(b"k\0", b"v1").await.unwrap();
-+        let txn = db.begin(IsolationLevel::SerializableSnapshot).unwrap();
-+        txn.put(b"k", b"v2").unwrap();
-+        txn.put(b"k\0", b"v2").unwrap();
-+
-+        assert_no_rows_between_adjacent_keys(&db).await;
-+        assert_no_rows_between_adjacent_keys(db.snapshot().unwrap().as_ref()).await;
-+        assert_no_rows_between_adjacent_keys(&txn).await;
-+        let reader = DbReaderBuilder::new(path, object_store)
-+            .build()
-+            .await
-+            .unwrap();
-+        assert_no_rows_between_adjacent_keys(&reader).await;
-+
-+        db.close().await.unwrap();
-+    }
-+
-+    #[tokio::test]
-+    async fn test_scan_between_adjacent_keys_of_a_sorted_run_returns_no_rows() {
-+        let db = open_db_with_one_run_per_l0_sst(
-+            "/tmp/test_scan_between_adjacent_keys_of_a_sorted_run",
-+            vec![],
-+            Arc::new(DefaultMetricsRecorder::new()),
-+            Some(4 * 1024),
-+        )
-+        .await;
-+        // The value of "a" fills an SST, so the run starts a new SST after "k".
-+        db.put(b"a", [b'v'; 5 * 1024]).await.unwrap();
-+        db.put(b"k", b"v").await.unwrap();
-+        db.put(b"k\0", b"v").await.unwrap();
-+        flush_and_compact(&db, 1).await;
-+        let run = db.inner.state.read().state().core().tree.compacted[0].clone();
-+        let start_keys: Vec<_> = run
-+            .sst_views()
-+            .iter()
-+            .map(|view| view.compacted_effective_start_key().as_ref())
-+            .collect();
-+        assert_eq!(start_keys, [b"a".as_slice(), b"k\0"]);
-+
-+        assert_no_rows_between_adjacent_keys(&db).await;
-+
-+        db.close().await.unwrap();
-+    }
-+
-     #[tokio::test]
-     async fn test_scan_descending_returns_records_in_reverse_order() {
-         let object_store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());
-```
-
-**File**: `slatedb/src/db_state.rs` (modified, +22/-1)
-```diff
-@@ -810,7 +810,7 @@ impl SortedRun {
-             bound_as_slice(range.start_bound()),
-             bound_as_slice(range.end_bound()),
-         );
--        assert!(slice_range.non_empty(), "Range must be non-empty");
-+        assert!(slice_range.is_ordered(), "Range must be non-empty");
-         let matching_range = self.table_idx_covering_range(&slice_range);
-         self.sst_views[matching_range].iter().collect()
-     }
-@@ -1410,6 +1410,27 @@ mod tests {
-         });
-     }
- 
-+    #[test]
-+    fn test_sorted_run_collect_tables_between_adjacent_keys() {
-+        // No key lies between "k" and "k\0".
-+        let range = BytesRange::new(
-+            Excluded(Bytes::from_static(b"k")),
-+            Excluded(Bytes::from_static(b"k\0")),
-+        );
-+        let view = create_compacted_sst_view_with_bounds;
-+        for views in [
-+            vec![view(b"a", None)],
-+            // "k" ends one SST and starts the next SST.
-+            vec![view(b"a", Some(b"k")), view(b"k", Some(b"k\0"))],
-+            // The SST boundary lies between "k" and "k\0".
-+            vec![view(b"a", Some(b"k")), view(b"k\0", Some(b"z"))],
-+        ] {
-+            let sorted_run = SortedRun::new(0, views);
-+            assert!(sorted_run.tables_covering_range(range.clone()).is_empty());
-+            assert!(sorted_run.into_tables_covering_range(&range).is_empty());
-+        }
-+    }
-+
-     #[test]
-     fn test_sorted_run_collect_tables_for_point_key() {
-         let sorted_run = SortedRun::new(
-```
-
----
-
-### Incident Patch 2: `6097b74b` (2026-12-31)
-**Commit Message**: fix: give ErrorKind::Data for a manifest that fails verification (#2442)
-
-**File**: `slatedb/src/db.rs` (modified, +25/-1)
-```diff
-@@ -2263,6 +2263,7 @@ mod tests {
-     };
-     use crate::db::builder::GarbageCollectorBuilder;
-     use crate::db_stats::IMMUTABLE_MEMTABLE_FLUSHES;
-+    use crate::flatbuffer_types::FlatBufferManifestCodec;
-     use crate::format::sst::SsTableFormat;
-     use crate::instrumented_object_store::stats::{
-         REQUEST_COUNT as OBJECT_STORE_REQUEST_COUNT,
-@@ -2292,7 +2293,7 @@ mod tests {
-     use fail_parallel::FailPointRegistry;
-     use futures::{future, future::join_all, FutureExt, StreamExt};
-     use object_store::memory::InMemory;
--    use object_store::ObjectStore;
-+    use object_store::{ObjectStore, ObjectStoreExt};
-     use proptest::test_runner::{TestRng, TestRunner};
-     use slatedb_common::clock::DefaultSystemClock;
-     use slatedb_common::clock::MockSystemClock;
-@@ -8582,6 +8583,29 @@ mod tests {
-         reopened.close().await.unwrap();
-     }
- 
-+    #[rstest::rstest]
-+    #[case::v1(FlatBufferManifestCodec::create_from_manifest_v1)]
-+    #[case::v2(FlatBufferManifestCodec::create_from_manifest)]
-+    #[tokio::test]
-+    async fn test_open_with_truncated_manifest_maps_to_data(
-+        #[case] encode: fn(&Manifest) -> Bytes,
-+    ) {
-+        let bytes = encode(&Manifest::initial(ManifestCore::new()));
-+        let object_store = Arc::new(InMemory::new());
-+        let file = Path::from("db/manifest/00000000000000000001.manifest");
-+        object_store
-+            .put(&file, bytes.slice(..bytes.len() / 2).into())
-+            .await
-+            .unwrap();
-+
-+        let err = match Db::open("db", object_store).await {
-+            Ok(_) => panic!("expected open to fail"),
-+            Err(err) => err,
-+        };
-+
-+        assert_eq!(err.kind(), crate::ErrorKind::Data);
-+    }
-+
-     #[tokio::test]
-     #[cfg(feature = "zstd")]
-     async fn test_compression_overflow_bug() {
-```
-
-**File**: `slatedb/src/flatbuffer_types.rs` (modified, +4/-2)
-```diff
-@@ -160,14 +160,16 @@ impl ObjectCodec<Manifest> for FlatBufferManifestCodec {
-                 let manifest = flatbuffers::root_with_opts::<ManifestV1>(
-                     &verifier_options(),
-                     unversioned_bytes.as_ref(),
--                )?;
-+                )
-+                .map_err(SlateDBError::from)?;
-                 Self::manifest_v1(&manifest)
-             }
-             2 => {
-                 let manifest = flatbuffers::root_with_opts::<ManifestV2>(
-                     &verifier_options(),
-                     unversioned_bytes.as_ref(),
--                )?;
-+                )
-+                .map_err(SlateDBError::from)?;
-                 Self::manifest_v2(&manifest)
-             }
-             _ => Err(Box::new(SlateDBError::InvalidVersion {
-```
-
----
-
-### Incident Patch 3: `0e54c495` (2026-12-30)
-**Commit Message**: fix(compactor): stop stale compaction runs before they hit the destination assert (#2440)
-
-**File**: `slatedb/src/compaction_worker.rs` (modified, +254/-55)
-```diff
-@@ -52,7 +52,7 @@
- //! The coordinator emits complementary metrics (`jobs_claimed`, `jobs_reclaimed`,
- //! `worker_last_heartbeat_ms`) on its own recorder.
- 
--use std::collections::BTreeMap;
-+use std::collections::{BTreeMap, BTreeSet};
- use std::sync::Arc;
- 
- use async_trait::async_trait;
-@@ -193,7 +193,13 @@ pub(crate) struct CompactionWorkerHandler {
-     /// to `.compactions` with the next heartbeat tick (see
-     /// [`Self::heartbeat_owned_jobs`]); progress reports themselves never
-     /// write.
--    job_progress: BTreeMap<Ulid, Option<CompactionContext>>,
-+    job_progress: BTreeMap<Ulid, ActiveJob>,
-+}
-+
-+struct ActiveJob {
-+    /// New for each claim, so messages from an earlier run do not match.
-+    job_id: Ulid,
-+    ctx: Option<CompactionContext>,
- }
- 
- impl CompactionWorkerHandler {
-@@ -300,18 +306,14 @@ impl CompactionWorkerHandler {
-         }
-     }
- 
--    fn capacity(&self) -> usize {
--        self.options
--            .max_concurrent_compactions
--            .saturating_sub(self.job_progress.len())
--    }
--
-     /// Scans `.compactions` for `Scheduled` entries without a worker, claims up
-     /// to remaining capacity via CAS, then validates each claim against a
-     /// manifest read *after* the claim and dispatches it to the executor.
-     /// Claims that fail validation are released back to `Scheduled`.
-     async fn poll_and_claim(&mut self) -> Result<(), SlateDBError> {
--        let capacity = self.capacity();
-+        // Jobs stopped by this poll. None of them is claimed again until the
-+        // next poll, also when the CAS write below retries.
-+        let mut lost: BTreeSet<Ulid> = BTreeSet::new();
- 
-         // CAS loop: read latest, identify candidates, attempt write.
-         // Candidates are filtered on their spec alone here; validating the
-@@ -324,6 +326,33 @@ impl CompactionWorkerHandler {
-             let mut dirty_compactions = stored.prepare_dirty()?;
-             let compactor_epoch = dirty_compactions.value.compactor_epoch;
- 
-+            // Stop every local job this worker no longer owns before it claims
-+            // more. A stale job keeps its destination in the executor, so a new
-+            // job with the same destination would hit the executor's assert.
-+            let newly_lost: Vec<Ulid> = self
-+                .job_progress
-+                .keys()
-+                .copied()
-+                .filter(|id| {
-+                    dirty_compactions
-+                        .value
-+                        .get(id)
-+                        .is_none_or(|c| !c.is_running_on(&self.worker_id))
-+                })
-+                .collect();
-+            for id in newly_lost {
-+                info!(
-+                    "poll: lost ownership [worker_id={}, compaction_id={}]; stopping execution",
-+                    self.worker_id, id
-+                );
-+                Self::stop_compaction_job(&self.executor, &mut self.job_progress, id);
-+                lost.insert(id);
-+            }
-+            let capacity = self
-+                .options
-+                .max_concurrent_compactions
-+                .saturating_sub(self.job_progress.len());
-+
-             let mut to_claim: Vec<Compaction> = Vec::new();
-             for c in dirty_compactions
-                 .value
-@@ -335,19 +364,18 @@ impl CompactionWorkerHandler {
-                     // a destination can never be executed; neither can become
-                     // valid later, so skip them rather than claim and release.
-                     warn!("skipping unrunnable compaction spec [id={}]", c.id());
--                } else if self.job_progress.contains_key(&c.id()) {
--                    // It's possible this worker tries to claim a job that it's already running.
--                    // This can happen if coordinator hasn't seen this worker's heartbeat yet,
--                    // and transitions the job back to `Scheduled`. We don't attempt to reclaim
--                    // the job since its context might have diverged or this worker might be
--                    // misbehaving. Instead, stop the local execution so a subsequent poll can
--                    // claim only after local bookkeeping has been cleared.
-+                } else if lost.contains(&c.id()) {
-+                    // This worker was running this job until this poll. This can happen if
-+                    // the coordinator hasn't seen this worker's heartbeat yet, and transitions
-+                    // the job back to `Scheduled`. We don't attempt to reclaim the job since
-+                    // its context might have diverged or this worker might be misbehaving.
-+                    // The local execution was stopped above, so a subsequent poll can claim
-+                    // it after local bookkeeping has been cleared.
-                     debug!(
--                        "skipping; this compaction is already running [worker_id={}, id={}]",
-+                        "skipping; this compaction was running until this pol
+@@ -25,6 +25,7 @@ kumarujjawal
+ luca-filipponi
+ lushenwar
+ mdelriolanse
++renatocron
+ rhyadav
+ sgbalogh
+ siddontang
 ```
 
 #### Recent Merged Pull Requests:
@@ -2921,47 +2419,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. panic in scans between two adjacent keys
+## X. Update VOUCHED list
 
 **RULE**:
-When implementing operations in `slatedb/src/bytes_range.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/VOUCHED.td`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `631ed59a`: panic in scans between two adjacent keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b4a6adc`: Update VOUCHED list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/bytes_range.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/VOUCHED.td`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Build a `BytesRange`. Panics when the start key is after the end key, or when the keys are
-    /// equal and a bound is `Excluded`.
-    ///
-    /// Ordered bounds that hold no key, such as `(Excluded("k"), Excluded("k\0"))`, do not
-    /// panic. A scan over them returns no rows.
-        assert!(inner.is_ordered(), "Range must be non-empty");
-    #[test]
-    fn test_new_accepts_excluded_bounds_with_no_key_between() {
-        let range = BytesRange::new(
-            Excluded(Bytes::from_static(b"k")),
-            Excluded(Bytes::from_static(b"k\0")),
-        );
-        assert!(!range.non_empty());
-        assert!(!range.intersects(&BytesRange::unbounded()));
-        assert_eq!(range.intersect(&BytesRange::unbounded()), None);
-    }
-
+renatocron
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        assert!(inner.non_empty(), "Range must be non-empty");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `631ed59a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b4a6adc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

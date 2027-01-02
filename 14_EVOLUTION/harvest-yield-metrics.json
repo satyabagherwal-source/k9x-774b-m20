@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T07:12:15.547Z",
-  "total_cycles_completed": 22080,
-  "total_learnings_persisted": 22080,
-  "total_rules_promoted": 18454,
+  "last_updated": "2027-01-02T07:27:16.285Z",
+  "total_cycles_completed": 22083,
+  "total_learnings_persisted": 22083,
+  "total_rules_promoted": 18456,
   "history": [
-    {
-      "timestamp": "2027-01-01T10:05:14.905Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T10:29:28.779Z",
-      "repository": "jacklandrin/OnlySwitch",
-      "learningId": "learn-github-jacklandrin-onlyswitch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T10:29:37.351Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T10:31:45.258Z",
       "repository": "sheprd-labs/sheprd",
@@ -1403,6 +1382,27 @@
       "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
       "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T07:26:59.337Z",
+      "repository": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T07:27:13.011Z",
+      "repository": "slatedb/slatedb",
+      "learningId": "learn-github-slatedb-slatedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T07:27:16.285Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

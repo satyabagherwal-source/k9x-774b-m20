@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T07:12:26.540Z",
-    "lastVerified": "2027-01-02T07:12:26.540Z",
+    "lastChecked": "2027-01-02T07:27:20.610Z",
+    "lastVerified": "2027-01-02T07:27:20.610Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -343,12 +343,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T06:22:26.025Z",
-    "lastVerified": "2027-01-02T06:22:26.025Z",
+    "lastChecked": "2027-01-02T07:27:14.131Z",
+    "lastVerified": "2027-01-02T07:27:14.131Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "23966e3ec6704419fbb55d8e86d5ecce80190210a102d50ca737228aa863c726",
+    "contentHash": "96e02c27605f00881f83b0c6c2ebd6654bff670cbb63838415dc709afb093106",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -837,9 +837,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2027-01-01T00:22:51.353Z",
+    "lastChecked": "2027-01-02T07:27:03.227Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2027-01-01T00:22:51.353Z"
+    "lastVerified": "2027-01-02T07:27:03.227Z"
   },
   "bee-san-ciphey": {
     "name": "bee-san/Ciphey",
@@ -1526,9 +1526,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2027-01-01T23:40:39.770Z",
+    "lastChecked": "2027-01-02T07:27:05.690Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2027-01-01T23:40:39.770Z"
+    "lastVerified": "2027-01-02T07:27:05.690Z"
   },
   "seaql-sea-orm": {
     "name": "SeaQL/sea-orm",
@@ -4856,12 +4856,12 @@
     "lastVerified": "2027-01-02T07:12:24.023Z"
   },
   "grpc-grpc-rust": {
-    "name": "grpc/grpc-rust",
+    "name": "grpc-rust",
     "officialUrl": "https://github.com/grpc/grpc-rust",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T07:34:43.895Z",
-    "lastVerified": "2026-12-31T07:34:43.895Z",
+    "lastChecked": "2027-01-02T07:26:55.684Z",
+    "lastVerified": "2027-01-02T07:26:55.684Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-grpc-grpc-rust",
@@ -4870,7 +4870,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f942524b"
   },
   "hf-openai-gpt-oss-20b": {
     "name": "openai/gpt-oss-20b",
@@ -4919,14 +4920,14 @@
     "officialUrl": "https://github.com/slatedb/slatedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T21:00:54.814Z",
-    "lastVerified": "2026-12-31T21:00:54.814Z",
+    "lastChecked": "2027-01-02T07:27:11.560Z",
+    "lastVerified": "2027-01-02T07:27:11.560Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "07079886c06883805ccc413cf38ea803d18f356e6cd92be7413246c21e954100",
+    "contentHash": "7e321d3ca25a19d9d98bc240fa664c7f94cb1f124e2fff3022b2ffc32a4a2bac",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10740,9 +10741,9 @@
   "johnbean393-sidekick": {
     "name": "Sidekick",
     "officialUrl": "https://github.com/johnbean393/Sidekick",
-    "lastChecked": "2026-12-29T06:46:12.841Z",
+    "lastChecked": "2027-01-02T07:27:00.895Z",
     "revisionIdentifier": "83b3e6e0",
-    "lastVerified": "2026-12-29T06:46:12.841Z"
+    "lastVerified": "2027-01-02T07:27:00.895Z"
   },
   "webrecorder-browsertrix-crawler": {
     "name": "browsertrix-crawler",
@@ -17413,6 +17414,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
     "contentHash": "98482eb7903f3cf34576673ac274b5f704f89d88bd9909ab3923c48f18b80058",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-mistralai-nemochonk-nano-95b-a7b-preview": {
+    "name": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "officialUrl": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T07:26:58.203Z",
+    "lastVerified": "2027-01-02T07:26:58.203Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview",
+    "contentHash": "ef2526ee6151cdf8741e294aba4d05557f20f8cdd5e9e4ffb955e5e161e2cc90",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
