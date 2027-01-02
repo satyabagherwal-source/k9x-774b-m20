@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-02T08:59:47.035Z",
+  "updated_at": "2027-01-02T09:52:27.891Z",
   "statistics": {
-    "total_nodes": 1364,
-    "total_edges": 470,
+    "total_nodes": 1365,
+    "total_edges": 471,
     "domain_distribution": {
       "D": 628,
       "M": 1,
-      "H": 370,
+      "H": 371,
       "J": 48,
       "K": 127,
       "L": 44,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 452,
+      "CONSTRAINED_BY_ARCHITECTURE": 453,
       "VERIFIED_BY_TEST": 11,
       "STYLED_BY_DESIGN": 7
     }
@@ -30397,6 +30397,29 @@
       ],
       "created_at": "2027-01-02T08:59:47.035Z",
       "updated_at": "2027-01-02T08:59:47.035Z"
+    },
+    "DOM-H-CCD17E3B": {
+      "id": "DOM-H-CCD17E3B",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Unified Memory Exhaustion from Best-of-4 Concurrency (BUG-CARAMEL-02)",
+      "summary": "Running candidate generation in batch mode rather than sequential generator reuse or failing to release prior take KV-caches before spinning -> On edge unified memory architectures, candidate generation must be executed sequentially or in strictly bounded micro-batches with explicit ",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-naklecha-caramel-2/hf-naklecha-caramel-2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T09:51:51.606Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-naklecha-caramel-2)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2027-01-02T09:52:27.891Z",
+      "updated_at": "2027-01-02T09:52:27.891Z"
     }
   },
   "edges": [
@@ -35099,6 +35122,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-DA271E0A [K] with Domain M",
       "created_at": "2027-01-02T08:58:53.970Z"
+    },
+    {
+      "id": "EDGE-864927E5DB19",
+      "sourceId": "DOM-H-CCD17E3B",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-CCD17E3B [H] with Domain G",
+      "created_at": "2027-01-02T09:52:27.891Z"
     }
   ]
 }

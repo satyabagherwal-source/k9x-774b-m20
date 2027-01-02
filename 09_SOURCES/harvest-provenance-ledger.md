@@ -23616,3 +23616,5 @@ Every entry in this ledger must capture:
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `15f9acaf` | Multi-dimensional audit evidence | 2027-01-02T09:24:47.136Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `de84cd17` | Multi-dimensional audit evidence | 2027-01-02T09:24:51.098Z |
 | `learn-huggingface-comfy-org-direct3d-v3` | `https://huggingface.co/Comfy-Org/Direct3D-v3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2027-01-02T09:27:53.813Z |
+| `learn-huggingface-naklecha-caramel-2` | `https://huggingface.co/naklecha/caramel-2` | `hf-naklech` | Multi-dimensional audit evidence | 2027-01-02T09:51:46.698Z |
+| `learn-dom-h-ccd17e3b` | `project://hf-naklecha-caramel-2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md` | 2027-01-02T09:52:27.898Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T09:28:08.908Z",
+  "last_updated": "2027-01-02T09:52:37.797Z",
   "total_verified_learnings": 9476,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44201,
+  "total_items": 44211,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d625da23da17c6aacade2dd0cbfed62b3d3683f0f4d25c30b620e8e8b244260",
+      "content_hash": "2419eaa48d19b33c70c1b7acc9f737b10516e69771de80ccb82f9798ab4dba50",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T07:12:30.053Z"
+      "persisted_at": "2027-01-02T09:52:33.308Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9689f940be208ee8307e673af66884bcd81008a8f80b87bbbf48f696c48368ca",
+      "content_hash": "295acce69de757836b308e3b3b375382964f01fe3398d0ffa29e898201a25116",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T07:12:30.386Z"
+      "persisted_at": "2027-01-02T09:52:33.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -278705,9 +278705,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac9364a62763319b6a8091fee8525ec60f7a3159fc3899ef5c2869caca44d2b7",
+      "content_hash": "05659ee1b8dd37b6e6bdd5d20cf59c02b131d8a96e85661195aa805d3175c15b",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T07:12:29.680Z"
+      "persisted_at": "2027-01-02T09:52:32.896Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -544031,16 +544031,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/naklecha/caramel-2",
       "source_version": "hf-naklecha-caramel-2",
-      "content_hash": "98086e4c78806403a1d74dfb534a62490cc8a286938d8097daba083946369152",
+      "content_hash": "4b37c1f70b72daa2b55ec9b733f7ba7d37e83b1dc4cd81db5e8018f93f19da7f",
       "dossier_path": "07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-naklecha-caramel-2-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 17096,
+          "title": "Non-Uniform RoPE Factor Interpolation Alignment",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17097,
+          "title": "Grouped Query Attention (GQA) Key-Value Cache Buffer Eviction & Broadcasting Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17098,
+          "title": "Acoustic Best-of-N Candidate Log-Likelihood Rescoring Boundary",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T02:42:37.883Z",
+      "verified_at": "2027-01-02T09:51:46.250Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -551167,9 +551183,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7db5466e8795feee0cddc2db4f56318fb4d09e4ef052ccee87c4142c885eb70f",
+      "content_hash": "ae30ac8246e1f97f11d21847f6281dba078c6f718ca0d2eec70bd54122fd8adb",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T07:12:32.903Z"
+      "persisted_at": "2027-01-02T09:52:37.797Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -603365,13 +603381,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3QKC-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TKFZ-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "42f3462e3e8e16aca54820c0e2be068ec04e5c3a31539ab575d090075f16ac0f",
+      "content_hash": "724145b17ce64d488368c84aa99530d2bf6eb4bb11afefe61228f99d2c3b3b5a",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T07:12:29.245Z"
+      "persisted_at": "2027-01-02T09:52:32.448Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -607444,13 +607460,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U8BN-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TNWG-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9723617eb86f1dbfd7befd1ee172fa827c793b1ae127673e1621bb75bd15cf8",
+      "content_hash": "9a6bfc8e21dc8ed39e16849fcb1f6a5bc8c1640db2979b19ac2dfabafffd82f6",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T08:29:04.548Z"
+      "persisted_at": "2027-01-02T09:52:36.929Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -607460,9 +607476,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "d72b032d432323940144aa439328fe066342edada59b8b0e94889d99d2d8af99",
+      "content_hash": "409ef6b2e97be9d07a29516a3080d8ff2d482fd3f9f95492ee0d86adedeab687",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T07:12:32.531Z"
+      "persisted_at": "2027-01-02T09:52:37.383Z"
     },
     "rule-16621": {
       "learning_id": "rule-16621",
@@ -624525,6 +624541,132 @@
       "content_hash": "a661add5a276002e14408f62b96ca8bf95fd6caf33f8b34b80b071dcb71f602b",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T09:28:07.915Z"
+    },
+    "rule-17096": {
+      "learning_id": "rule-17096",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17096,
+      "title": "Non-Uniform RoPE Factor Interpolation Alignment",
+      "source_url": "https://huggingface.co/naklecha/caramel-2",
+      "source_version": "hf-naklecha-caramel-2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T09:51:46.250Z"
+    },
+    "rule-17097": {
+      "learning_id": "rule-17097",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17097,
+      "title": "Grouped Query Attention (GQA) Key-Value Cache Buffer Eviction & Broadcasting Invariant",
+      "source_url": "https://huggingface.co/naklecha/caramel-2",
+      "source_version": "hf-naklecha-caramel-2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T09:51:46.250Z"
+    },
+    "rule-17098": {
+      "learning_id": "rule-17098",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17098,
+      "title": "Acoustic Best-of-N Candidate Log-Likelihood Rescoring Boundary",
+      "source_url": "https://huggingface.co/naklecha/caramel-2",
+      "source_version": "hf-naklecha-caramel-2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T09:51:46.250Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-naklecha-caramel-2-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-naklecha-caramel-2-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-naklecha-caramel-2-technical-construction-intelligence-naklecha-caramel-2-cor.md",
+      "title": "Technical Construction Intelligence: naklecha/caramel-2 Core Invariants",
+      "repository": "naklecha/caramel-2",
+      "source_version": "hf-naklecha-caramel-2",
+      "content_hash": "cc9d292ae1d16dbc9b644e81c457fc587b12ad357bee2f934c837952fd470de6",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T09:51:47.629Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-naklecha-caramel-2": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-naklecha-caramel-2",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-naklecha-caramel-2-verification-protocol-empirical-defect-shield-for-naklecha.md",
+      "title": "Verification Protocol: Empirical Defect Shield for naklecha/caramel-2",
+      "repository": "naklecha/caramel-2",
+      "source_version": "hf-naklecha-caramel-2",
+      "content_hash": "e2066a162d099811caf01c18836fe66d44284dbff113692c8e3467d13632eaa3",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T09:51:48.029Z"
+    },
+    "candidate_directive-non-uniform-rope-factor-interpolation-alignment": {
+      "item_id": "candidate_directive-non-uniform-rope-factor-interpolation-alignment",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-THG4-non-uniform-rope-factor-interpolation-alignment.md",
+      "title": "Non-Uniform RoPE Factor Interpolation Alignment",
+      "repository": "hf-naklecha-caramel-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bcc43787c4b70c836c00de8d0620d6ecd7d2720d2e69d0f43bcf6aace238309f",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T09:52:28.566Z"
+    },
+    "candidate_directive-grouped-query-attention-gqa-key-value-cache-buffer-eviction-broadcasting-invaria": {
+      "item_id": "candidate_directive-grouped-query-attention-gqa-key-value-cache-buffer-eviction-broadcasting-invaria",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-THG5-grouped-query-attention-gqa-key-value-cache-buffer-eviction-broadcasting-invaria.md",
+      "title": "Grouped Query Attention (GQA) Key-Value Cache Buffer Eviction & Broadcasting Invariant",
+      "repository": "hf-naklecha-caramel-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0293afc708f877936952020730bfe5400d0c23dc444f35e0bdd83cfa1528424d",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T09:52:29.015Z"
+    },
+    "candidate_directive-acoustic-best-of-n-candidate-log-likelihood-rescoring-boundary": {
+      "item_id": "candidate_directive-acoustic-best-of-n-candidate-log-likelihood-rescoring-boundary",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-THG5-acoustic-best-of-n-candidate-log-likelihood-rescoring-boundary.md",
+      "title": "Acoustic Best-of-N Candidate Log-Likelihood Rescoring Boundary",
+      "repository": "hf-naklecha-caramel-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "62de07b0023b3a2d43742a9dac4fe75591c0d59781c6a306cfcfae0be5eba05c",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T09:52:29.473Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-naklecha-caramel-2-learnings-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-naklecha-caramel-2-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-naklecha-caramel-2-learnings-technical-construction-intelligence-hf-naklecha-.md",
+      "title": "Technical Construction Intelligence: hf-naklecha-caramel-2-learnings Core Invariants",
+      "repository": "hf-naklecha-caramel-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "850e158cb0a2de1df6ac3ff09a03a579999fd94ebd2d9b7dbad47f8481452d60",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T09:52:29.922Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-naklecha-caramel-2-learning": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-naklecha-caramel-2-learning",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-naklecha-caramel-2-learnings-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-naklecha-caramel-2-learnings",
+      "repository": "hf-naklecha-caramel-2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "39c35cb60623c7fbc00f888d2332962183c8fa2d0210972c62b82ab47d8a9e86",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T09:52:30.332Z"
     }
   },
   "ai-builder-brain": {

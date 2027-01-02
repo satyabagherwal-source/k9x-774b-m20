@@ -23583,3 +23583,5 @@
 | `CYCLE-20270102-TVH5` | `2027-01-02T09:24:47.129Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17092` | Yes (`f69b9fff...`) |
 | `CYCLE-20270102-TYJ7` | `2027-01-02T09:24:51.091Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17093` | Yes (`dfec1ad2...`) |
 | `CYCLE-20270102-XVIL` | `2027-01-02T09:27:53.805Z` | `Comfy-Org/Direct3D-v3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17094, Rule 17095` | Yes (`178e80cd...`) |
+| `CYCLE-20270102-SL4Z` | `2027-01-02T09:51:46.691Z` | `naklecha/caramel-2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17096, Rule 17097, Rule 17098` | Yes (`4b37c1f7...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T09:52:27.898Z` | `hf-naklecha-caramel-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CCD17E3B` [Domain H] | Yes (`5b1cb94d...`) |

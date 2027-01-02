@@ -15095,8 +15095,8 @@
     "sourceUrl": "https://huggingface.co/naklecha/caramel-2",
     "sourceVersion": "hf-naklecha-caramel-2",
     "license": "Open-Source",
-    "contentHash": "98086e4c78806403a1d74dfb534a62490cc8a286938d8097daba083946369152",
-    "lastHarvestedAt": "2026-12-19T02:42:38.348Z",
+    "contentHash": "4b37c1f70b72daa2b55ec9b733f7ba7d37e83b1dc4cd81db5e8018f93f19da7f",
+    "lastHarvestedAt": "2027-01-02T09:51:46.698Z",
     "learningId": "learn-huggingface-naklecha-caramel-2"
   },
   "hf-unsloth-muse-glimmer-1.5-30b-gguf": {

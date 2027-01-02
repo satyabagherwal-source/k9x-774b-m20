@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T09:28:09.313Z",
+  "last_updated": "2027-01-02T09:52:38.147Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T05:10:42.231Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2027-01-02T07:12:27.854Z",
+      "processed_at": "2027-01-02T09:52:30.776Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5068,9 +5068,9 @@
       "staged_for_review": 0
     },
     "hf-naklecha-caramel-2-learnings.md": {
-      "processed_at": "2026-12-19T02:43:30.499Z",
+      "processed_at": "2027-01-02T09:52:27.898Z",
       "promoted_canonical": 1,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md": {
       "processed_at": "2026-12-19T10:26:24.609Z",
@@ -5113,7 +5113,7 @@
       "staged_for_review": 0
     },
     "zseven-w-op-studio-learnings.md": {
-      "processed_at": "2027-01-02T07:12:30.798Z",
+      "processed_at": "2027-01-02T09:52:34.105Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5633,7 +5633,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15516,
-  "total_canonical_promoted": 1344,
-  "total_staged_for_review": 11467
+  "total_dossiers_evaluated": 15519,
+  "total_canonical_promoted": 1345,
+  "total_staged_for_review": 11470
 }
