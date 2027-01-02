@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T06:40:17.395Z",
+  "last_updated": "2027-01-02T06:57:58.313Z",
   "total_records": 5218,
   "domains": {
     "A": {
@@ -26389,8 +26389,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d304b623575412337ee72141ea64f98dbf386b2ad73b1b830a15bca99e2e0d6f",
-      "created_at": "2027-01-02T06:40:17.395Z"
+      "content_hash": "40445e8108691048d09643071c01ba14366e4fbdabfbc6de625c22650737cb2f",
+      "created_at": "2027-01-02T06:57:58.313Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -77575,8 +77575,8 @@
       "title": "Research & Knowledge Intelligence: Sandflow/dust-research-v1-9b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sandflow-dust-research-v1-9b-research-knowledge-intelligence-sandflow-dust-re.md",
       "repository": "Sandflow/dust-research-v1-9b",
-      "content_hash": "a1425f5fd570441d68161fde4f283a0f200a9b5328b5fea32f55804c4545efcb",
-      "created_at": "2026-12-23T08:15:17.612Z"
+      "content_hash": "080e8a992e97d1db573cd6d64efdf1db73a72012e1b14602a9fe25b893a6bad9",
+      "created_at": "2027-01-02T06:57:40.280Z"
     },
     "DOM-D-797CAD5D": {
       "record_id": "DOM-D-797CAD5D",
@@ -77626,8 +77626,8 @@
       "title": "Research & Knowledge Intelligence: hf-sandflow-dust-research-v1-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sandflow-dust-research-v1-9b-learnings-research-knowledge-intelligence-hf-san.md",
       "repository": "hf-sandflow-dust-research-v1-9b-learnings",
-      "content_hash": "d357e342ec89dec8350bc310fb801bff3003a65a7a75b5e033e281ee3606494c",
-      "created_at": "2026-12-23T08:17:14.261Z"
+      "content_hash": "b23fbfd9b16550436416fe85b8a6b5c1446ca63d53ec69320bc56d19f5f5c5a4",
+      "created_at": "2027-01-02T06:57:55.475Z"
     },
     "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants",
@@ -92853,8 +92853,8 @@
       "title": "Design Intelligence: Aloxaf/silicon Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-aloxaf-silicon-design-intelligence-aloxaf-silicon-core-invariants.md",
       "repository": "Aloxaf/silicon",
-      "content_hash": "ddbb7e90f232aef9f13bc71d0b78b6229d41af249cabbdcd37a6a5d65778d230",
-      "created_at": "2026-12-31T06:58:13.807Z"
+      "content_hash": "e1f8427f770082604d65bfa59ae8ff10b5dcec54728ac6b1cc74f25d2a9ebba2",
+      "created_at": "2027-01-02T06:57:43.039Z"
     },
     "DOM-D-B8541A94": {
       "record_id": "DOM-D-B8541A94",
@@ -92913,8 +92913,8 @@
       "title": "Design Intelligence: aloxaf-silicon-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-aloxaf-silicon-learnings-design-intelligence-aloxaf-silicon-learnings-core-invar.md",
       "repository": "aloxaf-silicon-learnings",
-      "content_hash": "619f169c8f17a7d4560e9c31f3e773a86ca84e74714917d77ddcd181e2203be0",
-      "created_at": "2026-12-31T06:59:12.798Z"
+      "content_hash": "63fa2bce35904079102bb00314bd8b95945113975a0d2e8159757a6f0d05b289",
+      "created_at": "2027-01-02T06:57:53.903Z"
     },
     "DOM-H-CE69D061": {
       "record_id": "DOM-H-CE69D061",

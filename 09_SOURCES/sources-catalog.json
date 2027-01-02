@@ -14995,8 +14995,8 @@
     "sourceUrl": "https://huggingface.co/Sandflow/dust-research-v1-9b",
     "sourceVersion": "hf-sandflow-dust-research-v1-9b",
     "license": "Open-Source",
-    "contentHash": "ff63fdd74d819ee9a62c8e498ce1747f40a376c352071f60a308b3d8a218b147",
-    "lastHarvestedAt": "2026-12-23T08:15:17.184Z",
+    "contentHash": "be411c66c9f1363e40f89206ffd643171160997aa2570e757bc6a803b473a9e9",
+    "lastHarvestedAt": "2027-01-02T06:57:39.635Z",
     "learningId": "learn-huggingface-sandflow-dust-research-v1-9b"
   },
   "hf-ego-ai-gemma-4-31b-persona-voice-gguf": {
@@ -15843,10 +15843,10 @@
     "repository": "Aloxaf/silicon",
     "platform": "github",
     "sourceUrl": "https://github.com/Aloxaf/silicon",
-    "sourceVersion": "605e7110",
+    "sourceVersion": "9fe9154e",
     "license": "MIT",
-    "contentHash": "bb2e641c2eb727cc6419d30734574458cd01c2a8cc100ab543062cf3045b38ce",
-    "lastHarvestedAt": "2026-12-31T06:58:12.657Z",
+    "contentHash": "c5d03392888f6d407cc6444cb4b9b4811b33abc0fe5ffcd2473d7b590b6e4ade",
+    "lastHarvestedAt": "2027-01-02T06:57:41.875Z",
     "learningId": "learn-github-aloxaf-silicon"
   },
   "erkamyaman-sleepytoken": {

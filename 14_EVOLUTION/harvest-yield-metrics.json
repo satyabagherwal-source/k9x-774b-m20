@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T06:40:00.546Z",
-  "total_cycles_completed": 22077,
-  "total_learnings_persisted": 22077,
-  "total_rules_promoted": 18453,
+  "last_updated": "2027-01-02T06:57:41.885Z",
+  "total_cycles_completed": 22079,
+  "total_learnings_persisted": 22079,
+  "total_rules_promoted": 18454,
   "history": [
-    {
-      "timestamp": "2027-01-01T09:44:41.290Z",
-      "repository": "oracle-devrel/oracle-ai-developer-hub",
-      "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T09:45:15.006Z",
-      "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T10:05:10.643Z",
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
@@ -1403,6 +1389,20 @@
       "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
       "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T06:57:39.644Z",
+      "repository": "Sandflow/dust-research-v1-9b",
+      "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T06:57:41.885Z",
+      "repository": "Aloxaf/silicon",
+      "learningId": "learn-github-aloxaf-silicon",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

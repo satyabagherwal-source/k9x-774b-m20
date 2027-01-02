@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-WS9Y",
-    "timestamp": "2026-12-31T04:15:46.726Z",
-    "repository": "vllm-sr/mobius-1-flash",
-    "learningId": "learn-huggingface-vllm-sr-mobius-1-flash",
-    "contentHash": "59b9f470cbe53f54bfda286e4f8c4506507259b010846ea07d664b0288e6dc25",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-WU7J",
-    "timestamp": "2026-12-31T04:15:49.231Z",
-    "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-    "contentHash": "cbbda01712c97c0d88bc10236d57b121535c93b1c0c53f2b111bc7e472ed138f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-X69R",
     "timestamp": "2026-12-31T04:16:04.863Z",
     "repository": "tursodatabase/turso",
@@ -7492,6 +7462,36 @@
     "contentHash": "1081e9e9880f10b97e7d0c5982685220b805a9e7c6c3462d159f36129ba063e8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-KO4S",
+    "timestamp": "2027-01-02T06:57:39.628Z",
+    "repository": "Sandflow/dust-research-v1-9b",
+    "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
+    "contentHash": "be411c66c9f1363e40f89206ffd643171160997aa2570e757bc6a803b473a9e9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-KPV0",
+    "timestamp": "2027-01-02T06:57:41.868Z",
+    "repository": "Aloxaf/silicon",
+    "learningId": "learn-github-aloxaf-silicon",
+    "contentHash": "c5d03392888f6d407cc6444cb4b9b4811b33abc0fe5ffcd2473d7b590b6e4ade",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

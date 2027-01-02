@@ -23590,3 +23590,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a216cfbf` | Multi-dimensional audit evidence | 2027-01-02T06:22:28.036Z |
 | `learn-github-explosivecoderflome-ai-novel-writing-assistant` | `https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant` | `1da69635` | Multi-dimensional audit evidence | 2027-01-02T06:39:57.325Z |
 | `learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2027-01-02T06:40:00.539Z |
+| `learn-huggingface-sandflow-dust-research-v1-9b` | `https://huggingface.co/Sandflow/dust-research-v1-9b` | `hf-sandflo` | Multi-dimensional audit evidence | 2027-01-02T06:57:39.635Z |
+| `learn-github-aloxaf-silicon` | `https://github.com/Aloxaf/silicon` | `9fe9154e` | Multi-dimensional audit evidence | 2027-01-02T06:57:41.875Z |

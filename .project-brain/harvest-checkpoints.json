@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T06:40:00.550Z",
+  "last_updated": "2027-01-02T06:57:41.890Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -22702,14 +22702,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sandflow-dust-research-v1-9b",
-      "content_hash": "ff63fdd74d819ee9a62c8e498ce1747f40a376c352071f60a308b3d8a218b147",
-      "verified_at": "2026-12-23T08:15:17.192Z",
+      "content_hash": "be411c66c9f1363e40f89206ffd643171160997aa2570e757bc6a803b473a9e9",
+      "verified_at": "2027-01-02T06:57:39.648Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T08:15:17.192Z"
+      "last_updated": "2027-01-02T06:57:39.648Z"
     },
     "ego-ai/Gemma-4-31B-Persona-Voice-GGUF": {
       "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
@@ -23977,14 +23977,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aloxaf-silicon",
-      "content_hash": "bb2e641c2eb727cc6419d30734574458cd01c2a8cc100ab543062cf3045b38ce",
-      "verified_at": "2026-12-31T06:58:12.671Z",
+      "content_hash": "c5d03392888f6d407cc6444cb4b9b4811b33abc0fe5ffcd2473d7b590b6e4ade",
+      "verified_at": "2027-01-02T06:57:41.889Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T06:58:12.671Z"
+      "last_updated": "2027-01-02T06:57:41.889Z"
     },
     "erkamyaman/sleepytoken": {
       "repository": "erkamyaman/sleepytoken",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T06:59:11.952Z",
+  "timestamp": "2027-01-02T06:57:53.160Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aloxaf-silicon-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aloxaf-silicon-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T06:59:11.952Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T06:57:53.160Z`  
 > **Learning ID**: `LEARN-EVO-aloxaf-silicon-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aloxaf-silicon-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aloxaf-silicon-learnings.md`  
 > **Source**: github ([https://github.com/Aloxaf/silicon](https://github.com/Aloxaf/silicon))  
-> **Source Version**: `605e7110`  
+> **Source Version**: `9fe9154e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T06:58:09.965Z  
+> **Timestamp**: 2027-01-02T06:57:39.224Z  
 > **Learning ID**: `learn-github-aloxaf-silicon`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aloxaf-silicon-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Aloxaf/silicon](https://github.com/Aloxaf/silicon))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T06:58:09.958Z  
+> **Harvest Timestamp**: 2027-01-02T06:57:39.217Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Create beautiful image of your source code.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3595 stars
+- **Stars / Engagement**: 3597 stars
 
 ---
 
@@ -165,7 +165,6 @@ use image::Pixel;
 use image::{GenericImage, GenericImageView, Rgba, RgbaImage};
 use imageproc::drawing::{draw_filled_rect_mut, draw_line_segment_mut};
 use imageproc::rect::Rect;
-use std::f32::consts::PI;
 
 pub trait ToRgba {
     type Target;
@@ -177,15 +176,21 @@ impl ToRgba for str {
     type Target = Result<Rgba<u8>, ParseColorError>;
 
     fn to_rgba(&self) -> Self::Target {
-        if self.as_bytes()[0] != b'#' {
+        let hex = self
+            .strip_prefix('#')
+            .ok_or(ParseColorError::InvalidDigit)?;
+        if !matches!(hex.len(), 3 | 4 | 6 | 8) {
+            return Err(ParseColorError::InvalidLength);
+        }
+        if !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
             return Err(ParseColorError::InvalidDigit);
         }
-        let mut color = u32::from_str_radix(&self[1..], 16)?;
+        let mut color = u32::from_str_radix(hex, 16)?;
 
-        match self.len() {
+        match hex.len() {
             // RGB or RGBA
-            4 | 5 => {
-                let a = if self.len() == 5 {
+            3 | 4 => {
+                let a = if hex.len() == 4 {
                     let alpha = (color & 0xf) as u8;
                     color >>= 4;
                     alpha
@@ -200,8 +205,8 @@ impl ToRgba for str {
                 Ok(Rgba([r << 4 | r, g << 4 | g, b << 4 | b, a << 4 | a]))
             }
             // RRGGBB or RRGGBBAA
-            7 | 9 => {
-                let alpha = if self.len() == 9 {
+            6 | 8 => {
+                let alpha = if hex.len() == 8 {
                     let alpha = (color & 0xff) as u8;
                     color >>= 8;
                     alpha
@@ -216,7 +221,7 @@ impl ToRgba for str {
                     alpha,
                 ]))
             }
-            _ => Err(ParseColorError::InvalidLength),
+            _ => unreachable!(),
         }
     }
 }
@@ -281,6 +286,7 @@ pub(crate) fn add_window_controls(image: &mut RgbaImage, params: &WindowControls
 pub enum Background {
     Solid(Rgba<u8>),
     Image(RgbaImage),
+    /// Linear gradient with an angle in degrees clockwise from the positive x-axis.
     Gradient(CatmullRomGradient, f32),
 }
 
@@ -296,22 +302,14 @@ impl Background {
             Background::Solid(color) => RgbaImage::from_pixel(width, height, color.to_owned()),
             Background::Image(image) => resize(image, width, height, FilterType::Triangle),
             Background::Gradient(gradient, angle) => {
-                let [x1, y1, x2, y2] = angle2points(*angle);
-                let x1 = x1 * width as f32;
-                let y1 = y1 * height as f32;
-                let x2 = x2 * width as f32;
-                let y2 = y2 * height as f32;
-                let maxdist = distance(x1, y1, x2, y2);
-                let a1 = (y2 - y1).atan2(x2 - x1) + PI / 2.0;
-                let x2 = x1 + a1.cos();
-                let y2 = y1 + a1.sin();
-                let a = y1 - y2;
-                let b = x2 - x1;
-                let c = x1 * y2 - x2 * y1;
-                let d2 = (a * a + b * b).sqrt();
+                let (dy, dx) = f64::from(*angle).rem_euclid(360.0).to_radians().sin_cos();
+                // Project the whole canvas and each pixel center onto the gradient axis.
+                let span = width as f64 * dx.abs() + height as f64 * dy.abs();
                 RgbaImage::from_fn(width, height, |x, y| {
-                    let t = -(a * x as f32 + b * y as f32 + c) / d2 / maxdist;
-                    Rgba(gradient.at(t).to_rgba8())
+                    let x = x as f64 + 0.5 - width as f64 / 2.0;
+                    let y = y as f64 + 0.5 - height as f64 / 2.0;
+                    let t = 0.5 + (x * dx + y * dy) / span;
+                    Rgba(gradient.at(t as f32).to_rgba8())
                 })
             }
         }
@@ -481,8 +479,7 @@ pub(crate) fn round_corner(image: &mut RgbaImage, radius: u32) {
     image.copy_from(&*part, width - radius, 0).unwrap();
 
     // bottom left
-    let part = crop_imm(&circle, 1, radius + 1, radius, radius);
-    image.copy_from(&*part, 0, height - radiu
+    let part = crop_imm(&circle, 1, radius + 1, radius, radi
 ```
 
 ### Core Architecture Module: `example/example.rs`
@@ -503,8 +500,8 @@ fn main() {
 ```
 use std::path::Path;
 
-use crate::directories::PROJECT_DIRS;
-use anyhow::Result;
+use crate::directories;
+use anyhow::{anyhow, Result};
 use syntect::dumps;
 use syntect::highlighting::ThemeSet;
 use syntect::parsing::SyntaxSet;
@@ -537,10 +534,13 @@ impl HighlightingAssets {
     }
 
     pub fn from_dump_file() -> Result<Self> {
-        let cache_dir = PROJECT_DIRS.cache_dir();
+        let cache_dir = directories::cache_dir()
+            .ok_or_else(|| anyhow!("Could not determine cache directory"))?;
+        let syntax_set = dumps::from_dump_file(cache_dir.join("syntaxes.bin"))?;
+        let theme_set = dumps::from_dump_file(cache_dir.join("themes.bin"))?;
         Ok(Self {
-            syntax_set: dumps::from_dump_file(cache_dir.join("syntaxes.bin"))?,
-            theme_set: dumps::from_dump_file(cache_dir.join("themes.bin"))?,
+            syntax_set,
+            theme_set,
         })
     }
 
@@ -619,40 +619,64 @@ use anyhow::{Context, Error};
 use arboard::Clipboard;
 use colorgrad::{CatmullRomGradient, GradientBuilder};
 use image::Rgba;
-use silicon::directories::PROJECT_DIRS;
 use silicon::formatter::{ImageFormatter, ImageFormatterBuilder};
 use silicon::utils::{Background, ShadowAdder, ToRgba};
 use std::ffi::{OsStr, OsString};
 use std::io::{stdin, Read};
 use std::num::ParseIntError;
+use std::ops::RangeInclusive;
 use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
 use structopt::clap::AppSettings::{AllArgsOverrideSelf, ColoredHelp};
 use structopt::StructOpt;
 use syntect::highlighting::{Theme, ThemeSet};
-use syntect::parsing::{SyntaxReference, SyntaxSet};
+use syntect::parsing::{SyntaxReference, SyntaxSet, SyntaxSetBuilder};
 
-pub fn config_file() -> PathBuf {
-    std::env::var("SILICON_CONFIG_PATH")
-        .ok()
+static PLAIN_TEXT_SYNTAXES: LazyLock<SyntaxSet> = LazyLock::new(|| {
+    let mut builder = SyntaxSetBuilder::new();
+    builder.add_plain_text_syntax();
+    builder.build()
+});
+
+pub fn config_file() -> Option<PathBuf> {
+    std::env::var_os("SILICON_CONFIG_PATH")
         .map(PathBuf::from)
         .filter(|config_path| config_path.is_file())
-        .unwrap_or_else(|| PROJECT_DIRS.config_dir().join("config"))
+        .or_else(|| silicon::directories::config_dir().map(|dir| dir.join("config")))
+}
+
+fn parse_config_args(content: &str) -> Result<Vec<OsString>, (usize, shell_words::ParseError)> {
+    let mut args = Vec::new();
+    for (idx, line) in content.lines().enumerate() {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let words = shell_words::split(line).map_err(|err| (idx + 1, err))?;
+        args.extend(words.into_iter().map(OsString::from));
+    }
+    Ok(args)
 }
 
 pub fn get_args_from_config_file() -> Vec<OsString> {
-    let args = std::fs::read_to_string(config_file())
-        .ok()
-        .and_then(|content| {
-            content
-                .split('\n')
-                .map(|line| line.trim())
-                .filter(|line| !line.starts_with('#') && !line.is_empty())
-                .map(shell_words::split)
-                .collect::<Result<Vec<_>, _>>()
-                .ok()
-        })
-        .unwrap_or_default();
-    args.iter().flatten().map(OsString::from).collect()
+    let Some(path) = config_file() else {
+        return Vec::new();
+    };
+    let Ok(content) = std::fs::read_to_string(&path) else {
+        return Vec::new();
+    };
+    match parse_config_args(&content) {
+        Ok(args) => args,
+        Err((line, err)) => {
+            eprintln!(
+                "[warning] Failed to parse config file {} (line {}): {}",
+                path.display(),
+                line,
+                err
+            );
+            Vec::new()
+        }
+    }
 }
 
 fn parse_str_color(s: &str) -> Result<Rgba<u8>, Error> {
@@ -666,6 +690,12 @@ fn parse_str_gradient(s: &str) -> Result<CatmullRomGradient, Error> {
         .mode(colorgrad::BlendMode::Oklab)
         .build::<CatmullRomGradient>()
         .map_err(|_| format_err!("Invalid CSS gradient: `{}`", s))
+}
+
+fn parse_gradient_angle(s: &str) -> Result<f32, Error> {
+    let angle = s.parse::<f32>()?;
+    ensure!(angle.is_finite(), "Gradient angle must be finite");
+    Ok(angle)
 }
 
 fn parse_font_str(s: &str) -> Result<FontList, Error> {
@@ -703,6 +733,26 @@ fn parse_line_range(s: &str) -> Result<Vec<u32>, ParseIntError> {
     Ok(result)
 }
 
+fn parse_selection(s: &str) -> Result<RangeInclusive<u32>, Error> {
+    let number = |part: &str| {
+        part.parse::<u32>()
+            .ok()
+            .filter(|&n| n > 0 && part.bytes().all(|b| b.is_ascii_digit()))
+            .context("Expected a positive line number or a range like 1-3, 1- or -3")
+    };
+    let (start, end) = match s.split_once('-') {
+        None => {
+            let n = number(s)?;
+            (n, n)
+        }
+        Some(("", end)) => (1, number(end)?),
+        Some((start, "")) => (number(start)?, u32::MAX),
+        Some((start, end)) => (number(start)?, number(end)?),
+    };
+    ensure!(start <= end, "Start line {start} exceeds end line {end}");
+    Ok(start..=end)
+}
+
 // https://github.com/TeXitoi/structopt/blob/master/CHANGELOG.md#support-optional-vectors-of-arguments-for-distinguishing-between--o-1-2--o-and-no-option-provided-at-all-by-sphynx-180
 type FontList = Vec<(String, f32)>;
 type Lines = Vec<u32>;
@@ -735,8 +785,13 @@ pub struct Config {
     )]
     pub gradient: Option<CatmullRomGradient>,
 
-    /// Gradient angle (in degrees)
-    #[structopt(long, value_name = "ANGLE", default_value = "45")]
+    /// Gradient angle in degrees clockwise (0° left to right, 90° top to bottom)
+    #[structopt(
+        long,
+        value_name = "ANGLE",
+        default_value = "45",
+        parse(try_from_str = parse_gradient_angle)
+    )]
     pub gradient_angle: f32,
 
     /// Show the path of silicon config file
@@ -755,7 +810,7 @@ pub struct Config {
     #[structopt(long, short, value_name = "FONT", parse(try_from_str = parse_font_str))]
     pub font: Option<FontList>,
 
-    /// Lines to highlight. eg. '1-3;4'
+    /// Source lines to highlight, e.g. '1-3;4'. Unaffected by --line-offset.
     #[structopt(long, value_name = "LINES", parse(try_from_str = parse_line_range))]
     pub highlight_lines: Option<Lines>,
 
@@ -771,9 +826,9 @@ pub struct Config {
     #[structopt(long, value_name = "PAD", default_value = "25")]
     pub code_pad_right: u32,
 
-    /// Line number offset
-    #[structopt(long, value_name = "OFFSET", default_value = "1")]
-    pub line_offset: u32,
+    /// First displayed line number (defaults to the first selected line or 1)
+    #[structopt(long, value_name = "OFFSET")]
+    pub line_offset: Option<u32>,
 
     /// List all themes.
     #[structopt(long)]
@@ -816,6 +871,15 @@ pub struct Config {
     #[structopt(long, value_name = "PAD", default_value = "100")]
     pub pad_vert: u32,
 
+    /// Select source lines (1-based, inclusive) with N, START-END, START- or -END
+    #[structopt(
+        long,
+        value_name = "RANGE",
+        allow_hyphen_values = true,
+        parse(try_from_str = parse_selection)
+    )]
+    pub select_lines: Option<RangeInclusive<u32>>,
+
     /// Color of shadow
     #[structopt(
         long,
@@ -841,6 +905,10 @@ pub struct Config {
     #[structopt(long, value_name = "WIDTH", default_value = "4")]
     pub tab_width: u8,
 
+    /// Wrap long lines at this many columns (0 disables wrapping).
+    #[structopt(long, value_name = "COLUMNS")]
+    pub wrap_width: Option<u32>,
+
     /// The syntax highlight theme. It can be a theme name or path to a .tmTheme file.
     #[structopt(long, value_name = "THEME", default_value = "Dracula")]
     pub theme: String,
@@ -848,6 +916,10 @@ pub struct Config {
     /// Copy the output image to clipboard.
     #[structopt(short = "c", long)]
     pub to_clipboard: bool,
+
+    /// Remove common indentation from the displayed lines
+    #[structopt(long)]
+    pub trim_indent: bool,
     // Draw a custom text on the bottom right corner
     // #[structopt(long)]
     // watermark: Option<String>,
@@ -856,69 +928,7 @@ pub struct Config {
     pub build_cache: Option<Option<PathBuf>>,
 }
 
-fn resolve_syntax<'a>(
-    ps: &'a SyntaxSet,
-    language: Option<&str>,
-    path: Option<&Path>,
-    code: &str,
-) -> Result<(&'a SyntaxReference, bool), Error> {
-    let syntax = match language {
-        Some(language) => ps.find_syntax_by_token(language),
-        None => {
-            // Follow syntect's filename, extension, first-line order without reopening the file.
-            let by_extension = |name: &OsStr| ps.find_syntax_by_extension(name.to_str()?);
-            path.and_then(Path::file_name)
-                .and_then(by_extension)
-                .or_else(|| path.and_then(Path::extension).and_then(by_extension))
-                .or_else(|| ps.find_syntax_by_first_line(code.lines().next().unwrap_or_default()))
-        }
-    };
-    if let Some(syntax) = syntax {
-        return Ok((syntax, false));
-    }
-
-    if let Some(language) = language {
-        ensure!(
-            matches!(
-                language.to_ascii_lowercase().as_str(),
-                "txt" | "text" | "plaintext" | "plain" | "plain text"
-            ),
-            "Unsupported language: {}",
-            language
-        );
-    }
-    let plain_text = ps.find_syntax_by_name("Plain Text").with_context(|| {
-        format!(
-            "Plain Text syntax missing. Move {} aside before rebuilding the cache.",
-            PROJECT_DIRS.cache_dir().join("syntaxes.bin").display()
-        )
-    })?;
-    Ok((plain_text, language.is_none()))
-}
-
-impl Config {
-    pub fn get_source_code<'a>(
-        &self,
-        ps: &'a SyntaxSet,
-    ) -> Result<(&'a SyntaxReference, String), Error> {
-        let (code, path) = if self.from_clipboard {
-            let mut ctx =
-                Clipboard::new().map_err(|e| format_err!("failed to access clipboard: {}", e))?;
-            let code = ctx
-                .get_text()
-                .map_err(|e| format_err!("failed to access clipboard: {}", e))?;
-            (code, None)
-        } else if let Some(path) = self.file.as_deref() {
-            (std::fs::read_to_string(path)?, Some(path))
-        } else {
-            let mut code = String::new();
-            stdin().read_to_string(&mut code)?;
-            (code, None)
-        };
-
-        let (syntax, fell_back) = resolve_syntax(ps, self.language.as_deref(), path, &code)?;
-        if fell_back {
-            eprintln!("[warning] Failed to detect the languag
+fn resolve_syn
 ```
 
 ### Core Architecture Module: `src/bin/silicon/main.rs`
@@ -927,26 +937,22 @@ impl Config {
 extern crate anyhow;
 
 use anyhow::Error;
-use image::{DynamicImage, RgbaImage};
+use image::{DynamicImage, ImageFormat, RgbaImage};
 use std::env;
 use std::fmt::Display;
-use std::io::{self, Write};
+use std::io::{self, Cursor, Write};
+use std::path::Path;
 use std::process::ExitCode;
 use structopt::StructOpt;
 use syntect::easy::HighlightLines;
-use syntect::util::LinesWithEndings;
 
 #[cfg(target_os = "linux")]
-use {
-    image::ImageFormat,
-    std::io::Cursor,
-    std::process::{Command, Stdio},
-};
+use std::process::{Command, Stdio};
 
 mod config;
+mod snippet;
 use crate::config::{config_file, get_args_from_config_file, Config};
 use silicon::assets::HighlightingAssets;
-use silicon::directories::PROJECT_DIRS;
 
 #[cfg(target_os = "linux")]
 pub fn dump_image_to_clipboard(image: RgbaImage) -> Result<(), Error> {
@@ -1029,6 +1035,32 @@ fn print_lines(lines: impl IntoIterator<Item = impl Display>) -> Result<(), Erro
     Ok(())
 }
 
+fn load_highlighting_assets() -> HighlightingAssets {
+    match HighlightingAssets::from_dump_file() {
+        Ok(assets) => assets,
+        Err(err) => {
+            let has_cache = silicon::directories::cache_dir().is_some_and(|dir| {
+                dir.join("syntaxes.bin").exists() || dir.join("themes.bin").exists()
+            });
+            if has_cache {
+                eprintln!(
+                    "[warning] {}. Falling back to built-in syntaxes and themes.",
+                    err
+                );
+            }
+            HighlightingAssets::from_bundled()
+        }
+    }
+}
+
+fn save_image(image: RgbaImage, path: &Path) -> Result<(), Error> {
+    let format = ImageFormat::from_path(path)?;
+    let mut encoded = Cursor::new(Vec::new());
+    DynamicImage::ImageRgba8(image).write_to(&mut encoded, format)?;
+    std::fs::write(path, encoded.into_inner())?;
+    Ok(())
+}
+
 fn run() -> Result<(), Error> {
     let mut args = get_args_from_config_file();
     let mut args_cli = std::env::args_os();
@@ -1037,40 +1069,65 @@ fn run() -> Result<(), Error> {
     let config: Config = Config::from_iter(args);
 
     if let Some(output_dir) = config.build_cache {
-        let config_dir = PROJECT_DIRS.config_dir();
+        let config_dir = silicon::directories::config_dir();
         let cwd = env::current_dir()?;
         let mut ha = HighlightingAssets::from_bundled();
-        ha.add_from_folder(config_dir)?;
-        let same_dir = match (cwd.canonicalize(), config_dir.canonicalize()) {
-            (Ok(cwd), Ok(config_dir)) => cwd == config_dir,
-            _ => cwd == config_dir,
-        };
+        if let Some(config_dir) = config_dir.as_deref() {
+            ha.add_from_folder(config_dir)?;
+        }
+        let same_dir = config_dir.as_deref().is_some_and(|config_dir| {
+            match (cwd.canonicalize(), config_dir.canonicalize()) {
+                (Ok(cwd), Ok(config_dir)) => cwd == config_dir,
+                _ => cwd == config_dir,
+            }
+        });
         if !same_dir {
             ha.add_from_folder(cwd)?;
         }
-        let output_dir = output_dir.as_deref().unwrap_or(PROJECT_DIRS.cache_dir());
-        std::fs::create_dir_all(output_dir)?;
-        return ha.dump_to_file(output_dir);
+        let output_dir = match output_dir {
+            Some(dir) => dir,
+            None => silicon::directories::cache_dir()
+                .ok_or_else(|| format_err!("Could not determine cache directory"))?,
+        };
+        std::fs::create_dir_all(&output_dir).map_err(|e| {
+            format_err!(
+                "Failed to create cache directory {}: {}",
+                output_dir.display(),
+                e
+            )
+        })?;
+        return ha.dump_to_file(&output_dir);
     }
 
-    let ha = HighlightingAssets::new();
+    if config.list_fonts {
+        return print_lines(silicon::font::FontCollection::families());
+    } else if config.config_file {
+        let path =
+            config_file().ok_or_else(|| format_err!("Could not determine config file path"))?;
+        return print_lines([path.display()]);
+    }
+
+    let ha = load_highlighting_assets();
     let (ps, ts) = (ha.syntax_set, ha.theme_set);
     if config.list_themes {
         return print_lines(ts.themes.keys());
-    } else if config.list_fonts {
-        return print_lines(silicon::font::FontCollection::families());
-    } else if config.config_file {
-        return print_lines([config_file().display()]);
     }
 
-    let (syntax, code) = config.get_source_code(&ps)?;
+    let (syntax, syntax_set, code) = config.get_source_code(&ps)?;
 
     let theme = config.theme(&ts)?;
 
-    let mut h = HighlightLines::new(syntax, &theme);
-    let highlight = LinesWithEndings::from(&code)
-        .map(|line| h.highlight_line(line, &ps))
-        .collect::<Result<Vec<_>, _>>()?;
+    let mut highlight = snippet::highlight(
+        &code,
+        HighlightLines::new(syntax, &theme),
+        syntax_set,
+        config.select_lines.as_ref(),
+    )?;
+    let tab;
+    if config.trim_indent {
+        tab = " ".repeat(config.tab_width.into());
+        snippet::trim_indent(&mut highlight, &tab);
+    }
 
     let mut formatter = config.get_formatter()?;
 
@@ -1079,10 +1136,8 @@ fn run() -> Result<(), Error> {
     if config.to_clipboard {
         dump_image_to_clipboard(image)?;
     } else {
-        let image = DynamicImage::ImageRgba8(image);
         let path = config.get_expanded_output().unwrap();
-        image
-            .save(&path)
+        save_image(image, &path)
             .map_err(|e| format_err!("Failed to save image to {}: {}", path.display(), e))?;
     }
 
@@ -1097,6 +1152,144 @@ fn main() -> ExitCode {
         return ExitCode::FAILURE;
     }
     ExitCode::SUCCESS
+}
+
+```
+
+### Core Architecture Module: `src/bin/silicon/snippet.rs`
+```
+use anyhow::Error;
+use std::ops::RangeInclusive;
+use syntect::easy::HighlightLines;
+use syntect::highlighting::Style;
+use syntect::parsing::SyntaxSet;
+use syntect::util::LinesWithEndings;
+
+type Line<'a> = Vec<(Style, &'a str)>;
+
+pub fn highlight<'a>(
+    code: &'a str,
+    mut highlighter: HighlightLines<'_>,
+    syntaxes: &SyntaxSet,
+    selection: Option<&RangeInclusive<u32>>,
+) -> Result<Vec<Line<'a>>, Error> {
+    let start = selection.map_or(1, |r| *r.start() as usize);
+    let end = selection.map_or(usize::MAX, |r| *r.end() as usize);
+    let mut lines = Vec::new();
+    for (i, line) in LinesWithEndings::from(code).take(end).enumerate() {
+        // Earlier lines may open a multiline string or comment.
+        let tokens = highlighter.highlight_line(line, syntaxes)?;
+        if i + 1 >= start {
+            lines.push(tokens);
+        }
+    }
+    ensure!(
+        selection.is_none() || !lines.is_empty(),
+        "--select-lines: start line {} is past the end of the input",
+        start
+    );
+    Ok(lines)
+}
+
+fn indentation(line: &Line<'_>, tab_width: usize) -> Option<usize> {
+    let mut columns = 0;
+    for byte in line.iter().flat_map(|(_, text)| text.bytes()) {
+        match byte {
+            b' ' => columns += 1,
+            b'\t' => columns += tab_width,
+            b'\r' | b'\n' => (),
+            _ => return Some(columns),
+        }
+    }
+    None
+}
+
+pub fn trim_indent<'a>(lines: &mut [Line<'a>], tab: &'a str) {
+    let Some(common) = lines.iter().filter_map(|l| indentation(l, tab.len())).min() else {
+        return;
+    };
+    for line in lines {
+        trim_line(line, common, tab);
+    }
+}
+
+fn trim_line<'a>(line: &mut Line<'a>, mut remaining: usize, tab: &'a str) {
+    for (i, (style, text)) in line.iter_mut().enumerate() {
+        while remaining > 0 && !text.is_empty() {
+            let width = match text.as_bytes()[0] {
+                b' ' => 1,
+                b'\t' => tab.len(),
+                _ => return,
+            };
+            *text = &text[1..];
+            if width > remaining {
+                // A cut through a tab leaves spaces in the tab's original style.
+                let spaces = (*style, &tab[remaining..]);
+                line.insert(i, spaces);
+                return;
+            }
+            remaining -= width;
+        }
+        if remaining == 0 {
+            return;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use silicon::assets::HighlightingAssets;
+    use syntect::highlighting::FontStyle;
+
+    #[test]
+    fn selected_lines_keep_multiline_comment_styles() {
+        let assets = HighlightingAssets::from_bundled();
+        let ps = &assets.syntax_set;
+        let rust = ps.find_syntax_by_token("rs").unwrap();
+        let highlighter = || HighlightLines::new(rust, &assets.theme_set.themes["Dracula"]);
+        let code = "/*\nlet x = 1;\n*/\nlet x = 1;\n";
+        let full = highlight(code, highlighter(), ps, None).unwrap();
+        let selected = highlight(code, highlighter(), ps, Some(&(2..=3))).unwrap();
+        assert_eq!(selected, full[1..3]);
+        assert_ne!(selected[0], full[3]);
+    }
+
+    #[test]
+    fn trim_across_styles_and_split_tabs() {
+        let plain = Style::default();
+        let bold = Style {
+            font_style: FontStyle::BOLD,
+            ..plain
+        };
+        let mut lines = [
+            vec![(plain, "  a\r\n")],
+            vec![(plain, " "), (plain, ""), (bold, "\t"), (plain, "b\r\n")],
+            vec![(plain, " \r\n")],
+            vec![],
+        ];
+        trim_indent(&mut lines, "    ");
+        assert_eq!(lines[0], [(plain, "a\r\n")]);
+        lines[1].retain(|(_, text)| !text.is_empty());
+        assert_eq!(lines[1], [(bold, "   "), (plain, "b\r\n")]);
+        assert_eq!(lines[2], [(plain, "\r\n")]);
+        assert!(lines[3].is_empty());
+    }
+
+    #[test]
+    fn trim_only_ascii_indentation() {
+        let style = Style::default();
+        for (tab, input, expected) in [
+            ("    ", ["\ta", "\t\tb"], ["a", "\tb"]),
+            ("", ["\t a", "  b"], ["a", " b"]),
+            ("    ", ["  \u{a0}a", "   b"], ["\u{a0}a", " b"]),
+            ("    ", [" \r\n", "\t\n"], [" \r\n", "\t\n"]),
+        ] {
+            let mut lines = input.map(|s| vec![(style, s)]);
+            trim_indent(&mut lines, tab);
+            assert_eq!(lines, expected.map(|s| vec![(style, s)]));
+        }
+    }
 }
 
 ```
@@ -1414,7 +1607,6 @@ fn box_blur_horz(
 ```
 use lazy_static::lazy_static;
 use std::env;
-use std::fs::create_dir_all;
 use std::path::{Path, PathBuf};
 
 pub struct SiliconProjectDirs {
@@ -1424,45 +1616,10 @@ pub struct SiliconProjectDirs {
 
 impl SiliconProjectDirs {
     fn new() -> Option<Self> {
-        let cache_dir = Self::get_cache_dir()?;
-
-        #[cfg(target_os = "macos")]
-        let config_dir_op = env::var_os("XDG_CONFIG_HOME")
-            .map(PathBuf::from)
-            .filter(|p| p.is_absolute())
-            .or_else(|| dirs::home_dir().map(|d| d.join(".config")));
-
-        #[cfg(not(target_os = "macos"))]
-        let config_dir_op = dirs::config_dir();
-
-        let config_dir = config_dir_op.map(|d| d.join("silicon"))?;
-
-        create_dir_all(&config_dir).expect("cannot create config dir");
-        create_dir_all(&cache_dir).expect("cannot create cache dir");
-
         Some(Self {
-            cache_dir,
-            config_dir,
+            cache_dir: cache_dir()?,
+            config_dir: config_dir()?,
         })
-    }
-
-    fn get_cache_dir() -> Option<PathBuf> {
-        // on all OS prefer SILICON_CACHE_PATH if set
-        let cache_dir_op = env::var_os("SILICON_CACHE_PATH").map(PathBuf::from);
-        if cache_dir_op.is_some() {
-            return cache_dir_op;
-        }
-
-        #[cfg(target_os = "macos")]
-        let cache_dir_op = env::var_os("XDG_CACHE_HOME")
-            .map(PathBuf::from)
-            .filter(|p| p.is_absolute())
-            .or_else(|| dirs::home_dir().map(|d| d.join(".cache")));
-
-        #[cfg(not(target_os = "macos"))]
-        let cache_dir_op = dirs::cache_dir();
-
-        cache_dir_op.map(|d| d.join("silicon"))
     }
 
     pub fn cache_dir(&self) -> &Path {
@@ -1472,6 +1629,38 @@ impl SiliconProjectDirs {
     pub fn config_dir(&self) -> &Path {
         &self.config_dir
     }
+}
+
+pub fn config_dir() -> Option<PathBuf> {
+    #[cfg(target_os = "macos")]
+    let config_dir_op = env::var_os("XDG_CONFIG_HOME")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+        .or_else(|| dirs::home_dir().map(|d| d.join(".config")));
+
+    #[cfg(not(target_os = "macos"))]
+    let config_dir_op = dirs::config_dir();
+
+    config_dir_op.map(|d| d.join("silicon"))
+}
+
+pub fn cache_dir() -> Option<PathBuf> {
+    // on all OS prefer SILICON_CACHE_PATH if set
+    let cache_dir_op = env::var_os("SILICON_CACHE_PATH").map(PathBuf::from);
+    if cache_dir_op.is_some() {
+        return cache_dir_op;
+    }
+
+    #[cfg(target_os = "macos")]
+    let cache_dir_op = env::var_os("XDG_CACHE_HOME")
+        .map(PathBuf::from)
+        .filter(|p| p.is_absolute())
+        .or_else(|| dirs::home_dir().map(|d| d.join(".cache")));
+
+    #[cfg(not(target_os = "macos"))]
+    let cache_dir_op = dirs::cache_dir();
+
+    cache_dir_op.map(|d| d.join("silicon"))
 }
 
 lazy_static! {
@@ -1537,315 +1726,20 @@ impl From<ParseIntError> for ParseColorError {
 
 ```
 
-### Core Architecture Module: `src/font.rs`
-```
-//! Ordered font families for syntax-highlighted code.
-//!
-//! ```
-//! use silicon::font::FontCollection;
-//!
-//! let fonts = FontCollection::new(&[("hack", 24.0)])?;
-//! assert!(FontCollection::families().contains("Hack"));
-//! # Ok::<_, silicon::error::FontError>(())
-//! ```
-use crate::error::FontError;
-use cosmic_text::{
-    fontdb::{self, Database, Query},
-    Attrs, AttrsList, Color, Family, Font, FontSystem, Hinting, LayoutLine, Metrics, ShapeLine,
-    Shaping, Style, SwashCache, Weight, Wrap,
-};
-use std::collections::{BTreeSet, HashMap, HashSet};
-use std::sync::{Arc, LazyLock};
-use swash::proxy::CharmapProxy;
-use syntect::highlighting::{FontStyle, Style as Token};
-use unicode_properties::{EmojiStatus, UnicodeEmoji};
-use unicode_segmentation::UnicodeSegmentation;
-
-#[cfg(feature = "colrv1")]
-mod colrv1;
-mod render;
-
-static SYSTEM_FONTS: LazyLock<Database> = LazyLock::new(|| {
-    let mut db = Database::new();
-    db.load_system_fonts();
-    db
-});
-
-static HACK: LazyLock<Database> = LazyLock::new(|| {
-    let mut db = Database::new();
-    for bytes in [
-        include_bytes!("../assets/fonts/Hack-Regular.ttf").as_slice(),
-        include_bytes!("../assets/fonts/Hack-Italic.ttf"),
-        include_bytes!("../assets/fonts/Hack-Bold.ttf"),
-        include_bytes!("../assets/fonts/Hack-BoldItalic.ttf"),
-    ] {
-        db.load_font_source(fontdb::Source::Binary(Arc::new(bytes)));
-    }
-    db
-});
-
-struct Face {
-    name: String,
-    font: Arc<Font>,
-    map: CharmapProxy,
-    weight: Weight,
-    style: Style,
-    size: f32,
-    presentation: Presentation,
-}
-
-impl Face {
-    fn load(system: &mut FontSystem, id: fontdb::ID, weight: Weight, size: f32) -> Option<Self> {
-        let font = system.get_font(id, weight)?;
-        let face = system.db().face(id)?;
-        let data = font.as_swash();
-        // Cosmic only considers exact weights (or a supported variable instance)
-        // for a named family. Use the closest static face before trying another family.
-        let weight = match data.variations().find_by_tag(u32::from_be_bytes(*b"wght")) {
-            Some(axis) if axis.min_value() <= axis.max_value() => {
-                Weight(f32::from(weight.0).clamp(axis.min_value(), axis.max_value()) as u16)
-            }
-            _ => face.weight,
-        };
-        Some(Self {
-            name: face.families.first()?.0.clone(),
-            map: data.charmap().proxy(),
-            presentation: presentation_of(data),
-            font,
-            weight,
-            style: face.style,
-            size,
-        })
-    }
-
-    fn covers(&self, cluster: &str) -> bool {
-        covers(self.map.materialize(&self.font.as_swash()), cluster)
-    }
-
-    fn attrs(&self, token: Token) -> Attrs<'_> {
-        let c = token.foreground;
-        Attrs::new()
-            .family(Family::Name(&self.name))
-            .weight(self.weight)
-            .style(self.style)
-            .metrics(Metrics::new(self.size, self.size))
-            .color(Color::rgba(c.r, c.g, c.b, c.a))
-            .metadata(token.font_style.contains(FontStyle::UNDERLINE) as usize)
-    }
-}
-
-fn covers(map: swash::Charmap<'_>, cluster: &str) -> bool {
-    cluster.chars().all(|c| {
-        // Join controls, variation selectors and tag characters need no standalone glyph.
-        matches!(c,
-            '\u{200c}' | '\u{200d}' | '\u{fe00}'..='\u{fe0f}'
-            | '\u{e0020}'..='\u{e007f}' | '\u{e0100}'..='\u{e01ef}'
-        ) || map.map(c) != 0
-    })
-}
-
-fn presentation_of(font: swash::FontRef<'_>) -> Presentation {
-    if [*b"COLR", *b"CBDT", *b"sbix"]
-        .iter()
-        .any(|tag| font.table(u32::from_be_bytes(*tag)).is_some())
-    {
-        Presentation::Emoji
-    } else {
-        Presentation::Text
-    }
-}
-
-#[derive(Clone, Copy, PartialEq)]
-enum Presentation {
-    Text,
-    Emoji,
-}
-
-fn presentation(cluster: &str) -> Option<Presentation> {
-    use EmojiStatus::*;
-    if cluster.is_ascii() {
-        return None;
-    }
-    if cluster.contains('\u{fe0e}') {
-        return Some(Presentation::Text);
-    }
-    let emoji = cluster.chars().any(|c| {
-        c == '\u{fe0f}'
-            || matches!(
-                c.emoji_status(),
-                EmojiPresentation
-                    | EmojiPresentationAndModifierBase
-                    | EmojiPresentationAndEmojiComponent
-                    | EmojiPresentationAndModifierAndEmojiComponent
-            )
-    }) || (cluster.contains('\u{200d}') && cluster.chars().any(|c| c.is_emoji_char()));
-    emoji.then_some(Presentation::Emoji)
-}
-
-fn presentation_fallback(
-    db: &Database,
-    cluster: &str,
-    preference: Presentation,
-) -> Option<fontdb::ID> {
-    // Prefer families with complete flag sequences over fonts that only map
-    // individual regional indicators. Still accept other installed color fonts.
-    let preferred: &[&str] = if preference == Presentation::Emoji {
-        &[
-            "Noto Color Emoji",
-            "Apple Color Emoji",
-            "Blobmoji",
-            "Segoe UI Emoji",
-        ]
-    } else {
-        &[]
-    };
-    let candidates = preferred.iter().filter_map(|name| {
-        db.query(&Query {
-            families: &[Family::Name(name)],
-            ..Query::default()
-        })
-    });
-    let regular =
-        |face: &&fontdb::FaceInfo| face.weight == Weight::NORMAL && face.style == Style::Normal;
-    let faces = db
-        .faces()
-        .filter(regular)
-        .chain(db.faces().filter(|face| !regular(face)));
-    candidates.chain(faces.map(|face| face.id)).find(|&id| {
-        db.with_face_data(id, |data, index| {
-            swash::FontRef::from_index(data, index as usize).is_some_and(|font| {
-                presentation_of(font) == preference && covers(font.charmap(), cluster)
-            })
-        }) == Some(true)
-    })
-}
-
-/// A font list in priority order, with per-family sizes in pixels.
-pub struct FontCollection {
-    system: FontSystem,
-    faces: HashMap<(Weight, Style), Vec<Face>>,
-    size: f32,
-    fallback: Option<&'static LazyLock<Database>>,
-    presentations: HashMap<String, Option<Face>>,
-    cache: SwashCache,
-    #[cfg(feature = "colrv1")]
-    colr: colrv1::Cache,
-}
-
-impl Default for FontCollection {
-    fn default() -> Self {
-        Self::new(&[("Hack", 26.0)]).expect("bundled Hack font")
-    }
-}
-
-impl FontCollection {
-    /// List installed family names, including the bundled Hack family.
-    pub fn families() -> BTreeSet<String> {
-        SYSTEM_FONTS
-            .faces()
-            .flat_map(|face| face.families.iter().map(|(name, _)| name.clone()))
-            .chain(["Hack".to_owned()])
-            .collect()
-    }
-
-    /// Match families case-insensitively. Unavailable families are skipped with
-    /// a warning. An empty list, invalid size or no usable family is an error.
-    pub fn new<S: AsRef<str>>(fonts: &[(S, f32)]) -> Result<Self, FontError> {
-        Self::from_database(&SYSTEM_FONTS, fonts)
-    }
-
-    fn from_database<S: AsRef<str>>(
-        catalog: &'static LazyLock<Database>,
-        fonts: &[(S, f32)],
-    ) -> Result<Self, FontError> {
-        if fonts.is_empty() {
-            return Err(FontError::EmptyList);
-        }
-        let mut db = HACK.clone();
-        // Keep Cosmic's matching database small until a cluster needs system fallback.
-        let mut families = Vec::new();
-        for (name, size) in fonts {
-            let name = name.as_ref().trim();
-            if !size.is_finite() || *size <= 0.0 {
-                return Err(FontError::InvalidSize {
-                    family: name.to_owned(),
-                    size: *size,
-                });
-            }
-            let lower = name.to_lowercase();
-            let matches = |face: &fontdb::FaceInfo| {
-                face.families.iter().any(|(n, _)| n.to_lowercase() == lower)
-            };
-            if !db.faces().any(matches) {
-                for face in catalog.faces().filter(|face| matches(face)) {
-                    db.push_face_info(face.clone());
-                }
-            }
-            let family = db
-                .faces()
-                .flat_map(|face| &face.families)
-                .find(|(n, _)| n.to_lowercase() == lower)
-                .map(|(name, _)| name.clone());
-            families.push((family.unwrap_or_else(|| name.to_owned()), *size));
-        }
-        let locale = sys_locale::get_locale().unwrap_or_else(|| "en-US".into());
-        let mut system = FontSystem::new_with_locale_and_db(locale, db);
-        let mut faces = HashMap::<_, Vec<Face>>::new();
-        let mut primary = None;
-        for (name, size) in families {
-            let query = Query {
-                families: &[Family::Name(&name)],
-                ..Query::default()
-            };
-            let regular = system.db().query(&query);
-            let Some(regular) = regular.filter(|id| system.get_font(*id, Weight::NORMAL).is_some())
-            else {
-                eprintln!("[warning] Could not load font family '{name}', skipping it");
-                continue;
-            };
-            primary.get_or_insert(size);
-            for weight in [Weight::NORMAL, Weight::BOLD] {
-                for style in [Style::Normal, Style::Italic] {
-                    let best = system.db().query(&Query {
-                        weight,
-                        style,
-                        ..query
-                    });
-                    let candidates = faces.entry((weight, style)).or_default();
-                    for id in best
-                        .filter(|&id| id != regular)
-                        .into_iter()
-                        .chain([regular])
-                    {
-                        if let Some(face) = Face::load(&mut system, id, weight, size) {
-                            candidates.push(face);
-                        }
-                    }
-                }
-            }
-        }
-        Ok(Self {
-            system,
-            faces,
-            size: primary.ok_or(FontError::NoUsableFonts)?,
-            fallback: Some(catalog),
-         
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #296** (2027-01-01): **Font family is not resolved**
+  *Symptoms*: # Summary Silicon v0.6.0 seems to be unable to resolve "monospace" font (at least in some environment), and fails as "None of the requested fonts could be loaded".  # How to reproduce  ``` $ silicon --version silicon 0.6.0 $ silicon Cargo.toml -o a.png -f monospace [warning] Could not load font family 'monospace', skipping it [error] None of the requested fonts could be loaded $ echo $? 1 $ ```  # Expected result  "monospace" font family should be resolved to some concrete font(s). Silicon v0.5.3 does this.  ``` # For v0.5.3 tag $ cargo update && cargo build ... $ target/debug/silicon --version silicon 0.5.2 $ target/debug/silicon Cargo.toml -o a.png -f monospace $ ```  # Additional info  ## Config  This issue also happens if `-f monospace` is specified at `~/.config/silicon/config`, not only by CLI options.  ## Workaround  The error can be avoided by specifying a concrete font by `-f`. It looks like the fallback also works as expected. For example, Japanese glyphs and colored Emojis are rendered when specifying fonts without such glyphs (like `Inconsolata`).  ## My fontconfig  ~/.config/fontconfig/fonts.conf ```xml <?xml version="1.0"?> <!DOCTYPE fontconfig SYSTEM "fonts.dtd">  <fontconfig> 	<include ignore_missing="yes">conf.d</include> 	<cachedir>~/.cache/fontconfig/</cachedir> </fontconfig> ```  ~/.config/fontconfig/20-monospace.conf ```xml <?xml version="1.0"?> <!DOCTYPE fontconfig SYSTEM "fonts.dtd">  <fontconfig> 	<match target="pattern"> 		<test qual="any" name="famil
+
 - **Issue #104** (2020-11-03): **Changing the font results in a blank window.**
   *Symptoms*: I know that it successfullly chooses the font, because inputting an invalid font errors it out stating as such. It successfullly makes the image, however it is as the title states.  Command used: `silicon projects/github/rsmpc/src/commands/stats.rs -o a/a.png --font "Misc Fixed"`  ![image generated](https://i.imgur.com/FjfCeJk.png)
   **Post-Mortem & Fix Analysis**:
   > I got an idea, could the issue be that `Misc Fixed` is a bitmap font? @Aloxaf 
   > It seems like it: https://github.com/servo/font-kit/issues/127
-
-- **Issue #38** (2019-09-06): **`--output=~/` does not expand**
-  *Symptoms*: `--output=~/` does not seem to expand ```bash $ echo foo | silicon --language=python --output /Users/Klas/Desktop/foo.png $ echo foo | silicon --language=python --output=/Users/Klas/Desktop/foo.png $ echo foo | silicon --language=python --output ~/Desktop/foo.png $ echo foo | silicon --language=python --output=~/Desktop/foo.png [error] Failed to save image to ~/Desktop/foo.png: No such file or directory (os error 2) ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1862,453 +1756,1321 @@ impl FontCollection {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a66be54f` (2024-09-26)
-**Commit Message**: fix: update time-rs crate (#254)
+### Incident Patch 1: `9fe9154e` (2027-01-01)
+**Commit Message**: fix: improve light-theme highlights, cache fallback, and CLI error handling (#299)
 
-[Rust 1.80.0 broke `time-rs` <0.3.35][1]. We have it locked to v0.3.34
-which is affected.
+* fix(formatter): adapt highlight line color to light and dark themes
 
-Running `cargo update time` fixes this issue.
+* fix(utils): return error instead of panicking on empty color strings
 
-[1]: https://github.com/rust-lang/rust/issues/127343
+* fix(dirs): avoid creating config and cache directories on read paths
 
-**File**: `Cargo.lock` (modified, +4/-4)
+* fix(assets): fall back to bundled assets when cache is outdated
+
+* fix(cli): warn on malformed config/cache and encode images before writing
+
+* test(cli): add CLI regression tests for daily experience fixes
+
+* docs(changelog): document daily experience and safety fixes
+
+* test(cli): tolerate BrokenPipe when writing stdin to failing commands
+
+* docs(changelog): link PR #299
+
+* test(cli): simplify highlight assertion and use shell_words for static flags
+
+* fix(cache): preserve custom assets when built-ins are missing
+
+* fix(cache): limit legacy fallback to plain-text rendering
+
+**File**: `CHANGELOG.md` (modified, +13/-0)
 ```diff
-@@ -1499,9 +1499,9 @@ dependencies = [
+@@ -12,6 +12,19 @@ links and use that version's entries for the GitHub release notes. -->
+   `fantasy`) now resolve properly instead of failing to load, honoring
+   Fontconfig rules via `fc-match` on Unix systems with a pure-Rust fallback.
+   ([#297](https://github.com/Aloxaf/silicon/pull/297))
++- `--highlight-lines` now darkens the highlight on light themes such as `GitHub`
++  instead of saturating to white. ([#299](https://github.com/Aloxaf/silicon/pull/299))
++- Plain-text rendering works with older caches that lack a plain-text syntax,
++  while preserving cached custom syntaxes and themes. ([#299](https://github.com/Aloxaf/silicon/pull/299))
++- Saving to an unsupported image format no longer truncates an existing output
++  file, and write errors are no longer silently ignored when saving images. ([#299](https://github.com/Aloxaf/silicon/pull/299))
++- Empty color values (such as `--background ""`) now return an error instead of
++  panicking. ([#299](https://github.com/Aloxaf/silicon/pull/299))
++- Malformed config files now print a warning to stderr instead of being
++  silently ignored. ([#299](https://github.com/Aloxaf/silicon/pull/299))
++- Read-only or unavailable `HOME` environments no longer panic on read-only
++  commands or rendering; cache directories are only created when running
++  `--build-cache`. ([#299](https://github.com/Aloxaf/silicon/pull/299))
  
- [[package]]
- name = "time"
--version = "0.3.34"
-+version = "0.3.36"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
-+checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
- dependencies = [
-  "deranged",
-  "itoa",
-@@ -1520,9 +1520,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+ ## [0.6.0](https://github.com/Aloxaf/silicon/releases/tag/v0.6.0) - 2026-12-31
  
- [[package]]
- name = "time-macros"
--version = "0.2.17"
-+version = "0.2.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
-+checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
- dependencies = [
-  "num-conv",
-  "time-core",
 ```
 
----
-
-### Incident Patch 2: `2d08feb0` (2026-12-31)
-**Commit Message**: fix(cli): allow CLI options to override config file values (#286)
-
-Enable clap's AppSettings::AllArgsOverrideSelf so options passed on the command line override earlier values loaded from the config file instead of failing with duplicate-argument errors.
-
-Fixes #250
-Supersedes #264
-
-**File**: `src/bin/silicon/config.rs` (modified, +35/-2)
+**File**: `src/assets.rs` (modified, +8/-5)
 ```diff
-@@ -11,7 +11,7 @@ use std::fs::File;
+@@ -1,7 +1,7 @@
+ use std::path::Path;
+ 
+-use crate::directories::PROJECT_DIRS;
+-use anyhow::Result;
++use crate::directories;
++use anyhow::{anyhow, Result};
+ use syntect::dumps;
+ use syntect::highlighting::ThemeSet;
+ use syntect::parsing::SyntaxSet;
+@@ -34,10 +34,13 @@ impl HighlightingAssets {
+     }
+ 
+     pub fn from_dump_file() -> Result<Self> {
+-        let cache_dir = PROJECT_DIRS.cache_dir();
++        let cache_dir = directories::cache_dir()
++            .ok_or_else(|| anyhow!("Could not determine cache directory"))?;
++        let syntax_set = dumps::from_dump_file(cache_dir.join("syntaxes.bin"))?;
++        let theme_set = dumps::from_dump_file(cache_dir.join("themes.bin"))?;
+         Ok(Self {
+-            syntax_set: dumps::from_dump_file(cache_dir.join("syntaxes.bin"))?,
+-            theme_set: dumps::from_dump_file(cache_dir.join("themes.bin"))?,
++            syntax_set,
++            theme_set,
+         })
+     }
+ 
+```
+
+**File**: `src/bin/silicon/config.rs` (modified, +86/-49)
+```diff
+@@ -2,41 +2,64 @@ use anyhow::{Context, Error};
+ use arboard::Clipboard;
+ use colorgrad::{CatmullRomGradient, GradientBuilder};
+ use image::Rgba;
+-use silicon::directories::PROJECT_DIRS;
+ use silicon::formatter::{ImageFormatter, ImageFormatterBuilder};
+ use silicon::utils::{Background, ShadowAdder, ToRgba};
+ use std::ffi::{OsStr, OsString};
  use std::io::{stdin, Read};
  use std::num::ParseIntError;
- use std::path::PathBuf;
--use structopt::clap::AppSettings::ColoredHelp;
-+use structopt::clap::AppSettings::{AllArgsOverrideSelf, ColoredHelp};
+ use std::ops::RangeInclusive;
+ use std::path::{Path, PathBuf};
++use std::sync::LazyLock;
+ use structopt::clap::AppSettings::{AllArgsOverrideSelf, ColoredHelp};
  use structopt::StructOpt;
  use syntect::highlighting::{Theme, ThemeSet};
- use syntect::parsing::{SyntaxReference, SyntaxSet};
-@@ -95,6 +95,7 @@ type Lines = Vec<u32>;
- #[derive(StructOpt, Debug)]
- #[structopt(name = "silicon")]
- #[structopt(global_setting(ColoredHelp))]
-+#[structopt(setting(AllArgsOverrideSelf))]
- pub struct Config {
-     /// Background image
-     #[structopt(long, value_name = "IMAGE", conflicts_with = "background")]
-@@ -348,7 +349,39 @@ impl Config {
+-use syntect::parsing::{SyntaxReference, SyntaxSet};
++use syntect::parsing::{SyntaxReference, SyntaxSet, SyntaxSetBuilder};
  
- #[cfg(test)]
- mod tests {
--    use super::parse_font_str;
-+    use super::{parse_font_str, Config};
-+    use structopt::StructOpt;
+-pub fn config_file() -> PathBuf {
+-    std::env::var("SILICON_CONFIG_PATH")
+-        .ok()
++static PLAIN_TEXT_SYNTAXES: LazyLock<SyntaxSet> = LazyLock::new(|| {
++    let mut builder = SyntaxSetBuilder::new();
++    builder.add_plain_text_syntax();
++    builder.build()
++});
 +
-+    #[test]
-+    fn later_options_override_config_values() {
-+        let defaults = ["--theme=Catppuccin Frappe", "-o", "old.png"];
-+        let cli = ["--theme", "Dracula", "--theme=Nord", "--output=new.png"];
-+        let config =
-+            Config::from_iter_safe(["silicon"].iter().chain(&defaults).chain(&cli)).unwrap();
++pub fn config_file() -> Option<PathBuf> {
++    std::env::var_os("SILICON_CONFIG_PATH")
+         .map(PathBuf::from)
+         .filter(|config_path| config_path.is_file())
+-        .unwrap_or_else(|| PROJECT_DIRS.config_dir().join("config"))
++        .or_else(|| silicon::directories::config_dir().map(|dir| dir.join("config")))
++}
 +
-+        assert_eq!(config.theme, "Nord");
-+        assert_eq!(config.output, Some("new.png".into()));
++fn parse_config_args(content: &str) -> Result<Vec<OsString>, (usize, shell_words::ParseError)> {
++    let mut args = Vec::new();
++    for (idx, line) in content.lines().enumerate() {
++        let line = line.trim();
++        if line.is_empty() || line.starts_with('#') {
++            continue;
++        }
++        let words = shell_words::split(line).map_err(|err| (idx + 1, err))?;
++        args.extend(words.into_iter().map(OsString::from));
 +    }
-+
-+    #[test]
-+    fn repeated_flags_stay_enabled() {
-+        let flags = [
-+            "silicon",
-+            "--no-line-number",
-+            "-c",
-+            "--no-line-number",
-+            "--to-clipboard",
-+        ];
-+        let config = Config::from_iter_safe(flags).unwrap();
-+        assert!(config.no_line_number && config.to_clipboard);
-+    }
-+
-+    #[test]
-+    fn extra_files_and_conflicting_backgrounds_are_rejected() {
-+        assert!(Config::from_iter_safe(["silicon", "-c", "one.rs", "two.rs"]).is_err());
-+        let args = ["silicon", "-c", "-b", "#fff", "--gradient", "red,blue"];
-+        assert!(Config::from_iter_safe(args).is_err());
-+    }
++    Ok(args)
+ }
  
-     #[test]
-     fn parse_fallback_fonts() {
+ pub fn get_args_from_config_file() -> Vec<OsString> {
+-    let args = std::fs::read_to_string(config_file())
+-        .ok()
+-        .and_then(|content| {
+-            content
+-                .split('\n')
+-                .map(|line| line.trim())
+-                .filter(|line| !line.starts_with('#') && !line.is_empty())
+-                .map(shell_words::split)
+-                .collect::<Result<Vec<_>, _>>()
+-                .ok()
+-        })
+-        .unwrap_or_default();
+-    args.iter().flatten().map(OsString::from).collect()
++    let Some(path) = config_file() else {
++        return Vec::new();
++    };
++    let Ok(content) = std::fs::read_to_string(&path) else {
++        return Vec::new();
++    };
++    match parse_config_args(&content) {
++        Ok(args) => args,
++        Err((line, err)) => {
++            eprintln!(
++                "[warning] Failed to parse config file {} (line {}): {}",
++                path.display(),
++                line,
++                err
++            );
++            Vec::new()
++        }
++    }
+ }
+ 
+ fn parse_str_color(s: &str) -> Result<Rgba<u8>, Error> {
+@@ -293,46 +316,46 @@ fn resolve_syntax<'a>(
+     language: Option<&str>,
+     path: Option<&Path>,
+     code: &str,
+-) -> Result<(&'a SyntaxReference, bool), Error> {
+-    let syntax = match language {
+-        Some(language) => ps.find_syntax_by_token(language),
++) -> Result<(&'a SyntaxReference, &'a SyntaxSet, bool), Error> {
++    let (syntax, fell_back) = match language {
++        Some(language) => {
++            let syntax = ps.find_syntax_by_token(language);
++            ensure!(
++                syntax.is_some()
++                    || matches!(
++                        language.to_ascii_lowercase().as_str(),
++                        "txt" | "text" | "plaintext" | "plain" | "plain text"
++                    ),
++                "Unsupported language: {}",
++                language
++            );
++            (syntax, false)
++        }
+         None => {
+             // Follow syntect's filename, extension, first-line order without reopening the file.
+             let by_extension = |name: &OsStr| ps.find_syntax_by_extension(name.to_str()?);
+-            path.and_then(Path::file_name)
++            let syntax = path
++                .and_then(Path::file_name)
+                 .and_then(by_extension)
+                 .or_else(|| path.and_then(Path::extension).and_then(by_extension))
+-                .or_else(|| ps.find_syntax_by_first_line(code.lines().next().unwrap_or_default()))
++                .or_else(|| ps.find_syntax_by_first_line(code.lines().next().unwrap_or_default()));
++            (syntax, syntax.is_none())
+         }
+     };
+-    if let Some(syntax) = syntax {
+-        return Ok((syntax, false));
+-    }
+ 
+-    if let Some(language) = language {
+-        ensure!(
+-            matches!(
+-                language.to_ascii_lowercase().as_str(),
+-                "txt" | "text" | "plaintext" | "plain" | "plain text"
+-            ),
+-            "Unsupported language: {}",
+-            language
+-        );
++    if let Some(syntax) = syntax.or_else(|| ps.find_syntax_by_name("Plain Text")) {
++        Ok
 ```
 
----
-
-### Incident Patch 3: `57821368` (2026-12-31)
-**Commit Message**: fix: handle font loading edge cases, malformed --font specs, and broken pipes (#285)
-
-* fix(font): handle missing regular weight, empty collections, and invalid sizes
-
-* fix(cli): handle broken pipe, validate --font, and exit non-zero on errors
-
-**File**: `src/bin/silicon/config.rs` (modified, +49/-13)
+**File**: `src/bin/silicon/main.rs` (modified, +65/-27)
 ```diff
-@@ -53,18 +53,21 @@ fn parse_str_gradient(s: &str) -> Result<CatmullRomGradient, Error> {
-         .map_err(|_| format_err!("Invalid CSS gradient: `{}`", s))
+@@ -2,26 +2,22 @@
+ extern crate anyhow;
+ 
+ use anyhow::Error;
+-use image::{DynamicImage, RgbaImage};
++use image::{DynamicImage, ImageFormat, RgbaImage};
+ use std::env;
+ use std::fmt::Display;
+-use std::io::{self, Write};
++use std::io::{self, Cursor, Write};
++use std::path::Path;
+ use std::process::ExitCode;
+ use structopt::StructOpt;
+ use syntect::easy::HighlightLines;
+ 
+ #[cfg(target_os = "linux")]
+-use {
+-    image::ImageFormat,
+-    std::io::Cursor,
+-    std::process::{Command, Stdio},
+-};
++use std::process::{Command, Stdio};
+ 
+ mod config;
+ mod snippet;
+ use crate::config::{config_file, get_args_from_config_file, Config};
+ use silicon::assets::HighlightingAssets;
+-use silicon::directories::PROJECT_DIRS;
+ 
+ #[cfg(target_os = "linux")]
+ pub fn dump_image_to_clipboard(image: RgbaImage) -> Result<(), Error> {
+@@ -104,6 +100,32 @@ fn print_lines(lines: impl IntoIterator<Item = impl Display>) -> Result<(), Erro
+     Ok(())
  }
  
--fn parse_font_str(s: &str) -> Vec<(String, f32)> {
--    let mut result = vec![];
--    for font in s.split(';') {
--        let tmp = font.split('=').collect::<Vec<_>>();
--        let font_name = tmp[0].to_owned();
--        let font_size = tmp
--            .get(1)
--            .map(|s| s.parse::<f32>().unwrap())
--            .unwrap_or(26.0);
--        result.push((font_name, font_size));
--    }
--    result
-+fn parse_font_str(s: &str) -> Result<FontList, Error> {
-+    s.split(';')
-+        .map(|font| {
-+            let (name, size) = font.split_once('=').unwrap_or((font, "26"));
-+            let name = name.trim();
-+            ensure!(!name.is_empty(), "Font name cannot be empty");
-+            let size = size
-+                .trim()
-+                .parse::<f32>()
-+                .ok()
-+                .filter(|size| size.is_finite() && *size > 0.0)
-+                .ok_or_else(|| format_err!("Expected a positive finite font size in `{}`", font))?;
-+            Ok((name.to_owned(), size))
-+        })
-+        .collect()
- }
- 
- fn parse_line_range(s: &str) -> Result<Vec<u32>, ParseIntError> {
-@@ -133,7 +136,7 @@ pub struct Config {
-     pub file: Option<PathBuf>,
- 
-     /// The fallback font list. eg. 'Hack; SimSun=31'
--    #[structopt(long, short, value_name = "FONT", parse(from_str = parse_font_str))]
-+    #[structopt(long, short, value_name = "FONT", parse(try_from_str = parse_font_str))]
-     pub font: Option<FontList>,
- 
-     /// Lines to highlight. eg. '1-3;4'
-@@ -342,3 +345,36 @@ impl Config {
-         }
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::parse_font_str;
-+
-+    #[test]
-+    fn parse_fallback_fonts() {
-+        assert_eq!(
-+            parse_font_str("Hack; Fira Code=24.5").unwrap(),
-+            [("Hack".to_owned(), 26.0), ("Fira Code".to_owned(), 24.5)]
-+        );
-+    }
-+
-+    #[test]
-+    fn reject_malformed_fonts() {
-+        for spec in [
-+            "",
-+            " ",
-+            "=20",
-+            "Hack;",
-+            "Hack;;Fira",
-+            "Hack=",
-+            "Hack=20=30",
-+            "Hack=abc",
-+            "Hack=NaN",
-+            "Hack=inf",
-+            "Hack=0",
-+            "Hack=-1",
-+        ] {
-+            assert!(parse_font_str(spec).is_err(), "accepted {:?}", spec);
++fn load_highlighting_assets() -> HighlightingAssets {
++    match HighlightingAssets::from_dump_file() {
++        Ok(assets) => assets,
++        Err(err) => {
++            let has_cache = silicon::directories::cache_dir().is_some_and(|dir| {
++                dir.join("syntaxes.bin").exists() || dir.join("themes.bin").exists()
++            });
++            if has_cache {
++                eprintln!(
++                    "[warning] {}. Falling back to built-in syntaxes and themes.",
++                    err
++                );
++            }
++            HighlightingAssets::from_bundled()
 +        }
 +    }
 +}
-```
-
-**File**: `src/bin/silicon/main.rs` (modified, +21/-12)
-```diff
-@@ -4,14 +4,17 @@ extern crate anyhow;
- use anyhow::Error;
- use image::{DynamicImage, RgbaImage};
- use std::env;
-+use std::fmt::Display;
-+use std::io::{self, Write};
-+use std::process::ExitCode;
- use structopt::StructOpt;
- use syntect::easy::HighlightLines;
- use syntect::util::LinesWithEndings;
- 
- #[cfg(target_os = "linux")]
- use {
-     image::ImageFormat,
--    std::io::{Cursor, Write},
-+    std::io::Cursor,
-     std::process::{Command, Stdio},
- };
- 
-@@ -90,6 +93,17 @@ pub fn dump_image_to_clipboard(_image: RgbaImage) -> Result<(), Error> {
-     ))
- }
- 
-+fn print_lines(lines: impl IntoIterator<Item = impl Display>) -> Result<(), Error> {
-+    let mut stdout = io::stdout().lock();
-+    for line in lines {
-+        match writeln!(stdout, "{}", line) {
-+            Err(err) if err.kind() == io::ErrorKind::BrokenPipe => break,
-+            result => result?,
-+        }
-+    }
++
++fn save_image(image: RgbaImage, path: &Path) -> Result<(), Error> {
++    let format = ImageFormat::from_path(path)?;
++    let mut encoded = Cursor::new(Vec::new());
++    DynamicImage::ImageRgba8(image).write_to(&mut encoded, format)?;
++    std::fs::write(path, encoded.into_inner())?;
 +    Ok(())
 +}
 +
  fn run() -> Result<(), Error> {
      let mut args = get_args_from_config_file();
      let mut args_cli = std::env::args_os();
-@@ -110,19 +124,12 @@ fn run() -> Result<(), Error> {
-         }
-         return Ok(());
-     } else if config.list_themes {
--        for i in ts.themes.keys() {
--            println!("{}", i);
--        }
--        return Ok(());
-+        return print_lines(ts.themes.keys());
-     } else if config.list_fonts {
-         let source = font_kit::source::SystemSource::new();
--        for font in source.all_families().unwrap_or_default() {
--            println!("{}", font);
--        }
--        return Ok(());
-+        return print_lines(source.all_families()?);
-     } else if config.config_file {
--        println!("{}", config_file().to_string_lossy());
--        return Ok(());
-+        return print_lines([config_file().display()]);
-     }
+@@ -112,40 +134,58 @@ fn run() -> Result<(), Error> {
+     let config: Config = Config::from_iter(args);
  
-     let (syntax, code) = config.get_source_code(&ps)?;
-@@ -151,10 +158,12 @@ fn run() -> Result<(), Error> {
-     Ok(())
- }
- 
--fn main() {
-+fn main() -> ExitCode {
-     env_logger::init();
- 
-     if let Err(e) = run() {
-         eprintln!("[error] {}", e);
-+        return ExitCode::FAILURE;
-     }
-+    ExitCode::SUCCESS
- }
-```
-
-**File**: `src/error.rs` (modified, +6/-0)
-```diff
-@@ -5,6 +5,8 @@ use std::num::ParseIntError;
- 
- #[derive(Debug)]
- pub enum FontError {
-+    InvalidSize(f32),
-+    NoFonts,
-     SelectionError(SelectionError),
-     FontLoadingError(FontLoadingError),
- }
-@@ -14,6 +16,10 @@ impl Error for FontError {}
- impl Display for FontError {
-     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-         match self {
-+            FontError::InvalidSize(size) => {
-+                write!(f, "Expected a positive finite font size, got {}", size)
+     if let Some(output_dir) = config.build_cache {
+-        let config_dir = PROJECT_DIRS.config_dir();
++        let config_dir = silicon::directories::config_dir();
+         let cwd = env::current_dir()?;
+         let mut ha = HighlightingAssets::from_bundled();
+-        ha.add_from_folder(config_dir)?;
+-        let same_dir = match (cwd.canonicalize(), config_dir.canonicalize()) {
+-            (Ok(cwd), Ok(config_dir)) => cwd == config_dir,
+-            _ => cwd == config_dir,
+-        };
++        if let Some(config_dir) = config_dir.as_deref() {
++            ha.add_from_folder(config_dir)?;
++        }
++        let same_dir = config_dir.as_deref().is_some_and(|config_dir| {
++            match (cwd.canonicalize(), config_dir.canonicalize()) {
++                (Ok(cwd), Ok(config_dir)) => cwd == config_dir,
++                _ => cwd == config_dir,
 +            }
-+            FontError::NoFonts => write!(f, "No usable fonts could be loaded"),
-             FontError::SelectionError(e) => write!(f, "Font error: {}", e),
-             FontError::FontLoadingError(e) => write!(f, "Font error: {}", e),
++        });
+         if !same_dir {
+             ha.add_from_folder(cwd)?;
          }
-```
-
-**File**: `src/font.rs` (modified, +136/-82)
-```diff
-@@ -14,11 +14,13 @@
- use crate::error::FontError;
- #[cfg(feature = "harfbuzz")]
- use crate::hb_wrapper::{feature_from_tag, HBBuffer, HBFont};
-+#[cfg(feature = "harfbuzz")]
- use anyhow::Result;
- use font_kit::canvas::{Canvas, Format, RasterizationOptions};
-+use font_kit::error::{FontLoadingError, SelectionError};
- use font_kit::font::Font;
- use font_kit::hinting::HintingOptions;
--use font_kit::properties::{Properties, Style, Weight};
-+use font_kit::properties::{Stretch, Style, Weight};
- use font_kit::source::SystemSource;
- use image::{GenericImage, Pixel, Rgba, RgbaImage};
- use imageproc::definitions::Clamp;
-@@ -137,6 +139,14 @@ impl Default for ImageFont {
- 
- impl ImageFont {
-     pub fn new(name: &str, size: f32) -> Result<Self, FontError> {
-+        if !size.is_finite() || size <= 0.0 {
-+            return Err(FontError::InvalidSize(size));
-+        }
-+        let name = name.trim();
-+        if name.is_empty() {
-+            return Err(SelectionError::NotFound.into());
-+        }
-+
-         // Silicon already contains Hack font
-         if name == "Hack" {
-             let font = ImageFont {
-@@ -146,30 +156,45 @@ impl ImageFont {
-             return Ok(font);
-         }
- 
--        let mut fonts = HashMap::new();
--
-         let family = SystemSource::new().select_family_by_name(name)?;
--        let handles = family.fonts();
--
--        debug!("{:?}", handles);
--
--        for handle in handles {
--            let font = handle.load()?;
--
--            let properties: Properties = font.properties();
-+        Self::from_faces(family.fonts().iter().map(|handle| handle.load()), size)
+-        let output_dir = output_dir.as_deref().unwrap_or(PROJECT_DIRS.cache_dir());
+-        std::fs::create_dir_all(output_dir)?;
+-        return ha.dump_to_file(output_dir);
++        let output_dir = match output_dir {
++            Some(dir) => dir,
++            None => silicon::directories::cache_dir()
++                .ok_or_else(|| format_err!("Could not determine cache directory"))?,
++        };
++        std::fs::create_dir_all(&output_dir).map_err(|e| {
++            format_err!(
++                "Failed to create cache directory {}: {}",
++                output_dir.display(),
++                e
++            )
++        })?;
++        return ha.dump_to_file(&output_dir);
 +    }
- 
-+    fn from_faces(
-+        faces: impl IntoIterator<Item = Result<Font, FontLoadingError>>,
-+        size: f32,
-+    ) -> Result<Self, FontError> {
-+        let mut fonts = HashMap::new();
-+        let mut best = None;
-+        let mut load_error = FontError::NoFonts;
-+        for face in faces {
-+            let font = match face {
-+                Ok(font) => font,
-+                Err(err) => {
-+                    debug!("Skipping font face that failed to load: {}", err);
-+                    load_error = err.into();
-+                    continue;
-+                }
-+            };
-+            let properties = font.properties();
-             debug!("{:?} - {:?}", font, properties);
- 
--            // cannot use match because `Weight` didn't derive `Eq`
-+            // Prefer upright faces and the closest weight to regular (medium on ties).
-+            // For the same weight, prefer the width closest to normal.
-+            let rank = (
-+                properties.style != Style::Normal,
-+                (properties.weight.0 - Weight::NORMAL.0).abs(),
-+                properties.weight != Weight::MEDIUM,
-+                (properties.stretch.0 - Stretch::NORMAL.0).abs(),
-+            );
-+            if best.is_none_or(|previous| rank < previous) {
-+                fonts.insert(REGULAR, font.clone());
-+                best = Some(rank);
-+            }
 +
-             match properties.style {
--                Style::Normal => {
--                    if properties.weight == Weight::NORMAL {
--                        fonts.insert(REGULAR, font);
--                    } else if properties.weight == Weight::BOLD {
--                        fonts.insert(BOLD, font);
--                    } else if properties.weight == Weight::MEDIUM && !fonts.contains_key(&REGULAR) {
--                        fonts.insert(REGULAR, font);
--                    }
-+                Style::Normal if properties.weight == Weight::BOLD => {
-+                    fonts.insert(BOLD, font);
-                 }
-                 Style::Italic => {
-                     if properties.weight == Weight::NORMAL {
-@@ -184,6 +209,9 @@ impl ImageFont {
-             }
-         }
- 
-+        if fonts.is_empty() {
-+            return Err(load_error);
-+        }
-         Ok(Self { fonts, size })
++    if config.list_fonts {
++        return print_lines(silicon::font::FontCollection::families());
++    } else if config.config_file {
++        let path =
++            config_file().ok_or_else(|| format_err!("Could not determine config file path"))?;
++        return print_lines([path.display()]);
      }
  
-@@ -231,9 +259,12 @@ impl FontCollection {
-             let name = name.as_ref();
-             match ImageFont::new(name, *size) {
-                 Ok(font) => fonts.push(font),
--                Err(err) => eprintln!("[error] Error occurs when load font `{}`: {}", name, err),
-+                Err(err) => eprintln!("[warning] Failed to load font `{}`: {}", name, err),
-             }
-         }
-+        if fonts.is_empty() {
-+            return Err(FontError::NoFonts);
-+        }
-         Ok(Self { fonts })
+-    let ha = HighlightingAssets::new();
++    let ha = load_highlighting_assets();
+     let (ps, ts) = (ha.syntax_set, ha.theme_set);
+     if config.list_themes {
+         return print_lines(ts.themes.keys());
+-    } else if config.list_fonts {
+-        return print_lines(silicon::font::FontCollection::families());
+-    } else if config.config_file {
+-        return print_lines([config_file().display()]);
      }
  
-@@ -303,28 +334,12 @@ impl FontCollection {
-         for (imfont, font, text) in self.split_by_font(text, style) {
-             let mut hb_font = HBFont::new(font);
-             // apply font features especially ligature with a shape engine
--            let shaped_glyphs = self.shape_text(&mut hb_font, &text).unwrap();
--            glyphs.extend(shaped_glyphs.iter().map(|id| {
--                let raster_rect = font
--                    .raster_bounds(
--                        *id,
--                        imfont.size,
--                        Transform2F::default(),
+-    let (syntax, code) = config.get_source_code(&ps)?;
++    let (syntax, syntax_set, code) = config.get_source_code(&ps)?;
+ 
+     let theme = config.theme(&ts)?;
+ 
+     let mut highlight = snippet::highlight(
+         &code,
+         HighlightLines::new(syntax, &theme),
+-        &ps,
++        syntax_set,
+         config.select_lines.as_ref(),
+     )?;
+     let tab;
+@@ -161,10 +201,8 @@ fn run() -> Result<(), Error> {
+     if config.to_clipboard {
+         dump_image_to_clipboard(image)?;
+     } else {
+-        let ima
+```
+
+**File**: `src/directories.rs` (modified, +34/-38)
+```diff
+@@ -1,6 +1,5 @@
+ use lazy_static::lazy_static;
+ use std::env;
+-use std::fs::create_dir_all;
+ use std::path::{Path, PathBuf};
+ 
+ pub struct SiliconProjectDirs {
+@@ -10,47 +9,12 @@ pub struct SiliconProjectDirs {
+ 
+ impl SiliconProjectDirs {
+     fn new() -> Option<Self> {
+-        let cache_dir = Self::get_cache_dir()?;
 -
+-        #[cfg(target_os = "macos")]
+-        let config_dir_op = env::var_os("XDG_CONFIG_HOME")
+-            .map(PathBuf::from)
+-            .filter(|p| p.is_absolute())
+-            .or_else(|| dirs::home_dir().map(|d| d.join(".config")));
+-
+-        #[cfg(not(target_os = "macos"))]
+-        let config_dir_op = dirs::config_dir();
+-
+-        let config_dir = config_dir_op.map(|d| d.join("silicon"))?;
+-
+-        create_dir_all(&config_dir).expect("cannot create config dir");
+-        create_dir_all(&cache_dir).expect("cannot create cache dir");
+-
+         Some(Self {
+-            cache_dir,
+-            config_dir,
++            cache_dir: cache_dir()?,
++            config_dir: config_dir()?,
+         })
+     }
+ 
+-    fn get_cache_dir() -> Option<PathBuf> {
+-        // on all OS prefer SILICON_CACHE_PATH if set
+-        let cache_dir_op = env::var_os("SILICON_CACHE_PATH").map(PathBuf::from);
+-        if cache_dir_op.is_some() {
+-            return cache_dir_op;
+-        }
+-
+-        #[cfg(target_os = "macos")]
+-        let cache_dir_op = env::var_os("XDG_CACHE_HOME")
+-            .map(PathBuf::from)
+-            .filter(|p| p.is_absolute())
+-            .or_else(|| dirs::home_dir().map(|d| d.join(".cache")));
+-
+-        #[cfg(not(target_os = "macos"))]
+-        let cache_dir_op = dirs::cache_dir();
+-
+-        cache_dir_op.map(|d| d.join("silicon"))
+-    }
+-
+     pub fn cache_dir(&self) -> &Path {
+         &self.cache_dir
+     }
+@@ -60,6 +24,38 @@ impl SiliconProjectDirs {
+     }
+ }
+ 
++pub fn config_dir() -> Option<PathBuf> {
++    #[cfg(target_os = "macos")]
++    let config_dir_op = env::var_os("XDG_CONFIG_HOME")
++        .map(PathBuf::from)
++        .filter(|p| p.is_absolute())
++        .or_else(|| dirs::home_dir().map(|d| d.join(".config")));
++
++    #[cfg(not(target_os = "macos"))]
++    let config_dir_op = dirs::config_dir();
++
++    config_dir_op.map(|d| d.join("silicon"))
++}
++
++pub fn cache_dir() -> Option<PathBuf> {
++    // on all OS prefer SILICON_CACHE_PATH if set
++    let cache_dir_op = env::var_os("SILICON_CACHE_PATH").map(PathBuf::from);
++    if cache_dir_op.is_some() {
++        return cache_dir_op;
++    }
++
++    #[cfg(target_os = "macos")]
++    let cache_dir_op = env::var_os("XDG_CACHE_HOME")
++        .map(PathBuf::from)
++        .filter(|p| p.is_absolute())
++        .or_else(|| dirs::home_dir().map(|d| d.join(".cache")));
++
++    #[cfg(not(target_os = "macos"))]
++    let cache_dir_op = dirs::cache_dir();
++
++    cache_dir_op.map(|d| d.join("silicon"))
++}
++
+ lazy_static! {
+     pub static ref PROJECT_DIRS: SiliconProjectDirs =
+         SiliconProjectDirs::new().expect("Could not get home directory");
+```
+
+**File**: `src/formatter.rs` (modified, +54/-5)
+```diff
+@@ -190,6 +190,20 @@ fn terminal_color(color: Color, default: u8) -> Color {
+     Color { r, g, b, a }
+ }
+ 
++fn highlight_color(background: image::Rgba<u8>) -> image::Rgba<u8> {
++    let [r, g, b, a] = background.0;
++    // Use Rec. 601 perceived luminance so light themes darken and dark themes brighten.
++    let is_light = 299 * u32::from(r) + 587 * u32::from(g) + 114 * u32::from(b) >= 128_000;
++    let adjust = |channel: u8| {
++        if is_light {
++            channel.saturating_sub(40)
++        } else {
++            channel.saturating_add(40)
++        }
++    };
++    image::Rgba([adjust(r), adjust(g), adjust(b), a])
++}
++
+ impl ImageFormatter {
+     /// Format highlighted lines into an RGBA image.
+     pub fn format(&mut self, v: &[Vec<(Style, &str)>], theme: &Theme) -> RgbaImage {
+@@ -290,11 +304,7 @@ impl ImageFormatter {
+         let mut image = RgbaImage::from_pixel(width, height, background);
+ 
+         if !options.highlight_lines.is_empty() {
+-            let mut color = background;
+-            for channel in &mut color.0 {
+-                *channel = channel.saturating_add(40);
+-            }
+-            let highlight = RgbaImage::from_pixel(width, row, color);
++            let highlight = RgbaImage::from_pixel(width, row, highlight_color(background));
+             for &n in &options.highlight_lines {
+                 if (1..=lines.len() as u32).contains(&n) {
+                     for i in lines[n as usize - 1].clone() {
+@@ -496,4 +506,43 @@ mod tests {
+         assert!(ink[0] > 0);
+         assert!(ink.windows(2).any(|rows| rows[1] - rows[0] > 96));
+     }
++
++    #[test]
++    fn highlight_lines_are_visible_on_light_and_dark_themes() {
++        let themes = crate::assets::HighlightingAssets::from_bundled().theme_set;
++        let code = [
++            vec![(Style::default(), "first")],
++            vec![(Style::default(), "second")],
++        ];
++
++        for (name, expect_darker) in [("GitHub", true), ("Dracula", false)] {
++            let theme = &themes.themes[name];
++            let base = plain().build().unwrap().format(&code, theme);
++            let highlighted = plain()
++                .highlight_lines(vec![1])
++                .build()
++                .unwrap()
++                .format(&code, theme);
++
++            assert_ne!(highlighted, base, "{}", name);
++            let bg = base.get_pixel(0, CODE_PAD);
++            let hl = highlighted.get_pixel(0, CODE_PAD);
++            assert_eq!(hl[3], bg[3], "{} alpha changed", name);
++            if expect_darker {
++                assert!(hl[0] < bg[0], "{} highlight should darken background", name);
++            } else {
++                assert!(
++                    hl[0] > bg[0],
++                    "{} highlight should brighten background",
++                    name
++                );
++            }
++            assert_eq!(
++                highlighted.get_pixel(0, highlighted.height() - CODE_PAD - 1),
++                bg,
++                "{} unhighlighted row changed",
++                name
++            );
++        }
++    }
+ }
+```
+
+**File**: `src/utils.rs` (modified, +22/-8)
+```diff
+@@ -16,15 +16,21 @@ impl ToRgba for str {
+     type Target = Result<Rgba<u8>, ParseColorError>;
+ 
+     fn to_rgba(&self) -> Self::Target {
+-        if self.as_bytes()[0] != b'#' {
++        let hex = self
++            .strip_prefix('#')
++            .ok_or(ParseColorError::InvalidDigit)?;
++        if !matches!(hex.len(), 3 | 4 | 6 | 8) {
++            return Err(ParseColorError::InvalidLength);
++        }
++        if !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+             return Err(ParseColorError::InvalidDigit);
+         }
+-        let mut color = u32::from_str_radix(&self[1..], 16)?;
++        let mut color = u32::from_str_radix(hex, 16)?;
+ 
+-        match self.len() {
++        match hex.len() {
+             // RGB or RGBA
+-            4 | 5 => {
+-                let a = if self.len() == 5 {
++            3 | 4 => {
++                let a = if hex.len() == 4 {
+                     let alpha = (color & 0xf) as u8;
+                     color >>= 4;
+                     alpha
+@@ -39,8 +45,8 @@ impl ToRgba for str {
+                 Ok(Rgba([r << 4 | r, g << 4 | g, b << 4 | b, a << 4 | a]))
+             }
+             // RRGGBB or RRGGBBAA
+-            7 | 9 => {
+-                let alpha = if self.len() == 9 {
++            6 | 8 => {
++                let alpha = if hex.len() == 8 {
+                     let alpha = (color & 0xff) as u8;
+                     color >>= 8;
+                     alpha
+@@ -55,7 +61,7 @@ impl ToRgba for str {
+                     alpha,
+                 ]))
+             }
+-            _ => Err(ParseColorError::InvalidLength),
++            _ => unreachable!(),
+         }
+     }
+ }
+@@ -401,9 +407,17 @@ mod tests {
+ 
+     #[test]
+     fn to_rgba() {
++        use crate::error::ParseColorError;
++
+         assert_eq!("#abcdef".to_rgba(), Ok(Rgba([0xab, 0xcd, 0xef, 0xff])));
+         assert_eq!("#abcdef00".to_rgba(), Ok(Rgba([0xab, 0xcd, 0xef, 0x00])));
+         assert_eq!("#abc".to_rgba(), Ok(Rgba([0xaa, 0xbb, 0xcc, 0xff])));
+         assert_eq!("#abcd".to_rgba(), Ok(Rgba([0xaa, 0xbb, 0xcc, 0xdd])));
++        assert_eq!("".to_rgba(), Err(ParseColorError::InvalidDigit));
++        assert_eq!("abcdef".to_rgba(), Err(ParseColorError::InvalidDigit));
++        assert_eq!("#".to_rgba(), Err(ParseColorError::InvalidLength));
++        assert_eq!("#12345".to_rgba(), Err(ParseColorError::InvalidLength));
++        assert_eq!("#+fff".to_rgba(), Err(ParseColorError::InvalidDigit));
++        assert_eq!("#gggggg".to_rgba(), Err(ParseColorError::InvalidDigit));
+     }
+ }
+```
+
+**File**: `tests/fixes_cli.rs` (added, +325/-0)
+```diff
+@@ -0,0 +1,325 @@
++#![cfg(feature = "bin")]
++
++use std::fs;
++use std::io::Write;
++use std::path::Path;
++use std::process::{Command, Output, Stdio};
++use syntect::{highlighting::ThemeSet, parsing::SyntaxSet};
++
++fn silicon_in(dir: &Path) -> Command {
++    let config = dir.join("config");
++    if !config.exists() {
++        fs::write(&config, "").unwrap();
++    }
++    let mut cmd = Command::new(env!("CARGO_BIN_EXE_silicon"));
++    cmd.env("HOME", dir)
++        .env("XDG_CONFIG_HOME", dir.join("xdg_config"))
++        .env("SILICON_CONFIG_PATH", config)
++        .env("SILICON_CACHE_PATH", dir.join("cache"));
++    cmd
++}
++
++fn cli_args(args: &str) -> Vec<String> {
++    shell_words::split(args).unwrap()
++}
++
++fn run_with_stdin(cmd: &mut Command, input: &str) -> Output {
++    let mut child = cmd
++        .stdin(Stdio::piped())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .unwrap();
++    if let Err(err) = child.stdin.take().unwrap().write_all(input.as_bytes()) {
++        assert_eq!(err.kind(), std::io::ErrorKind::BrokenPipe, "{}", err);
++    }
++    child.wait_with_output().unwrap()
++}
++
++#[test]
++fn highlight_lines_are_visible_on_light_and_dark_themes() {
++    let dir = tempfile::tempdir().unwrap();
++    let code = "fn main() {}\nlet x = 1;\n";
++
++    for theme in ["GitHub", "Dracula"] {
++        let base_path = dir.path().join(format!("{theme}_base.png"));
++        let hl_path = dir.path().join(format!("{theme}_hl.png"));
++        let base_args = cli_args("-l rs --no-window-controls --no-round-corner --no-line-number");
++
++        let base_out = run_with_stdin(
++            silicon_in(dir.path())
++                .args(&base_args)
++                .arg("--theme")
++                .arg(theme)
++                .arg("-o")
++                .arg(&base_path),
++            code,
++        );
++        assert!(
++            base_out.status.success(),
++            "{}",
++            String::from_utf8_lossy(&base_out.stderr)
++        );
++        let hl_out = run_with_stdin(
++            silicon_in(dir.path())
++                .args(&base_args)
++                .args(cli_args("--highlight-lines 1"))
++                .arg("--theme")
++                .arg(theme)
++                .arg("-o")
++                .arg(&hl_path),
++            code,
++        );
++        assert!(
++            hl_out.status.success(),
++            "{}",
++            String::from_utf8_lossy(&hl_out.stderr)
++        );
++
++        let base = image::open(&base_path).unwrap().to_rgba8();
++        let hl = image::open(&hl_path).unwrap().to_rgba8();
++        assert_eq!(base.dimensions(), hl.dimensions());
++        assert_ne!(
++            hl, base,
++            "{} highlight should change rendered output",
++            theme
++        );
++    }
++}
++
++#[test]
++fn cache_without_plain_text_keeps_custom_highlighting_and_falls_back_to_plain_text() {
++    let dir = tempfile::tempdir().unwrap();
++    let cache = dir.path().join("cache");
++    fs::create_dir_all(cache.join("syntaxes")).unwrap();
++    fs::create_dir_all(cache.join("themes")).unwrap();
++    fs::write(
++        cache.join("syntaxes/CacheProbe.sublime-syntax"),
++        "---\nname: CacheProbe\nfile_extensions: [cacheprobe]\nfirst_line_match: '^#!'\n\
++         scope: source.cacheprobe\ncontexts:\n  main:\n    - match: PROBE\n      scope: keyword.control.cacheprobe\n",
++    )
++    .unwrap();
++    fs::write(
++        cache.join("themes/CacheProbe.tmTheme"),
++        r##"<plist><dict><key>settings</key><array>
++            <dict><key>settings</key><dict>
++                <key>background</key><string>#123456</string>
++                <key>foreground</key><string>#ffffff</string>
++            </dict></dict>
++            <dict><key>scope</key><string>keyword.control.cacheprobe</string>
++                <key>settings</key><dict><key>foreground</key><string>#ff0000</string></dict>
++            </dict>
++        </array></dict></plist>"##,
++    )
++    .unwrap();
++    let mut assets = silicon::assets::HighlightingAssets {
++        syntax_set: SyntaxSet::new(),
++        theme_set: ThemeSet::new(),
++    };
++    assets.add_from_folder(&cache).unwrap();
++    assets.dump_to_file(&cache).unwrap();
++
++    let out_path = dir.path().join("rendered.png");
++    let render = |args: &str, filename: &str, code: &str| {
++        let input = dir.path().join(filename);
++        fs::write(&input, code).unwrap();
++        let output = silicon_in(dir.path())
++            .args(cli_args("--theme CacheProbe"))
++            .args(cli_args(args))
++            .arg(&input)
++            .arg("-o")
++            .arg(&out_path)
++            .output()
++            .unwrap();
++        assert!(
++            output.status.success(),
++            "{filename} {args}: {}",
++            String::from_utf8_lossy(&output.stderr)
++        );
++        image::open(&out_path).unwrap().to_rgba8()
++    };
++    let code = "#!/bin/bash\nPROBE\n";
++    let custom = render("-l cacheprobe", "script.txt", code);
++    asser
+```
+
+---
+
+### Incident Patch 2: `2d0f8c06` (2026-12-31)
+**Commit Message**: fix(gradient): preserve angles and center color stops on rectangular canvases (#293)
+
+Project pixel centers onto the gradient axis using the full canvas dimensions. Keep angles clockwise from the positive x-axis and reject non-finite angles in the CLI.
+
+**File**: `src/bin/silicon/config.rs` (modified, +13/-2)
+```diff
+@@ -51,6 +51,12 @@ fn parse_str_gradient(s: &str) -> Result<CatmullRomGradient, Error> {
+         .map_err(|_| format_err!("Invalid CSS gradient: `{}`", s))
+ }
+ 
++fn parse_gradient_angle(s: &str) -> Result<f32, Error> {
++    let angle = s.parse::<f32>()?;
++    ensure!(angle.is_finite(), "Gradient angle must be finite");
++    Ok(angle)
++}
++
+ fn parse_font_str(s: &str) -> Result<FontList, Error> {
+     s.split(';')
+         .map(|font| {
+@@ -118,8 +124,13 @@ pub struct Config {
+     )]
+     pub gradient: Option<CatmullRomGradient>,
+ 
+-    /// Gradient angle (in degrees)
+-    #[structopt(long, value_name = "ANGLE", default_value = "45")]
++    /// Gradient angle in degrees clockwise (0° left to right, 90° top to bottom)
++    #[structopt(
++        long,
++        value_name = "ANGLE",
++        default_value = "45",
++        parse(try_from_str = parse_gradient_angle)
++    )]
+     pub gradient_angle: f32,
+ 
+     /// Show the path of silicon config file
+```
+
+**File**: `src/utils.rs` (modified, +24/-38)
+```diff
+@@ -5,7 +5,6 @@ use image::Pixel;
+ use image::{GenericImage, GenericImageView, Rgba, RgbaImage};
+ use imageproc::drawing::{draw_filled_rect_mut, draw_line_segment_mut};
+ use imageproc::rect::Rect;
+-use std::f32::consts::PI;
+ 
+ pub trait ToRgba {
+     type Target;
+@@ -121,6 +120,7 @@ pub(crate) fn add_window_controls(image: &mut RgbaImage, params: &WindowControls
+ pub enum Background {
+     Solid(Rgba<u8>),
+     Image(RgbaImage),
++    /// Linear gradient with an angle in degrees clockwise from the positive x-axis.
+     Gradient(CatmullRomGradient, f32),
+ }
+ 
+@@ -136,22 +136,14 @@ impl Background {
+             Background::Solid(color) => RgbaImage::from_pixel(width, height, color.to_owned()),
+             Background::Image(image) => resize(image, width, height, FilterType::Triangle),
+             Background::Gradient(gradient, angle) => {
+-                let [x1, y1, x2, y2] = angle2points(*angle);
+-                let x1 = x1 * width as f32;
+-                let y1 = y1 * height as f32;
+-                let x2 = x2 * width as f32;
+-                let y2 = y2 * height as f32;
+-                let maxdist = distance(x1, y1, x2, y2);
+-                let a1 = (y2 - y1).atan2(x2 - x1) + PI / 2.0;
+-                let x2 = x1 + a1.cos();
+-                let y2 = y1 + a1.sin();
+-                let a = y1 - y2;
+-                let b = x2 - x1;
+-                let c = x1 * y2 - x2 * y1;
+-                let d2 = (a * a + b * b).sqrt();
++                let (dy, dx) = f64::from(*angle).rem_euclid(360.0).to_radians().sin_cos();
++                // Project the whole canvas and each pixel center onto the gradient axis.
++                let span = width as f64 * dx.abs() + height as f64 * dy.abs();
+                 RgbaImage::from_fn(width, height, |x, y| {
+-                    let t = -(a * x as f32 + b * y as f32 + c) / d2 / maxdist;
+-                    Rgba(gradient.at(t).to_rgba8())
++                    let x = x as f64 + 0.5 - width as f64 / 2.0;
++                    let y = y as f64 + 0.5 - height as f64 / 2.0;
++                    let t = 0.5 + (x * dx + y * dy) / span;
++                    Rgba(gradient.at(t as f32).to_rgba8())
+                 })
+             }
+         }
+@@ -387,32 +379,26 @@ pub(crate) fn draw_filled_circle_mut<I>(
+     }
+ }
+ 
+-fn distance(x1: f32, y1: f32, x2: f32, y2: f32) -> f32 {
+-    ((x2 - x1).powi(2) + (y2 - y1).powi(2)).sqrt()
+-}
+-
+-// angle in degrees
+-fn angle2points(angle: f32) -> [f32; 4] {
+-    let angle = angle.to_radians() + PI;
+-    let segment = (angle / PI * 2.0).floor() + 2.0;
+-    let diagonal = (0.5 * segment + 0.25) * PI;
+-    let op = (diagonal - angle).abs().cos() * 2_f32.sqrt();
+-    let x = op * angle.cos();
+-    let y = op * angle.sin();
+-
+-    let x1 = if x < 0.0 { 1.0 } else { 0.0 };
+-    let y1 = if y < 0.0 { 1.0 } else { 0.0 };
+-    let x2 = if x >= 0.0 { x } else { x + 1.0 };
+-    let y2 = if y >= 0.0 { y } else { y + 1.0 };
+-
+-    [x1, y1, x2, y2]
+-}
+-
+ #[cfg(test)]
+ mod tests {
+-    use crate::utils::ToRgba;
++    use crate::utils::{Background, ToRgba};
++    use colorgrad::{CatmullRomGradient, GradientBuilder};
+     use image::Rgba;
+ 
++    #[test]
++    fn gradient_keeps_its_angle_and_midpoint_on_a_rectangle() {
++        let gradient = GradientBuilder::new()
++            .css("red, lime 50%, blue")
++            .build::<CatmullRomGradient>()
++            .unwrap();
++        let render = |angle| Background::Gradient(gradient.clone(), angle).to_image(9, 5);
++
++        assert_eq!(render(30.0).get_pixel(4, 2), &Rgba([0, 255, 0, 255]));
++        let diagonal = render(45.0);
++        assert_eq!(diagonal.get_pixel(2, 4), diagonal.get_pixel(6, 0));
++        assert!(diagonal.get_pixel(0, 0)[0] > diagonal.get_pixel(8, 4)[0]);
++    }
++
+     #[test]
+     fn to_rgba() {
+         assert_eq!("#abcdef".to_rgba(), Ok(Rgba([0xab, 0xcd, 0xef, 0xff])));
+```
+
+---
+
+### Incident Patch 3: `02306511` (2027-01-01)
+**Commit Message**: fix(font): resolve CSS generic font families (#297)
+
+Resolve the five CSS generic font families (serif, sans-serif, cursive, fantasy, monospace) case-insensitively instead of treating them as literal family names.
+
+On Unix systems with Fontconfig (excluding macOS, iOS, and Android), query fc-match via :family=<generic> to honor user <match> and <alias> rules without linking libfontconfig (preserving static Linux musl builds). Match by (file, index & 0xffff) first and fall back to the returned family names.
+
+When fc-match is unavailable or unmatched, and on macOS/Windows, verify fontdb's configured generic family against the database and fall back to minimal platform defaults (ending with bundled Hack for monospace).
+
+Fixes #296
+
+**File**: `CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -6,6 +6,13 @@
+ At release time, move the entries under a dated version, update the comparison
+ links and use that version's entries for the GitHub release notes. -->
+ 
++### Fixed
++
++- CSS generic font families (`monospace`, `serif`, `sans-serif`, `cursive`,
++  `fantasy`) now resolve properly instead of failing to load, honoring
++  Fontconfig rules via `fc-match` on Unix systems with a pure-Rust fallback.
++  ([#297](https://github.com/Aloxaf/silicon/pull/297))
++
+ ## [0.6.0](https://github.com/Aloxaf/silicon/releases/tag/v0.6.0) - 2026-12-31
+ 
+ You can now render part of a file and keep the original line numbers. Try this
+```
+
+**File**: `src/font.rs` (modified, +189/-4)
+```diff
+@@ -209,15 +209,26 @@ impl FontCollection {
+             .collect()
+     }
+ 
+-    /// Match families case-insensitively. Unavailable families are skipped with
+-    /// a warning. An empty list, invalid size or no usable family is an error.
++    /// Match families case-insensitively, including CSS generic families
++    /// (`serif`, `sans-serif`, `cursive`, `fantasy`, `monospace`). Unavailable
++    /// families are skipped with a warning. An empty list, invalid size or no
++    /// usable family is an error.
+     pub fn new<S: AsRef<str>>(fonts: &[(S, f32)]) -> Result<Self, FontError> {
+-        Self::from_database(&SYSTEM_FONTS, fonts)
++        Self::from_database_with(&SYSTEM_FONTS, fonts, true)
+     }
+ 
++    #[cfg(test)]
+     fn from_database<S: AsRef<str>>(
+         catalog: &'static LazyLock<Database>,
+         fonts: &[(S, f32)],
++    ) -> Result<Self, FontError> {
++        Self::from_database_with(catalog, fonts, false)
++    }
++
++    fn from_database_with<S: AsRef<str>>(
++        catalog: &'static LazyLock<Database>,
++        fonts: &[(S, f32)],
++        use_fontconfig: bool,
+     ) -> Result<Self, FontError> {
+         if fonts.is_empty() {
+             return Err(FontError::EmptyList);
+@@ -233,7 +244,9 @@ impl FontCollection {
+                     size: *size,
+                 });
+             }
+-            let lower = name.to_lowercase();
++            let resolved = generic_family(name)
++                .and_then(|generic| resolve_generic(catalog, &db, generic, use_fontconfig));
++            let lower = resolved.as_deref().unwrap_or(name).to_lowercase();
+             let matches = |face: &fontdb::FaceInfo| {
+                 face.families.iter().any(|(n, _)| n.to_lowercase() == lower)
+             };
+@@ -509,5 +522,177 @@ fn rejoin_cluster(next: &mut LayoutLine, prev: &mut LayoutLine) -> bool {
+     false
+ }
+ 
++fn generic_family(name: &str) -> Option<Family<'static>> {
++    match name.to_ascii_lowercase().as_str() {
++        "serif" => Some(Family::Serif),
++        "sans-serif" => Some(Family::SansSerif),
++        "cursive" => Some(Family::Cursive),
++        "fantasy" => Some(Family::Fantasy),
++        "monospace" => Some(Family::Monospace),
++        _ => None,
++    }
++}
++
++#[cfg(all(
++    unix,
++    not(any(target_os = "macos", target_os = "ios", target_os = "android"))
++))]
++fn fallback_families(generic: Family<'static>) -> &'static [&'static str] {
++    match generic {
++        Family::Monospace => &[
++            "DejaVu Sans Mono",
++            "Noto Sans Mono",
++            "Liberation Mono",
++            "Hack",
++        ],
++        Family::Serif => &["Noto Serif", "DejaVu Serif", "Liberation Serif"],
++        Family::SansSerif | Family::Cursive | Family::Fantasy => {
++            &["Noto Sans", "DejaVu Sans", "Liberation Sans"]
++        }
++        Family::Name(_) => &[],
++    }
++}
++
++#[cfg(not(all(
++    unix,
++    not(any(target_os = "macos", target_os = "ios", target_os = "android"))
++)))]
++fn fallback_families(generic: Family<'static>) -> &'static [&'static str] {
++    match generic {
++        Family::Monospace => &["Hack"],
++        _ => &[],
++    }
++}
++
++fn find_family<'a>(db: &'a Database, name: &str) -> Option<&'a str> {
++    let lower = name.to_lowercase();
++    db.faces()
++        .flat_map(|face| &face.families)
++        .find(|(n, _)| n.to_lowercase() == lower)
++        .map(|(name, _)| name.as_str())
++}
++
++fn resolve_generic(
++    catalog: &Database,
++    bundled: &Database,
++    generic: Family<'static>,
++    use_fontconfig: bool,
++) -> Option<String> {
++    if use_fontconfig {
++        if let Some(family) = resolve_with_fontconfig(catalog, bundled, generic) {
++            return Some(family);
++        }
++    }
++    std::iter::once(catalog.family_name(&generic))
++        .chain(fallback_families(generic).iter().copied())
++        .find_map(|candidate| {
++            find_family(catalog, candidate).or_else(|| find_family(bundled, candidate))
++        })
++        .map(str::to_owned)
++}
++
++// fontdb's built-in fontconfig parser ignores `<match>` rules and keeps only the
++// last `<alias>`, so shell out to `fc-match` to stay compatible with static musl
++// builds without linking libfontconfig.
++#[cfg(all(
++    unix,
++    not(any(target_os = "macos", target_os = "ios", target_os = "android"))
++))]
++fn resolve_with_fontconfig(
++    catalog: &Database,
++    bundled: &Database,
++    generic: Family<'static>,
++) -> Option<String> {
++    use std::ffi::OsStr;
++    use std::os::unix::ffi::OsStrExt;
++    use std::path::Path;
++    use std::process::{Command, Stdio};
++
++    let keyword = match generic {
++        Family::Serif => "serif",
++        Family::SansSerif => "sans-serif",
++        Family::Cursive => "cursive",
++        Family::Fantasy => "fantasy",
++        Family::Monospace => "monospace",
++        Family::Name(_) => return None,
++    };
++
++    // Prefix with `:family=` so hyphens in `sans-serif` are not parsed as separators.
++    let output = Command::new("fc-match")
++        .args(
+```
+
+**File**: `src/font/tests.rs` (modified, +65/-0)
+```diff
+@@ -269,3 +269,68 @@ fn wrapped_rtl_clusters_stay_inside_their_rows() {
+         }
+     }
+ }
++
++#[test]
++fn generic_families_resolve_from_database_or_fall_back_to_bundled_hack() {
++    static CONFIGURED: LazyLock<Database> = LazyLock::new(|| {
++        let mut db = Database::new();
++        for data in [
++            include_bytes!("../../tests/fonts/SiliconText.ttf").as_slice(),
++            include_bytes!("../../tests/fonts/SiliconColor.ttf"),
++        ] {
++            db.load_font_source(fontdb::Source::Binary(Arc::new(data)));
++        }
++        db.set_monospace_family("Silicon Text");
++        db.set_serif_family("Silicon Color");
++        db
++    });
++    let mut configured =
++        FontCollection::from_database(&CONFIGURED, &[("MONOSPACE", 24.0), ("Serif", 30.0)])
++            .unwrap();
++    let line = configured.layout(&[(Token::default(), "AB")], " ");
++    let sizes: Vec<_> = line.glyphs.iter().map(|g| g.font_size).collect();
++    assert_eq!(sizes, [24.0, 30.0]);
++    assert_eq!(
++        configured
++            .system
++            .db()
++            .face(line.glyphs[0].font_id)
++            .unwrap()
++            .families[0]
++            .0,
++        "Silicon Text"
++    );
++    assert_eq!(
++        configured
++            .system
++            .db()
++            .face(line.glyphs[1].font_id)
++            .unwrap()
++            .families[0]
++            .0,
++        "Silicon Color"
++    );
++
++    static MINIMAL: LazyLock<Database> = LazyLock::new(Database::new);
++    let mut fallback = FontCollection::from_database(&MINIMAL, &[("monospace", 22.0)]).unwrap();
++    let line = fallback.layout(&[(Token::default(), "A")], " ");
++    assert_eq!(line.glyphs[0].font_size, 22.0);
++    assert_eq!(
++        fallback
++            .system
++            .db()
++            .face(line.glyphs[0].font_id)
++            .unwrap()
++            .families[0]
++            .0,
++        "Hack"
++    );
++    assert!(matches!(
++        FontCollection::from_database(&MINIMAL, &[("serif", 22.0)]),
++        Err(FontError::NoUsableFonts)
++    ));
++    assert!(matches!(
++        FontCollection::from_database(&MINIMAL, &[("__silicon_unknown_font__", 22.0)]),
++        Err(FontError::NoUsableFonts)
++    ));
++}
+```
+
+**File**: `tests/font_cli.rs` (modified, +143/-0)
+```diff
+@@ -38,3 +38,146 @@ fn missing_families_warn_and_only_fail_if_none_are_usable() {
+     let warning = String::from_utf8_lossy(&success.stderr);
+     assert!(warning.contains("[warning]") && warning.contains(missing));
+ }
++
++#[test]
++fn generic_monospace_family_renders_without_warnings() {
++    let dir = tempfile::tempdir().unwrap();
++    let config = dir.path().join("config");
++    let output = dir.path().join("output.png");
++    fs::File::create_new(&config).unwrap();
++
++    let result = Command::new(env!("CARGO_BIN_EXE_silicon"))
++        .env("SILICON_CONFIG_PATH", &config)
++        .args(["-l", "rs", "-f", "monospace", "-o"])
++        .arg(&output)
++        .stdin(std::process::Stdio::null())
++        .output()
++        .unwrap();
++
++    assert!(
++        result.status.success(),
++        "stderr: {}",
++        String::from_utf8_lossy(&result.stderr)
++    );
++    assert!(
++        !String::from_utf8_lossy(&result.stderr).contains("[warning]"),
++        "stderr: {}",
++        String::from_utf8_lossy(&result.stderr)
++    );
++    assert!(fs::metadata(&output).unwrap().len() > 0);
++}
++
++#[cfg(target_os = "linux")]
++#[test]
++fn generic_family_honors_fontconfig_match_rules_and_falls_back_without_fc_match() {
++    let dir = tempfile::tempdir().unwrap();
++    let config = dir.path().join("config");
++    fs::File::create_new(&config).unwrap();
++
++    // Pure-Rust fallback must still resolve `monospace` when `fc-match` is unavailable.
++    let no_fc_output = dir.path().join("no-fc-match.png");
++    let no_fc = Command::new(env!("CARGO_BIN_EXE_silicon"))
++        .env("SILICON_CONFIG_PATH", &config)
++        .env("PATH", "")
++        .args(["-l", "rs", "-f", "monospace", "-o"])
++        .arg(&no_fc_output)
++        .stdin(std::process::Stdio::null())
++        .output()
++        .unwrap();
++    assert!(
++        no_fc.status.success(),
++        "stderr: {}",
++        String::from_utf8_lossy(&no_fc.stderr)
++    );
++    assert!(fs::metadata(&no_fc_output).unwrap().len() > 0);
++
++    // If `fc-match` is installed, verify multi-candidate `<match target="pattern">` rules.
++    let default_mono = match Command::new("fc-match")
++        .env("HOME", dir.path())
++        .env_remove("FONTCONFIG_FILE")
++        .env_remove("FONTCONFIG_PATH")
++        .args(["-f", "%{family[0]}", ":family=monospace"])
++        .output()
++    {
++        Ok(out) if out.status.success() => String::from_utf8_lossy(&out.stdout).trim().to_owned(),
++        _ => return,
++    };
++    let installed = silicon::font::FontCollection::families();
++    let candidates = [
++        "Liberation Mono",
++        "Noto Sans Mono",
++        "Ubuntu Mono",
++        "FreeMono",
++        "DejaVu Serif",
++        "Liberation Serif",
++        "DejaVu Sans",
++        "Liberation Sans",
++        "DejaVu Sans Mono",
++    ];
++    let Some(chosen) = candidates
++        .iter()
++        .copied()
++        .find(|&name| name != default_mono && installed.contains(name))
++        .or_else(|| {
++            candidates
++                .iter()
++                .copied()
++                .find(|&name| installed.contains(name))
++        })
++    else {
++        return;
++    };
++
++    let xdg_config = dir.path().join("xdg-config");
++    let fc_dir = xdg_config.join("fontconfig");
++    fs::create_dir_all(&fc_dir).unwrap();
++    fs::write(
++        fc_dir.join("fonts.conf"),
++        format!(
++            r#"<?xml version="1.0"?>
++<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
++<fontconfig>
++  <match target="pattern">
++    <test qual="any" name="family">
++      <string>monospace</string>
++    </test>
++    <edit name="family" mode="prepend" binding="strong">
++      <string>__silicon_missing_font__</string>
++      <string>{chosen}</string>
++    </edit>
++  </match>
++</fontconfig>
++"#
++        ),
++    )
++    .unwrap();
++
++    let input = dir.path().join("sample.rs");
++    fs::write(&input, "fn main() { println!(\"hello 0O1lI\"); }\n").unwrap();
++
++    let generic_out = dir.path().join("generic.png");
++    let direct_out = dir.path().join("direct.png");
++    for (font, out) in [("monospace", &generic_out), (chosen, &direct_out)] {
++        let status = Command::new(env!("CARGO_BIN_EXE_silicon"))
++            .env("HOME", dir.path())
++            .env("SILICON_CONFIG_PATH", &config)
++            .env("XDG_CONFIG_HOME", &xdg_config)
++            .env_remove("FONTCONFIG_FILE")
++            .env_remove("FONTCONFIG_PATH")
++            .arg(&input)
++            .args(["-f", font, "-o"])
++            .arg(out)
++            .output()
++            .unwrap();
++        assert!(
++            status.status.success(),
++            "font={font}, stderr={}",
++            String::from_utf8_lossy(&status.stderr)
++        );
++    }
++    assert_eq!(
++        fs::read(&generic_out).unwrap(),
++        fs::read(&direct_out).unwrap(),
++        "expected `-f monospace` to match `-f {chosen}` via fontconfig <match>"
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #289** (2026-12-31): fix(cli): load config and working directories in --build-cache (@Aloxaf)
-- **PR #288** (2026-12-31): feat(cli): support plain text aliases and fallback on undetected language (@Aloxaf)
-- **PR #287** (2026-12-31): refactor(font): migrate layout and rendering to cosmic-text, Swash, and COLRv1 (@Aloxaf)
-- **PR #286** (2026-12-31): fix(cli): allow CLI options to override config file values (@Aloxaf)
-- **PR #285** (2026-12-31): fix: handle font loading edge cases, malformed --font specs, and broken pipes (@Aloxaf)
-- **PR #284** (2026-12-31): fix: allow library-only builds and render built-in terminal themes (@Aloxaf)
+- **PR #299** (2027-01-01): fix: improve light-theme highlights, cache fallback, and CLI error handling (@Aloxaf)
+- **PR #298** (2027-01-01): test: add CLI contract tests, cross-platform cache coverage, and CI feature test gates (@Aloxaf)
+- **PR #297** (2027-01-01): fix(font): resolve CSS generic font families (@Aloxaf)
+- **PR #295** (2026-12-31): ci: add Linux musl targets to CI and release workflows (@Aloxaf)
+- **PR #294** (2026-12-31): chore: release v0.6.0 (@Aloxaf)
+- **PR #293** (2026-12-31): fix(gradient): preserve angles and center color stops on rectangles (@Aloxaf)
 
 ---
 
@@ -2328,37 +3090,43 @@ Supersedes #264
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update time-rs crate
+## X. improve light-theme highlights, cache fallback, and CLI error handling
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Aloxaf/silicon. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Aloxaf/silicon. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a66be54f`: update time-rs crate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9fe9154e`: improve light-theme highlights, cache fallback, and CLI error handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.3.36"
-checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
-version = "0.2.18"
-checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+- `--highlight-lines` now darkens the highlight on light themes such as `GitHub`
+  instead of saturating to white. ([#299](https://github.com/Aloxaf/silicon/pull/299))
+- Plain-text rendering works with older caches that lack a plain-text syntax,
+  while preserving cached custom syntaxes and themes. ([#299](https://github.com/Aloxaf/silicon/pull/299))
+- Saving to an unsupported image format no longer truncates an existing output
+  file, and write errors are no longer silently ignored when saving images. ([#299](https://github.com/Aloxaf/silicon/pull/299))
+- Empty color values (such as `--background ""`) now return an error instead of
+  panicking. ([#299](https://github.com/Aloxaf/silicon/pull/299))
+- Malformed config files now print a warning to stderr instead of being
+  silently ignored. ([#299](https://github.com/Aloxaf/silicon/pull/299))
+- Read-only or unavailable `HOME` environments no longer panic on read-only
+  commands or rendering; cache directories are only created when running
+  `--build-cache`. ([#299](https://github.com/Aloxaf/silicon/pull/299))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.34"
-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
-version = "0.2.17"
-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a66be54f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9fe9154e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

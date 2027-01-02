@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T06:40:17.032Z",
+  "last_updated": "2027-01-02T06:57:57.785Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-YBNR",
+      "id": "CD-L254",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YBNR-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-L254-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -216175,6 +216175,35 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8B6E9F-graph-clear-rebuild-stale-names-and-skip.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-KYRE",
+      "directive_title": "improve light-theme highlights, cache fallback, and CLI error handling",
+      "source_repo": "aloxaf-silicon-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KYRE-improve-light-theme-highlights-cache-fallback-and-cli-error-handling.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-REV-69228A",
+      "directive_title": "improve light-theme highlights, cache fallback, and CLI error handling",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aloxaf-silicon",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-69228A-improve-light-theme-highlights-cache-fal.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-594FCE",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-594FCE-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2027-01-02"
     }
   ]
