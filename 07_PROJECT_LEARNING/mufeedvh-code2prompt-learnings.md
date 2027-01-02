@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source**: github ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
-> **Source Version**: `55e9ec31`  
+> **Source Version**: `3e3c9dab`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T03:26:13.450Z  
+> **Timestamp**: 2027-01-02T03:49:39.219Z  
 > **Learning ID**: `learn-github-mufeedvh-code2prompt`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T03:26:13.443Z  
+> **Harvest Timestamp**: 2027-01-02T03:49:39.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A CLI tool to convert your codebase into a single LLM prompt with source tree, prompt templating, and token counting.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7803 stars
+- **Stars / Engagement**: 7804 stars
 
 ---
 
@@ -904,8 +904,7 @@ pub struct Code2PromptConfig {
 
     /// If true, extract an entity-level code map (functions, classes, ...) for
     /// each file via sem-core, exposed to templates as `FileEntry.entities` and a
-    /// top-level `code_map`. Requires the `entity-map` build feature; without it
-    /// this flag has no effect.
+    /// top-level `code_map`. Requires the `entity-map` build feature.
     ///
     /// Default: `false`
     pub entity_map: bool,
@@ -1029,11 +1028,16 @@ impl Default for Code2PromptConfig {
 
 impl Code2PromptConfig {
     pub(crate) fn validate_features(&self) -> anyhow::Result<()> {
-        if self.compress && !cfg!(feature = "entity-map") {
-            anyhow::bail!(
-                "`compress` needs code2prompt built with the `entity-map` feature \
-                 (rebuild with `--features entity-map`)"
-            );
+        if cfg!(feature = "entity-map") {
+            return Ok(());
+        }
+        for (name, enabled) in [("entity_map", self.entity_map), ("compress", self.compress)] {
+            if enabled {
+                anyhow::bail!(
+                    "`{name}` needs code2prompt built with the `entity-map` feature \
+                     (rebuild with `--features entity-map`)"
+                );
+            }
         }
         Ok(())
     }
@@ -1136,13 +1140,7 @@ impl TomlConfig {
             .absolute_path(self.absolute_path)
             .full_directory_tree(self.full_directory_tree);
 
-        builder.output_format(self.output_format.unwrap_or_default());
-
-        builder.sort_method(self.sort_method);
-
-        builder.encoding(self.encoding.unwrap_or_default());
-
-  
+        builder.output_format(self.output_format.unwrap_or_d
 ```
 
 ### Core Architecture Module: `crates/code2prompt-core/src/entity_map.rs`
@@ -1435,6 +1433,7 @@ impl FileProcessor for DefaultTextProcessor {
 //! This provides LLMs with notebook structure context without overwhelming them with all cells.
 
 use super::{DefaultTextProcessor, FileProcessor, IpynbProcessorConfig};
+use crate::util::markdown_code_fence;
 use anyhow::{Context, Result};
 use serde_json::Value;
 use std::path::Path;
@@ -1598,12 +1597,13 @@ impl FileProcessor for JupyterNotebookProcessor {
             if let Some(source) = cell.get("source") {
                 let code = Self::extract_source(source);
 
-                output.push_str(&format!("```{}\n", language));
+                let fence = markdown_code_fence(&code);
+                output.push_str(&format!("{fence}{language}\n"));
                 output.push_str(&code);
                 if !code.ends_with('\n') {
                     output.push('\n');
                 }
-                output.push_str("```\n\n");
+                output.push_str(&format!("{fence}\n\n"));
             }
 
             if self.config.include_outputs {
@@ -1844,13 +1844,11 @@ pub fn get_processor_for_extension(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #411** (2027-01-01): **Panic "Broken pipe" (exit 101) when stdout is piped into a reader that closes early (e.g. | head)**
+  *Symptoms*: ## Panic « Broken pipe » when stdout is piped into a reader that closes early (e.g. `| head`)  **Version:** code2prompt 5.0.0 (built from source, `cargo build --locked -p code2prompt`) **OS:** Linux x86_64  ### MRE  ```sh mkdir mre && cd mre printf 'x\n' > a.txt head -c 2000000 /dev/zero | tr '\0' 'A' > big.txt   # enough output to overflow the pipe buffer code2prompt . -O - | head -3 ```  ### Observed  `head` prints the first lines, then closes the pipe. code2prompt keeps writing and panics:  ``` thread 'main' panicked at library/std/src/io/stdio.rs:1209:9: failed printing to stdout: Broken pipe (os error 32) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace ```  Pipeline exit code: **101** (panic). With a small output that fits in the pipe buffer before `head` exits, no panic occurs — the panic only appears when the reader closes the pipe mid-write.  ### Expected  Exit silently when the downstream reader closes the pipe (like `rg`, `grep`, and most Unix CLIs): no panic message, no backtrace note, exit code 0 or 141 (SIGPIPE).  ### Code context  The prompt is written to stdout with plain `print!`/`writeln!` (`-O -` path in `crates/code2prompt/src/main.rs`), so Rust's default broken-pipe panic applies. Handling `BrokenPipe` (or using a writer that maps it to a clean exit) would fix it. 
+
 - **Issue #217** (2025-12-22): **.gitignore does not work on Windows**
   *Symptoms*: **1. Bug Description**  code2prompt isn't filtering files and directories specified in the `.gitignore` on Windows.  **2. To Reproduce**  ```bash mkdir test_project cd test_project ```  ```bash echo node_modules/> .gitignore ```  ```bash echo console.log('Hello, World!'); > index.js mkdir node_modules echo { "name": "some-package" } > node_modules/package.json ```  ```bash code2prompt . ```  **3. Expected Behavior** It should not contain node_modules/  **4. Actual Behavior** ```` Project Path: test_project  Source Tree:  ```txt test_project ├── index.js └── node_modules     └── package.json  ```  `index.js`:  ```js console.log('Hello, World!');   ```  `node_modules\package.json`:  ```json { "name": "some-package" }   ``` ```` **5. System Information**  * Windows 11 * code2prompt 4.0.2 * downloaded from releases  **6. Additional Context** This issue seems to be specific to Windows. My hypothesis is that it might be related to how file paths and path separators (`\` on Windows vs. `/` in `.gitignore`) are handled.
-
-- **Issue #165** (2025-09-23): **The output file cannot contain the project path correctly**
-  *Symptoms*:      The project path of the output file is only the previous level path of the target and is not complete, and all file paths below the file are also placed based on this path. Can the full path be output. This is helpful for model recognition
-  **Post-Mortem & Fix Analysis**:
-  > Hi @muyinjiangxue,  We added the flag `--absolute-paths` that handles it.   However, for some reason it doesn't work anymore with current version. I'll inquire.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1867,333 +1865,287 @@ pub fn get_processor_for_extension(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `67f0da72` (2026-12-29)
-**Commit Message**: Merge pull request #398 from omarmohelal/fix/cli-braces-comma-patterns
+### Incident Patch 1: `1bb82de9` (2027-01-01)
+**Commit Message**: fix(core): don't prompt for fields of each/with items
 
-fix(cli): split comma-separated patterns outside braces
+extract_undefined_variables matched every bare {{name}} in the template text,
+so item fields such as {{token_count}} inside {{#each files}} were treated as
+user variables. Passing a copy of a default template with -t prompted for
+kind, name, signature, start_line and end_line.
 
-**File**: `crates/code2prompt/src/config.rs` (modified, +42/-10)
+Walk the parsed template instead and skip names looked up inside each/with
+blocks. The core crate no longer needs regex.
+
+Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +0/-1)
 ```diff
-@@ -266,19 +266,51 @@ fn expand_comma_separated_patterns(patterns: &[String]) -> Vec<String> {
-     let mut expanded = Vec::new();
- 
-     for pattern in patterns {
--        // If the pattern contains braces, don't split on commas (preserve brace expansion)
--        if pattern.contains('{') && pattern.contains('}') {
--            expanded.push(pattern.clone());
--        } else {
--            // Split on commas for regular patterns
--            for part in pattern.split(',') {
--                let trimmed = part.trim();
--                if !trimmed.is_empty() {
--                    expanded.push(trimmed.to_string());
--                }
-+        let mut start = 0;
-+        for end in pattern_separators(pattern)
-+            .into_iter()
-+            .chain([pattern.len()])
-+        {
-+            let trimmed = pattern[start..end].trim();
-+            if !trimmed.is_empty() {
-+                expanded.push(trimmed.to_string());
-             }
-+            start = end + 1;
-         }
-     }
- 
-     expanded
- }
+@@ -476,7 +476,6 @@ dependencies = [
+  "log",
+  "predicates",
+  "rayon",
+- "regex",
+  "rstest",
+  "sem-core",
+  "serde",
+```
+
+**File**: `crates/code2prompt-core/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -42,7 +42,6 @@ git2 = { workspace = true }
+ globset = { workspace = true }
+ handlebars = { workspace = true }
+ log = { workspace = true }
+-regex = { workspace = true }
+ serde = { workspace = true }
+ serde_json = { workspace = true }
+ termtree = { workspace = true }
+```
+
+**File**: `crates/code2prompt-core/src/template.rs` (modified, +46/-9)
+```diff
+@@ -33,8 +33,7 @@
+ //! # Ok::<(), anyhow::Error>(())
+ //! ```
+ use anyhow::{Result, anyhow};
+-use handlebars::{Handlebars, handlebars_helper, no_escape};
+-use regex::Regex;
++use handlebars::{Handlebars, Template, handlebars_helper, no_escape, template::TemplateElement};
+ use serde::{Deserialize, Serialize};
+ use std::borrow::Cow;
+ use std::io::Write;
+@@ -108,7 +107,11 @@ pub fn handlebars_setup(template_str: &str, template_name: &str) -> Result<Handl
+ /// - `absolute_code_path`, `source_tree`, `files`, `path`, `code`, `extension`
+ /// - `no_codeblock`, `git_diff`, `git_diff_branch`, `git_log_branch`
+ ///
+-/// The Handlebars keywords `else` and `this` are skipped as well.
++/// The Handlebars keyword `this` is skipped as well.
++///
++/// Names inside `{{#each}}` and `{{#with}}` blocks are fields of the current item,
++/// such as `token_count` inside `{{#each files}}`, so they are not reported. A
++/// template that does not parse yields no variables.
+ ///
+ /// # Arguments
+ ///
+@@ -140,14 +143,48 @@ pub fn extract_undefined_variables(template: &str) -> Vec<String> {
+         "git_diff_branch",
+         "git_log_branch",
+         // Handlebars syntax that looks like a variable
+-        "else",
+         "this",
+     ];
+-    let re = Regex::new(r"\{\{\s*(?P<var>[a-zA-Z_][a-zA-Z_0-9]*)\s*\}\}").unwrap();
+-    re.captures_iter(template)
+-        .map(|cap| cap["var"].to_string())
+-        .filter(|var| !registered_identifiers.contains(&var.as_str()))
+-        .collect()
++    let mut variables = Vec::new();
++    if let Ok(template) = Template::compile(template) {
++        collect_root_variables(&template, &mut variables);
++    }
++    variables.retain(|var| !registered_identifiers.contains(&var.as_str()));
++    variables
++}
 +
-+fn pattern_separators(pattern: &str) -> Vec<usize> {
-+    let chars: Vec<_> = pattern.char_indices().collect();
-+    let mut open = Vec::new();
-+    let mut commas = Vec::new();
-+    let mut i = 0;
-+    while i < chars.len() {
-+        let (pos, c) = chars[i];
-+        match c {
-+            // A path separator on Windows, an escape everywhere else
-+            '\\' if !std::path::is_separator('\\') => i += 1,
-+            '[' => {
-+                // The first member may be `]`, so look for the end after it
-+                let negated = matches!(chars.get(i + 1), Some((_, '!' | '^')));
-+                let from = i + 2 + usize::from(negated);
-+                if let Some(len) = chars.iter().skip(from).position(|&(_, c)| c == ']') {
-+                    i = from + len;
++/// Collects the plain identifiers that are looked up in the root context.
++fn collect_root_variables(template: &Template, variables: &mut Vec<String>) {
++    for element in &template.elements {
++        match element {
++            TemplateElement::Expression(tag) | TemplateElement::HtmlExpression(tag)
++                if tag.params.is_empty() && tag.hash.is_empty() =>
++            {
++                if let Some(name) = tag.name.as_name()
++                    && name.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
++                    && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
++                {
++                    variables.push(name.to_string());
 +                }
 +            }
-+            ',' => commas.push(pos),
-+            // Only discard candidate separators once the brace is matched.
-+            '{' => open.push(commas.len()),
-+            '}' => {
-+                if let Some(start) = open.pop() {
-+                    commas.truncate(start);
++            TemplateElement::HelperBlock(block) => {
++                let changes_context = matches!(block.name.as_name(), Some("each" | "with"));
++                if !changes_context && let Some(body) = &block.template {
++                    collect_root_variables(body, variables);
++                }
++                // `{{else}}` renders in the surrounding context.
++                if let Some(inverse) = &block.inverse {
++                    collect_root_variables(inverse, variables);
++                }
++            }
++            TemplateElement::DecoratorBlock(block) | TemplateElement::PartialBlock(block) => {
++                if let Some(body) = &block.template {
++                    collect_root_variables(body, variables);
 +                }
 +            }
 +            _ => {}
 +        }
-+        i += 1;
 +    }
-+    commas
-+}
-```
-
-**File**: `crates/code2prompt/tests/integration_test.rs` (modified, +36/-1)
-```diff
-@@ -22,7 +22,12 @@ fn test_file_filtering(
-         ("include_files", vec!["--include=**/foo.py,**/bar.py"], vec!["foo.py", "content foo.py", "bar.py", "content bar.py"], vec!["lowercase/baz.py", "content baz.py"]),
-         ("include_folders", vec!["--include=**/lowercase/**"], vec!["foo.py", "content foo.py", "baz.py", "content baz.py"], vec!["uppercase/FOO"]),
-         ("exclude_files", vec!["--exclude=**/foo.py,**/bar.py"], vec!["baz.py", "content baz.py"], vec!["lowercase/foo.py", "content foo.py", "lowercase/bar.py", "content bar.py"]),
--        ("exclude_folders", vec!["--exclude=**/uppercase/**"], vec!["foo.py", "content foo.py", "baz.py", "content baz.py"], vec!["CONTENT FOO.py"])
-+        ("exclude_folders", vec!["--exclude=**/uppercase/**"], vec!["foo.py", "content foo.py", "baz.py", "content baz.py"], vec!["CONTENT FOO.py"]),
-+        ("include_braces_in_list", vec!["--include=**/{foo,bar}.py,**/baz.py"], vec!["content foo.py", "content bar.py", "content baz.py"], vec!["content qux.txt"]),
-+        ("exclude_braces_in_list", vec!["--exclude=**/{foo,bar}.py,**/*.txt"], vec!["content baz.py"], vec!["content foo.py", "content bar.py", "content qux.txt"]),
-+        ("exclude_after_brace_in_class", vec!["--exclude=*[{].js,**/*.txt"], vec!["content foo.py"], vec!["content qux.txt"]),
-+        ("exclude_after_unclosed_brace", vec!["--exclude=*{a,**/*.txt"], vec!["content foo.py"], vec!["content qux.txt"]),
-+        ("exclude_after_escaped_brace", vec!["--exclude=*\\{.js,**/*.txt"], vec!["content foo.py"], vec!["content qux.txt"])
-     )]
-     test_case: (&str, Vec<&str>, Vec<&str>, Vec<&str>),
- ) {
-@@ -58,6 +63,36 @@ fn test_file_filtering(
-     }
  }
  
-+#[cfg(not(windows))]
-+#[rstest]
-+#[case::exclude(r"--exclude=foo\,bar.{js,ts},*.txt", false)]
-+#[case::include(r"--include=foo\,bar.{js,ts},*.txt", true)]
-+fn escaped_comma_in_pattern_list(#[case] pattern: &str, #[case] selected: bool) {
-+    let env = BasicTestEnv::new();
-+    let dir = env.dir.path();
-+    for name in ["foo,bar.js", "foo,bar.ts", "notes.txt", "bar.js", "keep.md"] {
-+        create_temp_file(dir, name, &format!("content {name}"));
-+    }
-+    env.command()
-+        .current_dir(dir)
-+        .env("HOME", dir)
-+        .env("XDG_CONFIG_HOME", dir)
-+        .arg(pattern)
-+        .assert()
-+        .success();
+ /// Renders a registered template with the provided context data.
+```
+
+**File**: `crates/code2prompt-core/tests/template.rs` (modified, +17/-0)
+```diff
+@@ -43,6 +43,23 @@ mod handlebars {
+         let variables = extract_undefined_variables(template_str);
+         assert_eq!(variables, vec!["name"]);
+     }
 +
-+    let output = env.read_output();
-+    for name in ["foo,bar.js", "foo,bar.ts", "notes.txt"] {
-+        assert_eq!(
-+            output.contains(&format!("content {name}")),
-+            selected,
-+            "{name}"
-+        );
++    #[test]
++    fn ignores_item_fields_inside_context_blocks() {
++        let template_str = "{{#each files}}{{path}} {{token_count}}\
++            {{#if code}}{{extension}} {{mod_time}}{{/if}}{{else}}{{empty_note}}{{/each}}\
++            {{#with metadata}}{{is_dir}}{{/with}}\
++            {{#if git_diff}}{{heading}}{{/if}}{{{footer}}}";
++        let variables = extract_undefined_variables(template_str);
++        assert_eq!(variables, vec!["empty_note", "heading", "footer"]);
 +    }
-+    assert_eq!(output.contains("content bar.js"), !selected);
-+    assert_eq!(output.contains("content keep.md"), !selected);
-+}
 +
- /// Test include/exclude combination with exclude priority
- #[rstest]
- fn test_include_exclude_with_exclude_priority(basic_test_env: BasicTestEnv) {
++    #[rstest::rstest]
++    #[case::markdown(include_str!("../src/default_template_md.hbs"))]
++    #[case::xml(include_str!("../src/default_template_xml.hbs"))]
++    fn default_templates_need_no_user_variables(#[case] template_str: &str) {
++        assert!(extract_undefined_variables(template_str).is_empty());
++    }
+ }
+ 
+ mod rendering {
 ```
 
 ---
 
-### Incident Patch 2: `c8905e8e` (2026-12-29)
-**Commit Message**: fix(cli): preserve escaped commas when splitting glob lists
+### Incident Patch 2: `0294b630` (2026-12-31)
+**Commit Message**: Merge pull request #407 from SanderYaz/fix/diff-unborn-repository
 
-Track candidate separators while scanning glob syntax and discard them only when a brace group closes. Exercise include and exclude with literal commas, brace alternatives and a separate pattern.
+fix(core): show staged changes in a repository without commits
 
-**File**: `crates/code2prompt/src/config.rs` (modified, +12/-15)
+**File**: `crates/code2prompt-core/src/git.rs` (modified, +9/-5)
 ```diff
-@@ -262,14 +262,11 @@ fn expand_comma_separated_patterns(patterns: &[String]) -> Vec<String> {
-     let mut expanded = Vec::new();
+@@ -6,7 +6,7 @@
+ //! - Repository validation and reference checking
  
-     for pattern in patterns {
--        // Split on commas, except those inside braces (`*.{js,ts}`)
--        let braces = matched_braces(pattern);
--        let commas = pattern
--            .match_indices(',')
--            .map(|(i, _)| i)
--            .filter(|&i| !braces.iter().any(|&(open, close)| open < i && i < close));
-         let mut start = 0;
--        for end in commas.chain([pattern.len()]) {
-+        for end in pattern_separators(pattern)
-+            .into_iter()
-+            .chain([pattern.len()])
-+        {
-             let trimmed = pattern[start..end].trim();
-             if !trimmed.is_empty() {
-                 expanded.push(trimmed.to_string());
-@@ -281,12 +278,10 @@ fn expand_comma_separated_patterns(patterns: &[String]) -> Vec<String> {
-     expanded
- }
+ use anyhow::{Context, Result};
+-use git2::{DiffOptions, Repository};
++use git2::{DiffOptions, ErrorCode, Repository};
+ use log::info;
+ use std::collections::HashSet;
+ use std::path::{Path, PathBuf};
+@@ -80,17 +80,21 @@ fn diff_options(subpath: &Path) -> DiffOptions {
+ /// 
+ /// Returns error if:
+ /// - Repository is invalid or cannot be opened
+-/// - HEAD reference is missing or corrupt
++/// - HEAD reference is corrupt
+ /// - Git operations fail during diff generation
+ pub fn get_git_diff(repo_path: &Path) -> Result<String> {
+     let (repo, subpath) = open_repository(repo_path)?;
  
--/// Positions of each `{` and its closing `}`. Unmatched braces, escaped ones
--/// and ones inside a `[...]` class do not group anything.
--fn matched_braces(pattern: &str) -> Vec<(usize, usize)> {
--    let chars: Vec<(usize, char)> = pattern.char_indices().collect();
-+fn pattern_separators(pattern: &str) -> Vec<usize> {
-+    let chars: Vec<_> = pattern.char_indices().collect();
-     let mut open = Vec::new();
--    let mut pairs = Vec::new();
-+    let mut commas = Vec::new();
-     let mut i = 0;
-     while i < chars.len() {
-         let (pos, c) = chars[i];
-@@ -301,15 +296,17 @@ fn matched_braces(pattern: &str) -> Vec<(usize, usize)> {
-                     i = from + len;
-                 }
-             }
--            '{' => open.push(pos),
-+            ',' => commas.push(pos),
-+            // Only discard candidate separators once the brace is matched.
-+            '{' => open.push(commas.len()),
-             '}' => {
-                 if let Some(start) = open.pop() {
--                    pairs.push((start, pos));
-+                    commas.truncate(start);
-                 }
-             }
-             _ => {}
-         }
-         i += 1;
-     }
--    pairs
-+    commas
- }
+-    let head = repo.head().context("Failed to get repository head")?;
+-    let head_tree = head.peel_to_tree().context("Failed to peel to tree")?;
++    // Without a first commit there is no HEAD tree, so everything staged is new.
++    let head_tree = match repo.head() {
++        Ok(head) => Some(head.peel_to_tree().context("Failed to peel to tree")?),
++        Err(error) if error.code() == ErrorCode::UnbornBranch => None,
++        Err(error) => return Err(error).context("Failed to get repository head"),
++    };
+ 
+     // Generate diff for staged changes (HEAD vs. index)
+     let staged_diff = repo
+-        .diff_tree_to_index(Some(&head_tree), None, Some(&mut diff_options(&subpath)))
++        .diff_tree_to_index(head_tree.as_ref(), None, Some(&mut diff_options(&subpath)))
+         .context("Failed to generate diff for staged changes")?;
+ 
+     let mut staged_diff_text = Vec::new();
 ```
 
-**File**: `crates/code2prompt/tests/integration_test.rs` (modified, +30/-0)
+**File**: `crates/code2prompt-core/tests/git.rs` (modified, +21/-0)
 ```diff
-@@ -63,6 +63,36 @@ fn test_file_filtering(
+@@ -64,6 +64,27 @@ mod diff {
+         assert!(diff.contains("Modified content"));
      }
- }
  
-+#[cfg(not(windows))]
-+#[rstest]
-+#[case::exclude(r"--exclude=foo\,bar.{js,ts},*.txt", false)]
-+#[case::include(r"--include=foo\,bar.{js,ts},*.txt", true)]
-+fn escaped_comma_in_pattern_list(#[case] pattern: &str, #[case] selected: bool) {
-+    let env = BasicTestEnv::new();
-+    let dir = env.dir.path();
-+    for name in ["foo,bar.js", "foo,bar.ts", "notes.txt", "bar.js", "keep.md"] {
-+        create_temp_file(dir, name, &format!("content {name}"));
-+    }
-+    env.command()
-+        .current_dir(dir)
-+        .env("HOME", dir)
-+        .env("XDG_CONFIG_HOME", dir)
-+        .arg(pattern)
-+        .assert()
-+        .success();
++    #[test]
++    fn repository_without_commits() {
++        let temp_dir = TempDir::new().expect("Failed to create temp dir");
++        let repo_path = temp_dir.path();
++        let repo = Repository::init(repo_path).expect("Failed to initialize repository");
 +
-+    let output = env.read_output();
-+    for name in ["foo,bar.js", "foo,bar.ts", "notes.txt"] {
-+        assert_eq!(
-+            output.contains(&format!("content {name}")),
-+            selected,
-+            "{name}"
-+        );
-+    }
-+    assert_eq!(output.contains("content bar.js"), !selected);
-+    assert_eq!(output.contains("content keep.md"), !selected);
-+}
++        let diff = get_git_diff(repo_path).expect("Failed to get git diff");
++        assert_eq!(diff, "no diff between HEAD and index");
 +
- /// Test include/exclude combination with exclude priority
- #[rstest]
- fn test_include_exclude_with_exclude_priority(basic_test_env: BasicTestEnv) {
++        fs::write(repo_path.join("test_file.txt"), "Staged content\n")
++            .expect("Failed to write to test file");
++        let mut index = repo.index().expect("Failed to get repository index");
++        index
++            .add_path("test_file.txt".as_ref())
++            .expect("Failed to add file to index");
++        index.write().expect("Failed to write index");
++
++        let diff = get_git_diff(repo_path).expect("Failed to get git diff");
++        assert!(diff.contains("+Staged content"));
++    }
++
+     #[test]
+     fn between_branches() {
+         // Create a temporary directory
 ```
 
 ---
 
-### Incident Patch 3: `17c5b8b1` (2026-12-29)
-**Commit Message**: Merge pull request #403 from PettingFishV/fix/ipynb-code-language
+### Incident Patch 3: `2b62fb44` (2026-12-31)
+**Commit Message**: Merge pull request #405 from fireheartjerry/fix/promptfmt
 
-fix(core): label notebook code cells with the notebook's language
+fix(core): preserve indentation changes in Git diffs
 
-**File**: `crates/code2prompt-core/src/file_processor/ipynb.rs` (modified, +14/-1)
+**File**: `crates/code2prompt-core/src/git.rs` (modified, +0/-1)
 ```diff
-@@ -36,6 +36,18 @@ impl JupyterNotebookProcessor {
-         }
-     }
- 
-+    fn code_language(notebook: &Value) -> String {
-+        [
-+            "/metadata/language_info/name",
-+            "/metadata/kernelspec/language",
-+        ]
-+        .iter()
-+        .filter_map(|pointer| notebook.pointer(pointer)?.as_str())
-+        .find_map(|name| name.split_whitespace().next())
-+        .unwrap_or("python")
-+        .to_lowercase()
-+    }
-+
-     fn append_outputs(output: &mut String, cell: &Value) {
-         let Some(outputs) = cell.get("outputs").and_then(|v| v.as_array()) else {
-             return;
-@@ -150,6 +162,7 @@ impl FileProcessor for JupyterNotebookProcessor {
-             return Ok(output);
-         }
- 
-+        let language = Self::code_language(&notebook);
-         let max_cells_to_show = self.config.max_code_cells.min(code_cells.len());
- 
-         for (idx, cell) in code_cells.iter().take(max_cells_to_show).enumerate() {
-@@ -159,7 +172,7 @@ impl FileProcessor for JupyterNotebookProcessor {
-             if let Some(source) = cell.get("source") {
-                 let code = Self::extract_source(source);
- 
--                output.push_str("```python\n");
-+                output.push_str(&format!("```{}\n", language));
-                 output.push_str(&code);
-                 if !code.ends_with('\n') {
-                     output.push('\n');
+@@ -55,7 +55,6 @@ fn open_repository(path: &Path) -> Result<(Repository, PathBuf)> {
+ /// Diff options limited to `subpath`, or to the whole repository when it is empty.
+ fn diff_options(subpath: &Path) -> DiffOptions {
+     let mut options = DiffOptions::new();
+-    options.ignore_whitespace(true);
+     if !subpath.as_os_str().is_empty() {
+         // Treat directory names such as `[id]` literally.
+         options.disable_pathspec_match(true).pathspec(subpath);
 ```
 
-**File**: `crates/code2prompt-core/tests/file_processor/ipynb.rs` (modified, +26/-0)
+**File**: `crates/code2prompt-core/tests/git.rs` (modified, +19/-0)
 ```diff
-@@ -1,4 +1,5 @@
- use code2prompt_core::file_processor::*;
-+use rstest::rstest;
- use std::path::PathBuf;
+@@ -545,6 +545,25 @@ mod subdirectory {
+         assert_eq!(changed_files(&diff).len(), FILES.len());
+     }
  
- #[test]
-@@ -170,3 +171,28 @@ fn with_fallback() {
-     // Should fallback to raw text
-     assert!(result.contains("invalid notebook content"));
- }
++    #[test]
++    fn staged_and_branch_diffs_preserve_indentation_changes() {
++        let (temp_dir, repo) = repo_with_feature_branch();
++        commit_files(&repo, "if ready:\n    prepare()\nsend()\n");
++        let updated = "if ready:\n    prepare()\n    send()\n";
++        let subdirectory = temp_dir.path().join("app/[id]");
++        fs::write(subdirectory.join("page.txt"), updated).unwrap();
++        let mut index = repo.index().unwrap();
++        index.add_path(Path::new("app/[id]/page.txt")).unwrap();
++        index.write().unwrap();
++        let staged = get_git_diff(&subdirectory).unwrap();
 +
-+#[rstest]
-+#[case::language_info(r#"{"language_info": {"name": "R"}}"#, "r")]
-+#[case::kernelspec(
-+    r#"{"kernelspec": {"name": "julia-1.11", "language": "julia"}}"#,
-+    "julia"
-+)]
-+#[case::language_info_wins(
-+    r#"{"kernelspec": {"language": "python"}, "language_info": {"name": "scala"}}"#,
-+    "scala"
-+)]
-+#[case::no_language("{}", "python")]
-+fn code_fence_uses_notebook_language(#[case] metadata: &str, #[case] language: &str) {
-+    let content =
-+        format!(r#"{{"cells": [{{"cell_type": "code", "source": "x"}}], "metadata": {metadata}}}"#);
++        commit_files(&repo, updated);
++        let branch = get_git_diff_between_branches(&subdirectory, "HEAD^", "HEAD").unwrap();
++        for diff in [staged, branch] {
++            assert!(diff.contains("-send()\n+    send()\n"), "{diff}");
++        }
++    }
 +
-+    let result = JupyterNotebookProcessor::default()
-+        .process(content.as_bytes(), &PathBuf::from("test.ipynb"))
-+        .unwrap();
-+
-+    assert!(
-+        result.contains(&format!("```{language}\nx\n```")),
-+        "{result}"
-+    );
-+}
+     #[test]
+     fn branch_diff_is_limited_to_the_subdirectory() {
+         let (temp_dir, _repo) = repo_with_feature_branch();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #403** (2026-12-29): fix(core): label notebook code cells with the notebook's language (@PettingFishV)
-- **PR #402** (2026-12-29): fix(cli): honor token_map_enabled from .c2pconfig (@SanderYaz)
-- **PR #401** (2026-12-28): Redesign the Code2Prompt homepage and document the v5 TUI and graphs (@ODAncona)
-- **PR #400** (2026-12-28): feat(mcp): Rust MCP server (code2prompt-mcp) on rmcp + crates.io publish (@ODAncona)
-- **PR #399** (2026-12-28): fix(cli): report a config file that cannot be parsed (@omarmohelal)
-- **PR #398** (2026-12-29): fix(cli): split comma-separated patterns outside braces (@omarmohelal)
+- **PR #435** (2027-01-01): build(deps): bump marked from 17.0.6 to 18.4.5 in /website (@dependabot[bot])
+- **PR #432** (closed): build(deps): bump rmcp from 3.17.0 to 3.17.1 (@dependabot[bot])
+- **PR #422** (2027-01-01): Forbid unsafe Rust across the workspace (@ODAncona)
+- **PR #420** (2027-01-01): fix(core): write relative paths with / on Windows (@nadirbakri)
+- **PR #419** (2027-01-01): fix(cli): accept main..feature for the branch options (@karthikodes)
+- **PR #418** (2027-01-01): fix(cli): warn when the prompt contains no files (@karthikodes)
 
 ---
 
@@ -2207,72 +2159,3 @@ fix(core): label notebook code cells with the notebook's language
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in config.rs
-
-**RULE**:
-When implementing operations in `crates/code2prompt/src/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mufeedvh/code2prompt. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `67f0da72`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/code2prompt/src/config.rs`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-        let mut start = 0;
-        for end in pattern_separators(pattern)
-            .into_iter()
-            .chain([pattern.len()])
-        {
-            let trimmed = pattern[start..end].trim();
-            if !trimmed.is_empty() {
-                expanded.push(trimmed.to_string());
-            start = end + 1;
-
-fn pattern_separators(pattern: &str) -> Vec<usize> {
-    let chars: Vec<_> = pattern.char_indices().collect();
-    let mut open = Vec::new();
-    let mut commas = Vec::new();
-    let mut i = 0;
-    while i < chars.len() {
-        let (pos, c) = chars[i];
-        match c {
-            // A path separator on Windows, an escape everywhere else
-            '\\' if !std::path::is_separator('\\') => i += 1,
-            '[' => {
-                // The first member may be `]`, so look for the end after it
-                let negated = matches!(chars.get(i + 1), Some((_, '!' | '^')));
-                let from = i + 2 + usize::from(negated);
-                if let Some(len) = chars.iter().skip(from).position(|&(_, c)| c == ']') {
-                    i = from + len;
-                }
-            }
-            ',' => commas.push(pos),
-            // Only discard candidate separator
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-        // If the pattern contains braces, don't split on commas (preserve brace expansion)
-        if pattern.contains('{') && pattern.contains('}') {
-            expanded.push(pattern.clone());
-        } else {
-            // Split on commas for regular patterns
-            for part in pattern.split(',') {
-                let trimmed = part.trim();
-                if !trimmed.is_empty() {
-                    expanded.push(trimmed.to_string());
-                }
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `67f0da72` are properly handled with clean fallback behavior.

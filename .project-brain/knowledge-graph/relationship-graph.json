@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-02T03:36:40.101Z",
+  "updated_at": "2027-01-02T03:50:36.100Z",
   "statistics": {
-    "total_nodes": 1360,
+    "total_nodes": 1361,
     "total_edges": 469,
     "domain_distribution": {
-      "D": 627,
+      "D": 628,
       "M": 1,
       "H": 370,
       "J": 46,
@@ -30308,6 +30308,28 @@
       ],
       "created_at": "2027-01-02T03:36:40.101Z",
       "updated_at": "2027-01-02T03:36:40.101Z"
+    },
+    "DOM-D-47A10592": {
+      "id": "DOM-D-47A10592",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): mufeedvh/code2prompt",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  \n> **Source**: github ([https://github.com/mufee -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  \n> **Source**: github ([https://github.com/mufee",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mufeedvh-code2prompt/mufeedvh-code2prompt-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T03:50:00.800Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mufeedvh-code2prompt)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2027-01-02T03:50:36.100Z",
+      "updated_at": "2027-01-02T03:50:36.100Z"
     }
   },
   "edges": [

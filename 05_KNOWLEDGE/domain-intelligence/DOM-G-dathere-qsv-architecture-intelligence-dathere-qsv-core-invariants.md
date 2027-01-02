@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "8b8c3333",
+  "source_version": "c630efb1",
   "license": "NOASSERTION",
-  "timestamp": "2027-01-02T01:44:49.815Z",
+  "timestamp": "2027-01-02T03:49:56.708Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `8b8c3333`).  
-> **License**: NOASSERTION | **Timestamp**: `2027-01-02T01:44:49.815Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `c630efb1`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-02T03:49:56.708Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T01:44:47.442Z  
+> **Harvest Timestamp**: 2027-01-02T03:49:54.265Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2238,14 +2238,18 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b8c3333` (2027-01-02)
-**Commit Message**: fix(sort): order natural sort prefixes and don't drop them with --unique (#5301)
+### Incident Patch 1: `f8c90de9` (2027-01-02)
+**Commit Message**: fix(excel): export every row of a range with an open end (#5302)
 
-* fix(sort): order natural sort prefixes and don't drop them with --unique
+* fix(excel): export every row of a range with an open end
 
 * docs: add PR number to the changelog
 
-* docs: say which rows sort --natural --unique dropped
+* test(excel): cover a range with an open start
+
+* test(excel): run the failing command once
+
+* docs(changelog): note the open-start and reversed range changes in excel
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
@@ -2260,451 +2264,291 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
  - `describegpt`: with `QSV_STATSCACHE_MODE=none`, it still wrote a stats cache beside the input, replacing one that was already there. `profile --infer` did too, as it runs `describegpt`. It now leaves no stats cache in this mode, and doesn't use or change an existing one. To do so, it copies the input to the temp directory when that is on another file system, which needs as much free space there as the input's size ([#5306](https://github.com/dathere/qsv/pull/5306)).
  - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
  - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
-+- `sort --natural` puts a value before longer values that start with it (`Ann` before `Anna`). They counted as equal, so their order was wrong, `--unique` kept only the first of them, and `sortcheck --natural` accepted any order. The same happened with numbers past `i64`, and with cells such as `01a1` and `1a01` ([#5301](https://github.com/dathere/qsv/pull/5301)).
++- `excel --range` with an open end (`B4:C`, `B:C`) exports every row when the sheet has blank rows or columns before its data. The end was taken from the size of the used area instead of its last cell, so a table in `B4:C8` lost its last three rows, `B:C` was refused as "larger than sheet", and `B6:C` panicked. A range with an open start (`5:6`, `:C6`) now begins at the first used row or column instead of row 1 or column A, so `5:6` on that table exports both of its columns, where it used to export an empty column A and drop column C. A range that ends before it starts is now an error instead of a panic ([#5302](https://github.com/dathere/qsv/pull/5302)).
+ - `sort --natural` puts a value before longer values that start with it (`Ann` before `Anna`). They counted as equal, so their order was wrong, `--unique` kept only the first of them, and `sortcheck --natural` accepted any order. The same happened with numbers past `i64`, and with cells such as `01a1` and `1a01` ([#5301](https://github.com/dathere/qsv/pull/5301)).
  - `dedup -N` and `sort -N --unique` no longer delete rows that differ when a compared column holds text. Two text cells counted as equal and the columns after them were ignored, so `dedup -N` on `pen,10`, `pen,9` and `ink,2` kept one row. Text still sorts before numbers, but `sort -N` now puts text cells in byte order instead of input order, and `sortcheck -N` checks that order ([#5300](https://github.com/dathere/qsv/pull/5300)).
  - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
- - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
 ```
 
-**File**: `src/cmd/sort.rs` (modified, +18/-11)
+**File**: `src/cmd/excel.rs` (modified, +18/-10)
 ```diff
-@@ -665,8 +665,11 @@ fn compare_natural_bytes(a: &[u8], b: &[u8], ignore_case: bool) -> Ordering {
-     let mut num_comparison;
-     let mut char_comparison;
- 
--    let mut a_num;
--    let mut b_num;
-+    // Which side first wrote an equal number with fewer leading zeros. Only a tie-breaker.
-+    let mut zeros_comparison = Ordering::Equal;
-+
-+    let mut a_digits;
-+    let mut b_digits;
-     let mut a_end;
-     let mut b_end;
- 
-@@ -679,13 +682,14 @@ fn compare_natural_bytes(a: &[u8], b: &[u8], ignore_case: bool) -> Ordering {
- 
-         // If both are ASCII digits, collect the full numbers and compare them
-         if a_byte.is_ascii_digit() && b_byte.is_ascii_digit() {
--            (a_num, a_end) = collect_number_from_bytes(a, a_pos);
--            (b_num, b_end) = collect_number_from_bytes(b, b_pos);
-+            (a_digits, a_end) = collect_digits(a, a_pos);
-+            (b_digits, b_end) = collect_digits(b, b_pos);
- 
--            num_comparison = a_num.cmp(&b_num);
-+            num_comparison = compare_digits(a_digits, b_digits);
-             if num_comparison != Ordering::Equal {
-                 return num_comparison;
-             }
-+            zeros_comparison = zeros_comparison.then((a_end - a_pos).cmp(&(b_end - b_pos)));
- 
-             a_pos = a_end;
-             b_pos = b_end;
-@@ -717,22 +721,25 @@ fn compare_natural_bytes(a: &[u8], b: &[u8], ignore_case: bool) -> Ordering {
-         }
+@@ -341,8 +341,9 @@ impl RequestedRange {
+             .map(|r| r - 1)
      }
  
--    // If we've exhausted one string but not the other
--    a_pos.cmp(&b_pos)
-+    // If we've exhausted one string but not the other, the exhausted one comes first
-+    (a.len() - a_pos)
-+        .cmp(&(b.len() - b_pos))
-+        .then(zeros_comparison)
- }
+-    /// `worksheet_size` is from range.getsize, height,width. 1 indexed.
+-    fn from_string(range: &str, worksheet_size: (usize, usize)) -> CliResult<RequestedRange> {
++    /// An end that `range` leaves open goes as far as the used area of `sheet_range`, which
++    /// doesn't have to begin in the first row and column.
++    fn from_string(range: &str, sheet_range: &Range<Data>) -> CliResult<RequestedRange> {
+         let Some((start, end)) = range.split_once(':') else {
+             return fail_clierror!("Unable to parse range string");
+         };
+@@ -352,12 +353,12 @@ impl RequestedRange {
+         let start_col = Self::parse_col(start);
+         let end_col = Self::parse_col(end);
  
-+/// The digits of the number at `start` without leading zeros, and where it ends.
- #[inline]
--fn collect_number_from_bytes(bytes: &[u8], start: usize) -> (i64, usize) {
-+fn collect_digits(bytes: &[u8], start: usize) -> (&[u8], usize) {
-     let mut pos = start;
- 
-     // Find the end of the digit sequence
-     while pos < bytes.len() && bytes[pos].is_ascii_digit() {
-         pos += 1;
++        let first = sheet_range.start().unwrap_or_default();
++        let last = sheet_range.end().unwrap_or_default();
++
+         Ok(RequestedRange {
+-            start: (start_row.unwrap_or(0), start_col.unwrap_or(0)),
+-            end:   (
+-                end_row.unwrap_or_else(|| (worksheet_size.0 as u32).saturating_sub(1)),
+-                end_col.unwrap_or_else(|| (worksheet_size.1 as u32).saturating_sub(1)),
+-            ),
++            start: (start_row.unwrap_or(first.0), start_col.unwrap_or(first.1)),
++            end:   (end_row.unwrap_or(last.0), end_col.unwrap_or(last.1)),
+         })
      }
- 
--    // Parse the number using SIMD-optimized parsing
--    let num = atoi_simd::parse::<i64, false, false>(&bytes[start..pos]).unwrap_or(0);
--    (num, pos)
-+    let digits = &bytes[start..pos];
-+    let zeros = digits.iter().take_while(|b| **b == b'0').count();
-+    (&digits[zeros..], pos)
  }
- 
- #[cfg(test)]
+@@ -1008,7 +1009,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                     Some(result) => result?,
+                     _ => Range::empty(),
+                 };
+-                RequestedRange::from_string(requested_range, sheet_range.get_size())?
++                RequestedRange::from_string(requested_range, &sheet_range)?
+             } else if name_contains_exclamation {
+                 // if there is an exclamation mark, we treat it as a range in an explicitly named
+                 // sheet parse the range string to get the sheet name and the range
+@@ -1021,7 +1022,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                     &mut sheet_range,
+                     &mut sheets,
+                 )?;
+-                RequestedRange::from_string(&range_str, sheet_range.get_size())?
++                RequestedRange::from_string(&range_str, &sheet_range)?
+             } else {
+                 // if there is no colon, we treat it as a named range
+                 let wb = open_workbook_auto(path)?;
+@@ -1047,7 +1048,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                     &mut sheet_range,
+                     &mut sheets,
+                 )?;
+-                RequestedRange::from_string(&range_str, sheet_range.get_size())?
++                RequestedRange::from_string(&range_str, &sheet_range)?
+             };
+             info!("parsed_range: {parsed_range:?}");
+             let range_result = match (sheet_range.start(), sheet_range.end()) {
+@@ -1057,6 +1058,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                             "Cannot retrieve range \"{requested_range}\": larger than sheet"
+                         );
+                     }
++                    if parsed_range.start.0 > parsed_range.end.0
++                        || parsed_range.start.1 > parsed_range.end.1
++                    {
++                        return fail_clierror!(
++                            "Cannot retrieve range \"{requested_range}\": it ends before it starts"
++                        );
++                    }
+                     sheet_range.range(parsed_range.start, parsed_range.end)
+                 },
+                 _ => {
 ```
 
-**File**: `tests/test_sort.rs` (modified, +65/-0)
+**File**: `tests/test_excel.rs` (modified, +38/-0)
 ```diff
-@@ -920,3 +920,68 @@ fn sort_numeric_unique_keeps_distinct_text() {
-     ];
-     assert_eq!(got, expected);
+@@ -2272,3 +2272,41 @@ fn excel_output_tsv_extension() {
+     let header = got.lines().next().unwrap();
+     assert!(header.contains('\t') && !header.contains(','), "{header}");
  }
 +
 +#[test]
-+fn sort_natural_unique_keeps_names_that_start_alike() {
-+    let wrk = Workdir::new("sort_natural_unique_keeps_names_that_start_alike");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["name"],
-+            svec!["Annabel"],
-+            svec!["file10"],
-+            svec!["Ann"],
-+            svec!["file"],
-+            svec!["Anna"],
-+            svec!["file9"],
-+            svec!["Ann"],
-+        ],
-+    );
++fn excel_open_range_reaches_the_last_row_below_blank_rows() {
++    // the table is in B4:C8, with three blank rows above it and a blank column before it
++    let wrk = Workdir::new("excel_open_range_reaches_the_last_row_below_blank_rows");
++    let xlsx_file = wrk.load_test_file("excel-table-below-row-1.xlsx");
 +
-+    let mut cmd = wrk.command("sort");
-+    cmd.args(["--natural", "-u"]).arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["name"],
-+        svec!["Ann"],
-+        svec!["Anna"],
-+        svec!["Annabel"],
-+        svec!["file"],
-+        svec!["file9"],
-+        svec!["file10"],
++    let all = vec![
++        svec!["store", "sales"],
++        svec!["North", "10"],
++        svec!["South", "20"],
++        svec!["East", "30"],
++        svec!["West", "40"],
 +    ];
-+    assert_eq!(got, expected);
-+}
++    for range in ["B4:C8", "B4:C", "B:C", "Sales!B4:C"] {
++        let mut cmd = wrk.command("excel");
++        cmd.arg("--range").arg(range).arg(&xlsx_file);
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        assert_eq!(got, all, "{range}");
++    }
 +
-+#[test]
-+fn sort_natural_unique_keeps_long_and_zero_padded_numbers() {
-+    let wrk = Workdir::new("sort_natural_unique_keeps_long_and_zero_padded_numbers");
++    let mut cmd = wrk.command("excel");
++    cmd.arg("--range").arg("B6:C").arg(&xlsx_file);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got, all[2..], "B6:C");
 +
-+    // Past i64, and two cells whose numbers are all equal.
-+    let long = format!("id{}", "9".repeat(20));
-+    let longer = format!("id1{}", "0".repeat(20));
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            vec!["id".to_string()],
-+            vec![longer.clone()],
-+            vec!["id01-1".to_string()],
-+            vec![long.clone()],
-+            vec!["id1-01".to_string()],
-+        ],
-+    );
++    // an open start is the first cell of the table
++    let mut cmd = wrk.command("excel");
++    cmd.arg("--range").arg(":C6").arg(&xlsx_file);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got, all[..3], ":C6");
 +
-+    let mut cmd = wrk.command("sort");
-+    cmd.args(["--natural", "-u"]).arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        vec!["id".to_string()],
-+        vec!["id1-01".to_string()],
-+        vec!["id01-1".to_string()],
-+        vec![long],
-+        vec![longer],
-+    ];
-+    assert_eq!(got, expected);
-+}
-```
-
-**File**: `tests/test_sortcheck.rs` (modified, +10/-0)
-```diff
-@@ -837,3 +837,13 @@ fn sortcheck_numeric_checks_the_order_of_text_cells() {
-     cmd.arg("--numeric").arg("unsorted.csv");
-     wrk.assert_err(&mut cmd);
- }
-+
-+#[test]
-+fn sortcheck_natural_rejects_a_prefix_after_the_longer_name() {
-+    let wrk = Workdir::new("sortcheck_natural_rejects_a_prefix_after_the_longer_name");
-+    wrk.create("in.csv", vec![svec!["name"], svec!["Anna"], svec!["Ann"]]);
-+
-+    let mut cmd = wrk.command("sortcheck");
-+    cmd.arg("--natural").arg("in.csv");
-+    wrk.assert_err(&mut cmd);
++    // past the last row there is nothing to export
++    let mut cmd = wrk.command("excel");
++    cmd.arg("--range").arg("B9:C").arg(&xlsx_file);
++    let got = wrk.stderr_on_error(&mut cmd);
++    assert!(got.contains("it ends before it starts"), "{got}");
 +}
 ```
 
 ---
 
-### Incident Patch 2: `834db1a6` (2027-01-02)
-**Commit Message**: fix(sort, dedup): compare text cells in numeric mode (#5300)
+### Incident Patch 2: `c7563722` (2027-01-02)
+**Commit Message**: docs(changelog): cite #5307 for the --exact with --literal fix [skip ci]
 
-`dedup -N` and `sort -N --unique` deleted rows that weren't duplicates when a
-compared column held text: two text cells counted as equal, and the columns
-after them were never compared.
-
-Text cells now compare as bytes among themselves, and still sort before
-numbers, so `sort -N` puts them in byte order instead of input order.
-`sortcheck -N` checks that order, and its help text says so.
-
-Co-authored-by: prygw <[REDACTED_EMAIL]>
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/qsv/qsv-sortcheck.json` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -27,7 +27,7 @@
-       {
-         "flag": "--ignore-case",
-         "type": "flag",
--        "description": "Compare strings disregarding case. Ignored under pure numeric comparison (i.e. --numeric without --natural), since numeric comparison is case-insensitive by definition."
-+        "description": "Compare strings disregarding case. Ignored under pure numeric comparison (i.e. --numeric without --natural), which compares cells that aren't numbers as bytes."
-       },
-       {
-         "flag": "--json",
+@@ -107,7 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Fixed
+ 
+-- `search`, `searchset` and `replace`: `--exact` was ignored when `--literal` was set too, so `replace --exact --literal 1 one` turned `10` into `one0`. `--exact` now applies with or without `--literal`.
++- `search`, `searchset` and `replace`: `--exact` was ignored when `--literal` was set too, so `replace --exact --literal 1 one` turned `10` into `one0`. `--exact` now applies with or without `--literal` ([#5307](https://github.com/dathere/qsv/pull/5307)).
+ - `schema` and `tojsonl` gave an empty schema or null values for gzip, zlib, zst, Parquet, Arrow, Avro and JSON/JSONL files, and `schema` also for zip files and `-`. They now infer types from the converted file or stdin, and fail if an input with columns has no stats. `schema < stdin.csv` no longer empties that file, and `cat stdin.csv | qsv schema` no longer cuts a large one short ([#5296](https://github.com/dathere/qsv/issues/5296)).
+ - `schema --polars` wrote a Polars schema with no columns for those same formats. It now infers the types from the converted file, and rejects JSON/JSONL files, as the types could make them unreadable. With `QSV_STATSCACHE_MODE=none` it did so for any file, which also made `sqlp --cache-schema` return no rows and `joinp --cache-schema` fail. Existing `.pschema.json` files with no columns are now ignored ([#5297](https://github.com/dathere/qsv/pull/5297)).
+ - `schema`: stdin is now read with `QSV_DEFAULT_DELIMITER`, and from a private copy, so runs in the same directory no longer mix up their data. The stats cache of stdin is no longer left beside `stdin.csv` ([#5297](https://github.com/dathere/qsv/pull/5297)).
 ```
+
+---
+
+### Incident Patch 3: `a39a3f9a` (2027-01-02)
+**Commit Message**: fix(join, exclude): decompress .sz inputs (#5303)
+
+* fix(join, exclude): decompress .sz inputs
+
+* docs: add PR number to the changelog
+
+* test(exclude): select a column of a .sz input by name
+
+* docs: drop a duplicate changelog entry
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -116,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `describegpt`: with `QSV_STATSCACHE_MODE=none`, it still wrote a stats cache beside the input, replacing one that was already there. `profile --infer` did too, as it runs `describegpt`. It now leaves no stats cache in this mode, and doesn't use or change an existing one. To do so, it copies the input to the temp directory when that is on another file system, which needs as much free space there as the input's size ([#5306](https://github.com/dathere/qsv/pull/5306)).
- - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
- - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
-+- `dedup -N` and `sort -N --unique` no longer delete rows that differ when a compared column holds text. Two text cells counted as equal and the columns after them were ignored, so `dedup -N` on `pen,10`, `pen,9` and `ink,2` kept one row. Text still sorts before numbers, but `sort -N` now puts text cells in byte order instead of input order, and `sortcheck -N` checks that order ([#5300](https://github.com/dathere/qsv/pull/5300)).
+@@ -119,6 +119,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `excel --range` with an open end (`B4:C`, `B:C`) exports every row when the sheet has blank rows or columns before its data. The end was taken from the size of the used area instead of its last cell, so a table in `B4:C8` lost its last three rows, `B:C` was refused as "larger than sheet", and `B6:C` panicked. A range with an open start (`5:6`, `:C6`) now begins at the first used row or column instead of row 1 or column A, so `5:6` on that table exports both of its columns, where it used to export an empty column A and drop column C. A range that ends before it starts is now an error instead of a panic ([#5302](https://github.com/dathere/qsv/pull/5302)).
+ - `sort --natural` puts a value before longer values that start with it (`Ann` before `Anna`). They counted as equal, so their order was wrong, `--unique` kept only the first of them, and `sortcheck --natural` accepted any order. The same happened with numbers past `i64`, and with cells such as `01a1` and `1a01` ([#5301](https://github.com/dathere/qsv/pull/5301)).
+ - `dedup -N` and `sort -N --unique` no longer delete rows that differ when a compared column holds text. Two text cells counted as equal and the columns after them were ignored, so `dedup -N` on `pen,10`, `pen,9` and `ink,2` kept one row. Text still sorts before numbers, but `sort -N` now puts text cells in byte order instead of input order, and `sortcheck -N` checks that order ([#5300](https://github.com/dathere/qsv/pull/5300)).
++- `join` and `exclude` decompress `.sz` inputs. They read the compressed bytes as CSV, so selecting a column by name failed, and with `--no-headers` `exclude` kept rows it should have removed, with exit code 0 ([#5303](https://github.com/dathere/qsv/pull/5303)).
  - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
  - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
  - `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
 ```
 
-**File**: `docs/help/sortcheck.md` (modified, +1/-1)
+**File**: `src/config.rs` (modified, +8/-0)
 ```diff
-@@ -93,7 +93,7 @@ qsv sortcheck --help
- | &nbsp;`‑s,`<br>`‑‑select`&nbsp; | string | Select a subset of columns to check for sort. See 'qsv select --help' for the format details. |  |
- | &nbsp;`‑N,`<br>`‑‑numeric`&nbsp; | flag | Compare according to string numerical value. |  |
- | &nbsp;`‑‑natural`&nbsp; | flag | Compare using natural sort order (e.g. item1 < item2 < item10). Takes precedence over --numeric. Composes with --ignore-case. |  |
--| &nbsp;`‑i,`<br>`‑‑ignore‑case`&nbsp; | flag | Compare strings disregarding case. Ignored under pure numeric comparison (i.e. --numeric without --natural), since numeric comparison is case-insensitive by definition. |  |
-+| &nbsp;`‑i,`<br>`‑‑ignore‑case`&nbsp; | flag | Compare strings disregarding case. Ignored under pure numeric comparison (i.e. --numeric without --natural), which compares cells that aren't numbers as bytes. |  |
- | &nbsp;`‑‑all`&nbsp; | flag | Check all records. Do not stop/short-circuit the check on the first unsorted record. |  |
- | &nbsp;`‑‑json`&nbsp; | flag | Return results in JSON format, scanning --all records. The JSON result has the following properties - sorted (boolean), record_count (number), unsorted_breaks (number) & dupe_count (number). Unsorted breaks count the number of times two consecutive rows are unsorted (i.e. n row > n+1 row). Dupe count is the number of times two consecutive rows are equal. Note that dupe count does not apply if the file is not sorted and is set to -1. |  |
- | &nbsp;`‑‑pretty‑json`&nbsp; | flag | Same as --json but in pretty JSON format. |  |
-```
-
-**File**: `src/cmd/sort.rs` (modified, +42/-23)
-```diff
-@@ -316,7 +316,9 @@ where
-     }
- }
- 
--/// Try parsing `a` and `b` as numbers when ordering
-+/// Try parsing `a` and `b` as numbers when ordering. Cells that aren't numbers come
-+/// before those that are and compare as bytes among themselves, so that two rows are
-+/// only equal when all of their cells are.
- #[inline]
- pub fn iter_cmp_num<'a, L, R>(mut a: L, mut b: R) -> Ordering
- where
-@@ -328,7 +330,7 @@ where
-             (None, None) => return Ordering::Equal,
-             (None, _) => return Ordering::Less,
-             (_, None) => return Ordering::Greater,
--            (Some(x), Some(y)) => match compare_num(x, y) {
-+            (Some(x), Some(y)) => match compare_cells(x, y) {
-                 Ordering::Equal => (),
-                 non_eq => return non_eq,
+@@ -1131,6 +1131,14 @@ impl Config {
+                         self.format_error.clone().unwrap(),
+                     ));
+                 }
++                if self.snappy {
++                    // decompressed data can't seek, so read it from a temporary file, which
++                    // is deleted when the reader is dropped
++                    let mut plain = tempfile::tempfile()?;
++                    io::copy(&mut self.io_reader()?, &mut plain)?;
++                    io::Seek::rewind(&mut plain)?;
++                    return Ok(self.from_reader(Box::new(plain)));
++                }
+                 let base = self.preamble_len(p)?;
+                 self.from_reader(Box::new(HeaderStart::new(fs::File::open(p)?, base)?))
              },
-@@ -418,6 +420,22 @@ where
-     }
- }
+```
+
+**File**: `tests/test_exclude.rs` (modified, +36/-0)
+```diff
+@@ -314,3 +314,39 @@ fn exclude_1497_empty_fields() {
  
-+#[derive(Clone, Copy)]
-+enum Cell<'a> {
-+    Text(&'a [u8]),
-+    Num(Number<'a>),
-+}
+     assert_eq!(got, expected);
+ }
 +
-+#[inline]
-+fn compare_cells(a: Cell, b: Cell) -> Ordering {
-+    match (a, b) {
-+        (Cell::Num(x), Cell::Num(y)) => compare_num(x, y),
-+        (Cell::Text(x), Cell::Text(y)) => x.cmp(y),
-+        (Cell::Text(_), Cell::Num(_)) => Ordering::Less,
-+        (Cell::Num(_), Cell::Text(_)) => Ordering::Greater,
++#[test]
++fn exclude_snappy_inputs() {
++    let wrk = Workdir::new("exclude_snappy_inputs");
++    wrk.create(
++        "all.csv",
++        vec![svec!["1", "x"], svec!["2", "y"], svec!["3", "z"]],
++    );
++    wrk.create("gone.csv", vec![svec!["1"], svec!["3"]]);
++    for name in ["all.csv", "gone.csv"] {
++        let mut cmd = wrk.command("snappy");
++        cmd.args(["compress", name, "--output", &format!("{name}.sz")]);
++        wrk.assert_success(&mut cmd);
 +    }
-+}
 +
- #[derive(Clone, Copy, PartialEq)]
- enum Number<'a> {
-     /// An integer that fits in `i128`, which covers every `i64` and `u64` value.
-@@ -608,30 +626,31 @@ fn big_int(bytes: &[u8]) -> Option<Number<'_>> {
- }
- 
- #[inline]
--fn next_num<'a, X>(xs: &mut X) -> Option<Number<'a>>
-+fn next_num<'a, X>(xs: &mut X) -> Option<Cell<'a>>
- where
-     X: Iterator<Item = &'a [u8]>,
- {
--    match xs.next() {
--        Some(bytes) => {
--            // `atoi_simd` is the fast path for the common case; anything past `i64`
--            // goes through the standard parser so `u64` and `i128` values keep their
--            // precision instead of degrading to `f64`.
--            if let Ok(i) = atoi_simd::parse::<i64, false, false>(bytes) {
--                Some(Number::Int(i128::from(i)))
--            } else if let Some(i) = from_utf8(bytes).ok().and_then(|s| s.parse::<i128>().ok()) {
--                Some(Number::Int(i))
--            } else if let Some(big) = big_int(bytes) {
--                Some(big)
--            } else {
--                // If parsing as an integer failed, try parsing as f64
--                from_utf8(bytes)
--                    .ok()
--                    .and_then(|s| s.parse::<f64>().ok())
--                    .map(Number::Float)
--            }
--        },
--        None => None,
-+    xs.next()
-+        .map(|bytes| parse_num(bytes).map_or(Cell::Text(bytes), Cell::Num))
-+}
++    for (all, gone) in [
++        ("all.csv", "gone.csv.sz"),
++        ("all.csv.sz", "gone.csv"),
++        ("all.csv.sz", "gone.csv.sz"),
++    ] {
++        let mut cmd = wrk.command("exclude");
++        cmd.arg("--no-headers").args(["1", all, "1", gone]);
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        assert_eq!(got, vec![svec!["2", "y"]], "{all} {gone}");
++    }
 +
-+#[inline]
-+fn parse_num(bytes: &[u8]) -> Option<Number<'_>> {
-+    // `atoi_simd` is the fast path for the common case; anything past `i64`
-+    // goes through the standard parser so `u64` and `i128` values keep their
-+    // precision instead of degrading to `f64`.
-+    if let Ok(i) = atoi_simd::parse::<i64, false, false>(bytes) {
-+        Some(Number::Int(i128::from(i)))
-+    } else if let Some(i) = from_utf8(bytes).ok().and_then(|s| s.parse::<i128>().ok()) {
-+        Some(Number::Int(i))
-+    } else if let Some(big) = big_int(bytes) {
-+        Some(big)
-+    } else {
-+        // If parsing as an integer failed, try parsing as f64
-+        from_utf8(bytes)
-+            .ok()
-+            .and_then(|s| s.parse::<f64>().ok())
-+            .map(Number::Float)
-     }
- }
- 
-```
-
-**File**: `src/cmd/sortcheck.rs` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ sort options:
-                             Takes precedence over --numeric. Composes with --ignore-case.
-     -i, --ignore-case       Compare strings disregarding case. Ignored under pure
-                             numeric comparison (i.e. --numeric without --natural),
--                            since numeric comparison is case-insensitive by definition.
-+                            which compares cells that aren't numbers as bytes.
-     --all                   Check all records. Do not stop/short-circuit the check
-                             on the first unsorted record.
-     --json                  Return results in JSON format, scanning --all records.
-```
-
-**File**: `tests/test_dedup.rs` (modified, +29/-0)
-```diff
-@@ -474,3 +474,32 @@ fn dedup_numeric_big_integer_against_float() {
-     let expected = vec![vec!["n".to_string()], vec![float], vec![next]];
-     assert_eq!(got, expected);
- }
-+
-+#[test]
-+fn dedup_numeric_keeps_rows_that_differ_after_a_text_cell() {
-+    let wrk = Workdir::new("dedup_numeric_keeps_rows_that_differ_after_a_text_cell");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["product", "size"],
-+            svec!["pen", "10"],
-+            svec!["pen", "9"],
-+            svec!["ink", "10"],
-+            svec!["ink", "2"],
-+            svec!["pen", "10"],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("dedup");
-+    cmd.arg("-N").arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["product", "size"],
-+        svec!["ink", "2"],
-+        svec!["ink", "10"],
-+        svec!["pen", "9"],
-+        svec!["pen", "10"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-```
-
-**File**: `tests/test_sort.rs` (modified, +32/-0)
-```diff
-@@ -888,3 +888,35 @@ fn sort_numeric_negative_between_i64_and_u64() {
-     ];
-     assert_eq!(got, expected);
- }
-+
-+#[test]
-+fn sort_numeric_unique_keeps_distinct_text() {
-+    let wrk = Workdir::new("sort_numeric_unique_keeps_distinct_text");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["id"],
-+            svec!["100"],
-+            svec!["B22"],
-+            svec!["A17"],
-+            svec!["9"],
-+            svec!["N/A"],
-+            svec!["A17"],
-+            svec!["100.0"],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("sort");
-+    cmd.args(["-N", "-u"]).arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["id"],
-+        svec!["A17"],
-+        svec!["B22"],
-+        svec!["N/A"],
-+        svec!["9"],
-+        svec!["100"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-```
-
-**File**: `tests/test_sortcheck.rs` (modified, +21/-0)
-```diff
-@@ -816,3 +816,24 @@ fn sortcheck_numeric_big_integer_against_float() {
-     cmd.arg("--numeric").arg("unsorted.csv");
-     wrk.assert_err(&mut cmd);
- }
-+
-+#[test]
-+fn sortcheck_numeric_checks_the_order_of_text_cells() {
-+    let wrk = Workdir::new("sortcheck_numeric_checks_the_order_of_text_cells");
-+    wrk.create(
-+        "sorted.csv",
-+        vec![svec!["id"], svec!["A17"], svec!["B22"], svec!["9"]],
-+    );
-+    wrk.create(
-+        "unsorted.csv",
-+        vec![svec!["id"], svec!["B22"], svec!["A17"], svec!["9"]],
-+    );
-+
-+    let mut cmd = wrk.command("sortcheck");
-+    cmd.arg("--numeric").arg("sorted.csv");
++    // with headers, a column can be selected by its name
++    wrk.create("named.csv", vec![svec!["id"], svec!["1"], svec!["3"]]);
++    let mut cmd = wrk.command("snappy");
++    cmd.args(["compress", "named.csv", "--output", "named.csv.sz"]);
 +    wrk.assert_success(&mut cmd);
++    let mut cmd = wrk.command("exclude");
++    cmd.args(["id", "named.csv.sz", "1", "gone.csv"]);
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++    assert_eq!(got, vec![svec!["id"], svec!["1"]]);
++}
+```
+
+**File**: `tests/test_join.rs` (modified, +35/-0)
+```diff
+@@ -1077,3 +1077,38 @@ fn join_reads_a_fifo_first_input() {
+         vec![svec!["id", "v", "id", "w"], svec!["1", "a", "1", "x"]]
+     );
+ }
 +
-+    let mut cmd = wrk.command("sortcheck");
-+    cmd.arg("--numeric").arg("unsorted.csv");
-+    wrk.assert_err(&mut cmd);
++#[test]
++fn join_snappy_inputs() {
++    let wrk = Workdir::new("join_snappy_inputs");
++    wrk.create(
++        "left.csv",
++        vec![svec!["id", "a"], svec!["1", "x"], svec!["2", "y"]],
++    );
++    wrk.create(
++        "right.csv",
++        vec![svec!["id", "b"], svec!["2", "p"], svec!["3", "q"]],
++    );
++    for name in ["left.csv", "right.csv"] {
++        let mut cmd = wrk.command("snappy");
++        cmd.args(["compress", name, "--output", &format!("{name}.sz")]);
++        wrk.assert_success(&mut cmd);
++    }
++
++    for (left, right) in [
++        ("left.csv.sz", "right.csv"),
++        ("left.csv", "right.csv.sz"),
++        ("left.csv.sz", "right.csv.sz"),
++    ] {
++        let mut cmd = wrk.command("join");
++        cmd.arg("--full").args(["id", left, "id", right]);
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++        let expected = vec![
++            svec!["id", "a", "id", "b"],
++            svec!["1", "x", "", ""],
++            svec!["2", "y", "2", "p"],
++            svec!["", "", "3", "q"],
++        ];
++        assert_eq!(got, expected, "{left} {right}");
++    }
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5308** (2027-01-02): fix(table): count leftfwf positions in bytes, so fixedwidth reads them back (@Omar-Ayman-Ali)
+- **PR #5307** (2027-01-02): fix(search, searchset, replace): apply --exact when --literal is set too (@Omar-Ayman-Ali)
 - **PR #5306** (2027-01-01): fix(describegpt): leave no stats cache with QSV_STATSCACHE_MODE=none (@jqnatividad)
 - **PR #5305** (2027-01-01): fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none (@jqnatividad)
 - **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
-- **PR #5301** (2027-01-02): fix(sort): order natural sort prefixes and don't drop them with --unique (@prygw)
-- **PR #5300** (2027-01-02): fix(sort, dedup): compare text cells in numeric mode (@prygw)
-- **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
+- **PR #5303** (2027-01-02): fix(join, exclude): decompress .sz inputs (@prygw)
 
 ---
 
@@ -2724,13 +2568,13 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sort): order natural sort prefixes and don't drop them with --unique
+## X. excel): export every row of a range with an open end
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b8c3333`: sort): order natural sort prefixes and don't drop them with --unique. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f8c90de9`: excel): export every row of a range with an open end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2738,7 +2582,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sort --natural` puts a value before longer values that start with it (`Ann` before `Anna`). They counted as equal, so their order was wrong, `--unique` kept only the first of them, and `sortcheck --natural` accepted any order. The same happened with numbers past `i64`, and with cells such as `01a1` and `1a01` ([#5301](https://github.com/dathere/qsv/pull/5301)).
+- `excel --range` with an open end (`B4:C`, `B:C`) exports every row when the sheet has blank rows or columns before its data. The end was taken from the size of the used area instead of its last cell, so a table in `B4:C8` lost its last three rows, `B:C` was refused as "larger than sheet", and `B6:C` panicked. A range with an open start (`5:6`, `:C6`) now begins at the first used row or column instead of row 1 or column A, so `5:6` on that table exports both of its columns, where it used to export an empty column A and drop column C. A range that ends before it starts is now an error instead of a panic ([#5302](https://github.com/dathere/qsv/pull/5302)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2748,7 +2592,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b8c3333` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f8c90de9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

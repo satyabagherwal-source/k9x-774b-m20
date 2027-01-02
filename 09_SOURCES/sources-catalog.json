@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "8b8c3333",
+    "sourceVersion": "c630efb1",
     "license": "NOASSERTION",
-    "contentHash": "ff2fc44761434c035750afc4e45b04961cbe418b3f93e3809c6db62e84ab1e95",
-    "lastHarvestedAt": "2027-01-02T01:44:49.403Z",
+    "contentHash": "0b77045656a4bb15a8c860e99c0402f1d5d8b46d77a81f2d9a575c5cc81ab4a2",
+    "lastHarvestedAt": "2027-01-02T03:49:56.260Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -4593,10 +4593,10 @@
     "repository": "mufeedvh/code2prompt",
     "platform": "github",
     "sourceUrl": "https://github.com/mufeedvh/code2prompt",
-    "sourceVersion": "55e9ec31",
+    "sourceVersion": "3e3c9dab",
     "license": "MIT",
-    "contentHash": "e3e41a78d7cb42b057c9562dfffb389c68bacacc0872a4c4cbe0dfeedc275d2f",
-    "lastHarvestedAt": "2026-12-31T03:26:15.828Z",
+    "contentHash": "c0b807ccbb8d98fa4df8bb0188ae099a0002bc020d6869929cd50f622b498628",
+    "lastHarvestedAt": "2027-01-02T03:49:40.355Z",
     "learningId": "learn-github-mufeedvh-code2prompt"
   },
   "react-native-image-picker-react-native-image-picker": {
@@ -8873,10 +8873,10 @@
     "repository": "chrisbanes/skills",
     "platform": "github",
     "sourceUrl": "https://github.com/chrisbanes/skills",
-    "sourceVersion": "9f8742ee",
+    "sourceVersion": "5a99f9e0",
     "license": "Apache-2.0",
-    "contentHash": "1c2b5c915abc151375c118cf0a874f8928c0b85b0f63d75b36858cd387de03c7",
-    "lastHarvestedAt": "2026-12-29T02:58:21.391Z",
+    "contentHash": "441417b84051656d97574b0f655d98f68e68a54382bdb876ef4f574215c3dadd",
+    "lastHarvestedAt": "2027-01-02T03:49:46.156Z",
     "learningId": "learn-github-chrisbanes-skills"
   },
   "joreilly-confetti": {
@@ -14825,8 +14825,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef-2",
     "sourceVersion": "hf-cloudflare-clef-2",
     "license": "Open-Source",
-    "contentHash": "4dabf70d599b076b29d77b9232f0ba5bf4ce16b49b99e8a2f537b54e2e83e918",
-    "lastHarvestedAt": "2026-12-19T09:59:55.894Z",
+    "contentHash": "22d62085b0a27f901fbc4fc1f7a20ef4645b2aef19e12a76a16bbc8ccbd3d9a2",
+    "lastHarvestedAt": "2027-01-02T03:49:39.207Z",
     "learningId": "learn-huggingface-cloudflare-clef-2"
   },
   "kaijuengine-kaiju": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T03:36:45.810Z",
-  "total_records": 5214,
+  "last_updated": "2027-01-02T03:50:41.598Z",
+  "total_records": 5215,
   "domains": {
     "A": {
       "total": 68,
@@ -159,7 +159,7 @@
       ]
     },
     "D": {
-      "total": 1636,
+      "total": 1637,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1796,7 +1796,8 @@
         "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-invariants",
         "DOM-D-75BFD1EC",
         "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants",
-        "DOM-D-6E9C8889"
+        "DOM-D-6E9C8889",
+        "DOM-D-47A10592"
       ]
     },
     "E": {
@@ -15271,8 +15272,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "2233d984c3d664cbf18af701daf2d17863a885fe2adb34bbb973b7b1cb030fef",
-      "created_at": "2027-01-02T01:44:50.168Z"
+      "content_hash": "0c3c462cb0cb5a964071350270b61dca0b02675d17e104de0f85db00d3d0201a",
+      "created_at": "2027-01-02T03:49:57.196Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -26745,8 +26746,8 @@
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "repository": "chrisbanes/skills",
-      "content_hash": "12f2d3b55479091b12a6176139e8c5fc98451878cfaaed84b0915abcb3eb4f49",
-      "created_at": "2026-12-26T02:12:18.627Z"
+      "content_hash": "953551149fc1432466d5efd49105b60dc98f854f7ac4c629ab0d5aa60a7c18ab",
+      "created_at": "2027-01-02T03:49:47.039Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -26754,8 +26755,8 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-learnings-technical-construction-intelligence-chrisbanes-skill.md",
       "repository": "chrisbanes-skills-learnings",
-      "content_hash": "b3051df6e724c3098c929bc22741069ee79e550667fce169b9181ab02980220f",
-      "created_at": "2026-12-26T02:12:23.849Z"
+      "content_hash": "9132948524dd38b00762cb5f9583671e5079d33562cf4c59abdc892bf24344d4",
+      "created_at": "2027-01-02T03:50:41.598Z"
     },
     "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants",
@@ -72440,8 +72441,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-2-research-knowledge-intelligence-cloudflare-clef-2-core-inva.md",
       "repository": "Cloudflare/clef-2",
-      "content_hash": "139f4a82bfe368b9507b977d995789c14b15483e0e39e4b35e89f5521bb6e145",
-      "created_at": "2026-12-13T21:07:49.214Z"
+      "content_hash": "83a06b69554f6378421fcaab59bbee8e2cfad3a5efef61f58f2691290210d8c1",
+      "created_at": "2027-01-02T03:49:39.699Z"
     },
     "DOM-D-37E10F32": {
       "record_id": "DOM-D-37E10F32",
@@ -72491,8 +72492,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-2-learnings-research-knowledge-intelligence-hf-cloudflare-cle.md",
       "repository": "hf-cloudflare-clef-2-learnings",
-      "content_hash": "57def01f3ac9e356454fde30efae677b1dbb67f2254249b7e9e7302fd2dbba18",
-      "created_at": "2026-12-13T21:08:38.972Z"
+      "content_hash": "7a7929355b3a599defce2a2f8602ca0c25b5878f4b83ee9bfb4612379c6db7e5",
+      "created_at": "2027-01-02T03:50:38.057Z"
     },
     "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in": {
       "record_id": "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-core-in",
@@ -85451,8 +85452,8 @@
       "title": "Content & Information Intelligence: mufeedvh/code2prompt Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-content-information-intelligence-mufeedvh-code2prompt-core-.md",
       "repository": "mufeedvh/code2prompt",
-      "content_hash": "0ee905d8da56923eaf201d960e503b4503ba0588d3caa5ba864a5abca84369f6",
-      "created_at": "2026-12-31T03:26:16.912Z"
+      "content_hash": "97ddeb4c71b63d8436cf5f34da4aa1e6f0570979448052ae6b83ef0a9f232ab3",
+      "created_at": "2027-01-02T03:49:40.846Z"
     },
     "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mufeedvh-code2prompt-learnings-core-invariants",
@@ -85460,8 +85461,8 @@
       "title": "Content & Information Intelligence: mufeedvh-code2prompt-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mufeedvh-code2prompt-learnings-content-information-intelligence-mufeedvh-code2pr.md",
       "repository": "mufeedvh-code2prompt-learnings",
-      "content_hash": "dd44418f527f72992dddf268a83adff954538eecf51d7fe29fef9c1a3fa8ac8b",
-      "created_at": "2026-12-31T03:26:36.731Z"
+      "content_hash": "1473377feb1f31c1c40533b93f460c51cac322f2057eebf6cf448f78aeb6c295",
+      "created_at": "2027-01-02T03:50:36.899Z"
     },
     "DOM-H-21156534": {
       "record_id": "DOM-H-21156534",
@@ -95332,6 +95333,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-02T03:36:40.007Z"
+    },
+    "DOM-D-47A10592": {
+      "record_id": "DOM-D-47A10592",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): mufeedvh/code2prompt",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  \n> **Source**: github ([https://github.com/mufeedvh/code2prompt](https://github.com/mufeedvh/code2prompt))  \n> **Source Version**: `3e3c9dab`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural",
+      "content_hash": "5c43d77169a80cb680f640a6d505b9b8ce02d54f08459d1b9a9e84ab52b54908",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  \n> **Source**: github ([https://github.com/mufee -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md`  \n> **Source**: github ([https://github.com/mufee",
+      "provenance": {
+        "source_uri": "project://mufeedvh-code2prompt/mufeedvh-code2prompt-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T03:50:00.800Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mufeedvh-code2prompt)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of mufeedvh-code2prompt"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T03:50:36.011Z"
     }
   }
 }

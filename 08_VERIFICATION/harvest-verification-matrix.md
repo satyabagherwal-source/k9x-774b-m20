@@ -23526,3 +23526,8 @@
 | `CYCLE-20270102-D3LZ` | `2027-01-02T03:35:49.127Z` | `BILGEM-AI/Bilge-9B-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md` | Yes (`af2b30a5...`) |
 | `CYCLE-20270102-DAU7` | `2027-01-02T03:35:58.495Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | Yes (`9edd546f...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T03:36:40.108Z` | `envoyproxy-envoy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6E9C8889` [Domain D] | Yes (`bf4d5032...`) |
+| `CYCLE-20270102-UW3M` | `2027-01-02T03:49:39.202Z` | `Cloudflare/clef-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-2-learnings.md` | Yes (`22d62085...`) |
+| `CYCLE-20270102-UWZG` | `2027-01-02T03:49:40.348Z` | `mufeedvh/code2prompt` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md` | Yes (`c0b807cc...`) |
+| `CYCLE-20270102-V1GN` | `2027-01-02T03:49:46.151Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17061` | Yes (`441417b8...`) |
+| `CYCLE-20270102-V99B` | `2027-01-02T03:49:56.255Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17062` | Yes (`0b770456...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T03:50:36.106Z` | `mufeedvh-code2prompt` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-47A10592` [Domain D] | Yes (`5c43d771...`) |

@@ -23559,3 +23559,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-bilgem-ai-bilge-9b-base` | `https://huggingface.co/BILGEM-AI/Bilge-9B-base` | `hf-bilgem-` | Multi-dimensional audit evidence | 2027-01-02T03:35:49.133Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `2d963e3a` | Multi-dimensional audit evidence | 2027-01-02T03:35:58.502Z |
 | `learn-dom-d-6e9c8889` | `project://envoyproxy-envoy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | 2027-01-02T03:36:40.108Z |
+| `learn-huggingface-cloudflare-clef-2` | `https://huggingface.co/Cloudflare/clef-2` | `hf-cloudfl` | Multi-dimensional audit evidence | 2027-01-02T03:49:39.207Z |
+| `learn-github-mufeedvh-code2prompt` | `https://github.com/mufeedvh/code2prompt` | `3e3c9dab` | Multi-dimensional audit evidence | 2027-01-02T03:49:40.355Z |
+| `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `5a99f9e0` | Multi-dimensional audit evidence | 2027-01-02T03:49:46.156Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c630efb1` | Multi-dimensional audit evidence | 2027-01-02T03:49:56.260Z |
+| `learn-dom-d-47a10592` | `project://mufeedvh-code2prompt` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mufeedvh-code2prompt-learnings.md` | 2027-01-02T03:50:36.106Z |
