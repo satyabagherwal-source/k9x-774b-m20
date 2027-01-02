@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T13:34:46.046Z",
+  "last_updated": "2027-01-02T13:51:15.143Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "c3ad43346c23df8f31c137b2b088edb3c0692c3a3ab95bc4eef7219a2a48e91c",
-      "verified_at": "2027-01-02T12:19:48.274Z",
+      "content_hash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
+      "verified_at": "2027-01-02T13:51:15.142Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T12:19:48.274Z"
+      "last_updated": "2027-01-02T13:51:15.142Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8812,14 +8812,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "41f19721baac295ad32485a2b5dd6c97fb0670092a60c0bd86bbd02e2d5cb38c",
-      "verified_at": "2026-12-31T13:03:04.072Z",
+      "content_hash": "7e631b8e0d12d6beba6b3bad04d66e15813ea9fd32a02f1c71f5529146f1a655",
+      "verified_at": "2027-01-02T13:51:00.355Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T13:03:04.072Z"
+      "last_updated": "2027-01-02T13:51:00.355Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",
@@ -23152,14 +23152,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3",
-      "content_hash": "13957b1a816d35015765d3495ce79cb20ad92974403f4fd384d6b026aaecc021",
-      "verified_at": "2026-12-22T08:04:12.408Z",
+      "content_hash": "52dcb4d437e0df7309d7823954d99165b4b721cbbbfe6a51c95400c056588ece",
+      "verified_at": "2027-01-02T13:50:57.339Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T08:04:12.408Z"
+      "last_updated": "2027-01-02T13:50:57.339Z"
     },
     "nvidia/Qwen4-35B-A3B-NVFP4": {
       "repository": "nvidia/Qwen4-35B-A3B-NVFP4",

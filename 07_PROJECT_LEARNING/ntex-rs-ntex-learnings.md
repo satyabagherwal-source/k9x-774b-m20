@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `cf3f79fd`  
+> **Source Version**: `e449c324`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T13:03:01.730Z  
+> **Timestamp**: 2027-01-02T13:50:58.313Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T13:03:01.722Z  
+> **Harvest Timestamp**: 2027-01-02T13:50:58.308Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2588 stars
+- **Stars / Engagement**: 2591 stars
 
 ---
 
@@ -391,7 +391,7 @@ use crate::ops::Id;
 use crate::utils::{WriteDeadline, write_timed_out};
 use crate::waiters::{TAG_WRITE, WriteGuard};
 
-use super::{Close, IoState, RD_SHRINK_BATCHES};
+use super::{Close, IoState, READ_SHRINK_BATCHES};
 
 impl IoState {
     pub(crate) fn id(&self) -> Id {
@@ -470,7 +470,7 @@ impl IoState {
         self.wake_write_waiters();
     }
 
-    fn set_error(&self, err: Option<io::Error>) {
+    pub(crate) fn set_error(&self, err: Option<io::Error>) {
         if let Some(err) = err {
             if let Some(current) = self.error.take() {
                 self.error.set(Some(current));
@@ -478,10 +478,6 @@ impl IoState {
                 self.error.set(Some(err));
             }
         }
-    }
-
-    pub(crate) fn set_shutdown_error(&self, err: io::Error) {
-        self.set_error(Some(err));
     }
 
     /// Aborts the connection instead of closing it gracefully.
@@ -566,8 +562,9 @@ impl IoState {
     ///
     /// The peer may have received this output, so it counts as written.
     pub(crate) fn drop_inflight(&self) -> bool {
-        let size = self.wr_inflight.replace(0);
-        self.wr_total.set(self.wr_total.get().wrapping_add(size));
+        let size = self.write_inflight.replace(0);
+        self.write_total
+            .set(self.write_total.get().wrapping_add(size));
         size != 0
     }
 
@@ -612,9 +609,9 @@ impl IoState {
     pub(crate) fn get_read_buf(&self) -> BytesMut {
         #[cfg(feature = "tracker")]
         if let Some(t) = self.buf_tracker() {
-            return BytesMut::with_page_size_in(self.rd_size.get(), t);
+            return BytesMut::with_page_size_in(self.read_size.get(), t);
         }
-        BytesMut::with_page_size(self.rd_size.get())
+        BytesMut::with_page_size(self.read_size.get())
     }
 
     /// Returns the tracker charged with new read buffers.
@@ -628,7 +625,7 @@ impl IoState {
             BufTracker::Disabled => None,
             BufTracker::Shared(t) => Some(t),
             BufTracker::PerConnection => {
-                let slot = self.rd_tracker.get();
+                let slot = self.read_tracker.get();
                 // SAFETY: the slot is written only while it is empty or by
                 // `set_config`, so no reference to its value is live
                 unsafe {
@@ -650,7 +647,7 @@ impl IoState {
     pub(super) fn update_buf_tracker(&self, cfg: &IoConfig) {
         // SAFETY: `set_config` requires that no reference obtained from
         // `buf_tracker` is live
-        let slot = unsafe { &mut *self.rd_tracker.get() };
+        let slot = unsafe { &mut *self.read_tracker.get() };
         match cfg.buf_tracker() {
             BufTracker::Disabled => *slot = None,
             BufTracker::Shared(t) => {
@@ -658,7 +655,8 @@ impl IoState {
                 self.buffer.set_buf_tracker(t);
             }
             BufTracker::PerConnection => {
-                if !matches!(self.cfg().buf_tracker(), BufTracker::PerConnecti
+                if !matches!(self.cfg().buf_tracker(), BufTracker::PerConnection) {
+                    let t = slot.insert(BytesTracker::n
 ```
 
 ### Core Architecture Module: `ntex-io/src/utils.rs`
@@ -991,7 +989,7 @@ mod tests {
 //! Run queues of a runtime, shared by the runtime and the tasks.
 use std::sync::atomic::{AtomicPtr, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
-use std::{borrow::Cow, cell::Cell, fmt, future::Future, io, panic::Location, ptr, sync::Arc};
+use std::{borrow::Cow, cell::Cell, fmt, future::Future, io, mem, panic::Location, ptr, sync::Arc};
 
 #[cfg(not(ntex_loom))]
 use std::{
@@ -1079,10 +1077,78 @@ pub(crate) struct RunnableQueue {
 #[repr(align(128))]
 struct CacheLine;
 
-// SAFETY: Non-owner threads use only immutable or synchronized fields; the owner drains all local state.
+// SAFETY: The shared fields are `Send`. The owner-only fields have no drop glue, so the last
+// reference may be dropped on any thread. Both are checked below.
 unsafe impl Send for RunnableQueue {}
-// SAFETY: Local queues and cells are accessed only by the owner; cross-thread operations use synchronization.
+// SAFETY: The shared fields are `Sync`, checked below. The other fields are accessed only by the
+// owner thread.
 unsafe impl Sync for RunnableQueue {}
+
+// The impls above turn off the compiler checks of all fields, this restores them for the shared
+// ones. The pattern has no `..`, a new field must be added to one of the groups.
+const _: fn(&RunnableQueue) = |queue| {
+    fn shared<T: Send + Sync>(_: &T) {}
+
+    let RunnableQueue {
+        id,
+        runtime_id,
+        handle,
+        epoch,
+        self_wake_time,
+        event_interval,
+        self_wake_limit,
+        notified,
+        admission,
+        wake_queue,
+        busy,
+        polls,
+        polls_again,
+        poll_histogram,
+        self_wakes,
+        current,
+        #[cfg(test)]
+        task_allocations,
+        // owner-only
+        idle: _,
+        poll_start: _,
+        self_wake_clock: _,
+        local_queue: _,
+        tasks: _,
+        // alignment
+        _remote: _,
+        _local: _,
+    } = queue;
+
+    shared(id);
+    shared(runtime_id);
+    shared(handle);
+    shared(epoch);
+    shared(self_wake_time);
+    shared(event_interval);
+    shared(self_wake_limit);
+    shared(notified);
+    shared(admission);
+    shared(wake_queue);
+    shared(busy);
+    shared(polls);
+    shared(polls_again);
+    shared(poll_histogram);
+    shared(self_wakes);
+    shared(current);
+    #[cfg(test)]
+    shared(task_allocations);
+};
+const _: () = {
+    const fn owner_only<T>(_: fn(&RunnableQueue) -> &T) {
+        assert!(!mem::needs_drop::<T>());
+    }
+
+    owner_only(|queue| &queue.idle);
+    owner_only(|queue| &queue.poll_start);
+    owner_only(|queue| &queue.self_wake_clock);
+    owner_only(|queue| &queue.local_queue);
+    owner_only(|queue| &queue.tasks);
+};
 
 impl RunnableQueue {
     /// Initializes an idle queue with this thread as its owner.
@@ -1121,14 +1187,13 @@ impl RunnableQueue {
     ///
     /// # Safety
     ///
-    /// The caller should ensure the captured lifetime is long enough.
-    /// The caller must be on the runtime thread.
+    /// The contract of [`task::spawn`] applies.
     pub(super) unsafe fn spawn<F: Future>(
         self: &Arc<Self>,
         future: F,
         location: SpawnLocation,
     ) -> JoinHandle<F::Output> {
-        // SAFETY: The caller guarantees owner-thread access and the captured data's required lifetime.
+        // SAFETY: The caller meets the contract of `task::spawn` for this queue.
         JoinHandle::new(unsafe { task::spawn(future, self, location) })
     }
 
@@ -1136,15 +1201,13 @@ impl RunnableQueue {
     ///
     /// # Safety
     ///
-    /// The caller should ensure the captured lifetime is long enough.
-    /// If `LOCAL` is true, the caller must be on the runtime thread.
-    /// Otherwise, the future must be `Send`.
+    /// The contract of [`task::spawn_detached`] applies.
     pub(super) unsafe fn spawn_detached<F: Future, const LOCAL: bool>(
         self: &Arc<Self>,
         future: F,
         location: SpawnLocation,
     ) {
-        // SAFETY: The caller guarantees the captured lifetime and owner locality or a `Send` submission.
+        // SAFETY: The caller meets the contract of `task::spawn_detached` for this queue.
         unsafe { task::spawn_detached::<_, LOCAL>(future, self, location) }
     }
 
@@ -1193,41 +1256,7 @@ impl RunnableQueue {
             std::process::abort();
         }
 
-        // Aborts if the notifier unwinds, producers coalesced behind this
-        // wakeup would never be woken.
-        let guard = crate::AbortOnUnwind("Runtime notifier panicked");
-        // Keep responsibility for this wakeup: other producers may already
-        // have coalesced behind it, even if no later submission arrives.
-        while let Err(err) = self.handle.notify() {
-            if err.kind() != io::ErrorKind::Interrupted {
-                failed(&err);
-            }
-        }
-        guard.disarm();
-    }
-
-    /// Reserves a submission or wake before publication or acquiring a task queue reference.
-    /// `owned` keeps the queue alive if publication releases the caller's reference.
-    pub(crate) fn admit(self: &Arc<Self>, owned: bool) -> Option<RemotePermit<'_>> {
-        let mut state = self.admission.load(Ordering::Acquire);
-        loop {
-            if state & CLOSED != 0 {
-                return None;
-            }
-            if state == CLOSED - 1 {
-                std::process::abort();
-            }
-            match self.admission.compare_exchange_weak(
-                state,
-                state + 1,
-                Ordering::Acquire,
-                Ordering::Acquire,
-            ) {
-                Ok(_) => {
-                    return Some(RemotePermit {
-                        queue: Some(if owned {
-                            Cow::Owned(self.clone())
-                        } el
+        // Abor
 ```
 
 ### Core Architecture Module: `ntex-server/src/state.rs`
@@ -2405,96 +2434,331 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf3f79fd` (2026-12-30)
-**Commit Message**: Hold the first request in A until after the cancel in canceled_tickets
+### Incident Patch 1: `5a95900d` (2027-01-01)
+**Commit Message**: Accept Into<Seconds> in IoConfig write timeout and read rate setters
 
-The test let the first request sleep 30 ms in `A` and canceled after
-a 10 ms sleep. Timers round to about 16 ms ticks, so both sleeps could
-expire on the same tick. If the first request then ran before the test
-task, it finished `A`, took the turn and entered `B` before the cancel.
+set_write_timeout() and set_frame_read_rate() took only Seconds, unlike the
+other timeout setters.
 
-The first request now waits in `A` on a condition that the test opens
-after the cancel.
-
-**File**: `ntex-util/src/services/ordered.rs` (modified, +18/-5)
+**File**: `ntex-io/CHANGES.md` (modified, +3/-0)
 ```diff
-@@ -678,6 +678,7 @@ mod tests {
-     use ntex_service::{Pipeline, ReadyNotifier, fn_factory, fn_service, service};
+@@ -25,6 +25,9 @@
+ * A held `IoRef` no longer keeps an empty write page, 16 KiB by default, after
+   its `Io` is dropped
  
-     use super::*;
-+    use crate::channel::condition::Condition;
-     use crate::services::inflight::InFlightService;
-     use crate::{time::Millis, time::sleep, time::timeout};
++* `IoConfig::set_write_timeout()` and `IoConfig::set_frame_read_rate()` accept
++  any type that converts to `Seconds`
++
+ * Restarting a timer with a timeout one second shorter no longer expires up to a
+   second late
  
-@@ -1471,24 +1472,36 @@ mod tests {
-     /// tickets are not affected.
+```
+
+**File**: `ntex-io/src/cfg.rs` (modified, +17/-6)
+```diff
+@@ -371,18 +371,19 @@ impl IoConfig {
+     ///
+     /// A zero `timeout` disables the limits, which is the default.
+     #[must_use]
+-    pub fn set_frame_read_rate(
++    pub fn set_frame_read_rate<T: Into<Seconds>, U: Into<Seconds>>(
+         mut self,
+-        timeout: Seconds,
+-        max_timeout: Seconds,
++        timeout: T,
++        max_timeout: U,
+         rate: u32,
+     ) -> Self {
++        let timeout = timeout.into();
+         self.frame_read_rate = if timeout.is_zero() {
+             None
+         } else {
+             Some(FrameReadRate {
+                 timeout,
+-                max_timeout,
++                max_timeout: max_timeout.into(),
+                 rate,
+             })
+         };
+@@ -445,8 +446,8 @@ impl IoConfig {
+     /// peer that does not read can pin the connection and its buffered output.
+     /// Servers that accept untrusted peers should set it.
+     #[must_use]
+-    pub fn set_write_timeout(mut self, timeout: Seconds) -> Self {
+-        self.write_timeout = timeout;
++    pub fn set_write_timeout<T: Into<Seconds>>(mut self, timeout: T) -> Self {
++        self.write_timeout = timeout.into();
+         self
+     }
+ 
+@@ -766,6 +767,7 @@ mod tests {
      ///
      /// HOW:
--    /// - Cancel external tickets while one request is in `A` and others wait for the turn, then
--    ///   call with a ticket issued after the cancel.
-+    /// - Cancel external tickets while one request is held in `A` and others wait for the turn,
-+    ///   then release the held request and call with a ticket issued after the cancel.
-     #[ntex::test]
-     async fn canceled_tickets() {
-         let sink = Sink::default();
--        let svc = Ordered::new(fn_service(first), sink.clone())
--            .sequencer(tickets(|m: &mut Msg| m.ticket.take()));
-+        let gate = Condition::default();
-+        let g = gate.clone();
-+        let a = fn_service(move |msg: Msg| {
-+            let open = g.wait();
-+            async move {
-+                if msg.id == 1 {
-+                    open.await;
-+                }
-+                first(msg).await
-+            }
-+        });
-+        let svc = Ordered::new(a, sink.clone()).sequencer(tickets(|m: &mut Msg| m.ticket.take()));
-         let pl = Pipeline::new((), svc);
+     /// - Configure timeouts and a byte rate, check all fields, then disable with `Seconds::ZERO`.
++    /// - Pass the timeouts as an integer and `Seconds`, and check both are in seconds.
+     #[test]
+     fn frame_read_rate_configuration() {
+         let cfg = IoConfig::new().set_frame_read_rate(Seconds(1), Seconds(3), 128);
+@@ -776,6 +778,11 @@ mod tests {
  
-         let tickets = Tickets::new();
-         let msgs = [
--            Msg::new(1, 30).ticket(tickets.issue()),
-+            Msg::new(1, 0).ticket(tickets.issue()),
-             Msg::new(2, 0).ticket(tickets.issue()),
-             Msg::new(3, 0).ticket(tickets.issue()),
-         ];
-         let handles = dispatch(&pl, msgs).await;
-+        // the spawned calls park, the first one in `A`, the others on the turn
-         sleep(Millis(10)).await;
-         tickets.cancel();
-+        gate.notify_and_lock(());
-         assert_eq!(results(handles).await, vec![Err(CANCELED); 3]);
-         assert_eq!(sink.entered(), Vec::<u32>::new());
+         let cfg = cfg.set_frame_read_rate(Seconds::ZERO, Seconds(10), 1024);
+         assert!(cfg.frame_read_rate().is_none());
++
++        let cfg = cfg.set_frame_read_rate(2, Seconds(5), 64);
++        let rate = cfg.frame_read_rate().unwrap();
++        assert_eq!(rate.timeout, Seconds(2));
++        assert_eq!(rate.max_timeout, Seconds(5));
+     }
  
+     /// STATEMENT: Connection settings and a shared configuration tag remain accessible.
+@@ -808,6 +815,7 @@ mod tests {
+     ///
+     /// HOW:
+     /// - Check the default, set three seconds, then reset to `Seconds::ZERO`.
++    /// - Pass the timeout as an integer and check it is in seconds.
+     #[test]
+     fn write_timeout_configuration() {
+         let cfg = IoConfig::new();
+@@ -818,6 +826,9 @@ mod tests {
+ 
+         let cfg = cfg.set_write_timeout(Seconds::ZERO);
+         assert!(cfg.write_timeout().is_zero());
++
++        let cfg = cfg.set_write_timeout(4);
++        assert_eq!(cfg.write_timeout(), Seconds(4));
+     }
+ 
+     /// STATEMENT: Write backpressure requires a positive watermark.
 ```
 
 ---
 
-### Incident Patch 2: `f3d92283` (2026-12-30)
-**Commit Message**: Update windows-sys 0.101.0
+### Incident Patch 2: `6fd2e49b` (2027-01-01)
+**Commit Message**: Fix late expiry of a timer restarted with a shorter timeout
 
-**File**: `Cargo.toml` (modified, +1/-1)
+Restarting a timer with a timeout one second shorter kept the old
+deadline, so it could expire up to a second late. Keep the timer only if
+its deadline is the same.
+
+**File**: `ntex-io/CHANGES.md` (modified, +3/-0)
 ```diff
-@@ -143,7 +143,7 @@ socket2 = "0.6.1"
- sonic-rs = "0.5.12"
- variadics_please = "1.1"
- unsynn = { version = "0.3", default-features = false, features = ["proc_macro2"] }
--windows-sys = "0.61.0"
-+windows-sys = "0.101.0"
- time = "0.3.54"
- thiserror = "2"
- tok-io = { version = "1.45", package = "tokio", default-features = false }
+@@ -25,6 +25,9 @@
+ * A held `IoRef` no longer keeps an empty write page, 16 KiB by default, after
+   its `Io` is dropped
+ 
++* Restarting a timer with a timeout one second shorter no longer expires up to a
++  second late
++
+ ## [4.11.1] - 2026-12-28
+ 
+ * Add `IoRef::write_outstanding()`
+```
+
+**File**: `ntex-io/src/ops.rs` (modified, +37/-2)
+```diff
+@@ -165,8 +165,7 @@ impl TimerHandle {
+ 
+     pub(crate) fn update(self, timeout: Seconds, io: &IoRef) -> TimerHandle {
+         IoManager::with(|mgr| {
+-            let new_hnd = mgr.timers.deadline(timeout);
+-            if self.0 == new_hnd || self.0 == new_hnd + 1 {
++            if self.0 == mgr.timers.deadline(timeout) {
+                 self
+             } else {
+                 mgr.timers.unregister(self, io);
+@@ -929,6 +928,42 @@ mod tests {
+         );
+     }
+ 
++    /// STATEMENT: Restarting a timer with a timeout one second shorter moves its deadline to
++    /// less than `timeout + 1` seconds after the restart.
++    ///
++    /// HOW:
++    /// - Keep a ten-second timer pending, so the timer clock keeps its base, and wait half a
++    ///   second.
++    /// - Start a two-second timer on another io and restart it with one second.
++    /// - Check the handle changes, and its deadline is at least one and less than two seconds
++    ///   after the restart.
++    #[ntex::test]
++    async fn timer_restart_with_shorter_timeout_moves_deadline() {
++        use ntex_service::cfg::SharedCfg;
++
++        use crate::{Io, testing::IoTest};
++
++        let (_client1, server1) = IoTest::create();
++        let (_client2, server2) = IoTest::create();
++        let io1 = Io::new(server1, SharedCfg::new("T"));
++        let io2 = Io::new(server2, SharedCfg::new("T"));
++
++        io1.start_timer(Seconds(10));
++        sleep(Millis(500)).await;
++
++        let hnd = io2.start_timer(Seconds(2));
++        let start = now();
++        let hnd2 = io2.start_timer(Seconds(1));
++        assert_ne!(hnd2, hnd);
++        assert_eq!(io2.timer_handle(), hnd2);
++
++        let timeout = hnd2.instant() - start;
++        assert!(
++            timeout >= Duration::from_secs(1) && timeout < Duration::from_secs(2),
++            "timeout: {timeout:?}"
++        );
++    }
++
+     fn has_manager() -> bool {
+         MANAGER.with(|mgr| mgr.borrow().is_some())
+     }
+```
+
+---
+
+### Incident Patch 3: `394e4673` (2027-01-02)
+**Commit Message**: Disable stall backtraces with static musl on x86_64
+
+* Linux: Capture stall backtraces only if the unwinder can be used in a signal
+  handler, otherwise a stall is reported without one. This turns them off with
+  static musl on x86_64 too, its unwinder stops at the signal handler
+
+**File**: `ntex-rt/CHANGES.md` (modified, +4/-5)
+```diff
+@@ -5,14 +5,13 @@
+ * Windows x64: Stall backtraces end at a caller without unwind data, instead of
+   guessing further frames from its stack
+ 
+-* Linux: Capture stall backtraces only if the unwinder is safe to use in a signal
++* Linux: Capture stall backtraces only if the unwinder can be used in a signal
+   handler, otherwise a stall is reported without one. This turns them off with an
+-  older libgcc (Debian 11, Ubuntu 20.04, RHEL 8), with dynamically linked musl or
+-  static glibc, and on targets other than x86_64 and aarch64
++  older libgcc (Debian 11, Ubuntu 20.04, RHEL 8), with static glibc, with musl
++  except static musl on aarch64, and on targets other than x86_64 and aarch64
+ 
+ * Linux: Stall backtraces start at the interrupted function. Without debug info
+-  the frames of the signal handler used up most of the report. Static musl on
+-  x86_64 is not fixed, its unwinder stops at the signal handler
++  the frames of the signal handler used up most of the report
+ 
+ * Deprecate the `syscall!` macro and hide it from the docs, it runs the caller's
+   expression in a hidden `unsafe` block
+```
+
+**File**: `ntex-rt/src/builder.rs` (modified, +8/-6)
+```diff
+@@ -156,12 +156,14 @@ impl Builder {
+     /// earliest stall can start, at most once per latency interval.
+     ///
+     /// On Linux the backtrace is captured in a signal handler, this needs signal
+-    /// handling to be enabled and an unwinder that is safe to use there. It is
+-    /// supported on `x86_64` and `aarch64`, with a libgcc that uses
+-    /// `_dl_find_object` (GCC 12 or newer, built for glibc 2.35 or newer) or with
+-    /// statically linked musl. With glibc the executable must also be
+-    /// position-independent, which is the default. Otherwise stalls are reported
+-    /// without a backtrace.
++    /// handling to be enabled and an unwinder that can be used there:
++    ///
++    /// - glibc on `x86_64` and `aarch64`, with a libgcc that uses `_dl_find_object`
++    ///   (GCC 12 or newer, built for glibc 2.35 or newer). The executable must be
++    ///   position-independent, which is the default.
++    /// - statically linked musl on `aarch64`.
++    ///
++    /// Otherwise stalls are reported without a backtrace.
+     ///
+     /// The threshold is specified in milliseconds and defaults to 1,000.
+     pub fn ping_threshold(mut self, interval: usize) -> Self {
+```
+
+**File**: `ntex-rt/src/capture.rs` (modified, +13/-6)
+```diff
+@@ -10,14 +10,18 @@
+ //! - glibc, any other libgcc: not safe. `dl_iterate_phdr` takes the loader lock,
+ //!   and libgcc keeps its results in a list it updates without atomics.
+ //! - static musl, the LLVM libunwind shipped with Rust: safe. There is a single
+-//!   object, `dl_iterate_phdr` takes no lock.
++//!   object, `dl_iterate_phdr` takes no lock. Not used on `x86_64`, see below.
+ //! - dynamic musl: not safe. `dl_iterate_phdr` takes a lock that `dlopen` holds.
+ //! - static glibc: not known which of the two functions libgcc uses.
+ //!
+ //! Only `x86_64` and `aarch64` are supported, their unwind tables are valid at
+ //! every instruction. Tables of 32-bit ARM are valid only at calls. Capture is
+ //! off where the unwinder is not known to be safe.
+ //!
++//! Capture is also off for static musl on `x86_64`. The function that returns from
++//! a signal handler has no unwind table in musl, and LLVM libunwind recognizes it
++//! by its code only on other architectures. The backtrace would end at the handler.
++//!
+ //! One case remains. Unwind tables can be registered at run time with
+ //! `__register_frame`, as JIT compilers do. Both unwinders may take a lock to
+ //! look them up, so a capture can block the thread in a program that uses them.
+@@ -203,8 +207,10 @@ fn prepare_unwinder() -> bool {
+     static READY: OnceLock<bool> = OnceLock::new();
+ 
+     *READY.get_or_init(|| {
+-        if !is_unwinder_signal_safe() {
+-            log::warn!("Stall backtraces are disabled, the unwinder is not signal-safe");
++        if !is_unwinder_supported() {
++            log::warn!(
++                "Stall backtraces are disabled, the unwinder cannot be used in a signal handler"
++            );
+             return false;
+         }
+         // The first unwind of a process initializes the unwinder and binds the
+@@ -218,16 +224,17 @@ fn prepare_unwinder() -> bool {
+     })
+ }
+ 
+-/// Returns `true` for the unwinders listed as safe in the module docs.
+-fn is_unwinder_signal_safe() -> bool {
++/// Returns `true` for the unwinders that the module docs list as safe and that get
++/// past the signal handler.
++fn is_unwinder_supported() -> bool {
+     let is_static = cfg!(target_feature = "crt-static");
+ 
+     if !cfg!(any(target_arch = "x86_64", target_arch = "aarch64")) {
+         false
+     } else if cfg!(target_env = "gnu") {
+         !is_static && is_dl_find_object_used()
+     } else {
+-        cfg!(target_env = "musl") && is_static
++        cfg!(all(target_env = "musl", target_arch = "aarch64")) && is_static
+     }
+ }
+ 
+```
+
+**File**: `ntex-rt/tests/unit/capture.rs` (modified, +1/-7)
+```diff
+@@ -83,8 +83,7 @@ extern "C" fn ntex_rt_interrupted_fn(running: &AtomicBool) {
+ /// HOW:
+ /// - Register the handler and arm the current thread, which spins in an exported function.
+ /// - Deliver SIGUSR2 from another thread and take the backtrace there, as the watchdog does.
+-/// - Resolve it, check it has the exported function and no frames of the handler. Skip the check
+-///   where the unwinder does not get past the handler.
++/// - Resolve it, check it has the exported function and no frames of the handler.
+ #[test]
+ fn capture_from_signal_handler() {
+     let _guard = CAPTURE_LOCK
+@@ -128,11 +127,6 @@ fn capture_from_signal_handler() {
+     let bt = ntex_error::Backtrace::from(bt.expect("backtrace captured in signal handler"));
+     drop(bt.resolver().resolve());
+     let bt = format!("{bt:?}");
+-    if cfg!(all(target_env = "musl", target_arch = "x86_64")) {
+-        // LLVM libunwind cannot step over the signal trampoline of musl on x86_64, there are
+-        // no frames of the interrupted code
+-        return;
+-    }
+     assert!(bt.contains("ntex_rt_interrupted_fn"), "{bt}");
+     for frame in ["with_filename", "sig_usr2", "signal_hook", "__restore_rt"] {
+         assert!(!bt.contains(frame), "{bt}");
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1301** (2026-12-30): Add Schannel Certificate::as_raw_context (@fafhrd91)
+- **PR #1300** (2027-01-02): Add rd-close detection api (@fafhrd91)
 - **PR #1299** (2026-12-29): Prepare release (@fafhrd91)
 - **PR #1298** (2026-12-29): Open HTTP/1 client connections in parallel and add a per-host limit (@fafhrd91)
 - **PR #1297** (2026-12-28): Prep release (@fafhrd91)
 - **PR #1296** (2026-12-25): io-uring: wait for completions without iowait accounting (@emmettlu)
-- **PR #1295** (2026-12-25): Http fixes (@fafhrd91)
 
 ---
 
@@ -2514,49 +2778,30 @@ after the cancel.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Hold the first request in A until after the cancel in canceled_tickets
+## X. Accept Into<Seconds> in IoConfig write timeout and read rate setters
 
 **RULE**:
-When implementing operations in `ntex-util/src/services/ordered.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex-io/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf3f79fd`: Hold the first request in A until after the cancel in canceled_tickets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a95900d`: Accept Into<Seconds> in IoConfig write timeout and read rate setters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-util/src/services/ordered.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-io/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use crate::channel::condition::Condition;
-    /// - Cancel external tickets while one request is held in `A` and others wait for the turn,
-    ///   then release the held request and call with a ticket issued after the cancel.
-        let gate = Condition::default();
-        let g = gate.clone();
-        let a = fn_service(move |msg: Msg| {
-            let open = g.wait();
-            async move {
-                if msg.id == 1 {
-                    open.await;
-                }
-                first(msg).await
-            }
-        });
-        let svc = Ordered::new(a, sink.clone()).sequencer(tickets(|m: &mut Msg| m.ticket.take()));
-            Msg::new(1, 0).ticket(tickets.issue()),
-        // the spawned calls park, the first one in `A`, the others on the turn
-        gate.notify_and_lock(());
+* `IoConfig::set_write_timeout()` and `IoConfig::set_frame_read_rate()` accept
+  any type that converts to `Seconds`
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// - Cancel external tickets while one request is in `A` and others wait for the turn, then
-    ///   call with a ticket issued after the cancel.
-        let svc = Ordered::new(fn_service(first), sink.clone())
-            .sequencer(tickets(|m: &mut Msg| m.ticket.take()));
-            Msg::new(1, 30).ticket(tickets.issue()),
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf3f79fd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a95900d` are properly handled with clean fallback behavior.

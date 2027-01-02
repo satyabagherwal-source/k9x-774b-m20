@@ -23648,3 +23648,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9255d57b` | Multi-dimensional audit evidence | 2027-01-02T13:20:38.841Z |
 | `learn-huggingface-facebookai-roberta-base` | `https://huggingface.co/FacebookAI/roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2027-01-02T13:34:29.445Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `01ccafe0` | Multi-dimensional audit evidence | 2027-01-02T13:34:46.036Z |
+| `learn-huggingface-dataifyresearch-minimax-h3_singularity_v3` | `https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3` | `hf-dataify` | Multi-dimensional audit evidence | 2027-01-02T13:50:57.272Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `e449c324` | Multi-dimensional audit evidence | 2027-01-02T13:51:00.346Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `48a50264` | Multi-dimensional audit evidence | 2027-01-02T13:51:15.132Z |

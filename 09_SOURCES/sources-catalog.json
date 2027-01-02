@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b0b2f953",
+    "sourceVersion": "48a50264",
     "license": "Apache-2.0",
-    "contentHash": "c3ad43346c23df8f31c137b2b088edb3c0692c3a3ab95bc4eef7219a2a48e91c",
-    "lastHarvestedAt": "2027-01-02T12:19:48.264Z",
+    "contentHash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
+    "lastHarvestedAt": "2027-01-02T13:51:15.132Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "cf3f79fd",
+    "sourceVersion": "e449c324",
     "license": "Apache-2.0",
-    "contentHash": "41f19721baac295ad32485a2b5dd6c97fb0670092a60c0bd86bbd02e2d5cb38c",
-    "lastHarvestedAt": "2026-12-31T13:03:04.056Z",
+    "contentHash": "7e631b8e0d12d6beba6b3bad04d66e15813ea9fd32a02f1c71f5529146f1a655",
+    "lastHarvestedAt": "2027-01-02T13:51:00.346Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {
@@ -15295,8 +15295,8 @@
     "sourceUrl": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
     "sourceVersion": "hf-dataifyresearch-minimax-h3_singularity_v3",
     "license": "Open-Source",
-    "contentHash": "13957b1a816d35015765d3495ce79cb20ad92974403f4fd384d6b026aaecc021",
-    "lastHarvestedAt": "2026-12-22T08:04:12.399Z",
+    "contentHash": "52dcb4d437e0df7309d7823954d99165b4b721cbbbfe6a51c95400c056588ece",
+    "lastHarvestedAt": "2027-01-02T13:50:57.272Z",
     "learningId": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3"
   },
   "hf-nvidia-qwen4-35b-a3b-nvfp4": {

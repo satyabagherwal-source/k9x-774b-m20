@@ -23615,3 +23615,6 @@
 | `CYCLE-20270102-9702` | `2027-01-02T13:20:38.834Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17118` | Yes (`4de67abe...`) |
 | `CYCLE-20270102-QZWG` | `2027-01-02T13:34:29.440Z` | `FacebookAI/roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md` | Yes (`cb6603d3...`) |
 | `CYCLE-20270102-RCPB` | `2027-01-02T13:34:46.031Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17119` | Yes (`60fbe8ac...`) |
+| `CYCLE-20270102-C641` | `2027-01-02T13:50:57.265Z` | `DataifyResearch/Minimax-h3_Singularity_V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md` | Yes (`52dcb4d4...`) |
+| `CYCLE-20270102-C8HE` | `2027-01-02T13:51:00.338Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17120` | Yes (`7e631b8e...`) |
+| `CYCLE-20270102-CJW5` | `2027-01-02T13:51:15.125Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17121` | Yes (`67838289...`) |

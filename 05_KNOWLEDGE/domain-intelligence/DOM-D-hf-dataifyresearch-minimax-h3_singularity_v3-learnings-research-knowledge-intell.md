@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T08:07:03.073Z",
+  "timestamp": "2027-01-02T13:51:24.942Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-dataifyresearch-minimax-h3_singularity_v3-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-dataifyresearch-minimax-h3_singularity_v3-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T08:07:03.073Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T13:51:24.942Z`  
 > **Learning ID**: `LEARN-EVO-hf-dataifyresearch-minimax-h3_singularity_v3-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-dataifyre`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T08:04:11.429Z  
+> **Timestamp**: 2027-01-02T13:50:56.337Z  
 > **Learning ID**: `learn-huggingface-dataifyresearch-minimax-h3_singularity_v3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3](https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T08:03:54.370Z  
+> **Harvest Timestamp**: 2027-01-02T13:50:56.186Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 246175 downloads | 245 likes
+- **Stars / Engagement**: 1093107 downloads | 626 likes
 
 ---
 

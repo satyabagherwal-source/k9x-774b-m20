@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T13:34:46.042Z",
-  "total_cycles_completed": 22126,
-  "total_learnings_persisted": 22126,
-  "total_rules_promoted": 18498,
+  "last_updated": "2027-01-02T13:51:15.139Z",
+  "total_cycles_completed": 22129,
+  "total_learnings_persisted": 22129,
+  "total_rules_promoted": 18500,
   "history": [
-    {
-      "timestamp": "2027-01-01T15:59:07.833Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T15:59:10.364Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T16:14:50.437Z",
-      "repository": "OpenUncensored/Ergo-Uncensored",
-      "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T16:15:05.429Z",
       "repository": "tursodatabase/turso",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T13:34:46.042Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T13:50:57.336Z",
+      "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
+      "learningId": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T13:51:00.352Z",
+      "repository": "ntex-rs/ntex",
+      "learningId": "learn-github-ntex-rs-ntex",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T13:51:15.139Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T13:34:56.431Z",
+  "last_updated": "2027-01-02T13:51:25.141Z",
   "total_records": 5247,
   "domains": {
     "A": {
@@ -14218,8 +14218,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "27ce77a9e45c7009b84ae3d76a25fde8157b80db0990cb3b57bdd24befebb043",
-      "created_at": "2026-12-31T13:03:05.181Z"
+      "content_hash": "b0677a1947d62ead857805b36aba4fa56464db1f6357f2d857716df001433085",
+      "created_at": "2027-01-02T13:51:01.172Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -14254,8 +14254,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "4b4dffcca8a14001a065db7731dac9d86d9d2526f5df449b4db030a56490c4a2",
-      "created_at": "2026-12-31T13:03:23.605Z"
+      "content_hash": "e78851a04f6cdc61ca268b115ac41d97fdf318bd4b9bd54157b214cd945e5eda",
+      "created_at": "2027-01-02T13:51:20.925Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -19010,8 +19010,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "db74a6565e7f9d4c4fbf80f919f43a0b45b341bee0591bfba31e606b93063bba",
-      "created_at": "2027-01-02T12:19:49.149Z"
+      "content_hash": "a3baa781a42afe27e7cccff124df3b60d8c0cd7de3115e0d3cdff12dbde85ad0",
+      "created_at": "2027-01-02T13:51:15.923Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19070,8 +19070,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "f54eaa14c143925b6ff9e849c84251f06704502657864d1296dce7d6677b78d9",
-      "created_at": "2027-01-02T12:23:46.962Z"
+      "content_hash": "a0d901f686f14cd955baa88b52214f914a024acbccfe3707892f9ad4c4ae26b4",
+      "created_at": "2027-01-02T13:51:23.721Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -83906,8 +83906,8 @@
       "title": "Research & Knowledge Intelligence: DataifyResearch/Minimax-h3_Singularity_V3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dataifyresearch-minimax-h3_singularity_v3-research-knowledge-intelligence-dat.md",
       "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
-      "content_hash": "42e63ee97282a9d91f332c5a3bde9a64161b6390052741a80df803fdb16ce59a",
-      "created_at": "2026-12-22T08:04:12.775Z"
+      "content_hash": "aff01fce9508c2c86a1a2d446b6e7094dcb815579886638e4e462c1a9534ac68",
+      "created_at": "2027-01-02T13:50:57.738Z"
     },
     "DOM-D-83D0CFDD": {
       "record_id": "DOM-D-83D0CFDD",
@@ -83957,8 +83957,8 @@
       "title": "Research & Knowledge Intelligence: hf-dataifyresearch-minimax-h3_singularity_v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-dataifyresearch-minimax-h3_singularity_v3-learnings-research-knowledge-intell.md",
       "repository": "hf-dataifyresearch-minimax-h3_singularity_v3-learnings",
-      "content_hash": "080893c968aeae07e081be0000dba3d131cc97a7d2f6ce552e7d35ecee4da327",
-      "created_at": "2026-12-22T08:07:03.225Z"
+      "content_hash": "d0e2c2fe93b266829e9ea57cc5f8868359bf4a7934170425323761ae3092ba42",
+      "created_at": "2027-01-02T13:51:25.141Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb-core",

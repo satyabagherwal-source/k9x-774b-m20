@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T13:34:56.855Z",
+  "last_updated": "2027-01-02T13:51:25.141Z",
   "total_verified_learnings": 9479,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44278,
+  "total_items": 44282,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221191,8 +221191,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "cf3f79fd",
-      "content_hash": "41f19721baac295ad32485a2b5dd6c97fb0670092a60c0bd86bbd02e2d5cb38c",
+      "source_version": "e449c324",
+      "content_hash": "7e631b8e0d12d6beba6b3bad04d66e15813ea9fd32a02f1c71f5529146f1a655",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -221290,6 +221290,11 @@
           "number": 16789,
           "title": "Hold the first request in A until after the cancel in canceled_tickets",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17120,
+          "title": "Accept Into<Seconds> in IoConfig write timeout and read rate setters",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221297,7 +221302,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T13:03:03.475Z",
+      "verified_at": "2027-01-02T13:50:59.846Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221339,10 +221344,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "cf3f79fd",
-      "content_hash": "27ce77a9e45c7009b84ae3d76a25fde8157b80db0990cb3b57bdd24befebb043",
+      "source_version": "e449c324",
+      "content_hash": "b0677a1947d62ead857805b36aba4fa56464db1f6357f2d857716df001433085",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T13:03:05.181Z"
+      "persisted_at": "2027-01-02T13:51:01.172Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -221351,10 +221356,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "cf3f79fd",
-      "content_hash": "88ea091147e4f3b981d90c05b43a60de8f494dcc8eaf4592963c4a9fcae6ce51",
+      "source_version": "e449c324",
+      "content_hash": "bed5b7789d4c69e019b0744489a4591d4e820dff3f7db5ded1af8755d465a759",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T13:03:05.684Z"
+      "persisted_at": "2027-01-02T13:51:01.517Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -221831,9 +221836,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b4dffcca8a14001a065db7731dac9d86d9d2526f5df449b4db030a56490c4a2",
+      "content_hash": "e78851a04f6cdc61ca268b115ac41d97fdf318bd4b9bd54157b214cd945e5eda",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T13:03:23.605Z"
+      "persisted_at": "2027-01-02T13:51:20.925Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -221843,9 +221848,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f04380c51c929c771af8c9615e6607723de335a9123a1071ae5b97ed71fb285",
+      "content_hash": "ae4b60b3ace054599756661b4f314962019a75e655f5be1c82203c3dd2cec17a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T13:03:24.268Z"
+      "persisted_at": "2027-01-02T13:51:21.252Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -240854,8 +240859,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b0b2f953",
-      "content_hash": "c3ad43346c23df8f31c137b2b088edb3c0692c3a3ab95bc4eef7219a2a48e91c",
+      "source_version": "48a50264",
+      "content_hash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242313,6 +242318,11 @@
           "number": 17111,
           "title": "Add ARC dataset for puzzle 694f12f3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17121,
+          "title": "Add ARC dataset for puzzle 6e19193c",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242320,7 +242330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-02T12:19:47.669Z",
+      "verified_at": "2027-01-02T13:51:14.637Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242374,10 +242384,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b0b2f953",
-      "content_hash": "efaa3f889451e6cf909d96773a9822c17ed69438afc7dcf98930d2fbe823ab53",
+      "source_version": "48a50264",
+      "content_hash": "4ad5143e04d8245e4a68bc854fc83886b887a735c6f845873c60aba84261cb8e",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T12:19:49.891Z"
+      "persisted_at": "2027-01-02T13:51:16.556Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244158,9 +244168,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "12343ffdd456cae136f512885ffd4fb1bf7532a0e7688a26ca3fa753fc5b4ce7",
+      "content_hash": "16888174e039a8128e999d2a83dfebec0affb3f784254c1b73052e37a9d44793",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T12:23:47.690Z"
+      "persisted_at": "2027-01-02T13:51:24.358Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244755,10 +244765,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b0b2f953",
-      "content_hash": "db74a6565e7f9d4c4fbf80f919f43a0b45b341bee0591bfba31e606b93063bba",
+      "source_version": "48a50264",
+      "content_hash": "a3baa781a42afe27e7cccff124df3b60d8c0cd7de3115e0d3cdff12dbde85ad0",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T12:19:49.149Z"
+      "persisted_at": "2027-01-02T13:51:15.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244780,9 +244790,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "f54eaa14c143925b6ff9e849c84251f06704502657864d1296dce7d6677b78d9",
+      "content_hash": "a0d901f686f14cd955baa88b52214f914a024acbccfe3707892f9ad4c4ae26b4",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T12:23:46.962Z"
+      "persisted_at": "2027-01-02T13:51:23.721Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -380147,10 +380157,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b0b2f953",
-      "content_hash": "c6d7dd004f7c1bda7ac8b77358219aefe79ec3a0367864b91eb319c943862a2e",
+      "source_version": "48a50264",
+      "content_hash": "b187b19538521daf7950d53bb5554221f063ce6359e15eee197d79c8397c19fd",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T12:19:49.555Z"
+      "persisted_at": "2027-01-02T13:51:16.267Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -551094,9 +551104,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "016f8b85ff4b136654808930d2379c6ccc91b8935cd6ccb68d0672ce99465f87",
+      "content_hash": "d1433770ac0c29af5b2f63794b80ab00ec7555f60f273894b28bb9a6d28fd85d",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T12:23:47.333Z"
+      "persisted_at": "2027-01-02T13:51:24.053Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -563541,7 +563551,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
       "source_version": "hf-dataifyresearch-minimax-h3_singularity_v3",
-      "content_hash": "13957b1a816d35015765d3495ce79cb20ad92974403f4fd384d6b026aaecc021",
+      "content_hash": "52dcb4d437e0df7309d7823954d99165b4b721cbbbfe6a51c95400c056588ece",
       "dossier_path": "07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md",
       "promoted_rules": [],
@@ -563550,7 +563560,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T08:04:11.885Z",
+      "verified_at": "2027-01-02T13:50:56.846Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -563567,9 +563577,9 @@
       "title": "Research & Knowledge Intelligence: DataifyResearch/Minimax-h3_Singularity_V3 Core Invariants",
       "repository": "DataifyResearch/Minimax-h3_Singularity_V3",
       "source_version": "hf-dataifyresearch-minimax-h3_singularity_v3",
-      "content_hash": "42e63ee97282a9d91f332c5a3bde9a64161b6390052741a80df803fdb16ce59a",
+      "content_hash": "aff01fce9508c2c86a1a2d446b6e7094dcb815579886638e4e462c1a9534ac68",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T08:04:12.775Z"
+      "persisted_at": "2027-01-02T13:50:57.738Z"
     },
     "rule-15411": {
       "learning_id": "rule-15411",
@@ -563657,9 +563667,9 @@
       "title": "Research & Knowledge Intelligence: hf-dataifyresearch-minimax-h3_singularity_v3-learnings Core Invariants",
       "repository": "hf-dataifyresearch-minimax-h3_singularity_v3-learnings",
       "source_version": "HEAD",
-      "content_hash": "080893c968aeae07e081be0000dba3d131cc97a7d2f6ce552e7d35ecee4da327",
+      "content_hash": "d0e2c2fe93b266829e9ea57cc5f8868359bf4a7934170425323761ae3092ba42",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T08:07:03.225Z"
+      "persisted_at": "2027-01-02T13:51:25.141Z"
     },
     "rule-15414": {
       "learning_id": "rule-15414",
@@ -625667,6 +625677,58 @@
       "content_hash": "8bb64830105b11197823d43928239053b9a8304515ae48339a359dfa579f15b2",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T13:34:53.600Z"
+    },
+    "rule-17120": {
+      "learning_id": "rule-17120",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17120,
+      "title": "Accept Into<Seconds> in IoConfig write timeout and read rate setters",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "e449c324",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T13:50:59.846Z"
+    },
+    "candidate_directive-accept-into-seconds-in-ioconfig-write-timeout-and-read-rate-setters": {
+      "item_id": "candidate_directive-accept-into-seconds-in-ioconfig-write-timeout-and-read-rate-setters",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CO3C-accept-into-seconds-in-ioconfig-write-timeout-and-read-rate-setters.md",
+      "title": "Accept Into<Seconds> in IoConfig write timeout and read rate setters",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3424161e543997f77ea1f33cfdbfd5cd203c48d9deb259004b0f8596af71302b",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T13:51:20.570Z"
+    },
+    "rule-17121": {
+      "learning_id": "rule-17121",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17121,
+      "title": "Add ARC dataset for puzzle 6e19193c",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "48a50264",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T13:51:14.637Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-6e19193c": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-6e19193c",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CQ8K-add-arc-dataset-for-puzzle-6e19193c.md",
+      "title": "Add ARC dataset for puzzle 6e19193c",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e95d18ef66dfc5cb3f1a7d2b49f1b4a1b54a1630c7c2a4964996f4d5c6e50641",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T13:51:23.348Z"
     }
   },
   "ai-builder-brain": {

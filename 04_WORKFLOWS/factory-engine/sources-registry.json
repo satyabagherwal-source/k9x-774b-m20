@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T13:34:50.335Z",
-    "lastVerified": "2027-01-02T13:34:50.335Z",
+    "lastChecked": "2027-01-02T13:51:19.379Z",
+    "lastVerified": "2027-01-02T13:51:19.379Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -342,12 +342,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T12:19:46.202Z",
-    "lastVerified": "2027-01-02T12:19:46.202Z",
+    "lastChecked": "2027-01-02T13:51:13.148Z",
+    "lastVerified": "2027-01-02T13:51:13.148Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c3ad43346c23df8f31c137b2b088edb3c0692c3a3ab95bc4eef7219a2a48e91c",
+    "contentHash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -520,9 +520,9 @@
   "nolabs-ai-nono": {
     "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
-    "lastChecked": "2027-01-02T04:25:05.290Z",
+    "lastChecked": "2027-01-02T13:51:03.569Z",
     "revisionIdentifier": "d51bd46b",
-    "lastVerified": "2027-01-02T04:25:05.290Z"
+    "lastVerified": "2027-01-02T13:51:03.569Z"
   },
   "vectifyai-pageindex": {
     "name": "PageIndex",
@@ -2290,9 +2290,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2027-01-01T04:59:05.372Z",
+    "lastChecked": "2027-01-02T13:51:01.057Z",
     "revisionIdentifier": "2b748185",
-    "lastVerified": "2027-01-01T04:59:05.372Z"
+    "lastVerified": "2027-01-02T13:51:01.057Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -5776,14 +5776,14 @@
     "officialUrl": "https://github.com/ntex-rs/ntex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T13:03:01.722Z",
-    "lastVerified": "2026-12-31T13:03:01.722Z",
+    "lastChecked": "2027-01-02T13:50:58.308Z",
+    "lastVerified": "2027-01-02T13:50:58.308Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "41f19721baac295ad32485a2b5dd6c97fb0670092a60c0bd86bbd02e2d5cb38c",
+    "contentHash": "7e631b8e0d12d6beba6b3bad04d66e15813ea9fd32a02f1c71f5529146f1a655",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 7,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6039,9 +6039,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2027-01-01T01:53:10.791Z",
+    "lastChecked": "2027-01-02T13:51:05.919Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2027-01-01T01:53:10.791Z"
+    "lastVerified": "2027-01-02T13:51:05.919Z"
   },
   "u-root-u-root": {
     "name": "u-root/u-root",
@@ -11170,9 +11170,9 @@
   "blackjacx-wwdc": {
     "name": "WWDC",
     "officialUrl": "https://github.com/Blackjacx/WWDC",
-    "lastChecked": "2026-12-29T12:28:18.314Z",
+    "lastChecked": "2027-01-02T13:50:58.801Z",
     "revisionIdentifier": "4973be7a",
-    "lastVerified": "2026-12-29T12:28:18.314Z"
+    "lastVerified": "2027-01-02T13:50:58.801Z"
   },
   "psf-requests": {
     "name": "psf/requests",
@@ -17771,6 +17771,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebookai-roberta-base",
     "contentHash": "cb6603d3a4e5d1e191aa0004bf6f8b379830ab6e64b488680d762dcae2c39e2d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-dataifyresearch-minimax-h3_singularity_v3": {
+    "name": "DataifyResearch/Minimax-h3_Singularity_V3",
+    "officialUrl": "https://huggingface.co/DataifyResearch/Minimax-h3_Singularity_V3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T13:50:56.186Z",
+    "lastVerified": "2027-01-02T13:50:56.186Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-dataifyresearch-minimax-h3_singularity_v3",
+    "contentHash": "52dcb4d437e0df7309d7823954d99165b4b721cbbbfe6a51c95400c056588ece",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
