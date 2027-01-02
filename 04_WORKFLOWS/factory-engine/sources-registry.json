@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T05:52:21.140Z",
-    "lastVerified": "2027-01-02T05:52:21.140Z",
+    "lastChecked": "2027-01-02T06:07:48.197Z",
+    "lastVerified": "2027-01-02T06:07:48.197Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -282,9 +282,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-02T05:10:38.447Z",
+    "lastChecked": "2027-01-02T06:07:48.184Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-02T05:10:38.447Z"
+    "lastVerified": "2027-01-02T06:07:48.184Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -411,8 +411,8 @@
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T22:54:11.367Z",
-    "lastVerified": "2026-12-31T22:54:11.367Z",
+    "lastChecked": "2027-01-02T06:07:40.972Z",
+    "lastVerified": "2027-01-02T06:07:40.972Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -1092,8 +1092,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T22:15:42.883Z",
-    "lastVerified": "2027-01-01T22:15:42.883Z",
+    "lastChecked": "2027-01-02T06:07:43.266Z",
+    "lastVerified": "2027-01-02T06:07:43.266Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -4607,9 +4607,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-31T19:40:39.079Z",
+    "lastChecked": "2027-01-02T06:07:45.641Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-31T19:40:39.079Z"
+    "lastVerified": "2027-01-02T06:07:45.641Z"
   },
   "kucherenko-jscpd": {
     "name": "kucherenko/jscpd",
@@ -4667,12 +4667,12 @@
     "lastVerified": "2026-12-31T19:55:13.659Z"
   },
   "actix-actix-web": {
-    "name": "actix/actix-web",
+    "name": "actix-web",
     "officialUrl": "https://github.com/actix/actix-web",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T06:25:51.456Z",
-    "lastVerified": "2026-12-31T06:25:51.456Z",
+    "lastChecked": "2027-01-02T06:07:33.264Z",
+    "lastVerified": "2027-01-02T06:07:33.264Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actix-actix-web",
@@ -4681,7 +4681,8 @@
     "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "abda0a5b"
   },
   "hf-openai-gpt-oss-120b": {
     "name": "openai/gpt-oss-120b",
@@ -10668,9 +10669,9 @@
   "oblador-hush": {
     "name": "hush",
     "officialUrl": "https://github.com/oblador/hush",
-    "lastChecked": "2026-12-29T05:28:26.926Z",
+    "lastChecked": "2027-01-02T06:07:38.449Z",
     "revisionIdentifier": "255cb1df",
-    "lastVerified": "2026-12-29T05:28:26.926Z"
+    "lastVerified": "2027-01-02T06:07:38.449Z"
   },
   "scrapy-plugins-scrapy-selenium": {
     "name": "scrapy-selenium",
@@ -17309,6 +17310,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker",
     "contentHash": "842992760898a25213868b78b27f075b9fab5c86e810eccb16e3c62b2e690612",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf": {
+    "name": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "officialUrl": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T06:07:35.779Z",
+    "lastVerified": "2027-01-02T06:07:35.779Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
+    "contentHash": "9ae4b89aab8fb29abcecd60aba808c5092d78290a384b6c0a16ce3d4c002e985",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

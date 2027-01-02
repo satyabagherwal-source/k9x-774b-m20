@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T05:52:10.868Z",
+  "last_updated": "2027-01-02T06:07:37.149Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -22657,14 +22657,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-      "content_hash": "d78eac2734a7c5335c7e601e64e3006cce8f5799c65321955c6c59ed9e4e3ae7",
-      "verified_at": "2026-12-22T14:28:17.723Z",
+      "content_hash": "9ae4b89aab8fb29abcecd60aba808c5092d78290a384b6c0a16ce3d4c002e985",
+      "verified_at": "2027-01-02T06:07:37.149Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T14:28:17.723Z"
+      "last_updated": "2027-01-02T06:07:37.149Z"
     },
     "LoyalAI/loyal-6gb": {
       "repository": "LoyalAI/loyal-6gb",

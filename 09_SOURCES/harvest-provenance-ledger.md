@@ -23584,3 +23584,4 @@ Every entry in this ledger must capture:
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `1abcf813` | Multi-dimensional audit evidence | 2027-01-02T05:37:55.387Z |
 | `learn-huggingface-fishaudio-realtime1-mini-thinker` | `https://huggingface.co/fishaudio/realtime1-mini-thinker` | `hf-fishaud` | Multi-dimensional audit evidence | 2027-01-02T05:52:09.707Z |
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `61bc4bba` | Multi-dimensional audit evidence | 2027-01-02T05:52:10.858Z |
+| `learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf` | `https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` | `hf-banyoha` | Multi-dimensional audit evidence | 2027-01-02T06:07:37.136Z |

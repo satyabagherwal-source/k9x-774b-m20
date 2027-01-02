@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
   "source_version": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T14:28:18.204Z",
+  "timestamp": "2027-01-02T06:07:37.623Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF](https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF) (Revision: `hf-banyoha`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T14:28:18.204Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T06:07:37.623Z`  
 > **Learning ID**: `learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF](https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T14:28:16.352Z  
+> **Harvest Timestamp**: 2027-01-02T06:07:35.779Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 791937 downloads | 647 likes
+- **Stars / Engagement**: 1133144 downloads | 846 likes
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T05:52:28.191Z",
+  "last_updated": "2027-01-02T06:07:55.391Z",
   "total_records": 5217,
   "domains": {
     "A": {
@@ -26388,8 +26388,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "55b97bb15d07ce89d129dbc70c8b3907c9c1ac4ecf00786ae59c1121fb03a5fd",
-      "created_at": "2027-01-02T05:38:09.808Z"
+      "content_hash": "f0f7f6e305314c4c81bfe08ea9d4db902ef25dea1e0133f847331880c5501091",
+      "created_at": "2027-01-02T06:07:51.935Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -76415,8 +76415,8 @@
       "title": "Research & Knowledge Intelligence: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-research-knowledge.md",
       "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-      "content_hash": "2ef3219e2bf6d85e2abe378133af7023f1f8de51ef2633a15e60859a4bea2da5",
-      "created_at": "2026-12-22T14:28:18.206Z"
+      "content_hash": "d1ca0809407a640cadf2cc7fb739f266f9da79f4f86e6ec5195bdd6a9991482c",
+      "created_at": "2027-01-02T06:07:37.624Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-d",
@@ -76424,8 +76424,8 @@
       "title": "Research & Knowledge Intelligence: hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings-research.md",
       "repository": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings",
-      "content_hash": "68d3aed3bd6bb52f4bd53dfca745c0ddf4adcb0af75c4d85891799e3137ad913",
-      "created_at": "2026-12-22T14:28:38.882Z"
+      "content_hash": "9346bc476c30f034c907dc26b14f4eed7aebaebf3a0dd721918c2c5b0a636cd7",
+      "created_at": "2027-01-02T06:07:49.152Z"
     },
     "DOM-H-023A91E7": {
       "record_id": "DOM-H-023A91E7",
@@ -86313,8 +86313,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0e9bf46b39805e843d070c944d74432cff25fcab7c7b458b41891f3d163f30a0",
-      "created_at": "2027-01-02T05:52:28.191Z"
+      "content_hash": "3363129f216e3ebe1d67fee44d33f0367e57a78d1e9f0a556fbf432fda8d3aa6",
+      "created_at": "2027-01-02T06:07:55.391Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T05:52:28.527Z",
+  "last_updated": "2027-01-02T06:07:55.883Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e161a83e9b4dd6fcc01cfc6ae612a6de3c40a443cf0130e87587e34d85d7a6bc",
+      "content_hash": "2e800791db55e2005dcfa023193e482d9194e28af98a125ae56520206fd0949b",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T05:38:10.203Z"
+      "persisted_at": "2027-01-02T06:07:52.445Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5302ab8280f0132079b615c6caf50e56efe5c5a812ced1fa06e536eb7231977f",
+      "content_hash": "412c7d3436a003f71808dcf9a8639b80c1d24b74a22ac540193b7763fb170b5e",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T05:38:10.581Z"
+      "persisted_at": "2027-01-02T06:07:52.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bed80cd44f95553b2b7ff9d9681455b38cb5a9089390409c0fcde174dfee82f6",
+      "content_hash": "d807600ac134b110abcf679eb25f940954ac180778e1b65394b51078e8144d24",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T05:52:28.527Z"
+      "persisted_at": "2027-01-02T06:07:55.883Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -278665,9 +278665,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "55b97bb15d07ce89d129dbc70c8b3907c9c1ac4ecf00786ae59c1121fb03a5fd",
+      "content_hash": "f0f7f6e305314c4c81bfe08ea9d4db902ef25dea1e0133f847331880c5501091",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T05:38:09.808Z"
+      "persisted_at": "2027-01-02T06:07:51.935Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -527697,7 +527697,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
       "source_version": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-      "content_hash": "d78eac2734a7c5335c7e601e64e3006cce8f5799c65321955c6c59ed9e4e3ae7",
+      "content_hash": "9ae4b89aab8fb29abcecd60aba808c5092d78290a384b6c0a16ce3d4c002e985",
       "dossier_path": "07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md",
       "promoted_rules": [],
@@ -527706,7 +527706,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T14:28:17.097Z",
+      "verified_at": "2027-01-02T06:07:36.539Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -527723,9 +527723,9 @@
       "title": "Research & Knowledge Intelligence: banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF Core Invariants",
       "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
       "source_version": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-      "content_hash": "2ef3219e2bf6d85e2abe378133af7023f1f8de51ef2633a15e60859a4bea2da5",
+      "content_hash": "d1ca0809407a640cadf2cc7fb739f266f9da79f4f86e6ec5195bdd6a9991482c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T14:28:18.206Z"
+      "persisted_at": "2027-01-02T06:07:37.624Z"
     },
     "rule-14459": {
       "learning_id": "rule-14459",
@@ -527787,9 +527787,9 @@
       "title": "Research & Knowledge Intelligence: hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings Core Invariants",
       "repository": "hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "68d3aed3bd6bb52f4bd53dfca745c0ddf4adcb0af75c4d85891799e3137ad913",
+      "content_hash": "9346bc476c30f034c907dc26b14f4eed7aebaebf3a0dd721918c2c5b0a636cd7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T14:28:38.882Z"
+      "persisted_at": "2027-01-02T06:07:49.152Z"
     },
     "candidate_directive-docs-fill-four-migration-and-testing-guide-gaps": {
       "item_id": "candidate_directive-docs-fill-four-migration-and-testing-guide-gaps",
@@ -574707,9 +574707,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e9bf46b39805e843d070c944d74432cff25fcab7c7b458b41891f3d163f30a0",
+      "content_hash": "3363129f216e3ebe1d67fee44d33f0367e57a78d1e9f0a556fbf432fda8d3aa6",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T05:52:28.191Z"
+      "persisted_at": "2027-01-02T06:07:55.391Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -603299,13 +603299,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QFEI-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SMCY-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8801701b069f001f7ec3bcf81f4cf821cd1cfb1d11f8122a577426a18f996c9",
+      "content_hash": "21b58d66ac5e324f81b8b6c2dfd54013ba532c9292a592696fb5e70291f9444f",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T05:38:09.403Z"
+      "persisted_at": "2027-01-02T06:07:51.347Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -607378,13 +607378,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8TR1-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SP1P-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "38bfe0c56e15cb8bb4e06f834596b0be6c29691da092ca3da921d60fb2b25e3a",
+      "content_hash": "b0590bb0626536620584518bac633009f70142abc429e5ff6448efdbb17ad932",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T05:52:27.806Z"
+      "persisted_at": "2027-01-02T06:07:54.830Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",

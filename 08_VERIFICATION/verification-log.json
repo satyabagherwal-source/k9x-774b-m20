@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-5EGC",
-    "timestamp": "2026-12-31T03:26:29.484Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3456922d7b0866c0a8b17325d12f933e88b2b46cd18c4c91b5d7d22ab8c66336",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-XRJN",
     "timestamp": "2026-12-31T03:48:32.819Z",
     "repository": "microsoft/Florence-2-base",
@@ -7492,6 +7477,21 @@
     "contentHash": "002a24f038b0e8d313b318eb0a2181b48478453cf1e0e4b585d90279c1fcd461",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-SBDZ",
+    "timestamp": "2027-01-02T06:07:37.127Z",
+    "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+    "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
+    "contentHash": "9ae4b89aab8fb29abcecd60aba808c5092d78290a384b6c0a16ce3d4c002e985",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
