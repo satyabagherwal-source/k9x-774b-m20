@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "738374da",
+    "sourceVersion": "0ad8f2e2",
     "license": "Apache-2.0",
-    "contentHash": "5fce21bedf782961ce5df0947ad2f040ca04bfb6ce596a2432df72566636c937",
-    "lastHarvestedAt": "2027-01-01T04:27:02.023Z",
+    "contentHash": "2cc1e7d8ccdcb0a75b9586f6990e47ed939f0f2f4f6b315147ef3bce37e0c96e",
+    "lastHarvestedAt": "2027-01-02T13:20:32.312Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "c630efb1",
+    "sourceVersion": "9255d57b",
     "license": "NOASSERTION",
-    "contentHash": "0b77045656a4bb15a8c860e99c0402f1d5d8b46d77a81f2d9a575c5cc81ab4a2",
-    "lastHarvestedAt": "2027-01-02T03:49:56.260Z",
+    "contentHash": "4de67abe97c069d7ef64a5196c9e2f9e9308c662605e17c0285b66791e1012ca",
+    "lastHarvestedAt": "2027-01-02T13:20:38.841Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -15275,8 +15275,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
     "sourceVersion": "hf-huggingfaceswarms-smolswarm-9b",
     "license": "Open-Source",
-    "contentHash": "d2378dd32d1bffe488f4cb4e456a9d5ba744b01af0277ce8e0d4a9bf03b6f9d9",
-    "lastHarvestedAt": "2026-12-21T23:30:44.008Z",
+    "contentHash": "9e19f3f9cc3122c05260fc283ff776cd8f348380d90cd382474d7c3d13d9dd1c",
+    "lastHarvestedAt": "2027-01-02T13:20:22.625Z",
     "learningId": "learn-huggingface-huggingfaceswarms-smolswarm-9b"
   },
   "hf-facebookai-roberta-base": {

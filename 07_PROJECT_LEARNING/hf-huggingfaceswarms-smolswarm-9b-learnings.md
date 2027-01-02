@@ -3,7 +3,7 @@
 > **Source Version**: `hf-huggingfa`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T23:30:43.134Z  
+> **Timestamp**: 2027-01-02T13:20:21.320Z  
 > **Learning ID**: `learn-huggingface-huggingfaceswarms-smolswarm-9b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:30:43.026Z  
+> **Harvest Timestamp**: 2027-01-02T13:20:19.454Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1468 downloads | 314 likes
+- **Stars / Engagement**: 5070 downloads | 538 likes
 
 ---
 

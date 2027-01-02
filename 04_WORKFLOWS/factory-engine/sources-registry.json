@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T12:53:21.222Z",
-    "lastVerified": "2027-01-02T12:53:21.222Z",
+    "lastChecked": "2027-01-02T13:20:43.451Z",
+    "lastVerified": "2027-01-02T13:20:43.451Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -179,22 +179,21 @@
     "revisionIdentifier": "e324d79e"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T11:43:50.591Z",
-    "lastVerified": "2027-01-02T11:43:50.591Z",
+    "lastChecked": "2027-01-02T13:20:36.269Z",
+    "lastVerified": "2027-01-02T13:20:36.269Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "0b77045656a4bb15a8c860e99c0402f1d5d8b46d77a81f2d9a575c5cc81ab4a2",
+    "contentHash": "4de67abe97c069d7ef64a5196c9e2f9e9308c662605e17c0285b66791e1012ca",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c630efb1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -327,9 +326,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2027-01-02T03:49:45.555Z",
+    "lastChecked": "2027-01-02T13:20:26.489Z",
     "revisionIdentifier": "0cd93b9d",
-    "lastVerified": "2027-01-02T03:49:45.555Z"
+    "lastVerified": "2027-01-02T13:20:26.489Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -2115,12 +2114,12 @@
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T04:26:59.233Z",
-    "lastVerified": "2027-01-01T04:26:59.233Z",
+    "lastChecked": "2027-01-02T13:20:29.690Z",
+    "lastVerified": "2027-01-02T13:20:29.690Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "5fce21bedf782961ce5df0947ad2f040ca04bfb6ce596a2432df72566636c937",
+    "contentHash": "2cc1e7d8ccdcb0a75b9586f6990e47ed939f0f2f4f6b315147ef3bce37e0c96e",
     "promotedRulesCount": 1,
     "recentFixesCount": 7,
     "closedIssuesCount": 2,
@@ -5664,9 +5663,9 @@
   "mlua-rs-mlua": {
     "name": "mlua",
     "officialUrl": "https://github.com/mlua-rs/mlua",
-    "lastChecked": "2026-12-31T12:23:08.824Z",
+    "lastChecked": "2027-01-02T13:20:16.535Z",
     "revisionIdentifier": "cbd45a79",
-    "lastVerified": "2026-12-31T12:23:08.824Z"
+    "lastVerified": "2027-01-02T13:20:16.535Z"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
     "name": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -5906,12 +5905,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "citusdata-citus": {
-    "name": "citusdata/citus",
+    "name": "citus",
     "officialUrl": "https://github.com/citusdata/citus",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2027-01-01T01:17:03.008Z",
-    "lastVerified": "2027-01-01T01:17:03.008Z",
+    "lastChecked": "2027-01-02T13:20:29.064Z",
+    "lastVerified": "2027-01-02T13:20:29.064Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-citusdata-citus",
@@ -5920,7 +5919,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0f57d478"
   },
   "gotham-rs-gotham": {
     "name": "gotham",
@@ -11122,9 +11122,9 @@
   "sparrowcode-alertkit": {
     "name": "AlertKit",
     "officialUrl": "https://github.com/sparrowcode/AlertKit",
-    "lastChecked": "2026-12-29T11:46:49.250Z",
+    "lastChecked": "2027-01-02T13:20:21.609Z",
     "revisionIdentifier": "b8f3dff0",
-    "lastVerified": "2026-12-29T11:46:49.250Z"
+    "lastVerified": "2027-01-02T13:20:21.609Z"
   },
   "nodejs-undici": {
     "name": "nodejs/undici",
@@ -17737,6 +17737,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-systran-faster-whisper-small",
     "contentHash": "e9d1e1f8b795ceae7d3d0627ce846e0d8c02c75538559f40cc5c075074ced546",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-huggingfaceswarms-smolswarm-9b": {
+    "name": "HuggingFaceSwarms/SmolSwarm-9B",
+    "officialUrl": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T13:20:19.454Z",
+    "lastVerified": "2027-01-02T13:20:19.454Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-huggingfaceswarms-smolswarm-9b",
+    "contentHash": "9e19f3f9cc3122c05260fc283ff776cd8f348380d90cd382474d7c3d13d9dd1c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

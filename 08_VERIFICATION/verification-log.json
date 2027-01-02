@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-QU9Z",
-    "timestamp": "2026-12-31T08:51:05.543Z",
-    "repository": "erkamyaman/sleepytoken",
-    "learningId": "learn-github-erkamyaman-sleepytoken",
-    "contentHash": "a149423d5c9e0f8b76bc23bbe751086426bb5c199a6395902ce15345169bb440",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-HYB2",
-    "timestamp": "2026-12-31T09:12:10.478Z",
-    "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-    "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-    "contentHash": "a61f10fdb987dfc52b34f70ca3e3495d93f38013fdf503bf5325bf316eb55d03",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-I08P",
-    "timestamp": "2026-12-31T09:12:12.985Z",
-    "repository": "ZSeven-W/op-studio",
-    "learningId": "learn-github-zseven-w-op-studio",
-    "contentHash": "5adcdbeb30af201dce448eb8c4fd5fba2d011ed2387e4a49e263ff4e7b63000f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-I515",
     "timestamp": "2026-12-31T09:12:19.193Z",
     "repository": "infiniflow/infinity",
@@ -7490,6 +7445,51 @@
     "repository": "fission/fission",
     "learningId": "learn-github-fission-fission",
     "contentHash": "0af59fc116b4755f77364cb3d204cf5e3ce48e5e4394ebba114fec71da867f7d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-8UHM",
+    "timestamp": "2027-01-02T13:20:22.618Z",
+    "repository": "HuggingFaceSwarms/SmolSwarm-9B",
+    "learningId": "learn-huggingface-huggingfaceswarms-smolswarm-9b",
+    "contentHash": "9e19f3f9cc3122c05260fc283ff776cd8f348380d90cd382474d7c3d13d9dd1c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-91YP",
+    "timestamp": "2027-01-02T13:20:32.305Z",
+    "repository": "chaos-mesh/chaos-mesh",
+    "learningId": "learn-github-chaos-mesh-chaos-mesh",
+    "contentHash": "2cc1e7d8ccdcb0a75b9586f6990e47ed939f0f2f4f6b315147ef3bce37e0c96e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-9702",
+    "timestamp": "2027-01-02T13:20:38.834Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "4de67abe97c069d7ef64a5196c9e2f9e9308c662605e17c0285b66791e1012ca",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

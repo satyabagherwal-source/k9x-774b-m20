@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
   "source_version": "hf-huggingfaceswarms-smolswarm-9b",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T23:30:44.374Z",
+  "timestamp": "2027-01-02T13:20:23.207Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-huggingfaceswarms-smolswarm-9b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [HuggingFaceSwarms/SmolSwarm-9B](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B) (Revision: `hf-hugging`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T23:30:44.374Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T13:20:23.207Z`  
 > **Learning ID**: `learn-huggingface-huggingfaceswarms-smolswarm-9b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B](https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T23:30:43.026Z  
+> **Harvest Timestamp**: 2027-01-02T13:20:19.454Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1468 downloads | 314 likes
+- **Stars / Engagement**: 5070 downloads | 538 likes
 
 ---
 

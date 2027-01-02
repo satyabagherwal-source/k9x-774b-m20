@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `c630efb1`  
+> **Source Version**: `9255d57b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-02T03:49:54.271Z  
+> **Timestamp**: 2027-01-02T13:20:36.277Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T03:49:54.265Z  
+> **Harvest Timestamp**: 2027-01-02T13:20:36.269Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2224,317 +2224,385 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f8c90de9` (2027-01-02)
-**Commit Message**: fix(excel): export every row of a range with an open end (#5302)
+### Incident Patch 1: `1c655fad` (2027-01-02)
+**Commit Message**: fix(sample): don't crash when the weight column has no values (#5310)
 
-* fix(excel): export every row of a range with an open end
+* fix(sample): don't crash when the weight column has no values
 
-* docs: add PR number to the changelog
+The stats of a column without values have no max, and `sample --weighted`
+unwrapped it. This happens with a column of empty weights and with a CSV
+that has only a header. Both now give the "All weights are zero" usage
+error, as a column of zeros does.
 
-* test(excel): cover a range with an open start
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* test(excel): run the failing command once
-
-* docs(changelog): note the open-start and reversed range changes in excel
+* docs: add the PR number to the CHANGELOG entry
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ---------
 
-Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -116,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `describegpt`: with `QSV_STATSCACHE_MODE=none`, it still wrote a stats cache beside the input, replacing one that was already there. `profile --infer` did too, as it runs `describegpt`. It now leaves no stats cache in this mode, and doesn't use or change an existing one. To do so, it copies the input to the temp directory when that is on another file system, which needs as much free space there as the input's size ([#5306](https://github.com/dathere/qsv/pull/5306)).
- - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
- - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
-+- `excel --range` with an open end (`B4:C`, `B:C`) exports every row when the sheet has blank rows or columns before its data. The end was taken from the size of the used area instead of its last cell, so a table in `B4:C8` lost its last three rows, `B:C` was refused as "larger than sheet", and `B6:C` panicked. A range with an open start (`5:6`, `:C6`) now begins at the first used row or column instead of row 1 or column A, so `5:6` on that table exports both of its columns, where it used to export an empty column A and drop column C. A range that ends before it starts is now an error instead of a panic ([#5302](https://github.com/dathere/qsv/pull/5302)).
- - `sort --natural` puts a value before longer values that start with it (`Ann` before `Anna`). They counted as equal, so their order was wrong, `--unique` kept only the first of them, and `sortcheck --natural` accepted any order. The same happened with numbers past `i64`, and with cells such as `01a1` and `1a01` ([#5301](https://github.com/dathere/qsv/pull/5301)).
- - `dedup -N` and `sort -N --unique` no longer delete rows that differ when a compared column holds text. Two text cells counted as equal and the columns after them were ignored, so `dedup -N` on `pen,10`, `pen,9` and `ink,2` kept one row. Text still sorts before numbers, but `sort -N` now puts text cells in byte order instead of input order, and `sortcheck -N` checks that order ([#5300](https://github.com/dathere/qsv/pull/5300)).
- - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
+@@ -149,6 +149,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - `frequency` on an indexed CSV with no data rows lists every column, as it does without an index. It used to write only the header row, and `--json` gave an empty `fields` with a non-zero `fieldcount`. Scripts that relied on the empty output now get one `<ALL_UNIQUE>` row per column ([#5289](https://github.com/dathere/qsv/pull/5289)).
+ - `sample` no longer crashes when the sample size is too large to allocate memory for, such as `1e30`, and returns all the rows instead. This affected `--stratified`, `--varopt`, `--mergeable-reservoir`, and the default method without an index ([#5271](https://github.com/dathere/qsv/pull/5271)).
+ - `sample --timeseries` with an interval too large to represent, such as a sample size of `1e30`, is now a usage error instead of a crash. In release builds, some very large month and year intervals overflowed to a short one instead and gave the wrong rows: `--ts-interval 614891469123651721m` was read as 14 days. An interval ending in a non-ASCII character, such as `5é`, is also an error instead of a crash ([#5279](https://github.com/dathere/qsv/pull/5279)).
++- `sample --weighted` no longer crashes when the weight column has no values, or the CSV no rows. It is now the same "All weights are zero" usage error as for a column of zeros ([#5310](https://github.com/dathere/qsv/pull/5310)).
+ - `sample` on an indexed CSV returns all the rows when the sample size is larger than the number of rows, as it does without an index. It used to fail with "Sample size cannot be larger than population size", after writing only the header row ([#5264](https://github.com/dathere/qsv/pull/5264)).
+ - `sample` with a fractional sample size returns the same number of rows with and without an index. With an index, the size was truncated instead of rounded, so `sample 0.5` on 5 rows gave 2 rows instead of 3, and `sample 0.29` on 100 rows gave 28 instead of 29. Seeded fractional samples of an indexed CSV change where the two differ ([#5265](https://github.com/dathere/qsv/pull/5265)).
+ - `sample --systematic random` starts at a random record within the first interval. It used to start at either the first record or the one right after the first interval, so with an interval of 10, only records 1, 11, 21 and so on could ever be selected. Seeded `--systematic random` samples change; `--systematic first` is not affected ([#5267](https://github.com/dathere/qsv/pull/5267)).
 ```
 
-**File**: `src/cmd/excel.rs` (modified, +18/-10)
+**File**: `src/cmd/sample.rs` (modified, +5/-1)
 ```diff
-@@ -341,8 +341,9 @@ impl RequestedRange {
-             .map(|r| r - 1)
-     }
+@@ -788,7 +788,11 @@ fn check_stats_cache(
+                                 );
+                             }
  
--    /// `worksheet_size` is from range.getsize, height,width. 1 indexed.
--    fn from_string(range: &str, worksheet_size: (usize, usize)) -> CliResult<RequestedRange> {
-+    /// An end that `range` leaves open goes as far as the used area of `sheet_range`, which
-+    /// doesn't have to begin in the first row and column.
-+    fn from_string(range: &str, sheet_range: &Range<Data>) -> CliResult<RequestedRange> {
-         let Some((start, end)) = range.split_once(':') else {
-             return fail_clierror!("Unable to parse range string");
-         };
-@@ -352,12 +353,12 @@ impl RequestedRange {
-         let start_col = Self::parse_col(start);
-         let end_col = Self::parse_col(end);
- 
-+        let first = sheet_range.start().unwrap_or_default();
-+        let last = sheet_range.end().unwrap_or_default();
-+
-         Ok(RequestedRange {
--            start: (start_row.unwrap_or(0), start_col.unwrap_or(0)),
--            end:   (
--                end_row.unwrap_or_else(|| (worksheet_size.0 as u32).saturating_sub(1)),
--                end_col.unwrap_or_else(|| (worksheet_size.1 as u32).saturating_sub(1)),
--            ),
-+            start: (start_row.unwrap_or(first.0), start_col.unwrap_or(first.1)),
-+            end:   (end_row.unwrap_or(last.0), end_col.unwrap_or(last.1)),
-         })
-     }
- }
-@@ -1008,7 +1009,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                     Some(result) => result?,
-                     _ => Range::empty(),
-                 };
--                RequestedRange::from_string(requested_range, sheet_range.get_size())?
-+                RequestedRange::from_string(requested_range, &sheet_range)?
-             } else if name_contains_exclamation {
-                 // if there is an exclamation mark, we treat it as a range in an explicitly named
-                 // sheet parse the range string to get the sheet name and the range
-@@ -1021,7 +1022,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                     &mut sheet_range,
-                     &mut sheets,
-                 )?;
--                RequestedRange::from_string(&range_str, sheet_range.get_size())?
-+                RequestedRange::from_string(&range_str, &sheet_range)?
-             } else {
-                 // if there is no colon, we treat it as a named range
-                 let wb = open_workbook_auto(path)?;
-@@ -1047,7 +1048,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                     &mut sheet_range,
-                     &mut sheets,
-                 )?;
--                RequestedRange::from_string(&range_str, sheet_range.get_size())?
-+                RequestedRange::from_string(&range_str, &sheet_range)?
-             };
-             info!("parsed_range: {parsed_range:?}");
-             let range_result = match (sheet_range.start(), sheet_range.end()) {
-@@ -1057,6 +1058,13 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-                             "Cannot retrieve range \"{requested_range}\": larger than sheet"
-                         );
+-                            max_weight = col_stats.max.clone().unwrap().parse::<f64>().ok();
++                            // a column without values has no max
++                            max_weight = col_stats
++                                .max
++                                .as_deref()
++                                .and_then(|max| max.parse::<f64>().ok());
+                         }
                      }
-+                    if parsed_range.start.0 > parsed_range.end.0
-+                        || parsed_range.start.1 > parsed_range.end.1
-+                    {
-+                        return fail_clierror!(
-+                            "Cannot retrieve range \"{requested_range}\": it ends before it starts"
-+                        );
-+                    }
-                     sheet_range.range(parsed_range.start, parsed_range.end)
                  },
-                 _ => {
 ```
 
-**File**: `tests/test_excel.rs` (modified, +38/-0)
+**File**: `tests/test_sample.rs` (modified, +19/-0)
 ```diff
-@@ -2272,3 +2272,41 @@ fn excel_output_tsv_extension() {
-     let header = got.lines().next().unwrap();
-     assert!(header.contains('\t') && !header.contains(','), "{header}");
+@@ -1354,6 +1354,25 @@ fn sample_weighted_all_zero_weights() {
+     wrk.assert_err(&mut cmd);
  }
-+
+ 
 +#[test]
-+fn excel_open_range_reaches_the_last_row_below_blank_rows() {
-+    // the table is in B4:C8, with three blank rows above it and a blank column before it
-+    let wrk = Workdir::new("excel_open_range_reaches_the_last_row_below_blank_rows");
-+    let xlsx_file = wrk.load_test_file("excel-table-below-row-1.xlsx");
++fn sample_weighted_no_weights() {
++    // the stats of a weight column without values have no max, which used to crash sample
++    let wrk = Workdir::new("sample_weighted_no_weights");
++    wrk.create(
++        "empty_weights.csv",
++        vec![svec!["ID", "Weight"], svec!["1", ""], svec!["2", ""]],
++    );
++    wrk.create("no_rows.csv", vec![svec!["ID", "Weight"]]);
 +
-+    let all = vec![
-+        svec!["store", "sales"],
-+        svec!["North", "10"],
-+        svec!["South", "20"],
-+        svec!["East", "30"],
-+        svec!["West", "40"],
-+    ];
-+    for range in ["B4:C8", "B4:C", "B:C", "Sales!B4:C"] {
-+        let mut cmd = wrk.command("excel");
-+        cmd.arg("--range").arg(range).arg(&xlsx_file);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(got, all, "{range}");
++    for input in ["empty_weights.csv", "no_rows.csv"] {
++        let mut cmd = wrk.command("sample");
++        cmd.args(["--weighted", "Weight", "2", input]);
++
++        let stderr = wrk.stderr_on_error(&mut cmd);
++        assert!(stderr.contains("All weights are zero"), "{input}: {stderr}");
 +    }
-+
-+    let mut cmd = wrk.command("excel");
-+    cmd.arg("--range").arg("B6:C").arg(&xlsx_file);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, all[2..], "B6:C");
-+
-+    // an open start is the first cell of the table
-+    let mut cmd = wrk.command("excel");
-+    cmd.arg("--range").arg(":C6").arg(&xlsx_file);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, all[..3], ":C6");
-+
-+    // past the last row there is nothing to export
-+    let mut cmd = wrk.command("excel");
-+    cmd.arg("--range").arg("B9:C").arg(&xlsx_file);
-+    let got = wrk.stderr_on_error(&mut cmd);
-+    assert!(got.contains("it ends before it starts"), "{got}");
 +}
++
+ #[test]
+ fn sample_systematic_fractional() {
+     let wrk = Workdir::new("sample_systematic_fractional");
 ```
 
 ---
 
-### Incident Patch 2: `c7563722` (2027-01-02)
-**Commit Message**: docs(changelog): cite #5307 for the --exact with --literal fix [skip ci]
+### Incident Patch 2: `6fb9c20f` (2027-01-02)
+**Commit Message**: fix(edit): keep the delimiter and compression with --in-place (#5309)
+
+* fix(edit): keep the delimiter and compression with --in-place
+
+`edit --in-place` wrote commas into TSV, TAB and SSV files, so they lost
+their columns, and wrote `.sz` files back uncompressed.
 
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -107,7 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
--- `search`, `searchset` and `replace`: `--exact` was ignored when `--literal` was set too, so `replace --exact --literal 1 one` turned `10` into `one0`. `--exact` now applies with or without `--literal`.
-+- `search`, `searchset` and `replace`: `--exact` was ignored when `--literal` was set too, so `replace --exact --literal 1 one` turned `10` into `one0`. `--exact` now applies with or without `--literal` ([#5307](https://github.com/dathere/qsv/pull/5307)).
- - `schema` and `tojsonl` gave an empty schema or null values for gzip, zlib, zst, Parquet, Arrow, Avro and JSON/JSONL files, and `schema` also for zip files and `-`. They now infer types from the converted file or stdin, and fail if an input with columns has no stats. `schema < stdin.csv` no longer empties that file, and `cat stdin.csv | qsv schema` no longer cuts a large one short ([#5296](https://github.com/dathere/qsv/issues/5296)).
- - `schema --polars` wrote a Polars schema with no columns for those same formats. It now infers the types from the converted file, and rejects JSON/JSONL files, as the types could make them unreadable. With `QSV_STATSCACHE_MODE=none` it did so for any file, which also made `sqlp --cache-schema` return no rows and `joinp --cache-schema` fail. Existing `.pschema.json` files with no columns are now ignored ([#5297](https://github.com/dathere/qsv/pull/5297)).
- - `schema`: stdin is now read with `QSV_DEFAULT_DELIMITER`, and from a private copy, so runs in the same directory no longer mix up their data. The stats cache of stdin is no longer left beside `stdin.csv` ([#5297](https://github.com/dathere/qsv/pull/5297)).
-```
+* docs(changelog): cite #5309 for the edit --in-place fix
 
----
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-### Incident Patch 3: `a39a3f9a` (2027-01-02)
-**Commit Message**: fix(join, exclude): decompress .sz inputs (#5303)
+* fix(edit): keep permissions and refuse unwritable formats with --in-place
 
-* fix(join, exclude): decompress .sz inputs
+The edited file took the 0600 mode of its temp file. It now goes through
+DerivedFile, which keeps the input's mode without giving another group
+access. Inputs that are converted to CSV on read (.zip, .gz, Parquet, ...)
+are refused instead of being replaced with plain CSV under the old name.
 
-* docs: add PR number to the changelog
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* test(exclude): select a column of a .sz input by name
+---------
 
-* docs: drop a duplicate changelog entry
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Co-authored-by: Joel Natividad <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -119,6 +119,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `excel --range` with an open end (`B4:C`, `B:C`) exports every row when the sheet has blank rows or columns before its data. The end was taken from the size of the used area instead of its last cell, so a table in `B4:C8` lost its last three rows, `B:C` was refused as "larger than sheet", and `B6:C` panicked. A range with an open start (`5:6`, `:C6`) now begins at the first used row or column instead of row 1 or column A, so `5:6` on that table exports both of its columns, where it used to export an empty column A and drop column C. A range that ends before it starts is now an error instead of a panic ([#5302](https://github.com/dathere/qsv/pull/5302)).
+@@ -124,6 +124,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `sort --natural` puts a value before longer values that start with it (`Ann` before `Anna`). They counted as equal, so their order was wrong, `--unique` kept only the first of them, and `sortcheck --natural` accepted any order. The same happened with numbers past `i64`, and with cells such as `01a1` and `1a01` ([#5301](https://github.com/dathere/qsv/pull/5301)).
  - `dedup -N` and `sort -N --unique` no longer delete rows that differ when a compared column holds text. Two text cells counted as equal and the columns after them were ignored, so `dedup -N` on `pen,10`, `pen,9` and `ink,2` kept one row. Text still sorts before numbers, but `sort -N` now puts text cells in byte order instead of input order, and `sortcheck -N` checks that order ([#5300](https://github.com/dathere/qsv/pull/5300)).
-+- `join` and `exclude` decompress `.sz` inputs. They read the compressed bytes as CSV, so selecting a column by name failed, and with `--no-headers` `exclude` kept rows it should have removed, with exit code 0 ([#5303](https://github.com/dathere/qsv/pull/5303)).
+ - `join` and `exclude` decompress `.sz` inputs. They read the compressed bytes as CSV, so selecting a column by name failed, and with `--no-headers` `exclude` kept rows it should have removed, with exit code 0 ([#5303](https://github.com/dathere/qsv/pull/5303)).
++- `edit --in-place` wrote commas into TSV, TAB and SSV files, so the edited file no longer had its columns, and wrote `.sz` files back uncompressed. It now keeps the delimiter and the Snappy compression. It also keeps the file's permissions, which became owner-only (0600), and refuses files it can't write back in their own format, such as `.zip`, `.gz` and Parquet, instead of replacing them with plain CSV ([#5309](https://github.com/dathere/qsv/pull/5309)).
  - `writestat --dictionary`: number codes labeled in `x-qsv.value_labels` on a column without an `x-qsv.qsv_type` made a `.sav` file fail partway, leaving a broken file behind, and put the labels on a text column in a `.dta` file. The column is now typed by its schema, and labels that still don't fit it are refused before anything is written ([#5287](https://github.com/dathere/qsv/pull/5287), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
  - `validate`: a column without a `type` was always read as text, so numbers and booleans listed in its `enum`, `const`, `oneOf` or `anyOf` never matched, and valid rows were rejected. Cells are now read as the types those values and subschemas have, also through a local `$ref`. A `type` still decides when there is one. A column whose listed strings would then read as numbers or booleans, such as `"enum": ["1", 2]`, is still read as text. Otherwise, a column that allows both strings and numbers reads cells that look like numbers as numbers, as it already did with `"type": ["string", "integer"]`. So a cell like `12345` that only matched a string `pattern` can now fail ([#5280](https://github.com/dathere/qsv/pull/5280), part of [#5269](https://github.com/dathere/qsv/issues/5269)).
  - `viz smart`: Tab now skips the data drawer while it is closed. Assistive technology can reach the table again when the drawer reopens ([#5285](https://github.com/dathere/qsv/issues/5285), [#5286](https://github.com/dathere/qsv/pull/5286)).
 ```
 
-**File**: `src/config.rs` (modified, +8/-0)
+**File**: `docs/help/edit.md` (modified, +1/-1)
 ```diff
-@@ -1131,6 +1131,14 @@ impl Config {
-                         self.format_error.clone().unwrap(),
-                     ));
-                 }
-+                if self.snappy {
-+                    // decompressed data can't seek, so read it from a temporary file, which
-+                    // is deleted when the reader is dropped
-+                    let mut plain = tempfile::tempfile()?;
-+                    io::copy(&mut self.io_reader()?, &mut plain)?;
-+                    io::Seek::rewind(&mut plain)?;
-+                    return Ok(self.from_reader(Box::new(plain)));
-+                }
-                 let base = self.preamble_len(p)?;
-                 self.from_reader(Box::new(HeaderStart::new(fs::File::open(p)?, base)?))
-             },
-```
-
-**File**: `tests/test_exclude.rs` (modified, +36/-0)
-```diff
-@@ -314,3 +314,39 @@ fn exclude_1497_empty_fields() {
+@@ -57,7 +57,7 @@ qsv edit --help
  
-     assert_eq!(got, expected);
- }
-+
-+#[test]
-+fn exclude_snappy_inputs() {
-+    let wrk = Workdir::new("exclude_snappy_inputs");
-+    wrk.create(
-+        "all.csv",
-+        vec![svec!["1", "x"], svec!["2", "y"], svec!["3", "z"]],
-+    );
-+    wrk.create("gone.csv", vec![svec!["1"], svec!["3"]]);
-+    for name in ["all.csv", "gone.csv"] {
-+        let mut cmd = wrk.command("snappy");
-+        cmd.args(["compress", name, "--output", &format!("{name}.sz")]);
-+        wrk.assert_success(&mut cmd);
-+    }
-+
-+    for (all, gone) in [
-+        ("all.csv", "gone.csv.sz"),
-+        ("all.csv.sz", "gone.csv"),
-+        ("all.csv.sz", "gone.csv.sz"),
-+    ] {
-+        let mut cmd = wrk.command("exclude");
-+        cmd.arg("--no-headers").args(["1", all, "1", gone]);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        assert_eq!(got, vec![svec!["2", "y"]], "{all} {gone}");
-+    }
-+
-+    // with headers, a column can be selected by its name
-+    wrk.create("named.csv", vec![svec!["id"], svec!["1"], svec!["3"]]);
-+    let mut cmd = wrk.command("snappy");
-+    cmd.args(["compress", "named.csv", "--output", "named.csv.sz"]);
-+    wrk.assert_success(&mut cmd);
-+    let mut cmd = wrk.command("exclude");
-+    cmd.args(["id", "named.csv.sz", "1", "gone.csv"]);
-+    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+    assert_eq!(got, vec![svec!["id"], svec!["1"]]);
-+}
+ | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Option&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Type | Description | Default |
+ |--------|------|-------------|--------|
+-| &nbsp;`‑i,`<br>`‑‑in‑place`&nbsp; | flag | Overwrite the input file data with the output. The input file is renamed to a .bak file in the same directory. If the .bak file already exists, the command errors instead of overwriting it. Symbolic links are rejected; pass the resolved path instead. (Other Windows reparse points such as junction points are not detected.) |  |
++| &nbsp;`‑i,`<br>`‑‑in‑place`&nbsp; | flag | Overwrite the input file data with the output. The input file is renamed to a .bak file in the same directory. If the .bak file already exists, the command errors instead of overwriting it. Symbolic links are rejected; pass the resolved path instead. (Other Windows reparse points such as junction points are not detected.) The delimiter, Snappy compression and Unix permissions are kept, except that group access is dropped if the new file gets a different group. Files qsv can read but not write back in the same format, such as .zip, .gz or Parquet files, are rejected. |  |
+ 
+ <a name="common-options"></a>
+ 
 ```
 
-**File**: `tests/test_join.rs` (modified, +35/-0)
+**File**: `src/cmd/edit.rs` (modified, +41/-14)
 ```diff
-@@ -1077,3 +1077,38 @@ fn join_reads_a_fifo_first_input() {
-         vec![svec!["id", "v", "id", "w"], svec!["1", "a", "1", "x"]]
-     );
+@@ -47,6 +47,10 @@ edit options:
+                            If the .bak file already exists, the command errors instead of overwriting it.
+                            Symbolic links are rejected; pass the resolved path instead.
+                            (Other Windows reparse points such as junction points are not detected.)
++                           The delimiter, Snappy compression and Unix permissions are kept, except
++                           that group access is dropped if the new file gets a different group.
++                           Files qsv can read but not write back in the same format, such as .zip,
++                           .gz or Parquet files, are rejected.
+ 
+ Common options:
+     -h, --help             Display this message
+@@ -56,9 +60,12 @@ Common options:
+ 
+ use csv::Writer;
+ use serde::Deserialize;
+-use tempfile::NamedTempFile;
+ 
+-use crate::{CliResult, config::Config, util};
++use crate::{
++    CliResult,
++    config::{Config, is_snappy_extension},
++    util,
++};
+ 
+ #[allow(dead_code)]
+ #[derive(Deserialize)]
+@@ -106,21 +113,38 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ 
+     // Build the CSV reader and iterate over each record.
+     let conf = Config::new(input.as_ref()).no_headers(true);
++    // these are converted to CSV on read, and the edit would replace them with that CSV
++    if let Some(p) = in_place_path.as_ref()
++        && conf.is_special_format()
++    {
++        return fail_clierror!(
++            "--in-place cannot write {} back in its original format; use --output instead.",
++            p.display()
++        );
++    }
+     let mut rdr = conf.reader()?;
+ 
+     // Place the in-place tempfile in the same directory as the input so the
+-    // final persist is a same-filesystem rename (atomic and fast).
++    // final install is a same-filesystem rename (atomic and fast). DerivedFile gives it the
++    // input's mode, without opening it to a group the input doesn't admit.
+     let mut tempfile = if let Some(p) = in_place_path.as_ref() {
+-        let parent = p
+-            .parent()
+-            .filter(|d| !d.as_os_str().is_empty())
+-            .unwrap_or_else(|| std::path::Path::new("."));
+-        Some(NamedTempFile::new_in(parent)?)
++        Some(util::DerivedFile::create(p, p, "edit")?)
+     } else {
+         None
+     };
+     let mut wtr: Writer<Box<dyn std::io::Write>> = if let Some(tf) = tempfile.as_mut() {
+-        csv::Writer::from_writer(Box::new(tf.as_file_mut()))
++        // write what the input was: same delimiter, and still snappy-compressed if it was
++        let snappy = in_place_path
++            .as_ref()
++            .is_some_and(|p| is_snappy_extension(p));
++        let out: Box<dyn std::io::Write> = if snappy {
++            Box::new(snap::write::FrameEncoder::new(tf))
++        } else {
++            Box::new(tf)
++        };
++        csv::WriterBuilder::new()
++            .delimiter(conf.configured_delimiter())
++            .from_writer(out)
+     } else {
+         Config::new(args.flag_output.as_ref()).writer()?
+     };
+@@ -179,6 +203,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         if !row_matched {
+             return fail_clierror!("Row {row} not found.");
+         }
++        // install() syncs too, but between the two renames below, when input_path is missing.
++        // Syncing the data here leaves it next to nothing to do there.
++        tempfile.sync()?;
+         let backup_path = input_path.with_added_extension("bak");
+         // Atomically reserve the backup path with create_new so a concurrent
+         // process can't slip in between an existence check and the rename.
+@@ -205,17 +232,17 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         // only case rename refuses to overwrite is directory-on-directory,
+         // which doesn't apply here since our placeholder is a regular file.
+         std::fs::rename(&input_path, &backup_path)?;
+-        // Persist the edited tempfile to input_path. Since the tempfile lives
++        // Install the edited tempfile at input_path. Since the tempfile lives
+         // in the same directory as the input, this is an atomic same-fs rename.
+         // The window between this and the rename above is two same-dir rename
+         // syscalls — much smaller than the prior copy, but not zero. We accept
+-        // the small window rather than copy-then-persist (which would halve
++        // the small window rather than copy-then-install (which would halve
+         // throughput on every successful edit by doubling disk I/O); the only
+         // loser is a concurrent reader hitting ENOENT.
+         // NOTE: the rollback branch below is not covered by an automated test
+-        // — reliably forcing tempfile.persist to fail after a successful rename
++        // — reliably forcing tempfile.install to fail after a successful rename
+         // requires platform-specific filesystem manipulation.
+-        if let Err(e) = tempfile.persist(&input_path) {
++        if let Err(e) = tempfile.install()
+```
+
+**File**: `src/util/derived_file.rs` (modified, +7/-0)
+```diff
+@@ -315,6 +315,13 @@ impl DerivedFile {
+         Ok(derived)
+     }
+ 
++    /// fsyncs what has been written so far. Only for a caller that must keep the time spent in
++    /// `install` short; `install` syncs by itself.
++    #[allow(dead_code)] // `edit` is its only caller, and qsvdp doesn't have that command
++    pub fn sync(&self) -> std::io::Result<()> {
++        self.file.sync_all()
++    }
++
+     /// fsyncs the temp and renames it over `dest`. On any failure the temp is removed and
+     /// `dest` is left as it was.
+     pub fn install(mut self) -> CliResult<()> {
+```
+
+**File**: `tests/test_edit.rs` (modified, +107/-0)
+```diff
+@@ -332,3 +332,110 @@ b,2
+     assert_eq!(got, expected);
+     assert_eq!(got_backup, expected_backup);
  }
 +
 +#[test]
-+fn join_snappy_inputs() {
-+    let wrk = Workdir::new("join_snappy_inputs");
-+    wrk.create(
-+        "left.csv",
-+        vec![svec!["id", "a"], svec!["1", "x"], svec!["2", "y"]],
-+    );
-+    wrk.create(
-+        "right.csv",
-+        vec![svec!["id", "b"], svec!["2", "p"], svec!["3", "q"]],
-+    );
-+    for name in ["left.csv", "right.csv"] {
-+        let mut cmd = wrk.command("snappy");
-+        cmd.args(["compress", name, "--output", &format!("{name}.sz")]);
-+        wrk.assert_success(&mut cmd);
-+    }
++fn edit_in_place_keeps_delimiter() {
++    let wrk = Workdir::new("edit_in_place_keeps_delimiter");
++    for (file, delim) in [("data.tsv", "\t"), ("data.tab", "\t"), ("data.ssv", ";")] {
++        let before = format!("letter{delim}number\na{delim}1\nb{delim}2\n");
++        wrk.create_from_string(file, &before);
 +
-+    for (left, right) in [
-+        ("left.csv.sz", "right.csv"),
-+        ("left.csv", "right.csv.sz"),
-+        ("left.csv.sz", "right.csv.sz"),
++        let mut cmd = wrk.command("edit");
++        cmd.args(["--in-place", file, "number", "0", "3,5"]);
++        wrk.assert_success(&mut cmd);
++
++        let got = wrk.read_to_string(file).unwrap();
++        assert_eq!(got, before.replace('1', "3,5"), "{file}");
++    }
++}
++
++#[test]
++fn edit_in_place_keeps_snappy_compression() {
++    let wrk = Workdir::new("edit_in_place_keeps_snappy_compression");
++    wrk.create_from_string("data.tsv", "letter\tnumber\na\t1\nb\t2\n");
++    let mut cmd = wrk.command("snappy");
++    cmd.args(["compress", "data.tsv", "--output", "data.tsv.sz"]);
++    wrk.assert_success(&mut cmd);
++
++    let mut cmd = wrk.command("edit");
++    cmd.args(["--in-place", "data.tsv.sz", "number", "0", "3"]);
++    wrk.assert_success(&mut cmd);
++
++    let mut cmd = wrk.command("snappy");
++    cmd.args(["decompress", "data.tsv.sz"]);
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    assert_eq!(got, "letter\tnumber\na\t3\nb\t2");
++}
++
++// these are converted to CSV on read, so an in-place edit would replace them with that CSV
++fn assert_in_place_refused(wrk: &Workdir, file: &str) {
++    let before = std::fs::read(wrk.path(file)).unwrap();
++
++    let mut cmd = wrk.command("edit");
++    cmd.args(["--in-place", file, "number", "0", "3"]);
++    let stderr = wrk.output_stderr(&mut cmd);
++    assert!(
++        stderr.contains("cannot write") && stderr.contains("original format"),
++        "{file}: {stderr}"
++    );
++
++    assert_eq!(std::fs::read(wrk.path(file)).unwrap(), before, "{file}");
++    assert!(!wrk.path(&format!("{file}.bak")).exists(), "{file}");
++}
++
++#[test]
++fn edit_in_place_refuses_zip() {
++    use std::io::Write;
++
++    let wrk = Workdir::new("edit_in_place_refuses_zip");
++    let mut zw = zip::ZipWriter::new(std::fs::File::create(wrk.path("data.zip")).unwrap());
++    zw.start_file("data.tsv", zip::write::SimpleFileOptions::default())
++        .unwrap();
++    zw.write_all(b"letter\tnumber\na\t1\n").unwrap();
++    zw.finish().unwrap();
++
++    assert_in_place_refused(&wrk, "data.zip");
++
++    // it can still be edited into another file
++    let mut cmd = wrk.command("edit");
++    cmd.args(["data.zip", "number", "0", "3"]);
++    let got: String = wrk.stdout_on_success(&mut cmd);
++    assert_eq!(got, "letter,number\na,3");
++}
++
++#[cfg(feature = "polars")]
++#[test]
++fn edit_in_place_refuses_converted_formats() {
++    let wrk = Workdir::new("edit_in_place_refuses_converted_formats");
++    // refused by extension, before the contents are read
++    for file in ["data.csv.gz", "data.tsv.zst", "data.parquet", "data.jsonl"] {
++        wrk.create_from_string(file, "letter,number\na,1\n");
++        assert_in_place_refused(&wrk, file);
++    }
++}
++
++#[cfg(unix)]
++#[test]
++fn edit_in_place_keeps_permissions() {
++    use std::os::unix::fs::PermissionsExt;
++
++    let wrk = Workdir::new("edit_in_place_keeps_permissions");
++    for (file, mode) in [
++        ("private.csv", 0o600),
++        ("shared.csv", 0o644),
++        ("group.csv", 0o664),
++        ("readonly.csv", 0o444),
 +    ] {
-+        let mut cmd = wrk.command("join");
-+        cmd.arg("--full").args(["id", left, "id", right]);
-+        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
-+        let expected = vec![
-+            svec!["id", "a", "id", "b"],
-+            svec!["1", "x", "", ""],
-+            svec!["2", "y", "2", "p"],
-+            svec!["", "", "3", "q"],
-+        ];
-+        assert_eq!(got, expected, "{left} {right}");
++        wrk.create_from_string(file, "letter,number\na,1\n");
++        let path = wrk.path(file);
++        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode)).unwrap();
++
++        let mut cmd = wrk.command("edit");
++        cmd.args(["--in-place", file, "number", "0", "3"]);
++        wrk.assert_success(&mut cmd);
++
++        assert_eq!(wrk.read_to_string(file).unwrap(), "letter,number\na,3\n");
++        let got = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
++        assert_eq!(got, mode, "{file}: got {got:o}, expected {mode:o}");
 +    }
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5312** (2027-01-02): deps: bump polars to d23d533 (65 commits past b520bc6) (@jqnatividad)
+- **PR #5311** (2027-01-02): deps: bump datasketches to 0.8.0 (@jqnatividad)
+- **PR #5310** (2027-01-02): fix(sample): don't crash when the weight column has no values (@hichembenamara)
+- **PR #5309** (2027-01-02): fix(edit): keep the delimiter and compression with --in-place (@Ibrahem-al)
 - **PR #5308** (2027-01-02): fix(table): count leftfwf positions in bytes, so fixedwidth reads them back (@Omar-Ayman-Ali)
 - **PR #5307** (2027-01-02): fix(search, searchset, replace): apply --exact when --literal is set too (@Omar-Ayman-Ali)
-- **PR #5306** (2027-01-01): fix(describegpt): leave no stats cache with QSV_STATSCACHE_MODE=none (@jqnatividad)
-- **PR #5305** (2027-01-01): fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none (@jqnatividad)
-- **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
-- **PR #5303** (2027-01-02): fix(join, exclude): decompress .sz inputs (@prygw)
 
 ---
 
@@ -2554,13 +2622,13 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. excel): export every row of a range with an open end
+## X. sample): don't crash when the weight column has no values
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f8c90de9`: excel): export every row of a range with an open end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c655fad`: sample): don't crash when the weight column has no values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2568,7 +2636,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `excel --range` with an open end (`B4:C`, `B:C`) exports every row when the sheet has blank rows or columns before its data. The end was taken from the size of the used area instead of its last cell, so a table in `B4:C8` lost its last three rows, `B:C` was refused as "larger than sheet", and `B6:C` panicked. A range with an open start (`5:6`, `:C6`) now begins at the first used row or column instead of row 1 or column A, so `5:6` on that table exports both of its columns, where it used to export an empty column A and drop column C. A range that ends before it starts is now an error instead of a panic ([#5302](https://github.com/dathere/qsv/pull/5302)).
+- `sample --weighted` no longer crashes when the weight column has no values, or the CSV no rows. It is now the same "All weights are zero" usage error as for a column of zeros ([#5310](https://github.com/dathere/qsv/pull/5310)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2578,4 +2646,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f8c90de9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c655fad` are properly handled with clean fallback behavior.

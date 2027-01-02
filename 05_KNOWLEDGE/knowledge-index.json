@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T12:53:28.941Z",
+  "last_updated": "2027-01-02T13:20:57.960Z",
   "total_verified_learnings": 9479,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44268,
+  "total_items": 44276,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112142,10 +112142,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "c630efb1",
-      "content_hash": "1cd7635e6ce57140abdf8e100d702b1ad33a02864fb65c4d4deaf9138057d86d",
+      "source_version": "9255d57b",
+      "content_hash": "a4f6a5a1367ba85ce630c4962018812b584ebb6e933b39f4c1e586c9afa13d51",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T03:49:57.628Z"
+      "persisted_at": "2027-01-02T13:20:40.459Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112179,9 +112179,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "c248577b8ecf66ea3b69e7cb2fe52b8318f909f53ecd97e0a9bf1711ebd6f348",
+      "content_hash": "a35b56ec3a053a462fa942ae2376101f4a9ca58dcd4a3e563aebd841388548aa",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T00:32:02.878Z"
+      "persisted_at": "2027-01-02T13:20:57.960Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -225343,8 +225343,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "c630efb1",
-      "content_hash": "0b77045656a4bb15a8c860e99c0402f1d5d8b46d77a81f2d9a575c5cc81ab4a2",
+      "source_version": "9255d57b",
+      "content_hash": "4de67abe97c069d7ef64a5196c9e2f9e9308c662605e17c0285b66791e1012ca",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -226117,6 +226117,11 @@
           "number": 17062,
           "title": "export every row of a range with an open end",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17118,
+          "title": "don't crash when the weight column has no values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226124,7 +226129,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-02T03:49:55.678Z",
+      "verified_at": "2027-01-02T13:20:38.203Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228042,10 +228047,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "c630efb1",
-      "content_hash": "0c3c462cb0cb5a964071350270b61dca0b02675d17e104de0f85db00d3d0201a",
+      "source_version": "9255d57b",
+      "content_hash": "0527124a8bb6e7b7e276fe108fa05c01525a2c170b245a522e1579a09465466e",
       "domain_letter": "G",
-      "persisted_at": "2027-01-02T03:49:57.196Z"
+      "persisted_at": "2027-01-02T13:20:39.978Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -228115,9 +228120,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fd98329ea5e64c02a1efb1d3767f3707682ecabf57d5f1e1f723d2aa2bf0131",
+      "content_hash": "0811069302de7b00519872550430b3bb0e9d373c028ee785b6e85d3da069388b",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T15:28:14.765Z"
+      "persisted_at": "2027-01-02T13:20:57.505Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -289798,8 +289803,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "738374da",
-      "content_hash": "5fce21bedf782961ce5df0947ad2f040ca04bfb6ce596a2432df72566636c937",
+      "source_version": "0ad8f2e2",
+      "content_hash": "2cc1e7d8ccdcb0a75b9586f6990e47ed939f0f2f4f6b315147ef3bce37e0c96e",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -289952,6 +289957,11 @@
           "number": 16890,
           "title": "allow deletion after a failed injection",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17117,
+          "title": "roll back clock_gettime when gettimeofday attach fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289959,7 +289969,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T04:27:01.470Z",
+      "verified_at": "2027-01-02T13:20:31.639Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290001,10 +290011,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "c2ced55c",
-      "content_hash": "cb4a2a1b17b096f65f1f85366732bcd73a5ecd5662ba9ff0b4324b6c37e77c66",
+      "source_version": "0ad8f2e2",
+      "content_hash": "f2a42f7f87b5ff9fa78e957c8cd1f23e5a0ddfa71d5a325362fcac80b2f3e7b2",
       "domain_letter": "I",
-      "persisted_at": "2026-12-28T03:23:00.341Z"
+      "persisted_at": "2027-01-02T13:20:33.435Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh",
@@ -290013,10 +290023,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "738374da",
-      "content_hash": "85d0f8b610bd65a23c2c6a66217fc90c940de168e3e49ae94c3a2a1b6483352e",
+      "source_version": "0ad8f2e2",
+      "content_hash": "b0f797a0de7a8db11f7b3fd506bb94366940de3e4c2864294d99403f4ae21752",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T04:27:03.915Z"
+      "persisted_at": "2027-01-02T13:20:34.309Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -290100,9 +290110,9 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ff00cd62893e647d02cb0730fe5a34ad00feb035c7657e958e06246926a0c8b",
+      "content_hash": "260cc4f7646cc3acd8b92dc73cdd44090f01fd44f28648de696007ab0c5843c6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-28T03:23:10.186Z"
+      "persisted_at": "2027-01-02T13:20:49.853Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chaos-mesh-chaos-mesh-learning",
@@ -290112,9 +290122,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef05ccf6917971ab241cc392597bf04e583e4ac758e785f954694f747a3be9ba",
+      "content_hash": "823e2b5da3e54327a28d0e86c947b12bda01014fc69e9cfc3c8a61e3d514b828",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T04:27:21.440Z"
+      "persisted_at": "2027-01-02T13:20:50.710Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -561385,7 +561395,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
       "source_version": "hf-huggingfaceswarms-smolswarm-9b",
-      "content_hash": "d2378dd32d1bffe488f4cb4e456a9d5ba744b01af0277ce8e0d4a9bf03b6f9d9",
+      "content_hash": "9e19f3f9cc3122c05260fc283ff776cd8f348380d90cd382474d7c3d13d9dd1c",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfaceswarms-smolswarm-9b-learnings.md",
       "promoted_rules": [],
@@ -561394,7 +561404,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T23:30:43.574Z",
+      "verified_at": "2027-01-02T13:20:22.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -561411,9 +561421,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceSwarms/SmolSwarm-9B Core Invariants",
       "repository": "HuggingFaceSwarms/SmolSwarm-9B",
       "source_version": "hf-huggingfaceswarms-smolswarm-9b",
-      "content_hash": "2b69867eb637c310186ee896d52c97bfae2f1a737a1ba6fcc7bc1b2a254bebdc",
+      "content_hash": "a8221625265b14f31400be2e9e51d1447954db24e8066d43a0ba09bd1d1d863c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T23:30:44.374Z"
+      "persisted_at": "2027-01-02T13:20:23.208Z"
     },
     "rule-15355": {
       "learning_id": "rule-15355",
@@ -561449,9 +561459,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfaceswarms-smolswarm-9b-learnings Core Invariants",
       "repository": "hf-huggingfaceswarms-smolswarm-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "47edd1c93f6a477840e8ef6666cc53705151b3704a3226ef23a0a4b62927d4f6",
+      "content_hash": "647e22ead55d0a1444844e153afaa3fb0cd9af30b4445e3a5dc36f7105959a3d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T23:31:30.997Z"
+      "persisted_at": "2027-01-02T13:20:44.533Z"
     },
     "rule-15356": {
       "learning_id": "rule-15356",
@@ -625526,6 +625536,106 @@
       "content_hash": "0d984c553a196db6d613e695e1fadad8c628a7c10416979ddaba4855ab295f31",
       "domain_letter": "D",
       "persisted_at": "2027-01-02T12:53:24.317Z"
+    },
+    "rule-17117": {
+      "learning_id": "rule-17117",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17117,
+      "title": "roll back clock_gettime when gettimeofday attach fails",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "0ad8f2e2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T13:20:31.639Z"
+    },
+    "candidate_directive-roll-back-clock_gettime-when-gettimeofday-attach-fails": {
+      "item_id": "candidate_directive-roll-back-clock_gettime-when-gettimeofday-attach-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-92FP-roll-back-clock_gettime-when-gettimeofday-attach-fails.md",
+      "title": "roll back clock_gettime when gettimeofday attach fails",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "0ad8f2e2",
+      "content_hash": "c41217a1dd6bad8eb9a169a0dce41f7efd9a29662405fefa51cad6f8419f6628",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T13:20:32.918Z"
+    },
+    "agent_contract-agent-contract-chaos-mesh-chaos-mesh-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-chaos-mesh-chaos-mesh-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/chaos-mesh-chaos-mesh-agent-contract-chaos-mesh-chaos-mesh-autonomous-specialist.md",
+      "title": "Agent Contract: chaos-mesh/chaos-mesh Autonomous Specialist Persona",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "0ad8f2e2",
+      "content_hash": "92879ccfa130c27ebc0832c4ef92cac0ae89dbc309f97c6426917e54e5d5edc1",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T13:20:33.902Z"
+    },
+    "rule-17118": {
+      "learning_id": "rule-17118",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17118,
+      "title": "don't crash when the weight column has no values",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "9255d57b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T13:20:38.203Z"
+    },
+    "candidate_directive-don-t-crash-when-the-weight-column-has-no-values": {
+      "item_id": "candidate_directive-don-t-crash-when-the-weight-column-has-no-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-97H9-don-t-crash-when-the-weight-column-has-no-values.md",
+      "title": "don't crash when the weight column has no values",
+      "repository": "dathere/qsv",
+      "source_version": "9255d57b",
+      "content_hash": "4f38a73977774670ae3b245112973cf2b8b3061cf371d37fad274e91cc6f316a",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T13:20:39.455Z"
+    },
+    "candidate_directive-timechaos-roll-back-clock_gettime-when-gettimeofday-attach-fails": {
+      "item_id": "candidate_directive-timechaos-roll-back-clock_gettime-when-gettimeofday-attach-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9F3X-timechaos-roll-back-clock_gettime-when-gettimeofday-attach-fails.md",
+      "title": "timechaos): roll back clock_gettime when gettimeofday attach fails",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88fa61201c820b1e39653323aef847844235a04c377766ad76cfb882b1a33dce",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T13:20:49.343Z"
+    },
+    "agent_contract-agent-contract-chaos-mesh-chaos-mesh-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-chaos-mesh-chaos-mesh-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/chaos-mesh-chaos-mesh-learnings-agent-contract-chaos-mesh-chaos-mesh-learnings-a.md",
+      "title": "Agent Contract: chaos-mesh-chaos-mesh-learnings Autonomous Specialist Persona",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0a4222d19e55236a65e71e25f3b08e02454300d2caca3ea0ece2844bd60e80ac",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T13:20:50.312Z"
+    },
+    "candidate_directive-sample-don-t-crash-when-the-weight-column-has-no-values": {
+      "item_id": "candidate_directive-sample-don-t-crash-when-the-weight-column-has-no-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9L0J-sample-don-t-crash-when-the-weight-column-has-no-values.md",
+      "title": "sample): don't crash when the weight column has no values",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "05cfa45717ce27738302878e2f20b0d727b181f09710d4406023bfa07ab13b3d",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T13:20:56.996Z"
     }
   },
   "ai-builder-brain": {

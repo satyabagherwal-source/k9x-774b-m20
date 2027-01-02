@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T12:53:27.443Z",
+  "last_updated": "2027-01-02T13:20:56.996Z",
   "directives": [
     {
       "id": "CD-001",
@@ -216928,6 +216928,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CC5831-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-92FP",
+      "directive_title": "roll back clock_gettime when gettimeofday attach fails",
+      "source_repo": "chaos-mesh/chaos-mesh",
+      "source_commit": "0ad8f2e2",
+      "staged_file": "11_INBOX/candidate-directives/CD-92FP-roll-back-clock_gettime-when-gettimeofday-attach-fails.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-97H9",
+      "directive_title": "don't crash when the weight column has no values",
+      "source_repo": "dathere/qsv",
+      "source_commit": "9255d57b",
+      "staged_file": "11_INBOX/candidate-directives/CD-97H9-don-t-crash-when-the-weight-column-has-no-values.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9F3X",
+      "directive_title": "timechaos): roll back clock_gettime when gettimeofday attach fails",
+      "source_repo": "chaos-mesh-chaos-mesh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9F3X-timechaos-roll-back-clock_gettime-when-gettimeofday-attach-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-9L0J",
+      "directive_title": "sample): don't crash when the weight column has no values",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9L0J-sample-don-t-crash-when-the-weight-column-has-no-values.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
     }
   ]
 }

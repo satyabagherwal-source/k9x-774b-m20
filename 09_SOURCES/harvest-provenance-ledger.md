@@ -23643,3 +23643,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jesdga-mistral-5-nano-basalt` | `https://huggingface.co/jesdga/Mistral-5-Nano-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2027-01-02T12:23:34.956Z |
 | `learn-huggingface-systran-faster-whisper-small` | `https://huggingface.co/Systran/faster-whisper-small` | `hf-systran` | Multi-dimensional audit evidence | 2027-01-02T12:53:06.073Z |
 | `learn-github-fission-fission` | `https://github.com/fission/fission` | `289a27e6` | Multi-dimensional audit evidence | 2027-01-02T12:53:16.742Z |
+| `learn-huggingface-huggingfaceswarms-smolswarm-9b` | `https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B` | `hf-hugging` | Multi-dimensional audit evidence | 2027-01-02T13:20:22.625Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `0ad8f2e2` | Multi-dimensional audit evidence | 2027-01-02T13:20:32.312Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9255d57b` | Multi-dimensional audit evidence | 2027-01-02T13:20:38.841Z |
