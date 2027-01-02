@@ -23574,3 +23574,5 @@ Every entry in this ledger must capture:
 | `learn-github-touchlab-kermit` | `https://github.com/touchlab/Kermit` | `aa3825c1` | Multi-dimensional audit evidence | 2027-01-02T04:37:39.955Z |
 | `learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2027-01-02T04:55:35.735Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `39dda39f` | Multi-dimensional audit evidence | 2027-01-02T04:55:52.811Z |
+| `learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored` | `https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2027-01-02T05:10:27.458Z |
+| `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `865125b7` | Multi-dimensional audit evidence | 2027-01-02T05:10:30.497Z |

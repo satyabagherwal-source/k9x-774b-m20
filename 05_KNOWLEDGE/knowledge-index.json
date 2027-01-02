@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T04:56:05.570Z",
+  "last_updated": "2027-01-02T05:10:44.710Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44122,
+  "total_items": 44125,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "957127957658996f99cb7c01e0a768b6d645ac7964f518712e5d2ef88a5b3612",
+      "content_hash": "c75567dac22557579f630e371dd205057209cdeb0ae20778223e92edd4988192",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T19:47:31.381Z"
+      "persisted_at": "2027-01-02T05:10:44.710Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -301551,9 +301551,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f151931865c1f7ea1eb0217c907f13e00adfe00ab3005ae7662f725fed7fdbde",
+      "content_hash": "06b8bdaa5a191028f34748887b7cdb8fad40b47ecb2de3e4fd87b9fb0338e25e",
       "domain_letter": "A",
-      "persisted_at": "2027-01-01T19:47:30.441Z"
+      "persisted_at": "2027-01-02T05:10:43.988Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -322491,8 +322491,8 @@
       "slug": "aome510-spotify-player",
       "platform": "github",
       "source_url": "https://github.com/aome510/spotify-player",
-      "source_version": "18690ea4",
-      "content_hash": "45850ed8982bafb602097cb23171ba246d6c5ab3c974d961ce669672ad1190b1",
+      "source_version": "865125b7",
+      "content_hash": "b8c8553ec5e515c6b609d50f1882c17e42fc711b00853e6c1849001496f200e0",
       "dossier_path": "07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aome510-spotify-player-learnings.md",
       "promoted_rules": [
@@ -322530,6 +322530,11 @@
           "number": 16733,
           "title": "validate effective config after overrides",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17069,
+          "title": "redraw less often when idle",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -322537,7 +322542,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T05:20:57.389Z",
+      "verified_at": "2027-01-02T05:10:30.019Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322579,10 +322584,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-architecture-intelligence-aome510-spotify-player-core-inv.md",
       "title": "Architecture Intelligence: aome510/spotify-player Core Invariants",
       "repository": "aome510/spotify-player",
-      "source_version": "18690ea4",
-      "content_hash": "808fd252c204aeb00efb39fa039f1c832569543cdcd322b99ecbccf3f0676eae",
+      "source_version": "865125b7",
+      "content_hash": "fa7ab585a1665941b0ca6da393c3feb6361202684da4d20577d6e8d27f312fca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T05:20:58.748Z"
+      "persisted_at": "2027-01-02T05:10:31.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aome510-spotify-player": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aome510-spotify-player",
@@ -322591,10 +322596,10 @@
       "relative_path": "08_VERIFICATION/aome510-spotify-player-verification-protocol-empirical-defect-shield-for-aome510.md",
       "title": "Verification Protocol: Empirical Defect Shield for aome510/spotify-player",
       "repository": "aome510/spotify-player",
-      "source_version": "18690ea4",
-      "content_hash": "44c970f8e00dd5b1fa19abd646c4123fb72146b029e50f14271f48404cc987b8",
+      "source_version": "865125b7",
+      "content_hash": "4de16430478917487e23062ce6e8d08b76266d17ca3f41eec309440d265b3a61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:20:59.100Z"
+      "persisted_at": "2027-01-02T05:10:31.832Z"
     },
     "rule-9280": {
       "learning_id": "rule-9280",
@@ -322630,9 +322635,9 @@
       "title": "Architecture Intelligence: aome510-spotify-player-learnings Core Invariants",
       "repository": "aome510-spotify-player-learnings",
       "source_version": "HEAD",
-      "content_hash": "769169a25168149cb0bc53225bade22efee5a0a8031f8fc11361c82ad84b5bf6",
+      "content_hash": "43a36ea4f635edb5c3731832d51c425405cfe5e411a44c7f05a4d91cca3c12af",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T05:21:16.367Z"
+      "persisted_at": "2027-01-02T05:10:40.429Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aome510-spotify-player-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aome510-spotify-player-learnin",
@@ -322642,9 +322647,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aome510-spotify-player-learnings",
       "repository": "aome510-spotify-player-learnings",
       "source_version": "HEAD",
-      "content_hash": "5eb6c8eb46f4b05b0e03e2add526baa42ed1cbba0fde7944d9711db6d4381952",
+      "content_hash": "ac2ad7703aa64bf1e21433c2f7bbc4f30605415cb3c05c7859fd361371abf94f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:21:16.706Z"
+      "persisted_at": "2027-01-02T05:10:40.814Z"
     },
     "rule-9281": {
       "learning_id": "rule-9281",
@@ -478032,9 +478037,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2a8aaf9827b708987d648826fcb8223b56814daac847bedb3be035c2efa1c77",
+      "content_hash": "d76b56f61173147af6b2100c6c6a2ebf1753523d426117c8efcafbee02c2095a",
       "domain_letter": "A",
-      "persisted_at": "2027-01-01T19:47:30.930Z"
+      "persisted_at": "2027-01-02T05:10:44.378Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -517681,7 +517686,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
       "source_version": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
-      "content_hash": "4c4fd881140b0e4d117d4367885a7f5471c9087f17eb7d88266be0d5be84a432",
+      "content_hash": "a7d08b422105811ae5dbd9bed30466b491b92d83b64ad10172d10416f1250711",
       "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md",
       "promoted_rules": [],
@@ -517690,7 +517695,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T10:12:45.375Z",
+      "verified_at": "2027-01-02T05:10:26.986Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -517707,9 +517712,9 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored Core Invariants",
       "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
       "source_version": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
-      "content_hash": "ca52185688001ae613be230f47ae5d3280b4d3c1c316e0e0d48376b3f61b470c",
+      "content_hash": "13e7a02da13e552e8a7c8883d927977c86ddfa026af92d366b444525fc6bfe9f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T10:12:46.139Z"
+      "persisted_at": "2027-01-02T05:10:27.923Z"
     },
     "rule-14189": {
       "learning_id": "rule-14189",
@@ -517783,9 +517788,9 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings Core Invariants",
       "repository": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "995afaed5e76f4390ce179f56273fedd83822bcfe3583259b1b7b676b3f2a08e",
+      "content_hash": "5c33c3f0507dfed7f28b89b154773901204f46f742d4d76bd4c438a6b9797309",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T10:12:49.585Z"
+      "persisted_at": "2027-01-02T05:10:41.766Z"
     },
     "candidate_directive-http-report-timeout-while-the-response-body-is-downloading": {
       "item_id": "candidate_directive-http-report-timeout-while-the-response-body-is-downloading",
@@ -608837,13 +608842,13 @@
       "item_id": "candidate_directive-triage-bot-fix-crash-on-inline-comments-without-a-user",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MTZJ-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-R5GI-triage-bot-fix-crash-on-inline-comments-without-a-user.md",
       "title": "triage-bot: Fix crash on inline comments without a user.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2c402d180a187f67c7af1decc1ec61e4c2717498e091cce1568ea0833ea4155",
+      "content_hash": "5a3926fe2e617421e956877076e1f4e60270f43dd14034dea98c2d3e26b596bb",
       "domain_letter": "A",
-      "persisted_at": "2027-01-01T19:47:29.743Z"
+      "persisted_at": "2027-01-02T05:10:43.554Z"
     },
     "rule-16669": {
       "learning_id": "rule-16669",
@@ -623357,6 +623362,44 @@
       "content_hash": "cd5f9039c13b25776ebf2b41bc443d5e6c62e399d25b1c074b066522c5ead800",
       "domain_letter": "A",
       "persisted_at": "2027-01-02T04:56:01.064Z"
+    },
+    "rule-17069": {
+      "learning_id": "rule-17069",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17069,
+      "title": "redraw less often when idle",
+      "source_url": "https://github.com/aome510/spotify-player",
+      "source_version": "865125b7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T05:10:30.019Z"
+    },
+    "candidate_directive-redraw-less-often-when-idle": {
+      "item_id": "candidate_directive-redraw-less-often-when-idle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QVQR-redraw-less-often-when-idle.md",
+      "title": "redraw less often when idle",
+      "repository": "aome510/spotify-player",
+      "source_version": "865125b7",
+      "content_hash": "d36e0a4b2a38380805437cc97c56154c7c9c73882efe342323ea28cb12d38e64",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T05:10:30.964Z"
+    },
+    "candidate_directive-ui-redraw-less-often-when-idle": {
+      "item_id": "candidate_directive-ui-redraw-less-often-when-idle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R2PZ-ui-redraw-less-often-when-idle.md",
+      "title": "ui): redraw less often when idle",
+      "repository": "aome510-spotify-player-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d00019c5bcb42068142292adc07a7adde5f81bb446616e491e646748e3007c61",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T05:10:40.008Z"
     }
   },
   "ai-builder-brain": {

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
   "source_version": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T10:12:46.138Z",
+  "timestamp": "2027-01-02T05:10:27.922Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored](https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored) (Revision: `hf-openunc`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T10:12:46.138Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T05:10:27.922Z`  
 > **Learning ID**: `learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored`
 
 
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored](https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T10:12:21.155Z  
+> **Harvest Timestamp**: 2027-01-02T05:10:26.261Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored`
-- **Description**: image-text-to-text
+- **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 7677 downloads | 748 likes
+- **Stars / Engagement**: 14173 downloads | 1249 likes
 
 ---
 

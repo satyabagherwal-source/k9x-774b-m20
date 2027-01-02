@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/stakater/Reloader",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T21:48:05.613Z",
-    "lastVerified": "2026-12-31T21:48:05.613Z",
+    "lastChecked": "2027-01-02T05:10:31.197Z",
+    "lastVerified": "2027-01-02T05:10:31.197Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-stakater-reloader",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T04:55:57.758Z",
-    "lastVerified": "2027-01-02T04:55:57.758Z",
+    "lastChecked": "2027-01-02T05:10:38.457Z",
+    "lastVerified": "2027-01-02T05:10:38.457Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-02T04:07:35.267Z",
+    "lastChecked": "2027-01-02T05:10:38.447Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-02T04:07:35.267Z"
+    "lastVerified": "2027-01-02T05:10:38.447Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -771,8 +771,8 @@
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2027-01-01T21:10:20.438Z",
-    "lastVerified": "2027-01-01T21:10:20.438Z",
+    "lastChecked": "2027-01-02T05:10:33.627Z",
+    "lastVerified": "2027-01-02T05:10:33.627Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chrispybacon-dev-dockflare",
@@ -4362,12 +4362,12 @@
     "lastVerified": "2027-01-01T15:43:04.468Z"
   },
   "helixdb-helix-db": {
-    "name": "HelixDB/helix-db",
+    "name": "helix-db",
     "officialUrl": "https://github.com/HelixDB/helix-db",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T18:42:13.809Z",
-    "lastVerified": "2026-12-31T18:42:13.809Z",
+    "lastChecked": "2027-01-02T05:10:35.961Z",
+    "lastVerified": "2027-01-02T05:10:35.961Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-helixdb-helix-db",
@@ -4376,7 +4376,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "78f183a8"
   },
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
@@ -4438,14 +4439,14 @@
     "officialUrl": "https://github.com/aome510/spotify-player",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T05:20:55.652Z",
-    "lastVerified": "2026-12-31T05:20:55.652Z",
+    "lastChecked": "2027-01-02T05:10:28.322Z",
+    "lastVerified": "2027-01-02T05:10:28.322Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aome510-spotify-player",
-    "contentHash": "45850ed8982bafb602097cb23171ba246d6c5ab3c974d961ce669672ad1190b1",
+    "contentHash": "b8c8553ec5e515c6b609d50f1882c17e42fc711b00853e6c1849001496f200e0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10601,9 +10602,9 @@
   "aakira-napier": {
     "name": "Napier",
     "officialUrl": "https://github.com/AAkira/Napier",
-    "lastChecked": "2026-12-29T04:19:49.286Z",
+    "lastChecked": "2027-01-02T05:10:28.896Z",
     "revisionIdentifier": "50835e2e",
-    "lastVerified": "2026-12-29T04:19:49.286Z"
+    "lastVerified": "2027-01-02T05:10:28.896Z"
   },
   "santifer-santifer-irepair": {
     "name": "santifer-irepair",
@@ -17240,6 +17241,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
     "contentHash": "8fd4aff46c339bb6f11db89464bf30af2ad9c7878ce87b57ee29c8ceba48f48f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored": {
+    "name": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "officialUrl": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T05:10:26.261Z",
+    "lastVerified": "2027-01-02T05:10:26.261Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
+    "contentHash": "a7d08b422105811ae5dbd9bed30466b491b92d83b64ad10172d10416f1250711",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

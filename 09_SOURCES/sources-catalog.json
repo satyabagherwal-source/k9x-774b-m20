@@ -4843,10 +4843,10 @@
     "repository": "aome510/spotify-player",
     "platform": "github",
     "sourceUrl": "https://github.com/aome510/spotify-player",
-    "sourceVersion": "18690ea4",
+    "sourceVersion": "865125b7",
     "license": "MIT",
-    "contentHash": "45850ed8982bafb602097cb23171ba246d6c5ab3c974d961ce669672ad1190b1",
-    "lastHarvestedAt": "2026-12-31T05:20:57.899Z",
+    "contentHash": "b8c8553ec5e515c6b609d50f1882c17e42fc711b00853e6c1849001496f200e0",
+    "lastHarvestedAt": "2027-01-02T05:10:30.497Z",
     "learningId": "learn-github-aome510-spotify-player"
   },
   "react-native-device-info-react-native-device-info": {
@@ -14915,8 +14915,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
     "sourceVersion": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored",
     "license": "Open-Source",
-    "contentHash": "4c4fd881140b0e4d117d4367885a7f5471c9087f17eb7d88266be0d5be84a432",
-    "lastHarvestedAt": "2026-12-21T10:12:45.803Z",
+    "contentHash": "a7d08b422105811ae5dbd9bed30466b491b92d83b64ad10172d10416f1250711",
+    "lastHarvestedAt": "2027-01-02T05:10:27.458Z",
     "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored"
   },
   "hf-unsloth-deepseek-v4.1-flash-1214-gguf": {

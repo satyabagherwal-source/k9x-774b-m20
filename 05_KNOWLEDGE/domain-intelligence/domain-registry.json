@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T04:56:04.725Z",
+  "last_updated": "2027-01-02T05:10:43.988Z",
   "total_records": 5217,
   "domains": {
     "A": {
@@ -30204,8 +30204,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f151931865c1f7ea1eb0217c907f13e00adfe00ab3005ae7662f725fed7fdbde",
-      "created_at": "2027-01-01T19:47:30.441Z"
+      "content_hash": "06b8bdaa5a191028f34748887b7cdb8fad40b47ecb2de3e4fd87b9fb0338e25e",
+      "created_at": "2027-01-02T05:10:43.988Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -35153,8 +35153,8 @@
       "title": "Architecture Intelligence: aome510/spotify-player Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-architecture-intelligence-aome510-spotify-player-core-inv.md",
       "repository": "aome510/spotify-player",
-      "content_hash": "808fd252c204aeb00efb39fa039f1c832569543cdcd322b99ecbccf3f0676eae",
-      "created_at": "2026-12-31T05:20:58.748Z"
+      "content_hash": "fa7ab585a1665941b0ca6da393c3feb6361202684da4d20577d6e8d27f312fca",
+      "created_at": "2027-01-02T05:10:31.386Z"
     },
     "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aome510-spotify-player-learnings-core-invariants",
@@ -35162,8 +35162,8 @@
       "title": "Architecture Intelligence: aome510-spotify-player-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aome510-spotify-player-learnings-architecture-intelligence-aome510-spotify-playe.md",
       "repository": "aome510-spotify-player-learnings",
-      "content_hash": "769169a25168149cb0bc53225bade22efee5a0a8031f8fc11361c82ad84b5bf6",
-      "created_at": "2026-12-31T05:21:16.367Z"
+      "content_hash": "43a36ea4f635edb5c3731832d51c425405cfe5e411a44c7f05a4d91cca3c12af",
+      "created_at": "2027-01-02T05:10:40.429Z"
     },
     "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-clastix-kamaji-core-invariants",
@@ -74455,8 +74455,8 @@
       "title": "Research & Knowledge Intelligence: OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-deepseek-v4-1-flash-1214-uncensored-research-knowledge-intelli.md",
       "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-      "content_hash": "ca52185688001ae613be230f47ae5d3280b4d3c1c316e0e0d48376b3f61b470c",
-      "created_at": "2026-12-21T10:12:46.139Z"
+      "content_hash": "13e7a02da13e552e8a7c8883d927977c86ddfa026af92d366b444525fc6bfe9f",
+      "created_at": "2027-01-02T05:10:27.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen",
@@ -74464,8 +74464,8 @@
       "title": "Research & Knowledge Intelligence: hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-deepseek-v4-1-flash-1214-uncensored-learnings-research-knowled.md",
       "repository": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings",
-      "content_hash": "995afaed5e76f4390ce179f56273fedd83822bcfe3583259b1b7b676b3f2a08e",
-      "created_at": "2026-12-21T10:12:49.585Z"
+      "content_hash": "5c33c3f0507dfed7f28b89b154773901204f46f742d4d76bd4c438a6b9797309",
+      "created_at": "2027-01-02T05:10:41.766Z"
     },
     "DOM-D-EF5242EA": {
       "record_id": "DOM-D-EF5242EA",
