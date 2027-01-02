@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T06:57:59.189Z",
+  "last_updated": "2027-01-02T07:12:32.903Z",
   "total_verified_learnings": 9475,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "975f11321e9b979603f85e72fea5b8894709c7901c925f68c70d4c93bd39b33a",
+      "content_hash": "6d625da23da17c6aacade2dd0cbfed62b3d3683f0f4d25c30b620e8e8b244260",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T06:57:58.772Z"
+      "persisted_at": "2027-01-02T07:12:30.053Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8cf34c7822620bfb66eec452bbd5ef5d469d5c5f4cafba4ad3ef69d70970e27",
+      "content_hash": "9689f940be208ee8307e673af66884bcd81008a8f80b87bbbf48f696c48368ca",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T06:57:59.189Z"
+      "persisted_at": "2027-01-02T07:12:30.386Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -278675,9 +278675,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "40445e8108691048d09643071c01ba14366e4fbdabfbc6de625c22650737cb2f",
+      "content_hash": "ac9364a62763319b6a8091fee8525ec60f7a3159fc3899ef5c2869caca44d2b7",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T06:57:58.313Z"
+      "persisted_at": "2027-01-02T07:12:29.680Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -534156,7 +534156,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
       "source_version": "hf-ego-ai-gemma-4-31b-persona-voice-gguf",
-      "content_hash": "3203b5f601626a65496ea167f2217d568095def0e9b55ad2614d71862ac2b806",
+      "content_hash": "98482eb7903f3cf34576673ac274b5f704f89d88bd9909ab3923c48f18b80058",
       "dossier_path": "07_PROJECT_LEARNING/hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings.md",
       "promoted_rules": [],
@@ -534165,7 +534165,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T16:44:41.324Z",
+      "verified_at": "2027-01-02T07:12:15.051Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -534182,9 +534182,9 @@
       "title": "Research & Knowledge Intelligence: ego-ai/Gemma-4-31B-Persona-Voice-GGUF Core Invariants",
       "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
       "source_version": "hf-ego-ai-gemma-4-31b-persona-voice-gguf",
-      "content_hash": "02fa7bf1fb3bcfc45fd275032a8eeb3ce94cd550cfaa96bcf8ab5eeb7e16d8f9",
+      "content_hash": "85ed291510bc5910c30580aa933c91591675e9cd846c7edc64151167fade69b7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:44:42.083Z"
+      "persisted_at": "2027-01-02T07:12:15.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin",
@@ -534194,9 +534194,9 @@
       "title": "Research & Knowledge Intelligence: hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings Core Invariants",
       "repository": "hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "00cdb6e3331b7f7c4c818f18386f7cc2f61bbedc5002cfae405e5861a97e5d13",
+      "content_hash": "31d3d1191bb13c748d30bbf0235fabe53982e3d899c0fe4ba63a07227f403a10",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T16:44:56.301Z"
+      "persisted_at": "2027-01-02T07:12:27.406Z"
     },
     "rule-14624": {
       "learning_id": "rule-14624",
@@ -551111,9 +551111,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f5dcc7a99747e14be8f99588f852de93a6808fac5bac9fd33223eae69c2b70d",
+      "content_hash": "7db5466e8795feee0cddc2db4f56318fb4d09e4ef052ccee87c4142c885eb70f",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T02:49:49.749Z"
+      "persisted_at": "2027-01-02T07:12:32.903Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -603309,13 +603309,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-L254-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QKC-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e621931a7f85cdf7651d82edc95d9635746e8135510cfe930f5be29d09a40b9",
+      "content_hash": "42f3462e3e8e16aca54820c0e2be068ec04e5c3a31539ab575d090075f16ac0f",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T06:57:57.785Z"
+      "persisted_at": "2027-01-02T07:12:29.245Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -607388,13 +607388,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SP1P-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3SRT-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "b0590bb0626536620584518bac633009f70142abc429e5ff6448efdbb17ad932",
+      "content_hash": "7636cfb00ab4dea42ebe02ff34aa809108f7c62f30f62c602f1e1c227535f43a",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T06:07:54.830Z"
+      "persisted_at": "2027-01-02T07:12:32.106Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -607404,9 +607404,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "87090d2558810e96df3e6061c7ad66034ab1707f0b4e950d0d868f1b4f9bf46f",
+      "content_hash": "d72b032d432323940144aa439328fe066342edada59b8b0e94889d99d2d8af99",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T02:49:49.295Z"
+      "persisted_at": "2027-01-02T07:12:32.531Z"
     },
     "rule-16621": {
       "learning_id": "rule-16621",

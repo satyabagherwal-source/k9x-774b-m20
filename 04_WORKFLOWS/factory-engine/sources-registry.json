@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T06:57:50.731Z",
-    "lastVerified": "2027-01-02T06:57:50.731Z",
+    "lastChecked": "2027-01-02T07:12:26.540Z",
+    "lastVerified": "2027-01-02T07:12:26.540Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -282,9 +282,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-02T06:07:48.184Z",
+    "lastChecked": "2027-01-02T07:12:26.530Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-02T06:07:48.184Z"
+    "lastVerified": "2027-01-02T07:12:26.530Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -751,12 +751,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "gardener-gardener": {
-    "name": "gardener/gardener",
+    "name": "gardener",
     "officialUrl": "https://github.com/gardener/gardener",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T00:04:21.984Z",
-    "lastVerified": "2027-01-01T00:04:21.984Z",
+    "lastChecked": "2027-01-02T07:12:19.229Z",
+    "lastVerified": "2027-01-02T07:12:19.229Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gardener-gardener",
@@ -765,7 +765,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1d6732f6"
   },
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
@@ -1463,9 +1464,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2027-01-01T23:23:08.039Z",
+    "lastChecked": "2027-01-02T07:12:21.644Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2027-01-01T23:23:08.039Z"
+    "lastVerified": "2027-01-02T07:12:21.644Z"
   },
   "valeriansaliou-sonic": {
     "name": "valeriansaliou/sonic",
@@ -4792,8 +4793,8 @@
     "officialUrl": "https://github.com/transact-rs/sqlx",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T07:17:19.228Z",
-    "lastVerified": "2026-12-31T07:17:19.228Z",
+    "lastChecked": "2027-01-02T07:12:11.578Z",
+    "lastVerified": "2027-01-02T07:12:11.578Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-transact-rs-sqlx",
@@ -4850,9 +4851,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-31T20:45:46.441Z",
+    "lastChecked": "2027-01-02T07:12:24.023Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-31T20:45:46.441Z"
+    "lastVerified": "2027-01-02T07:12:24.023Z"
   },
   "grpc-grpc-rust": {
     "name": "grpc/grpc-rust",
@@ -10725,9 +10726,9 @@
   "rechsteiner-parchment": {
     "name": "Parchment",
     "officialUrl": "https://github.com/rechsteiner/Parchment",
-    "lastChecked": "2026-12-29T06:26:29.465Z",
+    "lastChecked": "2027-01-02T07:12:16.966Z",
     "revisionIdentifier": "dfb23ea5",
-    "lastVerified": "2026-12-29T06:26:29.465Z"
+    "lastVerified": "2027-01-02T07:12:16.966Z"
   },
   "webrecorder-pywb": {
     "name": "pywb",
@@ -17395,6 +17396,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sandflow-dust-research-v1-9b",
     "contentHash": "be411c66c9f1363e40f89206ffd643171160997aa2570e757bc6a803b473a9e9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ego-ai-gemma-4-31b-persona-voice-gguf": {
+    "name": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "officialUrl": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T07:12:14.383Z",
+    "lastVerified": "2027-01-02T07:12:14.383Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
+    "contentHash": "98482eb7903f3cf34576673ac274b5f704f89d88bd9909ab3923c48f18b80058",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

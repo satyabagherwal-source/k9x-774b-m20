@@ -23592,3 +23592,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2027-01-02T06:40:00.539Z |
 | `learn-huggingface-sandflow-dust-research-v1-9b` | `https://huggingface.co/Sandflow/dust-research-v1-9b` | `hf-sandflo` | Multi-dimensional audit evidence | 2027-01-02T06:57:39.635Z |
 | `learn-github-aloxaf-silicon` | `https://github.com/Aloxaf/silicon` | `9fe9154e` | Multi-dimensional audit evidence | 2027-01-02T06:57:41.875Z |
+| `learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf` | `https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF` | `hf-ego-ai-` | Multi-dimensional audit evidence | 2027-01-02T07:12:15.538Z |

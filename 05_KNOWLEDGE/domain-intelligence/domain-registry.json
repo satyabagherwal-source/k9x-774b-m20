@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T06:57:58.313Z",
+  "last_updated": "2027-01-02T07:12:32.531Z",
   "total_records": 5218,
   "domains": {
     "A": {
@@ -26389,8 +26389,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "40445e8108691048d09643071c01ba14366e4fbdabfbc6de625c22650737cb2f",
-      "created_at": "2027-01-02T06:57:58.313Z"
+      "content_hash": "ac9364a62763319b6a8091fee8525ec60f7a3159fc3899ef5c2869caca44d2b7",
+      "created_at": "2027-01-02T07:12:29.680Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -77983,8 +77983,8 @@
       "title": "Research & Knowledge Intelligence: ego-ai/Gemma-4-31B-Persona-Voice-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ego-ai-gemma-4-31b-persona-voice-gguf-research-knowledge-intelligence-ego-ai-.md",
       "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
-      "content_hash": "02fa7bf1fb3bcfc45fd275032a8eeb3ce94cd550cfaa96bcf8ab5eeb7e16d8f9",
-      "created_at": "2026-12-17T16:44:42.083Z"
+      "content_hash": "85ed291510bc5910c30580aa933c91591675e9cd846c7edc64151167fade69b7",
+      "created_at": "2027-01-02T07:12:15.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin",
@@ -77992,8 +77992,8 @@
       "title": "Research & Knowledge Intelligence: hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings-research-knowledge-intelligen.md",
       "repository": "hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings",
-      "content_hash": "00cdb6e3331b7f7c4c818f18386f7cc2f61bbedc5002cfae405e5861a97e5d13",
-      "created_at": "2026-12-17T16:44:56.301Z"
+      "content_hash": "31d3d1191bb13c748d30bbf0235fabe53982e3d899c0fe4ba63a07227f403a10",
+      "created_at": "2027-01-02T07:12:27.406Z"
     },
     "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-core-invariants",
@@ -92260,8 +92260,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "87090d2558810e96df3e6061c7ad66034ab1707f0b4e950d0d868f1b4f9bf46f",
-      "created_at": "2027-01-02T02:49:49.295Z"
+      "content_hash": "d72b032d432323940144aa439328fe066342edada59b8b0e94889d99d2d8af99",
+      "created_at": "2027-01-02T07:12:32.531Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",

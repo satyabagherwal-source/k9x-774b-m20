@@ -15005,8 +15005,8 @@
     "sourceUrl": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
     "sourceVersion": "hf-ego-ai-gemma-4-31b-persona-voice-gguf",
     "license": "Open-Source",
-    "contentHash": "3203b5f601626a65496ea167f2217d568095def0e9b55ad2614d71862ac2b806",
-    "lastHarvestedAt": "2026-12-17T16:44:41.709Z",
+    "contentHash": "98482eb7903f3cf34576673ac274b5f704f89d88bd9909ab3923c48f18b80058",
+    "lastHarvestedAt": "2027-01-02T07:12:15.538Z",
     "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf"
   },
   "hf-mistralai-nemochonk-nano-95b-a7b-preview": {

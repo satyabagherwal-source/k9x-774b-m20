@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-X69R",
-    "timestamp": "2026-12-31T04:16:04.863Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "30e75074cf6ee2f07135cf6d19476d7e73916e2c10f2f9d10a0a7aa4d711682b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-GW5I",
     "timestamp": "2026-12-31T04:31:24.870Z",
     "repository": "baidu/ERNIE-5.5-Flash-Base",
@@ -7492,6 +7477,21 @@
     "contentHash": "c5d03392888f6d407cc6444cb4b9b4811b33abc0fe5ffcd2473d7b590b6e4ade",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-3FZE",
+    "timestamp": "2027-01-02T07:12:15.530Z",
+    "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
+    "contentHash": "98482eb7903f3cf34576673ac274b5f704f89d88bd9909ab3923c48f18b80058",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
