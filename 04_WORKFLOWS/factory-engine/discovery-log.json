@@ -25645,5 +25645,17 @@
     "downloads": 0,
     "qualityScore": 2010,
     "discoveredAt": "2027-01-02T01:23:57.213Z"
+  },
+  {
+    "name": "pewdsiepie/Ajax-9B",
+    "fullName": "pewdsiepie/Ajax-9B",
+    "url": "https://huggingface.co/pewdsiepie/Ajax-9B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: pewdsiepie/Ajax-9B (211 likes, 54 downloads)",
+    "likes": 211,
+    "downloads": 54,
+    "qualityScore": 2164,
+    "discoveredAt": "2027-01-02T03:01:53.804Z"
   }
 ]

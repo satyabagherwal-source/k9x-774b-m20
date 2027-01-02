@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T02:49:49.295Z",
-  "total_records": 5210,
+  "last_updated": "2027-01-02T03:05:15.199Z",
+  "total_records": 5213,
   "domains": {
     "A": {
       "total": 68,
@@ -159,7 +159,7 @@
       ]
     },
     "D": {
-      "total": 1632,
+      "total": 1635,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1792,7 +1792,10 @@
         "DOM-D-B96F3318",
         "domain_intelligence-research-knowledge-intelligence-hf-alissonerdx-magi-2-comfyui-learnings-core-inv",
         "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-invariants",
+        "DOM-D-75BFD1EC",
+        "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants"
       ]
     },
     "E": {
@@ -24981,8 +24984,8 @@
       "title": "Architecture Intelligence: LLPhant/LLPhant Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-llphant-llphant-architecture-intelligence-llphant-llphant-core-invariants.md",
       "repository": "LLPhant/LLPhant",
-      "content_hash": "73a8aff7e31e0cbd0801629751208aac8cdb1086b6d1a639beabe0b5d84c7452",
-      "created_at": "2026-12-31T16:26:21.595Z"
+      "content_hash": "250d76992863f41747751cd3b1502a06bb2efc456f6e5fc04dd4b249a96ef310",
+      "created_at": "2027-01-02T03:04:27.964Z"
     },
     "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-llphant-llphant-learnings-core-invariants",
@@ -70939,8 +70942,8 @@
       "title": "Research & Knowledge Intelligence: SteelmanLabs/Dexter-1-0.8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-steelmanlabs-dexter-1-0-8b-research-knowledge-intelligence-steelmanlabs-dexte.md",
       "repository": "SteelmanLabs/Dexter-1-0.8B",
-      "content_hash": "7b5c306f66f1f12509548cb1bf66269ffb5e920bf62e621799c603f34c9a0ec0",
-      "created_at": "2026-12-18T18:19:30.602Z"
+      "content_hash": "127144338097a609a066c47753c900b6d9467b07012b955bd49da66f74750bba",
+      "created_at": "2027-01-02T03:04:12.076Z"
     },
     "DOM-D-56C4E85B": {
       "record_id": "DOM-D-56C4E85B",
@@ -70990,8 +70993,8 @@
       "title": "Research & Knowledge Intelligence: hf-steelmanlabs-dexter-1-0.8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-steelmanlabs-dexter-1-0-8b-learnings-research-knowledge-intelligence-hf-steel.md",
       "repository": "hf-steelmanlabs-dexter-1-0.8b-learnings",
-      "content_hash": "fc3be08e365eb0360b1bedb0b13c4aaf68b84f983b02827f49827313d2e8a87f",
-      "created_at": "2026-12-18T18:19:51.732Z"
+      "content_hash": "81b8292482caf1d01d6bfb05809c11c15760fbbd18f04286271a99f6db4fc053",
+      "created_at": "2027-01-02T03:05:09.104Z"
     },
     "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seo-skills-seo-audit-skill-core-invariants",
@@ -89354,8 +89357,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "144b2926078d24db3e99a120cd62bb20e59c34ad12b4f072e2e2378d4e2b93f2",
-      "created_at": "2027-01-01T00:57:12.149Z"
+      "content_hash": "5e277f11f130c560695429dd5502ae77ca951eda8051618c6f0f9ffbb7b62e25",
+      "created_at": "2027-01-02T03:04:28.984Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89363,8 +89366,8 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "121ce115c363b69f9ee1fdb3f55d895a1b1bf12dfadb5028dc07a8ac979bd83f",
-      "created_at": "2026-12-31T17:01:36.261Z"
+      "content_hash": "123308db8230b3625053be57c1f8deedf4ab4f60340d57cf07b9e93d88c1aaa9",
+      "created_at": "2027-01-02T03:05:15.199Z"
     },
     "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -95226,6 +95229,66 @@
       "repository": "hf-bytedance-dreamlite2-learnings",
       "content_hash": "64974c8f8d9324a0f832a5e204fa21cb5a11e8e87274b9ceb945467c2364158b",
       "created_at": "2027-01-02T01:29:37.706Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: pewdsiepie/Ajax-9B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pewdsiepie-ajax-9b-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-in.md",
+      "repository": "pewdsiepie/Ajax-9B",
+      "content_hash": "1d00f531fa8b6f1fc1e1eea4eb62696c14d18309370beac1c37ad60bfc67e2f5",
+      "created_at": "2027-01-02T03:04:09.213Z"
+    },
+    "DOM-D-75BFD1EC": {
+      "record_id": "DOM-D-75BFD1EC",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): pewdsiepie/Ajax-9B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/pewdsiepie/Ajax-9B](https://huggingface.co/pewdsiepie/Ajax-9B))  \n> **Source Version**: `hf-pewdsiepi`  \n> **License**: Open-Source  \n> **Synthesized By**:",
+      "content_hash": "b37640ebc5febc4c0cf2cc1baebc85dd2bc15cc69d6cf154d16a7df1debc95dc",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-learnings.md`  \n> **Source**: huggingface ([https://huggingfac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-learnings.md`  \n> **Source**: huggingface ([https://huggingfac",
+      "provenance": {
+        "source_uri": "project://hf-pewdsiepie-ajax-9b/hf-pewdsiepie-ajax-9b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T03:04:32.456Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-pewdsiepie-ajax-9b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-pewdsiepie-ajax-9b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T03:05:07.191Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-pewdsiepie-ajax-9b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pewdsiepie-ajax-9b-learnings-research-knowledge-intelligence-hf-pewdsiepie-aj.md",
+      "repository": "hf-pewdsiepie-ajax-9b-learnings",
+      "content_hash": "ec4053acc6f1574f79af1d0daca2c9e0cd312701e336ddd797ecc4a968b9b824",
+      "created_at": "2027-01-02T03:05:08.049Z"
     }
   }
 }

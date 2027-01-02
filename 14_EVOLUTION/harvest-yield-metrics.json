@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T02:49:30.686Z",
-  "total_cycles_completed": 22039,
-  "total_learnings_persisted": 22039,
-  "total_rules_promoted": 18433,
+  "last_updated": "2027-01-02T03:04:28.133Z",
+  "total_cycles_completed": 22043,
+  "total_learnings_persisted": 22043,
+  "total_rules_promoted": 18435,
   "history": [
-    {
-      "timestamp": "2027-01-01T06:24:53.670Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T06:37:24.634Z",
-      "repository": "llamaindex/OCRia-1",
-      "learningId": "learn-huggingface-llamaindex-ocria-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T06:37:26.263Z",
-      "repository": "erkamyaman/rust-anything",
-      "learningId": "learn-github-erkamyaman-rust-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T06:37:35.022Z",
-      "repository": "karmada-io/karmada",
-      "learningId": "learn-github-karmada-io-karmada",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T06:37:40.505Z",
       "repository": "ClickHouse/ClickHouse",
@@ -1403,6 +1375,34 @@
       "repository": "thinkingmachines/Inkling-2-Mini-Base",
       "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini-base",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T03:04:08.794Z",
+      "repository": "pewdsiepie/Ajax-9B",
+      "learningId": "learn-huggingface-pewdsiepie-ajax-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T03:04:11.640Z",
+      "repository": "SteelmanLabs/Dexter-1-0.8B",
+      "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T03:04:27.110Z",
+      "repository": "LLPhant/LLPhant",
+      "learningId": "learn-github-llphant-llphant",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T03:04:28.133Z",
+      "repository": "authelia/authelia",
+      "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

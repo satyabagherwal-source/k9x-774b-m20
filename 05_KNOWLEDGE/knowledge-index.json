@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T02:49:49.749Z",
-  "total_verified_learnings": 9473,
+  "last_updated": "2027-01-02T03:05:15.600Z",
+  "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44095,
+  "total_items": 44101,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -272715,8 +272715,8 @@
       "slug": "llphant-llphant",
       "platform": "github",
       "source_url": "https://github.com/LLPhant/LLPhant",
-      "source_version": "dabc75ca",
-      "content_hash": "4aa88980f9daad2f2063d6b33e7e6f787f533b69846c55d8952c1cb79492b4d6",
+      "source_version": "18844bca",
+      "content_hash": "65bd21d1daa01fd67cf39416b469c4123400a07f55d3b0144e4ec195ff71fe4f",
       "dossier_path": "07_PROJECT_LEARNING/llphant-llphant-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/llphant-llphant-learnings.md",
       "promoted_rules": [
@@ -272744,6 +272744,11 @@
           "number": 16815,
           "title": "use the api key and the timeout of VoyageAIConfig",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17058,
+          "title": "throw when the OpenAI-style or VoyageAI API answers with an error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272751,7 +272756,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T16:26:19.987Z",
+      "verified_at": "2027-01-02T03:04:26.532Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272793,10 +272798,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-llphant-llphant-architecture-intelligence-llphant-llphant-core-invariants.md",
       "title": "Architecture Intelligence: LLPhant/LLPhant Core Invariants",
       "repository": "LLPhant/LLPhant",
-      "source_version": "dabc75ca",
-      "content_hash": "73a8aff7e31e0cbd0801629751208aac8cdb1086b6d1a639beabe0b5d84c7452",
+      "source_version": "18844bca",
+      "content_hash": "250d76992863f41747751cd3b1502a06bb2efc456f6e5fc04dd4b249a96ef310",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T16:26:21.595Z"
+      "persisted_at": "2027-01-02T03:04:27.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-llphant-llphant",
@@ -501282,7 +501287,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
       "source_version": "hf-steelmanlabs-dexter-1-0.8b",
-      "content_hash": "5dfaa2b65ce9674cc956cbcc4df2d7c420dfb8d7cf9d5c0b1e430c6aa3c77ba2",
+      "content_hash": "b4c4fb61beea2600c0b88fc0da23f0e2650e73f78cdc35b4da9f9cd94dcb7fff",
       "dossier_path": "07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md",
       "promoted_rules": [],
@@ -501291,7 +501296,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:19:29.840Z",
+      "verified_at": "2027-01-02T03:04:11.167Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -501308,9 +501313,9 @@
       "title": "Research & Knowledge Intelligence: SteelmanLabs/Dexter-1-0.8B Core Invariants",
       "repository": "SteelmanLabs/Dexter-1-0.8B",
       "source_version": "hf-steelmanlabs-dexter-1-0.8b",
-      "content_hash": "7b5c306f66f1f12509548cb1bf66269ffb5e920bf62e621799c603f34c9a0ec0",
+      "content_hash": "127144338097a609a066c47753c900b6d9467b07012b955bd49da66f74750bba",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T18:19:30.602Z"
+      "persisted_at": "2027-01-02T03:04:12.076Z"
     },
     "rule-13758": {
       "learning_id": "rule-13758",
@@ -501384,9 +501389,9 @@
       "title": "Research & Knowledge Intelligence: hf-steelmanlabs-dexter-1-0.8b-learnings Core Invariants",
       "repository": "hf-steelmanlabs-dexter-1-0.8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc3be08e365eb0360b1bedb0b13c4aaf68b84f983b02827f49827313d2e8a87f",
+      "content_hash": "81b8292482caf1d01d6bfb05809c11c15760fbbd18f04286271a99f6db4fc053",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T18:19:51.732Z"
+      "persisted_at": "2027-01-02T03:05:09.104Z"
     },
     "candidate_directive-build-sync-main-to-0-2-177-after-release": {
       "item_id": "candidate_directive-build-sync-main-to-0-2-177-after-release",
@@ -583991,8 +583996,8 @@
       "slug": "authelia-authelia",
       "platform": "github",
       "source_url": "https://github.com/authelia/authelia",
-      "source_version": "82982248",
-      "content_hash": "5e92aba595592e9b1c3bb927f12c6537bcfaee509fc6bf3a5ded8d695b70da07",
+      "source_version": "f06ab3df",
+      "content_hash": "45e498f6380509555b1db17ff516ad08086ad0dd61e06a9f83f5d22847cd7ba6",
       "dossier_path": "07_PROJECT_LEARNING/authelia-authelia-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authelia-authelia-learnings.md",
       "promoted_rules": [
@@ -584060,6 +584065,11 @@
           "number": 16943,
           "title": "Fail-Safe Typed Extraction with Generic Fallback Guarantees",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17059,
+          "title": "build(deps): update axllent/mailpit docker tag to v1.35.2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -584067,7 +584077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T09:04:32.406Z",
+      "verified_at": "2027-01-02T03:04:27.636Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -584121,10 +584131,10 @@
       "relative_path": "08_VERIFICATION/authelia-authelia-verification-protocol-empirical-defect-shield-for-authelia-aut.md",
       "title": "Verification Protocol: Empirical Defect Shield for authelia/authelia",
       "repository": "authelia/authelia",
-      "source_version": "82982248",
-      "content_hash": "919b224bf2118bd5f438487a140e07eac4a5aa7938b70130ee37b46217ea013b",
+      "source_version": "f06ab3df",
+      "content_hash": "0dd9c53fe1cd128320a3bedb958b376c4e2913b0a999ed5146f528aef13d5871",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T09:04:35.963Z"
+      "persisted_at": "2027-01-02T03:04:29.404Z"
     },
     "rule-15990": {
       "learning_id": "rule-15990",
@@ -584184,9 +584194,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authelia-authelia-learnings",
       "repository": "authelia-authelia-learnings",
       "source_version": "HEAD",
-      "content_hash": "1330e086147c23d421a090801433afc672d8dd75c7a97caf7c13a13059e27482",
+      "content_hash": "78ba409c8d77c30bf4b8fd2a4a2c53a2dd79f9834a664c75f0e804bdfec89cb4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T17:01:36.780Z"
+      "persisted_at": "2027-01-02T03:05:15.600Z"
     },
     "candidate_directive-file-engine-use-per-region-lifecycle-locks": {
       "item_id": "candidate_directive-file-engine-use-per-region-lifecycle-locks",
@@ -590622,10 +590632,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "repository": "authelia/authelia",
-      "source_version": "6502a1f4",
-      "content_hash": "144b2926078d24db3e99a120cd62bb20e59c34ad12b4f072e2e2378d4e2b93f2",
+      "source_version": "f06ab3df",
+      "content_hash": "5e277f11f130c560695429dd5502ae77ca951eda8051618c6f0f9ffbb7b62e25",
       "domain_letter": "I",
-      "persisted_at": "2027-01-01T00:57:12.149Z"
+      "persisted_at": "2027-01-02T03:04:28.984Z"
     },
     "rule-16161": {
       "learning_id": "rule-16161",
@@ -590673,9 +590683,9 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "repository": "authelia-authelia-learnings",
       "source_version": "HEAD",
-      "content_hash": "121ce115c363b69f9ee1fdb3f55d895a1b1bf12dfadb5028dc07a8ac979bd83f",
+      "content_hash": "123308db8230b3625053be57c1f8deedf4ab4f60340d57cf07b9e93d88c1aaa9",
       "domain_letter": "I",
-      "persisted_at": "2026-12-31T17:01:36.261Z"
+      "persisted_at": "2027-01-02T03:05:15.199Z"
     },
     "rule-16162": {
       "learning_id": "rule-16162",
@@ -622941,6 +622951,97 @@
       "content_hash": "6d6e34b587d2af334dafcb7f0ca3876908483ceccfb895547eb213e698dfa9f9",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T02:32:19.599Z"
+    },
+    "learn-huggingface-pewdsiepie-ajax-9b": {
+      "learning_id": "learn-huggingface-pewdsiepie-ajax-9b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "pewdsiepie/Ajax-9B",
+      "repository": "pewdsiepie/Ajax-9B",
+      "slug": "hf-pewdsiepie-ajax-9b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/pewdsiepie/Ajax-9B",
+      "source_version": "hf-pewdsiepie-ajax-9b",
+      "content_hash": "ef3dac3e1ec60155b3b910275795db6d4056b331c6ad83d106b41cad5f71be31",
+      "dossier_path": "07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2027-01-02T03:04:08.336Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pewdsiepie-ajax-9b-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-in.md",
+      "title": "Research & Knowledge Intelligence: pewdsiepie/Ajax-9B Core Invariants",
+      "repository": "pewdsiepie/Ajax-9B",
+      "source_version": "hf-pewdsiepie-ajax-9b",
+      "content_hash": "1d00f531fa8b6f1fc1e1eea4eb62696c14d18309370beac1c37ad60bfc67e2f5",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T03:04:09.213Z"
+    },
+    "rule-17058": {
+      "learning_id": "rule-17058",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17058,
+      "title": "throw when the OpenAI-style or VoyageAI API answers with an error",
+      "source_url": "https://github.com/LLPhant/LLPhant",
+      "source_version": "18844bca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T03:04:26.532Z"
+    },
+    "rule-17059": {
+      "learning_id": "rule-17059",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17059,
+      "title": "build(deps): update axllent/mailpit docker tag to v1.35.2",
+      "source_url": "https://github.com/authelia/authelia",
+      "source_version": "f06ab3df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T03:04:27.636Z"
+    },
+    "candidate_directive-build-deps-update-axllent-mailpit-docker-tag-to-v1-35-2": {
+      "item_id": "candidate_directive-build-deps-update-axllent-mailpit-docker-tag-to-v1-35-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9S7I-build-deps-update-axllent-mailpit-docker-tag-to-v1-35-2.md",
+      "title": "build(deps): update axllent/mailpit docker tag to v1.35.2",
+      "repository": "authelia-authelia-learnings",
+      "source_version": "HEAD",
+      "content_hash": "550697b0054e46e048e3293b7e40fe006588ab2f14749bfd3975b1a67e8e5a3c",
+      "domain_letter": "L",
+      "persisted_at": "2027-01-02T03:05:14.766Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pewdsiepie-ajax-9b-learnings-research-knowledge-intelligence-hf-pewdsiepie-aj.md",
+      "title": "Research & Knowledge Intelligence: hf-pewdsiepie-ajax-9b-learnings Core Invariants",
+      "repository": "hf-pewdsiepie-ajax-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ec4053acc6f1574f79af1d0daca2c9e0cd312701e336ddd797ecc4a968b9b824",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T03:05:08.049Z"
     }
   },
   "ai-builder-brain": {

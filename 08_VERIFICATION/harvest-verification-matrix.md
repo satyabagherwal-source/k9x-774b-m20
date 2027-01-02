@@ -23516,3 +23516,8 @@
 | `CYCLE-20270102-383P` | `2027-01-02T02:32:09.157Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17056` | Yes (`3a258c55...`) |
 | `CYCLE-20270102-3FS1` | `2027-01-02T02:32:19.105Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17057` | Yes (`1986678e...`) |
 | `CYCLE-20270102-PJQM` | `2027-01-02T02:49:30.670Z` | `thinkingmachines/Inkling-2-Mini-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-base-learnings.md` | Yes (`898f9f8a...`) |
+| `CYCLE-20270102-8DAI` | `2027-01-02T03:04:08.778Z` | `pewdsiepie/Ajax-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-learnings.md` | Yes (`ef3dac3e...`) |
+| `CYCLE-20270102-8FHK` | `2027-01-02T03:04:11.624Z` | `SteelmanLabs/Dexter-1-0.8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-steelmanlabs-dexter-1-0.8b-learnings.md` | Yes (`b4c4fb61...`) |
+| `CYCLE-20270102-8RFB` | `2027-01-02T03:04:27.095Z` | `LLPhant/LLPhant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17058` | Yes (`65bd21d1...`) |
+| `CYCLE-20270102-8S7O` | `2027-01-02T03:04:28.116Z` | `authelia/authelia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17059` | Yes (`45e498f6...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T03:05:07.270Z` | `hf-pewdsiepie-ajax-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-75BFD1EC` [Domain D] | Yes (`b37640eb...`) |

@@ -3533,10 +3533,10 @@
     "repository": "LLPhant/LLPhant",
     "platform": "github",
     "sourceUrl": "https://github.com/LLPhant/LLPhant",
-    "sourceVersion": "dabc75ca",
+    "sourceVersion": "18844bca",
     "license": "MIT",
-    "contentHash": "4aa88980f9daad2f2063d6b33e7e6f787f533b69846c55d8952c1cb79492b4d6",
-    "lastHarvestedAt": "2026-12-31T16:26:20.571Z",
+    "contentHash": "65bd21d1daa01fd67cf39416b469c4123400a07f55d3b0144e4ec195ff71fe4f",
+    "lastHarvestedAt": "2027-01-02T03:04:27.102Z",
     "learningId": "learn-github-llphant-llphant"
   },
   "ant-design-pro-components": {
@@ -14785,8 +14785,8 @@
     "sourceUrl": "https://huggingface.co/SteelmanLabs/Dexter-1-0.8B",
     "sourceVersion": "hf-steelmanlabs-dexter-1-0.8b",
     "license": "Open-Source",
-    "contentHash": "5dfaa2b65ce9674cc956cbcc4df2d7c420dfb8d7cf9d5c0b1e430c6aa3c77ba2",
-    "lastHarvestedAt": "2026-12-18T18:19:30.227Z",
+    "contentHash": "b4c4fb61beea2600c0b88fc0da23f0e2650e73f78cdc35b4da9f9cd94dcb7fff",
+    "lastHarvestedAt": "2027-01-02T03:04:11.631Z",
     "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b"
   },
   "hf-facebook-grog3d": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "82982248",
+    "sourceVersion": "f06ab3df",
     "license": "Apache-2.0",
-    "contentHash": "5e92aba595592e9b1c3bb927f12c6537bcfaee509fc6bf3a5ded8d695b70da07",
-    "lastHarvestedAt": "2027-01-01T09:04:32.942Z",
+    "contentHash": "45e498f6380509555b1db17ff516ad08086ad0dd61e06a9f83f5d22847cd7ba6",
+    "lastHarvestedAt": "2027-01-02T03:04:28.124Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {
@@ -15978,5 +15978,15 @@
     "contentHash": "f37925bab78df9bd4b6529174d5e92457db9103b82e56ba44af580964977e9ef",
     "lastHarvestedAt": "2027-01-02T01:28:54.100Z",
     "learningId": "learn-huggingface-bytedance-dreamlite2"
+  },
+  "hf-pewdsiepie-ajax-9b": {
+    "repository": "pewdsiepie/Ajax-9B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/pewdsiepie/Ajax-9B",
+    "sourceVersion": "hf-pewdsiepie-ajax-9b",
+    "license": "Open-Source",
+    "contentHash": "ef3dac3e1ec60155b3b910275795db6d4056b331c6ad83d106b41cad5f71be31",
+    "lastHarvestedAt": "2027-01-02T03:04:08.785Z",
+    "learningId": "learn-huggingface-pewdsiepie-ajax-9b"
   }
 }

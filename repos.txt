@@ -6396,3 +6396,7 @@ https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI
 # --- Automatically Discovered by AI Scout Engine [2027-01-02T01:26:04.947Z] ---
 # [HUGGINGFACE-AI-MODELS] ByteDance/DreamLite2 (2010 score) - Verified Hugging Face Model: ByteDance/DreamLite2 (201 likes, 0 downloads)
 https://huggingface.co/ByteDance/DreamLite2
+
+# --- Automatically Discovered by AI Scout Engine [2027-01-02T03:04:01.784Z] ---
+# [HUGGINGFACE-AI-MODELS] pewdsiepie/Ajax-9B (2164 score) - Verified Hugging Face Model: pewdsiepie/Ajax-9B (211 likes, 54 downloads)
+https://huggingface.co/pewdsiepie/Ajax-9B

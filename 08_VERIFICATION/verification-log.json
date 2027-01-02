@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-EA2Q",
-    "timestamp": "2026-12-31T00:17:26.402Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "85b2d47c89eddebeea95bbbe99557e0c4c7f0c997e6119b6d83a1ffc7476e6c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-EJ70",
-    "timestamp": "2026-12-31T00:17:38.220Z",
-    "repository": "Mintplex-Labs/anything-llm",
-    "learningId": "learn-github-mintplex-labs-anything-llm",
-    "contentHash": "39a4ee6b7ff8faf6d4dc9634f9d1199bb5feb0fe6e31b1164554101630c9f4e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-W8F2",
-    "timestamp": "2026-12-31T00:31:24.062Z",
-    "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-    "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-    "contentHash": "d4f9d736ca2d8ce9065ee6332635dbca1be3cfaa40eb6046bdc7965d7ac32d93",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-WGNB",
-    "timestamp": "2026-12-31T00:31:34.727Z",
-    "repository": "openkruise/kruise",
-    "learningId": "learn-github-openkruise-kruise",
-    "contentHash": "756c92ebf9af33a581b36e5fbbb40cb6a9c00227aa73b330f9f1c78370fae6f7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-WKS3",
     "timestamp": "2026-12-31T00:31:40.083Z",
     "repository": "meilisearch/meilisearch",
@@ -7492,6 +7432,66 @@
     "contentHash": "898f9f8acc02f738884652c5ae6ee6c033dda3f2617694717c3b2c0691823383",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-8DAI",
+    "timestamp": "2027-01-02T03:04:08.778Z",
+    "repository": "pewdsiepie/Ajax-9B",
+    "learningId": "learn-huggingface-pewdsiepie-ajax-9b",
+    "contentHash": "ef3dac3e1ec60155b3b910275795db6d4056b331c6ad83d106b41cad5f71be31",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-8FHK",
+    "timestamp": "2027-01-02T03:04:11.624Z",
+    "repository": "SteelmanLabs/Dexter-1-0.8B",
+    "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
+    "contentHash": "b4c4fb61beea2600c0b88fc0da23f0e2650e73f78cdc35b4da9f9cd94dcb7fff",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-8RFB",
+    "timestamp": "2027-01-02T03:04:27.095Z",
+    "repository": "LLPhant/LLPhant",
+    "learningId": "learn-github-llphant-llphant",
+    "contentHash": "65bd21d1daa01fd67cf39416b469c4123400a07f55d3b0144e4ec195ff71fe4f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-8S7O",
+    "timestamp": "2027-01-02T03:04:28.116Z",
+    "repository": "authelia/authelia",
+    "learningId": "learn-github-authelia-authelia",
+    "contentHash": "45e498f6380509555b1db17ff516ad08086ad0dd61e06a9f83f5d22847cd7ba6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

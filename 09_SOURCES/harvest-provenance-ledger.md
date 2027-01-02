@@ -23549,3 +23549,8 @@ Every entry in this ledger must capture:
 | `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `2e086af1` | Multi-dimensional audit evidence | 2027-01-02T02:32:09.167Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `aa20a66b` | Multi-dimensional audit evidence | 2027-01-02T02:32:19.114Z |
 | `learn-huggingface-thinkingmachines-inkling-2-mini-base` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base` | `hf-thinkin` | Multi-dimensional audit evidence | 2027-01-02T02:49:30.677Z |
+| `learn-huggingface-pewdsiepie-ajax-9b` | `https://huggingface.co/pewdsiepie/Ajax-9B` | `hf-pewdsie` | Multi-dimensional audit evidence | 2027-01-02T03:04:08.785Z |
+| `learn-huggingface-steelmanlabs-dexter-1-0-8b` | `https://huggingface.co/SteelmanLabs/Dexter-1-0.8B` | `hf-steelma` | Multi-dimensional audit evidence | 2027-01-02T03:04:11.631Z |
+| `learn-github-llphant-llphant` | `https://github.com/LLPhant/LLPhant` | `18844bca` | Multi-dimensional audit evidence | 2027-01-02T03:04:27.102Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `f06ab3df` | Multi-dimensional audit evidence | 2027-01-02T03:04:28.124Z |
+| `learn-dom-d-75bfd1ec` | `project://hf-pewdsiepie-ajax-9b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-pewdsiepie-ajax-9b-learnings.md` | 2027-01-02T03:05:07.270Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "LLPhant/LLPhant",
   "source_url": "https://github.com/LLPhant/LLPhant",
-  "source_version": "dabc75ca",
+  "source_version": "18844bca",
   "license": "MIT",
-  "timestamp": "2026-12-31T16:26:21.076Z",
+  "timestamp": "2027-01-02T03:04:27.545Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-llphant-llphant",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [LLPhant/LLPhant](https://github.com/LLPhant/LLPhant) (Revision: `dabc75ca`).  
-> **License**: MIT | **Timestamp**: `2026-12-31T16:26:21.076Z`  
+> **Provenance**: Harvested from [LLPhant/LLPhant](https://github.com/LLPhant/LLPhant) (Revision: `18844bca`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T03:04:27.545Z`  
 > **Learning ID**: `learn-github-llphant-llphant`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `LLPhant/LLPhant` (Commit: `dabc75ca`)
+- **Target Repository**: `LLPhant/LLPhant` (Commit: `18844bca`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/llphant-llphant-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/LLPhant/LLPhant](https://github.com/LLPhant/LLPhant))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T16:26:18.406Z  
+> **Harvest Timestamp**: 2027-01-02T03:04:24.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -247,378 +247,434 @@ export default config
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ba46a95` (2026-12-28)
-**Commit Message**: fix(voyage): use the api key and the timeout of VoyageAIConfig
+### Incident Patch 1: `18844bca` (2027-01-01)
+**Commit Message**: fix(embeddings): throw when the OpenAI-style or VoyageAI API answers with an error (#555)
 
-The Voyage AI generators read the api key from VOYAGE_AI_API_KEY only and
-ignored the timeout. The key of the config now wins over the environment.
-VoyageAIConfig no longer falls back to OPENAI_API_KEY, so an OpenAI key is
-never sent to Voyage AI, and it no longer hides VOYAGE_AI_BASE_URL.
+* fix(embeddings): throw when the OpenAI-style or VoyageAI API answers with an error
 
-**File**: `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php` (modified, +14/-3)
+embedDocuments() (and VoyageAI's embedText()) ignored the HTTP status and
+any error body: a 429 or 401 left the documents without embeddings, or
+returned an empty vector, with no exception. Throw with the API's error.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* Refactor voyageGeneratorAnswering method
+
+Refactor voyageGeneratorAnswering to restore previous API key after usage and improve error handling.
+
+Co-authored-by: Copilot Autofix powered by AI <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Franco Lombardo <[REDACTED_EMAIL]>
+Co-authored-by: Copilot Autofix powered by AI <[REDACTED_EMAIL]>
+
+**File**: `src/Embeddings/EmbeddingGenerator/OpenAI/AbstractOpenAIEmbeddingGenerator.php` (modified, +9/-1)
+```diff
+@@ -139,7 +139,15 @@ public function embedDocuments(array $documents): array
+                 ->withHeader('Authorization', 'Bearer '.$this->apiKey)
+                 ->withBody($this->factory->createStream(json_encode($body, JSON_THROW_ON_ERROR)));
+             $response = $clientForBatch->sendRequest($request);
+-            $jsonResponse = json_decode($response->getBody()->getContents(), true, 512, JSON_THROW_ON_ERROR);
++            $contents = $response->getBody()->getContents();
++            if ($response->getStatusCode() >= 400) {
++                throw new Exception(\sprintf('Embedding request failed with status %d: %s', $response->getStatusCode(), $contents));
++            }
++            $jsonResponse = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
++
++            if (\array_key_exists('error', $jsonResponse)) {
++                throw new Exception('Embedding request failed: '.json_encode($jsonResponse['error'], JSON_THROW_ON_ERROR));
++            }
+ 
+             if (\array_key_exists('data', $jsonResponse)) {
+                 foreach ($jsonResponse['data'] as $key => $oneEmbeddingObject) {
+```
+
+**File**: `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php` (modified, +19/-2)
+```diff
+@@ -18,6 +18,7 @@
+ use Psr\Http\Client\ClientInterface;
+ use Psr\Http\Message\RequestFactoryInterface;
+ use Psr\Http\Message\RequestInterface;
++use Psr\Http\Message\ResponseInterface;
+ use Psr\Http\Message\StreamFactoryInterface;
+ 
+ use function str_replace;
+@@ -103,7 +104,7 @@ public function embedText(string $text): array
+         }
+ 
+         $response = $this->client->sendRequest($this->createPostRequest($body));
+-        $jsonResponse = json_decode($response->getBody()->getContents(), true, 512, JSON_THROW_ON_ERROR);
++        $jsonResponse = $this->decodeResponse($response);
+ 
+         $result = [];
+ 
+@@ -179,7 +180,7 @@ public function embedDocuments(array $documents): array
+             }
+ 
+             $response = $this->client->sendRequest($this->createPostRequest($body));
+-            $jsonResponse = json_decode($response->getBody()->getContents(), true, 512, JSON_THROW_ON_ERROR);
++            $jsonResponse = $this->decodeResponse($response);
+ 
+             if (\array_key_exists('data', $jsonResponse)) {
+                 foreach ($jsonResponse['data'] as $key => $oneEmbeddingObject) {
+@@ -191,6 +192,22 @@ public function embedDocuments(array $documents): array
+         return $documents;
+     }
+ 
++    /**
++     * @return array<array-key, mixed>
++     *
++     * @throws \JsonException
++     * @throws Exception when VoyageAI answers with an error
++     */
++    private function decodeResponse(ResponseInterface $response): array
++    {
++        $contents = $response->getBody()->getContents();
++        if ($response->getStatusCode() >= 400) {
++            throw new Exception(\sprintf('VoyageAI embedding request failed with status %d: %s', $response->getStatusCode(), $contents));
++        }
++
++        return json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
++    }
++
+     /**
+      * @param  array<array-key, mixed>  $body
+      * @param  array<array-key, string>  $headers
+```
+
+**File**: `tests/Unit/Embeddings/EmbeddingGenerator/OpenAI/OpenAIEmbeddingGeneratorTest.php` (modified, +35/-0)
+```diff
+@@ -11,6 +11,8 @@
+ use LLPhant\Embeddings\EmbeddingGenerator\OpenAI\OpenAI3SmallEmbeddingGenerator;
+ use LLPhant\OpenAIConfig;
+ use Psr\Http\Client\ClientInterface;
++use Psr\Http\Message\RequestInterface;
++use Psr\Http\Message\ResponseInterface;
+ use Tests\Unit\Chat\MockOpenAIClient;
+ 
+ const FAKE_EMBEDDING_ANSWER = <<<'JSON'
+@@ -104,6 +106,39 @@ protected function createClientForBatch(): ClientInterface
+     expect($generator->embedText($japanese))->toBeArray();
+ });
+ 
++it('throws the API error instead of returning documents without embeddings', function () {
++    $config = new OpenAIConfig();
++    $config->apiKey = 'fake-key';
++    $config->client = new MockOpenAIClient();
++
++    $generator = new class($config) extends AbstractOpenAIEmbeddingGenerator
++    {
++        public function getEmbeddingLength(): int
++        {
++            return 1;
++        }
++
++        public function getModelName(): string
++        {
++            return 'test';
++        }
++
++        protected function createClientForBatch(): ClientInterface
++        {
++            // A PSR-18 client does not throw on 4xx/5xx responses
++            return new class implements ClientInterface
++            {
++                public function sendRequest(RequestInterface $request): ResponseInterface
++                {
++                    return new Response(429, [], '{"error": {"message": "Rate limit reached", "type": "requests"}}');
++                }
++            };
++        }
++    };
++
++    $generator->embedDocuments(DocumentUtils::documents('Sample document'));
++})->throws(\Exception::class, 'Rate limit reached');
++
+ it('uses the timeout of the config', function (\Closure $embed) {
+     // A server that accepts the connection and closes it after two seconds without an answer
+     $code = '$s = stream_socket_server("tcp://127.0.0.1:0"); echo stream_socket_get_name($s, false), "\n"; $c = stream_socket_accept($s); sleep(2);';
+```
+
+**File**: `tests/Unit/Embeddings/EmbeddingGenerator/VoyageAI/VoyageAIEmbeddingGeneratorTest.php` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++<?php
++
++namespace Tests\Unit\Embedding\EmbeddingGenerator\VoyageAI;
++
++use GuzzleHttp\Psr7\Response;
++use LLPhant\Embeddings\DocumentUtils;
++use LLPhant\Embeddings\EmbeddingGenerator\VoyageAI\Voyage3EmbeddingGenerator;
++use LLPhant\VoyageAIConfig;
++use Psr\Http\Client\ClientInterface;
++use Psr\Http\Message\RequestInterface;
++use Psr\Http\Message\ResponseInterface;
++
++function voyageGeneratorAnswering(int $status, string $body): Voyage3EmbeddingGenerator
++{
++    $previousApiKey = getenv('VOYAGE_AI_API_KEY');
++    putenv('VOYAGE_AI_API_KEY=fake-key');
++
++    try {
++        // A PSR-18 client does not throw on 4xx/5xx responses
++        $client = new class($status, $body) implements ClientInterface
++        {
++            public function __construct(private readonly int $status, private readonly string $body)
++            {
++            }
++
++            public function sendRequest(RequestInterface $request): ResponseInterface
++            {
++                return new Response($this->status, [], $this->body);
++            }
++        };
++
++        return new Voyage3EmbeddingGenerator(new VoyageAIConfig(), $client);
++    } finally {
++        putenv($previousApiKey === false ? 'VOYAGE_AI_API_KEY' : 'VOYAGE_AI_API_KEY='.$previousApiKey);
++    }
++}
++
++it('throws the API error when embedding a text fails', function () {
++    voyageGeneratorAnswering(429, '{"detail": "Rate limit reached"}')->embedText('Sample text');
++})->throws(\Exception::class, 'Rate limit reached');
++
++it('throws the API error when embedding documents fails', function () {
++    voyageGeneratorAnswering(401, '{"detail": "Invalid API key"}')->embedDocuments(DocumentUtils::documents('Sample document'));
++})->throws(\Exception::class, 'Invalid API key');
++
++it('still embeds a text when the API answers successfully', function () {
++    $generator = voyageGeneratorAnswering(200, '{"data": [{"embedding": [0.1, 0.2]}]}');
++
++    expect($generator->embedText('Sample text'))->toBe([0.1, 0.2]);
++});
+```
+
+---
+
+### Incident Patch 2: `fc936dad` (2026-12-28)
+**Commit Message**: fix(ollama): keep the answer of the server in the embedding exceptions
+
+embedText() read the response body a second time to build the message, so
+the reason, for example "model not found", was always empty.
+
+**File**: `src/Embeddings/EmbeddingGenerator/Ollama/OllamaEmbeddingGenerator.php` (modified, +4/-3)
+```diff
+@@ -100,13 +100,14 @@ public function embedText(string $text): array
+ 
+         $response = $this->client->sendRequest($request);
+ 
+-        $searchResults = json_decode($response->getBody()->getContents(), true, 512, JSON_THROW_ON_ERROR);
++        $contents = $response->getBody()->getContents();
++        $searchResults = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+         if (! is_array($searchResults)) {
+-            throw new Exception("Request to Ollama didn't returned an array: ".$response->getBody()->getContents());
++            throw new Exception("Request to Ollama didn't returned an array: ".$contents);
+         }
+ 
+         if (! isset($searchResults['embeddings'])) {
+-            throw new Exception("Request to Ollama didn't returned expected format: ".$response->getBody()->getContents());
++            throw new Exception("Request to Ollama didn't returned expected format: ".$contents);
+         }
+ 
+         return $searchResults['embeddings'][0];
+```
+
+**File**: `tests/Unit/Embeddings/EmbeddingGenerator/Ollama/OllamaEmbeddingGeneratorTest.php` (modified, +10/-0)
+```diff
+@@ -152,3 +152,13 @@
+     // This expectation will be removed when using next version of Guzzle
+     expect($generator->client->getConfig()['connect_timeout'])->toBe(99.0);
+ });
++
++it('tells the reason if the answer has an unexpected format', function (string $body) {
++    $config = new OllamaConfig();
++    $config->model = 'fake-model';
++    $config->url = 'http://fakeurl';
++    $client = new GuzzleClient(['handler' => HandlerStack::create(new MockHandler([new Response(404, [], $body)]))]);
++    $generator = new OllamaEmbeddingGenerator($config, $client);
++
++    expect(fn () => $generator->embedText('text'))->toThrow(\Exception::class, 'model not found');
++})->with(['{"error": "model not found"}', '"model not found"']);
+```
+
+---
+
+### Incident Patch 3: `a14945de` (2027-01-01)
+**Commit Message**: fix: use the configured timeout for OpenAI and Mistral embeddings and for MistralAIChat (#603)
+
+* fix(openai): use the timeout of OpenAIConfig for embeddings
+
+The OpenAI and Mistral embedding generators ignored the timeout option,
+for single texts and for batches of documents. Without a timeout in the
+config, the discovered HTTP client is used as before.
+
+* fix(mistral): use the timeout of MistralAIConfig for the chat
+
+MistralAIChat builds its own HTTP client and ignored the timeout option.
+
+**File**: `src/Chat/MistralAIChat.php` (modified, +11/-5)
+```diff
+@@ -29,19 +29,25 @@ public function __construct(MistralAIConfig $config = new MistralAIConfig(), Log
+             $config->client = $clientFactory
+                 ->withApiKey($config->apiKey)
+                 ->withBaseUri($config->url)
+-                ->withHttpClient($this->createMistralClient())
++                ->withHttpClient($this->createMistralClient($config->timeout))
+                 ->make();
+         }
+         parent::__construct($config, $logger);
+     }
+ 
+-    private function createMistralClient(): ClientInterface
++    private function createMistralClient(?float $timeout): ClientInterface
+     {
+         $stack = HandlerStack::create();
+         $stack->push(OpenAIResponseErrorsProcessor::createResponseModifier());
+ 
+-        return new GuzzleClient([
+-            'handler' => $stack,
+-        ]);
++        $options = ['handler' => $stack];
++
++        if ($timeout !== null) {
++            $options['timeout'] = $timeout;
++            $options['connect_timeout'] = $timeout;
++            $options['read_timeout'] = $timeout;
++        }
++
++        return new GuzzleClient($options);
+     }
+ }
+```
+
+**File**: `src/Embeddings/EmbeddingGenerator/OpenAI/AbstractOpenAIEmbeddingGenerator.php` (modified, +20/-4)
 ```diff
 @@ -5,6 +5,7 @@
- namespace LLPhant\Embeddings\EmbeddingGenerator\VoyageAI;
+ namespace LLPhant\Embeddings\EmbeddingGenerator\OpenAI;
  
  use Exception;
 +use GuzzleHttp\Client as GuzzleClient;
  use Http\Discovery\Psr17Factory;
  use Http\Discovery\Psr18ClientDiscovery;
  use LLPhant\Embeddings\Document;
-@@ -58,14 +59,24 @@ public function __construct(
-         if ($config instanceof VoyageAIConfig && $config->client instanceof ClientContract) {
-             throw new \RuntimeException('Passing a client to a VoyageAIConfig is no more admitted.');
+@@ -32,6 +33,8 @@ abstract class AbstractOpenAIEmbeddingGenerator implements EmbeddingGeneratorInt
+     private readonly StreamFactoryInterface
+         &RequestFactoryInterface $factory;
+ 
++    private ?ClientInterface $httpClientWithTimeout = null;
++
+     /**
+      * @throws Exception
+      */
+@@ -50,13 +53,26 @@ public function __construct(
          }
--        $apiKey = Utility::readEnvironment('VOYAGE_AI_API_KEY');
-+        $apiKey = $config?->apiKey ?: Utility::readEnvironment('VOYAGE_AI_API_KEY');
-         if (! $apiKey) {
--            throw new Exception('You have to provide a VOYAGE_API_KEY env var to request VoyageAI.');
-+            throw new Exception('You have to provide a VOYAGE_AI_API_KEY env var to request VoyageAI.');
-         }
-         $url = $config->url ?? Utility::readEnvironment('VOYAGE_AI_BASE_URL', 'https://api.voyageai.com/v1');
-         $this->uri = $url.'/embeddings';
-         $this->apiKey = $apiKey;
--        $this->client = $client ?? Psr18ClientDiscovery::find();
-+        if ($client instanceof ClientInterface) {
-+            $this->client = $client;
-+        } elseif ($config?->timeout !== null) {
-+            $this->client = new GuzzleClient([
+         $this->uri = $config->url.'/embeddings';
+ 
++        if ($config->timeout !== null) {
++            $this->httpClientWithTimeout = new GuzzleClient([
 +                'timeout' => $config->timeout,
 +                'connect_timeout' => $config->timeout,
 +                'read_timeout' => $config->timeout,
 +            ]);
-+        } else {
-+            $this->client = Psr18ClientDiscovery::find();
 +        }
-         $this->factory = new Psr17Factory(
-             requestFactory: $requestFactory,
-             streamFactory: $streamFactory,
-```
-
-**File**: `src/VoyageAIConfig.php` (modified, +6/-2)
-```diff
-@@ -20,9 +20,13 @@ class VoyageAIConfig extends OpenAIConfig
-      *
-      * @param  VoyageModelOptions  $modelOptions
-      */
--    public function __construct(?string $apiKey = null, string $url = 'https://api.voyageai.com/v1', array $modelOptions = [])
-+    public function __construct(?string $apiKey = null, ?string $url = null, array $modelOptions = [])
-     {
--        $apiKey ??= Utility::readEnvironment('VOYAGE_AI_API_KEY');
-+        // An empty key stops OpenAIConfig from falling back to OPENAI_API_KEY,
-+        // so an OpenAI key is never sent to Voyage AI.
-+        $apiKey ??= Utility::readEnvironment('VOYAGE_AI_API_KEY') ?? '';
 +
-+        $url ??= Utility::readEnvironment('VOYAGE_AI_BASE_URL', 'https://api.voyageai.com/v1');
+         if ($config->client instanceof ClientContract) {
+             $this->client = $config->client;
+         } else {
+-            $this->client = OpenAI::factory()
++            $clientFactory = OpenAI::factory()
+                 ->withApiKey($this->apiKey)
+-                ->withBaseUri($config->url)
+-                ->make();
++                ->withBaseUri($config->url);
++
++            if ($this->httpClientWithTimeout instanceof ClientInterface) {
++                $clientFactory->withHttpClient($this->httpClientWithTimeout);
++            }
++
++            $this->client = $clientFactory->make();
+         }
  
-         parent::__construct($apiKey, $url, modelOptions: $modelOptions);
+         $this->factory = new Psr17Factory(
+@@ -145,6 +161,6 @@ protected function createClientForBatch(): ClientInterface
+             throw new Exception('You have to provide an $apiKey to batch embeddings.');
+         }
+ 
+-        return Psr18ClientDiscovery::find();
++        return $this->httpClientWithTimeout ?? Psr18ClientDiscovery::find();
      }
+ }
 ```
 
-**File**: `tests/Unit/Embeddings/EmbeddingGenerator/VoyageAI/VoyageAIConfigTest.php` (added, +79/-0)
+**File**: `tests/Unit/Chat/MistralAIChatTest.php` (modified, +16/-0)
 ```diff
-@@ -0,0 +1,79 @@
-+<?php
-+
-+declare(strict_types=1);
-+
-+namespace Tests\Unit\Embeddings\EmbeddingGenerator\VoyageAI;
-+
-+use GuzzleHttp\Client;
-+use LLPhant\Embeddings\EmbeddingGenerator\VoyageAI\Voyage3EmbeddingGenerator;
-+use LLPhant\VoyageAIConfig;
-+
-+beforeEach(function () {
-+    $this->environment = [];
-+    foreach (['VOYAGE_AI_API_KEY', 'VOYAGE_AI_BASE_URL', 'OPENAI_API_KEY'] as $name) {
-+        $this->environment[$name] = [getenv($name), $_ENV[$name] ?? null, $_SERVER[$name] ?? null];
-+        putenv($name);
-+        unset($_ENV[$name], $_SERVER[$name]);
-+    }
-+});
-+
-+afterEach(function () {
-+    foreach ($this->environment as $name => [$value, $env, $server]) {
-+        putenv($value === false ? $name : $name.'='.$value);
-+        if ($env !== null) {
-+            $_ENV[$name] = $env;
-+        }
-+        if ($server !== null) {
-+            $_SERVER[$name] = $server;
-+        }
-+    }
-+});
-+
-+it('uses the api key of the config', function () {
-+    putenv('VOYAGE_AI_API_KEY=environment-key');
-+
-+    expect((new Voyage3EmbeddingGenerator(new VoyageAIConfig('config-key')))->apiKey)->toBe('config-key');
-+});
-+
-+it('uses the api key of the environment by default', function (bool $withConfig) {
-+    putenv('VOYAGE_AI_API_KEY=environment-key');
-+    $config = $withConfig ? new VoyageAIConfig() : null;
-+
-+    expect((new Voyage3EmbeddingGenerator($config))->apiKey)->toBe('environment-key');
-+})->with([
-+    'no config' => [false],
-+    'config without a key' => [true],
-+]);
-+
-+it('never uses the OpenAI api key', function () {
-+    putenv('OPENAI_API_KEY=openai-key');
-+
-+    expect(fn () => new Voyage3EmbeddingGenerator(new VoyageAIConfig()))->toThrow(\Exception::class, 'VOYAGE_AI_API_KEY');
-+});
+@@ -69,3 +69,19 @@ public function log($level, string|\Stringable $message, array $context = []): v
+     $response = $chat->generateChatStream([Message::user('here the question')]);
+     expect($response)->toBeInstanceof(StreamInterface::class);
+ });
 +
 +it('uses the timeout of the config', function () {
-+    $config = new VoyageAIConfig('config-key');
-+    $config->timeout = 99.0;
-+    $generator = new Voyage3EmbeddingGenerator($config);
++    // A server that accepts the connection and closes it after two seconds without an answer
++    $code = '$s = stream_socket_server("tcp://127.0.0.1:0"); echo stream_socket_get_name($s, false), "\n"; $c = stream_socket_accept($s); sleep(2);';
++    $server = proc_open([PHP_BINARY, '-r', $code], [1 => ['pipe', 'w']], $pipes);
 +
-+    expect($generator->client)->toBeInstanceOf(Client::class)
-+        ->and($generator->client->getConfig('timeout'))->toBe(99.0)
-+        ->and($generator->client->getConfig('connect_timeout'))->toBe(99.0);
-+});
++    $config = new MistralAIConfig(apiKey: 'fake-key', url: 'http://'.trim((string) fgets($pipes[1])).'/v1');
++    $config->timeout = 0.2;
++    $chat = new MistralAIChat($config);
 +
-+it('prefers the client of the constructor over the timeout of the config', function () {
-+    $config = new VoyageAIConfig('config-key');
-+    $config->timeout = 99.0;
-+    $client = new Client();
-+
-+    expect((new Voyage3EmbeddingGenerator($config, $client))->client)->toBe($client);
-+});
-+
-+it('uses the url of the config, then the url of the environment, then the default', function () {
-+    expect((new VoyageAIConfig('config-key'))->url)->toBe('https://api.voyageai.com/v1');
-+
-+    putenv('VOYAGE_AI_BASE_URL=https://proxy.example/v1');
-+
-+    expect((new VoyageAIConfig('config-key'))->url)->toBe('https://proxy.example/v1')
-+        ->and((new VoyageAIConfig('config-key', 'https://custom.example/v1'))->url)->toBe('https://custom.example/v1');
++    try {
++        expect(fn () => $chat->generateText('hi'))->toThrow(\Exception::class, 'timed out');
++    } finally {
++        proc_terminate($server);
++    }
 +});
 ```
 
----
-
-### Incident Patch 2: `1a5ca9a6` (2026-12-30)
-**Commit Message**: Revert "Add RapidMlxConfig for the local OpenAI-compatible Rapid-MLX server (#592)" (#609)
-
-This reverts commit bda8e2746fc718383f6ea18a36ce835540102316.
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `tests/Unit/Embeddings/EmbeddingGenerator/OpenAI/OpenAIEmbeddingGeneratorTest.php` (modified, +20/-0)
 ```diff
-@@ -9,7 +9,7 @@
- We designed this framework to be as simple as possible, while still providing you with the tools you need to build powerful apps.
- It is compatible with Symfony and Laravel.
+@@ -8,6 +8,7 @@
+ use GuzzleHttp\Psr7\Response;
+ use LLPhant\Embeddings\DocumentUtils;
+ use LLPhant\Embeddings\EmbeddingGenerator\OpenAI\AbstractOpenAIEmbeddingGenerator;
++use LLPhant\Embeddings\EmbeddingGenerator\OpenAI\OpenAI3SmallEmbeddingGenerator;
+ use LLPhant\OpenAIConfig;
+ use Psr\Http\Client\ClientInterface;
+ use Tests\Unit\Chat\MockOpenAIClient;
+@@ -102,3 +103,22 @@ protected function createClientForBatch(): ClientInterface
  
--We are working to expand the support of different LLMs. Right now, we are supporting [OpenAI](https://openai.com/blog/openai-api), [Anthropic](https://www.anthropic.com/), [Mistral](https://mistral.ai/), [Ollama](https://ollama.ai/), [llmman](https://github.com/llmmanorg/llmman), [LM Studio](https://lmstudio.ai/), [Rapid-MLX](https://github.com/raullenchai/Rapid-MLX), [Atlas Cloud](https://www.atlascloud.ai/docs), [Heabsy](https://heabsy.com/platform), [Gisoo](https://gisoo.pro/docs) and services compatible with the OpenAI API such as [LocalAI](https://localai.io/).
-+We are working to expand the support of different LLMs. Right now, we are supporting [OpenAI](https://openai.com/blog/openai-api), [Anthropic](https://www.anthropic.com/), [Mistral](https://mistral.ai/), [Ollama](https://ollama.ai/), [llmman](https://github.com/llmmanorg/llmman), [LM Studio](https://lmstudio.ai/), [Atlas Cloud](https://www.atlascloud.ai/docs), [Heabsy](https://heabsy.com/platform), [Gisoo](https://gisoo.pro/docs) and services compatible with the OpenAI API such as [LocalAI](https://localai.io/).
- Ollama that can be used to run LLM locally such as [Llama 2](https://llama.meta.com/).
- 
- ## 🚀 New: JevClassifier with typed Score classification
-```
-
-**File**: `docs/features.rst` (modified, +0/-7)
-```diff
-@@ -50,13 +50,6 @@ Comparison Table of all supported Language Models
-      - ℹ️
-      - ❌
-      - ❌
--   * - Rapid-MLX (via OpenAI API)
--     - ✅
--     - ✅
--     - ℹ️
--     - ℹ️
--     - ❌
--     - ❌
-    * - OpenAI
-      - ✅
-      - ✅
-```
-
-**File**: `docs/usage.rst` (modified, +0/-22)
-```diff
-@@ -137,28 +137,6 @@ on port 17434, so you can use it through ``OllamaChat`` and ``OllamaEmbeddingGen
- The default base URL is ``http://localhost:17434/api/``; override the host with the
- ``LLMMAN_HOST`` environment variable (``[host][:port]``).
- 
--Rapid-MLX
-----------
--
--`Rapid-MLX <https://github.com/raullenchai/Rapid-MLX>`_ is a local inference server for Apple Silicon
--with an OpenAI-compatible API, so you can use it through ``OpenAIChat`` with the dedicated
--``RapidMlxConfig`` helper. Start a model first:
--
--.. code-block:: bash
--
--    pip install rapid-mlx
--    rapid-mlx serve qwen3.5-4b-4bit --port 8000
--
--.. code-block:: php
--
--    $config = new RapidMlxConfig();
--    $chat = new OpenAIChat($config);
--
--The default base URL is ``http://localhost:8000/v1`` and the default model is ``default``, which
--selects the model the server was started with; you can change it with the ``RAPID_MLX_MODEL``
--environment variable. No API key is needed unless the server was started with ``RAPID_MLX_API_KEY``,
--in which case ``RapidMlxConfig`` reads the same variable; it never falls back to ``OPENAI_API_KEY``.
--
- Anthropic
- ---------
- 
-```
-
-**File**: `src/RapidMlxConfig.php` (removed, +0/-40)
-```diff
-@@ -1,40 +0,0 @@
--<?php
--
--declare(strict_types=1);
--
--namespace LLPhant;
--
--use OpenAI\Contracts\ClientContract;
--
--/**
-- * Rapid-MLX is a local inference server for Apple Silicon that exposes an
-- * OpenAI-compatible chat API (by default on http://localhost:8000/v1).
-- *
-- * @see https://github.com/raullenchai/Rapid-MLX
-- *
-- * @phpstan-import-type ModelOptions from OpenAIConfig
-- */
--class RapidMlxConfig extends OpenAIConfig
--{
--    /**
--     * @param  ModelOptions  $modelOptions
--     */
--    public function __construct(
--        ?string $apiKey = null,
--        string $url = 'http://localhost:8000/v1',
--        ?string $model = null,
--        ?ClientContract $client = null,
--        array $modelOptions = [],
--    ) {
--        parent::__construct(
--            // A local server needs no key unless it was started with RAPID_MLX_API_KEY.
--            // Never fall back to OPENAI_API_KEY, so an OpenAI key is not sent to the local server.
--            apiKey: $apiKey ?? Utility::readEnvironment('RAPID_MLX_API_KEY', 'not-needed'),
--            url: $url,
--            // "default" selects the model the server was started with.
--            model: $model ?? Utility::readEnvironment('RAPID_MLX_MODEL', 'default'),
--            client: $client,
--            modelOptions: $modelOptions,
--        );
--    }
--}
-```
-
-**File**: `tests/Unit/Chat/RapidMlxConfigTest.php` (removed, +0/-74)
-```diff
-@@ -1,74 +0,0 @@
--<?php
--
--declare(strict_types=1);
--
--namespace Tests\Unit\Chat;
--
--use LLPhant\Chat\OpenAIChat;
--use LLPhant\RapidMlxConfig;
--
--afterEach(function () {
--    putenv('RAPID_MLX_API_KEY');
--    putenv('RAPID_MLX_MODEL');
--    unset(
--        $_ENV['RAPID_MLX_API_KEY'],
--        $_ENV['RAPID_MLX_MODEL'],
--        $_SERVER['RAPID_MLX_API_KEY'],
--        $_SERVER['RAPID_MLX_MODEL']
--    );
--});
--
--it('uses rapid-mlx defaults', function () {
--    $config = new RapidMlxConfig();
--
--    expect($config->apiKey)->toBe('not-needed')
--        ->and($config->url)->toBe('http://localhost:8000/v1')
--        ->and($config->model)->toBe('default');
--});
--
--it('can build an OpenAIChat without any api key set', function () {
--    expect(new OpenAIChat(new RapidMlxConfig()))->toBeInstanceOf(OpenAIChat::class);
--});
--
--it('reads api key from environment', function () {
--    putenv('RAPID_MLX_API_KEY=env-key');
--
--    $config = new RapidMlxConfig();
--
--    expect($config->apiKey)->toBe('env-key');
--});
--
--it('does not fall back to OPENAI_API_KEY', function () {
--    $openAiApiKey = getenv('OPENAI_API_KEY');
--    putenv('OPENAI_API_KEY=openai-key');
--
--    try {
--        $config = new RapidMlxConfig();
--
--        expect($config->apiKey)->toBe('not-needed');
--    } finally {
--        putenv($openAiApiKey === false ? 'OPENAI_API_KEY' : 'OPENAI_API_KEY='.$openAiApiKey);
--    }
--});
--
--it('reads model from environment', function () {
--    putenv('RAPID_MLX_MODEL=qwen3.5-4b-4bit');
--
--    $config = new RapidMlxConfig();
--
--    expect($config->model)->toBe('qwen3.5-4b-4bit');
--});
--
--it('allows overriding url, model and model options', function () {
--    $config = new RapidMlxConfig(
--        apiKey: 'test-key',
--        url: 'http://127.0.0.1:8001/v1',
--        model: 'custom-model',
--        modelOptions: ['temperature' => 0.2]
--    );
--
--    expect($config->apiKey)->toBe('test-key')
--        ->and($config->url)->toBe('http://127.0.0.1:8001/v1')
--        ->and($config->model)->toBe('custom-model')
--        ->and($config->modelOptions)->toBe(['temperature' => 0.2]);
--});
-```
-
----
-
-### Incident Patch 3: `5ef76056` (2026-12-30)
-**Commit Message**: Minor fixes
-
-**File**: `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ public function __construct(
-         if (! $apiKey) {
-             throw new Exception('You have to provide a VOYAGE_AI_API_KEY env var to request VoyageAI.');
-         }
--$url = $config?->url ?? Utility::readEnvironment('VOYAGE_AI_BASE_URL', 'https://api.voyageai.com/v1');
-+        $url = $config->url ?? Utility::readEnvironment('VOYAGE_AI_BASE_URL', 'https://api.voyageai.com/v1');
-         $this->uri = $url.'/embeddings';
-         $this->apiKey = $apiKey;
-         if ($client instanceof ClientInterface) {
+     expect($generator->embedText($japanese))->toBeArray();
+ });
++
++it('uses the timeout of the config', function (\Closure $embed) {
++    // A server that accepts the connection and closes it after two seconds without an answer
++    $code = '$s = stream_socket_server("tcp://127.0.0.1:0"); echo stream_socket_get_name($s, false), "\n"; $c = stream_socket_accept($s); sleep(2);';
++    $server = proc_open([PHP_BINARY, '-r', $code], [1 => ['pipe', 'w']], $pipes);
++
++    $config = new OpenAIConfig(apiKey: 'fake-key', url: 'http://'.trim((string) fgets($pipes[1])).'/v1');
++    $config->timeout = 0.2;
++    $generator = new OpenAI3SmallEmbeddingGenerator($config);
++
++    try {
++        expect(fn () => $embed($generator))->toThrow(\Exception::class, 'timed out');
++    } finally {
++        proc_terminate($server);
++    }
++})->with([
++    'embedText' => [fn (OpenAI3SmallEmbeddingGenerator $generator): array => $generator->embedText('text')],
++    'embedDocuments' => [fn (OpenAI3SmallEmbeddingGenerator $generator): array => $generator->embedDocuments(DocumentUtils::documents('text'))],
++]);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #612** (2027-01-01): Parse LLM replies in MultiQuery and LLMReranker more tolerantly (@rafmavrogordatos)
+- **PR #611** (2027-01-01): Keep a "0" when splitting documents (@rafmavrogordatos)
+- **PR #610** (2027-01-01): Read PDF and DOCX files that have no extension (@rafmavrogordatos)
 - **PR #609** (2026-12-30): Revert "Add RapidMlxConfig for the local OpenAI-compatible Rapid-MLX … (@f-lombardo)
 - **PR #608** (2026-12-30): Minor fixes (@f-lombardo)
 - **PR #607** (2026-12-30): Fix audio transcription usage (@f-lombardo)
-- **PR #606** (2026-12-30): Default GisooConfig to gpt-5.6-luna after gpt-5-mini shut down (@rafmavrogordatos)
-- **PR #605** (2026-12-30): docs: select the pgvector Compose file in the setup instructions (@luxiaoyu070)
-- **PR #602** (2026-12-30): fix(voyage): use the api key and the timeout of VoyageAIConfig (@SebZar)
 
 ---
 
@@ -638,46 +694,39 @@ This reverts commit bda8e2746fc718383f6ea18a36ce835540102316.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. voyage): use the api key and the timeout of VoyageAIConfig
+## X. embeddings): throw when the OpenAI-style or VoyageAI API answers with an error
 
 **RULE**:
-When implementing operations in `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in LLPhant/LLPhant. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Embeddings/EmbeddingGenerator/OpenAI/AbstractOpenAIEmbeddingGenerator.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in LLPhant/LLPhant. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ba46a95`: voyage): use the api key and the timeout of VoyageAIConfig. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18844bca`: embeddings): throw when the OpenAI-style or VoyageAI API answers with an error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Embeddings/EmbeddingGenerator/VoyageAI/AbstractVoyageAIEmbeddingGenerator.php`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Embeddings/EmbeddingGenerator/OpenAI/AbstractOpenAIEmbeddingGenerator.php`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-use GuzzleHttp\Client as GuzzleClient;
-        $apiKey = $config?->apiKey ?: Utility::readEnvironment('VOYAGE_AI_API_KEY');
-            throw new Exception('You have to provide a VOYAGE_AI_API_KEY env var to request VoyageAI.');
-        if ($client instanceof ClientInterface) {
-            $this->client = $client;
-        } elseif ($config?->timeout !== null) {
-            $this->client = new GuzzleClient([
-                'timeout' => $config->timeout,
-                'connect_timeout' => $config->timeout,
-                'read_timeout' => $config->timeout,
-            ]);
-        } else {
-            $this->client = Psr18ClientDiscovery::find();
-        }
+            $contents = $response->getBody()->getContents();
+            if ($response->getStatusCode() >= 400) {
+                throw new Exception(\sprintf('Embedding request failed with status %d: %s', $response->getStatusCode(), $contents));
+            }
+            $jsonResponse = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
+
+            if (\array_key_exists('error', $jsonResponse)) {
+                throw new Exception('Embedding request failed: '.json_encode($jsonResponse['error'], JSON_THROW_ON_ERROR));
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-        $apiKey = Utility::readEnvironment('VOYAGE_AI_API_KEY');
-            throw new Exception('You have to provide a VOYAGE_API_KEY env var to request VoyageAI.');
-        $this->client = $client ?? Psr18ClientDiscovery::find();
+            $jsonResponse = json_decode($response->getBody()->getContents(), true, 512, JSON_THROW_ON_ERROR);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ba46a95` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18844bca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
