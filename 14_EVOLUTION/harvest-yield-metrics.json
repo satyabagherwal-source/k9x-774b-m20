@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T12:01:21.530Z",
-  "total_cycles_completed": 22116,
-  "total_learnings_persisted": 22116,
-  "total_rules_promoted": 18489,
+  "last_updated": "2027-01-02T12:23:34.963Z",
+  "total_cycles_completed": 22119,
+  "total_learnings_persisted": 22119,
+  "total_rules_promoted": 18494,
   "history": [
-    {
-      "timestamp": "2027-01-01T15:06:20.506Z",
-      "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
-      "learningId": "learn-huggingface-alesha-pro-looped-qwen3-8-flash-next",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T15:06:23.532Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T15:06:35.712Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T15:27:43.704Z",
       "repository": "caveman-so/caveling-2-mini",
@@ -1403,6 +1382,27 @@
       "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
       "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T12:19:48.271Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T12:20:50.209Z",
+      "repository": "trinodb/trino",
+      "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T12:23:34.963Z",
+      "repository": "jesdga/Mistral-5-Nano-Basalt",
+      "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

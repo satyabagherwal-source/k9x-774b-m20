@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T12:02:57.772Z",
+  "last_updated": "2027-01-02T12:23:46.510Z",
   "directives": [
     {
       "id": "CD-001",
@@ -216834,6 +216834,68 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BEB1FA-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-8219",
+      "directive_title": "Add ARC dataset for puzzle 694f12f3",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8219-add-arc-dataset-for-puzzle-694f12f3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-7ZQ5",
+      "directive_title": "Decode nested Python results into block builders",
+      "source_repo": "trinodb-trino-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7ZQ5-decode-nested-python-results-into-block-builders.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7X9G",
+      "directive_title": "Hierarchical Microscaling Tensor Packing Invariant",
+      "source_repo": "hf-jesdga-mistral-5-nano-basalt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7X9G-hierarchical-microscaling-tensor-packing-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-7X9H",
+      "directive_title": "Mixed Recurrent-Attention State Cache Boundary Invariant",
+      "source_repo": "hf-jesdga-mistral-5-nano-basalt-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7X9H-mixed-recurrent-attention-state-cache-boundary-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-2CB7FD",
+      "directive_title": "Decode nested Python results into block builders",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trinodb-trino",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2CB7FD-decode-nested-python-results-into-block-.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-C08301",
+      "directive_title": "Add ARC dataset for puzzle 694f12f3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C08301-add-arc-dataset-for-puzzle-694f12f3.md",
       "staged_date": "2027-01-02"
     }
   ]

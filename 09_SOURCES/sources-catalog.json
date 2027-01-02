@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "697e4389",
+    "sourceVersion": "b0b2f953",
     "license": "Apache-2.0",
-    "contentHash": "530d602c107b24540d5c7cb89525249407e5da2270567b052fa7e382a2bb04ae",
-    "lastHarvestedAt": "2027-01-02T10:55:51.529Z",
+    "contentHash": "c3ad43346c23df8f31c137b2b088edb3c0692c3a3ab95bc4eef7219a2a48e91c",
+    "lastHarvestedAt": "2027-01-02T12:19:48.264Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "ebea049f",
+    "sourceVersion": "c6be47dc",
     "license": "Apache-2.0",
-    "contentHash": "8844fef8faf5dec01e865151e74ee47a4322fbba03d6412ffb578a23a74a6c7b",
-    "lastHarvestedAt": "2027-01-01T00:42:41.263Z",
+    "contentHash": "7785341571927f47240a62e1ea5b20b1d32dd1f7fcaa84ab2df6230d024670d9",
+    "lastHarvestedAt": "2027-01-02T12:20:50.203Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -15245,8 +15245,8 @@
     "sourceUrl": "https://huggingface.co/jesdga/Mistral-5-Nano-Basalt",
     "sourceVersion": "hf-jesdga-mistral-5-nano-basalt",
     "license": "Open-Source",
-    "contentHash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
-    "lastHarvestedAt": "2026-12-20T20:03:35.541Z",
+    "contentHash": "13212a0ba42a96bac4a4577327d8180993e018774e7d0caa3a3117cb847f6786",
+    "lastHarvestedAt": "2027-01-02T12:23:34.956Z",
     "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt"
   },
   "hf-systran-faster-whisper-small": {

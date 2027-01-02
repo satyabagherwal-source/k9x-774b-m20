@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T00:42:50.934Z",
+  "timestamp": "2027-01-02T12:23:43.345Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trinodb-trino-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trinodb-trino-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T00:42:50.934Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T12:23:43.345Z`  
 > **Learning ID**: `LEARN-EVO-trinodb-trino-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trinodb-trino-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `ebea049f`  
+> **Source Version**: `c6be47dc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T00:42:38.708Z  
+> **Timestamp**: 2027-01-02T12:20:48.328Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T00:42:38.701Z  
+> **Harvest Timestamp**: 2027-01-02T12:19:44.764Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13635 stars
+- **Stars / Engagement**: 13640 stars
 
 ---
 
@@ -1882,723 +1882,602 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24c92574` (2026-12-31)
-**Commit Message**: Fix line_interpolate_points OOM for tiny fractions
+### Incident Patch 1: `7c033717` (2027-01-01)
+**Commit Message**: Decode nested Python results into block builders
 
-A tiny fraction asked for up to 2^31-1 points and failed with an
-OutOfMemoryError, which terminates the server. Reject fractions that
-give more points than surely fit in an array block, and write the
-points directly to the block to use less memory.
+Write rows, arrays and maps directly into their parent builders to
+avoid constructing and copying a temporary value at each level.
 
-Also reject a NaN fraction, as other fractions out of range. It gave
-an empty array, or the end point in line_interpolate_point.
+Discard the root builder on failure so recovery cannot hide a nested
+conversion error. Reject null map keys after reading all entries and
+before reading the next field to preserve error order.
 
-**File**: `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java` (modified, +37/-29)
+**File**: `plugin/trino-functions-python/src/main/java/io/trino/plugin/functions/python/TrinoTypes.java` (modified, +72/-41)
 ```diff
-@@ -147,6 +147,9 @@ public final class GeoFunctions
-     private static final float MIN_LONGITUDE = -180;
-     private static final float MAX_LONGITUDE = 180;
- 
-+    // A block holds less than 2^31 bytes, and a serialized point takes up to 33 bytes (3D with SRID)
-+    private static final int MAX_INTERPOLATED_POINTS = 65_000_000;
-+
-     private static final int HADOOP_SHAPE_SIZE_WKID = 4;
-     private static final int HADOOP_SHAPE_SIZE_TYPE = 1;
- 
-@@ -1004,8 +1007,15 @@ public static Geometry lineInterpolatePoint(
+@@ -20,7 +20,11 @@
+ import io.trino.json.Json;
+ import io.trino.json.JsonItems;
+ import io.trino.spi.TrinoException;
++import io.trino.spi.block.ArrayBlockBuilder;
+ import io.trino.spi.block.Block;
++import io.trino.spi.block.BlockBuilder;
++import io.trino.spi.block.MapBlockBuilder;
++import io.trino.spi.block.RowBlockBuilder;
+ import io.trino.spi.block.SqlMap;
+ import io.trino.spi.block.SqlRow;
+ import io.trino.spi.block.ValueBlock;
+@@ -61,10 +65,8 @@
+ import static io.airlift.slice.Slices.utf8Slice;
+ import static io.trino.plugin.functions.python.TimeZoneOffset.zoneOffsetMinutes;
+ import static io.trino.spi.StandardErrorCode.FUNCTION_IMPLEMENTATION_ERROR;
++import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.StandardErrorCode.NOT_SUPPORTED;
+-import static io.trino.spi.block.ArrayValueBuilder.buildArrayValue;
+-import static io.trino.spi.block.MapValueBuilder.buildMapValue;
+-import static io.trino.spi.block.RowValueBuilder.buildRowValue;
+ import static io.trino.spi.type.DateTimeEncoding.packDateTimeWithZone;
+ import static io.trino.spi.type.DateTimeEncoding.packTimeWithTimeZone;
+ import static io.trino.spi.type.DateTimeEncoding.unpackMillisUtc;
+@@ -411,10 +413,74 @@ public static Object binaryToJava(Type type, SliceInput input)
              return null;
          }
  
--        List<Point> interpolatedPoints = interpolatePoints(geometry, distanceFraction, false);
--        return interpolatedPoints.getFirst();
-+        LineString lineString = validateLineInterpolation(geometry, distanceFraction);
-+        if (distanceFraction == 0) {
-+            return withSrid(lineString.getStartPoint(), geometry.getSRID());
-+        }
-+        if (distanceFraction == 1) {
-+            return withSrid(lineString.getEndPoint(), geometry.getSRID());
-+        }
++        // Discard the whole builder on failure. Padding an open nested entry can mask the conversion error.
++        return switch (type) {
++            case ArrayType arrayType -> {
++                int count = input.readInt();
++                BlockBuilder elementBuilder = arrayType.getElementType().createBlockBuilder(null, count);
++                readArrayElements(arrayType, input, elementBuilder, count);
++                yield elementBuilder.build();
++            }
++            case RowType _, MapType _ -> {
++                BlockBuilder builder = type.createBlockBuilder(null, 1);
++                writeNonNullValue(type, input, builder);
++                yield type.getObject(builder.build(), 0);
++            }
++            default -> readScalar(type, input);
++        };
++    }
 +
-+        return interpolatePoint(new LengthIndexedLine(lineString), distanceFraction * lineString.getLength(), geometry.getSRID());
++    private static void binaryToBlock(Type type, SliceInput input, BlockBuilder builder)
++    {
++        if (!input.readBoolean()) {
++            builder.appendNull();
++            return;
++        }
++        writeNonNullValue(type, input, builder);
++    }
++
++    private static void writeNonNullValue(Type type, SliceInput input, BlockBuilder builder)
++    {
++        switch (type) {
++            case RowType rowType -> ((RowBlockBuilder) builder).buildEntry(fieldBuilders -> {
++                for (int i = 0; i < fieldBuilders.size(); i++) {
++                    binaryToBlock(rowType.getFieldTypes().get(i), input, fieldBuilders.get(i));
++                }
++            });
++            case ArrayType arrayType -> ((ArrayBlockBuilder) builder).buildEntry(elementBuilder ->
++                    readArrayElements(arrayType, input, elementBuilder, input.readInt()));
++            case MapType mapType -> ((MapBlockBuilder) builder).buildEntry((keyBuilder, valueBuilder) -> {
++                int count = input.readInt();
++                boolean hasNullKey = false;
++                for (int i = 0; i < count; i++) {
++                    if (input.readBoolean()) {
++                        writeNonNullValue(mapType.getKeyType(), input, keyBuilder);
++                    }
++                    else {
++                        keyBuilder.appendNull();
++                        hasNullKey = true;
++                    }
++                    binaryToBlock(mapType.getValueType(), input, valueBuilder);
++                }
++                // Validate after all entries, before decoding the next sibling.
++                if (hasNullKey) {
++                    throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "map key cannot be null");
++                }
++            });
++            default -> writeNativeValue(type, builder, readScalar(type, input));
++        }
++    }
++
++    private static void readArrayElements(ArrayType arrayType, SliceInput input, BlockBuilder elementBuilder, int count)
++    {
++        for (int i = 0; i < count; i++) {
++            binaryToBlock(arrayType.getElementType(), input, elementBuilder);
++        }
++    }
++
++    private static Object readScalar(Type type, SliceInput input)
++    {
+         return switch (type) {
+-            case RowType rowType -> rowBinaryToJava(rowType, input);
+-            case ArrayType arrayType -> binaryArrayToJava(arrayType, input);
+-            case MapType mapType -> binaryMapToJava(mapType, input);
+             case DecimalType decimalType -> {
+                 BigDecimal decimal = new BigDecimal(input.readSlice(input.readInt()).toStringUtf8());
+                 try {
+@@ -469,41 +535,6 @@ public static Object binaryToJava(Type type, SliceInput input)
+         };
      }
  
-     @SqlNullable
-@@ -1020,43 +1030,41 @@ public static Block lineInterpolatePoints(
-             return null;
-         }
- 
--        List<Point> interpolatedPoints = interpolatePoints(geometry, fractionStep, true);
--        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, interpolatedPoints.size());
--        for (Point point : interpolatedPoints) {
--            GEOMETRY.writeObject(blockBuilder, point);
-+        LineString lineString = validateLineInterpolation(geometry, fractionStep);
-+        if (fractionStep == 0 || fractionStep == 1) {
-+            BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, 1);
-+            GEOMETRY.writeObject(blockBuilder, lineInterpolatePoint(geometry, fractionStep));
-+            return blockBuilder.build();
-         }
--        return blockBuilder.build();
--    }
- 
--    private static List<Point> interpolatePoints(Geometry geometry, double fractionStep, boolean repeated)
+-    private static Object rowBinaryToJava(RowType rowType, SliceInput input)
 -    {
--        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
--        if (fractionStep < 0 || fractionStep > 1) {
--            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
-+        double pointCount = Math.floor(1 / fractionStep);
-+        if (pointCount > MAX_INTERPOLATED_POINTS) {
-+            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction is too small: the number of points must not exceed " + MAX_INTERPOLATED_POINTS);
-         }
- 
--        LineString lineString = (LineString) geometry;
-         LengthIndexedLine indexedLine = new LengthIndexedLine(lineString);
-         double lineLength = lineString.getLength();
--
--        if (fractionStep == 0) {
--            return ImmutableList.of(withSrid(lineString.getStartPoint(), geometry.getSRID()));
--        }
--        if (fractionStep == 1) {
--            return ImmutableList.of(withSrid(lineString.getEndPoint(), geometry.getSRID()));
--        }
--
--        int pointCount = repeated ? (int) Math.floor(1 / fractionStep) : 1;
--        List<Point> interpolatedPoints = new ArrayList<>(pointCount);
--
-+        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, (int) pointCount);
-         double currentFraction = fractionStep;
--        while (interpolatedPoints.size() < pointCount) {
--            Coordinate coord = indexedLine.extractPoint(currentFraction * lineLength);
--            interpolatedPoints.add(withSrid(GEOMETRY_FACTORY.createPoint(coord), geometry.getSRID()));
-+        for (int i = 0; i < pointCount; i++) {
-+            GEOMETRY.writeObject(blockBuilder, interpolatePoint(indexedLine, currentFraction * lineLength, geometry.getSRID()));
-             currentFraction += fractionStep;
-         }
-+        return blockBuilder.build();
-+    }
-+
-+    private static LineString validateLineInterpolation(Geometry geometry, double fraction)
-+    {
-+        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
-+        if (isNaN(fraction) || fraction < 0 || fraction > 1) {
-+            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
-+        }
-+        return (LineString) geometry;
-+    }
- 
--        return interpolatedPoints;
-+    private static Point interpolatePoint(LengthIndexedLine indexedLine, double distance, int srid)
-+    {
-+        return withSrid(GEOMETRY_FACTORY.createPoint(indexedLine.extractPoint(distance)), srid);
-     }
- 
-     @SqlNullable
+-        return buildRowValue(rowTyp
 ```
 
-**File**: `plugin/trino-geospatial/src/test/java/io/trino/plugin/geospatial/TestGeoFunctions.java` (modified, +21/-0)
+**File**: `plugin/trino-functions-python/src/test/java/io/trino/plugin/functions/python/TestPythonFunctions.java` (modified, +38/-0)
 ```diff
-@@ -43,6 +43,7 @@
- import static io.trino.plugin.geospatial.GeoTestUtils.assertSpatialArrayEquals;
- import static io.trino.plugin.geospatial.GeoTestUtils.assertSpatialEquals;
- import static io.trino.plugin.geospatial.GeometryType.GEOMETRY;
-+import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
- import static io.trino.spi.type.BooleanType.BOOLEAN;
- import static io.trino.spi.type.DoubleType.DOUBLE;
- import static io.trino.spi.type.IntegerType.INTEGER;
-@@ -882,6 +883,9 @@ public void testLineInterpolatePoint()
-         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "2.0")::evaluate)
-                 .hasMessage("fraction must be between 0 and 1");
- 
-+        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "nan()")::evaluate)
-+                .hasMessage("fraction must be between 0 and 1");
-+
-         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_point", "ST_GeometryFromText('POLYGON ((0 0, 1 1, 0 1, 1 0, 0 0))')", "0.2")::evaluate)
-                 .hasMessage("line_interpolate_point only applies to LINE_STRING. Input type is: POLYGON");
-     }
-@@ -904,10 +908,27 @@ public void testLineInterpolatePoints()
-         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "2.0")::evaluate)
-                 .hasMessage("fraction must be between 0 and 1");
- 
-+        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 0, 1 9)')", "nan()")::evaluate)
-+                .hasMessage("fraction must be between 0 and 1");
-+
-         assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('POLYGON ((0 0, 1 1, 0 1, 1 0, 0 0))')", "0.2")::evaluate)
-                 .hasMessage("line_interpolate_point only applies to LINE_STRING. Input type is: POLYGON");
+@@ -2248,6 +2248,30 @@ SELECT bad_array_return()
+                         "TypeError: expected an instance of type 'list'");
      }
  
 +    @Test
-+    public void testLineInterpolatePointsTooManyPoints()
++    public void testMapFieldsInArrayOfRows()
 +    {
-+        for (String fraction : List.of("1e-8", "1e-9", "1e-300", "4.9e-324")) {
-+            assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING (0 0, 1 1)')", fraction)::evaluate)
-+                    .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
-+                    .hasMessage("fraction is too small: the number of points must not exceed 65000000");
-+        }
-+
-+        assertTrinoExceptionThrownBy(assertions.function("line_interpolate_points", "ST_GeometryFromText('LINESTRING Z (0 0 0, 1 1 1)')", "1.4e-8")::evaluate)
-+                .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
-+                .hasMessage("fraction is too small: the number of points must not exceed 65000000");
++        String value =
++                """
++                CAST(ARRAY[ROW(7, map(), 11), NULL, ROW(8, NULL, 12), ROW(9, map(ARRAY[5], ARRAY[ROW(13)]), 14)]
++                    AS array(row(bigint, map(bigint, row(bigint)), bigint)))
++                """;
++        assertThat(assertions.query(
++                """
++                WITH FUNCTION round_trip(x array(row(bigint, map(bigint, row(bigint)), bigint)))
++                RETURNS array(row(bigint, map(bigint, row(bigint)), bigint))
++                LANGUAGE PYTHON
++                WITH (handler = 'round_trip')
++                AS $$
++                def round_trip(x):
++                    assert x == [(7, {}, 11), None, (8, None, 12), (9, {5: (13,)}, 14)]
++                    return x
++                $$
++                SELECT round_trip(%s)
++                """.formatted(value)))
++                .matches("SELECT " + value);
 +    }
 +
      @Test
-     public void testLineHelperSridAndZPropagation()
+     public void testTypeMap()
+     {
+@@ -2267,6 +2291,20 @@ SELECT get_map(map_from_entries(ARRAY[(1, 'a'), (2, 'b'), (3, 'c')]))
+                 .skippingTypesCheck()
+                 .matches("VALUES map_from_entries(ARRAY[(1, 'a'), (2, 'b'), (3, 'c')])");
+ 
++        assertThat(assertions.query(
++                """
++                WITH FUNCTION get_row_keys()
++                RETURNS map(row(integer), array(integer))
++                LANGUAGE PYTHON
++                WITH (handler = 'get_row_keys')
++                AS $$
++                def get_row_keys():
++                    return {(1,): None, (2,): [42]}
++                $$
++                SELECT get_row_keys()
++                """))
++                .matches("SELECT CAST(map(ARRAY[ROW(1), ROW(2)], ARRAY[NULL, ARRAY[42]]) AS map(row(integer), array(integer)))");
++
+         assertThat(assertions.query(
+                 """
+                 WITH FUNCTION bad_map_return()
+```
+
+**File**: `plugin/trino-functions-python/src/test/java/io/trino/plugin/functions/python/TestPythonIntervalResults.java` (modified, +13/-0)
+```diff
+@@ -63,6 +63,19 @@ void testDeclaredLeadingPrecision()
+         }
+     }
+ 
++    @Test
++    void testNestedIntervalOverflow()
++    {
++        for (String[] example : new String[][] {
++                {"row(bigint, array(row(interval day to second)))", "(1, [(timedelta.max,)])"},
++                {"map(bigint, array(row(interval day to second)))", "{1: [(timedelta.max,)]}"},
++        }) {
++            assertTrinoExceptionThrownBy(() -> execute(example[0], example[1]))
++                    .hasErrorCode(FUNCTION_IMPLEMENTATION_ERROR)
++                    .hasMessage("Python function returned an interval outside the supported range");
++        }
++    }
++
+     private static Object execute(String sqlType, String expression)
+             throws IOException
      {
 ```
 
----
-
-### Incident Patch 2: `3471a58c` (2026-12-31)
-**Commit Message**: Fix vector distances for very large or small values
-
-cosine_similarity, cosine_distance and euclidean_distance sum squares
-of the vector elements. The squares overflowed or underflowed for large
-or small values, so the result was 0, NaN or Infinity, or the query
-failed claiming that the vector magnitude is zero.
-
-When a sum of squares is out of the range where it is accurate, compute
-the result again from values scaled by a power of two. Results for
-other inputs do not change.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayVectorFunctions.java` (modified, +63/-0)
+**File**: `plugin/trino-functions-python/src/test/java/io/trino/plugin/functions/python/TestTrinoTypes.java` (modified, +73/-0)
 ```diff
-@@ -40,9 +40,31 @@ public static double euclideanDistance(@SqlType("array(double)") Block first, @S
-             double diff = DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i);
-             sum += diff * diff;
-         }
-+        if (sum < Double.MIN_NORMAL || sum == Double.POSITIVE_INFINITY) {
-+            return scaledEuclideanDistance(first, second);
-+        }
-         return Math.sqrt(sum);
-     }
+@@ -28,10 +28,17 @@
  
-+    private static double scaledEuclideanDistance(Block first, Block second)
-+    {
-+        double max = 0.0;
-+        for (int i = 0; i < first.getPositionCount(); i++) {
-+            max = Math.max(max, Math.abs(DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i)));
-+        }
-+        if (max == 0) {
-+            return 0.0;
-+        }
-+
-+        double scale = scaleForMaximum(max);
-+        double sum = 0.0;
-+        for (int i = 0; i < first.getPositionCount(); i++) {
-+            double diff = (DOUBLE.getDouble(first, i) - DOUBLE.getDouble(second, i)) * scale;
-+            sum += diff * diff;
-+        }
-+        return Math.sqrt(sum) / scale;
-+    }
-+
-     @Description("Calculates the dot product between two vectors")
-     @ScalarFunction
-     @SqlType(StandardTypes.DOUBLE)
-@@ -80,6 +102,31 @@ public static Double cosineSimilarity(@SqlType("array(double)") Block first, @Sq
-             dotProduct += firstValue * secondValue;
-         }
+ import java.util.List;
  
-+        double magnitudeProduct = firstMagnitude * secondMagnitude;
-+        // When all of these are in the normal range, the dot product did not overflow (Cauchy-Schwarz inequality),
-+        // and precision lost to underflow of individual products is within the regular rounding error
-+        if (firstMagnitude >= Double.MIN_NORMAL && secondMagnitude >= Double.MIN_NORMAL && magnitudeProduct >= Double.MIN_NORMAL && magnitudeProduct <= Double.MAX_VALUE) {
-+            return dotProduct / Math.sqrt(magnitudeProduct);
-+        }
-+        return scaledCosineSimilarity(first, second);
++import static io.trino.block.BlockAssertions.assertBlockEquals;
++import static io.trino.block.BlockAssertions.createEmptyLongsBlock;
++import static io.trino.block.BlockAssertions.createLongsBlock;
++import static io.trino.block.BlockAssertions.createRowBlock;
+ import static io.trino.plugin.functions.python.TrinoTypes.binaryToJava;
++import static io.trino.plugin.functions.python.TrinoTypes.javaToBinary;
+ import static io.trino.spi.StandardErrorCode.FUNCTION_IMPLEMENTATION_ERROR;
++import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+ import static io.trino.spi.type.BigintType.BIGINT;
+ import static io.trino.spi.type.TypeUtils.readNativeValue;
++import static io.trino.spi.type.VarcharType.VARCHAR;
+ import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
+ import static io.trino.type.InternalTypeManager.TESTING_TYPE_MANAGER;
+ import static io.trino.type.IntervalDayTimeType.INTERVAL_DAY_TIME;
+@@ -40,6 +47,47 @@
+ 
+ class TestTrinoTypes
+ {
++    @Test
++    void testArrayOfRowsResult()
++    {
++        RowType row = RowType.anonymousRow(BIGINT, VARCHAR, new ArrayType(BIGINT));
++        ArrayType array = new ArrayType(row);
++        Block rows = createRowBlock(
++                row.getFieldTypes(),
++                new Object[] {11L, "first", createLongsBlock(1L, null, 3L)},
++                null,
++                new Object[] {null, null, null},
++                new Object[] {42L, null, createEmptyLongsBlock()},
++                new Object[] {null, "last", null});
++
++        RowType resultType = RowType.anonymousRow(array, BIGINT);
++        SliceInput input = javaToBinary(resultType.getFieldTypes(), new Object[] {rows, 99L}).getInput();
++        SqlRow result = (SqlRow) binaryToJava(resultType, input);
++        assertBlockEquals(row, array.getObject(result.getRawFieldBlock(0), result.getRawIndex()), rows);
++        assertThat(BIGINT.getLong(result.getRawFieldBlock(1), result.getRawIndex())).isEqualTo(99);
++        assertThat(input.available()).isZero();
 +    }
 +
-+    private static double scaledCosineSimilarity(Block first, Block second)
++    @Test
++    void testInvalidMapValueBeforeNullKey()
 +    {
-+        double firstScale = vectorScale(first, 0, first.getPositionCount());
-+        double secondScale = vectorScale(second, 0, second.getPositionCount());
++        SliceInput input = mapWithNullKey(Long.MAX_VALUE / 1000 + 1, 0);
++        assertTrinoExceptionThrownBy(() -> binaryToJava(arrayOfRowsWithMap(), input))
++                .hasErrorCode(FUNCTION_IMPLEMENTATION_ERROR)
++                .hasMessage("Python function returned an interval outside the supported range");
++        assertThat(input.available()).isEqualTo(1 + Long.BYTES);
++    }
 +
-+        double firstMagnitude = 0.0;
-+        double secondMagnitude = 0.0;
-+        double dotProduct = 0.0;
-+        for (int i = 0; i < first.getPositionCount(); i++) {
-+            double firstValue = DOUBLE.getDouble(first, i) * firstScale;
-+            double secondValue = DOUBLE.getDouble(second, i) * secondScale;
-+            firstMagnitude += firstValue * firstValue;
-+            secondMagnitude += secondValue * secondValue;
-+            dotProduct += firstValue * secondValue;
-+        }
++    @Test
++    void testNullMapKeyBeforeInvalidFollowingField()
++    {
++        SliceInput input = mapWithNullKey(0, Long.MAX_VALUE / 1000 + 1);
++        assertTrinoExceptionThrownBy(() -> binaryToJava(arrayOfRowsWithMap(), input))
++                .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
++                .hasMessage("map key cannot be null");
++        assertThat(input.available()).isEqualTo(1 + Long.BYTES);
++    }
 +
-         checkCondition(firstMagnitude != 0 && secondMagnitude != 0, INVALID_FUNCTION_ARGUMENT, "Vector magnitude cannot be zero");
-         return dotProduct / Math.sqrt(firstMagnitude * secondMagnitude);
-     }
-@@ -96,4 +143,20 @@ public static Double cosineDistance(@SqlType("array(double)") Block first, @SqlT
+     @Test
+     void testIntervalResultRange()
+     {
+@@ -162,4 +210,29 @@ private static void writeIntervalResult(Type type, long value, DynamicSliceOutpu
+             default -> output.writeLong(type.equals(BIGINT) ? 1 : value);
          }
-         return 1.0 - cosineSimilarity;
      }
 +
-+    /// Returns a power of two that brings the largest absolute value in the vector close to 1,
-+    /// so that squares of the scaled values can be summed without overflow or underflow.
-+    static double vectorScale(Block block, int offset, int length)
++    private static ArrayType arrayOfRowsWithMap()
 +    {
-+        double max = 0.0;
-+        for (int i = 0; i < length; i++) {
-+            max = Math.max(max, Math.abs(DOUBLE.getDouble(block, offset + i)));
-+        }
-+        return scaleForMaximum(max);
++        MapType attributes = new MapType(BIGINT, RowType.anonymousRow(INTERVAL_DAY_TIME), new TypeOperators());
++        return new ArrayType(RowType.anonymousRow(attributes, INTERVAL_DAY_TIME));
 +    }
 +
-+    private static double scaleForMaximum(double max)
++    // [({None: (0,), 1: (lastValueMillis,)}, followingFieldMillis)]
++    private static SliceInput mapWithNullKey(long lastValueMillis, long followingFieldMillis)
 +    {
-+        return Math.scalb(1.0, -Math.getExponent(max));
++        DynamicSliceOutput output = new DynamicSliceOutput(64);
++        output.writeBoolean(true);
++        output.writeInt(1);
++        output.writeBoolean(true);
++        output.writeBoolean(true);
++        output.writeInt(2);
++        output.writeBoolean(false);
++        output.writeBoolean(true);
++        writeIntervalResult(INTERVAL_DAY_TIME, 0, output);
++        writeIntervalResult(BIGINT, 1, output);
++        output.writeBoolean(true);
++        writeIntervalResult(INTERVAL_DAY_TIME, lastValueMillis, output);
++        writeIntervalResult(INTERVAL_DAY_TIME, followingFieldMillis, output);
++        return output.slice().getInput();
 +    }
  }
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/MathFunctions.java` (modified, +31/-8)
+---
+
+### Incident Patch 2: `e21a7011` (2027-01-01)
+**Commit Message**: Reuse cached Alluxio pages after a miss
+
+A read stopped checking the cache at its first missing page and loaded
+the rest of the read from the source, including pages that were already
+cached. Look up each page once, then load each run of missing pages with
+one source request.
+
+Load only after every cached page is copied. When the cache is full,
+each load evicts pages that the same read may still need.
+
+**File**: `plugin/trino-blob-cache-alluxio/src/main/java/io/trino/blob/cache/alluxio/AlluxioBlob.java` (modified, +7/-7)
 ```diff
-@@ -53,6 +53,7 @@
- import java.util.concurrent.ThreadLocalRandom;
- 
- import static io.airlift.slice.Slices.utf8Slice;
-+import static io.trino.operator.scalar.ArrayVectorFunctions.vectorScale;
- import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
- import static io.trino.spi.StandardErrorCode.NUMERIC_VALUE_OUT_OF_RANGE;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.BLOCK_POSITION;
-@@ -1649,14 +1650,23 @@ public static Double cosineSimilarity(
-             @SqlType("map(varchar,double)") SqlMap leftMap,
-             @SqlType("map(varchar,double)") SqlMap rightMap)
-     {
--        Double normLeftMap = mapL2Norm(leftMap);
--        Double normRightMap = mapL2Norm(rightMap);
-+        double leftScale = 1.0;
-+        double rightScale = 1.0;
-+        Double normLeftMap = mapL2Norm(leftMap, leftScale);
-+        Double normRightMap = mapL2Norm(rightMap, rightScale);
- 
-         if (normLeftMap == null || normRightMap == null) {
-             return null;
+@@ -77,9 +77,13 @@ public void read(long position, byte[] buffer, int offset, int bufferLength)
+             throw new EOFException("Read past end of file %s: position %s, length %s, file length %s".formatted(description, position, bufferLength, length));
          }
  
--        double dotProduct = mapDotProduct(varcharIdentical, varcharHashCode, leftMap, rightMap);
-+        if (!isNormInSafeRange(normLeftMap) || !isNormInSafeRange(normRightMap)) {
-+            leftScale = vectorScale(leftMap.getRawValueBlock(), leftMap.getRawOffset(), leftMap.getSize());
-+            rightScale = vectorScale(rightMap.getRawValueBlock(), rightMap.getRawOffset(), rightMap.getSize());
-+            normLeftMap = mapL2Norm(leftMap, leftScale);
-+            normRightMap = mapL2Norm(rightMap, rightScale);
+-        int bytesRead = helper.doCacheRead(position, buffer, offset, bufferLength);
+-        cachedSize.addAndGet(bytesRead);
+-        doExternalRead(position + bytesRead, buffer, offset + bytesRead, bufferLength - bytesRead);
++        // Copy every cached page before loading the missing ones. Loading a page into a full cache
++        // evicts another page, which could be one that this read still needs.
++        AlluxioInputHelper.CacheRead read = helper.doCacheRead(position, buffer, offset, bufferLength);
++        cachedSize.addAndGet(read.cachedLength());
++        for (AlluxioInputHelper.MissingRange missing : read.missingRanges()) {
++            doExternalRead(position + missing.offset(), buffer, offset + missing.offset(), missing.length());
 +        }
-+
-+        double dotProduct = mapDotProduct(varcharIdentical, varcharHashCode, leftMap, leftScale, rightMap, rightScale);
- 
-         return dotProduct / (normLeftMap * normRightMap);
-     }
-@@ -1687,7 +1697,19 @@ public static Double cosineDistance(
-         return 1.0 - cosineSimilarity;
      }
  
--    private static double mapDotProduct(BlockPositionIsIdentical varcharIdentical, BlockPositionHashCode varcharHashCode, SqlMap leftMap, SqlMap rightMap)
-+    /// Whether the squares summed up in the norm, and the products of two such vectors, neither overflow nor lose precision to underflow
-+    private static boolean isNormInSafeRange(double norm)
-+    {
-+        return norm >= 0x1p-511 && norm <= 0x1p511;
-+    }
-+
-+    private static double mapDotProduct(
-+            BlockPositionIsIdentical varcharIdentical,
-+            BlockPositionHashCode varcharHashCode,
-+            SqlMap leftMap,
-+            double leftScale,
-+            SqlMap rightMap,
-+            double rightScale)
+     @Override
+@@ -97,10 +101,6 @@ public long loadedSize()
+     private void doExternalRead(long position, byte[] buffer, int offset, int bufferLength)
+             throws IOException
      {
-         int leftRawOffset = leftMap.getRawOffset();
-         Block leftRawKeyBlock = leftMap.getRawKeyBlock();
-@@ -1708,15 +1730,15 @@ private static double mapDotProduct(BlockPositionIsIdentical varcharIdentical, B
-             int rightIndex = rightMapKeys.positionOf(leftRawKeyBlock, leftRawOffset + leftIndex);
- 
-             if (rightIndex != -1) {
--                result += DOUBLE.getDouble(leftRawValueBlock, leftRawOffset + leftIndex) *
--                        DOUBLE.getDouble(rightRawValueBlock, rightRawOffset + rightIndex);
-+                result += (DOUBLE.getDouble(leftRawValueBlock, leftRawOffset + leftIndex) * leftScale) *
-+                        (DOUBLE.getDouble(rightRawValueBlock, rightRawOffset + rightIndex) * rightScale);
-             }
-         }
- 
-         return result;
-     }
- 
--    private static Double mapL2Norm(SqlMap map)
-+    private static Double mapL2Norm(SqlMap map, double scale)
-     {
-         int rawOffset = map.getRawOffset();
-         Block rawValueBlock = map.getRawValueBlock();
-@@ -1727,7 +1749,8 @@ private static Double mapL2Norm(SqlMap map)
-             if (rawValueBlock.isNull(rawOffset + i)) {
-                 return null;
-             }
--            norm += DOUBLE.getDouble(rawValueBlock, rawOffset + i) * DOUBLE.getDouble(rawValueBlock, rawOffset + i);
-+            double value = DOUBLE.getDouble(rawValueBlock, rawOffset + i) * scale;
-+            norm += value * value;
-         }
- 
-         return Math.sqrt(norm);
+-        if (bufferLength == 0) {
+-            return;
+-        }
+-
+         AlluxioInputHelper.PageAlignedRead aligned = helper.alignRead(position, bufferLength);
+         byte[] readBuffer = new byte[aligned.length()];
+         delegate.readFully(aligned.pageStart(), readBuffer, 0, readBuffer.length);
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/TestArrayVectorFunctions.java` (modified, +138/-2)
+**File**: `plugin/trino-blob-cache-alluxio/src/main/java/io/trino/blob/cache/alluxio/AlluxioInputHelper.java` (modified, +42/-27)
 ```diff
-@@ -19,12 +19,15 @@
- import org.junit.jupiter.api.TestInstance;
- import org.junit.jupiter.api.parallel.Execution;
+@@ -20,10 +20,12 @@
+ import alluxio.client.file.cache.store.PageStoreDir;
+ import alluxio.conf.AlluxioConfiguration;
+ import alluxio.conf.PropertyKey;
++import com.google.common.collect.ImmutableList;
+ import io.opentelemetry.api.trace.Span;
+ import io.opentelemetry.api.trace.Tracer;
  
-+import java.util.function.Consumer;
-+
- import static io.trino.spi.type.DoubleType.DOUBLE;
- import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
- import static java.lang.Double.NEGATIVE_INFINITY;
- import static java.lang.Double.NaN;
- import static java.lang.Double.POSITIVE_INFINITY;
- import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.withinPercentage;
- import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
- import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
- 
-@@ -302,7 +305,7 @@ void testCosineDistance()
-                 .isEqualTo(NaN);
-         assertThat(assertions.function("cosine_distance", "ARRAY[DOUBLE '-1.7976931348623157E+308']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
-                 .hasType(DOUBLE)
--                .isEqualTo(NaN);
-+                .isEqualTo(0.0);
-         assertThat(assertions.function("cosine_distance", "ARRAY[DOUBLE '1.7976931348623157E+309']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
-                 .hasType(DOUBLE)
-                 .isEqualTo(NaN);
-@@ -407,7 +410,7 @@ void testCosineSimilarity()
-                 .isEqualTo(NaN);
-         assertThat(assertions.function("cosine_similarity", "ARRAY[DOUBLE '-1.7976931348623157E+308']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
-                 .hasType(DOUBLE)
--                .isEqualTo(NaN);
-+                .isEqualTo(1.0);
-         assertThat(assertions.function("cosine_similarity", "ARRAY[DOUBLE '1.7976931348623157E+309']", "ARRAY[DOUBLE '-1.7976931348623157E+308']"))
-                 .hasType(DOUBLE)
-                 .isEqualTo(NaN);
-@@ -451,4 +454,137 @@ void testCosineSimilarity()
-         assertTrinoExceptionThrownBy(assertions.function("cosine_similarity", "ARRAY[1, 2]", "ARRAY[1]")::evaluate)
-                 .hasMessage("The arguments must have the same length");
-     }
-+
-+    @Test
-+    void testEuclideanDistanceOfVeryLargeValues()
-+    {
-+        assertThat(assertions.function("euclidean_distance", "ARRAY[3e200, 4e200]", "ARRAY[0e0, 0e0]"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(5e200));
-+        assertThat(assertions.function("euclidean_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[0e0]"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(Double.MAX_VALUE);
-+        assertThat(assertions.function("euclidean_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[-1.7976931348623157E308]"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(POSITIVE_INFINITY);
-+    }
-+
-+    @Test
-+    void testEuclideanDistanceOfVerySmallValues()
-+    {
-+        assertThat(assertions.function("euclidean_distance", "ARRAY[3e-200, 4e-200]", "ARRAY[0e0, 0e0]"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(5e-200));
-+        assertThat(assertions.function("euclidean_distance", "ARRAY[3e-160, 4e-160]", "ARRAY[0e0, 0e0]"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(5e-160));
-+        assertThat(assertions.function("euclidean_distance", "ARRAY[4.9E-324]", "ARRAY[0e0]"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(Double.MIN_VALUE);
-+    }
-+
-+    @Test
-+    void testCosineDistanceOfVeryLargeValues()
-+    {
-+        assertThat(assertions.function("cosine_distance", "ARRAY[1e80, 2e80]", "ARRAY[3e80, 4e80]"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, 2e200]", "ARRAY[3e200, 4e200]"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, 2e200]", "ARRAY[3e0, 4e0]"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "ARRAY[3e0, 4e0]", "ARRAY[1e200, 2e200]"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "ARRAY[1.7976931348623157E308]", "ARRAY[-1.7976931348623157E308]"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(2.0);
-+        assertThat(assertions.function("cosine_distance", "ARRAY[1e200, nan()]", "ARRAY[1e200, 1e0]"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(NaN);
-+    }
-+
-+    @Test
-+    void testCosineDistanceOfVerySmallValues()
-+    {
-+        assertThat(assertions.function("cosine_distance", "ARRAY[1e-90, 2e-90]", "ARRAY[3e-90, 4e-90]"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "ARRAY[1e-200, 2e-200]", "ARRAY[3e-200, 4e-200]"))
-+                .hasType(DOUBLE)
-+                
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/TestMathFunctions.java` (modified, +87/-0)
-```diff
-@@ -25,6 +25,7 @@
- import org.junit.jupiter.api.parallel.Execution;
- 
- import java.math.BigDecimal;
-+import java.util.function.Consumer;
+ import java.nio.ByteBuffer;
++import java.util.List;
  
  import static com.google.common.base.Preconditions.checkArgument;
- import static io.trino.spi.StandardErrorCode.DIVISION_BY_ZERO;
-@@ -46,6 +47,7 @@
- import static io.trino.testing.assertions.TrinoExceptionAssert.assertTrinoExceptionThrownBy;
- import static java.util.Collections.nCopies;
- import static org.assertj.core.api.Assertions.assertThat;
-+import static org.assertj.core.api.Assertions.withinPercentage;
- import static org.junit.jupiter.api.TestInstance.Lifecycle.PER_CLASS;
- import static org.junit.jupiter.api.parallel.ExecutionMode.CONCURRENT;
+ import static io.trino.filesystem.tracing.CacheSystemAttributes.CACHE_FILE_LOCATION;
+@@ -71,7 +73,18 @@ public AlluxioInputHelper(
+         this.location = requireNonNull(location, "location is null");
+     }
  
-@@ -4037,6 +4039,86 @@ public void testCosineDistance()
-                 .isNull();
+-    public int doCacheRead(long position, byte[] bytes, int offset, int length)
++    /**
++     * @param cachedLength number of requested bytes copied from the cache
++     * @param missingRanges ranges left to load, in order, with adjacent missing pages combined
++     */
++    public record CacheRead(int cachedLength, List<MissingRange> missingRanges) {}
++
++    /**
++     * @param offset offset from the start of the requested range
++     */
++    public record MissingRange(int offset, int length) {}
++
++    public CacheRead doCacheRead(long position, byte[] bytes, int offset, int length)
+     {
+         Span span = tracer.spanBuilder("Alluxio.readCached")
+                 .setAttribute(CACHE_KEY, cacheKey)
+@@ -83,38 +96,40 @@ public int doCacheRead(long position, byte[] bytes, int offset, int length)
+         return withTracing(span, () -> doInternalCacheRead(position, bytes, offset, length));
+     }
+ 
+-    private int doInternalCacheRead(long position, byte[] bytes, int offset, int length)
++    private CacheRead doInternalCacheRead(long position, byte[] bytes, int offset, int length)
+     {
+-        // TODO: Support reading cache hits from the back as well
+-        if (length == 0) {
+-            return 0;
+-        }
+-        int remainingLength = length;
+-        while (remainingLength > 0) {
+-            int bytesReadFromCache = readPageFromCache(position, bytes, offset, remainingLength);
+-            // When dealing with concurrent access for a new file, CacheManager#put doesn't guarantee the page is fully written,
+-            // and trying to access the page could return -1, so we read the data from source and update the cache.
+-            if (bytesReadFromCache <= 0) {
+-                break;
++        ImmutableList.Builder<MissingRange> missingRanges = ImmutableList.builder();
++        int cachedLength = 0;
++        int missingLength = 0;
++        int processed = 0;
++        while (processed < length) {
++            long page = (position + processed) / pageSize;
++            int pageOffset = (int) ((position + processed) % pageSize);
++            int requested = min(pageSize - pageOffset, length - processed);
++            int read = readPageFromCache(page, pageOffset, bytes, offset + processed, requested);
++            // The result is 0 when the page is not cached and -1 when it cannot be read, for example
++            // during a concurrent put. Both are misses.
++            if (read <= 0) {
++                missingLength += requested;
++                processed += requested;
++                continue;
+             }
+-            position += bytesReadFromCache;
+-            remainingLength -= bytesReadFromCache;
+-            offset += bytesReadFromCache;
++            if (missingLength > 0) {
++                missingRanges.add(new MissingRange(processed - missingLength, missingLength));
++                missingLength = 0;
++            }
++            cachedLength += read;
++            processed += read;
++        }
++        if (missingLength > 0) {
++            missingRanges.add(new MissingRange(processed - missingLength, missingLength));
+         }
+-        int bytesRead = length - remainingLength;
+-        statistics.recordCacheRead(bytesRead);
+-        return bytesRead;
++        statistics.recordCacheRead(cachedLength);
++        return new CacheRead(cachedLength, missingRanges.build());
+     }
+ 
+-    private int readPageFromCache(long position, byte[] buffer, int offset, int length)
++    private int readPageFromCache(long currentPage, int currentPageOffset, byte[] buffer, int offset, int bytesToReadInPage)
+     {
+-        long currentPage = position / pageSize;
+-        int currentPageOffset = (int) (position % pageSize);
+-        int bytesLeftInPage = (int) min(pageSize - currentPageOffset, fileLength - position);
+-        int bytesToReadInPage = min(bytesLeftInPage, length);
+-        if (bytesToReadInPage == 0) {
+-            return 0;
+-        }
+         CacheContext cacheContext = status.getCacheContext();
+         PageId pageId = new PageId(cacheContext.getCacheIdentifier(), currentPage);
+         return cacheManager.get(pageId, currentPageOffset, bytesToReadInPage, buffer, offset, cacheContext);
+```
+
+**File**: `plugin/trino-blob-cache-alluxio/src/test/java/io/trino/blob/cache/alluxio/TestAlluxioCacheFileSystemAccessOperations.java` (modified, +77/-13)
+```diff
+@@ -60,6 +60,7 @@
+ import java.util.Arrays;
+ import java.util.List;
+ import java.util.Optional;
++import java.util.Random;
+ import java.util.Set;
+ 
+ import static com.google.common.io.MoreFiles.deleteRecursively;
+@@ -88,6 +89,8 @@ public class TestAlluxioCacheFileSystemAccessOperations
+ {
+     private static final int CACHE_SIZE = 1024;
+     private static final int PAGE_SIZE = 128;
++    // Alluxio reserves 5% of the cache size for overhead, which leaves room for seven pages rather than eight
++    private static final int CACHED_PAGES = 7;
+     // Keys each file by its location alone and lets its length be remembered, as Iceberg and
+     // Delta Lake do for files they never overwrite
+     private static final CacheKeyProvider LOCATION_KEYS = new CacheKeyProvider()
+@@ -238,6 +241,64 @@ public void testPartialCacheHits()
+                         .build());
      }
  
 +    @Test
-+    public void testCosineSimilarityOfVeryLargeValues()
++    public void testCachedPagesAfterMiss()
++            throws IOException
 +    {
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.9838699100999074));
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.9838699100999074));
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.9838699100999074));
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[1.7976931348623157E308])", "map(ARRAY['a'], ARRAY[-1.7976931348623157E308])"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(-1.0);
++        Location location = getRootLocation().appendPath("cachedAfterMiss");
++        byte[] content = new byte[6 * PAGE_SIZE + 17];
++        new Random(1).nextBytes(content);
++        fileSystem.newOutputFile(location).createOrOverwrite(content);
++
++        try (TrinoInput input = fileSystem.newInputFile(location).newInput()) {
++            input.readFully(PAGE_SIZE, 2 * PAGE_SIZE);
++            input.readFully(5 * PAGE_SIZE, PAGE_SIZE + 17);
++
++            List<SpanData> spans = testingTelemetry.captureSpans(() -> {
++                byte[] result = new byte[content.length + 2];
++                input.readFully(3, result, 5, content.length - 3);
++                assertThat(Arrays.copyOfRange(result, 5, result.length)).isEqualTo(Arrays.copyOfRange(content, 3, content.length));
++            });
++            String cacheKey = cacheKey(location, cacheKeyProvider.currentCacheVersion());
++            assertThat(getCacheOperations(spans))
++                    .filteredOn(operation -> operation.spanName().equals("Input.readFully") || operation.spanName().equals("AlluxioCacheManager.get"))
++                    .containsExactlyInAnyOrder(
++                            new CacheOperationSpan("AlluxioCacheManager.get", cacheKey, 3, PAGE_SIZE - 3),
++                            new CacheOperationSpan("AlluxioCacheManager.get", cacheKey, PAGE_SIZE, PAGE_SIZE),
++                            new CacheOperationSpan("AlluxioCacheManager.get", cacheKey, 2 * PAGE_SIZE, PAGE_SIZE),
++                            new CacheOperationSpan("AlluxioCacheManager.get", cacheKey, 3 * PAGE_SIZE, PAGE_SIZE),
++                            new CacheOperationSpan("AlluxioCacheManager.get", cacheKey, 4 * PAGE_SIZE, PAGE_SIZE),
++                            new CacheOperationSpan("AlluxioCacheManager.get", cacheKey, 5 * PAGE_SIZE, PAGE_SIZE),
++                            new CacheOperationSpan("AlluxioCacheManager.get", cacheKey, 6 * PAGE_SIZE, 17),
++                            new CacheOperationSpan("Input.readFully", location.toString(), 0, PAGE_SIZE),
++                            new CacheOperationSpan("Input.readFully", location.toString(), 3 * PAGE_SIZE, 2 * PAGE_SIZE));
++        }
 +    }
 +
 +    @Test
-+    public void testCosineSimilarityOfVerySmallValues()
++    public void testMissDoesNotEvictRestOfRead()
++            throws IOException
 +    {
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e-200, 4e-200])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.9838699100999074));
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.9838699100999074));
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.9838699100999074));
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.9838699100999074));
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[4.9E-324])", "map(ARRAY['a'], ARRAY[-4.9E-324])"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(-1.0);
-+        assertThat(assertions.function("cosine_similarity", "map(ARRAY['a'], ARRAY[0e0])", "map(ARRAY['a'], ARRAY[1e-200])"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(Double.NaN);
++        Location location = getRootLocation().appendPath("fullCache");
++        byte[] content = new byte[CACHED_PAGES * PAGE_SIZE];
++        new Random(1).nextBytes(content);
++        fileSystem.newOutputFile(location).createOrOverwrite(content);
++        Location otherLocation = createFile("evictsOnePage", PAGE_SIZE);
++
++        try (TrinoInput input = fileSystem.newInputFile(location).newInput();
++                TrinoInput otherInput = fileSystem.newInputFile(otherLocation).newInput()) {
++            input.readFully(0, content.length);
++            // Evicts the first page, which is the least recently used
++            otherInput.readFully(0, PAGE_SIZE);
++
++            List<SpanData> spans = testingTelemetry.captureSpans(() ->
++                    assertThat(input.readFully(0, content.length)).isEqualTo(Slices.wrappedBuffer(content)));
++            assertThat(getCacheOperations(spans))
++                    .filteredOn(operation -> operation.spanName().equals("Input.readFully"))
++                    .containsExactly(new CacheOperationSpan("Input.readFully", location.toString(), 0, PAGE_SIZE));
++        }
 +    }
 +
-+    @Test
-+    public void testCosineDistanceOfVeryLargeValues()
-+    {
-+        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e200, 4e200])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[3e0, 4e0])", "map(ARRAY['a', 'b'], ARRAY[1e200, 2e200])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "map(ARRAY['a'], ARRAY[1.7976931348623157E308])", "map(ARRAY['a'], ARRAY[-1.7976931348623157E308])"))
-+                .hasType(DOUBLE)
-+                .isEqualTo(2.0);
-+    }
-+
-+    @Test
-+    public void testCosineDistanceOfVerySmallValues()
-+    {
-+        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e-200, 2e-200])", "map(ARRAY['a', 'b'], ARRAY[3e-200, 4e-200])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[1e-160, 2e-160])", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])"))
-+                .hasType(DOUBLE)
-+                .satisfies(closeTo(0.01613008990009257));
-+        assertThat(assertions.function("cosine_distance", "map(ARRAY['a', 'b'], ARRAY[3e10, 4e10])", "
+     @Test
+     public void testMultiPageExternalsReads()
+             throws IOException
+@@ -256,6 +317,7 @@ public void testMultiPageExternalsReads()
+                         .add(new CacheOperationSpan("InputFile.length", location.toString()))
+                         .add(new CacheOperationSpan("InputFile.newInput", location.toString()))
+                         .add(new CacheOperationSpan("AlluxioCacheManager.get", cacheKey(location, cacheKeyProvider.currentCacheVersion()), 0, PAGE_SIZE))
++                        .add(new CacheOperationSpan("AlluxioCacheManager.get", cacheKey(location, cach
 ```
 
 ---
 
-### Incident Patch 3: `9ce8c77c` (2026-12-31)
-**Commit Message**: Fix internal error in array_join for too large results
+### Incident Patch 3: `97c04a43` (2027-01-01)
+**Commit Message**: Fix race when listing pages in local cache tests
 
-The result size was computed in int, so a result over 2 GB failed with
-an internal error that TRY did not catch. The columnar implementation
-detected the overflow, but reported it as an internal error too, and
-could exhaust memory for sizes just below 2 GB.
+The cache saves its access sketch through a temporary file, which can
+disappear while a test walks the whole cache directory. Walk only the
+directory that holds the pages.
 
-Such calls now fail with INVALID_FUNCTION_ARGUMENT before the result is
-allocated.
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayJoin.java` (modified, +9/-2)
+**File**: `plugin/trino-blob-cache-local/src/test/java/io/trino/blob/cache/local/TestLocalBlobCache.java` (modified, +6/-4)
 ```diff
-@@ -36,14 +36,19 @@
- import java.util.Optional;
- 
- import static io.trino.spi.StandardErrorCode.GENERIC_INTERNAL_ERROR;
-+import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.BLOCK_POSITION_NOT_NULL;
- import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.NULLABLE_RETURN;
-+import static io.trino.util.Failures.checkCondition;
- 
- public final class ArrayJoin
- {
-     private static final String NAME = "array_join";
-     private static final String DESCRIPTION = "Concatenates the elements of the given array using a delimiter and an optional string to replace nulls";
- 
-+    // See jdk.internal.util.ArraysSupport#SOFT_MAX_ARRAY_LENGTH for an explanation
-+    static final int MAX_RESULT_SIZE = Integer.MAX_VALUE - 8;
-+
-     private ArrayJoin() {}
- 
-     @ColumnarScalarSpecializer
-@@ -116,15 +121,17 @@ public static Slice arrayJoin(
-             slices[sliceIndex++] = value;
-         }
- 
--        int totalSize = 0;
-+        long totalSize = 0;
-         for (Slice slice : slices) {
-             if (slice == null) {
-                 break;
-             }
-             totalSize += slice.length();
-         }
- 
--        Slice result = Slices.allocate(totalSize);
-+        checkCondition(totalSize <= MAX_RESULT_SIZE, INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
-+
-+        Slice result = Slices.allocate((int) totalSize);
-         int offset = 0;
-         for (Slice slice : slices) {
-             if (slice == null) {
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ConcatWsBlockProjection.java` (modified, +6/-9)
-```diff
-@@ -119,7 +119,7 @@ public static Block projectArgs(SelectedPositions selectedPositions, SourcePage
-                 throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
-             }
-             totalBytes += rowLength;
--            if (totalBytes > Integer.MAX_VALUE) {
-+            if (totalBytes > ArrayJoin.MAX_RESULT_SIZE) {
-                 throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
-             }
-             resultOffsets[index + 1] = (int) totalBytes;
-@@ -187,7 +187,7 @@ public static Block joinVarcharArray(
-             Block delimiterColumn,
-             @Nullable Block nullReplacementColumn)
+@@ -428,10 +428,10 @@ private void assertUsedAfterRestart(LocalBlobCacheConfig config, boolean expecte
+             throws IOException
      {
--        return joinArray(selectedPositions, arrayColumn, delimiterColumn, nullReplacementColumn, Integer.MAX_VALUE, false);
-+        return joinArray(selectedPositions, arrayColumn, delimiterColumn, nullReplacementColumn, ArrayJoin.MAX_RESULT_SIZE, false);
+         List<TestingSource> sources = sources(20);
+-        List<Path> oldPages = storedPages();
++        List<Path> expectedPages = expected ? storedPages() : ImmutableList.of();
+         try (TestingCache cache = new TestingCache(config)) {
+             cache.awaitInitialized();
+-            assertEqualsIgnoreOrder(storedPages(), expected ? oldPages : ImmutableList.of());
++            assertEqualsIgnoreOrder(storedPages(), expectedPages);
+             assertThat(cache.cache.getCachedBytes()).isEqualTo(storedBytes());
+             sources.forEach(source -> cache.assertRead(source, 0, PAGE_SIZE));
+             assertThat(sources).allMatch(source -> source.takeLoads().isEmpty() == expected);
+@@ -731,7 +731,8 @@ void testMultipleDirectories()
+             assertThat(storedPages(first)).hasSizeBetween(160, 340);
+             assertThat(storedPages(second)).hasSizeBetween(660, 840);
+             cache.cache.tryInvalidate(source.key, cache.salt);
+-            assertThat(storedPages()).isEmpty();
++            assertThat(storedPages(first)).isEmpty();
++            assertThat(storedPages(second)).isEmpty();
+         }
      }
  
-     private static Block joinArray(
-@@ -196,7 +196,7 @@ private static Block joinArray(
-             Block separatorColumn,
-             @Nullable Block nullReplacementColumn,
-             int maxOutputLength,
--            boolean failWithInvalidArgumentOnOverflow)
-+            boolean failWithInvalidArgumentOnBatchOverflow)
-     {
-         int positionCount = selectedPositions.size();
-         if (isNullRun(arrayColumn) || isNullRun(separatorColumn) || isNullRun(nullReplacementColumn)) {
-@@ -271,15 +271,12 @@ else if (constantNullReplacement != null) {
-                 rowLength += pieceLength;
-                 hasElement = true;
-                 if (rowLength > maxOutputLength) {
--                    if (failWithInvalidArgumentOnOverflow) {
--                        throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
--                    }
--                    throw new ArithmeticException("integer overflow");
-+                    throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
-                 }
-             }
-             totalBytes += rowLength;
--            if (totalBytes > Integer.MAX_VALUE) {
--                if (failWithInvalidArgumentOnOverflow) {
-+            if (totalBytes > ArrayJoin.MAX_RESULT_SIZE) {
-+                if (failWithInvalidArgumentOnBatchOverflow) {
-                     throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "Concatenated string is too large");
-                 }
-                 throw new ArithmeticException("integer overflow");
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +44/-0)
-```diff
-@@ -2404,6 +2404,50 @@ public void testArrayJoin()
-                 .hasErrorCode(OPERATOR_NOT_FOUND);
-     }
+@@ -998,7 +999,8 @@ private List<Path> storedPages()
  
-+    @Test
-+    public void testArrayJoinWhenResultSizeOverflowsToNegative()
-+    {
-+        assertArrayJoinResultTooLarge("repeat(1, 50000)", "rpad('', 50000, 'y')");
-+        assertArrayJoinResultTooLarge("repeat('x', 50000)", "rpad('', 50000, 'y')");
-+    }
-+
-+    @Test
-+    public void testArrayJoinWhenResultSizeWrapsToSmallPositive()
-+    {
-+        assertArrayJoinResultTooLarge("repeat(1, 65537)", "rpad('', 65536, 'y')");
-+        assertArrayJoinResultTooLarge("repeat('x', 65537)", "rpad('', 65536, 'y')");
-+    }
-+
-+    @Test
-+    public void testArrayJoinWhenResultSizeIsMaxInteger()
-+    {
-+        assertArrayJoinResultTooLarge("repeat(1, 42967)", "rpad('', 49980, 'y')");
-+        assertArrayJoinResultTooLarge("repeat('x', 42967)", "rpad('', 49980, 'y')");
-+    }
-+
-+    @Test
-+    public void testArrayJoinWhenNullReplacementsMakeResultTooLarge()
-+    {
-+        assertArrayJoinResultTooLarge("repeat(CAST(NULL AS integer), 50000)", "CAST('' AS varchar)", "rpad('', 50000, 'y')");
-+        assertArrayJoinResultTooLarge("repeat(CAST(NULL AS varchar), 50000)", "CAST('' AS varchar)", "rpad('', 50000, 'y')");
-+    }
-+
-+    private void assertArrayJoinResultTooLarge(String... arguments)
-+    {
-+        assertTrinoExceptionThrownBy(assertions.function("array_join", arguments)::evaluate)
-+                .hasErrorCode(INVALID_FUNCTION_ARGUMENT)
-+                .hasMessage("Concatenated string is too large");
-+    }
-+
-+    @Test
-+    public void testTryArrayJoinReturnsNullWhenResultTooLarge()
-+    {
-+        assertThat(assertions.expression("TRY(array_join(a, delimiter))")
-+                .binding("a", "repeat(1, 50000)")
-+                .binding("delimiter", "rpad('', 50000, 'y')"))
-+                .isNull(VARCHAR);
-+    }
-+
-     @Test
-     public void testCardinality()
+     private static List<Path> storedPages(Path directory)
      {
+-        try (Stream<Path> files = Files.walk(directory)) {
++        // Only page files, as temporary files come and go while the tree is walked
++        try (Stream<Path> files = Files.walk(directory.resolve("v1/data"))) {
+             return files.filter(file -> PageId.fromFileName(file.getFileName().toString().replaceFirst("\\..*", "")).isPresent())
+                     .collect(toImmutableList());
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33628** (2027-01-01): Fix wrong results of theta_sketch_union with GROUP BY (@findepi)
-- **PR #33627** (2026-12-31): Fix wrong result of contains for short IPv4 networks (@findepi)
-- **PR #33626** (2026-12-31): Fix line_interpolate_points OOM for tiny fractions (@findepi)
-- **PR #33625** (2026-12-31): Fix human_readable_seconds for out of range values (@findepi)
-- **PR #33623** (2026-12-31): Fix internal error in contains for malformed CIDR prefix (@findepi)
-- **PR #33621** (2026-12-31): Fix numeric_histogram failure for large bucket counts (@findepi)
+- **PR #33671** (2027-01-01): Read Azure ranges directly into the destination (@dain)
+- **PR #33669** (2027-01-01): Keep request and response JSON out of errors (@dain)
+- **PR #33668** (2027-01-01): Shrink the spare buffer in each GCS read (@dain)
+- **PR #33667** (2027-01-01): Force output to spill in shared fragment tests (@dain)
+- **PR #33665** (2027-01-02): Batch whole-file reads through the blob cache (@wendigo)
+- **PR #33664** (2027-01-01): Create local cache shards on demand (@wendigo)
 
 ---
 
@@ -2618,72 +2497,65 @@ allocated.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. line_interpolate_points OOM for tiny fractions
+## X. Decode nested Python results into block builders
 
 **RULE**:
-When implementing operations in `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugin/trino-functions-python/src/main/java/io/trino/plugin/functions/python/TrinoTypes.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24c92574`: line_interpolate_points OOM for tiny fractions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7c033717`: Decode nested Python results into block builders. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-geospatial/src/main/java/io/trino/plugin/geospatial/GeoFunctions.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-functions-python/src/main/java/io/trino/plugin/functions/python/TrinoTypes.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    // A block holds less than 2^31 bytes, and a serialized point takes up to 33 bytes (3D with SRID)
-    private static final int MAX_INTERPOLATED_POINTS = 65_000_000;
+import io.trino.spi.block.ArrayBlockBuilder;
+import io.trino.spi.block.BlockBuilder;
+import io.trino.spi.block.MapBlockBuilder;
+import io.trino.spi.block.RowBlockBuilder;
+import static io.trino.spi.StandardErrorCode.INVALID_FUNCTION_ARGUMENT;
+        // Discard the whole builder on failure. Padding an open nested entry can mask the conversion error.
+        return switch (type) {
+            case ArrayType arrayType -> {
+                int count = input.readInt();
+                BlockBuilder elementBuilder = arrayType.getElementType().createBlockBuilder(null, count);
+                readArrayElements(arrayType, input, elementBuilder, count);
+                yield elementBuilder.build();
+            }
+            case RowType _, MapType _ -> {
+                BlockBuilder builder = type.createBlockBuilder(null, 1);
+                writeNonNullValue(type, input, builder);
+                yield type.getObject(builder.build(), 0);
+            }
+            default -> readScalar(type, input);
+        };
+    }
 
-        LineString lineString = validateLineInterpolation(geometry, distanceFraction);
-        if (distanceFraction == 0) {
-            return withSrid(lineString.getStartPoint(), geometry.getSRID());
-        }
-        if (distanceFraction == 1) {
-            return withSrid(lineString.getEndPoint(), geometry.getSRID());
-        }
-
-        return interpolatePoint(new LengthIndexedLine(lineString), distanceFraction * lineString.getLength(), geometry.getSRID());
-        LineString lineString = validateLineInterpolation(geometry, fractionStep);
-        if (fractionStep == 0 || fractionStep == 1) {
-            BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, 1);
-            GEOMETRY.writeObject(blockBuilder, lineInterpolatePoint(geometry, fractionStep));
-            return blockBuilder.build();
-        double pointCount = Math.floor(1 / fractionStep);
-        if (pointCount > MAX_INTERPOLATED_POINTS) {
-            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction is too small: the number of poi
+    private static void binaryToBlock(Type type, SliceInput input, BlockBuilder builder)
+    {
+        if (!input.readBoolean()) {
+            builder.appendNull();
+            
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        List<Point> interpolatedPoints = interpolatePoints(geometry, distanceFraction, false);
-        return interpolatedPoints.getFirst();
-        List<Point> interpolatedPoints = interpolatePoints(geometry, fractionStep, true);
-        BlockBuilder blockBuilder = GEOMETRY.createBlockBuilder(null, interpolatedPoints.size());
-        for (Point point : interpolatedPoints) {
-            GEOMETRY.writeObject(blockBuilder, point);
-        return blockBuilder.build();
-    }
-    private static List<Point> interpolatePoints(Geometry geometry, double fractionStep, boolean repeated)
+import static io.trino.spi.block.ArrayValueBuilder.buildArrayValue;
+import static io.trino.spi.block.MapValueBuilder.buildMapValue;
+import static io.trino.spi.block.RowValueBuilder.buildRowValue;
+            case RowType rowType -> rowBinaryToJava(rowType, input);
+            case ArrayType arrayType -> binaryArrayToJava(arrayType, input);
+            case MapType mapType -> binaryMapToJava(mapType, input);
+    private static Object rowBinaryToJava(RowType rowType, SliceInput input)
     {
-        validateType("line_interpolate_point", geometry, EnumSet.of(LINE_STRING));
-        if (fractionStep < 0 || fractionStep > 1) {
-            throw new TrinoException(INVALID_FUNCTION_ARGUMENT, "fraction must be between 0 and 1");
-        LineString lineString = (LineString) geometry;
-
-        if (fractionStep == 0) {
-            return ImmutableList.of(withSrid(lineString.getStartPoint(), geometry.getSRID()));
-        }
-        if (fractionStep == 1) {
-            return ImmutableList.of(withSrid(lineString.getEndPoint(), geometry.getSRID()));
-        }
-
-        int pointCount = repeated ? (int) Ma
+        return buildRowValue(rowTyp
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24c92574` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7c033717` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

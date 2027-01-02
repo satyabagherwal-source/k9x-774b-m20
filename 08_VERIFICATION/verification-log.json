@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-NZ6P",
-    "timestamp": "2026-12-31T07:52:52.705Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "11d554f6ec142102ac537f03a5780089af76488dd09864923b298bce98cf6e4c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-O0GA",
-    "timestamp": "2026-12-31T07:52:54.346Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6b0542831369a21f8c4cfc50daacecb6e0dd5cc463fc255c834b487eda009d15",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-8MAA",
-    "timestamp": "2026-12-31T08:08:55.762Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "d903cc252df864763ad5e1087e714a31d27566ecfd36da6b392c2e617d56f85e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-HQIG",
     "timestamp": "2026-12-31T08:16:01.144Z",
     "repository": "MiniMaxAI/MiniMax-H3-Image",
@@ -7492,6 +7447,51 @@
     "contentHash": "ade94ff4ec7c7265819212f3e6f9064de59e6eb3ca24d024c2a3fefdef8d1e9e",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-2Y77",
+    "timestamp": "2027-01-02T12:19:48.259Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "c3ad43346c23df8f31c137b2b088edb3c0692c3a3ab95bc4eef7219a2a48e91c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-49ZQ",
+    "timestamp": "2027-01-02T12:20:50.198Z",
+    "repository": "trinodb/trino",
+    "learningId": "learn-github-trinodb-trino",
+    "contentHash": "7785341571927f47240a62e1ea5b20b1d32dd1f7fcaa84ab2df6230d024670d9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-7T47",
+    "timestamp": "2027-01-02T12:23:34.951Z",
+    "repository": "jesdga/Mistral-5-Nano-Basalt",
+    "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
+    "contentHash": "13212a0ba42a96bac4a4577327d8180993e018774e7d0caa3a3117cb847f6786",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

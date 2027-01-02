@@ -23638,3 +23638,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF` | `hf-meta-mo` | Multi-dimensional audit evidence | 2027-01-02T12:01:21.522Z |
 | `learn-dom-i-9fdda99d` | `project://hf-meta-models-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md` | 2027-01-02T12:01:59.905Z |
 | `learn-dom-j-712f6b3a` | `project://hf-meta-models-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md` | 2027-01-02T12:02:43.303Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b0b2f953` | Multi-dimensional audit evidence | 2027-01-02T12:19:48.264Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `c6be47dc` | Multi-dimensional audit evidence | 2027-01-02T12:20:50.203Z |
+| `learn-huggingface-jesdga-mistral-5-nano-basalt` | `https://huggingface.co/jesdga/Mistral-5-Nano-Basalt` | `hf-jesdga-` | Multi-dimensional audit evidence | 2027-01-02T12:23:34.956Z |

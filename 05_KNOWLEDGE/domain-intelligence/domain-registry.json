@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T12:02:58.224Z",
-  "total_records": 5245,
+  "last_updated": "2027-01-02T12:23:46.962Z",
+  "total_records": 5247,
   "domains": {
     "A": {
       "total": 70,
@@ -2851,7 +2851,7 @@
       ]
     },
     "H": {
-      "total": 1453,
+      "total": 1455,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4305,7 +4305,9 @@
         "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-core-invariants",
         "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-learnings-core-inva",
         "domain_intelligence-technical-construction-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-i",
-        "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-lea"
+        "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-lea",
+        "domain_intelligence-technical-construction-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-co"
       ]
     },
     "I": {
@@ -19008,8 +19010,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "dbd8cdcae608d8423c5d909f81ecc61206819ec129d9113305003d5249bf53dd",
-      "created_at": "2027-01-02T10:55:52.374Z"
+      "content_hash": "db74a6565e7f9d4c4fbf80f919f43a0b45b341bee0591bfba31e606b93063bba",
+      "created_at": "2027-01-02T12:19:49.149Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19068,8 +19070,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "087aa02222f8877e936b4ada1f14801db917de79e18439f0f19284700f87f070",
-      "created_at": "2027-01-02T10:56:29.208Z"
+      "content_hash": "f54eaa14c143925b6ff9e849c84251f06704502657864d1296dce7d6677b78d9",
+      "created_at": "2027-01-02T12:23:46.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -19503,8 +19505,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "126ae78092cce96886f19035b634e23bd55f5944f3ffbc8028caeda16b903368",
-      "created_at": "2027-01-01T00:42:42.340Z"
+      "content_hash": "beadc54d70cda32d9204d41e55fc370f87c7ef8f8a3573a704c42b06f228ff40",
+      "created_at": "2027-01-02T12:20:51.061Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -26185,8 +26187,8 @@
       "title": "Architecture Intelligence: trinodb-trino-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-learnings-architecture-intelligence-trinodb-trino-learnings-core-i.md",
       "repository": "trinodb-trino-learnings",
-      "content_hash": "5a35543d6c007112c2e058742b6945f16a1e6b064c1b5ab768bf82dcb30ab3a8",
-      "created_at": "2027-01-01T00:42:51.765Z"
+      "content_hash": "5875a5f24bbc864ecaf0bb5c95eb6b1a3d1cabcccb14873738bc16191ec41ffa",
+      "created_at": "2027-01-02T12:23:43.925Z"
     },
     "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-adobe-structured-data-validator-core-invariants",
@@ -95932,6 +95934,24 @@
       "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
       "content_hash": "91d4d53fc3ce349fd165452980c46b8436573955013a0c6813a1126454a39f59",
       "created_at": "2027-01-02T12:02:44.972Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-jesdga-mistral-5-nano-basalt-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: jesdga/Mistral-5-Nano-Basalt Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-jesdga-mistral-5-nano-basalt-technical-construction-intelligence-jesdga-mistr.md",
+      "repository": "jesdga/Mistral-5-Nano-Basalt",
+      "content_hash": "d7fab51b7c6a7cdaa92701061331d70cd3f8d2088903866120c4f4cfa38af52e",
+      "created_at": "2027-01-02T12:23:35.788Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-co": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-co",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-jesdga-mistral-5-nano-basalt-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-jesdga-mistral-5-nano-basalt-learnings-technical-construction-intelligence-hf.md",
+      "repository": "hf-jesdga-mistral-5-nano-basalt-learnings",
+      "content_hash": "4f4c3790000f20c1216bb7ef4f8dbf35392ef726b340b698e0de39810383bac8",
+      "created_at": "2027-01-02T12:23:41.639Z"
     }
   }
 }

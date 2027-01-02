@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T12:01:21.534Z",
+  "last_updated": "2027-01-02T12:23:34.966Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "530d602c107b24540d5c7cb89525249407e5da2270567b052fa7e382a2bb04ae",
-      "verified_at": "2027-01-02T10:55:51.539Z",
+      "content_hash": "c3ad43346c23df8f31c137b2b088edb3c0692c3a3ab95bc4eef7219a2a48e91c",
+      "verified_at": "2027-01-02T12:19:48.274Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T10:55:51.539Z"
+      "last_updated": "2027-01-02T12:19:48.274Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7732,14 +7732,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "8844fef8faf5dec01e865151e74ee47a4322fbba03d6412ffb578a23a74a6c7b",
-      "verified_at": "2027-01-01T00:42:41.275Z",
+      "content_hash": "7785341571927f47240a62e1ea5b20b1d32dd1f7fcaa84ab2df6230d024670d9",
+      "verified_at": "2027-01-02T12:20:50.212Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T00:42:41.275Z"
+      "last_updated": "2027-01-02T12:20:50.212Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -23077,14 +23077,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jesdga-mistral-5-nano-basalt",
-      "content_hash": "101a5d50ba9e2a9b017826109ea5fe031a255d9761fed37b8467c3ad7a1864fc",
-      "verified_at": "2026-12-20T20:03:35.557Z",
+      "content_hash": "13212a0ba42a96bac4a4577327d8180993e018774e7d0caa3a3117cb847f6786",
+      "verified_at": "2027-01-02T12:23:34.966Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T20:03:35.557Z"
+      "last_updated": "2027-01-02T12:23:34.966Z"
     },
     "Systran/faster-whisper-small": {
       "repository": "Systran/faster-whisper-small",

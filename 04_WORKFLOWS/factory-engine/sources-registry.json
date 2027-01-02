@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T12:01:25.869Z",
-    "lastVerified": "2027-01-02T12:01:25.869Z",
+    "lastChecked": "2027-01-02T12:23:39.626Z",
+    "lastVerified": "2027-01-02T12:23:39.626Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -156,9 +156,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2027-01-02T03:20:03.714Z",
+    "lastChecked": "2027-01-02T12:19:36.396Z",
     "revisionIdentifier": "c0b437cb",
-    "lastVerified": "2027-01-02T03:20:03.714Z"
+    "lastVerified": "2027-01-02T12:19:36.396Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -343,12 +343,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T10:55:49.505Z",
-    "lastVerified": "2027-01-02T10:55:49.505Z",
+    "lastChecked": "2027-01-02T12:19:46.202Z",
+    "lastVerified": "2027-01-02T12:19:46.202Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "530d602c107b24540d5c7cb89525249407e5da2270567b052fa7e382a2bb04ae",
+    "contentHash": "c3ad43346c23df8f31c137b2b088edb3c0692c3a3ab95bc4eef7219a2a48e91c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1948,8 +1948,8 @@
     "officialUrl": "https://github.com/higress-group/higress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T03:57:09.426Z",
-    "lastVerified": "2027-01-01T03:57:09.426Z",
+    "lastChecked": "2027-01-02T12:19:33.978Z",
+    "lastVerified": "2027-01-02T12:19:33.978Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-higress-group-higress",
@@ -5521,9 +5521,9 @@
   "datadog-glommio": {
     "name": "glommio",
     "officialUrl": "https://github.com/DataDog/glommio",
-    "lastChecked": "2026-12-31T11:43:56.081Z",
+    "lastChecked": "2027-01-02T12:19:26.417Z",
     "revisionIdentifier": "84348159",
-    "lastVerified": "2026-12-31T11:43:56.081Z"
+    "lastVerified": "2027-01-02T12:19:26.417Z"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
     "name": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -5759,14 +5759,14 @@
     "officialUrl": "https://github.com/trinodb/trino",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2027-01-01T00:42:38.701Z",
-    "lastVerified": "2027-01-01T00:42:38.701Z",
+    "lastChecked": "2027-01-02T12:19:44.764Z",
+    "lastVerified": "2027-01-02T12:19:44.764Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trinodb-trino",
-    "contentHash": "8844fef8faf5dec01e865151e74ee47a4322fbba03d6412ffb578a23a74a6c7b",
+    "contentHash": "7785341571927f47240a62e1ea5b20b1d32dd1f7fcaa84ab2df6230d024670d9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11093,9 +11093,9 @@
   "sindresorhus-keyboardshortcuts": {
     "name": "KeyboardShortcuts",
     "officialUrl": "https://github.com/sindresorhus/KeyboardShortcuts",
-    "lastChecked": "2026-12-29T11:02:36.848Z",
+    "lastChecked": "2027-01-02T12:19:31.429Z",
     "revisionIdentifier": "772133d9",
-    "lastVerified": "2026-12-29T11:02:36.848Z"
+    "lastVerified": "2027-01-02T12:19:31.429Z"
   },
   "wooorm-parse-entities": {
     "name": "parse-entities",
@@ -17703,6 +17703,23 @@
     "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf",
     "contentHash": "ade94ff4ec7c7265819212f3e6f9064de59e6eb3ca24d024c2a3fefdef8d1e9e",
     "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-jesdga-mistral-5-nano-basalt": {
+    "name": "jesdga/Mistral-5-Nano-Basalt",
+    "officialUrl": "https://huggingface.co/jesdga/Mistral-5-Nano-Basalt",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T12:19:29.048Z",
+    "lastVerified": "2027-01-02T12:19:29.048Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jesdga-mistral-5-nano-basalt",
+    "contentHash": "13212a0ba42a96bac4a4577327d8180993e018774e7d0caa3a3117cb847f6786",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

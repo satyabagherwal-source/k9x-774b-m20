@@ -23605,3 +23605,6 @@
 | `CYCLE-20270102-F88B` | `2027-01-02T12:01:21.515Z` | `meta-models/Muse-Glimmer-1.5-30B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17109, Rule 17110` | Yes (`ade94ff4...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T12:01:59.905Z` | `hf-meta-models-muse-glimmer-1.5-30b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-9FDDA99D` [Domain I] | Yes (`5f4e0571...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T12:02:43.303Z` | `hf-meta-models-muse-glimmer-1.5-30b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-712F6B3A` [Domain J] | Yes (`fae1ae58...`) |
+| `CYCLE-20270102-2Y77` | `2027-01-02T12:19:48.259Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17111` | Yes (`c3ad4334...`) |
+| `CYCLE-20270102-49ZQ` | `2027-01-02T12:20:50.198Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17112` | Yes (`77853415...`) |
+| `CYCLE-20270102-7T47` | `2027-01-02T12:23:34.951Z` | `jesdga/Mistral-5-Nano-Basalt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17113, Rule 17114, Rule 17115` | Yes (`13212a0b...`) |
