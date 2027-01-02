@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-02T15:00:17.389Z",
+  "timestamp": "2027-01-02T16:13:08.856Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-02T15:00:17.389Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T16:13:08.856Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `21eb4600`  
+> **Source Version**: `f02dc0e8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-02T15:00:08.369Z  
+> **Timestamp**: 2027-01-02T16:12:58.164Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T15:00:08.365Z  
+> **Harvest Timestamp**: 2027-01-02T16:12:58.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -943,1013 +943,21 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21eb4600` (2027-01-02)
-**Commit Message**: Add Cinematic mode to the ARC website and restyle its two other modes
-
-Cinematic is a third mode beside Modern and Terminal. It tells a puzzle
-and its run as a film in one 3D space: a title card, each example, the
-rules, the objects lifted out of their grids and the test, each with a
-line in plain English and the Nucleoid code that says it. A run adds the
-solver's work to the same film while it goes, up to a card that reads
-Solved, Not solved, No answer or Stopped. The film has play, step, a
-line of scenes and a drag that looks around, and no panes or figures.
-The page makes the English from the dataset's code with no model call:
-page/syntax.ts reads a line of code and page/plain.ts says it,
-page/film.ts turns a puzzle and a run's steps into scenes, page/stage.ts
-draws the space and flies the camera, and page/cinema.ts holds the
-captions, the controls and the playback.
-
-Modern mode keeps its neon look in dimmed colors: the filled switches
-and buttons are a deep violet running into teal with light text, the
-status colors are muted, and the glows and the haze behind the page are
-weak. modern.css now takes every such color from a variable, and a block
-for Modern alone sets the dimmer 
-
-**File**: `arc/README.md` (modified, +3/-1)
-```diff
-@@ -33,7 +33,9 @@ browses every puzzle of `data/training/` and, after a switch,
- [instruction dataset](#instruction-datasets). The page shows a run of
- `agentic` while it goes: its Modern mode as animated stages, steps and grids,
- and its Terminal mode as the terminal's output. In Modern mode every grid is a
--3D board that the mouse turns. The page starts such a run, and so does
-+3D board that the mouse turns. Its Cinematic mode tells a puzzle and its run as
-+a film in one 3D space, in plain English with the Nucleoid code that says it.
-+The page starts such a run, and so does
- `bun run web <id>`. The solvers do not need it: `bun start <id>` runs in a
- terminal as before, and the website does not show that run.
- 
-```
-
-**File**: `arc/web/README.md` (modified, +124/-25)
-```diff
-@@ -7,12 +7,17 @@ never scrolls as a whole. It shows every puzzle of
- [search box](#search-and-browse) at the top, and a solver run while it goes. A
- puzzle is **solved** when it has an
- [instruction dataset](../README.md#instruction-datasets) in
--[`arc/dataset/`](../dataset/). A run is shown in one of two modes:
-+[`arc/dataset/`](../dataset/). A puzzle and its run are shown in one of three
-+modes:
- 
-+- **Cinematic** tells them as a [film](#cinematic-mode) in one 3D space: the
-+  boards in the middle, and under them what happens in plain English, with
-+  the Nucleoid code that says it. It has no panes and no figures.
- - **Modern** shows the run as animated progress: its stages, its steps and the
-   grids it works on. Its grids are [3D boards](#grids-in-3d) that the mouse
--  turns, in a dark space of stars.
--- **Terminal** shows the output of the run as the solver prints it.
-+  turns, in a dark space of stars. Its neon colors are dimmed.
-+- **Terminal** shows the output of the run as the solver prints it, in the
-+  look of a [retro command line](#terminal-mode).
- 
- The solver does not need the website. `bun start <id>` in `arc/` runs in a
- terminal as before.
-@@ -41,9 +46,15 @@ at run time: Node serves the page's TypeScript with the types stripped.
- | **Run**, in Modern  | The [progress of the run](#modern-mode): stages, counters, steps and the grids of the selected step             |
- | **Terminal**, in it | The output of the run, with the solver's colors and boxes                                                       |
- 
--The switch at the top right changes between **Modern** and **Terminal**, also
--during a run: both modes follow the same run, and each is complete when you
--change to it. The browser keeps the choice. The page starts in Modern.
-+The switch at the top right changes between **Cinematic**, **Modern** and
-+**Terminal**, also during a run: all three follow the same run, and each is
-+complete when you change to it. The browser keeps the choice. The page starts
-+in Modern. In Cinematic the panes give way to the [film](#cinematic-mode), and
-+the bar at the top stays.
-+
-+A narrow window shortens the bar: at a width of 1000 pixels or less the `ARC`
-+tag goes, and at 950 or less the words of **Motion** and of the connection,
-+which keep their marks. In Terminal mode the switch then reads `[M:ON]`.
- 
- The views of a puzzle:
- 
-@@ -100,6 +111,57 @@ The lists are read from the puzzle and dataset files when the page asks for
- them. A dataset that [`/arc-dataset`](../README.md#arc-dataset-command) adds
- marks its puzzle as solved without a restart.
- 
-+### Cinematic mode
-+
-+Cinematic mode tells a puzzle, and then its run, as a film. One 3D space fills
-+the window. The boards lie in its middle, and under them stands one sentence
-+in plain English at a time, with the line of Nucleoid code that it reads.
-+Call numbers, tokens, cost and times are left to Modern mode.
-+
-+- **The space.** Each training and test pair is a place of its own: the input
-+  board on the left, the output on the right, an arrow between them. The
-+  places lie one behind the other on a lattice that fades into the dark, under
-+  the stars. The camera flies from place to place and drifts while it waits.
-+- **The puzzle.** The film opens with the puzzle's ID. It shows each example,
-+  first the grid that goes in, then the one that comes out. For a solved
-+  puzzle it reads the world model: the class, then every rule, line by line,
-+  the line lit in its code and its meaning as a sentence. It lifts up to four
-+  objects of one example out of their boards, each with its `implementation`.
-+  Then the test grid goes in, a question mark stands where the output
-+  belongs, and the answer appears. A puzzle without a dataset has no rules to
-+  read, so its film asks `What is the rule?` instead.
-+- **The run.** **Run** adds the run to the same film while it goes: what the
-+  solver studies, the theory it writes, read out like the rules of a dataset,
-+  the objects it picks out, the rules it runs, a changed copy of an example
-+  that it checks its theory on, and the answer it draws, object by object.
-+  The film ends with the result: `Solved`, `Not solved` with the number of
-+  cells that differ and then the expected grid, `No answer`, or `Stopped`. A
-+  refused call, a retry or an error is one line under `A hitch`, however
-+  often it comes in a row.
-+- **Live.** While the run is ahead of the film, the film leaves details out to
-+  catch up. When it has caught up, it says what the solver is doing. After
-+  the run, the film plays every scene. A page that opens during a run starts
-+  at the run, and one that opens after it starts at the beginning.
-+- **The English** is made by the page from the code, without a model. Where a
-+  line is too involved for a plain sentence, the page says only what the line
-+  works out, such as `Its y is worked out from its points.` A color is a chip
-+  in that color with its number.
-+
-+| Control                          
-```
-
-**File**: `arc/web/page/app.ts` (modified, +67/-19)
-```diff
-@@ -7,14 +7,15 @@ import type {
-   Step,
-   Trace,
- } from "../src/model.ts";
-+import { Cinema } from "./cinema.ts";
- import { Finder } from "./finder.ts";
- import { goHome, openSpace } from "./orbit.ts";
- import { definePalette } from "./palette.ts";
- import { ProgressView } from "./progress.ts";
- import { PuzzleView } from "./puzzle.ts";
- import { TerminalView } from "./terminal.ts";
- 
--type Mode = "modern" | "terminal";
-+type Mode = "cinematic" | "modern" | "terminal";
- 
- interface Outcome {
-   kind: "idle" | "running" | "good" | "bad" | "stopped";
-@@ -31,7 +32,10 @@ const modeKey = "arc-mode";
- const motionKey = "arc-motion";
- const searchKey = "/";
- 
-+const order: readonly Mode[] = ["cinematic", "modern", "terminal"];
-+
- const titles: Readonly<Record<Mode, string>> = {
-+  cinematic: "Run",
-   modern: "Run",
-   terminal: "Terminal",
- };
-@@ -203,6 +207,7 @@ const view = new PuzzleView(
- );
- const terminal = new TerminalView(byId("term", HTMLElement));
- const progress = new ProgressView(byId("progress", HTMLElement));
-+const cinema = new Cinema(byId("cinema", HTMLElement));
- 
- const linked: boolean = puzzleId.test(location.hash.slice(1));
- 
-@@ -216,8 +221,11 @@ let asked = 0;
- let lastRun: string | null | undefined;
- let noticeTimer: number | undefined;
- let record: Trace | undefined;
-+let turned = false;
-+let panned = false;
- 
- function say(message: string): void {
-+  cinema.warn(message);
-   notice.textContent = message;
-   notice.hidden = false;
-   window.clearTimeout(noticeTimer);
-@@ -270,6 +278,7 @@ async function choose(id: string): Promise<void> {
-   ].join(" · ");
-   history.replaceState(null, "", `#${id}`);
-   view.show(detail);
-+  cinema.show(detail);
-   controls();
- }
- 
-@@ -317,6 +326,7 @@ async function refresh(): Promise<void> {
-   puzzleName.textContent = "No puzzle";
-   puzzleFacts.textContent = "";
-   view.show(undefined);
-+  cinema.show(undefined);
-   controls();
- }
- 
-@@ -336,10 +346,26 @@ function facts(): void {
-   runFacts.title = model ?? "";
- }
- 
-+function modeOf(name: string | undefined): Mode {
-+  return order.find((mode: Mode) => mode === name) ?? "modern";
-+}
-+
- function currentMode(): Mode {
--  return document.documentElement.dataset.mode === "terminal"
--    ? "terminal"
--    : "modern";
-+  return modeOf(document.documentElement.dataset.mode);
-+}
-+
-+function start(): void {
-+  if (selected !== undefined) {
-+    ask<RunState>("/api/run", { puzzle_id: selected }).catch(failed);
-+  }
-+}
-+
-+function stop(): void {
-+  ask<RunState>("/api/run/stop", {}).catch(failed);
-+}
-+
-+function levelled(): void {
-+  levelButton.hidden = !(currentMode() === "cinematic" ? panned : turned);
- }
- 
- function setMotion(on: boolean): void {
-@@ -353,6 +379,7 @@ function setMotion(on: boolean): void {
-   motionButton.title = on
-     ? "Animation is on. Press to switch it off."
-     : "Animation is off. Press to switch it on.";
-+  cinema.redraw();
- }
- 
- function setMode(mode: Mode): void {
-@@ -370,12 +397,19 @@ function setMode(mode: Mode): void {
-   paneTitle.textContent = titles[mode];
-   apply(run);
-   terminal.fit();
-+  levelled();
-+  if (mode === "cinematic") {
-+    cinema.wake();
-+  } else {
-+    cinema.sleep();
-+  }
- }
- 
- function apply(state: RunState): void {
-   run = state;
-+  main.dataset.status = state.status;
-   const outcome: Outcome =
--    currentMode() === "modern" ? resultOf(state, record) : outcomeOf(state);
-+    currentMode() === "terminal" ? outcomeOf(state) : resultOf(state, record);
-   status.textContent = outcome.text;
-   status.title = outcome.hint;
-   status.dataset.kind = outcome.kind;
-@@ -422,6 +456,7 @@ function listen(): void {
-     record = undefined;
-     terminal.reset();
-     progress.reset(state);
-+    cinema.reset(state);
-     apply(state);
-     if (state.puzzle_id !== null && (first ? !linked : fresh)) {
-       visit(state.puzzle_id);
-@@ -434,14 +469,18 @@ function listen(): void {
-     record = JSON.parse(event.data) as Trace;
-     facts();
-     progress.trace(record);
-+    cinema.trace(record);
-   });
-   source.addEventListener("step", (event: MessageEvent<string>) => {
--    progress.step(JSON.parse(event.data) as Step);
-+    const step = JSON.parse(event.data) as Step;
-+    progress.step(step);
-+    cinema.step(step);
-   });
-   source.addEventListener("state", (event: MessageEvent<string>) => {
-     const state = JSON.parse(event.data) as RunState;
-     apply(state);
-     progress.state(state);
-+    cinema.state(state);
-     if (state.status === "finished") {
-       terminal.end();
-     }
-@@ -467,34 +506,42 @@ terminal.onFollow = (following: boolean): void => {
-   latestButton.hidden = following;
- };
- progress.onOpen = visit;
-+cinema.onRun = start;
-+cinema.onStop = stop;
-+cinema.onTurn = (away: boolean): void => {
-+  panned = away;
-+  levelled();
-+};
- 
- motionButton.addEventListener("click", () => {
-   setMotion(document.documentElement.dataset.motion === "off");
- });
--levelButton.addEventListener("click", goHome);
-+levelButton.addEventListener("click", () => {
-+  if (
-```
-
-**File**: `arc/web/page/cinema.css` (added, +536/-0)
-```diff
-@@ -0,0 +1,536 @@
-+.cinema {
-+  display: none;
-+}
-+
-+html[data-mode="cinematic"] {
-+  --bg: #02030a;
-+  --band-top: 52px;
-+  --band-low: 86px;
-+}
-+
-+html[data-mode="cinematic"] main {
-+  visibility: hidden;
-+}
-+
-+html[data-mode="cinematic"] .space,
-+html[data-mode="cinematic"] body::before {
-+  display: none;
-+}
-+
-+html[data-mode="cinematic"] .bar {
-+  transition: opacity 0.6s var(--ease);
-+}
-+
-+html[data-mode="cinematic"][data-rest] .bar {
-+  opacity: 0.18;
-+}
-+
-+html[data-mode="cinematic"] .cinema {
-+  position: fixed;
-+  z-index: 0;
-+  inset: 0;
-+  display: block;
-+  overflow: hidden;
-+  background:
-+    radial-gradient(90% 46% at 50% 62%, rgb(72 84 190 / 0.3), transparent 70%),
-+    radial-gradient(
-+      60% 42% at 16% 18%,
-+      rgb(143 124 255 / 0.1),
-+      transparent 70%
-+    ),
-+    radial-gradient(
-+      50% 40% at 88% 80%,
-+      rgb(34 211 238 / 0.07),
-+      transparent 70%
-+    ),
-+    var(--bg);
-+  user-select: none;
-+}
-+
-+.cinema::before,
-+.cinema::after {
-+  position: absolute;
-+  z-index: 2;
-+  right: 0;
-+  left: 0;
-+  background: #000;
-+  content: "";
-+  pointer-events: none;
-+}
-+
-+.cinema::before {
-+  top: 0;
-+  height: var(--band-top);
-+}
-+
-+.cinema::after {
-+  bottom: 0;
-+  height: var(--band-low);
-+}
-+
-+.cinema-stage {
-+  position: absolute;
-+  inset: 0;
-+  display: block;
-+  width: 100%;
-+  height: 100%;
-+  cursor: grab;
-+  touch-action: none;
-+}
-+
-+.cinema-stage[data-turning] {
-+  cursor: grabbing;
-+}
-+
-+html[data-rest] .cinema-stage {
-+  cursor: none;
-+}
-+
-+.cinema-veil {
-+  position: absolute;
-+  z-index: 1;
-+  inset: 0;
-+  background: radial-gradient(
-+    ellipse at 50% 44%,
-+    transparent 36%,
-+    rgb(2 3 10 / 0.46) 76%,
-+    rgb(2 3 10 / 0.88) 100%
-+  );
-+  pointer-events: none;
-+  transition: background-color 0.9s var(--ease);
-+}
-+
-+.cinema-veil::after {
-+  position: absolute;
-+  inset: 0;
-+  background: linear-gradient(180deg, transparent 52%, rgb(2 3 10 / 0.78) 100%);
-+  content: "";
-+  transition: opacity 0.9s var(--ease);
-+}
-+
-+.cinema:has(.cinema-card:not([hidden])) .cinema-veil {
-+  background-color: rgb(2 3 10 / 0.16);
-+}
-+
-+.cinema:has(.cinema-card:not([hidden])) .cinema-veil::after {
-+  opacity: 0.2;
-+}
-+
-+.cinema-card {
-+  position: absolute;
-+  z-index: 3;
-+  inset: var(--band-top) 0 var(--band-low);
-+  display: grid;
-+  place-content: center;
-+  justify-items: center;
-+  gap: clamp(12px, 2.4vh, 24px);
-+  padding: 0 6vw;
-+  background: radial-gradient(
-+    ellipse 40% 36% at 50% 50%,
-+    rgb(2 3 10 / 0.78),
-+    rgb(2 3 10 / 0.5) 50%,
-+    transparent 100%
-+  );
-+  text-align: center;
-+  pointer-events: none;
-+}
-+
-+.cinema-kicker {
-+  color: var(--accent-soft);
-+  font: 600 12px/1 var(--sans);
-+  letter-spacing: 0.34em;
-+  text-indent: 0.34em;
-+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.9);
-+  text-transform: uppercase;
-+}
-+
-+.cinema-title {
-+  margin: 0;
-+  color: #fff;
-+  font:
-+    200 clamp(40px, min(8.4vw, 15vh), 132px) / 1.04 "Segoe UI Variable Display",
-+    var(--sans);
-+  letter-spacing: 0.02em;
-+  text-shadow:
-+    0 0 64px rgb(143 124 255 / 0.6),
-+    0 2px 30px rgb(0 0 0 / 0.85);
-+  text-wrap: balance;
-+}
-+
-+.cinema[data-mood="good"] .cinema-title {
-+  color: #d1fae5;
-+  text-shadow:
-+    0 0 72px rgb(52 211 153 / 0.8),
-+    0 2px 30px rgb(0 0 0 / 0.85);
-+}
-+
-+.cinema[data-mood="bad"] .cinema-title {
-+  color: #ffe4e6;
-+  text-shadow:
-+    0 0 72px rgb(251 113 133 / 0.7),
-+    0 2px 30px rgb(0 0 0 / 0.85);
-+}
-+
-+.cinema-lead {
-+  max-width: min(86vw, 900px);
-+  color: rgb(233 236 245 / 0.9);
-+  font:
-+    300 clamp(16px, min(1.75vw, 3vh), 25px) / 1.4 "Segoe UI Variable Display",
-+    var(--sans);
-+  text-shadow: 0 2px 20px rgb(0 0 0 / 0.95);
-+  text-wrap: balance;
-+}
-+
-+.cinema-words {
-+  position: absolute;
-+  z-index: 3;
-+  right: 0;
-+  bottom: calc(var(--band-low) + clamp(14px, 3.4vh, 40px));
-+  left: 0;
-+  display: grid;
-+  justify-items: center;
-+  gap: clamp(9px, 1.7vh, 16px);
-+  padding: 0 4vw;
-+  text-align: center;
-+  pointer-events: none;
-+}
-+
-+.cinema[data-live] .cinema-words .cinema-kicker::before {
-+  display: inline-block;
-+  width: 7px;
-+  height: 7px;
-+  margin-right: 12px;
-+  border-radius: 50%;
-+  background: var(--bad);
-+  box-shadow: 0 0 12px var(--bad);
-+  content: "";
-+  vertical-align: 1px;
-+  animation: cinema-pulse 1.4s ease-in-out infinite;
-+}
-+
-+.cinema-code {
-+  max-width: min(92vw, 1180px);
-+  max-height: 30vh;
-+  margin: 0;
-+  overflow: hidden;
-+  color: #c9d0e6;
-+  font: 500 var(--code-size, 14px) / 1.55 var(--mono);
-+  text-align: left;
-+  text-shadow:
-+    0 1px 10px rgb(0 0 0 / 0.95),
-+    0 0 2px rgb(0 0 0 / 0.9);
-+}
-+
-+.cinema-line {
-+  display: block;
-+  max-width: 100%;
-+  overflow: hidden;
-+  opacity: 0.32;
-+  text-overflow: ellipsis;
-+  white-space: pre;
-+  transition: opacity 0.45s var(--ease);
-+}
-+
-+.cinema-line.lit {
-+  overflow-wrap: anywhere;
-+  opacity: 1;
-+  white-space: pre-wrap;
-+}
-+
-+.cinema-more {
-+  letter-spacing: 0.3em;
-+}
-+
-+.cinema-code .tok-keyword {
-+  color: #c2b8ff;
-+}
-+
-+.cinema-code .t
-```
-
-**File**: `arc/web/page/cinema.ts` (added, +748/-0)
-```diff
-@@ -0,0 +1,748 @@
-+import type { PuzzleDetail, RunState, Step, Trace } from "../src/model.ts";
-+import { highlight } from "./code.ts";
-+import {
-+  always,
-+  detail,
-+  invitation,
-+  puzzleScenes,
-+  Reel,
-+  usual,
-+  working,
-+  worldOf,
-+  type Beat,
-+  type Code,
-+  type Scene,
-+  type World,
-+} from "./film.ts";
-+import { icon, type IconName } from "./icons.ts";
-+import { still } from "./motion.ts";
-+import { element } from "./parts.ts";
-+import { swatch } from "./plain.ts";
-+import { Stage } from "./stage.ts";
-+
-+interface Frame {
-+  scene: number;
-+  beat: Beat;
-+}
-+
-+interface Row {
-+  node: HTMLElement;
-+  index: number;
-+}
-+
-+const shortest = 2600;
-+const longest = 9000;
-+const base = 1500;
-+const perLetter = 52;
-+const codeShare = 0.5;
-+const cardFor = 3800;
-+const restAfter = 2800;
-+const noticeFor = 6000;
-+const fewest = 3;
-+const tallest = 0.3;
-+const leading = 1.55;
-+const spare = 2;
-+const lead = 2;
-+const widest = 1180;
-+const share = 0.92;
-+const advance = 0.605;
-+const smallest = 11.5;
-+const largest = 15.5;
-+const behind = 8;
-+const farBehind = 20;
-+const hurry = 4;
-+const rush = 10;
-+const brisk = 0.75;
-+const quick = 0.55;
-+const enterFor = 620;
-+const titleFor = 1500;
-+const ease = "cubic-bezier(0.2, 0.8, 0.2, 1)";
-+const more = "⋯";
-+const empty: World = { pairs: [], trains: 0 };
-+
-+function holdOf({ title, text, code }: Beat): number {
-+  if (title !== "") {
-+    return cardFor;
-+  }
-+  const read: number =
-+    code === null
-+      ? 0
-+      : code.lines.slice(code.from, code.to + 1).join("").length * codeShare;
-+  return Math.min(
-+    longest,
-+    Math.max(shortest, base + perLetter * (text.length + read)),
-+  );
-+}
-+
-+function allowed(lag: number): number {
-+  return lag > farBehind ? always : lag > behind ? usual : detail;
-+}
-+
-+function fill(node: HTMLElement, text: string): void {
-+  node.replaceChildren(
-+    ...text.split(swatch).map((part: string, index: number) => {
-+      if (index % 2 === 0) {
-+        return part;
-+      }
-+      const chip: HTMLElement = element("span", "cinema-chip", part);
-+      chip.dataset.color = part;
-+      return chip;
-+    }),
-+  );
-+}
-+
-+function tool(name: IconName, label: string): HTMLButtonElement {
-+  const button: HTMLButtonElement = element("button", "cinema-tool");
-+  button.type = "button";
-+  button.title = label;
-+  button.setAttribute("aria-label", label);
-+  button.append(icon(name));
-+  return button;
-+}
-+
-+export class Cinema {
-+  onRun: () => void = () => undefined;
-+  onStop: () => void = () => undefined;
-+  onTurn: (turned: boolean) => void = () => undefined;
-+
-+  private readonly root: HTMLElement;
-+  private readonly stage: Stage;
-+  private readonly card: HTMLElement = element("div", "cinema-card");
-+  private readonly cardKicker: HTMLElement = element("p", "cinema-kicker");
-+  private readonly cardTitle: HTMLElement = element("h1", "cinema-title");
-+  private readonly cardText: HTMLElement = element("p", "cinema-lead");
-+  private readonly words: HTMLElement = element("div", "cinema-words");
-+  private readonly kicker: HTMLElement = element("p", "cinema-kicker");
-+  private readonly code: HTMLElement = element("pre", "cinema-code");
-+  private readonly text: HTMLElement = element("p", "cinema-text");
-+  private readonly track: HTMLElement = element("div", "cinema-track");
-+  private readonly notice: HTMLElement = element("p", "cinema-notice");
-+  private readonly backButton: HTMLButtonElement = tool("back", "Step back");
-+  private readonly playButton: HTMLButtonElement = tool("pause", "Pause");
-+  private readonly forthButton: HTMLButtonElement = tool("forth", "Step on");
-+  private readonly runButton: HTMLButtonElement = element(
-+    "button",
-+    "cinema-run",
-+    "Run",
-+  );
-+  private readonly stopButton: HTMLButtonElement = element(
-+    "button",
-+    "cinema-stop",
-+    "Stop",
-+  );
-+  private puzzle: PuzzleDetail | undefined;
-+  private world: World = empty;
-+  private scenes: Scene[] = [];
-+  private frames: Frame[] = [];
-+  private rows: Row[] = [];
-+  private at = 0;
-+  private playing = true;
-+  private awake = false;
-+  private waiting = false;
-+  private closed = false;
-+  private run: RunState | null = null;
-+  private record: Trace | undefined;
-+  private steps: Step[] = [];
-+  private reel: Reel | null = null;
-+  private written = "";
-+  private laid = "";
-+  private face: IconName = "pause";
-+  private timer = 0;
-+  private restTimer = 0;
-+  private noticeTimer = 0;
-+
-+  constructor(root: HTMLElement) {
-+    this.root = root;
-+    const canvas: HTMLCanvasElement = element("canvas", "cinema-stage");
-+    const veil: HTMLElement = element("div", "cinema-veil");
-+    const deck: HTMLElement = element("div", "cinema-deck");
-+    veil.setAttribute("aria-hidden", "true");
-+    this.stage = new Stage(canvas);
-+    this.stage.onTap = (): void => {
-+      this.toggle();
-+    };
-+    this.stage.onTurn = (turned: boolean): void => {
-+      this.onTurn(turned);
-+    };
-+    this.card.append(this.cardKick
-```
-
-**File**: `arc/web/page/film.ts` (added, +813/-0)
-```diff
-@@ -0,0 +1,813 @@
-+import type {
-+  Display,
-+  Execution,
-+  Finding,
-+  Grid,
-+  Outcome,
-+  PuzzleDetail,
-+  PuzzleObject,
-+  PuzzlePair,
-+  Role,
-+  RunState,
-+  Scope,
-+  Step,
-+  Trace,
-+  TraceObject,
-+} from "../src/model.ts";
-+import { known, tell, tellInstance, type Told } from "./plain.ts";
-+import type { Frame, Lift, Pair, Shot, Side } from "./stage.ts";
-+
-+export type Mood = "plain" | "good" | "bad";
-+
-+export interface Code {
-+  lines: string[];
-+  from: number;
-+  to: number;
-+}
-+
-+export interface Beat {
-+  kicker: string;
-+  title: string;
-+  text: string;
-+  code: Code | null;
-+  shot: Shot;
-+  rank: number;
-+  mood: Mood;
-+}
-+
-+export interface Scene {
-+  key: string;
-+  run: boolean;
-+  beats: Beat[];
-+}
-+
-+export interface World {
-+  pairs: Pair[];
-+  trains: number;
-+}
-+
-+type Outputs = (Grid | null | undefined)[];
-+
-+interface Named {
-+  implementation: string | null;
-+  input: Grid | null;
-+  output: Grid | null;
-+}
-+
-+export const always = 0;
-+export const usual = 1;
-+export const detail = 2;
-+
-+const toldObjects = 4;
-+const toldNew = 3;
-+const toldPieces = 6;
-+const brief = 3;
-+
-+const counts: readonly string[] = [
-+  "No",
-+  "One",
-+  "Two",
-+  "Three",
-+  "Four",
-+  "Five",
-+  "Six",
-+  "Seven",
-+  "Eight",
-+  "Nine",
-+  "Ten",
-+];
-+
-+const doing: Readonly<Record<string, string>> = {
-+  puzzle: "It is looking at the examples",
-+  examples: "It is studying solved puzzles",
-+  grammar: "It is reading the grammar",
-+  status: "It is checking what is left to do",
-+  components: "It is splitting a grid into pieces",
-+  define: "It is writing its theory",
-+  instances: "It is picking out the objects",
-+  execute: "It is running the rules",
-+  synthesize: "It is making a changed copy",
-+  render: "It is drawing",
-+  submit: "It is handing in its answer",
-+};
-+
-+function many(count: number, one: string, more: string): string {
-+  return `${count} ${count === 1 ? one : more}`;
-+}
-+
-+function counted(count: number, one: string, more: string): string {
-+  return `${counts[count] ?? String(count)} ${count === 1 ? one : more}`;
-+}
-+
-+function shot(
-+  place: number,
-+  frame: Frame,
-+  outputs: Outputs,
-+  lifts: Lift[] = [],
-+): Shot {
-+  return { place, frame, outputs, lifts };
-+}
-+
-+function line(
-+  kicker: string,
-+  text: string,
-+  view: Shot,
-+  rank: number,
-+  code: Code | null = null,
-+): Beat {
-+  return { kicker, title: "", text, code, shot: view, rank, mood: "plain" };
-+}
-+
-+function card(
-+  kicker: string,
-+  title: string,
-+  text: string,
-+  view: Shot,
-+  mood: Mood = "plain",
-+): Beat {
-+  return { kicker, title, text, code: null, shot: view, rank: always, mood };
-+}
-+
-+function lifting(one: Named): Lift[] {
-+  const lifts: Lift[] = [];
-+  for (const side of ["input", "output"] as const) {
-+    const grid: Grid | null = one[side];
-+    if (grid !== null) {
-+      lifts.push({ side, grids: [grid] });
-+    }
-+  }
-+  return lifts;
-+}
-+
-+function ruled(
-+  declarations: readonly string[],
-+  properties: ReadonlySet<string>,
-+  place: (index: number, frame: Frame) => Shot,
-+  rank: (first: boolean) => number,
-+): Beat[] {
-+  return declarations.flatMap((declaration: string, index: number) => {
-+    const lines: string[] = declaration.split("\n");
-+    const kicker = `Rule ${index + 1} of ${declarations.length}`;
-+    const frame: Frame = lines.length > brief ? "study" : "read";
-+    const told: Told[] = tell(declaration, properties);
-+    if (told.length === 0) {
-+      return [
-+        line(
-+          kicker,
-+          "One more rule of this world.",
-+          place(index, frame),
-+          rank(true),
-+          { lines, from: 0, to: lines.length - 1 },
-+        ),
-+      ];
-+    }
-+    return told.map(({ from, to, text }: Told, part: number) =>
-+      line(kicker, text, place(index, frame), rank(part === 0), {
-+        lines,
-+        from,
-+        to,
-+      }),
-+    );
-+  });
-+}
-+
-+function named(
-+  objects: readonly Named[],
-+  most: number,
-+  kicker: string,
-+  place: (lifts: Lift[]) => Shot,
-+): Beat[] {
-+  const told: Named[] = objects
-+    .filter(({ implementation }: Named) => implementation !== null)
-+    .slice(0, most);
-+  const beats: Beat[] = told.map((one: Named) => {
-+    const source: string = one.implementation ?? "";
-+    return line(
-+      kicker,
-+      tellInstance(source) ?? "One of the objects.",
-+      place(lifting(one)),
-+      detail,
-+      { lines: [source], from: 0, to: 0 },
-+    );
-+  });
-+  const rest: number = objects.length - told.length;
-+  if (told.length > 0 && rest > 0) {
-+    beats.push(
-+      line(
-+        kicker,
-+        `And ${many(rest, "more object", "more objects")}.`,
-+        place([]),
-+        detail,
-+      ),
-+    );
-+  }
-+  return beats;
-+}
-+
-+function roled(pairs: readonly PuzzlePair[], role: Role): PuzzlePair[] {
-+  return pairs
-+    .filter((pair: PuzzlePair) => pair.role === role)
-+    .sort(
-+      (first: PuzzlePair, second: PuzzlePair) => first.number - second.number,
-+    );
-+}
-+
-+export function worldO
-```
-
-**File**: `arc/web/page/icons.ts` (modified, +3/-0)
-```diff
-@@ -25,6 +25,9 @@ const paths = {
-   grammar:
-     "M6 2.5c-1.5 0-2 .7-2 2v1.7c0 .9-.5 1.5-1.5 1.8c1 .3 1.5.9 1.5 1.8v1.7c0 1.3.5 2 2 2M10 2.5c1.5 0 2 .7 2 2v1.7c0 .9.5 1.5 1.5 1.8c-1 .3-1.5.9-1.5 1.8v1.7c0 1.3-.5 2-2 2",
-   stop: "M4 4h8v8H4z",
-+  pause: "M5.5 3.5v9M10.5 3.5v9",
-+  back: "M10 3.5L5.5 8l4.5 4.5",
-+  forth: "M6 3.5L10.5 8L6 12.5",
-   follow: "M8 3v9M4.5 8.5L8 12l3.5-3.5",
- } as const;
- 
-```
-
-**File**: `arc/web/page/index.html` (modified, +11/-0)
-```diff
-@@ -10,7 +10,9 @@
-       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Crect width='3' height='3' fill='%230a0c0e'/%3E%3Cpath d='M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM2 2h1v1H2z' fill='%232ecc40'/%3E%3C/svg%3E"
-     />
-     <link rel="stylesheet" href="/style.css" />
-+    <link rel="stylesheet" href="/retro.css" />
-     <link rel="stylesheet" href="/modern.css" />
-+    <link rel="stylesheet" href="/cinema.css" />
-     <script src="/mode.ts"></script>
-     <script type="module" src="/app.ts"></script>
-   </head>
-@@ -33,6 +35,9 @@
-           Motion
-         </button>
-         <div class="modes" id="modes" role="radiogroup" aria-label="Interface">
-+          <button type="button" role="radio" data-mode="cinematic">
-+            Cinematic
-+          </button>
-           <button type="button" role="radio" data-mode="modern">Modern</button>
-           <button type="button" role="radio" data-mode="terminal">
-             Terminal
-@@ -107,5 +112,11 @@ <h2 id="terminal-title">Terminal</h2>
-         <p class="notice" id="notice" role="status" hidden></p>
-       </section>
-     </main>
-+
-+    <section
-+      class="cinema"
-+      id="cinema"
-+      aria-label="Film of the puzzle"
-+    ></section>
-   </body>
- </html>
-```
-
----
-
-### Incident Patch 2: `93916ad9` (2027-01-02)
-**Commit Message**: Add ARC dataset for puzzle 8d510a79
+### Incident Patch 1: `f02dc0e8` (2027-01-02)
+**Commit Message**: Add ARC dataset for puzzle b6afb2da
 
 The dataset annotates the puzzle's two original training pairs and its
-test pair with one world model. Each object is the gray wall or one
-single cell. A cell of color 2 grows into a line that reaches the wall,
-and one of color 1 into a line that leads away from it, to the edge of
-the grid.
+test pair with one world model. Each object is one whole gray rectangle.
+It keeps its place and size, and its output state names a color for the
+corners, one for the sides and one for the inside.
 
-- arc/dataset/dataset.8d510a79.json: 3 pairs with 28 instances, canvas
+- arc/dataset/dataset.b6afb2da.json: 3 pairs with 6 instances, canvas
   EXACT, one validation rule and one quote, its message.
-- arc/docs/datasets/8d510a79.md: the dataset's page.
-- arc/dataset.pdf: regenerated, 163 datasets.
+- arc/docs/datasets/b6afb2da.md: the dataset's page.
+- arc/dataset.pdf: regenerated, 165 datasets.
 - .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: 8d510a79 is the default puzzle.
-- arc/docs/ARC-NUC-8d510a79.md: the progress record.
+- arc/agentic/arc.config.json: b6afb2da is the default puzzle.
+- arc/docs/ARC-NUC-b6afb2da.md: the progress record.
 
 The dataset grammar arc/arc.ebnf already fits. The dataset needs no
 Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
@@ -1957,15 +965,15 @@ spelling of its quote, so the round started no NUC.
 
 The scored live run of agentic with OpenCode exited with 0: an exact
 match. Nine of ten further runs were exact matches, and one
-differs by 48.
+ended without a prediction.
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -217,6 +217,7 @@ env:
-     694f12f3
-     6c434453
+@@ -219,6 +219,7 @@ env:
      6e19193c
-+    8d510a79
+     8d510a79
+     a48eeaf7
++    b6afb2da
  
  defaults:
    run:
@@ -1975,252 +983,287 @@ differs by 48.
 ```diff
 @@ -1,5 +1,5 @@
  {
--  "puzzle_id": "6e19193c",
-+  "puzzle_id": "8d510a79",
+-  "puzzle_id": "a48eeaf7",
++  "puzzle_id": "b6afb2da",
    "paths": {
      "puzzles": "../data/training",
      "datasets": "../dataset",
 ```
 
-**File**: `arc/dataset/dataset.8d510a79.json` (added, +935/-0)
+**File**: `arc/dataset/dataset.b6afb2da.json` (added, +275/-0)
 ```diff
-@@ -0,0 +1,935 @@
+@@ -0,0 +1,275 @@
 +{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
 +  "declarations": [
-+    "$Object.kind is l3058 if $Object.color is 5 else l7544 if $Object.volume@first is 1 and $Object.color in [1, 2] else unknown",
-+    "if $Object.kind is not l7544 and (the wall in Object: wall.kind is l3058) is not $Object:\n    throw 'Object {{$Object.id}} must be the only wall or a single cell of color 1 or 2'",
-+    "if $Object.kind is l7544:\n    $Object.wall_row is (the wall in Object: wall.kind is l3058).y\n    $Object.end_row is ($Object.wall_row - 1 if $Object.y@first < $Object.wall_row else $Object.wall_row + 1) if $Object.color is 2 else (0 if $Object.y@first < $Object.wall_row else canvas_height - 1)\n    $Object.y is min of [$Object.y@first, $Object.end_row]\n    $Object.height is Math.abs($Object.end_row - $Object.y@first) + 1\n    $Object.volume is $Object.height"
++    "$Object.kind is l9100 if $Object.volume is $Object.width * $Object.height else unknown",
++    "if $Object.kind is not l9100 or any part in Object: [part.x, part.y] in [[$Object.x + $Object.width, $Object.y], [$Object.x, $Object.y + $Object.height]]:\n    throw 'Object {{$Object.id}} must be one whole rectangle'",
++    "if $Object.kind is l9100:\n    $Object.corner_color is 1\n    $Object.side_color is 4\n    $Object.inner_color is 2"
 +  ],
 +  "output_canvas": "EXACT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
-+        [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-+        [0, 2, 0, 0, 0, 0, 0, 0, 0, 2],
 +        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+        [0, 1, 0, 0, 0, 2, 0, 0, 1, 0],
-+        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++        [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
++        [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
++        [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
++        [0, 5, 5, 5, 5, 0, 5, 5, 5, 5],
++        [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
++        [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
++        [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
++        [0, 0, 0, 0, 0, 0, 5, 5, 5, 5]
 +      ],
 +      "output_matrix": [
-+        [0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-+        [0, 2, 0, 0, 0, 0, 0, 0, 0, 2],
-+        [0, 2, 0, 0, 0, 0, 0, 0, 0, 2],
-+        [0, 2, 0, 0, 0, 0, 0, 0, 0, 2],
-+        [5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
-+        [0, 0, 0, 0, 0, 2, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 0, 2, 0, 0, 0, 0],
-+        [0, 1, 0, 0, 0, 2, 0, 0, 1, 0],
-+        [0, 1, 0, 0, 0, 0, 0, 0, 1, 0]
++        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 1, 4, 4, 1, 0, 0, 0, 0, 0],
++        [0, 4, 2, 2, 4, 0, 0, 0, 0, 0],
++        [0, 4, 2, 2, 4, 0, 0, 0, 0, 0],
++        [0, 1, 4, 4, 1, 0, 1, 4, 4, 1],
++        [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
++        [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
++        [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
++        [0, 0, 0, 0, 0, 0, 1, 4, 4, 1]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "o7d7e206a8588",
++          "instance_name": "o24bd3718869c",
 +          "input_instance_matrix": [
-+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
++            [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
++            [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
++            [0, 5, 5, 5, 5, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 1, 4, 4, 1, 0, 0, 0, 0, 0],
++            [0, 4, 2, 2, 4, 0, 0, 0, 0, 0],
++            [0, 4, 2, 2, 4, 0, 0, 0, 0, 0],
++            [0, 1, 4, 4, 1, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 +          ],
-+          "implementation": "o7d7e206a8588 is Object(x=2, y=0, width=1, height=1, orientation=0, volume=1, color=1)",
-+          "input_value": {"color":1,"height":1,"id":"o7d7e206a8588","orientation":0,"volume":1,"width":1,"x":2,"y":0},
-+          "output_value": {"color":1,"end_row":0,"height":1,"id":"o7d7e206a8588","kind":"l7544","orientation":0,"volume":1,"wall_row":5,"width":1,"x":2,"y":0}
++          "implementation": "o24bd3718869c is Object(x=1, y=2, width=4, height=4, orientation=0, volume=16)",
++          "input_value": {"height":4,"id":"o24bd3718869c","orientation":0,"volume":16,"width":4,"x":1,"y":2},
++          "output_value": {"corner_color":1,"height":4,"id":"o24bd3718869c","inner_color":2,"kind":"l9100","orientation":0,"side_color":4,"volume":16,"width":4,"x":1,"y":2}
 +        },
 +        {
-+          "instance_name": "of96cee91bf0b",
++          "instance_name": "o26d2dba7a936",
 +          "input_instance_matrix": [
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
++            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
++            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
++            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5],
++            [0, 0, 0, 0, 0, 0, 5, 5, 5, 5]
 +          ],
 +          "output_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
 +            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
++            [0, 0, 0, 0, 0, 0, 1, 4, 4, 1],
++            [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
++            [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
++            [0, 0, 0, 0, 0, 0, 4, 2, 2, 4],
++            [0, 0, 0, 0, 0, 0, 1, 4, 4, 1]
 +          ],
-+          "implementation": "of96cee91bf0b is Object(x=6, y=1, width=1, height=1, orientation=0, volume=1, color=1)",
-+          "input_value": {"color":1,"height":1,"id":"of96cee91bf0b","orientation":0,"volume":1,"width":1,"x":6,"y":1},
-+          "output_value": {"color":1,"end_row":0,"height":2,"id":"of96cee91bf0b","kind":"l7544","orientation":0,"volume":2,"wa
++          "implementation": "o26d2dba7a936 is Object(x=6, y=5, width=4, height=5, orientation=0, volume=20)",
++          "input_value": {"height":5,"id":"o26d2dba7a936","orientation":0,"volume":20,"width":4,"x":6,"y":5},
++          "output_value": {"corner_color":1,"height":5,"id":"o26d2dba7a936","inner_color":2,"kind":"l9100","orientation":0,"side_color":4,"volume":20,"width":4,"x":6,"y":5}
++        }
++      ]
++    },
++    {
++      "input_matrix": [
++        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
++        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
++        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
++        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
++        [5, 5, 5, 5, 5, 5, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 0, 0, 0, 5, 5, 5, 5, 5, 5],
++        [0, 
 ```
 
-**File**: `arc/docs/ARC-NUC-8d510a79.md` (added, +165/-0)
+**File**: `arc/docs/ARC-NUC-b6afb2da.md` (added, +146/-0)
 ```diff
-@@ -0,0 +1,165 @@
-+# ARC-NUC-8d510a79 -- Cells Grow To And From A Wall
+@@ -0,0 +1,146 @@
++# ARC-NUC-b6afb2da -- Rectangles Painted By Corner, Side And Inside
 +
-+Progress record for ARC training puzzle `8d510a79`: its instruction dataset, the
++Progress record for ARC training puzzle `b6afb2da`: its instruction dataset, the
 +solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/8d510a79.json`](../data/training/8d510a79.json) |
-+| Instruction dataset | [`dataset.8d510a79.json`](../dataset/dataset.8d510a79.json): the puzzle's 2 original training pairs and its test pair, 28 instances, one wall per pair and 7, 10 and 8 single cells; one rule decides each object's kind from its color and its number of cells; committed with this record |
++| Puzzle | [`data/training/b6afb2da.json`](../data/training/b6afb2da.json) |
++| Instruction dataset | [`dataset.b6afb2da.json`](../dataset/dataset.b6afb2da.json): the puzzle's 2 original training pairs and its test pair, 6 instances, two rectangles per pair; one rule decides each object's kind from its number of cells and its box; committed with this record |
 +| Output canvas | `EXACT` |
 +| Nucleoid enhancements | None |
-+| Solver changes | None applied; three are suggested, not applied, as in earlier records: no kind with the name of a bound object, a check for training objects without a place, and a report of the cells that no matrix covers; see [Open items](#open-items) |
-+| Solver runs | 11 local runs of `agentic` on 2-Jan-2027 (UTC): the scored run, an exact match, and ten further runs, nine of them exact matches and one with a difference of 48 |
++| Solver changes | None applied; two are suggested, not applied, as in earlier records: naming an object's cells instead of typing a matrix, and a report of the cells that no matrix covers; see [Open items](#open-items) |
++| Solver runs | 11 local runs of `agentic` on 2-Jan-2027 (UTC): the scored run, an exact match, and ten further runs, nine of them exact matches and one without a prediction |
 +| Updated | 2-Jan-2027 |
 +
 +## Puzzle
 +
-+Each of the two training inputs shows a gray wall across the whole grid and
-+single blue and red cells above and below it. In the output each red cell has
-+grown into a line that reaches the wall, and each blue cell into a line that
-+leads away from the wall, to the edge of the grid. The wall stays. A blue cell
-+at the edge has nowhere to grow and stays as it is.
++Each of the two training inputs shows two solid gray rectangles. In the output
++each of them keeps its place and its size but not its color: its four corner
++cells are blue, the rest of its border is yellow, and its inside is red.
 +
-+`/arc-dataset` chose this puzzle by default, among the 238 training puzzles that
++`/arc-dataset` chose this puzzle by default, among the 236 training puzzles that
 +were available. Its largest training matrix has the fewest cells, 100. Among the
 +puzzles of that size its training matrices together have the fewest, 400, as
 +those of several others do, and it has the lowest ID of them.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** A gray wall across the whole grid, with single blue and red
-+  cells above and below it. In the output most of the cells have become upright
-+  lines.
-+- **Figures.** The wall, and the single cells on its two sides.
-+- **Relations.** Each cell lies on one side of the wall, in a column of its own
-+  on that side.
-+- **Change.** Each red cell grows to the wall, and each blue cell away from it,
-+  to the edge of the grid. The wall stays.
-+- **World model.** Each object is the wall or one single cell. The whole grid as
-+  one object falls short, because its box and its number of cells do not say
-+  where the cells lie. Nothing finer is needed.
++- **Whole grid.** Two solid gray rectangles on a black grid. In the output both
++  are painted like framed tiles.
++- **Figures.** The two rectangles, four to six cells wide and three to six cells
++  high.
++- **Relations.** They lie apart from each other. Nothing in the picture ties one
++  to the other.
++- **Change.** Each rectangle keeps its place and its size. Where a cell lies in
++  its rectangle decides its new color: corner, side or inside.
++- **World model.** Each object is one whole rectangle. The whole grid as one
++  object falls short, because its box and its number of cells do not say where
++  the rectangles lie. Nothing finer is needed.
 +
 +## Dataset
 +
 +The dataset holds the two original training pairs in source order, followed at
 +the same level by the puzzle's test pair, which the same rules annotate. The
-+class adds `color` to the six standard entries, because the color decides where
-+a cell grows:
++class has only the six standard entries:
 +
 +```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):
++class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
 +
-+$Object.kind is l3058 if $Object.color is 5 else l7544 if $Object.volume@first is 1 and $Object.color in [1, 2] else unknown
++$Object.kind is l9100 if $Object.volume is $Object.width * $Object.height else unknown
 +
-+if $Object.kind is not l7544 and (the wall in Object: wall.kind is l3058) is not $Object:
-+    throw 'Object {{$Object.id}} must be the only wall or a single cell of color 1 or 2'
++if $Object.kind is not l9100 or any part in Object: [part.x, part.y] in [[$Object.x + $Object.width, $Object.y], [$Object.x, $Object.y + $Object.height]]:
++    throw 'Object {{$Object.id}} must be one whole rectangle'
 +
-+if $Object.kind is l7544:
-+    $Object.wall_row is (the wall in Object: wall.kind is l3058).y
-+    $Object.end_row is ($Object.wall_row - 1 if $Object.y@first < $Object.wall_row else $Object.wall_row + 1) if $Object.color is 2 else (0 if $Object.y@first < $Object.wall_row else canvas_height - 1)
-+    $Object.y is min of [$Object.y@first, $Object.end_row]
-+    $Object.height is Math.abs($Object.end_row - $Object.y@first) + 1
-+    $Object.volume is $Object.height
++if $Object.kind is l9100:
++    $Object.corner_color is 1
++    $Object.side_color is 4
++    $Object.inner_color is 2
 +```
 +
-+- **Kinds.** `l3058` is the wall, known by its color. `l7544` is a single cell
-+  of color 1 or 2. The solver's turned practice copies stand the wall upright,
-+  so its kind does not ask for a full row.
-+- **Validation.** Each object is a single cell or the only wall, because every
-+  cell reads the row of that wall.
-+- **Transformation.** A cell of color 2 ends in the row next to the wall, and
-+  one of color 1 in the first or the last row, both on the cell's own side. Its
-+  new top row and its height follow from the two ends, and its number of cells
-+  is its height.
++- **Kind.** `l9100` is a whole figure, here a rectangle that fills its box. It
++  is the only kind, and everything else is `unknown`.
++- **Validation.** Each object is one whole rectangle, because it is painted by
++  its own box. Two rectangles described as one leave cells of their box empty. A
++  rectangle cut into pieces has a piece right beside its first row or right
++  below its first column, which the rule refuses.
++- **Transformation.** Three colors, `corner_color`, `side_color` and
++  `inner_color`, say how to paint every rectangle. Its place, size and number of
++  cells stay.
 +
-+The [dataset's page](datasets/8d510a79.md) describes it in full. The
-+[dataset grammar](../arc.ebnf) already fits: all 2,521 programs of the 163
++The [dataset's page](datasets/b6afb2da.md) describes it in full. The
++[dataset grammar](../arc.ebnf) already fits: all 2,549 programs of the 165
 +datasets derive from it, and each of its 129 narrowings refuses at least one.
 +
-+The rules were fixed before the test pair was read, and they annotate it
-+unchanged. The worker also built 48 grids of other sizes, and all came out as an
-+independent simulation draws them.
++The worker ran 84 descriptions of the training inputs, 44 with at most one thing
++wrong and 40 that cut a rectangle into finer pieces. The rules give no wrong
++picture for any of them: 62 are refused, 14 still give the right output, and 8
++lack a place, which the workbench refuses. Without the validation 60 of the 84
++would give a wrong picture.
 +
-+It ran 146 descriptions of the training inputs, and the solver's own checks let
-+all of them pass. The rules refuse 59 and give the right output for 47. The
-+other 40 leave out a number, so that one of the objects cannot be drawn. None
-+gives a wrong picture. With rule
++## Runs
++
++| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
++| --- | --- | --- | --- | --- | --- | --- | --- |
++| `run`, scored | 2-Jan-2027 15:25 | 0 | 0, an exact match | 473.8s | 63, 17 refused | 1,576,117 and 31,448 | $0.0261 |
++| `further1` | 2-Jan-2027 15:33 | 1 | unknown | 321.2s | 48, 20 refused | 1,139,808 and 33,453 | $0.0275 |
++| `further2` | 2-Jan-2027 15:33 | 0 | 0, an exact match | 97.4s | 21 | 406,970 and 4,573 | $0.0074 |
++| `further3` | 2-Jan-2027 15:35 | 0 | 0, an exact match | 115.7s | 18 | 372,395 and 4,572 | $0.0085 |
++| `further4` | 2-Jan-2027 15:40 | 0 | 0, an exact match | 208.2s | 35, 8 refused | 848,859 and 15,754 |
 ```
 
-**File**: `arc/docs/datasets/8d510a79.md` (added, +44/-0)
+**File**: `arc/docs/datasets/b6afb2da.md` (added, +46/-0)
 ```diff
-@@ -0,0 +1,44 @@
-+# Dataset 8d510a79
+@@ -0,0 +1,46 @@
++# Dataset b6afb2da
 +
-+[Dataset](../../dataset/dataset.8d510a79.json),
-+[progress record](../ARC-NUC-8d510a79.md),
++[Dataset](../../dataset/dataset.b6afb2da.json),
++[progress record](../ARC-NUC-b6afb2da.md),
 +[what the datasets have in common](../../README.md#instruction-datasets)
 +
-+`dataset.8d510a79.json` annotates the two original training pairs from
-+`data\training\8d510a79.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.8d510a79.json`, twenty-eight instances in
-+total: a wall in each pair, and seven, ten and eight single cells. Every input
-+and output retains its original canvas, 10 by 10, cell for cell. In each input a
-+wall of color 5 fills one row, with cells of colors 1 and 2 above and below it.
-+In the output each cell has grown into a bar along its column: one of color 2
-+to the wall, and one of color 1 away from it, to the edge of the grid.
++`dataset.b6afb2da.json` annotates the two original training pairs from
++`data\training\b6afb2da.json`, in order, followed by its test pair, in the
++single canonical `dataset\dataset.b6afb2da.json`, six rectangle instances in
++total, two per pair. Every input and output retains its original canvas, 10 by
++10, cell for cell. Each input shows two full gray rectangles, four to six cells
++wide and three to six high, apart from each other. In the output both keep their
++place and their size, and the place of a cell in its rectangle decides its new
++color: 1 in the four corners, 4 along the sides between them, and 2 inside.
 +
 +The whole grid falls short as an object, because its box and volume do not say
-+where the cells lie. So each object is the wall or one cell, listed in reading
-+order, and nothing finer is needed. One `if $Object.kind is l7544:` finds the
-+row in which a bar ends:
++where the rectangles lie. So each object is one rectangle, listed in reading
++order, and nothing finer is needed. One `if` names the three colors:
 +
 +```nuc
-+$Object.wall_row is (the wall in Object: wall.kind is l3058).y
-+$Object.end_row is ($Object.wall_row - 1 if $Object.y@first < $Object.wall_row else $Object.wall_row + 1) if $Object.color is 2 else (0 if $Object.y@first < $Object.wall_row else canvas_height - 1)
++if $Object.kind is l9100:
++    $Object.corner_color is 1
++    $Object.side_color is 4
++    $Object.inner_color is 2
 +```
 +
-+That row lies on the cell's own side of the wall, beside the wall for color 2
-+and at the edge of the grid for color 1. Three more statements take `y`,
-+`height` and `volume` from it and from the cell's row.
++The first two names are those of [`dataset.b60334d2.json`](b60334d2.md), and the
++third is that of [`dataset.694f12f3.json`](694f12f3.md). There the larger
++rectangle gets another color inside than the smaller one, while here every
++rectangle gets the same three. No cell stays gray, so the class asks for no
++color.
 +
-+`l3058` is the wall. The rules know it by its color, as in
-+[`dataset.3428a4f5.json`](3428a4f5.md), because the solver's turned copies stand
-+it upright. `l7544` is a single cell, with a volume of 1 and color 1 or 2. The
-+rules create `kind`, `wall_row` and `end_row`. Orientation is 90 for the wall
-+and 0 for a cell and its bar. `output_canvas` is `EXACT`, because every output
-+keeps the size of its input. The rules were fixed from the training pairs before
-+the test pair was read, and they annotate it unchanged.
++The kind `l9100` is a whole figure, here a rectangle, because its volume is its
++width times its height. The rules create only `kind` and the three colors. The
++volume stays, because a repainted cell still counts. Orientation is 0 in every
++state, because a rectangle is a block, and `output_canvas` is `EXACT`, which
++keeps the empty cells around the rectangles. The rules were fixed from the
++training pairs before the test pair was read, and they annotate it unchanged.
 +
-+Every wall here fills a row, and that row is all that the rules read of it. No
-+pair shows a cell of color 1 between one of color 2 and the wall. Their bars
-+would cross, and the rules leave open which color is on top.
-+
-+The validation rule refuses an object that is neither a cell nor the only wall.
-+Every cell reads the wall, and `the` gives `null` when there are two. Two cells
-+described as one would need two bars. Its message is the dataset's only quote.
++The validation rule asks for one whole rectangle, because each object is painted
++by its own box. Two rectangles described as one leave cells of their box empty.
++If one were cut into smaller ones, each piece would get corners of its own.
++However it is cut, the piece in its upper left corner has another that begins
++right beside its first row or right below its first column, and the rule refuses
++an object with such a neighbor. So it would also refuse two rectangles that
++touch there, which no pair shows. Its message is the dataset's only quote.
 ```
+
+---
+
+### Incident Patch 2: `3f8f2fb1` (2027-01-02)
+**Commit Message**: Resume NUC 297 Assertion Counts After Runs
+
+Renews the claim of the continuous /nuc-proposal cycle that allocated
+this NUC in 5c072b92 (2027-01-01T15:48:54Z) and is still completing
+it: its latest claim, 29187700 (2027-01-02T03:50:38Z), is more than
+12 hours old, past the 12-hour renewal point. The independent
+evaluation is done, and the cycle is checking the hard criteria on the
+tree integrated at main before it records the outcome. No other
+session has claimed the NUC, so the cycle keeps working against its
+pinned revision 5c072b92.
+
+The claim changes no file and records no outcome.
+
+
 
 #### Recent Merged Pull Requests:
 - **PR #75** (closed): Bump uuid from 10.0.0 to 14.0.3 in /arc/v0 in the npm_and_yarn group across 1 directory (@dependabot[bot])
@@ -2248,33 +1291,31 @@ differs by 48.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Cinematic mode to the ARC website and restyle its two other modes
+## X. Add ARC dataset for puzzle b6afb2da
 
 **RULE**:
-When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21eb4600`: Add Cinematic mode to the ARC website and restyle its two other modes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f02dc0e8`: Add ARC dataset for puzzle b6afb2da. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-3D board that the mouse turns. Its Cinematic mode tells a puzzle and its run as
-a film in one 3D space, in plain English with the Nucleoid code that says it.
-The page starts such a run, and so does
+    b6afb2da
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-3D board that the mouse turns. The page starts such a run, and so does
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21eb4600` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f02dc0e8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

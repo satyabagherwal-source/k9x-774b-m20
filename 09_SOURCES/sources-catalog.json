@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "21eb4600",
+    "sourceVersion": "f02dc0e8",
     "license": "Apache-2.0",
-    "contentHash": "3029e059520d2fe084cbd445548363bd878afe7d22c39ea587d2eec0ddd87f79",
-    "lastHarvestedAt": "2027-01-02T15:00:10.202Z",
+    "contentHash": "ef1c7c92a040b2418ba9cc15d216ad9b27a45034a2063f94cbe015a1bff1e863",
+    "lastHarvestedAt": "2027-01-02T16:13:00.201Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "057dc9c7",
+    "sourceVersion": "f4091e29",
     "license": "NOASSERTION",
-    "contentHash": "8560240dec01864d8cc84463cb75b9e58d9129b35e119fb29920dd66826594bb",
-    "lastHarvestedAt": "2027-01-02T06:22:23.601Z",
+    "contentHash": "99eaf8aa89b3d6458524b4ebc010c78bbf255fd562359bd2a09329de30daa5c3",
+    "lastHarvestedAt": "2027-01-02T16:12:55.572Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -15405,8 +15405,8 @@
     "sourceUrl": "https://huggingface.co/google/embeddinggemma-biomed",
     "sourceVersion": "hf-google-embeddinggemma-biomed",
     "license": "Open-Source",
-    "contentHash": "6d294495616e52e144b8521837d4c6ed0eafdb05e5ffd276201a9a2d4a5518d4",
-    "lastHarvestedAt": "2026-12-24T01:10:50.963Z",
+    "contentHash": "31db89e9ffb0aec7a7fa843a9145c6cbe915e1a08ebf6caf1a9fc0135a06e7ba",
+    "lastHarvestedAt": "2027-01-02T16:12:43.530Z",
     "learningId": "learn-huggingface-google-embeddinggemma-biomed"
   },
   "hf-facebook-actionmeshv2": {
@@ -16018,5 +16018,15 @@
     "contentHash": "f093f4b861f328900dbecf6aaee104000710d6c3ef2665b378d1b51bd52540ac",
     "lastHarvestedAt": "2027-01-02T11:44:00.752Z",
     "learningId": "learn-huggingface-ego-ai-convo-behavior-v0"
+  },
+  "hf-openbmb-minicpm-o-5_5-gguf": {
+    "repository": "openbmb/MiniCPM-o-5_5-gguf",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf",
+    "sourceVersion": "hf-openbmb-minicpm-o-5_5-gguf",
+    "license": "Open-Source",
+    "contentHash": "85fdf5f81c78da721afe1660aa2fdd4e1e5fde245d55bcd3342fa7e3e46a9165",
+    "lastHarvestedAt": "2027-01-02T16:12:40.768Z",
+    "learningId": "learn-huggingface-openbmb-minicpm-o-5_5-gguf"
   }
 }

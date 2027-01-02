@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T15:55:12.304Z",
-  "total_records": 5248,
+  "last_updated": "2027-01-02T16:13:09.450Z",
+  "total_records": 5249,
   "domains": {
     "A": {
       "total": 70,
@@ -161,7 +161,7 @@
       ]
     },
     "D": {
-      "total": 1643,
+      "total": 1644,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1805,7 +1805,8 @@
         "DOM-D-B6097320",
         "domain_intelligence-research-knowledge-intelligence-ego-ai-convo-behavior-v0-core-invariants",
         "DOM-D-66A856D6",
-        "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-convo-behavior-v0-learnings-core-invar"
+        "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-convo-behavior-v0-learnings-core-invar",
+        "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-gguf-core-invariants"
       ]
     },
     "E": {
@@ -12614,8 +12615,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "087c1585cd7d82459e51bfabff984e1295b5ff1d50672b501d4a4b738a372d63",
-      "created_at": "2027-01-02T06:22:24.411Z"
+      "content_hash": "f03fbd4b17e4803993109520e08cce4c5fa4fb7913c92ffea20b3afa31dda458",
+      "created_at": "2027-01-02T16:12:56.383Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12692,8 +12693,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "4576da65cadebd4825dda6e7b688631724cc4338197be11358a2b05d42326afe",
-      "created_at": "2027-01-02T06:22:34.344Z"
+      "content_hash": "756fd1c11bbafcd3486a67d4d3e41f3834f9835a2fd52405c1c67752e118c532",
+      "created_at": "2027-01-02T16:13:06.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -19011,8 +19012,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "784498ba8ce608a3c81bec11d0b1d2d16f5214c1556c3e10235bd520cc71820d",
-      "created_at": "2027-01-02T15:00:11.029Z"
+      "content_hash": "b8d7a67b1a85c4833d10f84378596026cfcf1531a027a0c536ffaed3beae2bb7",
+      "created_at": "2027-01-02T16:13:01.000Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19071,8 +19072,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "5f81cb1f4039bbe8eb27199e71f132516dccbd4be86e60948086f97b2687ecda",
-      "created_at": "2027-01-02T15:00:17.970Z"
+      "content_hash": "25466d91abc4930fd57ba87e5c4b276792f98c1a7e871d9d78468f92fc3887e4",
+      "created_at": "2027-01-02T16:13:09.450Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -86065,8 +86066,8 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-biomed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-biomed-research-knowledge-intelligence-google-embedding.md",
       "repository": "google/embeddinggemma-biomed",
-      "content_hash": "06932ad9b30a319bf19a86d86c9a91be8fa72594d7f075d8c808e2dcc348167a",
-      "created_at": "2026-12-24T01:10:51.369Z"
+      "content_hash": "be7686e71c05c4381560bb6e67c00d25d5c59701d11641240e3123bf86ed2b8e",
+      "created_at": "2027-01-02T16:12:43.941Z"
     },
     "DOM-D-0B368BDA": {
       "record_id": "DOM-D-0B368BDA",
@@ -86116,8 +86117,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-biomed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-biomed-learnings-research-knowledge-intelligence-hf-goo.md",
       "repository": "hf-google-embeddinggemma-biomed-learnings",
-      "content_hash": "2c3d4538c311d618609e352df31510bd2edc0a3d3802b7d2c9c5b51b3444e589",
-      "created_at": "2026-12-24T01:11:40.293Z"
+      "content_hash": "f71d25a02ec80282aa743d596323e1c4f706566ce2055bf6016a746cfd659a74",
+      "created_at": "2027-01-02T16:13:05.235Z"
     },
     "DOM-H-2F93A9B2": {
       "record_id": "DOM-H-2F93A9B2",
@@ -95995,6 +95996,15 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-02T14:07:30.750Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-gguf-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-gguf-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-o-5_5-gguf Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-o-5_5-gguf-research-knowledge-intelligence-openbmb-minicpm-o-.md",
+      "repository": "openbmb/MiniCPM-o-5_5-gguf",
+      "content_hash": "8ea4b744ea20bc2029ad8289ec91034a6e6085c6d708bf7e7bee011eb4f9cc67",
+      "created_at": "2027-01-02T16:12:41.185Z"
     }
   }
 }

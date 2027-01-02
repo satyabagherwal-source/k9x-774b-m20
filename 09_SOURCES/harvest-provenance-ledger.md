@@ -23667,3 +23667,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sabicap-sabi-noema-1-5` | `https://huggingface.co/sabicap/sabi-noema-1.5` | `hf-sabicap` | Multi-dimensional audit evidence | 2027-01-02T15:54:44.797Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `71b2c363` | Multi-dimensional audit evidence | 2027-01-02T15:54:59.047Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `8b56a929` | Multi-dimensional audit evidence | 2027-01-02T15:55:02.254Z |
+| `learn-huggingface-openbmb-minicpm-o-5_5-gguf` | `https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2027-01-02T16:12:40.768Z |
+| `learn-huggingface-google-embeddinggemma-biomed` | `https://huggingface.co/google/embeddinggemma-biomed` | `hf-google-` | Multi-dimensional audit evidence | 2027-01-02T16:12:43.530Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f4091e29` | Multi-dimensional audit evidence | 2027-01-02T16:12:55.572Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f02dc0e8` | Multi-dimensional audit evidence | 2027-01-02T16:13:00.201Z |

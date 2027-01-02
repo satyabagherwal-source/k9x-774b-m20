@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T15:55:13.112Z",
+  "last_updated": "2027-01-02T16:13:10.394Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T15:18:04.917Z",
@@ -603,7 +603,7 @@
       "staged_for_review": 1
     },
     "freenet-freenet-core-learnings.md": {
-      "processed_at": "2027-01-02T06:22:33.487Z",
+      "processed_at": "2027-01-02T16:13:05.642Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-02T15:00:15.909Z",
+      "processed_at": "2027-01-02T16:13:07.239Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5258,8 +5258,8 @@
       "staged_for_review": 0
     },
     "hf-google-embeddinggemma-biomed-learnings.md": {
-      "processed_at": "2026-12-24T01:11:39.582Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-02T16:13:04.724Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-facebook-actionmeshv2-learnings.md": {
@@ -5643,7 +5643,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15573,
+  "total_dossiers_evaluated": 15576,
   "total_canonical_promoted": 1351,
-  "total_staged_for_review": 11506
+  "total_staged_for_review": 11508
 }

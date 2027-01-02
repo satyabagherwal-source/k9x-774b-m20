@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/google/embeddinggemma-biomed",
   "source_version": "hf-google-embeddinggemma-biomed",
   "license": "Open-Source",
-  "timestamp": "2026-12-24T01:10:51.368Z",
+  "timestamp": "2027-01-02T16:12:43.940Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-google-embeddinggemma-biomed",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google/embeddinggemma-biomed](https://huggingface.co/google/embeddinggemma-biomed) (Revision: `hf-google-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-24T01:10:51.368Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T16:12:43.940Z`  
 > **Learning ID**: `learn-huggingface-google-embeddinggemma-biomed`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/google/embeddinggemma-biomed](https://huggingface.co/google/embeddinggemma-biomed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-24T01:10:49.934Z  
+> **Harvest Timestamp**: 2027-01-02T16:12:42.485Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: feature-extraction
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2017 downloads | 361 likes
+- **Stars / Engagement**: 3050 downloads | 509 likes
 
 ---
 

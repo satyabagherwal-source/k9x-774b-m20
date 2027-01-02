@@ -6412,3 +6412,7 @@ https://github.com/chayanforyou/OpenScanner
 # --- Automatically Discovered by AI Scout Engine [2027-01-02T11:43:29.923Z] ---
 # [HUGGINGFACE-AI-MODELS] ego-ai/convo-behavior-v0 (2000 score) - Verified Hugging Face Model: ego-ai/convo-behavior-v0 (0 likes, 19674615 downloa
 https://huggingface.co/ego-ai/convo-behavior-v0
+
+# --- Automatically Discovered by AI Scout Engine [2027-01-02T16:12:34.195Z] ---
+# [HUGGINGFACE-AI-MODELS] openbmb/MiniCPM-o-5_5-gguf (4450 score) - Verified Hugging Face Model: openbmb/MiniCPM-o-5_5-gguf (245 likes, 567579 downl
+https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf

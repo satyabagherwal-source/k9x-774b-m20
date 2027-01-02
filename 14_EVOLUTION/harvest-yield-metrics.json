@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T15:55:02.261Z",
-  "total_cycles_completed": 22144,
-  "total_learnings_persisted": 22144,
-  "total_rules_promoted": 18508,
+  "last_updated": "2027-01-02T16:13:00.208Z",
+  "total_cycles_completed": 22148,
+  "total_learnings_persisted": 22148,
+  "total_rules_promoted": 18510,
   "history": [
-    {
-      "timestamp": "2027-01-01T17:35:47.350Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T17:57:22.965Z",
-      "repository": "google/medgemma-2-E4B-it",
-      "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T17:57:27.017Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T17:57:36.232Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T18:16:59.080Z",
       "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-02T15:55:02.261Z",
       "repository": "ytsaurus/ytsaurus",
       "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T16:12:40.776Z",
+      "repository": "openbmb/MiniCPM-o-5_5-gguf",
+      "learningId": "learn-huggingface-openbmb-minicpm-o-5_5-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T16:12:43.538Z",
+      "repository": "google/embeddinggemma-biomed",
+      "learningId": "learn-huggingface-google-embeddinggemma-biomed",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T16:12:55.580Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T16:13:00.208Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

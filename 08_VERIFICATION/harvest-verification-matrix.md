@@ -23634,3 +23634,7 @@
 | `CYCLE-20270102-RD87` | `2027-01-02T15:54:44.791Z` | `sabicap/sabi-noema-1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md` | Yes (`d280890c...`) |
 | `CYCLE-20270102-RO81` | `2027-01-02T15:54:59.041Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15540` | Yes (`6de89c99...`) |
 | `CYCLE-20270102-RQP4` | `2027-01-02T15:55:02.248Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17128` | Yes (`e5e2323b...`) |
+| `CYCLE-20270102-EFG9` | `2027-01-02T16:12:40.761Z` | `openbmb/MiniCPM-o-5_5-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-o-5_5-gguf-learnings.md` | Yes (`85fdf5f8...`) |
+| `CYCLE-20270102-EHKZ` | `2027-01-02T16:12:43.523Z` | `google/embeddinggemma-biomed` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md` | Yes (`31db89e9...`) |
+| `CYCLE-20270102-EQVH` | `2027-01-02T16:12:55.565Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17129` | Yes (`99eaf8aa...`) |
+| `CYCLE-20270102-EUG2` | `2027-01-02T16:13:00.194Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17130` | Yes (`ef1c7c92...`) |
