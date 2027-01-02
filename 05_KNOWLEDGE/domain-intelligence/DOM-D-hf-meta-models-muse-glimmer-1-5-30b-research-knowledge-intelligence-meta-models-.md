@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
   "source_version": "hf-meta-models-muse-glimmer-1.5-30b",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T23:56:07.218Z",
+  "timestamp": "2027-01-02T08:56:14.355Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-meta-models-muse-glimmer-1-5-30b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) (Revision: `hf-meta-mo`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T23:56:07.218Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T08:56:14.355Z`  
 > **Learning ID**: `learn-huggingface-meta-models-muse-glimmer-1-5-30b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T23:56:05.926Z  
+> **Harvest Timestamp**: 2027-01-02T08:56:06.772Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3 downloads | 177 likes
+- **Stars / Engagement**: 120281 downloads | 2703 likes
 
 ---
 

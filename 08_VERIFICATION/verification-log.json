@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-VOG9",
-    "timestamp": "2026-12-31T05:38:53.961Z",
-    "repository": "Viggle/Viggle-Remake",
-    "learningId": "learn-huggingface-viggle-viggle-remake",
-    "contentHash": "d31819d2beff9f87bd1c76fc41226f3e4bb0dbcc65b4cf80d23c651bb902f7ed",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-VVZC",
-    "timestamp": "2026-12-31T05:39:03.720Z",
-    "repository": "krakend/krakend-ce",
-    "learningId": "learn-github-krakend-krakend-ce",
-    "contentHash": "20d4ec31fa4d429d32f3e0feb601d6446bb11b5f917ac2463f87f200ba087c9e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-W1UU",
-    "timestamp": "2026-12-31T05:39:11.334Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "f9884dd4771d395bc1ad50a98aedbd9788225dde6728e0efad6cceab49c4340c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-EAPH",
-    "timestamp": "2026-12-31T05:53:22.613Z",
-    "repository": "mtkennerly/ludusavi",
-    "learningId": "learn-github-mtkennerly-ludusavi",
-    "contentHash": "079a1dc9ee648e6d78d18b2405b7d9b73f6daacaaa8a52cf515a47c3cae5d137",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-EK7H",
     "timestamp": "2026-12-31T05:53:34.925Z",
     "repository": "alibaba/zvec",
@@ -7492,6 +7432,66 @@
     "contentHash": "6812a9d0b40fb9b0276f86cdfd672d62286b2b1636d8d3d96757cb7669a9d658",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-T5DT",
+    "timestamp": "2027-01-02T08:56:13.697Z",
+    "repository": "meta-models/Muse-Glimmer-1.5-30B",
+    "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b",
+    "contentHash": "e8132fdea01009e7b7dcf6455c43fd5832e6907ead3a9562141e21695e1755eb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-T7P7",
+    "timestamp": "2027-01-02T08:56:16.699Z",
+    "repository": "RevenueCat/purchases-ios",
+    "learningId": "learn-github-revenuecat-purchases-ios",
+    "contentHash": "53ce52067af3da0ec811ec23b2144df3d347dafe9c7432e343d451b1f6cf9cdb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-TA9W",
+    "timestamp": "2027-01-02T08:56:20.036Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "e52a423360da6413ba6f4c3472134ccdddd64d51b00a60974f2806ef5d8ee1f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-VIXN",
+    "timestamp": "2027-01-02T08:58:04.571Z",
+    "repository": "fish2018/pansou",
+    "learningId": "learn-github-fish2018-pansou",
+    "contentHash": "e7b8c1370f851cd36e4fcebc7e36015b8ff41f50a99df9f2a8ee457428805bd3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

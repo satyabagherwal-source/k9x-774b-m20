@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T08:29:05.641Z",
+  "last_updated": "2027-01-02T08:59:58.357Z",
   "total_verified_learnings": 9475,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44168,
+  "total_items": 44179,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227724,8 +227724,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "fca17545",
-      "content_hash": "e104a5b4e8e96a1ef68aa2a496f517b97728e39d5b02bffe07b3db1ef7981b1f",
+      "source_version": "cf990ca7",
+      "content_hash": "e52a423360da6413ba6f4c3472134ccdddd64d51b00a60974f2806ef5d8ee1f1",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -227933,6 +227933,11 @@
           "number": 16869,
           "title": "fix deadlock in parallel HashAggExec.Close() when finalOutputCh is ful",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17086,
+          "title": "planner, statistics: keep MaxEst worst cases through estimate combinators",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227940,7 +227945,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T01:34:38.602Z",
+      "verified_at": "2027-01-02T08:56:19.327Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227982,10 +227987,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "fca17545",
-      "content_hash": "738ede575abb0b45d321de900abc49cad99f3c0e4b8d61a1fef8001265fa05bd",
+      "source_version": "cf990ca7",
+      "content_hash": "7b90c8241630dbbe54fc9ae5fd9b7984847f73832a43bbb5be1105cd199391ad",
       "domain_letter": "I",
-      "persisted_at": "2027-01-01T01:34:40.373Z"
+      "persisted_at": "2027-01-02T08:56:21.202Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -227994,10 +227999,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "fca17545",
-      "content_hash": "116705e03fae57ae5d1cbc105db0ba0e41a2253bfd9842e6edc8525a572645a0",
+      "source_version": "cf990ca7",
+      "content_hash": "a4a030be1415472b2e1f984f772b80c72b665772e37eb9c95f84a4a298f8c485",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T01:34:40.823Z"
+      "persisted_at": "2027-01-02T08:56:21.792Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -282985,8 +282990,8 @@
       "slug": "revenuecat-purchases-ios",
       "platform": "github",
       "source_url": "https://github.com/RevenueCat/purchases-ios",
-      "source_version": "f50f152d",
-      "content_hash": "373c199f0e7fc61164e3b5827d027fc77b208c8c7bcf5fcf2391a1d70c6d7cc0",
+      "source_version": "85bf5169",
+      "content_hash": "53ce52067af3da0ec811ec23b2144df3d347dafe9c7432e343d451b1f6cf9cdb",
       "dossier_path": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
       "promoted_rules": [
@@ -283049,6 +283054,11 @@
           "number": 16397,
           "title": "test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#64",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17085,
+          "title": "prevent duplicate SK1 purchase processing when transaction state changes b",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283056,7 +283066,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T07:43:14.233Z",
+      "verified_at": "2027-01-02T08:56:15.972Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283098,10 +283108,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "f50f152d",
-      "content_hash": "3375314305753c33f7781b90e8996fa4c07dfdaaa9bd1ab4cd52e4d222b18c60",
+      "source_version": "85bf5169",
+      "content_hash": "98d675f5700a3c96fb4e84a951dfcf3a46e6be5c6ba6babdb8e51c3d4127b801",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T07:43:15.701Z"
+      "persisted_at": "2027-01-02T08:56:17.821Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios",
@@ -283110,10 +283120,10 @@
       "relative_path": "08_VERIFICATION/revenuecat-purchases-ios-verification-protocol-empirical-defect-shield-for-reven.md",
       "title": "Verification Protocol: Empirical Defect Shield for RevenueCat/purchases-ios",
       "repository": "RevenueCat/purchases-ios",
-      "source_version": "f50f152d",
-      "content_hash": "d2887b10e3c3b83d95721554e08764ae2786683008ff1aee7abb6b8e56a87c22",
+      "source_version": "85bf5169",
+      "content_hash": "8ba232d62e7ea4d7c7b5632f51a4b2e42cc5d9c3d5f88ce71a32d6c5f3d3af65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:43:16.253Z"
+      "persisted_at": "2027-01-02T08:56:18.379Z"
     },
     "learn-github-qdrant-qdrant": {
       "learning_id": "learn-github-qdrant-qdrant",
@@ -283226,9 +283236,9 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "abe549b12f7d219e0812580a09cd68f22299b16b84dcdce2d86ec7e681d90cef",
+      "content_hash": "1c5de8643d9a77e4cef892fd2277676ea4e95cf84baa22924745f9991a8d9237",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T07:44:11.951Z"
+      "persisted_at": "2027-01-02T08:59:57.748Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-revenuecat-purchases-ios-learn",
@@ -283238,9 +283248,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for revenuecat-purchases-ios-learnings",
       "repository": "revenuecat-purchases-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "784c663d0209588cf36592806d8d47f150e1c116413bfe8995a58fd31c504ef6",
+      "content_hash": "05a4d1f2a4a50b40236d374748bba71567a2a891b570b2bfa2c8e7aa3eec7d72",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:44:12.479Z"
+      "persisted_at": "2027-01-02T08:59:58.357Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -543142,7 +543152,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
       "source_version": "hf-meta-models-muse-glimmer-1.5-30b",
-      "content_hash": "8b4308e6ed32abad932f9c9c6ebd965a3c8678d7c9eeb9f139259dbf27d59785",
+      "content_hash": "e8132fdea01009e7b7dcf6455c43fd5832e6907ead3a9562141e21695e1755eb",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md",
       "promoted_rules": [],
@@ -543151,7 +543161,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T23:56:06.486Z",
+      "verified_at": "2027-01-02T08:56:12.965Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -543168,9 +543178,9 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Glimmer-1.5-30B Core Invariants",
       "repository": "meta-models/Muse-Glimmer-1.5-30B",
       "source_version": "hf-meta-models-muse-glimmer-1.5-30b",
-      "content_hash": "11e886aa31de661ad648863eefd86c4f944851a8e38e6044508dd83bf8bf9525",
+      "content_hash": "57f47595809a6385f07a0c72c87d14f4eb6fcaebf5998e3c5749ddd0701b1e39",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T23:56:07.218Z"
+      "persisted_at": "2027-01-02T08:56:14.356Z"
     },
     "rule-14859": {
       "learning_id": "rule-14859",
@@ -543232,9 +543242,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-glimmer-1.5-30b-learnings Core Invariants",
       "repository": "hf-meta-models-muse-glimmer-1.5-30b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bfe6000d2dadd94523e9707b35ac824413eaee0a44d75d94c317f43d89806fb",
+      "content_hash": "3e9257e899199cffe88b2682769eaf46e91dcd891b97836bec1cdea04e70cc65",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T23:56:54.132Z"
+      "persisted_at": "2027-01-02T08:59:52.070Z"
     },
     "rule-14861": {
       "learning_id": "rule-14861",
@@ -612298,8 +612308,8 @@
       "slug": "fish2018-pansou",
       "platform": "github",
       "source_url": "https://github.com/fish2018/pansou",
-      "source_version": "ae0b295f",
-      "content_hash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
+      "source_version": "8e0ae2d9",
+      "content_hash": "e7b8c1370f851cd36e4fcebc7e36015b8ff41f50a99df9f2a8ee457428805bd3",
       "dossier_path": "07_PROJECT_LEARNING/fish2018-pansou-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fish2018-pansou-learnings.md",
       "promoted_rules": [
@@ -612317,6 +612327,21 @@
           "number": 16759,
           "title": "POSIX-Guarded Atomic Migration and Crash-Resistant State File Operations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17087,
+          "title": "Inverted Deterministic Memory Budgeting Under Cgroups",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17088,
+          "title": "Microsecond-Safe Compact Bitfield Classification for Multi-Tag Taxonomy",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17089,
+          "title": "POSIX-Atomic Crash-Safe Directory State Migration",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -612324,7 +612349,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T09:15:33.548Z",
+      "verified_at": "2027-01-02T08:58:03.937Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -612418,10 +612443,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fish2018-pansou-technical-construction-intelligence-fish2018-pansou-core-invaria.md",
       "title": "Technical Construction Intelligence: fish2018/pansou Core Invariants",
       "repository": "fish2018/pansou",
-      "source_version": "ae0b295f",
-      "content_hash": "fe47075c0b784dad3991cefb03f43a3acc6c1e5ac93a2e0208a4384ffc6ef158",
+      "source_version": "8e0ae2d9",
+      "content_hash": "95e4da1d06953fea2badd095d9ca560371df6e7a25663098734e77e9d2a46bca",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T09:15:36.180Z"
+      "persisted_at": "2027-01-02T08:58:06.960Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fish2018-pansou": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fish2018-pansou",
@@ -612430,10 +612455,10 @@
       "relative_path": "08_VERIFICATION/fish2018-pansou-verification-protocol-empirical-defect-shield-for-fish2018-panso.md",
       "title": "Verification Protocol: Empirical Defect Shield for fish2018/pansou",
       "repository": "fish2018/pansou",
-      "source_version": "ae0b295f",
-      "content_hash": "ab41ede00d1676a8c6ab0dbf719eb846b726dcc4aad02ce28266beefacb9cec8",
+      "source_version": "8e0ae2d9",
+      "content_hash": "f2a3998444286d1c1c89801b2a4b6e48d2100e0f66cae036b38f0d7eadefe50c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T09:15:36.626Z"
+      "persisted_at": "2027-01-02T08:58:07.499Z"
     },
     "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fish2018-pansou-learnings-core-invariants",
@@ -612443,9 +612468,9 @@
       "title": "Technical Construction Intelligence: fish2018-pansou-learnings Core Invariants",
       "repository": "fish2018-pansou-learnings",
       "source_version": "HEAD",
-      "content_hash": "acb42ed092facff5c32bcc15d11ae44b183f8a5ca6a142a58676679870072902",
+      "content_hash": "cb0ab0d52b408da31d4ddd8878475aabad491c5ce007fbacaec142bf74dd51c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T09:16:22.717Z"
+      "persisted_at": "2027-01-02T08:59:50.070Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fish2018-pansou-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fish2018-pansou-learnings",
@@ -612455,9 +612480,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fish2018-pansou-learnings",
       "repository": "fish2018-pansou-learnings",
       "source_version": "HEAD",
-      "content_hash": "edb92ddc1fab30c47f9b4a7e3dd70e4135ac08833557f6507a24c11c6362332c",
+      "content_hash": "720562a2b1cc6a29c9596a10858835f26a58aee64e27280253660994460d8f6a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T09:16:23.205Z"
+      "persisted_at": "2027-01-02T08:59:50.679Z"
     },
     "rule-16760": {
       "learning_id": "rule-16760",
@@ -624042,6 +624067,148 @@
       "content_hash": "16379aa47cc2cc48ae3685fb44aec3a725ef35649901b1abc6a2f0ad78b1acc6",
       "domain_letter": "K",
       "persisted_at": "2027-01-02T08:29:00.223Z"
+    },
+    "rule-17085": {
+      "learning_id": "rule-17085",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17085,
+      "title": "prevent duplicate SK1 purchase processing when transaction state changes b",
+      "source_url": "https://github.com/RevenueCat/purchases-ios",
+      "source_version": "85bf5169",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T08:56:15.972Z"
+    },
+    "candidate_directive-prevent-duplicate-sk1-purchase-processing-when-transaction-state-changes-b": {
+      "item_id": "candidate_directive-prevent-duplicate-sk1-purchase-processing-when-transaction-state-changes-b",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T84X-prevent-duplicate-sk1-purchase-processing-when-transaction-state-changes-b.md",
+      "title": "prevent duplicate SK1 purchase processing when transaction state changes b",
+      "repository": "RevenueCat/purchases-ios",
+      "source_version": "85bf5169",
+      "content_hash": "5cd6e8a31ac18791178cbe1450f92fe0caf73849442742f4fea645633c529a87",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T08:56:17.267Z"
+    },
+    "rule-17086": {
+      "learning_id": "rule-17086",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17086,
+      "title": "planner, statistics: keep MaxEst worst cases through estimate combinators",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "cf990ca7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T08:56:19.327Z"
+    },
+    "candidate_directive-planner-statistics-keep-maxest-worst-cases-through-estimate-combinators": {
+      "item_id": "candidate_directive-planner-statistics-keep-maxest-worst-cases-through-estimate-combinators",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TAQ0-planner-statistics-keep-maxest-worst-cases-through-estimate-combinators.md",
+      "title": "planner, statistics: keep MaxEst worst cases through estimate combinators",
+      "repository": "pingcap/tidb",
+      "source_version": "cf990ca7",
+      "content_hash": "e6a3b8fea712ba5491ffb08d149dcf455c3b24d30d26a93cd9a3012ee5e93819",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T08:56:20.617Z"
+    },
+    "rule-17087": {
+      "learning_id": "rule-17087",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17087,
+      "title": "Inverted Deterministic Memory Budgeting Under Cgroups",
+      "source_url": "https://github.com/fish2018/pansou",
+      "source_version": "8e0ae2d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T08:58:03.937Z"
+    },
+    "rule-17088": {
+      "learning_id": "rule-17088",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17088,
+      "title": "Microsecond-Safe Compact Bitfield Classification for Multi-Tag Taxonomy",
+      "source_url": "https://github.com/fish2018/pansou",
+      "source_version": "8e0ae2d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T08:58:03.937Z"
+    },
+    "rule-17089": {
+      "learning_id": "rule-17089",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17089,
+      "title": "POSIX-Atomic Crash-Safe Directory State Migration",
+      "source_url": "https://github.com/fish2018/pansou",
+      "source_version": "8e0ae2d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T08:58:03.937Z"
+    },
+    "candidate_directive-inverted-deterministic-memory-budgeting-under-cgroups": {
+      "item_id": "candidate_directive-inverted-deterministic-memory-budgeting-under-cgroups",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQSY-inverted-deterministic-memory-budgeting-under-cgroups.md",
+      "title": "Inverted Deterministic Memory Budgeting Under Cgroups",
+      "repository": "fish2018-pansou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0b4c156abe506d3d359b16c3e317af64fc401fe4e366db77c4a8d1dd0afecfcf",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T08:59:48.084Z"
+    },
+    "candidate_directive-microsecond-safe-compact-bitfield-classification-for-multi-tag-taxonomy": {
+      "item_id": "candidate_directive-microsecond-safe-compact-bitfield-classification-for-multi-tag-taxonomy",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQSZ-microsecond-safe-compact-bitfield-classification-for-multi-tag-taxonomy.md",
+      "title": "Microsecond-Safe Compact Bitfield Classification for Multi-Tag Taxonomy",
+      "repository": "fish2018-pansou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7fe94e0422a3b2b022ec7bd827ea67be804d22ec65228fb7ac85d3691c72f9aa",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T08:59:48.748Z"
+    },
+    "candidate_directive-posix-atomic-crash-safe-directory-state-migration": {
+      "item_id": "candidate_directive-posix-atomic-crash-safe-directory-state-migration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQSZ-posix-atomic-crash-safe-directory-state-migration.md",
+      "title": "POSIX-Atomic Crash-Safe Directory State Migration",
+      "repository": "fish2018-pansou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cabbbfa60246f716be35d343b9e47e1fa00f2ff99aed04d287caa3627e91ecc3",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T08:59:49.432Z"
+    },
+    "candidate_directive-ios-prevent-duplicate-sk1-purchase-processing-when-transaction-state-changes-b": {
+      "item_id": "candidate_directive-ios-prevent-duplicate-sk1-purchase-processing-when-transaction-state-changes-b",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XXP7-ios-prevent-duplicate-sk1-purchase-processing-when-transaction-state-changes-b.md",
+      "title": "ios): prevent duplicate SK1 purchase processing when transaction state changes b",
+      "repository": "revenuecat-purchases-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e930faee4a48de6cb330fe4000626af1a9b8f5ec47b3b2041ae8b5e3f9637d71",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T08:59:57.019Z"
     }
   },
   "ai-builder-brain": {

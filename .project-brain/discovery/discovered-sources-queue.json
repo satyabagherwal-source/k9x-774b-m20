@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T08:28:57.136Z",
+  "updated_at": "2027-01-02T08:59:56.078Z",
   "stats": {
-    "total_discovered": 25607,
-    "approved_pending_harvest": 24356,
+    "total_discovered": 25609,
+    "approved_pending_harvest": 24358,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24341,
+      "COMMUNITY_AND_EXPERT": 24343,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -554633,6 +554633,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md",
         "fileName": "erkamyaman-sleepytoken-learnings.md"
+      }
+    },
+    "SRC-FCED3810D781": {
+      "id": "SRC-FCED3810D781",
+      "url": "https://tuist.dev/api/registry/swift",
+      "title": "https://tuist.dev/api/registry/swift",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T08:59:54.032Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
+        "fileName": "revenuecat-purchases-ios-learnings.md"
+      }
+    },
+    "SRC-8C4A881520E8": {
+      "id": "SRC-8C4A881520E8",
+      "url": "https://tuist.dev/api/registry/swift%60",
+      "title": "https://tuist.dev/api/registry/swift%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T08:59:56.078Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
+        "fileName": "revenuecat-purchases-ios-learnings.md"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T08:28:09.322Z",
+  "last_updated": "2027-01-02T08:58:04.596Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10702,14 +10702,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "e104a5b4e8e96a1ef68aa2a496f517b97728e39d5b02bffe07b3db1ef7981b1f",
-      "verified_at": "2027-01-01T01:34:39.252Z",
+      "content_hash": "e52a423360da6413ba6f4c3472134ccdddd64d51b00a60974f2806ef5d8ee1f1",
+      "verified_at": "2027-01-02T08:56:20.058Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T01:34:39.252Z"
+      "last_updated": "2027-01-02T08:56:20.058Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -13867,14 +13867,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-revenuecat-purchases-ios",
-      "content_hash": "373c199f0e7fc61164e3b5827d027fc77b208c8c7bcf5fcf2391a1d70c6d7cc0",
-      "verified_at": "2026-12-29T07:43:14.763Z",
+      "content_hash": "53ce52067af3da0ec811ec23b2144df3d347dafe9c7432e343d451b1f6cf9cdb",
+      "verified_at": "2027-01-02T08:56:16.721Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T07:43:14.763Z"
+      "last_updated": "2027-01-02T08:56:16.721Z"
     },
     "reflection/Beam-1.0-501B-A23B": {
       "repository": "reflection/Beam-1.0-501B-A23B",
@@ -22822,14 +22822,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-glimmer-1-5-30b",
-      "content_hash": "8b4308e6ed32abad932f9c9c6ebd965a3c8678d7c9eeb9f139259dbf27d59785",
-      "verified_at": "2026-12-18T23:56:06.883Z",
+      "content_hash": "e8132fdea01009e7b7dcf6455c43fd5832e6907ead3a9562141e21695e1755eb",
+      "verified_at": "2027-01-02T08:56:13.720Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T23:56:06.883Z"
+      "last_updated": "2027-01-02T08:56:13.720Z"
     },
     "Comfy-Org/Direct3D-v3": {
       "repository": "Comfy-Org/Direct3D-v3",
@@ -24007,14 +24007,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fish2018-pansou",
-      "content_hash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
-      "verified_at": "2026-12-31T09:15:34.082Z",
+      "content_hash": "e7b8c1370f851cd36e4fcebc7e36015b8ff41f50a99df9f2a8ee457428805bd3",
+      "verified_at": "2027-01-02T08:58:04.595Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T09:15:34.082Z"
+      "last_updated": "2027-01-02T08:58:04.595Z"
     },
     "babysor/UniversalThroat": {
       "repository": "babysor/UniversalThroat",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T08:29:05.118Z",
-  "total_records": 5223,
+  "last_updated": "2027-01-02T08:59:57.748Z",
+  "total_records": 5225,
   "domains": {
     "A": {
       "total": 70,
@@ -4606,7 +4606,7 @@
       ]
     },
     "J": {
-      "total": 120,
+      "total": 121,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4727,11 +4727,12 @@
         "DOM-J-95C40BF5",
         "domain_intelligence-search-distribution-intelligence-valeriansaliou-sonic-core-invariants",
         "domain_intelligence-search-distribution-intelligence-valeriansaliou-sonic-learnings-core-invariants",
-        "DOM-J-CEA17B01"
+        "DOM-J-CEA17B01",
+        "DOM-J-71C20BE3"
       ]
     },
     "K": {
-      "total": 451,
+      "total": 452,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5183,7 +5184,8 @@
         "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-core-invariants",
         "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-learnings-core-invarian"
+        "domain_intelligence-quality-verification-intelligence-erkamyaman-sleepytoken-learnings-core-invarian",
+        "DOM-K-DA271E0A"
       ]
     },
     "L": {
@@ -15271,8 +15273,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "738ede575abb0b45d321de900abc49cad99f3c0e4b8d61a1fef8001265fa05bd",
-      "created_at": "2027-01-01T01:34:40.373Z"
+      "content_hash": "7b90c8241630dbbe54fc9ae5fd9b7984847f73832a43bbb5be1105cd199391ad",
+      "created_at": "2027-01-02T08:56:21.202Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -27108,8 +27110,8 @@
       "title": "Architecture Intelligence: RevenueCat/purchases-ios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-architecture-intelligence-revenuecat-purchases-ios-core.md",
       "repository": "RevenueCat/purchases-ios",
-      "content_hash": "3375314305753c33f7781b90e8996fa4c07dfdaaa9bd1ab4cd52e4d222b18c60",
-      "created_at": "2026-12-29T07:43:15.701Z"
+      "content_hash": "98d675f5700a3c96fb4e84a951dfcf3a46e6be5c6ba6babdb8e51c3d4127b801",
+      "created_at": "2027-01-02T08:56:17.821Z"
     },
     "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-facebook-folly-learnings-core-invariants",
@@ -27126,8 +27128,8 @@
       "title": "Architecture Intelligence: revenuecat-purchases-ios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-revenuecat-purchases-ios-learnings-architecture-intelligence-revenuecat-purchase.md",
       "repository": "revenuecat-purchases-ios-learnings",
-      "content_hash": "abe549b12f7d219e0812580a09cd68f22299b16b84dcdce2d86ec7e681d90cef",
-      "created_at": "2026-12-29T07:44:11.951Z"
+      "content_hash": "1c5de8643d9a77e4cef892fd2277676ea4e95cf84baa22924745f9991a8d9237",
+      "created_at": "2027-01-02T08:59:57.748Z"
     },
     "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-qdrant-qdrant-learnings-core-invariants",
@@ -79740,8 +79742,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Glimmer-1.5-30B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-glimmer-1-5-30b-research-knowledge-intelligence-meta-models-.md",
       "repository": "meta-models/Muse-Glimmer-1.5-30B",
-      "content_hash": "11e886aa31de661ad648863eefd86c4f944851a8e38e6044508dd83bf8bf9525",
-      "created_at": "2026-12-18T23:56:07.218Z"
+      "content_hash": "57f47595809a6385f07a0c72c87d14f4eb6fcaebf5998e3c5749ddd0701b1e39",
+      "created_at": "2027-01-02T08:56:14.356Z"
     },
     "DOM-J-5F427B09": {
       "record_id": "DOM-J-5F427B09",
@@ -79797,8 +79799,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-glimmer-1.5-30b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-glimmer-1-5-30b-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-meta-models-muse-glimmer-1.5-30b-learnings",
-      "content_hash": "7bfe6000d2dadd94523e9707b35ac824413eaee0a44d75d94c317f43d89806fb",
-      "created_at": "2026-12-18T23:56:54.132Z"
+      "content_hash": "3e9257e899199cffe88b2682769eaf46e91dcd891b97836bec1cdea04e70cc65",
+      "created_at": "2027-01-02T08:59:52.070Z"
     },
     "domain_intelligence-technical-construction-intelligence-goharbor-harbor-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-goharbor-harbor-core-invariants",
@@ -93088,8 +93090,8 @@
       "title": "Technical Construction Intelligence: fish2018/pansou Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fish2018-pansou-technical-construction-intelligence-fish2018-pansou-core-invaria.md",
       "repository": "fish2018/pansou",
-      "content_hash": "fe47075c0b784dad3991cefb03f43a3acc6c1e5ac93a2e0208a4384ffc6ef158",
-      "created_at": "2026-12-31T09:15:36.180Z"
+      "content_hash": "95e4da1d06953fea2badd095d9ca560371df6e7a25663098734e77e9d2a46bca",
+      "created_at": "2027-01-02T08:58:06.960Z"
     },
     "DOM-H-B62B8053": {
       "record_id": "DOM-H-B62B8053",
@@ -93131,8 +93133,8 @@
       "title": "Technical Construction Intelligence: fish2018-pansou-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fish2018-pansou-learnings-technical-construction-intelligence-fish2018-pansou-le.md",
       "repository": "fish2018-pansou-learnings",
-      "content_hash": "acb42ed092facff5c32bcc15d11ae44b183f8a5ca6a142a58676679870072902",
-      "created_at": "2026-12-31T09:16:22.717Z"
+      "content_hash": "cb0ab0d52b408da31d4ddd8878475aabad491c5ce007fbacaec142bf74dd51c8",
+      "created_at": "2027-01-02T08:59:50.070Z"
     },
     "domain_intelligence-technical-construction-intelligence-loyalai-underdog-woof-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-loyalai-underdog-woof-core-invariants",
@@ -95480,6 +95482,82 @@
       "repository": "erkamyaman-sleepytoken-learnings",
       "content_hash": "ba7a4d45e5c6bd9bf4eab1c9925dd497518f6a4c2fcd7ffc45cf70d75c8d7f6a",
       "created_at": "2027-01-02T08:28:59.711Z"
+    },
+    "DOM-K-DA271E0A": {
+      "record_id": "DOM-K-DA271E0A",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Flaky Service Timing Fixtures Causing Premature Plugin Harvest (BUG-PANSOU-01)",
+      "content": "Integration test configurations must decouple operational search windows from upstream response timeouts. Test fixtures require at least a 2x cushion on async mock horizons to prevent false negatives from thread scheduling latencies.",
+      "content_hash": "ed974c825bb149b7dddeadcfd92263abf8d7a04a473ab454291fb31f21321c66",
+      "summary": "The plugin timeout in the fixture was configured too close to the response window deadline (`window: Duration::from_secs(4)`), causing race  -> Integration test configurations must decouple operational search windows from upstream response timeouts. Test fixtures require at least a 2",
+      "provenance": {
+        "source_uri": "project://fish2018-pansou/fish2018-pansou-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T08:58:10.768Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fish2018-pansou)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `cbcf11fc` — *\"Keep service timing fixtures independent\"*."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T08:58:53.858Z"
+    },
+    "DOM-J-71C20BE3": {
+      "record_id": "DOM-J-71C20BE3",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Zero-Time Serialization Leak in Search Aggregation Models (BUG-PANSOU-02)",
+      "content": "Struct serializers must not rely on simple nil-checks for complex date-time objects. Systems aggregating multi-ecosystem APIs must sanitize epoch zero (`0001-01-01`) at both serialization boundaries (`omitzero` / `skip_serializing_if = \"Option::is_none\"`) and ingestion points.",
+      "content_hash": "ad02610af86c32f0cc48227e19bb566ef5b3ffdb82d33ba30da479eccf12c86e",
+      "summary": "Serialization semantics around zero-value time primitives. Go's standard `omitempty` tag considers `time.Time{}` a populated struct rather t -> Struct serializers must not rely on simple nil-checks for complex date-time objects. Systems aggregating multi-ecosystem APIs must sanitize ",
+      "provenance": {
+        "source_uri": "project://fish2018-pansou/fish2018-pansou-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T08:58:10.768Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fish2018-pansou)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #170, PR #173 — *\"fix(model): 搜索结果未提供时间时省略 datetime 字段\"*."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T08:59:46.940Z"
     }
   }
 }

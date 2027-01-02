@@ -23572,3 +23572,9 @@
 | `CYCLE-20270102-OXVI` | `2027-01-02T08:24:57.726Z` | `erkamyaman/sleepytoken` | Commit diff / Patch analysis | `VERIFIED` | `Rule null, Rule 17083, Rule 17084` | Yes (`9241d31c...`) |
 | `CYCLE-20270102-T1P1` | `2027-01-02T08:28:09.301Z` | `nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-decision-8b-nvfp4-learnings.md` | Yes (`6812a9d0...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T08:28:56.802Z` | `erkamyaman-sleepytoken` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-CEA17B01` [Domain J] | Yes (`e594ecf6...`) |
+| `CYCLE-20270102-T5DT` | `2027-01-02T08:56:13.697Z` | `meta-models/Muse-Glimmer-1.5-30B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-learnings.md` | Yes (`e8132fde...`) |
+| `CYCLE-20270102-T7P7` | `2027-01-02T08:56:16.699Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17085` | Yes (`53ce5206...`) |
+| `CYCLE-20270102-TA9W` | `2027-01-02T08:56:20.036Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17086` | Yes (`e52a4233...`) |
+| `CYCLE-20270102-VIXN` | `2027-01-02T08:58:04.571Z` | `fish2018/pansou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17087, Rule 17088, Rule 17089` | Yes (`e7b8c137...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T08:58:53.979Z` | `fish2018-pansou` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-DA271E0A` [Domain K] | Yes (`ed974c82...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T08:59:47.043Z` | `fish2018-pansou` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-71C20BE3` [Domain J] | Yes (`ad02610a...`) |

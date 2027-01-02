@@ -4,22 +4,22 @@
 {
   "source_repository": "RevenueCat/purchases-ios",
   "source_url": "https://github.com/RevenueCat/purchases-ios",
-  "source_version": "f50f152d",
+  "source_version": "85bf5169",
   "license": "MIT",
-  "timestamp": "2026-12-29T07:43:15.228Z",
+  "timestamp": "2027-01-02T08:56:17.266Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-revenuecat-purchases-ios",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios) (Revision: `f50f152d`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T07:43:15.228Z`  
+> **Provenance**: Harvested from [RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios) (Revision: `85bf5169`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T08:56:17.266Z`  
 > **Learning ID**: `learn-github-revenuecat-purchases-ios`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `RevenueCat/purchases-ios` (Commit: `f50f152d`)
+- **Target Repository**: `RevenueCat/purchases-ios` (Commit: `85bf5169`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T07:43:12.630Z  
+> **Harvest Timestamp**: 2027-01-02T08:56:13.573Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: In-app purchases and subscriptions made easy. Support for iOS, watchOS, tvOS, macOS, and visionOS.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3114 stars
+- **Stars / Engagement**: 3116 stars
 
 ---
 
@@ -517,11 +517,11 @@ struct YarnShape: Shape {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8200** (2026-11-04): **[TSan] Data race in SystemInfo._isSandbox lazy initialization (5.102.0)**
-  *Symptoms*: ### Describe the bug  Thread Sanitizer reported a race in SystemInfo._isSandbox.getter during SDK startup in a hosted iOS test run. The recorded process abort is the sanitizer terminating after ReportRace, on RC Backend Queue while constructing an HTTP request's default headers.  In purchases-ios-spm 5.102.0, Sources/Misc/SystemInfo.swift:95-101 declares an unprotected instance lazy property and returns it directly:  private lazy var _isSandbox: Bool = {     return self.sandboxEnvironmentDetector.isSandbox }()  var isSandbox: Bool {     return self._isSandbox }  Swift instance lazy initialization is not synchronized. Concurrent first access is therefore an unsafe path. Please make this cached value safe for the SDK's concurrent readers while preserving its environment-detection semantics.  The preserved crash artifact contains the reporting access stack below, but not TSan's conflicting-access stack. I cannot identify the second racing access from that artifact. No ordinary production crash, incorrect entitlement, or failed purchase has been attributed to this race.  ### Platform  iOS  ### SDK version  5.102.0 (purchases-ios-spm revision 193efe58cf61f9d59da4076dd394490ae59e86a9)  ### SDK integration method  Swift Package Manager  ### StoreKit version  StoreKit 2 (default on versions >=5.0.0)  ### OS version  iOS Simulator 27.2; host macOS 27.0.1 (26A434), Apple Silicon  ### Xcode version  27.2 (27B52)  ### Device and/or simulator  Simulator  ### Environment  Sandbox  ### How 
+- **Issue #8331** (2026-12-29): **🐛 Dead symlink `Examples/LegacySwiftExample` breaks package registry installs on Xcode 27.3**
+  *Symptoms*: ### Describe the bug  I found an error trying to install the SDK via Tuist registry.  Xcode 27.3 (Swift 6.4.4) refuses to extract a package registry archive with a dead symlink, and there is one here:  `Examples/LegacySwiftExample` points to `../Tests/TestingApps/PurchaseTester`, which was removed in #4111. Installing from git still works.   ### Platform  iOS  ### SDK version  5.115.1  ### SDK integration method  Swift Package Manager  ### StoreKit version  {"StoreKit 1 (default on versions <5.0.0. Can be enabled in versions >=5.0.0 with `.with(storeKitVersion" => ".storeKit1)`)"}  ### OS version  macOS 27.2.1  ### Xcode version  27.3 (27C47)  ### Device and/or simulator  Simulator  ### Environment  Sandbox  ### How widespread is the issue  100% of registry installs on Xcode 27.3  ### Debug logs  ```shell error: 'revenuecat.purchases-ios-spm': failed downloading revenuecat.purchases-ios-spm version 5.115.1 source archive from https://tuist.dev/api/registry/swift: failed extracting '…/5.115.1.zip' to '…/5.115.1': symlink 'LegacySwiftExample' points to a nonexistent target ```  ### Steps to reproduce  1. Create a package and run `swift package-registry set https://tuist.dev/api/registry/swift` 2. Add `.package(id: "revenuecat.purchases-ios-spm", exact: "5.115.1")` 3. Run `swift package resolve` on Xcode 27.3  **Expected behavior:** the package resolves **Actual behavior:** extracting the archive fails with the error above  ### Other information  ```markdown Deleting the symlink
 
-- **Issue #7931** (2026-10-08): **🐛 Received unknown workflow trigger type: on_purchase_press (iOS, 10.11.0)**
-  *Symptoms*: ### Describe the bug  On iOS the SDK logs this warning on every launch:  [RevenueCat] ⚠️ Received unknown workflow trigger type: on_purchase_press  It is logged during workflow cache warm-up, right after offerings load and before the paywall is presented ("Warming up workflow caches for 1 screen(s)"). The workflow has a single screen and its Purchase button carries an on_purchase_press trigger.  react-native-purchases 10.11.0 bundles PurchasesHybridCommon 19.5.0, which uses the iOS SDK 5.92.0. In that SDK, WorkflowTriggerType (Sources/Networking/Responses/WorkflowsResponse.swift) only decodes "on_press"; any other value is logged and mapped to .unknown, and WorkflowNavigator looks triggers up by .onPress, so the trigger is never acted on.  purchases-ios#6905 lists "Handling on_purchase_press / on_close_workflow_press workflow trigger types" as out of scope ("separate PRs; this branch logs them as unknown"). I found no tracking issue and no released fix: 5.92.0 and PurchasesHybridCommon 19.6.0 are the latest, and the default branch of purchases-ios still only has on_press.  Questions: 1. Is this expected for workflows served by the backend today? 2. What does the Purchase button do while this trigger is unsupported? 3. Is there a tracking issue or timeline for on_purchase_press support?  I have not checked Android.   ### Platform  iOS  ### SDK version  SDK version: react-native-purchases 10.11.0, react-native-purchases-ui 10.11.0 (PurchasesHybridCommon 19.5.0, iOS SDK 5.92.0, 
+- **Issue #8330** (2026-12-29): **🐛 Paywalls V2: sticky footer sits 296 pt too high on iPad when the keyboard was shown before the sheet was presented**
+  *Symptoms*: ### Describe the bug  On an iPad in Windowed Apps mode, a V2 paywall presented in landscape can open with its sticky footer 296 pt above the bottom of the sheet. No keyboard is on screen at that moment. The purchase button then covers a link in the body and takes the taps meant for that link.  It happens when a paywall was already shown once in portrait, and the keyboard was used before the iPad was turned to landscape. Every later landscape presentation is wrong until the app restarts. Portrait presentations are always right.  This looks related to #7864 (layout stays shifted after a keyboard is gone), but the trigger is different: here the keyboard belongs to the app's own text field, and it is gone before the paywall is presented.  The attached picture shows the wrong and the expected footer.  ### Platform  iOS  ### SDK version  5.114.0 (purchases_flutter / purchases_ui_flutter 12.6.0, PurchasesHybridCommonUI 22.2.0). 5.103.1 (Flutter plugins 11.0.4) fails the same way.  ### SDK integration method  Swift Package Manager  ### StoreKit version  StoreKit 2 (default on versions >=5.0.0)  ### OS version  iPadOS 27.2  ### Xcode version  27.3  ### Device and/or simulator  Simulator  ### Environment  Sandbox  ### How widespread is the issue  With the steps below, 10 of 10 landscape presentations on an iPad Pro 13-inch simulator in Windowed Apps mode. In Full Screen Apps mode 0 of 6. We saw the same fault, also 296 pt, in two more of our apps, each with its own paywall design. Not 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -538,58 +538,330 @@ struct YarnShape: Shape {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebb47a8d` (2026-12-28)
-**Commit Message**: ci(ios): retry Tuist dependency installation on CircleCI timeouts (RevenueCat/purchases#736)
+### Incident Patch 1: `31321842` (2026-12-31)
+**Commit Message**: fix(ios): prevent duplicate SK1 purchase processing when transaction state changes before dispatch (RevenueCat/purchases#719)
 
-GitOrigin-RevId: bc64423c5a9e318410565389884c8f1d66f09c9e
+GitOrigin-RevId: 8d82388c1e92faf7758c67f358e63fa63f130943
 
-
-
----
-
-### Incident Patch 2: `d4b885ed` (2026-12-23)
-**Commit Message**: test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#647)
-
-Co-authored-by: Grok Build <[REDACTED_EMAIL]>
-GitOrigin-RevId: 411f2fdc3637106acf6826e116a950f401ae7221
-
-**File**: `Tests/RevenueCatUIHostedTests/PaywallDismissalCheckpointTests.swift` (modified, +2/-1)
+**File**: `Sources/Logging/Strings/PurchaseStrings.swift` (modified, +4/-3)
 ```diff
-@@ -149,7 +149,8 @@ final class PaywallDismissalCheckpointTests: TestCase {
-                 await sheet.dismiss(animated: false)
+@@ -43,7 +43,8 @@ enum PurchaseStrings {
+                                                              SKPaymentTransaction,
+                                                              observerMode: Bool)
+     case paymentqueue_updated_transaction(SKPaymentTransactionObserver,
+-                                          SKPaymentTransaction)
++                                          SKPaymentTransaction,
++                                          SKPaymentTransactionState)
+     case presenting_code_redemption_sheet
+     case unable_to_present_redemption_sheet
+     case purchases_synced
+@@ -202,13 +203,13 @@ extension PurchaseStrings: LogMessage {
+                 ? prefix + "\n" + completionBlockMessage
+                 : prefix
+ 
+-        case let .paymentqueue_updated_transaction(observer, transaction):
++        case let .paymentqueue_updated_transaction(observer, transaction, state):
+             return "\(observer.debugName) updatedTransaction: \(transaction.payment.productIdentifier) " +
+             [
+                 transaction.transactionIdentifier,
+                 (transaction.error?.localizedDescription).map { "(\($0))" },
+                 transaction.original?.transactionIdentifier ?? nil,
+-                transaction.transactionState.rawValue.description
++                state.rawValue.description
+             ]
+                 .compactMap { $0 }
+                 .joined(separator: " ")
+```
+
+**File**: `Sources/Purchasing/Purchases/PurchasesOrchestrator.swift` (modified, +3/-4)
+```diff
+@@ -1358,10 +1358,9 @@ extension PurchasesOrchestrator {
+ 
+ extension PurchasesOrchestrator: StoreKit1WrapperDelegate {
+ 
+-    func storeKit1Wrapper(_ storeKit1Wrapper: StoreKit1Wrapper, updatedTransaction transaction: SKPaymentTransaction) {
+-        // `SKPaymentTransaction` is mutable and can change between reads, so snapshot the state once.
+-        let state = transaction.transactionState
+-
++    func storeKit1Wrapper(_ storeKit1Wrapper: StoreKit1Wrapper,
++                          updatedTransaction transaction: SKPaymentTransaction,
++                          state: SKPaymentTransactionState) {
+         switch state {
+         // For observer mode. Should only come from calls to `restoreCompletedTransactions`,
+         // which the SDK does not currently use.
+```
+
+**File**: `Sources/Purchasing/StoreKit1/StoreKit1Wrapper.swift` (modified, +15/-8)
+```diff
+@@ -16,7 +16,9 @@ import StoreKit
+ 
+ protocol StoreKit1WrapperDelegate: AnyObject {
+ 
+-    func storeKit1Wrapper(_ storeKit1Wrapper: StoreKit1Wrapper, updatedTransaction transaction: SKPaymentTransaction)
++    func storeKit1Wrapper(_ storeKit1Wrapper: StoreKit1Wrapper,
++                          updatedTransaction transaction: SKPaymentTransaction,
++                          state: SKPaymentTransactionState)
+ 
+     func storeKit1Wrapper(_ storeKit1Wrapper: StoreKit1Wrapper, removedTransaction transaction: SKPaymentTransaction)
+ 
+@@ -156,12 +158,15 @@ extension StoreKit1Wrapper: SKPaymentTransactionObserver {
+             ))
+         }
+ 
+-        self.trackTransactionQueueReceivedIfNeeded(transactions)
++        // StoreKit can mutate the same transaction from purchasing to purchased before the worker
++        // handles either update. Capture each state now so we don't post the same purchase twice.
++        let updates = transactions.map { ($0, $0.transactionState) }
++        self.trackTransactionQueueReceivedIfNeeded(updates)
+ 
+         self.operationDispatcher.dispatchOnWorkerThread {
+-            for transaction in transactions {
+-                Logger.debug(Strings.purchase.paymentqueue_updated_transaction(self, transaction))
+-                delegate.storeKit1Wrapper(self, updatedTransaction: transaction)
++            for (transaction, state) in updates {
++                Logger.debug(Strings.purchase.paymentqueue_updated_transaction(self, transaction, state))
++                delegate.storeKit1Wrapper(self, updatedTransaction: transaction, state: state)
              }
-             await self.fulfillment(of: [dismissed], timeout: 3)
--            XCTAssertNil(paywall.presentedViewController)
-+            // On iOS 15, `onDismiss` can be called before UIKit clears the presented controller.
-+            await expect(paywall.presentedViewController).toEventually(beNil())
-             await self.assertCloseCount(expectedCloseHits, recorder: recorder)
          }
      }
+@@ -222,15 +227,17 @@ extension StoreKit1Wrapper: SKPaymentTransactionObserver {
+     /// Receiving this many or more will produce a warning.
+     private static let highTransactionCountThreshold: Int = 100
+ 
+-    private func trackTransactionQueueReceivedIfNeeded(_ transactions: [SKPaymentTransaction]) {
++    private func trackTransactionQueueReceivedIfNeeded(
++        _ updates: [(SKPaymentTransaction, SKPaymentTransactionState)]
++    ) {
+         guard #available(iOS 15.0, tvOS 15.0, macOS 12.0, watchOS 8.0, *),
+               let diagnosticsTracker = self.diagnosticsTracker else { return }
+ 
+-        transactions.forEach { transaction in
++        updates.forEach { transaction, state in
+             diagnosticsTracker.trackAppleTransactionQueueReceived(
+                 productId: transaction.payment.productIdentifier,
+                 paymentDiscountId: transaction.payment.paymentDiscount?.identifier,
+-                transactionState: transaction.transactionState.diagnosticsName,
++                transactionState: state.diagnosticsName,
+                 storefront: self.currentStorefront?.countryCode,
+                 errorMessage: transaction.error?.localizedDescription
+             )
+```
+
+**File**: `Tests/UnitTests/Mocks/MockOperationDispatcher.swift` (modified, +16/-0)
+```diff
+@@ -71,6 +71,22 @@ class MockOperationDispatcher: OperationDispatcher {
+         blocks.forEach { $0() }
+     }
+ 
++    /// Run nested dispatches in batches, then resume normal dispatching.
++    @MainActor
++    func drainHeldMainActorBlocks(file: StaticString = #filePath, line: UInt = #line) {
++        defer { self.shouldHoldDispatchOnMainActorBlocks = false }
++
++        // Bound the drain so a callback that keeps rescheduling itself fails the test instead of hanging.
++        let maxBatches = 10
++        for _ in 0..<maxBatches {
++            guard !self.heldMainActorBlocks.value.isEmpty else { return }
++            self.performHeldMainActorBlocks()
++        }
++
++        XCTAssertTrue(self.heldMainActorBlocks.value.isEmpty,
++                      "Main actor callbacks still pending after \(maxBatches) batches", file: file, line: line)
++    }
++
+     var invokedDispatchOnWorkerThread = false
+     var invokedDispatchOnWorkerThreadCount = 0
+     var shouldInvokeDispatchOnWorkerThreadBlock = true
+```
+
+**File**: `Tests/UnitTests/Mocks/MockStoreKit1Wrapper.swift` (modified, +8/-0)
+```diff
+@@ -53,3 +53,11 @@ class MockStoreKit1Wrapper: StoreKit1Wrapper {
+ }
+ 
+ extension MockStoreKit1Wrapper: @unchecked Sendable {}
++
++extension StoreKit1WrapperDelegate {
++
++    func storeKit1Wrapper(_ wrapper: StoreKit1Wrapper, updatedTransaction transaction: SKPaymentTransaction) {
++        self.storeKit1Wrapper(wrapper, updatedTransaction: transaction, state: transaction.transactionState)
++    }
++
++}
+```
+
+**File**: `Tests/UnitTests/Purchasing/Purchases/PurchasesDeferredPurchasesTests.swift` (modified, +36/-7)
+```diff
+@@ -144,6 +144,39 @@ class PurchaseDeferredPurchasesTests: BasePurchasesTests {
+         == StoreProduct(sk1Product: self.product)
+     }
+ 
++    @MainActor
++    func testPurchasingUpdateProcessedAfterPurchasePostsReceiptOnlyOnce() throws {
++        self.backend.postReceiptResult = .success(.emptyInfo)
++        var completed = false
++        self.purchases.purchase(product: StoreProduct(sk1Product: self.product)) { _, _, error, _ in
++            XCTAssertNil(error)
++            completed = true
++        }
++
++        let queue = MockPaymentQueue()
++        let wrapper = StoreKit1Wrapper(paymentQueue: queue,
++                                       operationDispatcher: self.mockOperationDispatcher,
++                                       observerMode: false,
++                                       diagnosticsTracker: nil)
++        wrapper.delegate = try self.storeKit1WrapperDelegate
++        let transaction = MockTransaction()
++        transaction.mockPayment = try XCTUnwrap(self.storeKit1Wrapper.payment)
++
++        // StoreKit can mutate the same object before the worker processes either update.
++        self.mockOperationDispatcher.shouldHoldDispatchOnWorkerThreadBlocks = true
++        transaction.mockState = .purchasing
++        wrapper.paymentQueue(queue, updatedTransactions: [transaction])
++        transaction.mockState = .purchased
++        wrapper.paymentQueue(queue, updatedTransactions: [transaction])
++        self.mockOperationDispatcher.shouldHoldDispatchOnWorkerThreadBlocks = false
++        self.mockOperationDispatcher.shouldHoldDispatchOnMainActorBlocks = true
++        self.mockOperationDispatcher.performHeldWorkerThreadBlocks()
++
++        self.mockOperationDispatcher.drainHeldMainActorBlocks()
++        XCTAssertTrue(completed)
++        XCTAssertEqual(self.backend.postReceiptDataCallCount, 1)
++    }
++
+     @MainActor
+     func testDeferredUpdateImmediatelyFollowedByPurchasePostsAndFinishesWithoutCompletingTwice() throws {
+         self.backend.postReceiptResult = .success(.emptyInfo)
+@@ -165,13 +198,11 @@ class PurchaseDeferredPurchasesTests: BasePurchasesTests {
+ 
+         transaction.mockTransactionIdentifier = "approved_transaction_id"
+         delegate.storeKit1Wrapper(self.storeKit1Wrapper, updatedTransaction: transaction)
+-        self.mockOperationDispatcher.shouldHoldDispatchOnMainActorBlocks = false
+-        self.mockOperationDispatcher.performHeldMainActorBlocks()
++        self.mockOperationDispatcher.drainHeldMainActorBlocks()
+ 
+-        expect(self.storeKit1Wrapper.finishProductIdentifier).toEventually(equal(self.product.productIdentifier))
++        expect(self.storeKit1Wrapper.finishProductIdentifier) == self.product.productIdentifier
+         expect(self.backend.postedAssociatedTransactionIds) == ["approved_transaction_id"]
+         expect(self.backend.postedInitiationSource) == .queue
+-        expect(self.mockOperationDispatcher.pendingMainActorDispatches.value).toEventually(equal(0))
+         expect(completionErrorCodes) == [ErrorCode.paymentPendingError.rawValue]
+     }
+ 
+@@ -197,10 +228,8 @@ class PurchaseDeferredPurchasesTests: BasePurchasesTests {
+         delegate.storeKit1Wrapper(self.storeKit1Wrapper, updatedTransaction: transaction)
+         expect(completedTransactionIDs).to(beEmpty())
+ 
+-        self.mockOperationDispatcher.shouldHoldDispatchOnMainActorBlocks = false
+-        self.mockOperationDispatcher.performHeldMainActorBlocks()
++        self.mockOperationDispatcher.drainHeldMainActorBlocks()
+ 
+-        expect(self.mockOperationDispatcher.pendingMainActorDispatches.value).toEventually(equal(0))
+         expect(completedTransactionIDs) == ["purchased_transaction_id"]
+     }
+ 
+```
+
+**File**: `Tests/UnitTests/Purchasing/StoreKit1WrapperTests.swift` (modified, +3/-1)
+```diff
+@@ -52,7 +52,9 @@ class StoreKit1WrapperTests: TestCase, StoreKit1WrapperDelegate {
+ 
+     var updatedTransactions: [SKPaymentTransaction] = []
+ 
+-    func storeKit1Wrapper(_ storeKit1Wrapper: StoreKit1Wrapper, updatedTransaction transaction: SKPaymentTransaction) {
++    func storeKit1Wrapper(_ storeKit1Wrapper: StoreKit1Wrapper,
++                          updatedTransaction transaction: SKPaymentTransaction,
++                          state: SKPaymentTransactionState) {
+         updatedTransactions.append(transaction)
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 3: `f50f152d` (2026-12-29)
-**Commit Message**: fix(ios): [EXTERNAL] remove dangling LegacySwiftExample symlink (RevenueCat/purchases-ios#8332) via @joeboyscout04 (RevenueCat/purchases#748)
+### Incident Patch 2: `d7d5e98a` (2026-12-31)
+**Commit Message**: fix(ios): preserve RevenueCatUI test failures and retries in JUnit (RevenueCat/purchases#803)
 
-Co-authored-by: Joseph Elliott <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-GitOrigin-RevId: 91b88f0ecb910bc3ef53d0e364ce082fca369b25
+GitOrigin-RevId: b29f03105f736893aaf944298e43292e761d433e
 
-**File**: `Examples/LegacySwiftExample` (removed, +0/-1)
+**File**: `fastlane/Fastfile` (modified, +17/-18)
 ```diff
-@@ -1 +0,0 @@
--../Tests/TestingApps/PurchaseTester
-\ No newline at end of file
+@@ -1049,29 +1049,28 @@ platform :ios do
+     destination = ENV['DEVICE'] || "iPhone 14,OS=16.4"
+     sdk = ENV['BUILD_SDK'] || 'iphonesimulator'
+     test_plan = generate_snapshots ? "CI-Snapshots" : "CI-RevenueCatUI"
+-    xcargs = hosted ? "" : "-testPlan #{test_plan} -disableAutomaticPackageResolution"
+     output_name = hosted ? 'revenuecatui-hosted' : 'revenuecatui'
+     # Xcode 27 can hang in `simctl diagnose` after all tests pass, so jobs running on it
+     # opt out of diagnostics collection. watchOS has always needed this.
+     collect_test_diagnostics = ENV['RC_COLLECT_TEST_DIAGNOSTICS'] ||
+                                (sdk == 'watchsimulator' ? 'never' : nil)
+-    xcargs += " -collect-test-diagnostics #{collect_test_diagnostics}" if collect_test_diagnostics
+-    begin
+-      xcodebuild(
+-        workspace: 'RevenueCat-Tuist.xcworkspace',
+-        scheme: hosted ? 'RevenueCatUIHostedTests' : 'RevenueCatUITests',
+-        destination: platform == 'macOS' ? "platform=macOS" : "platform=" + platform + ",name=" + destination,
+-        sdk: sdk,
+-        result_bundle_path: "fastlane/test_output/#{output_name}.xcresult",
+-        report_formats: [:junit],
+-        report_path: "fastlane/test_output/#{output_name}/tests.xml",
+-        test: true,
+-        xcargs: xcargs
+-      )
+-    rescue => e
+-      # Equivalent to `fail_build: !generate_snapshots`
+-      raise e if !generate_snapshots
+-    end
++    scan(
++      workspace: 'RevenueCat-Tuist.xcworkspace',
++      scheme: hosted ? 'RevenueCatUIHostedTests' : 'RevenueCatUITests',
++      destination: platform == 'macOS' ? "platform=macOS" : "platform=#{platform},name=#{destination}",
++      sdk: sdk,
++      testplan: hosted ? nil : test_plan,
++      disable_package_automatic_updates: !hosted,
++      xcargs: collect_test_diagnostics ? "-collect-test-diagnostics #{collect_test_diagnostics}" : "",
++      # Use Trainer for JUnit even on runners where scan would fall back to xcpretty.
++      xcodebuild_formatter: '',
++      result_bundle_path: "fastlane/test_output/#{output_name}.xcresult",
++      output_types: 'junit',
++      output_files: 'tests.xml',
++      flatten_nested_testsuites: true,
++      output_directory: "fastlane/test_output/#{output_name}",
++      fail_build: !generate_snapshots
++    )
+   end
+ 
+   desc "Runs PurchasesUIService integration tests against a Release, symbol-stripped RevenueCatUI build"
+```
+
+---
+
+### Incident Patch 3: `85bf5169` (2026-12-31)
+**Commit Message**: ci(ios): run app extension safety checks with Tuist (RevenueCat/purchases#848)
+
+GitOrigin-RevId: 7387992699822396ae92be099f598443029c5e97
+
+**File**: `fastlane/Fastfile` (modified, +1/-1)
+```diff
+@@ -1122,7 +1122,7 @@ platform :ios do
+     scheme = options[:scheme] || UI.user_error!("Missing required option: scheme")
+ 
+     xcodebuild(
+-      workspace: "RevenueCat.xcworkspace",
++      workspace: "RevenueCat-Tuist.xcworkspace",
+       scheme: scheme,
+       destination: "generic/platform=iOS",
+       sdk: "iphoneos",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8332** (closed): Remove dead symlink `Examples/LegacySwiftExample` (@joeboyscout04)
 - **PR #8328** (closed): Fix(paywalls): avoid repeated storefront locale scans during rendering (@Jacoblab1)
 - **PR #8319** (closed): fix: round price per period down to the currency's fraction digits (@21prnv)
 - **PR #8309** (closed): fix(paywalls): format Paywalls V2 prices with the paywall locale (@vegaro)
 - **PR #8308** (closed): fix(paywalls): format percent variables with the price locale (@vegaro)
 - **PR #8306** (2026-11-16): chore(storekit): remove ENABLE_MULTISEAT_PURCHASES compiler flag (@fire-at-will)
-- **PR #8305** (closed): feat(storekit): introduce .seats() PurchaseParams for multiseat purchases (@fire-at-will)
 
 ---
 
@@ -609,32 +881,36 @@ GitOrigin-RevId: 91b88f0ecb910bc3ef53d0e364ce082fca369b25
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#64
+## X. ios): prevent duplicate SK1 purchase processing when transaction state changes b
 
 **RULE**:
-When implementing operations in `Tests/RevenueCatUIHostedTests/PaywallDismissalCheckpointTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/Logging/Strings/PurchaseStrings.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4b885ed`: test(ios): fix restore dismissal test failing on iOS 15 (RevenueCat/purchases#647). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31321842`: ios): prevent duplicate SK1 purchase processing when transaction state changes before dispatch (RevenueCat/purchases#719). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/RevenueCatUIHostedTests/PaywallDismissalCheckpointTests.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Logging/Strings/PurchaseStrings.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            // On iOS 15, `onDismiss` can be called before UIKit clears the presented controller.
-            await expect(paywall.presentedViewController).toEventually(beNil())
+                                          SKPaymentTransaction,
+                                          SKPaymentTransactionState)
+        case let .paymentqueue_updated_transaction(observer, transaction, state):
+                state.rawValue.description
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            XCTAssertNil(paywall.presentedViewController)
+                                          SKPaymentTransaction)
+        case let .paymentqueue_updated_transaction(observer, transaction):
+                transaction.transactionState.rawValue.description
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4b885ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31321842` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

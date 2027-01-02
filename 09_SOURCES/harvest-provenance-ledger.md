@@ -23605,3 +23605,9 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-sleepytoken` | `https://github.com/erkamyaman/sleepytoken` | `53d09fa0` | Multi-dimensional audit evidence | 2027-01-02T08:24:57.733Z |
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-decision-8b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-02T08:28:09.309Z |
 | `learn-dom-j-cea17b01` | `project://erkamyaman-sleepytoken` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-sleepytoken-learnings.md` | 2027-01-02T08:28:56.802Z |
+| `learn-huggingface-meta-models-muse-glimmer-1-5-30b` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2027-01-02T08:56:13.706Z |
+| `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `85bf5169` | Multi-dimensional audit evidence | 2027-01-02T08:56:16.707Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `cf990ca7` | Multi-dimensional audit evidence | 2027-01-02T08:56:20.044Z |
+| `learn-github-fish2018-pansou` | `https://github.com/fish2018/pansou` | `8e0ae2d9` | Multi-dimensional audit evidence | 2027-01-02T08:58:04.580Z |
+| `learn-dom-k-da271e0a` | `project://fish2018-pansou` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fish2018-pansou-learnings.md` | 2027-01-02T08:58:53.979Z |
+| `learn-dom-j-71c20be3` | `project://fish2018-pansou` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fish2018-pansou-learnings.md` | 2027-01-02T08:59:47.043Z |

@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "fca17545",
+    "sourceVersion": "cf990ca7",
     "license": "Apache-2.0",
-    "contentHash": "e104a5b4e8e96a1ef68aa2a496f517b97728e39d5b02bffe07b3db1ef7981b1f",
-    "lastHarvestedAt": "2027-01-01T01:34:39.236Z",
+    "contentHash": "e52a423360da6413ba6f4c3472134ccdddd64d51b00a60974f2806ef5d8ee1f1",
+    "lastHarvestedAt": "2027-01-02T08:56:20.044Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -9213,10 +9213,10 @@
     "repository": "RevenueCat/purchases-ios",
     "platform": "github",
     "sourceUrl": "https://github.com/RevenueCat/purchases-ios",
-    "sourceVersion": "f50f152d",
+    "sourceVersion": "85bf5169",
     "license": "MIT",
-    "contentHash": "373c199f0e7fc61164e3b5827d027fc77b208c8c7bcf5fcf2391a1d70c6d7cc0",
-    "lastHarvestedAt": "2026-12-29T07:43:14.752Z",
+    "contentHash": "53ce52067af3da0ec811ec23b2144df3d347dafe9c7432e343d451b1f6cf9cdb",
+    "lastHarvestedAt": "2027-01-02T08:56:16.707Z",
     "learningId": "learn-github-revenuecat-purchases-ios"
   },
   "hf-reflection-beam-1.0-501b-a23b": {
@@ -15075,8 +15075,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
     "sourceVersion": "hf-meta-models-muse-glimmer-1.5-30b",
     "license": "Open-Source",
-    "contentHash": "8b4308e6ed32abad932f9c9c6ebd965a3c8678d7c9eeb9f139259dbf27d59785",
-    "lastHarvestedAt": "2026-12-18T23:56:06.868Z",
+    "contentHash": "e8132fdea01009e7b7dcf6455c43fd5832e6907ead3a9562141e21695e1755eb",
+    "lastHarvestedAt": "2027-01-02T08:56:13.706Z",
     "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b"
   },
   "hf-comfy-org-direct3d-v3": {
@@ -15863,10 +15863,10 @@
     "repository": "fish2018/pansou",
     "platform": "github",
     "sourceUrl": "https://github.com/fish2018/pansou",
-    "sourceVersion": "ae0b295f",
+    "sourceVersion": "8e0ae2d9",
     "license": "MIT",
-    "contentHash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
-    "lastHarvestedAt": "2026-12-31T09:15:34.069Z",
+    "contentHash": "e7b8c1370f851cd36e4fcebc7e36015b8ff41f50a99df9f2a8ee457428805bd3",
+    "lastHarvestedAt": "2027-01-02T08:58:04.580Z",
     "learningId": "learn-github-fish2018-pansou"
   },
   "babysor-universalthroat": {

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2027-01-02T08:28:56.792Z",
+  "updated_at": "2027-01-02T08:59:47.035Z",
   "statistics": {
-    "total_nodes": 1362,
-    "total_edges": 469,
+    "total_nodes": 1364,
+    "total_edges": 470,
     "domain_distribution": {
       "D": 628,
       "M": 1,
       "H": 370,
-      "J": 47,
-      "K": 126,
+      "J": 48,
+      "K": 127,
       "L": 44,
       "G": 1,
       "F": 89,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 451,
+      "CONSTRAINED_BY_ARCHITECTURE": 452,
       "VERIFIED_BY_TEST": 11,
       "STYLED_BY_DESIGN": 7
     }
@@ -30352,6 +30352,51 @@
       ],
       "created_at": "2027-01-02T08:28:56.791Z",
       "updated_at": "2027-01-02T08:28:56.791Z"
+    },
+    "DOM-K-DA271E0A": {
+      "id": "DOM-K-DA271E0A",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Flaky Service Timing Fixtures Causing Premature Plugin Harvest (BUG-PANSOU-01)",
+      "summary": "The plugin timeout in the fixture was configured too close to the response window deadline (`window: Duration::from_secs(4)`), causing race  -> Integration test configurations must decouple operational search windows from upstream response timeouts. Test fixtures require at least a 2",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://fish2018-pansou/fish2018-pansou-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T08:58:10.768Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fish2018-pansou)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "M"
+      ],
+      "created_at": "2027-01-02T08:58:53.970Z",
+      "updated_at": "2027-01-02T08:58:53.970Z"
+    },
+    "DOM-J-71C20BE3": {
+      "id": "DOM-J-71C20BE3",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Zero-Time Serialization Leak in Search Aggregation Models (BUG-PANSOU-02)",
+      "summary": "Serialization semantics around zero-value time primitives. Go's standard `omitempty` tag considers `time.Time{}` a populated struct rather t -> Struct serializers must not rely on simple nil-checks for complex date-time objects. Systems aggregating multi-ecosystem APIs must sanitize ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://fish2018-pansou/fish2018-pansou-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T08:58:10.768Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (fish2018-pansou)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2027-01-02T08:59:47.035Z",
+      "updated_at": "2027-01-02T08:59:47.035Z"
     }
   },
   "edges": [
@@ -35044,6 +35089,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-75BFD1EC [D] with Domain M",
       "created_at": "2027-01-02T03:05:07.263Z"
+    },
+    {
+      "id": "EDGE-67296CE01890",
+      "sourceId": "DOM-K-DA271E0A",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-DA271E0A [K] with Domain M",
+      "created_at": "2027-01-02T08:58:53.970Z"
     }
   ]
 }
