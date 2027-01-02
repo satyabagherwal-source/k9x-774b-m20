@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T08:58:04.596Z",
+  "last_updated": "2027-01-02T09:27:53.828Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "96e02c27605f00881f83b0c6c2ebd6654bff670cbb63838415dc709afb093106",
-      "verified_at": "2027-01-02T07:27:16.288Z",
+      "content_hash": "dfec1ad290192cd2bed94a0dbea5b19055cd69fc6e541c7186224cdda3efe40b",
+      "verified_at": "2027-01-02T09:24:51.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T07:27:16.288Z"
+      "last_updated": "2027-01-02T09:24:51.111Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7132,14 +7132,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "c7c4542ced4ce67e3a8951baa1c469dbf4c623f2245c19740c509abfbee750b1",
-      "verified_at": "2026-12-30T09:07:26.147Z",
+      "content_hash": "f69b9fff6da299d40ea0699f7d9f85ff4fc61ad6ef49b3a81581360ff110d3ad",
+      "verified_at": "2027-01-02T09:24:47.150Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-30T09:07:26.147Z"
+      "last_updated": "2027-01-02T09:24:47.150Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -10777,14 +10777,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeromicro-go-zero",
-      "content_hash": "5ffde45b158e6c5812023b6954e75e1e2f091af63f2b2809c707d38e9e94ac7c",
-      "verified_at": "2027-01-01T01:53:12.569Z",
+      "content_hash": "380b7eca910c0983e6b8b0414802775eaba4ba6c3426276d7b81dd11d7a4b8fe",
+      "verified_at": "2027-01-02T09:24:42.938Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T01:53:12.569Z"
+      "last_updated": "2027-01-02T09:24:42.938Z"
     },
     "t8y2/dbx": {
       "repository": "t8y2/dbx",
@@ -13912,14 +13912,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kruszoneq-macusb",
-      "content_hash": "1997a061fb6bbb4ebc2647a33773b0ca6e0a773e5df994eb3c24c968ac168323",
-      "verified_at": "2026-10-26T09:49:23.951Z",
+      "content_hash": "1c460e7284434d6052ed72503bfcfa76859215a4378e5d6611c72dd6981ed448",
+      "verified_at": "2027-01-02T09:24:41.303Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-26T09:49:23.951Z"
+      "last_updated": "2027-01-02T09:24:41.303Z"
     },
     "webrecorder/browsertrix-crawler": {
       "repository": "webrecorder/browsertrix-crawler",
@@ -22837,14 +22837,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-direct3d-v3",
-      "content_hash": "61a63236df1e3cfa2306cde2cf4213cce34c01137de64864912e07f077f180a6",
-      "verified_at": "2026-12-19T01:24:37.989Z",
+      "content_hash": "178e80cdb74a1315f656540e9cd06490750e7e3dcee345b34943b931bc918fac",
+      "verified_at": "2027-01-02T09:27:53.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T01:24:37.989Z"
+      "last_updated": "2027-01-02T09:27:53.827Z"
     },
     "naklecha/caramel-2": {
       "repository": "naklecha/caramel-2",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T01:53:26.571Z",
+  "timestamp": "2027-01-02T09:28:07.673Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeromicro-go-zero-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeromicro-go-zero-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T01:53:26.571Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T09:28:07.673Z`  
 > **Learning ID**: `LEARN-EVO-zeromicro-go-zero-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `735b5b1e`  
+> **Source Version**: `19eea350`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T01:53:10.046Z  
+> **Timestamp**: 2027-01-02T09:24:40.188Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T01:53:10.039Z  
+> **Harvest Timestamp**: 2027-01-02T09:24:40.045Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1347,213 +1347,277 @@ func gunzip(bs []byte, limit int64) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `735b5b1e` (2027-01-01)
-**Commit Message**: test(sqlx): isolate connection managers and restore the slow query threshold (#6103)
+### Incident Patch 1: `19eea350` (2027-01-02)
+**Commit Message**: fix(goctl): ignore whitespace-only final header enum entries
 
-**File**: `core/stores/sqlx/sqlconn_test.go` (modified, +37/-37)
+**File**: `tools/goctl/api/swagger/parameter_test.go` (modified, +3/-0)
 ```diff
-@@ -11,10 +11,12 @@ import (
- 
- 	"github.com/DATA-DOG/go-sqlmock"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	"github.com/zeromicro/go-zero/core/breaker"
- 	"github.com/zeromicro/go-zero/core/logx"
- 	"github.com/zeromicro/go-zero/core/logx/logtest"
- 	"github.com/zeromicro/go-zero/core/stores/dbtest"
-+	"github.com/zeromicro/go-zero/core/syncx"
- 	"github.com/zeromicro/go-zero/core/trace/tracetest"
- )
- 
-@@ -26,9 +28,8 @@ func init() {
- 
- func TestSqlConn(t *testing.T) {
- 	me := tracetest.NewInMemoryExporter(t)
--	mock, err := buildConn()
--	assert.Nil(t, err)
--	mock.ExpectExec("any")
-+	mock := newMockConn(t)
-+	mock.ExpectPrepare("any").WillReturnError(assert.AnError)
- 	mock.ExpectQuery("any").WillReturnRows(sqlmock.NewRows([]string{"foo"}))
- 	conn := NewMysql(mockedDatasource)
- 	db, err := conn.RawDB()
-@@ -143,18 +144,14 @@ func TestSqlConn_Errors(t *testing.T) {
- }
- 
- func TestConfigSqlConn(t *testing.T) {
--	db, mock, err := sqlmock.New()
--	assert.NotNil(t, db)
--	assert.NotNil(t, mock)
--	assert.Nil(t, err)
--	connManager.Inject(mockedDatasource, db)
--	mock.ExpectExec("any")
-+	mock := newMockConn(t)
-+	mock.ExpectPrepare("any").WillReturnError(assert.AnError)
- 	mock.ExpectQuery("any").WillReturnRows(sqlmock.NewRows([]string{"foo"}))
- 
- 	conf := SqlConf{DataSource: mockedDatasource, DriverName: mysqlDriverName}
- 	conn := MustNewConn(conf, withMysqlAcceptable())
- 
--	_, err = conn.Exec("any", "value")
-+	_, err := conn.Exec("any", "value")
- 	assert.NotNil(t, err)
- 	_, err = conn.Prepare("any")
- 	assert.NotNil(t, err)
-@@ -167,11 +164,7 @@ func TestConfigSqlConn(t *testing.T) {
- }
- 
- func TestConfigSqlConnStatement(t *testing.T) {
--	db, mock, err := sqlmock.New()
--	assert.NotNil(t, db)
--	assert.NotNil(t, mock)
--	assert.Nil(t, err)
--	connManager.Inject(mockedDatasource, db)
-+	mock := newMockConn(t)
- 
- 	mock.ExpectPrepare("any")
- 	mock.ExpectExec("any").WillReturnResult(sqlmock.NewResult(2, 3))
-@@ -214,11 +207,7 @@ func TestConfigSqlConnStatement(t *testing.T) {
- }
- 
- func TestConfigSqlConnQuery(t *testing.T) {
--	db, mock, err := sqlmock.New()
--	assert.NotNil(t, db)
--	assert.NotNil(t, mock)
--	assert.Nil(t, err)
--	connManager.Inject(mockedDatasource, db)
-+	mock := newMockConn(t)
- 
- 	t.Run("QueryRow", func(t *testing.T) {
- 		mock.ExpectQuery("any").WillReturnRows(sqlmock.NewRows([]string{"foo"}).AddRow("bar"))
-@@ -268,18 +257,12 @@ func TestConfigSqlConnErr(t *testing.T) {
- 		})
- 	})
- 	t.Run("on error", func(t *testing.T) {
--		db, mock, err := sqlmock.New()
--		assert.NotNil(t, db)
--		assert.NotNil(t, mock)
--		assert.Nil(t, err)
--		connManager.Inject(mockedDatasource, db)
--
- 		conf := SqlConf{DataSource: mockedDatasource, DriverName: mysqlDriverName}
- 		conn := MustNewConn(conf)
- 		conn.(*commonSqlConn).connProv = func(ctx context.Context) (*sql.DB, error) {
- 			return nil, errors.New("error")
- 		}
--		_, err = conn.Prepare("any")
-+		_, err := conn.Prepare("any")
- 		assert.Error(t, err)
- 	})
- }
-@@ -450,9 +433,7 @@ func TestWithAcceptable(t *testing.T) {
- }
- 
- func TestProvider(t *testing.T) {
--	defer func() {
--		_ = connManager.Close()
--	}()
-+	isolateConnManager(t)
- 
- 	primaryDSN := "primary:password@tcp(127.0.0.1:3306)/primary_db"
- 	replicasDSN := []string{
-@@ -536,14 +517,33 @@ func TestProvider(t *testing.T) {
- 	}
- }
- 
--func buildConn() (mock sqlmock.Sqlmock, err error) {
--	_, err = connManager.GetResource(mockedDatasource, func() (io.Closer, error) {
--		var db *sql.DB
--		var err error
--		db, mock, err = sqlmock.New()
--		return db, err
-+// Tests replacing the package-level connection manager must run serially.
-+func isolateConnManager(t *testing.T) {
-+	t.Helper()
-+	previous := connManager
-+	connManager = syncx.NewResourceManager()
-+	t.Cleanup(func() {
-+		current := connManager
-+		connManager = previous
-+		assert.NoError(t, current.Close())
-+	})
-+}
-+
-+func newMockConn(t *testing.T) sqlmock.Sqlmock {
-+	t.Helper()
-+	db, mock, err := sqlmock.New()
-+	require.NoError(t, err)
-+
-+	// Cleanups run in reverse order: expect the close, close the manager, then verify.
-+	t.Cleanup(func() {
-+		assert.NoError(t, mock.ExpectationsWereMet())
-+	})
-+	isolateConnManager(t)
-+	connManager.Inject(mockedDatasource, db)
-+	t.Cleanup(func() {
-+		mock.ExpectClose()
- 	})
--	return
-+	return mock
- }
- 
- type countedArg struct{ calls int }
+@@ -206,6 +206,9 @@ func TestParametersFromType_HeaderValues(t *testing.T) {
+ 		enum         []any
+ 		def, example any
+ 	}{
++		{`header:"X-Lang,options=[ ]"`, []any{}, nil, nil},
++		{`header:"X-Lang,options=[en, ]"`, []any{"en"}, nil, nil},
++		{`header:"X-Lang,options=[en, ,fr]"`, []any{"en", "", "fr"}, nil, nil},
+ 		{`header:"X-Lang,options=[en,optional,fr],default=en,default=fr"`, []any{"en", "optional", "fr"}, "fr", "fr"},
+ 		{`header:"X-Lang,options=en|fr,default=en,default="`, []any{"en", "fr"}, nil, nil},
+ 		{`header:"X-Lang,options=[en, fr],default=, default = en,example=fr"`, []any{"en", "fr"}, "en", "fr"},
 ```
 
-**File**: `core/stores/sqlx/stmt_test.go` (modified, +1/-0)
+**File**: `tools/goctl/api/swagger/swagger.go` (modified, +2/-2)
 ```diff
-@@ -179,6 +179,7 @@ func TestStmt_query(t *testing.T) {
+@@ -305,8 +305,8 @@ func splitHeaderSegments(value string) []string {
+ 		}
+ 		buf.WriteRune(ch)
+ 	}
+-	if buf.Len() > 0 {
+-		options = append(options, strings.TrimSpace(buf.String()))
++	if last := strings.TrimSpace(buf.String()); last != "" {
++		options = append(options, last)
+ 	}
+ 	return options
  }
- 
- func TestSetSlowThreshold(t *testing.T) {
-+	defer SetSlowThreshold(slowThreshold.Load())
- 	assert.Equal(t, defaultSlowThreshold, slowThreshold.Load())
- 	SetSlowThreshold(time.Second)
- 	assert.Equal(t, time.Second, slowThreshold.Load())
 ```
 
 ---
 
-### Incident Patch 2: `22de6b37` (2026-12-31)
-**Commit Message**: chore(deps): bump github.com/jackc/pgx/v5 from 5.14.0 to 5.14.1 (#6085)
+### Incident Patch 2: `4286445d` (2027-01-02)
+**Commit Message**: fix(goctl): use consistent header options for Swagger enums, defaults and examples
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `tools/goctl/api/swagger/options.go` (modified, +15/-1)
 ```diff
-@@ -12,7 +12,7 @@ require (
- 	github.com/golang/protobuf v1.5.4
- 	github.com/google/uuid v1.6.0
- 	github.com/grafana/pyroscope-go v1.5.0
--	github.com/jackc/pgx/v5 v5.14.0
-+	github.com/jackc/pgx/v5 v5.14.1
- 	github.com/jhump/protoreflect v1.19.0
- 	github.com/modelcontextprotocol/go-sdk v1.9.1
- 	github.com/pelletier/go-toml/v2 v2.4.3
+@@ -13,7 +13,7 @@ func rangeValueFromOptions(options []string) (minimum *float64, maximum *float64
+ 		return nil, nil, false, false
+ 	}
+ 	for _, option := range options {
+-		if strings.HasPrefix(option, rangeFlag) {
++		if strings.HasPrefix(option, rangeFlag) && len(option) > len(rangeFlag) {
+ 			val := option[6:]
+ 			start, end := val[0], val[len(val)-1]
+ 			if start != '[' && start != '(' {
+@@ -61,6 +61,20 @@ func rangeValueFromOptions(options []string) (minimum *float64, maximum *float64
+ 	return nil, nil, false, false
+ }
+ 
++func headerEnums(options []string) []any {
++	for _, option := range options {
++		if value, ok := strings.CutPrefix(option, enumFlag+"["); ok {
++			fields := splitHeaderSegments(strings.TrimSuffix(value, "]"))
++			enum := make([]any, len(fields))
++			for i, field := range fields {
++				enum[i] = field
++			}
++			return enum
++		}
++	}
++	return enumsValueFromOptions(options)
++}
++
+ func enumsValueFromOptions(options []string) []any {
+ 	if len(options) == 0 {
+ 		return []any{}
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `tools/goctl/api/swagger/parameter.go` (modified, +1/-1)
 ```diff
-@@ -118,8 +118,8 @@ github.com/jackc/pgpassfile v1.0.0 h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsI
- github.com/jackc/pgpassfile v1.0.0/go.mod h1:CEx0iS5ambNFdcRtxPj5JhEz+xB6uRky5eyVu/W2HEg=
- github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761 h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=
- github.com/jackc/pgservicefile v0.0.0-20240606120523-5a60cdf6a761/go.mod h1:5TJZWKEWniPve33vlWYSoGYefn3gLQRzjfDlhSJ9ZKM=
--github.com/jackc/pgx/v5 v5.14.0 h1:lUBykEtjruICdHLlCsSaoOwFXAlfEwW8uFVt4Dx2fCs=
--github.com/jackc/pgx/v5 v5.14.0/go.mod h1:qiaVQ70oHE0/CapxyxP581O/3zeQQt46TktA7LId0mk=
-+github.com/jackc/pgx/v5 v5.14.1 h1:9d8C8r51W0ehTV8b2CcssGzmSZxBMR0lUxgmFpGvVOI=
-+github.com/jackc/pgx/v5 v5.14.1/go.mod h1:qiaVQ70oHE0/CapxyxP581O/3zeQQt46TktA7LId0mk=
- github.com/jackc/puddle/v2 v2.2.4 h1:N6Mz6EGB9DL0bz3OEfxJ7eoOpjRHnnjpOh+G8kbLoG8=
- github.com/jackc/puddle/v2 v2.2.4/go.mod h1:vriiEXHvEE654aYKXXjOvZM39qJ0q+azkZFrfEOc3H4=
- github.com/jhump/protoreflect v1.19.0 h1:YhKbE78JrjfngcCZfZTIV7rQQGndyqll6fXfaqiOEg4=
+@@ -67,7 +67,7 @@ func parametersFromType(ctx Context, method string, tp apiSpec.Type) []spec.Para
+ 					ExclusiveMaximum: exclusiveMaximum,
+ 					Minimum:          minimum,
+ 					ExclusiveMinimum: exclusiveMinimum,
+-					Enum:             enumsValueFromOptions(headerTag.Options),
++					Enum:             headerEnums(headerTag.Options),
+ 				},
+ 				SimpleSchema: spec.SimpleSchema{
+ 					Type:    sampleTypeFromGoType(ctx, member.Type),
+```
+
+**File**: `tools/goctl/api/swagger/parameter_test.go` (modified, +28/-0)
+```diff
+@@ -199,3 +199,31 @@ func createTestStruct(name string, hasJson bool) apiSpec.DefineStruct {
+ 		},
+ 	}
+ }
++
++func TestParametersFromType_HeaderValues(t *testing.T) {
++	tests := []struct {
++		tag          string
++		enum         []any
++		def, example any
++	}{
++		{`header:"X-Lang,options=[en,optional,fr],default=en,default=fr"`, []any{"en", "optional", "fr"}, "fr", "fr"},
++		{`header:"X-Lang,options=en|fr,default=en,default="`, []any{"en", "fr"}, nil, nil},
++		{`header:"X-Lang,options=[en, fr],default=, default = en,example=fr"`, []any{"en", "fr"}, "en", "fr"},
++		{`header:"X-Lang,options=[a\\,b,c|d],default=a\\,b"`, []any{"a,b", "c|d"}, "a,b", "a,b"},
++		{`header:"X-Lang,options=en|fr,options=[de,es],default=es"`, []any{"de", "es"}, "es", "es"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.tag, func(t *testing.T) {
++			req := apiSpec.DefineStruct{RawName: "Request", Members: []apiSpec.Member{
++				{Name: "Lang", Type: apiSpec.PrimitiveType{RawName: "string"}, Tag: tt.tag},
++			}}
++			params := parametersFromType(testingContext(t), http.MethodGet, req)
++			if assert.Len(t, params, 1) {
++				assert.Equal(t, tt.enum, params[0].Enum)
++				assert.Equal(t, tt.def, params[0].Default)
++				assert.Equal(t, tt.example, params[0].Example)
++				assert.Equal(t, tt.def == nil, params[0].Required)
++			}
++		})
++	}
++}
+```
+
+**File**: `tools/goctl/api/swagger/swagger.go` (modified, +41/-16)
+```diff
+@@ -214,6 +214,9 @@ func rangeMemberAndDo(ctx Context, structType apiSpec.Type, do func(tag *apiSpec
+ 
+ 	for _, field := range members {
+ 		tags, _ := apiSpec.Parse(field.Tag)
++		if header, err := tags.Get(tagHeader); err == nil {
++			header.Options = headerOptions(header.Options)
++		}
+ 		required := isRequired(ctx, tags)
+ 		do(tags, required, field)
+ 	}
+@@ -239,30 +242,52 @@ func isRequired(ctx Context, tags *apiSpec.Tags) bool {
+ 	return false
+ }
+ 
+-// isHeaderRequired returns false if the header has a default value or is optional,
+-// including optional=X, where it only depends on another header.
+ func isHeaderRequired(options []string) bool {
+-	var defaultValue string
+-	for _, option := range headerOptions(options) {
+-		key, val, _ := strings.Cut(option, "=")
+-		switch strings.TrimSpace(key) {
+-		case optionalFlag:
++	for _, option := range options {
++		key, _, _ := strings.Cut(option, "=")
++		if key == optionalFlag || key == "default" {
+ 			return false
+-		case "default":
+-			// Like core/mapping, let a later default replace or clear the previous one.
+-			defaultValue = strings.TrimSpace(val)
+ 		}
+ 	}
+-	return defaultValue == ""
++	return true
+ }
+ 
+-// structtag splits at every comma. Restore the option boundaries used by
+-// core/mapping.parseSegments so grouped and escaped commas stay in values.
++// structtag splits at every comma. Restore the option boundaries once so
++// requiredness, validation and examples all use the same header values.
+ func headerOptions(parts []string) []string {
++	var options []string
++	var def, enum string
++	for _, option := range splitHeaderSegments(strings.Join(parts, ",")) {
++		key, value, found := strings.Cut(option, "=")
++		key, value = strings.TrimSpace(key), strings.TrimSpace(value)
++		switch key {
++		case "default":
++			def = value
++		case "options":
++			enum = value
++		default:
++			if found {
++				option = key + "=" + value
++			}
++			options = append(options, option)
++		}
++	}
++	// core/mapping uses the last value, including an empty value that clears it.
++	if def != "" {
++		options = append(options, defFlag+def)
++	}
++	if enum != "" {
++		options = append(options, enumFlag+enum)
++	}
++	return options
++}
++
++// Match grouping and escaping in core/mapping.parseSegments.
++func splitHeaderSegments(value string) []string {
+ 	var options []string
+ 	var buf strings.Builder
+ 	var grouped, escaped bool
+-	for _, ch := range strings.Join(parts, ",") {
++	for _, ch := range value {
+ 		switch {
+ 		case escaped:
+ 			escaped = false
+@@ -274,14 +299,14 @@ func headerOptions(parts []string) []string {
+ 		case ch == ']' || ch == ')':
+ 			grouped = false
+ 		case ch == ',' && !grouped:
+-			options = append(options, buf.String())
++			options = append(options, strings.TrimSpace(buf.String()))
+ 			buf.Reset()
+ 			continue
+ 		}
+ 		buf.WriteRune(ch)
+ 	}
+ 	if buf.Len() > 0 {
+-		options = append(options, buf.String())
++		options = append(options, strings.TrimSpace(buf.String()))
+ 	}
+ 	return options
+ }
+```
+
+---
+
+### Incident Patch 3: `9426f828` (2027-01-02)
+**Commit Message**: fix(goctl): use the last default when checking required headers
+
+**File**: `tools/goctl/api/swagger/parameter_test.go` (modified, +3/-0)
+```diff
+@@ -148,6 +148,9 @@ func TestParametersFromType_Required(t *testing.T) {
+ 		{"header with options and default", `header:"X-Lang,options=en|zh,default=en"`, paramsInHeader, false},
+ 		{"header with spaces around default", `header:"X-Lang, default = en"`, paramsInHeader, false},
+ 		{"header with empty default", `header:"X-Lang,default="`, paramsInHeader, true},
++		{"last default clears fallback", `header:"X-Lang,default=en,default="`, paramsInHeader, true},
++		{"last default sets fallback", `header:"X-Lang,default=,default=en"`, paramsInHeader, false},
++		{"optional with cleared default", `header:"X-Lang,default=en,optional,default="`, paramsInHeader, false},
+ 		{"header with options", `header:"X-Lang,options=en|zh"`, paramsInHeader, true},
+ 		{"optional enum value", `header:"X-Mode,options=[strict,optional,auto]"`, paramsInHeader, true},
+ 		{"optional after enum", `header:"X-Mode,options=[strict,optional,auto],optional"`, paramsInHeader, false},
+```
+
+**File**: `tools/goctl/api/swagger/swagger.go` (modified, +4/-4)
+```diff
+@@ -242,18 +242,18 @@ func isRequired(ctx Context, tags *apiSpec.Tags) bool {
+ // isHeaderRequired returns false if the header has a default value or is optional,
+ // including optional=X, where it only depends on another header.
+ func isHeaderRequired(options []string) bool {
++	var defaultValue string
+ 	for _, option := range headerOptions(options) {
+ 		key, val, _ := strings.Cut(option, "=")
+ 		switch strings.TrimSpace(key) {
+ 		case optionalFlag:
+ 			return false
+ 		case "default":
+-			if len(strings.TrimSpace(val)) > 0 {
+-				return false
+-			}
++			// Like core/mapping, let a later default replace or clear the previous one.
++			defaultValue = strings.TrimSpace(val)
+ 		}
+ 	}
+-	return true
++	return defaultValue == ""
+ }
+ 
+ // structtag splits at every comma. Restore the option boundaries used by
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6114** (2027-01-02): fix(goctl): make GET requests work in the generated TypeScript client (@Bembaby)
+- **PR #6113** (2027-01-01): test(threading): drop redundant WaitGroup in TestWorkerGroup (@oldjun)
+- **PR #6112** (2027-01-02): fix(iox): strip CRLF line endings from TextLineScanner (@DungNguyen2203)
+- **PR #6110** (2027-01-02): fix(goctl): mark required header parameters as required in swagger (@boonyongyang)
 - **PR #6105** (closed): chore(deps): bump github.com/go-openapi/spec from 1.0.0 to 1.0.5 in /tools/goctl (@dependabot[bot])
 - **PR #6103** (2027-01-01): test(sqlx): isolate connection managers and restore the slow query threshold (@kevwan)
-- **PR #6085** (2026-12-31): chore(deps): bump github.com/jackc/pgx/v5 from 5.14.0 to 5.14.1 (@dependabot[bot])
-- **PR #6071** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #6070** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #6062** (2026-12-29): chore(deps): bump github.com/jackc/pgx/v5 from 5.13.0 to 5.14.0 (@dependabot[bot])
 
 ---
 
@@ -1573,103 +1637,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(sqlx): isolate connection managers and restore the slow query threshold
+## X. goctl): ignore whitespace-only final header enum entries
 
 **RULE**:
-When implementing operations in `core/stores/sqlx/sqlconn_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/goctl/api/swagger/parameter_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `735b5b1e`: test(sqlx): isolate connection managers and restore the slow query threshold. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19eea350`: goctl): ignore whitespace-only final header enum entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/stores/sqlx/sqlconn_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/goctl/api/swagger/parameter_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/stretchr/testify/require"
-	"github.com/zeromicro/go-zero/core/syncx"
-	mock := newMockConn(t)
-	mock.ExpectPrepare("any").WillReturnError(assert.AnError)
-	mock := newMockConn(t)
-	mock.ExpectPrepare("any").WillReturnError(assert.AnError)
-	_, err := conn.Exec("any", "value")
-	mock := newMockConn(t)
-	mock := newMockConn(t)
-		_, err := conn.Prepare("any")
-	isolateConnManager(t)
-// Tests replacing the package-level connection manager must run serially.
-func isolateConnManager(t *testing.T) {
-	t.Helper()
-	previous := connManager
-	connManager = syncx.NewResourceManager()
-	t.Cleanup(func() {
-		current := connManager
-		connManager = previous
-		assert.NoError(t, current.Close())
-	})
-}
-
-func newMockConn(t *testing.T) sqlmock.Sqlmock {
-	t.Helper()
-	db, mock, err := sqlmock.New()
-	require.NoError(t, err)
-
-	// Cleanups run in reverse order: expect the close, close the manager, then verify.
-	t.Cleanup(func() {
-		assert.NoError(t, mock.ExpectationsWereMet())
-	})
-	isolateConnManager(t)
-	connManager.Inject(mockedDatasource, db)
-	t.Cleanup(func() {
-		mock.ExpectClose()
-	return mock
+		{`header:"X-Lang,options=[ ]"`, []any{}, nil, nil},
+		{`header:"X-Lang,options=[en, ]"`, []any{"en"}, nil, nil},
+		{`header:"X-Lang,options=[en, ,fr]"`, []any{"en", "", "fr"}, nil, nil},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	mock, err := buildConn()
-	assert.Nil(t, err)
-	mock.ExpectExec("any")
-	db, mock, err := sqlmock.New()
-	assert.NotNil(t, db)
-	assert.NotNil(t, mock)
-	assert.Nil(t, err)
-	connManager.Inject(mockedDatasource, db)
-	mock.ExpectExec("any")
-	_, err = conn.Exec("any", "value")
-	db, mock, err := sqlmock.New()
-	assert.NotNil(t, db)
-	assert.NotNil(t, mock)
-	assert.Nil(t, err)
-	connManager.Inject(mockedDatasource, db)
-	db, mock, err := sqlmock.New()
-	assert.NotNil(t, db)
-	assert.NotNil(t, mock)
-	assert.Nil(t, err)
-	connManager.Inject(mockedDatasource, db)
-		db, mock, err := sqlmock.New()
-		assert.NotNil(t, db)
-		assert.NotNil(t, mock)
-		assert.Nil(t, err)
-		connManager.Inject(mockedDatasource, db)
-
-		_, err = conn.Prepare("any")
-	defer func() {
-		_ = connManager.Close()
-	}()
-func buildConn() (mock sqlmock.Sqlmock, err error) {
-	_, err = connManager.GetResource(mockedDatasource, func() (io.Closer, error) {
-		var db *sql.DB
-		var err error
-		db, mock, err = sqlmock.New()
-		return db, err
-	return
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `735b5b1e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19eea350` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

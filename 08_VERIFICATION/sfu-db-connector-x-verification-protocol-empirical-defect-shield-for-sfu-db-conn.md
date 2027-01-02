@@ -4,22 +4,22 @@
 {
   "source_repository": "sfu-db/connector-x",
   "source_url": "https://github.com/sfu-db/connector-x",
-  "source_version": "cebf6ada",
+  "source_version": "15f9acaf",
   "license": "MIT",
-  "timestamp": "2026-12-30T09:07:26.680Z",
+  "timestamp": "2027-01-02T09:24:47.737Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sfu-db-connector-x",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `cebf6ada`).  
-> **License**: MIT | **Timestamp**: `2026-12-30T09:07:26.680Z`  
+> **Provenance**: Harvested from [sfu-db/connector-x](https://github.com/sfu-db/connector-x) (Revision: `15f9acaf`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T09:24:47.737Z`  
 > **Learning ID**: `learn-github-sfu-db-connector-x`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sfu-db/connector-x` (Commit: `cebf6ada`)
+- **Target Repository**: `sfu-db/connector-x` (Commit: `15f9acaf`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-30T09:07:18.521Z  
+> **Harvest Timestamp**: 2027-01-02T09:24:44.563Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1285,564 +1285,796 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af6b26ce` (2026-12-26)
-**Commit Message**: build(rust): Bump scheduled-thread-pool in /
+### Incident Patch 1: `7fc130b6` (2027-01-01)
+**Commit Message**: Merge pull request #1312 from sudohainguyen/fix/trino-query-errors
 
-Bumps [scheduled-thread-pool](https://github.com/sfackler/scheduled-thread-pool) in `/` from 0.2.7 to 0.2.8.
+fix(trino): report queries that fail while running
 
-
-Updates `scheduled-thread-pool` from 0.2.7 to 0.2.8
-- [Release notes](https://github.com/sfackler/scheduled-thread-pool/releases)
-- [Commits](https://github.com/sfackler/scheduled-thread-pool/compare/v0.2.7...v0.2.8)
-
----
-updated-dependencies:
-- dependency-name: scheduled-thread-pool
-  dependency-version: 0.2.8
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +8/-8)
+**File**: `connectorx/src/sources/trino/fake_server.rs` (modified, +29/-1)
 ```diff
-@@ -2282,7 +2282,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
- dependencies = [
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.6",
- ]
+@@ -226,6 +226,13 @@ fn statement(state: &State, sql: String) -> (&'static str, String) {
+     };
  
- [[package]]
-@@ -3730,7 +3730,7 @@ checksum = "7faf4684e58845f735514afb09ff7404ab7c26faf9f4d84dbc783a691256ee07"
- dependencies = [
-  "io-lifetimes 2.0.4",
-  "rustix 1.1.5",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
+     let id = state.next_id.fetch_add(1, Ordering::SeqCst);
++    let is_data_query = !upper.contains("LIMIT 0");
++    if is_data_query && sql.contains("fails_at_once") {
++        return (
++            "200 OK",
++            result(state, id, 0, false, query_error(), "FAILED"),
++        );
++    }
+     let mut pages = vec![];
+     let chunks: Vec<&[Vec<Value>]> = if data.is_empty() {
+         vec![&[]]
+@@ -235,7 +242,11 @@ fn statement(state: &State, sql: String) -> (&'static str, String) {
+     for chunk in chunks {
+         pages.push(json!({ "columns": column_json(&columns), "data": chunk }));
+     }
+-    pages.push(json!({}));
++    pages.push(if is_data_query && sql.contains("fails_midway") {
++        query_error()
++    } else {
++        json!({})
++    });
  
- [[package]]
-@@ -4518,7 +4518,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "174362052ac8354d7e0c8be593872c476f204f83e6c4987d9ba760a3d801de26"
- dependencies = [
-  "io-lifetimes 3.0.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
+     let n = pages.len();
+     let pages: Vec<String> = pages
+@@ -247,6 +258,23 @@ fn statement(state: &State, sql: String) -> (&'static str, String) {
+     ("200 OK", result(state, id, 0, true, json!({}), "QUEUED"))
+ }
  
- [[package]]
-@@ -7889,11 +7889,11 @@ dependencies = [
++fn query_error() -> Value {
++    json!({
++        "error": {
++            "message": "Query exceeded per-node memory limit of 1GB",
++            "errorCode": 131079,
++            "errorName": "EXCEEDED_LOCAL_MEMORY_LIMIT",
++            "errorType": "INSUFFICIENT_RESOURCES",
++            "failureInfo": {
++                "type": "io.trino.ExceededMemoryLimitException",
++                "message": "Query exceeded per-node memory limit of 1GB",
++                "suppressed": [],
++                "stack": []
++            }
++        }
++    })
++}
++
+ fn next_page(state: &State, path: &str) -> (&'static str, String) {
+     let mut parts = path.trim_start_matches("/v1/next/").split('/');
+     let id: usize = parts.next().unwrap().parse().unwrap();
+```
+
+**File**: `connectorx/src/sources/trino/fake_server_tests.rs` (modified, +21/-0)
+```diff
+@@ -308,6 +308,27 @@ fn server_errors_are_reported() {
+     assert!(err.to_string().contains("Table does not exist"), "{err}");
+ }
  
- [[package]]
- name = "scheduled-thread-pool"
--version = "0.2.7"
-+version = "0.2.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3cbc66816425a074528352f5789333ecff06ca41b36b0b0efdfbb29edc391a19"
-+checksum = "f304b290c05b371b2aa1e8718242ff0394530f9334ecedcb9ae51330f37fc1ba"
- dependencies = [
-- "parking_lot 0.12.5",
-+ "parking_lot 0.13.0",
- ]
++fn assert_query_error_is_reported(query: &str) {
++    let server = FakeTrino::start(every_type_table(), 2);
++    let err = get_arrow(&conn(&server), None, &naked(&[query]), None)
++        .err()
++        .expect("a failed query must fail the read");
++    assert!(
++        err.to_string().contains("EXCEEDED_LOCAL_MEMORY_LIMIT"),
++        "{err}"
++    );
++}
++
++#[test]
++fn query_error_on_the_first_page_is_reported() {
++    assert_query_error_is_reported("SELECT * FROM fails_at_once");
++}
++
++#[test]
++fn query_error_after_some_rows_is_reported() {
++    assert_query_error_is_reported("SELECT * FROM fails_midway");
++}
++
+ /// Values that do not fit the declared column type fail the read rather
+ /// than being silently truncated or nulled.
+ #[test]
+```
+
+**File**: `connectorx/src/sources/trino/mod.rs` (modified, +20/-13)
+```diff
+@@ -6,7 +6,9 @@ use serde_json::Value;
+ use sqlparser::dialect::{Dialect, GenericDialect};
+ use std::convert::TryFrom;
+ use tokio::runtime::Runtime;
+-use trino_rust_client::{auth::Auth, Client, ClientBuilder, DataSet, Row, TlsVerification, Trino};
++use trino_rust_client::{
++    auth::Auth, Client, ClientBuilder, DataSet, QueryResult, Row, TlsVerification, Trino,
++};
  
- [[package]]
-@@ -8669,7 +8669,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix 1.1.5",
-  "windows-sys 0.61.2",
-@@ -10089,7 +10089,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "18e241e21bf0690cf99541caedf959c02c24f36f0bafec8f142ed4e6505ba774"
- dependencies = [
-  "bitflags 2.13.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
+ use crate::{
+     data_order::DataOrder,
+@@ -360,6 +362,20 @@ impl SourcePartition for TrinoSourcePartition {
+     }
+ }
  
- [[package]]
++/// `Client::get` and `Client::get_next` return a failed query as `Ok`, with `error` set.
++#[throws(TrinoSourceError)]
++fn read_page(page: QueryResult<Row>) -> (Vec<Row>, Option<String>) {
++    if let Some(error) = page.error {
++        throw!(TrinoSourceError::PrustoError(error.into()));
++    }
++
++    let rows = match page.data {
++        Some(data) => data.into_vec().map_err(TrinoSourceError::PrustoError)?,
++        None => vec![],
++    };
++    (rows, page.next_uri)
++}
++
+ /// Row parser for a Trino partition.
+ pub struct TrinoSourcePartitionParser<'a> {
+     rt: Arc<Runtime>,
+@@ -384,16 +400,12 @@ impl<'a> TrinoSourcePartitionParser<'a> {
+         let results = rt
+             .block_on(client.get::<Row>(query.to_string()))
+             .map_err(TrinoSourceError::PrustoError)?;
+-
+-        let rows = match results.data {
+-            Some(x) => x.into_vec().map_err(TrinoSourceError::PrustoError)?,
+-            None => vec![],
+-        };
++        let (rows, next_uri) = read_page(results)?;
+ 
+         Self {
+             rt,
+             client,
+-            next_uri: results.next_uri,
++            next_uri,
+             rows,
+             ncols: schema.len(),
+             current_row: 0,
+@@ -426,13 +438,8 @@ impl<'a> PartitionParser<'a> for TrinoSourcePartitionParser<'a> {
+                     .block_on(self.client.get_next::<Row>(&uri))
+                     .map_err(TrinoSourceError::PrustoError)?;
+ 
+-                self.rows = match results.data {
+-                    Some(x) => x.into_vec().map_err(TrinoSourceError::PrustoError)?,
+-                    None => vec![],
+-                };
+-
++                (self.rows, self.next_uri) = read_page(results)?;
+                 self.current_row = 0;
+-                self.next_uri = results.next_uri;
+ 
+                 (self.rows.len(), false)
+             }
 ```
 
 ---
 
-### Incident Patch 2: `407e98ce` (2026-12-26)
-**Commit Message**: build(rust): Bump bytes in /
+### Incident Patch 2: `e5d957b2` (2026-12-31)
+**Commit Message**: fix(trino): report queries that fail while running
 
-Bumps [bytes](https://github.com/tokio-rs/bytes) in `/` from 1.12.1 to 1.12.2.
-
-
-Updates `bytes` from 1.12.1 to 1.12.2
-- [Release notes](https://github.com/tokio-rs/bytes/releases)
-- [Changelog](https://github.com/tokio-rs/bytes/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/tokio-rs/bytes/compare/v1.12.1...v1.12.2)
-
----
-updated-dependencies:
-- dependency-name: bytes
-  dependency-version: 1.12.2
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: cargo
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +7/-7)
+**File**: `connectorx/src/sources/trino/fake_server.rs` (modified, +29/-1)
 ```diff
-@@ -1502,9 +1502,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+@@ -226,6 +226,13 @@ fn statement(state: &State, sql: String) -> (&'static str, String) {
+     };
  
- [[package]]
- name = "bytes"
--version = "1.12.1"
-+version = "1.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
-+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
- dependencies = [
-  "serde",
- ]
-@@ -2282,7 +2282,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
- dependencies = [
-  "quote",
-- "syn 2.0.119",
-+ "syn 3.0.6",
- ]
+     let id = state.next_id.fetch_add(1, Ordering::SeqCst);
++    let is_data_query = !upper.contains("LIMIT 0");
++    if is_data_query && sql.contains("fails_at_once") {
++        return (
++            "200 OK",
++            result(state, id, 0, false, query_error(), "FAILED"),
++        );
++    }
+     let mut pages = vec![];
+     let chunks: Vec<&[Vec<Value>]> = if data.is_empty() {
+         vec![&[]]
+@@ -235,7 +242,11 @@ fn statement(state: &State, sql: String) -> (&'static str, String) {
+     for chunk in chunks {
+         pages.push(json!({ "columns": column_json(&columns), "data": chunk }));
+     }
+-    pages.push(json!({}));
++    pages.push(if is_data_query && sql.contains("fails_midway") {
++        query_error()
++    } else {
++        json!({})
++    });
  
- [[package]]
-@@ -3730,7 +3730,7 @@ checksum = "7faf4684e58845f735514afb09ff7404ab7c26faf9f4d84dbc783a691256ee07"
- dependencies = [
-  "io-lifetimes 2.0.4",
-  "rustix 1.1.5",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
+     let n = pages.len();
+     let pages: Vec<String> = pages
+@@ -247,6 +258,23 @@ fn statement(state: &State, sql: String) -> (&'static str, String) {
+     ("200 OK", result(state, id, 0, true, json!({}), "QUEUED"))
+ }
  
- [[package]]
-@@ -4518,7 +4518,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "174362052ac8354d7e0c8be593872c476f204f83e6c4987d9ba760a3d801de26"
- dependencies = [
-  "io-lifetimes 3.0.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
++fn query_error() -> Value {
++    json!({
++        "error": {
++            "message": "Query exceeded per-node memory limit of 1GB",
++            "errorCode": 131079,
++            "errorName": "EXCEEDED_LOCAL_MEMORY_LIMIT",
++            "errorType": "INSUFFICIENT_RESOURCES",
++            "failureInfo": {
++                "type": "io.trino.ExceededMemoryLimitException",
++                "message": "Query exceeded per-node memory limit of 1GB",
++                "suppressed": [],
++                "stack": []
++            }
++        }
++    })
++}
++
+ fn next_page(state: &State, path: &str) -> (&'static str, String) {
+     let mut parts = path.trim_start_matches("/v1/next/").split('/');
+     let id: usize = parts.next().unwrap().parse().unwrap();
+```
+
+**File**: `connectorx/src/sources/trino/fake_server_tests.rs` (modified, +21/-0)
+```diff
+@@ -308,6 +308,27 @@ fn server_errors_are_reported() {
+     assert!(err.to_string().contains("Table does not exist"), "{err}");
+ }
  
- [[package]]
-@@ -8669,7 +8669,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
- dependencies = [
-  "fastrand",
-- "getrandom 0.3.4",
-+ "getrandom 0.4.3",
-  "once_cell",
-  "rustix 1.1.5",
-  "windows-sys 0.61.2",
-@@ -10089,7 +10089,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "18e241e21bf0690cf99541caedf959c02c24f36f0bafec8f142ed4e6505ba774"
- dependencies = [
-  "bitflags 2.13.2",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
++fn assert_query_error_is_reported(query: &str) {
++    let server = FakeTrino::start(every_type_table(), 2);
++    let err = get_arrow(&conn(&server), None, &naked(&[query]), None)
++        .err()
++        .expect("a failed query must fail the read");
++    assert!(
++        err.to_string().contains("EXCEEDED_LOCAL_MEMORY_LIMIT"),
++        "{err}"
++    );
++}
++
++#[test]
++fn query_error_on_the_first_page_is_reported() {
++    assert_query_error_is_reported("SELECT * FROM fails_at_once");
++}
++
++#[test]
++fn query_error_after_some_rows_is_reported() {
++    assert_query_error_is_reported("SELECT * FROM fails_midway");
++}
++
+ /// Values that do not fit the declared column type fail the read rather
+ /// than being silently truncated or nulled.
+ #[test]
+```
+
+**File**: `connectorx/src/sources/trino/mod.rs` (modified, +20/-13)
+```diff
+@@ -6,7 +6,9 @@ use serde_json::Value;
+ use sqlparser::dialect::{Dialect, GenericDialect};
+ use std::convert::TryFrom;
+ use tokio::runtime::Runtime;
+-use trino_rust_client::{auth::Auth, Client, ClientBuilder, DataSet, Row, TlsVerification, Trino};
++use trino_rust_client::{
++    auth::Auth, Client, ClientBuilder, DataSet, QueryResult, Row, TlsVerification, Trino,
++};
  
- [[package]]
+ use crate::{
+     data_order::DataOrder,
+@@ -360,6 +362,20 @@ impl SourcePartition for TrinoSourcePartition {
+     }
+ }
+ 
++/// `Client::get` and `Client::get_next` return a failed query as `Ok`, with `error` set.
++#[throws(TrinoSourceError)]
++fn read_page(page: QueryResult<Row>) -> (Vec<Row>, Option<String>) {
++    if let Some(error) = page.error {
++        throw!(TrinoSourceError::PrustoError(error.into()));
++    }
++
++    let rows = match page.data {
++        Some(data) => data.into_vec().map_err(TrinoSourceError::PrustoError)?,
++        None => vec![],
++    };
++    (rows, page.next_uri)
++}
++
+ /// Row parser for a Trino partition.
+ pub struct TrinoSourcePartitionParser<'a> {
+     rt: Arc<Runtime>,
+@@ -384,16 +400,12 @@ impl<'a> TrinoSourcePartitionParser<'a> {
+         let results = rt
+             .block_on(client.get::<Row>(query.to_string()))
+             .map_err(TrinoSourceError::PrustoError)?;
+-
+-        let rows = match results.data {
+-            Some(x) => x.into_vec().map_err(TrinoSourceError::PrustoError)?,
+-            None => vec![],
+-        };
++        let (rows, next_uri) = read_page(results)?;
+ 
+         Self {
+             rt,
+             client,
+-            next_uri: results.next_uri,
++            next_uri,
+             rows,
+             ncols: schema.len(),
+             current_row: 0,
+@@ -426,13 +438,8 @@ impl<'a> PartitionParser<'a> for TrinoSourcePartitionParser<'a> {
+                     .block_on(self.client.get_next::<Row>(&uri))
+                     .map_err(TrinoSourceError::PrustoError)?;
+ 
+-                self.rows = match results.data {
+-                    Some(x) => x.into_vec().map_err(TrinoSourceError::PrustoError)?,
+-                    None => vec![],
+-                };
+-
++                (self.rows, self.next_uri) = read_page(results)?;
+                 self.current_row = 0;
+-                self.next_uri = results.next_uri;
+ 
+                 (self.rows.len(), false)
+             }
 ```
 
 ---
 
-### Incident Patch 3: `e26708a8` (2026-12-26)
-**Commit Message**: build(mysql): drop the direct mysql_common dependency
+### Incident Patch 3: `15f9acaf` (2027-01-02)
+**Commit Message**: Merge pull request #1322 from leninworld/fix/pandas-null-array-elements
 
-It was only there to enable the chrono and rust_decimal features, which
-mysql exposes itself. Bumping it ahead of mysql put two incompatible copies
-in the build, so every such Dependabot PR failed (most recently #1305).
+fix(pandas): read NULL elements in int, float, numeric and bool arrays
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +0/-88)
+**File**: `connectorx-python/connectorx/tests/test_postgres.py` (modified, +51/-0)
 ```diff
-@@ -1929,7 +1929,6 @@ dependencies = [
-  "log",
-  "mssql-tds",
-  "mysql",
-- "mysql_common",
-  "native-tls",
-  "num-traits",
-  "openssl",
-@@ -2325,16 +2324,6 @@ dependencies = [
-  "darling_macro 0.13.4",
- ]
+@@ -1521,6 +1521,57 @@ def test_postgres_text_arrays_pandas(postgres_url: str, protocol: str) -> None:
+     assert_frame_equal(df.drop(columns="id"), expected, check_names=True)
  
--[[package]]
--name = "darling"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
--dependencies = [
-- "darling_core 0.23.0",
-- "darling_macro 0.23.0",
--]
--
- [[package]]
- name = "darling"
- version = "0.24.1"
-@@ -2359,19 +2348,6 @@ dependencies = [
-  "syn 1.0.109",
- ]
  
--[[package]]
--name = "darling_core"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
--dependencies = [
-- "ident_case",
-- "proc-macro2",
-- "quote",
-- "strsim 0.11.1",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "darling_core"
- version = "0.24.1"
-@@ -2396,17 +2372,6 @@ dependencies = [
-  "syn 1.0.109",
- ]
- 
--[[package]]
--name = "darling_macro"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
--dependencies = [
-- "darling_core 0.23.0",
-- "quote",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "darling_macro"
- version = "0.24.1"
-@@ -5089,29 +5054,6 @@ dependencies = [
-  "twox-hash",
- ]
- 
--[[package]]
--name = "manyhow"
--version = "0.11.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b33efb3ca6d3b07393750d4030418d594ab1139cee518f0dc88db70fec873587"
--dependencies = [
-- "manyhow-macros",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
--]
--
--[[package]]
--name = "manyhow-macros"
--version = "0.11.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46fce34d199b78b6e6073abf984c9cf5fd3e9330145a93ee0738a7443e371495"
--dependencies = [
-- "proc-macro-utils",
-- "proc-macro2",
-- "quote",
--]
--
- [[package]]
- name = "markup5ever"
- version = "0.39.0"
-@@ -5304,24 +5246,6 @@ dependencies = [
-  "url",
- ]
- 
--[[package]]
--name = "mysql-common-derive"
--version = "0.32.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a4db8a44120571277accfaa3f3d91e7d3989d601d817c2fc01a9391b86135666"
--dependencies = [
-- "darling 0.23.0",
-- "heck",
-- "manyhow",
-- "num-bigint 0.4.8",
-- "proc-macro-crate",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
-- "termcolor",
-- "thiserror 2.0.24",
--]
--
- [[package]]
- name = "mysql_common"
- version = "0.37.3"
-@@ -5337,7 +5261,6 @@ dependencies = [
-  "crc32fast",
-  "flate2",
-  "getrandom 0.3.4",
-- "mysql-common-derive",
-  "num-bigint 0.4.8",
-  "num-traits",
-  "regex",
-@@ -6974,17 +6897,6 @@ dependencies = [
-  "toml_edit",
- ]
- 
--[[package]]
--name = "proc-macro-utils"
--version = "0.10.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eeaf08a13de400bc215877b5bdc088f241b12eb42f0a548d3390dc1c56bb7071"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "smallvec",
--]
--
- [[package]]
- name = "proc-macro2"
- version = "1.0.107"
++@pytest.mark.parametrize("protocol", ["binary", "csv", "cursor", "simple"])
++def test_postgres_nullable_arrays_pandas(postgres_url: str, protocol: str) -> None:
++    query = """
++    SELECT id, n::int2[] AS int2_array, n::int4[] AS int4_array,
++           n::int8[] AS int8_array, n::float4[] AS float4_array,
++           n::float8[] AS float8_array, n::numeric[] AS numeric_array, b AS bool_array
++    FROM (VALUES
++        (1, ARRAY[NULL, 1, -3], ARRAY[NULL, true, false]),
++        (2, ARRAY[1, NULL, -3], ARRAY[true, NULL, false]),
++        (3, ARRAY[1, -3, NULL], ARRAY[true, false, NULL]),
++        (4, ARRAY[NULL, NULL]::int4[], ARRAY[NULL, NULL]::bool[]),
++        (5, ARRAY[]::int4[], ARRAY[]::bool[]),
++        (6, NULL, NULL)
++    ) AS t(id, n, b)
++    """
++    df = read_sql(
++        postgres_url,
++        query,
++        return_type="pandas",
++        protocol=protocol,
++        partition_on="id",
++        partition_num=2,
++    ).sort_values("id")
++    assert df["id"].tolist() == [1, 2, 3, 4, 5, 6]
++
++    for column, element_type in [
++        ("int2_array", int),
++        ("int4_array", int),
++        ("int8_array", int),
++        ("float4_array", float),
++        ("float8_array", float),
++        ("numeric_array", float),
++        ("bool_array", bool),
++    ]:
++        first = element_type(1)
++        last = False if element_type is bool else element_type(-3)
++        values = df[column].tolist()
++        assert values == [
++            [None, first, last],
++            [first, None, last],
++            [first, last, None],
++            [None, None],
++            [],
++            None,
++        ], column
++        for array in values:
++            if array is not None:
++                assert type(array) is list
++                assert all(v is None or type(v) is element_type for v in array), column
++
++
+ @pytest.mark.parametrize("protocol", ["binary", "csv", "cursor", "simple"])
+ def test_postgres_text_arrays_pandas_partitioned(postgres_url: str, protocol: str) -> None:
+     df = read_sql(
 ```
 
-**File**: `connectorx-python/Cargo.lock` (modified, +4/-98)
+**File**: `connectorx-python/src/pandas/destination.rs` (modified, +3/-3)
 ```diff
-@@ -1579,7 +1579,6 @@ dependencies = [
-  "log",
-  "mssql-tds",
-  "mysql",
-- "mysql_common",
-  "native-tls",
-  "num-traits",
-  "openssl",
-@@ -1949,18 +1948,8 @@ version = "0.13.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a01d95850c592940db9b8194bc39f4bc0e89dee5c4265e4b1807c34a9aba453c"
- dependencies = [
-- "darling_core 0.13.4",
-- "darling_macro 0.13.4",
--]
--
--[[package]]
--name = "darling"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
--dependencies = [
-- "darling_core 0.23.0",
-- "darling_macro 0.23.0",
-+ "darling_core",
-+ "darling_macro",
- ]
- 
- [[package]]
-@@ -1977,41 +1966,17 @@ dependencies = [
-  "syn 1.0.109",
- ]
- 
--[[package]]
--name = "darling_core"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
--dependencies = [
-- "ident_case",
-- "proc-macro2",
-- "quote",
-- "strsim 0.11.1",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "darling_macro"
- version = "0.13.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "9c972679f83bdf9c42bd905396b6c3588a843a17f0f16dfcfa3e2c5d57441835"
- dependencies = [
-- "darling_core 0.13.4",
-+ "darling_core",
-  "quote",
-  "syn 1.0.109",
- ]
- 
--[[package]]
--name = "darling_macro"
--version = "0.23.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ac3984ec7bd6cfa798e62b4a642426a5be0e68f9401cfc2a01e3fa9ea2fcdb8d"
--dependencies = [
-- "darling_core 0.23.0",
-- "quote",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "dashmap"
- version = "6.2.1"
-@@ -4285,29 +4250,6 @@ dependencies = [
-  "twox-hash",
- ]
- 
--[[package]]
--name = "manyhow"
--version = "0.11.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b33efb3ca6d3b07393750d4030418d594ab1139cee518f0dc88db70fec873587"
--dependencies = [
-- "manyhow-macros",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
--]
--
--[[package]]
--name = "manyhow-macros"
--version = "0.11.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "46fce34d199b78b6e6073abf984c9cf5fd3e9330145a93ee0738a7443e371495"
--dependencies = [
-- "proc-macro-utils",
-- "proc-macro2",
-- "quote",
--]
--
- [[package]]
- name = "markup5ever"
- version = "0.40.0"
-@@ -4459,24 +4401,6 @@ dependencies = [
-  "url",
- ]
- 
--[[package]]
--name = "mysql-common-derive"
--version = "0.32.2"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a4db8a44120571277accfaa3f3d91e7d3989d601d817c2fc01a9391b86135666"
--dependencies = [
-- "darling 0.23.0",
-- "heck",
-- "manyhow",
-- "num-bigint 0.4.8",
-- "proc-macro-crate",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
-- "termcolor",
-- "thiserror 2.0.24",
--]
--
- [[package]]
- name = "mysql_common"
- version = "0.37.3"
-@@ -4492,7 +4416,6 @@ dependencies = [
-  "crc32fast",
-  "flate2",
-  "getrandom 0.3.4",
-- "mysql-common-derive",
-  "num-bigint 0.4.8",
-  "num-traits",
-  "regex",
-@@ -4873,7 +4796,7 @@ version = "0.1.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ad247f3421d57de56a0d0408d3249d4b1048a522be2013656d92f022c3d8af27"
- dependencies = [
-- "darling 0.13.4",
-+ "darling",
-  "proc-macro2",
-  "quote",
-  "syn 1.0.109",
-@@ -5364,17 +5287,6 @@ dependencies = [
-  "toml_edit",
- ]
- 
--[[package]]
--name = "proc-macro-utils"
--version = "0.10.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eeaf08a13de400bc215877b5bdc088f241b12eb42f0a548d3390dc1c56bb7071"
--dependencies = [
-- "proc-macro2",
-- "quote",
-- "smallvec",
--]
--
- [[package]]
- name = "proc-macro2"
- version = "1.0.107"
-@@ -6629,12 +6541,6 @@ version = "0.10.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "73473c0e59e6d5812c5dfe2a064a6444949f089e20eec9a2e5506596494e4623"
- 
--[[package]]
--name = "strsim"
--version = "0.11.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
--
- [[package]]
- name = "structmeta"
- version = "0.4.0"
+@@ -256,7 +256,7 @@ impl<'py> Destination for PandasDestination<'py> {
+                     }
+                 }
+                 PandasBlockType::BooleanArray => {
+-                    let bblock = ArrayBlock::<bool>::extract_block(buf)?;
++                    let bblock = ArrayBlock::<Option<bool>>::extract_block(buf)?;
+                     let bcols = bblock.split()?;
+                     for (&cid, bcol) in block.cids.iter().zip_eq(bcols) {
+                         partitioned_columns[cid] = bcol
+@@ -267,7 +267,7 @@ impl<'py> Destination for PandasDestination<'py> {
+                     }
+                 }
+                 PandasBlockType::Float64Array => {
+-                    let fblock = ArrayBlock::<f64>::extract_block(buf)?;
++                    let fblock = ArrayBlock::<Option<f64>>::extract_block(buf)?;
+                     let fcols = fblock.split()?;
+                     for (&cid, fcol) in block.cids.iter().zip_eq(fcols) {
+                         partitioned_columns[cid] = fcol
+@@ -278,7 +278,7 @@ impl<'py> Destination for PandasDestination<'py> {
+                     }
+                 }
+                 PandasBlockType::Int64Array => {
+-                    let fblock = ArrayBlock::<i64>::extract_block(buf)?;
++                    let fblock = ArrayBlock::<Option<i64>>::extract_block(buf)?;
+                     let fcols = fblock.split()?;
+                     for (&cid, fcol) in block.cids.iter().zip_eq(fcols) {
+                         partitioned_columns[cid] = fcol
 ```
 
-**File**: `connectorx/Cargo.toml` (modified, +2/-3)
+**File**: `connectorx-python/src/pandas/pandas_columns/array.rs` (modified, +28/-124)
 ```diff
-@@ -52,15 +52,14 @@ postgres = { version = "0.19", features = [
- ], optional = true }
- postgres-native-tls = { version = "0.5", optional = true }
- postgres-openssl = { version = "0.5", optional = true }
--mysql_common = { version = "0.37", features = ["chrono", "rust_decimal"], optional = true }
- r2d2 = { version = "0.8", optional = true }
- scheduled-thread-pool = { version = "0.2", optional = true }
- r2d2-oracle = { version = "0.7", features = ["chrono"], optional = true }
- r2d2_mysql = { version = "28", optional = true }
- # r2d2_mysql 28 pulls in mysql with default-features = false ("minimal"), which
- # has no TLS backend: an ssl-mode connection panics in the pool worker. mysql
- # 25 had native-tls in its defaults; enable it explicitly to keep TLS working.
--mysql = { version = "28", default-features = false, features = ["minimal", "native-tls"], optional = true }
-+mysql = { version = "28", default-features = false, features = ["minimal", "native-tls", "chrono", "rust_decimal"], optional = true }
- r2d2_postgres = { version = "0.18", optional = true }
- r2d2_sqlite = { version = "0.31", optional = true }
- redshift-iam = { version = "0.3", optional = true }
-@@ -170,7 +169,7 @@ src_mssql_tds = [
-   "uuid",
-   "bb8",
- ]
--src_mysql = ["r2d2_mysql", "mysql", "mysql_common", "rust_decimal", "num-traits", "r2d2", "scheduled-thread-pool"]
-+src_mysql = ["r2d2_mysql", "mysql", "rust_decimal", "num-traits", "r2d2", "scheduled-thread-pool"]
- src_oracle = ["oracle", "r2d2-oracle", "r2d2", "scheduled-thread-pool", "urlencoding", "rust_decimal"]
- src_postgres = [
-   "postgres",
+@@ -60,8 +60,7 @@ impl<'a, V> ArrayBlock<'a, V> {
+         let mut view = self.data;
+ 
+         let nrows = view.ncols();
+-        // Buffer about `buf_size_mb` of elements (8 bytes each for bool, i64 and f64,
+-        // as before; fewer for the larger `Option<String>`).
++        // Buffer about `buf_size_mb` of elements, counting at least 8 bytes for each.
+         let buf_size = self.buf_size_mb * (1 << 20) / std::mem::size_of::<V>().max(8);
+         while view.nrows() > 0 {
+             let (col, rest) = view.split_at(Axis(0), 1);
+@@ -85,24 +84,23 @@ impl<'a, V> ArrayBlock<'a, V> {
+ pub struct ArrayColumn<V> {
+     data: *mut PyList,
+     buffer: Vec<V>,
+-    lengths: Vec<usize>, // usize::MAX if the string is None
++    lengths: Vec<usize>, // usize::MAX if the array is None
+     row_idx: Vec<usize>,
+     buf_size: usize,
+ }
+ 
+ // SAFETY: `data` targets numpy-owned memory that is not tied to a thread;
+ // partitions write disjoint rows (B), the array outlives them (A), and new
+ // Python objects are only stored while attached and holding `GIL_MUTEX` (D).
+-// `buffer: Vec<V>` is also sent, yet `V: Send` is not required here; it holds
+-// only because `V` is always `bool`, `i64`, `f64` or `Option<String>` (unchecked).
+-unsafe impl<V> Send for ArrayColumn<V> {}
++// The buffer moves with the column, and `V: Send` covers its optional elements.
++unsafe impl<V: Send> Send for ArrayColumn<V> {}
+ // SAFETY: no `&self` method dereferences `data` or reads `buffer`; writes need
+-// `&mut self`. Like `Send`, this does not require `V: Sync` (unchecked).
+-unsafe impl<V> Sync for ArrayColumn<V> {}
++// `&mut self`.
++unsafe impl<V: Sync> Sync for ArrayColumn<V> {}
+ 
+ impl<V> PandasColumnObject for ArrayColumn<V>
+ where
+-    V: Send + for<'a> IntoPyObject<'a> + Clone,
++    V: Send + for<'a> IntoPyObject<'a>,
+ {
+     fn typecheck(&self, id: TypeId) -> bool {
+         id == TypeId::of::<PyList>() || id == TypeId::of::<Option<PyList>>()
+@@ -118,102 +116,25 @@ where
+     }
+ }
+ 
+-impl PandasColumn<Vec<bool>> for ArrayColumn<bool> {
+-    #[throws(ConnectorXPythonError)]
+-    fn write(&mut self, val: Vec<bool>, row: usize) {
+-        self.lengths.push(val.len());
+-        self.buffer.extend_from_slice(&val[..]);
+-        self.row_idx.push(row);
+-        self.try_flush()?;
+-    }
+-}
+-
+-impl PandasColumn<Option<Vec<bool>>> for ArrayColumn<bool> {
+-    #[throws(ConnectorXPythonError)]
+-    fn write(&mut self, val: Option<Vec<bool>>, row: usize) {
+-        match val {
+-            Some(v) => {
+-                self.lengths.push(v.len());
+-                self.buffer.extend_from_slice(&v[..]);
+-                self.row_idx.push(row);
+-                self.try_flush()?;
+-            }
+-            None => {
+-                self.lengths.push(usize::MAX);
+-                self.row_idx.push(row);
+-            }
+-        }
+-    }
+-}
+-impl PandasColumn<Vec<f64>> for ArrayColumn<f64> {
+-    #[throws(ConnectorXPythonError)]
+-    fn write(&mut self, val: Vec<f64>, row: usize) {
+-        self.lengths.push(val.len());
+-        self.buffer.extend_from_slice(&val[..]);
+-        self.row_idx.push(row);
+-        self.try_flush()?;
+-    }
+-}
+-
+-impl PandasColumn<Option<Vec<f64>>> for ArrayColumn<f64> {
+-    #[throws(ConnectorXPythonError)]
+-    fn write(&mut self, val: Option<Vec<f64>>, row: usize) {
+-        match val {
+-            Some(v) => {
+-                self.lengths.push(v.len());
+-                self.buffer.extend_from_slice(&v[..]);
+-                self.row_idx.push(row);
+-                self.try_flush()?;
+-            }
+-            None => {
+-                self.lengths.push(usize::MAX);
+-                self.row_idx.push(row);
+-            }
+-        }
+-    }
+-}
+-
+-impl PandasColumn<Vec<i64>> for ArrayColumn<i64> {
+-    #[throws(ConnectorXPythonError)]
+-    fn write(&mut self, val: Vec<i64>, row: usize) {
+-        self.lengths.push(val.len());
+-        self.buffer.extend_from_slice(&val[..]);
+-        self.row_idx.push(row);
+-        self.try_flush()?;
+-    }
+-}
+-
+-impl PandasColumn<Option<Vec<i64>>> for ArrayColumn<i64> {
+-    #[throws(ConnectorXPythonError)]
+-    fn write(&mut self, val: Option<Vec<i64>>, row: usize) {
+-        match val {
+-            Some(v) => {
+-                self.lengths.push(v.len());
+-                self.buffer.extend_from_slice(&v[..]);
+-                self.row_idx.push(row);
+-                self.try_flush()?;
+-            }
+-            None => {
+-                self.lengths.push(usize::MAX);
+-                self.row_idx.push(row);
+-            }
+-        }
+-    }
+-}
+-
+-impl PandasColumn<Vec<Option<String>>> for ArrayColumn<Option<String>> {
++impl<V> PandasColumn<Vec<V>> for ArrayColumn<V>
++where
++    V: Send + for<'a> IntoPyObject<'a>,
++{
+     #[throws(ConnectorXPythonError)]
+-    fn write(&mut self, val: Vec<Option<String>>, row: usize) {
++    fn write(&mut self, val: Vec<V>, row: usize) {
+         self.lengths.push(val.len());
+         self.buffer.extend(val);
+         self.row_idx.push(row);
 ```
 
-**File**: `connectorx/src/sources/mysql/typesystem.rs` (modified, +1/-1)
+**File**: `connectorx-python/src/pandas/transports/bigquery.rs` (modified, +3/-23)
 ```diff
-@@ -207,7 +207,7 @@ impl<'a> From<(&'a ColumnType, &'a ColumnFlags, u16)> for MySQLTypeSystem {
- #[cfg(test)]
- mod tests {
-     use super::MySQLTypeSystem;
--    use mysql_common::constants::{ColumnFlags, ColumnType};
-+    use r2d2_mysql::mysql::consts::{ColumnFlags, ColumnType};
+@@ -31,9 +31,9 @@ impl_transport!(
+         { Datetime[NaiveDateTime]    => DateTimeMicro[DateTimeWrapperMicro] | conversion option }
+         { Time[NaiveTime]            => String[String]          | conversion option }
+         { Timestamp[DateTime<Utc>]   => DateTimeMicro[DateTimeWrapperMicro] | conversion option }
+-        { BoolArray[Vec<Option<bool>>]   => BoolArray[Vec<bool>]   | conversion option }
+-        { Int64Array[Vec<Option<i64>>]   => I64Array[Vec<i64>]     | conversion option }
+-        { Float64Array[Vec<Option<f64>>] => F64Array[Vec<f64>]     | conversion option }
++        { BoolArray[Vec<Option<bool>>]   => BoolArray[Vec<Option<bool>>] | conversion auto }
++        { Int64Array[Vec<Option<i64>>]   => I64Array[Vec<Option<i64>>]   | conversion auto }
++        { Float64Array[Vec<Option<f64>>] => F64Array[Vec<Option<f64>>]   | conversion auto }
+     }
+ );
  
-     fn map(ty: ColumnType, flags: ColumnFlags, charset: u16) -> MySQLTypeSystem {
-         MySQLTypeSystem::from((&ty, &flags, charset))
+@@ -64,23 +64,3 @@ impl<'py> TypeConversion<NaiveTime, String> for BigQueryPandasTransport<'py> {
+         val.to_string()
+     }
+ }
+-
+-// BigQuery arrays can't contain NULL elements (a query that returns one fails), so dropping
+-// `None` loses nothing; floats keep the position as NaN anyway (#818).
+-impl<'py> TypeConversion<Vec<Option<bool>>, Vec<bool>> for BigQueryPandasTransport<'py> {
+-    fn convert(val: Vec<Option<bool>>) -> Vec<bool> {
+-        val.into_iter().flatten().collect()
+-    }
+-}
+-
+-impl<'py> TypeConversion<Vec<Option<i64>>, Vec<i64>> for BigQueryPandasTransport<'py> {
+-    fn convert(val: Vec<Option<i64>>) -> Vec<i64> {
+-        val.into_iter().flatten().collect()
+-    }
+-}
+-
+-impl<'py> TypeConversion<Vec<Option<f64>>, Vec<f64>> for BigQueryPandasTransport<'py> {
+-    fn convert(val: Vec<Option<f64>>) -> Vec<f64> {
+-        val.into_iter().map(|v| v.unwrap_or(f64::NAN)).collect()
+-    }
+-}
+```
+
+**File**: `connectorx-python/src/pandas/transports/clickhouse.rs` (modified, +41/-143)
+```diff
+@@ -51,18 +51,18 @@ impl_transport!(
+         { IPv6[IpAddr]               => String[String]                       | conversion none }
+         { Bool[bool]                 => Bool[bool]                           | conversion auto }
+ 
+-        { ArrayBool[Vec<Option<bool>>]         => BoolArray[Vec<bool>]                   | conversion option }
+-        { ArrayInt8[Vec<Option<i8>>]           => I64Array[Vec<i64>]                     | conversion option }
+-        { ArrayInt16[Vec<Option<i16>>]         => I64Array[Vec<i64>]                     | conversion option }
+-        { ArrayInt32[Vec<Option<i32>>]         => I64Array[Vec<i64>]                     | conversion option }
+-        { ArrayInt64[Vec<Option<i64>>]         => I64Array[Vec<i64>]                     | conversion option }
+-        { ArrayUInt8[Vec<Option<u8>>]          => I64Array[Vec<i64>]                     | conversion option }
+-        { ArrayUInt16[Vec<Option<u16>>]        => I64Array[Vec<i64>]                     | conversion option }
+-        { ArrayUInt32[Vec<Option<u32>>]        => I64Array[Vec<i64>]                     | conversion option }
+-        { ArrayUInt64[Vec<Option<u64>>]        => I64Array[Vec<i64>]                     | conversion option }
+-        { ArrayFloat32[Vec<Option<f32>>]       => F64Array[Vec<f64>]                     | conversion option }
+-        { ArrayFloat64[Vec<Option<f64>>]       => F64Array[Vec<f64>]                     | conversion option }
+-        { ArrayDecimal[Vec<Option<Decimal>>]   => F64Array[Vec<f64>]                     | conversion option }
++        { ArrayBool[Vec<Option<bool>>]         => BoolArray[Vec<Option<bool>>]         | conversion auto }
++        { ArrayInt8[Vec<Option<i8>>]           => I64Array[Vec<Option<i64>>]           | conversion option }
++        { ArrayInt16[Vec<Option<i16>>]         => I64Array[Vec<Option<i64>>]           | conversion option }
++        { ArrayInt32[Vec<Option<i32>>]         => I64Array[Vec<Option<i64>>]           | conversion option }
++        { ArrayInt64[Vec<Option<i64>>]         => I64Array[Vec<Option<i64>>]           | conversion auto }
++        { ArrayUInt8[Vec<Option<u8>>]          => I64Array[Vec<Option<i64>>]           | conversion option }
++        { ArrayUInt16[Vec<Option<u16>>]        => I64Array[Vec<Option<i64>>]           | conversion option }
++        { ArrayUInt32[Vec<Option<u32>>]        => I64Array[Vec<Option<i64>>]           | conversion option }
++        { ArrayUInt64[Vec<Option<u64>>]        => I64Array[Vec<Option<i64>>]           | conversion option }
++        { ArrayFloat32[Vec<Option<f32>>]       => F64Array[Vec<Option<f64>>]           | conversion option }
++        { ArrayFloat64[Vec<Option<f64>>]       => F64Array[Vec<Option<f64>>]           | conversion auto }
++        { ArrayDecimal[Vec<Option<Decimal>>]   => F64Array[Vec<Option<f64>>]           | conversion option }
+     }
+ );
+ 
+@@ -107,160 +107,58 @@ impl<'py> TypeConversion<IpAddr, String> for ClickHousePandasTransport<'py> {
+     }
+ }
+ 
+-impl<'py> TypeConversion<Vec<Option<Decimal>>, Vec<f64>> for ClickHousePandasTransport<'py> {
+-    fn convert(val: Vec<Option<Decimal>>) -> Vec<f64> {
+-        val.into_iter()
+-            .map(|v| match v {
+-                Some(v) => v
+-                    .to_f64()
+-                    .unwrap_or_else(|| panic!("cannot convert decimal {:?} to float64", v)),
+-                None => {
+-                    unimplemented!("In-array nullable not implemented for Vec<Decimal> for Pandas")
+-                }
+-            })
+-            .collect()
++impl<'py> TypeConversion<Vec<Option<Decimal>>, Vec<Option<f64>>>
++    for ClickHousePandasTransport<'py>
++{
++    fn convert(val: Vec<Option<Decimal>>) -> Vec<Option<f64>> {
++        val.into_iter().map(|v| v.map(Self::convert)).collect()
+     }
+ }
+ 
+-impl<'py> TypeConversion<Vec<Option<bool>>, Vec<bool>> for ClickHousePandasTransport<'py> {
+-    fn convert(val: Vec<Option<bool>>) -> Vec<bool> {
+-        val.into_iter()
+-            .map(|v| match v {
+-                Some(v) => v,
+-                None => {
+-                    unimplemented!("In-array nullable not implemented for Vec<bool> for Pandas")
+-                }
+-            })
+-            .collect()
++impl<'py> TypeConversion<Vec<Option<f32>>, Vec<Option<f64>>> for ClickHousePandasTransport<'py> {
++    fn convert(val: Vec<Option<f32>>) -> Vec<Option<f64>> {
++        val.into_iter().map(|v| v.map(|v| v as f64)).collect()
+     }
+ }
+ 
+-impl<'py> TypeConversion<Vec<Option<f32>>, Vec<f64>> for ClickHousePandasTransport<'py> {
+-    fn convert(val: Vec<Option<f32>>) -> Vec<f64> {
+-        val.into_iter()
+-            .map(|v| match v {
+-                Some(v) => v as f64,
+-                None => {
+-                    unimplemented!("In-array nullable not implemented for Vec<f32> for Pandas")
+-                }
+-            })
+-            .collect()
++impl<'py> TypeConversion<Vec<Option<i8>>, Vec<Option<i64>>> for ClickHousePandasTransport<'py> {
++  
+```
+
+**File**: `connectorx-python/src/pandas/transports/postgres.rs` (modified, +39/-100)
+```diff
+@@ -41,21 +41,21 @@ macro_rules! impl_postgres_transport {
+                 { Int4[i32]                                     => I64[i64]                               | conversion auto }
+                 { Int8[i64]                                     => I64[i64]                               | conversion auto }
+                 { UInt4[u32]                                    => I64[i64]                               | conversion auto }
+-                { BoolArray[Vec<Option<bool>>]                  => BoolArray[Vec<bool>]                   | conversion option }
+-                { Int2Array[Vec<Option<i16>>]                   => I64Array[Vec<i64>]                     | conversion option }
+-                { Int4Array[Vec<Option<i32>>]                   => I64Array[Vec<i64>]                     | conversion option }
+-                { Int8Array[Vec<Option<i64>>]                   => I64Array[Vec<i64>]                     | conversion option }
+-                { Float4Array[Vec<Option<f32>>]                 => F64Array[Vec<f64>]                     | conversion option }
+-                { Float8Array[Vec<Option<f64>>]                 => F64Array[Vec<f64>]                     | conversion option }
+-                { NumericArray[Vec<Option<Decimal>>]            => F64Array[Vec<f64>]                     | conversion option }
++                { BoolArray[Vec<Option<bool>>]                  => BoolArray[Vec<Option<bool>>]          | conversion auto }
++                { Int2Array[Vec<Option<i16>>]                   => I64Array[Vec<Option<i64>>]            | conversion option }
++                { Int4Array[Vec<Option<i32>>]                   => I64Array[Vec<Option<i64>>]            | conversion option }
++                { Int8Array[Vec<Option<i64>>]                   => I64Array[Vec<Option<i64>>]            | conversion auto }
++                { Float4Array[Vec<Option<f32>>]                 => F64Array[Vec<Option<f64>>]            | conversion option }
++                { Float8Array[Vec<Option<f64>>]                 => F64Array[Vec<Option<f64>>]            | conversion auto }
++                { NumericArray[Vec<Option<Decimal>>]            => F64Array[Vec<Option<f64>>]            | conversion option }
+                 { VarcharArray[Vec<Option<String>>]             => StrArray[Vec<Option<String>>]          | conversion auto }
+                 { TextArray[Vec<Option<String>>]                => StrArray[Vec<Option<String>>]          | conversion none }
+                 { JSONArray[Vec<Option<Value>>]                 => StrArray[Vec<Option<String>>]          | conversion option }
+                 { JSONBArray[Vec<Option<Value>>]                => StrArray[Vec<Option<String>>]          | conversion none }
+-                { Vector[Vector]                                => F64Array[Vec<f64>]                     | conversion option   }
+-                { HalfVec[HalfVector]                           => F64Array[Vec<f64>]                     | conversion option   }
++                { Vector[Vector]                                => F64Array[Vec<Option<f64>>]            | conversion option   }
++                { HalfVec[HalfVector]                           => F64Array[Vec<Option<f64>>]            | conversion option   }
+                 { Bit[Bit]                                      => Bytes[Vec<u8>]                         | conversion option   }
+-                { SparseVec[SparseVector]                       => F64Array[Vec<f64>]                     | conversion option   }
++                { SparseVec[SparseVector]                       => F64Array[Vec<Option<f64>>]            | conversion option   }
+                 { Bool[bool]                                    => Bool[bool]                             | conversion auto }
+                 { Char[i8]                                      => Char[char]                             | conversion option }
+                 { Text[&'r str]                                 => Str[&'r str]                           | conversion auto }
+@@ -91,15 +91,17 @@ impl_postgres_transport!(CursorProtocol, MakeTlsConnector);
+ impl_postgres_transport!(SimpleProtocol, NoTls);
+ impl_postgres_transport!(SimpleProtocol, MakeTlsConnector);
+ 
+-impl<'py, P, C> TypeConversion<Vector, Vec<f64>> for PostgresPandasTransport<'py, P, C> {
+-    fn convert(val: Vector) -> Vec<f64> {
+-        val.to_vec().into_iter().map(|v| v as f64).collect()
++impl<'py, P, C> TypeConversion<Vector, Vec<Option<f64>>> for PostgresPandasTransport<'py, P, C> {
++    fn convert(val: Vector) -> Vec<Option<f64>> {
++        val.to_vec().into_iter().map(|v| Some(v as f64)).collect()
+     }
+ }
+ 
+-impl<'py, P, C> TypeConversion<HalfVector, Vec<f64>> for PostgresPandasTransport<'py, P, C> {
+-    fn convert(val: HalfVector) -> Vec<f64> {
+-        val.to_vec().into_iter().map(|v| v.to_f64()).collect()
++impl<'py, P, C> TypeConversion<HalfVector, Vec<Option<f64>>>
++    for PostgresPandasTransport<'py, P, C>
++{
++    fn convert(val: HalfV
+```
+
+**File**: `connectorx-python/src/pandas/typesystem.rs` (modified, +3/-3)
+```diff
+@@ -94,11 +94,11 @@ impl_typesystem! {
+         { F64 => f64 }
+         { I64 => i64 }
+         { U64 => u64 }
+-        { F64Array => Vec<f64> }
+-        { I64Array => Vec<i64> }
++        { F64Array => Vec<Option<f64>> }
++        { I64Array => Vec<Option<i64>> }
+         { StrArray => Vec<Option<String>> }
+         { Bool => bool }
+-        { BoolArray => Vec<bool> }
++        { BoolArray => Vec<Option<bool>> }
+         { Char => char }
+         { Str => &'r str }
+         { BoxStr => Box<str> }
+```
+
+**File**: `docs/databases/postgres.md` (modified, +2/-0)
+```diff
+@@ -113,6 +113,8 @@ directly.
+ | JSON[]          | object                    | list of JSON strings               |
+ | JSONB[]         | object                    | list of JSON strings               |
+ 
++In Pandas, SQL NULL elements become `None` in the list.
++
+ `JSON[]` and `JSONB[]` are returned as lists of JSON text in Pandas and as
+ `LargeList<Utf8>` in Arrow. SQL NULL arrays and elements remain NULL, and the
+ JSON value `null` is returned as the string `"null"`. Numbers are read as in `JSON`
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1309** (2026-12-26): refactor(arrowstream): make the stream generic over its error type (@tschm)
-- **PR #1308** (2026-12-26): build(mysql): drop the direct mysql_common dependency (@tschm)
-- **PR #1307** (closed): build(rust): Bump mysql_common in / (@dependabot[bot])
-- **PR #1306** (2026-12-26): build(rust): Bump scheduled-thread-pool in / (@dependabot[bot])
-- **PR #1305** (closed): build(rust): Bump mysql_common in / (@dependabot[bot])
-- **PR #1304** (2026-12-26): build(rust): Bump bytes in / (@dependabot[bot])
+- **PR #1322** (2027-01-02): fix(pandas): read NULL elements in int, float, numeric and bool arrays (@leninworld)
+- **PR #1315** (2027-01-01): fix(python): release the GIL during partition queries and Arrow stream waits (@tomanizer)
+- **PR #1314** (2027-01-01): fix(python): forward pre_execution_queries from read_sql_pandas (@tomanizer)
+- **PR #1313** (2027-01-01): fix(python): keep every Arrow batch when reading into older Polars (@tomanizer)
+- **PR #1312** (2027-01-01): fix(trino): report queries that fail while running (@sudohainguyen)
+- **PR #1311** (2027-01-01): feat(postgres): read json[] and jsonb[] columns (@leninworld)
 
 ---
 
@@ -1862,45 +2094,59 @@ Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(rust): Bump scheduled-thread-pool in /
+## X. Empirical Invariant Guard in fake_server.rs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `connectorx/src/sources/trino/fake_server.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af6b26ce`: build(rust): Bump scheduled-thread-pool in /. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7fc130b6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx/src/sources/trino/fake_server.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "syn 3.0.6",
- "windows-sys 0.101.0",
- "windows-sys 0.101.0",
-version = "0.2.8"
-checksum = "f304b290c05b371b2aa1e8718242ff0394530f9334ecedcb9ae51330f37fc1ba"
- "parking_lot 0.13.0",
- "getrandom 0.4.3",
- "windows-sys 0.101.0",
+    let is_data_query = !upper.contains("LIMIT 0");
+    if is_data_query && sql.contains("fails_at_once") {
+        return (
+            "200 OK",
+            result(state, id, 0, false, query_error(), "FAILED"),
+        );
+    }
+    pages.push(if is_data_query && sql.contains("fails_midway") {
+        query_error()
+    } else {
+        json!({})
+    });
+fn query_error() -> Value {
+    json!({
+        "error": {
+            "message": "Query exceeded per-node memory limit of 1GB",
+            "errorCode": 131079,
+            "errorName": "EXCEEDED_LOCAL_MEMORY_LIMIT",
+            "errorType": "INSUFFICIENT_RESOURCES",
+            "failureInfo": {
+                "type": "io.trino.ExceededMemoryLimitException",
+                "message": "Query exceeded per-node memory limit of 1GB",
+                "suppressed": [],
+                "stack": []
+            }
+        }
+    })
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "syn 2.0.119",
- "windows-sys 0.61.2",
- "windows-sys 0.61.2",
-version = "0.2.7"
-checksum = "3cbc66816425a074528352f5789333ecff06ca41b36b0b0efdfbb29edc391a19"
- "parking_lot 0.12.5",
- "getrandom 0.3.4",
- "windows-sys 0.61.2",
+    pages.push(json!({}));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af6b26ce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7fc130b6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

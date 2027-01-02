@@ -23611,3 +23611,8 @@ Every entry in this ledger must capture:
 | `learn-github-fish2018-pansou` | `https://github.com/fish2018/pansou` | `8e0ae2d9` | Multi-dimensional audit evidence | 2027-01-02T08:58:04.580Z |
 | `learn-dom-k-da271e0a` | `project://fish2018-pansou` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fish2018-pansou-learnings.md` | 2027-01-02T08:58:53.979Z |
 | `learn-dom-j-71c20be3` | `project://fish2018-pansou` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fish2018-pansou-learnings.md` | 2027-01-02T08:59:47.043Z |
+| `learn-github-kruszoneq-macusb` | `https://github.com/Kruszoneq/macUSB` | `55bb0f0f` | Multi-dimensional audit evidence | 2027-01-02T09:24:41.289Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `19eea350` | Multi-dimensional audit evidence | 2027-01-02T09:24:42.925Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `15f9acaf` | Multi-dimensional audit evidence | 2027-01-02T09:24:47.136Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `de84cd17` | Multi-dimensional audit evidence | 2027-01-02T09:24:51.098Z |
+| `learn-huggingface-comfy-org-direct3d-v3` | `https://huggingface.co/Comfy-Org/Direct3D-v3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2027-01-02T09:27:53.813Z |

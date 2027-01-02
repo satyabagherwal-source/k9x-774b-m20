@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "37f8ad97",
+    "sourceVersion": "de84cd17",
     "license": "Apache-2.0",
-    "contentHash": "96e02c27605f00881f83b0c6c2ebd6654bff670cbb63838415dc709afb093106",
-    "lastHarvestedAt": "2027-01-02T07:27:16.278Z",
+    "contentHash": "dfec1ad290192cd2bed94a0dbea5b19055cd69fc6e541c7186224cdda3efe40b",
+    "lastHarvestedAt": "2027-01-02T09:24:51.098Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "cebf6ada",
+    "sourceVersion": "15f9acaf",
     "license": "MIT",
-    "contentHash": "c7c4542ced4ce67e3a8951baa1c469dbf4c623f2245c19740c509abfbee750b1",
-    "lastHarvestedAt": "2026-12-30T09:07:26.135Z",
+    "contentHash": "f69b9fff6da299d40ea0699f7d9f85ff4fc61ad6ef49b3a81581360ff110d3ad",
+    "lastHarvestedAt": "2027-01-02T09:24:47.136Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "735b5b1e",
+    "sourceVersion": "19eea350",
     "license": "MIT",
-    "contentHash": "5ffde45b158e6c5812023b6954e75e1e2f091af63f2b2809c707d38e9e94ac7c",
-    "lastHarvestedAt": "2027-01-01T01:53:12.555Z",
+    "contentHash": "380b7eca910c0983e6b8b0414802775eaba4ba6c3426276d7b81dd11d7a4b8fe",
+    "lastHarvestedAt": "2027-01-02T09:24:42.925Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
@@ -9243,10 +9243,10 @@
     "repository": "Kruszoneq/macUSB",
     "platform": "github",
     "sourceUrl": "https://github.com/Kruszoneq/macUSB",
-    "sourceVersion": "777ed534",
+    "sourceVersion": "55bb0f0f",
     "license": "MIT",
-    "contentHash": "1997a061fb6bbb4ebc2647a33773b0ca6e0a773e5df994eb3c24c968ac168323",
-    "lastHarvestedAt": "2026-10-26T09:49:23.943Z",
+    "contentHash": "1c460e7284434d6052ed72503bfcfa76859215a4378e5d6611c72dd6981ed448",
+    "lastHarvestedAt": "2027-01-02T09:24:41.289Z",
     "learningId": "learn-github-kruszoneq-macusb"
   },
   "webrecorder-browsertrix-crawler": {
@@ -15085,8 +15085,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Direct3D-v3",
     "sourceVersion": "hf-comfy-org-direct3d-v3",
     "license": "Open-Source",
-    "contentHash": "61a63236df1e3cfa2306cde2cf4213cce34c01137de64864912e07f077f180a6",
-    "lastHarvestedAt": "2026-12-19T01:24:37.968Z",
+    "contentHash": "178e80cdb74a1315f656540e9cd06490750e7e3dcee345b34943b931bc918fac",
+    "lastHarvestedAt": "2027-01-02T09:27:53.813Z",
     "learningId": "learn-huggingface-comfy-org-direct3d-v3"
   },
   "hf-naklecha-caramel-2": {

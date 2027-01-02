@@ -23578,3 +23578,8 @@
 | `CYCLE-20270102-VIXN` | `2027-01-02T08:58:04.571Z` | `fish2018/pansou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17087, Rule 17088, Rule 17089` | Yes (`e7b8c137...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T08:58:53.979Z` | `fish2018-pansou` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-DA271E0A` [Domain K] | Yes (`ed974c82...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T08:59:47.043Z` | `fish2018-pansou` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-71C20BE3` [Domain J] | Yes (`ad02610a...`) |
+| `CYCLE-20270102-TQYQ` | `2027-01-02T09:24:41.282Z` | `Kruszoneq/macUSB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17090` | Yes (`1c460e72...`) |
+| `CYCLE-20270102-TS86` | `2027-01-02T09:24:42.918Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17091` | Yes (`380b7eca...`) |
+| `CYCLE-20270102-TVH5` | `2027-01-02T09:24:47.129Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17092` | Yes (`f69b9fff...`) |
+| `CYCLE-20270102-TYJ7` | `2027-01-02T09:24:51.091Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17093` | Yes (`dfec1ad2...`) |
+| `CYCLE-20270102-XVIL` | `2027-01-02T09:27:53.805Z` | `Comfy-Org/Direct3D-v3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17094, Rule 17095` | Yes (`178e80cd...`) |

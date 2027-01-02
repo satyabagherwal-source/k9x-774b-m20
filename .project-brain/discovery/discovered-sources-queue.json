@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T08:59:56.078Z",
+  "updated_at": "2027-01-02T09:28:03.192Z",
   "stats": {
-    "total_discovered": 25609,
-    "approved_pending_harvest": 24358,
+    "total_discovered": 25614,
+    "approved_pending_harvest": 24363,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24343,
+      "COMMUNITY_AND_EXPERT": 24348,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -554677,6 +554677,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md",
         "fileName": "revenuecat-purchases-ios-learnings.md"
+      }
+    },
+    "SRC-1DAFF60623A9": {
+      "id": "SRC-1DAFF60623A9",
+      "url": "https://github.com/Kruszoneq/macUSB",
+      "title": "https://github.com/Kruszoneq/macUSB",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T09:28:01.974Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kruszoneq-macusb-learnings.md",
+        "fileName": "kruszoneq-macusb-learnings.md"
+      }
+    },
+    "SRC-04CCCC85C8E9": {
+      "id": "SRC-04CCCC85C8E9",
+      "url": "https://www.reddit.com/r/linux/comments/nt1tm9/i_made_a_uniform_icon_set_of_linux_distribution",
+      "title": "https://www.reddit.com/r/linux/comments/nt1tm9/i_made_a_uniform_icon_set_of_linux_distribution",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T09:28:02.273Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kruszoneq-macusb-learnings.md",
+        "fileName": "kruszoneq-macusb-learnings.md"
+      }
+    },
+    "SRC-00BD699669EB": {
+      "id": "SRC-00BD699669EB",
+      "url": "https://github.com/garrett/Tux",
+      "title": "https://github.com/garrett/Tux",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T09:28:02.568Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kruszoneq-macusb-learnings.md",
+        "fileName": "kruszoneq-macusb-learnings.md"
+      }
+    },
+    "SRC-5B612C690548": {
+      "id": "SRC-5B612C690548",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0",
+      "title": "https://creativecommons.org/publicdomain/zero/1.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T09:28:02.896Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kruszoneq-macusb-learnings.md",
+        "fileName": "kruszoneq-macusb-learnings.md"
+      }
+    },
+    "SRC-279AF6812AC0": {
+      "id": "SRC-279AF6812AC0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tux.svg",
+      "title": "https://commons.wikimedia.org/wiki/File:Tux.svg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T09:28:03.191Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kruszoneq-macusb-learnings.md",
+        "fileName": "kruszoneq-macusb-learnings.md"
       }
     }
   }

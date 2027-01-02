@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T08:58:04.591Z",
-  "total_cycles_completed": 22095,
-  "total_learnings_persisted": 22095,
-  "total_rules_promoted": 18468,
+  "last_updated": "2027-01-02T09:27:53.823Z",
+  "total_cycles_completed": 22100,
+  "total_learnings_persisted": 22100,
+  "total_rules_promoted": 18474,
   "history": [
-    {
-      "timestamp": "2027-01-01T11:55:48.392Z",
-      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-      "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T11:55:55.279Z",
-      "repository": "lottie-react-native/lottie-react-native",
-      "learningId": "learn-github-lottie-react-native-lottie-react-native",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T12:23:51.080Z",
-      "repository": "hindsightai/flywheel",
-      "learningId": "learn-github-hindsightai-flywheel",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T12:23:54.525Z",
-      "repository": "RightNowAI/duplex-v0",
-      "learningId": "learn-huggingface-rightnowai-duplex-v0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T12:57:14.578Z",
-      "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-      "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T12:57:15.463Z",
       "repository": "lapce/lapce",
@@ -1403,6 +1368,41 @@
       "repository": "fish2018/pansou",
       "learningId": "learn-github-fish2018-pansou",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T09:24:41.298Z",
+      "repository": "Kruszoneq/macUSB",
+      "learningId": "learn-github-kruszoneq-macusb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T09:24:42.934Z",
+      "repository": "zeromicro/go-zero",
+      "learningId": "learn-github-zeromicro-go-zero",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T09:24:47.145Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T09:24:51.107Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T09:27:53.823Z",
+      "repository": "Comfy-Org/Direct3D-v3",
+      "learningId": "learn-huggingface-comfy-org-direct3d-v3",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

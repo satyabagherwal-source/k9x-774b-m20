@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T08:59:57.748Z",
-  "total_records": 5225,
+  "last_updated": "2027-01-02T09:28:08.438Z",
+  "total_records": 5229,
   "domains": {
     "A": {
       "total": 70,
@@ -161,7 +161,7 @@
       ]
     },
     "D": {
-      "total": 1637,
+      "total": 1639,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1799,7 +1799,9 @@
         "DOM-D-75BFD1EC",
         "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants",
         "DOM-D-6E9C8889",
-        "DOM-D-47A10592"
+        "DOM-D-47A10592",
+        "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-learnings-core-invariants"
       ]
     },
     "E": {
@@ -2845,7 +2847,7 @@
       ]
     },
     "H": {
-      "total": 1441,
+      "total": 1443,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4287,7 +4289,9 @@
         "domain_intelligence-technical-construction-intelligence-bytedance-dreamlite2-core-invariants",
         "DOM-H-D8F12795",
         "domain_intelligence-technical-construction-intelligence-hf-bytedance-dreamlite2-learnings-core-invar",
-        "domain_intelligence-technical-construction-intelligence-explosivecoderflome-ai-novel-writing-assista"
+        "domain_intelligence-technical-construction-intelligence-explosivecoderflome-ai-novel-writing-assista",
+        "domain_intelligence-technical-construction-intelligence-comfy-org-direct3d-v3-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-comfy-org-direct3d-v3-learnings-core-inva"
       ]
     },
     "I": {
@@ -15378,8 +15382,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "865d4063a18ccbea49a552524a93b1770e297aca13ef890cd9e35e7e467095c8",
-      "created_at": "2027-01-01T01:53:13.700Z"
+      "content_hash": "f7d1bfd6656179f0bb82bfd23b7ca5444270c4ebaa8804024ec075469fb6429b",
+      "created_at": "2027-01-02T09:24:44.075Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -15447,8 +15451,8 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-learnings-architecture-intelligence-zeromicro-go-zero-learning.md",
       "repository": "zeromicro-go-zero-learnings",
-      "content_hash": "d1446bdc51a242ac8728656df68b6430dc5554bd809c20c9ed5b30329ac039cf",
-      "created_at": "2027-01-01T01:53:27.341Z"
+      "content_hash": "0aa898d533501cc11010833e93aed39c5ac9c864a458defc6e19380e68eb28d1",
+      "created_at": "2027-01-02T09:28:08.438Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-pro-core-invariants",
@@ -18988,8 +18992,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "1b466066424b64e542ad19b554a1824c46108054c3dc4a1a068bc4d67b3261d6",
-      "created_at": "2027-01-02T07:27:17.101Z"
+      "content_hash": "ce6edeb75d0a4de338e872a5d1d1deebb82d028c8a392c2adf5b3279564d4202",
+      "created_at": "2027-01-02T09:24:52.214Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -25764,8 +25768,8 @@
       "title": "Technical Construction Intelligence: sfu-db/connector-x Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sfu-db-connector-x-technical-construction-intelligence-sfu-db-connector-x-core-i.md",
       "repository": "sfu-db/connector-x",
-      "content_hash": "9c5c2969d1900b614594fe15d6acf65754c81c502778fbcd173662f0cc5f403c",
-      "created_at": "2026-12-22T21:12:25.866Z"
+      "content_hash": "3cfb23924ea5d91cce365ec4f3286790106a6ced3031d8f918392e4e737405f1",
+      "created_at": "2027-01-02T09:24:48.244Z"
     },
     "DOM-D-9A5A6C46": {
       "record_id": "DOM-D-9A5A6C46",
@@ -95558,6 +95562,42 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-02T08:59:46.940Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Kruszoneq/macUSB Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kruszoneq-macusb-research-knowledge-intelligence-kruszoneq-macusb-core-invariant.md",
+      "repository": "Kruszoneq/macUSB",
+      "content_hash": "96f1d5dde6a357d152c0c7ae2c28d66d05d1f2d396ab14fc6e378ae2f113d7fe",
+      "created_at": "2027-01-02T09:24:42.481Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-comfy-org-direct3d-v3-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-direct3d-v3-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Comfy-Org/Direct3D-v3 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-direct3d-v3-technical-construction-intelligence-comfy-org-direct3d-.md",
+      "repository": "Comfy-Org/Direct3D-v3",
+      "content_hash": "fd7cafe2581775715ad62cb4dbf0825fc67f8af1deeeb02dc4709fde3d70fe7b",
+      "created_at": "2027-01-02T09:27:54.813Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-comfy-org-direct3d-v3-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-comfy-org-direct3d-v3-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-comfy-org-direct3d-v3-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-direct3d-v3-learnings-technical-construction-intelligence-hf-comfy-.md",
+      "repository": "hf-comfy-org-direct3d-v3-learnings",
+      "content_hash": "1345f5cad8258257c070323cff612debf377ebdd76e48936719bce54ef5a8fd1",
+      "created_at": "2027-01-02T09:28:00.797Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: kruszoneq-macusb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kruszoneq-macusb-learnings-research-knowledge-intelligence-kruszoneq-macusb-lear.md",
+      "repository": "kruszoneq-macusb-learnings",
+      "content_hash": "f56203798c5aead0b79bbf5171b8946f7310ab8d2d4a10e27a919a9786a2f4ab",
+      "created_at": "2027-01-02T09:28:04.463Z"
     }
   }
 }

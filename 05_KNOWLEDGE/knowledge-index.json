@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T08:59:58.357Z",
-  "total_verified_learnings": 9475,
+  "last_updated": "2027-01-02T09:28:08.908Z",
+  "total_verified_learnings": 9476,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44179,
+  "total_items": 44201,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228472,10 +228472,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "repository": "zeromicro/go-zero",
-      "source_version": "735b5b1e",
-      "content_hash": "865d4063a18ccbea49a552524a93b1770e297aca13ef890cd9e35e7e467095c8",
+      "source_version": "19eea350",
+      "content_hash": "f7d1bfd6656179f0bb82bfd23b7ca5444270c4ebaa8804024ec075469fb6429b",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T01:53:13.700Z"
+      "persisted_at": "2027-01-02T09:24:44.075Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero",
@@ -228484,10 +228484,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "735b5b1e",
-      "content_hash": "c1acc117e4d498ad66713cbd1839f05e6b7355af9e769ca42d99b5eab643d8f3",
+      "source_version": "19eea350",
+      "content_hash": "aa06e8860e4a68bf0794c140da5d285179b1798b484486b22fe3329531685240",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T01:53:14.281Z"
+      "persisted_at": "2027-01-02T09:24:44.636Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -228545,9 +228545,9 @@
       "title": "Architecture Intelligence: zeromicro-go-zero-learnings Core Invariants",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1446bdc51a242ac8728656df68b6430dc5554bd809c20c9ed5b30329ac039cf",
+      "content_hash": "0aa898d533501cc11010833e93aed39c5ac9c864a458defc6e19380e68eb28d1",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T01:53:27.341Z"
+      "persisted_at": "2027-01-02T09:28:08.438Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero-learnings",
@@ -228557,9 +228557,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro-go-zero-learnings",
       "repository": "zeromicro-go-zero-learnings",
       "source_version": "HEAD",
-      "content_hash": "df5936e32799114e38b522fdeed40f0dea8d36dabf6b3bc79775e902ffc93f63",
+      "content_hash": "29961721b5ff0d51fbd99ea74c98c0eac5a9d3639bb614d7bffa2353295fbac4",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T01:53:27.803Z"
+      "persisted_at": "2027-01-02T09:28:08.908Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v4-pro": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
@@ -240844,8 +240844,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "37f8ad97",
-      "content_hash": "96e02c27605f00881f83b0c6c2ebd6654bff670cbb63838415dc709afb093106",
+      "source_version": "de84cd17",
+      "content_hash": "dfec1ad290192cd2bed94a0dbea5b19055cd69fc6e541c7186224cdda3efe40b",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242288,6 +242288,11 @@
           "number": 17078,
           "title": "Add ARC dataset for puzzle 48d8fb45",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17093,
+          "title": "Add ARC dataset for puzzle e50d258f",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242295,7 +242300,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-02T07:27:15.751Z",
+      "verified_at": "2027-01-02T09:24:50.556Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242349,10 +242354,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "37f8ad97",
-      "content_hash": "46bb2cce3ff195a5f471f4a25c7ba077740a13cbb1c0d34ab050974b4ac1df1e",
+      "source_version": "de84cd17",
+      "content_hash": "010a0cfa7e31150611dc803f1213e4d8db595a8b49442c7dad892f4dc4147548",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T07:27:17.768Z"
+      "persisted_at": "2027-01-02T09:24:53.169Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244730,10 +244735,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "37f8ad97",
-      "content_hash": "1b466066424b64e542ad19b554a1824c46108054c3dc4a1a068bc4d67b3261d6",
+      "source_version": "de84cd17",
+      "content_hash": "ce6edeb75d0a4de338e872a5d1d1deebb82d028c8a392c2adf5b3279564d4202",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T07:27:17.101Z"
+      "persisted_at": "2027-01-02T09:24:52.214Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -275435,8 +275440,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "f877c145",
-      "content_hash": "cda3ae7835b657cd946ee6597adada308dc92a735d93652fc82deba97816fb43",
+      "source_version": "15f9acaf",
+      "content_hash": "f69b9fff6da299d40ea0699f7d9f85ff4fc61ad6ef49b3a81581360ff110d3ad",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -275534,6 +275539,11 @@
           "number": 16125,
           "title": "build(rust): Bump scheduled-thread-pool in /",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17092,
+          "title": "Empirical Invariant Guard in fake_server.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275541,7 +275551,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-28T22:54:39.427Z",
+      "verified_at": "2027-01-02T09:24:46.502Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275609,10 +275619,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sfu-db-connector-x-technical-construction-intelligence-sfu-db-connector-x-core-i.md",
       "title": "Technical Construction Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "0e60c324",
-      "content_hash": "9c5c2969d1900b614594fe15d6acf65754c81c502778fbcd173662f0cc5f403c",
+      "source_version": "15f9acaf",
+      "content_hash": "3cfb23924ea5d91cce365ec4f3286790106a6ced3031d8f918392e4e737405f1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-22T21:12:25.866Z"
+      "persisted_at": "2027-01-02T09:24:48.244Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-sfu-db-connector-x": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-sfu-db-connector-x",
@@ -275645,10 +275655,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "cebf6ada",
-      "content_hash": "cb8a159cd3a1d1f285724f918dbaa49b7329e74523ab34e91b684a3b81ac3df7",
+      "source_version": "15f9acaf",
+      "content_hash": "bf61c1d79867d5b29be6c03452fe21a440a8eb2abee44d88ccda3ddb6d61f6de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T09:07:27.673Z"
+      "persisted_at": "2027-01-02T09:24:48.698Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -380082,10 +380092,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "37f8ad97",
-      "content_hash": "e5c368aaf8ffac1366fb847ff32aac5b4868185b9148d803982d8dc47883960e",
+      "source_version": "de84cd17",
+      "content_hash": "93bf7e15ce688bf0102605b1b6a88350313865bdbc8b3ce918f54cd8062a68ce",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T07:27:17.464Z"
+      "persisted_at": "2027-01-02T09:24:52.774Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -543625,16 +543635,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Direct3D-v3",
       "source_version": "hf-comfy-org-direct3d-v3",
-      "content_hash": "61a63236df1e3cfa2306cde2cf4213cce34c01137de64864912e07f077f180a6",
+      "content_hash": "178e80cdb74a1315f656540e9cd06490750e7e3dcee345b34943b931bc918fac",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-direct3d-v3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-direct3d-v3-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 17094,
+          "title": "Decoupled Vision-Backbone Safetensors Serialization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17095,
+          "title": "Rotational Outlier Elimination Invariant for 8-Bit 3D Tensor Quantization",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T01:24:37.421Z",
+      "verified_at": "2027-01-02T09:27:53.280Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -624209,6 +624230,301 @@
       "content_hash": "e930faee4a48de6cb330fe4000626af1a9b8f5ec47b3b2041ae8b5e3f9637d71",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T08:59:57.019Z"
+    },
+    "learn-github-kruszoneq-macusb": {
+      "learning_id": "learn-github-kruszoneq-macusb",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Kruszoneq/macUSB",
+      "repository": "Kruszoneq/macUSB",
+      "slug": "kruszoneq-macusb",
+      "platform": "github",
+      "source_url": "https://github.com/Kruszoneq/macUSB",
+      "source_version": "55bb0f0f",
+      "content_hash": "1c460e7284434d6052ed72503bfcfa76859215a4378e5d6611c72dd6981ed448",
+      "dossier_path": "07_PROJECT_LEARNING/kruszoneq-macusb-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/kruszoneq-macusb-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 17090,
+          "title": "analysis screen stuck after changing the file",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2027-01-02T09:24:40.657Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-17090": {
+      "learning_id": "rule-17090",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17090,
+      "title": "analysis screen stuck after changing the file",
+      "source_url": "https://github.com/Kruszoneq/macUSB",
+      "source_version": "55bb0f0f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T09:24:40.657Z"
+    },
+    "candidate_directive-analysis-screen-stuck-after-changing-the-file": {
+      "item_id": "candidate_directive-analysis-screen-stuck-after-changing-the-file",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y3BW-analysis-screen-stuck-after-changing-the-file.md",
+      "title": "analysis screen stuck after changing the file",
+      "repository": "kruszoneq-macusb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aa6b5f4cb9df32cc17c136731e0cb310c4eb928987c85f11f89fc9e58ee644e7",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T09:28:03.933Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kruszoneq-macusb-research-knowledge-intelligence-kruszoneq-macusb-core-invariant.md",
+      "title": "Research & Knowledge Intelligence: Kruszoneq/macUSB Core Invariants",
+      "repository": "Kruszoneq/macUSB",
+      "source_version": "55bb0f0f",
+      "content_hash": "96f1d5dde6a357d152c0c7ae2c28d66d05d1f2d396ab14fc6e378ae2f113d7fe",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T09:24:42.481Z"
+    },
+    "agent_contract-agent-contract-kruszoneq-macusb-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-kruszoneq-macusb-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/kruszoneq-macusb-agent-contract-kruszoneq-macusb-autonomous-specialist-persona.md",
+      "title": "Agent Contract: Kruszoneq/macUSB Autonomous Specialist Persona",
+      "repository": "Kruszoneq/macUSB",
+      "source_version": "55bb0f0f",
+      "content_hash": "28e611124143a007d49c96fdcff595a537a0d7c8e3696e1cc0e52411981de8df",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T09:24:43.079Z"
+    },
+    "candidate_directive-ignore-whitespace-only-final-header-enum-entries": {
+      "item_id": "candidate_directive-ignore-whitespace-only-final-header-enum-entries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TSPM-ignore-whitespace-only-final-header-enum-entries.md",
+      "title": "ignore whitespace-only final header enum entries",
+      "repository": "zeromicro/go-zero",
+      "source_version": "19eea350",
+      "content_hash": "b6af253e97cb231eb3cfd5783b1dfbabe49f24eea49320785725cd1589cfef69",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T09:24:43.548Z"
+    },
+    "rule-17092": {
+      "learning_id": "rule-17092",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17092,
+      "title": "Empirical Invariant Guard in fake_server.rs",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "15f9acaf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T09:24:46.502Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-fake_server-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-fake_server-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TVY0-empirical-invariant-guard-in-fake_server-rs.md",
+      "title": "Empirical Invariant Guard in fake_server.rs",
+      "repository": "sfu-db/connector-x",
+      "source_version": "15f9acaf",
+      "content_hash": "4062be8ce1fddc2e36d50748b1af96b63eaa344d52cb0b05a924fec25bae48db",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T09:24:47.738Z"
+    },
+    "rule-17093": {
+      "learning_id": "rule-17093",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17093,
+      "title": "Add ARC dataset for puzzle e50d258f",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "de84cd17",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T09:24:50.556Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-e50d258f": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-e50d258f",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TZ03-add-arc-dataset-for-puzzle-e50d258f.md",
+      "title": "Add ARC dataset for puzzle e50d258f",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "de84cd17",
+      "content_hash": "91582989a4c19f413405cd1991ab9a05d6b00c62db534ba71d5d159835352f16",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T09:24:51.701Z"
+    },
+    "rule-17094": {
+      "learning_id": "rule-17094",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17094,
+      "title": "Decoupled Vision-Backbone Safetensors Serialization Invariant",
+      "source_url": "https://huggingface.co/Comfy-Org/Direct3D-v3",
+      "source_version": "hf-comfy-org-direct3d-v3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T09:27:53.280Z"
+    },
+    "rule-17095": {
+      "learning_id": "rule-17095",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17095,
+      "title": "Rotational Outlier Elimination Invariant for 8-Bit 3D Tensor Quantization",
+      "source_url": "https://huggingface.co/Comfy-Org/Direct3D-v3",
+      "source_version": "hf-comfy-org-direct3d-v3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T09:27:53.280Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-comfy-org-direct3d-v3-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-comfy-org-direct3d-v3-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-direct3d-v3-technical-construction-intelligence-comfy-org-direct3d-.md",
+      "title": "Technical Construction Intelligence: Comfy-Org/Direct3D-v3 Core Invariants",
+      "repository": "Comfy-Org/Direct3D-v3",
+      "source_version": "hf-comfy-org-direct3d-v3",
+      "content_hash": "fd7cafe2581775715ad62cb4dbf0825fc67f8af1deeeb02dc4709fde3d70fe7b",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T09:27:54.813Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-comfy-org-direct3d-v3": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-comfy-org-direct3d-v3",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-comfy-org-direct3d-v3-verification-protocol-empirical-defect-shield-for-comfy.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Comfy-Org/Direct3D-v3",
+      "repository": "Comfy-Org/Direct3D-v3",
+      "source_version": "hf-comfy-org-direct3d-v3",
+      "content_hash": "b8d0d129ff4dcf88950725e8f0a36ea15f46eca6e8bdd345b29e59b7aeefe927",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T09:27:55.328Z"
+    },
+    "candidate_directive-decoupled-vision-backbone-safetensors-serialization-invariant": {
+      "item_id": "candidate_directive-decoupled-vision-backbone-safetensors-serialization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y03J-decoupled-vision-backbone-safetensors-serialization-invariant.md",
+      "title": "Decoupled Vision-Backbone Safetensors Serialization Invariant",
+      "repository": "hf-comfy-org-direct3d-v3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dbb68639c487e8bbca98a0d84fe5dcfbcdb7f6396d1f9dbe929b50569f739c5f",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T09:27:59.745Z"
+    },
+    "candidate_directive-rotational-outlier-elimination-invariant-for-8-bit-3d-tensor-quantization": {
+      "item_id": "candidate_directive-rotational-outlier-elimination-invariant-for-8-bit-3d-tensor-quantization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y03K-rotational-outlier-elimination-invariant-for-8-bit-3d-tensor-quantization.md",
+      "title": "Rotational Outlier Elimination Invariant for 8-Bit 3D Tensor Quantization",
+      "repository": "hf-comfy-org-direct3d-v3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5aaf8643b7867c64157157757a583abb63c7c12c4d2461575ddbc89f4ff37fde",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T09:28:00.276Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-comfy-org-direct3d-v3-learnings-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-comfy-org-direct3d-v3-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-direct3d-v3-learnings-technical-construction-intelligence-hf-comfy-.md",
+      "title": "Technical Construction Intelligence: hf-comfy-org-direct3d-v3-learnings Core Invariants",
+      "repository": "hf-comfy-org-direct3d-v3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1345f5cad8258257c070323cff612debf377ebdd76e48936719bce54ef5a8fd1",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T09:28:00.797Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-comfy-org-direct3d-v3-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-comfy-org-direct3d-v3-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-comfy-org-direct3d-v3-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-comfy-org-direct3d-v3-learnings",
+      "repository": "hf-comfy-org-direct3d-v3-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41927eab00efe5ff6c39395566e49e42fc2df6394ddb02bbffb4218d4fe2a5ba",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T09:28:01.271Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kruszoneq-macusb-learnings-research-knowledge-intelligence-kruszoneq-macusb-lear.md",
+      "title": "Research & Knowledge Intelligence: kruszoneq-macusb-learnings Core Invariants",
+      "repository": "kruszoneq-macusb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f56203798c5aead0b79bbf5171b8946f7310ab8d2d4a10e27a919a9786a2f4ab",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T09:28:04.463Z"
+    },
+    "agent_contract-agent-contract-kruszoneq-macusb-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-kruszoneq-macusb-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/kruszoneq-macusb-learnings-agent-contract-kruszoneq-macusb-learnings-autonomous-.md",
+      "title": "Agent Contract: kruszoneq-macusb-learnings Autonomous Specialist Persona",
+      "repository": "kruszoneq-macusb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f68ff44cec222e026dc0c09c29080e6bcb58399e965a8a1a02061f848f628693",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T09:28:04.932Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kruszoneq-macusb-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kruszoneq-macusb-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kruszoneq-macusb-learnings-verification-protocol-empirical-defect-shield-for-kru.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kruszoneq-macusb-learnings",
+      "repository": "kruszoneq-macusb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e0a1547325810db83a9f84a6075e21b92fd2ae2fae5d0dee6ef5156d43cebaba",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T09:28:05.332Z"
+    },
+    "candidate_directive-goctl-ignore-whitespace-only-final-header-enum-entries": {
+      "item_id": "candidate_directive-goctl-ignore-whitespace-only-final-header-enum-entries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y6EJ-goctl-ignore-whitespace-only-final-header-enum-entries.md",
+      "title": "goctl): ignore whitespace-only final header enum entries",
+      "repository": "zeromicro-go-zero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a661add5a276002e14408f62b96ca8bf95fd6caf33f8b34b80b071dcb71f602b",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T09:28:07.915Z"
     }
   },
   "ai-builder-brain": {
