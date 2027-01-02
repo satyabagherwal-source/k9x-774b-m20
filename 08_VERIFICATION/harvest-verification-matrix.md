@@ -23523,3 +23523,6 @@
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T03:05:07.270Z` | `hf-pewdsiepie-ajax-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-75BFD1EC` [Domain D] | Yes (`b37640eb...`) |
 | `CYCLE-20270102-SPCY` | `2027-01-02T03:19:57.538Z` | `facebook/grog3d` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md` | Yes (`d4317c0b...`) |
 | `CYCLE-20270102-SRI1` | `2027-01-02T03:20:00.313Z` | `fujiapple852/trippy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17060` | Yes (`3bbdf439...`) |
+| `CYCLE-20270102-D3LZ` | `2027-01-02T03:35:49.127Z` | `BILGEM-AI/Bilge-9B-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md` | Yes (`af2b30a5...`) |
+| `CYCLE-20270102-DAU7` | `2027-01-02T03:35:58.495Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md` | Yes (`9edd546f...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T03:36:40.108Z` | `envoyproxy-envoy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6E9C8889` [Domain D] | Yes (`bf4d5032...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T03:20:00.327Z",
-  "total_cycles_completed": 22045,
-  "total_learnings_persisted": 22045,
+  "last_updated": "2027-01-02T03:35:58.509Z",
+  "total_cycles_completed": 22047,
+  "total_learnings_persisted": 22047,
   "total_rules_promoted": 18436,
   "history": [
-    {
-      "timestamp": "2027-01-01T06:55:34.613Z",
-      "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T06:55:37.077Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T06:55:44.745Z",
       "repository": "kgateway-dev/kgateway",
@@ -1403,6 +1389,20 @@
       "repository": "fujiapple852/trippy",
       "learningId": "learn-github-fujiapple852-trippy",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T03:35:49.141Z",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T03:35:58.509Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
   "source_version": "hf-bilgem-ai-bilge-9b-base",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T02:05:23.570Z",
+  "timestamp": "2027-01-02T03:35:49.641Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-bilgem-ai-bilge-9b-base",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base) (Revision: `hf-bilgem-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T02:05:23.570Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T03:35:49.641Z`  
 > **Learning ID**: `learn-huggingface-bilgem-ai-bilge-9b-base`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T02:05:22.039Z  
+> **Harvest Timestamp**: 2027-01-02T03:35:47.787Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2076 downloads | 310 likes
+- **Stars / Engagement**: 14788 downloads | 873 likes
 
 ---
 

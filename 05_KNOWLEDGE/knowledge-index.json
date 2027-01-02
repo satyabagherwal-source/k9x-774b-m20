@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T03:20:13.869Z",
+  "last_updated": "2027-01-02T03:36:46.344Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "634bcd6c0e89e20f387b1dd83af5e82d06283eac74c6776d8ef5a30124d47a35",
+      "content_hash": "4aaa6103122f59361f3dfad6dea8593f5c7c452d72771d78abf8206a4328930c",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T03:20:13.869Z"
+      "persisted_at": "2027-01-02T03:36:46.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -218465,8 +218465,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "abdde6a5",
-      "content_hash": "2fb1f9a985deeb7ed3ada2cc55b43c9f998d1065b5e9b4a66ca9f4bf4fe9a0b8",
+      "source_version": "2d963e3a",
+      "content_hash": "9edd546f6944725c3550cfd418c9375377a3e9395ac689868bf9f94e923960d9",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -218676,7 +218676,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T20:10:31.179Z",
+      "verified_at": "2027-01-02T03:35:57.974Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218718,10 +218718,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "abdde6a5",
-      "content_hash": "bc0260eb38fe25f28acce4580992efd8565de67ef66126f1d493b83eea4fe14b",
+      "source_version": "2d963e3a",
+      "content_hash": "1505f43fa4c20edaf18b150a330f782596e45eb195dc8ef6811a34304ae4d569",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T20:10:32.809Z"
+      "persisted_at": "2027-01-02T03:35:59.037Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -219319,9 +219319,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "65ea78dba868f4a4427cf97dcf92d3985f831502ac9d1e5bbbfd65acefe613a8",
+      "content_hash": "ba7efe523443dcf3558c5f3a1c509e35d3b298b77f04b71bbc225be469e5f26c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T20:12:15.126Z"
+      "persisted_at": "2027-01-02T03:36:41.019Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -502272,7 +502272,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
       "source_version": "hf-bilgem-ai-bilge-9b-base",
-      "content_hash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
+      "content_hash": "af2b30a58b258cdd57f51e8becc7d0bff735fce58d3b4d07626f9efe38be97c5",
       "dossier_path": "07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md",
       "promoted_rules": [
@@ -502297,7 +502297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T18:54:06.526Z",
+      "verified_at": "2027-01-02T03:35:48.502Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -502314,9 +502314,9 @@
       "title": "Research & Knowledge Intelligence: BILGEM-AI/Bilge-9B-base Core Invariants",
       "repository": "BILGEM-AI/Bilge-9B-base",
       "source_version": "hf-bilgem-ai-bilge-9b-base",
-      "content_hash": "6db7f863eefb7c98f0fc62c836c48773282ec1d0a95d8cd583a5fda744962290",
+      "content_hash": "4bb465a3e7b3a832637efa0925943a7d083532d8a3b957b4a809bf510ab06e6c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T02:05:23.571Z"
+      "persisted_at": "2027-01-02T03:35:49.642Z"
     },
     "rule-13778": {
       "learning_id": "rule-13778",
@@ -502352,9 +502352,9 @@
       "title": "Research & Knowledge Intelligence: hf-bilgem-ai-bilge-9b-base-learnings Core Invariants",
       "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "753026eada526dcdaeac4c43f03e3939a0811ab77c0f4d76ccded29cc0483794",
+      "content_hash": "2a34014770fb1341590ef8edd288e2209ed432825a7ec452a1c3b4e763d8dea7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T02:06:14.588Z"
+      "persisted_at": "2027-01-02T03:36:02.884Z"
     },
     "candidate_directive-cli-explain-how-to-resolve-an-empty-service-selection": {
       "item_id": "candidate_directive-cli-explain-how-to-resolve-an-empty-service-selection",
@@ -574642,9 +574642,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "73f3a0dfd8c1de1bbe7159dde9dbe479b58272fc1a690a5fae6163e15a347a1e",
+      "content_hash": "a7f337bba26ebd2e05c655e503c88b5e2b788e5c51ae3c12c21e9d633e37beaf",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T03:20:13.522Z"
+      "persisted_at": "2027-01-02T03:36:45.810Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -607313,13 +607313,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T1DS-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EAS4-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "22fbc3ac7eec79a8ca34612fcc104ed41a78c0854177a92ba9e62c7aae5bf13d",
+      "content_hash": "566d1eee92a154557cca66d93bb3ddafe325a6e894f986ae456d1e2f9a9b5070",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T03:20:13.121Z"
+      "persisted_at": "2027-01-02T03:36:45.077Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",

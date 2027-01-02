@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-EXV3",
-    "timestamp": "2026-12-31T00:45:56.847Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "5e8dbe2236dc6e0b313e0b371def39e559b1817472374cf13b82336633651606",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-04EF",
-    "timestamp": "2026-12-31T01:02:25.095Z",
-    "repository": "microsoft/Mage-VL-Cowork",
-    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
-    "contentHash": "44259dd8fda036297957c6e130320fcbca6f5f51ad8cdc152d2cc1d80563fe34",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-0HB7",
     "timestamp": "2026-12-31T01:02:41.827Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7462,36 @@
     "contentHash": "3bbdf439ea346ba321c9ed6ce2424bdbc748378ff5a01f546375fbe750e0e38b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-D3LZ",
+    "timestamp": "2027-01-02T03:35:49.127Z",
+    "repository": "BILGEM-AI/Bilge-9B-base",
+    "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
+    "contentHash": "af2b30a58b258cdd57f51e8becc7d0bff735fce58d3b4d07626f9efe38be97c5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-DAU7",
+    "timestamp": "2027-01-02T03:35:58.495Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "9edd546f6944725c3550cfd418c9375377a3e9395ac689868bf9f94e923960d9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T02:06:14.305Z",
+  "timestamp": "2027-01-02T03:36:02.694Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-bilgem-ai-bilge-9b-base-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-bilgem-ai-bilge-9b-base-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T02:06:14.305Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T03:36:02.694Z`  
 > **Learning ID**: `LEARN-EVO-hf-bilgem-ai-bilge-9b-base-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-bilgem-ai`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T02:05:22.150Z  
+> **Timestamp**: 2027-01-02T03:35:47.935Z  
 > **Learning ID**: `learn-huggingface-bilgem-ai-bilge-9b-base`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T02:05:22.039Z  
+> **Harvest Timestamp**: 2027-01-02T03:35:47.787Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2076 downloads | 310 likes
+- **Stars / Engagement**: 14788 downloads | 873 likes
 
 ---
 

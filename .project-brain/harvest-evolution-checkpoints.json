@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T03:20:14.165Z",
+  "last_updated": "2027-01-02T03:36:46.809Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -228,9 +228,9 @@
       "staged_for_review": 0
     },
     "envoyproxy-envoy-learnings.md": {
-      "processed_at": "2026-12-31T20:12:13.474Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2027-01-02T03:36:40.108Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "sxyazi-yazi-learnings.md": {
       "processed_at": "2027-01-01T11:23:21.021Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2027-01-02T03:20:11.900Z",
+      "processed_at": "2027-01-02T03:36:41.672Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4823,8 +4823,8 @@
       "staged_for_review": 1
     },
     "hf-bilgem-ai-bilge-9b-base-learnings.md": {
-      "processed_at": "2026-12-18T18:54:42.988Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-02T03:36:02.294Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "wrong-nebula-sculta-learnings.md": {
@@ -5623,7 +5623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15453,
-  "total_canonical_promoted": 1339,
-  "total_staged_for_review": 11422
+  "total_dossiers_evaluated": 15456,
+  "total_canonical_promoted": 1340,
+  "total_staged_for_review": 11423
 }

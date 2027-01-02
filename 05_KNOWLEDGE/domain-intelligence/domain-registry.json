@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T03:20:13.522Z",
-  "total_records": 5213,
+  "last_updated": "2027-01-02T03:36:45.810Z",
+  "total_records": 5214,
   "domains": {
     "A": {
       "total": 68,
@@ -159,7 +159,7 @@
       ]
     },
     "D": {
-      "total": 1635,
+      "total": 1636,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1795,7 +1795,8 @@
         "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-pewdsiepie-ajax-9b-core-invariants",
         "DOM-D-75BFD1EC",
-        "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-pewdsiepie-ajax-9b-learnings-core-invariants",
+        "DOM-D-6E9C8889"
       ]
     },
     "E": {
@@ -13665,8 +13666,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "bc0260eb38fe25f28acce4580992efd8565de67ef66126f1d493b83eea4fe14b",
-      "created_at": "2026-12-31T20:10:32.809Z"
+      "content_hash": "1505f43fa4c20edaf18b150a330f782596e45eb195dc8ef6811a34304ae4d569",
+      "created_at": "2027-01-02T03:35:59.037Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -13785,8 +13786,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "65ea78dba868f4a4427cf97dcf92d3985f831502ac9d1e5bbbfd65acefe613a8",
-      "created_at": "2026-12-31T20:12:15.126Z"
+      "content_hash": "ba7efe523443dcf3558c5f3a1c509e35d3b298b77f04b71bbc225be469e5f26c",
+      "created_at": "2027-01-02T03:36:41.019Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -71168,8 +71169,8 @@
       "title": "Research & Knowledge Intelligence: BILGEM-AI/Bilge-9B-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bilgem-ai-bilge-9b-base-research-knowledge-intelligence-bilgem-ai-bilge-9b-ba.md",
       "repository": "BILGEM-AI/Bilge-9B-base",
-      "content_hash": "6db7f863eefb7c98f0fc62c836c48773282ec1d0a95d8cd583a5fda744962290",
-      "created_at": "2026-12-13T02:05:23.571Z"
+      "content_hash": "4bb465a3e7b3a832637efa0925943a7d083532d8a3b957b4a809bf510ab06e6c",
+      "created_at": "2027-01-02T03:35:49.642Z"
     },
     "DOM-D-C8017691": {
       "record_id": "DOM-D-C8017691",
@@ -71219,8 +71220,8 @@
       "title": "Research & Knowledge Intelligence: hf-bilgem-ai-bilge-9b-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bilgem-ai-bilge-9b-base-learnings-research-knowledge-intelligence-hf-bilgem-a.md",
       "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
-      "content_hash": "753026eada526dcdaeac4c43f03e3939a0811ab77c0f4d76ccded29cc0483794",
-      "created_at": "2026-12-13T02:06:14.588Z"
+      "content_hash": "2a34014770fb1341590ef8edd288e2209ed432825a7ec452a1c3b4e763d8dea7",
+      "created_at": "2027-01-02T03:36:02.884Z"
     },
     "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-wrong-nebula-sculta-core-invariants",
@@ -86309,8 +86310,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "73f3a0dfd8c1de1bbe7159dde9dbe479b58272fc1a690a5fae6163e15a347a1e",
-      "created_at": "2027-01-02T03:20:13.522Z"
+      "content_hash": "a7f337bba26ebd2e05c655e503c88b5e2b788e5c51ae3c12c21e9d633e37beaf",
+      "created_at": "2027-01-02T03:36:45.810Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -95289,6 +95290,48 @@
       "repository": "hf-pewdsiepie-ajax-9b-learnings",
       "content_hash": "ec4053acc6f1574f79af1d0daca2c9e0cd312701e336ddd797ecc4a968b9b824",
       "created_at": "2027-01-02T03:05:08.049Z"
+    },
+    "DOM-D-6E9C8889": {
+      "record_id": "DOM-D-6E9C8889",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): envoyproxy/envoy",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  \n> **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  \n> **Source Version**: `2d963e3a`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synt",
+      "content_hash": "bf4d503237116d1a803ccac80fb8ecca4e231021612a78908249ea2baadfe70d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  \n> **Source**: github ([https://github.com/envoyprox -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  \n> **Source**: github ([https://github.com/envoyprox",
+      "provenance": {
+        "source_uri": "project://envoyproxy-envoy/envoyproxy-envoy-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T03:36:03.345Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (envoyproxy-envoy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of envoyproxy-envoy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T03:36:40.007Z"
     }
   }
 }

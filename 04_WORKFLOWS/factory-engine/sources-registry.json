@@ -76,12 +76,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-02T02:32:16.686Z",
-    "lastVerified": "2027-01-02T02:32:16.686Z",
+    "lastChecked": "2027-01-02T03:36:00.065Z",
+    "lastVerified": "2027-01-02T03:36:00.065Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -90,15 +90,16 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "aa20a66b"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T03:20:08.551Z",
-    "lastVerified": "2027-01-02T03:20:08.551Z",
+    "lastChecked": "2027-01-02T03:36:02.027Z",
+    "lastVerified": "2027-01-02T03:36:02.027Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -266,9 +267,9 @@
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2027-01-01T19:30:26.984Z",
+    "lastChecked": "2027-01-02T03:35:54.851Z",
     "revisionIdentifier": "fff735d1",
-    "lastVerified": "2027-01-01T19:30:26.984Z"
+    "lastVerified": "2027-01-02T03:35:54.851Z"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -4000,16 +4001,16 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-31T16:58:45.155Z",
+    "lastChecked": "2027-01-02T03:35:57.588Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-31T16:58:45.155Z"
+    "lastVerified": "2027-01-02T03:35:57.588Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
     "officialUrl": "https://github.com/svenstaro/miniserve",
-    "lastChecked": "2026-12-31T03:11:11.335Z",
+    "lastChecked": "2027-01-02T03:35:44.856Z",
     "revisionIdentifier": "5a3544d0",
-    "lastVerified": "2026-12-31T03:11:11.335Z"
+    "lastVerified": "2027-01-02T03:35:44.856Z"
   },
   "hf-comfy-org-minimax-h3": {
     "name": "Comfy-Org/MiniMax-H3",
@@ -7017,14 +7018,14 @@
     "officialUrl": "https://github.com/envoyproxy/envoy",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-31T20:10:29.457Z",
-    "lastVerified": "2026-12-31T20:10:29.457Z",
+    "lastChecked": "2027-01-02T03:35:57.415Z",
+    "lastVerified": "2027-01-02T03:35:57.415Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "2fb1f9a985deeb7ed3ada2cc55b43c9f998d1065b5e9b4a66ca9f4bf4fe9a0b8",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "contentHash": "9edd546f6944725c3550cfd418c9375377a3e9395ac689868bf9f94e923960d9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10474,9 +10475,9 @@
   "icerockdev-moko-mvvm": {
     "name": "moko-mvvm",
     "officialUrl": "https://github.com/icerockdev/moko-mvvm",
-    "lastChecked": "2026-12-29T02:43:28.586Z",
+    "lastChecked": "2027-01-02T03:35:50.060Z",
     "revisionIdentifier": "ad0f844e",
-    "lastVerified": "2026-12-29T02:43:28.586Z"
+    "lastVerified": "2027-01-02T03:35:50.060Z"
   },
   "jafforgehq-site-analytics-tool": {
     "name": "site-analytics-tool",
@@ -17125,6 +17126,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-grog3d",
     "contentHash": "d4317c0bf3d952fe26ed87c9ef0e81d51bc591762e1fba8026d78fcf3f39f735",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-bilgem-ai-bilge-9b-base": {
+    "name": "BILGEM-AI/Bilge-9B-base",
+    "officialUrl": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T03:35:47.787Z",
+    "lastVerified": "2027-01-02T03:35:47.787Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
+    "contentHash": "af2b30a58b258cdd57f51e8becc7d0bff735fce58d3b4d07626f9efe38be97c5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

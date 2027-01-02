@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "abdde6a5",
+    "sourceVersion": "2d963e3a",
     "license": "Apache-2.0",
-    "contentHash": "2fb1f9a985deeb7ed3ada2cc55b43c9f998d1065b5e9b4a66ca9f4bf4fe9a0b8",
-    "lastHarvestedAt": "2026-12-31T20:10:31.835Z",
+    "contentHash": "9edd546f6944725c3550cfd418c9375377a3e9395ac689868bf9f94e923960d9",
+    "lastHarvestedAt": "2027-01-02T03:35:58.502Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -14805,8 +14805,8 @@
     "sourceUrl": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
     "sourceVersion": "hf-bilgem-ai-bilge-9b-base",
     "license": "Open-Source",
-    "contentHash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
-    "lastHarvestedAt": "2026-12-18T18:54:06.886Z",
+    "contentHash": "af2b30a58b258cdd57f51e8becc7d0bff735fce58d3b4d07626f9efe38be97c5",
+    "lastHarvestedAt": "2027-01-02T03:35:49.133Z",
     "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base"
   },
   "wrong-nebula-sculta": {
