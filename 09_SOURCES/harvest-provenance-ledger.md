@@ -23661,3 +23661,4 @@ Every entry in this ledger must capture:
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `5a8a3023` | Multi-dimensional audit evidence | 2027-01-02T14:42:55.998Z |
 | `learn-huggingface-kingnish-chotu-tts-v0-3` | `https://huggingface.co/KingNish/Chotu-TTS-v0.3` | `hf-kingnis` | Multi-dimensional audit evidence | 2027-01-02T14:59:52.094Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `21eb4600` | Multi-dimensional audit evidence | 2027-01-02T15:00:10.202Z |
+| `learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2027-01-02T15:17:57.883Z |

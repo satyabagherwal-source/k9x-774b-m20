@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T15:00:20.660Z",
+  "last_updated": "2027-01-02T15:18:06.471Z",
   "total_records": 5248,
   "domains": {
     "A": {
@@ -30235,8 +30235,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8c4a65028fdd4d6db65262ab6b9cd609c5a7bdf8fd893e5a724939440f9514b3",
-      "created_at": "2027-01-02T14:43:04.872Z"
+      "content_hash": "29a39c1c66a09d23a32b08a5c9ff71eee382e862842ba480f18b8ce615a81db9",
+      "created_at": "2027-01-02T15:18:06.471Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -85070,8 +85070,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Glimmer-1.5-30B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-research-knowledge-intelligence-meta-m.md",
       "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
-      "content_hash": "23687674bdca47a7a5b86e67425ad0872dc22604a15eb1ed00c1bc467d7efe85",
-      "created_at": "2026-12-23T07:56:37.691Z"
+      "content_hash": "0a1246313164657ec656ab60ca58ce8c6810eec2e40a03485c665271ecec1f15",
+      "created_at": "2027-01-02T15:17:58.277Z"
     },
     "domain_intelligence-content-information-intelligence-pytest-dev-pytest-testinfra-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pytest-dev-pytest-testinfra-core-invariants",
@@ -85136,8 +85136,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-glimmer-1-5-30b-nvfp4-learnings-research-knowledge-intellige.md",
       "repository": "hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings",
-      "content_hash": "be6755e4484d127f0dccfbdd42c659176e2e098a57cefab40efb7034688da48a",
-      "created_at": "2026-12-23T07:57:40.472Z"
+      "content_hash": "f7dd9cd38daeb21b6cfc564febd59f3506e2d41a944a578420edd79e129fb4c4",
+      "created_at": "2027-01-02T15:18:01.973Z"
     },
     "DOM-H-83DF609C": {
       "record_id": "DOM-H-83DF609C",
@@ -86344,8 +86344,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f72f2e5415dc315bc631b89136255af31b5682d035432b79d7d0d483dee34cb0",
-      "created_at": "2027-01-02T14:07:36.167Z"
+      "content_hash": "993f8eec197dd1e4473d1c83669b1c4f616eed99b3aa161bf7ecaf9a237d633d",
+      "created_at": "2027-01-02T15:18:04.067Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

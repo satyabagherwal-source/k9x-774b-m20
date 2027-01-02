@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T15:00:10.212Z",
+  "last_updated": "2027-01-02T15:17:57.893Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -23242,14 +23242,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4",
-      "content_hash": "1aac3c1332db2a4e4ed3371a79b316f46912177a73aea3fca8dbf2b248559fc3",
-      "verified_at": "2026-12-23T07:56:37.192Z",
+      "content_hash": "023604597b24beaf57fb6a3073556ea947d27f99b0ed71f702223633878f0072",
+      "verified_at": "2027-01-02T15:17:57.892Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T07:56:37.192Z"
+      "last_updated": "2027-01-02T15:17:57.892Z"
     },
     "zai-org/GLM-5.4": {
       "repository": "zai-org/GLM-5.4",

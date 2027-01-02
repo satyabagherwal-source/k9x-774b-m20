@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-02T14:06:51.659Z",
-    "lastVerified": "2027-01-02T14:06:51.659Z",
+    "lastChecked": "2027-01-02T15:17:54.607Z",
+    "lastVerified": "2027-01-02T15:17:54.607Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T15:00:14.745Z",
-    "lastVerified": "2027-01-02T15:00:14.745Z",
+    "lastChecked": "2027-01-02T15:18:01.241Z",
+    "lastVerified": "2027-01-02T15:18:01.241Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -938,8 +938,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T05:37:59.174Z",
-    "lastVerified": "2027-01-02T05:37:59.174Z",
+    "lastChecked": "2027-01-02T15:17:49.626Z",
+    "lastVerified": "2027-01-02T15:17:49.626Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2665,8 +2665,8 @@
     "officialUrl": "https://github.com/easegress-io/easegress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T06:24:39.245Z",
-    "lastVerified": "2027-01-01T06:24:39.245Z",
+    "lastChecked": "2027-01-02T15:17:47.093Z",
+    "lastVerified": "2027-01-02T15:17:47.093Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-easegress-io-easegress",
@@ -6124,12 +6124,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kubearmor-kubearmor": {
-    "name": "kubearmor/KubeArmor",
+    "name": "KubeArmor",
     "officialUrl": "https://github.com/kubearmor/KubeArmor",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T14:35:08.134Z",
-    "lastVerified": "2026-12-31T14:35:08.134Z",
+    "lastChecked": "2027-01-02T15:17:39.606Z",
+    "lastVerified": "2027-01-02T15:17:39.606Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubearmor-kubearmor",
@@ -6138,7 +6138,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ad331ec9"
   },
   "hf-openai-community-gpt2": {
     "name": "openai-community/gpt2",
@@ -6360,9 +6361,9 @@
   "olric-data-olric": {
     "name": "olric",
     "officialUrl": "https://github.com/olric-data/olric",
-    "lastChecked": "2027-01-01T03:10:26.613Z",
+    "lastChecked": "2027-01-02T15:17:52.102Z",
     "revisionIdentifier": "f38ce84e",
-    "lastVerified": "2027-01-01T03:10:26.613Z"
+    "lastVerified": "2027-01-02T15:17:52.103Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -11275,9 +11276,9 @@
   "jordansinger-swiftui-kit": {
     "name": "SwiftUI-Kit",
     "officialUrl": "https://github.com/jordansinger/SwiftUI-Kit",
-    "lastChecked": "2026-12-29T14:18:35.542Z",
+    "lastChecked": "2027-01-02T15:17:44.596Z",
     "revisionIdentifier": "1211aa6b",
-    "lastVerified": "2026-12-29T14:18:35.542Z"
+    "lastVerified": "2027-01-02T15:17:44.596Z"
   },
   "rdfjs-n3.js": {
     "name": "N3.js",
@@ -17861,6 +17862,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-kingnish-chotu-tts-v0-3",
     "contentHash": "394c7bf3dc9cdb510849f877d9b20e8647c848ebc0a7b374dca59f18acb4043f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meta-models-muse-glimmer-1.5-30b-nvfp4": {
+    "name": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+    "officialUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T15:17:42.172Z",
+    "lastVerified": "2027-01-02T15:17:42.172Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4",
+    "contentHash": "023604597b24beaf57fb6a3073556ea947d27f99b0ed71f702223633878f0072",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

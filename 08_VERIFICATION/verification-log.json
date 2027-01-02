@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-NST8",
-    "timestamp": "2026-12-31T10:40:42.140Z",
-    "repository": "giancarloerra/SocratiCode",
-    "learningId": "learn-github-giancarloerra-socraticode",
-    "contentHash": "de6ae3430e8ec4882e309c18244dd4d887bc16def75c32e8937ca0be65f4149a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-FP47",
     "timestamp": "2026-12-31T11:02:23.719Z",
     "repository": "react/metro",
@@ -7492,6 +7477,21 @@
     "contentHash": "3029e059520d2fe084cbd445548363bd878afe7d22c39ea587d2eec0ddd87f79",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-G2D1",
+    "timestamp": "2027-01-02T15:17:57.877Z",
+    "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",
+    "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4",
+    "contentHash": "023604597b24beaf57fb6a3073556ea947d27f99b0ed71f702223633878f0072",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
