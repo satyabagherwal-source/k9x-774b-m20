@@ -1368465,3 +1368465,73 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `8b8c3333` are properly handled with clean fallback behavior.
+
+
+---
+
+## 17052. !: read .env only from own locations, admin scope for harvest, store-sc (Harvested from doobidoo/mcp-memory-service)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "!: read .env only from own locations, admin scope for harvest, store-sc",
+  "source": "doobidoo/mcp-memory-service",
+  "source_url": "https://github.com/doobidoo/mcp-memory-service",
+  "source_version": "33d328b3",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-02T02:00:10.784Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-doobidoo-mcp-memory-service",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `33d328b3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `6e5196f2`: security)!: read .env only from own locations, admin scope for harvest, store-scoped delete refusal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env` (source checkout or `~/.mcp-memory/`, never the working directory), then global Claude config, then defaults. After changing `.env`, run `memory restart`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env`, then global Claude config, then defaults. After changing `.env`, run `memory restart`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `6e5196f2` are properly handled with clean fallback behavior.

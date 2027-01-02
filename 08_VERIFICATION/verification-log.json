@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-AFU4",
-    "timestamp": "2026-12-30T23:18:28.012Z",
-    "repository": "authelia/authelia",
-    "learningId": "learn-github-authelia-authelia",
-    "contentHash": "9a228a716490402ff64d0ffae0e061cb8477979b1dbe567595e948254e11906a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-TIWJ",
-    "timestamp": "2026-12-30T23:33:18.451Z",
-    "repository": "sensenova/SenseNova-Loop-9B-Preview",
-    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
-    "contentHash": "204c2cff38dce0ad1afa571a617f30bd406ac8d2fe53d325393d8aefa2b3798c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-TJZQ",
     "timestamp": "2026-12-30T23:33:19.862Z",
     "repository": "ClementTsang/bottom",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "ff2fc44761434c035750afc4e45b04961cbe418b3f93e3809c6db62e84ab1e95",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-XT8W",
+    "timestamp": "2027-01-02T01:59:57.008Z",
+    "repository": "facebook/universal-brain-base",
+    "learningId": "learn-huggingface-facebook-universal-brain-base",
+    "contentHash": "01f94519764d7ea875b926ed6d48f21761f374d29c08bd7d75c4f510a00178e6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-Y4S4",
+    "timestamp": "2027-01-02T02:00:11.956Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "831f7576860f30cbc9ee5b8d696b9ceadb3799322554be7fe7f7070d729e47de",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

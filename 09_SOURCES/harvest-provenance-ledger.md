@@ -23539,3 +23539,5 @@ Every entry in this ledger must capture:
 | `learn-github-kuberwastaken-claurst` | `https://github.com/Kuberwastaken/claurst` | `290475f0` | Multi-dimensional audit evidence | 2027-01-02T01:44:34.318Z |
 | `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `8f6fd3ff` | Multi-dimensional audit evidence | 2027-01-02T01:44:37.822Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8b8c3333` | Multi-dimensional audit evidence | 2027-01-02T01:44:49.403Z |
+| `learn-huggingface-facebook-universal-brain-base` | `https://huggingface.co/facebook/universal-brain-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2027-01-02T01:59:57.014Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `33d328b3` | Multi-dimensional audit evidence | 2027-01-02T02:00:11.963Z |

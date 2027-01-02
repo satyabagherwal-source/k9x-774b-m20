@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-28T15:39:09.455Z",
+  "timestamp": "2027-01-02T02:00:22.198Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-doobidoo-mcp-memory-service-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [doobidoo-mcp-memory-service-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-28T15:39:09.455Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T02:00:22.198Z`  
 > **Learning ID**: `LEARN-EVO-doobidoo-mcp-memory-service-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `0a0a2e69`  
+> **Source Version**: `33d328b3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-28T15:39:00.576Z  
+> **Timestamp**: 2027-01-02T02:00:09.720Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-28T15:39:00.569Z  
+> **Harvest Timestamp**: 2027-01-02T02:00:09.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2243 stars
+- **Stars / Engagement**: 2257 stars
 
 ---
 
@@ -289,6 +289,8 @@ async function storeMemory(config, content, memoryType, tags) {
             apiKey: config.memoryService.http.apiKey,
         },
         allowSelfSignedCerts: config.memoryService.allowSelfSignedCerts === true,
+        writeStore: config.memoryService.writeStore,
+        readStores: config.memoryService.readStores,
     });
 
     try {
@@ -305,6 +307,7 @@ async function storeMemory(config, content, memoryType, tags) {
             metadata: {
                 source: 'auto-capture',
                 hook: 'PostToolUse',
+                write_origin: 'harvest',
                 captured_at: new Date().toISOString(),
             },
         });
@@ -379,10 +382,7 @@ async function main() {
         // Check user overrides
         const overrides = hasUserOverride(transcript.userMessage);
 
-        if (overrides.forceSkip) {
-            if (config.autoCapture.debugMode) {
-                console.log('[auto-capture] Skipped by user override (#skip)');
-        
+        if (overrides.fo
 ```
 
 ### Core Architecture Module: `claude-hooks/core/memory-retrieval.js`
@@ -425,11 +425,13 @@ async function loadConfig() {
 /**
  * Query memory service for relevant memories
  */
-async function queryMemoryService(endpoint, apiKey, query, allowSelfSignedCerts = false) {
+async function queryMemoryService(endpoint, apiKey, query, allowSelfSignedCerts = false, { writeStore, readStores } = {}) {
     return queryHttpMemories(endpoint, apiKey, query?.semanticQuery || '', {
         limit: query?.limit || 5,
         allowSelfSignedCerts,
         logPrefix: '[Memory Retrieval]',
+        writeStore,
+        readStores,
     });
 }
 
@@ -472,7 +474,8 @@ async function retrieveMemories(context) {
             endpoint,
             apiKey,
             memoryQuery,
-            config.memoryService?.allowSelfSignedCerts === true
+            config.memoryService?.allowSelfSignedCerts === true,
+            config.memoryService
         );
         
         if (memories.length > 0) {
@@ -1170,8 +1173,8 @@ main().catch(error => {
 /**
  * Claude Code Session End Auto-Harvest Hook
  *
- * Triggers POST /api/harvest on session end to extract learnings from the
- * session transcript. Opt-in, fail-safe, never blocks session end.
+ * POST /api/harvest for default or /api/harvest/scoped for other stores.
+ * Extracts learnings from the session transcript on opt-in.
  *
  * Issue #631. Depends on PR #710 (v10.37.0+) for the harvest endpoint.
  */
@@ -1180,6 +1183,7 @@ const fs = require('fs');
 const fsp = require('fs').promises;
 const path = require('path');
 const { resolveConfigPath } = require('../utilities/config-loader');
+const { normalizeStores } = require('../utilities/memory-client');
 const os = require('os');
 const http = require('http');
 const https = require('https');
@@ -1249,24 +1253,45 @@ async function writeFirstRunFlag() {
     }
 }
 
-/**
- * POST to /api/harvest with a hard timeout. Never throws.
- * Returns an object: { ok, status, body, error }.
- */
-function postHarvest(endpoint, apiKey, payload, timeoutMs, options = {}) {
+async function postHarvest(endpoint, apiKey, payload, timeoutMs, options = {}) {
+    // A socket inactivity timeout restarts on every chunk and on the second request.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    const request = async (pathname, body) => {
+        const result = await harvestRequest(endpoint, apiKey, pathname, body, controller.signal, options);
+        return controller.signal.aborted ? { ok: false, error: `timeout after ${timeoutMs}ms` } : result;
+    };
+    try {
+        const scoped = payload.store && payload.store !== 'default';
+        if (scoped) {
+            const support = await request('/api/harvest/capabilities', null);
+            if (!support.ok || support.body?.store !== true) {
+                return {
+                    ok: false,
+                    error: support.error || `server did not confirm harvest store support (HTTP ${support.status})`
+                };
+            }
+        }
+        return await request(scoped ? '/api/harvest/scoped' : '/api/harvest', payload);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function harvestRequest(endpoint, apiKey, pathname, payload, signal, options) {
     return new Promise((resolve) => {
         let url;
         try {
-            url = new URL('/api/harvest', endpoint);
+            url = new URL(pathname, endpoint);
         } catch (err) {
             return resolve({ ok: false, error: `Invalid endpoint: ${err.message}` });
         }
 
         const isHttps = url.protocol === 'https:';
         const requestModule = isHttps ? https : http;
-        const body = JSON.stringify(payload);
+        const body = payload === null ? null : JSON.stringify(payload);
 
-        const headers = {
+        const headers = body === null ? {} : {
             'Content-Type': 'application/json',
             'Content-Length': Buffer.byteLength(body)
         };
@@ -1278,9 +1303,9 @@ function postHarvest(endpoint, apiKey, payload, timeoutMs, options = {}) {
             hostname: url.hostname,
             port: url.port || (isHttps ? 443 : 80),
             path: url.pathname,
-            method: 'POST',
+            method: body === null ? 'GET' : 'POST',
             headers,
-            timeout: timeoutMs
+            signal
         };
         if (isHttps && options.allowSelfSignedCerts === true) {
             requestOptions.rejectUnauthorized = false;
@@ -1305,12 +1330,8 @@ function postHarvest(endpoint, apiKey, payload, timeoutMs, options = {}) {
         req.on('error', (err) => {
             resolve({ ok: false, error: err.message });
         });
-        req.on('timeout', () => {
-            req.destroy();
-            resolve({ ok: false, error: `timeout after ${timeoutMs}ms` });
-        });
 
-        req.write(body);
+        if (body !== null) req.write(body);
         req.end();
     });
 }
@@ -1349,6 +1370,9 @@ async function sessionEndHarvest(context) {
             // Opt-in: do nothing unless user turned it on.
             return;
         }
+
+        const { writeStore } = normalizeStores(config.memoryService);
+        if (writeStore === null) return;
 
         // Skip short sessions.
         const minMessages = Number.isFinite(cfg.minSessionMessages)
@@ -1393,6 +1417,7 @@ async function sessionEndHarvest(context) {
             || null;
 
         const payload = {
+            ...(writeStore !== 'default' ? { store: writeStore } : {}),
             sessions: Number.isFinite(cfg.sessions) ? cfg.sessions : 1,
             use_llm: !!cfg.useLlm,
             dry_run: dryRun,
@@ -1405,7 +1430,7 @@ async function sessionEndHarvest(context) {
 
         const timeoutMs = Number.isFinite(cfg.timeoutMs) ? cfg.timeoutMs : DEFAULT_TIMEOUT_MS;
 
-        console.log(`[Memory Hook] Harvest: POST ${endpoint}/api/harvest (project=${projectName}, dry_run=${dryRun})`);
+        console.log(`[Memory Hook] Harvest: requesting harvest (project=${projectName}, dry_run=${dryRun})`);
 
         const resp = await postHarvest(endpoint, apiKey, payload, timeoutMs, {
             allowSelfSignedCerts: cfg.allowSelfSignedCerts === true
@@ -1413,44 +1438,7 @@ async function sessionEndHarvest(context) {
 
         if (!resp.ok) {
             const detail = resp.error
-                || `HTTP ${resp.status}${resp.raw ? ' ' + String(resp.raw).slice(0, 200) : ''}`;
-            console.warn(`[Memory Hook] Harvest: request failed (non-fatal): ${detail}`);
-            return;
-        }
-
-        const { found, stored, dryRun: respDryRun } = summarizeResponse(resp);
-        console.log(`[Memory Hook] Session harvest: ${found} candidates found, ${stored} stored (dry_run=${respDryRun})`);
-
-        if (forcedDryRun) {
-            await writeFirstRunFlag();
-        }
-    } catch (error) {
-        // Absolute belt-and-braces: never let a harvest failure surface.
-        console.warn('[Memory Hook] Harvest: unexpected error (non-fatal):', error.message);
-    }
-}
-
-module.exports = sessionEndHarvest;
-
-// Also expose internals for testing.
-module.exports.sessionEndHarvest = sessionEndHarvest;
-module.exports._internal = {
-    loadConfig,
-    deriveProjectName,
-    firstRunFlagPath,
-    firstRunFlagExists,
-    writeFirstRunFlag,
-    postHarvest,
-    summarizeResponse,
-    DEFAULT_TIMEOUT_MS,
-    DEFAULT_MIN_MESSAGES
-};
-
-/**
- * Read JSON context from stdin (Claude Code provides this to hook processes).
- * Resolves to null if stdin is empty within 100ms (manual test / no pipe).
- */
-function 
+                || `HTTP ${resp.stat
 ```
 
 ### Core Architecture Module: `claude-hooks/core/session-end.js`
@@ -1723,7 +1711,7 @@ const { scoreMemoryRelevance, analyzeMemoryAgeDistribution, calculateAdaptiveGit
 const { formatMemoriesForContext } = require('../utilities/context-formatter');
 const { detectContextShift, extractCurrentContext, determineRefreshStrategy } = require('../utilities/context-shift-detector');
 const { analyzeGitContext, buildGitContextQuery } = require('../utilities/git-analyzer');
-const { MemoryClient } = require('../utilities/memory-client');
+const { MemoryClient, normalizeStores, readsOnlyDefaultStore } = require('../utilities/memory-client');
 const { getVersionInfo, formatVersionDisplay } = require('../utilities/version-checker');
 const { detectUserOverrides, logOverride } = require('../utilities/user-override-detector');
 const { collectInboxBlock } = require('../utilities/inbox');
@@ -1959,8 +1947,7 @@ function detectStorageBackendFallback(config) {
                         storageInfo = {
                             backend: 'chromadb',
                             type: 'remote',
-                            location: `${protocol}://${chromaHost}:${chromaPort}`,
-    
+                            location: `${protoc
 ```
 
 ### Core Architecture Module: `claude-hooks/core/topic-change.js`
@@ -2025,7 +2012,9 @@ async function queryMemoryService(endpoint, apiKey, query, options = {}) {
     const {
         limit = 5,
         excludeHashes = [],
-        allowSelfSignedCerts = false
+        allowSelfSignedCerts = false,
+        writeStore,
+        readStores
     } = options;
 
     const filteredMemories = await queryHttpMemories(endpoint, apiKey, query, {
@@ -2033,6 +2022,8 @@ async function queryMemoryService(endpoint, apiKey, query, options = {}) {
         excludeHashes,
         allowSelfSignedCerts,
         logPrefix: '[Topic Change Hook]',
+        writeStore,
+        readStores,
         // Up to three queries run in a row; 5s each keeps the old worst case.
         timeoutMs: 5000,
     });
@@ -2184,7 +2175,9 @@ async function onTopicChange(context) {
                 {
                     limit: 2,
                     excludeHashes: Array.from(conversationState.loadedMemoryHashes),
-                    allowSelfSignedCerts: config.memoryService?.allowSelfSignedCerts === true
+                    allowSelfSignedCerts: config.memoryService?.allowSelfSignedCerts === true,
+                    writeStore: config.memoryService?.writeStore,
+                    readStores: config.memoryService?.readStores
                 }
             );
             
@@ -2254,13 +2247,7 @@ async function onTopicChange(context) {
  * Initialize topic change tracking for a new session
  * @param {object} sessionContext - Session context information
  */
-function initializeTopicTracking(sessionContext) {
-    console.log('[Topic Change Hook] Initializing topic tracking for new session');
-    
-    conversationState = {
-        previousAnalysis: null,
-        loadedMemoryHashes: new Set(),
-        session
+function initializeTopicTracking(session
 ```
 
 ### Core Architecture Module: `claude-hooks/install_hooks.py`
@@ -2853,11 +2840,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2434** (2026-12-27): **[Bug]: ingest-document and ingest-directory do not split comma-separated --tags**
-  *Symptoms*: ### Bug Description  `memory ingest-document` and `memory ingest-directory` do not split comma-separated `--tags` values, even though `memory ingest-document --help` documents `--tags documentation,manual` (mirroring the earlier `--extensions pdf,md` fix in #2092).  ### Steps to Reproduce  1. Create a file `manual.md` containing `Installation guide for the memory CLI.` 2. Run `memory ingest-document manual.md --tags "documentation, manual"` (or `memory ingest-directory ./guides --tags "docs, manual"`). 3. Search stored memories by tag `manual` (e.g. `storage.search_by_tag(["manual"])`), or combine `--tags documentation,manual -t documentation`.  ### Expected Behavior  Comma-separated `--tags` values are split into separate tags, surrounding whitespace is stripped, empty entries are ignored, and repeated tags are deduplicated—matching the CLI `--help` example, `memory ingest-directory --extensions`, and the MCP/HTTP ingestion paths. Searching by tag `manual` returns the ingested memory.  ### Actual Behavior  - `--tags "documentation, manual"` stores `"documentation, manual"` in SQLite's `tags` column, so `search_by_tag(["manual"])` returns 0 memories because of the leading space. - `--tags documentation,manual -t documentation` does not deduplicate before storage and stores `"documentation,manual,documentation"` (duplicate `documentation`). - `--tags " , "` stores `" , "` instead of ignoring blank entries (so `ingest-document` does not fall back to `untagged`, and `ingest-dire
+- **Issue #2598** (2027-01-01): **[Bug]: Milvus Lite finds no memories after a restart**
+  *Symptoms*: ### Bug Description  With Milvus Lite, memories can't be read any more once the process that created the database has ended. Search returns nothing, `total_memories` is 0, and listing or searching by tag raises an error. The data is still in the file.  Milvus Lite opens an existing collection in the state `released` and refuses queries until `load_collection()` is called. A new collection is loaded when it's created, so everything works until the first restart. `storage/milvus.py` never calls `load_collection()`.  ### Steps to Reproduce  1. `pip install -e ".[milvus]"` (I got pymilvus 3.0.7 and milvus-lite 3.2.2) 2. Save this as `reopen.py`:     ```python    import asyncio    from mcp_memory_service.models.memory import Memory    from mcp_memory_service.storage.milvus import MilvusMemoryStorage    from mcp_memory_service.utils.hashing import generate_content_hash     async def main():        s = MilvusMemoryStorage(uri="./m.db", embedding_model="all-MiniLM-L6-v2")        await s.initialize()        print("memories found:", len(await s.retrieve("deploy script", 5)))        text = "The deploy script restarts the web server."        print(await s.store(Memory(content=text, content_hash=generate_content_hash(text), tags=["ops"])))        print("after storing:", len(await s.retrieve("deploy script", 5)))        await s.close()     asyncio.run(main())    ``` 3. Run it twice.  ### Expected Behavior  The second run finds the memory from the first one.  ### Actual Behavior  It finds n
 
-- **Issue #2427** (2026-12-26): **[Bug]: Hybrid search drops the best semantic match since 13.4.0 when its keyword score is left at 0.0**
-  *Symptoms*: ### Bug Description  In `mode="hybrid"`, memories that rank first by meaning can drop out of the results since 13.4.0. The cause is the direction #2228 left open: a vector-only hit keeps `keyword_score = 0.0`, while keyword hits now get their real semantic score.  On LoCoMo (2,541 memories, 1,311 questions), share of the expected evidence found in the first 10 results:  | Version | hybrid | semantic | | --- | --- | --- | | 13.3.0 | 0.7579 | 0.7400 | | 13.4.0 | 0.7188 | 0.7400 | | 14.1.0 | 0.7188 | 0.7400 |  Three hybrid runs each of 13.3.0 and 14.1.0 gave the same numbers. From 13.3.0 to 14.1.0, 158 questions lose evidence and 81 gain some. For 156 of those 158, plain semantic search on 14.1.0 still returns the lost evidence in its first 10.  ### Steps to Reproduce  1. Save the script below as `record.py`. It stores the dataset's own observations, one database per conversation, and asks every question through `retrieve_hybrid()`. 2. Run:  ```bash curl -LO https://raw.githubusercontent.com/snap-research/locomo/main/data/locomo10.json export MCP_MEMORY_USE_ONNX=1 for v in 13.3.0 14.1.0; do   uv run --no-project --python 3.12 --with "mcp-memory-service[sqlite]==$v" --with "tokenizers<1" python record.py locomo10.json $v.jsonl done uvx memora-checks 13.3.0.jsonl 14.1.0.jsonl --k 10 ```  The last command lists each question that lost evidence. `tokenizers<1` is only there because 13.3.0 breaks with tokenizers 1.x.  <details><summary>record.py</summary>  ```python """Ask MCP Memory
+- **Issue #2590** (2027-01-01): **[Bug]: --storage-backend rejects milvus in every CLI command**
+  *Symptoms*: ### Bug Description  `milvus` is a supported backend, and `MCP_MEMORY_STORAGE_BACKEND=milvus` works. The `--storage-backend` option of the CLI does not accept it, because the allowed names are fixed lists without `milvus`.  ### Steps to Reproduce  ``` memory server --storage-backend milvus memory launch --storage-backend milvus memory restart --storage-backend milvus memory status --storage-backend milvus ```  ### Expected Behavior  The option accepts every backend in `SUPPORTED_BACKENDS` (`config/base.py`).  ### Actual Behavior  ``` Error: Invalid value for '--storage-backend' / '-s': 'milvus' is not one of 'sqlite_vec', 'sqlite-vec', 'cloudflare', 'hybrid'. ```  `memory ingest-document` and `memory ingest-directory` have the same list. In these two and in `memory status` the option defaults to `sqlite_vec` and is always passed on, so `MCP_MEMORY_STORAGE_BACKEND` has no effect there. On a Milvus setup the ingestion commands write to the SQLite database, and there is no way to point them at Milvus. With Cloudflare or Hybrid the option has to be given every time.  ### Storage Backend  milvus  ### Additional Context  Version 14.2.0, macOS, Python 3.12. `get_storage()` in `cli/utils.py` already handles `milvus`, only the lists block it. They are in `cli/main.py`, `cli/lifecycle.py` (including a check in `restart`) and `cli/ingestion.py`. Using `SUPPORTED_BACKENDS` for all of them would keep them from drifting again. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2874,650 +2861,785 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de1cf405` (2026-12-28)
-**Commit Message**: fix(logging): escape tracebacks before they reach the log (#2464)
+### Incident Patch 1: `6e5196f2` (2027-01-01)
+**Commit Message**: fix(security)!: read .env only from own locations, admin scope for harvest, store-scoped delete refusal (#2604)
 
-GET /api/documents/search-content/{upload_id} raised an exception with the
-id in its message and logged the traceback as is, so a newline in the id
-started a log line of the caller's choice. An unknown id is no longer an
-error; the response keeps status 200 and "partial".
+* fix(api): drop the host path from the harvest 404
 
-83 other logger calls wrote a traceback unescaped, through format_exc(),
-exc_info=True or logger.exception(). All of them now pass it through
-_sanitize_log_value(), and a test rejects new ones anywhere in src/.
+The detail contained the resolved project directory, so any caller allowed to harvest learned the home directory of the user running the server.
 
-AUTHORSHIP.md states what the log and path safeguards cover.
+* fix(config): read .env only from the service's own locations
 
-**File**: `AUTHORSHIP.md` (modified, +8/-3)
-```diff
-@@ -45,9 +45,14 @@ merged:
-   log-injection check and a model-based security scan. The scan blocks on findings
-   and is skipped when no model is available. The gate is optional for outside
-   contributors.
--- **Log-injection / ANSI-injection guard** - user-provided values are sanitized
--  via `_sanitize_log_value()` before logging; path inputs are validated and
--  confined to expected base directories.
-+- **Log-injection / ANSI-injection guard** - values that come from callers are
-+  escaped with `_sanitize_log_value()` before logging, and so are tracebacks in this
-+  project's own logger calls. Tests check tracebacks across `src/`; values are checked
-+  only in the modules the guard test lists, against a list of variable names, so an
-+  unlisted module or new name can slip through.
-+- **File paths from callers** - the HTTP harvest endpoint accepts only directories
-+  below `~/.claude/projects`. `memory_ingest` and `memory_harvest` accept any local
-+  path and are therefore not offered over remote transports.
- - **Continuous integration** - GitHub Actions (`.github/workflows/`) run checks on
-   every pull request. The test suite is skipped when only documentation or the
-   website changes.
-```
+The first location searched was the working directory. MCP clients start the server in the project the user has open, so a .env in that project could set any variable the user had not set, including the embedding endpoint. On POSIX the two C:/REPOSITORIES entries were relative paths and had the same effect.
+
+The search list now lives in env_files.py, shared by the config loader, the CLI and the dashboard, which used to save credentials to the working directory. A .env there that contains MCP_ or CLOUDFLARE_ settings is reported and ignored.
+
+* fix(api)!: require admin scope for session harvest
+
+The endpoint reads the Claude Code transcripts of the user running the server. A dry run returns extracts from them, so every client with global write, and anonymous access with its default scope, could read private sessio
 
 **File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -156,7 +156,7 @@ Cyclomatic complexity stays at 8 or lower per function (Radon, in pre-commit, PR
+@@ -122,7 +122,7 @@ for automatic cleanup. Never use that tag for real data.
  
- ### Log injection guard
+ ## Configuration
  
--Rule 7 in practice: `_sanitize_log_value()` prevents log forging and ANSI injection (CodeQL GHSA-84hp-mqvj-3p8h). Check 6.5 of `pre_pr_check.sh` flags unwrapped f-string logger calls. For paths, validate with `Path(user_input).resolve()` and verify the result is under the expected base directory.
-+Rule 7 in practice: `_sanitize_log_value()` prevents log forging and ANSI injection (CodeQL GHSA-84hp-mqvj-3p8h). Check 6.5 of `pre_pr_check.sh` flags unwrapped f-string logger calls. Never use `logger.exception()` or `exc_info=True`: they write the traceback unescaped. Pass `_sanitize_log_value(traceback.format_exc())` as an argument instead. For paths, validate with `Path(user_input).resolve()` and verify the result is under the expected base directory.
+-Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env`, then global Claude config, then defaults. After changing `.env`, run `memory restart`.
++Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env` (source checkout or `~/.mcp-memory/`, never the working directory), then global Claude config, then defaults. After changing `.env`, run `memory restart`.
  
- ### Memory field access (cause of three production bugs)
+ Settings that cause real incidents when wrong (values and reasons: [`storage-backends`](.claude/directives/storage-backends.md)):
  
 ```
 
-**File**: `changelog.d/2464.fixed.md` (added, +8/-0)
+**File**: `changelog.d/ghsa-55m2-3w26-6ffh.fixed.md` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++- **The server no longer reads a `.env` from the working directory.** MCP clients start
++  the server in the project you have open, so a `.env` in that project could change
++  this service's settings. It now reads only the `.env` of its own source checkout, the
++  directory above it, or `~/.mcp-memory/.env`. The two fixed `C:/REPOSITORIES/...`
++  locations are gone as well. **Upgrading:** if your settings are in a `.env` in the
++  directory you start the server from, move them to `~/.mcp-memory/.env` or set them in
++  the environment before you update. Otherwise the server starts with default settings:
++  without your API key, and with a new, empty database in the default location. Your
++  existing database is not touched. The server logs a warning when it ignores such a
++  file. The dashboard now saves settings to the file the server reads.
+```
+
+**File**: `changelog.d/ghsa-m95x-77xh-pj33.fixed.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++- **A delete in one store no longer blocks the same content in another store.** With the
++  sync event log on, storing content that another store had deleted was refused, and the
++  refusal named that delete. Only a delete made in the store you write to is refused now.
++  Sync still marks the new memory as replacing the earlier delete, so all peers agree.
+```
+
+**File**: `changelog.d/ghsa-xw6p-4pmf-rj7m.fixed.md` (added, +8/-0)
 ```diff
 @@ -0,0 +1,8 @@
-+- **A caller could write its own line into the server log (#2464).**
-+  `GET /api/documents/search-content/{upload_id}` put the id into an exception and then
-+  logged the traceback unescaped, so a newline in the id started a new log line. An
-+  unknown id is no longer treated as an error; the response keeps status 200 and
-+  `partial`, with the error text "No memories found for this upload". The other logger
-+  calls that wrote a traceback unescaped are fixed as well, and a test now rejects new
-+  ones anywhere in `src/`. Logged tracebacks now take one line, with `\n` in place of
-+  the line breaks.
++- **Session harvest over HTTP now requires the `admin` scope.** It reads the Claude Code
++  transcripts of the user running the server, and any client with `write` could request
++  them. **Upgrading:** the `MCP_API_KEY` keeps working. Harvest hooks that use a key or
++  token limited to `write`, or no key at all, get HTTP 403 and need the `MCP_API_KEY`. The
++  `memory_harvest` MCP tool is unchanged.
++- **`POST /api/harvest` no longer returns the server's directory path.** A request for a
++  project that does not exist answered with the absolute path, which includes the home
++  directory of the user running the server.
 ```
 
-**File**: `src/mcp_memory_service/consolidation/belief_service.py` (modified, +6/-1)
+**File**: `claude-hooks/CONFIGURATION.md` (modified, +3/-2)
 ```diff
-@@ -11,6 +11,7 @@
- import logging
+@@ -68,8 +68,9 @@ falling back to `"default"`, so a typo cannot write private captures into
+ the shared store.
+ 
+ Optional session harvest uses `writeStore` too. It reads transcripts on the
+-server, so even a dry run requires global `write`. A key with only
+-`write:<store>` cannot run a harvest. For a non-default store the hook
++server, so even a dry run requires the `admin` scope. The `MCP_API_KEY` has it.
++Keys and tokens limited to `write`, and anonymous access with its default scope,
++get HTTP 403. For a non-default store the hook
+ checks `GET /api/harvest/capabilities` first. If the server does not confirm
+ support, the hook warns and skips the harvest. It never retries in `default`.
+ 
+```
+
+**File**: `claude-hooks/README-SESSION-HARVEST.md` (modified, +3/-0)
+```diff
+@@ -94,6 +94,9 @@ for how to register multiple SessionEnd hooks alongside the existing
+ 4. `MCP_API_KEY` environment variable
+ 5. No `Authorization` header
+ 
++The key needs the `admin` scope, which the `MCP_API_KEY` has. The server answers
++HTTP 403 to anything less, including anonymous access with its default scope.
++
+ ## Example output
+ 
+ First run:
+```
+
+**File**: `docs/adr/0012-resolver-delete-vs-update.md` (modified, +5/-1)
+```diff
+@@ -62,7 +62,11 @@ For delete-vs-update of the same hash:
+     create event, and the `(False, message)` message is a `RecreateRefused` (`storage/base.py`)
+     naming the delete's `event_id` and `[hlc_physical, hlc_logical, agent_id]`. The refusal is
+     keyed to `sync_events`, like the stamp itself: with the event log off there is no delete on
+-    record and the write proceeds as before.
++    record and the write proceeds as before. Only a delete made in the store being written
++    to refuses: `content_hash` is unique across stores, and naming another store's delete
++    would disclose what that store held. New delete events record their `store`. Older ones,
++    and those of a bootstrap baseline, are attributed to the create before them or to the
++    tombstone row; if neither exists, they refuse nobody.
+   - `True` — purge and stamp, as `None` does, but said explicitly.
+ 
+   `MemoryService.store_memory()` — the one external entry point behind REST, the MCP
+```
+
+**File**: `docs/cloudflare-setup.md` (modified, +2/-1)
+```diff
+@@ -164,7 +164,8 @@ export CLOUDFLARE_BASE_DELAY="1.0"  # Retry delay in seconds
+ 
+ ### Configuration File Example
+ 
+-Create a `.env` file in your project root:
++Create `~/.mcp-memory/.env`, or a `.env` in the project root if you run from a source
++checkout. A `.env` in any other directory you start the server from is not read:
+ 
+ ```env
+ # Cloudflare Backend Configuration
+```
+
+---
+
+### Incident Patch 2: `601d578a` (2027-01-01)
+**Commit Message**: fix(deps): move glob in the bridge test dependencies past four advisories (#2609)
+
+Both JavaScript test projects pinned glob to 14.x through an override, so Dependabot could not propose the fixed version. Raise the override to ^15.0.14 and relock, which resolves to 15.0.21 and clears GHSA-w4g8-mp59-hhc3, GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v and GHSA-hp5p-9wvv-f553. glob 15 needs minimatch ^11.0.33, so that override moves as well. Dev-only dependency of mocha; nothing ships in the package.
+
+**File**: `changelog.d/2609.internal.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++- **`glob` in the bridge test dependencies is past four advisories (#2609).** Both JavaScript test projects held it below 15 through an override, so Dependabot could not update it. Only `mocha` uses it; nothing ships in the package.
+```
+
+**File**: `tests/bridge/package-lock.json` (modified, +17/-42)
+```diff
+@@ -14,9 +14,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.14",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+-      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
++      "version": "1.1.15",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
++      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -418,18 +418,17 @@
+       }
+     },
+     "node_modules/glob": {
+-      "version": "14.0.7",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.7.tgz",
+-      "integrity": "sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==",
++      "version": "15.0.21",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-15.0.21.tgz",
++      "integrity": "sha512-UMX6Kc86y1UWPutrMn4XqfqDsCQMwvZN58FhO9SKYQ4F4Ygj/u6E66XkbGSc2Fgkk8ePiGGqcxHSUhA8GBJceQ==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "minimatch": "^11.0.5",
+-        "minipass": "^7.1.3",
+-        "path-scurry": "^3.0.0"
++        "minimatch": "^11.0.33",
++        "path-scurry": "^4.1.8"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+@@ -610,24 +609,14 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
+-    "node_modules/lru-cache": {
+-      "version": "11.5.3",
+-      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz",
+-      "integrity": "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": "20 || >=22"
+-      }
+-    },
+     "node_modules/minimatch": {
+-      "version": "11.0.31",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
+-      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
++      "version": "11.0.33",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.33.tgz",
++      "integrity": "sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.14",
++        "@isaacs/nonrecursive-glob-match": "^1.1.15",
+         "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+@@ -637,16 +626,6 @@
+         "url": "https://github.com/sponsors/isaacs"
+       }
+     },
+-    "node_modules/minipass": {
+-      "version": "7.1.3",
+-      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+-      "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=16 || 14 >=14.17"
+-      }
+-    },
+     "node_modules/mocha": {
+       "version": "10.8.2",
+       "resolved": "https://registry.npmjs.org/mocha/-/mocha-10.8.2.tgz",
+@@ -757,17 +736,13 @@
+       }
+     },
+     "node_modules/path-scurry": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz",
+-      "integrity": "sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==",
++      "version": "4.1.8",
++      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz",
++      "integrity": "sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "lru-cache": "^11.0.0",
+-        "minipass": "^7.1.2"
+-      },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+```
+
+**File**: `tests/bridge/package.json` (modified, +2/-2)
+```diff
+@@ -13,8 +13,8 @@
+   },
+   "overrides": {
+     "brace-expansion": "^5.0.12",
+-    "glob": "^14.0.7",
+-    "minimatch": "^11.0.8",
++    "glob": "^15.0.14",
++    "minimatch": "^11.0.33",
+     "serialize-javascript": "^7.0.3"
+   },
+   "keywords": ["mcp", "bridge", "testing"],
+```
+
+**File**: `tests/integration/package-lock.json` (modified, +17/-42)
+```diff
+@@ -14,9 +14,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.14",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+-      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
++      "version": "1.1.15",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
++      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -418,18 +418,17 @@
+       }
+     },
+     "node_modules/glob": {
+-      "version": "14.0.7",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.7.tgz",
+-      "integrity": "sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==",
++      "version": "15.0.21",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-15.0.21.tgz",
++      "integrity": "sha512-UMX6Kc86y1UWPutrMn4XqfqDsCQMwvZN58FhO9SKYQ4F4Ygj/u6E66XkbGSc2Fgkk8ePiGGqcxHSUhA8GBJceQ==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "minimatch": "^11.0.5",
+-        "minipass": "^7.1.3",
+-        "path-scurry": "^3.0.0"
++        "minimatch": "^11.0.33",
++        "path-scurry": "^4.1.8"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+@@ -610,24 +609,14 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
+-    "node_modules/lru-cache": {
+-      "version": "11.5.3",
+-      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz",
+-      "integrity": "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": "20 || >=22"
+-      }
+-    },
+     "node_modules/minimatch": {
+-      "version": "11.0.31",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
+-      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
++      "version": "11.0.33",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.33.tgz",
++      "integrity": "sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.14",
++        "@isaacs/nonrecursive-glob-match": "^1.1.15",
+         "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+@@ -637,16 +626,6 @@
+         "url": "https://github.com/sponsors/isaacs"
+       }
+     },
+-    "node_modules/minipass": {
+-      "version": "7.1.3",
+-      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+-      "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=16 || 14 >=14.17"
+-      }
+-    },
+     "node_modules/mocha": {
+       "version": "10.8.2",
+       "resolved": "https://registry.npmjs.org/mocha/-/mocha-10.8.2.tgz",
+@@ -757,17 +736,13 @@
+       }
+     },
+     "node_modules/path-scurry": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz",
+-      "integrity": "sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==",
++      "version": "4.1.8",
++      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz",
++      "integrity": "sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "lru-cache": "^11.0.0",
+-        "minipass": "^7.1.2"
+-      },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+```
+
+**File**: `tests/integration/package.json` (modified, +2/-2)
+```diff
+@@ -13,8 +13,8 @@
+   },
+   "overrides": {
+     "brace-expansion": "^5.0.12",
+-    "glob": "^14.0.7",
+-    "minimatch": "^11.0.8",
++    "glob": "^15.0.14",
++    "minimatch": "^11.0.33",
+     "serialize-javascript": "^7.0.3"
+   },
+   "keywords": ["mcp", "bridge", "integration", "testing"],
+```
+
+---
+
+### Incident Patch 3: `1c533d73` (2027-01-01)
+**Commit Message**: fix: use ONNX Runtime's registered name for DirectML (#2595)
+
+ONNX Runtime registers DirectML as DmlExecutionProvider. Embeddings and the
+quality ranker looked for DirectMLExecutionProvider, so DirectML was never
+selected and inference stayed on the CPU.
+
+Only one thread at a time may run a DirectML session, so those runs now hold a
+lock. Other providers still run in parallel.
+
+Refs #2589
+
+Co-authored-by: pranavamittaldev <[REDACTED_EMAIL]>
+Co-authored-by: doobidoo-merge-train[bot] <354003843+doobidoo-merge-train[bot]@users.noreply.github.com>
+
+**File**: `changelog.d/2589.fixed.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++- **DirectML was never used for ONNX embeddings or quality scoring (#2589, pranavamittaldev).**
++  Both looked for a provider called `DirectMLExecutionProvider`, but ONNX Runtime registers it
++  as `DmlExecutionProvider`. With `onnxruntime-directml` installed, everything still ran on the
++  CPU without a warning, even with `MCP_QUALITY_LOCAL_DEVICE=directml`. Both now use the
++  registered name.
++  ONNX Runtime allows only one thread at a time to run a DirectML session, so those runs now
++  take turns. Other providers still run in parallel.
+```
+
+**File**: `src/mcp_memory_service/embeddings/onnx_embeddings.py` (modified, +7/-2)
+```diff
+@@ -10,12 +10,14 @@
  import os
  import re
-+import traceback
- from datetime import datetime, timezone
- from typing import List, Optional
+ import tarfile
++from contextlib import nullcontext
+ from pathlib import Path
+ from typing import List, Optional, Union
  
-@@ -293,7 +294,11 @@ async def derive_beliefs(self) -> dict:
+ import numpy as np
  
-         except Exception as e:
-             stats["errors"].append(str(e))
--            logger.error("[belief] Derivation cycle failed: %s", _sanitize_log_value(str(e)), exc_info=True)
-+            logger.error(
-+                "[belief] Derivation cycle failed: %s\n%s",
-+                _sanitize_log_value(str(e)),
-+                _sanitize_log_value(traceback.format_exc()),
-+            )
+ from ..compat import _sanitize_log_value
++from ..utils.onnx_session import DIRECTML_PROVIDER, run_guard
  
-         logger.info(
-             "[belief] Derivation complete: created=%d updated=%d promoted=%d superseded=%d",
-```
-
-**File**: `src/mcp_memory_service/consolidation/consolidator.py` (modified, +6/-1)
-```diff
-@@ -22,6 +22,7 @@
- import asyncio
- import logging
- import time
-+import traceback
+ logger = logging.getLogger(__name__)
  
- from .base import ConsolidationConfig, ConsolidationReport, ConsolidationError
- from .decay import ExponentialDecayCalculator, RelevanceScore
-@@ -228,7 +229,11 @@ async def __aexit__(self, exc_type, exc_val, exc_tb):
-                 self.logger.info("Resuming hybrid backend sync after consolidation")
-                 await self.storage.resume_sync()
-             except Exception as e:
--                self.logger.error("Failed to resume sync: %s", _sanitize_log_value(e), exc_info=True)
-+                self.logger.error(
-+                    "Failed to resume sync: %s\n%s",
-+                    _sanitize_log_value(e),
-+                    _sanitize_log_value(traceback.format_exc()),
-+                )
- 
- 
- def check_horizon_requirements(
-```
-
-**File**: `src/mcp_memory_service/consolidation/contradictions.py` (modified, +6/-1)
-```diff
-@@ -10,6 +10,7 @@
- 
- import logging
- import os
-+import traceback
- 
- from .base import is_protected_memory
- from ..storage.shared import partial_correction_partners
-@@ -232,7 +233,11 @@ async def detect_contradictions(storage, dry_run: bool = True, graph=None) -> di
- 
-     except Exception as e:
-         results["error"] = str(e)
--        logger.error(f"[contradiction] Error: {_sanitize_log_value(e)}", exc_info=True)
-+        logger.error(
-+            "[contradiction] Error: %s\n%s",
-+            _sanitize_log_value(e),
-+            _sanitize_log_value(traceback.format_exc()),
-+        )
- 
-     return results
- 
-```
-
-**File**: `src/mcp_memory_service/consolidation/health.py` (modified, +4/-3)
-```diff
-@@ -727,9 +727,10 @@ def record_error(self, component: str, error: Exception, context: Dict[str, Any]
+@@ -65,6 +67,7 @@ class ONNXEmbeddingModel:
+     """
+     
+     MODEL_NAME = "all-MiniLM-L6-v2"
++    _run_guard = nullcontext()  # Replaced when the session is created
+     DOWNLOAD_PATH = Path.home() / ".cache" / "mcp_memory" / "onnx_models" / MODEL_NAME
+     EXTRACTED_FOLDER_NAME = "onnx"
+     ARCHIVE_FILENAME = "onnx.tar.gz"
+@@ -359,6 +362,7 @@ def _init_model(self):
+             str(model_path),
+             providers=self._preferred_providers
          )
- 
-         self.logger.error(
--            "Error in %s: %s",
--            _sanitize_log_value(component), _sanitize_log_value(error),
--            exc_info=True
-+            "Error in %s: %s\n%s",
-+            _sanitize_log_value(component),
-+            _sanitize_log_value(error),
-+            _sanitize_log_value(traceback.format_exc()),
++        self._run_guard = run_guard(self._model)
+         
+         # Initialize tokenizer. Many Hugging Face Hub repos (e.g.
+         # intfloat/multilingual-e5-small) ship tokenizer.json with
+@@ -427,7 +431,8 @@ def encode(self, texts: Union[str, List[str]], convert_to_numpy: bool = True) ->
+         
+         session = self._model
+         try:
+-            outputs = session.run(None, ort_inputs)
++            with self._run_guard:
++                outputs = session.run(None, ort_inputs)
+         except Exception as exc:
+             if "CoreMLExecutionProvider" not in session.get_providers():
+                 raise
+@@ -481,7 +486,7 @@ def _get_preferred_providers() -> list[str]:
+         provider
+         for provider in (
+             "CUDAExecutionProvider",
+-            "DirectMLExecutionProvider",
++            DIRECTML_PROVIDER,
+             "CoreMLExecutionProvider",
          )
- 
-     def _update_performance_metrics(self):
+         if provider in available
 ```
 
-**File**: `src/mcp_memory_service/mcp_server.py` (modified, +5/-1)
+**File**: `src/mcp_memory_service/quality/onnx_ranker.py` (modified, +17/-7)
 ```diff
-@@ -19,6 +19,7 @@
- import logging
- import sys
- import time
-+import traceback
- from collections.abc import AsyncIterator
- from contextlib import asynccontextmanager
- from dataclasses import dataclass
-@@ -425,7 +426,10 @@ def _check_rate_limit(ctx: Context, tool_name: str) -> None:
-     try:
-         decision = _tool_rate_limiter.check(_rate_limit_caller_identity(ctx), tool_name)
-     except Exception:
--        logger.exception("MCP tool rate limiter failed; allowing request")
-+        logger.error(
-+            "MCP tool rate limiter failed; allowing request\n%s",
-+            _sanitize_log_value(traceback.format_exc()),
-+        )
-         return
-     if decision.allowed:
-         return
-```
-
----
-
-### Incident Patch 2: `4ad51bf1` (2026-12-28)
-**Commit Message**: fix(config): let 1, yes and on switch settings on like true (#2478)
-
-* fix(config): let 1, yes and on switch settings on like true
-
-Part of the boolean settings compared with 'true' only, so =1 switched them off. They now use the same spellings as safe_get_bool_env. Empty and unknown values stay off.
-
-Breaking-Change-Acknowledged: switches set to 1, yes, on or enabled were off and are now on; this is the purpose of the change and the changelog names the settings to check
-
-* test(config): cover both on-store switches with the new spellings
-
-**File**: `changelog.d/2478.fixed.md` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+- **`1`, `yes` and `on` now work like `true` for settings that accepted `true` only (#2478).**
-+  `MCP_FORGETTING_ENABLED=1` or
-+  `MCP_SEMANTIC_DEDUP_ENABLED=1` turned the feature off, and `MCP_PEER_VERIFY_SSL=1` turned off
-+  certificate checks in the `DiscoveryClient` library class, which the server itself does not use.
-+  **Check your configuration if it sets one of these to `1`, `yes`, `on` or `enabled`: it was off
-+  and is on after the update.** That matters most for `MCP_CONSOLIDATION_ENABLED`,
-+  `MCP_FORGETTING_ENABLED`, `MCP_CONTRADICTION_DETECTION_ENABLED`,
-+  `MCP_CONSOLIDATION_AUTO_SUPERSEDE`, `MCP_MEMORY_INCLUDE_HOSTNAME` and `MCP_NLI_ON_STORE`.
-+  Empty and misspelled values keep their meaning.
-```
-
-**File**: `docs/mastery/configuration-guide.md` (modified, +3/-3)
-```diff
-@@ -422,7 +422,7 @@ Flags contradictions between a newly stored memory and semantically similar exis
- | `MCP_QUARANTINE_NLI_THRESHOLD` | `0.7` | NLI confidence, 0.0-1.0, at which a new memory contradicting a belief is quarantined. The default heuristic backend cannot reach 0.7, so use `MCP_NLI_BACKEND=cascade` or a lower value. |
- | `MCP_QUARANTINE_MAX_BELIEFS` | `20` | Maximum beliefs compared per store, 0-1000. |
- | `MCP_QUARANTINE_CONTRADICTION_THRESHOLD` | `3` | Quarantined contradictions after which a belief is re-evaluated; the quarantined memories do not lower its confidence, so it can stay active. |
--| `MCP_CONTRADICTION_DETECTION_ENABLED` | `false` | Adds a step to `memory_quality` maintenance that treats similar memories of compatible type as contradictions, without comparing their content. With `dry_run=false` it marks the older one superseded, which hides it. Accepts only `true`. |
-+| `MCP_CONTRADICTION_DETECTION_ENABLED` | `false` | Adds a step to `memory_quality` maintenance that treats similar memories of compatible type as contradictions, without comparing their content. With `dry_run=false` it marks the older one superseded, which hides it. |
- | `MCP_CONTRADICTION_SIM_MIN` | `0.4` | Lowest similarity of a pair considered by that detection. |
- | `MCP_CONTRADICTION_SIM_MAX` | `0.75` | Highest similarity of a pair considered by that detection. |
- | `MCP_CONTRADICTION_KNN_K` | `10` | Neighbours retrieved per memory during detection. |
-@@ -620,7 +620,7 @@ The `--sse`, `--streamable-http`, `--sse-host` and `--sse-port` options of `memo
- | `MCP_HYBRID_RRF_CONSENSUS_BOOST` | `0.1` | Extra score for results found by both searches, at least 0; used with `rrf`. |
- | `MCP_SEARCH_SUMMARIZE_ENABLED` | `false` | Permits sending search results to the configured LLM providers when a call asks for a summary. |
- | `MCP_MAX_RESPONSE_CHARS` | unset | Default character limit of search and list responses of the MCP tools when a call passes none; unset or `0` means no limit. Not applied by the REST API. |
--| `MCP_SEMANTIC_DEDUP_ENABLED` | `true` | Checks new memories for semantically similar recent ones (SQLite-vec, hybrid and Milvus). Only `true` enables it; `1` or `yes` disable it. |
-+| `MCP_SEMANTIC_DEDUP_ENABLED` | `true` | Checks new memories for semantically similar recent ones (SQLite-vec, hybrid and Milvus). |
- | `MCP_SEMANTIC_DEDUP_THRESHOLD` | `0.85` | Cosine similarity at which a memory counts as a duplicate. |
- | `MCP_SEMANTIC_DEDUP_TIME_WINDOW_HOURS` | `24` | How far back duplicates are looked for, in hours. |
- | `MCP_SEMANTIC_DEDUP_MODE` | `reject` | `reject` does not store the duplicate; `supersede` stores it and marks the older one superseded. |
-@@ -676,7 +676,7 @@ Delta sync between instances, and TLS settings of the discovery client library.
- | `MCP_SYNC_PEER_VERIFY_SSL` | `true` | `false` disables certificate verification, so credentials and memories can be intercepted. |
- | `MCP_SYNC_EVENTLOG` | unset | `on`, `true` or `1` records changes in the event log that delta sync reads. |
- | `MCP_SYNC_PUSH_ALLOWED_AGENTS` | unset | Comma-separated agent IDs accepted on new pushed events (events the hub already holds pass); unset accepts any. The sender declares the ID itself, so this is not authentication. |
--| `MCP_PEER_VERIFY_SSL` | `true` | TLS verification in the `DiscoveryClient` library class; the running server does not use it. Any value except `true` disables it, including `1` and `yes`, unless `MCP_PEER_SSL_CA_FILE` is set. |
-+| `MCP_PEER_VERIFY_SSL` | `true` | TLS verification in the `DiscoveryClient` library class; the running server does not use it. `false` disables it, and so does an empty or unknown value, unless `MCP_PEER_SSL_CA_FILE` is set. |
- | `MCP_PEER_SSL_CA_FILE` | unset | CA file for `DiscoveryClient`; not used by the running server. |
- 
- ## Rate and size limits
-```
-
-**File**: `src/mcp_memory_service/compat.py` (modified, +16/-2)
-```diff
-@@ -12,17 +12,31 @@
- # See the License for the specific language governing permissions and
- # limitations under the License.
- 
--"""Logging sanitization helper.
-+"""Small helpers shared by every layer: log sanitizing and boolean settings.
- 
- Through v10 this module also hosted the deprecated tool-name compatibility
- layer (``DEPRECATED_TOOLS`` + transform helpers). V11 removed the legacy
--aliases (Issue #53, Phase 2), so only the log-injection guard remains.
-+aliases (Issue #53, Phase 2).
- 
- ``_sanitize_log_value`` is imported widely across the codebase to keep
- user-provided values from forging log lines (CodeQL py/log-injection,
- GHSA-84hp-mqvj-3p8h); it is intentionally kept in this stable location.
- """
- 
-+from typing import Optional
-+
-+TRUE_VALUES = ("true", "1", "yes", "on", "enabled")
-+
-+
-+def env_is_true(value: Optional[str]) -> bool:
-+    """Return whether an environment value switches a setting on.
-+
-+    Anything else is off, also empty or misspelled values and also for settings
-+    that are on by default. ``safe_get_bool_env`` differs there: it returns the
-+    default for those.
-+    """
-+    return (value or "").strip().lower() in TRUE_VALUES
-+
- 
- def _sanitize_log_value(value: object) -> str:
-     """Sanitize a user-provided value for safe inclusion in log messages."""
-```
-
-**File**: `src/mcp_memory_service/config/base.py` (modified, +2/-2)
-```diff
-@@ -31,7 +31,7 @@
- import time
- import logging
- 
--from ..compat import _sanitize_log_value
-+from ..compat import TRUE_VALUES, _sanitize_log_value
- 
- # Load environment variables from .env file if it exists
- # Search multiple locations to handle both development and installed scenarios
-@@ -217,7 +217,7 @@ def safe_get_bool_env(env_var: str, default: bool) -> bool:
- 
-     env_value_lower = env_value.lower().strip()
- 
--    if env_value_lower in ('true', '1', 'yes', 'on', 'enabled'):
-+    if env_value_lower in TRUE_VALUES:
-         return True
-     elif env_value_lower in ('false', '0', 'no', 'off', 'disabled'):
-         return False
-```
-
-**File**: `src/mcp_memory_service/config/consolidation.py` (modified, +9/-9)
-```diff
-@@ -3,15 +3,15 @@
- import logging
- 
- from .base import BASE_DIR, safe_get_int_env, safe_get_float_env, safe_get_bool_env, validate_and_create_path
--from ..compat import _sanitize_log_value
-+from ..compat import _sanitize_log_value, env_is_true
- 
- logger = logging.getLogger(__name__)
- 
- # Dream-inspired consolidation configuration
--CONSOLIDATION_ENABLED = os.getenv('MCP_CONSOLIDATION_ENABLED', 'false').lower() == 'true'
-+CONSOLIDATION_ENABLED = env_is_true(os.getenv('MCP_CONSOLIDATION_ENABLED', 'false'))
- 
- # Machine identification configuration
--INCLUDE_HOSTNAME = os.getenv('MCP_MEMORY_INCLUDE_HOSTNAME', 'false').lower() == 'true'
-+INCLUDE_HOSTNAME = env_is_true(os.getenv('MCP_MEMORY_INCLUDE_HOSTNAME', 'false'))
- 
- # Consolidation archive location
- consolidation_archive_path = None
-@@ -35,7 +35,7 @@
- # Consolidation settings with environment variable overrides
- CONSOLIDATION_CONFIG = {
-     # Decay settings
--    'decay_enabled': os.getenv('MCP_DECAY_ENABLED', 'true').lower() == 'true',
-+    'decay_enabled': env_is_true(os.getenv('MCP_DECAY_ENABLED', 'true')),
-     'retention_periods': {
-         # Base ontology types (from Phase 0 Ontology Foundation): the values
-         # _calculate_memory_relevance looks up by memory_type. Without these
-@@ -54,31 +54,31 @@
-     },
-     
-     # Association settings
--    'associations_enabled': os.getenv('MCP_ASSOCIATIONS_ENABLED', 'true').lower() == 'true',
-+    'associations_enabled': env_is_true(os.getenv('MCP_ASSOCIATIONS_ENABLED', 'true')),
-     'min_similarity': safe_get_float_env('MCP_ASSOCIATION_MIN_SIMILARITY', 0.3),
-     'max_similarity': safe_get_float_env('MCP_ASSOCIATION_MAX_SIMILARITY', 0.7),
-     'max_pairs_per_run': safe_get_int_env('MCP_ASSOCIATION_MAX_PAIRS', 1000),
-     
-     # Clustering settings
--    'clustering_enabled': os.getenv('MCP_CLUSTERING_ENABLED', 'true').lower() == 'true',
-+    'clustering_enabled': env_is_true(os.getenv('MCP_CLUSTERING_ENABLED', 'true')),
-     'min_cluster_size': safe_get_int_env('MCP_CLUSTERING_MIN_SIZE', 5),
-     # 'auto' = dbscan when scikit-learn is installed, simple otherwise. Naming
-     # 'dbscan'/'hierarchical' without scikit-learn is a hard error, not a downgrade.
-     'clustering_algorithm': os.getenv('MCP_CLUSTERING_ALGORITHM', 'auto'),  # 'auto', 'dbscan', 'hierarchical', 'simple'
-     
-     # Compression settings
--    'compression_enabled': os.getenv('MCP_COMPRESSION_ENABLED', 'true').lower() == 'true',
-+    'compression_enabled': env_is_true(os.getenv('MCP_COMPRESSION_ENABLED', 'true')),
-     'max_summary_length': safe_get_int_env('MCP_COMPRESSION_MAX_LENGTH', 500),
-     
-     # Forgetting settings
--    'forgetting_enabled': os.getenv('MCP_FORGETTING_ENABLED', 'true').lower() == 'true',
-+    'forgetting_enabled': env_is_true(os.getenv('MCP_FORGETTING_ENABLED', 'true')),
-     'relevance_threshold': safe_get_float_env('MCP_FORGETTING_RELEVANCE_THRESHOLD', 0.1),
-     'forgetting_min_age_days': safe_get_int_env('MCP_FORGETTING_MIN_AGE_DAYS', 365),
-     'archive_location': CONSOLIDATION_ARCHIVE_PATH,
- 
-     # Incremental consolidation settings
-     'batch_size': safe_get_int_env('MCP_CONSOLIDATION_BATCH_SIZE', 500),
--    'incremental_mode': os.getenv('MCP_CONSOLIDATION_INCREMENTAL', 'true').lower() == 'true',
-+    'incremental_mode': env_is_true(os.getenv('MCP_CONSOLIDATION_INCREMENTAL', 'true')),
- 
-     # Run log settings
-     'run_log_keep': safe_get_int_env('MCP_CONSOLIDATION_RUN_LOG_KEEP', 50, min_value=1),
-```
-
-**File**: `src/mcp_memory_service/config/graph.py` (modified, +8/-10)
-```diff
-@@ -2,7 +2,7 @@
+@@ -10,12 +10,14 @@
  import os
- import logging
+ import threading
+ import time
++from contextlib import nullcontext
+ from pathlib import Path
+ from typing import List, Optional, Tuple
+ import numpy as np
  
--from ..compat import _sanitize_log_value
-+from ..compat import _sanitize_log_value, env_is_true
- 
- logger = logging.getLogger(__name__)
- 
-@@ -33,19 +33,19 @@
- # Associations are already stored in memory_graph (the structured store).
- # Set to false to avoid search-result pollution and wasted embedding computation.
- # Default: true for backward compatibility.
--CONSOLIDATION_STORE_ASSOCIATIONS = os.getenv(
--    'MCP_CONSOLIDATION_STORE_ASSOCIATIONS', 'true'
--).lower() == 'true'
-+CONSOLIDATION_STORE_ASSOCIATIONS = env_is_true(
-+    os.getenv('MCP_CONSOLIDATION_STORE_ASSOCIATIONS', 'true')
-+)
- logger.info("Consolidation store associations in memories table: %s", CONSOLIDATION_STORE_ASSOCIATIONS)
- 
- # Whether consolidation supersedes the older memory of a pair that relationship
- # inference labels "contradicts" in the top confidence band, which hides it
- # from default retrieval. Review-band edges never trigger supersession.
- # Default: false until a dedicated contradiction judge is selected and validated
- # (#1460). Keyword evidence alone must not hide memories.
--CONSOLIDATION_AUTO_SUPERSEDE = os.getenv(
--    'MCP_CONSOLIDATION_AUTO_SUPERSEDE', 'false'
--).lower() == 'true'
-+CONSOLIDATION_AUTO_SUPERSEDE = env_is_true(
-+    os.getenv('MCP_CONSOLIDATION_AUTO_SUPERSEDE', 'false')
-+)
- logger.info("Consolidation auto-supersede on contradicts edges: %s", CONSOLIDATION_AUTO_SUPERSEDE)
- 
- # Whether the RelationshipInferenceEngine assigns typed edges (fixes, causes,
-@@ -55,9 +55,7 @@
- # types, not from what the two memories say: hand-checked samples from three
- # stores found 0 of 139 typed edges correct. Set MCP_TYPED_EDGES_ENABLED=true
- # to keep typed labels (the #1457 gates still apply).
--TYPED_EDGES_ENABLED = os.getenv(
--    'MCP_TYPED_EDGES_ENABLED', 'false'
--).lower() == 'true'
-+TYPED_EDGES_ENABLED = env_is_true(os.getenv('MCP_TYPED_EDGES_ENABLED', 'false'))
- logger.info("Typed edge inference enabled: %s", TYPED_EDGES_ENABLED)
- 
- # =============================================================================
-```
-
-**File**: `src/mcp_memory_service/config/transport.py` (modified, +3/-2)
-```diff
-@@ -3,6 +3,7 @@
- import logging
- 
- from .base import safe_get_bool_env, safe_get_int_env
-+from ..compat import env_is_true
+ # Offline mode is already set up: the package __init__ does it (#2242)
+ from ..compat import _sanitize_log_value
++from ..utils.onnx_session import DIRECTML_PROVIDER, run_guard
  
  logger = logging.getLogger(__name__)
  
-@@ -82,13 +83,13 @@ def reject_placeholder_api_key() -> None:
- SSL_KEY_FILE = os.getenv('MCP_SSL_KEY_FILE', None)
+@@ -107,6 +109,7 @@ class ONNXRankerModel:
+     """
  
- # mDNS Service Discovery Configuration
--MDNS_ENABLED = os.getenv('MCP_MDNS_ENABLED', 'true').lower() == 'true'
-+MDNS_ENABLED = env_is_true(os.getenv('MCP_MDNS_ENABLED', 'true'))
- MDNS_SERVICE_NAME = os.getenv('MCP_MDNS_SERVICE_NAME', 'MCP Memory Service')
- MDNS_SERVICE_TYPE = os.getenv('MCP_MDNS_SERVICE_TYPE', '_mcp-memory._tcp.local.')
- MDNS_DISCOVERY_TIMEOUT = safe_get_int_env('MCP_MDNS_DISCOVERY_TIMEOUT', 5, min_value=1, max_value=60)
+     ONNX_MODEL_FILE = "model.onnx"
++    _run_guard = nullcontext()  # Replaced when the session is created
  
- # Peer Discovery TLS Configuration
--PEER_VERIFY_SSL = os.getenv('MCP_PEER_VERIFY_SSL', 'true').lower() == 'true'
-+PEER_VERIFY_SSL = env_is_true(os.getenv('MCP_PEER_VERIFY_SSL', 'true'))
- PEER_SSL_CA_FILE = os.getenv('MCP_PEER_SSL_CA_FILE', None)
+     def __init__(self, model_name: str = "nvidia-quality-classifier-deberta", device: str = "auto", preferred_providers: Optional[list] = None):
+         """
+@@ -163,16 +166,16 @@ def _detect_providers(self, device: str) -> list:
+             # Prefer GPU providers if available
+             if 'CUDAExecutionProvider' in available_providers:
+                 preferred_providers.append('CUDAExecutionProvider')
+-            if 'DirectMLExecutionProvider' in available_providers:
+-                preferred_providers.append('DirectMLExecutionProvider')
++            if DIRECTML_PROVIDER in available_providers:
++                preferred_providers.append(DIRECTML_PROVIDER)
+             if 'CoreMLExecutionProvider' in available_providers:
+                 preferred_providers.append('CoreMLExecutionProvider')
+         elif device == "cuda" and 'CUDAExecutionProvider' in available_providers:
+             preferred_providers.append('CUDAExecutionProvider')
+         elif device == "mps" and 'CoreMLExecutionProvider' in available_providers:
+             preferred_providers.append('CoreMLExecutionProvider')
+-        elif device == "directml" and 'DirectMLExecutionProvider' in available_providers:
+-            preferred_providers.append('DirectMLExecutionProvider')
++        elif device == "directml" and DIRECTML_PROVIDER in available_providers:
++            preferred_providers.append(DIRECTML_PROVIDER)
  
- # MCP Transport (SSE / Streamable HTTP) Timeout Configuration
+         # Always include CPU as fallback
+         preferred_providers.append('CPUExecutionProvider')
+@@ -320,6 +323,7 @@ def _init_model(self):
+             sess_options=session_options,
+             providers=self._preferred_providers
+         )
++        self._run_guard = run_guard(self._model)
+ 
+         # Initialize tokenizer - try tokenizers package first (no transformers needed!)
+         tokenizer_json_path = self.MODEL_PATH / "tokenizer.json"
+@@ -416,7 +420,7 @@ def score_quality(self, query: str, memory_content: str) -> float:
+                 return 0.5
+ 
+             # Run inference
+-            outputs = self._model.run(None, self._accepted_ort_inputs(ort_inputs))
++            outputs = self._run(ort_inputs)
+             logits = outputs[0][0]  # Shape: (num_classes,)
+ 
+             # Convert logits to score based on model type
+@@ -460,6 +464,12 @@ def _record_chunk_timing(timing, input_ids, t_start: float, t_tokenized: float)
+             "run_ms": round((t_done - t_tokenized) * 1000, 1),
+         })
+ 
++    def _run(self, ort_inputs: dict) -> list:
++        """Run the model on the inputs its graph declares."""
++        feed = self._accepted_ort_inputs(ort_inputs)
++        with self._run_guard:
++            return self._model.run(None, feed)
++
+     def _accepted_ort_inputs(self, ort_inputs: dict) -> dict:
+         """Filter the feed to the inputs the loaded graph declares.
+ 
+@@ -583,7 +593,7 @@ def _score_classifier_batch(
+ 
+         ort_inputs = {"input_ids": input_ids, "attention_mask": attention_mask}
+         t_tokenized = time.perf_counter()
+-        outputs = self._model.run(None, self._accepted_ort_inputs(ort_inputs))
++        outputs = self._run(ort_inputs)
+         self._record_chunk_timing(timing, input_ids, t_start, t_tokenized)
+         logits = outputs[0]  # Shape: (batch_size, num_classes)
+ 
+@@ -643,7 +653,7 @@ def _score_cross_encoder_batch(
+             "token_type_ids": token_type_ids,
+         }
+         t_tokenized = time.perf_counter()
+-        outputs = self._model.run(None, self._accepted_ort_inputs(ort_inputs))
++        outputs = self._run(ort_inputs)
+         self._record_chunk_timing(timing, input_ids, t_start, t_tokenized)
+         logits = outputs[0]  # Shape: (batch_size, num_classes) or (batch_size,)
+ 
 ```
 
-**File**: `src/mcp_memory_service/consolidation/contradictions.py` (modified, +7/-3)
+**File**: `src/mcp_memory_service/utils/onnx_session.py` (added, +19/-0)
 ```diff
-@@ -18,11 +18,15 @@
- logger = logging.getLogger(__name__)
- 
- 
--from ..compat import _sanitize_log_value
-+from ..compat import _sanitize_log_value, env_is_true
- 
- # Configuration
--CONTRADICTION_ENABLED = os.environ.get("MCP_CONTRADICTION_DETECTION_ENABLED", "false").lower() == "true"
--CONTRADICTION_ON_STORE = os.environ.get("MCP_CONTRADICTION_ON_STORE", "false").lower() == "true"
-+CONTRADICTION_ENABLED = env_is_true(
-+    os.environ.get("MCP_CONTRADICTION_DETECTION_ENABLED", "false")
-+)
-+CONTRADICTION_ON_STORE = env_is_true(
-+    os.environ.get("MCP_CONTRADICTION_ON_STORE", "false")
-+)
- SIMILARITY_MIN = float(os.environ.get("MCP_CONTRADICTION_SIM_MIN", "0.4"))
- SIMILARITY_MAX = float(os.environ.get("MCP_CONTRADICTION_SIM_MAX", "0.75"))
- KNN_K = int(os.environ.get("MCP_CONTRADICTION_KNN_K", "10"))
-```
-
----
-
-### Incident Patch 3: `e9d2d344` (2026-12-28)
-**Commit Message**: fix(tools): report dropped content on in-place memory_update (#2431)
-
-* fix(tools): report dropped content on in-place memory_update
-
-* docs(changelog): add fragment for #2431
-
-* refactor(tools): move dropped-content handling out of handle_update_memory_metadata
-
-The handler is back at its inherited complexity of 24. Replies are unchanged.
-
-Claude-Session: https://claude.ai/code/session_01UMJ5dZe5hSnSEoqm9ELQhV
-
----------
-
-Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/2431.fixed.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+- **`memory_update` reported success when it dropped new content (#2431, Tosd0).**
-+  Without `versioned=true`, `updates.content` is not applied, but the reply was still
-+  "Successfully updated memory metadata". Sending only new content now returns an error that
-+  names `versioned=true` and writes nothing. When other fields are sent along, they are
-+  updated and the reply says that the content was not changed.
-```
-
-**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +22/-4)
-```diff
-@@ -1972,6 +1972,24 @@ def _normalize_update_fields(updates: dict) -> None:
-         updates["metadata"] = without_origin(updates["metadata"])
- 
- 
-+# Shown when memory_update receives new content without versioned=true.
-+_CONTENT_NOT_CHANGED = (
-+    "content was not changed. To change it, set versioned=true and provide updates.content."
-+)
+@@ -0,0 +1,19 @@
++"""Rules ONNX Runtime sets for using an inference session."""
++
++import threading
++from contextlib import AbstractContextManager, nullcontext
++from typing import Any
++
++DIRECTML_PROVIDER = "DmlExecutionProvider"
 +
 +
-+def _drop_versioned_only_fields(updates: dict) -> tuple[dict, str]:
-+    """Return the fields an in-place update may write, and a note if new content was dropped.
++def run_guard(session: Any) -> AbstractContextManager[Any]:
++    """Return the context manager to hold during each ``run()`` of this session.
 +
-+    content and reason apply to versioned updates only; strip them so they
-+    cannot advance updated_at or leak into custom metadata on this path.
-+    Tell the caller when new content was dropped: a plain success reads as
-+    "the correction was saved" while search keeps returning the old text.
++    Only one thread at a time may call ``run()`` on a DirectML session, so it gets a
++    lock. Other providers allow concurrent calls and get a guard that does nothing.
++    https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html
 +    """
-+    note = f" Note: {_CONTENT_NOT_CHANGED}" if updates.get("content") else ""
-+    return {k: v for k, v in updates.items() if k not in ("content", "reason")}, note
-+
-+
- async def handle_update_memory_metadata(server, arguments: dict) -> List[types.TextContent]:
-     """Handle memory metadata update requests."""
-     try:
-@@ -2090,9 +2108,9 @@ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.T
-             else:
-                 return [types.TextContent(type="text", text=f"Failed versioned update: {message}")]
- 
--        # content and reason apply to versioned updates only; strip them so they
--        # cannot advance updated_at or leak into custom metadata on this path.
--        updates = {k: v for k, v in updates.items() if k not in ("content", "reason")}
-+        updates, note = _drop_versioned_only_fields(updates)
-+        if note and not updates:
-+            return [types.TextContent(type="text", text=f"Error: {_CONTENT_NOT_CHANGED}")]
- 
-         # Call the storage method
-         success, message = await storage.update_memory_metadata(
-@@ -2106,7 +2124,7 @@ async def handle_update_memory_metadata(server, arguments: dict) -> List[types.T
-             logger.info("Successfully updated metadata for memory %s", _sanitize_log_value(content_hash))
-             return [types.TextContent(
-                 type="text",
--                text=f"Successfully updated memory metadata. {message}"
-+                text=f"Successfully updated memory metadata. {message}{note}"
-             )]
-         else:
-             logger.warning("Failed to update metadata for memory %s: %s", _sanitize_log_value(content_hash), _sanitize_log_value(message))
++    if DIRECTML_PROVIDER in session.get_providers():
++        return threading.Lock()
++    return nullcontext()
 ```
 
-**File**: `tests/test_versioned_update.py` (modified, +79/-0)
+**File**: `tests/test_onnx_custom_model.py` (modified, +3/-0)
 ```diff
-@@ -200,6 +200,85 @@ async def test_inplace_update_strips_versioned_only_fields():
-     assert received["priority"] == "urgent"
+@@ -209,6 +209,9 @@ class _StubSession:
+         def __init__(self, path, providers=None):
+             self.path = path
  
++        def get_providers(self):
++            return ["CPUExecutionProvider"]
++
+         def get_outputs(self):
+             return [_StubIO("last_hidden_state", [1, 512, 384])]
  
-+async def _stored_memory(tmp_path, content):
-+    """Real sqlite-vec storage holding one memory, plus a server that returns it."""
-+    from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
+```
+
+**File**: `tests/test_onnx_directml_provider.py` (added, +163/-0)
+```diff
+@@ -0,0 +1,163 @@
++"""DirectML is selected under its registered name, and runs one call at a time (#2589).
 +
-+    storage = SqliteVecMemoryStorage(str(tmp_path / "test.db"))
-+    await storage.initialize()
-+    server = MagicMock()
-+    server._ensure_storage_initialized = AsyncMock(return_value=storage)
++CI has no DirectML device, so only the list of installed providers and the ONNX
++Runtime session are replaced. Loading, tokenizing and threading are the real code.
++"""
 +
-+    memory = Memory(content=content, content_hash=generate_content_hash(content), tags=["old"])
-+    ok, msg = await storage.store(memory, skip_semantic_dedup=True)
-+    assert ok, f"Failed to store original: {msg}"
-+    return server, storage, await storage.get_by_hash(memory.content_hash)
++import threading
++from collections.abc import Callable
++from concurrent.futures import ThreadPoolExecutor
++from pathlib import Path
++from types import SimpleNamespace
 +
++import numpy as np
++import pytest
 +
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("extra", [{}, {"reason": "changed my mind"}])
-+async def test_content_without_versioned_is_an_error_not_a_success(tmp_path, extra):
-+    """Sending only new content without versioned=true must not report success.
++ort = pytest.importorskip("onnxruntime")
++tokenizers = pytest.importorskip("tokenizers")
 +
-+    The content is dropped on this path, so "Successfully updated" told the
-+    caller that a correction was saved while search kept returning the old text.
-+    """
-+    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
++from mcp_memory_service.embeddings.onnx_embeddings import (
++    ONNXEmbeddingModel,
++    _get_preferred_providers,
++)
++from mcp_memory_service.quality.onnx_ranker import ONNXRankerModel
 +
-+    server, storage, before = await _stored_memory(tmp_path, "The deploy window is 03:00 UTC.")
-+    result = await handle_update_memory_metadata(server, {
-+        "content_hash": before.content_hash,
-+        "updates": {"content": "The deploy window is 04:00 UTC.", **extra},
-+    })
-+
-+    assert result[0].text.startswith("Error:")
-+    assert "versioned=true" in result[0].text
-+    after = await storage.get_by_hash(before.content_hash)
-+    assert after.content == before.content
-+    assert after.updated_at == before.updated_at
-+
-+    await storage.close()
++CPU = "CPUExecutionProvider"
++DIRECTML = "DmlExecutionProvider"
 +
 +
-+@pytest.mark.asyncio
-+async def test_inplace_update_says_when_content_was_not_applied(tmp_path):
-+    """The other fields are still updated, and the reply says the content was not."""
-+    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
-+
-+    server, storage, before = await _stored_memory(tmp_path, "The runbook lives in the ops wiki.")
-+    result = await handle_update_memory_metadata(server, {
-+        "content_hash": before.content_hash,
-+        "updates": {"content": "The runbook lives in the team wiki.", "tags": ["new"]},
-+    })
-+
-+    assert "Successfully" in result[0].text
-+    assert "content was not changed" in result[0].text
-+    assert "versioned=true" in result[0].text
-+    after = await storage.get_by_hash(before.content_hash)
-+    assert after.tags == ["new"]
-+    assert after.content == before.content
-+
-+    await storage.close()
++@pytest.fixture
++def directml_installed(monkeypatch: pytest.MonkeyPatch) -> None:
++    # The name must be one ONNX Runtime knows, or these tests could repeat the bug.
++    assert DIRECTML in ort.get_all_providers()
++    monkeypatch.delenv("MCP_MEMORY_ONNX_PROVIDERS", raising=False)
++    monkeypatch.setattr(ort, "get_available_providers", lambda: [DIRECTML, CPU])
 +
 +
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("empty", [None, ""])
-+async def test_inplace_update_with_empty_content_reports_plain_success(tmp_path, empty):
-+    """Clients that fill every declared field with an empty value get no warning."""
-+    from mcp_memory_service.server.handlers.memory import handle_update_memory_metadata
-+
-+    server, storage, before = await _stored_memory(tmp_path, "Backups are kept for 30 days.")
-+    result = await handle_update_memory_metadata(server, {
-+        "content_hash": before.content_hash,
-+        "updates": {"content": empty, "tags": ["new"]},
-+    })
-+
-+    assert "Successfully" in result[0].text
-+    assert "content was not changed" not in result[0].text
-+
-+    await storage.close()
++def test_embeddings_prefer_directml(directml_installed: None) -> None:
++    assert _get_preferred_providers() == [DIRECTML, CPU]
 +
 +
- @pytest.mark.asyncio
- async def test_versioned_update_metadata_overrides_inherited(tmp_path):
-     """updates["metadata"] wins over the inherited values on the versioned path.
++@pytest.mark.parametrize(
++    ("device", "expected"),
++    [
++        ("auto", [DIRECTML, CPU]),
++        ("directml", [DIRECTML, CPU]),
++        ("cpu", [CPU]),
++        ("cuda", [CPU]),
++    ],
++)
++def test_quality_ranker_selects_directml(
++    directml_installed: None, device: str, expected: list[str]
++) -> None:
++    # Skip __init__, which needs the exported model on disk.
++    ranker = ONNXRankerModel.__new__(ONNXRankerModel)
++    assert ranker._detect_providers(device) == expected
++
++
++class MeetingSession:
++    """Session whose run() waits for a second caller, and counts how many are inside."""
++
++    def __init__(self, *args: object, providers: list[str], **kwargs: object) -> None:
++        self._providers = providers
++        self._count_lock = threading.Lock()
++        self._active = 0
++        self.most_at_once = 0
++        self.calls = 0
++        self._meeting = threading.Barrier(2)
++
++    def get_providers(self) -> list[str]:
++        return self._providers
++
++    def get_inputs(self) -> list[SimpleNamespace]:
++        names = ("input_ids", "attention_mask", "token_type_ids")
++        return [SimpleNamespace(name=name) for name in names]
++
++    def run(self, _names: None, feed: dict[str, np.ndarray]) -> list[np.ndarray]:
++        with self._count_lock:
++            self.calls += 1
++            self._active += 1
++            self.most_at_once = max(self.most_at_once, self._active)
++        try:
++            self._meeting.wait(timeout=1)
++        except threading.BrokenBarrierError:
++            pass  # Nobody else came in: the calls take turns.
++        with self._count_lock:
++            self._active -= 1
++        batch, sequence = feed["input_ids"].shape
++        return [np.zeros(self.output_shape(batch, sequence), dtype=np.float32)]
++
++    @staticmethod
++    def output_shape(batch: int, sequence: int) -> tuple[int, ...]:
++        return (batch, 3)
++
++
++class MeetingEmbeddingSession(MeetingSession):
++    def get_outputs(self) -> list[SimpleNamespace]:
++        return [SimpleNamespace(shape=["batch", "sequence", 2])]
++
++    @staticmethod
++    def output_shape(batch: int, sequence: int) -> tuple[int, ...]:
++        return (batch, sequence, 2)
++
++
++def _write_model(model_dir: Path) -> None:
++    model_dir.mkdir(parents=True)
++    (model_dir / "model.onnx").touch()
++    tokenizer = tokenizers.Tokenizer(
++        tokenizers.models.WordLevel({"[UNK]": 0, "text": 1}, "[UNK]")
++    )
++    tokenizer.save(str(model_dir / "tokenizer.json"))
++
++
++def _most_at_once(session: MeetingSession, call: Callable[[], object]) -> int:
++    with ThreadPoolExecutor(max_workers=2) as pool:
++        for done in [pool.submit(call) for _ in range(2)]:
++            done.result(timeout=30)
++    assert session.calls == 2
++    return session.most_at_once
++
++
++one_at_a_time_only_on_directml = pytest.mark.parametrize(
++    ("providers", "expected"), [([DIRECTML, CPU], 1), ([CPU], 2)]
++)
++
++
++@one_at_a_time_only_on_directml
++def test_embedding_runs(
++    tmp_path: Path,
++    monkeypatch: pytest.MonkeyPatch,
++    providers: list[str],
++    expected: int,
++) -> None:
++    _write_model(tmp_path / "onnx")
++    monkeypatch.setattr(ONNXEmbeddingModel, "DOWNLOAD_PATH", tmp_path)
++    monkeypatch.setattr(ort, "InferenceSession", MeetingEmbeddingSession)
++    model = ONNXEmbeddingModel(preferred_providers=providers)
++    assert _most_at_once(model._model, lambda: model.encode(["text"])) == expected
++
++
++@one_at_a_time_only_on_directml
++@pytest.mark.parametrize(
++    "model_name", ["nvidia-quality-classifier-deberta", "ms-marco-MiniLM-L-6-v2"]
++)
++@pytest.mark.parametrize("batch", [False, True])
++def test_quality_ranker
+```
+
+**File**: `tests/unit/test_onnx_truncation_and_regen.py` (modified, +3/-0)
+```diff
+@@ -124,6 +124,9 @@ class _StubSession:
+         def __init__(self, *_a, **_kw):
+             pass
+ 
++        def get_providers(self):
++            return ["CPUExecutionProvider"]
++
+         def get_outputs(self):
+             return [_StubIO("last_hidden_state", [1, 512, 384])]
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2480** (2026-12-28): fix(consolidation): use the central memory when no concept matches (@socaseinpoint)
-- **PR #2479** (2026-12-28): chore(pr-gate): run long test suites in parallel (@doobidoo)
-- **PR #2478** (2026-12-28): fix(config): let 1, yes and on switch settings on like true (@doobidoo)
-- **PR #2476** (2026-12-28): chore: remove settings without effect and the Gemini scoring option (@doobidoo)
-- **PR #2471** (2026-12-28): fix(server): use MCP_HTTP_HOST in run_server.py (@doobidoo)
-- **PR #2470** (2026-12-28): fix(dashboard): describe three settings as they work (@doobidoo)
+- **PR #2611** (2027-01-01): chore(release): v15.0.1 (@doobidoo)
+- **PR #2610** (2027-01-01): fix(milvus): escape memory hashes in every id lookup and delete (@doobidoo)
+- **PR #2609** (2027-01-01): fix(deps): move glob in the bridge test dependencies past four advisories (@doobidoo)
+- **PR #2607** (2027-01-01): chore(release): v15.0.0 (@doobidoo)
+- **PR #2606** (2027-01-01): fix(milvus): load existing collections when the database is opened again (@prygw)
+- **PR #2604** (2027-01-01): fix(security)!: read .env only from own locations, admin scope for harvest, store-scoped delete refusal (@doobidoo)
 
 ---
 
@@ -3537,40 +3659,31 @@ Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. logging): escape tracebacks before they reach the log
+## X. security)!: read .env only from own locations, admin scope for harvest, store-sc
 
 **RULE**:
-When implementing operations in `AUTHORSHIP.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de1cf405`: logging): escape tracebacks before they reach the log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e5196f2`: security)!: read .env only from own locations, admin scope for harvest, store-scoped delete refusal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `AUTHORSHIP.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Log-injection / ANSI-injection guard** - values that come from callers are
-  escaped with `_sanitize_log_value()` before logging, and so are tracebacks in this
-  project's own logger calls. Tests check tracebacks across `src/`; values are checked
-  only in the modules the guard test lists, against a list of variable names, so an
-  unlisted module or new name can slip through.
-- **File paths from callers** - the HTTP harvest endpoint accepts only directories
-  below `~/.claude/projects`. `memory_ingest` and `memory_harvest` accept any local
-  path and are therefore not offered over remote transports.
+Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env` (source checkout or `~/.mcp-memory/`, never the working directory), then global Claude config, then defaults. After changing `.env`, run `memory restart`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-- **Log-injection / ANSI-injection guard** - user-provided values are sanitized
-  via `_sanitize_log_value()` before logging; path inputs are validated and
-  confined to expected base directories.
+Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env`, then global Claude config, then defaults. After changing `.env`, run `memory restart`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de1cf405` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e5196f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

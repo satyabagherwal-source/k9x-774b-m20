@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T01:44:57.517Z",
+  "last_updated": "2027-01-02T02:00:25.877Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-JWJ5",
+      "id": "CD-YFIS",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JWJ5-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YFIS-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -215532,6 +215532,37 @@
       "source_repo": "yshrsmz-buildkonfig",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E8B0BD-reject-nullable-const-fields-before-gene.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-Y56G",
+      "directive_title": "!: read .env only from own locations, admin scope for harvest, store-sc",
+      "source_repo": "doobidoo/mcp-memory-service",
+      "source_commit": "33d328b3",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y56G-read-env-only-from-own-locations-admin-scope-for-harvest-store-sc.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-YCUN",
+      "directive_title": "security)!: read .env only from own locations, admin scope for harvest, store-sc",
+      "source_repo": "doobidoo-mcp-memory-service-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YCUN-security-read-env-only-from-own-locations-admin-scope-for-harvest-store-sc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-BF20C5",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BF20C5-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2027-01-02"
     }
   ]

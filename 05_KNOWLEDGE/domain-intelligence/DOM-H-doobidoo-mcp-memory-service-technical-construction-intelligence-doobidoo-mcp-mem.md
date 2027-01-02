@@ -4,24 +4,24 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "770c8f1a",
+  "source_version": "33d328b3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T15:09:44.358Z",
+  "timestamp": "2027-01-02T02:00:12.472Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `770c8f1a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T15:09:44.358Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `33d328b3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T02:00:12.472Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 85%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from doobidoo/mcp-memory-service:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T15:09:42.072Z  
+> **Harvest Timestamp**: 2027-01-02T02:00:09.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2252 stars
+- **Stars / Engagement**: 2257 stars
 
 ---
 
@@ -2829,11 +2829,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2558** (2026-12-30): **[Bug]: Recall drops the year of dates such as 2024/05/10**
-  *Symptoms*: ### Bug Description  A date written as `2024/05/10` in a recall query loses its year. The parser takes `05/10` out of it and picks the most recent May 10. `2024/` stays in the search text. The same date with hyphens works.  ### Steps to Reproduce  ```python from datetime import datetime from mcp_memory_service.utils.time_parser import extract_time_expression  for query in ("notes 2024-05-10", "notes 2024/05/10"):     text, (start, end) = extract_time_expression(query)     print(repr(query), "->", repr(text), datetime.fromtimestamp(start).date()) ```  ### Expected Behavior  Both queries search for `notes` on May 10, 2024.  ### Actual Behavior  ``` 'notes 2024-05-10' -> 'notes' 2024-05-10 'notes 2024/05/10' -> 'notes 2024/' 2026-05-10 ```  ### Storage Backend  Any, the query is parsed before it reaches the storage  ### Operating System  Linux  ### Python Version  3.12  ### MCP Memory Service Version  14.2.0, main at 0567270  ### Installation Method  Source (git clone)  ### Interface Used  Other: the Python function that recall uses  ### Additional Context  The proposed change is small: the pattern for year-first dates (`full_date` in `utils/time_parser.py`) accepts a slash as well as a hyphen, for parsing and for taking the date out of the text. #2556 has it with a test. I opened that PR before this issue, sorry about the order. If you prefer another approach, I am happy to change it.  This issue was written by an AI agent (Claude Code, claude-opus-5-6) on an account operated b
+- **Issue #2598** (2027-01-01): **[Bug]: Milvus Lite finds no memories after a restart**
+  *Symptoms*: ### Bug Description  With Milvus Lite, memories can't be read any more once the process that created the database has ended. Search returns nothing, `total_memories` is 0, and listing or searching by tag raises an error. The data is still in the file.  Milvus Lite opens an existing collection in the state `released` and refuses queries until `load_collection()` is called. A new collection is loaded when it's created, so everything works until the first restart. `storage/milvus.py` never calls `load_collection()`.  ### Steps to Reproduce  1. `pip install -e ".[milvus]"` (I got pymilvus 3.0.7 and milvus-lite 3.2.2) 2. Save this as `reopen.py`:     ```python    import asyncio    from mcp_memory_service.models.memory import Memory    from mcp_memory_service.storage.milvus import MilvusMemoryStorage    from mcp_memory_service.utils.hashing import generate_content_hash     async def main():        s = MilvusMemoryStorage(uri="./m.db", embedding_model="all-MiniLM-L6-v2")        await s.initialize()        print("memories found:", len(await s.retrieve("deploy script", 5)))        text = "The deploy script restarts the web server."        print(await s.store(Memory(content=text, content_hash=generate_content_hash(text), tags=["ops"])))        print("after storing:", len(await s.retrieve("deploy script", 5)))        await s.close()     asyncio.run(main())    ``` 3. Run it twice.  ### Expected Behavior  The second run finds the memory from the first one.  ### Actual Behavior  It finds n
 
-- **Issue #2552** (2026-12-31): **tests: test_middleware.py reloads the auth module, so later tests can fail with 401**
-  *Symptoms*: The `client` fixture in `tests/web/test_middleware.py` calls `importlib.reload()` on `web/oauth/middleware.py` before and after each test (lines 60 and 89). Each reload creates new function objects. Routes that were registered earlier still hold the old ones, so a later test that overrides `get_current_user` overrides the wrong object and gets 401.  This shows up in `tests/quality/test_rebuild_entities.py::test_http_requires_global_write_scope` when it runs after `test_middleware.py` in the same process. With `-n auto` that depends on how xdist distributes the tests, so the failure comes and goes. Two parallel runs of `tests/storage tests/web tests/quality` failed 1 and 3 tests. CI also uses `-n auto`, so it can happen there too.  **Reproduce**  ``` .venv/bin/pytest -q -p no:xdist tests/web/test_middleware.py \   "tests/quality/test_rebuild_entities.py::test_http_requires_global_write_scope" 6 failed, 19 passed ```  The second test alone passes.  **Suggested fix**  Patch the settings on the middleware module and leave out the reloads, as `tests/web/api/test_jsonrpc_endpoint.py` already does:  ```python @pytest.fixture def client(temp_storage, monkeypatch):     from mcp_memory_service.web.app import app     from mcp_memory_service.web.oauth import middleware      monkeypatch.setattr(middleware, "API_KEY", "<the key the tests send>")     monkeypatch.setattr(middleware, "OAUTH_ENABLED", False)     monkeypatch.setattr(middleware, "ALLOW_ANONYMOUS_ACCESS", False)     return TestCl
+- **Issue #2590** (2027-01-01): **[Bug]: --storage-backend rejects milvus in every CLI command**
+  *Symptoms*: ### Bug Description  `milvus` is a supported backend, and `MCP_MEMORY_STORAGE_BACKEND=milvus` works. The `--storage-backend` option of the CLI does not accept it, because the allowed names are fixed lists without `milvus`.  ### Steps to Reproduce  ``` memory server --storage-backend milvus memory launch --storage-backend milvus memory restart --storage-backend milvus memory status --storage-backend milvus ```  ### Expected Behavior  The option accepts every backend in `SUPPORTED_BACKENDS` (`config/base.py`).  ### Actual Behavior  ``` Error: Invalid value for '--storage-backend' / '-s': 'milvus' is not one of 'sqlite_vec', 'sqlite-vec', 'cloudflare', 'hybrid'. ```  `memory ingest-document` and `memory ingest-directory` have the same list. In these two and in `memory status` the option defaults to `sqlite_vec` and is always passed on, so `MCP_MEMORY_STORAGE_BACKEND` has no effect there. On a Milvus setup the ingestion commands write to the SQLite database, and there is no way to point them at Milvus. With Cloudflare or Hybrid the option has to be given every time.  ### Storage Backend  milvus  ### Additional Context  Version 14.2.0, macOS, Python 3.12. `get_storage()` in `cli/utils.py` already handles `milvus`, only the lists block it. They are in `cli/main.py`, `cli/lifecycle.py` (including a check in `restart`) and `cli/ingestion.py`. Using `SUPPORTED_BACKENDS` for all of them would keep them from drifting again. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2850,1477 +2850,785 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `959cefb1` (2026-12-31)
-**Commit Message**: fix(milvus): deduplicate every QueryIterator drain against repeated batches (#2555)
+### Incident Patch 1: `6e5196f2` (2027-01-01)
+**Commit Message**: fix(security)!: read .env only from own locations, admin scope for harvest, store-scoped delete refusal (#2604)
 
-* fix(milvus): deduplicate every QueryIterator drain against repeated batches
+* fix(api): drop the host path from the harvest 404
 
-Milvus Lite can return the last batch of a scan a second time before the
-iterator reports end-of-data. Four of the eight QueryIterator drains in the
-Milvus backends guarded against that by skipping ids they had already seen;
-three helpers in milvus.py did not: _drain_main_ids_and_created_at,
-_drain_active_hashes and _drain_access_filter. The first feeds
-_drain_stale_rows, so a repeated batch inflated _count_stale_memories and
-shifted the pages returned by _get_stale_memories.
+The detail contained the resolved project directory, so any caller allowed to harvest learned the home directory of the user running the server.
 
-Route all eight list drains (seven in milvus.py, one in milvus_graph.py)
-through a single drain_query_iterator helper in milvus_expr.py that drops
-repeated primary-key ids and always closes the iterator. Add a regression
-test whose fake iterator repeats its batch, and a changelog fragment.
+* fix(config): read .env only from the service's own locations
 
-Fixes #2548
+The first location searched was the working directory. MCP clients start the server in the project the user has open, so a .env in that project could set any variable the user had not set, including the embedding endpoint. On POSIX the two C:/REPOSITORIES entries were relative paths and had the same effect.
 
-Signed-off-by: Fourfire-lee <[REDACTED_EMAIL]>
+The search list now lives in env_files.py, shared by the config loader, the CLI and the dashboard, which used to save credentials to the working directory. A .env there that contains MCP_ or CLOUDFLARE_ settings is reported and ignored.
 
-* fix(milvus): type the drain iterator parameter with a Protocol
+* fix(api)!: require admin scope for session harvest
 
-Greptile P2: drain_query_iterator left its iterator untyped, while AGENTS.md asks for type hints on function signatures. Describe the n
+The endpoint reads the Claude Code transcripts of the user running the server. A dry run returns extracts from them, so every client with global write, and anonymous access with its default scope, could read private sessio
 
-**File**: `changelog.d/2548.fixed.md` (added, +7/-0)
+**File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+- **Milvus stale-memory counts and pages could count the last batch of a scan twice (#2548).**
-+  `storage/milvus.py` drained the `QueryIterator` with its own copy of the loop in seven helpers. Four of
-+  them deduplicated rows by `id` against the Milvus Lite double-batch bug; the three behind the stale
-+  count/listing (`_drain_main_ids_and_created_at`, `_drain_active_hashes`) and the `_access` side-collection
-+  (`_drain_access_filter`) did not. A repeated batch made `_count_stale_memories` too high and shifted the
-+  stale pages. All eight list-draining helpers in `milvus.py` and `milvus_graph.py` now go through one
-+  `drain_query_iterator` helper in `milvus_expr.py` that drops repeated `id`s and always closes the iterator.
+@@ -122,7 +122,7 @@ for automatic cleanup. Never use that tag for real data.
+ 
+ ## Configuration
+ 
+-Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env`, then global Claude config, then defaults. After changing `.env`, run `memory restart`.
++Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env` (source checkout or `~/.mcp-memory/`, never the working directory), then global Claude config, then defaults. After changing `.env`, run `memory restart`.
+ 
+ Settings that cause real incidents when wrong (values and reasons: [`storage-backends`](.claude/directives/storage-backends.md)):
+ 
 ```
 
-**File**: `src/mcp_memory_service/storage/milvus.py` (modified, +9/-121)
+**File**: `changelog.d/ghsa-55m2-3w26-6ffh.fixed.md` (added, +10/-0)
 ```diff
-@@ -105,7 +105,7 @@
-     supersede_rollback_result,
-     verdict_for_match,
- )
--from .milvus_expr import escape_expr_value
-+from .milvus_expr import drain_query_iterator, escape_expr_value
- from .read_policy import should_raise_read_error
- from .shared import (
-     _embedding_cache_get, _embedding_cache_put,
-@@ -2201,26 +2201,7 @@ def _drain_dedup_rows(self, filter_expr: str, fields: List[str]) -> List[Dict[st
-             output_fields=list(fields),
-             batch_size=self._QUERY_ITER_BATCH,
-         )
--        rows: List[Dict[str, Any]] = []
--        seen_ids: set = set()
--        try:
--            while True:
--                batch = iterator.next()
--                if not batch:
--                    break
--                for row in batch:
--                    row_id = row.get("id")
--                    if row_id is not None:
--                        if row_id in seen_ids:
--                            continue
--                        seen_ids.add(row_id)
--                    rows.append(row)
--        finally:
--            try:
--                iterator.close()
--            except Exception:  # noqa: BLE001 — teardown must not raise
--                pass
--        return rows
-+        return drain_query_iterator(iterator)
- 
-     @staticmethod
-     def _row_cosine(row: Dict[str, Any], embedding: List[float], norm_embedding: float) -> Optional[float]:
-@@ -4773,26 +4754,7 @@ def _drain_query_rows(
-             output_fields=fields,
-             batch_size=self._QUERY_ITER_BATCH,
-         )
--        rows: List[Dict[str, Any]] = []
--        seen_ids: set = set()
--        try:
--            while True:
--                batch = iterator.next()
--                if not batch:
--                    break
--                for row in batch:
--                    row_id = row.get("id")
--                    if row_id is not None:
--                        if row_id in seen_ids:
--                            continue
--                        seen_ids.add(row_id)
--                    rows.append(row)
--        finally:
--            try:
--                iterator.close()
--            except Exception:  # noqa: BLE001
--                pass
--        return rows
-+        return drain_query_iterator(iterator)
- 
-     async def _drain_rows(
-         self,
-@@ -5849,19 +5811,7 @@ def _drain_access_filter(self, filter_expr: str) -> List[Dict[str, Any]]:
-             output_fields=["id", "last_accessed"],
-             batch_size=self._QUERY_ITER_BATCH,
-         )
--        rows: List[Dict[str, Any]] = []
--        try:
--            while True:
--                batch = iterator.next()
--                if not batch:
--                    break
--                rows.extend(batch)
--        finally:
--            try:
--                iterator.close()
--            except Exception:  # noqa: BLE001
--                pass
--        return rows
-+        return drain_query_iterator(iterator)
- 
-     def _drain_main_ids_and_created_at(
-         self, filter_expr: str, include_metadata: bool = False,
-@@ -5876,19 +5826,7 @@ def _drain_main_ids_and_created_at(
-             output_fields=fields,
-             batch_size=self._QUERY_ITER_BATCH,
-         )
--        rows: List[Dict[str, Any]] = []
--        try:
--            while True:
--                batch = iterator.next()
--                if not batch:
--                    break
--                rows.extend(batch)
--        finally:
--            try:
--                iterator.close()
--            except Exception:  # noqa: BLE001
--                pass
--        return rows
-+        return drain_query_iterator(iterator)
- 
-     def _drain_active_hashes(self, threshold: float) -> List[Dict[str, Any]]:
-         """Sync helper that drains active (recently accessed) hashes from _access collection."""
-@@ -5899,19 +5837,7 @@ def _drain_active_hashes(self, threshold: float) -> List[Dict[str, Any]]:
-             output_fields=["id"],
-             batch_size=self._QUERY_ITER_BATCH,
-         )
--        rows: List[Dict[str, Any]] = []
--        try:
--            while True:
--                batch = iterator.next()
--                if not batch:
--                    break
--                rows.extend(batch)
--        finally:
--            try:
--                iterator.close()
--            except Exception:  # noqa: BLE001
--                pass
--        return rows
-+        return drain_query_iterator(iterator)
- 
-     async def get_memory_connections(self) -> Dict[str, int]:
-         """Return connection counts per memory hash from the graph collection.
-@@ -6277,7 +6203,7 @@ def _drain_graph_edges(
-         """Sync helper that drains all edges from the graph collection.
- 
-         Deduplicates by primary-key ``id`` to defend against the same Milvus
--        Lite double-batch bug handled in :meth:`_drain_query_iterator`.
-+        Lite double-batch bug handled in :func:`drain_query_iterator`.
-         """
-         assert self.client is not None
-         iterator = self.client.query_iterator(
-@@ -6286,26 +6212,7 @@ def _d
+@@ -0,0 +1,10 @@
++- **The server no longer reads a `.env` from the working directory.** MCP clients start
++  the server in the project you have open, so a `.env` in that project could change
++  this service's settings. It now reads only the `.env` of its own source checkout, the
++  directory above it, or `~/.mcp-memory/.env`. The two fixed `C:/REPOSITORIES/...`
++  locations are gone as well. **Upgrading:** if your settings are in a `.env` in the
++  directory you start the server from, move them to `~/.mcp-memory/.env` or set them in
++  the environment before you update. Otherwise the server starts with default settings:
++  without your API key, and with a new, empty database in the default location. Your
++  existing database is not touched. The server logs a warning when it ignores such a
++  file. The dashboard now saves settings to the file the server reads.
 ```
 
-**File**: `src/mcp_memory_service/storage/milvus_expr.py` (modified, +67/-2)
+**File**: `changelog.d/ghsa-m95x-77xh-pj33.fixed.md` (added, +4/-0)
 ```diff
-@@ -13,13 +13,78 @@
- # limitations under the License.
- 
- """
--Escaping for Milvus filter expressions.
-+Helpers shared by both Milvus modules: escaping for filter expressions and
-+draining a ``QueryIterator``.
- 
- Milvus takes filters as expression strings, so every caller-supplied value ends
- up interpolated into a double-quoted literal. Both Milvus modules build those
--strings, hence the shared helper rather than a copy in each (issue #244).
-+strings, hence the shared helper rather than a copy in each (issue #244). Both
-+modules also drain ``QueryIterator``s, so the drain loop lives here once as
-+well (#2548).
- """
- 
-+from typing import Any, Protocol
-+
-+
-+class QueryIteratorLike(Protocol):
-+    """What ``drain_query_iterator`` needs from a pymilvus ``QueryIterator``.
-+
-+    Described structurally so this module does not import pymilvus.
-+    """
-+
-+    # The bodies are `pass` rather than `...`: both are no-ops, but CodeQL's
-+    # py/ineffectual-statement ("Statement has no effect") flags the ellipsis
-+    # expression in a Protocol stub. The bodies stay comments plus `pass`
-+    # because a docstring is a statement of its own and would make the `pass`
-+    # unnecessary (ruff PIE790).
-+    def next(self) -> list:
-+        # Return the next batch of rows, or an empty list at the end.
-+        pass
-+
-+    def close(self) -> None:
-+        # Release the iterator on the server.
-+        pass
-+
-+
-+def drain_query_iterator(iterator: QueryIteratorLike) -> list[dict[str, Any]]:
-+    """Drain a pymilvus ``QueryIterator`` into a plain list, once per row.
-+
-+    Milvus Lite can return the last batch of a scan a second time before the
-+    iterator reports end-of-data with an empty batch. Every scan in the Milvus
-+    storage backends that collects rows into a list goes through this helper so
-+    that a repeated batch cannot be counted or paged twice: rows are
-+    de-duplicated by their primary-key ``id``, and rows without an ``id`` are
-+    kept as returned. The iterator is always closed, and a close error never
-+    masks the rows already drained.
-+
-+    Args:
-+        iterator: Object exposing ``next()`` (returning a batch or an empty
-+            falsy value at the end) and ``close()``.
-+
-+    Returns:
-+        The rows of every batch, with later duplicates of an ``id`` dropped.
-+    """
-+    rows: list[dict[str, Any]] = []
-+    seen_ids: set = set()
-+    try:
-+        while True:
-+            batch = iterator.next()
-+            if not batch:
-+                break
-+            for row in batch:
-+                row_id = row.get("id") if isinstance(row, dict) else None
-+                if row_id is not None:
-+                    if row_id in seen_ids:
-+                        continue
-+                    seen_ids.add(row_id)
-+                rows.append(row)
-+    finally:
-+        try:
-+            iterator.close()
-+        except Exception:  # noqa: BLE001, S110 — teardown must not raise
-+            pass
-+    return rows
-+
- 
- def escape_expr_value(value: str) -> str:
-     """Escape a value for interpolation into a Milvus expression string literal.
+@@ -0,0 +1,4 @@
++- **A delete in one store no longer blocks the same content in another store.** With the
++  sync event log on, storing content that another store had deleted was refused, and the
++  refusal named that delete. Only a delete made in the store you write to is refused now.
++  Sync still marks the new memory as replacing the earlier delete, so all peers agree.
 ```
 
-**File**: `src/mcp_memory_service/storage/milvus_graph.py` (modified, +2/-21)
+**File**: `changelog.d/ghsa-xw6p-4pmf-rj7m.fixed.md` (added, +8/-0)
 ```diff
-@@ -46,7 +46,7 @@
-     MilvusClient = None  # type: ignore
-     DataType = None  # type: ignore
- 
--from .milvus_expr import escape_expr_value
-+from .milvus_expr import drain_query_iterator, escape_expr_value
- from .shared import _safe_json_loads
- from ..compat import _sanitize_log_value
- from ..models.ontology import is_symmetric_relationship, validate_relationship
-@@ -498,26 +498,7 @@ def _drain_query_rows(
-             output_fields=fields,
-             batch_size=1000,
-         )
--        rows: List[Dict[str, Any]] = []
--        seen_ids: Set[str] = set()
--        try:
--            while True:
--                batch = iterator.next()
--                if not batch:
--                    break
--                for row in batch:
--                    row_id = row.get("id")
--                    if row_id is not None:
--                        if row_id in seen_ids:
--                            continue
--                        seen_ids.add(row_id)
--                    rows.append(row)
--        finally:
--            try:
--                iterator.close()
--            except Exception:  # noqa: BLE001
--                pass
--        return rows
-+        return drain_query_iterator(iterator)
- 
-     async def _drain_edges(
-         self,
+@@ -0,0 +1,8 @@
++- **Session harvest over HTTP now requires the `admin` scope.** It reads the Claude Code
++  transcripts of the user running the server, and any client with `write` could request
++  them. **Upgrading:** the `MCP_API_KEY` keeps working. Harvest hooks that use a key or
++  token limited to `write`, or no key at all, get HTTP 403 and need the `MCP_API_KEY`. The
++  `memory_harvest` MCP tool is unchanged.
++- **`POST /api/harvest` no longer returns the server's directory path.** A request for a
++  project that does not exist answered with the absolute path, which includes the home
++  directory of the user running the server.
 ```
 
-**File**: `tests/storage/test_milvus_drain_duplicate_guard.py` (added, +130/-0)
+**File**: `claude-hooks/CONFIGURATION.md` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,130 @@
-+"""Every Milvus QueryIterator drain must drop a repeated batch (#2548).
+@@ -68,8 +68,9 @@ falling back to `"default"`, so a typo cannot write private captures into
+ the shared store.
+ 
+ Optional session harvest uses `writeStore` too. It reads transcripts on the
+-server, so even a dry run requires global `write`. A key with only
+-`write:<store>` cannot run a harvest. For a non-default store the hook
++server, so even a dry run requires the `admin` scope. The `MCP_API_KEY` has it.
++Keys and tokens limited to `write`, and anonymous access with its default scope,
++get HTTP 403. For a non-default store the hook
+ checks `GET /api/harvest/capabilities` first. If the server does not confirm
+ support, the hook warns and skips the harvest. It never retries in `default`.
+ 
+```
+
+**File**: `claude-hooks/README-SESSION-HARVEST.md` (modified, +3/-0)
+```diff
+@@ -94,6 +94,9 @@ for how to register multiple SessionEnd hooks alongside the existing
+ 4. `MCP_API_KEY` environment variable
+ 5. No `Authorization` header
+ 
++The key needs the `admin` scope, which the `MCP_API_KEY` has. The server answers
++HTTP 403 to anything less, including anonymous access with its default scope.
 +
-+Milvus Lite can return the last batch of a scan a second time before the
-+iterator reports end-of-data. The drain helpers in ``milvus.py`` and
-+``milvus_graph.py`` all read through ``drain_query_iterator`` so the stale
-+count, the stale listing, the access side-collection reads, the graph edge
-+scans and the paged dedup window cannot count or page a row twice.
-+
-+No Milvus server: the storage objects are built with ``__new__`` and the
-+client returns a fake iterator that repeats its batch.
-+"""
-+
-+import asyncio
-+import time
-+
-+import pytest
-+from mcp_memory_service.storage.milvus import MilvusMemoryStorage
-+from mcp_memory_service.storage.milvus_graph import MilvusGraphStorage
-+
-+
-+class _RepeatingIterator:
-+    """Returns the same batch twice, then an empty batch."""
-+
-+    def __init__(self, batch):
-+        self.batches = [list(batch), list(batch), []]
-+        self.closed = False
-+
-+    def next(self):
-+        return self.batches.pop(0)
-+
-+    def close(self):
-+        self.closed = True
-+
-+
-+class _FakeClient:
-+    """Hands every ``query_iterator`` call a fresh fake iterator.
-+
-+    ``batches`` maps a collection name to the batch it returns; a plain list
-+    is used for every collection.
-+    """
-+
-+    def __init__(self, batches):
-+        self.batches = batches
-+        self.iterators = []
-+        self.calls = []
-+
-+    def query_iterator(self, **kwargs):
-+        self.calls.append(kwargs)
-+        batch = self.batches
-+        if isinstance(self.batches, dict):
-+            batch = self.batches[kwargs["collection_name"]]
-+        iterator = _RepeatingIterator(batch)
-+        self.iterators.append(iterator)
-+        return iterator
-+
-+
-+def _storage(batch) -> MilvusMemoryStorage:
-+    storage = MilvusMemoryStorage.__new__(MilvusMemoryStorage)
-+    storage._write_lock = asyncio.Lock()
-+    storage.collection_name = "unit"
-+    storage._access_collection = "unit_access"
-+    storage._has_access_collection = True
-+    storage.client = _FakeClient(batch)
-+    return storage
-+
-+
-+def _graph_storage(batch) -> MilvusGraphStorage:
-+    storage = MilvusGraphStorage.__new__(MilvusGraphStorage)
-+    storage._lock = asyncio.Lock()
-+    storage.collection_name = "unit_graph"
-+    storage.client = _FakeClient(batch)
-+    return storage
-+
-+
-+def test_drain_query_iterator_keeps_rows_but_drops_repeats_and_closes():
-+    from mcp_memory_service.storage.milvus_expr import drain_query_iterator
-+
-+    iterator = _RepeatingIterator([{"id": "a", "v": 1}])
-+    rows = drain_query_iterator(iterator)
-+    assert rows == [{"id": "a", "v": 1}]
-+    assert iterator.closed is True
-+
-+
-+@pytest.mark.asyncio
-+async def test_drain_stale_rows_count_and_listing_do_not_repeat_a_batch():
-+    """The stale count and the stale listing share one deduplicated scan."""
-+    created_at = time.time() - 30 * 86400
-+    storage = _storage({
-+        "unit": [{"id": "old", "created_at": created_at, "metadata": "{}"}],
-+        "unit_access": [],
-+    })
-+    stale_days = 10
-+
-+    count = await storage._count_stale_memories("", stale_days)
-+    stale_rows = await storage._drain_stale_rows("", stale_days, False)
-+
-+    assert count == 1
-+    assert [row["id"] for row in stale_rows] == ["old"]
-+    assert all(it.closed for it in storage.client.iterators)
-+
-+
-+def test_access_and_main_drains_keep_one_copy_of_a_repeated_row():
-+    storage = _storage([{"id": "h1", "created_at": 1, "last_accessed": 2}])
-+
-+    assert [r["id"] for r in storage._drain_access_filter("")] == ["h1"]
-+    assert [r["id"] for r in storage._drain_access_records(["h1"])] == ["h1"]
-+    assert [r["id"] for r in storage._drain_main_ids_and_created_at("")] == ["h1"]
-+    assert [r["id"] for r in storage._drain_active_hashes(0.0)] == ["h1"]
-+    assert all(it.closed for it in storage.client.iterators)
-+
-+
-+def test_drain_helpers_close_the_iterator_even_when_batch_is_empty():
-+    storage = _storage([])
-+
-+    assert storage._drain_main_ids_and_created_at("") == []
-+    assert storage.client.iterators[0].closed is True
-+
-+
-+def test_drain_query_rows_requests_id_and_deduplicates():
-+    storage = _storage([{"id": "x"}])
-+    rows = storage._drain_query_rows("", ["created_at"])
-+    assert rows == [{"id": "x"}]
-+    assert "id" in storage.client.calls[0]["output_fields"]
-+
-+
-+def test_graph_drain_query_rows_keeps_one_copy_of_a_repeated_row():
-+    graph = _graph_storage([{"id": "e1", "source_hash": "a"}])
-+    rows = graph._drain_query_rows("", ["source_hash"])
-+    assert rows == [{"id": "e1", "source_hash": "a"}]
-+    assert graph.client.iterators[0].closed is True
+ ## Example output
+ 
+ First run:
+```
+
+**File**: `docs/adr/0012-resolver-delete-vs-update.md` (modified, +5/-1)
+```diff
+@@ -62,7 +62,11 @@ For delete-vs-update of the same hash:
+     create event, and the `(False, message)` message is a `RecreateRefused` (`storage/base.py`)
+     naming the delete's `event_id` and `[hlc_physical, hlc_logical, agent_id]`. The refusal is
+     keyed to `sync_events`, like the stamp itself: with the event log off there is no delete on
+-    record and the write proceeds as before.
++    record and the write proceeds as before. Only a delete made in the store being written
++    to refuses: `content_hash` is unique across stores, and naming another store's delete
++    would disclose what that store held. New delete events record their `store`. Older ones,
++    and those of a bootstrap baseline, are attributed to the create before them or to the
++    tombstone row; if neither exists, they refuse nobody.
+   - `True` — purge and stamp, as `None` does, but said explicitly.
+ 
+   `MemoryService.store_memory()` — the one external entry point behind REST, the MCP
+```
+
+**File**: `docs/cloudflare-setup.md` (modified, +2/-1)
+```diff
+@@ -164,7 +164,8 @@ export CLOUDFLARE_BASE_DELAY="1.0"  # Retry delay in seconds
+ 
+ ### Configuration File Example
+ 
+-Create a `.env` file in your project root:
++Create `~/.mcp-memory/.env`, or a `.env` in the project root if you run from a source
++checkout. A `.env` in any other directory you start the server from is not read:
+ 
+ ```env
+ # Cloudflare Backend Configuration
 ```
 
 ---
 
-### Incident Patch 2: `07cbe29b` (2026-12-31)
-**Commit Message**: fix(pre-pr): prove the inline gate checks with examples and look only at added lines (#2567)
+### Incident Patch 2: `601d578a` (2027-01-01)
+**Commit Message**: fix(deps): move glob in the bridge test dependencies past four advisories (#2609)
 
-* fix(pre-pr): prove checks 5, 6 and 6.5 with examples and drop check 7
+Both JavaScript test projects pinned glob to 14.x through an override, so Dependabot could not propose the fixed version. Raise the override to ^15.0.14 and relock, which resolves to 15.0.21 and clears GHSA-w4g8-mp59-hhc3, GHSA-ph72-6qx5-m2gq, GHSA-c2rc-mfgr-7g6v and GHSA-hp5p-9wvv-f553. glob 15 needs minimatch ^11.0.33, so that override moves as well. Dev-only dependency of mocha; nothing ships in the package.
 
-Checks 5, 6 and 6.5 were line greps over whole files. They blocked pull
-requests for findings the change did not add, and missed multi-line logger
-calls, f'...' strings and some print() lines. Check 7 could not fail: without
-a docstring its grep fallback produced "0\n0", and the broken comparison
-counted as a pass.
-
-One script now parses the staged files and reports only findings with a line
-added since origin/main. Every rule has good and bad examples in its test.
-Check 7 is removed.
-
-* fix(pre-pr): close gaps found in review of the added-lines checks
-
-Catch pprint and attribute calls such as console.print() in src/, accept files
-with a byte order mark, and use exit 3 for a missing base: Python itself exits
-with 2 when it cannot open a script, which the gate read as skipped. Correct
-the comments and docs that still described the whole-file scan.
-
-* docs(pre-pr): say exactly which checks read only the index
-
-* fix(pre-pr): check the staged lines when there is no merge base
-
-Without a merge base with origin/main, check
-
-**File**: `.claude/directives/pr-workflow.md` (modified, +17/-14)
+**File**: `changelog.d/2609.internal.md` (added, +1/-0)
 ```diff
-@@ -22,28 +22,27 @@ bash scripts/pr/pre_pr_check.sh
- Open the PR through the forge web UI or its REST API. `pre_pr_check.sh` prints a
- ready-made `gh pr create` line at the end if the GitHub CLI is configured.
- 
--### Two traps in pre_pr_check.sh that cost real time
--
--- **It reads the index only.** Run it *staged* and *before* committing. Running it after
--  a commit checks an empty index and passes vacuously.
--- **Checks 5 and 6.5 scan the whole staged file, not your diff.** Touching one line in an
--  old file inherits every pre-existing finding in that file, and both checks block.
--  Budget for it. Check 5 wants `# inline import` as a *trailing* comment on the import
--  line — a block comment above it does not satisfy the check.
-+### Traps in pre_pr_check.sh that cost real time
-+
-+- **It needs staged files.** Run it *staged* and *before* committing. With an empty index
-+  it stops with exit 2. The quality gate (check 2) and the path-case check (6.10) read
-+  only what is staged, so they miss work you already committed.
-+- **Check 5 wants `# inline import` as a trailing comment** on the import line. A block
-+  comment above it does not satisfy the check. Checks 5, 6 and 6.5 count only findings
-+  with a line added since `origin/main`, committed or staged. Old ones in a touched file
-+  do not block, but code you move or indent counts as added.
- - A `PASS` summary can hide `SKIP`ped checks that were never evaluated (missing optional
-   tooling). Read the per-check lines, not just the total.
- 
- ### What pre_pr_check.sh covers
- 
- 1. `quality_gate.sh --staged --with-pyscn` — Radon budget, security scan, PEP 8
- 2. Test suite
--3. Import ordering
--4. Debug-code detection (stray prints, breakpoints)
--5. Inline-import markers
--6. Docstring coverage
--7. Log-injection check — user-provided values in f-string `logger.*` calls must be
-+3. Inline imports — an added `import x` inside a function needs `# inline import`
-+4. Debug code — added `breakpoint()`, `pdb` imports, and `print()` or `pprint()` in `src/`
-+5. Log-injection check — values in added f-string `logger.*` calls must be
-    wrapped with `_sanitize_log_value()`
--8. Line length — Python lines added since `origin/main` stay within 88 characters
-+6. Line length — Python lines added since `origin/main` stay within 88 characters
- 
- Blocking conditions: any security finding, or a health score below 50.
- 
-@@ -194,6 +193,10 @@ against what will actually land — every release commit rewrites the same lines
-   (check 6.9 of `pre_pr_check.sh`, and `links.yml` on every PR, docs-only ones included). External links
-   are checked only weekly by the same workflow; there, only 404, 410 and connection
-   failures count, and archived documents and the frozen Codeberg archive are skipped.
-+- **Added Python code**: `scripts/ci/check_added_python.py` runs checks 5, 6 and 6.5 of
-+  `pre_pr_check.sh` (not in CI). It does not report `from x import y` inside a function,
-+  which this code uses to defer imports. `tests/ci/test_check_added_python.py` holds good
-+  and bad examples for every rule: add both before you add or change one.
- - **Line length**: `scripts/ci/check_line_length.py` reports added Python lines over 88
-   characters (check 6.13 of `pre_pr_check.sh`, not in CI). Older long lines, moved ones
-   and lines ending in `# noqa: E501` do not count.
+@@ -0,0 +1 @@
++- **`glob` in the bridge test dependencies is past four advisories (#2609).** Both JavaScript test projects held it below 15 through an override, so Dependabot could not update it. Only `mocha` uses it; nothing ships in the package.
 ```
 
-**File**: `scripts/ci/check_added_python.py` (added, +148/-0)
+**File**: `tests/bridge/package-lock.json` (modified, +17/-42)
 ```diff
-@@ -0,0 +1,148 @@
-+#!/usr/bin/env python3
-+"""Look for inline imports, debug code and raw log values in added Python lines.
-+
-+A finding counts only if one of its lines was added since the merge base with
-+origin/main, committed or staged. Older findings in a touched file do not block.
-+Without a merge base, the lines staged on top of HEAD count.
-+The syntax tree decides, so code inside strings is ignored and a call may span
-+lines. The allowing comments are searched as plain text on the finding's lines.
-+
-+Rules:
-+  imports  "import x" inside a function. "# inline import" on its line allows it.
-+           "from x import y" is left alone: it is how this code defers imports.
-+  debug    breakpoint(), an import of pdb, and in src/ also print() and pprint().
-+           "# debug" on a line of the call or import allows it.
-+  logging  logger.debug() to logger.critical() with an f-string among the
-+           positional arguments, when a value in it is not wrapped in
-+           _sanitize_log_value(). The sanitizer has to be the outermost call
-+           inside the braces; a slice of its result is fine.
-+
-+claude-hooks/ is not checked. Runs as checks 5, 6 and 6.5 of
-+scripts/pr/pre_pr_check.sh. Standard library only.
-+
-+Usage: check_added_python.py imports|debug|logging
-+Exit codes: 0 nothing found, 1 findings or wrong usage.
-+"""
-+
-+from __future__ import annotations
-+
-+import ast
-+import subprocess
-+import sys
-+from collections import defaultdict
-+from collections.abc import Callable, Iterator
-+
-+from check_line_length import changed_lines, staged_diff
-+
-+LOG_METHODS = {"debug", "info", "warning", "error", "critical"}
-+SANITIZER = "_sanitize_log_value"
-+
-+
-+def inline_imports(tree: ast.Module, path: str) -> Iterator[ast.stmt]:
-+    """Yield the "import x" statements inside functions."""
-+    for function in ast.walk(tree):
-+        if isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)):
-+            yield from (n for n in ast.walk(function) if isinstance(n, ast.Import))
-+
-+
-+def _called_name(call: ast.Call) -> str:
-+    """Return the last part of the called name: "c" for a.b.c()."""
-+    return ast.unparse(call.func).split(".")[-1]
-+
-+
-+def _is_debug(node: ast.AST, calls: set[str]) -> bool:
-+    """Return whether the node calls one of the names or imports pdb."""
-+    if isinstance(node, ast.Call):
-+        return _called_name(node) in calls
-+    if isinstance(node, ast.Import):
-+        return any(alias.name == "pdb" for alias in node.names)
-+    return isinstance(node, ast.ImportFrom) and node.module == "pdb"
-+
-+
-+def debug_code(tree: ast.Module, path: str) -> Iterator[ast.AST]:
-+    """Yield debugger calls and imports, and in the library also prints."""
-+    calls = {"breakpoint"}
-+    if path.startswith("src/"):
-+        calls |= {"print", "pprint"}
-+    yield from (node for node in ast.walk(tree) if _is_debug(node, calls))
-+
-+
-+def _is_sanitized(node: ast.AST) -> bool:
-+    """Return whether the node is a sanitizer call, or a slice of one."""
-+    while isinstance(node, ast.Subscript):
-+        node = node.value
-+    return isinstance(node, ast.Call) and _called_name(node) == SANITIZER
-+
-+
-+def _has_raw_value(node: ast.AST) -> bool:
-+    """Return whether an f-string in the node holds an unwrapped value."""
-+    if _is_sanitized(node):
-+        return False
-+    if isinstance(node, ast.FormattedValue):
-+        return not _is_sanitized(node.value)
-+    return any(_has_raw_value(child) for child in ast.iter_child_nodes(node))
-+
-+
-+def raw_log_values(tree: ast.Module, path: str) -> Iterator[ast.Call]:
-+    """Yield logger calls that put an unwrapped value into an f-string."""
-+    for node in ast.walk(tree):
-+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-+                and node.func.attr in LOG_METHODS
-+                and ast.unparse(node.func.value).endswith("logger")
-+                and any(_has_raw_value(arg) for arg in node.args)):
-+            yield node
-+
-+
-+Rule = Callable[[ast.Module, str], Iterator[ast.AST]]
-+# Rule name: (function, comment that allows a finding or None).
-+RULES: dict[str, tuple[Rule, str | None]] = {
-+    "imports": (inline_imports, "# inline import"),
-+    "debug": (debug_code, "# debug"),
-+    "logging": (raw_log_values, None),
-+}
-+
-+
-+def findings(rule: str, path: str, source: bytes, added: set[int]) -> list[str]:
-+    """Return "path:line: code" for every finding that has an added line."""
-+    find, marker = RULES[rule]
-+    try:
-+        tree = ast.parse(source)
-+    except SyntaxError as error:
-+        return [f"{path}:{error.lineno}: does not parse"]
-+    lines = source.decode("utf-8", errors="replace").split("\n")
-+    found = {}  # by line: a nested function is walked twice
-+    for node in find(tree, path):
-+        text = "\n".join(lines[node.lineno - 1:node.end_lineno])
-+        if added.isdisjoint(range(node.lineno, node.end_lineno + 1)):
-+            continue
-+        if marker is None or marker not in text:
-+      
+@@ -14,9 +14,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.14",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+-      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
++      "version": "1.1.15",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
++      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -418,18 +418,17 @@
+       }
+     },
+     "node_modules/glob": {
+-      "version": "14.0.7",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.7.tgz",
+-      "integrity": "sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==",
++      "version": "15.0.21",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-15.0.21.tgz",
++      "integrity": "sha512-UMX6Kc86y1UWPutrMn4XqfqDsCQMwvZN58FhO9SKYQ4F4Ygj/u6E66XkbGSc2Fgkk8ePiGGqcxHSUhA8GBJceQ==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "minimatch": "^11.0.5",
+-        "minipass": "^7.1.3",
+-        "path-scurry": "^3.0.0"
++        "minimatch": "^11.0.33",
++        "path-scurry": "^4.1.8"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+@@ -610,24 +609,14 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
+-    "node_modules/lru-cache": {
+-      "version": "11.5.3",
+-      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz",
+-      "integrity": "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": "20 || >=22"
+-      }
+-    },
+     "node_modules/minimatch": {
+-      "version": "11.0.31",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
+-      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
++      "version": "11.0.33",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.33.tgz",
++      "integrity": "sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.14",
++        "@isaacs/nonrecursive-glob-match": "^1.1.15",
+         "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+@@ -637,16 +626,6 @@
+         "url": "https://github.com/sponsors/isaacs"
+       }
+     },
+-    "node_modules/minipass": {
+-      "version": "7.1.3",
+-      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+-      "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=16 || 14 >=14.17"
+-      }
+-    },
+     "node_modules/mocha": {
+       "version": "10.8.2",
+       "resolved": "https://registry.npmjs.org/mocha/-/mocha-10.8.2.tgz",
+@@ -757,17 +736,13 @@
+       }
+     },
+     "node_modules/path-scurry": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz",
+-      "integrity": "sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==",
++      "version": "4.1.8",
++      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz",
++      "integrity": "sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "lru-cache": "^11.0.0",
+-        "minipass": "^7.1.2"
+-      },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
 ```
 
-**File**: `scripts/ci/check_line_length.py` (modified, +6/-3)
+**File**: `tests/bridge/package.json` (modified, +2/-2)
 ```diff
-@@ -67,10 +67,13 @@ def long_lines(diff: str) -> list[str]:
-     return found
+@@ -13,8 +13,8 @@
+   },
+   "overrides": {
+     "brace-expansion": "^5.0.12",
+-    "glob": "^14.0.7",
+-    "minimatch": "^11.0.8",
++    "glob": "^15.0.14",
++    "minimatch": "^11.0.33",
+     "serialize-javascript": "^7.0.3"
+   },
+   "keywords": ["mcp", "bridge", "testing"],
+```
+
+**File**: `tests/integration/package-lock.json` (modified, +17/-42)
+```diff
+@@ -14,9 +14,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.14",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+-      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
++      "version": "1.1.15",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
++      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -418,18 +418,17 @@
+       }
+     },
+     "node_modules/glob": {
+-      "version": "14.0.7",
+-      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.7.tgz",
+-      "integrity": "sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==",
++      "version": "15.0.21",
++      "resolved": "https://registry.npmjs.org/glob/-/glob-15.0.21.tgz",
++      "integrity": "sha512-UMX6Kc86y1UWPutrMn4XqfqDsCQMwvZN58FhO9SKYQ4F4Ygj/u6E66XkbGSc2Fgkk8ePiGGqcxHSUhA8GBJceQ==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "minimatch": "^11.0.5",
+-        "minipass": "^7.1.3",
+-        "path-scurry": "^3.0.0"
++        "minimatch": "^11.0.33",
++        "path-scurry": "^4.1.8"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+@@ -610,24 +609,14 @@
+         "url": "https://github.com/sponsors/sindresorhus"
+       }
+     },
+-    "node_modules/lru-cache": {
+-      "version": "11.5.3",
+-      "resolved": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.3.tgz",
+-      "integrity": "sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": "20 || >=22"
+-      }
+-    },
+     "node_modules/minimatch": {
+-      "version": "11.0.31",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.31.tgz",
+-      "integrity": "sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==",
++      "version": "11.0.33",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.33.tgz",
++      "integrity": "sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.1.14",
++        "@isaacs/nonrecursive-glob-match": "^1.1.15",
+         "brace-expansion": "^5.1.6"
+       },
+       "engines": {
+@@ -637,16 +626,6 @@
+         "url": "https://github.com/sponsors/isaacs"
+       }
+     },
+-    "node_modules/minipass": {
+-      "version": "7.1.3",
+-      "resolved": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+-      "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+-      "dev": true,
+-      "license": "BlueOak-1.0.0",
+-      "engines": {
+-        "node": ">=16 || 14 >=14.17"
+-      }
+-    },
+     "node_modules/mocha": {
+       "version": "10.8.2",
+       "resolved": "https://registry.npmjs.org/mocha/-/mocha-10.8.2.tgz",
+@@ -757,17 +736,13 @@
+       }
+     },
+     "node_modules/path-scurry": {
+-      "version": "3.0.0",
+-      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.0.tgz",
+-      "integrity": "sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==",
++      "version": "4.1.8",
++      "resolved": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz",
++      "integrity": "sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+-      "dependencies": {
+-        "lru-cache": "^11.0.0",
+-        "minipass": "^7.1.2"
+-      },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+```
+
+**File**: `tests/integration/package.json` (modified, +2/-2)
+```diff
+@@ -13,8 +13,8 @@
+   },
+   "overrides": {
+     "brace-expansion": "^5.0.12",
+-    "glob": "^14.0.7",
+-    "minimatch": "^11.0.8",
++    "glob": "^15.0.14",
++    "minimatch": "^11.0.33",
+     "serialize-javascript": "^7.0.3"
+   },
+   "keywords": ["mcp", "bridge", "integration", "testing"],
+```
+
+---
+
+### Incident Patch 3: `1c533d73` (2027-01-01)
+**Commit Message**: fix: use ONNX Runtime's registered name for DirectML (#2595)
+
+ONNX Runtime registers DirectML as DmlExecutionProvider. Embeddings and the
+quality ranker looked for DirectMLExecutionProvider, so DirectML was never
+selected and inference stayed on the CPU.
+
+Only one thread at a time may run a DirectML session, so those runs now hold a
+lock. Other providers still run in parallel.
+
+Refs #2589
+
+Co-authored-by: pranavamittaldev <[REDACTED_EMAIL]>
+Co-authored-by: doobidoo-merge-train[bot] <354003843+doobidoo-merge-train[bot]@users.noreply.github.com>
+
+**File**: `changelog.d/2589.fixed.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++- **DirectML was never used for ONNX embeddings or quality scoring (#2589, pranavamittaldev).**
++  Both looked for a provider called `DirectMLExecutionProvider`, but ONNX Runtime registers it
++  as `DmlExecutionProvider`. With `onnxruntime-directml` installed, everything still ran on the
++  CPU without a warning, even with `MCP_QUALITY_LOCAL_DEVICE=directml`. Both now use the
++  registered name.
++  ONNX Runtime allows only one thread at a time to run a DirectML session, so those runs now
++  take turns. Other providers still run in parallel.
+```
+
+**File**: `src/mcp_memory_service/embeddings/onnx_embeddings.py` (modified, +7/-2)
+```diff
+@@ -10,12 +10,14 @@
+ import os
+ import re
+ import tarfile
++from contextlib import nullcontext
+ from pathlib import Path
+ from typing import List, Optional, Union
  
+ import numpy as np
  
--def staged_diff() -> str | None:
--    """Diff of the index against the merge base, or None without origin/main."""
-+def staged_diff(fallback: str | None = None) -> str | None:
-+    """Diff of the index against the merge base with origin/main.
+ from ..compat import _sanitize_log_value
++from ..utils.onnx_session import DIRECTML_PROVIDER, run_guard
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -65,6 +67,7 @@ class ONNXEmbeddingModel:
+     """
+     
+     MODEL_NAME = "all-MiniLM-L6-v2"
++    _run_guard = nullcontext()  # Replaced when the session is created
+     DOWNLOAD_PATH = Path.home() / ".cache" / "mcp_memory" / "onnx_models" / MODEL_NAME
+     EXTRACTED_FOLDER_NAME = "onnx"
+     ARCHIVE_FILENAME = "onnx.tar.gz"
+@@ -359,6 +362,7 @@ def _init_model(self):
+             str(model_path),
+             providers=self._preferred_providers
+         )
++        self._run_guard = run_guard(self._model)
+         
+         # Initialize tokenizer. Many Hugging Face Hub repos (e.g.
+         # intfloat/multilingual-e5-small) ship tokenizer.json with
+@@ -427,7 +431,8 @@ def encode(self, texts: Union[str, List[str]], convert_to_numpy: bool = True) ->
+         
+         session = self._model
+         try:
+-            outputs = session.run(None, ort_inputs)
++            with self._run_guard:
++                outputs = session.run(None, ort_inputs)
+         except Exception as exc:
+             if "CoreMLExecutionProvider" not in session.get_providers():
+                 raise
+@@ -481,7 +486,7 @@ def _get_preferred_providers() -> list[str]:
+         provider
+         for provider in (
+             "CUDAExecutionProvider",
+-            "DirectMLExecutionProvider",
++            DIRECTML_PROVIDER,
+             "CoreMLExecutionProvider",
+         )
+         if provider in available
+```
+
+**File**: `src/mcp_memory_service/quality/onnx_ranker.py` (modified, +17/-7)
+```diff
+@@ -10,12 +10,14 @@
+ import os
+ import threading
+ import time
++from contextlib import nullcontext
+ from pathlib import Path
+ from typing import List, Optional, Tuple
+ import numpy as np
+ 
+ # Offline mode is already set up: the package __init__ does it (#2242)
+ from ..compat import _sanitize_log_value
++from ..utils.onnx_session import DIRECTML_PROVIDER, run_guard
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -107,6 +109,7 @@ class ONNXRankerModel:
+     """
+ 
+     ONNX_MODEL_FILE = "model.onnx"
++    _run_guard = nullcontext()  # Replaced when the session is created
+ 
+     def __init__(self, model_name: str = "nvidia-quality-classifier-deberta", device: str = "auto", preferred_providers: Optional[list] = None):
+         """
+@@ -163,16 +166,16 @@ def _detect_providers(self, device: str) -> list:
+             # Prefer GPU providers if available
+             if 'CUDAExecutionProvider' in available_providers:
+                 preferred_providers.append('CUDAExecutionProvider')
+-            if 'DirectMLExecutionProvider' in available_providers:
+-                preferred_providers.append('DirectMLExecutionProvider')
++            if DIRECTML_PROVIDER in available_providers:
++                preferred_providers.append(DIRECTML_PROVIDER)
+             if 'CoreMLExecutionProvider' in available_providers:
+                 preferred_providers.append('CoreMLExecutionProvider')
+         elif device == "cuda" and 'CUDAExecutionProvider' in available_providers:
+             preferred_providers.append('CUDAExecutionProvider')
+         elif device == "mps" and 'CoreMLExecutionProvider' in available_providers:
+             preferred_providers.append('CoreMLExecutionProvider')
+-        elif device == "directml" and 'DirectMLExecutionProvider' in available_providers:
+-            preferred_providers.append('DirectMLExecutionProvider')
++        elif device == "directml" and DIRECTML_PROVIDER in available_providers:
++            preferred_providers.append(DIRECTML_PROVIDER)
+ 
+         # Always include CPU as fallback
+         preferred_providers.append('CPUExecutionProvider')
+@@ -320,6 +323,7 @@ def _init_model(self):
+             sess_options=session_options,
+             providers=self._preferred_providers
+         )
++        self._run_guard = run_guard(self._model)
+ 
+         # Initialize tokenizer - try tokenizers package first (no transformers needed!)
+         tokenizer_json_path = self.MODEL_PATH / "tokenizer.json"
+@@ -416,7 +420,7 @@ def score_quality(self, query: str, memory_content: str) -> float:
+                 return 0.5
+ 
+             # Run inference
+-            outputs = self._model.run(None, self._accepted_ort_inputs(ort_inputs))
++            outputs = self._run(ort_inputs)
+             logits = outputs[0][0]  # Shape: (num_classes,)
+ 
+             # Convert logits to score based on model type
+@@ -460,6 +464,12 @@ def _record_chunk_timing(timing, input_ids, t_start: float, t_tokenized: float)
+             "run_ms": round((t_done - t_tokenized) * 1000, 1),
+         })
+ 
++    def _run(self, ort_inputs: dict) -> list:
++        """Run the model on the inputs its graph declares."""
++        feed = self._accepted_ort_inputs(ort_inputs)
++        with self._run_guard:
++            return self._model.run(None, feed)
 +
-+    Without a merge base, compare with the fallback commit, or return None.
+     def _accepted_ort_inputs(self, ort_inputs: dict) -> dict:
+         """Filter the feed to the inputs the loaded graph declares.
+ 
+@@ -583,7 +593,7 @@ def _score_classifier_batch(
+ 
+         ort_inputs = {"input_ids": input_ids, "attention_mask": attention_mask}
+         t_tokenized = time.perf_counter()
+-        outputs = self._model.run(None, self._accepted_ort_inputs(ort_inputs))
++        outputs = self._run(ort_inputs)
+         self._record_chunk_timing(timing, input_ids, t_start, t_tokenized)
+         logits = outputs[0]  # Shape: (batch_size, num_classes)
+ 
+@@ -643,7 +653,7 @@ def _score_cross_encoder_batch(
+             "token_type_ids": token_type_ids,
+         }
+         t_tokenized = time.perf_counter()
+-        outputs = self._model.run(None, self._accepted_ort_inputs(ort_inputs))
++        outputs = self._run(ort_inputs)
+         self._record_chunk_timing(timing, input_ids, t_start, t_tokenized)
+         logits = outputs[0]  # Shape: (batch_size, num_classes) or (batch_size,)
+ 
+```
+
+**File**: `src/mcp_memory_service/utils/onnx_session.py` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++"""Rules ONNX Runtime sets for using an inference session."""
++
++import threading
++from contextlib import AbstractContextManager, nullcontext
++from typing import Any
++
++DIRECTML_PROVIDER = "DmlExecutionProvider"
++
++
++def run_guard(session: Any) -> AbstractContextManager[Any]:
++    """Return the context manager to hold during each ``run()`` of this session.
++
++    Only one thread at a time may call ``run()`` on a DirectML session, so it gets a
++    lock. Other providers allow concurrent calls and get a guard that does nothing.
++    https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html
 +    """
-     base = subprocess.run(["git", "merge-base", "HEAD", "origin/main"],
--                          capture_output=True, text=True).stdout.strip()
-+                          capture_output=True, text=True).stdout.strip() or fallback
-     if not base:
-         return None
-     # The flags override user settings that would change the format.
++    if DIRECTML_PROVIDER in session.get_providers():
++        return threading.Lock()
++    return nullcontext()
 ```
 
-**File**: `scripts/pr/pre_pr_check.sh` (modified, +23/-87)
+**File**: `tests/test_onnx_custom_model.py` (modified, +3/-0)
 ```diff
-@@ -287,82 +287,41 @@ else
-     bash scripts/ci/validate_imports.sh
- fi
+@@ -209,6 +209,9 @@ class _StubSession:
+         def __init__(self, path, providers=None):
+             self.path = path
  
--# Check 5: PEP 8 compliance (imports)
--echo -e "\n${YELLOW}[5/9]${NC} Checking import ordering (PEP 8)..."
--IMPORT_ISSUES=0
--for file in $(echo "$STAGED_FILES" | grep '\.py$' | grep -v '^claude-hooks/' || true); do
--    if [ -f "$file" ]; then
--        # Check for inline imports (not at top of file). The trailing space is
--        # load-bearing: without it the pattern also matches any indented line
--        # starting with `importlib`, e.g. `    importlib.util.find_spec(...)`,
--        # and reports it as a misplaced import.
--        if grep -n "^    import \|^        import " "$file" | grep -v "# inline import" > /dev/null; then
--            echo -e "${RED}   Found inline imports in $file (should be at top)${NC}"
--            IMPORT_ISSUES=$((IMPORT_ISSUES + 1))
--        fi
-+# Checks 5, 6 and 6.5 look only at Python lines added since origin/main, so an old
-+# finding in a touched file does not block. tests/ci/test_check_added_python.py
-+# holds a good and a bad example for every rule; add one there before a new rule.
-+# check_added_python <rule> <name>: any exit code but 0 fails the check.
-+check_added_python() {
-+    local output
-+    if output=$("$PYTHON_BIN" scripts/ci/check_added_python.py "$1" 2>&1); then
-+        check_status "$2" 0
-+        return 0
-     fi
--done
-+    check_status "$2" 1
-+    echo "$output" | tail -15 | sed 's/^/     /'
-+    return 1
-+}
- 
--if [ $IMPORT_ISSUES -eq 0 ]; then
--    check_status "Import ordering (PEP 8)" 0
--else
--    check_status "Import ordering (PEP 8)" 1
-+# Check 5: Inline imports
-+echo -e "\n${YELLOW}[5/9]${NC} Checking added lines for inline imports..."
-+if ! check_added_python imports "No inline imports in added lines"; then
-+    echo -e "${YELLOW}   Move the import to the top, or end the line with '# inline import'${NC}"
-     if [ "$FIX_MODE" = true ]; then
-         echo -e "${BLUE}   Running isort to fix imports...${NC}"
-         isort $(echo "$STAGED_FILES" | grep '\.py$') 2>/dev/null || true
-     fi
- fi
- 
- # Check 6: No debug code
--echo -e "\n${YELLOW}[6/9]${NC} Checking for debug code..."
--DEBUG_ISSUES=0
--for file in $(echo "$STAGED_FILES" | grep '\.py$' | grep -v '^claude-hooks/' || true); do
--    if [ -f "$file" ]; then
--        # A debugger left behind is always wrong, wherever it sits.
--        DEBUG_PATTERN="import pdb\|breakpoint()"
--
--        # print() only counts as debug code in the library. CLI scripts and
--        # tests print as their normal output, so flagging it there made the
--        # gate unpassable for any change under scripts/ (#188).
--        case "$file" in
--            src/*) DEBUG_PATTERN="$DEBUG_PATTERN\|print(" ;;
--        esac
--
--        if grep -n "$DEBUG_PATTERN" "$file" | grep -v "logger.debug\|# debug\|\"print" > /dev/null 2>&1; then
--            echo -e "${YELLOW}   Found potential debug code in $file${NC}"
--            DEBUG_ISSUES=$((DEBUG_ISSUES + 1))
--        fi
--    fi
--done
--
--if [ $DEBUG_ISSUES -eq 0 ]; then
--    check_status "No debug code" 0
--else
--    check_status "No debug code" 1
--    echo -e "${YELLOW}   Review and remove debug statements (or add '# debug' comment if intentional)${NC}"
-+echo -e "\n${YELLOW}[6/9]${NC} Checking added lines for debug code..."
-+if ! check_added_python debug "No debug code in added lines"; then
-+    echo -e "${YELLOW}   Remove it, or add '# debug' to the line if it is intentional${NC}"
- fi
- 
- # Check 6.5: Log injection guard
--echo -e "\n${YELLOW}[6.5/9]${NC} Checking for unsanitized log calls (log-injection guard)..."
--LOG_INJECT_ISSUES=0
--for file in $(echo "$STAGED_FILES" | grep '\.py$' | grep -v '^claude-hooks/' || true); do
--    if [ -f "$file" ]; then
--        # Flag f-string logger calls without _sanitize_log_value — potential log injection
--        HITS=$(grep -En 'logger\.(info|warning|error|debug|critical)\(f"' "$file" \
--               | grep -v '_sanitize_log_value' || true)
--        if [ -n "$HITS" ]; then
--            echo -e "${YELLOW}   Potential log injection in $file:${NC}"
--            echo "$HITS" | head -5 | sed 's/^/     /'
--            LOG_INJECT_ISSUES=$((LOG_INJECT_ISSUES + 1))
--        fi
--    fi
--done
--
--if [ $LOG_INJECT_ISSUES -eq 0 ]; then
--    check_status "Log injection guard (f-string logger calls sanitized)" 0
--else
--    check_status "Log injection guard (f-string logger calls sanitized)" 1
--    echo -e "${RED}   Wrap user-provided values with _sanitize_log_value() from compat.py${NC}"
-+echo -e "\n${YELLOW}[6.5/9]${NC} Checking added lines for unsanitized log calls (log-injection guard)..."
-+if ! check_added_python logging "Log injection guard (f-string logger calls sanitized)"; then
-+    echo -e "${RED}   Wrap each value with _sanitize_log_value() from compat.py, as the outermost call${NC}"
-     echo -e "${YELLOW}   Example: logger.info(f\"Stored: {_sanitize_log_value(content)}\")${NC}"
-     echo -e "${YELLOW}   See: src/mcp_memory_service/compat.py for the utility function${NC}"
-```
-
-**File**: `tests/ci/test_check_added_python.py` (added, +143/-0)
-```diff
-@@ -0,0 +1,143 @@
-+"""Good and bad examples for scripts/ci/check_added_python.py.
++        def get_providers(self):
++            return ["CPUExecutionProvider"]
 +
-+Every rule has to accept its good examples and report its bad ones. Checks 5, 6
-+and 6.5 of the pre-PR gate had no such examples and got both sides wrong.
+         def get_outputs(self):
+             return [_StubIO("last_hidden_state", [1, 512, 384])]
+ 
+```
+
+**File**: `tests/test_onnx_directml_provider.py` (added, +163/-0)
+```diff
+@@ -0,0 +1,163 @@
++"""DirectML is selected under its registered name, and runs one call at a time (#2589).
++
++CI has no DirectML device, so only the list of installed providers and the ONNX
++Runtime session are replaced. Loading, tokenizing and threading are the real code.
 +"""
 +
-+from __future__ import annotations
-+
-+import subprocess
-+import sys
++import threading
++from collections.abc import Callable
++from concurrent.futures import ThreadPoolExecutor
 +from pathlib import Path
++from types import SimpleNamespace
 +
++import numpy as np
 +import pytest
 +
-+sys.path.insert(0, str(Path(__file__).parents[2] / "scripts" / "ci"))
-+import check_added_python as added  # noqa: E402
++ort = pytest.importorskip("onnxruntime")
++tokenizers = pytest.importorskip("tokenizers")
 +
-+GOOD = [
-+    ("imports", "import os\n"),
-+    ("imports", "try:\n    import tomllib\nexcept ImportError:\n    pass\n"),
-+    ("imports", "def f():\n    import os  # inline import\n    return os\n"),
-+    # Deferred "from" imports are normal here (cycles, optional backends).
-+    ("imports", "def f():\n    from os import sep\n    return sep\n"),
-+    ("imports", 'TEXT = """\n    import os\n"""\n'),
-+    ("debug", "app.register(blueprint(1))\n"),
-+    ("debug", "\ufeffx = 1\n"),  # byte order mark
-+    ("debug", 'def f():\n    """Use print(x) to see it."""\n'),
-+    ("debug", "print(1)  # debug\n"),
-+    ("logging", 'logger.info(f"a {_sanitize_log_value(x)}")\n'),
-+    ("logging", 'logger.info(f"a {compat._sanitize_log_value(x)[:9]!r}")\n'),
-+    ("logging", 'logger.info(_sanitize_log_value(f"a {x}"))\n'),
-+    ("logging", 'logger.info("a %d", x)\n'),
-+    ("logging", 'logger.info(f"done")\n'),
-+    ("logging", 'console.info(f"a {x}")\n'),
-+]
++from mcp_memory_service.embeddings.onnx_embeddings import (
++    ONNXEmbeddingModel,
++    _get_preferred_providers,
++)
++from mcp_memory_service.quality.onnx_ranker import ONNXRankerModel
 +
-+BAD = [
-+    ("imports", "def f():\n    import os\n    return os\n"),
-+    ("imports", "class A:\n    async def f(self):\n        import os\n"),
-+    ("imports", "def f():\n    if f:\n            import os\n"),
-+    ("debug", "breakpoint()\n"),
-+    ("debug", "import pdb\n"),
-+    ("debug", "from pdb import set_trace\n"),
-+    ("debug", 'print("x"); y = "print"\n'),
-+    ("debug", "pprint.pprint(x)\n"),
-+    ("debug", "console.print(x)\n"),
-+    ("logging", 'logger.info(f"a {x}")\n'),
-+    ("logging", "logger.info(f'a {x}')\n"),
-+    ("logging", 'self._logger.error(\n    "a "\n    f"{x}"\n)\n'),
-+    ("logging", 'logger.info(f"{_sanitize_log_value(x)} {y}")\n'),
-+    ("logging", 'logger.info("a " + f"{x}")\n'),
-+]
-+
-+
-+def _git(repo, *args):
-+    subprocess.run(
-+        ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *args],
-+        cwd=repo, check=True, capture_output=True)
-+
-+
-+def _write(repo, path, text):
-+    target = repo / path
-+    target.parent.mkdir(parents=True, exist_ok=True)
-+    target.write_text(text, encoding="utf-8")
++CPU = "CPUExecutionProvider"
++DIRECTML = "DmlExecutionProvider"
 +
 +
 +@pytest.fixture
-+def repo(tmp_path, monkeypatch):
-+    """Repository whose origin/main holds src/old.py with one finding per rule."""
-+    _git(tmp_path, "init", "-q")
-+    _write(tmp_path, "src/old.py",
-+           'def f(x):\n    import os\n    print(x)\n    logger.info(\n'
-+           '        f"a {x}",\n    )\n')
-+    _git(tmp_path, "add", "-A")
-+    _git(tmp_path, "commit", "-qm", "base")
-+    _git(tmp_path, "update-ref", "refs/remotes/origin/main", "HEAD")
-+    monkeypatch.chdir(tmp_path)
-+    return tmp_path
++def directml_installed(monkeypatch: pytest.MonkeyPatch) -> None:
++    # The name must be one ONNX Runtime knows, or these tests could repeat the bug.
++    assert DIRECTML in ort.get_all_providers()
++    monkeypatch.delenv("MCP_MEMORY_ONNX_PROVIDERS", raising=False)
++    monkeypatch.setattr(ort, "get_available_providers", lambda: [DIRECTML, CPU])
 +
 +
-+@pytest.mark.parametrize("rule, source", GOOD)
-+def test_accepts_good_example(repo, rule, source):
-+    _write(repo, "src/new.py", source)
-+    _git(repo, "add", "-A")
-+    assert added.main([rule]) == 0
++def test_embeddings_prefer_directml(directml_installed: None) -> None:
++    assert _get_preferred_providers() == [DIRECTML, CPU]
 +
 +
-+@pytest.mark.parametrize("rule, source", BAD)
-+def test_reports_bad_example(repo, capsys, rule, source):
-+    _write(repo, "src/new.py", source)
-+    _git(repo, "add", "-A")
-+    assert added.main([rule]) == 1
-+    assert "BAD src/new.py:" in capsys.readouterr().out
++@pytest.mark.parametrize(
++    ("device", "expected"),
++    [
++        ("auto", [DIRECTML, CPU]),
++        ("directml", [DIRECTML, CPU]),
++        ("cpu", [CPU]),
++        ("cuda", [CPU]),
++    ],
++)
++def test_quality_ranker_selects_directml(
++    directml_installed: None, device: str, expected: list[str]
++) -> None:
++    # Skip __init__, which needs the exported model on disk.
++    ranker = ONNXRankerModel.__new__(ONNXRankerModel)
++    assert ranker._detect_providers(device) == expected
 +
 +
-+@pytest.mark.parametrize("rule", ["imports", "debug", "logging"])
-+def test_old_findings_do_not_block_a_touched_file(repo, rule):
-+    old = (repo / "src/old.py").read_text()
-+    _write(repo, "src/old.py", old + "\n\ndef g():\n    return 1\n")
-+    _git(repo, "add", "-A")
-+    assert added.main([rule]) == 0
++class MeetingSession:
++    """Session whose run() waits for a second caller, and counts how many are inside."""
++
++    def __init__(self, *args: object, providers: list[str], **kwargs: object) -> None:
++        self._providers = providers
++        self._count_lock = threading.Lock()
++        self._active = 0
++        self.most_at_once = 0
++        self.calls = 0
++        self._meeting = threading.Barrier(2)
++
++    def get_providers(self) -> list[str]:
++        return self._providers
++
++    def get_inputs(self) -> list[SimpleNamespace]:
++        names = ("input_ids", "attention_mask", "token_type_ids")
++        return [SimpleNamespace(name=name) for name in names]
++
++    def run(self, _names: None, feed: dict[str, np.ndarray]) -> list[np.ndarray]:
++        with self._count_lock:
++            self.calls += 1
++            self._active += 1
++            self.most_at_once = max(self.most_at_once, self._active)
++        try:
++            self._meeting.wait(timeout=1)
++        except threading.BrokenBarrierError:
++            pass  # Nobody else came in: the calls take turns.
++        with self._count_lock:
++            self._active -= 1
++        batch, sequence = feed["input_ids"].shape
++        return [np.zeros(self.output_shape(batch, sequence), dtype=np.float32)]
++
++    @staticmethod
++    def output_shape(batch: int, sequence: int) -> tuple[int, ...]:
++        return (batch, 3)
 +
 +
-+def test_changing_one_line_of_a_call_reports_the_call(repo, capsys):
-+    old = (repo / "src/old.py").read_text()
-+    _write(repo, "src/old.py", old.replace("a {x}", "b {x}"))
-+    _git(repo, "add", "-A")
-+    assert added.main(["logging"]) == 1
-+    assert "BAD src/old.py:4:" in capsys.readouterr().out
++class MeetingEmbeddingSession(MeetingSession):
++    def get_outputs(self) -> list[SimpleNamespace]:
++        return [SimpleNamespace(shape=["batch", "sequence", 2])]
++
++    @staticmethod
++    def output_shape(batch: int, sequence: int) -> tuple[int, ...]:
++        return (batch, sequence, 2)
 +
 +
-+def test_reads_the_index_and_lines_committed_on_the_branch(repo):
-+    _write(repo, "src/new.py", "breakpoint()\n")
-+    _git(repo, "add", "-A")
-+    _write(repo, "src/new.py", "x = 1\n")  # not staged
-+    assert added.main(["debug"]) == 1
-+    _git(repo, "commit", "-qm", "debugger")
-+    assert added.main(["debug"]) == 1
-+
-+
-+def test_print_counts_only_in_the_library(repo):
-+    _write(repo, "scripts/tool.py", "print(1)\n")
-+    _write(repo, "claude-hooks/hook.py", "breakpoint()\n")
-+    _git(repo, "add", "-A")
-+    assert added.main(["debug"]) == 0
-+
-+
-+def test_file_that_does_not_parse_is_reported(repo, capsys):
-+    _write(repo, "src/new.py", "def f(:\n")
-+    _git(repo, "add", "-A")
-+    assert added.main(["debug"]) == 1
-+    assert "BAD src/new.py:1: does not parse" in capsys.readouterr().out
-+
-+
-+def test_without_origin_main_checks
-```
-
-**File**: `tests/ci/test_pre_pr_check.sh` (modified, +37/-0)
-```diff
-@@ -379,6 +379,42 @@ test_link_check_is_wired() {
-   return 0
- }
- 
-+# --- Test: checks 5, 6 and 6.5 pass only on exit 0 of check_added_python.py ---
-+# The rules have their examples in test_check_added_python.py. This one runs the
-+# gate's own wrapper under set -e, with a fake interpreter that sets the exit code.
-+test_gate_maps_added_python_results() {
-+  local rule code expected out
-+  for rule in imports debug logging; do
-+    grep -q "^if ! check_added_python $rule " "$GATE" \
-+      || { echo "   gate does not run the $rule rule"; return 1; }
-+  done
-+  while read -r code expected; do
-+    out=$(
-+      set -e
-+      YELLOW="" NC="" PYTHON_BIN=fake_python
-+      fake_python() { echo "BAD src/x.py:1: from $2"; return "$code"; }
-+      check_status() { echo "STATUS $1 = $2"; }
-+      eval "$(awk '/^check_added_python\(\) \{/,/^\}/' "$GATE")"
-+      if ! check_added_python debug "No debug code"; then echo "hint"; fi
-+      echo "went on"
++def _write_model(model_dir: Path) -> None:
++    model_dir.mkdir(parents=True)
++    (model_dir / "model.onnx").touch()
++    tokenizer = tokenizers.Tokenizer(
++        tokenizers.models.WordLevel({"[UNK]": 0, "text": 1}, "[UNK]")
 +    )
-+    [[ "$out" == *"STATUS No debug code = $expected"* && "$out" == *"went on"* ]] \
-+      || { echo "   exit $code: expected status $expected, got: $out"; return 1; }
-+    if [ "$expected" -ne 0 ]; then
-+      [[ "$out" == *"BAD src/x.py:1: from debug"* && "$out" == *"hint"* ]] \
-+        || { echo "   finding or hint missing: $out"; return 1; }
-+    else
-+      [[ "$out" == *"hint"* ]] && { echo "   exit $code must not print the hint"; return 1; }
-+    fi
-+  done <<'CASES'
-+0 0
-+1 1
-+2 1
-+3 1
-+CASES
-+  return 0
-+}
++    tokenizer.save(str(model_dir / "tokenizer.json"))
 +
- run_test "failing command substitution does not abort the script" test_failing_command_substitution_does_not_abort
- run_test "gate guards the coverage run with set +e" test_gate_guards_the_coverage_run
- run_test "quality_gate.sh exits 3 when it skips" test_quality_gate_skip_uses_exit_3
-@@ -395,6 +431,7 @@ run_test "gate runs the selected tests, full suite on request" test_gate_wires_t
- run_test "gate runs long suites in parallel" test_gate_runs_long_suites_in_parallel
- run_test "a failing selected harness shows its output" test_gate_shows_failing_harness_output
- run_test "link check runs in the gate and on every PR" test_link_check_is_wired
-+run_test "gate maps the results of check_added_python.py" test_gate_maps_added_python_results
- 
- echo ""
- echo "passed: $PASS, failed: $FAIL"
++
++def _most_at_once(session: MeetingSession, call: Callable[[], object]) -> int:
++    with ThreadPoolExecutor(max_workers=2) as pool:
++        for done in [pool.submit(call) for _ in range(2)]:
++            done.result(timeout=30)
++    assert session.calls == 2
++    return session.most_at_once
++
++
++one_at_a_time_only_on_directml = pytest.mark.parametrize(
++    ("providers", "expected"), [([DIRECTML, CPU], 1), ([CPU], 2)]
++)
++
++
++@one_at_a_time_only_on_directml
++def test_embedding_runs(
++    tmp_path: Path,
++    monkeypatch: pytest.MonkeyPatch,
++    providers: list[str],
++    expected: int,
++) -> None:
++    _write_model(tmp_path / "onnx")
++    monkeypatch.setattr(ONNXEmbeddingModel, "DOWNLOAD_PATH", tmp_path)
++    monkeypatch.setattr(ort, "InferenceSession", MeetingEmbeddingSession)
++    model = ONNXEmbeddingModel(preferred_providers=providers)
++    assert _most_at_once(model._model, lambda: model.encode(["text"])) == expected
++
++
++@one_at_a_time_only_on_directml
++@pytest.mark.parametrize(
++    "model_name", ["nvidia-quality-classifier-deberta", "ms-marco-MiniLM-L-6-v2"]
++)
++@pytest.mark.parametrize("batch", [False, True])
++def test_quality_ranker
 ```
 
-**File**: `tests/test_issue_1146_orchestrator_logging.py` (modified, +4/-4)
+**File**: `tests/unit/test_onnx_truncation_and_regen.py` (modified, +3/-0)
 ```diff
-@@ -1,9 +1,9 @@
- """Log-injection guard for the delta-sync orchestrator (#1146).
+@@ -124,6 +124,9 @@ class _StubSession:
+         def __init__(self, *_a, **_kw):
+             pass
  
--Check 6.5 in ``scripts/pr/pre_pr_check.sh`` is a syntax gate: it flags any
-+Check 6.5 in ``scripts/pr/pre_pr_check.sh`` is a syntax gate: it flagged any
- ``logger.<level>(f"...")`` line in a staged file. That made the whole file
--unusable for pull requests, because the gate scans the file rather than the
--diff.
-+unusable for pull requests, because the gate scanned the file rather than the
-+diff. It looks at added lines only now.
- 
- The gate cannot tell an interpolated counter from an interpolated peer id, so
- this test states the intent from #1119 explicitly:
-@@ -75,7 +75,7 @@ def _module() -> ast.Module:
- 
- 
- def test_logger_calls_are_not_fstrings() -> None:
--    """No logger call may use an f-string; the check 6.5 gate scans the file."""
-+    """No logger call may use an f-string, not even on lines check 6.5 skips."""
-     offenders = [
-         call.lineno
-         for call in _logger_calls(_module())
-```
-
-**File**: `tests/unit/test_log_injection_guard.py` (modified, +15/-17)
-```diff
-@@ -16,19 +16,19 @@
- Keeps the log-injection backlog from growing back.
- 
- Check 6.5 of ``scripts/pr/pre_pr_check.sh`` flags f-string logger calls that do
--not wrap their values in ``_sanitize_log_value()``. It scans whole files rather
--than diffs, so a file carrying old unsanitised calls blocks every PR that
--touches it -- three files had 163 between them and were effectively unpatchable.
--See issue #1119.
-+not wrap their values in ``_sanitize_log_value()``. It used to scan whole files
-+rather than diffs, so a file carrying old unsanitised calls blocked every PR that
-+touched it -- three files had 163 between them and were effectively unpatchable.
-+See issue #1119. The gate now looks at added lines only; these tests keep the
-+cleaned files clean as a whole.
- 
- The modules listed in ``GUARDED_MODULES`` have been cleaned: values that come
- from outside are sanitised, and internal scalars use ``%``-style lazy formatting,
- which carries no interpolation for an attacker to reach. These scans run over each
- of them:
- 
--- the line scan the shell gate performs, so a regression here is exactly what
--  would fail somebody else's PR;
--- an AST scan, which also sees the multi-line calls the line-based gate misses;
-+- a line scan for one-line f-string calls;
-+- an AST scan, which also sees multi-line calls;
- - a scan of the `%`-style arguments for names that hold outside data.
- 
- One more scan covers all of ``src/``: no logger call may write a traceback unescaped.
-@@ -322,13 +322,13 @@
- # the denylist above is aimed at.
- SAFE_ATTRIBUTES = frozenset({"status_code"})
- 
--# The shell gate's own pattern: `grep -En 'logger\.(info|...)\(f"'`, minus any
--# line that already mentions the sanitizer.
-+# The grep check 6.5 used before it parsed the code: `logger.<level>(f"` on one
-+# line, minus any line that already mentions the sanitizer.
- GATE_PATTERN = re.compile(r'logger\.(?:' + "|".join(GUARDED_LEVELS) + r')\(f"')
- 
- 
- def _gate_findings(source: str) -> list[str]:
--    """Lines the shell gate would report, as `lineno: text`."""
-+    """One-line f-string calls without the sanitizer, as `lineno: text`."""
-     return [
-         f"{number}: {line.strip()}"
-         for number, line in enumerate(source.splitlines(), start=1)
-@@ -468,18 +468,18 @@ def _read(module: str) -> str:
- @pytest.mark.unit
- @pytest.mark.parametrize("module", GUARDED_MODULES)
- def test_gate_reports_no_unsanitised_log_calls(module):
--    """The shell gate must pass on these files, or it blocks unrelated PRs."""
-+    """The one-line grep finds nothing in these files."""
-     findings = _gate_findings(_read(module))
-     assert not findings, (
--        f"{module}: {len(findings)} f-string logger calls check 6.5 would flag\n  "
-+        f"{module}: {len(findings)} unsanitised one-line f-string logger calls\n  "
-         + "\n  ".join(findings[:15])
-     )
- 
- 
- @pytest.mark.unit
- @pytest.mark.parametrize("module", GUARDED_MODULES)
- def test_no_unsanitised_interpolation_into_logs(module):
--    """Structural pass, which also covers the multi-line calls the gate misses."""
-+    """Structural pass, which also covers multi-line calls."""
-     findings = _ast_findings(_read(module))
-     assert not findings, (
-         f"{module}: {len(findings)} unsanitised interpolations into logger calls\n  "
-@@ -852,10 +852,8 @@ def test_scans_cover_logging_module_calls():
- def test_detectors_agree_on_a_known_bad_sample():
-     """Guards the guard: both scans must flag an obviously unsafe call.
- 
--    The sample is assembled from two pieces on purpose. Written out whole, the
--    call and its f-string would sit on one line of this file, and check 6.5 --
--    which reads lines, not Python -- would report this test as the very thing
--    it exists to test for.
-+    The sample is assembled from two pieces so that a line-based search does not
-+    report this test as the very thing it exists to test for.
-     """
-     sample = "logger.error(" + 'f"failed: {payload}")\n'
-     assert _gate_findings(sample)
-```
-
----
-
-### Incident Patch 3: `c85649a3` (2026-12-30)
-**Commit Message**: fix(consolidation): prune orphaned graph edges on the hybrid backend (#2544)
-
-* fix(consolidation): prune orphaned graph edges on the hybrid backend
-
-The pruning added in #632 read the SQLite connection from
-storage.primary_storage, but HybridMemoryStorage calls it primary. It found
-no connection and returned 0 without a warning, so edges to deleted or
-missing memories stayed in the graph.
-
-Make pruning a storage method. SQLite runs it under the connection lock and
-rolls back on failure, hybrid passes it to its primary, and other backends
-keep returning 0.
-
-* docs(changelog): name the fragment after the pull request
-
-* fix(storage): roll back a failed batch before releasing the lock
-
-store_batch() released the connection lock before it rolled back. A write
-waiting for the lock could commit the items stored so far, although the
-batch reported all of them as failed. Roll back inside the locked
-operation instead.
-
-Pruning now also takes the lock that store() holds between its insert and
-its commit.
-
-**File**: `changelog.d/2544.fixed.md` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+- **Consolidation did not prune orphaned graph edges on the hybrid backend (#2544).**
-+  The cleanup added in #632 looked for the SQLite connection under `primary_storage`,
-+  but the hybrid backend calls it `primary`. It found no connection and reported 0 pruned
-+  edges without a warning, so edges to deleted or missing memories stayed in the graph.
-+  Pruning is now a storage method that hybrid passes to its SQLite primary. On
-+  `sqlite_vec` and `hybrid` it also runs under the connection lock and rolls back if it fails.
-+- **A failed batch store could still save some of its memories (#2544).**
-+  When `store_batch()` failed partway on `sqlite_vec` or `hybrid`, it released the connection
-+  lock before it rolled back. A write waiting for that lock could commit the items stored so
-+  far, although the batch reported all of them as failed. The rollback now happens under the
-+  same lock.
-```
-
-**File**: `src/mcp_memory_service/consolidation/consolidator.py` (modified, +5/-31)
-```diff
-@@ -192,6 +192,9 @@ async def partial_references(
-     async def mark_superseded_batch(self, pairs: List[Tuple[str, str]]) -> int:
-         pass
- 
-+    async def prune_orphaned_graph_edges(self) -> int:
-+        pass
++        def get_providers(self):
++            return ["CPUExecutionProvider"]
 +
-     async def get_stats(self) -> Dict[str, Any]:
-         pass
+         def get_outputs(self):
+             return [_StubIO("last_hidden_state", [1, 512, 384])]
  
-@@ -1502,39 +1505,10 @@ async def _apply_forgetting_results(self, forgetting_results) -> None:
-     async def _prune_orphaned_graph_edges(self) -> int:
-         """Remove graph edges referencing deleted or non-existent memories (#632).
- 
--        Note: has_entity edges use target_hash for entity *names* (not content
--        hashes), so the target-existence check must exclude them. Source-orphan
--        pruning still applies to has_entity (if the memory is deleted, its
--        entity links should go too).
-+        A failure is logged and must not abort the consolidation run.
-         """
-         try:
--            conn = getattr(self.storage, 'conn', None)
--            # For hybrid backend, access the primary (sqlite) storage
--            if conn is None:
--                primary = getattr(self.storage, 'primary_storage', None)
--                if primary:
--                    conn = getattr(primary, 'conn', None)
--            if conn is None:
--                return 0
--
--            cursor = conn.execute("""
--                DELETE FROM memory_graph
--                WHERE NOT EXISTS (
--                    SELECT 1 FROM memories m
--                    WHERE m.content_hash = memory_graph.source_hash
--                    AND m.deleted_at IS NULL
--                )
--                OR (
--                    memory_graph.relationship_type != 'has_entity'
--                    AND NOT EXISTS (
--                        SELECT 1 FROM memories m
--                        WHERE m.content_hash = memory_graph.target_hash
--                        AND m.deleted_at IS NULL
--                    )
--                )
--            """)
--            conn.commit()
--            return cursor.rowcount
-+            return await self.storage.prune_orphaned_graph_edges()
-         except Exception as e:
-             self.logger.warning("Failed to prune orphaned graph edges: %s", _sanitize_log_value(e))
-             return 0
-```
-
-**File**: `src/mcp_memory_service/storage/base.py` (modified, +9/-0)
-```diff
-@@ -1074,6 +1074,15 @@ async def mark_superseded_batch(self, pairs: list[tuple[str, str]]) -> int:
-         # Default: no-op. Concrete backends override with real implementation.
-         return 0
- 
-+    async def prune_orphaned_graph_edges(self) -> int:
-+        """Delete graph edges whose memory is deleted or missing.
-+
-+        Returns:
-+            Number of edges deleted. The default is 0, for backends that do
-+            not prune their graph.
-+        """
-+        return 0
-+
-     async def get_stats(self) -> Dict[str, Any]:
-         """Get storage statistics. Override for specific implementations."""
-         return {
-```
-
-**File**: `src/mcp_memory_service/storage/hybrid.py` (modified, +7/-0)
-```diff
-@@ -2773,6 +2773,13 @@ async def mark_superseded_batch(self, pairs: list[tuple[str, str]]) -> int:
-         """
-         return await self.primary.mark_superseded_batch(pairs)
- 
-+    async def prune_orphaned_graph_edges(self) -> int:
-+        """Prune the graph in primary storage, which consolidation works on.
-+
-+        Without this override the base-class no-op applies and nothing is pruned.
-+        """
-+        return await self.primary.prune_orphaned_graph_edges()
-+
-     async def get_conflicts(self) -> list[dict[str, Any]]:
-         """Return unresolved conflict pairs from primary storage.
- 
-```
-
-**File**: `src/mcp_memory_service/storage/mixins/delete.py` (modified, +35/-0)
-```diff
-@@ -6,6 +6,7 @@
- import math
- import time
- from datetime import datetime, date
-+from functools import partial
- from typing import List, Tuple, Optional
- 
- from ..base import UntaggedCountChanged, _matches_tag_filter
-@@ -392,6 +393,40 @@ def _purge():
-             logger.error("Failed to purge deleted memories: %s", _sanitize_log_value(e))
-             return 0
- 
-+    async def prune_orphaned_graph_edges(self) -> int:
-+        """Delete graph edges whose memory is deleted or missing (#632).
-+
-+        The target of a has_entity edge is an entity name, not a content hash,
-+        so only its source is checked. Errors propagate to the caller.
-+        """
-+        if not self.conn:
-+            return 0
-+
-+        def _prune():
-+            cursor = self.conn.execute("""
-+                DELETE FROM memory_graph
-+                WHERE NOT EXISTS (
-+                    SELECT 1 FROM memories m
-+                    WHERE m.content_hash = memory_graph.source_hash
-+                    AND m.deleted_at IS NULL
-+                )
-+                OR (
-+                    memory_graph.relationship_type != 'has_entity'
-+                    AND NOT EXISTS (
-+                        SELECT 1 FROM memories m
-+                        WHERE m.content_hash = memory_graph.target_hash
-+                        AND m.deleted_at IS NULL
-+                    )
-+                )
-+            """)
-+            self.conn.commit()
-+            return cursor.rowcount
-+
-+        # Same lock StoreMixin holds across its INSERT/commit sequence, so neither the
-+        # commit nor a rollback here can land between a store()'s insert and its commit.
-+        async with self._savepoint_lock:
-+            return await self._execute_with_retry(partial(self._guard_delete, _prune))
-+
-     async def delete_by_tag(self, tag: str) -> Tuple[int, str]:
-         """Soft-delete memories by tag (exact match only)."""
-         try:
-```
-
-**File**: `src/mcp_memory_service/storage/mixins/store.py` (modified, +13/-11)
-```diff
-@@ -739,30 +739,32 @@ def batch_insert():
-             self.conn.commit()
-             return local_results
- 
-+        def batch_or_rollback():
-+            # A failed batch leaves earlier items in the open transaction. Undo them
-+            # before the lock drops, or a waiting operation commits them.
-+            try:
-+                return batch_insert()
-+            except Exception:
-+                try:
-+                    self.conn.rollback()
-+                except sqlite3.Error as rb_err:
-+                    logger.error("Batch rollback failed: %s", _sanitize_log_value(rb_err))
-+                raise
-+
-         if not hasattr(self, '_savepoint_lock'):
-             self._savepoint_lock = asyncio.Lock()
- 
-         results: List[Tuple[bool, str]] = [None] * len(memories)
-         try:
-             async with self._savepoint_lock:
--                results = await self._execute_with_retry(batch_insert)
-+                results = await self._execute_with_retry(batch_or_rollback)
- 
-             stored = sum(1 for r in results if r and r[0])
-             logger.info("Batch stored %s/%s memories in single transaction", stored, len(memories))
-         except Exception as e:
-             error_msg = f"Batch transaction failed: {e}"
-             logger.error("%s", _sanitize_log_value(error_msg))
-             logger.error("%s", _sanitize_log_value(traceback.format_exc()))
--            # Roll the whole batch transaction back under the lock. batch_insert re-raised
--            # after rolling back only the failing item's SAVEPOINT; earlier items were
--            # RELEASE'd but never committed, so they linger in the open transaction and
--            # would otherwise leak into the next unrelated commit (greptile P1). Rolling
--            # back here under the same lock discards them atomically.
--            try:
--                async with self._savepoint_lock:
--                    await self._execute_with_retry(self.conn.rollback)
--            except Exception as rb_err:
--                logger.error("Batch rollback failed: %s", _sanitize_log_value(rb_err))
-             # The whole transaction was rolled back → NOTHING persisted. Mark every result
-             # as failed, not just the None ones: items that reported (True, ...) before the
-             # commit failure were not actually committed (greptile P1).
-```
-
-**File**: `tests/consolidation/test_prune_entity_edges.py` (modified, +152/-101)
-```diff
-@@ -1,130 +1,181 @@
--"""Regression test for #150: has_entity edges must survive orphan pruning."""
-+"""Orphan pruning of graph edges during consolidation (Codeberg #150)."""
- 
--import pytest
--import sqlite3
-+import asyncio
- import time
--from unittest.mock import AsyncMock, MagicMock, patch
--
--
--@pytest.fixture
--def mock_storage_with_graph(tmp_path):
--    """Create a real SQLite DB with memory_graph table and mock storage."""
--    db_path = tmp_path / "test.db"
--    conn = sqlite3.connect(str(db_path))
--    conn.row_factory = sqlite3.Row
--    conn.execute("""
--        CREATE TABLE memories (
--            content_hash TEXT PRIMARY KEY,
--            content TEXT,
--            created_at REAL,
--            deleted_at REAL DEFAULT NULL
--        )
--    """)
--    conn.execute("""
--        CREATE TABLE memory_graph (
--            source_hash TEXT NOT NULL,
--            target_hash TEXT NOT NULL,
--            similarity REAL NOT NULL,
--            connection_types TEXT NOT NULL,
--            metadata TEXT,
--            created_at REAL NOT NULL,
--            relationship_type TEXT DEFAULT 'related',
--            PRIMARY KEY (source_hash, target_hash)
--        )
--    """)
--
--    # Insert a live memory
--    conn.execute(
--        "INSERT INTO memories (content_hash, content, created_at) VALUES (?, ?, ?)",
--        ("live_hash_1", "some content", time.time()),
--    )
-+from unittest.mock import AsyncMock, MagicMock
- 
--    # Insert a has_entity edge (live memory → entity name)
--    conn.execute(
--        "INSERT INTO memory_graph VALUES (?, ?, 1.0, '[\"entity\"]', '{}', ?, 'has_entity')",
--        ("live_hash_1", "PostgreSQL", time.time()),
--    )
-+import pytest
-+import pytest_asyncio
-+
-+from mcp_memory_service.consolidation.consolidator import DreamInspiredConsolidator
-+from mcp_memory_service.models.memory import Memory
-+from mcp_memory_service.storage.hybrid import HybridMemoryStorage
-+from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
-+from mcp_memory_service.utils.hashing import generate_content_hash
- 
--    # Insert a shares_entity edge (live memory ↔ live memory)
--    conn.execute(
--        "INSERT INTO memories (content_hash, content, created_at) VALUES (?, ?, ?)",
--        ("live_hash_2", "other content", time.time()),
--    )
--    conn.execute(
--        "INSERT INTO memory_graph VALUES (?, ?, 0.9, '[\"entity\"]', '{}', ?, 'shares_entity')",
--        ("live_hash_1", "live_hash_2", time.time()),
--    )
- 
--    # Insert an orphaned edge (source doesn't exist in memories)
-+def _add_edge(conn, source, target, relationship_type):
-     conn.execute(
--        "INSERT INTO memory_graph VALUES (?, ?, 0.8, '[\"semantic\"]', '{}', ?, 'related')",
--        ("orphan_hash", "live_hash_1", time.time()),
-+        "INSERT INTO memory_graph (source_hash, target_hash, similarity, "
-+        "connection_types, metadata, created_at, relationship_type) "
-+        "VALUES (?, ?, 0.9, '[]', '{}', ?, ?)",
-+        (source, target, time.time(), relationship_type),
-     )
--
-     conn.commit()
- 
--    storage = MagicMock()
--    storage.conn = conn
--    return storage, conn
- 
-+def _edges(conn):
-+    rows = conn.execute(
-+        "SELECT source_hash, target_hash, relationship_type FROM memory_graph"
-+    )
-+    return {tuple(row) for row in rows}
- 
--@pytest.mark.asyncio
--async def test_prune_preserves_has_entity_edges(mock_storage_with_graph):
--    """has_entity edges with live source must survive pruning (#150)."""
--    from mcp_memory_service.consolidation.consolidator import DreamInspiredConsolidator
- 
--    storage, conn = mock_storage_with_graph
-+async def _store(storage, content):
-+    memory = Memory(content=content, content_hash=generate_content_hash(content))
-+    success, message = await storage.store(memory, skip_semantic_dedup=True)
-+    assert success, message
-+    return memory.content_hash
- 
-+
-+def _consolidator(storage):
-     consolidator = DreamInspiredConsolidator.__new__(DreamInspiredConsolidator)
-     consolidator.storage = storage
-     consolidator.logger = MagicMock()
-+    return consolidator
- 
--    pruned = await consolidator._prune_orphaned_graph_edges()
- 
--    # The orphaned 'related' edge should be pruned
--    assert pruned >= 1
-+@pytest_asyncio.fixture
-+async def sqlite_storage(tmp_path):
-+    storage = SqliteVecMemoryStorage(str(tmp_path / "test.db"))
-+    await storage.initialize()
-+    yield storage
-+    await storage.close()
- 
--    # has_entity edge (live_hash_1 → "PostgreSQL") must survive
--    cursor = conn.execute(
--        "SELECT COUNT(*) FROM memory_graph WHERE relationship_type = 'has_entity'"
--    )
--    assert cursor.fetchone()[0] == 1, "has_entity edge was incorrectly pruned"
- 
--    # shares_entity edge (both sides live) must survive
--    cursor = conn.execute(
--        "SELECT COUNT(*) FROM memory_graph WHERE relationship_type = 'shares_entity'"
--    )
--    assert cursor.fetchone()[0] == 1, "shares_entity edge was incorrectly pruned"
-+@pytest.fixture(params=["sqlite_vec", "hybrid"])
-+
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2571** (2026-12-31): fix(time-parser): accept "last Tuesday" and "this morning" as range ends (@otavioturatti)
-- **PR #2570** (2026-12-31): docs(site): bring the network loop back as the knowledge graph figure (@doobidoo)
-- **PR #2569** (2026-12-31): feat(pre-pr): run the breaking-change check in shadow mode (@doobidoo)
-- **PR #2568** (2026-12-31): docs(site): show semantic search as an animated map instead of the network loop (@doobidoo)
-- **PR #2567** (2026-12-31): fix(pre-pr): prove the inline gate checks with examples and look only at added lines (@doobidoo)
-- **PR #2565** (2026-12-31): test(cli): run venv entry points directly in test_cli_interfaces without uv sync (@guguguguxiang)
+- **PR #2611** (2027-01-01): chore(release): v15.0.1 (@doobidoo)
+- **PR #2610** (2027-01-01): fix(milvus): escape memory hashes in every id lookup and delete (@doobidoo)
+- **PR #2609** (2027-01-01): fix(deps): move glob in the bridge test dependencies past four advisories (@doobidoo)
+- **PR #2607** (2027-01-01): chore(release): v15.0.0 (@doobidoo)
+- **PR #2606** (2027-01-01): fix(milvus): load existing collections when the database is opened again (@prygw)
+- **PR #2604** (2027-01-01): fix(security)!: read .env only from own locations, admin scope for harvest, store-scoped delete refusal (@doobidoo)
 
 ---
 
@@ -4340,37 +3648,31 @@ its commit.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. milvus): deduplicate every QueryIterator drain against repeated batches
+## X. security)!: read .env only from own locations, admin scope for harvest, store-sc
 
 **RULE**:
-When implementing operations in `changelog.d/2548.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `959cefb1`: milvus): deduplicate every QueryIterator drain against repeated batches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e5196f2`: security)!: read .env only from own locations, admin scope for harvest, store-scoped delete refusal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2548.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CLAUDE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Milvus stale-memory counts and pages could count the last batch of a scan twice (#2548).**
-  `storage/milvus.py` drained the `QueryIterator` with its own copy of the loop in seven helpers. Four of
-  them deduplicated rows by `id` against the Milvus Lite double-batch bug; the three behind the stale
-  count/listing (`_drain_main_ids_and_created_at`, `_drain_active_hashes`) and the `_access` side-collection
-  (`_drain_access_filter`) did not. A repeated batch made `_count_stale_memories` too high and shifted the
-  stale pages. All eight list-draining helpers in `milvus.py` and `milvus_graph.py` now go through one
-  `drain_query_iterator` helper in `milvus_expr.py` that drops repeated `id`s and always closes the iterator.
+Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env` (source checkout or `~/.mcp-memory/`, never the working directory), then global Claude config, then defaults. After changing `.env`, run `memory restart`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Every setting with its default: [configuration guide](docs/mastery/configuration-guide.md). Document a default there and link to it from elsewhere; `scripts/ci/check_doc_settings.py` checks it. Template: `.env.example`. Precedence: environment variables, then `.env`, then global Claude config, then defaults. After changing `.env`, run `memory restart`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `959cefb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e5196f2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

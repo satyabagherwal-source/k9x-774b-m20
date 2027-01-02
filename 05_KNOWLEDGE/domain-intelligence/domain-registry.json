@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T01:44:57.881Z",
+  "last_updated": "2027-01-02T02:00:26.402Z",
   "total_records": 5210,
   "domains": {
     "A": {
@@ -16160,8 +16160,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "a4ee7f480ea4797a7c716a6983e977a09cb1806cc38fcc273f76a190b5692d44",
-      "created_at": "2026-12-31T15:09:44.709Z"
+      "content_hash": "80485afbd781cd1410a843837fe1f9131d41605ca0b299a5f596f54714e3d3f1",
+      "created_at": "2027-01-02T02:00:12.963Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -24876,8 +24876,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "569e71179ac150526099dd88d70c0d441cf17bb17f6769df297e741676d80f8f",
-      "created_at": "2026-12-28T15:39:10.015Z"
+      "content_hash": "9319ee7e506c33061700deb4d83dd52950477992c395e521016bc5569e500d1b",
+      "created_at": "2027-01-02T02:00:22.938Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -69307,8 +69307,8 @@
       "title": "Research & Knowledge Intelligence: facebook/universal-brain-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-universal-brain-base-research-knowledge-intelligence-facebook-univer.md",
       "repository": "facebook/universal-brain-base",
-      "content_hash": "028362b2ca861e98b3c77f13fbe3f67e4b71c850f790283810d1a84485d78402",
-      "created_at": "2026-12-18T17:04:30.179Z"
+      "content_hash": "64b1b382407a45d2de2309de79314f158a68aea50ad058a6314dcd49a1dbf7d5",
+      "created_at": "2027-01-02T01:59:57.553Z"
     },
     "DOM-D-58FB3C79": {
       "record_id": "DOM-D-58FB3C79",
@@ -69358,8 +69358,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-universal-brain-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-universal-brain-base-learnings-research-knowledge-intelligence-hf-fa.md",
       "repository": "hf-facebook-universal-brain-base-learnings",
-      "content_hash": "a65464d12690a0788b5c523c349c2010a80f449658fb96ba0925fab06064741f",
-      "created_at": "2026-12-18T17:04:52.837Z"
+      "content_hash": "17ec6209cffa4231859d0bb7e6a93f84809746e72dd9562b359934ad8cfdc5f6",
+      "created_at": "2027-01-02T02:00:17.904Z"
     },
     "DOM-H-83A9788D": {
       "record_id": "DOM-H-83A9788D",
@@ -86306,8 +86306,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c20bc4af54adc95d6fd5c0567046d5345246d76d368c5942b6f3ce70c4e79f8d",
-      "created_at": "2027-01-02T00:53:09.381Z"
+      "content_hash": "681074c956d59eddcb857f5974fd24a897848c1f2196a21dd33148451713d196",
+      "created_at": "2027-01-02T02:00:26.402Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
