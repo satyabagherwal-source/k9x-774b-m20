@@ -6343,10 +6343,10 @@
     "repository": "Ataraxy-Labs/sem",
     "platform": "github",
     "sourceUrl": "https://github.com/Ataraxy-Labs/sem",
-    "sourceVersion": "8df19dc9",
+    "sourceVersion": "0979371c",
     "license": "Apache-2.0",
-    "contentHash": "d2b33f06fe0aad5c952f70e214dabbcc63990a73783a7439307f7e6d98d88aa1",
-    "lastHarvestedAt": "2026-12-29T15:13:53.609Z",
+    "contentHash": "5e15a4abb13b3728c767593d01cb068df124aa10eabf32f57f83fcd668c8c3e2",
+    "lastHarvestedAt": "2027-01-02T17:14:25.236Z",
     "learningId": "learn-github-ataraxy-labs-sem"
   },
   "komi-store-komi-store": {
@@ -15445,8 +15445,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4.1-flash",
     "sourceVersion": "hf-tencent-hy4.1-flash",
     "license": "Open-Source",
-    "contentHash": "5f4ca54d564d7a1b967e8c22c6442351327cac4f658bbc2297fb82f43e79b824",
-    "lastHarvestedAt": "2026-12-24T11:22:57.556Z",
+    "contentHash": "a63ccf59bfb67e1ee49f6b3a4a598c0cf7ed4476b8b1f88e4768424f5fd1086e",
+    "lastHarvestedAt": "2027-01-02T17:14:22.867Z",
     "learningId": "learn-huggingface-tencent-hy4-1-flash"
   },
   "tencentcloud-octop": {

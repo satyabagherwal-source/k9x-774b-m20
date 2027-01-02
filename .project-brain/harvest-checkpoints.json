@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T16:52:31.967Z",
+  "last_updated": "2027-01-02T17:14:25.250Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9607,14 +9607,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ataraxy-labs-sem",
-      "content_hash": "d2b33f06fe0aad5c952f70e214dabbcc63990a73783a7439307f7e6d98d88aa1",
-      "verified_at": "2026-12-29T15:13:53.734Z",
+      "content_hash": "5e15a4abb13b3728c767593d01cb068df124aa10eabf32f57f83fcd668c8c3e2",
+      "verified_at": "2027-01-02T17:14:25.249Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T15:13:53.734Z"
+      "last_updated": "2027-01-02T17:14:25.249Z"
     },
     "komi-store/komi-store": {
       "repository": "komi-store/komi-store",
@@ -23377,14 +23377,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy4-1-flash",
-      "content_hash": "5f4ca54d564d7a1b967e8c22c6442351327cac4f658bbc2297fb82f43e79b824",
-      "verified_at": "2026-12-24T11:22:57.567Z",
+      "content_hash": "a63ccf59bfb67e1ee49f6b3a4a598c0cf7ed4476b8b1f88e4768424f5fd1086e",
+      "verified_at": "2027-01-02T17:14:22.881Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T11:22:57.567Z"
+      "last_updated": "2027-01-02T17:14:22.881Z"
     },
     "TencentCloud/Octop": {
       "repository": "TencentCloud/Octop",

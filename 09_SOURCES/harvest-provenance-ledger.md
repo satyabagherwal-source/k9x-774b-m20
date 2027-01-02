@@ -23677,3 +23677,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-02T16:52:14.570Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `242ef6dd` | Multi-dimensional audit evidence | 2027-01-02T16:52:31.954Z |
 | `learn-dom-d-626434a8` | `project://hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md` | 2027-01-02T16:53:14.524Z |
+| `learn-huggingface-tencent-hy4-1-flash` | `https://huggingface.co/tencent/Hy4.1-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2027-01-02T17:14:22.867Z |
+| `learn-github-ataraxy-labs-sem` | `https://github.com/Ataraxy-Labs/sem` | `0979371c` | Multi-dimensional audit evidence | 2027-01-02T17:14:25.236Z |
+| `learn-dom-d-59e5464e` | `project://hf-tencent-hy4.1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-tencent-hy4.1-flash-learnings.md` | 2027-01-02T17:15:17.414Z |

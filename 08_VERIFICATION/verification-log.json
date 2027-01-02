@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-QVSG",
-    "timestamp": "2026-12-31T13:03:04.048Z",
-    "repository": "ntex-rs/ntex",
-    "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "41f19721baac295ad32485a2b5dd6c97fb0670092a60c0bd86bbd02e2d5cb38c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-R5U3",
-    "timestamp": "2026-12-31T13:03:17.067Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "9a2cf202b16729d7ec77f953ebd81dc41b6c0b0f0456b56591cd1da4e7cb5e43",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-HJEJ",
     "timestamp": "2026-12-31T13:23:47.707Z",
     "repository": "Xudong-Huang/may",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "149aa379c307020c26213715ebd17625fe9eb4039d311871e1bf408164e53105",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-LS0D",
+    "timestamp": "2027-01-02T17:14:22.861Z",
+    "repository": "tencent/Hy4.1-flash",
+    "learningId": "learn-huggingface-tencent-hy4-1-flash",
+    "contentHash": "a63ccf59bfb67e1ee49f6b3a4a598c0cf7ed4476b8b1f88e4768424f5fd1086e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-LTU5",
+    "timestamp": "2027-01-02T17:14:25.229Z",
+    "repository": "Ataraxy-Labs/sem",
+    "learningId": "learn-github-ataraxy-labs-sem",
+    "contentHash": "5e15a4abb13b3728c767593d01cb068df124aa10eabf32f57f83fcd668c8c3e2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

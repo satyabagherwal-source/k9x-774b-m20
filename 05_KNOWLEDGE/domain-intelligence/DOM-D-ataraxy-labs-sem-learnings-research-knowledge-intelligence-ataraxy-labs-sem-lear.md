@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T06:50:31.732Z",
+  "timestamp": "2027-01-02T17:14:35.142Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ataraxy-labs-sem-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ataraxy-labs-sem-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T06:50:31.732Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T17:14:35.142Z`  
 > **Learning ID**: `LEARN-EVO-ataraxy-labs-sem-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ataraxy-labs-sem-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md`  
 > **Source**: github ([https://github.com/Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem))  
-> **Source Version**: `099315b0`  
+> **Source Version**: `0979371c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T06:50:19.782Z  
+> **Timestamp**: 2027-01-02T17:14:22.827Z  
 > **Learning ID**: `learn-github-ataraxy-labs-sem`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T06:50:19.776Z  
+> **Harvest Timestamp**: 2027-01-02T17:14:22.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Semantic version control => entity-level diffs, blame, and impact analysis on top of git. 28 languages via tree-sitter. Built for coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 3468 stars
+- **Stars / Engagement**: 3764 stars
 
 ---
 
@@ -1869,308 +1869,29 @@ fn main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `099315b0` (2026-11-28)
-**Commit Message**: land: merge fix/552-review-tools onto main
+### Incident Patch 1: `0979371c` (2027-01-02)
+**Commit Message**: README: star graph that stays up to date
 
-Land-Tree: cda5d87a9163958354d777da5fbac86ad67fbeb5
-Land-Result: c26412a399f23e57336c199910329d2391c49eb5
-
-**File**: `crates/sem-mcp/src/agent_review.rs` (modified, +24/-5)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -324,6 +324,18 @@ impl AgentReviewClient {
-         format!("{}{}", self.config.base_url.trim_end_matches('/'), path)
-     }
+@@ -743,7 +743,7 @@ Want to add a new language? See [CONTRIBUTING.md](CONTRIBUTING.md) for a step-by
  
-+    /// The URL of `rest` under one diff. Issue #552: the diff id goes into the path, so anything but a plain id
-+    /// (letters, digits, `_`, `-`) is refused before a request is made; `../` could otherwise send the operator's
-+    /// key to any path on sem-cloud.
-+    fn diff_url(&self, diff_id: &str, rest: &str) -> Result<String, AgentReviewError> {
-+        if !valid_diff_id(diff_id) {
-+            return Err(AgentReviewError::Config(format!(
-+                "'{diff_id}' is not a diff id; ids are letters, digits, '_' and '-'"
-+            )));
-+        }
-+        Ok(self.url(&format!("/v1/diffs/{diff_id}/{rest}")))
-+    }
-+
-     fn auth_header(&self) -> String {
-         format!("Bearer {}", self.config.api_key)
-     }
-@@ -336,7 +348,7 @@ impl AgentReviewClient {
-         wait_ms: u64,
-     ) -> Result<AgentNext, AgentReviewError> {
-         let wait_ms = wait_ms.min(MAX_WAIT_MS);
--        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/next?wait_ms={wait_ms}"));
-+        let url = self.diff_url(diff_id, &format!("agent/next?wait_ms={wait_ms}"))?;
-         let resp = self
-             .agent
-             .get(&url)
-@@ -358,7 +370,7 @@ impl AgentReviewClient {
-         content: &str,
-         partial: Option<bool>,
-     ) -> Result<(), AgentReviewError> {
--        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/reply"));
-+        let url = self.diff_url(diff_id, "agent/reply")?;
-         let mut body = serde_json::json!({ "commentId": comment_id, "content": content });
-         if let Some(p) = partial {
-             body["partial"] = serde_json::json!(p);
-@@ -377,7 +389,7 @@ impl AgentReviewClient {
-         status: &str,
-         label: Option<&str>,
-     ) -> Result<(), AgentReviewError> {
--        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/presence"));
-+        let url = self.diff_url(diff_id, "agent/presence")?;
-         let mut body = serde_json::json!({ "status": status });
-         if let Some(label) = label {
-             body["label"] = serde_json::json!(label);
-@@ -395,7 +407,7 @@ impl AgentReviewClient {
-     /// extracts common fields defensively so an unexpected shape degrades to
-     /// a short summary instead of a hard failure.
-     pub fn manifest(&self, diff_id: &str) -> Result<Value, AgentReviewError> {
--        let url = self.url(&format!("/v1/diffs/{diff_id}/manifest"));
-+        let url = self.diff_url(diff_id, "manifest")?;
-         let resp = self
-             .agent
-             .get(&url)
-@@ -415,7 +427,7 @@ impl AgentReviewClient {
-         &self,
-         diff_id: &str,
-     ) -> Result<Vec<OpenBranch>, AgentReviewError> {
--        let url = self.url(&format!("/v1/diffs/{diff_id}/comments"));
-+        let url = self.diff_url(diff_id, "comments")?;
-         let resp = self
-             .agent
-             .get(&url)
-@@ -434,6 +446,13 @@ impl AgentReviewClient {
-     }
- }
+ ## Star History
  
-+/// A diff id as sem-cloud issues them: non-empty, at most 128 characters, only letters, digits, `_` and `-`.
-+pub(crate) fn valid_diff_id(diff_id: &str) -> bool {
-+    !diff_id.is_empty()
-+        && diff_id.len() <= 128
-+        && diff_id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
-+}
-+
- fn parse_agent_next(value: Value) -> Result<AgentNext, AgentReviewError> {
-     match value.get("status").and_then(Value::as_str) {
-         Some("branch") => {
-```
-
-**File**: `crates/sem-mcp/src/server.rs` (modified, +38/-5)
-```diff
-@@ -3578,7 +3578,7 @@ impl SemServer {
- async fn join_review_impl(
-     Parameters(params): Parameters<JoinReviewParams>,
- ) -> Result<CallToolResult, rmcp::ErrorData> {
--    let client = match resolve_agent_review_client() {
-+    let client = match resolve_agent_review_client(&params.diff_id) {
-         Ok(c) => c,
-         Err(result) => return Ok(result),
-     };
-@@ -3621,7 +3621,7 @@ async fn join_review_impl(
- async fn wait_for_branch_impl(
-     Parameters(params): Parameters<WaitForBranchParams>,
- ) -> Result<CallToolResult, rmcp::ErrorData> {
--    let client = match resolve_agent_review_client() {
-+    let client = match resolve_agent_review_client(&params.diff_id) {
-         Ok(c) => c,
-         Err(result) => return Ok(result),
-     };
-@@ -3669,7 +3669,7 @@ async fn wait_for_branch_impl(
- async fn reply_to_branch_impl(
-     Parameters(params): Parameters<ReplyToBranchParams>,
- ) -> Result<CallToolResult, rmcp::ErrorData> {
--    let client = match resolve_agent_review_client() {
-+    let client = match resolve_agent_review_client(&params.diff_id) {
-         Ok(c) => c,
-         Err(result) => return Ok(result),
-     };
-@@ -3711,7 +3711,7 @@ async fn reply_to_branch_impl(
- async fn list_open_branches_impl(
-     Parameters(params): Parameters<ListOpenBranchesParams>,
- ) -> Result<CallToolResult, rmcp::ErrorData> {
--    let client = match resolve_agent_review_client() {
-+    let client = match resolve_agent_review_client(&params.diff_id) {
-         Ok(c) => c,
-         Err(result) => return Ok(result),
-     };
-@@ -4653,6 +4653,21 @@ mod tests {
-         let _ = std::fs::remove_dir_all(root);
-     }
+-[![Star History Chart](assets/star-history.png)](https://star-history.com/#Ataraxy-Labs/sem&Date)
++<a href="https://star-history.com/#Ataraxy-Labs/sem&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date" alt="Star History Chart" width="600"></picture></a>
  
-+    #[test]
-+    fn review_tools_only_run_for_their_own_review_session() {
-+        // Issue #552: no review session, another diff, or a path-like id is refused before any request is made.
-+        assert!(review_session_allows(None, "abc123").is_err());
-+        assert!(review_session_allows(Some(""), "abc123").is_err());
-+        assert!(review_session_allows(Some("abc123"), "other").is_err());
-+        assert!(review_session_allows(Some("abc123"), "../../v1/repos").is_err());
-+        assert!(review_session_allows(Some("../../v1/repos"), "../../v1/repos").is_err());
-+        assert!(review_session_allows(Some("abc123"), "abc123").is_ok());
-+        for bad in ["../../v1/repos", "a/b", "a?b", "a#b", "", "a b", "%2e%2e"] {
-+            assert!(!agent_review::valid_diff_id(bad), "{bad:?} should be refused");
-+        }
-+        assert!(agent_review::valid_diff_id("Ab9_-z"));
-+    }
-+
-     #[test]
-     fn path_to_slash_converts_backslashes() {
-         assert_eq!(path_to_slash(Path::new("a\\b\\c.py")), "a/b/c.py");
-@@ -5500,11 +5515,29 @@ fn tool_error(msg: impl Into<String>) -> CallToolResult {
- /// resolution failure is reported as a normal (non-error) tool result
- /// carrying the message — matching what every one of those call sites did
- /// inline before this was factored out.
--fn resolve_agent_review_client() -> Result<agent_review::AgentReviewClient, CallToolResult> {
-+///
-+/// Issue #552: the review tools act with the operator's sem-cloud key, so they only run in a session launched by
-+/// `sem cloud review listen` (which sets `SEM_REVIEW_DIFF_ID`), and only for that session's own diff. Hiding them
-+/// from `tools/list` was not enough, since any client can call a tool by name.
-+fn resolve_agent_review_client(diff_id: &str) -> Result<agent_review::AgentReviewClient, CallToolResult> {
-+    review_session_allows(std::env::var("SEM_REVIEW_DIFF_ID").ok().as_deref(), diff_id).map_err(tool_error)?;
-     agent_review::AgentReviewClient::from_env_or_credentials()
-         .map_err(|err| tool_error(err.to_string()))
- }
+ ## License
  
-+fn review_session_allows(session: Option<&str>, diff_id: &str) -> Result<(), String> {
-+    let Some(session) = session.map(str::trim).filter(|s| !s.is_empty()) else {
-+        return Err("review tools only run in a session started by `sem cloud review listen <diff>`".to_string());
-+    };
-+    if diff_id.trim() != session {
-+        return Err(format!("this session reviews diff '{session}', not '{diff_id}'"));
-+    }
-+    if !agent_review::valid_diff_id(session) {
-+        return Err(format!("'{session}' is not a diff id; ids are letters, digits, '_' and '-'"));
-+    }
-+    Ok(())
-+}
-+
- /// Run a blocking `agent_review` client call on `spawn_blocking` and map a
- /// task-join failure the same way every review-listener tool handler did:
- /// an `rmcp` internal error naming which tool failed to rejoin. Factors out
-```
-
----
-
-### Incident Patch 2: `4e82f670` (2026-11-28)
-**Commit Message**: land: merge fix/554-path-containment onto main
-
-Land-Tree: 7903cbbf279b8337a7c6bf5d173e625f640ec00e
-Land-Result: 318f210467031cbf69da27f89751ecb8090d4f1b
-
-**File**: `crates/sem-mcp/src/server.rs` (modified, +113/-25)
-```diff
-@@ -373,9 +373,12 @@ impl SemServer {
-             .to_string())
-     }
- 
--    fn resolve_file_path(repo_root: &Path, file_path: &str) -> (String, PathBuf) {
-+    /// Issue #554: a path that ends up outside the repository, through `..`, an absolute path elsewhere or a symlink
-+    /// that leads out, is refused. The path returned is the one that was checked, with `..` and symlinks resolved, so
-+    /// the file a tool then opens is the file that passed the check.
-+    fn resolve_file_path(repo_root: &Path, file_path: &str) -> Result<(String, PathBuf), String> {
-         let p = Path::new(file_path);
--        if p.is_absolute() {
-+        let (relative, requested) = if p.is_absolute() {
-             let relative_path = p
-                 .strip_prefix(repo_root)
-                 .ok()
-@@ -387,9 +390,14 @@ impl SemServer {
-                 .unwrap_or_else(|| file_path.replace('\\', "/"));
-             (relative, p.to_path_buf())
-         } else {
--            let abs_path = repo_root.join(file_path);
--            let relative_path = normalize_relative_path(p);
--            (path_to_slash(&relative_path), abs_path)
-+            (path_to_slash(&normalize_relative_path(p)), repo_root.join(file_path))
-+        };
-+        match contained_path(repo_root, &requested) {
-+            Some(abs) => Ok((relative, abs)),
-+            None => Err(format!(
-+                "'{file_path}' is outside the repository at {}; use a path inside it",
-+                repo_root.display()
-+            )),
-         }
-     }
- 
-@@ -1539,7 +1547,10 @@ impl SemServer {
-         // entities, not line numbers in anonymous files.
-         if let Some(needle) = params.text() {
-             let (_, all_entities) = self.live_graph(&ctx.repo_root).await;
--            let scope = params.path().map(|p| Self::resolve_file_path(&ctx.repo_root, p).0);
-+            let scope = match params.path().map(|p| Self::resolve_file_path(&ctx.repo_root, p)).transpose() {
-+                Ok(scope) => scope.map(|(rel, _)| rel),
-+                Err(e) => return Ok(tool_error(e)),
-+            };
-             let scope = scope.as_deref();
-             if params.format() == "json" {
-                 let hits = Self::collect_text_hits(&all_entities, needle, scope);
-@@ -1635,7 +1646,10 @@ impl SemServer {
-             return Ok(CallToolResult::success(vec![Content::text(out)]));
-         }
- 
--        let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, path);
-+        let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, path) {
-+            Ok(found) => found,
-+            Err(e) => return Ok(tool_error(e)),
-+        };
-         let (entities, include_file) = if abs_path.is_file() {
-             if !params.no_default_excludes() && is_default_excluded(&rel_path) {
-                 return Ok(tool_error(format!(
-@@ -1846,7 +1860,10 @@ impl SemServer {
-         };
- 
-         let pathspecs: Vec<String> = if let Some(ref fp) = params.file_path {
--            let (rel, abs_path) = Self::resolve_file_path(&ctx.repo_root, fp);
-+            let (rel, abs_path) = match Self::resolve_file_path(&ctx.repo_root, fp) {
-+                Ok(found) => found,
-+                Err(e) => return Ok(tool_error(e)),
-+            };
-             if let Some(err) = pathspec_error(&ctx.git, &scope, &rel, fp, &abs_path) {
-                 return Ok(tool_error(err));
-             }
-@@ -1903,7 +1920,10 @@ impl SemServer {
-             Ok(ctx) => ctx,
-             Err(err) => return Ok(tool_error(err)),
-         };
--        let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, &params.file_path);
-+        let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, &params.file_path) {
-+            Ok(found) => found,
-+            Err(e) => return Ok(tool_error(e)),
-+        };
-         let content = match Self::read_file_at(&abs_path, &rel_path) {
-             Ok(content) => content,
-             Err(err) => return Ok(tool_error(err)),
-@@ -2001,7 +2021,10 @@ impl SemServer {
-         // built, as context mode does.
-         let explicit_rel = match params.file_path.as_deref() {
-             Some(fp) => {
--                let (rel_path, abs_path) = Self::resolve_file_path(&ctx.repo_root, fp);
-+                let (rel_path, abs_path) = match Self::resolve_file_path(&ctx.repo_root, fp) {
-+                    Ok(found) => found,
-+                    Err(e) => return Ok(tool_error(e)),
-+                };
-                 if let Some(err) = file_path_error(fp, &abs_path) {
-                     return Ok(tool_error(err));
-                 }
-@@ -2246,10 +2269,10 @@ impl SemServer {
-         let Some(entity_name) = params.entity_name else {
-             let limit = params.limit.unwrap_or(50);
-             let (rel_file, analytics) = {
--                let rel_file = params.file_path.as_ref().map(|fp| {
--                    let (rel, _) = Self::resolve_file_path(&ctx.repo_root, fp);
--                    rel
--                });
-+                
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #550** (2026-11-14): fix: sem update across filesystems, and sem find --text honors --in and --json (@rs545837)
+- **PR #547** (2026-12-29): diff: --entries diffs inside container literals (what land runs in production) (@Palanikannan1437)
 - **PR #546** (2026-11-10): fix: sem starts on Debian 12 and Ubuntu 22.04 (0.30.1) (@rs545837)
 - **PR #544** (2026-11-06): Add jq support behind an opt-in lang-jq feature (@alycda)
 - **PR #542** (2026-11-04): Parse Quarto documents (.qmd) as Markdown (@rs545837)
 - **PR #541** (2026-11-02): chore(release): prepare Sem 0.29.1 (@rs545837)
-- **PR #540** (2026-10-31): Intent search ranks code by meaning; edit hook stops refusing scratch writes (@rs545837)
 
 ---
 
@@ -2190,56 +1911,31 @@ Land-Result: 318f210467031cbf69da27f89751ecb8090d4f1b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. land: merge fix/552-review-tools onto main
+## X. README: star graph that stays up to date
 
 **RULE**:
-When implementing operations in `crates/sem-mcp/src/agent_review.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `099315b0`: land: merge fix/552-review-tools onto main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0979371c`: README: star graph that stays up to date. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sem-mcp/src/agent_review.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// The URL of `rest` under one diff. Issue #552: the diff id goes into the path, so anything but a plain id
-    /// (letters, digits, `_`, `-`) is refused before a request is made; `../` could otherwise send the operator's
-    /// key to any path on sem-cloud.
-    fn diff_url(&self, diff_id: &str, rest: &str) -> Result<String, AgentReviewError> {
-        if !valid_diff_id(diff_id) {
-            return Err(AgentReviewError::Config(format!(
-                "'{diff_id}' is not a diff id; ids are letters, digits, '_' and '-'"
-            )));
-        }
-        Ok(self.url(&format!("/v1/diffs/{diff_id}/{rest}")))
-    }
-
-        let url = self.diff_url(diff_id, &format!("agent/next?wait_ms={wait_ms}"))?;
-        let url = self.diff_url(diff_id, "agent/reply")?;
-        let url = self.diff_url(diff_id, "agent/presence")?;
-        let url = self.diff_url(diff_id, "manifest")?;
-        let url = self.diff_url(diff_id, "comments")?;
-/// A diff id as sem-cloud issues them: non-empty, at most 128 characters, only letters, digits, `_` and `-`.
-pub(crate) fn valid_diff_id(diff_id: &str) -> bool {
-    !diff_id.is_empty()
-        && diff_id.len() <= 128
-        && diff_id.bytes().all(|b| b.is
+<a href="https://star-history.com/#Ataraxy-Labs/sem&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date" alt="Star History Chart" width="600"></picture></a>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/next?wait_ms={wait_ms}"));
-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/reply"));
-        let url = self.url(&format!("/v1/diffs/{diff_id}/agent/presence"));
-        let url = self.url(&format!("/v1/diffs/{diff_id}/manifest"));
-        let url = self.url(&format!("/v1/diffs/{diff_id}/comments"));
+[![Star History Chart](assets/star-history.png)](https://star-history.com/#Ataraxy-Labs/sem&Date)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `099315b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0979371c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

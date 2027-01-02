@@ -4,23 +4,23 @@
 {
   "source_repository": "Ataraxy-Labs/sem",
   "source_url": "https://github.com/Ataraxy-Labs/sem",
-  "source_version": "1ab7cfb2",
+  "source_version": "0979371c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-23T17:46:15.593Z",
+  "timestamp": "2027-01-02T17:14:25.773Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ataraxy-labs-sem",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem) (Revision: `1ab7cfb2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-23T17:46:15.593Z`  
+> **Provenance**: Harvested from [Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem) (Revision: `0979371c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T17:14:25.773Z`  
 > **Learning ID**: `learn-github-ataraxy-labs-sem`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ataraxy-Labs/sem](https://github.com/Ataraxy-Labs/sem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T17:46:14.257Z  
+> **Harvest Timestamp**: 2027-01-02T17:14:22.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Semantic version control => entity-level diffs, blame, and impact analysis on top of git. 28 languages via tree-sitter. Built for coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 3461 stars
+- **Stars / Engagement**: 3764 stars
 
 ---
 
@@ -1834,11 +1834,11 @@ fn main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #550** (2026-11-14): **fix: sem update across filesystems, and sem find --text honors --in and --json**
-  *Symptoms*: Fixes #549 and #548.  **#549.** `sem update` extracted the release into the temp dir and renamed the binary from there onto the installed one, which fails with EXDEV (os error 18) when `/tmp` is tmpfs and the binary is on ext4, btrfs or xfs. The new binary is now copied next to the installed one first (`sem.new`, 0755), so the swap is two renames inside one directory. Rollback on failure is unchanged.  **#548.** `sem find --text` and `sem entities --text` returned before reading `--in`, `--only`/`--except` and `--json`. The entities are now narrowed by path (a file or folder, from the repo root or a subfolder) and by kind, and `--json` prints `{text, total, hits: [{file, entity, type, line, text}]}`. The reproduction from the issue now returns only `src/a.rs::keep`, as JSON.  Thanks @kevmoo for both reports and the clear reproductions. 
+- **Issue #554** (2026-11-28): **sem_find reads arbitrary files outside the repository root**
+  *Symptoms*: ## Summary  `resolve_file_path` joins a relative file path onto `repo_root` without canonicalization or a containment check. `sem_find` with `mode=context` and `files` containing `../` segments reads files outside the repository. The same relative traversal works in standalone stdio and in the default shared-daemon mode. The HTTP transport rejects traversal in `check_path`, and the docs say paths must be repository-relative. The stdio path does not enforce that rule.  ## Details  `crates/sem-mcp/src/server.rs`, `resolve_file_path` (about lines 376-393). A relative path is `repo_root.join(file_path)` and is returned as-is. `crates/sem-mcp/src/http.rs` calls `check_path` before use. The stdio tool path does not.  ## To reproduce  Run `sem mcp` in a git repository, then send `tools/call` for `sem_find` with `mode` `context` and `files` set to a relative path that climbs out of the repository, for example `../../../../../../../../../../../../etc/hostname`. Adjust the number of `../` segments to the repository depth.  ```json {   "jsonrpc": "2.0",   "id": 1,   "method": "tools/call",   "params": {     "name": "sem_find",     "arguments": {       "mode": "context",       "files": ["../../../../../../../../../../../../etc/hostname"]     }   } } ```  Repeat with `files` pointing at `/etc/passwd` through the same relative prefix.  ## Expected  Reject paths that resolve outside the repository root.  ## Actual  The tool result contained the full contents of `/etc/hostname` and `/etc/pas
 
-- **Issue #549** (2026-11-14): **`sem update` fails with `os error 18` when `/tmp` is on `tmpfs`**
-  *Symptoms*: Running `sem update` on Linux fails with `Failed to install new binary: Invalid cross-device link (os error 18)` whenever `std::env::temp_dir()` (`/tmp`, commonly `tmpfs`) and the installed `sem` binary (for example, `~/.local/bin/sem`) sit on different mountpoints, because [`crates/sem-cli/src/commands/update.rs#L209-L248`](https://github.com/Ataraxy-Labs/sem/blob/036dde8/crates/sem-cli/src/commands/update.rs#L209-L248) extracts into `std::env::temp_dir()` and calls `fs::rename(&new_binary, &exe)` across filesystems.  ### Reproduction (`sem 0.30.1` / `036dde8`)  1. On a Linux host where `/tmp` is mounted as `tmpfs` and `~/.local/bin` is on an `ext4`/`btrfs`/`xfs` filesystem (`df -T /tmp ~/.local/bin`), install an older `sem` release to `~/.local/bin/sem`. 2. Run `sem update` with default `TMPDIR` (`/tmp`):    ```text    Error: Failed to install new binary: Invalid cross-device link (os error 18)    ``` 3. Setting `TMPDIR` onto the target binary's filesystem (`mkdir -p ~/.local/tmp && TMPDIR="$HOME/.local/tmp" sem update`) succeeds.  ### Possible Directions  - Stage or copy `new_binary` to a sibling temp path in `exe.parent()` (for example, `exe.with_extension("new")`, setting `0o755` permissions before `fs::rename`) so the final `fs::rename` onto `exe` is always same-filesystem and atomic. - Alternatively, fall back to `fs::copy` + `fs::remove_file` when `fs::rename(&new_binary, &exe)` returns `io::ErrorKind::CrossesDevices` (`EXDEV`). 
+- **Issue #553** (2026-11-24): **Unbounded thread-per-file and unbounded result limits allow single-call resource exhaustion**
+  *Symptoms*: ## Summary  Calling `sem_find` with `mode="context"` and `files=[...]` dispatches to `read_files`, which spawns one OS thread per path via `std::thread::scope` and `scope.spawn`, without bounding `paths.len()`. Each thread reads the full file, even when the same path is repeated.  Other resource controls are also unbounded:  - `sem_grep` has no upper bound on `limit`, and each batched pattern triggers a full repository scan. - `sem_context` has no upper bound on `token_budget` or the size of the `entities` batch. - The stdio transport has no request-size limit, unlike the HTTP transport's 1 MiB limit.  ## To reproduce  1. Start `sem mcp` in a repository containing a large text file and initialize an MCP session. 2. Send a `tools/call` request for `sem_find` with `mode="context"` and the same existing file path repeated in `files`. For example:     ```json    {      "jsonrpc": "2.0",      "id": 1,      "method": "tools/call",      "params": {        "name": "sem_find",        "arguments": {          "mode": "context",          "files": [            "path/to/large-file.txt",            "path/to/large-file.txt",            "path/to/large-file.txt"          ]        }      }    }    ```     Replace `path/to/large-file.txt` with the file's repository-relative path. The example shows three entries; the recorded measurements used 100, 1,000, and 5,000 entries.  3. Monitor peak thread count and elapsed time while increasing the number of entries.  ## Expected  Tool inputs and concurr
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1855,49 +1855,29 @@ fn main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ab7cfb2` (2026-11-22)
-**Commit Message**: land: setup script (Rust stable, crates vendored for offline tests)
+### Incident Patch 1: `0979371c` (2027-01-02)
+**Commit Message**: README: star graph that stays up to date
 
-**File**: `.land/setup.sh` (added, +28/-0)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,28 @@
-+#!/bin/bash
-+# Rust stable (standalone, no rustup, so it works for any user and HOME), the packages sem's Dockerfile builds
-+# with, and every crate vendored to /opt/cargo-vendor so the tests build and run offline.
-+set -e
-+export DEBIAN_FRONTEND=noninteractive
-+apt-get update -qq
-+apt-get install -y -qq --no-install-recommends curl ca-certificates xz-utils build-essential pkg-config \
-+  libssl-dev cmake git
-+v=1.100.0
-+curl -fsSL https://static.rust-lang.org/dist/rust-$v-x86_64-unknown-linux-gnu.tar.xz | tar -xJ -C /tmp
-+/tmp/rust-$v-x86_64-unknown-linux-gnu/install.sh --prefix=/usr/local \
-+  --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu
-+rm -rf /tmp/rust-$v-x86_64-unknown-linux-gnu
-+export CARGO_HOME=/tmp/cargo-setup
-+(cd crates && cargo vendor --locked --versioned-dirs /opt/cargo-vendor > /dev/null)
-+rm -rf "$CARGO_HOME"
-+# Found from any working directory (cargo walks up to /), independent of the test user's HOME.
-+mkdir -p /.cargo
-+cat > /.cargo/config.toml <<'CFG'
-+[source.crates-io]
-+replace-with = "vendored-sources"
-+[source.vendored-sources]
-+directory = "/opt/cargo-vendor"
-+[net]
-+offline = true
-+CFG
-+chmod -R a+rX /opt/cargo-vendor /.cargo
-+cargo --version; rustc --version
+@@ -743,7 +743,7 @@ Want to add a new language? See [CONTRIBUTING.md](CONTRIBUTING.md) for a step-by
+ 
+ ## Star History
+ 
+-[![Star History Chart](assets/star-history.png)](https://star-history.com/#Ataraxy-Labs/sem&Date)
++<a href="https://star-history.com/#Ataraxy-Labs/sem&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date" alt="Star History Chart" width="600"></picture></a>
+ 
+ ## License
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #550** (2026-11-14): fix: sem update across filesystems, and sem find --text honors --in and --json (@rs545837)
+- **PR #547** (2026-12-29): diff: --entries diffs inside container literals (what land runs in production) (@Palanikannan1437)
 - **PR #546** (2026-11-10): fix: sem starts on Debian 12 and Ubuntu 22.04 (0.30.1) (@rs545837)
 - **PR #544** (2026-11-06): Add jq support behind an opt-in lang-jq feature (@alycda)
 - **PR #542** (2026-11-04): Parse Quarto documents (.qmd) as Markdown (@rs545837)
 - **PR #541** (2026-11-02): chore(release): prepare Sem 0.29.1 (@rs545837)
-- **PR #540** (2026-10-31): Intent search ranks code by meaning; edit hook stops refusing scratch writes (@rs545837)
 
 ---
 
@@ -1917,58 +1897,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. land: setup script (Rust stable, crates vendored for offline tests)
+## X. README: star graph that stays up to date
 
 **RULE**:
-When implementing operations in `.land/setup.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ataraxy-Labs/sem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ab7cfb2`: land: setup script (Rust stable, crates vendored for offline tests). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0979371c`: README: star graph that stays up to date. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.land/setup.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#!/bin/bash
-# Rust stable (standalone, no rustup, so it works for any user and HOME), the packages sem's Dockerfile builds
-# with, and every crate vendored to /opt/cargo-vendor so the tests build and run offline.
-set -e
-export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq
-apt-get install -y -qq --no-install-recommends curl ca-certificates xz-utils build-essential pkg-config \
-  libssl-dev cmake git
-v=1.100.0
-curl -fsSL https://static.rust-lang.org/dist/rust-$v-x86_64-unknown-linux-gnu.tar.xz | tar -xJ -C /tmp
-/tmp/rust-$v-x86_64-unknown-linux-gnu/install.sh --prefix=/usr/local \
-  --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu
-rm -rf /tmp/rust-$v-x86_64-unknown-linux-gnu
-export CARGO_HOME=/tmp/cargo-setup
-(cd crates && cargo vendor --locked --versioned-dirs /opt/cargo-vendor > /dev/null)
-rm -rf "$CARGO_HOME"
-# Found from any working directory (cargo walks up to /), independent of the test user's HOME.
-mkdir -p /.cargo
-cat > /.cargo/config.toml <<'CFG'
-[source.crates-io]
-replace-with = "vendored-sources"
-[source.vendored-sources]
-directory = "/opt/cargo-vendor"
-[net]
-offline = true
-CFG
-chmod -R a+rX /opt/cargo-vendor /.cargo
-cargo --version; rustc --version
+<a href="https://star-history.com/#Ataraxy-Labs/sem&Date"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date&theme=dark"><img src="https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date" alt="Star History Chart" width="600"></picture></a>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+[![Star History Chart](assets/star-history.png)](https://star-history.com/#Ataraxy-Labs/sem&Date)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ab7cfb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0979371c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

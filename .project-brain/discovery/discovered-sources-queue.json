@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T16:53:23.460Z",
+  "updated_at": "2027-01-02T17:14:34.625Z",
   "stats": {
-    "total_discovered": 25741,
-    "approved_pending_harvest": 24485,
+    "total_discovered": 25744,
+    "approved_pending_harvest": 24488,
     "harvested_count": 0,
     "rejected_count": 1256,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24472,
+      "COMMUNITY_AND_EXPERT": 24475,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -557546,6 +557546,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-0BEB7CA4FB5C": {
+      "id": "SRC-0BEB7CA4FB5C",
+      "url": "https://star-history.com/",
+      "title": "https://star-history.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T17:14:34.014Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md",
+        "fileName": "ataraxy-labs-sem-learnings.md"
+      }
+    },
+    "SRC-3BE149687BE3": {
+      "id": "SRC-3BE149687BE3",
+      "url": "https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date&theme=dark",
+      "title": "https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date&theme=dark",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T17:14:34.350Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md",
+        "fileName": "ataraxy-labs-sem-learnings.md"
+      }
+    },
+    "SRC-59A941619232": {
+      "id": "SRC-59A941619232",
+      "url": "https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date",
+      "title": "https://api.star-history.com/svg?repos=ataraxy-labs%2Fsem&type=Date",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T17:14:34.625Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ataraxy-labs-sem-learnings.md",
+        "fileName": "ataraxy-labs-sem-learnings.md"
       }
     }
   }

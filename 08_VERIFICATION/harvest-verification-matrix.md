@@ -23644,3 +23644,6 @@
 | `CYCLE-20270102-TB38` | `2027-01-02T16:52:14.564Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md` | Yes (`d21dacca...`) |
 | `CYCLE-20270102-TOI3` | `2027-01-02T16:52:31.947Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17132` | Yes (`149aa379...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T16:53:14.524Z` | `hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-626434A8` [Domain D] | Yes (`1387acc3...`) |
+| `CYCLE-20270102-LS0D` | `2027-01-02T17:14:22.861Z` | `tencent/Hy4.1-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4.1-flash-learnings.md` | Yes (`a63ccf59...`) |
+| `CYCLE-20270102-LTU5` | `2027-01-02T17:14:25.229Z` | `Ataraxy-Labs/sem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17133` | Yes (`5e15a4ab...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T17:15:17.414Z` | `hf-tencent-hy4.1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-59E5464E` [Domain D] | Yes (`19420486...`) |
