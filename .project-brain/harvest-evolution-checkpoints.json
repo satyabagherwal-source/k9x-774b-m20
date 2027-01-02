@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T13:20:58.355Z",
+  "last_updated": "2027-01-02T13:34:57.240Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T05:10:42.231Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2027-01-02T11:44:45.247Z",
+      "processed_at": "2027-01-02T13:34:54.819Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -793,7 +793,7 @@
       "staged_for_review": 1
     },
     "starrocks-starrocks-learnings.md": {
-      "processed_at": "2026-12-29T02:03:46.545Z",
+      "processed_at": "2027-01-02T13:34:51.550Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5188,8 +5188,8 @@
       "staged_for_review": 1
     },
     "hf-facebookai-roberta-base-learnings.md": {
-      "processed_at": "2026-12-22T07:36:02.894Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-02T13:34:50.558Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-dataifyresearch-minimax-h3_singularity_v3-learnings.md": {
@@ -5643,7 +5643,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15546,
+  "total_dossiers_evaluated": 15549,
   "total_canonical_promoted": 1350,
-  "total_staged_for_review": 11488
+  "total_staged_for_review": 11490
 }

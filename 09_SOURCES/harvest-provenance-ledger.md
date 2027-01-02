@@ -23646,3 +23646,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-huggingfaceswarms-smolswarm-9b` | `https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B` | `hf-hugging` | Multi-dimensional audit evidence | 2027-01-02T13:20:22.625Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `0ad8f2e2` | Multi-dimensional audit evidence | 2027-01-02T13:20:32.312Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9255d57b` | Multi-dimensional audit evidence | 2027-01-02T13:20:38.841Z |
+| `learn-huggingface-facebookai-roberta-base` | `https://huggingface.co/FacebookAI/roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2027-01-02T13:34:29.445Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `01ccafe0` | Multi-dimensional audit evidence | 2027-01-02T13:34:46.036Z |

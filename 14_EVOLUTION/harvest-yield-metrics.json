@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T13:20:38.851Z",
-  "total_cycles_completed": 22124,
-  "total_learnings_persisted": 22124,
-  "total_rules_promoted": 18497,
+  "last_updated": "2027-01-02T13:34:46.042Z",
+  "total_cycles_completed": 22126,
+  "total_learnings_persisted": 22126,
+  "total_rules_promoted": 18498,
   "history": [
-    {
-      "timestamp": "2027-01-01T15:58:53.532Z",
-      "repository": "openbmb/MiniCPM5-15B-A2.5B",
-      "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T15:58:55.567Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T15:59:07.833Z",
       "repository": "clockworklabs/SpacetimeDB",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T13:20:38.851Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T13:34:29.451Z",
+      "repository": "FacebookAI/roberta-base",
+      "learningId": "learn-huggingface-facebookai-roberta-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T13:34:46.042Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

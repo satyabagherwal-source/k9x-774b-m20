@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T13:20:57.505Z",
+  "last_updated": "2027-01-02T13:34:56.431Z",
   "total_records": 5247,
   "domains": {
     "A": {
@@ -19808,8 +19808,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "3887ae1612c83c4d24ddccf4d4b7bad54516150f3bac655192e60a8635a754ca",
-      "created_at": "2027-01-01T01:34:45.974Z"
+      "content_hash": "d95f6b15c526e86779909db68ee0536eefced19e61f2fecf81474be3132757bd",
+      "created_at": "2027-01-02T13:34:46.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -19886,8 +19886,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "bb42e9bb1690c6d7e44c5b4264550974116fb3c810afaaf36cf95e4b9d92a022",
-      "created_at": "2026-12-29T02:03:49.305Z"
+      "content_hash": "dc6ad99202f804ad7884be67ef7635101af4d6697016e342fed497963d3a32f0",
+      "created_at": "2027-01-02T13:34:54.042Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -83846,8 +83846,8 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/roberta-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-roberta-base-research-knowledge-intelligence-facebookai-roberta-ba.md",
       "repository": "FacebookAI/roberta-base",
-      "content_hash": "ddefbe95401ac9b47b55dcee9b342fe4ffdbdf14d2fb1d2d7d4226dfd62614e8",
-      "created_at": "2026-12-22T07:35:12.861Z"
+      "content_hash": "1e06791ff33145edc5731d04c8273bebb0076e6c990b953a6a6f7498629ec52d",
+      "created_at": "2027-01-02T13:34:29.892Z"
     },
     "DOM-D-37496605": {
       "record_id": "DOM-D-37496605",
@@ -83897,8 +83897,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-roberta-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-roberta-base-learnings-research-knowledge-intelligence-hf-facebook.md",
       "repository": "hf-facebookai-roberta-base-learnings",
-      "content_hash": "e9a778a80e14a76e942eaccea2ed301fd6283e2d16dcabc5326961d4d9a03905",
-      "created_at": "2026-12-22T07:36:03.751Z"
+      "content_hash": "a8372726bd14cd585e55a0ecbc5243028f334df285a1ed601e7fa7867bdb9aa8",
+      "created_at": "2027-01-02T13:34:51.073Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dataifyresearch-minimax-h3_singularity_v3-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dataifyresearch-minimax-h3_singularity_v3-core-i",
@@ -86343,8 +86343,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a80c2e3f10f2ff754d025d894c8206fd102d48092f347c71c4bc27642762a024",
-      "created_at": "2027-01-02T11:44:49.360Z"
+      "content_hash": "f8f6dbc3c61557728abe9951e24617bb1bea88efe10e63162069716fa9f75dc4",
+      "created_at": "2027-01-02T13:34:56.431Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

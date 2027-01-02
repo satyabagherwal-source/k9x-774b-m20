@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T02:03:48.440Z",
+  "timestamp": "2027-01-02T13:34:53.426Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T02:03:48.440Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T13:34:53.426Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `fbea5e43`  
+> **Source Version**: `01ccafe0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T02:03:31.117Z  
+> **Timestamp**: 2027-01-02T13:34:44.181Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T02:03:31.110Z  
+> **Harvest Timestamp**: 2027-01-02T13:34:44.177Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12384 stars
+- **Stars / Engagement**: 12388 stars
 
 ---
 
@@ -1839,530 +1839,432 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ead11ed` (2026-12-28)
-**Commit Message**: [BugFix] Fix the profile of a failed query saying Finished or Running (#87810)
+### Incident Patch 1: `01aaf30a` (2027-01-01)
+**Commit Message**: [BugFix] Fail the query when a spill block is shorter than recorded (#89165)
 
-Signed-off-by: Yongbing Wang <[REDACTED_EMAIL]>
+Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java` (modified, +24/-4)
+**File**: `be/src/compute_env/spill/block_reader.cpp` (modified, +7/-5)
 ```diff
-@@ -1181,6 +1181,7 @@ public void execute() throws Exception {
-                         new ExecuteExceptionHandler.RetryContext(0, execPlan, context, parsedStmt);
-                 for (int i = 0; i < retryTime; i++) {
-                     boolean needRetry = false;
-+                    Throwable failure = null;
-                     retryContext.setRetryTime(i);
-                     // The plan this attempt actually runs. A previous iteration's
-                     // ExecuteExceptionHandler.handle() may have replaced it via rebuildExecPlan(), so the
-@@ -1207,12 +1208,17 @@ public void execute() throws Exception {
-                             LOG.info("transfer QueryId: {} to {}", DebugUtil.printId(context.getQueryId()),
-                                     DebugUtil.printId(uuid));
-                             context.setExecutionId(UUIDUtil.toTUniqueId(uuid));
-+                            // The failed attempt left its error in the state, and the profile of this one reads it.
-+                            boolean isQuery = context.getState().isQuery();
-+                            context.getState().reset();
-+                            context.getState().setIsQuery(isQuery);
-                             retryContext.prepareRetry();
-                         }
+@@ -23,6 +23,9 @@ namespace starrocks::spill {
+ // try to read `expected_length` bytes from file, return the actual length read or an error.
+ // if at_least_length is set and the actual length read is less than it, an error will be returned.
+ // if at_least_length is not set and the actual length read is not equal to expected_length, an error will be returned.
++// The caller has checked that the range is inside the block, so a file that ends early, even before the first byte, is
++// a broken block. It must not be reported as EndOfFile: the input streams take that as the normal end of the block and
++// drop the rest of its rows.
+ StatusOr<int64_t> try_to_read_from_file(io::InputStreamWrapper* readable, void* dst, int64_t expected_length,
+                                         int64_t at_least_length = 0) {
+     char* ptr = static_cast<char*>(dst);
+@@ -39,15 +42,14 @@ StatusOr<int64_t> try_to_read_from_file(io::InputStreamWrapper* readable, void*
+         left -= read_len;
+     }
  
-                         handleQueryStmt(attemptPlan);
-                         break;
-                     } catch (Exception e) {
-+                        failure = e;
-                         // For Arrow Flight SQL, FE doesn't know whether the client has already pull data from BE.
-                         // So FE cannot decide whether it is able to retry.
-                         if (i == retryTime - 1 || context.isArrowFlightSql()) {
-@@ -1238,6 +1244,9 @@ public void execute() throws Exception {
-                         } else {
-                             throw e;
-                         }
-+                    } catch (Error e) {
-+                        failure = e;
-+                        throw e;
-                     } finally {
-                         recordScanStatsAttempt(i, attemptStartMs, attemptPlan, needRetry);
-                         boolean isAsync = false;
-@@ -1250,6 +1259,13 @@ public void execute() throws Exception {
-                                 // reset compute resource
-                                 context.ensureCurrentComputeResourceAvailable();
-                             } else {
-+                                if (failure != null) {
-+                                    // The final profile is built below from the state, before the exception reaches
-+                                    // the handlers of this method, and a failure that no BE reported, e.g. the client
-+                                    // is gone, has not touched the state yet. Not for an attempt that is retried:
-+                                    // MySQLReadListener stops the query of a client that left only while it is running.
-+                                    context.getState().setError(LogUtil.getUnwoundExceptionMessage(failure));
-+                                }
-                                 // Release all resources after the query finish as soon as possible, as query profile is
-                                 // asynchronous which can be delayed a long time.
-                                 if (coord != null) {
-@@ -2354,10 +2370,14 @@ private void responseFields(RawScopedTimer timer, List<String> colNames, List<Ex
-     public void processQueryStatisticsFromResult(RowBatch batch, ExecPlan execPlan, boolean isOutfileQuery) {
-         if (batch != null && parsedStmt.getOrigStmt() != null && parsedStmt.getOrigStmt().getOrigStmt() != null) {
-             statisticsForAuditLog = batch.getQueryStatistics();
--            if (!isOutfileQuery) {
--                context.getState().setEof();
--            } else {
--                context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
-+            // The batch that reports a failure carries statistics as well. Recording them must not turn the error
-+            // in the state into a success.
-+            if (batch.getInternalErrorCode() == null) {
-+                if (!isOutfileQuery) {
-+                    context.getState().setEof();
-+                } else {
-+                    context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
-+                }
-             }
- 
-             // A failed batch is still passed here so its statistics reach the audit log, but its
+-    RETURN_IF(total_read == 0, Status::EndOfFile("no more data to read"));
+     if (at_least_length > 0) {
+         RETURN_IF(total_read < at_least_length,
+-                  Status::InternalError(fmt::format("block's length is mismatched, actual[{}], at least[{}]",
+-                                                    total_read, at_least_length)));
++                  Status::IOError(fmt::format("block's length is mismatched, actual[{}], at least[{}]", total_read,
++                                              at_least_length)));
+     } else {
+         RETURN_IF(total_read != expected_length,
+-                  Status::InternalError(fmt::format("block's length is mismatched, actual[{}], expected[{}]",
+-                                                    total_read, expected_length)));
++                  Status::IOError(fmt::format("block's length is mismatched, actual[{}], expected[{}]", total_read,
++                                              expected_length)));
+     }
+     return total_read;
+ }
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/qe/StmtExecutorTest.java` (modified, +240/-0)
+**File**: `be/test/compute_env/spill/spill_block_manager_test.cpp` (modified, +88/-0)
 ```diff
-@@ -65,6 +65,7 @@
- import com.starrocks.qe.QueryDetail.QueryMemState;
- import com.starrocks.qe.QueryState.MysqlStateType;
- import com.starrocks.qe.scheduler.Coordinator;
-+import com.starrocks.rpc.RpcException;
- import com.starrocks.server.GlobalStateMgr;
- import com.starrocks.server.MetadataMgr;
- import com.starrocks.server.RunMode;
-@@ -119,7 +120,9 @@
+@@ -14,7 +14,9 @@
+ 
+ #include <gtest/gtest.h>
+ 
++#include <algorithm>
+ #include <cstdint>
++#include <cstring>
+ #include <memory>
+ #include <string>
+ #include <utility>
+@@ -31,6 +33,7 @@
+ #include "fs/fs_memory.h"
+ #include "fs/remote_read_context.h"
+ #include "gen_cpp/Types_types.h"
++#include "io/input_stream.h"
+ 
+ namespace starrocks::vectorized {
+ 
+@@ -540,4 +543,89 @@ TEST_F(SpillBlockManagerTest, hybird_release_affinity_group_remote_only_succeeds
+     ASSERT_OK(hybird_block_mgr->release_affinity_group(group));
+ }
+ 
++// Serves `available` bytes, then returns 0 from every read, like a file that is shorter than the block it holds.
++class TruncatedInputStream final : public io::InputStream {
++public:
++    explicit TruncatedInputStream(int64_t available) : _available(available) {}
++
++    StatusOr<int64_t> read(void* data, int64_t count) override {
++        int64_t len = std::min(count, _available);
++        memset(data, 'x', len);
++        _available -= len;
++        return len;
++    }
++
++    Status skip(int64_t count) override { return Status::NotSupported("skip"); }
++
++private:
++    int64_t _available;
++};
++
++class TruncatedBlock final : public spill::Block {
++public:
++    TruncatedBlock(size_t size, int64_t available) : _available(available) { _size = size; }
++
++    Status append(const std::vector<Slice>& data) override { return Status::NotSupported("append"); }
++    Status flush() override { return Status::OK(); }
++    StatusOr<std::unique_ptr<io::InputStreamWrapper>> get_readable() const override {
++        return std::make_unique<io::InputStreamWrapper>(std::make_unique<TruncatedInputStream>(_available));
++    }
++    std::shared_ptr<spill::BlockReader> get_reader(const spill::BlockReaderOptions& options) override {
++        return std::make_shared<Reader>(this, options);
++    }
++    std::string debug_string() const override { return "TruncatedBlock"; }
++    bool try_acquire_sizes(size_t size) override { return true; }
++
++private:
++    class Reader final : public spill::BlockReader {
++    public:
++        using spill::BlockReader::BlockReader;
++        std::string debug_string() override { return _block->debug_string(); }
++        const spill::Block* block() const override { return _block; }
++    };
++
++    int64_t _available;
++};
++
++// EndOfFile means that the whole block has been read. A file that ends before the block does is an error, also when it
++// ends exactly between two reads.
++TEST_F(SpillBlockManagerTest, truncated_block_is_not_end_of_file) {
++    RuntimeProfile::Counter timer(TUnit::TIME_NS);
++    RuntimeProfile::Counter count(TUnit::UNIT);
++    RuntimeProfile::Counter bytes(TUnit::BYTES);
++    for (bool buffered : {false, true}) {
++        // A buffer of 4 bytes is bypassed by the 8-byte reads, a buffer of 12 bytes is refilled for them.
++        for (size_t buffer_bytes : {4, 12}) {
++            SCOPED_TRACE(fmt::format("buffered={}, buffer_bytes={}", buffered, buffer_bytes));
++            spill::BlockReaderOptions options;
++            options.enable_buffer_read = buffered;
++            options.max_buffer_bytes = buffer_bytes;
++            options.read_io_timer = &timer;
++            options.read_io_count = &count;
++            options.read_io_bytes = &bytes;
++            char buf[8];
++
++            // Nothing can be read at all.
++            TruncatedBlock empty(16, 0);
++            auto st = empty.get_reader(options)->read_fully(buf, sizeof(buf));
++            EXPECT_TRUE(st.is_io_error()) << st;
++
++            // The file ends after the first read.
++            TruncatedBlock half(16, 8);
++            auto reader = half.get_reader(options);
++            ASSERT_OK(reader->read_fully(buf, sizeof(buf)));
++            st = reader->read_fully(buf, sizeof(buf));
++            EXPECT_TRUE(st.is_io_error()) << st;
++
++            // A complete block still ends with EndOfFile.
++            TruncatedBlock full(16, 16);
++            reader = full.get_reader(options);
++            ASSERT_OK(reader->read_fully(buf, sizeof(buf)));
++            ASSERT_OK(reader->read_fully(buf, sizeof(buf)));
++            st = reader->read_fully(buf, sizeof(buf));
++            EXPECT_TRUE(st.is_end_of_file()) << st;
++        }
++    }
++}
++
+ } // namespace starrocks::vectorized
+```
+
+---
+
+### Incident Patch 2: `01ccafe0` (2027-01-02)
+**Commit Message**: [BugFix][CVE] Remove grpc-netty-shaded in favour of grpc-netty for CVE-2026-75595 (#88870)
+
+Signed-off-by: James Lamb <[REDACTED_EMAIL]>
+
+**File**: `fe/build.gradle.kts` (modified, +3/-0)
+```diff
+@@ -318,6 +318,9 @@ subprojects {
+         exclude(group = "org.eclipse.jetty", module = "jetty-client")
+         exclude(group = "org.eclipse.jetty", module = "jetty-security")
+         exclude(group = "org.eclipse.jetty", module = "jetty-http")
++        // grpc-netty-shaded 1.76.0 bundles Netty 4.1.124.Final (CVE-2026-75595);
++        // FE uses unshaded io.grpc:grpc-netty backed by patched io.netty.version
++        exclude(group = "io.grpc", module = "grpc-netty-shaded")
+     }
+ 
+     // Resolve capability conflicts: at.yawk.lz4:lz4-java replaces org.lz4:lz4-java and org.lz4:lz4-pure-java
+```
+
+**File**: `fe/fe-core/build.gradle.kts` (modified, +7/-3)
+```diff
+@@ -130,8 +130,12 @@ dependencies {
+         exclude(group = "junit", module = "junit")
+     }
+     implementation("com.starrocks:spark-dpp")
+-    implementation("com.starrocks:starclient")
+-    implementation("com.starrocks:starmanager")
++    implementation("com.starrocks:starclient") {
++        exclude(group = "io.grpc", module = "grpc-netty-shaded")
++    }
++    implementation("com.starrocks:starmanager") {
++        exclude(group = "io.grpc", module = "grpc-netty-shaded")
++    }
+     implementation("com.starrocks:starrocks-bdb-je") {
+         exclude(group = "org.checkerframework", module = "checker-qual")
+     }
+@@ -158,7 +162,7 @@ dependencies {
+     }
+     implementation("io.grpc:grpc-api")
+     implementation("io.grpc:grpc-core")
+-    implementation("io.grpc:grpc-netty-shaded")
++    implementation("io.grpc:grpc-netty")
+     implementation("io.grpc:grpc-protobuf")
+     implementation("io.grpc:grpc-stub")
+     implementation("io.netty:netty-all")
+```
+
+**File**: `fe/fe-core/pom.xml` (modified, +1/-1)
+```diff
+@@ -980,7 +980,7 @@ under the License.
+         </dependency>
+         <dependency>
+             <groupId>io.grpc</groupId>
+-            <artifactId>grpc-netty-shaded</artifactId>
++            <artifactId>grpc-netty</artifactId>
+         </dependency>
+         <dependency>
+             <groupId>io.grpc</groupId>
+```
+
+**File**: `fe/pom.xml` (modified, +19/-0)
+```diff
+@@ -1719,12 +1719,28 @@ under the License.
+                 <groupId>com.starrocks</groupId>
+                 <artifactId>starclient</artifactId>
+                 <version>${staros.version}</version>
++                <exclusions>
++                    <!-- grpc-netty-shaded 1.76.0 bundles Netty 4.1.124.Final (CVE-2026-75595);
++                         FE uses unshaded io.grpc:grpc-netty backed by patched io.netty.version -->
++                    <exclusion>
++                        <groupId>io.grpc</groupId>
++                        <artifactId>grpc-netty-shaded</artifactId>
++                    </exclusion>
++                </exclusions>
+             </dependency>
+ 
+             <dependency>
+                 <groupId>com.starrocks</groupId>
+                 <artifactId>starmanager</artifactId>
+                 <version>${staros.version}</version>
++                <exclusions>
++                    <!-- grpc-netty-shaded 1.76.0 bundles Netty 4.1.124.Final (CVE-2026-75595);
++                         FE uses unshaded io.grpc:grpc-netty backed by patched io.netty.version -->
++                    <exclusion>
++                        <groupId>io.grpc</groupId>
++                        <artifactId>grpc-netty-shaded</artifactId>
++                    </exclusion>
++                </exclusions>
+             </dependency>
+ 
+             <dependency>
+@@ -1969,6 +1985,9 @@ under the License.
+                                         <!-- mssql-jdbc 12.4.0..12.4.2 is affected by CVE-2025-59250 (TLS hostname validation bypass;
+                                              omitted from GHSA-m494-w24q-6f7w Maven ranges so automated scanners miss versions below 12.4.3.jre11) -->
+                                         <exclude>com.microsoft.sqlserver:mssql-jdbc:[,12.4.3.jre11)</exclude>
++                                        <!-- grpc-netty-shaded 1.76.0 bundles Netty 4.1.124.Final (CVE-2026-75595);
++                                             FE uses unshaded io.grpc:grpc-netty backed by patched io.netty.version -->
++                                        <exclude>io.grpc:grpc-netty-shaded</exclude>
+                                     </excludes>
+                                 </bannedDependencies>
+                             </rules>
+```
+
+---
+
+### Incident Patch 3: `7bb47ac4` (2027-01-02)
+**Commit Message**: [BugFix] Check COLUMNS and INCLUDE METADATA of an ALTER ROUTINE LOAD under the lock of the job (#89422)
+
+Signed-off-by: meegoo <[REDACTED_EMAIL]>
+Co-authored-by: mervinsr <[REDACTED_EMAIL]>
+Co-authored-by: meegoo <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java` (modified, +20/-7)
+```diff
+@@ -2509,13 +2509,10 @@ public boolean needRemove() {
+         return false;
+     }
+ 
+-    public void modifyJob(RoutineLoadDesc routineLoadDesc,
+-                          Map<String, String> jobProperties,
+-                          RoutineLoadDataSourceProperties dataSourceProperties,
+-                          OriginStatementInfo originStatement) throws DdlException {
+-        // ALTER can replace the COLUMNS / INCLUDE METADATA clauses, so re-validate the metadata against
+-        // this job's source and format. A clause omitted by the ALTER keeps the job's existing one, so
+-        // collisions are checked against the effective pair. CREATE is validated in CreateRoutineLoadAnalyzer.
++    // ALTER can replace the COLUMNS / INCLUDE METADATA clauses, so re-validate the metadata against
++    // this job's source and format. A clause omitted by the ALTER keeps the job's existing one, so
++    // collisions are checked against the effective pair. CREATE is validated in CreateRoutineLoadAnalyzer.
++    private void checkIncludeMetadataAfterAlter(RoutineLoadDesc routineLoadDesc) throws DdlException {
+         List<ImportColumnDesc> columnDescsForCheck =
+                 (routineLoadDesc != null && routineLoadDesc.getColumnsInfo() != null)
+                         ? routineLoadDesc.getColumnsInfo().getColumns()
+@@ -2534,10 +2531,24 @@ public void modifyJob(RoutineLoadDesc routineLoadDesc,
+                     GlobalStateMgr.getCurrentState().getLocalMetastore().getTable(db.getId(), tableId),
+                     metadataForCheck);
+         }
++    }
++
++    public void modifyJob(RoutineLoadDesc routineLoadDesc,
++                          Map<String, String> jobProperties,
++                          RoutineLoadDataSourceProperties dataSourceProperties,
++                          OriginStatementInfo originStatement) throws DdlException {
++        // rejects a conflict before the broker is asked below; the check that counts is the one under the write lock
++        readLock();
++        try {
++            checkIncludeMetadataAfterAlter(routineLoadDesc);
++        } finally {
++            readUnlock();
++        }
+         if (jobProperties != null) {
+             checkCommonJobProperties(jobProperties);
+         }
+         if (dataSourceProperties != null) {
++            // may ask the broker for the topic's partitions, so it stays out of the job's lock
+             checkDataSourceProperties(dataSourceProperties);
+         }
+ 
+@@ -2548,6 +2559,8 @@ public void modifyJob(RoutineLoadDesc routineLoadDesc,
+             if (state != JobState.PAUSED) {
+                 throw new DdlException("Only supports modification of PAUSED jobs");
+             }
++            // again: another ALTER may have replaced the clause that this one leaves out since the check above
++            checkIncludeMetadataAfterAlter(routineLoadDesc);
+             if (jobProperties != null) {
+                 // under the lock, so that another ALTER cannot change the execution mode after the check
+                 checkAgainstExecutionMode(jobProperties);
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/load/routineload/RoutineLoadJobEditLogTest.java` (modified, +91/-36)
+```diff
+@@ -39,11 +39,11 @@
  import org.junit.jupiter.api.Assertions;
+ import org.junit.jupiter.api.BeforeEach;
  import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.function.Executable;
  
-+import java.io.IOException;
- import java.lang.reflect.Field;
-+import java.nio.channels.ClosedChannelException;
- import java.util.ArrayList;
- import java.util.Collections;
  import java.util.HashMap;
-@@ -132,7 +135,9 @@
- import java.util.concurrent.atomic.AtomicInteger;
- import java.util.concurrent.atomic.AtomicLong;
- import java.util.concurrent.atomic.AtomicReference;
-+import java.util.function.Consumer;
- import java.util.function.Function;
-+import java.util.function.Supplier;
+ import java.util.List;
+ import java.util.Map;
+-import java.util.concurrent.atomic.AtomicReference;
  
- public class StmtExecutorTest {
-     private static class DummyPlanNode extends PlanNode {
-@@ -3116,6 +3121,241 @@ public RowBatch getNext() throws Exception {
-         }
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.Mockito.doThrow;
+@@ -157,6 +157,88 @@ public void testReplayModifyJobPreservesIncludeMetadata() throws Exception {
+         Assertions.assertEquals(2, reparsed.getMetadata().getItems().size());
      }
  
-+    // ---- the state a query's profile reports ----
++    // A paused job on which another ALTER applies just before modifyJob gets the write lock. Only what modifyJob checks
++    // under that lock sees the other ALTER.
++    private static class JobAlteredMeanwhile extends KafkaRoutineLoadJob {
++        private Executable otherAlter;
++        private int dataSourceChecks;
 +
-+    // Query State of the profile snapshots taken while an attempt runs, and of the final profiles.
-+    private static final List<String> SNAPSHOT_STATES = Lists.newArrayList();
-+    private static final List<String> FINAL_STATES = Lists.newArrayList();
-+    // Whether the state said "running" each time a failed attempt was handed over to be retried.
-+    private static final List<Boolean> RUNNING_AT_RETRY = Lists.newArrayList();
++        JobAlteredMeanwhile(String name) {
++            super(20121L, name, 20122L, 20123L, "localhost:9092", "test_topic");
++            setOrigStmt(new OriginStatementInfo("CREATE ROUTINE LOAD " + name + " ON test_table FROM KAFKA", 0));
++            state = JobState.PAUSED;
++        }
 +
-+    private interface FetchResult {
-+        RowBatch next(ConnectContext ctx) throws Exception;
++        @Override
++        protected void writeLock() {
++            Executable alter = otherAlter;
++            if (alter != null) {
++                otherAlter = null; // it applies only once, and may take this lock itself
++                Assertions.assertDoesNotThrow(alter);
++            }
++            super.writeLock();
++        }
++
++        // the step that may ask the broker
++        @Override
++        protected void checkDataSourceProperties(RoutineLoadDataSourceProperties dataSourceProperties) {
++            dataSourceChecks++;
++        }
 +    }
 +
-+    // What the coordinator hands out when a BE failed, or the query was killed, and the BE sent its statistics along:
-+    // the state is an error by then, and the batch carries the failure instead of an exception.
-+    private static RowBatch failedBatch(ConnectContext ctx, InternalErrorCode code, String msg) {
-+        ctx.getState().setError(msg);
-+        RowBatch batch = new RowBatch();
-+        batch.setStatus(Status.internalError(msg));
-+        batch.setInternalErrorCode(code);
-+        PQueryStatistics statistics = new PQueryStatistics();
-+        statistics.scanRows = 7L;
-+        statistics.returnedRows = 0L;
-+        batch.setQueryStatistics(statistics);
-+        return batch;
-+    }
-+
-+    private static String queryStateOf(RuntimeProfile profile) {
-+        return profile.getChild("Summary").getInfoString(ProfileManager.QUERY_STATE);
-+    }
-+
-+    // Runs "SELECT 1" with a profile through execute(). Attempt n ends the way fetches[n - 1] says.
-+    private static ConnectContext runProfiledQuery(DefaultCoordinator coordinator, FetchResult... fetches)
-+            throws Exception {
-+        SNAPSHOT_STATES.clear();
-+        FINAL_STATES.clear();
-+        ConnectContext ctx = UtFrameUtils.createDefaultCtx();
-+        ConnectContext.threadLocalInfo.set(ctx);
-+        UUID queryId = UUIDUtil.genUUID();
-+        ctx.setQueryId(queryId);
-+        ctx.setExecutionId(UUIDUtil.toTUniqueId(queryId));
-+        ctx.getSessionVariable().setEnableProfile(true);
-+        // Keep the statement off the FE-side constant fast path so it goes through a coordinator.
-+        ctx.getSessionVariable().setEnableConstantExecuteInFE(false);
-+        // A command starts from a state that is neither finished nor failed.
-+        ctx.getState().reset();
-+        String sql = "SELECT 1";
-+        StatementBase stmt = SqlParser.parseSingleStatement(sql, SqlModeHelper.MODE_DEFAULT);
-+        stmt.setOrigStmt(new OriginStatement(sql, 0));
-+        StmtExecutor executor = new StmtExecutor(ctx, stmt);
-+
-+        // This harness has no leader elected, so keep execute() on the local path.
-+        new MockUp<StmtExecutor>() {
-+            @Mock
-+            public boolean isForwardToLeader() {
-+                return false;
-+            }
-+        };
-+        // No warehouse is registered in this harness; the counter is not what is under test.
-+        new MockUp<WarehouseMetricMgr>() {
-+            @Mock
-+            public static void increaseUnfinishedQueries(Long warehouseId, Long delta) {
-+            }
-+        };
-+        new MockUp<StatementPlanner>() {
-+            @Mock
-+            public static ExecPlan plan(StatementBase ignoredStmt, ConnectContext ignoredCtx) {
-+                return buildMinimalExecPlan(1);
-+            }
-+        };
-+        new MockUp<DefaultCoordinator.Factory>() {
-+            @Mock
-+            public DefaultCoordinator createQueryScheduler(ConnectContext context, List<PlanFragment> fragments,
-+                                                           List<ScanNode> scanNodes, TDescriptorTable descTable,
-+                                                           ExecPlan plan) {
-+                return coordinator;
-+            }
-+        };
-+        // The minimal plan has no sinks for the real conversion to visit.
-+   
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/MetadataResultQueueScanReleaseTest.java` (modified, +33/-0)
-```diff
-@@ -15,10 +15,13 @@
- package com.starrocks.sql.plan;
- 
- import com.starrocks.common.FeConstants;
-+import com.starrocks.common.InternalErrorCode;
- import com.starrocks.common.StarRocksException;
-+import com.starrocks.common.Status;
- import com.starrocks.connector.exception.StarRocksConnectorException;
- import com.starrocks.planner.DescriptorTable;
- import com.starrocks.planner.HdfsScanNode;
-+import com.starrocks.proto.PQueryStatistics;
- import com.starrocks.qe.DefaultCoordinator;
- import com.starrocks.qe.RowBatch;
- import com.starrocks.qe.StmtExecutor;
-@@ -121,6 +124,36 @@ public void clear() {
-         assertTrue(connectContext.getState().getErrorMessage().contains("backend unavailable"));
-     }
- 
++    // ALTER checks the COLUMNS / INCLUDE METADATA pair it leaves the job with, taking the clause it omits from the job.
++    // Another ALTER can replace that clause after the check, for example while this one asks the broker for the topic's
++    // partitions. The pair is checked again under the job's write lock, so the two cannot both apply and leave the job
++    // with a pair that either order rejects.
 +    @Test
-+    public void testFailureReportedWithStatisticsEndsInErrorState() throws Exception {
-+        ExecPlan plan = getExecPlan(HIVE_QUERY);
-+        new MockUp<DefaultCoordinator>() {
-+            @Mock
-+            public void exec() {
-+            }
-+
-+            @Mock
-+            public Status getExecStatus() {
-+                return Status.internalError("read hive file failed");
-+            }
-+
-+            @Mock
-+            public RowBatch getNext() {
-+                connectContext.getState().setError("read hive file failed");
-+                RowBatch batch = new RowBatch();
-+                batch.setStatus(Status.internalError("read hive file failed"));
-+                batch.setInternalErrorCode(InternalErrorCode.INTERNAL_ERR);
-+                batch.setQueryStatistics(new PQueryStatistics());
-+                return batch;
-+            }
-+        };
-+
-+        execute(plan);
-+
-+        assertTrue(connectContext.getState().isError());
-+        assertTrue(connectContext.getState().getErrorMessage().contains("read hive file failed"));
++    public void testModifyJobChecksIncludeMetadataAgainstColumnsAlteredMeanwhile() throws Exception {
++        RoutineLoadJob job = alterWithAnotherAlterInBetween("INCLUDE METADATA(PARTITION AS p)", "COLUMNS(p, v = p)");
++        Assertions.assertNull(job.getMetadata());
++        Assertions.assertEquals(2, job.getColumnDescs().size());
 +    }
 +
-     @Test
-     public void testFailureBeforeSchedulingReleasesScansAndKeepsCause() throws Exception {
-         ExecPlan plan = getExecPlan(HIVE_QUERY);
-```
-
-**File**: `test/sql/test_profile/R/test_failed_query_profile` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+-- name: test_failed_query_profile_state
-+create database db_${uuid0};
-+-- result:
-+-- !result
-+use db_${uuid0};
-+-- result:
-+-- !result
-+create table t0(v1 int, v2 int) duplicate key(v1) distributed by hash(v1) buckets 3 properties("replication_num" = "1");
-+-- result:
-+-- !result
-+insert into t0 values (1, 1), (2, 2), (3, 3);
-+-- result:
-+-- !result
-+set enable_profile = true;
-+-- result:
-+-- !result
-+set enable_async_profile = false;
-+-- result:
-+-- !result
-+select count(*) from t0 where v2 > 0;
-+-- result:
-+3
-+-- !result
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Finished%';
-+-- result:
-+1
-+-- !result
-+[UC]select assert_true(v1 < 0) from t0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Error%';
-+-- result:
-+1
-+-- !result
-+[UC]select /*+ SET_VAR(query_timeout=1) */ sleep(3) from t0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Error%';
-+-- result:
-+1
-+-- !result
-+CLEANUP {
-+    drop database if exists db_${uuid0} force;
-+} END CLEANUP
-```
-
-**File**: `test/sql/test_profile/T/test_failed_query_profile` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+-- name: test_failed_query_profile_state
-+-- The profile of a query says how the query ended: a query that failed on a BE is an Error, not Finished.
-+create database db_${uuid0};
-+use db_${uuid0};
-+create table t0(v1 int, v2 int) duplicate key(v1) distributed by hash(v1) buckets 3 properties("replication_num" = "1");
-+insert into t0 values (1, 1), (2, 2), (3, 3);
-+set enable_profile = true;
-+set enable_async_profile = false;
-+select count(*) from t0 where v2 > 0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Finished%';
-+-- the message names the BE, so the case only looks at the profile
-+[UC]select assert_true(v1 < 0) from t0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Error%';
-+[UC]select /*+ SET_VAR(query_timeout=1) */ sleep(3) from t0;
-+[UC]qid=select last_query_id();
-+select get_query_profile('${qid}') like '%Query State: Error%';
-+CLEANUP {
-+    drop database if exists db_${uuid0} force;
-+} END CLEANUP
-```
-
----
-
-### Incident Patch 2: `0a15d283` (2026-12-29)
-**Commit Message**: [BugFix] Reject an outer column in a window function of a subquery as unsupported correlation (#88163)
-
-Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/transformer/QueryTransformer.java` (modified, +17/-0)
-```diff
-@@ -384,6 +384,7 @@ private OptExprBuilder window(OptExprBuilder subOpt, List<AnalyticExpr> window)
-         // ever eliminates (and the FE would end up serializing a TExprNode without a node_type), and an
-         // IN/EXISTS subquery would dereference the null builder.
-         subOpt = windowSubquery(subOpt, projectExpressions);
-+        rejectOuterColumns(window, projectExpressions, subOpt.getExpressionMapping());
- 
-         final ExpressionMapping expressionMapping = subOpt.getExpressionMapping();
-         boolean allColumnRef = true;
-@@ -478,6 +479,22 @@ private OptExprBuilder window(OptExprBuilder subOpt, List<AnalyticExpr> window)
-         return subOpt;
-     }
- 
-+    /**
-+     * An outer column in a window function (its arguments, PARTITION BY or ORDER BY) is correlation, which a
-+     * subquery supports only in its WHERE clause. The window translations do not collect correlation and would
-+     * plan such a column inside the subquery, which never produces it, so reject it here.
-+     */
-+    private void rejectOuterColumns(List<AnalyticExpr> window, List<Expr> partitionAndOrderExpressions,
-+                                    ExpressionMapping expressionMapping) {
-+        List<ColumnRefOperator> correlation = new ArrayList<>();
-+        for (Expr expression : Iterables.concat(window, partitionAndOrderExpressions)) {
-+            SqlToScalarOperatorTranslator.translate(expression, expressionMapping, correlation, columnRefFactory);
-+        }
-+        if (!correlation.isEmpty()) {
-+            throw unsupportedException("Only support use correlated columns in the where clause of subqueries");
-+        }
-+    }
-+
-     /**
-      * Plan every subquery used by a window's PARTITION BY/ORDER BY expressions into an Apply operator on top of
-      * subOpt, and record the resulting column reference in the expression mapping so that any later translation of
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/SubqueryTest.java` (modified, +27/-0)
-```diff
-@@ -224,6 +224,33 @@ public void testConstScalarSubQuery() throws Exception {
-                 "     partitions=0/1");
-     }
- 
 +    @Test
-+    public void testOuterColumnInSubqueryWindow() throws Exception {
-+        // an outer column in a window function of a subquery was planned inside the subquery and failed late with
-+        // "missing statistic of col" or "Invalid plan"
-+        String[] sqls = {
-+                "select (select sum(t0.v2) over () from t1 limit 1) from t0",
-+                "select (select sum(v4 + t0.v2) over (partition by v5) from t1 limit 1) from t0",
-+                "select (select row_number() over (partition by t0.v2) from t1 limit 1) from t0",
-+                "select (select row_number() over (order by t0.v2) from t1 limit 1) from t0",
-+                "select (select row_number() over (order by t0.v2 + v5) from t1 limit 1) from t0",
-+                "select (select v4 from t1 order by sum(t0.v2) over () limit 1) from t0",
-+                "select (select v4 from t1 order by row_number() over (order by t0.v2) limit 1) from t0",
-+                "select * from t0 where v1 in (select row_number() over (partition by t0.v2) from t1)",
-+                "select * from t0 where exists (select lag(t0.v3) over (order by v4) from t1)",
-+        };
-+        for (String sql : sqls) {
-+            assertExceptionMsgContains(sql, "Only support use correlated columns in the where clause of subqueries");
-+        }
-+
-+        assertContains(getFragmentPlan("select (select sum(v4) over (partition by v5 order by v6 + 1) " +
-+                "from t1 limit 1) from t0"), "ASSERT NUMBER OF ROWS");
-+        assertContains(getFragmentPlan("select * from t0 where v1 in " +
-+                "(select row_number() over (partition by v5) from t1 where t1.v6 > 1)"), "LEFT SEMI JOIN");
-+        assertContains(getFragmentPlan("select v1, sum(v2) over (partition by v3 order by v1 + 1) from t0 " +
-+                "where v1 in (select v4 from t1)"), "ANALYTIC");
++    public void testModifyJobChecksColumnsAgainstIncludeMetadataAlteredMeanwhile() throws Exception {
++        RoutineLoadJob job = alterWithAnotherAlterInBetween("COLUMNS(p, v = p)", "INCLUDE METADATA(PARTITION AS p)");
++        Assertions.assertNull(job.getColumnDescs());
++        Assertions.assertEquals("p", job.getMetadata().getItems().get(0).getAlias());
 +    }
 +
-     @Test
-     public void testOuterColumnInSubqueryOrderBy() throws Exception {
-         // an outer column in the ORDER BY of a subquery was planned inside the subquery and failed late with
-```
-
----
-
-### Incident Patch 3: `2b515af0` (2026-12-29)
-**Commit Message**: [BugFix] Check the skew join column only for the salting skew join (#88165)
-
-Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/QueryAnalyzer.java` (modified, +7/-16)
-```diff
-@@ -1386,7 +1386,8 @@ public Scope visitJoin(JoinRelation join, Scope parentScope) {
-                 // and table_a.col_struct.a = table_b.col_struct.a
-                 checkJoinEqual(joinEqual);
- 
--                if (HintNode.HINT_JOIN_SKEW.equals(join.getJoinHint())) {
-+                if (HintNode.HINT_JOIN_SKEW.equals(join.getJoinHint()) &&
-+                        session.getSessionVariable().isEnableOptimizerSkewJoinOptimizeV1()) {
-                     checkSkewColumnInJoinEquality(join, joinEqual, joinScope);
-                 }
-             } else {
-@@ -1636,15 +1637,14 @@ private Type computeCompatibleType(List<Field> fields) {
-         }
- 
-         /**
--         * The skew join rewrite salts the join on the ON equality whose one side is the skew column. Check here that
--         * there is such an equality (a cast around the column is allowed), so that an unusable hint is reported
--         * the same way whatever the optimizer later does to the join. The broadcast-based skew join
--         * (enable_optimize_skew_join_v2) also handles a side that is any expression of the skew column alone,
--         * e.g. abs(col) = abs(other).
-+         * The salting skew join rewrite (enable_optimize_skew_join_v1) salts the join on the ON equality whose one
-+         * side is the skew column, and fails in the optimizer when there is none. Check here that there is such an
-+         * equality (a cast around the column is allowed), so that an unusable hint is reported the same way
-+         * whatever the optimizer later does to the join. The broadcast-based skew join
-+         * (enable_optimize_skew_join_v2) is not checked: it plans a plain shuffle join when the hint cannot be used.
-          */
-         private void checkSkewColumnInJoinEquality(JoinRelation join, Expr onPredicate, Scope joinScope) {
-             SlotRef skewColumn = (SlotRef) join.getSkewColumn();
--            boolean allowExpression = session.getSessionVariable().isEnableOptimizerSkewJoinOptimizeV2();
-             for (Expr conjunct : AnalyzerUtils.extractConjuncts(onPredicate)) {
-                 if (!(conjunct instanceof BinaryPredicate predicate) || !predicate.getOp().isEquivalence()) {
-                     continue;
-@@ -1656,15 +1656,6 @@ private void checkSkewColumnInJoinEquality(JoinRelation join, Expr onPredicate,
-                     if (side instanceof SlotRef slot && isSameColumn(slot, skewColumn, joinScope)) {
-                         return;
-                     }
--                    if (allowExpression) {
--                        // lambda arguments are bound in the lambda's own scope, not in the join scope
--                        List<SlotRef> slots = new ArrayList<>();
--                        side.collect(SlotRef.class, slots);
--                        slots.removeIf(SlotRef::isFromLambda);
--                        if (!slots.isEmpty() && slots.stream().allMatch(s -> isSameColumn(s, skewColumn, joinScope))) {
--                            return;
--                        }
--                    }
-                 }
-             }
-             // name the column as written: the analyzed form is qualified with the database
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/SkewJoinColumnEqualityTest.java` (modified, +12/-18)
-```diff
-@@ -76,33 +76,27 @@ public void testOtherShapesStillPlan(String sql) throws Exception {
- 
-     @ParameterizedTest
-     @ValueSource(strings = {
--            // a lambda argument in another equality is not a join-scope column
-+            // an equality on another column
-+            "select t0.v1 from t0 join [skew|t0.v1(1, 2)] t1 on t0.v2 = t1.v5",
-+            // the hinted column is not the join key
-+            "select t0.v1 from t0 left join [skew|t0.v2(1, 2)] t1 on t0.v1 = t1.v4",
-+            // a non-equi ON
-+            "select t0.v1 from t0 join [skew|t0.v1(1, 2)] t1 on t0.v1 < t1.v4",
-+            // the column is wrapped in a function
-+            "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 on abs(t0.v1) = abs(t1.v4)",
-+            // lambda arguments
-             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
-                     "on array_sum(array_map(x -> x + t0.v2, [1])) = t1.v5 and t0.v1 = t1.v4",
--            // a side reading only the skew column besides lambda arguments
-             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
-                     "on array_sum(array_map(x -> x + t0.v1, [1])) = t1.v4",
--    })
--    public void testLambdaArgumentsInSkewJoinV2(String sql) throws Exception {
--        connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(true);
--        try {
--            assertContains(getFragmentPlan(sql), "OUTPUT EXPRS");
--        } finally {
--            connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(false);
--        }
--    }
--
--    @ParameterizedTest
--    @ValueSource(strings = {
--            // only a lambda argument and another column: not an expression of the skew column
-             "select t0.v2 from t0 join [skew|t0.v1(1, 2)] t1 " +
-                     "on array_sum(array_map(x -> x + t0.v2, [1])) = t1.v5",
-     })
--    public void testLambdaWithoutSkewColumnIsRejectedInSkewJoinV2(String sql) {
-+    public void testSkewJoinV2IsNotChecked(String sql) throws Exception {
-+        // the broadcast-based skew join plans a plain shuffle join when the hint cannot be used
-         connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(true);
-         try {
--            Throwable exception = assertThrows(StarRocksPlannerException.class, () -> getFragmentPlan(sql));
--            assertThat(exception.getMessage(), containsString("must be one side of an equality in the ON clause"));
-+            assertContains(getFragmentPlan(sql), "OUTPUT EXPRS");
-         } finally {
-             connectContext.getSessionVariable().setEnableOptimizerSkewJoinOptimizeV2(false);
-         }
++    // Runs the ALTER of `clause` on a paused job. The ALTER of `otherClause` applies just before the first one gets the
++    // write lock. Checks that the first one fails on the pair without writing an edit log.
++    private RoutineLoadJob alterWithAnotherAlterInBetween(String clause, String otherClause) throws Exception {
++        String jobName = "test_modify_meta_race_job";
++        OriginStatementInfo statement = new OriginStatementInfo("ALTER ROUTINE LOAD FOR " + jobName + " " + clause, 0);
++        OriginStatementInfo otherStatement =
++                new OriginStatementInfo("ALTER ROUTINE LOAD FOR " + jobName + " " + otherClause, 0);
++        RoutineLoadDesc desc = CreateRoutineLoadStmt.getLoadDesc(statement, null);
++        RoutineLoadDesc otherDesc = CreateRoutineLoadStmt.getLoadDesc(otherStatement, null);
++        Assertions.assertNotNull(desc);
++        Assertions.assertNotNull(otherDesc);
++        JobAlteredMeanwhile job = new JobAlteredMeanwhile(jobName);
++        job.jobProperties.put(CreateRoutineLoadStmt.FORMAT, "json");
++        job.otherAlter = () -> job.modifyJob(otherDesc, null, null, otherStatement);
++        UtFrameUtils.PseudoJournalReplayer.resetFollowerJournalQueue();
++
++        DdlException e = Assertions.assertThrows(DdlException.class,
++                () -> job.modifyJob(desc, null, new RoutineLoadDataSourceProperties(), statement));
++        Assertions.assertTrue(e.getMessage().contains("INCLUDE METADATA alias 'p' collides with a COLUMNS field"),
++                e.getMessage());
++        Assertions.assertEquals(1, job.dataSourceChecks);
++        // now the job has the other clause: the first check rejects this ALTER before the step that may ask the broker
++        Assertions.assertThrows(DdlException.class,
++                () -> job.modifyJob(desc, null, new RoutineLoadDataSourceProperties(), statement));
++        Assertions.assertEquals(1, job.dataSourceChecks);
++        // only the other ALTER reaches the journal, once, so followers and a restart see the same job
++        List<AlterRoutineLoa
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #88574** (2026-12-29): [BugFix] Drop a lake compaction whose index sstable inputs were replaced (backport #88486) (@mergify[bot])
-- **PR #88573** (2026-12-29): [BugFix] Drop a lake compaction whose index sstable inputs were replaced (backport #88486) (@mergify[bot])
-- **PR #88572** (2026-12-29): [Enhancement] Unshare split tablets of tables without file bundling with ALTER TABLE COMPACT (backport #88491) (@mergify[bot])
-- **PR #88558** (2026-12-29): [BugFix] Append no split morsel to the queue of a finished driver (backport #88533) (@mergify[bot])
-- **PR #88557** (2026-12-29): [BugFix] Avoid idle pulls in the nested-loop join probe (backport #87239) (@mergify[bot])
-- **PR #88556** (2026-12-29): [BugFix] Avoid idle pulls in the nested-loop join probe (backport #87239) (@mergify[bot])
+- **PR #89435** (2027-01-02): [BugFix] Keep HAVING when pushing a [_META_] aggregation down to the meta scan (backport #87462) (backport #87641) (@mergify[bot])
+- **PR #89434** (2027-01-02): [BugFix] Report an unconvertible DATETIME literal cast with a message (backport #87483) (backport #87628) (@mergify[bot])
+- **PR #89433** (2027-01-02): [BugFix] Apply the WHEN TRUE shortcut only to a CASE whose case value is TRUE (backport #87484) (backport #87621) (@mergify[bot])
+- **PR #89432** (2027-01-02): [BugFix] Reject a window function as a PIVOT measure instead of a ClassCastException (backport #87563) (backport #87624) (@mergify[bot])
+- **PR #89431** (2027-01-02): [BugFix] Keep the aggregation predicate and limit in duplicate-aggregate and sum-associative rewrites (backport #87564) (backport #87631) (@mergify[bot])
+- **PR #89430** (2027-01-02): [BugFix] Skip materialized view rewrite for non-deterministic predicates (@trueeyu)
 
 ---
 
@@ -2382,50 +2284,41 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Fix the profile of a failed query saying Finished or Running
+## X. [BugFix] Fail the query when a spill block is shorter than recorded
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `be/src/compute_env/spill/block_reader.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ead11ed`: [BugFix] Fix the profile of a failed query saying Finished or Running. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01aaf30a`: [BugFix] Fail the query when a spill block is shorter than recorded. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/qe/StmtExecutor.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/compute_env/spill/block_reader.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                    Throwable failure = null;
-                            // The failed attempt left its error in the state, and the profile of this one reads it.
-                            boolean isQuery = context.getState().isQuery();
-                            context.getState().reset();
-                            context.getState().setIsQuery(isQuery);
-                        failure = e;
-                    } catch (Error e) {
-                        failure = e;
-                        throw e;
-                                if (failure != null) {
-                                    // The final profile is built below from the state, before the exception reaches
-                                    // the handlers of this method, and a failure that no BE reported, e.g. the client
-                                    // is gone, has not touched the state yet. Not for an attempt that is retried:
-                                    // MySQLReadListener stops the query of a client that left only while it is running.
-                                    context.getState().setError(LogUtil.getUnwoundExceptionMessage(failure));
-                                }
-            // The 
+// The caller has checked that the range is inside the block, so a file that ends early, even before the first byte, is
+// a broken block. It must not be reported as EndOfFile: the input streams take that as the normal end of the block and
+// drop the rest of its rows.
+                  Status::IOError(fmt::format("block's length is mismatched, actual[{}], at least[{}]", total_read,
+                                              at_least_length)));
+                  Status::IOError(fmt::format("block's length is mismatched, actual[{}], expected[{}]", total_read,
+                                              expected_length)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            if (!isOutfileQuery) {
-                context.getState().setEof();
-            } else {
-                context.getState().setOk(statisticsForAuditLog.returnedRows, 0, "");
+    RETURN_IF(total_read == 0, Status::EndOfFile("no more data to read"));
+                  Status::InternalError(fmt::format("block's length is mismatched, actual[{}], at least[{}]",
+                                                    total_read, at_least_length)));
+                  Status::InternalError(fmt::format("block's length is mismatched, actual[{}], expected[{}]",
+                                                    total_read, expected_length)));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ead11ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01aaf30a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

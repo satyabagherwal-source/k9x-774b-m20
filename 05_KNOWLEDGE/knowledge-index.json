@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T13:20:57.960Z",
+  "last_updated": "2027-01-02T13:34:56.855Z",
   "total_verified_learnings": 9479,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44276,
+  "total_items": 44278,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f4e7857ec5fa89c6133533358c33558539f8e02634f2ba86ab5ff46c577fadb",
+      "content_hash": "f2844200844a8d8e97d9613d70f502e2b650b0368cdfee0c8d26602639706015",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T11:44:49.897Z"
+      "persisted_at": "2027-01-02T13:34:56.855Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -248662,8 +248662,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "08ed12a4",
-      "content_hash": "ff52ca04066cc2891eaeb8cc2181a94372c6feae844f9f17f9293bbc7a25bbd6",
+      "source_version": "01ccafe0",
+      "content_hash": "60fbe8acf69f04de2013ab9215fdb3cc4b28754cc662d174bafb9421ac24f986",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -248891,6 +248891,11 @@
           "number": 16870,
           "title": "[BugFix] Walk each view body and look up each table's policies once in the plann",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17119,
+          "title": "[BugFix] Fail the query when a spill block is shorter than recorded",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248898,7 +248903,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T01:34:44.274Z",
+      "verified_at": "2027-01-02T13:34:45.473Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248940,10 +248945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "08ed12a4",
-      "content_hash": "3887ae1612c83c4d24ddccf4d4b7bad54516150f3bac655192e60a8635a754ca",
+      "source_version": "01ccafe0",
+      "content_hash": "d95f6b15c526e86779909db68ee0536eefced19e61f2fecf81474be3132757bd",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T01:34:45.974Z"
+      "persisted_at": "2027-01-02T13:34:46.948Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -248952,10 +248957,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "08ed12a4",
-      "content_hash": "837f63cab2c2398d0a199adbd73c432d3dc0e7957279140b466dc0d7ed99ee20",
+      "source_version": "01ccafe0",
+      "content_hash": "ee45abae8eaf1ca3ff27f0e76d3de7236b409b9d817bc6a93d9d13f03392bcda",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T01:34:46.417Z"
+      "persisted_at": "2027-01-02T13:34:47.358Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -249083,9 +249088,9 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb42e9bb1690c6d7e44c5b4264550974116fb3c810afaaf36cf95e4b9d92a022",
+      "content_hash": "dc6ad99202f804ad7884be67ef7635101af4d6697016e342fed497963d3a32f0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T02:03:49.305Z"
+      "persisted_at": "2027-01-02T13:34:54.042Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks-learnings",
@@ -249095,9 +249100,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for starrocks-starrocks-learnings",
       "repository": "starrocks-starrocks-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f6df00fc13cdacb74ed7450912ddf6357404b9f505f77d140b024939bfd2b99",
+      "content_hash": "636c75c8945380b7c3bba8e723f6301db09b13981902acfb7a9b624263381990",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T02:03:49.755Z"
+      "persisted_at": "2027-01-02T13:34:54.389Z"
     },
     "learn-github-oven-sh-bun": {
       "learning_id": "learn-github-oven-sh-bun",
@@ -563397,7 +563402,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FacebookAI/roberta-base",
       "source_version": "hf-facebookai-roberta-base",
-      "content_hash": "6dd3082b9320f5cc0bdcdd688f84382e0821ccfa14ba9dfdff702df04858b040",
+      "content_hash": "cb6603d3a4e5d1e191aa0004bf6f8b379830ab6e64b488680d762dcae2c39e2d",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebookai-roberta-base-learnings.md",
       "promoted_rules": [],
@@ -563406,7 +563411,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T07:35:11.850Z",
+      "verified_at": "2027-01-02T13:34:28.924Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -563423,9 +563428,9 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/roberta-base Core Invariants",
       "repository": "FacebookAI/roberta-base",
       "source_version": "hf-facebookai-roberta-base",
-      "content_hash": "ddefbe95401ac9b47b55dcee9b342fe4ffdbdf14d2fb1d2d7d4226dfd62614e8",
+      "content_hash": "1e06791ff33145edc5731d04c8273bebb0076e6c990b953a6a6f7498629ec52d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:35:12.861Z"
+      "persisted_at": "2027-01-02T13:34:29.892Z"
     },
     "rule-15409": {
       "learning_id": "rule-15409",
@@ -563473,9 +563478,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-roberta-base-learnings Core Invariants",
       "repository": "hf-facebookai-roberta-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9a778a80e14a76e942eaccea2ed301fd6283e2d16dcabc5326961d4d9a03905",
+      "content_hash": "a8372726bd14cd585e55a0ecbc5243028f334df285a1ed601e7fa7867bdb9aa8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T07:36:03.751Z"
+      "persisted_at": "2027-01-02T13:34:51.073Z"
     },
     "candidate_directive-ios-move-the-customerinfo-cache-check-off-the-main-thread-when-the-app-resigns": {
       "item_id": "candidate_directive-ios-move-the-customerinfo-cache-check-off-the-main-thread-when-the-app-resigns",
@@ -574871,9 +574876,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a80c2e3f10f2ff754d025d894c8206fd102d48092f347c71c4bc27642762a024",
+      "content_hash": "f8f6dbc3c61557728abe9951e24617bb1bea88efe10e63162069716fa9f75dc4",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T11:44:49.360Z"
+      "persisted_at": "2027-01-02T13:34:56.431Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -607547,13 +607552,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HAI3-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RKD5-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "303cda368478143a769364d8902de0a20bf06cab8819f3c1a25e31ff62355cd9",
+      "content_hash": "7c436924873d89c80bc6e927bfa2186990a5021b9fe73a7cf0d3cfc4124af319",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T12:02:57.772Z"
+      "persisted_at": "2027-01-02T13:34:55.962Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -625636,6 +625641,32 @@
       "content_hash": "05cfa45717ce27738302878e2f20b0d727b181f09710d4406023bfa07ab13b3d",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T13:20:56.996Z"
+    },
+    "rule-17119": {
+      "learning_id": "rule-17119",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17119,
+      "title": "[BugFix] Fail the query when a spill block is shorter than recorded",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "01ccafe0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T13:34:45.473Z"
+    },
+    "candidate_directive-bugfix-fail-the-query-when-a-spill-block-is-shorter-than-recorded": {
+      "item_id": "candidate_directive-bugfix-fail-the-query-when-a-spill-block-is-shorter-than-recorded",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RIJJ-bugfix-fail-the-query-when-a-spill-block-is-shorter-than-recorded.md",
+      "title": "[BugFix] Fail the query when a spill block is shorter than recorded",
+      "repository": "starrocks-starrocks-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8bb64830105b11197823d43928239053b9a8304515ae48339a359dfa579f15b2",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T13:34:53.600Z"
     }
   },
   "ai-builder-brain": {

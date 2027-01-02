@@ -4,22 +4,22 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "08ed12a4",
+  "source_version": "01ccafe0",
   "license": "Apache-2.0",
-  "timestamp": "2027-01-01T01:34:45.476Z",
+  "timestamp": "2027-01-02T13:34:46.451Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `08ed12a4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T01:34:45.476Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `01ccafe0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T13:34:46.451Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarRocks/starrocks` (Commit: `08ed12a4`)
+- **Target Repository**: `StarRocks/starrocks` (Commit: `01ccafe0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T01:34:42.485Z  
+> **Harvest Timestamp**: 2027-01-02T13:34:44.177Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12387 stars
+- **Stars / Engagement**: 12388 stars
 
 ---
 
@@ -1825,585 +1825,432 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6482163c` (2026-12-31)
-**Commit Message**: [BugFix] Walk each view body and look up each table's policies once in the planner lock walk (#89121)
+### Incident Patch 1: `01aaf30a` (2027-01-01)
+**Commit Message**: [BugFix] Fail the query when a spill block is shorter than recorded (#89165)
 
-Signed-off-by: Planck Li <[REDACTED_EMAIL]>
-Co-authored-by: Planck Li <[REDACTED_EMAIL]>
+Signed-off-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/authorization/ranger/RangerStarRocksAccessRequest.java` (modified, +1/-1)
+**File**: `be/src/compute_env/spill/block_reader.cpp` (modified, +7/-5)
 ```diff
-@@ -43,7 +43,7 @@ public static RangerStarRocksAccessRequest createAccessRequest(RangerAccessResou
-         request.setClusterName("starrocks");
-         request.setAccessTime(new Date());
- 
--        LOG.debug("RangerStarRocksAccessRequest | " + request);
-+        LOG.debug("RangerStarRocksAccessRequest | {}", request);
- 
-         return request;
+@@ -23,6 +23,9 @@ namespace starrocks::spill {
+ // try to read `expected_length` bytes from file, return the actual length read or an error.
+ // if at_least_length is set and the actual length read is less than it, an error will be returned.
+ // if at_least_length is not set and the actual length read is not equal to expected_length, an error will be returned.
++// The caller has checked that the range is inside the block, so a file that ends early, even before the first byte, is
++// a broken block. It must not be reported as EndOfFile: the input streams take that as the normal end of the block and
++// drop the rest of its rows.
+ StatusOr<int64_t> try_to_read_from_file(io::InputStreamWrapper* readable, void* dst, int64_t expected_length,
+                                         int64_t at_least_length = 0) {
+     char* ptr = static_cast<char*>(dst);
+@@ -39,15 +42,14 @@ StatusOr<int64_t> try_to_read_from_file(io::InputStreamWrapper* readable, void*
+         left -= read_len;
      }
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PlannerMetaLocker.java` (modified, +17/-1)
-```diff
-@@ -16,6 +16,7 @@
- import com.google.common.base.Preconditions;
- import com.google.common.base.Strings;
- import com.google.common.collect.Maps;
-+import com.google.common.collect.Sets;
- import com.starrocks.catalog.Column;
- import com.starrocks.catalog.Database;
- import com.starrocks.catalog.InternalCatalog;
-@@ -649,6 +650,16 @@ private static class TableCollector extends AstTraverser<Void, Void> {
-         private int resolvedDepth = 0;
-         // The views whose bodies are being walked, so that a definition rewritten into a cycle cannot recurse forever
-         private final Set<Long> expandingViews = new HashSet<>();
-+        // A table's policies read the same tables at every reference to it, so they are looked up
-+        // once. A view body is walked once under each value of the inherited policy rewrite: bodies
-+        // rather than views, because the pre-pass resolves external tables only so many views deep,
-+        // and the body of a reference past that depth has them unresolved where the body of a
-+        // shallower reference to the same view does not. Without these, the bodies the pre-pass
-+        // filed for a view, one per reference, were walked at each reference, at every level of
-+        // nesting, with a Ranger lookup per column at each external table reached.
-+        private final Set<TableName> policiesWalked = new HashSet<>();
-+        private final Set<QueryStatement> viewBodiesWalked = Sets.newIdentityHashSet();
-+        private final Set<QueryStatement> viewBodiesWalkedRewritten = Sets.newIdentityHashSet();
-         // The CTE names of the with clauses in scope, innermost first. A table of the same name stays unlocked only
-         // where the analyzer would read the CTE instead, never more: that would leave a table it reads unlocked.
-         private final Deque<Set<String>> cteNames = new ArrayDeque<>();
-@@ -965,6 +976,9 @@ private void visitViewBody(View view, boolean rewrittenByPolicy) {
-          * The analyzer does not apply policies to what a policy reads, so neither does this.
-          */
-         private void visitPolicyBodies(TableName name, Table table) {
-+            if (!policiesWalked.add(name)) {
-+                return;
-+            }
-             List<Expr> bodies = new ArrayList<>();
-             try {
-                 // The analyzer's own lookup is the one that counts (and, under Ranger, the one audited).
-@@ -1050,7 +1064,9 @@ private void visitExternalTablePolicies(TableRelation node) {
-             try {
-                 // The bodies the pre-pass parsed for this view, which expansion will take.
-                 List<QueryStatement> bodies = session.getPreResolvedState().viewBodies().peek(view);
--                visitOutsideTheStatement(rewrittenByPolicy, () -> bodies.forEach(this::visit));
-+                Set<QueryStatement> walked = rewrittenByPolicy ? viewBodiesWalkedRewritten : viewBodiesWalked;
-+                List<QueryStatement> unwalked = bodies.stream().filter(walked::add).toList();
-+                visitOutsideTheStatement(rewrittenByPolicy, () -> unwalked.forEach(this::visit));
-             } finally {
-                 expandingViews.remove(view.getId());
-             }
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/NestedViewPolicyWalkTest.java` (added, +101/-0)
-```diff
-@@ -0,0 +1,101 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package com.starrocks.sql;
-+
-+import com.starrocks.catalog.View;
-+import com.starrocks.qe.ConnectContext;
-+import com.starrocks.sql.analyzer.PlannerMetaLocker;
-+import com.starrocks.sql.analyzer.PreResolvedViewBodies;
-+import com.starrocks.sql.ast.QueryStatement;
-+import com.starrocks.sql.ast.StatementBase;
-+import com.starrocks.sql.plan.PlanTestBase;
-+import mockit.Invocation;
-+import mockit.Mock;
-+import mockit.MockUp;
-+import org.junit.jupiter.api.AfterEach;
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.Test;
-+
-+import java.util.List;
-+import java.util.concurrent.atomic.AtomicBoolean;
-+import java.util.concurrent.atomic.AtomicLong;
-+
-+/**
-+ * Before the lock is taken, the planner walks the statement for what the policies of its external
-+ * tables read (PlannerMetaLocker#addTablesReadByExternalTablePolicies), following each view
-+ * reference into every body the pre-pass filed for the view, one per reference to it in the
-+ * statement. Walking all of those at each reference, and again at each level of nesting, grew
-+ * faster than the references: five levels of a view named twice in the next one walked over a
-+ * million bodies for 63 references. The walk is to reach no more view references than the
-+ * statement has. That each table's policies are looked up once is tested in
-+ * WholePhaseLockPolicyTest#testLockSetLooksPoliciesUpOncePerTable.
-+ */
-+public class NestedViewPolicyWalkTest extends PlanTestBase {
-+    private static final int DEPTH = 5;
-+    // pw_vk names pw_v(k-1) twice: 2^(DEPTH+1) - 1 view references in all
-+    private static final int REFERENCES = (1 << (DEPTH + 1)) - 1;
-+
-+    @AfterEach
-+    public void dropViews() throws Exception {
-+        for (int depth = DEPTH; depth >= 0; depth--) {
-+            try {
-+                starRocksAssert.dropView("test.pw_v" + depth);
-+            } catch (Exception ignored) {
-+                // created by the test
-+            }
-+        }
-+    }
-+
-+    @Test
-+    public void testWalkReachesEachViewReferenceOnceWithoutPerReferenceBodies() throws Exception {
-+        AtomicBoolean inWalk = new AtomicBoolean();
-+        AtomicLong viewBodyLookups = new AtomicLong();
-+        Thread planner = Thread.currentThread();
-+        new MockUp<PlannerMetaLocker>() {
-+            @Mock
-+            public void addTablesReadByExternalTablePolicies(Invocation invocation, ConnectContext session,
-+                                                             StatementBase statement) {
-+                inWalk.set(true);
-+                try {
-+                    invocation.proceed(session, statement);
-+                } finally {
-+                    inWalk.set(false);
-+                }
-+            }
-+        };
-+        // The walk asks for the bodies of a view at each reference it reaches.
-+        new MockUp<PreResolvedViewBodies>() {
-+            @Mock
-+            public List<QueryStatement> peek(Invocation invocation, View view) {
-+                if (inWalk.get() && Thread.currentThread() == planner) {
-+                    viewBodyLookups.incrementAndGet();
-+                }
-+                return invocation.proceed(view);
-+            }
-+        };
-+
-+        starRocksAssert.withView("CREATE VIEW test.pw_v0 AS SELECT v1 FROM test.t0");
-+        for (int depth = 1; depth <= DEPTH; depth++) {
-+            starRocksAssert.withView(String.format("CREATE VIEW test.pw_v%d AS SELECT v1 FROM test.pw_v%d "
-+                    + "UNION ALL SELECT v1 FROM test.pw_v%d", depth, depth - 1, depth - 1));
-+        }
-+        viewBodyLookups.set(0);
-+        String plan = getFragmentPlan("SELECT v1 FROM test.pw_v" + DEPTH);
-+        assertContains(plan, "UNION");
-+        Assertions.assertTrue(viewBodyLookups.get() > 0, "the walk did not follow any view: not testing it");
-+        Assertions.assertTrue(viewBodyLookups.get() <= REFERENCES,
-+                "the walk reached " + viewBodyLookups.get() + " view references for " + REFERENCES);
-+    }
-+}
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/WholePhaseLockPolicyTest.java` (modified, +43/-0)
-```diff
-@@ -241,4 +241,47 @@ public void copyOnlyForQuery(Invocation invocation, OlapTable copy) {
-                     "once for the lock set, once by the analyzer: " + key + " in " + lookups);
-         }
+ 
+-    RETURN_IF(total_read == 0, Status::EndOfFile("no more data to read"));
+     if (at_least_length > 0) {
+         RETURN_IF(total_read < at_least_length,
+-                  Status::InternalError(fmt::format("block's length is mismatched, actual[{}], at least[{}]",
+-                                                    total_read, at_least_length)));
++                  Status::IOError(fmt::format("block's length is mismatched, actual[{}], at least[{}]", total_read,
++                                              at_least_length)));
+     } else {
+         RETURN_IF(total_read != expected_length,
+-                  Status::InternalError(fmt::format("block's length is mismatched, actual[{}], expected[{}]",
+-                                                    total_read, expected_length)));
++                  Status::IOError(fmt::format("block's length is mismatched, actual[{}], expected[{}]", total_read,
++                                              expected_length)));
      }
-+
-+    /**
-+     * What a policy reads depends on the table, not on the reference: the lock-set walk looks a table's policies up
-+     * once however many times the statement reaches it, through Ranger a lookup per column each time. The analyzer
-+     * still applies them at every reference.
-+     */
-+    @Test
-+    public void testLockSetLooksPoliciesUpOncePerTable() throws Exception {
-+        Thread planner = Thread.currentThread();
-+        Map<String, Integer> lookups = new ConcurrentHashMap<>();
-+        new MockUp<Authorizer>() {
-+            @Mock
-+            public Expr getRowAccessPolicy(Invocation invocation, ConnectContext session, TableName name) {
-+                if (Thread.currentThread() == planner) {
-+                    lookups.merge("analyzer:" + name.getTbl(), 1, Integer::sum);
-+                }
-+                return invocation.proceed(session, name);
-+            }
-+
-+            @Mock
-+            public Expr getRowAccessPolicyWithoutAudit(Invocation invocation, ConnectContext session, TableName name) {
-+                if (Thread.currentThread() == planner) {
-+                    lookups.merge("lockSet:" + name.getTbl(), 1, Integer::sum);
-+                }
-+                return invocation.proceed(session, name);
-+            }
-+        };
-+        starRocksAssert.withView("CREATE VIEW test.v_policy_lock_2 AS "
-+                + "SELECT * FROM " + VIEW + " UNION ALL SELECT * FROM " + VIEW);
-+        starRocksAssert.withView("CREATE VIEW test.v_policy_lock_4 AS "
-+                + "SELECT * FROM test.v_policy_lock_2 UNION ALL SELECT * FROM test.v_policy_lock_2");
-+        try {
-+            connectContext.getSessionVariable().setCboUseDBLock(true);
-+            planWithPolicies("SELECT * FROM test.v_policy_lock_4");
-+        } finally {
-+            starRocksAssert.dropView("test.v_policy_lock_4");
-+            starRocksAssert.dropView("test.v_policy_lock_2");
-+        }
-+        Assertions.assertEquals(1, lookups.getOrDefault("lockSet:t_policy_lock", 0), lookups.toString());
-+        Assertions.assertEquals(4, lookups.getOrDefault("analyzer:t_policy_lock", 0), lookups.toString());
-+        Assertions.assertTrue(pruned.contains("t_map"), "the policy's mapping table was not planned: " + pruned);
-+        Assertions.assertTrue(prunedWithoutLock.isEmpty(), "planned on without its read lock: " + prunedWithoutLock);
-+    }
+     return total_read;
  }
 ```
 
----
-
-### Incident Patch 2: `9ebdd8dc` (2027-01-01)
-**Commit Message**: [BugFix] Fix BE crash of corr and covar_samp over NOT NULL columns when aggregation spills (#89242)
-
-Signed-off-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-
-**File**: `be/src/exprs/agg/nullable_aggregate.h` (modified, +9/-0)
+**File**: `be/test/compute_env/spill/spill_block_manager_test.cpp` (modified, +88/-0)
 ```diff
-@@ -23,6 +23,7 @@
- #include <arm_neon.h>
- #endif
+@@ -14,7 +14,9 @@
+ 
+ #include <gtest/gtest.h>
  
 +#include <algorithm>
+ #include <cstdint>
++#include <cstring>
+ #include <memory>
+ #include <string>
  #include <utility>
- #include <vector>
+@@ -31,6 +33,7 @@
+ #include "fs/fs_memory.h"
+ #include "fs/remote_read_context.h"
+ #include "gen_cpp/Types_types.h"
++#include "io/input_stream.h"
  
-@@ -1165,6 +1166,14 @@ class NullableAggregateFunctionVariadic final
+ namespace starrocks::vectorized {
  
-     void convert_to_serialize_format(FunctionContext* ctx, const Columns& src, size_t chunk_size,
-                                      MutableColumnPtr& dst) const override {
-+        // For the case that input is non-nullable but output is nullable, the serialized output type
-+        // is non-nullable, because only the state of input needs to be serialized.
-+        if (!dst->is_nullable()) {
-+            DCHECK(std::none_of(src.begin(), src.end(), [](const auto& column) { return column->is_nullable(); }));
-+            this->nested_function->convert_to_serialize_format(ctx, src, chunk_size, dst);
-+            return;
-+        }
-+
-         auto* dst_nullable_column = down_cast<NullableColumn*>(dst.get());
- 
-         // dst's null_column, initial with false.
-```
-
-**File**: `be/test/exprs/agg/covariance_test.cpp` (modified, +26/-0)
-```diff
-@@ -571,4 +571,30 @@ TEST_F(CovarianceTest, serialized_state_after_batch_update) {
-     }
+@@ -540,4 +543,89 @@ TEST_F(SpillBlockManagerTest, hybird_release_affinity_group_remote_only_succeeds
+     ASSERT_OK(hybird_block_mgr->release_affinity_group(group));
  }
  
-+// A one-phase aggregation that spills runs the nullable function, because its result may be NULL, but creates a
-+// non-nullable intermediate column when the arguments are NOT NULL.
-+TEST_F(CovarianceTest, convert_to_non_nullable_serialize_column) {
-+    const std::vector<double> xs = {1, 2, 4, 7, 11};
-+    const std::vector<double> ys = {3, 1, 5, 9, 2};
-+    const auto x_chunks = to_chunks<DoubleColumn>(xs, false);
-+    const auto y_chunks = to_chunks<DoubleColumn>(ys, false);
-+    const Columns src = {x_chunks[0], y_chunks[0]};
-+    for (const auto& name : kFunctions) {
-+        SCOPED_TRACE(name);
-+        const auto* func = get_aggregate_function(name, TYPE_DOUBLE, TYPE_DOUBLE, true);
-+        MutableColumnPtr dst = ColumnHelper::create_column(TypeDescriptor(TYPE_VARBINARY), false);
-+        func->convert_to_serialize_format(_ctx, src, xs.size(), dst);
-+        ASSERT_FALSE(dst->is_nullable());
-+        ASSERT_EQ(xs.size(), dst->size());
++// Serves `available` bytes, then returns 0 from every read, like a file that is shorter than the block it holds.
++class TruncatedInputStream final : public io::InputStream {
++public:
++    explicit TruncatedInputStream(int64_t available) : _available(available) {}
 +
-+        auto merged = ManagedAggrState::create(_ctx, func);
-+        for (size_t i = 0; i < xs.size(); ++i) {
-+            func->merge(_ctx, dst.get(), merged->state(), i);
++    StatusOr<int64_t> read(void* data, int64_t count) override {
++        int64_t len = std::min(count, _available);
++        memset(data, 'x', len);
++        _available -= len;
++        return len;
++    }
++
++    Status skip(int64_t count) override { return Status::NotSupported("skip"); }
++
++private:
++    int64_t _available;
++};
++
++class TruncatedBlock final : public spill::Block {
++public:
++    TruncatedBlock(size_t size, int64_t available) : _available(available) { _size = size; }
++
++    Status append(const std::vector<Slice>& data) override { return Status::NotSupported("append"); }
++    Status flush() override { return Status::OK(); }
++    StatusOr<std::unique_ptr<io::InputStreamWrapper>> get_readable() const override {
++        return std::make_unique<io::InputStreamWrapper>(std::make_unique<TruncatedInputStream>(_available));
++    }
++    std::shared_ptr<spill::BlockReader> get_reader(const spill::BlockReaderOptions& options) override {
++        return std::make_shared<Reader>(this, options);
++    }
++    std::string debug_string() const override { return "TruncatedBlock"; }
++    bool try_acquire_sizes(size_t size) override { return true; }
++
++private:
++    class Reader final : public spill::BlockReader {
++    public:
++        using spill::BlockReader::BlockReader;
++        std::string debug_string() override { return _block->debug_string(); }
++        const spill::Block* block() const override { return _block; }
++    };
++
++    int64_t _available;
++};
++
++// EndOfFile means that the whole block has been read. A file that ends before the block does is an error, also when it
++// ends exactly between two reads.
++TEST_F(SpillBlockManagerTest, truncated_block_is_not_end_of_file) {
++    RuntimeProfile::Counter timer(TUnit::TIME_NS);
++    RuntimeProfile::Counter count(TUnit::UNIT);
++    RuntimeProfile::Counter bytes(TUnit::BYTES);
++    for (bool buffered : {false, true}) {
++        // A buffer of 4 bytes is bypassed by the 8-byte reads, a buffer of 12 bytes is refilled for them.
++        for (size_t buffer_bytes : {4, 12}) {
++            SCOPED_TRACE(fmt::format("buffered={}, buffer_bytes={}", buffered, buffer_bytes));
++            spill::BlockReaderOptions options;
++            options.enable_buffer_read = buffered;
++            options.max_buffer_bytes = buffer_bytes;
++            options.read_io_timer = &timer;
++            options.read_io_count = &count;
++            options.read_io_bytes = &bytes;
++            char buf[8];
++
++            // Nothing can be read at all.
++            TruncatedBlock empty(16, 0);
++            auto st = empty.get_reader(options)->read_fully(buf, sizeof(buf));
++            EXPECT_TRUE(st.is_io_error()) << st;
++
++            // The file ends after the first read.
++            TruncatedBlock half(16, 8);
++            auto reader = half.get_reader(options);
++            ASSERT_OK(reader->read_fully(buf, sizeof(buf)));
++            st = reader->read_fully(buf, sizeof(buf));
++            EXPECT_TRUE(st.is_io_error()) << st;
++
++            // A complete block still ends with EndOfFile.
++            TruncatedBlock full(16, 16);
++            reader = full.get_reader(options);
++            ASSERT_OK(reader->read_fully(buf, sizeof(buf)));
++            ASSERT_OK(reader->read_fully(buf, sizeof(buf)));
++            st = reader->read_fully(buf, sizeof(buf));
++            EXPECT_TRUE(st.is_end_of_file()) << st;
 +        }
-+        const auto result = finalize(func, merged->state());
-+        ASSERT_TRUE(result.has_value());
-+        EXPECT_NEAR(reference(name, xs, ys).value(), *result, 1e-12);
 +    }
 +}
 +
- } // namespace starrocks
-```
-
-**File**: `test/sql/test_spill/R/test_spill_agg_not_null_covariance` (added, +58/-0)
-```diff
-@@ -0,0 +1,58 @@
-+-- name: test_spill_agg_not_null_covariance
-+CREATE TABLE t1 (
-+    g INT NOT NULL,
-+    a DOUBLE NOT NULL,
-+    b DOUBLE NOT NULL
-+) DUPLICATE KEY(g) DISTRIBUTED BY HASH(g) BUCKETS 1 PROPERTIES('replication_num' = '1');
-+-- result:
-+-- !result
-+INSERT INTO t1 SELECT generate_series % 50000, generate_series, generate_series * 2 FROM TABLE(generate_series(1, 200000));
-+-- result:
-+-- !result
-+set enable_spill=false;
-+-- result:
-+-- !result
-+set new_planner_agg_stage=1;
-+-- result:
-+-- !result
-+set pipeline_dop=1;
-+-- result:
-+-- !result
-+select count(*), count(x), round(sum(x)), count(y), round(sum(y) / 1000000) from (select g, corr(a, b) x, covar_samp(a, b) y from t1 group by g) t;
-+-- result:
-+50000	50000	50000	50000	416666667
-+-- !result
-+set enable_spill=true;
-+-- result:
-+-- !result
-+set spill_mode='force';
-+-- result:
-+-- !result
-+set enable_agg_spill_preaggregation=true;
-+-- result:
-+-- !result
-+set spill_mem_table_size=1048576;
-+-- result:
-+-- !result
-+set spill_partitionwise_agg=false;
-+-- result:
-+-- !result
-+select count(*), count(x), round(sum(x)) from (select g, corr(a, b) x from t1 group by g) t;
-+-- result:
-+50000	50000	50000
-+-- !result
-+select count(*), count(x), round(sum(x) / 1000000) from (select g, covar_samp(a, b) x from t1 group by g) t;
-+-- result:
-+50000	50000	416666667
-+-- !result
-+set spill_partitionwise_agg=true;
-+-- result:
-+-- !result
-+select count(*), count(x), round(sum(x)) from (select g, corr(a, b) x from t1 group by g) t;
-+-- result:
-+50000	50000	50000
-+-- !result
-+select count(*), count(x), round(sum(x) / 1000000) from (select g, covar_samp(a, b) x from t1 group by g) t;
-+-- result:
-+50000	50000	416666667
-+-- !result
-\ No newline at end of file
-```
-
-**File**: `test/sql/test_spill/T/test_spill_agg_not_null_covariance` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+-- name: test_spill_agg_not_null_covariance
-+-- corr and covar_samp may return NULL even for NOT NULL arguments, while their intermediate column is not nullable.
-+CREATE TABLE t1 (
-+    g INT NOT NULL,
-+    a DOUBLE NOT NULL,
-+    b DOUBLE NOT NULL
-+) DUPLICATE KEY(g) DISTRIBUTED BY HASH(g) BUCKETS 1 PROPERTIES('replication_num' = '1');
-+INSERT INTO t1 SELECT generate_series % 50000, generate_series, generate_series * 2 FROM TABLE(generate_series(1, 200000));
-+
-+set enable_spill=false;
-+set new_planner_agg_stage=1;
-+set pipeline_dop=1;
-+select count(*), count(x), round(sum(x)), count(y), round(sum(y) / 1000000) from (select g, corr(a, b) x, covar_samp(a, b) y from t1 group by g) t;
-+
-+set enable_spill=true;
-+set spill_mode='force';
-+set enable_agg_spill_preaggregation=true;
-+set spill_mem_table_size=1048576;
-+set spill_partitionwise_agg=false;
-+select count(*), count(x), round(sum(x)) from (select g, corr(a, b) x from t1 group by g) t;
-+select count(*), count(x), round(sum(x) / 1000000) from (select g, covar_samp(a, b) x from t1 group by g) t;
-+set spill_partitionwise_agg=true;
-+select count(*), count(x), round(sum(x)) from (select g, corr(a, b) x from t1 group by g) t;
-+select count(*), count(x), round(sum(x) / 1000000) from (select g, covar_samp(a, b) x from t1 group by g) t;
+ } // namespace starrocks::vectorized
 ```
 
 ---
 
-### Incident Patch 3: `08ed12a4` (2027-01-01)
-**Commit Message**: [BugFix] Check statistics commands on external tables against their own catalog (#89249)
+### Incident Patch 2: `01ccafe0` (2027-01-02)
+**Commit Message**: [BugFix][CVE] Remove grpc-netty-shaded in favour of grpc-netty for CVE-2026-75595 (#88870)
 
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
-Co-authored-by: tqqq <[REDACTED_EMAIL]>
+Signed-off-by: James Lamb <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/Authorizer.java` (modified, +12/-2)
+**File**: `fe/build.gradle.kts` (modified, +3/-0)
 ```diff
-@@ -177,8 +177,13 @@ public static void checkTableAction(ConnectContext context, String db, String ta
+@@ -318,6 +318,9 @@ subprojects {
+         exclude(group = "org.eclipse.jetty", module = "jetty-client")
+         exclude(group = "org.eclipse.jetty", module = "jetty-security")
+         exclude(group = "org.eclipse.jetty", module = "jetty-http")
++        // grpc-netty-shaded 1.76.0 bundles Netty 4.1.124.Final (CVE-2026-75595);
++        // FE uses unshaded io.grpc:grpc-netty backed by patched io.netty.version
++        exclude(group = "io.grpc", module = "grpc-netty-shaded")
+     }
  
-     public static void checkTableAction(ConnectContext context, String catalog, String db,
-                                         String table, PrivilegeType privilegeType) throws AccessDeniedException {
-+        checkTableAction(context, catalog, db, table, null, privilegeType);
+     // Resolve capability conflicts: at.yawk.lz4:lz4-java replaces org.lz4:lz4-java and org.lz4:lz4-pure-java
+```
+
+**File**: `fe/fe-core/build.gradle.kts` (modified, +7/-3)
+```diff
+@@ -130,8 +130,12 @@ dependencies {
+         exclude(group = "junit", module = "junit")
+     }
+     implementation("com.starrocks:spark-dpp")
+-    implementation("com.starrocks:starclient")
+-    implementation("com.starrocks:starmanager")
++    implementation("com.starrocks:starclient") {
++        exclude(group = "io.grpc", module = "grpc-netty-shaded")
 +    }
-+
-+    private static void checkTableAction(ConnectContext context, String catalog, String db, String table,
-+                                         Table resolvedTable, PrivilegeType privilegeType) throws AccessDeniedException {
-         TableName tableName = new TableName(catalog, db, table);
--        if (isInsertIntoSomethingThatIsNotATable(context, tableName, privilegeType, null)) {
-+        if (isInsertIntoSomethingThatIsNotATable(context, tableName, privilegeType, resolvedTable)) {
-             return;
++    implementation("com.starrocks:starmanager") {
++        exclude(group = "io.grpc", module = "grpc-netty-shaded")
++    }
+     implementation("com.starrocks:starrocks-bdb-je") {
+         exclude(group = "org.checkerframework", module = "checker-qual")
+     }
+@@ -158,7 +162,7 @@ dependencies {
+     }
+     implementation("io.grpc:grpc-api")
+     implementation("io.grpc:grpc-core")
+-    implementation("io.grpc:grpc-netty-shaded")
++    implementation("io.grpc:grpc-netty")
+     implementation("io.grpc:grpc-protobuf")
+     implementation("io.grpc:grpc-stub")
+     implementation("io.netty:netty-all")
+```
+
+**File**: `fe/fe-core/pom.xml` (modified, +1/-1)
+```diff
+@@ -980,7 +980,7 @@ under the License.
+         </dependency>
+         <dependency>
+             <groupId>io.grpc</groupId>
+-            <artifactId>grpc-netty-shaded</artifactId>
++            <artifactId>grpc-netty</artifactId>
+         </dependency>
+         <dependency>
+             <groupId>io.grpc</groupId>
+```
+
+**File**: `fe/pom.xml` (modified, +19/-0)
+```diff
+@@ -1719,12 +1719,28 @@ under the License.
+                 <groupId>com.starrocks</groupId>
+                 <artifactId>starclient</artifactId>
+                 <version>${staros.version}</version>
++                <exclusions>
++                    <!-- grpc-netty-shaded 1.76.0 bundles Netty 4.1.124.Final (CVE-2026-75595);
++                         FE uses unshaded io.grpc:grpc-netty backed by patched io.netty.version -->
++                    <exclusion>
++                        <groupId>io.grpc</groupId>
++                        <artifactId>grpc-netty-shaded</artifactId>
++                    </exclusion>
++                </exclusions>
+             </dependency>
+ 
+             <dependency>
+                 <groupId>com.starrocks</groupId>
+                 <artifactId>starmanager</artifactId>
+                 <version>${staros.version}</version>
++                <exclusions>
++                    <!-- grpc-netty-shaded 1.76.0 bundles Netty 4.1.124.Final (CVE-2026-75595);
++                         FE uses unshaded io.grpc:grpc-netty backed by patched io.netty.version -->
++                    <exclusion>
++                        <groupId>io.grpc</groupId>
++                        <artifactId>grpc-netty-shaded</artifactId>
++                    </exclusion>
++                </exclusions>
+             </dependency>
+ 
+             <dependency>
+@@ -1969,6 +1985,9 @@ under the License.
+                                         <!-- mssql-jdbc 12.4.0..12.4.2 is affected by CVE-2025-59250 (TLS hostname validation bypass;
+                                              omitted from GHSA-m494-w24q-6f7w Maven ranges so automated scanners miss versions below 12.4.3.jre11) -->
+                                         <exclude>com.microsoft.sqlserver:mssql-jdbc:[,12.4.3.jre11)</exclude>
++                                        <!-- grpc-netty-shaded 1.76.0 bundles Netty 4.1.124.Final (CVE-2026-75595);
++                                             FE uses unshaded io.grpc:grpc-netty backed by patched io.netty.version -->
++                                        <exclude>io.grpc:grpc-netty-shaded</exclude>
+                                     </excludes>
+                                 </bannedDependencies>
+                             </rules>
+```
+
+---
+
+### Incident Patch 3: `7bb47ac4` (2027-01-02)
+**Commit Message**: [BugFix] Check COLUMNS and INCLUDE METADATA of an ALTER ROUTINE LOAD under the lock of the job (#89422)
+
+Signed-off-by: meegoo <[REDACTED_EMAIL]>
+Co-authored-by: mervinsr <[REDACTED_EMAIL]>
+Co-authored-by: meegoo <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java` (modified, +20/-7)
+```diff
+@@ -2509,13 +2509,10 @@ public boolean needRemove() {
+         return false;
+     }
+ 
+-    public void modifyJob(RoutineLoadDesc routineLoadDesc,
+-                          Map<String, String> jobProperties,
+-                          RoutineLoadDataSourceProperties dataSourceProperties,
+-                          OriginStatementInfo originStatement) throws DdlException {
+-        // ALTER can replace the COLUMNS / INCLUDE METADATA clauses, so re-validate the metadata against
+-        // this job's source and format. A clause omitted by the ALTER keeps the job's existing one, so
+-        // collisions are checked against the effective pair. CREATE is validated in CreateRoutineLoadAnalyzer.
++    // ALTER can replace the COLUMNS / INCLUDE METADATA clauses, so re-validate the metadata against
++    // this job's source and format. A clause omitted by the ALTER keeps the job's existing one, so
++    // collisions are checked against the effective pair. CREATE is validated in CreateRoutineLoadAnalyzer.
++    private void checkIncludeMetadataAfterAlter(RoutineLoadDesc routineLoadDesc) throws DdlException {
+         List<ImportColumnDesc> columnDescsForCheck =
+                 (routineLoadDesc != null && routineLoadDesc.getColumnsInfo() != null)
+                         ? routineLoadDesc.getColumnsInfo().getColumns()
+@@ -2534,10 +2531,24 @@ public void modifyJob(RoutineLoadDesc routineLoadDesc,
+                     GlobalStateMgr.getCurrentState().getLocalMetastore().getTable(db.getId(), tableId),
+                     metadataForCheck);
          }
-         // Selected with the caller's catalog name rather than the normalized one on tableName: under
-@@ -324,7 +329,12 @@ private static void doCheckTableLikeObject(ConnectContext context, String dbName
-                 if (privilegeType == null) {
-                     checkAnyActionOnTable(context, new TableName(tbl.getCatalogName(), dbName, tbl.getName()));
-                 } else {
--                    checkTableAction(context, dbName, tbl.getName(), privilegeType);
-+                    // A table created with ENGINE=HIVE and the like lives in default_catalog, but reports the
-+                    // resource mapping catalog behind it, which is no name to authorize against.
-+                    String catalog = CatalogMgr.isExternalCatalog(tbl.getCatalogName()) ? tbl.getCatalogName()
-+                            : InternalCatalog.DEFAULT_INTERNAL_CATALOG_NAME;
-+                    checkTableAction(context, catalog, dbName, tbl.getName(),
-+                            tbl instanceof Table table ? table : null, privilegeType);
-                 }
-                 break;
-             case MATERIALIZED_VIEW:
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/AuthorizerStmtVisitor.java` (modified, +6/-0)
-```diff
-@@ -1289,6 +1289,12 @@ public Void visitAnalyzeStatement(AnalyzeStmt statement, ConnectContext context)
- 
-     @Override
-     public Void visitCreateAnalyzeJobStatement(CreateAnalyzeJobStmt statement, ConnectContext context) {
-+        if (!statement.isNative()) {
-+            // An external job always names one table, and its ids mean nothing to the internal catalog.
-+            Authorizer.checkActionForAnalyzeStatement(context,
-+                    new TableName(statement.getCatalogName(), statement.getDbName(), statement.getTableName()));
-+            return null;
-+        }
-         Set<TableName> tableNames = AnalyzerUtils.getAllTableNamesForAnalyzeJobStmt(statement.getDbId(), statement.getTableId());
-         tableNames.forEach(tableName -> Authorizer.checkActionForAnalyzeStatement(context, tableName));
-         return null;
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/ExternalStatsPrivilegeTest.java` (added, +215/-0)
-```diff
-@@ -0,0 +1,215 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package com.starrocks.sql.analyzer;
-+
-+import com.starrocks.authorization.AccessController;
-+import com.starrocks.authorization.PrivilegeType;
-+import com.starrocks.catalog.InternalCatalog;
-+import com.starrocks.catalog.Table;
-+import com.starrocks.catalog.TableName;
-+import com.starrocks.catalog.UserIdentity;
-+import com.starrocks.common.FeConstants;
-+import com.starrocks.qe.ConnectContext;
-+import com.starrocks.qe.DDLStmtExecutor;
-+import com.starrocks.qe.StmtExecutor;
-+import com.starrocks.server.CatalogMgr;
-+import com.starrocks.server.GlobalStateMgr;
-+import com.starrocks.sql.ast.KillAnalyzeStmt;
-+import com.starrocks.sql.plan.ConnectorPlanTestBase;
-+import com.starrocks.statistic.ExternalAnalyzeStatus;
-+import com.starrocks.statistic.StatsConstants;
-+import com.starrocks.utframe.StarRocksAssert;
-+import com.starrocks.utframe.UtFrameUtils;
-+import org.junit.jupiter.api.AfterEach;
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.BeforeAll;
-+import org.junit.jupiter.api.Test;
-+import org.junit.jupiter.api.function.Executable;
-+import org.mockito.Mockito;
-+
-+import java.time.LocalDateTime;
-+import java.util.List;
-+import java.util.Map;
-+
-+/**
-+ * The statistics commands on an external table must be authorized against that table, not against whatever
-+ * default_catalog holds under the same database and table name.
-+ */
-+public class ExternalStatsPrivilegeTest {
-+    private static final String TABLE = "hive0.tpch.customer";
-+    private static final long ANALYZE_ID = 99112233L;
-+    private static final List<String> STATEMENTS = List.of(
-+            "ANALYZE TABLE " + TABLE,
-+            "CREATE ANALYZE TABLE " + TABLE,
-+            "DROP STATS " + TABLE,
-+            "ANALYZE TABLE " + TABLE + " DROP HISTOGRAM ON c_custkey");
-+
-+    private static ConnectContext root;
-+    private static ConnectContext user;
-+    private static StarRocksAssert starRocksAssert;
-+
-+    @BeforeAll
-+    public static void beforeClass() throws Exception {
-+        FeConstants.runningUnitTest = true;
-+        UtFrameUtils.createMinStarRocksCluster();
-+        root = UtFrameUtils.initCtxForNewPrivilege(UserIdentity.ROOT);
-+        starRocksAssert = new StarRocksAssert(root);
-+        ConnectorPlanTestBase.mockHiveCatalog(root);
-+        asRoot("CREATE USER u1");
-+        asRoot("GRANT USAGE ON CATALOG hive0 TO u1");
-+        user = UtFrameUtils.initCtxForNewPrivilege(UserIdentity.createAnalyzedUserIdentWithIp("u1", "%"));
-+
-+        GlobalStateMgr.getCurrentState().getAnalyzeMgr().addAnalyzeStatus(new ExternalAnalyzeStatus(ANALYZE_ID,
-+                "hive0", "tpch", "customer", "customer", List.of(), StatsConstants.AnalyzeType.FULL,
-+                StatsConstants.ScheduleType.ONCE, Map.of(), LocalDateTime.now()));
 +    }
 +
-+    @AfterEach
-+    public void tearDown() throws Exception {
-+        root.setThreadLocalInfo();
-+        if (GlobalStateMgr.getCurrentState().getLocalMetastore().getDb("tpch") != null) {
-+            starRocksAssert.dropDatabase("tpch");
-+        }
-+    }
-+
-+    private static void asRoot(String sql) throws Exception {
-+        root.setThreadLocalInfo();
-+        DDLStmtExecutor.execute(UtFrameUtils.parseStmtWithNewParser(sql, root), root);
-+    }
-+
-+    private static void changePrivilege(String catalog, String sql) throws Exception {
-+        root.setCurrentCatalog(catalog);
++    public void modifyJob(RoutineLoadDesc routineLoadDesc,
++                          Map<String, String> jobProperties,
++                          RoutineLoadDataSourceProperties dataSourceProperties,
++                          OriginStatementInfo originStatement) throws DdlException {
++        // rejects a conflict before the broker is asked below; the check that counts is the one under the write lock
++        readLock();
 +        try {
-+            asRoot(sql);
++            checkIncludeMetadataAfterAlter(routineLoadDesc);
 +        } finally {
-+            root.setCurrentCatalog(InternalCatalog.DEFAULT_INTERNAL_CATALOG_NAME);
++            readUnlock();
++        }
+         if (jobProperties != null) {
+             checkCommonJobProperties(jobProperties);
+         }
+         if (dataSourceProperties != null) {
++            // may ask the broker for the topic's partitions, so it stays out of the job's lock
+             checkDataSourceProperties(dataSourceProperties);
+         }
+ 
+@@ -2548,6 +2559,8 @@ public void modifyJob(RoutineLoadDesc routineLoadDesc,
+             if (state != JobState.PAUSED) {
+                 throw new DdlException("Only supports modification of PAUSED jobs");
+             }
++            // again: another ALTER may have replaced the clause that this one leaves out since the check above
++            checkIncludeMetadataAfterAlter(routineLoadDesc);
+             if (jobProperties != null) {
+                 // under the lock, so that another ALTER cannot change the execution mode after the check
+                 checkAgainstExecutionMode(jobProperties);
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/load/routineload/RoutineLoadJobEditLogTest.java` (modified, +91/-36)
+```diff
+@@ -39,11 +39,11 @@
+ import org.junit.jupiter.api.Assertions;
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.function.Executable;
+ 
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+-import java.util.concurrent.atomic.AtomicReference;
+ 
+ import static org.mockito.ArgumentMatchers.any;
+ import static org.mockito.Mockito.doThrow;
+@@ -157,6 +157,88 @@ public void testReplayModifyJobPreservesIncludeMetadata() throws Exception {
+         Assertions.assertEquals(2, reparsed.getMetadata().getItems().size());
+     }
+ 
++    // A paused job on which another ALTER applies just before modifyJob gets the write lock. Only what modifyJob checks
++    // under that lock sees the other ALTER.
++    private static class JobAlteredMeanwhile extends KafkaRoutineLoadJob {
++        private Executable otherAlter;
++        private int dataSourceChecks;
++
++        JobAlteredMeanwhile(String name) {
++            super(20121L, name, 20122L, 20123L, "localhost:9092", "test_topic");
++            setOrigStmt(new OriginStatementInfo("CREATE ROUTINE LOAD " + name + " ON test_table FROM KAFKA", 0));
++            state = JobState.PAUSED;
++        }
++
++        @Override
++        protected void writeLock() {
++            Executable alter = otherAlter;
++            if (alter != null) {
++                otherAlter = null; // it applies only once, and may take this lock itself
++                Assertions.assertDoesNotThrow(alter);
++            }
++            super.writeLock();
++        }
++
++        // the step that may ask the broker
++        @Override
++        protected void checkDataSourceProperties(RoutineLoadDataSourceProperties dataSourceProperties) {
++            dataSourceChecks++;
 +        }
 +    }
 +
-+    private static void check(String sql) throws Exception {
-+        user.setThreadLocalInfo();
-+        Authorizer.check(UtFrameUtils.parseStmtWithNewParser(sql, user), user);
++    // ALTER checks the COLUMNS / INCLUDE METADATA pair it leaves the job with, taking the clause it omits from the job.
++    // Another ALTER can replace that clause after the check, for example while this one asks the broker for the topic's
++    // partitions. The pair is checked again under the job's write lock, so the two cannot both apply and leave the job
++    // with a pair that either order rejects.
++    @Test
++    public void testModifyJobChecksIncludeMetadataAgainstColumnsAlteredMeanwhile() throws Exception {
++        RoutineLoadJob job = alterWithAnotherAlterInBetween("INCLUDE METADATA(PARTITION AS p)", "COLUMNS(p, v = p)");
++        Assertions.assertNull(job.getMetadata());
++        Assertions.assertEquals(2, job.getColumnDescs().size());
 +    }
 +
-+    private static void checkKill() {
-+        user.setThreadLocalInfo();
-+        new StmtExecutor(user, new KillAnalyzeStmt(ANALYZE_ID)).checkPrivilegeForKillAnalyzeStmt(user, ANALYZE_ID);
++    @Test
++    public void testModifyJobChecksColumnsAgainstIncludeMetadataAlteredMeanwhile() throws Exception {
++        RoutineLoadJob job = alterWithAnotherAlterInBetween("COLUMNS(p, v = p)", "INCLUDE METADATA(PARTITION AS p)");
++        Assertions.assertNull(job.getColumnDescs());
++        Assertions.assertEquals("p", job.getMetadata().getItems().get(0).getAlias());
 +    }
 +
-+    private static Executable denied(String name, String privilege, Executable action) {
-+        return () -> {
-+            Exception e = Assertions.assertThrows(Exception.class, action, name);
-+            Assertions.assertTrue(e.getMessage().contains("Access denied") && e.getMessage().contains(privilege),
-+                    name + ": " + e.getMessage());
-+        };
-+    }
++    // Runs the ALTER of `clause` on a paused job. The ALTER of `otherClause` applies just before the first one gets the
++    // write lock. Checks that the first one fails on the pair without writing an edit log.
++    private RoutineLoadJob alterWithAnotherAlterInBetween(String clause, String otherClause) throws Exception {
++        String jobName = "test_modify_meta_race_job";
++        OriginStatementInfo statement = new OriginStatementInfo("ALTER ROUTINE LOAD FOR " + jobName + " " + clause, 0);
++        OriginStatementInfo otherStatement =
++                new OriginStatementInfo("ALTER ROUTINE LOAD FOR " + jobName + " " + otherClause, 0);
++        RoutineLoadDesc desc = CreateRoutineLoadStmt.getLoadDesc(statement, null);
++        RoutineLoadDesc otherDesc = CreateRoutineLoadStmt.getLoadDesc(otherStatement, null);
++        Assertions.assertNotNull(desc);
++        Assertions.assertNotNull(otherDesc);
++        JobAlteredMeanwhile job = new JobAlteredMeanwhile(jobName);
++        job.jobProperties.put(CreateRoutineLoadStmt.FORMAT, "json");
++        job.otherAlter = () -> job.modifyJob(otherDesc, null, null, otherStatement);
++        UtFrameUtils.PseudoJournalReplayer.resetFollowerJournalQueue();
 +
-+    private static void assertAllDeni
++        DdlException e = Assertions.assertThrows(DdlException.class,
++                () -> job.modifyJob(desc, null, new RoutineLoadDataSourceProperties(), statement));
++        Assertions.assertTrue(e.getMessage().contains("INCLUDE METADATA alias 'p' collides with a COLUMNS field"),
++                e.getMessage());
++        Assertions.assertEquals(1, job.dataSourceChecks);
++        // now the job has the other clause: the first check rejects this ALTER before the step that may ask the broker
++        Assertions.assertThrows(DdlException.class,
++                () -> job.modifyJob(desc, null, new RoutineLoadDataSourceProperties(), statement));
++        Assertions.assertEquals(1, job.dataSourceChecks);
++        // only the other ALTER reaches the journal, once, so followers and a restart see the same job
++        List<AlterRoutineLoa
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #89274** (2027-01-01): [BugFix] Keep non-PK lake compaction inputs adjacent around a split rowset (backport #89245) (@mergify[bot])
-- **PR #89263** (2027-01-01): [BugFix] Fix wrong results of null-safe scalar subquery comparison, push down below outer joins and COUNT(*) with HAVING on lake tables (backport #89237) (@mergify[bot])
-- **PR #89249** (2027-01-01): [BugFix] Check statistics commands on external tables against their own catalog (@starrocks-bot[bot])
-- **PR #89247** (2027-01-01): [Enhancement] Do not copy the Hive partition value map for every partition predicate (@starrocks-bot[bot])
-- **PR #89246** (2027-01-01): [Enhancement] Honor Iceberg write.distribution-mode=range in INSERT (@starrocks-bot[bot])
-- **PR #89245** (2027-01-01): [BugFix] Keep non-PK lake compaction inputs adjacent around a split rowset (@starrocks-bot[bot])
+- **PR #89435** (2027-01-02): [BugFix] Keep HAVING when pushing a [_META_] aggregation down to the meta scan (backport #87462) (backport #87641) (@mergify[bot])
+- **PR #89434** (2027-01-02): [BugFix] Report an unconvertible DATETIME literal cast with a message (backport #87483) (backport #87628) (@mergify[bot])
+- **PR #89433** (2027-01-02): [BugFix] Apply the WHEN TRUE shortcut only to a CASE whose case value is TRUE (backport #87484) (backport #87621) (@mergify[bot])
+- **PR #89432** (2027-01-02): [BugFix] Reject a window function as a PIVOT measure instead of a ClassCastException (backport #87563) (backport #87624) (@mergify[bot])
+- **PR #89431** (2027-01-02): [BugFix] Keep the aggregation predicate and limit in duplicate-aggregate and sum-associative rewrites (backport #87564) (backport #87631) (@mergify[bot])
+- **PR #89430** (2027-01-02): [BugFix] Skip materialized view rewrite for non-deterministic predicates (@trueeyu)
 
 ---
 
@@ -2423,31 +2270,41 @@ Co-authored-by: tqqq <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Walk each view body and look up each table's policies once in the plann
+## X. [BugFix] Fail the query when a spill block is shorter than recorded
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/authorization/ranger/RangerStarRocksAccessRequest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `be/src/compute_env/spill/block_reader.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6482163c`: [BugFix] Walk each view body and look up each table's policies once in the planner lock walk. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01aaf30a`: [BugFix] Fail the query when a spill block is shorter than recorded. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/authorization/ranger/RangerStarRocksAccessRequest.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/compute_env/spill/block_reader.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        LOG.debug("RangerStarRocksAccessRequest | {}", request);
+// The caller has checked that the range is inside the block, so a file that ends early, even before the first byte, is
+// a broken block. It must not be reported as EndOfFile: the input streams take that as the normal end of the block and
+// drop the rest of its rows.
+                  Status::IOError(fmt::format("block's length is mismatched, actual[{}], at least[{}]", total_read,
+                                              at_least_length)));
+                  Status::IOError(fmt::format("block's length is mismatched, actual[{}], expected[{}]", total_read,
+                                              expected_length)));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        LOG.debug("RangerStarRocksAccessRequest | " + request);
+    RETURN_IF(total_read == 0, Status::EndOfFile("no more data to read"));
+                  Status::InternalError(fmt::format("block's length is mismatched, actual[{}], at least[{}]",
+                                                    total_read, at_least_length)));
+                  Status::InternalError(fmt::format("block's length is mismatched, actual[{}], expected[{}]",
+                                                    total_read, expected_length)));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6482163c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01aaf30a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-I515",
-    "timestamp": "2026-12-31T09:12:19.193Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "5aa940608b9505507f7af2f701c16d76abd67ec5cb049bca8dac7947a0d361f9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-MBE6",
-    "timestamp": "2026-12-31T09:15:34.062Z",
-    "repository": "fish2018/pansou",
-    "learningId": "learn-github-fish2018-pansou",
-    "contentHash": "08ae64fa1adad997f4ba257fcf30bffa91d1c5af3f47fed46ebbaa8af7e561c9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-6X1J",
     "timestamp": "2026-12-31T09:31:35.239Z",
     "repository": "CaviraOSS/LongMemory",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "4de67abe97c069d7ef64a5196c9e2f9e9308c662605e17c0285b66791e1012ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-QZWG",
+    "timestamp": "2027-01-02T13:34:29.440Z",
+    "repository": "FacebookAI/roberta-base",
+    "learningId": "learn-huggingface-facebookai-roberta-base",
+    "contentHash": "cb6603d3a4e5d1e191aa0004bf6f8b379830ab6e64b488680d762dcae2c39e2d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-RCPB",
+    "timestamp": "2027-01-02T13:34:46.031Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "60fbe8acf69f04de2013ab9215fdb3cc4b28754cc662d174bafb9421ac24f986",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
