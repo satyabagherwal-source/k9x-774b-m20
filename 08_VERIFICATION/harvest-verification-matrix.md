@@ -23631,3 +23631,6 @@
 | `CYCLE-20270102-G2D1` | `2027-01-02T15:17:57.877Z` | `meta-models/Muse-Glimmer-1.5-30B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-nvfp4-learnings.md` | Yes (`02360459...`) |
 | `CYCLE-20270102-8JCB` | `2027-01-02T15:40:06.251Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17127` | Yes (`f0a0fa9b...`) |
 | `CYCLE-20270102-AMO2` | `2027-01-02T15:41:43.874Z` | `zai-org/GLM-5.4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.4-learnings.md` | Yes (`068f0833...`) |
+| `CYCLE-20270102-RD87` | `2027-01-02T15:54:44.791Z` | `sabicap/sabi-noema-1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md` | Yes (`d280890c...`) |
+| `CYCLE-20270102-RO81` | `2027-01-02T15:54:59.041Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15540` | Yes (`6de89c99...`) |
+| `CYCLE-20270102-RQP4` | `2027-01-02T15:55:02.248Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17128` | Yes (`e5e2323b...`) |

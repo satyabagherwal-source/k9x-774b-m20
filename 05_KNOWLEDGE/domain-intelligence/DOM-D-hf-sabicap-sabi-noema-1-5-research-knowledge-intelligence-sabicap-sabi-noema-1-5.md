@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/sabicap/sabi-noema-1.5",
   "source_version": "hf-sabicap-sabi-noema-1.5",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T22:05:15.797Z",
+  "timestamp": "2027-01-02T15:54:45.282Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sabicap-sabi-noema-1-5",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sabicap/sabi-noema-1.5](https://huggingface.co/sabicap/sabi-noema-1.5) (Revision: `hf-sabicap`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T22:05:15.797Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T15:54:45.282Z`  
 > **Learning ID**: `learn-huggingface-sabicap-sabi-noema-1-5`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sabicap/sabi-noema-1.5](https://huggingface.co/sabicap/sabi-noema-1.5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T22:05:13.917Z  
+> **Harvest Timestamp**: 2027-01-02T15:54:43.663Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2245 downloads | 367 likes
+- **Stars / Engagement**: 3683 downloads | 416 likes
 
 ---
 

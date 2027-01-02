@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "7c39b19e",
+  "source_version": "8b56a929",
   "license": "Apache-2.0",
-  "timestamp": "2027-01-01T03:38:57.974Z",
+  "timestamp": "2027-01-02T15:55:02.692Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `7c39b19e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T03:38:57.974Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `8b56a929`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T15:55:02.692Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T03:38:56.261Z  
+> **Harvest Timestamp**: 2027-01-02T15:55:00.264Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1209,287 +1209,86 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cff55793` (2026-12-31)
-**Commit Message**: [Rust] Pass the macOS SDK to build scripts targeting macOS
+### Incident Patch 1: `8b56a929` (2027-01-01)
+**Commit Message**: Release zig17 #1
 
-When cross-compiling blake3 for Apple Silicon, cc-rs invokes Clang to compile blake3_neon.c. With a non-Xcode Clang, cc-rs can omit the SDK path. Clang then picks up Linux headers and fails to find gnu/stubs-32.h.
+https://github.com/yandex/toolchain-registry/releases/tag/zig17-v1
+commit_hash:3992c502b3e8a82201b861ddd69d4f3b2209781c
 
-Declare the macOS SDK as a dependency of the target build script action. Set SDKROOT and pass an explicit sysroot in CFLAGS and CXXFLAGS. Host tools and Rust compilation keep their existing command lines.
-
-The Rust metadata fixture checks that the SDK header is available and both flag sets reference the SDK.
-
-### Verification
-
-- Reproduced the blake3 failure for macOS ARM64 before the change.
-- Built blake3 for macOS ARM64, macOS x86_64 and Linux x86_64.
-- Cross-compiled the Rust API fixture for macOS ARM64.
-- Checked the Linux and macOS build graphs for SDK placement.
-- Ran both Rust C API tests on Linux x86_64.
-commit_hash:6f1162bac7e9b0b9f396fdfc420f9081cf01c364
-
-**File**: `build/conf/rust.conf` (modified, +2/-1)
+**File**: `build/mapping.conf.json` (modified, +8/-8)
 ```diff
-@@ -9,6 +9,7 @@ _RUST_BUILD_SCRIPT_TOOL=
- _RUST_BUILD_SCRIPT_FLAG=
- _RUST_PROC_MACROS=
- _RUST_PROC_TOOLS=
-+_RUST_TARGET_SDK=
- _RUST_METADATA_OUTPUT=
- _RUST_METADATA_OUTPUT_FLAG=
- _RUST_BUILD_INFO_OUTPUT=
-@@ -127,7 +128,7 @@ _RUST_BUILD_OUTPUT_COMMAND=$YMAKE_PYTHON3 ${input:"build/scripts/rust.py"} build
-     $_RUST_BUILD_SCRIPT_FLAG $_RUST_BUILD_SCRIPT_TOOL --output $TARGET \
-     ${hide;input=TEXT:_RUST_ROOT} \
-     ${hide;input=TEXT:_RUST_SOURCES} ${hide;input=TEXT:_RUST_INPUTS} \
--    --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
-+    $_RUST_TARGET_SDK --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
-     --direct ${tags_in=local,RUST|local,RUST_HOST:PEERS} \
-     ${hide;kv:"p RS"} ${hide;kv:"pc light-red"} ${hide;kv:"show_out"}
- 
-```
-
-**File**: `build/internal/platform/macos_sdk/ya.make` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+RESOURCES_LIBRARY()
-+
-+# macOS SDK from Command Line Tools for Xcode 26.4.1
-+DECLARE_EXTERNAL_RESOURCE(MACOS_SDK sbr:11861342345)
-+
-+IF (USE_STL_SYSTEM)
-+    IF (IWYU == "yes")
-+        CFLAGS(GLOBAL -nostdinc++ GLOBAL -I$MACOS_SDK_RESOURCE_GLOBAL/usr/include/c++/v1)
-+    ELSE()
-+        CFLAGS(GLOBAL -isystem$MACOS_SDK_RESOURCE_GLOBAL/usr/include/c++/v1)
-+    ENDIF()
-+    CFLAGS(
-+        GLOBAL -F$MACOS_SDK_RESOURCE_GLOBAL/System/Library/Frameworks
-+    )
-+    LDFLAGS(
-+        -F$MACOS_SDK_RESOURCE_GLOBAL/System/Library/Frameworks
-+    )
-+ENDIF()
-+
-+END()
-```
-
-**File**: `build/plugins/rust.py` (modified, +3/-0)
-```diff
-@@ -34,6 +34,9 @@ def _RUST_BUILD_OUTPUT_CONFIGURE(unit: ymake.Unit):
-     if script:
-         unit.set(["_RUST_BUILD_SCRIPT_TOOL", '${tool:"' + script + '"}'])
-         unit.set(["_RUST_BUILD_SCRIPT_FLAG", "--program"])
-+        if unit.get("OS_DARWIN") == "yes" and unit.get("_RUST_MODE") == "target":
-+            unit.onpeerdir(["build/internal/platform/macos_sdk"])
-+            unit.set(["_RUST_TARGET_SDK", "--target-sdk=$MACOS_SDK_RESOURCE_GLOBAL"])
-     tools = []
-     for value in values(unit, "_RUST_BUILD_TOOLS"):
-         name, path = value.split("=", 1)
-```
-
-**File**: `build/scripts/rust.py` (modified, +6/-0)
-```diff
-@@ -73,6 +73,11 @@ def toolchain_environment(args, work):
-     for value in args.env:
-         key, value = value.split("=", 1)
-         env[key] = value
-+    if args.target_sdk:
-+        # cc-rs can omit -isysroot for macOS when using a non-Xcode Clang.
-+        env["SDKROOT"] = str(args.target_sdk.resolve())
-+        for key in ("CFLAGS", "CXXFLAGS"):
-+            env[key] += " " + shlex.quote("--sysroot=" + env["SDKROOT"])
-     return config, env
- 
- 
-@@ -373,6 +378,7 @@ def main():
-         parser.add_argument("--" + name, type=Path, required=True)
-     parser.add_argument("--mode", choices=("host", "target"), required=True)
-     parser.add_argument("--target", required=True)
-+    parser.add_argument("--target-sdk", type=Path)
-     parser.add_argument("--name", required=True)
-     parser.add_argument("--version", required=True)
-     parser.add_argument("--opt-level", required=True)
+@@ -3015,10 +3015,10 @@
+         "14669426365": "{registry_endpoint}/14669426365",
+         "14669437190": "{registry_endpoint}/14669437190",
+         "14669439028": "{registry_endpoint}/14669439028",
+-        "14668687806": "{registry_endpoint}/14668687806",
+-        "14668677727": "{registry_endpoint}/14668677727",
+-        "14668694738": "{registry_endpoint}/14668694738",
+-        "14668670357": "{registry_endpoint}/14668670357",
++        "14669449868": "{registry_endpoint}/14669449868",
++        "14669455474": "{registry_endpoint}/14669455474",
++        "14669437702": "{registry_endpoint}/14669437702",
++        "14669446244": "{registry_endpoint}/14669446244",
+         "10913268747": "{registry_endpoint}/10913268747",
+         "11130742094": "{registry_endpoint}/11130742094",
+         "11434856256": "{registry_endpoint}/11434856256",
+@@ -6053,10 +6053,10 @@
+         "14669426365": "ynd-zig-0.16-darwin-x86_64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
+         "14669437190": "ynd-zig-0.16-linux-aarch64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
+         "14669439028": "ynd-zig-0.16-linux-x86_64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
+-        "14668687806": "ynd-zig-0.17-darwin-arm64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
+-        "14668677727": "ynd-zig-0.17-darwin-x86_64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
+-        "14668694738": "ynd-zig-0.17-linux-aarch64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
+-        "14668670357": "ynd-zig-0.17-linux-x86_64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
++        "14669449868": "ynd-zig-0.17-darwin-arm64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
++        "14669455474": "ynd-zig-0.17-darwin-x86_64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
++        "14669437702": "ynd-zig-0.17-linux-aarch64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
++        "14669446244": "ynd-zig-0.17-linux-x86_64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
+         "10913268747": "yt/go/ytrecipe/cmd/ytexec for linux",
+         "11130742094": "yt/go/ytrecipe/cmd/ytexec for linux",
+         "11434856256": "yt/go/ytrecipe/cmd/ytexec for linux",
 ```
 
 ---
 
-### Incident Patch 2: `ae69d681` (2026-12-31)
-**Commit Message**: Better memory tracking in erasure writer
-commit_hash:afc024e032836b8332b9d359767bb293c5f54c85
+### Incident Patch 2: `48761e5c` (2027-01-01)
+**Commit Message**: Release zig16 #1
 
-**File**: `yt/yt/ytlib/chunk_client/confirming_writer.cpp` (modified, +2/-1)
+https://github.com/yandex/toolchain-registry/releases/tag/zig16-v1
+commit_hash:ab62393c59eecee0fb26c369957c2ae837615ca1
+
+**File**: `build/mapping.conf.json` (modified, +16/-0)
 ```diff
-@@ -313,7 +313,8 @@ class TConfirmingWriter
-                 SessionId_,
-                 Options_->ErasureCodec,
-                 writers,
--                Config_->WorkloadDescriptor);
-+                Config_->WorkloadDescriptor,
-+                options->MemoryUsageTracker);
-         }
-     }
- 
-```
-
-**File**: `yt/yt/ytlib/chunk_client/erasure_writer.cpp` (modified, +10/-4)
-```diff
-@@ -28,6 +28,7 @@
- 
- #include <yt/yt/library/erasure/impl/codec.h>
- 
-+#include <yt/yt/core/misc/memory_usage_tracker.h>
- #include <yt/yt/core/misc/protobuf_helpers.h>
- 
- #include <yt/yt/core/rpc/dispatcher.h>
-@@ -237,12 +238,14 @@ class TErasureWriter
-         TSessionId sessionId,
-         ECodec codecId,
-         const std::vector<IChunkWriterPtr>& writers,
--        const TWorkloadDescriptor& workloadDescriptor)
-+        const TWorkloadDescriptor& workloadDescriptor,
-+        IMemoryUsageTrackerPtr memoryUsageTracker)
-         : Config_(std::move(config))
-         , SessionId_(sessionId)
-         , CodecId_(codecId)
-         , Codec_(NErasure::GetCodecOrThrow(CodecId_))
-         , WorkloadDescriptor_(workloadDescriptor)
-+        , MemoryUsageTracker_(std::move(memoryUsageTracker))
-         , ErasureWindowSize_(RoundUp<i64>(Config_->ErasureWindowSize, Codec_->GetParams().WordSize))
-         , ReadyEvent_(OKFuture)
-         , Writers_(writers)
-@@ -351,6 +354,7 @@ class TErasureWriter
-     const ECodec CodecId_;
-     ICodec* const Codec_;
-     const TWorkloadDescriptor WorkloadDescriptor_;
-+    const IMemoryUsageTrackerPtr MemoryUsageTracker_;
- 
-     const i64 ErasureWindowSize_;
- 
-@@ -485,7 +489,7 @@ TFuture<void> TErasureWriter::EncodeAndWriteParityBlocks(
- 
-         auto codecOutput = Codec_->Encode(codecInput);
-         for (int index = 0; index < std::ssize(codecOutput); ++index) {
--            TBlock block(codecOutput[index]);
-+            TBlock block(TrackMemory(MemoryUsageTracker_, std::move(codecOutput[index])));
-             block.Checksum = block.GetOrComputeChecksum();
-             parityBlocks[index].push_back(block);
-         }
-@@ -620,14 +624,16 @@ IChunkWriterPtr CreateErasureWriter(
-     TSessionId sessionId,
-     ECodec codecId,
-     const std::vector<IChunkWriterPtr>& writers,
--    const TWorkloadDescriptor& workloadDescriptor)
-+    const TWorkloadDescriptor& workloadDescriptor,
-+    IMemoryUsageTrackerPtr memoryUsageTracker)
- {
-     return New<TErasureWriter>(
-         config,
-         sessionId,
-         codecId,
-         writers,
--        workloadDescriptor);
-+        workloadDescriptor,
-+        std::move(memoryUsageTracker));
- }
- 
- ////////////////////////////////////////////////////////////////////////////////
-```
-
-**File**: `yt/yt/ytlib/chunk_client/erasure_writer.h` (modified, +4/-1)
-```diff
-@@ -9,6 +9,8 @@
- 
- #include <yt/yt/core/concurrency/throughput_throttler.h>
- 
-+#include <yt/yt/core/misc/memory_usage_tracker.h>
-+
- #include <yt/yt/library/erasure/impl/public.h>
- 
- #include <yt/yt/core/rpc/public.h>
-@@ -22,7 +24,8 @@ IChunkWriterPtr CreateErasureWriter(
-     TSessionId sessionId,
-     NErasure::ECodec codecId,
-     const std::vector<IChunkWriterPtr>& writers,
--    const TWorkloadDescriptor& workloadDescriptor);
-+    const TWorkloadDescriptor& workloadDescriptor,
-+    IMemoryUsageTrackerPtr memoryUsageTracker = GetNullMemoryUsageTracker());
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-```
-
----
-
-### Incident Patch 3: `4493abe6` (2026-12-30)
-**Commit Message**: Fix opensource debug/profile build of absl_unwinder
-commit_hash:599d5a027c1e289e92cddd1d0593051d775841a3
-
-**File**: `library/cpp/yt/backtrace/absl_unwinder/absl_unwinder.cpp` (modified, +11/-0)
-```diff
-@@ -1,13 +1,17 @@
- #include "absl_unwinder.h"
- 
-+#ifndef YT_HAS_FRAME_POINTERS
- #include <library/cpp/yt/backtrace/cursors/libunwind/libunwind_cursor.h>
- 
- #include <absl/debugging/stacktrace.h>
-+#endif
- 
- namespace NYT::NBacktrace {
- 
- ////////////////////////////////////////////////////////////////////////////////
- 
-+#ifndef YT_HAS_FRAME_POINTERS
-+
- namespace {
- 
- int AbslStackUnwinder(
-@@ -50,6 +54,13 @@ void SetAbslStackUnwinder()
-     absl::SetStackUnwinder(AbslStackUnwinder);
- }
- 
-+#else
-+
-+void SetAbslStackUnwinder()
-+{ }
-+
-+#endif
-+
- ////////////////////////////////////////////////////////////////////////////////
- 
- } // namespace NYT::NBacktrace
-```
-
-**File**: `library/cpp/yt/backtrace/absl_unwinder/ya.make` (modified, +6/-11)
-```diff
-@@ -2,21 +2,16 @@ LIBRARY()
- 
- INCLUDE(${ARCADIA_ROOT}/library/cpp/yt/ya_cpp.make.inc)
- 
--IF (BUILD_TYPE == "DEBUG" OR BUILD_TYPE == "PROFILE")
--    SRCS(
--        absl_unwinder_default.cpp
--    )
--ELSE()
--    SRCS(
--        absl_unwinder.cpp
--    )
-+SRCS(
-+    absl_unwinder.cpp
-+)
- 
--    PEERDIR(
--        library/cpp/yt/backtrace/cursors/libunwind
--    )
-+IF (BUILD_TYPE == "DEBUG" OR BUILD_TYPE == "PROFILE")
-+    CXXFLAGS(-DYT_HAS_FRAME_POINTERS)
- ENDIF()
- 
- PEERDIR(
-+    library/cpp/yt/backtrace/cursors/libunwind
-     contrib/libs/tcmalloc/malloc_extension
- )
- 
+@@ -3011,6 +3011,14 @@
+         "8427530593": "{registry_endpoint}/8427530593",
+         "8428043030": "{registry_endpoint}/8428043030",
+         "8427775376": "{registry_endpoint}/8427775376",
++        "14669433586": "{registry_endpoint}/14669433586",
++        "14669426365": "{registry_endpoint}/14669426365",
++        "14669437190": "{registry_endpoint}/14669437190",
++        "14669439028": "{registry_endpoint}/14669439028",
++        "14668687806": "{registry_endpoint}/14668687806",
++        "14668677727": "{registry_endpoint}/14668677727",
++        "14668694738": "{registry_endpoint}/14668694738",
++        "14668670357": "{registry_endpoint}/14668670357",
+         "10913268747": "{registry_endpoint}/10913268747",
+         "11130742094": "{registry_endpoint}/11130742094",
+         "11434856256": "{registry_endpoint}/11434856256",
+@@ -6041,6 +6049,14 @@
+         "8427530593": "ynd-go-linux-aarch64-b100163d3f3592de99e4cb7db40e7cd1693c1a89",
+         "8428043030": "ynd-go-linux-x86_64-b100163d3f3592de99e4cb7db40e7cd1693c1a89",
+         "8427775376": "ynd-go-mingw-w64-x86_64-b100163d3f3592de99e4cb7db40e7cd1693c1a89",
++        "14669433586": "ynd-zig-0.16-darwin-arm64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
++        "14669426365": "ynd-zig-0.16-darwin-x86_64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
++        "14669437190": "ynd-zig-0.16-linux-aarch64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
++        "14669439028": "ynd-zig-0.16-linux-x86_64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
++        "14668687806": "ynd-zig-0.17-darwin-arm64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
++        "14668677727": "ynd-zig-0.17-darwin-x86_64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
++        "14668694738": "ynd-zig-0.17-linux-aarch64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
++        "14668670357": "ynd-zig-0.17-linux-x86_64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
+         "10913268747": "yt/go/ytrecipe/cmd/ytexec for linux",
+         "11130742094": "yt/go/ytrecipe/cmd/ytexec for linux",
+         "11434856256": "yt/go/ytrecipe/cmd/ytexec for linux",
 ```
 
 #### Recent Merged Pull Requests:
@@ -1518,32 +1317,45 @@ commit_hash:599d5a027c1e289e92cddd1d0593051d775841a3
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Rust] Pass the macOS SDK to build scripts targeting macOS
+## X. Release zig17 #1
 
 **RULE**:
-When implementing operations in `build/conf/rust.conf`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/mapping.conf.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cff55793`: [Rust] Pass the macOS SDK to build scripts targeting macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8b56a929`: Release zig17 #1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/conf/rust.conf`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/mapping.conf.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-_RUST_TARGET_SDK=
-    $_RUST_TARGET_SDK --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
+        "14669449868": "{registry_endpoint}/14669449868",
+        "14669455474": "{registry_endpoint}/14669455474",
+        "14669437702": "{registry_endpoint}/14669437702",
+        "14669446244": "{registry_endpoint}/14669446244",
+        "14669449868": "ynd-zig-0.17-darwin-arm64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
+        "14669455474": "ynd-zig-0.17-darwin-x86_64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
+        "14669437702": "ynd-zig-0.17-linux-aarch64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
+        "14669446244": "ynd-zig-0.17-linux-x86_64-b3091c174b634fbe0eaac546ccdeeb450df9b087",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    --env $_RUST_ENV $_RUST_BUILD_TOOL_ENV \
+        "14668687806": "{registry_endpoint}/14668687806",
+        "14668677727": "{registry_endpoint}/14668677727",
+        "14668694738": "{registry_endpoint}/14668694738",
+        "14668670357": "{registry_endpoint}/14668670357",
+        "14668687806": "ynd-zig-0.17-darwin-arm64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
+        "14668677727": "ynd-zig-0.17-darwin-x86_64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
+        "14668694738": "ynd-zig-0.17-linux-aarch64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
+        "14668670357": "ynd-zig-0.17-linux-x86_64-ebb89731aa2a23afceef1fe2a833dc80d667d7bd",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cff55793` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8b56a929` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

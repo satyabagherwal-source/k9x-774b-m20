@@ -3,7 +3,7 @@
 > **Source Version**: `hf-sabicap-s`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T22:05:14.090Z  
+> **Timestamp**: 2027-01-02T15:54:43.773Z  
 > **Learning ID**: `learn-huggingface-sabicap-sabi-noema-1-5`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sabicap/sabi-noema-1.5](https://huggingface.co/sabicap/sabi-noema-1.5))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T22:05:13.917Z  
+> **Harvest Timestamp**: 2027-01-02T15:54:43.663Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2245 downloads | 367 likes
+- **Stars / Engagement**: 3683 downloads | 416 likes
 
 ---
 

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-FWQE",
-    "timestamp": "2026-12-31T11:02:33.590Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ccf2ceb6ca56df6a1d2bb70f8df5959fc07fcf6dcc25d6a4a30361fe04802fa1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-LYTO",
-    "timestamp": "2026-12-31T11:07:16.236Z",
-    "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
-    "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-    "contentHash": "5d9b619234908c84285cc082dd246545d35914c7a9303ff0193b021b855edf47",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-E073",
-    "timestamp": "2026-12-31T11:29:04.383Z",
-    "repository": "facebook/sam-3d-body-dinov3",
-    "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
-    "contentHash": "ebdd7f7ef56dd0b274a07c6fb18d061c514e008b33dad16a526033eb14eb6243",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-YX5U",
     "timestamp": "2026-12-31T11:45:20.226Z",
     "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
@@ -7492,6 +7447,51 @@
     "contentHash": "068f08330fce0bb85df6b42f419c9fc4f802e42e155b2dfe251989e12447667c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-RD87",
+    "timestamp": "2027-01-02T15:54:44.791Z",
+    "repository": "sabicap/sabi-noema-1.5",
+    "learningId": "learn-huggingface-sabicap-sabi-noema-1-5",
+    "contentHash": "d280890c40e11e79b3f66f791f946548a57e286344d3068800eab0404e5749ea",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-RO81",
+    "timestamp": "2027-01-02T15:54:59.041Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "6de89c9946adb3b568ec2538e178145b763526e94d0c7d782ec5d311d4fd4746",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-RQP4",
+    "timestamp": "2027-01-02T15:55:02.248Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "e5e2323b9a47c96ce137f6afca2c12bb77b98a4b8221d64c26787aff96ec35fd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

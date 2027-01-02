@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T15:42:02.783Z",
+  "last_updated": "2027-01-02T15:55:11.829Z",
   "directives": [
     {
       "id": "CD-001",
@@ -181495,14 +181495,14 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-8X74",
+      "id": "CD-RVSZ",
       "directive_title": "Empirical Invariant Guard in test_upgrade_required.sh",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "provablehq-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-8X74-empirical-invariant-guard-in-test_upgrade_required-sh.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RVSZ-empirical-invariant-guard-in-test_upgrade_required-sh.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-23",
+      "date_staged": "2027-01-02",
       "domain_letter": "D"
     },
     {
@@ -217220,6 +217220,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E74140-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-RY39",
+      "directive_title": "Release zig17 #1",
+      "source_repo": "ytsaurus-ytsaurus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RY39-release-zig17-1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0B2342",
+      "directive_title": "Empirical Invariant Guard in test_upgrade_required.sh",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0B2342-empirical-invariant-guard-in-test-upgrad.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-721F50",
+      "directive_title": "Release zig17 #1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ytsaurus-ytsaurus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-721F50-release-zig17-1.md",
       "staged_date": "2027-01-02"
     }
   ]

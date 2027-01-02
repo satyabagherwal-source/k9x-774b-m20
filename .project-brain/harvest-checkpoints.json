@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T15:41:43.896Z",
+  "last_updated": "2027-01-02T15:55:02.265Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2527,14 +2527,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "e4e7b20f92f499293b4bf885ee61c212cac4c8497498d1ca07e43cbbb91f9889",
-      "verified_at": "2027-01-01T00:22:59.532Z",
+      "content_hash": "6de89c9946adb3b568ec2538e178145b763526e94d0c7d782ec5d311d4fd4746",
+      "verified_at": "2027-01-02T15:54:59.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T00:22:59.532Z"
+      "last_updated": "2027-01-02T15:54:59.057Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -8557,14 +8557,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
-      "verified_at": "2027-01-01T03:38:57.576Z",
+      "content_hash": "e5e2323b9a47c96ce137f6afca2c12bb77b98a4b8221d64c26787aff96ec35fd",
+      "verified_at": "2027-01-02T15:55:02.264Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T03:38:57.576Z"
+      "last_updated": "2027-01-02T15:55:02.264Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -23302,14 +23302,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sabicap-sabi-noema-1-5",
-      "content_hash": "e3ae73c125c312c68d9e8157d4cbc62722a53ec7d156d5820048fcfd87fb1801",
-      "verified_at": "2026-12-23T22:05:15.230Z",
+      "content_hash": "d280890c40e11e79b3f66f791f946548a57e286344d3068800eab0404e5749ea",
+      "verified_at": "2027-01-02T15:54:44.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-23T22:05:15.230Z"
+      "last_updated": "2027-01-02T15:54:44.812Z"
     },
     "google/embeddinggemma-biomed": {
       "repository": "google/embeddinggemma-biomed",

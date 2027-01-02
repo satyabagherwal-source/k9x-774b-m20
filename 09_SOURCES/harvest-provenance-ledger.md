@@ -23664,3 +23664,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-models-muse-glimmer-1-5-30b-nvfp4` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2027-01-02T15:17:57.883Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `3a4ff935` | Multi-dimensional audit evidence | 2027-01-02T15:40:06.258Z |
 | `learn-huggingface-zai-org-glm-5-4` | `https://huggingface.co/zai-org/GLM-5.4` | `hf-zai-org` | Multi-dimensional audit evidence | 2027-01-02T15:41:43.881Z |
+| `learn-huggingface-sabicap-sabi-noema-1-5` | `https://huggingface.co/sabicap/sabi-noema-1.5` | `hf-sabicap` | Multi-dimensional audit evidence | 2027-01-02T15:54:44.797Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `71b2c363` | Multi-dimensional audit evidence | 2027-01-02T15:54:59.047Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `8b56a929` | Multi-dimensional audit evidence | 2027-01-02T15:55:02.254Z |

@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "c8672f5a",
+    "sourceVersion": "71b2c363",
     "license": "Apache-2.0",
-    "contentHash": "9d18ad2046ac019ca6794db3b03e3ff2b04e787a35b189b6c0e84d49b76d87c9",
-    "lastHarvestedAt": "2026-12-31T20:10:33.563Z",
+    "contentHash": "6de89c9946adb3b568ec2538e178145b763526e94d0c7d782ec5d311d4fd4746",
+    "lastHarvestedAt": "2027-01-02T15:54:59.047Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "7c39b19e",
+    "sourceVersion": "8b56a929",
     "license": "Apache-2.0",
-    "contentHash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
-    "lastHarvestedAt": "2027-01-01T03:38:57.567Z",
+    "contentHash": "e5e2323b9a47c96ce137f6afca2c12bb77b98a4b8221d64c26787aff96ec35fd",
+    "lastHarvestedAt": "2027-01-02T15:55:02.254Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -15395,8 +15395,8 @@
     "sourceUrl": "https://huggingface.co/sabicap/sabi-noema-1.5",
     "sourceVersion": "hf-sabicap-sabi-noema-1.5",
     "license": "Open-Source",
-    "contentHash": "e3ae73c125c312c68d9e8157d4cbc62722a53ec7d156d5820048fcfd87fb1801",
-    "lastHarvestedAt": "2026-12-23T22:05:15.218Z",
+    "contentHash": "d280890c40e11e79b3f66f791f946548a57e286344d3068800eab0404e5749ea",
+    "lastHarvestedAt": "2027-01-02T15:54:44.797Z",
     "learningId": "learn-huggingface-sabicap-sabi-noema-1-5"
   },
   "hf-google-embeddinggemma-biomed": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T15:42:03.336Z",
+  "last_updated": "2027-01-02T15:55:12.304Z",
   "total_records": 5248,
   "domains": {
     "A": {
@@ -11352,10 +11352,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "c82eee51521571b854555bc3252fa31c4f8cc42df8935dd2d60bf53ba356b57d",
-      "created_at": "2027-01-01T00:23:00.684Z"
+      "content_hash": "06b211238eed8c4836997d802339527ecc7e60183267f17dfd20e56d2377e786",
+      "created_at": "2027-01-02T15:55:00.006Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12587,8 +12587,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "87a872b44c84c0f2ff184d2df529a720fa452cce9e2a9bad813d799f9bb782f0",
-      "created_at": "2026-12-31T20:12:18.873Z"
+      "content_hash": "2b0c78de12ed83e296e2f2945016c43256d224c00bddd964772700b7ef3477b8",
+      "created_at": "2027-01-02T15:55:09.329Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -26507,8 +26507,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "e8dc5141151f64843808e2a1ea8024886ec2309348c7dcee53f7464ec9f3122b",
-      "created_at": "2027-01-01T03:38:58.388Z"
+      "content_hash": "2a766fbd0f3ae4ac2cf82953764df2f676bfd064dbede6697c45516442a60afb",
+      "created_at": "2027-01-02T15:55:03.132Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -26525,8 +26525,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "d57f7a5a8ecaf807338bde47d4994121fe3a0037d6d53cb4a1b221e67e6296f9",
-      "created_at": "2027-01-01T03:39:06.288Z"
+      "content_hash": "a9cca3611047f4e4e5733263287894638ad4961b00e193604f6e234ddc3639ef",
+      "created_at": "2027-01-02T15:55:12.304Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
@@ -85857,8 +85857,8 @@
       "title": "Research & Knowledge Intelligence: sabicap/sabi-noema-1.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sabicap-sabi-noema-1-5-research-knowledge-intelligence-sabicap-sabi-noema-1-5.md",
       "repository": "sabicap/sabi-noema-1.5",
-      "content_hash": "ef035ac07ced705a0212cf7bf504e6650b99e8b0ccf742a9a72dd7728fe2d79c",
-      "created_at": "2026-12-23T22:05:15.798Z"
+      "content_hash": "a671e4f72607eab48cfa61a3bbee64c008b899d61d09d498f79b16bdce29b576",
+      "created_at": "2027-01-02T15:54:45.283Z"
     },
     "DOM-D-6316FEEE": {
       "record_id": "DOM-D-6316FEEE",
@@ -85908,8 +85908,8 @@
       "title": "Research & Knowledge Intelligence: hf-sabicap-sabi-noema-1.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sabicap-sabi-noema-1-5-learnings-research-knowledge-intelligence-hf-sabicap-s.md",
       "repository": "hf-sabicap-sabi-noema-1.5-learnings",
-      "content_hash": "e78fcf6826582084ed6e8b44f840c8422820407afc3e7ffd0c30bf2a8be0c1de",
-      "created_at": "2026-12-23T22:06:14.172Z"
+      "content_hash": "0978515386be258dc0ed4ce11e4809e9b2d7d69134432a2009ef3b26ba9062fd",
+      "created_at": "2027-01-02T15:55:07.340Z"
     },
     "DOM-H-7B740D2C": {
       "record_id": "DOM-H-7B740D2C",

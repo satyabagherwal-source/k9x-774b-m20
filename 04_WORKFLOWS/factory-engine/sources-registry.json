@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T15:41:47.504Z",
-    "lastVerified": "2027-01-02T15:41:47.504Z",
+    "lastChecked": "2027-01-02T15:55:06.548Z",
+    "lastVerified": "2027-01-02T15:55:06.548Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-02T14:42:50.345Z",
+    "lastChecked": "2027-01-02T15:54:55.931Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-02T14:42:50.345Z"
+    "lastVerified": "2027-01-02T15:54:55.931Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1090,22 +1090,21 @@
     "revisionIdentifier": "47d94a8c"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T06:07:43.266Z",
-    "lastVerified": "2027-01-02T06:07:43.266Z",
+    "lastChecked": "2027-01-02T15:54:57.555Z",
+    "lastVerified": "2027-01-02T15:54:57.555Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "9d18ad2046ac019ca6794db3b03e3ff2b04e787a35b189b6c0e84d49b76d87c9",
+    "contentHash": "6de89c9946adb3b568ec2538e178145b763526e94d0c7d782ec5d311d4fd4746",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c8672f5a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -2804,12 +2803,12 @@
     "lastVerified": "2026-12-31T00:03:38.371Z"
   },
   "kgateway-dev-kgateway": {
-    "name": "kgateway-dev/kgateway",
+    "name": "kgateway",
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T06:55:42.057Z",
-    "lastVerified": "2027-01-01T06:55:42.057Z",
+    "lastChecked": "2027-01-02T15:54:48.650Z",
+    "lastVerified": "2027-01-02T15:54:48.650Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
@@ -2818,7 +2817,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d39d1d5d"
   },
   "zilliztech-attu": {
     "name": "attu",
@@ -6269,9 +6269,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-31T15:29:11.306Z",
+    "lastChecked": "2027-01-02T15:54:40.935Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-31T15:29:11.306Z"
+    "lastVerified": "2027-01-02T15:54:40.935Z"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",
@@ -6476,14 +6476,14 @@
     "officialUrl": "https://github.com/ytsaurus/ytsaurus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2027-01-01T03:38:56.261Z",
-    "lastVerified": "2027-01-01T03:38:56.261Z",
+    "lastChecked": "2027-01-02T15:55:00.264Z",
+    "lastVerified": "2027-01-02T15:55:00.264Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
+    "contentHash": "e5e2323b9a47c96ce137f6afca2c12bb77b98a4b8221d64c26787aff96ec35fd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11315,9 +11315,9 @@
   "simibac-confettiswiftui": {
     "name": "ConfettiSwiftUI",
     "officialUrl": "https://github.com/simibac/ConfettiSwiftUI",
-    "lastChecked": "2026-12-29T14:57:58.625Z",
+    "lastChecked": "2027-01-02T15:54:46.299Z",
     "revisionIdentifier": "9ae5bc2c",
-    "lastVerified": "2026-12-29T14:57:58.625Z"
+    "lastVerified": "2027-01-02T15:54:46.299Z"
   },
   "rdflib-pyshacl": {
     "name": "RDFLib/pySHACL",
@@ -17897,6 +17897,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-zai-org-glm-5-4",
     "contentHash": "068f08330fce0bb85df6b42f419c9fc4f802e42e155b2dfe251989e12447667c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sabicap-sabi-noema-1.5": {
+    "name": "sabicap/sabi-noema-1.5",
+    "officialUrl": "https://huggingface.co/sabicap/sabi-noema-1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T15:54:43.663Z",
+    "lastVerified": "2027-01-02T15:54:43.663Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sabicap-sabi-noema-1-5",
+    "contentHash": "d280890c40e11e79b3f66f791f946548a57e286344d3068800eab0404e5749ea",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

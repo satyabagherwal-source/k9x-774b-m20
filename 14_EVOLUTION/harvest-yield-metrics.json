@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T15:41:43.890Z",
-  "total_cycles_completed": 22141,
-  "total_learnings_persisted": 22141,
-  "total_rules_promoted": 18506,
+  "last_updated": "2027-01-02T15:55:02.261Z",
+  "total_cycles_completed": 22144,
+  "total_learnings_persisted": 22144,
+  "total_rules_promoted": 18508,
   "history": [
-    {
-      "timestamp": "2027-01-01T17:20:24.883Z",
-      "repository": "SeaQL/sea-orm",
-      "learningId": "learn-github-seaql-sea-orm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T17:35:29.425Z",
-      "repository": "Qwen/Qwen4-35B-A3B-FP8",
-      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T17:35:33.067Z",
-      "repository": "watchexec/watchexec",
-      "learningId": "learn-github-watchexec-watchexec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T17:35:47.350Z",
       "repository": "dathere/qsv",
@@ -1403,6 +1382,27 @@
       "repository": "zai-org/GLM-5.4",
       "learningId": "learn-huggingface-zai-org-glm-5-4",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T15:54:44.804Z",
+      "repository": "sabicap/sabi-noema-1.5",
+      "learningId": "learn-huggingface-sabicap-sabi-noema-1-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T15:54:59.054Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T15:55:02.261Z",
+      "repository": "ytsaurus/ytsaurus",
+      "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

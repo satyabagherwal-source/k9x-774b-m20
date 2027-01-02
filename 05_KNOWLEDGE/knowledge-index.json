@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T15:42:03.817Z",
+  "last_updated": "2027-01-02T15:55:12.748Z",
   "total_verified_learnings": 9479,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44297,
+  "total_items": 44299,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "c8672f5a",
-      "content_hash": "c82eee51521571b854555bc3252fa31c4f8cc42df8935dd2d60bf53ba356b57d",
+      "source_version": "71b2c363",
+      "content_hash": "06b211238eed8c4836997d802339527ecc7e60183267f17dfd20e56d2377e786",
       "domain_letter": "G",
-      "persisted_at": "2027-01-01T00:23:00.684Z"
+      "persisted_at": "2027-01-02T15:55:00.006Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "c8672f5a",
-      "content_hash": "9007c82466bce0d62625399f420842accfa7745e61c97a49045ffb44a7d95968",
+      "source_version": "71b2c363",
+      "content_hash": "6614ca4fa3775f4c24b33c3952623e527f30739a48131aa9059baef94547d2df",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T00:23:01.167Z"
+      "persisted_at": "2027-01-02T15:55:00.458Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114603,9 +114603,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "87a872b44c84c0f2ff184d2df529a720fa452cce9e2a9bad813d799f9bb782f0",
+      "content_hash": "2b0c78de12ed83e296e2f2945016c43256d224c00bddd964772700b7ef3477b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T20:12:18.873Z"
+      "persisted_at": "2027-01-02T15:55:09.329Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -218750,13 +218750,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "c8672f5a",
-      "content_hash": "e4e7b20f92f499293b4bf885ee61c212cac4c8497498d1ca07e43cbbb91f9889",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "71b2c363",
+      "content_hash": "6de89c9946adb3b568ec2538e178145b763526e94d0c7d782ec5d311d4fd4746",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -219024,7 +219024,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T00:22:58.948Z",
+      "verified_at": "2027-01-02T15:54:58.518Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226206,9 +226206,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "87b107404d4ab7cce4e7ff24efc8f4ce1efcee8c48ba1bf697c7eae07dfe4994",
+      "content_hash": "ac5dcfefe19a2c52726e7a5f6d132dc58353b5a36acc2ab957186338d546b392",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T20:12:19.323Z"
+      "persisted_at": "2027-01-02T15:55:09.761Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -253709,8 +253709,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "7c39b19e",
-      "content_hash": "306e3b0af14d46de3e678709cbbf225505e5645cb4a5a10789c97a7324c4c34e",
+      "source_version": "8b56a929",
+      "content_hash": "e5e2323b9a47c96ce137f6afca2c12bb77b98a4b8221d64c26787aff96ec35fd",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -253913,6 +253913,11 @@
           "number": 16879,
           "title": "[Rust] Pass the macOS SDK to build scripts targeting macOS",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 17128,
+          "title": "Release zig17 #1",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253920,7 +253925,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T03:38:57.085Z",
+      "verified_at": "2027-01-02T15:55:01.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253974,10 +253979,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "7c39b19e",
-      "content_hash": "cf910aa26275c18679c4afebf4bab966b7e28fb07cbf17561b4a935f11d62413",
+      "source_version": "8b56a929",
+      "content_hash": "375f3f91c3002de0266327e97354eb6c8acbb98b15b69978797fa799d5d2ba75",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T03:38:58.811Z"
+      "persisted_at": "2027-01-02T15:55:03.580Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -254035,9 +254040,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad779427f5c74ed6323bb7708af904e8344204fff35028830c73dda2c1361fec",
+      "content_hash": "e5a23866d94e8226ecd26731bde268d515489530b6b09c82d17286fed5d1f6e0",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T03:39:06.675Z"
+      "persisted_at": "2027-01-02T15:55:12.748Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -279351,10 +279356,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "7c39b19e",
-      "content_hash": "e8dc5141151f64843808e2a1ea8024886ec2309348c7dcee53f7464ec9f3122b",
+      "source_version": "8b56a929",
+      "content_hash": "2a766fbd0f3ae4ac2cf82953764df2f676bfd064dbede6697c45516442a60afb",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T03:38:58.388Z"
+      "persisted_at": "2027-01-02T15:55:03.132Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -279376,9 +279381,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "d57f7a5a8ecaf807338bde47d4994121fe3a0037d6d53cb4a1b221e67e6296f9",
+      "content_hash": "a9cca3611047f4e4e5733263287894638ad4961b00e193604f6e234ddc3639ef",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T03:39:06.288Z"
+      "persisted_at": "2027-01-02T15:55:12.304Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -568211,26 +568216,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 15540,
       "title": "Empirical Invariant Guard in test_upgrade_required.sh",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "7af8b57a",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "71b2c363",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-23T05:07:38.557Z"
+      "verified_at": "2027-01-02T15:54:58.518Z"
     },
     "candidate_directive-empirical-invariant-guard-in-test_upgrade_required-sh": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-test_upgrade_required-sh",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8X74-empirical-invariant-guard-in-test_upgrade_required-sh.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RVSZ-empirical-invariant-guard-in-test_upgrade_required-sh.md",
       "title": "Empirical Invariant Guard in test_upgrade_required.sh",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4f80b9192e2433bd3cd6457185498975c8e535d4f6ba929e6cc602257e5943e",
+      "content_hash": "700cb10fba9f108a552968bacebb9d2d5086156d016a175a45aaf726147c190c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T05:07:50.417Z"
+      "persisted_at": "2027-01-02T15:55:08.867Z"
     },
     "rule-15541": {
       "learning_id": "rule-15541",
@@ -572804,7 +572809,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sabicap/sabi-noema-1.5",
       "source_version": "hf-sabicap-sabi-noema-1.5",
-      "content_hash": "e3ae73c125c312c68d9e8157d4cbc62722a53ec7d156d5820048fcfd87fb1801",
+      "content_hash": "d280890c40e11e79b3f66f791f946548a57e286344d3068800eab0404e5749ea",
       "dossier_path": "07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sabicap-sabi-noema-1.5-learnings.md",
       "promoted_rules": [],
@@ -572813,7 +572818,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-23T22:05:14.717Z",
+      "verified_at": "2027-01-02T15:54:44.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -572830,9 +572835,9 @@
       "title": "Research & Knowledge Intelligence: sabicap/sabi-noema-1.5 Core Invariants",
       "repository": "sabicap/sabi-noema-1.5",
       "source_version": "hf-sabicap-sabi-noema-1.5",
-      "content_hash": "ef035ac07ced705a0212cf7bf504e6650b99e8b0ccf742a9a72dd7728fe2d79c",
+      "content_hash": "a671e4f72607eab48cfa61a3bbee64c008b899d61d09d498f79b16bdce29b576",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T22:05:15.798Z"
+      "persisted_at": "2027-01-02T15:54:45.283Z"
     },
     "candidate_directive-validate-commands-cancel-interrupted-builds-and-retain-diagnostics": {
       "item_id": "candidate_directive-validate-commands-cancel-interrupted-builds-and-retain-diagnostics",
@@ -572854,9 +572859,9 @@
       "title": "Research & Knowledge Intelligence: hf-sabicap-sabi-noema-1.5-learnings Core Invariants",
       "repository": "hf-sabicap-sabi-noema-1.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "e78fcf6826582084ed6e8b44f840c8422820407afc3e7ffd0c30bf2a8be0c1de",
+      "content_hash": "0978515386be258dc0ed4ce11e4809e9b2d7d69134432a2009ef3b26ba9062fd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-23T22:06:14.172Z"
+      "persisted_at": "2027-01-02T15:55:07.340Z"
     },
     "candidate_directive-builder-validate-commands-cancel-interrupted-builds-and-retain-diagnostics": {
       "item_id": "candidate_directive-builder-validate-commands-cancel-interrupted-builds-and-retain-diagnostics",
@@ -625944,6 +625949,32 @@
       "content_hash": "11af8b1308e411422d9481e2cb035b7f21419bafc530f5b020f2276efb8d963f",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T15:41:59.633Z"
+    },
+    "rule-17128": {
+      "learning_id": "rule-17128",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17128,
+      "title": "Release zig17 #1",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "8b56a929",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T15:55:01.682Z"
+    },
+    "candidate_directive-release-zig17-1": {
+      "item_id": "candidate_directive-release-zig17-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RY39-release-zig17-1.md",
+      "title": "Release zig17 #1",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "30373ec41a7e64254ff47a37c5096aabb98e2dd8a8102252baba542bc7f204d6",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T15:55:11.829Z"
     }
   },
   "ai-builder-brain": {
