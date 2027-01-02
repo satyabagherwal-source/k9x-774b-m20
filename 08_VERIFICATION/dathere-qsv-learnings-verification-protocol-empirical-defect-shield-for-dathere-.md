@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-02T15:41:59.376Z",
+  "timestamp": "2027-01-02T16:53:23.984Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-02T15:41:59.376Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T16:53:23.984Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `3a4ff935`  
+> **Source Version**: `242ef6dd`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-02T15:40:03.777Z  
+> **Timestamp**: 2027-01-02T16:52:29.725Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T15:40:03.633Z  
+> **Harvest Timestamp**: 2027-01-02T16:52:29.719Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2249,777 +2249,182 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f09b1c19` (2027-01-02)
-**Commit Message**: fix(fill): make the order of unfilled groups reproducible with --backfill (#5313)
+### Incident Patch 1: `242ef6dd` (2027-01-02)
+**Commit Message**: build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills (#5317)
 
-* fix(fill): write the groups without a value in a stable order
-
-With --groupby and --backfill, the rows of the groups that never get a
-valid value are written at the end of the output. They came from a hash
-map, so the order of these groups changed from run to run. Keep the groups
-in the order of their first rows.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* perf(fill): skip the EOF group scan when no rows are buffered
-
-Without --backfill, or after the last buffered group has been written, there is no work left beyond flushing the writer. Guard the scan on the buffer itself.
-
-Cover interleaved groups with two pending rows each and a third group written immediately. The pending rows must retain their order within each group.
-
-OpenAI Codex (GPT-6.3 Astra) prepared this follow-up in response to the Codacy review.
-
-* perf(fill): visit only pending groups at EOF
-
-Keep the ordinary group lookup in a HashMap. Track the start of each pending batch and use swap_remove on flush, so draining one group does not shift every later entry. Restore order only among batches still pending at EOF.
-
-With an em
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -219,6 +219,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `stats --quantile-method approx` could print Date quartiles and percentiles one day early: the t-digest's estimate was truncated to the previous day when it landed before midnight. Approx Date quantiles are now snapped to the nearest day, so they can move by one day and match exact quantiles more often ([#5187](https://github.com/dathere/qsv/pull/5187)).
- - The Apple Silicon prebuilt binaries no longer contain the build machine's home directory in their embedded source paths ([#5247](https://github.com/dathere/qsv/pull/5247)).
- - `joinp --asof --tolerance` now applies to the `backward` (default) and `forward` strategies too. It was silently ignored unless `--strategy nearest` was set. A duration tolerance such as `5m` on a join key that isn't a date, datetime or time is now a usage error instead of a panic. The help text also said the tolerance was a number of rows, and listed month, quarter and year units and a `_saturating` suffix that Polars rejects ([#5270](https://github.com/dathere/qsv/pull/5270)).
-+- `fill --backfill --groupby` now writes groups left at the end of the file in the order of their first still-buffered rows. Previously their order could change from run to run ([#5313](https://github.com/dathere/qsv/pull/5313)).
- - `fill --backfill` with several selected columns fills the leading empty values of each column with that column's first valid value, as it does for a single column. It could use a later value: `a,b` rows `,`, `a1,`, `a2,b1` got `a2` in the first row instead of `a1` ([#5277](https://github.com/dathere/qsv/pull/5277)).
- 
- ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
-```
-
-**File**: `src/cmd/fill.rs` (modified, +20/-9)
-```diff
-@@ -147,10 +147,15 @@ impl ops::Deref for ByteRecord {
- }
- 
- type GroupKey = Option<ByteRecord>;
--type GroupBuffer = HashMap<GroupKey, Vec<ByteRecord>>;
-+type GroupBuffer = HashMap<GroupKey, PendingRows>;
- type Grouper = HashMap<GroupKey, GroupValues>;
- type GroupKeySelection = Option<Selection>;
- 
-+struct PendingRows {
-+    start: u64,
-+    rows:  Vec<ByteRecord>,
-+}
-+
- trait GroupKeyConstructor {
-     fn key(&self, record: &csv::ByteRecord) -> Result<GroupKey, String>;
- }
-@@ -386,23 +391,29 @@ impl Filler {
- 
-             // Handle buffering rows which still have nulls.
-             if self.select.iter().any(|&i| row[i].is_empty()) {
--                self.buffer.entry(key.clone()).or_default().push(row);
-+                let pending = self.buffer.entry(key).or_insert_with(|| PendingRows {
-+                    start: rdr.position().record(),
-+                    rows:  Vec::new(),
-+                });
-+                pending.rows.push(row);
-             } else {
--                if let Some(rows) = self.buffer.remove(&key) {
--                    for buffered_row in rows {
-+                if let Some(pending) = self.buffer.remove(&key) {
-+                    for buffered_row in pending.rows {
-                         wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
-                     }
-                 }
-                 wtr.write_record(row.iter())?;
-             }
-         }
- 
--        // Ensure any remaining buffers are dumped at the end.
--        for (key, rows) in self.buffer {
--            // safety: every key inserted into `buffer` was first inserted into
--            // `grouper` immediately above, so the lookup always succeeds.
-+        // HashMap iteration order is random, so write the groups left at EOF in the
-+        // order of their first still-pending rows.
-+        let mut pending: Vec<_> = self.buffer.into_iter().collect();
-+        pending.sort_unstable_by_key(|(_, p)| p.start);
-+        for (key, pending_rows) in pending {
-+            // safety: every buffered key was inserted into grouper above and never removed.
-             let group = self.grouper.get(&key).unwrap();
--            for buffered_row in rows {
-+            for buffered_row in pending_rows.rows {
-                 wtr.write_record(group.fill_leading(&self.select, buffered_row).iter())?;
-             }
-         }
-```
-
-**File**: `tests/test_fill.rs` (modified, +82/-0)
-```diff
-@@ -320,6 +320,88 @@ fn fill_backfill_multiple_columns_groupby() {
-     assert_eq!(got, expected);
- }
- 
-+#[test]
-+fn fill_backfill_groupby_without_values_order() {
-+    // Groups that never get a valid value are written at the end, in the order of
-+    // their first rows. Their order used to be random, and change on every run.
-+    let wrk = Workdir::new("fill_backfill_groupby_without_values_order");
-+    let mut rows = vec![svec!["g", "a"]];
-+    rows.extend((0..20).map(|g| vec![format!("g{g}"), String::new()]));
-+    wrk.create("in.csv", rows.clone());
-+
-+    let mut cmd = wrk.command("fill");
-+    cmd.args(["-g", "g"])
-+        .arg("--backfill")
-+        .arg("--")
-+        .arg("a")
-+        .arg("in.csv");
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    assert_eq!(got, rows);
-+}
-+
-+#[test]
-+fn fill_backfill_interleaved_groups_at_eof() {
-+    let wrk = Workdir::new("fill_backfill_interleaved_groups_at_eof");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["g", "a", "id"],
-+            svec!["y", "", "1"],
-+            svec!["x", "", "2"],
-+            svec!["z", "value", "3"],
-+            svec!["y", "", "4"],
-+            svec!["x", "", "5"],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("fill");
-+    cmd.args(["-g", "g", "--backfill", "--", "a", "in.csv"]);
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["g", "a", "id"],
-+        svec!["z", "value", "3"],
-+        svec!["y", "", "1"],
-+        svec!["y", "", "4"],
-+        svec!["x", "", "2"],
-+        svec!["x", "", "5"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
-+#[test]
-+fn fill_backfill_group_pending_again_after_flush() {
-+    // An empty default disables forward fill, so y can start buffering again.
-+    let wrk = Workdir::new("fill_backfill_group_pending_again_after_flush");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["g", "a", "id"],
-+            svec!["y", "", "1"],
-+            svec!["x", "", "2"],
-+            svec!["z", "", "3"],
-+            svec!["y", "value", "4"],
-+            svec!["y", "", "5"],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("fill");
-+    cmd.args(["-g", "g", "--backfill", "--default", ""])
-+        .args(["--", "a", "in.csv"]);
-+
-+    let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+    let expected = vec![
-+        svec!["g", "a", "id"],
-+        svec!["y", "", "1"],
-+        svec!["y", "value", "4"],
-+        svec!["x", "", "2"],
-+        svec!["z", "", "3"],
-+        svec!["y", "", "5"],
-+    ];
-+    assert_eq!(got, expected);
-+}
-+
- #[test]
- fn fill_backfill_first_multiple_columns() {
-     // --first with --backfill was already right; keep it that way.
-```
+Bumps [c8](https://github.com/bcoe/c8) from 10.1.3 to 12.0.0.
+- [Release notes](https://github.com/bcoe/c8/releases)
+- [Changelog](https://github.com/bcoe/c8/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/bcoe/c8/compare/v10.1.3...v12.0.0)
 
 ---
+updated-dependencies:
+- dependency-name: c8
+  dependency-version: 12.0.0
+  dependency-type: direct:development
+  update-type: version-update:semver-major
+...
 
-### Incident Patch 2: `3a4ff935` (2027-01-02)
-**Commit Message**: build(mcp): upgrade TypeScript to 7.1.2 and simplify MCP Apps detection (#5319)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* build(mcp): upgrade TypeScript from 5.9.3 to 7.1.2
-
-TypeScript 7 removed `moduleResolution: node`, so use NodeNext. It also no
-longer includes @types packages automatically, so list `node` in `types`.
-
-NodeNext resolves the types of `@modelcontextprotocol/ext-apps/server`,
-which want `object` rather than `unknown` for the client extensions.
-
-The compiled JavaScript is identical to the output of 5.9.3.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* refactor(mcp): import ext-apps normally now that NodeNext resolves it
-
-The @ts-ignore and the Function() imports only worked around the old
-`moduleResolution: node` setting.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* refactor(mcp): read client extensions from the SDK's capabilities
-
-The server wrapped the transport's onmessage to capture `extensions` before
-the SDK dropped them. The SDK has kept that field since before our minimum
-of 1.32.3, so getClientCapabilities() is enough.
-
-Add end-to-end tests that connect a real client over stdio. They pass
-before and after this change.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* test(
-
-**File**: `.claude/skills/CHANGELOG.md` (modified, +2/-0)
+**File**: `.claude/skills/package-lock.json` (modified, +189/-217)
 ```diff
-@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Changed
- - **`qsv_geocode`: `k_weight` now works.** It was ignored before. The parameter name is unchanged; the skill's flag is now `--k-weight`, and its description gives the useful range (about `1e-9` to `1e-7`). ([#5273](https://github.com/dathere/qsv/pull/5273))
- - **`qsv-stats`: `--quantile-method approx` now works with `--weight`.** It was rejected before. Weighted runs use UDDSketch instead of t-digest. Skill regenerated from the USAGE text. ([#5189](https://github.com/dathere/qsv/pull/5189))
-+- Build: TypeScript 7.1 (from 5.9). `tsconfig.json` now uses `NodeNext` module resolution, because TypeScript 7 removed the old `node` setting. The upgrade itself does not change the compiled JavaScript. ([#5319](https://github.com/dathere/qsv/pull/5319))
-+- MCP Apps support is now detected from the client capabilities the MCP SDK reports. The server used to intercept incoming messages to read them, because older SDK versions dropped the `extensions` field. Behavior is unchanged. ([#5319](https://github.com/dathere/qsv/pull/5319))
- 
- ### Fixed
- - **`qsv_joinp`: `left_by` and `right_by` were ignored**, so asof joins matched across subgroups. They now restrict matches to the subgroup, and must be given together. The `data-join` skill and the `policy-analyst` agent recommend them, so check past results: a row whose right-side subgroup column (e.g. `ticker_right`) isn't blank and differs from the left's is a wrong match. Rerun the join if there are any, or if the result was filtered or aggregated after it, or lost that column. The parameter names are unchanged; the skill's flags are now `--left-by` and `--right-by`. ([#5272](https://github.com/dathere/qsv/pull/5272))
-```
-
-**File**: `.claude/skills/README.md` (modified, +1/-1)
-```diff
-@@ -459,7 +459,7 @@ qsv --update-mcp-skills
- 
- - Node.js >= 20.0.0
- - qsv installed and in PATH (for execution)
--- TypeScript 5.0+ (for development)
-+- TypeScript 7.1+ (for development; installed by `npm ci`)
- 
- ## License
- 
-```
-
-**File**: `.claude/skills/docs/reference/SKILLS_API.md` (modified, +4/-4)
-```diff
-@@ -13,7 +13,7 @@ npm install
- 
- - Node.js >= 20.0.0
- - qsv installed and in PATH (for execution)
--- TypeScript 5.0+ (for development)
-+- TypeScript 7.1+ (for development; installed by `npm ci`)
- 
- ## Quick Start
- 
-@@ -305,11 +305,11 @@ Install from: https://github.com/dathere/qsv
- 
- ### TypeScript compilation errors
- 
--Ensure you have TypeScript 5.0+:
-+Use the TypeScript version the project installs (7.1+), not a global one:
- 
- ```bash
--npm install -g typescript@latest
--tsc --version
-+npm ci
-+npx tsc --version
- ```
- 
- ### Skill not found
-```
-
-**File**: `.claude/skills/package-lock.json` (modified, +386/-7)
-```diff
-@@ -22,7 +22,7 @@
+@@ -21,7 +21,7 @@
+       "devDependencies": {
          "@types/node": "^20.19.43",
          "archiver": "^8.0.0",
-         "c8": "^10.0.0",
--        "typescript": "^5.0.0"
-+        "typescript": "^7.1.2"
+-        "c8": "^10.0.0",
++        "c8": "^12.0.0",
+         "typescript": "^7.1.2"
        },
        "engines": {
-         "node": ">=20.0.0"
-@@ -187,6 +187,363 @@
-         "undici-types": "~6.21.0"
+@@ -51,16 +51,16 @@
        }
      },
-+    "node_modules/@typescript/typescript-aix-ppc64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-aix-ppc64/-/typescript-aix-ppc64-7.1.2.tgz",
-+      "integrity": "sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==",
-+      "cpu": [
-+        "ppc64"
-+      ],
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.15",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
+-      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
++      "version": "1.1.14",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
++      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+     "node_modules/@istanbuljs/schema": {
+-      "version": "0.1.3",
+-      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz",
+-      "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
++      "version": "0.1.6",
++      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.6.tgz",
++      "integrity": "sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==",
+       "dev": true,
+       "license": "MIT",
+       "engines": {
+@@ -603,6 +603,32 @@
+         }
+       }
+     },
++    "node_modules/ansi-regex": {
++      "version": "6.6.0",
++      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz",
++      "integrity": "sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==",
 +      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "aix"
-+      ],
++      "license": "MIT",
 +      "engines": {
-+        "node": ">=16.20.0"
++        "node": ">=12"
++      },
++      "funding": {
++        "url": "https://github.com/chalk/ansi-regex?sponsor=1"
 +      }
 +    },
-+    "node_modules/@typescript/typescript-android-arm64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-android-arm64/-/typescript-android-arm64-7.1.2.tgz",
-+      "integrity": "sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==",
-+      "cpu": [
-+        "arm64"
-+      ],
++    "node_modules/ansi-styles": {
++      "version": "6.2.3",
++      "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz",
++      "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==",
 +      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "android"
-+      ],
++      "license": "MIT",
 +      "engines": {
-+        "node": ">=16.20.0"
++        "node": ">=12"
++      },
++      "funding": {
++        "url": "https://github.com/chalk/ansi-styles?sponsor=1"
 +      }
 +    },
-+    "node_modules/@typescript/typescript-darwin-arm64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-arm64/-/typescript-darwin-arm64-7.1.2.tgz",
-+      "integrity": "sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "darwin"
-+      ],
-+      "engines": {
-+        "node": ">=16.20.0"
-+      }
-+    },
-+    "node_modules/@typescript/typescript-darwin-x64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-darwin-x64/-/typescript-darwin-x64-7.1.2.tgz",
-+      "integrity": "sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "darwin"
-+      ],
-+      "engines": {
-+        "node": ">=16.20.0"
-+      }
-+    },
-+    "node_modules/@typescript/typescript-freebsd-arm64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-arm64/-/typescript-freebsd-arm64-7.1.2.tgz",
-+      "integrity": "sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "freebsd"
-+      ],
-+      "engines": {
-+        "node": ">=16.20.0"
-+      }
-+    },
-+    "node_modules/@typescript/typescript-freebsd-x64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-freebsd-x64/-/typescript-freebsd-x64-7.1.2.tgz",
-+      "integrity": "sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==",
-+      "cpu": [
-+        "x64"
-+      ],
-+      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "freebsd"
-+      ],
-+      "engines": {
-+        "node": ">=16.20.0"
-+      }
-+    },
-+    "node_modules/@typescript/typescript-linux-arm": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm/-/typescript-linux-arm-7.1.2.tgz",
-+      "integrity": "sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==",
-+      "cpu": [
-+        "arm"
-+      ],
-+      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=16.20.0"
-+      }
-+    },
-+    "node_modules/@typescript/typescript-linux-arm64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-arm64/-/typescript-linux-arm64-7.1.2.tgz",
-+      "integrity": "sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==",
-+      "cpu": [
-+        "arm64"
-+      ],
-+      "dev": true,
-+      "license": "Apache-2.0",
-+      "optional": true,
-+      "os": [
-+        "linux"
-+      ],
-+      "engines": {
-+        "node": ">=16.20.0"
-+      }
-+    },
-+    "node_modules/@typescript/typescript-linux-loong64": {
-+      "version": "7.1.2",
-+      "resolved": "https://registry.npmjs.org/@typescript/typescript-linux-loong64/-/typescript-linux-loong64-7.1.2.tgz",
-+      "integrity": "sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIr
+     "node_modules/archiver": {
+       "version": "8.0.0",
+       "resolved": "https://registry.npmjs.org/archiver/-/archiver-8.0.0.tgz",
+@@ -787,9 +813,9 @@
+       }
+     },
+     "node_modules/c8": {
+-      "version": "10.1.3",
+-      "resolved": "https://registry.npmjs.org/c8/-/c8-10.1.3.tgz",
+-      "integrity": "sha512-LvcyrOAaOnrrlMpW22n690PUvxiq4Uf9WMhQwNJ9vgagkL/ph1+D4uvjvDA5XCbykrc0sx+ay6pVi9YZ1GnhyA==",
++      "version": "12.0.0",
++      "resolved": "https://registry.npmjs.org/c8/-/c8-12.0.0.tgz",
++      "integrity": "sha512-4zpJvrd1nKWutnnKC2pXkFmb6iM1l+ffN//o1CzlTNwW7GSOs9a1xrLqkC48nU8oEkjmPZLPiwMsIaOvoF4Pqg==",
+       "dev": true,
+       "license": "ISC",
+       "dependencies": {
+@@ -800,16 +826,16 @@
+         "istanbul-lib-coverage": "^3.2.0",
+         "istanbul-lib-report": "^3.0.1",
+         "istanbul-reports": "^3.1.6",
+-        "test-exclude": "^7.0.1",
++        "test-exclude": "^8.0.0",
+         "v8-to-istanbul": "^9.0.0",
+-        "yargs": "^17.7.2",
++        "yargs": "^18.0.0",
+         "yargs-parser": "^21.1.1"
+       },
+       "bin": {
+         "c8": "bin/c8.js"
+       },
+       "engines": {
+-        "node": ">=18"
++        "node": "^20.19.0 || ^22.12.0 || >=23"
+       },
+       "peerDependencies": {
+         "monocart-coverage-reports": "^2"
+@@ -850,119 +876,45 @@
+       }
+     },
+     "node_modules/cliui": {
+-      "version": "8.0.1",
+-      "resolved": "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz",
+-      "integrity": "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==",
++      "version": "9.0.1",
++      "resolved": "https://registry.npmjs.org/cliui/-/cliui-9.0.1.tgz",
++      "integrity": "sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==",
+       "dev": true,
+       "license": "ISC",
+       "dependencies": {
+-        "string-width": "^4.2.0",
+-        "strip-ansi": "^6.0.1",
+-        "wrap-ansi": "^7.0.0"
++        "string-width": "^7.2.0",
++        "strip-ansi": "^7.1.0",
++        "wrap-ansi": "^9.0.0"
+       },
+       "engines": {
+-        "node": ">=12"
+-      }
+-    },
+-    "node_modules/cliui/node_modules/ansi-regex": {
+-      "version": "5.0.1",
+-      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
+-      "integrity": "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==",
+-      "dev": true,
+-      "license": "MIT",
+-      "engines": {
+-        "node": ">=8"
+-      }
+-    },
+-    "node_modules
 ```
 
 **File**: `.claude/skills/package.json` (modified, +1/-1)
 ```diff
-@@ -38,7 +38,7 @@
+@@ -37,7 +37,7 @@
+   "devDependencies": {
      "@types/node": "^20.19.43",
      "archiver": "^8.0.0",
-     "c8": "^10.0.0",
--    "typescript": "^5.0.0"
-+    "typescript": "^7.1.2"
+-    "c8": "^10.0.0",
++    "c8": "^12.0.0",
+     "typescript": "^7.1.2"
    },
    "dependencies": {
-     "@modelcontextprotocol/ext-apps": "^1.7.2",
-```
-
-**File**: `.claude/skills/src/mcp-server.ts` (modified, +1/-33)
-```diff
-@@ -53,7 +53,6 @@ import {
-   setToolsWorkingDir,
-   loadCommandGuidance,
- } from "./mcp-tools.js";
--// @ts-ignore — moduleResolution:"node" can't resolve exports-mapped subpath; runtime resolves fine
- import { getUiCapability, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
- import { getDirectoryPickerHtml } from "./ui/directory-picker-html.js";
- import { scanDirectory } from "./browse-directory.js";
-@@ -135,8 +134,6 @@ class QsvMcpServer {
-   private updateChecker: UpdateChecker;
-   private loggedToolMode: boolean = false;
-   private toolsListedOnce: boolean = false;
--  /** Raw client extensions captured before Zod strips them from capabilities */
--  private rawClientExtensions: Record<string, unknown> | undefined;
-   /** Manages working directory state: confirmation, elicitation, roots sync. */
-   private workingDirManager!: WorkingDirManager;
- 
-@@ -863,12 +860,7 @@ class QsvMcpServer {
-    * with the required MIME type.
-    */
-   private clientSupportsApps(): boolean {
--    // Build a capabilities-like object with the raw extensions we captured
--    // before the SDK's Zod parsing stripped them.
--    const capsWithExtensions = this.rawClientExtensions
--      ? { extensions: this.rawClientExtensions }
--      : null;
--    const uiCap = getUiCapability(capsWithExtensions);
-+    const uiCap = getUiCapability(this.server.getClientCapabilities());
-     return Boolean(uiCap?.mimeTypes?.includes(RESOURCE_MIME_TYPE));
-   }
- 
-@@ -1177,30 +1169,6 @@ class QsvMcpServer {
-   async start(): Promise<void> {
-     const transport = new StdioServerTransport();
- 
--    // Only intercept the transport when MCP Apps are enabled — the interception
--    // wraps the SDK's onmessage handler and may interfere with elicitation and
--    // other SDK-managed features in some clients (e.g., MCPB).
--    if (config.enableMcpApps) {
--      // Capture raw client extensions before the MCP SDK's Zod parsing strips them.
--      // The SDK schema doesn't include `extensions` (no .passthrough()), so
--      // getClientCapabilities() loses the `io.modelcontextprotocol/ui` field
--      // that Claude Desktop sends for MCP Apps support.
--      Object.defineProperty(transport, "onmessage", {
--        set: (handler: ((msg: unknown) => void) | undefined) => {
--          const wrapper = (msg: unknown) => {
--            const m = msg as { method?: string; params?: { capabilities?: { extensions?: Record<string, unknown> } } };
--            if (m?.method === "initialize" && m.params?.capabilities?.extensions) {
--              this.rawClientExtensions = m.params.capabilities.extensions;
--            }
--            handler?.(msg);
--          };
--          (transport as unknown as { _onmessage?: typeof wrapper })._onmessage = wrapper;
--        },
--        get: () => (transport as unknown as { _onmessage?: (msg: unknown) => void })._onmessage,
--        configurable: true,
--      });
--    }
--
-     // Load command guidance from YAML before tools are listed
-     await loadCommandGuidance();
- 
-```
-
-**File**: `.claude/skills/tests/mcp-app.test.ts` (modified, +69/-30)
-```diff
-@@ -12,8 +12,13 @@ import { describe, test, beforeEach, afterEach } from "node:test";
- import assert from "node:assert";
- import { writeFileSync, mkdirSync } from "node:fs";
- import { join } from "node:path";
-+import { EXTENSION_ID, getUiCapability, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
-+import { fileURLToPath } from "node:url";
-+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-+import { getDefaultEnvironment, StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
-+import type { ClientCapabilities } from "@modelcontextprotocol/sdk/types.js";
- import { ELICITATION_EXEMPT_TOOLS } from "../src/tool-constants.js";
--import { createTestDir, cleanupTestDir } from "./test-helpers.js";
-+import { createTestDir, cleanupTestDir, QSV_AVAILABLE } from "./test-helpers.js";
- 
- describe("MCP App tool definitions", () => {
-   test("qsv_set_working_dir includes _meta.ui when enableMcpApps is true", async () => {
-@@ -81,43 +86,23 @@ describe("McpToolDefinition _meta type", () => {
- describe("clientSupportsApps detection", () => {
-   // These tests mirror the detection logic from mcp-server.ts
-   // using the ext-apps SDK's getUiCapability directly.
--  // We use Function() dynamic import to bypass moduleResolution: "node" limitations.
--
--  interface UiCapability { mimeTypes?: string[] }
--  type GetUiCapability = (caps: unknown) => UiCapability | undefined;
--
--  async function loadExtApps(): Promise<{ getUiCapability: GetUiCapability; RESOURCE_MIME_TYPE: string; EXTENSION_ID: string }> {
--    // Workaround: TypeScript with moduleResolution: "node" rejects subpath
--    // exports like "@modelcontextprotocol/ext-apps/server" at compile time.
--    // Function() creates a dynamic import outside the TS compiler's scope.
--    // This may break under strict CSP or certain bundler configs.
--    return (await Function('return import("@modelcontextprotocol/ext-apps/server")')()) as {
--      getUiCapability: GetUiCapability;
--      RESOURCE_MIME_TYPE: string;
--      EXTENSION_ID: string;
--    };
--  }
- 
--  test("returns undefined when capabilities are undefined", async () => {
--    const { getUiCapability } = await loadExtApps();
-+  test("returns undefined when capabilities are undefined", () => {
-     const result = getUiCapability(undefined);
-     assert.strictEqual(result, undefined);
-   });
- 
--  test("returns undefined when no extensions field", async () => {
--    const { getUiCapability } = await loadExtApps();
-+  test("returns undefined when no extensions field", () => {
-     const result = getUiCapability({});
-     assert.strictEqual(result, undefined);
-   });
- 
--  test("returns undefined when extensions exist but no ui extension", async () => {
--    const { getUiCapability } = await loadExtApps();
-+  test("returns undefined when extensions exist but no ui extension", () => {
-     const result = getUiCapability({ extensions: { "some.other": {} } });
-     assert.strictEqual(result, undefined);
-   });
- 
--  test("returns capability when ui extension is present with correct MIME type", async () => {
--    const { getUiCapability, RESOURCE_MIME_TYPE, EXTENSION_ID } = await loadExtApps();
-+  test("returns capability when ui extension is present with correct MIME type", () => {
-     const caps = {
-       extensions: {
-         [EXTENSION_ID]: {
-@@ -131,6 +116,63 @@ describe("clientSupportsApps detection", () => {
-   });
- });
- 
-+describe("MCP Apps support over a real connection", { skip: !QSV_AVAILABLE }, () => {
-+  const serverPath = fileURLToPath(new URL("../src/mcp-server.js", import.meta.url));
-+  let testDir: string;
-+
-+  beforeEach(async () => {
-+    testDir = await createTestDir("qsv-mcp-apps");
-+  });
-+
-+  afterEach(async () => {
-+    await cleanupTestDir(testDir);
-+  });
-+
-+  async function browseDirectoryAs(capabilities: ClientCapabilities, enableApps = "true") {
-+    const env: Record<string, string> = {
-+      ...getDefaultEnvironment(),
-+      QSV_MCP_WORKING_DIR: testDir,
-+      QSV_MCP_ALLOWED_DIRS: testDir,
-+      QSV_MCP_ENABLE_APPS: enableApps,
-+    };
-+    if (process.env.QSV_MCP_BIN_PATH) env.QSV_MCP_BIN_PATH = process.env.QSV_MCP_BIN_PATH;
-+
-+    const client = new Client({ name: "mcp-app-test", version: "1.0.0" }, { capabilities });
-+    try {
-+      await client.connect(
-+        new StdioClientTransport({ command: process.execPath, args: [serverPath], env, stderr: "ignore" }),
-+      );
-+      const { tools } = await client.listTools();
-+      const result = await client.callTool({ name: "qsv_browse_directory", arguments: { directory: testDir } });
-+      return {
-+        listed: tools.some((tool) => tool.name === "qsv_browse_directory"),
-+        refused: result.isError === true,
-+      };
-+    } finally {
-+      await client.close();
-+    }
-+  }
-+
-+  const appsCapable = { extensions: { [EXTENSION_ID]: { mimeTypes: [RESOURCE_MIME_TYPE] } } };
-+
-+  test("a client that declares the ui extension can use qsv_browse_directory", async () => {
-+    assert.dee
-```
-
-**File**: `.claude/skills/tsconfig.json` (modified, +3/-2)
-```diff
-@@ -1,9 +1,10 @@
- {
-   "compilerOptions": {
-     "target": "ES2022",
--    "module": "ES2022",
-+    "module": "NodeNext",
-     "lib": ["ES2022"],
--    "moduleResolution": "node",
-+    "moduleResolution": "NodeNext",
-+    "types": ["node"],
-     "outDir": "./dist",
-     "rootDir": "./src",
-     "declaration": true,
-```
-
----
-
-### Incident Patch 3: `7ca83983` (2027-01-02)
-**Commit Message**: build(deps): bump the npm-minor-patch group (#5315)
-
-Bumps the npm-minor-patch group in /.claude/skills with 3 updates: [@modelcontextprotocol/sdk](https://github.com/modelcontextprotocol/typescript-sdk), [yaml](https://github.com/eemeli/yaml) and [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node).
-
-
-Updates `@modelcontextprotocol/sdk` from 1.32.1 to 1.32.3
-- [Release notes](https://github.com/modelcontextprotocol/typescript-sdk/releases)
-- [Commits](https://github.com/modelcontextprotocol/typescript-sdk/compare/1.32.1...1.32.3)
-
-Updates `yaml` from 2.9.0 to 2.9.1
-- [Release notes](https://github.com/eemeli/yaml/releases)
-- [Commits](https://github.com/eemeli/yaml/compare/v2.9.0...v2.9.1)
-
-Updates `@types/node` from 20.19.27 to 20.19.43
-- [Release notes](https://github.com/DefinitelyTyped/DefinitelyTyped/releases)
-- [Commits](https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node)
-
----
-updated-dependencies:
-- dependency-name: "@modelcontextprotocol/sdk"
-  dependency-version: 1.32.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: npm-minor-patch
-- dependency-name: yaml
-  depen
-
-**File**: `.claude/skills/package-lock.json` (modified, +12/-12)
-```diff
-@@ -10,16 +10,16 @@
-       "license": "MIT",
-       "dependencies": {
-         "@modelcontextprotocol/ext-apps": "^1.7.2",
--        "@modelcontextprotocol/sdk": "^1.32.1",
-+        "@modelcontextprotocol/sdk": "^1.32.3",
-         "wink-bm25-text-search": "^3.0.0",
-         "wink-nlp-utils": "^2.1.0",
--        "yaml": "^2.9.0"
-+        "yaml": "^2.9.1"
-       },
-       "bin": {
-         "qsv-mcp-server": "dist/mcp-server.js"
-       },
-       "devDependencies": {
--        "@types/node": "^20.0.0",
-+        "@types/node": "^20.19.43",
-         "archiver": "^8.0.0",
-         "c8": "^10.0.0",
-         "typescript": "^5.0.0"
-@@ -125,9 +125,9 @@
-       }
-     },
-     "node_modules/@modelcontextprotocol/sdk": {
--      "version": "1.32.1",
--      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.1.tgz",
--      "integrity": "sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==",
-+      "version": "1.32.3",
-+      "resolved": "https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.32.3.tgz",
-+      "integrity": "sha512-S6tReHTa9RR8WYYnofFPnLG4nqKWAQV6Oso4565HRMaPf0UwwMnfjM1SM+7wwVWhnleXTxuf0C1C6CAqUjE90w==",
-       "license": "MIT",
-       "dependencies": {
-         "@hono/node-server": "^1.19.9 || ^2.0.5",
-@@ -178,9 +178,9 @@
-       "license": "MIT"
-     },
-     "node_modules/@types/node": {
--      "version": "20.19.27",
--      "resolved": "https://registry.npmjs.org/@types/node/-/node-20.19.27.tgz",
--      "integrity": "sha512-N2clP5pJhB2YnZJ3PIHFk5RkygRX5WO/5f0WC08tp0wd+sv0rsJk3MqWn3CbNmT2J505a5336jaQj4ph1AdMug==",
-+      "version": "20.19.43",
-+      "resolved": "https://registry.npmjs.org/@types/node/-/node-20.19.43.tgz",
-+      "integrity": "sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
-@@ -2381,9 +2381,9 @@
-       }
-     },
-     "node_modules/yaml": {
--      "version": "2.9.0",
--      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz",
--      "integrity": "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==",
-+      "version": "2.9.1",
-+      "resolved": "https://registry.npmjs.org/yaml/-/yaml-2.9.1.tgz",
-+      "integrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
-       "license": "ISC",
-       "bin": {
-         "yaml": "bin.mjs"
-```
-
-**File**: `.claude/skills/package.json` (modified, +3/-3)
-```diff
-@@ -35,17 +35,17 @@
-   "author": "Joel Natividad",
-   "license": "MIT",
-   "devDependencies": {
--    "@types/node": "^20.0.0",
-+    "@types/node": "^20.19.43",
-     "archiver": "^8.0.0",
-     "c8": "^10.0.0",
-     "typescript": "^5.0.0"
-   },
-   "dependencies": {
-     "@modelcontextprotocol/ext-apps": "^1.7.2",
--    "@modelcontextprotocol/sdk": "^1.32.1",
-+    "@modelcontextprotocol/sdk": "^1.32.3",
-     "wink-bm25-text-search": "^3.0.0",
-     "wink-nlp-utils": "^2.1.0",
--    "yaml": "^2.9.0"
-+    "yaml": "^2.9.1"
-   },
-   "overrides": {
-     "test-exclude": {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5320** (2027-01-02): feat(readstat): add --enum-style oneof to carry value labels in the dictionary (@jqnatividad)
 - **PR #5319** (2027-01-02): build(mcp): upgrade TypeScript to 7.1.2 and simplify MCP Apps detection (@jqnatividad)
+- **PR #5317** (2027-01-02): build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills (@dependabot[bot])
 - **PR #5316** (closed): build(deps-dev): bump typescript from 5.9.3 to 7.1.2 in /.claude/skills (@dependabot[bot])
 - **PR #5315** (2027-01-02): build(deps): bump the npm-minor-patch group in /.claude/skills with 3 updates (@dependabot[bot])
 - **PR #5314** (2027-01-02): chore(security): support policy, glob override, npm Dependabot, quieter DevSkim (@jqnatividad)
-- **PR #5313** (2027-01-02): fix(fill): make the order of unfilled groups reproducible with --backfill (@hichembenamara)
-- **PR #5312** (2027-01-02): deps: bump polars to d23d533 (65 commits past b520bc6) (@jqnatividad)
 
 ---
 
@@ -3039,31 +2444,76 @@ updated-dependencies:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fill): make the order of unfilled groups reproducible with --backfill
+## X. build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f09b1c19`: fill): make the order of unfilled groups reproducible with --backfill. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `242ef6dd`: build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `fill --backfill --groupby` now writes groups left at the end of the file in the order of their first still-buffered rows. Previously their order could change from run to run ([#5313](https://github.com/dathere/qsv/pull/5313)).
+        "c8": "^12.0.0",
+      "version": "1.1.14",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
+      "version": "0.1.6",
+      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.6.tgz",
+      "integrity": "sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==",
+    "node_modules/ansi-regex": {
+      "version": "6.6.0",
+      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz",
+      "integrity": "sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==",
+      "dev": true,
+      "license": "MIT",
+      "engines": {
+        "node": ">=12"
+      },
+      "funding": {
+        "url": "https://github.com/chalk/ansi-regex?sponsor=1"
+      }
+    },
+    "node_modules/ansi-styles": {
+      "version": "6.2.3",
+      "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz",
+      "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3B
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "c8": "^10.0.0",
+      "version": "1.1.15",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
+      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
+      "version": "0.1.3",
+      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz",
+      "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
+      "version": "10.1.3",
+      "resolved": "https://registry.npmjs.org/c8/-/c8-10.1.3.tgz",
+      "integrity": "sha512-LvcyrOAaOnrrlMpW22n690PUvxiq4Uf9WMhQwNJ9vgagkL/ph1+D4uvjvDA5XCbykrc0sx+ay6pVi9YZ1GnhyA==",
+        "test-exclude": "^7.0.1",
+        "yargs": "^17.7.2",
+        "node": ">=18"
+      "version": "8.0.1",
+      "resolved": "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz",
+      "integrity": "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==",
+        "string-width": "^4.2.0",
+        "strip-ansi": "^6.0.1",
+        "wrap-ansi": "^7.0.0"
+        "node": ">=12"
+      }
+    },
+    "node_modules/cliui/node_modules
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f09b1c19` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `242ef6dd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

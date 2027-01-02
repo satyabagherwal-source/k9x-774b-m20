@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T16:27:41.984Z",
-    "lastVerified": "2027-01-02T16:27:41.984Z",
+    "lastChecked": "2027-01-02T16:52:36.594Z",
+    "lastVerified": "2027-01-02T16:52:36.594Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,14 +183,14 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T15:40:03.633Z",
-    "lastVerified": "2027-01-02T15:40:03.633Z",
+    "lastChecked": "2027-01-02T16:52:29.719Z",
+    "lastVerified": "2027-01-02T16:52:29.719Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "f0a0fa9bc7c03ddb8ff12b788be8542de973902e38974216c7bf0efaf645a634",
+    "contentHash": "149aa379c307020c26213715ebd17625fe9eb4039d311871e1bf408164e53105",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1382,8 +1382,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T06:57:45.996Z",
-    "lastVerified": "2027-01-02T06:57:45.996Z",
+    "lastChecked": "2027-01-02T16:52:20.547Z",
+    "lastVerified": "2027-01-02T16:52:20.547Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2980,12 +2980,12 @@
     "lastVerified": "2026-12-31T00:45:48.458Z"
   },
   "beclab-olares": {
-    "name": "beclab/Olares",
+    "name": "Olares",
     "officialUrl": "https://github.com/beclab/Olares",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T07:42:56.890Z",
-    "lastVerified": "2027-01-01T07:42:56.890Z",
+    "lastChecked": "2027-01-02T16:52:18.088Z",
+    "lastVerified": "2027-01-02T16:52:18.088Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beclab-olares",
@@ -2994,7 +2994,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f0fca1ce"
   },
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
@@ -6369,9 +6370,9 @@
   "graykode-abtop": {
     "name": "abtop",
     "officialUrl": "https://github.com/graykode/abtop",
-    "lastChecked": "2026-12-31T16:09:53.633Z",
+    "lastChecked": "2027-01-02T16:52:10.417Z",
     "revisionIdentifier": "4b965686",
-    "lastVerified": "2026-12-31T16:09:53.633Z"
+    "lastVerified": "2027-01-02T16:52:10.417Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -6672,9 +6673,9 @@
   "activeloopai-deeplake": {
     "name": "deeplake",
     "officialUrl": "https://github.com/activeloopai/deeplake",
-    "lastChecked": "2027-01-01T04:27:00.854Z",
+    "lastChecked": "2027-01-02T16:52:22.869Z",
     "revisionIdentifier": "f432041f",
-    "lastVerified": "2027-01-01T04:27:00.854Z"
+    "lastVerified": "2027-01-02T16:52:22.869Z"
   },
   "vercel-labs-opensrc": {
     "name": "opensrc",
@@ -11376,9 +11377,9 @@
   "iplug2-iplug2": {
     "name": "iPlug2",
     "officialUrl": "https://github.com/iPlug2/iPlug2",
-    "lastChecked": "2026-12-29T15:48:15.258Z",
+    "lastChecked": "2027-01-02T16:52:15.581Z",
     "revisionIdentifier": "04619fa2",
-    "lastVerified": "2026-12-29T15:48:15.258Z"
+    "lastVerified": "2027-01-02T16:52:15.581Z"
   },
   "rdfjs-namespace": {
     "name": "namespace",
@@ -17964,6 +17965,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-actionmeshv2",
     "contentHash": "2da2cd42cfa5380ab40a0743d239c110cad97c4f3914e8a31e312e76c64010bc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf": {
+    "name": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T16:52:13.266Z",
+    "lastVerified": "2027-01-02T16:52:13.266Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+    "contentHash": "d21dacca4a492c6ddea6f46e565c0fa8c829116792b0fe20a2a62f6c1cb6a1a5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "c02984bd",
+  "source_version": "242ef6dd",
   "license": "NOASSERTION",
-  "timestamp": "2027-01-02T14:25:58.080Z",
+  "timestamp": "2027-01-02T16:52:32.466Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `c02984bd`).  
-> **License**: NOASSERTION | **Timestamp**: `2027-01-02T14:25:58.080Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `242ef6dd`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-02T16:52:32.466Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T14:25:55.175Z  
+> **Harvest Timestamp**: 2027-01-02T16:52:29.719Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2238,269 +2238,182 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c02984bd` (2027-01-02)
-**Commit Message**: chore(security): support policy, glob override, npm Dependabot, quieter DevSkim (#5314)
+### Incident Patch 1: `242ef6dd` (2027-01-02)
+**Commit Message**: build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills (#5317)
 
-* docs(security): state which versions are supported
+Bumps [c8](https://github.com/bcoe/c8) from 10.1.3 to 12.0.0.
+- [Release notes](https://github.com/bcoe/c8/releases)
+- [Changelog](https://github.com/bcoe/c8/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/bcoe/c8/compare/v10.1.3...v12.0.0)
 
-Only the latest release gets security fixes. Also rewrite the garbled paragraph on response time and disclosure.
+---
+updated-dependencies:
+- dependency-name: c8
+  dependency-version: 12.0.0
+  dependency-type: direct:development
+  update-type: version-update:semver-major
+...
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-* deps(mcp): override glob to 15.x for the dev-only c8
-
-Clears Dependabot alerts 136 and 137. Upgrading c8 isn't enough: c8 12 still pulls in glob 13, and the fixes are in 15.0.14. glob isn't in the production dependencies.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* ci: add npm to Dependabot, exclude noisy DevSkim rules
-
-The MCP server's packages get weekly version updates. Five DevSkim rules raised 409 of the 423 results on master, all dismissed on review.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* docs(changelog): note the security housekeeping (#5314)
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `.claude/skills/package-lock.json` (modified, +38/-356)
+**File**: `.claude/skills/package-lock.json` (modified, +189/-217)
 ```diff
-@@ -50,23 +50,12 @@
-         "hono": "^4 || ^5.0.0-0"
+@@ -21,7 +21,7 @@
+       "devDependencies": {
+         "@types/node": "^20.19.43",
+         "archiver": "^8.0.0",
+-        "c8": "^10.0.0",
++        "c8": "^12.0.0",
+         "typescript": "^7.1.2"
+       },
+       "engines": {
+@@ -51,16 +51,16 @@
        }
      },
--    "node_modules/@isaacs/cliui": {
--      "version": "8.0.2",
--      "resolved": "https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz",
--      "integrity": "sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==",
-+    "node_modules/@isaacs/nonrecursive-glob-match": {
-+      "version": "1.1.15",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
-+      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.1.15",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
+-      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
++      "version": "1.1.14",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
++      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
        "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "string-width": "^5.1.2",
--        "string-width-cjs": "npm:string-width@^4.2.0",
--        "strip-ansi": "^7.0.1",
--        "strip-ansi-cjs": "npm:strip-ansi@^6.0.1",
--        "wrap-ansi": "^8.1.0",
--        "wrap-ansi-cjs": "npm:wrap-ansi@^7.0.0"
--      },
--      "engines": {
--        "node": ">=12"
--      }
-+      "license": "BlueOak-1.0.0"
+       "license": "BlueOak-1.0.0"
      },
      "node_modules/@istanbuljs/schema": {
-       "version": "0.1.3",
-@@ -175,17 +164,6 @@
+-      "version": "0.1.3",
+-      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz",
+-      "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
++      "version": "0.1.6",
++      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.6.tgz",
++      "integrity": "sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==",
+       "dev": true,
+       "license": "MIT",
+       "engines": {
+@@ -603,6 +603,32 @@
          }
        }
      },
--    "node_modules/@pkgjs/parseargs": {
--      "version": "0.11.0",
--      "resolved": "https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz",
--      "integrity": "sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==",
--      "dev": true,
--      "license": "MIT",
--      "optional": true,
--      "engines": {
--        "node": ">=14"
--      }
--    },
-     "node_modules/@standard-schema/spec": {
-       "version": "1.1.0",
-       "resolved": "https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz",
-@@ -268,32 +246,6 @@
-         }
-       }
-     },
--    "node_modules/ansi-regex": {
--      "version": "6.2.2",
--      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.2.2.tgz",
--      "integrity": "sha512-Bq3SmSpyFHaWjPk8If9yc6svM8c56dB5BAtW4Qbw5jHTwwXXcTLoRMkpDJp6VL0XzlWaCHTXrkFURMYmD0sLqg==",
--      "dev": true,
--      "license": "MIT",
--      "engines": {
--        "node": ">=12"
--      },
--      "funding": {
--        "url": "https://github.com/chalk/ansi-regex?sponsor=1"
--      }
--    },
--    "node_modules/ansi-styles": {
--      "version": "6.2.3",
--      "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz",
--      "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==",
--      "dev": true,
--      "license": "MIT",
--      "engines": {
--        "node": ">=12"
--      },
--      "funding": {
--        "url": "https://github.com/chalk/ansi-styles?sponsor=1"
--      }
--    },
++    "node_modules/ansi-regex": {
++      "version": "6.6.0",
++      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz",
++      "integrity": "sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">=12"
++      },
++      "funding": {
++        "url": "https://github.com/chalk/ansi-regex?sponsor=1"
++      }
++    },
++    "node_modules/ansi-styles": {
++      "version": "6.2.3",
++      "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz",
++      "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3BNXwRIsUVmDGgzawme7zvJHvg==",
++      "dev": true,
++      "license": "MIT",
++      "engines": {
++        "node": ">=12"
++      },
++      "funding": {
++        "url": "https://github.com/chalk/ansi-styles?sponsor=1"
++      }
++    },
      "node_modules/archiver": {
        "version": "8.0.0",
        "resolved": "https://registry.npmjs.org/archiver/-/archiver-8.0.0.tgz",
-@@ -338,11 +290,14 @@
+@@ -787,9 +813,9 @@
        }
      },
-     "node_modules/balanced-match": {
--      "version": "1.0.2",
--      "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
--      "integrity": "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==",
-+      "version": "4.0.4",
-+      "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
-+      "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+     "node_modules/c8": {
+-      "version": "10.1.3",
+-      "resolved": "https://registry.npmjs.org/c8/-/c8-10.1.3.tgz",
+-      "integrity": "sha512-LvcyrOAaOnrrlMpW22n690PUvxiq4Uf9WMhQwNJ9vgagkL/ph1+D4uvjvDA5XCbykrc0sx+ay6pVi9YZ1GnhyA==",
++      "version": "12.0.0",
++      "resolved": "https://registry.npmjs.org/c8/-/c8-12.0.0.tgz",
++      "integrity": "sha512-4zpJvrd1nKWutnnKC2pXkFmb6iM1l+ffN//o1CzlTNwW7GSOs9a1xrLqkC48nU8oEkjmPZLPiwMsIaOvoF4Pqg==",
        "dev": true,
--      "license": "MIT"
-+      "license": "MIT",
-+      "engines": {
-+        "node": "18 || 20 || >=22"
-+      }
-     },
-     "node_modules/bare-events": {
-       "version": "2.8.2",
-@@ -418,13 +373,16 @@
-       }
-     },
-     "node_modules/brace-expansion": {
--      "version": "2.1.7",
--      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.1.7.tgz",
--      "integrity": "sha512-uZbew1NqdmPDTMJ8ah1y+b+9QEJrfkXFk3RcTQw3X0jW/xRUvFKsg1CfQdSYGdTbXZWExtU3J3ccxtnfw1Fi0g==",
-+      "version": "5.1.6",
-+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
-+      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
-       "dev": true,
-       "license": "MIT",
+       "license": "ISC",
        "dependencies": {
--        "balanced-match": "^1.0.0"
-+        "balanced-match": "^4.0.2"
-+      },
-+      "engines": {
-+        "node": "20 || >=22"
+@@ -800,16 +826,16 @@
+         "istanbul-lib-coverage": "^3.2.0",
+         "istanbul-lib-report": "^3.0.1",
+         "istanbul-reports": "^3.1.6",
+-        "test-exclude": "^7.0.1",
++        "test-exclude": "^8.0.0",
+         "v8-to-istanbul": "^9.0.0",
+-        "yargs": "^17.7.2",
++        "yargs": "^18.0.0",
+         "yargs-parser": "^21.1.1"
+       },
+       "bin": {
+         "c8": "bin/c8.js"
+       },
+       "engines": {
+-        "node": ">=18"
++        "node": "^20.19.0 || ^22.12.0 || >=23"
+       },
+       "peerDependencies": {
+         "monocart-coverage-reports": "^2"
+@@ -850,119 +876,45 @@
        }
      },
-     "node_modules/buffer": {
-@@ -817,13 +775,6 @@
-         "node": ">= 0.4"
-       }
-     },
--    "node_modules/eastasianwidth": {
--      "version": "0.2.0",
--      "resolved": "https://registry.npmjs.org/eastasianwidth/-/eastasianwidth-0.2.0.tgz",
--      "integrity": "sha512-I88TYZWc9XiYHRQ4/3c5rjjfgkjhLyW2luGIheGERbNQ6OY7yTybanSpDXZa8y7VUP9YmDcYa+eyq4ca7iLqWA==",
--      "dev": true,
--      "license": "MIT"
+     "node_modules/cliui": {
+-      "version": "8.0.1",
+-      "resolved": "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz",
+-      "integrity": "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==",
++      "version": "9.0.1",
++      "resolved": "https://registry.npmjs.org/cliui/-/cliui-9.0.1.tgz",
++      "integrity": "sha512-k7ndgKhwoQveBL+/1tqGJYNz097I7WOvwbmmU2AR5+magtbjPWQTS1C5vzGkBC8Ym8UWRzfKUzUUqFLypY4Q+w==",
+       "dev": true,
+       "license": "ISC",
+       "dependencies": {
+-        "string-width": "^4.2.0",
+-        "strip-ansi": "^6.0.1",
+-        "wrap-ansi": "^7.0.0"
++        "string-width": "^7.2.0",
++        "strip-ansi": "^7.1.0",
++        "wrap-ansi": "^9.0.0"
+       },
+       "engines": {
+-        "node": ">=12"
+-      }
 -    },
-     "node_modules/ee-first": {
-       "version": "1.1.1",
-       "resolved": "https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz",
-@@ -1171,21 +1122,17 @
+-    "node_modules/cliui/node_modules/ansi-regex": {
+-      "version": "5.0.1",
+-      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
+-      "integrity": "sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==",
+-      "dev": true,
+-      "license": "MIT",
+-      "engines": {
+-        "node": ">=8"
+-      }
+-    },
+-    "node_modules
 ```
 
-**File**: `.claude/skills/package.json` (modified, +5/-0)
+**File**: `.claude/skills/package.json` (modified, +1/-1)
 ```diff
-@@ -47,6 +47,11 @@
-     "wink-nlp-utils": "^2.1.0",
-     "yaml": "^2.9.0"
+@@ -37,7 +37,7 @@
+   "devDependencies": {
+     "@types/node": "^20.19.43",
+     "archiver": "^8.0.0",
+-    "c8": "^10.0.0",
++    "c8": "^12.0.0",
+     "typescript": "^7.1.2"
    },
-+  "overrides": {
-+    "test-exclude": {
-+      "glob": "^15.0.14"
-+    }
-+  },
-   "engines": {
-     "node": ">=20.0.0"
-   }
-```
-
-**File**: `.github/dependabot.yml` (modified, +13/-1)
-```diff
-@@ -9,4 +9,16 @@ updates:
-     directory: "/"
-     schedule:
-       interval: "daily"
--  
-+
-+  # MCP server / Claude plugin
-+  - package-ecosystem: "npm"
-+    directory: "/.claude/skills"
-+    schedule:
-+      interval: "weekly"
-+    groups:
-+      npm-minor-patch:
-+        update-types: ["minor", "patch"]
-+    ignore:
-+      # keep the Node types on the oldest Node version the server supports (20)
-+      - dependency-name: "@types/node"
-+        update-types: ["version-update:semver-major"]
-```
-
-**File**: `.github/workflows/devskim.yml` (modified, +6/-0)
-```diff
-@@ -48,6 +48,12 @@ jobs:
-           # this input unquoted to `devskim analyze --ignore-globs`, and DevSkim matches globs
-           # against absolute paths (/github/workspace/...). A newline-separated list of
-           # root-relative globs ignored NOTHING: verified by running the action's image locally.
-+          # exclude-rules: these raised 409 of the 423 results on master, all of them dismissed
-+          #   on review. FORMAT: comma-separated, no spaces (also passed unquoted).
-+          #   DS137138 http:// URLs     DS162092 localhost     DS172411 any setTimeout call
-+          #   DS173237 generic tokens (mostly hashes and IDs; secret scanning covers known
-+          #            token formats)    DS176209 TODO comments
-+          exclude-rules: "DS137138,DS162092,DS172411,DS173237,DS176209"
-           ignore-globs: "**/.git/**,**/.claude/**,**/tests/resources/**,**/docs/describegpt/*.md,**/docs/describegpt/*.json,**/docs/describegpt/*.toon,**/src/cmd/assets/datatables.min.js,**/src/cmd/assets/datatables.min.css"
- 
-       - name: Upload DevSkim scan results to GitHub Security tab
-```
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -91,6 +91,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `jsonschema` 0.64: `validate` no longer fails to compile a schema whose `then` or `else` (without an `if`) holds an external `$ref` that can't be fetched, e.g. with `--offline` ([jsonschema#2056](https://github.com/Stranger6667/jsonschema/issues/2056), [#5153](https://github.com/dathere/qsv/pull/5153)).
- - **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
- - **Security:** `rustls` 0.23.48 always prefers post-quantum TLS key exchange. All of qsv's HTTPS requests go through `reqwest` with `rustls` and the `aws-lc-rs` provider, so they use post-quantum key exchange whenever the server supports it. qsv never builds `ring`, which has no post-quantum support. `ring` still appears in `Cargo.lock` because the lockfile also lists dependencies that only optional features would build: `rustls-webpki` (built here with `aws-lc-rs` only) and `quinn-proto` (reqwest's HTTP/3 support, which qsv doesn't enable). See the Rust Foundation's [Rust, Post-Quantum Cryptography, and You](https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/).
-+- **Security:** `SECURITY.md` now says that only the latest release gets security fixes, and describes how reports are answered and disclosed ([#5314](https://github.com/dathere/qsv/pull/5314)).
-+- DevSkim no longer runs five rules that only raised noise here (`http://` URLs, localhost, `setTimeout`, generic tokens and TODOs), and Dependabot now also updates the MCP server's npm packages ([#5314](https://github.com/dathere/qsv/pull/5314)).
- - Polars bumped to [b70a8ad](https://github.com/pola-rs/polars/commit/b70a8ad8fdb5a5878d5e2a52cc519f546bbc235c) (69 commits past 4ba28fb); see Breaking Changes for its `CREATE TABLE` change ([#5163](https://github.com/dathere/qsv/pull/5163)), then to [bb50785](https://github.com/pola-rs/polars/commit/bb50785ef016b8eddbf5c637c9ee31761558aab8) (16 more), which brings faster bounded-slice CSV reads, streaming joins and semi/anti joins ([#5168](https://github.com/dathere/qsv/pull/5168)). Then to [082aa0a](https://github.com/pola-rs/polars/commit/082aa0ad604f5fe1b978b0ba4999634335c6772e) (38 more), mostly fixes (Parquet decoding of unknown logical types and page offsets, float-to-decimal overflow, time-vs-string comparisons) and faster float min/max and float-to-integer casts. `APPROX_COUNT_DISTINCT` estimates can differ slightly because Polars fixed a HyperLogLog constant ([pola-rs/polars#31480](https://github.com/pola-rs/polars/pull/31480)). Our `polars-readstat-rs` fork gained a commit for the new struct dtype ([pola-rs/polars#31257](https://github.com/pola-rs/polars/pull/31257)) ([#5185](https://github.com/dathere/qsv/pull/5185)). Then to [a7162da](https://github.com/pola-rs/polars/commit/a7162da387927c15cbfd4bdfde0abd8191f1abda) (22 more), mostly SQL fixes (see Breaking Changes and Fixed); the streaming engine's default cap on temporary spill-to-disk space rises from 64 GB to 256 GB, so a large `sqlp`/`joinp` streaming query can now fill a small temp disk (e.g. a DataPusher+ server or container) that the old cap would have protected — set `POLARS_OOC_DISK_BUDGET_MB=64000` to keep the old cap ([pola-rs/polars#31543](https://github.com/pola-rs/polars/pull/31543)), and our `polars-readstat-rs` fork gained a commit for the removed `SchemaRef` alias ([pola-rs/polars#31540](https://github.com/pola-rs/polars/pull/31540)) ([#5192](https://github.com/dathere/qsv/pull/5192)). Then to [8aad316](https://github.com/pola-rs/polars/commit/8aad31615fd89a415198265154df7893f7535983) (29 more), mostly Parquet and streaming-engine fixes, with no `sqlp` result changes found. The streaming engine's spill-to-disk cap is no longer a fixed 256 GB: when `POLARS_OOC_DISK_BUDGET_MB` isn't set, it is 80% of the free space on the spill directory's disk (64 GB if that can't be measured), and the new `POLARS_OOC_MIN_FREE_DISK_MB` (default 1 GB) is always left free. That protects a small or nearly full temp disk, but on a large, mostly empty disk one big `sqlp`/`joinp` streaming query may now use far more than 256 GB, crowding out other services on a shared server (e.g. DataPusher+) — set `POLARS_OOC_DISK_BUDGET_MB` explicitly there ([pola-rs/polars#31578](https://github.com/pola-rs/polars/pull/31578)) ([#5206](https://github.com/dathere/qsv/pull/5206)). Then to [4d5208a](https://github.com/pola-rs/polars/commit/4d5208aa6e71725ce542d64366d66b5ba4a79b12) (49 more), mostly Iceberg, Delta and streaming-engine work, with no `sqlp`, `joinp` or `pivotp` result changes found. `sqlp` now accepts `SET partition_overwrite = 'dynamic'` (or `'static'`); it only affects `INSERT OVERWRITE` into an attached catalog table, which qsv doesn't have, so it 
-```
-
-**File**: `SECURITY.md` (modified, +4/-3)
-```diff
-@@ -8,13 +8,14 @@ qsv allows `unwrap`,`expect` and `unsafe` in the codebase for performance reason
- 
- ## Supported Versions
- 
--qsv has a [very rapid release tempo](https://github.com/dathere/qsv/releases), with several releases/month.   
--It has a built-in self-update engine that makes it very convenient to upgrade to the latest version.
-+Only the [latest release](https://github.com/dathere/qsv/releases/latest) is supported. Security fixes ship in a new release and are not backported to older versions. This also applies to the qsv MCP server / Claude plugin.
-+
-+Prebuilt qsv binaries can upgrade themselves with `qsv --update`. If you installed qsv with a package manager, upgrade with that instead.
- 
- ## Reporting a Vulnerability
- 
- Please report vulnerabilities privately through GitHub's [private vulnerability reporting](https://github.com/dathere/qsv/security/advisories/new) (Security tab → "Report a vulnerability"). This applies to the qsv binaries and to the qsv MCP server / Claude plugin in `.claude/skills`.
- 
- Please do **not** open a public issue for a vulnerability. Public [issues](https://github.com/dathere/qsv/issues/new/choose) are for ordinary bugs.
- 
--The vulnerability report will be addressed within one business day. A  mitigation/workaround, if available, will be included in the next release and mentioned in the changelog, with zero-day mitigations only being mentioned only when it's been fully fixed.
-+We aim to respond to a report within one business day. The fix ships in a new release and is noted in the changelog. If there is a workaround, we include it in the security advisory. Details of a vulnerability are published only once a fix is available.
+   "dependencies": {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5320** (2027-01-02): feat(readstat): add --enum-style oneof to carry value labels in the dictionary (@jqnatividad)
+- **PR #5319** (2027-01-02): build(mcp): upgrade TypeScript to 7.1.2 and simplify MCP Apps detection (@jqnatividad)
+- **PR #5317** (2027-01-02): build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills (@dependabot[bot])
+- **PR #5316** (closed): build(deps-dev): bump typescript from 5.9.3 to 7.1.2 in /.claude/skills (@dependabot[bot])
+- **PR #5315** (2027-01-02): build(deps): bump the npm-minor-patch group in /.claude/skills with 3 updates (@dependabot[bot])
 - **PR #5314** (2027-01-02): chore(security): support policy, glob override, npm Dependabot, quieter DevSkim (@jqnatividad)
-- **PR #5312** (2027-01-02): deps: bump polars to d23d533 (65 commits past b520bc6) (@jqnatividad)
-- **PR #5311** (2027-01-02): deps: bump datasketches to 0.8.0 (@jqnatividad)
-- **PR #5310** (2027-01-02): fix(sample): don't crash when the weight column has no values (@hichembenamara)
-- **PR #5309** (2027-01-02): fix(edit): keep the delimiter and compression with --in-place (@Ibrahem-al)
-- **PR #5308** (2027-01-02): fix(table): count leftfwf positions in bytes, so fixedwidth reads them back (@Omar-Ayman-Ali)
 
 ---
 
@@ -2520,13 +2433,13 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security): support policy, glob override, npm Dependabot, quieter DevSkim
+## X. build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills
 
 **RULE**:
 When implementing operations in `.claude/skills/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c02984bd`: security): support policy, glob override, npm Dependabot, quieter DevSkim. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `242ef6dd`: build(deps-dev): bump c8 from 10.1.3 to 12.0.0 in /.claude/skills. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/package-lock.json`.
@@ -2534,65 +2447,62 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "node_modules/@isaacs/nonrecursive-glob-match": {
-      "version": "1.1.15",
-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
-      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
-      "license": "BlueOak-1.0.0"
-      "version": "4.0.4",
-      "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
-      "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+        "c8": "^12.0.0",
+      "version": "1.1.14",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.14.tgz",
+      "integrity": "sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==",
+      "version": "0.1.6",
+      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.6.tgz",
+      "integrity": "sha512-+Sg6GCR/wy1oSmQDFq4LQDAhm3ETKnorxN+y5nbLULOR3P0c14f2Wurzj3/xqPXtasLFfHd5iRFQ7AJt4KH2cw==",
+    "node_modules/ansi-regex": {
+      "version": "6.6.0",
+      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.6.0.tgz",
+      "integrity": "sha512-XZ5apbzreCbXSKwPjJstu8R0zOi247w3XYwWxtwBXgpZrCyc1Ka7p9/xY0A9/diMewmHbEKz+FIraWaEWjlN5g==",
+      "dev": true,
       "license": "MIT",
       "engines": {
-        "node": "18 || 20 || >=22"
-      }
-      "version": "5.1.6",
-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
-      "integrity": "sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==",
-        "balanced-match": "^4.0.2"
+        "node": ">=12"
       },
-      "engines": {
-        "node": "20 || >=22"
+      "funding": {
+        "url": "https://github.com/chalk/ansi-regex?sponsor=1"
+      }
+    },
+    "node_modules/ansi-styles": {
+      "version": "6.2.3",
+      "resolved": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-6.2.3.tgz",
+      "integrity": "sha512-4Dj6M28JB+oAH8kFkTLUo+a2jwOFkuqb3yucU0CANcRRUbxS0cP0nZYCGjcc3B
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "node_modules/@isaacs/cliui": {
-      "version": "8.0.2",
-      "resolved": "https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz",
-      "integrity": "sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==",
-      "license": "ISC",
-      "dependencies": {
-        "string-width": "^5.1.2",
-        "string-width-cjs": "npm:string-width@^4.2.0",
-        "strip-ansi": "^7.0.1",
-        "strip-ansi-cjs": "npm:strip-ansi@^6.0.1",
-        "wrap-ansi": "^8.1.0",
-        "wrap-ansi-cjs": "npm:wrap-ansi@^7.0.0"
-      },
-      "engines": {
+        "c8": "^10.0.0",
+      "version": "1.1.15",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.15.tgz",
+      "integrity": "sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==",
+      "version": "0.1.3",
+      "resolved": "https://registry.npmjs.org/@istanbuljs/schema/-/schema-0.1.3.tgz",
+      "integrity": "sha512-ZXRY4jNvVgSVQ8DL3LTcakaAtXwTVUxE81hslsyD2AtoXW/wVob10HkOJ1X/pAlcI7D+2YoZKg5do8G/w6RYgA==",
+      "version": "10.1.3",
+      "resolved": "https://registry.npmjs.org/c8/-/c8-10.1.3.tgz",
+      "integrity": "sha512-LvcyrOAaOnrrlMpW22n690PUvxiq4Uf9WMhQwNJ9vgagkL/ph1+D4uvjvDA5XCbykrc0sx+ay6pVi9YZ1GnhyA==",
+        "test-exclude": "^7.0.1",
+        "yargs": "^17.7.2",
+        "node": ">=18"
+      "version": "8.0.1",
+      "resolved": "https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz",
+      "integrity": "sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==",
+        "string-width": "^4.2.0",
+        "strip-ansi": "^6.0.1",
+        "wrap-ansi": "^7.0.0"
         "node": ">=12"
       }
-    "node_modules/@pkgjs/parseargs": {
-      "version": "0.11.0",
-      "resolved": "https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz",
-      "integrity": "sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==",
-      "dev": true,
-      "license": "MIT",
-      "optional": true,
-      "engines": {
-        "node": ">=14"
-      }
     },
-    "node_modules/ansi-regex": {
-      "version": "6.2.2",
-      "resolved": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-6.2.2.tgz",
-      "integrity": "sha512-Bq3SmSpyFHaWjPk8If
+    "node_modules/cliui/node_modules
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c02984bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `242ef6dd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

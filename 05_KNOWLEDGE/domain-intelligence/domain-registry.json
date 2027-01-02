@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T16:27:47.273Z",
-  "total_records": 5249,
+  "last_updated": "2027-01-02T16:53:28.274Z",
+  "total_records": 5252,
   "domains": {
     "A": {
       "total": 70,
@@ -161,7 +161,7 @@
       ]
     },
     "D": {
-      "total": 1644,
+      "total": 1647,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1806,7 +1806,10 @@
         "domain_intelligence-research-knowledge-intelligence-ego-ai-convo-behavior-v0-core-invariants",
         "DOM-D-66A856D6",
         "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-convo-behavior-v0-learnings-core-invar",
-        "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-gguf-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-o-5_5-gguf-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core",
+        "DOM-D-626434A8",
+        "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-l"
       ]
     },
     "E": {
@@ -15306,8 +15309,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "58bdee374feba50db49c54ba47cdb5274f0c9faa0bae0af04b726aa79340f134",
-      "created_at": "2027-01-02T14:25:58.604Z"
+      "content_hash": "3c415b670327273ee2f1f753acfb9d9f5f9dff10a6fa88dc89621e1d8f9efae5",
+      "created_at": "2027-01-02T16:52:33.010Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -15375,8 +15378,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "caec2ad762cb16bc3efc5bd091adb510a4856cb5f4d05ff3cf85b8ee97392113",
-      "created_at": "2027-01-02T14:26:16.541Z"
+      "content_hash": "7ae75fcad089ddbaac6b1f5c0fc2616d375c51397be637c139d351cf7b8b7f05",
+      "created_at": "2027-01-02T16:53:24.750Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -86345,8 +86348,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a7b7e43f167e8fa6fdeea37e33e3a543a527287fc30581c451c8941f80926dc0",
-      "created_at": "2027-01-02T15:42:03.336Z"
+      "content_hash": "5d43aae46605288f600cf6505ea3ea7d2071c80f4511eabe9957ff71ef1e106b",
+      "created_at": "2027-01-02T16:53:28.274Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -96005,6 +96008,66 @@
       "repository": "openbmb/MiniCPM-o-5_5-gguf",
       "content_hash": "8ea4b744ea20bc2029ad8289ec91034a6e6085c6d708bf7e7bee011eb4f9cc67",
       "created_at": "2027-01-02T16:12:41.185Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-research-knowledge-intelligence-n.md",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "content_hash": "96f0a237ad6189fb7f0e327ff7de8253fc108376258ea925f39c019c2517435f",
+      "created_at": "2027-01-02T16:52:15.106Z"
+    },
+    "DOM-D-626434A8": {
+      "record_id": "DOM-D-626434A8",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF))  \n> **Source Ver",
+      "content_hash": "1387acc34fd3d1b6acdfab7b33ebb553673f25c25c739e38a0f0a9d8e71b4fae",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md`  \n> **Source**: hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md`  \n> **Source**: hugging",
+      "provenance": {
+        "source_uri": "project://hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T16:52:36.833Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T16:53:14.424Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-l": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-l",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-learnings-research-knowledge-inte.md",
+      "repository": "hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings",
+      "content_hash": "d81c02117191efef274159b2707b156c37e6c3b1cd5fd6690bb31ffa56b5275f",
+      "created_at": "2027-01-02T16:53:15.294Z"
     }
   }
 }

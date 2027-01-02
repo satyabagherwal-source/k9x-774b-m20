@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T16:27:37.733Z",
-  "total_cycles_completed": 22151,
-  "total_learnings_persisted": 22151,
-  "total_rules_promoted": 18511,
+  "last_updated": "2027-01-02T16:52:31.962Z",
+  "total_cycles_completed": 22153,
+  "total_learnings_persisted": 22153,
+  "total_rules_promoted": 18512,
   "history": [
-    {
-      "timestamp": "2027-01-01T18:17:16.539Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T18:32:17.801Z",
-      "repository": "pewdsiepie/Ajax-9B-GGUF",
-      "learningId": "learn-huggingface-pewdsiepie-ajax-9b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T18:32:20.536Z",
       "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T16:27:37.733Z",
       "repository": "StarTrail-org/LEANN",
       "learningId": "learn-github-startrail-org-leann",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T16:52:14.578Z",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T16:52:31.962Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

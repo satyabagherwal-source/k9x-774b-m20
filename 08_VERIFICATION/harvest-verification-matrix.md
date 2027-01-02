@@ -23641,3 +23641,6 @@
 | `CYCLE-20270102-XBW1` | `2027-01-02T16:27:22.609Z` | `facebook/ActionMeshV2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-actionmeshv2-learnings.md` | Yes (`2da2cd42...`) |
 | `CYCLE-20270102-XDKJ` | `2027-01-02T16:27:24.787Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`ec942029...`) |
 | `CYCLE-20270102-XNJU` | `2027-01-02T16:27:37.722Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17131` | Yes (`3422f633...`) |
+| `CYCLE-20270102-TB38` | `2027-01-02T16:52:14.564Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md` | Yes (`d21dacca...`) |
+| `CYCLE-20270102-TOI3` | `2027-01-02T16:52:31.947Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17132` | Yes (`149aa379...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T16:53:14.524Z` | `hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-626434A8` [Domain D] | Yes (`1387acc3...`) |

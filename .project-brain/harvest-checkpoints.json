@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T16:27:37.736Z",
+  "last_updated": "2027-01-02T16:52:31.967Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3682,14 +3682,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "f0a0fa9bc7c03ddb8ff12b788be8542de973902e38974216c7bf0efaf645a634",
-      "verified_at": "2027-01-02T15:40:06.271Z",
+      "content_hash": "149aa379c307020c26213715ebd17625fe9eb4039d311871e1bf408164e53105",
+      "verified_at": "2027-01-02T16:52:31.966Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T15:40:06.271Z"
+      "last_updated": "2027-01-02T16:52:31.966Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -23362,14 +23362,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
-      "content_hash": "91bc6e90eeae7e25870fbd321a9789f07a63905eb16116af75cab5049f969fba",
-      "verified_at": "2026-12-24T10:14:21.510Z",
+      "content_hash": "d21dacca4a492c6ddea6f46e565c0fa8c829116792b0fe20a2a62f6c1cb6a1a5",
+      "verified_at": "2027-01-02T16:52:14.582Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T10:14:21.510Z"
+      "last_updated": "2027-01-02T16:52:14.582Z"
     },
     "tencent/Hy4.1-flash": {
       "repository": "tencent/Hy4.1-flash",

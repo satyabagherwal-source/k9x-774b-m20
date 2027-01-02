@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-71EL",
-    "timestamp": "2026-12-31T12:47:38.205Z",
-    "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-    "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-    "contentHash": "614937363a8455ae0bd09f70f551961ba20301b1a5d14a2275d137013887c8f6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-QTM1",
-    "timestamp": "2026-12-31T13:03:01.225Z",
-    "repository": "Edge0/Edge0-145B-NVFP4",
-    "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
-    "contentHash": "804e38eaea3ba0cab78a8b90ea454c3bddec59b1e710e59b7aa6daf55f92c46f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-QVSG",
     "timestamp": "2026-12-31T13:03:04.048Z",
     "repository": "ntex-rs/ntex",
@@ -7490,6 +7460,36 @@
     "repository": "StarTrail-org/LEANN",
     "learningId": "learn-github-startrail-org-leann",
     "contentHash": "3422f6339e93d739776de86506e61532e4c18d321490930a0c86b6f611b6c17f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-TB38",
+    "timestamp": "2027-01-02T16:52:14.564Z",
+    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf",
+    "contentHash": "d21dacca4a492c6ddea6f46e565c0fa8c829116792b0fe20a2a62f6c1cb6a1a5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-TOI3",
+    "timestamp": "2027-01-02T16:52:31.947Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "149aa379c307020c26213715ebd17625fe9eb4039d311871e1bf408164e53105",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

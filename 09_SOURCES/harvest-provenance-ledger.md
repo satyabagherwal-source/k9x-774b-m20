@@ -23674,3 +23674,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebook-actionmeshv2` | `https://huggingface.co/facebook/ActionMeshV2` | `hf-faceboo` | Multi-dimensional audit evidence | 2027-01-02T16:27:22.617Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `b5f3f9a8` | Multi-dimensional audit evidence | 2027-01-02T16:27:24.792Z |
 | `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `e84ba1c7` | Multi-dimensional audit evidence | 2027-01-02T16:27:37.727Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-02T16:52:14.570Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `242ef6dd` | Multi-dimensional audit evidence | 2027-01-02T16:52:31.954Z |
+| `learn-dom-d-626434a8` | `project://hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory2.0-4b-gguf-learnings.md` | 2027-01-02T16:53:14.524Z |
