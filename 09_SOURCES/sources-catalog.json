@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "fe67a3f9",
+    "sourceVersion": "e25d2088",
     "license": "Apache-2.0",
-    "contentHash": "1a8b50008716b2cf4fa5ff80e799bae68973fc670051183fec19c88225bdc9fd",
-    "lastHarvestedAt": "2027-01-01T23:59:14.242Z",
+    "contentHash": "d48559fdccf326fe5d262b613a4898f9966ea0fde53d7118abdd0cc3c353b799",
+    "lastHarvestedAt": "2027-01-02T01:11:35.781Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "b840c7f7",
+    "sourceVersion": "79a5df08",
     "license": "MIT",
-    "contentHash": "2ec6f95fe9ddd6177cd4dbf51207408a03caa33a65c46518179943811a94e17d",
-    "lastHarvestedAt": "2027-01-01T16:44:49.789Z",
+    "contentHash": "7e01d72061889623e5399a6fa6223f34f8958554b828fc4c44ce85b692926e4f",
+    "lastHarvestedAt": "2027-01-02T01:11:30.006Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -14575,8 +14575,8 @@
     "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
     "sourceVersion": "hf-nanbeige-nanbeige4.3-3b",
     "license": "Open-Source",
-    "contentHash": "b37b58213afefda6c1a1ed3a5dc76922ec93745d3f383974946d5e9675426f7b",
-    "lastHarvestedAt": "2026-12-18T16:17:32.245Z",
+    "contentHash": "5252e359b23b4d0bb53485305c12ce7b3981f67b7da2b8a9c6eaa1cb7a95324b",
+    "lastHarvestedAt": "2027-01-02T01:11:17.690Z",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b"
   },
   "react-react-native-web": {

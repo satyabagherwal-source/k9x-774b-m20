@@ -23527,3 +23527,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e358da86` | Multi-dimensional audit evidence | 2027-01-02T00:31:52.197Z |
 | `learn-huggingface-ideogram-ai-ideogram-4-6-dev` | `https://huggingface.co/ideogram-ai/Ideogram-4.6-dev` | `hf-ideogra` | Multi-dimensional audit evidence | 2027-01-02T00:52:50.278Z |
 | `learn-github-ekzhang-bore` | `https://github.com/ekzhang/bore` | `3a41e41b` | Multi-dimensional audit evidence | 2027-01-02T00:52:52.165Z |
+| `learn-huggingface-nanbeige-nanbeige4-3-3b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-3B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2027-01-02T01:11:17.690Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `79a5df08` | Multi-dimensional audit evidence | 2027-01-02T01:11:30.006Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `e25d2088` | Multi-dimensional audit evidence | 2027-01-02T01:11:35.781Z |

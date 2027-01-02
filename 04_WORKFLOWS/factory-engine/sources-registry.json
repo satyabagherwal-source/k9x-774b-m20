@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T00:53:00.899Z",
-    "lastVerified": "2027-01-02T00:53:00.899Z",
+    "lastChecked": "2027-01-02T01:11:41.074Z",
+    "lastVerified": "2027-01-02T01:11:41.074Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -340,12 +340,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T23:59:11.566Z",
-    "lastVerified": "2027-01-01T23:59:11.566Z",
+    "lastChecked": "2027-01-02T01:11:33.095Z",
+    "lastVerified": "2027-01-02T01:11:33.095Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "1a8b50008716b2cf4fa5ff80e799bae68973fc670051183fec19c88225bdc9fd",
+    "contentHash": "d48559fdccf326fe5d262b613a4898f9966ea0fde53d7118abdd0cc3c353b799",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1961,12 +1961,12 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T16:44:47.983Z",
-    "lastVerified": "2027-01-01T16:44:47.983Z",
+    "lastChecked": "2027-01-02T01:11:27.206Z",
+    "lastVerified": "2027-01-02T01:11:27.206Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "2ec6f95fe9ddd6177cd4dbf51207408a03caa33a65c46518179943811a94e17d",
+    "contentHash": "7e01d72061889623e5399a6fa6223f34f8958554b828fc4c44ce85b692926e4f",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 1,
@@ -3429,9 +3429,9 @@
   "neuron-core-neuron-ai": {
     "name": "neuron-ai",
     "officialUrl": "https://github.com/neuron-core/neuron-ai",
-    "lastChecked": "2026-12-31T14:17:25.874Z",
+    "lastChecked": "2027-01-02T01:11:25.908Z",
     "revisionIdentifier": "0d6a0201",
-    "lastVerified": "2026-12-31T14:17:25.874Z"
+    "lastVerified": "2027-01-02T01:11:25.908Z"
   },
   "imsnif-bandwhich": {
     "name": "bandwhich",
@@ -3578,9 +3578,9 @@
   "sigoden-aichat": {
     "name": "aichat",
     "officialUrl": "https://github.com/sigoden/aichat",
-    "lastChecked": "2026-12-31T01:02:21.515Z",
+    "lastChecked": "2027-01-02T01:11:13.336Z",
     "revisionIdentifier": "82976d34",
-    "lastVerified": "2026-12-31T01:02:21.515Z"
+    "lastVerified": "2027-01-02T01:11:13.336Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -6407,12 +6407,12 @@
     "lastVerified": "2026-12-31T18:12:35.630Z"
   },
   "argoproj-argo-workflows": {
-    "name": "argoproj/argo-workflows",
+    "name": "argo-workflows",
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T17:48:06.349Z",
-    "lastVerified": "2026-12-31T17:48:06.349Z",
+    "lastChecked": "2027-01-02T01:11:21.106Z",
+    "lastVerified": "2027-01-02T01:11:21.106Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
@@ -6421,7 +6421,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f36a86d1"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -10284,9 +10285,9 @@
   "michaelbull-kotlin-result": {
     "name": "kotlin-result",
     "officialUrl": "https://github.com/michaelbull/kotlin-result",
-    "lastChecked": "2026-12-29T00:03:21.157Z",
+    "lastChecked": "2027-01-02T01:11:18.563Z",
     "revisionIdentifier": "afd6fbff",
-    "lastVerified": "2026-12-29T00:03:21.157Z"
+    "lastVerified": "2027-01-02T01:11:18.563Z"
   },
   "manojahi-serpiq": {
     "name": "serpiq",
@@ -16894,6 +16895,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
     "contentHash": "1595612536d17bc1f246fd970cd06f11ce48bc5b4d5576fc7340d1f683b77c52",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nanbeige-nanbeige4.3-3b": {
+    "name": "Nanbeige/Nanbeige4.3-3B",
+    "officialUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T01:11:16.115Z",
+    "lastVerified": "2027-01-02T01:11:16.115Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
+    "contentHash": "5252e359b23b4d0bb53485305c12ce7b3981f67b7da2b8a9c6eaa1cb7a95324b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

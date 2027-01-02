@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T00:53:09.381Z",
+  "last_updated": "2027-01-02T01:11:48.675Z",
   "total_records": 5207,
   "domains": {
     "A": {
@@ -18556,8 +18556,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "65cb089f16a1c7df514c17d50608f89420ea2710911226aa931c92faa711fcec",
-      "created_at": "2027-01-01T16:44:50.510Z"
+      "content_hash": "bf6c647bd8fdbe7cbb7ea98f54e8afa952b7b78b1e49a87fefa6fb26edf0c5b9",
+      "created_at": "2027-01-02T01:11:31.193Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -18970,8 +18970,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "3690eca1c2bdc7ab8226b9d571cb35193a9c1c30e54f3c1fe2dd2aeab1f4956c",
-      "created_at": "2027-01-01T23:59:15.408Z"
+      "content_hash": "33eacddd0ef403876db32848c2700e04b13e608a57013039a7db2b9d8de338be",
+      "created_at": "2027-01-02T01:11:36.971Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19030,8 +19030,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "9bee1310c9709357ed2906c9aca604ba500d99b2e551615143ae930c038edb42",
-      "created_at": "2027-01-01T22:49:12.269Z"
+      "content_hash": "0e231dcf1b576cffada6a706186aefdfc7bbf1fd0da30766a689772cfee1f32c",
+      "created_at": "2027-01-02T01:11:48.675Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -23105,8 +23105,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "9922fc0f61dbcf90590d09f957e70552b531fbeb29ee0c6533651943ee1ea6da",
-      "created_at": "2027-01-01T16:44:58.713Z"
+      "content_hash": "db8d7f057c3838269bf4a142d3ff7e8fe9a5d469967cee79a331b58d4918aff6",
+      "created_at": "2027-01-02T01:11:44.223Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -67007,8 +67007,8 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-3b-research-knowledge-intelligence-nanbeige-nanbeige4-3-.md",
       "repository": "Nanbeige/Nanbeige4.3-3B",
-      "content_hash": "2960296ee3c04ab491596d7b30a57bf6c56983dd7579b7ecee7c35cee8a36754",
-      "created_at": "2026-12-18T16:17:32.681Z"
+      "content_hash": "becda861cca2e4cf266c302dd4a12c3e557478850efd7294462f689a665f3fea",
+      "created_at": "2027-01-02T01:11:18.304Z"
     },
     "DOM-D-6CE4CE3C": {
       "record_id": "DOM-D-6CE4CE3C",
@@ -67058,8 +67058,8 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-3b-learnings-research-knowledge-intelligence-hf-nanbeige.md",
       "repository": "hf-nanbeige-nanbeige4.3-3b-learnings",
-      "content_hash": "b7f2ad4b7cb3893b7fe8808de62a24ecabe2eb85ab0f7035eeeae65681633a53",
-      "created_at": "2026-12-18T16:17:46.478Z"
+      "content_hash": "4024b5f2d426d6da6c826ee3de016ece5a3616949928bbbbf7eb5421d3e0d851",
+      "created_at": "2027-01-02T01:11:42.104Z"
     },
     "domain_intelligence-technical-construction-intelligence-openziti-zrok-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openziti-zrok-core-invariants",

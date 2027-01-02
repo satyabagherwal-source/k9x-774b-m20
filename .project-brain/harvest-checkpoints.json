@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T00:52:52.179Z",
+  "last_updated": "2027-01-02T01:11:35.797Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "1a8b50008716b2cf4fa5ff80e799bae68973fc670051183fec19c88225bdc9fd",
-      "verified_at": "2027-01-01T23:59:14.256Z",
+      "content_hash": "d48559fdccf326fe5d262b613a4898f9966ea0fde53d7118abdd0cc3c353b799",
+      "verified_at": "2027-01-02T01:11:35.796Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T23:59:14.256Z"
+      "last_updated": "2027-01-02T01:11:35.796Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5302,14 +5302,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "2ec6f95fe9ddd6177cd4dbf51207408a03caa33a65c46518179943811a94e17d",
-      "verified_at": "2027-01-01T16:44:49.797Z",
+      "content_hash": "7e01d72061889623e5399a6fa6223f34f8958554b828fc4c44ce85b692926e4f",
+      "verified_at": "2027-01-02T01:11:30.020Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T16:44:49.797Z"
+      "last_updated": "2027-01-02T01:11:30.020Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -22072,14 +22072,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-3b",
-      "content_hash": "b37b58213afefda6c1a1ed3a5dc76922ec93745d3f383974946d5e9675426f7b",
-      "verified_at": "2026-12-18T16:17:32.264Z",
+      "content_hash": "5252e359b23b4d0bb53485305c12ce7b3981f67b7da2b8a9c6eaa1cb7a95324b",
+      "verified_at": "2027-01-02T01:11:17.705Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T16:17:32.264Z"
+      "last_updated": "2027-01-02T01:11:17.705Z"
     },
     "react/react-native-web": {
       "repository": "react/react-native-web",

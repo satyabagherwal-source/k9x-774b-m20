@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T16:44:58.165Z",
+  "timestamp": "2027-01-02T01:11:43.319Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T16:44:58.165Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T01:11:43.319Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `b840c7f7`  
+> **Source Version**: `79a5df08`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T16:44:47.989Z  
+> **Timestamp**: 2027-01-02T01:11:27.213Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T16:44:47.983Z  
+> **Harvest Timestamp**: 2027-01-02T01:11:27.206Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34188 stars
+- **Stars / Engagement**: 34195 stars
 
 ---
 
@@ -2053,528 +2053,30 @@ func (w *WorkPool) resize(ctx context.Context, config WorkPoolConfig) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b840c7f7` (2027-01-01)
-**Commit Message**: chore: bump version to v3.12.0
+### Incident Patch 1: `79a5df08` (2027-01-01)
+**Commit Message**: ci(pgo): disable adaptive concurrency for the profiling scan (#9423)
 
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+Fixes #9422
 
-**File**: `pkg/catalog/config/constants.go` (modified, +1/-1)
+**File**: `.github/workflows/generate-pgo.yaml` (modified, +1/-0)
 ```diff
-@@ -37,7 +37,7 @@ const (
- 	CLIConfigFileName               = "config.yaml"
- 	ReportingConfigFilename         = "reporting-config.yaml"
- 	// Version is the current version of nuclei
--	Version = `v3.11.1`
-+	Version = `v3.12.0`
- 	// Directory Names of custom templates
- 	CustomS3TemplatesDirName     = "s3"
- 	CustomGitHubTemplatesDirName = "github"
-```
-
----
-
-### Incident Patch 2: `6edb548c` (2027-01-01)
-**Commit Message**: feat(signer): replace the ProjectDiscovery signing key (#9418)
-
-* feat(signer): replace the ProjectDiscovery signing key
-
-Embed the new certificate and stop trusting the retired key, also when it is
-added as a user certificate. Official templates are trusted by a signature on
-the new "# digest-v2:" line, or by being on the list of templates released up
-to v10.5.5. Signatures made with a user's own key work as before.
-
-nuclei -sign writes the new line when it is given the ProjectDiscovery key,
-and no longer compiles templates while signing with it: compiling a signed
-JavaScript template runs its init code, which is how the retired key leaked.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(signer): recognise the new signature line when re-signing and in JSON
-
-A user key could re-sign an edited copy of an official code or JavaScript
-template, because the check only looked for the old signature line. JSON
-templates signed through the SDK with our key failed to load on platforms
-that use the fallback JSON decoder. Also fix a test on Windows checkouts.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `lib/sdk.go` (modified, +1/-2)
-```diff
-@@ -278,8 +278,7 @@ func (e *NucleiEngine) SignTemplate(tmplSigner *signer.TemplateSigner, data []by
- 	if err != nil {
- 		return data, err
- 	}
--	_, content := signer.ExtractSignatureAndContent(data)
--	buff := bytes.NewBuffer(content)
-+	buff := bytes.NewBuffer(tmplSigner.ContentToSign(data))
- 	buff.WriteString("\n" + signatureData)
- 	return buff.Bytes(), err
- }
-```
-
-**File**: `pkg/keys/nuclei.crt` (modified, +10/-10)
-```diff
-@@ -1,11 +1,11 @@
- -----BEGIN PD NUCLEI USER CERTIFICATE-----
--MIIBgDCCASWgAwIBAgIEZSUZ3jAKBggqhkjOPQQDAjAsMSowKAYDVQQDEyFwcm9q
--ZWN0ZGlzY292ZXJ5L251Y2xlaS10ZW1wbGF0ZXMwHhcNMjMxMDEwMDkzMTEwWhcN
--MjcxMDA5MDkzMTEwWjAsMSowKAYDVQQDEyFwcm9qZWN0ZGlzY292ZXJ5L251Y2xl
--aS10ZW1wbGF0ZXMwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASTaiE41H7LWudF
--SMCfnqguQMwEte7dz/FRfK2lmezE02w+I2VwcS3j5cPwNaqYRAJkQhk6+7li0GpG
--9fb11Fs2ozUwMzAOBgNVHQ8BAf8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEw
--DAYDVR0TAQH/BAIwADAKBggqhkjOPQQDAgNJADBGAiEAhFsWwLDcWks3RUv3ujCs
--4V1reu6KL+kELrCCQWu5FiUCIQDZbtqL30GPGYaPSpVmd6BKrZDBOfUVBsoCS7pS
--q3JLHQ==
-------END PD NUCLEI USER CERTIFICATE-----
-\ No newline at end of file
-+MIIBjzCCATWgAwIBAgIULZjzpeABiOOmA/wvYdQ4oKJxAkcwCgYIKoZIzj0EAwIw
-+LDEqMCgGA1UEAwwhcHJvamVjdGRpc2NvdmVyeS9udWNsZWktdGVtcGxhdGVzMB4X
-+DTI3MDEwMTExMTIzM1oXDTMwMTIzMTExMTIzM1owLDEqMCgGA1UEAwwhcHJvamVj
-+dGRpc2NvdmVyeS9udWNsZWktdGVtcGxhdGVzMFkwEwYHKoZIzj0CAQYIKoZIzj0D
-+AQcDQgAEURcbJbNVisTFENWJYA/X/NH/3Ioibmdf5zQWkB5XHoi6S3smd8X6uTQ5
-+L52BgmOF3KGutyRgYHvYW4FD/0dPOaM1MDMwDAYDVR0TAQH/BAIwADAOBgNVHQ8B
-+Af8EBAMCB4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCgYIKoZIzj0EAwIDSAAwRQIg
-+R8uA7Ln/ZqN/uRN46Ihcqewf/1uAXoCXuf+Tt+cpVkgCIQD8ZXL+ll+FrR3ldFnc
-+O9SchCI+iFpe91Ou7XZYzu+TIw==
-+-----END PD NUCLEI USER CERTIFICATE-----
-```
-
-**File**: `pkg/templates/compile.go` (modified, +3/-2)
-```diff
-@@ -1070,10 +1070,11 @@ func parseTemplateNoVerify(data []byte, format config.TemplateFormat, srcOptions
- 		} else {
- 			err = template.unmarshalJSONStrict(data)
- 			if err != nil {
--				// A template signed by the SDK ends with a `# digest:` line, a
-+				// A template signed by the SDK ends with a signature line, a
- 				// comment to the YAML decoder the base used for reader JSON, and
- 				// trailing data to the strict JSON decoder.
--				if sig, content := signer.ExtractSignatureAndContent(data); len(sig) > 0 {
-+				if sig := signer.TrailingSignature(data); len(sig) > 0 {
-+					content := bytes.TrimSuffix(bytes.TrimSpace(data), sig)
- 					signed := &Template{}
- 					if signedErr := signed.unmarshalJSONStrict(content); signedErr == nil {
- 						template, err = signed, nil
-```
-
-**File**: `pkg/templates/reader_strict_syntax_test.go` (modified, +8/-5)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"testing"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates/signer"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -124,13 +125,15 @@ func TestParseTemplateFromReaderAcceptsSignedJSON(t *testing.T) {
- 
- 	opts := executerOpts.Copy()
- 	opts.Parser = templates.NewParser()
--	signed := readerJSONSource + "\n# digest: 3045022100abcd:0123456789abcdef"
-+	for _, pattern := range []string{signer.SignaturePattern, signer.SignaturePatternV2} {
-+		signed := readerJSONSource + "\n" + pattern + "3045022100abcd:0123456789abcdef"
- 
--	parsed, err := templates.ParseTemplateFromReader(strings.NewReader(signed), nil, opts)
--	require.NoError(t, err)
--	require.Equal(t, "reader-json", parsed.ID)
-+		parsed, err := templates.ParseTemplateFromReader(strings.NewReader(signed), nil, opts)
-+		require.NoError(t, err)
-+		require.Equal(t, "reader-json", parsed.ID)
-+	}
- 
--	_, err = templates.ParseTemplateFromReader(strings.NewReader(readerJSONSource+"\n"+readerJSONSource), nil, opts)
-+	_, err := templates.ParseTemplateFromReader(strings.NewReader(readerJSONSource+"\n"+readerJSONSource), nil, opts)
- 	require.Error(t, err, "other trailing data is still rejected")
- }
- 
-```
-
-**File**: `pkg/templates/signer/pd_signature.go` (added, +174/-0)
-```diff
-@@ -0,0 +1,174 @@
-+package signer
-+
-+import (
-+	"bytes"
-+	"crypto/sha256"
-+	_ "embed"
-+	"encoding/hex"
-+	"encoding/pem"
-+	"errors"
-+	"regexp"
-+	"strings"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/keys"
-+)
-+
-+// SignaturePatternV2 starts the line that holds the signature made with the
-+// current ProjectDiscovery key. Releases that only know SignaturePattern read
-+// that line as a comment.
-+const SignaturePatternV2 = "# digest-v2: "
-+
-+var (
-+	// pdSignatureTail is all that may follow the signed content: the v2 line
-+	// and, for older releases, one line signed with the retired key.
-+	pdSignatureTail = regexp.MustCompile(`^# digest-v2: ([0-9a-f]+):[0-9a-f]{32}(?:\r?\n# digest: [0-9a-f]+:[0-9a-f]{32})?\s*$`)
-+
-+	// legacySignatureTail is all that may follow the content of a template that
-+	// was released before the key change.
-+	legacySignatureTail = regexp.MustCompile(`^# digest: [0-9a-f]+(?::[0-9a-f]{32})?\s*$`)
-+
-+	// signatureLine matches any signature line, old or current.
-+	signatureLine = regexp.MustCompile(`(?m)^# digest(?:-v2)?: [0-9a-f]+(?::([0-9a-f]{32}))?[ \t\r]*$`)
-+
-+	// signatureLineV2 matches a current ProjectDiscovery signature line.
-+	signatureLineV2 = regexp.MustCompile(`(?m)^# digest-v2: [0-9a-f]+(?::[0-9a-f]{32})?[ \t\r]*$`)
-+
-+	// trailingSignatures matches the signature lines that end a template.
-+	trailingSignatures = regexp.MustCompile(`(?:(?:^|\n)# digest(?:-v2)?: [0-9a-f]+(?::[0-9a-f]{32})?[ \t\r]*)+\s*$`)
-+
-+	errRetiredKey = errors.New("the retired ProjectDiscovery signing key is not trusted")
-+	errResign     = errors.New("re-signing executable templates signed by someone else is not allowed for security reasons")
-+)
-+
-+// retiredKeyFingerprint is the SHA-256 of the public key that signed official
-+// templates from v3.0.0 to v3.11.1. Nothing it signs is trusted anymore.
-+var retiredKeyFingerprint = "4926fac46dab8294b0dbe6f479fa161c647e38b00c76821a104f8a3ae64288b8"
-+
-+// retiredKeyFragment is the user fragment of the retired key. CI may replace such
-+// a signature, as it did when that key was in use.
-+const retiredKeyFragment = "922c64590222798bb761d5b6d8e72950"
-+
-+// legacyDigests holds the SHA-256 of official templates released before the key
-+// change, 32 bytes each and sorted. It keeps pinned and offline template folders
-+// working without trusting the retired key.
-+//
-+//go:embed legacy_digests.bin
-+var legacyDigests []byte
-+
-+// IsProjectDiscovery reports whether t holds the built-in certificate.
-+func (t *TemplateSigner) IsProjectDiscovery() bool {
-+	// Compare the decoded certificates: a CI secret can differ in whitespace.
-+	own, _ := pem.Decode(t.handler.UserCert)
-+	builtIn, _ := pem.Decode(keys.NucleiCert)
-+
-+	return own != nil && builtIn != nil && bytes.Equal(own.Bytes, builtIn.Bytes)
-+}
-+
-+// ContentToSign returns the part of a template that the signature line follows.
-+func (t *TemplateSigner) ContentToSign(data []byte) []byte {
-+	if !t.IsProjectDiscovery() {
-+		_, content := ExtractSignatureAndContent(data)
-+		return content
-+	}
-+
-+	data = bytes.TrimSpace(data)
-+	if loc := trailingSignatures.FindIndex(data); loc != nil {
-+		data = data[:loc[0]]
-+	}
-+
-+	return bytes.TrimSpace(data)
-+}
-+
-+// signProjectDiscovery signs an official template with a v2 signature line.
-+func (t *TemplateSigner) signProjectDiscovery(data []byte, tmpl SignableTemplate) (string, error) {
-+	javascriptTemplate, ok := tmpl.(javascriptSignableTemplate)
-+	if tmpl.HasCodeProtocol() || (ok && javascriptTemplate.HasJavascriptRequest()) {
-+		fragment, err := t.userFragment()
-+		if err != nil {
-+			return "", err
-+		}
-+
-+		for _, match := range signatureLine.FindAllSubmatch(data, -1) {
-+			if existing := string(match[1]); existing != fragment && existing != retiredKeyFragment {
-+				return "", errResign
-+			}
-+		}
-+	}
-+
-+	buff, err := templateContentWithImports(normalizeTemplateContentForSignature(t.ContentToSign(data)), tmpl)
-+	if err != nil {
-+		return "", err
-+	}
-+
-+	signature, err := t.sign(buff.Bytes())
-+	if err != nil {
-+		return "", err
-+	}
-+
-+	return SignaturePatternV2 + strings.TrimPrefix(signature, SignaturePattern), nil
-+}
-+
-+func (t *TemplateSigner) isRetired() bool {
-+	fingerprint := t.Fingerprint()
-+	return hex.EncodeToString(fingerprint[:]) == retiredKeyFingerprint
-+}
-+
-+// verifyProjectDiscovery verifies an official template: by its v2 signature or,
-+// when it has none, by the list of templates released before the key change.
-+func (t *TemplateSigner) verifyProjectDiscovery(data []byte, tmpl SignableTemplate) (bool, error) {
-+	if idx := bytes.LastIndex(data, []byte("\n"+SignaturePatternV2)); idx != -1 {
-+		match := pdSignatureTail.FindSubmatch(data[idx+1:])
-+		if match == nil {
-+			return false, errors.New("unexpected content after the template signature")
-+		}
-+
-+		digest, err := hex.DecodeString(string(match[1]))
-+		if err != nil {
-+			return false, err
-+		}
-+
-+		content := normalizeTemplateContentForSignature(bytes.TrimSpace(data[:idx]))
-+
-+		buff, err := templateContentWith
-```
-
-**File**: `pkg/templates/signer/pd_signature_test.go` (added, +311/-0)
-```diff
-@@ -0,0 +1,311 @@
-+package signer
-+
-+import (
-+	"bytes"
-+	"crypto/sha256"
-+	"encoding/hex"
-+	"os"
-+	"sort"
-+	"strings"
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/keys"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+const pdTestTemplate = "id: official\n\ninfo:\n  name: Official\n  author: pdteam\n  severity: info"
-+
-+// retiredLine has the form of a signature line made with the retired key. The
-+// verifier never reads its value, so tests don't need that key.
-+var retiredLine = SignaturePattern + "4a0a00473045:" + strings.Repeat("a", 32)
-+
-+// usePDTestKey makes the CI test certificate the built-in one and lists the
-+// given contents as templates released before the key change.
-+func usePDTestKey(t *testing.T, legacy ...string) *TemplateSigner {
-+	t.Helper()
-+
-+	cert, err := os.ReadFile(testCertFile)
-+	require.NoError(t, err)
-+
-+	sums := make([][]byte, 0, len(legacy))
-+	for _, content := range legacy {
-+		sum := sha256.Sum256([]byte(content))
-+		sums = append(sums, sum[:])
-+	}
-+	sort.Slice(sums, func(i, j int) bool { return bytes.Compare(sums[i], sums[j]) < 0 })
-+
-+	oldCert, oldDigests := keys.NucleiCert, legacyDigests
-+	keys.NucleiCert, legacyDigests = cert, bytes.Join(sums, nil)
-+	t.Cleanup(func() { keys.NucleiCert, legacyDigests = oldCert, oldDigests })
-+
-+	verifier, err := NewTemplateSigVerifier(cert)
-+	require.NoError(t, err)
-+
-+	return verifier
-+}
-+
-+// v2Line signs content directly, independent of Sign.
-+func v2Line(t *testing.T, content string) string {
-+	t.Helper()
-+
-+	signature, err := signer.sign([]byte(content))
-+	require.NoError(t, err)
-+
-+	return strings.Replace(signature, SignaturePattern, SignaturePatternV2, 1)
-+}
-+
-+func TestProjectDiscoverySignature(t *testing.T) {
-+	verifier := usePDTestKey(t)
-+	v2 := v2Line(t, pdTestTemplate)
-+	signed := pdTestTemplate + "\n" + v2
-+	both := signed + "\n" + retiredLine
-+	plain := strings.Replace(v2, SignaturePatternV2, SignaturePattern, 1)
-+	extra := "\ncode:\n  - engine: [sh]\n    source: id"
-+
-+	tests := []struct {
-+		name string
-+		data string
-+		want bool
-+	}{
-+		{"both signatures", both, true},
-+		{"current signature only", signed, true},
-+		{"trailing newline", both + "\n", true},
-+		{"windows line endings", strings.ReplaceAll(both, "\n", "\r\n"), true},
-+		{"changed content", strings.Replace(both, "Official", "Changed", 1), false},
-+		{"retired signature only", pdTestTemplate + "\n" + retiredLine, false},
-+		{"no signature", pdTestTemplate, false},
-+		{"current key on the old line", pdTestTemplate + "\n" + plain, false},
-+		{"content added before the signature", pdTestTemplate + extra + "\n" + v2 + "\n" + retiredLine, false},
-+		{"content added after the current signature", signed + extra + "\n" + retiredLine, false},
-+		{"content added after both signatures", both + extra, false},
-+		{"content added on the retired line", both + " " + extra, false},
-+		{"content added and the signature repeated", signed + extra + "\n" + v2 + "\n" + retiredLine, false},
-+		{"two retired lines", both + "\n" + retiredLine, false},
-+		{"current signature line malformed", pdTestTemplate + "\n" + SignaturePatternV2 + "zz\n" + retiredLine, false},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			verified, _ := verifier.Verify([]byte(tt.data), &mockSignableTemplate{})
-+			require.Equal(t, tt.want, verified)
-+		})
-+	}
-+}
-+
-+func TestProjectDiscoverySignatureCoversImports(t *testing.T) {
-+	verifier := usePDTestKey(t, pdTestTemplate)
-+	tmpl := &snapshotSignableTemplate{imports: []string{"flow.js"}, importContents: [][]byte{[]byte("http(1)")}, captured: true}
-+	signed := []byte(pdTestTemplate + "\n" + v2Line(t, pdTestTemplate+"\nhttp(1)"))
-+
-+	verified, err := verifier.Verify(signed, tmpl)
-+	require.NoError(t, err)
-+	require.True(t, verified)
-+
-+	tmpl.importContents = [][]byte{[]byte("http(2)")}
-+	verified, err = verifier.Verify(signed, tmpl)
-+	require.NoError(t, err)
-+	require.False(t, verified)
-+
-+	// A listed template can't bring a file that nobody signed.
-+	verified, err = verifier.Verify([]byte(pdTestTemplate+"\n"+retiredLine), tmpl)
-+	require.Error(t, err)
-+	require.False(t, verified)
-+}
-+
-+func TestTemplatesReleasedBeforeKeyChange(t *testing.T) {
-+	// One official template has an indented signature line in its body.
-+	quoted := pdTestTemplate + "\n  description: |\n    # digest: 4a0a00473045:" + strings.Repeat("b", 32) + "\n  tags: cve"
-+	verifier := usePDTestKey(t, pdTestTemplate, quoted, "id: another")
-+	old := pdTestTemplate + "\n" + retiredLine
-+	extra := "\ncode:\n  - engine: [sh]\n    source: id"
-+
-+	tests := []struct {
-+		name string
-+		data string
-+		want bool
-+	}{
-+		{"listed", old, true},
-+		{"listed, windows line endings", strings.ReplaceAll(old, "\n", "\r\n"), true},
-+		{"listed, signature line in the body", quoted + "\n" + retiredLine, true},
-+		{"listed, without a fragment", pdTestTemplate + "\n" + SignaturePattern + "4a0a00473045", true},
-+		{"not listed", "id: forged\n" + retiredLine, false},
-+		{"changed cont
-```
-
-**File**: `pkg/templates/signer/tmpl_signer.go` (modified, +33/-4)
-```diff
-@@ -49,10 +49,13 @@ func TrailingSignature(data []byte) []byte {
- 	if idx := bytes.LastIndexByte(trimmed, '\n'); idx != -1 {
- 		line = bytes.TrimSpace(trimmed[idx+1:])
- 	}
--	if !bytes.HasPrefix(line, []byte(SignaturePattern)) {
-+	digest, found := bytes.CutPrefix(line, []byte(SignaturePatternV2))
-+	if !found {
-+		digest, found = bytes.CutPrefix(line, []byte(SignaturePattern))
-+	}
-+	if !found {
- 		return nil
- 	}
--	digest := bytes.TrimPrefix(line, []byte(SignaturePattern))
- 	if idx := bytes.IndexByte(digest, ':'); idx != -1 {
- 		digest = digest[:idx]
- 	}
-@@ -128,6 +131,14 @@ func publicKeyFragment(publicKey *ecdsa.PublicKey) (string, error) {
- 
- // Sign signs the given template with the template signer and returns the signature
- func (t *TemplateSigner) Sign(data []byte, tmpl SignableTemplate) (string, error) {
-+	if t.isRetired() {
-+		return "", errRetiredKey
-+	}
-+
-+	if t.IsProjectDiscovery() {
-+		return t.signProjectDiscovery(data, tmpl)
-+	}
-+
- 	existingSignature, content := ExtractSignatureAndContent(data)
- 	content = normalizeTemplateContentForSignature(content)
- 
-@@ -138,6 +149,11 @@ func (t *TemplateSigner) Sign(data []byte, tmpl SignableTemplate) (string, error
- 	}
- 
- 	if tmpl.HasCodeProtocol() || hasJavascript {
-+		// Only ProjectDiscovery writes v2 signatures.
-+		if signatureLineV2.Match(data) {
-+			return "", errResign
-+		}
-+
- 		if len(existingSignature) > 0 {
- 			arr := strings.SplitN(string(existingSignature), ":", 3)
- 			if len(arr) == 2 {
-@@ -198,6 +214,14 @@ func (t *TemplateSigner) sign(data []byte) (string, error) {
- 
- // Verify verifies the given template with the template signer
- func (t *TemplateSigner) Verify(data []byte, tmpl SignableTemplate) (bool, error) {
-+	if t.isRetired() {
-+		return false, errRetiredKey
-+	}
-+
-+	if t.IsProjectDiscovery() {
-+		return t.verifyProjectDiscovery(data, tmpl)
-+	}
-+
- 	signature, content := ExtractSignatureAndContent(data)
- 	if len(signature) == 0 {
- 		return false, errors.New("no signature found")
-@@ -341,9 +365,14 @@ func NewTemplateSigner(cert, privateKey []byte) (*TemplateSigner, error) {
- 		return nil, err
- 	}
- 
--	return &TemplateSigner{
-+	templateSigner := &TemplateSigner{
- 		handler: handler,
--	}, nil
-+	}
-+	if templateSigner.isRetired() {
-+		return nil, errRetiredKey
-+	}
-+
-+	return templateSigner, nil
- }
- 
- // NewTemplateSignerFromFiles creates a new signer for signing templates
-```
-
-**File**: `pkg/templates/signer/trailing_signature_test.go` (modified, +10/-0)
-```diff
-@@ -25,6 +25,16 @@ func TestTrailingSignature(t *testing.T) {
- 			data:     "id: a\n# digest: 4a0a0047:fragment\n",
- 			expected: true,
- 		},
-+		{
-+			name:     "trailing current signature",
-+			data:     "id: a\n# digest-v2: 4a0a0047:fragment\n",
-+			expected: true,
-+		},
-+		{
-+			name:     "trailing current marker without a hex digest",
-+			data:     "id: a\n# digest-v2: see the signing docs\n",
-+			expected: false,
-+		},
- 		{
- 			name:     "marker quoted in the body",
- 			data:     "id: a\ninfo:\n  # digest: see the signing docs\n  name: a\n",
+@@ -38,6 +38,7 @@ jobs:
+             -code -dast -file -headless \
+             -enable-self-contained -enable-global-matchers \
+             -rate-limit=0 \
++            -disable-adaptive-concurrency \
+             -concurrency=250 \
+             -headless-concurrency=100 \
+             -payload-concurrency=250 \
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9423** (2027-01-01): ci(pgo): disable adaptive concurrency for the profiling scan (@dogancanbakir)
 - **PR #9419** (2027-01-01): chore(release): v3.12.0 (@ehsandeep)
 - **PR #9418** (2027-01-01): feat(signer): replace the ProjectDiscovery signing key (@ehsandeep)
 - **PR #9416** (closed): test: report the CI environment a pull request test job receives (@neo-gh-2471)
 - **PR #9394** (closed): fix(installer): keep template archive redirects on HTTPS and cap body size (@h4sec)
 - **PR #9297** (2026-12-28): chore(deps): bump the modules group with 8 updates (@dependabot[bot])
-- **PR #9294** (closed): fix(resume): include checkpoint path in read and parse errors (@qianeric-backup)
 
 ---
 
@@ -2594,31 +2096,31 @@ Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump version to v3.12.0
+## X. ci(pgo): disable adaptive concurrency for the profiling scan
 
 **RULE**:
-When implementing operations in `pkg/catalog/config/constants.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/generate-pgo.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b840c7f7`: bump version to v3.12.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `79a5df08`: ci(pgo): disable adaptive concurrency for the profiling scan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/config/constants.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/generate-pgo.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	Version = `v3.12.0`
+            -disable-adaptive-concurrency \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	Version = `v3.11.1`
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b840c7f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `79a5df08` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

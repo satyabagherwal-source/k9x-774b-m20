@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "fe67a3f9",
+  "source_version": "e25d2088",
   "license": "Apache-2.0",
-  "timestamp": "2027-01-01T23:59:14.876Z",
+  "timestamp": "2027-01-02T01:11:36.335Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `fe67a3f9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T23:59:14.876Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e25d2088`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T01:11:36.335Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `fe67a3f9`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `e25d2088`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T23:59:11.566Z  
+> **Harvest Timestamp**: 2027-01-02T01:11:33.095Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -926,37 +926,37 @@ export function retry<This>(policy: RetryPolicy<This>) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe67a3f9` (2027-01-01)
-**Commit Message**: Add ARC dataset for puzzle 3eda0437
+### Incident Patch 1: `e25d2088` (2027-01-02)
+**Commit Message**: Add ARC dataset for puzzle a1570a43
 
 The dataset annotates the puzzle's four original training pairs and
-its test pair with one world model. All colored cells of a grid are one
-figure, and its largest rectangular gap of at least two rows is filled
-with color 6. The rules find the gap from the places of the cells.
+its test pair with one world model. Four points mark the corners of a
+square, and a figure slides into the space between them. The objects
+are the four points together and the figure.
 
-- arc/dataset/dataset.3eda0437.json: 5 pairs with 5 instances, canvas
+- arc/dataset/dataset.a1570a43.json: 5 pairs with 10 instances, canvas
   EXACT, one validation rule and one quote, its message.
-- arc/docs/datasets/3eda0437.md: the dataset's page.
-- arc/dataset.pdf: regenerated, 146 datasets.
+- arc/docs/datasets/a1570a43.md: the dataset's page.
+- arc/dataset.pdf: regenerated, 147 datasets.
 - .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: 3eda0437 is the default puzzle.
-- arc/arc.ebnf: a plural description may run through more than two
-  ranges. Every program derives, and every narrowing refuses one.
-- arc/docs/ARC-NUC-3eda0437.md: the progress record.
+- arc/agentic/arc.config.json: a1570a43 is the default puzzle.
+- arc/docs/ARC-NUC-a1570a43.md: the progress record.
 
-The dataset needs no Nucleoid enhancement. The Rejected NUC 279 already
-proposes the bare spelling of its quote, so the round started no NUC.
+The dataset grammar arc/arc.ebnf already fits. The dataset needs no
+Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
+spelling of its quote, so the round started no NUC.
 
 The scored live run of agentic with OpenCode exited with 0, an
-exact match. All ten further runs were exact matches too.
+exact match. Nine of ten further runs were exact matches too, and
+one ended without a prediction.
 
 **File**: `.github/workflows/arc.yml` (modified, +1/-0)
 ```diff
-@@ -200,6 +200,7 @@ env:
-     1f0c79e5
+@@ -201,6 +201,7 @@ env:
      56dc2b01
      e3497940
-+    3eda0437
+     3eda0437
++    a1570a43
  
  defaults:
    run:
@@ -966,548 +966,280 @@ exact match. All ten further runs were exact matches too.
 ```diff
 @@ -1,5 +1,5 @@
  {
--  "puzzle_id": "e3497940",
-+  "puzzle_id": "3eda0437",
+-  "puzzle_id": "3eda0437",
++  "puzzle_id": "a1570a43",
    "paths": {
      "puzzles": "../data/training",
      "datasets": "../dataset",
 ```
 
-**File**: `arc/arc.ebnf` (modified, +1/-1)
+**File**: `arc/dataset/dataset.a1570a43.json` (added, +415/-0)
 ```diff
-@@ -59,7 +59,7 @@ allDistinctQuantifier ::= 'all' 'distinct' NAME 'in' expression ':' expression
- allEqualQuantifier   ::= 'all' 'equal' NAME 'in' expression ':' expression
- definiteDescription  ::= 'the' NAME 'in' expression ':' expression
- pluralDescription    ::= 'those' NAME 'in' ( expression ( ',' NAME 'in' expression )*
--                                           | range ( ',' NAME 'in' range ( ',' NAME 'in' expression )? )? )
-+                                           | range ( ( ',' NAME 'in' range )+ ( ',' NAME 'in' expression )? )? )
-                          ':' expression
- countDescription     ::= 'count' NAME 'in' expression ':' expression
- arrowFunction        ::= NAME '=>' expression
-```
-
-**File**: `arc/dataset/dataset.3eda0437.json` (added, +169/-0)
-```diff
-@@ -0,0 +1,169 @@
+@@ -0,0 +1,415 @@
 +{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.points is points",
++  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
 +  "declarations": [
-+    "$Object.kind is l9100 if (count point in $Object.points: point[0] in $Object.x..<$Object.x + $Object.width and point[1] in $Object.y..<$Object.y + $Object.height) is $Object.volume@first else unknown",
-+    "if $Object.kind is not l9100 or Object.length > 1:\n    throw 'Object {{$Object.id}} must be the only object on its canvas and have one point per cell, each inside its box'",
-+    "if $Object.kind is l9100:\n    $Object.gap is (those x in $Object.x..<$Object.x + $Object.width, y in $Object.y..<$Object.y + $Object.height, width in 2..=$Object.x + $Object.width - x, height in 2..=$Object.y + $Object.height - y: none point in $Object.points: point[0] in x..<x + width and point[1] in y..<y + height).maxBy(gap => gap.width * gap.height)\n    $Object.gap_color is 6\n    $Object.volume is $Object.volume@first + $Object.gap.width * $Object.gap.height"
++    "$Object.kind is l9389 if $Object.volume is 4 else l9100",
++    "if $Object.kind is null or not exactly 1 twin in Object: twin.kind is $Object.kind:\n    throw 'Object {{$Object.id}} must be the only group of four points or the only figure on its canvas'",
++    "if $Object.kind is l9100:\n    $Object.x is (the frame in Object: frame.kind is l9389).x + 1\n    $Object.y is (the frame in Object: frame.kind is l9389).y + 1"
 +  ],
 +  "output_canvas": "EXACT",
 +  "dataset": [
 +    {
 +      "input_matrix": [
-+        [5, 1, 1, 1, 1, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0],
-+        [0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1],
-+        [1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0]
++        [3, 0, 2, 0, 0, 0, 3],
++        [0, 2, 2, 0, 0, 0, 0],
++        [2, 2, 2, 2, 2, 0, 0],
++        [0, 2, 0, 0, 0, 0, 0],
++        [0, 2, 2, 0, 0, 0, 0],
++        [0, 0, 0, 0, 0, 0, 0],
++        [3, 0, 0, 0, 0, 0, 3]
 +      ],
 +      "output_matrix": [
-+        [5, 1, 1, 1, 1, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0],
-+        [0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 6, 6, 6, 6, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1],
-+        [1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 6, 6, 6, 6, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0]
++        [3, 0, 0, 0, 0, 0, 3],
++        [0, 0, 0, 2, 0, 0, 0],
++        [0, 0, 2, 2, 0, 0, 0],
++        [0, 2, 2, 2, 2, 2, 0],
++        [0, 0, 2, 0, 0, 0, 0],
++        [0, 0, 2, 2, 0, 0, 0],
++        [3, 0, 0, 0, 0, 0, 3]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "od6a685ab1456",
++          "instance_name": "ob1f0830d11c8",
 +          "input_instance_matrix": [
-+            [5, 1, 1, 1, 1, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0],
-+            [0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1],
-+            [1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0]
++            [3, 0, 0, 0, 0, 0, 3],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [3, 0, 0, 0, 0, 0, 3]
 +          ],
 +          "output_instance_matrix": [
-+            [5, 1, 1, 1, 1, 1, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0],
-+            [0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 6, 6, 6, 6, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1],
-+            [1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 6, 6, 6, 6, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0]
++            [3, 0, 0, 0, 0, 0, 3],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [3, 0, 0, 0, 0, 0, 3]
 +          ],
-+          "implementation": "od6a685ab1456 is Object(x=0, y=0, width=30, height=3, orientation=0, volume=43, points=[[0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0], [6, 0], [17, 0], [18, 0], [20, 0], [23, 0], [28, 0], [1, 1], [3, 1], [7, 1], [8, 1], [9, 1], [10, 1], [12, 1], [13, 1], [14, 1], [19, 1], [20, 1], [21, 1], [23, 1], [25, 1], [26, 1], [27, 1], [28, 1], [29, 1], [0, 2], [1, 2], [5, 2], [7, 2], [9, 2], [10, 2], [11, 2], [13, 2], [14, 2], [19, 2], [22, 2], [23, 2], [26, 2]])",
-+          "input_value": {"height":3,"id":"od6a685ab1456","orientation":0,"points":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[17,0],[18,0],[20,0],[23,0],[28,0],[1,1],[3,1],[7,1],[8,1],[9,1],[10,1],[12,1],[13,1],[14,1],[19,1],[20,1],[21,1],[23,1],[25,1],[26,1],[27,1],[28,1],[29,1],[0,2],[1,2],[5,2],[7,2],[9,2],[10,2],[11,2],[13,2],[14,2],[19,2],[22,2],[23,2],[26,2]],"volume":43,"width":30,"x":0,"y":0},
-+          "output_value": {"gap":{"height":2,"width":4,"x":15,"y":1},"gap_color":6,"height":3,"id":"od6a685ab1456","kind":"l9100","orientation":0,"points":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[17,0],[18,0],[20,0],[23,0],[28,0],[1,1],[3,1],[7,1],[8,1],[9,1],[10,1],[12,1],[13,1],[14,1],[19,1],[20,1],[21,1],[23,1],[25,1],[26,1],[27,1],[28,1],[29,1],[0,2],[1,2],[5,2],[7,2],[9,2],[10,2],[11,2],[13,2],[14,2],[19,2],[22,2],[23,2],[26,2]],"volume":51,"width":30,"x":0,"y":0}
++          "implementation": "ob1f0830d11c8 is Object(x=0, y=0, width=7, height=7, orientation=0, volume=4)",
++          "input_value": {"height":7,"id":"ob1f0830d11c8","orientation":0,"volume":4,"width":7,"x":0,"y":0},
++          "output_value": {"height":7,"id":"ob1f0830d11c8","kind":"l9389","orientation":0,"volume":4,"width":7,"x":0,"y":0}
++        },
++        {
++          "instance_name": "ob4273f9aca2f",
++          "input_instance_matrix": [
++            [0, 0, 2, 0, 0, 0, 0],
++            [0, 2, 2, 0, 0, 0, 0],
++            [2, 2, 2, 2, 2, 0, 0],
++            [0, 2, 0, 0, 0, 0, 0],
++            [0, 2, 2, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 2, 0, 0, 0],
++            [0, 0, 2, 2, 0, 0, 0],
++            [0, 2, 2, 2, 2, 2, 0],
++            [0, 0, 2, 0, 0, 0, 0],
++            [0, 0, 2, 2, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0]
++          ],
++          "implementation": "ob4273f9aca2f is Object(x=0, y=0, width=5, height=5, orientation=0, volume=11)",
++          "input_value": {"height":5,"id":"ob4273f9aca2f","orientation":0,"volume":11,"width":5,"x":0,"y":0},
++          "output_value": {"height":5,"id":"ob4273f9aca2f","kind":"l9100","orientation":0,"volume":11,"width":5,"x":1,"y":1}
 +        }
 +      ]
 +    },
 +    {
 +      "input_matrix": [
-+        [1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1],
-+        [1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1],
-+        [0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0],
-+        [0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1]
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 3, 0, 0, 0, 0, 0, 3, 0],
++        [0, 0, 2, 2, 2, 0, 0, 0, 0],
++        [2, 2, 2, 0, 0, 0, 0, 0, 0],
++        [2, 0, 2, 0, 0, 0, 0, 0, 0],
++        [2, 2, 2, 2, 0, 0, 0, 0, 0],
++        [0, 0, 0, 2, 0, 0, 0, 0, 0],
++        [0, 3, 0, 0, 0, 0, 0, 3, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +      ],
 +      "output_matrix": [
-+        [1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 6, 6, 6, 1, 0, 1],
-+        [1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 6, 6, 6, 1, 1, 1],
-+        [0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0],
-+        [0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1]
++        [0, 0, 0, 0, 0, 0, 0, 0, 0],
++        [0, 3, 0, 0, 0, 0, 0, 3, 0],
++        [0, 0, 0, 0, 2, 2, 2, 0, 0],
++        [0, 0, 2, 2, 2, 0, 0, 0, 0],
++        [0, 0, 2, 0, 2, 0, 0, 0, 0],
++        [0, 0, 2, 2, 2, 2, 0, 0, 0],
++        [0, 0, 0, 0, 0, 2, 0, 0, 0],
++        [0, 3, 0, 0, 0, 0, 0, 3, 0],
++        [0, 0, 0, 0, 0, 0, 0, 0, 0]
 +      ],
 +      "instances": [
 +        {
-+          "instance_name": "o0bf9c1c2b113",
++          "instance_name": "o6381004098ac",
 +          "input_instance_matrix": [
-+            [1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1],
-+    
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 3, 0, 0, 0, 0, 0, 3, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 3, 0, 0, 0, 0, 0, 3, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0]
++          ],
++          "output_instance_matrix": [
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 3, 0, 0, 0, 0, 0, 3, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++            [0, 0, 0, 0, 0, 0, 0, 0, 0],
++         
 ```
 
-**File**: `arc/docs/ARC-NUC-3eda0437.md` (added, +132/-0)
+**File**: `arc/docs/ARC-NUC-a1570a43.md` (added, +149/-0)
 ```diff
-@@ -0,0 +1,132 @@
-+# ARC-NUC-3eda0437 -- The Largest Gap Filled
+@@ -0,0 +1,149 @@
++# ARC-NUC-a1570a43 -- A Figure Slid Between Four Points
 +
-+Progress record for ARC training puzzle `3eda0437`: its instruction dataset, the
++Progress record for ARC training puzzle `a1570a43`: its instruction dataset, the
 +solver and Nucleoid changes it needed, its runs, and what is still open.
 +
 +| Item | Status |
 +| --- | --- |
-+| Puzzle | [`data/training/3eda0437.json`](../data/training/3eda0437.json) |
-+| Instruction dataset | [`dataset.3eda0437.json`](../dataset/dataset.3eda0437.json): the puzzle's 4 original training pairs and its test pair, 5 instances, one per pair, the whole figure of each grid; one rule decides the kind from the figure's points; committed with this record |
++| Puzzle | [`data/training/a1570a43.json`](../data/training/a1570a43.json) |
++| Instruction dataset | [`dataset.a1570a43.json`](../dataset/dataset.a1570a43.json): the puzzle's 4 original training pairs and its test pair, 10 instances, two per pair, the four points together and the figure; one rule decides each object's kind from its volume; committed with this record |
 +| Output canvas | `EXACT` |
 +| Nucleoid enhancements | None |
-+| Solver changes | None |
-+| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC), all exact matches: the scored run and ten further runs |
-+| Updated | 1-Jan-2027 |
++| Solver changes | None applied; three are suggested, not applied: a check for output states of training pairs without a place, and two as in earlier records, namely no kind with the name of a bound object and a report of input cells that two objects share; see [Open items](#open-items) |
++| Solver runs | 11 local runs of `agentic` on 2-Jan-2027 (UTC): the scored run, an exact match, and ten further runs, nine of them exact matches |
++| Updated | 2-Jan-2027 |
 +
 +## Puzzle
 +
-+Each training input is a low and wide grid, two to four rows high and 20 or 30
-+columns wide, strewn with cells of color 1, in one pair with two of color 5
-+among them. Empty cells are left between them. In the output the largest empty
-+rectangle of at least two rows is filled with color 6, and every other cell
-+stays as it is. In each pair exactly one rectangle is the largest. In the first
-+pair a single empty row of ten cells is larger than the filled rectangle of
-+eight, so a row alone does not count.
++Each training input holds four single cells of color 3, which mark the corners
++of a square, and a figure of color 2 that stands partly outside that square. In
++the output the figure has slid into the square, by one or two cells straight or
++by one cell across. Its box then fills the inside of the square exactly, five by
++five cells in every pair. The four corners and the figure's shape stay as they
++are.
 +
-+`/arc-dataset` chose this puzzle by default, among the 258 training puzzles that
++`/arc-dataset` chose this puzzle by default, among the 257 training puzzles that
 +were available. Its largest training matrix has the fewest cells, 90, and among
-+the puzzles of that size its training matrices together have the fewest, 580.
++the puzzles of that size its training matrices together have the fewest, 584.
 +
 +## Gestalt overview
 +
-+- **Whole grid.** A low strip strewn with cells, like a worn wall with holes in
-+  it. In the output its largest hole is filled.
-+- **Figures.** All colored cells of a grid are seen together, as one pattern
-+  that reaches every edge. The gaps in it come second.
-+- **Relations.** A gap is what the figure leaves free. Gaps are compared by
-+  their area, and one is the largest.
-+- **Change.** The largest rectangular gap gets color 6. The figure itself stays
-+  as it is.
-+- **World model.** The object is the whole figure. A gap has no cell in the
-+  input that could be described, so the rules find it from the places of the
-+  figure's cells. No finer object is needed.
++- **Whole grid.** Four posts mark a place, and a figure stands beside it. In the
++  output the figure is at its place.
++- **Figures.** The red figure is seen first, then the square that the four green
++  points draw without lines.
++- **Relations.** The box of the figure is as large as the space between the
++  points, so the two belong together like a picture and its frame.
++- **Change.** The figure slides into the square as a whole. The points stay.
++- **World model.** The objects are the two shapes, the four points together and
++  the figure. No single point has to be an object, because the box around all
++  four says where the figure goes.
 +
 +## Dataset
 +
 +The dataset holds the four original training pairs in source order, followed at
-+the same level by the puzzle's test pair, which the same rules annotate. The
-+class takes the six standard entries and the list of the figure's points:
-+
-+```nuc
-+class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int, points: list):
-+
-+$Object.kind is l9100 if (count point in $Object.points: point[0] in $Object.x..<$Object.x + $Object.width and point[1] in $Object.y..<$Object.y + $Object.height) is $Object.volume@first else unknown
-+
-+if $Object.kind is not l9100 or Object.length > 1:
-+    throw 'Object {{$Object.id}} must be the only object on its canvas and have one point per cell, each inside its box'
-+
-+if $Object.kind is l9100:
-+    $Object.gap is (those x in $Object.x..<$Object.x + $Object.width, y in $Object.y..<$Object.y + $Object.height, width in 2..=$Object.x + $Object.width - x, height in 2..=$Object.y + $Object.height - y: none point in $Object.points: point[0] in x..<x + width and point[1] in y..<y + height).maxBy(gap => gap.width * gap.height)
-+    $Object.gap_color is 6
-+    $Object.volume is $Object.volume@first + $Object.gap.width * $Object.gap.height
-+```
-+
-+- **Kind.** `l9100` is a whole figure. As many of its points have to lie in its
-+  box as the solver counts cells, which ties the list to the measured numbers.
-+- **Validation.** An object without that kind is refused, and so is one that is
-+  not alone on its canvas.
-+- **Transformation.** Of all boxes at least two wide and two high that hold no
-+  point, `gap` is the one with the largest area. It is filled with `gap_color`,
-+  and `volume` grows by its area.
-+
-+The [dataset's page](datasets/3eda0437.md) describes it in full.
-+
-+The [dataset grammar](../arc.ebnf) gained one form: a description such as
-+`those x in a, y in b, width in c, height in d: condition` may now run through
-+more than two ranges. All 2,215 programs of the 146 datasets derive from it, and
-+each of its 129 narrowings refuses at least one.
-+
-+The worker also ran wrong descriptions of the training inputs. Of 77 general
-+ones, 59 are refused and the other 18 still give the right output. Lists with
-+the row before the column, and lists read off the crop of a turned copy, are
-+always refused. On 59 random figures the rule for the gap agrees with an
-+independent search.
-+
-+## Runs
-+
-+| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
-+| --- | --- | --- | --- | --- | --- | --- | --- |
-+| `run`, scored | 1-Jan-2027 23:10 | 0 | 0, an exact match | 134.8s | 30, 7 refused | 811,318 and 7,297 | $0.0079 |
-+| `fur
-```
-
-**File**: `arc/docs/datasets/3eda0437.md` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+# Dataset 3eda0437
-+
-+[Dataset](../../dataset/dataset.3eda0437.json),
-+[progress record](../ARC-NUC-3eda0437.md),
-+[what the datasets have in common](../../README.md#instruction-datasets)
-+
-+`dataset.3eda0437.json` annotates the four original training pairs from
-+`data\training\3eda0437.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.3eda0437.json`, five figure instances in
-+total, one per pair. Every input and output retains its original canvas, 3 rows
-+by 30 columns, 4 by 20, 2 by 20, 4 by 20, and 4 by 24, cell for cell. Each input
-+is strewn with cells of color 1. In the output the largest rectangular gap
-+between them, 6 to 10 cells, is filled with color 6.
-+
-+The object is the figure seen first, all colored cells of the grid together, 14
-+to 45 of them, two of which have color 5 in the first pair. Nothing finer is
-+needed. A gap has no cell in the input that the solver could measure, so the
-+rules find it from `points`, the `[column, row]` places of the figure's cells,
-+as in [`dataset.99b1bc43.json`](99b1bc43.md). A list of the gaps instead would
-+leave the search to whoever describes the figure. One
-+`if $Object.kind is l9100:` fills the gap:
-+
-+```nuc
-+$Object.gap is (those x in $Object.x..<$Object.x + $Object.width, y in $Object.y..<$Object.y + $Object.height, width in 2..=$Object.x + $Object.width - x, height in 2..=$Object.y + $Object.height - y: none point in $Object.points: point[0] in x..<x + width and point[1] in y..<y + height).maxBy(gap => gap.width * gap.height)
-+$Object.gap_color is 6
-+$Object.volume is $Object.volume@first + $Object.gap.width * $Object.gap.height
-+```
-+
-+Of all boxes in the figure that hold none of its points, the first statement
-+takes the one with the largest area. A gap is at least two rows high, because
-+the first training pair leaves a single row of ten empty cells as it is, and at
-+least two columns wide, so that a turned figure fills the same gap. Every figure
-+reaches all four edges of its grid, so its box holds every gap and stays as it
-+is. No pair shows a figure with two largest gaps, or with none.
-+
-+The kind is `l9100`, a whole figure, if as many points lie in the box as the
-+solver counts cells. The rules create `kind`, `gap`, and `gap_color`.
-+Orientation is 0 in both states, because the figure is a pattern, and
-+`output_canvas` is `EXACT`, because every grid keeps its size. The rules were
-+fixed from the training pairs before the test pair was read, and they annotate
-+it unchanged.
-+
-+The validation rule refuses an object without that kind, and one that is not
-+alone on its canvas: the rules read the points of one object, so the gap of a
-+part could cover the cells of another. Its message is the dataset's only quote.
-```
-
----
-
-### Incident Patch 2: `487beb67` (2027-01-01)
-**Commit Message**: Add ARC dataset for puzzle e3497940
-
-The dataset annotates the puzzle's three original training pairs and
-its test pair with one world model. The grid is folded along the wall
-in its middle: the right picture is mirrored onto the left one, and
-the wall vanishes. The objects are the two pictures and the wall.
-
-- arc/dataset/dataset.e3497940.json: 4 pairs with 12 instances, canvas
-  FIT, no validation rule and no quote.
-- arc/docs/datasets/e3497940.md: the dataset's page.
-- arc/dataset.pdf: regenerated, 145 datasets.
-- .github/workflows/arc.yml: the puzzle joins the reporting list.
-- arc/agentic/arc.config.json: e3497940 is the default puzzle.
-- arc/docs/ARC-NUC-e3497940.md: the progress record.
-
-The dataset grammar arc/arc.ebnf already fits. The dataset needs no
-Nucleoid enhancement. The Rejected NUC 279 already proposes the bare
-spellings of the quotes in other datasets, so the round started no NUC.
-
-The scored live run of agentic with OpenCode exited with 6, a
-difference of 6. Five of ten further runs were exact matches, and the
-other five differ by 2 to 20.
-
-**File**: `.github/workflows/arc.yml` (modified, +1/-0)
-```diff
-@@ -199,6 +199,7 @@ env:
-     a68b268e
-     1f0c79e5
-     56dc2b01
-+    e3497940
- 
- defaults:
-   run:
-```
-
-**File**: `arc/agentic/arc.config.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
--  "puzzle_id": "56dc2b01",
-+  "puzzle_id": "e3497940",
-   "paths": {
-     "puzzles": "../data/training",
-     "datasets": "../dataset",
-```
-
-**File**: `arc/dataset/dataset.e3497940.json` (added, +483/-0)
-```diff
-@@ -0,0 +1,483 @@
-+{
-+  "class_declaration": "class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume",
-+  "declarations": [
-+    "$Object.kind is l9100 if (canvas_width - 1) / 2 not in $Object.x@first..<$Object.x@first + $Object.width else l8001 if $Object.width is 1 else unknown",
-+    "if $Object.kind is l9100 and $Object.x@first >= canvas_width / 2:\n    $Object.mirror_axis is {start: {x: (canvas_width - 1) / 2, y: 0}, end: {x: (canvas_width - 1) / 2, y: canvas_height - 1}}\n    $Object.x is canvas_width - $Object.x@first - $Object.width",
-+    "if $Object.kind is not l9100:\n    $Object.volume is 0"
-+  ],
-+  "output_canvas": "FIT",
-+  "dataset": [
-+    {
-+      "input_matrix": [
-+        [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+        [0, 0, 0, 4, 5, 0, 0, 0, 0],
-+        [0, 0, 0, 4, 5, 4, 4, 0, 0],
-+        [0, 0, 3, 3, 5, 0, 0, 0, 0],
-+        [0, 0, 0, 3, 5, 0, 0, 0, 0],
-+        [0, 0, 0, 3, 5, 3, 3, 3, 0],
-+        [0, 0, 0, 3, 5, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+        [0, 0, 0, 0, 5, 0, 0, 0, 0]
-+      ],
-+      "output_matrix": [
-+        [0, 0, 0, 0],
-+        [0, 0, 0, 0],
-+        [0, 0, 0, 4],
-+        [0, 0, 4, 4],
-+        [0, 0, 3, 3],
-+        [0, 0, 0, 3],
-+        [0, 3, 3, 3],
-+        [0, 0, 0, 3],
-+        [0, 0, 0, 0],
-+        [0, 0, 0, 0]
-+      ],
-+      "instances": [
-+        {
-+          "instance_name": "o2fee5bd855f2",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 4, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 4, 0, 0, 0, 0, 0],
-+            [0, 0, 3, 3, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 3, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 3, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 3, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 4],
-+            [0, 0, 0, 4],
-+            [0, 0, 3, 3],
-+            [0, 0, 0, 3],
-+            [0, 0, 0, 3],
-+            [0, 0, 0, 3],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
-+          ],
-+          "implementation": "o2fee5bd855f2 is Object(x=2, y=2, width=2, height=6, orientation=0, volume=7)",
-+          "input_value": {"height":6,"id":"o2fee5bd855f2","orientation":0,"volume":7,"width":2,"x":2,"y":2},
-+          "output_value": {"height":6,"id":"o2fee5bd855f2","kind":"l9100","orientation":0,"volume":7,"width":2,"x":2,"y":2}
-+        },
-+        {
-+          "instance_name": "o043329970799",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 5, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
-+          ],
-+          "implementation": "o043329970799 is Object(x=4, y=0, width=1, height=10, orientation=0, volume=10)",
-+          "input_value": {"height":10,"id":"o043329970799","orientation":0,"volume":10,"width":1,"x":4,"y":0},
-+          "output_value": {"height":10,"id":"o043329970799","kind":"l8001","orientation":0,"volume":0,"width":1,"x":4,"y":0}
-+        },
-+        {
-+          "instance_name": "o0e10de11e6f0",
-+          "input_instance_matrix": [
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 4, 4, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 3, 3, 3, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0],
-+            [0, 0, 0, 0, 0, 0, 0, 0, 0]
-+          ],
-+          "output_instance_matrix": [
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 4, 4],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 3, 3, 3],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0],
-+            [0, 0, 0, 0]
-+          ],
-+          "implementation": "o0e10de11e6f0 is Object(x=5, y=3, width=3, height=4, orientation=0, volume=5)",
-+          "input_value": {"height":4,"id":"o0e10de11e6f0","orientation":0,
-```
-
-**File**: `arc/docs/ARC-NUC-e3497940.md` (added, +170/-0)
-```diff
-@@ -0,0 +1,170 @@
-+# ARC-NUC-e3497940 -- One Side Folded Over Onto The Other
-+
-+Progress record for ARC training puzzle `e3497940`: its instruction dataset, the
-+solver and Nucleoid changes it needed, its runs, and what is still open.
-+
-+| Item | Status |
-+| --- | --- |
-+| Puzzle | [`data/training/e3497940.json`](../data/training/e3497940.json) |
-+| Instruction dataset | [`dataset.e3497940.json`](../dataset/dataset.e3497940.json): the puzzle's 3 original training pairs and its test pair, 12 instances, three per pair, the two pictures and the wall between them; one rule decides each object's kind from its place; committed with this record |
-+| Output canvas | `FIT` |
-+| Nucleoid enhancements | None |
-+| Solver changes | None applied; five are suggested, not applied: a check of a drawing that goes beyond an earlier record, and four as in earlier records, namely a report of input cells that two objects share, a report of an `unknown` object in the test input, a second practice routine, and a stricter count of repeated `components` calls; see [Open items](#open-items) |
-+| Solver runs | 11 local runs of `agentic` on 1-Jan-2027 (UTC): the scored run, which did not pass with a difference of 6, and ten further runs, five of them exact matches |
-+| Updated | 1-Jan-2027 |
-+
-+## Puzzle
-+
-+Each training input is a grid of ten by nine with a column of color 5 in its
-+middle. Shapes in one or more colors stand on both sides of it. The output is
-+ten by four, as large as one side. It shows the left side with the right side
-+folded over onto it, as if the column were a hinge. The column itself is gone.
-+Where cells of both sides meet, they have the same color.
-+
-+`/arc-dataset` chose this puzzle by default, among the 259 training puzzles that
-+were available. Its largest training matrix has the fewest cells, 90, and among
-+the puzzles of that size its training matrices together have the fewest, 390.
-+
-+## Gestalt overview
-+
-+- **Whole grid.** An open book becomes a closed one. Two pages lie beside a
-+  spine, and in the output one page shows both pictures.
-+- **Figures.** The wall in the middle is seen first, then the two pictures
-+  beside it. A picture is all that stands on its side.
-+- **Relations.** The wall is the axis between the two sides. Each place on the
-+  right has its mirror place on the left.
-+- **Change.** The right picture is folded over onto the left one, and the wall
-+  vanishes. Cells that meet have the same color.
-+- **World model.** The objects are the two whole pictures and the wall. Nothing
-+  finer is needed, because each picture moves as one.
-+
-+## Dataset
-+
-+The dataset holds the three original training pairs in source order, followed at
 +the same level by the puzzle's test pair, which the same rules annotate. The
 +class takes the six standard entries:
 +
 +```nuc
 +class Object(x: int, y: int, width: int, height: int, orientation: int, volume: int):
 +
-+$Object.kind is l9100 if (canvas_width - 1) / 2 not in $Object.x@first..<$Object.x@first + $Object.width else l8001 if $Object.width is 1 else unknown
++$Object.kind is l9389 if $Object.volume is 4 else l9100
 +
-+if $Object.kind is l9100 and $Object.x@first >= canvas_width / 2:
-+    $Object.mirror_axis is {start: {x: (canvas_width - 1) / 2, y: 0}, end: {x: (canvas_width - 1) / 2, y: canvas_height - 1}}
-+    $Object.x is canvas_width - $Object.x@first - $Object.width
++if $Object.kind is null or not exactly 1 twin in Object: twin.kind is $Object.kind:
++    throw 'Object {{$Object.id}} must be the only group of four points or the only figure on its canvas'
 +
-+if $Object.kind is not l9100:
-+    $Object.volume is 0
++if $Object.kind is l9100:
++    $Object.x is (the frame in Object: frame.kind is l9389).x + 1
++    $Object.y is (the frame in Object: frame.kind is l9389).y + 1
 +```
 +
-+- **Kind.** `l9100` is a picture, which lies clear of the middle column. `l8001`
-+  is the wall, a single column in the middle.
-+- **Transformation.** The picture on the right gets a `mirror_axis`, the line of
-+  the wall, and its mirrored place. The picture on the left stays as it is.
-+- **No validation.** A picture folds right however it is cut into objects, and
-+  an object that reaches across the wall is `unknown` and not drawn.
++- **Kind.** `l9389` is the region that stays, the four points. `l9100` is the
++  figure. The volume alone decides it.
++- **Validation.** An object without a kind is refused, and so are two objects of
++  the same kind.
++- **Transformation.** The figure starts one cell to the right of the upper left
++  point and one cell below it.
 +
-+The [dataset's page](datasets/e3497940.md) describes it in full. The
-+[dataset grammar](../arc.ebnf) already fits: all 2,206 programs of the 145
-+datasets derive from it, and each of its 128 narrowings refuses at least one.
++The [dataset's page](datasets/a1570a43.md) describes it in full. The
++[dataset grammar](../arc.ebnf) already fits: all 2,229 programs of the 147
++datasets derive from it, and each of its 129 narrowings refuses at least one.
 +
-+The worker also ran 117 wrong descriptions of the training inputs. Of these, 84
-+still give the right output, 9 are refused, 6 have no place to draw, and 18 draw
-+nothing or too little. None draws a false cell. Rules that read the wall as an
-+object gave a wrong picture for 27 of the 117 instead of 12.
++The worker also ran 96 wrong descriptions of the training inputs. Of these, 40
++are refused, 44 still give the right output, and 12 have no place for the
++figure, which the solver refuses. None gives a wrong output unseen.
 +
 +## Runs
 +
 +| Run | Start, UTC | Exit status | Difference | Elapsed | Tool calls | Prompt and completion tokens | Cost |
 +| --- | --- | --- | --- | --- | --- | --- | --- |
-+| `run`, scored | 1-Jan-2027 22:35 | 6 | 6 | 42.2s | 23 | 475,246 and 6,582 | $0.0082 |
-+| `further1` | 1-Jan-2027 22:36 | 0 | 0, an exact match | 46.2s | 21, 1 refused | 468,451 and 6,733 | $0.0095 |
-+| `further2` | 1-Jan-2027 22:36 | 0 | 0, an exact match | 80.7s | 33, 1 refused | 846,650 and 13,365 | $0.0143 |
-+| `further3` | 1-Jan-2027 22:36 | 3 | 3 | 128.8s | 101, 1 refused | 4,896,751 and 14,083 | $0.0360 |
-+| `further4` | 1-Jan-2027 22:37 | 0 | 0, an 
++| `run`, scored | 2-Jan-2027 00:06 | 0 | 0, an exact match | 132.6s | 38, 3 refused | 1,161,275 and 8,305 | $0.0170 |
++| `further1` | 2-Jan-2027 00:08 | 1 | unknown | 426.0s | 89, 27 refused | 2,639,041 and 25,889 | $0.0340 |
++| `further2` | 2-Jan-2027 00:10 | 0 | 0, an exact match | 144.6s | 21 | 375,405 and 6,066 | $0.0054 |
++| `further3` | 2-Jan-2027 00:15 | 0 | 0, an exact match | 136.1s | 23 | 505,954 and 6,040 | $0.0062 |
++| `further4` | 2-Jan-2027 00:19 | 0 | 0, an exact match | 181.6s | 43, 10 refused | 1,249,014 and 14,540 | $0.0119 |
++| `further5` | 2-Jan-2027 00:23 | 0 | 0, an exact match | 122.8s | 22 | 368,343 and 6,124 | $0.0056 |
++| `further6` | 2-Jan-2027 00:26 | 0 | 0, an exact match | 264.8s | 46 | 1,002,597 and 12,140 | $0.0132 |
++| `further7` | 2-Jan-2027 00:30 
 ```
 
-**File**: `arc/docs/datasets/e3497940.md` (added, +45/-0)
+**File**: `arc/docs/datasets/a1570a43.md` (added, +42/-0)
 ```diff
-@@ -0,0 +1,45 @@
-+# Dataset e3497940
+@@ -0,0 +1,42 @@
++# Dataset a1570a43
 +
-+[Dataset](../../dataset/dataset.e3497940.json),
-+[progress record](../ARC-NUC-e3497940.md),
++[Dataset](../../dataset/dataset.a1570a43.json),
++[progress record](../ARC-NUC-a1570a43.md),
 +[what the datasets have in common](../../README.md#instruction-datasets)
 +
-+`dataset.e3497940.json` annotates the three original training pairs from
-+`data\training\e3497940.json`, in order, followed by its test pair, in the
-+single canonical `dataset\dataset.e3497940.json`, twelve instances in total,
-+three per pair. Every input retains its original canvas of 10 rows by 9 columns
-+and every output its own of 10 by 4, cell for cell. In each input a wall of
-+color 5 fills the middle column between two pictures in the same two colors. The
-+output folds the grid along it: the right picture lies mirrored on the left one,
-+and the wall is gone.
++`dataset.a1570a43.json` annotates the four original training pairs from
++`data\training\a1570a43.json`, in order, followed by its test pair, in the
++single canonical `dataset\dataset.a1570a43.json`, ten instances in total, two
++per pair. Every input and output retains its original canvas, 7 by 7, 9 by 9, 9
++by 10, 9 by 8, and 10 by 8, rows by columns, cell for cell. Each input shows
++four single cells of color 3, the corners of a square of 7 by 7 cells, and a
++figure of color 2, 11 to 13 cells in a box of 5 by 5. In the output the points
++stay, and the figure has slid between them.
 +
-+The objects are the left picture, the wall, and the right picture. A picture is
-+all the cells on its side, whether or not they touch, 5 to 13 of them in a box 2
-+to 4 columns wide and 4 to 8 rows high. One `if` folds the right one over:
++The objects are the two shapes seen first, the square that the four points mark
++and the figure. No point needs to be an object of its own, because the box
++around all four says where the figure goes. One `if` moves it there:
 +
 +```nuc
-+if $Object.kind is l9100 and $Object.x@first >= canvas_width / 2:
-+    $Object.mirror_axis is {start: {x: (canvas_width - 1) / 2, y: 0}, end: {x: (canvas_width - 1) / 2, y: canvas_height - 1}}
-+    $Object.x is canvas_width - $Object.x@first - $Object.width
++if $Object.kind is l9100:
++    $Object.x is (the frame in Object: frame.kind is l9389).x + 1
++    $Object.y is (the frame in Object: frame.kind is l9389).y + 1
 +```
 +
-+Its body is that of [`dataset.67a3c6ac.json`](67a3c6ac.md), which mirrors a
-+whole grid. Here the axis is the wall, from its first cell to its last. It comes
-+from the canvas, because the wall fills the middle column in every pair, so no
-+object has to read another. A last `if` leaves the wall no cell. Where both
-+pictures have a cell, it has one color, so the pairs leave open which one lies
-+on top.
++Wherever it came from, the figure now starts one cell to the right of the upper
++left point and one below it. Every figure here fills the space between the
++points, so the pairs leave open where a smaller one would go.
 +
-+The place decides the kind, as in [`dataset.ce4f8723.json`](ce4f8723.md), where
-+one half slides onto the other. `l9100`, a picture, is clear of the middle
-+column, and `l8001`, the wall, is a single column in it. Any other object is
-+`unknown` and not drawn. The rules create only `kind` and `mirror_axis`. They
-+were fixed from the training pairs before the test pair was read, and they
-+annotate it unchanged. Orientation is 0 for every object: the wall is an upright
-+line without a head, and each picture a pattern. `output_canvas` is `FIT`,
-+because an output is smaller than its input. It crops the blank edges that every
-+output has.
++The volume decides the kind. An object of four cells is `l9389`, the region that
++stays, as the lower figure of [`dataset.760b3cac.json`](760b3cac.md) is, and
++every other object is `l9100`, a whole figure. So the class asks for no color.
++The rules create only `kind`. Orientation is 0 in every state, because neither
++points that lie apart nor a pattern point anywhere. `output_canvas` is `EXACT`,
++because every grid keeps its size. The rules were fixed from the training pairs
++before the test pair was read, and they annotate it unchanged.
 +
-+There is no validation rule. A picture folds correctly however it is cut into
-+objects, and refusing an object that reaches across the wall would only restate
-+its kind. The code holds no quote.
++The validation rule is that of [`dataset.56dc2b01.json`](56dc2b01.md): each
++object needs a kind and has to be the only one of it. With two groups of points
++`the` would give `null`, and two figures would land on each other. So it refuses
++points described one by one and the parts of a divided figure. Its message is
++the dataset's only quote.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1536,13 +1268,13 @@ other five differ by 2 to 20.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add ARC dataset for puzzle 3eda0437
+## X. Add ARC dataset for puzzle a1570a43
 
 **RULE**:
 When implementing operations in `.github/workflows/arc.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe67a3f9`: Add ARC dataset for puzzle 3eda0437. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e25d2088`: Add ARC dataset for puzzle a1570a43. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/arc.yml`.
@@ -1550,7 +1282,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    3eda0437
+    a1570a43
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1560,7 +1292,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe67a3f9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e25d2088` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

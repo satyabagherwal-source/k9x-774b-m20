@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T00:52:52.174Z",
-  "total_cycles_completed": 22018,
-  "total_learnings_persisted": 22018,
-  "total_rules_promoted": 18418,
+  "last_updated": "2027-01-02T01:11:35.791Z",
+  "total_cycles_completed": 22021,
+  "total_learnings_persisted": 22021,
+  "total_rules_promoted": 18420,
   "history": [
-    {
-      "timestamp": "2027-01-01T04:27:09.095Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T04:41:28.783Z",
-      "repository": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
-      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-5-27b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T04:41:32.014Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T04:41:37.274Z",
       "repository": "thaw-app/Thaw",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T00:52:52.174Z",
       "repository": "ekzhang/bore",
       "learningId": "learn-github-ekzhang-bore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T01:11:17.700Z",
+      "repository": "Nanbeige/Nanbeige4.3-3B",
+      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T01:11:30.015Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T01:11:35.791Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

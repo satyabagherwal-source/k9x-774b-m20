@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T00:53:10.373Z",
+  "last_updated": "2027-01-02T01:11:50.138Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -88,7 +88,7 @@
       "staged_for_review": 0
     },
     "projectdiscovery-nuclei-learnings.md": {
-      "processed_at": "2027-01-01T16:44:57.796Z",
+      "processed_at": "2027-01-02T01:11:42.757Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2027-01-01T22:49:09.261Z",
+      "processed_at": "2027-01-02T01:11:45.390Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4673,7 +4673,7 @@
       "staged_for_review": 0
     },
     "hf-nanbeige-nanbeige4.3-3b-learnings.md": {
-      "processed_at": "2026-12-18T16:17:45.980Z",
+      "processed_at": "2027-01-02T01:11:41.400Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5613,7 +5613,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15426,
+  "total_dossiers_evaluated": 15429,
   "total_canonical_promoted": 1337,
-  "total_staged_for_review": 11405
+  "total_staged_for_review": 11407
 }

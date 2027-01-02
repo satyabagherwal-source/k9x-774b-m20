@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-O0LR",
-    "timestamp": "2026-12-30T22:33:02.223Z",
-    "repository": "authzed/spicedb",
-    "learningId": "learn-github-authzed-spicedb",
-    "contentHash": "95dc1ed1efa853cc13129155b9d5d2ecd95ea7b440151b19cd6cdf97415f3322",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-O4FH",
-    "timestamp": "2026-12-30T22:33:07.181Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "ddd7639d3382def9e8a75f7840f0965700bbdb36f5917831251cbc35c525135b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-O60O",
-    "timestamp": "2026-12-30T22:33:09.240Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "3d9e5f358fe6559d1798d92971c939b7292491c3287821acbe37a738afbc480f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-6FAT",
     "timestamp": "2026-12-30T22:47:21.077Z",
     "repository": "LiquidAI/d1-2B",
@@ -7490,6 +7445,51 @@
     "repository": "ekzhang/bore",
     "learningId": "learn-github-ekzhang-bore",
     "contentHash": "c10e9aa7d47e51b37db87d985d9d423b0b371d3c4397065cb78059b5a4cfb967",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-78OI",
+    "timestamp": "2027-01-02T01:11:17.682Z",
+    "repository": "Nanbeige/Nanbeige4.3-3B",
+    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
+    "contentHash": "5252e359b23b4d0bb53485305c12ce7b3981f67b7da2b8a9c6eaa1cb7a95324b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-7I6L",
+    "timestamp": "2027-01-02T01:11:29.997Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "7e01d72061889623e5399a6fa6223f34f8958554b828fc4c44ce85b692926e4f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-7MN1",
+    "timestamp": "2027-01-02T01:11:35.773Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "d48559fdccf326fe5d262b613a4898f9966ea0fde53d7118abdd0cc3c353b799",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
