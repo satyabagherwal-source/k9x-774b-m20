@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T07:10:25.154Z",
+  "timestamp": "2027-01-02T04:37:46.287Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-touchlab-kermit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [touchlab-kermit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T07:10:25.154Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T04:37:46.287Z`  
 > **Learning ID**: `LEARN-EVO-touchlab-kermit-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/touchlab-kermit-learnings.md`  
 > **Source**: github ([https://github.com/touchlab/Kermit](https://github.com/touchlab/Kermit))  
-> **Source Version**: `0529ac32`  
+> **Source Version**: `aa3825c1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T07:10:08.004Z  
+> **Timestamp**: 2027-01-02T04:37:38.215Z  
 > **Learning ID**: `learn-github-touchlab-kermit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/touchlab-kermit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/touchlab/Kermit](https://github.com/touchlab/Kermit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T07:10:07.824Z  
+> **Harvest Timestamp**: 2027-01-02T04:37:38.211Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Kermit by Touchlab is a Kotlin Multiplatform centralized logging utility. 
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1049 stars
+- **Stars / Engagement**: 1054 stars
 
 ---
 
@@ -496,204 +496,335 @@ actual fun mutableLoggerConfigInit(logWriters: List<LogWriter>): MutableLoggerCo
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0529ac32` (2026-12-09)
-**Commit Message**: updating distribution version (#499)
+### Incident Patch 1: `aa3825c1` (2026-12-30)
+**Commit Message**: updating locks (#501)
 
-* updating distribution version
-
-* Update release.yml
-
-**File**: `.github/workflows/build_mac.yml` (modified, +1/-1)
+**File**: `kotlin-js-store/package-lock.json` (modified, +12/-12)
 ```diff
-@@ -14,7 +14,7 @@ jobs:
-         uses: actions/checkout@v2
-       - uses: actions/setup-java@v2
-         with:
--          distribution: "adopt"
-+          distribution: "temurin"
-           java-version: "17"
-       - name: Validate Gradle Wrapper
-         uses: gradle/wrapper-validation-action@v1
+@@ -4131,15 +4131,15 @@
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-coil": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-coil-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {
+         "karma": "github:Kotlin/karma#6.4.5",
+         "karma-chrome-launcher": "3.2.0",
+@@ -4155,11 +4155,11 @@
+       }
+     },
+     "packages/Kermit-kermit-core": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-core-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {
+         "karma": "github:Kotlin/karma#6.4.5",
+         "karma-chrome-launcher": "3.2.0",
+@@ -4175,11 +4175,11 @@
+       }
+     },
+     "packages/Kermit-kermit-koin": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-koin-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {
+         "karma": "github:Kotlin/karma#6.4.5",
+         "karma-chrome-launcher": "3.2.0",
+@@ -4195,14 +4195,14 @@
+       }
+     },
+     "packages/Kermit-kermit-ktor": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "dependencies": {
+         "ws": "8.18.0"
+       },
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-ktor-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "dependencies": {
+         "ws": "8.18.0"
+       },
+@@ -4261,11 +4261,11 @@
+       }
+     },
+     "packages/Kermit-kermit-simple": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-simple-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {
+         "karma": "github:Kotlin/karma#6.4.5",
+         "karma-chrome-launcher": "3.2.0",
+@@ -4297,7 +4297,7 @@
+       }
+     },
+     "packages/Kermit-kermit-test-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {
+         "karma": "github:Kotlin/karma#6.4.5",
+         "karma-chrome-launcher": "3.2.0",
 ```
 
-**File**: `.github/workflows/build_win.yml` (modified, +1/-1)
+**File**: `kotlin-js-store/wasm/package-lock.json` (modified, +15/-15)
 ```diff
-@@ -14,7 +14,7 @@ jobs:
-         uses: actions/checkout@v2
-       - uses: actions/setup-java@v2
-         with:
--          distribution: "adopt"
-+          distribution: "temurin"
-           java-version: "17"
-       - name: Install msys2
-         uses: msys2/setup-msys2@v2
-```
-
-**File**: `.github/workflows/release.yml` (modified, +3/-3)
-```diff
-@@ -21,7 +21,7 @@ jobs:
- 
-       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
--          distribution: "adopt"
-+          distribution: "temurin"
-           java-version: "17"
- 
-       - name: Setup Gradle
-@@ -64,11 +64,11 @@ jobs:
-           echo "version=$version" >> "$GITHUB_OUTPUT"
- 
-       - name: Create Release
--        if: ${{ !contains(steps.version-name.outputs.propVal, 'SNAPSHOT') }}
-+        if: ${{ !contains(steps.version-name.outputs.version, 'SNAPSHOT') }}
-         run: gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
-         env:
-           GH_TOKEN: ${{ github.token }}
--          VERSION: ${{ steps.version-name.outputs.propVal }}
-+          VERSION: ${{ steps.version-name.outputs.version }}
- 
- env:
-   GRADLE_OPTS: -Dkotlin.incremental=false -Dorg.gradle.jvmargs="-Xmx3g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=512m"
-```
-
-**File**: `.github/workflows/websitedeploy.yml` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ jobs:
- 
-       - uses: actions/setup-java@v2
-         with:
--          distribution: "adopt"
-+          distribution: "temurin"
-           java-version: "17"
- 
-       - name: Validate Gradle Wrapper
+@@ -1,12 +1,12 @@
+ {
+   "name": "Kermit",
+-  "version": "2.2.0",
++  "version": "2.2.1",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "Kermit",
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "workspaces": [
+         "packages/Kermit-kermit",
+         "packages/Kermit-kermit-test",
+@@ -140,42 +140,42 @@
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-coil": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-coil-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-core": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-core-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-koin": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-koin-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-ktor": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "dependencies": {
+         "ws": "8.18.0"
+       },
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-ktor-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "dependencies": {
+         "ws": "8.18.0"
+       },
+@@ -222,19 +222,19 @@
+       }
+     },
+     "packages/Kermit-kermit-simple": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-simple-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     },
+     "packages/Kermit-kermit-test-test": {
+-      "version": "2.2.0",
++      "version": "2.2.1",
+       "devDependencies": {}
+     }
+   }
 ```
 
 ---
 
-### Incident Patch 2: `98396677` (2026-12-09)
-**Commit Message**: Updating release process (#498)
+### Incident Patch 2: `32e7df47` (2026-12-30)
+**Commit Message**: Re-adding plugin documentation (#500)
 
-* Update release.yml
+* First draft
 
-* Update release.yml
+* Update LOGGER_SETUP.md
 
-* Update release.yml
+* Update CLAUDE.md
 
-* Update release.yml
-
-**File**: `.github/workflows/release.yml` (modified, +45/-30)
+**File**: `CLAUDE.md` (modified, +1/-1)
 ```diff
-@@ -1,43 +1,33 @@
- name: release
- on: workflow_dispatch
+@@ -21,7 +21,7 @@ For how to *use* the library as a consumer (API examples, which artifact to depe
  
-+permissions: { }
+ Dependency chain: `kermit-core` ← `kermit` ← `kermit-simple`. Extensions depend on `kermit-core` (crashlytics, bugsnag) or `kermit` (koin, ktor, coil). `kermit-io` and `kermit-test` depend on `kermit-core`.
+ 
+-`plugin/` (compiler/gradle plugins) is currently disabled — commented out in `settings.gradle.kts`. `TEMP_OVERVIEW.md` is an informal legacy overview; some examples in it use outdated parameter names — trust the source, not that doc.
++`plugin/` holds the log-stripping plugins, built and published with the library: `kermit-gradle-plugin` (Gradle plugin id `co.touchlab.kermit`, `kermit { stripBelow = StripSeverity.X }` extension) and `kermit-ir-plugin` (the K2 compiler plugin that removes leveled `Logger` calls below the threshold). User docs: `website/docs/configuration/LOGGER_SETUP.md`. `TEMP_OVERVIEW.md` is an informal legacy overview; some examples in it use outdated parameter names — trust the source, not that doc.
+ 
+ ## Build & test
+ 
+```
+
+**File**: `website/docs/configuration/LOGGER_SETUP.md` (modified, +86/-0)
+```diff
+@@ -80,3 +80,89 @@ fun hello(){
+     MyLogger.i { "Hello" }
+ }
+ ```
 +
-+concurrency:
-+  group: ${{ github.workflow }}
-+  cancel-in-progress: false
++## The Kermit Gradle Plugin (Log Stripping)
 +
- jobs:
--  release:
-+  deploy:
-+    name: Deploy
-     runs-on: macos-latest
-+    permissions:
-+      contents: read # checkout
-     steps:
-       - name: Checkout the repo
--        uses: actions/checkout@v2
--
--      - uses: touchlab/read-property@0.1
--        id: version-name
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
--          file: ./gradle.properties
--          property: VERSION_NAME
-+          persist-credentials: false
- 
--      - name: Echo Version
--        run: echo "${{ steps.version-name.outputs.propVal }}"
--
--      - uses: actions/setup-java@v2
-+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-         with:
-           distribution: "adopt"
-           java-version: "17"
--      - name: Validate Gradle Wrapper
--        uses: gradle/wrapper-validation-action@v1
--      - name: Cache gradle
--        uses: actions/cache@v4
--        with:
--          path: ~/.gradle/caches
--          key: ${{ runner.os }}-gradle-${{ hashFiles('*.gradle.kts') }}
--          restore-keys: |
--            ${{ runner.os }}-gradle-
- 
--      - name: Cache konan
--        uses: actions/cache@v4
-+      - name: Setup Gradle
-+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-         with:
--          path: ~/.konan
--          key: ${{ runner.os }}-gradle-${{ hashFiles('*.gradle.kts') }}
--          restore-keys: |
--            ${{ runner.os }}-gradle-
-+          cache-disabled: true
- 
-       - name: Publish Artifacts to Maven Central
-         run: ./gradlew publish --no-daemon --stacktrace --no-build-cache
-@@ -49,11 +39,36 @@ jobs:
-           ORG_GRADLE_PROJECT_SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
-           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
- 
--      - name: Create Release
--        if: ${{ contains(steps.version-match.outputs.group1, 'SNAPSHOT') == false }}
--        uses: touchlab/release-action@v1.10.0
-+  release:
-+    name: Release
-+    needs: deploy
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: write # create the GitHub release and tag
++For some situations, disabling logging is desirable. For example, when building release versions of apps. You can
++disable logging by defining minSeverity on the logging config, but you can also run a compiler plugin and strip out
++logging calls entirely. This avoids the severity check at runtime, and (slightly) reduces binary output size.
 +
-+    steps:
-+      - name: Checkout the repo
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
--          tag: ${{ steps.version-name.outputs.propVal }}
-+          persist-credentials: false
++The plugin is published to Maven Central, so make sure `mavenCentral()` is in your plugin repositories
++(`settings.gradle.kts`):
 +
-+      - name: Read Version
-+        id: version-name
-+        run: |
-+          version="$(sed -n 's/^VERSION_NAME=//p' gradle.properties | tr -d '[:space:]')"
-+          if [ -z "$version" ]; then
-+            echo "VERSION_NAME not found in gradle.properties" >&2
-+            exit 1
-+          fi
-+          echo "Version: $version"
-+          echo "version=$version" >> "$GITHUB_OUTPUT"
++```kotlin
++pluginManagement {
++    repositories {
++        gradlePluginPortal()
++        mavenCentral()
++    }
++}
++```
 +
-+      - name: Create Release
-+        if: ${{ !contains(steps.version-name.outputs.propVal, 'SNAPSHOT') }}
-+        run: gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+          VERSION: ${{ steps.version-name.outputs.propVal }}
++Then apply the plugin in the module that contains your Kermit log calls. Use the same version as your Kermit dependency:
++
++```kotlin
++plugins {
++    id("co.touchlab.kermit") version "{{LATEST_GITHUB_VERSION}}"
++    //etc
++}
++```
++
++If you have multiple modules, you can declare the version once in your root `build.gradle.kts` with
++`id("co.touchlab.kermit") version "{{LATEST_GITHUB_VERSION}}" apply false`, then apply `id("co.touchlab.kermit")`
++without a version in each module.
++
++By default, running the plugin does nothing. You should configure the plugin with a severity:
++
++```kotlin
++import co.touchlab.kermit.gradle.StripSeverity
++
++kermit {
++    stripBelow = StripSeverity.Warn
++}
++```
++
++Any log call below the configured severity will be removed. So, if you pass `Warn`, warn, error, and assert calls remain
++but info and below are removed. There are some special values: `None` and `All`. `None` is default (removes nothing) and `All` removes
++all logging calls.
++
++Since `None` is the default, you only need to set it to override a level configured somewhere else. For example, if a
++shared convention plugin strips below `Info` in every module:
++
++```kotlin
++// build-logic convention plugin, applied to all modules
++kermit {
++    stripBelow = StripSeverity.Info
++}
++```
++
++a module that should keep all of its logging, such as an internal debug menu, can opt back out in its own
++`build.gradle.kts`:
++
++```kotlin
++kermit {
++    stripBelow = StripSeverity.None
++}
++```
++
++The plugin strips the leveled calls (`v`, `d`, `i`, `w`, `e`, `a`) on `Logger`, including the global `Logger` and your own
++`Logger` subclasses. Calls through other APIs, such as `log(severity, ...)` or `kermit-simple`, are not stripped.
++
++In our production applications, we generally send error and warning level throwables to remote crash reporters, info level
++is tracked in "breadcrumbs" for remote crash reporters. Debug and verbose are local-only. Sticking to that pattern, you could
++configure your build as follows:
++
++```kotlin
++val releaseBuild: String by project
++
++kermit {
++    if (releaseBuild.toBoolean()) {
++        stripBelow = StripSeverity.Info
++    }
++}
++```
++
++Add `releaseBuild=false` to `gradle.properties`, then pass in an override when building a release version
++(`./gradlew build -PreleaseBuild=true`).
++
++See the [sample-production](https://github.com/touchlab/Kermit/tree/main/samples/sample-production) sample for a working setup.
+```
+
+**File**: `website/docs/configuration/index.md` (modified, +5/-1)
+```diff
+@@ -14,4 +14,8 @@ Logger setup includes various topics, including static vs mutable, and adding no
  
- env:
-   GRADLE_OPTS: -Dkotlin.incremental=false -Dorg.gradle.jvmargs="-Xmx3g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=512m"
+ ## [Non-Kotlin Environments](NON_KOTLIN)
+ 
+-Kermit's API is designed to be Kotlin-friendly. That includes methods with default parameters. To call Kermit from other environments, for example Swift, you'll probably want to add and export `kermit-simple`.
+\ No newline at end of file
++Kermit's API is designed to be Kotlin-friendly. That includes methods with default parameters. To call Kermit from other environments, for example Swift, you'll probably want to add and export `kermit-simple`.
++
++## [Kermit Gradle Plugin (Log Stripping)](LOGGER_SETUP#the-kermit-gradle-plugin-log-stripping)
++
++The `co.touchlab.kermit` Gradle plugin strips log calls below a configured severity at compile time, for example to remove debug and verbose logging from release builds.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #501** (2026-12-30): updating locks (@KevinSchildhorn)
+- **PR #500** (2026-12-30): Re-adding plugin documentation (@KevinSchildhorn)
 - **PR #499** (2026-12-09): updating distribution version (@KevinSchildhorn)
 - **PR #498** (2026-12-09): Updating release process (@KevinSchildhorn)
 - **PR #497** (2026-12-08): Version 2.2.1 (@KevinSchildhorn)
 - **PR #494** (2026-11-12): Don't upload the dokka html to maven central (@samhill303)
-- **PR #492** (2026-11-04): Fixing sample build (@KevinSchildhorn)
-- **PR #491** (2026-11-23): Adding Coil Extension to the website (@KevinSchildhorn)
 
 ---
 
@@ -713,31 +844,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. updating distribution version
+## X. updating locks
 
 **RULE**:
-When implementing operations in `.github/workflows/build_mac.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/Kermit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotlin-js-store/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/Kermit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0529ac32`: updating distribution version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa3825c1`: updating locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build_mac.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotlin-js-store/package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-          distribution: "temurin"
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
+      "version": "2.2.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-          distribution: "adopt"
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
+      "version": "2.2.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0529ac32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa3825c1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

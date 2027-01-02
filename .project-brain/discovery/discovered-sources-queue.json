@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T03:50:40.473Z",
+  "updated_at": "2027-01-02T04:37:45.928Z",
   "stats": {
-    "total_discovered": 25580,
-    "approved_pending_harvest": 24329,
+    "total_discovered": 25581,
+    "approved_pending_harvest": 24330,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24315,
+      "COMMUNITY_AND_EXPERT": 24316,
       "OFFICIAL_DOCUMENTATION": 725,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -554039,6 +554039,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
         "fileName": "chrisbanes-skills-learnings.md"
+      }
+    },
+    "SRC-134043F03C36": {
+      "id": "SRC-134043F03C36",
+      "url": "https://github.com/touchlab/Kermit/tree/main/samples/sample-production",
+      "title": "https://github.com/touchlab/Kermit/tree/main/samples/sample-production",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T04:37:45.928Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/touchlab-kermit-learnings.md",
+        "fileName": "touchlab-kermit-learnings.md"
       }
     }
   }

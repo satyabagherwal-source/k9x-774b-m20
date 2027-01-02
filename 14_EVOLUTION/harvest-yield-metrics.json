@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T04:25:18.196Z",
-  "total_cycles_completed": 22057,
-  "total_learnings_persisted": 22057,
-  "total_rules_promoted": 18442,
+  "last_updated": "2027-01-02T04:37:39.961Z",
+  "total_cycles_completed": 22059,
+  "total_learnings_persisted": 22059,
+  "total_rules_promoted": 18443,
   "history": [
-    {
-      "timestamp": "2027-01-01T07:42:51.479Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T07:42:59.474Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T07:43:03.476Z",
       "repository": "tickernelz/opencode-mem",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T04:25:18.196Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T04:37:32.407Z",
+      "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+      "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T04:37:39.961Z",
+      "repository": "touchlab/Kermit",
+      "learningId": "learn-github-touchlab-kermit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

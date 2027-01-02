@@ -23570,3 +23570,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214` | `hf-deepsee` | Multi-dimensional audit evidence | 2027-01-02T04:24:59.660Z |
 | `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `8dbcad21` | Multi-dimensional audit evidence | 2027-01-02T04:25:08.244Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `29187700` | Multi-dimensional audit evidence | 2027-01-02T04:25:18.188Z |
+| `learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb` | `https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB` | `hf-shinmeg` | Multi-dimensional audit evidence | 2027-01-02T04:37:32.332Z |
+| `learn-github-touchlab-kermit` | `https://github.com/touchlab/Kermit` | `aa3825c1` | Multi-dimensional audit evidence | 2027-01-02T04:37:39.955Z |

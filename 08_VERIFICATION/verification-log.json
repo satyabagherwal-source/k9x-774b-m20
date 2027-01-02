@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-9KJA",
-    "timestamp": "2026-12-31T02:33:44.758Z",
-    "repository": "PrunaAI/P-Image-OSS-Comfy",
-    "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
-    "contentHash": "e08d7ada129e4f2be830d8135e1909d6044211e89dab6216d1d39a201368901f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-9VNH",
-    "timestamp": "2026-12-31T02:33:59.165Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "41f8d0f8431d813fde66eb5dbb06c5da96d3232e06070353e7ec2d78a056e7b6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-9VWM",
     "timestamp": "2026-12-31T02:33:59.494Z",
     "repository": "skyhook-io/radar",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "95fc15b10f0298e2de3566b824428d035964863f7a3094e830b5375c8f960e0f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-KH0N",
+    "timestamp": "2027-01-02T04:37:32.327Z",
+    "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
+    "contentHash": "fcf79d449337dc100fa9394112df98be184d77d6d6184ce7c8a924523b8a1f13",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-KMWF",
+    "timestamp": "2027-01-02T04:37:39.951Z",
+    "repository": "touchlab/Kermit",
+    "learningId": "learn-github-touchlab-kermit",
+    "contentHash": "77eaec4012c82cc1f4e373e7b4e0bcfc0742b682a5d0e2b3c0258335a87376d5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-02T03:36:00.065Z",
-    "lastVerified": "2027-01-02T03:36:00.065Z",
+    "lastChecked": "2027-01-02T04:37:43.763Z",
+    "lastVerified": "2027-01-02T04:37:43.763Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T04:25:23.211Z",
-    "lastVerified": "2027-01-02T04:25:23.211Z",
+    "lastChecked": "2027-01-02T04:37:44.038Z",
+    "lastVerified": "2027-01-02T04:37:44.038Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -581,9 +581,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2027-01-01T20:36:38.926Z",
+    "lastChecked": "2027-01-02T04:37:38.706Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2027-01-01T20:36:38.926Z"
+    "lastVerified": "2027-01-02T04:37:38.706Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -4232,9 +4232,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-31T18:12:42.704Z",
+    "lastChecked": "2027-01-02T04:37:41.244Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-31T18:12:42.704Z"
+    "lastVerified": "2027-01-02T04:37:41.244Z"
   },
   "hf-meta-llama-meta-llama-3-8b": {
     "name": "meta-llama/Meta-Llama-3-8B",
@@ -4306,8 +4306,8 @@
     "officialUrl": "https://github.com/pimalaya/himalaya",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T04:31:21.054Z",
-    "lastVerified": "2026-12-31T04:31:21.054Z",
+    "lastChecked": "2027-01-02T04:37:28.592Z",
+    "lastVerified": "2027-01-02T04:37:28.592Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pimalaya-himalaya",
@@ -7307,9 +7307,9 @@
   "aquasecurity-trivy-operator": {
     "name": "trivy-operator",
     "officialUrl": "https://github.com/aquasecurity/trivy-operator",
-    "lastChecked": "2026-12-31T21:16:07.651Z",
+    "lastChecked": "2027-01-02T04:37:36.140Z",
     "revisionIdentifier": "afd392c9",
-    "lastVerified": "2026-12-31T21:16:07.651Z"
+    "lastVerified": "2027-01-02T04:37:36.140Z"
   },
   "tursodatabase-limbo": {
     "name": "tursodatabase/turso",
@@ -10559,11 +10559,21 @@
     "lastVerified": "2026-12-29T03:46:54.948Z"
   },
   "touchlab-kermit": {
-    "name": "Kermit",
+    "name": "touchlab/Kermit",
     "officialUrl": "https://github.com/touchlab/Kermit",
-    "lastChecked": "2026-12-29T03:46:57.449Z",
-    "revisionIdentifier": "0529ac32",
-    "lastVerified": "2026-12-29T03:46:57.449Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2027-01-02T04:37:38.211Z",
+    "lastVerified": "2027-01-02T04:37:38.211Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-touchlab-kermit",
+    "contentHash": "77eaec4012c82cc1f4e373e7b4e0bcfc0742b682a5d0e2b3c0258335a87376d5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lucky-media-astro-seo": {
     "name": "astro-seo",
@@ -17194,6 +17204,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
     "contentHash": "2bdf8767098735f347f5d99ff16ccead5ac35c23bc53fb8a7c09d0c8867ac69d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb": {
+    "name": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "officialUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T04:37:31.288Z",
+    "lastVerified": "2027-01-02T04:37:31.288Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
+    "contentHash": "fcf79d449337dc100fa9394112df98be184d77d6d6184ce7c8a924523b8a1f13",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

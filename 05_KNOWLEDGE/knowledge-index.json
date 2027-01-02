@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T04:25:30.896Z",
+  "last_updated": "2027-01-02T04:37:49.996Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44115,
+  "total_items": 44117,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c66432fb1c30f95ebfec7be9b7d68d5c8e1461f706c28135015838589221a406",
+      "content_hash": "95355fe2dcca25a3479c44b7c2b4ecee970e1de5ca41820c1c7d26ab189e2a2d",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T02:49:46.212Z"
+      "persisted_at": "2027-01-02T04:37:49.544Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e899c546232892aa2eef52d34e13b2e3431a81c339c5bc5e0b7d992ae4bffd1f",
+      "content_hash": "0058513ab82d89b409a60724ddf1cd47f5ecdad85298eef7396b97f99bb6daf4",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T02:49:46.607Z"
+      "persisted_at": "2027-01-02T04:37:49.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -278655,9 +278655,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fb151aed3cb0b1fe39a85fb4328f7b7035f088b31f62207e6e48a0cceb21b9d",
+      "content_hash": "42248392648bc53c44e65e5a3eea63ea3cbd338b0bf65277dca6c456d87ef17c",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T02:49:45.755Z"
+      "persisted_at": "2027-01-02T04:37:49.146Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -335350,8 +335350,8 @@
       "slug": "touchlab-kermit",
       "platform": "github",
       "source_url": "https://github.com/touchlab/Kermit",
-      "source_version": "0529ac32",
-      "content_hash": "427f0dcd07d29cdaf88ae2e5dc316388ea23b4cacafe51cb79da34e516833dc9",
+      "source_version": "aa3825c1",
+      "content_hash": "77eaec4012c82cc1f4e373e7b4e0bcfc0742b682a5d0e2b3c0258335a87376d5",
       "dossier_path": "07_PROJECT_LEARNING/touchlab-kermit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/touchlab-kermit-learnings.md",
       "promoted_rules": [
@@ -335369,6 +335369,11 @@
           "number": 14124,
           "title": "updating distribution version",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17067,
+          "title": "updating locks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -335376,7 +335381,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T07:10:09.087Z",
+      "verified_at": "2027-01-02T04:37:39.476Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -335418,10 +335423,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-touchlab-kermit-content-information-intelligence-touchlab-kermit-core-invariants.md",
       "title": "Content & Information Intelligence: touchlab/Kermit Core Invariants",
       "repository": "touchlab/Kermit",
-      "source_version": "0529ac32",
-      "content_hash": "08d31bc1d66523fd8052feedc6979fab19c95d7e9a4a3a4f911f94a66d086b73",
+      "source_version": "aa3825c1",
+      "content_hash": "bb100e22e2b498e74bc1963baebb51b313660f954b4c264ec3ab93e2c737a6a8",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T07:10:10.099Z"
+      "persisted_at": "2027-01-02T04:37:40.709Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-kermit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-kermit",
@@ -335430,10 +335435,10 @@
       "relative_path": "08_VERIFICATION/touchlab-kermit-verification-protocol-empirical-defect-shield-for-touchlab-kermi.md",
       "title": "Verification Protocol: Empirical Defect Shield for touchlab/Kermit",
       "repository": "touchlab/Kermit",
-      "source_version": "0529ac32",
-      "content_hash": "35412abed073c39ff0da024c90aac00c8f6e364bd119283ec02d5cb898522b66",
+      "source_version": "aa3825c1",
+      "content_hash": "75fc0fb05c8890e1b042f535a4220f1166d4163e11eb1fee30d5dab66f0735c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:10:10.472Z"
+      "persisted_at": "2027-01-02T04:37:41.126Z"
     },
     "rule-9560": {
       "learning_id": "rule-9560",
@@ -335570,9 +335575,9 @@
       "title": "Content & Information Intelligence: touchlab-kermit-learnings Core Invariants",
       "repository": "touchlab-kermit-learnings",
       "source_version": "HEAD",
-      "content_hash": "36b4804b3f43cac5df57ac553c6d931f80955a7ee86ec7d6fa3232ba295eb465",
+      "content_hash": "f9be121f3b458b6f64ab70dfc84489bdb2c14901880e01b95a758ad9c66d115b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T07:10:25.589Z"
+      "persisted_at": "2027-01-02T04:37:46.826Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-kermit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-kermit-learnings",
@@ -335582,9 +335587,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for touchlab-kermit-learnings",
       "repository": "touchlab-kermit-learnings",
       "source_version": "HEAD",
-      "content_hash": "d76c4f19ba8492a09ebe5658f5328b738ad32301f709d9b639c363e345ed246d",
+      "content_hash": "6bac92ce7a87297665ce19056f7057c9121f464cb9310f12df193f503066c33e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:10:25.824Z"
+      "persisted_at": "2027-01-02T04:37:47.204Z"
     },
     "rule-9562": {
       "learning_id": "rule-9562",
@@ -514186,7 +514191,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
       "source_version": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
-      "content_hash": "ae5988934dfe5ec7e7b9d1e8418fa63979115229650fb901ec1767276a5ae345",
+      "content_hash": "fcf79d449337dc100fa9394112df98be184d77d6d6184ce7c8a924523b8a1f13",
       "dossier_path": "07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md",
       "promoted_rules": [],
@@ -514195,7 +514200,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-20T20:35:26.507Z",
+      "verified_at": "2027-01-02T04:37:31.851Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -514212,9 +514217,9 @@
       "title": "Research & Knowledge Intelligence: shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB Core Invariants",
       "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
       "source_version": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
-      "content_hash": "eeb65e72bbdedd5da6b11634152f2102c0114d7e80422f531db7e1c3ae20370b",
+      "content_hash": "1d04ae9b582327b372888ff636e01c7739386bf494732324a382db7f52dd18f7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T20:35:27.509Z"
+      "persisted_at": "2027-01-02T04:37:32.772Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3",
@@ -514224,9 +514229,9 @@
       "title": "Research & Knowledge Intelligence: hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings Core Invariants",
       "repository": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb910b4c520eaa36b41b5460343cc5d9d0e656b6fdf4372a55a9dcb65eaaea11",
+      "content_hash": "4475fb2197470ebfc8cd6428e2eb474306908c0a7007f132e837e0ed5abe0427",
       "domain_letter": "D",
-      "persisted_at": "2026-12-20T20:35:45.432Z"
+      "persisted_at": "2027-01-02T04:37:44.716Z"
     },
     "rule-14093": {
       "learning_id": "rule-14093",
@@ -603264,13 +603269,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PUZ9-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KTOR-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c7487a8a7b69b4a1b778de8d7ca22403ca42386b28130e5c214ac6e7172fb9b",
+      "content_hash": "8c63ec87dc48f70a851d424fdc14751cf31682b6955c4e8b55fd68f4fa192e96",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T02:49:45.238Z"
+      "persisted_at": "2027-01-02T04:37:48.747Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -623259,6 +623264,32 @@
       "content_hash": "1f0540a335732c74070f20f5f918566ebbf6633f9ed482f94deff38e0bb237f8",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T04:25:29.536Z"
+    },
+    "rule-17067": {
+      "learning_id": "rule-17067",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17067,
+      "title": "updating locks",
+      "source_url": "https://github.com/touchlab/Kermit",
+      "source_version": "aa3825c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T04:37:39.476Z"
+    },
+    "candidate_directive-updating-locks": {
+      "item_id": "candidate_directive-updating-locks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KRWR-updating-locks.md",
+      "title": "updating locks",
+      "repository": "touchlab-kermit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7c86f73e8913b53ae7f5d701448f0b247dfd5b23f25a70a097bb23b13d00c250",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T04:37:46.443Z"
     }
   },
   "ai-builder-brain": {

@@ -8913,10 +8913,10 @@
     "repository": "touchlab/Kermit",
     "platform": "github",
     "sourceUrl": "https://github.com/touchlab/Kermit",
-    "sourceVersion": "0529ac32",
+    "sourceVersion": "aa3825c1",
     "license": "Apache-2.0",
-    "contentHash": "427f0dcd07d29cdaf88ae2e5dc316388ea23b4cacafe51cb79da34e516833dc9",
-    "lastHarvestedAt": "2026-12-15T07:10:09.454Z",
+    "contentHash": "77eaec4012c82cc1f4e373e7b4e0bcfc0742b682a5d0e2b3c0258335a87376d5",
+    "lastHarvestedAt": "2027-01-02T04:37:39.955Z",
     "learningId": "learn-github-touchlab-kermit"
   },
   "gatenlp-ultimate-sitemap-parser": {
@@ -14875,8 +14875,8 @@
     "sourceUrl": "https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
     "sourceVersion": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb",
     "license": "Open-Source",
-    "contentHash": "ae5988934dfe5ec7e7b9d1e8418fa63979115229650fb901ec1767276a5ae345",
-    "lastHarvestedAt": "2026-12-20T20:35:26.970Z",
+    "contentHash": "fcf79d449337dc100fa9394112df98be184d77d6d6184ce7c8a924523b8a1f13",
+    "lastHarvestedAt": "2027-01-02T04:37:32.332Z",
     "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb"
   },
   "beautifulrem-tdl-next": {
