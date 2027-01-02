@@ -23588,3 +23588,6 @@
 | `CYCLE-20270102-H9T6` | `2027-01-02T10:10:58.410Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17099` | Yes (`94a29282...`) |
 | `CYCLE-20270102-K379` | `2027-01-02T10:13:09.813Z` | `unsloth/Muse-Glimmer-1.5-30B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17100, Rule 17101` | Yes (`439c5341...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T10:13:45.603Z` | `hf-unsloth-muse-glimmer-1.5-30b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B6097320` [Domain D] | Yes (`24791ab1...`) |
+| `CYCLE-20270102-EECV` | `2027-01-02T10:36:43.951Z` | `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md` | Yes (`56749dd8...`) |
+| `CYCLE-20270102-EGLM` | `2027-01-02T10:36:46.858Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17102` | Yes (`b01fea33...`) |
+| `CYCLE-20270102-EKMD` | `2027-01-02T10:36:52.069Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17103` | Yes (`a9ff5a82...`) |

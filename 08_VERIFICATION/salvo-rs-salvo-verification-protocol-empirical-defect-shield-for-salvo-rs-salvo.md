@@ -4,22 +4,22 @@
 {
   "source_repository": "salvo-rs/salvo",
   "source_url": "https://github.com/salvo-rs/salvo",
-  "source_version": "711cbac0",
+  "source_version": "54d2bbd8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T10:40:28.240Z",
+  "timestamp": "2027-01-02T10:36:47.520Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-salvo-rs-salvo",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `711cbac0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T10:40:28.240Z`  
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `54d2bbd8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T10:36:47.520Z`  
 > **Learning ID**: `learn-github-salvo-rs-salvo`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `salvo-rs/salvo` (Commit: `711cbac0`)
+- **Target Repository**: `salvo-rs/salvo` (Commit: `54d2bbd8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T10:40:24.946Z  
+> **Harvest Timestamp**: 2027-01-02T10:36:43.695Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4491 stars
+- **Stars / Engagement**: 4489 stars
 
 ---
 
@@ -1693,7 +1693,6 @@ struct Inner {
     // Reuse the connection state already exposed on Request. Request dispatch
     // needs no additional extension insertion, certificate clone, or synchronization.
     // Boxing keeps connections without TLS from reserving a full TlsInfo.
-    #[cfg(feature = "rustls")]
     tls_info: std::sync::OnceLock<Box<super::TlsInfo>>,
 }
 
@@ -1722,7 +1721,6 @@ impl ConnCtrl {
                 relax: AtomicBool::new(false),
                 protocol: AtomicU8::new(0),
                 upgrades: std::sync::OnceLock::new(),
-                #[cfg(feature = "rustls")]
                 tls_info: std::sync::OnceLock::new(),
             }),
         }
@@ -1756,7 +1754,13 @@ impl ConnCtrl {
         super::upgrades::UpgradeScope::new(self.clone(), receiver)
     }
 
-    #[cfg(any(feature = "rustls", feature = "native-tls", feature = "openssl"))]
+    #[cfg(any(
+        feature = "rustls",
+        feature = "quinn",
+        feature = "openssl",
+        feature = "native-tls",
+        test
+    ))]
     pub(crate) fn set_tls_protocol(&self, protocol: Option<&[u8]>) {
         let protocol = match protocol {
             None => 1,
@@ -1788,13 +1792,18 @@ impl ConnCtrl {
         }
     }
 
-    #[cfg(feature = "rustls")]
+    #[cfg(any(
+        feature = "rustls",
+        feature = "quinn",
+        feature = "openssl",
+        feature = "native-tls",
+        test
+    ))]
     pub(crate) fn set_tls_info(&self, info: super::TlsInfo) {
         self.set_tls_protocol(info.alpn_protocol());
         let _ = self.inner.tls_info.set(Box::new(info));
     }
 
-    #[cfg(feature = "rustls")]
     pub(crate) fn tls_info(&self) -> Option<&super::TlsInfo> {
         self.inner.tls_info.get().map(Box::as_ref)
     }
@@ -1927,11 +1936,7 @@ pub(crate) enum ConnState {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
-    #[tokio::test]
-    async fn abort_wakes_waiter() {
-        let ctrl = Conn
+    use su
 ```
 
 ### Core Architecture Module: `crates/core/src/conn/joined.rs`
@@ -2227,2104 +2232,1422 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54272568` (2026-12-29)
-**Commit Message**: fix(core): reject userinfo authorities, enforce first-wins cookies, and harden TLS & body limits (#2185)
+### Incident Patch 1: `81edaa47` (2027-01-02)
+**Commit Message**: feat(extra): add SecurityHeaders middleware and WebSocket idle/size limits (#2212)
 
-* fix(core): reject userinfo authorities, enforce first-wins cookies, and harden TLS & body limits
+* feat(extra): add SecurityHeaders middleware and WebSocket idle/size limits
 
-* ci: pin Linux udeps and cargo-hack to the last working nightly
+* fix(extra): enforce websocket idle_timeout even under continuous Pong frames
 
-The 2026-12-29 nightly fails with E0308 in asn1-rs 0.7.2 on main and PRs. Use the 2026-12-28 compiler that passed both checks with the same dependency.
+* fix(extra): reset websocket idle_timeout on non-final inbound data fragments
 
-* fix(core): preserve invalid Host headers until authority validation
-
-* fix(core): reject overflowing or empty-colon authority ports and clarify RFC 6265 cookie policy
-
-**File**: `crates/core/src/conn/native_tls/config.rs` (modified, +43/-4)
+**File**: `crates/extra/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -50,6 +50,7 @@ impl NativeTlsConfig {
+@@ -30,6 +30,7 @@
+ //! |---------|-------------|
+ //! | [`basic-auth`](basic_auth) | HTTP Basic Authentication (RFC 7617) |
+ //! | [`force-https`](force_https) | Redirect HTTP requests to HTTPS |
++//! | [`security_headers`] | Browser security response headers (HSTS, CSP, COOP, etc.) |
+ //! | [`trusted_proxies`] | Trusted reverse-proxy client IP & scheme resolution |
+ //!
+ //! ## Request/Response Processing
+@@ -94,6 +95,7 @@
+ 
+ use salvo_core::cfg_feature;
+ 
++pub mod security_headers;
+ pub mod trusted_proxies;
+ 
+ cfg_feature! {
+```
+
+**File**: `crates/extra/src/security_headers.rs` (added, +804/-0)
+```diff
+@@ -0,0 +1,804 @@
++//! Browser security response headers middleware.
++//!
++//! [`SecurityHeaders`] attaches safe, modern HTTP security response headers out of the box
++//! while remaining non-breaking for existing HTML/JSON applications.
++//!
++//! # Default Headers
++//!
++//! | Header | Default Value | Notes |
++//! |--------|---------------|-------|
++//! | `X-Content-Type-Options` | `nosniff` | Prevents MIME-sniffing attacks |
++//! | `X-Frame-Options` | `DENY` | Prevents clickjacking via `<frame>` / `<iframe>` |
++//! | `Referrer-Policy` | `strict-origin-when-cross-origin` | Avoids leaking full paths cross-origin |
++//! | `Cross-Origin-Opener-Policy` | `same-origin` | Isolates top-level browsing context |
++//! | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | Emitted **only** on HTTPS requests (RFC 6797 §7.2) |
++//!
++//! # Optional Opt-In Headers
++//!
++//! Headers that depend on application-specific asset/framing/embedding requirements are
++//! disabled by default and can be opted into fluently:
++//!
++//! - `Content-Security-Policy` via [`SecurityHeaders::content_security_policy`] /
++//!   [`SecurityHeaders::try_content_security_policy`]
++//! - `Permissions-Policy` via [`SecurityHeaders::permissions_policy`] /
++//!   [`SecurityHeaders::try_permissions_policy`]
++//! - `Cross-Origin-Resource-Policy` via [`SecurityHeaders::cross_origin_resource_policy`] /
++//!   [`SecurityHeaders::try_cross_origin_resource_policy`]
++//!
++//! # Route Overrides & Reverse Proxies
++//!
++//! [`SecurityHeaders`] executes downstream handlers first (`ctrl.call_next(...)`) before
++//! inspecting [`Request::scheme`] and populating response headers:
++//!
++//! - By default (`overwrite = false`), any header already set by a downstream route or middleware
++//!   is preserved. Call [`SecurityHeaders::overwrite(true)`](SecurityHeaders::overwrite) to force
++//!   replacement.
++//! - Because [`Request::scheme`] is checked after downstream middleware runs, composing
++//!   [`SecurityHeaders`] with [`TrustedProxies`](crate::trusted_proxies::TrustedProxies) emits
++//!   `Strict-Transport-Security` when a validated TLS-terminating reverse proxy forwards `https`,
++//!   while omitting it on plaintext HTTP requests (as required by RFC 6797 §7.2).
++//!
++//! # Example
++//!
++//! ```no_run
++//! use salvo_core::prelude::*;
++//! use salvo_extra::security_headers::SecurityHeaders;
++//!
++//! #[handler]
++//! async fn index() -> &'static str {
++//!     "hello"
++//! }
++//!
++//! # fn main() -> Result<(), Box<dyn std::error::Error>> {
++//! let headers = SecurityHeaders::new()
++//!     .same_origin_frame_options()
++//!     .try_content_security_policy("default-src 'self'")?
++//!     .try_permissions_policy("camera=(), microphone=(), geolocation=()")?
++//!     .try_cross_origin_resource_policy("same-origin")?;
++//!
++//! let router = Router::new().hoop(headers).get(index);
++//! # let _ = router;
++//! # Ok(())
++//! # }
++//! ```
++
++use salvo_core::http::header::{
++    CONTENT_SECURITY_POLICY, Entry, HeaderMap, HeaderName, HeaderValue, InvalidHeaderValue,
++    REFERRER_POLICY, STRICT_TRANSPORT_SECURITY, X_CONTENT_TYPE_OPTIONS, X_FRAME_OPTIONS,
++};
++use salvo_core::http::uri::Scheme;
++use salvo_core::http::{Request, Response};
++use salvo_core::{Depot, FlowCtrl, Handler, async_trait};
++
++/// `Cross-Origin-Opener-Policy` response header name.
++pub const CROSS_ORIGIN_OPENER_POLICY: HeaderName =
++    HeaderName::from_static("cross-origin-opener-policy");
++
++/// `Permissions-Policy` response header name.
++pub const PERMISSIONS_POLICY: HeaderName = HeaderName::from_static("permissions-policy");
++
++/// `Cross-Origin-Resource-Policy` response header name.
++pub const CROSS_ORIGIN_RESOURCE_POLICY: HeaderName =
++    HeaderName::from_static("cross-origin-resource-policy");
++
++const NOSNIFF_VALUE: HeaderValue = HeaderValue::from_static("nosniff");
++
++/// Middleware that attaches browser security response headers.
++///
++/// See the [module-level documentation](self) for default headers, RFC 6797 HSTS
++/// behavior, and configuration examples.
++#[derive(Clone, Debug)]
++pub struct SecurityHeaders {
++    content_type_options: Option<HeaderValue>,
++    frame_options: Option<HeaderValue>,
++    referrer_policy: Option<HeaderValue>,
++    cross_origin_opener_policy: Option<HeaderValue>,
++    hsts: Option<HeaderValue>,
++    content_security_policy: Option<HeaderValue>,
++    permissions_policy: Option<HeaderValue>,
++    cross_origin_resource_policy: Option<HeaderValue>,
++    overwrite: bool,
++}
++
++impl Default for SecurityHeaders {
++    #[inline]
++    fn default() -> Self {
++        Self::new()
++    }
++}
++
++impl SecurityHeaders {
++    /// Creates a new [`SecurityHeaders`] middleware with safe, modern defaults:
++    ///
++    /// - `X-Content-Type-Options: nosniff`
++    /// - `X-Frame-Options: DENY`
++    /// - `Referrer-Policy: strict-origin-when-cross-origin`
++    /// - `Cross-Origin-Opener-Policy: same-origin`
++    /// - `Strict-Transport-Security: max-age=31536000; include
+```
+
+**File**: `crates/extra/src/websocket.rs` (modified, +909/-22)
+```diff
+@@ -156,6 +156,7 @@ pub struct WebSocketUpgrade {
+     origin_check: Option<OriginCheck>,
+     ping_interval: Option<Duration>,
+     pong_timeout: Option<Duration>,
++    idle_timeout: Option<Duration>,
+ }
+ 
+ impl Debug for WebSocketUpgrade {
+@@ -167,6 +168,7 @@ impl Debug for WebSocketUpgrade {
+             .field("origin_check", &self.origin_check)
+             .field("ping_interval", &self.ping_interval)
+             .field("pong_timeout", &self.pong_timeout)
++            .field("idle_timeout", &self.idle_timeout)
+             .finish()
+     }
+ }
+@@ -334,6 +336,7 @@ impl WebSocketUpgrade {
+             origin_check: None,
+             ping_interval: None,
+             pong_timeout: None,
++            idle_timeout: None,
+         }
+     }
+ 
+@@ -366,6 +369,7 @@ impl WebSocketUpgrade {
+             origin_check: None,
+             ping_interval: None,
+             pong_timeout: None,
++            idle_timeout: None,
+         }
+     }
+ 
+@@ -562,28 +566,33 @@ impl WebSocketUpgrade {
+         self
+     }
+ 
+-    /// The maximum size of a message. `None` means no size limit. The default value is 64 MiB
+-    /// which should be reasonably big for all normal use-cases but small enough to prevent
+-    /// memory eating by a malicious user.
++    /// The maximum size of an incoming message. `None` means no size limit. The default
++    /// value is 64 MiB which is large enough for normal workloads while bounding memory
++    /// allocation per message.
++    ///
++    /// Accepts either `Option<usize>` (e.g. `Some(64 * 1024)` or `None`) or `usize`
++    /// while preserving Salvo's bounded `max_write_buffer_size` default (`4 MiB`).
      #[inline]
      #[must_use]
-     pub fn pkcs12_path(mut self, path: impl AsRef<Path>) -> Self {
-+        self.pkcs12.clear();
-         self.pkcs12_path = Some(path.as_ref().into());
+-    pub fn max_message_size(mut self, max: usize) -> Self {
++    pub fn max_message_size(mut self, max_size: impl Into<Option<usize>>) -> Self {
+         self.config
+             .get_or_insert_with(default_websocket_config)
+-            .max_message_size = Some(max);
++            .max_message_size = max_size.into();
          self
      }
-@@ -58,6 +59,7 @@ impl NativeTlsConfig {
+ 
+-    /// The maximum size of a single message frame. `None` means no size limit. The limit is for
+-    /// frame payload NOT including the frame header. The default value is 16 MiB which should
+-    /// be reasonably big for all normal use-cases but small enough to prevent memory eating
+-    /// by a malicious user.
++    /// The maximum size of a single incoming message frame. `None` means no size limit.
++    /// The limit applies to frame payload excluding the frame header. The default value
++    /// is 16 MiB.
++    ///
++    /// Accepts either `Option<usize>` (e.g. `Some(16 * 1024)` or `None`) or `usize`
++    /// while preserving Salvo's bounded `max_write_buffer_size` default (`4 MiB`).
      #[inline]
      #[must_use]
-     pub fn pkcs12(mut self, pkcs12: impl Into<Vec<u8>>) -> Self {
-+        self.pkcs12_path = None;
-         self.pkcs12 = pkcs12.into();
+-    pub fn max_frame_size(mut self, max: usize) -> Self {
++    pub fn max_frame_size(mut self, max_size: impl Into<Option<usize>>) -> Self {
+         self.config
+             .get_or_insert_with(default_websocket_config)
+-            .max_frame_size = Some(max);
++            .max_frame_size = max_size.into();
          self
      }
-@@ -69,15 +71,23 @@ impl NativeTlsConfig {
+ 
+@@ -633,6 +642,26 @@ impl WebSocketUpgrade {
          self
      }
  
--    /// Build identity
--    pub fn build_identity(mut self) -> IoResult<Identity> {
-+    fn resolve_pkcs12(&mut self) -> IoResult<&[u8]> {
-         if self.pkcs12.is_empty()
-             && let Some(path) = &self.pkcs12_path
-         {
-             let mut file = File::open(path)?;
--            file.read_to_end(&mut self.pkcs12)?;
-+            let mut pkcs12 = Vec::new();
-+            file.read_to_end(&mut pkcs12)?;
-+            self.pkcs12 = pkcs12;
-         }
--        Identity::from_pkcs12(&self.pkcs12, &self.password).map_err(IoError::other)
-+        Ok(&self.pkcs12)
-+    }
-+
-+    /// Build identity
-+    pub fn build_identity(mut self) -> IoResult<Identity> {
-+        let password = self.password.clone();
-+        let pkcs12 = self.resolve_pkcs12()?;
-+        Identity::from_pkcs12(pkcs12, &password).map_err(IoError::other)
-     }
- }
- 
-@@ -117,3 +127,32 @@ where
-         self
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn pkcs12_and_pkcs12_path_replace_each_other() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let p12_path = dir.path().join("identity.p12");
-+        std::fs::write(&p12_path, b"path-p12").unwrap();
-+
-+        let mut from_path = NativeTlsConfig::new()
-+            .pkcs12(b"stale-inline".to_vec())
-+            .pkcs12_path(&p12_path);
-+        assert_eq!(from_path.resolve_pkcs12().unwrap(), b"path-p12");
-+
-+        let mut from_bytes = NativeTlsConfig::new()
-+            .pkcs12_path(&p12_path)
-+            .pkcs12(b"fresh-inline".to_vec());
-+        assert!(from_bytes.pkcs12_path.is_none());
-+        assert_eq!(from_bytes.resolve_pkcs12().unwrap(), b"fresh-inline");
-+
-+        let mut empty_override = NativeTlsConfig::new()
-+            .pkcs12_path(&p12_path)
-+            .pkcs12(Vec::new());
-+        assert!(empty_override.pkcs12_path.is_none());
-+        assert!(empty_override.resolve_pkcs12().unwrap().is_empty());
-+    }
-+}
-```
-
-**File**: `crates/core/src/conn/openssl/config.rs` (modified, +25/-2)
-```diff
-@@ -41,7 +41,9 @@ impl Keycert {
-     #[inline]
-     pub fn key_from_path(mut self, path: impl AsRef<Path>) -> IoResult<Self> {
-         let mut file = File::open(path.as_ref())?;
--        file.read_to_end(&mut self.key)?;
-+        let mut key = Vec::new();
-+        file.read_to_end(&mut key)?;
-+        self.key = key;
-         Ok(self)
-     }
- 
-@@ -57,7 +59,9 @@ impl Keycert {
-     #[inline]
-     pub fn cert_from_path(mut self, path: impl AsRef<Path>) -> IoResult<Self> {
-         let mut file = File::open(path.as_ref())?;
--        file.read_to_end(&mut self.cert)?;
-+        let mut cert = Vec::new();
-+        file.read_to_end(&mut cert)?;
-+        self.cert = cert;
-         Ok(self)
-     }
- 
-@@ -246,4 +250,23 @@ mod tests {
-         assert_eq!(client_protocol(b"\x03h2", b"h2"), None);
-         assert_eq!(client_protocol(b"\x00", b""), None);
-     }
-+
-+    #[test]
-+    fn key_and_cert_from_path_replace_previous_bytes() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let key_path = dir.path().join("key.pem");
-+        let cert_path = dir.path().join("cert.pem");
-+        std::fs::write(&key_path, b"new-key").unwrap();
-+        std::fs::write(&cert_path, b"new-cert").unwrap();
-+
-+        let mut kc = Keycert::new()
-+            .with_key(b"stale-key".to_vec())
-+            .with_cert(b"stale-cert".to_vec())
-+            .key_from_path(&key_path)
-+            .unwrap()
-+            .cert_from_path(&cert_path)
-+            .unwrap();
-+        assert_eq!(kc.key().unwrap(), b"new-key");
-+        assert_eq!(kc.cert().unwrap(), b"new-cert");
-+    }
- }
-```
-
-**File**: `crates/core/src/conn/quinn/builder.rs` (modified, +15/-2)
-```diff
-@@ -444,7 +444,9 @@ async fn process_web_transport(
- 
- fn valid_webtransport_target(uri: &http::Uri) -> bool {
-     uri.scheme() == Some(&http::uri::Scheme::HTTPS)
--        && uri.authority().is_some()
-+        && uri
-+            .authority()
-+            .is_some_and(crate::http::request::is_valid_http_authority)
-         && uri.path().starts_with('/')
- }
- 
-@@ -643,12 +645,23 @@ mod tests {
- 
-     #[test]
-     fn webtransport_requires_an_absolute_https_target() {
--        for target in ["/chat", "example.org:443", "http://example.org/chat"] {
-+        for target in [
-+            "/chat",
-+            "example.org:443",
-+            "http://example.org/chat",
-+            "https://user@example.org/chat",
-+            "https://example.org:65536/chat",
-+            "https://example.org:99999/chat",
-+            "https://example.org:/chat",
-+        ] {
-             assert!(!valid_webtransport_target(&target.parse().unwrap()));
-         }
-         assert!(valid_webtransport_target(
-             &"https://example.org/chat".parse().unwrap()
-         ));
-+        assert!(valid_webtransport_target(
-+            &"https://example.org:443/chat".parse().unwrap()
-+        ));
-     }
- 
-     #[test]
-```
-
-**File**: `crates/core/src/http/request.rs` (modified, +235/-6)
-```diff
-@@ -78,20 +78,57 @@ static GLOBAL_SECURE_MAX_SIZE: AtomicUsize = AtomicUsize::new(64 * 1024);
- 
- #[cfg(feature = "cookie")]
- pub(crate) fn cookies_from_headers(headers: &HeaderMap) -> CookieJar {
-+    // Use a deterministic First-Wins policy for duplicate cookie names in `CookieJar`.
-+    // While user agents serialize longer-path cookies first (RFC 6265 §5.4),
-+    // RFC 6265 §4.2.2 advises servers not to rely on serialization order as a
-+    // security guarantee (domain isolation requires `__Host-` prefixes or
-+    // distinct cookie names/signing keys).
-     let mut cookies = CookieJar::new();
-     for header in headers.get_all(http::header::COOKIE) {
-         if let Ok(header) = header.to_str() {
-             for pair in header.split(';').map(str::trim) {
-                 let Some(cookie) = crate::http::parse_cookie_with_raw_name(pair) else {
-                     continue;
-                 };
--                cookies.add_original(cookie);
-+                if cookies.get(cookie.name()).is_none() {
-+                    cookies.add_original(cookie);
-+                }
-             }
-         }
-     }
-     cookies
- }
- 
-+#[inline]
-+pub(crate) fn is_valid_http_authority(authority: &http::uri::Authority) -> bool {
-+    let raw = authority.as_str();
-+    if raw.contains('@') {
-+        return false;
-+    }
-+    let host = authority.host();
-+    if host.is_empty() {
-+        return false;
-+    }
-+    let rest = &raw[host.len()..];
-+    if rest.is_empty() {
-+        return true;
-+    }
-+    rest.strip_prefix(':').is_some_and(|port| {
-+        !port.is_empty()
-+            && port.bytes().all(|b| b.is_ascii_digit())
-+            && authority.port_u16().is_some()
-+    })
-+}
-+
-+#[inline]
-+pub(crate) fn parse_valid_host_header(value: &HeaderValue) -> Option<http::uri::Authority> {
-+    value
-+        .to_str()
-+        .ok()
-+        .and_then(|raw| raw.parse::<http::uri::Authority>().ok())
-+        .filter(is_valid_http_authority)
-+}
-+
- #[cfg(feature = "response-observers")]
- type ResponseObserver = Box<dyn FnOnce(&Response) + Send>;
- 
-@@ -556,6 +593,20 @@ impl Request {
-         }
-     }
- 
-+    #[cfg(feature = "fix-http1-request-uri")]
++    /// Configures an inbound idle timeout for the upgraded [`WebSocket`].
++    ///
++    /// Because [`WebSocketUpgrade::upgrade`] relaxes the HTTP transport's connection
++    /// idle timeout after switching protocols, upgraded sockets otherwise remain open
++    /// indefinitely if a peer stops sending frames. When a non-zero `timeout` is
++    /// configured, [`WebSocket::recv`] (and [`Stream::poll_next`]) enforces an idle
++    /// deadline that is reset whenever an inbound frame arrives on the socket (ignoring
++    /// heartbeat `Pong` replies when [`ping_interval`](Self::ping_interval) /
++    /// [`pong_timeout`](Self::pong_timeout) is also active). If no frame arrives within
++    /// `timeout`, the socket initiates close and yields an
++    /// [`std::io::ErrorKind::TimedOut`] error followed by `None`.
++    ///
++    /// Passing [`Duration::ZERO`] disables the idle timeout.
 +    #[inline]
-+    pub(crate) fn has_pending_http1_host(&self) -> bool {
-+        self.pending_http1_host.is_some()
++    #[must_use]
++    pub fn idle_timeout(mut self, timeout: Duration) -> Self {
++        self.idle_timeout = (!timeout.is_zero()).then_some(timeout);
++        self
 +    }
 +
-+    #[cfg(feature = "fix-http1-request-uri")]
-+    #[inline]
-+    pub(crate) fn pending_http1_host_is_empty(&self) -> bool {
-+        self.pending_http1_host
-+            .as_ref()
-+            .is_some_and(HeaderValue::is_empty)
-+    }
-+
-     /// Returns a reference to the associated URI.
-     ///
-     /// # Examples
-@@ -570,11 +621,7 @@ impl Request {
-         #[cfg(feature = "fix-http1-request-uri")]
-         if let Some(host) = &self.pending_http1_host {
-             return self.fixed_uri.get_or_init(|| {
--                if let Some(host) = host
--                    .to_str()
--                    .ok()
--                    .and_then(|host| host.parse::<http::uri::Authority>().ok())
--                {
-+                if let Some(host) = parse_valid_host_header(host) {
-                     let mut uri_parts = self.uri.clone().into_parts();
-                     uri_parts.scheme = Some(self.scheme.clone());
-                     uri_parts.authority = Some(host);
-@@ -1631,6 +1678,11 @@ impl Request {
-             }
-         } else {
-             self.ensure_body_available()?;
-+            if hyper::body::Body::size_hint(&self.body).lower() > max_size as u64 {
-+                self.body = ReqBody::None;
-+                self.body_failure = Some(BodyReadFailure::TooLarge);
-+                return Err(ParseError::PayloadTooLarge);
-+            }
-             self.body_failure = Some(BodyReadFailure::Consumed);
-             let body = std::mem::replace(&mut self.body, ReqBody::None);
-             match Limited::new(body, max_size).collect().await {
-@@ -1774,6 +1826,11 @@ impl Request {
-                     return self.cache_form_result(result, true);
-                 }
-                 self.ensure_body_available()?;
-+                if hyper::body::Body::size_hint(&self.body).lower() > max_size as u64 {
-+                    self.body = ReqBody::None;
-+                    self.body_failure = Some(BodyReadFailure::TooLarge);
-+                    return Err(ParseError::PayloadTooLarge);
-+                }
-                 self.body_failure = Some(BodyReadFailure::Consumed);
-                 let body = std::mem::replace(&mut self.body, ReqBody::None);
-                 let limited = Limited::new(body, max_size);
-@@ -3053,4 +3110,176 @@ Hello World\r\n\
-         ));
-         assert!(req.take_body_for_forwarding().is_err());
-     }
-+
-+    #[cfg(feature = "cookie")]
-+    #[test]
-+    fn duplicate_cookie_names_preserve_first_occurrence() {
-+        // Deterministic First-Wins `CookieJar` policy (RFC 6265 §5.4 order; note
-+        // RFC 6265 §4.2.2 advises `__Host-` or distinct names for security isolation).
-+        let req = TestClient::get("https://app.example.com/ad
-```
-
-**File**: `crates/core/src/http/response.rs` (modified, +5/-1)
-```diff
-@@ -271,14 +271,18 @@ impl Response {
- 
-     #[cfg(feature = "cookie")]
-     fn parse_original_cookie_headers(headers: &[HeaderValue]) -> CookieJar {
-+        // Match `Request`'s deterministic First-Wins `CookieJar` policy
-+        // (see `cookies_from_headers` and RFC 6265 §4.2.2 / §5.4).
-         let mut cookies = CookieJar::new();
-         for header in headers {
-             if let Ok(header) = header.to_str() {
-                 for pair in header.split(';').map(str::trim) {
-                     let Some(cookie) = crate::http::parse_cookie_with_raw_name(pair) else {
-                         continue;
-                     };
--                    cookies.add_original(cookie);
-+                    if cookies.get(cookie.name()).is_none() {
-+                        cookies.add_original(cookie);
-+                    }
-                 }
-             }
-         }
-```
-
-**File**: `crates/core/src/routing/compiled.rs` (modified, +6/-4)
-```diff
-@@ -5,7 +5,7 @@ use std::sync::Arc;
- use http::Method;
- use smallvec::SmallVec;
- 
--use super::filters::{HostFilter, MethodFilter, PathFilter};
-+use super::filters::{HostFilter, HostLookup, MethodFilter, PathFilter};
- use super::{FilterInfo, PathState, Router};
- use crate::{Handler, Request};
- 
-@@ -367,10 +367,12 @@ impl CompiledRouter {
-         // order. A later exact HEAD still beats an earlier GET fallback.
-         let host_root = if self.hosts.is_empty() {
-             None
--        } else if let Some(key) = HostFilter::lookup_key(req) {
--            self.hosts.get(key.as_ref())
-         } else {
--            self.missing_host.as_deref()
-+            match HostFilter::lookup_key(req) {
-+                HostLookup::Present(key) => self.hosts.get(key.as_ref()),
-+                HostLookup::Absent => self.missing_host.as_deref(),
-+                HostLookup::Invalid => None,
-+            }
-         };
-         for root in host_root.into_iter().chain(std::iter::once(&self.root)) {
-             self.search_node(
-```
-
-**File**: `crates/core/src/routing/filters/others.rs` (modified, +234/-70)
-```diff
-@@ -221,59 +221,86 @@ impl HostFilter {
-     }
- }
- 
--/// Split an authority into its host and optional port.
--///
--/// Handles bracketed IPv6 literals such as `[::1]` and `[::1]:8080` correctly; a
--/// naive `rsplit_once(':')` would split inside the address.
--fn split_host_port(authority: &str) -> (&str, Option<&str>) {
--    if authority.starts_with('[') {
--        // IPv6 literal: the host ends at the closing bracket.
--        if let Some(close) = authority.find(']') {
--            let host = &authority[..=close];
--            let port = authority[close + 1..]
--                .strip_prefix(':')
--                .filter(|p| !p.is_empty());
--            return (host, port);
--        }
-+pub(crate) enum HostLookup<'a> {
-+    Present(std::borrow::Cow<'a, str>),
-+    Absent,
-+    Invalid,
-+}
-+
-+enum RequestAuthority<'a> {
-+    Borrowed(&'a crate::http::uri::Authority),
-+    #[cfg(not(feature = "fix-http1-request-uri"))]
-+    Parsed(crate::http::uri::Authority),
-+    Absent,
-+    Invalid,
-+}
-+
-+fn request_authority(req: &Request) -> RequestAuthority<'_> {
-+    if let Some(authority) = req.uri().authority() {
-+        return if crate::http::request::is_valid_http_authority(authority) {
-+            RequestAuthority::Borrowed(authority)
-+        } else {
-+            RequestAuthority::Invalid
-+        };
-+    }
-+    // On HTTP/1 without the `fix-http1-request-uri` feature, the URI has no authority,
-+    // so fall back to the `Host` header. See https://github.com/hyperium/hyper/issues/1310
-+    #[cfg(not(feature = "fix-http1-request-uri"))]
-+    if let Some(raw) = req.headers().get(crate::http::header::HOST) {
-+        return if raw.is_empty() {
-+            RequestAuthority::Absent
-+        } else {
-+            match crate::http::request::parse_valid_host_header(raw) {
-+                Some(authority) => RequestAuthority::Parsed(authority),
-+                None => RequestAuthority::Invalid,
-+            }
-+        };
-     }
--    match authority.rsplit_once(':') {
--        Some((host, port)) => (host, Some(port)),
--        None => (authority, None),
-+    #[cfg(feature = "fix-http1-request-uri")]
-+    if req.has_pending_http1_host() {
-+        return if req.pending_http1_host_is_empty() {
-+            RequestAuthority::Absent
-+        } else {
-+            RequestAuthority::Invalid
-+        };
-     }
-+    RequestAuthority::Absent
- }
- 
- impl HostFilter {
--    #[inline]
--    pub(crate) fn request_host(req: &Request) -> Option<&str> {
--        // On HTTP/1 without the `fix-http1-request-uri` feature, the URI has no authority,
--        // so fall back to the `Host` header. See https://github.com/hyperium/hyper/issues/1310
--        #[cfg(feature = "fix-http1-request-uri")]
--        let host = req.uri().authority().map(|a| a.as_str());
--        #[cfg(not(feature = "fix-http1-request-uri"))]
--        let host = req.uri().authority().map(|a| a.as_str()).or_else(|| {
--            req.headers()
--                .get(crate::http::header::HOST)
--                .and_then(|h| h.to_str().ok())
--        });
--        host.map(|h| split_host_port(h).0)
--    }
--
--    pub(crate) fn lookup_key(req: &Request) -> Option<std::borrow::Cow<'_, str>> {
--        Self::request_host(req).map(|host| {
--            if host.bytes().any(|b| b.is_ascii_uppercase()) {
--                std::borrow::Cow::Owned(host.to_ascii_lowercase())
--            } else {
--                std::borrow::Cow::Borrowed(host)
-+    pub(crate) fn lookup_key(req: &Request) -> HostLookup<'_> {
-+        match request_authority(req) {
-+            RequestAuthority::Borrowed(authority) => {
-+                let host = authority.host();
-+                if host.bytes().any(|b| b.is_ascii_uppercase()) {
-+                    HostLookup::Present(std::borrow::Cow::Owned(host.to_ascii_lowercase()))
-+                } else {
-+                    HostLookup::Present(std::borrow::Cow::Borrowed(host))
-+                }
-             }
--        })
-+            #[cfg(not(feature = "fix-http1-request-uri"))]
-+            RequestAuthority::Parsed(authority) => HostLookup::Present(std::borrow::Cow::Owned(
-+                authority.host().to_ascii_lowercase(),
-+            )),
-+            RequestAuthority::Absent => HostLookup::Absent,
-+            RequestAuthority::Invalid => HostLookup::Invalid,
-+        }
-     }
- 
-     #[inline]
-     fn matches_request(&self, req: &Request) -> bool {
-         // Host names are case-insensitive (RFC 9110 section 4.2.3).
--        Self::request_host(req)
--            .map(|h| h.eq_ignore_ascii_case(&self.host))
--            .unwrap_or(self.fallback)
-+        match request_authority(req) {
-+            RequestAuthority::Borrowed(authority) => {
-+                authority.host().eq_ignore_ascii_case(&self.host)
-+            }
-+            #[cfg(not(feature = "fix-http1-request-uri"))]
-+            RequestAuthority::Parsed(authority) => {
-+                authority.host().eq_ignore_ascii_case(&self.host)
-+            }
-+            RequestAuthority::Absent =
-```
-
-**File**: `crates/core/src/routing/partial.rs` (modified, +8/-5)
-```diff
-@@ -8,6 +8,7 @@ use std::sync::Arc;
- use http::Method;
- 
- use super::compiled::service_chain;
-+use super::filters::HostLookup;
- use super::{CompiledRouter, HostFilter, MethodFilter, PathFilter, PathState, Router};
- use crate::{Handler, Request};
- 
-@@ -222,12 +223,14 @@ impl ChildIndex {
-         };
-         consider(&self.other);
-         if !self.hosts.is_empty() {
--            if let Some(host) = HostFilter::lookup_key(req) {
--                if let Some(list) = self.hosts.get(host.as_ref()) {
--                    consider(list);
-+            match HostFilter::lookup_key(req) {
-+                HostLookup::Present(host) => {
-+                    if let Some(list) = self.hosts.get(host.as_ref()) {
-+                        consider(list);
-+                    }
-                 }
--            } else {
--                consider(&self.missing_host);
-+                HostLookup::Absent => consider(&self.missing_host),
-+                HostLookup::Invalid => {}
-             }
-         }
-         let mut node = &self.paths;
+     /// Upgrade websocket request.
+     pub async fn upgrade<F, Fut>(
+         &self,
+@@ -775,16 +804,18 @@ impl WebSocketUpgrade {
+             let config = Some(self.config.unwrap_or_else(default_websocket_config));
+             let ping_interval = self.ping_interval;
+             let pong_timeout = self.pong_timeout;
++            let idle_timeout = self.idle_timeout;
+             let task = async move {
+                 let socket = on_upgrade
+                     .and_then(move |upgraded| {
+                         tracing::debug!("websocket upgrade complete");
+-                        WebSocket::from_raw_socket_with_heartbeat(
++                        WebSocket::from_raw_socket_with_options(
+                             upgraded,
+                       
 ```
 
 ---
 
-### Incident Patch 2: `2f613394` (2026-12-29)
-**Commit Message**: fix(proxy,acme,cors): prevent Unix socket path injection, align certon 0.8 ARI/storage, and filter null CORS origin (#2186)
+### Incident Patch 2: `2c5571e1` (2027-01-02)
+**Commit Message**: fix(security): reclaim expired rate-limit buckets first, scope private caches, bound on-demand ACME cache, and add StaticDir untrusted mode (#2214)
 
-* fix(proxy,acme,cors): prevent Unix socket path injection, align certon 0.8 ARI/storage, and filter null CORS origin
+* fix(security): reclaim expired rate-limit buckets first, scope private cache keys, bound on-demand ACME cache, and add StaticDir untrusted mode
 
-* ci: pin Linux udeps and cargo-hack to the last working nightly
+* fix(rate-limiter): bound expiration index on capacity eviction and serialize removal
 
-The 2026-12-29 nightly fails with E0308 in asn1-rs 0.7.2 on main and PRs. Use the 2026-12-28 compiler that passed both checks with the same dependency.
-
-**File**: `.github/workflows/linux.yml` (modified, +7/-2)
+**File**: `crates/acme/src/config.rs` (modified, +37/-2)
 ```diff
-@@ -18,6 +18,11 @@ concurrency:
-   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-   cancel-in-progress: ${{ github.ref_type != 'tag' }}
+@@ -13,6 +13,11 @@ use tokio::sync::RwLock;
  
-+env:
-+  # nightly-2026-12-29 fails to compile asn1-rs 0.7.2 (E0308 in oid.rs).
-+  # Return to rolling nightly once the dependency builds again.
-+  CHECK_NIGHTLY: nightly-2026-12-28
+ use super::{ChallengeType, DistributedHttp01, LETS_ENCRYPT_PRODUCTION};
+ 
++/// Default bounded in-memory certificate cache capacity applied automatically when
++/// [`AcmeConfigBuilder::on_demand`] is enabled without an explicit
++/// [`AcmeConfigBuilder::cache_capacity`] call.
++pub(crate) const DEFAULT_ON_DEMAND_CACHE_CAPACITY: usize = 1_024;
 +
- jobs:
-   typos:
-     name: Typos
-@@ -37,7 +42,7 @@ jobs:
-       - name: Install Rust
-         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
--          toolchain: nightly
-+          toolchain: ${{ env.CHECK_NIGHTLY }}
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-         with:
-           shared-key: linux-udeps
-@@ -112,7 +117,7 @@ jobs:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
--          toolchain: nightly
-+          toolchain: ${{ env.CHECK_NIGHTLY }}
-       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-         with:
-           shared-key: linux-hack
-```
-
-**File**: `crates/acme/src/config.rs` (modified, +54/-7)
-```diff
-@@ -11,7 +11,7 @@ use certon::storage::Storage;
- use certon::{OcspConfig, OnDemandConfig};
- use tokio::sync::RwLock;
- 
--use super::{ChallengeType, LETS_ENCRYPT_PRODUCTION};
-+use super::{ChallengeType, DistributedHttp01, LETS_ENCRYPT_PRODUCTION};
- 
  /// ACME configuration.
  #[allow(dead_code)]
-@@ -23,6 +23,7 @@ pub struct AcmeConfig {
+ pub struct AcmeConfig {
+@@ -23,6 +28,7 @@ pub struct AcmeConfig {
      pub(crate) challenge_type: ChallengeType,
      pub(crate) cache_path: Option<PathBuf>,
+     pub(crate) cache_capacity: usize,
++    pub(crate) cache_capacity_explicit: bool,
      pub(crate) keys_for_http01: Option<Arc<RwLock<HashMap<String, String>>>>,
-+    pub(crate) http01_distributed: Arc<std::sync::RwLock<DistributedHttp01>>,
+     pub(crate) http01_distributed: Arc<std::sync::RwLock<DistributedHttp01>>,
      pub(crate) renewal_window_ratio: f64,
-     // --- New certon-powered fields ---
-     pub(crate) key_type: KeyType,
-@@ -86,6 +87,7 @@ impl AcmeConfigBuilder {
+@@ -91,6 +97,7 @@ impl AcmeConfigBuilder {
              challenge_type: ChallengeType::TlsAlpn01,
              cache_path: None,
+             cache_capacity: 0,
++            cache_capacity_explicit: false,
              keys_for_http01: None,
-+            http01_distributed: Default::default(),
+             http01_distributed: Default::default(),
              renewal_window_ratio: certon::certificates::DEFAULT_RENEWAL_WINDOW_RATIO,
-             key_type: KeyType::EcdsaP256,
-             issuers: None,
-@@ -114,11 +116,13 @@ impl AcmeConfigBuilder {
-                  man-in-the-middle tampering. Use an https:// directory in production."
-             );
-         }
--        Self {
-+        let next = Self {
-             directory_name: name.into(),
-             directory_url: url,
-             ..self
--        }
-+        };
-+        next.sync_http01_distributed();
-+        next
-     }
- 
-     /// Sets domains.
-@@ -155,11 +159,13 @@ impl AcmeConfigBuilder {
-     #[inline]
+@@ -277,6 +284,7 @@ impl AcmeConfigBuilder {
      #[must_use]
-     pub fn http01_challenge(self) -> Self {
--        Self {
-+        let next = Self {
-             challenge_type: ChallengeType::Http01,
-             keys_for_http01: Some(Default::default()),
-             ..self
--        }
-+        };
-+        next.sync_http01_distributed();
-+        next
-     }
- 
-     /// Sets the challenge type to TLS-ALPN-01.
-@@ -191,10 +197,12 @@ impl AcmeConfigBuilder {
-     #[inline]
-     #[must_use]
-     pub fn cache_path(self, path: impl Into<PathBuf>) -> Self {
--        Self {
-+        let next = Self {
-             cache_path: Some(path.into()),
-             ..self
--        }
-+        };
-+        next.sync_http01_distributed();
-+        next
-     }
- 
-     /// Set the remaining lifetime fraction for ordinary renewal (default one third).
-@@ -229,6 +237,7 @@ impl AcmeConfigBuilder {
-     #[must_use]
-     pub fn add_issuer(mut self, issuer: Arc<dyn CertIssuer>) -> Self {
-         self.issuers.get_or_insert_with(Vec::new).push(issuer);
-+        self.sync_http01_distributed();
+     pub fn cache_capacity(mut self, capacity: usize) -> Self {
+         self.cache_capacity = capacity;
++        self.cache_capacity_explicit = true;
          self
      }
  
-@@ -240,6 +249,7 @@ impl AcmeConfigBuilder {
-     #[must_use]
-     pub fn storage(mut self, storage: Arc<dyn Storage>) -> Self {
-         self.storage = Some(storage);
-+        self.sync_http01_distributed();
-         self
-     }
- 
-@@ -309,8 +319,45 @@ impl AcmeConfigBuilder {
-             return Err(IoError::other("at least one domain name is expected"));
-         }
- 
-+        self.sync_http01_distributed();
-         Ok(self)
-     }
-+
-+    pub(crate) fn sync_http01_distributed(&self) {
-+        self.sync_http01_distributed_with_storage(None);
-+    }
-+
-+    pub(crate) fn sync_http01_distributed_with_storage(
-+        &self,
-+        override_storage: Option<Arc<dyn Storage>>,
-+    ) {
-+        let storage = override_storage
-+            .or_else(|| self.storage.clone())
-+            .or_else(|| {
-+                self.cache_path
-+                    .as_ref()
-+                    .map(|path| Arc::new(certon::FileStorage::new(path)) as Arc<dyn Storage>)
-+            });
-+        let mut prefixes = vec![certon::storage::issuer_key(&self.directory_url)];
-+        if let Some(ref custom) = self.issuers {
-+            for issuer in custom {
-+                let key = issuer.issuer_key();
-+                if !prefixes.contains(&key) {
-+                    prefixes.push(key);
-+                }
-+            }
-+        }
-+        if !prefixes.iter().any(String::is_empty) {
-+            prefixes.push(String::new());
-+        }
-+        *self
-+            .http01_distributed
-+            .write()
-+            .unwrap_or_else(|e| e.into_inner()) = DistributedHttp01 {
-+            storage,
-+            issuer_prefixes: prefixes,
+@@ -401,7 +409,14 @@ impl AcmeConfigBuilder {
+     /// Computes the effective [`certon::CertCache`] capacity so pre-configured static
+     /// [`domains`](Self::domains) never lose residency or synchronous TLS serving capability.
+     pub(crate) fn effective_cache_capacity(&self) -> usize {
+-        if self.cache_capacity == 0 {
++        let configured = if self.cache_capacity_explicit {
++            self.cache_capacity
++        } else if self.on_demand.is_some() {
++            DEFAULT_ON_DEMAND_CACHE_CAPACITY
++        } else {
++            self.cache_capacity
 +        };
-+    }
- }
++        if configured == 0 {
+             return 0;
+         }
+         let unique_static_domains = self
+@@ -416,7 +431,7 @@ impl AcmeConfigBuilder {
+         } else {
+             unique_static_domains
+         };
+-        self.cache_capacity.max(min_capacity)
++        configured.max(min_capacity)
+     }
  
- #[cfg(test)]
+     pub(crate) fn sync_http01_distributed(&self) {
+@@ -605,6 +620,26 @@ mod tests {
+             obtain_func: None,
+         }));
+         assert_eq!(with_on_demand.effective_cache_capacity(), 3);
++
++        // Enabling `on_demand` without an explicit `.cache_capacity(...)` bounds the
++        // in-memory certificate cache to `DEFAULT_ON_DEMAND_CACHE_CAPACITY` by default,
++        // while an explicit `.cache_capacity(0)` opts back into unlimited caching.
++        let default_on_demand = AcmeConfig::builder()
++            .add_domain("example.com")
++            .on_demand(Arc::new(OnDemandConfig {
++                decision_func: None,
++                host_allowlist: None,
++                rate_limit: None,
++                obtain_func: None,
++            }))
++            .build()
++            .unwrap();
++        assert_eq!(
++            default_on_demand.effective_cache_capacity(),
++            DEFAULT_ON_DEMAND_CACHE_CAPACITY
++        );
++        let explicit_unlimited_on_demand = default_on_demand.cache_capacity(0);
++        assert_eq!(explicit_unlimited_on_demand.effective_cache_capacity(), 0);
+     }
+     #[test]
+     fn invalid_renewal_window_is_rejected_before_binding() {
 ```
 
-**File**: `crates/acme/src/lib.rs` (modified, +136/-2)
+**File**: `crates/cache/src/lib.rs` (modified, +120/-2)
 ```diff
-@@ -156,20 +156,38 @@ pub enum ChallengeType {
- // HTTP-01 challenge handler (Salvo Handler implementation)
- // ---------------------------------------------------------------------------
+@@ -113,13 +113,14 @@ use std::collections::{HashMap, VecDeque};
+ use std::error::Error as StdError;
+ use std::fmt::{self, Debug, Formatter, Write};
+ use std::hash::Hash;
++use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::{Arc, Mutex, MutexGuard};
  
-+#[derive(Clone, Default)]
-+pub(crate) struct DistributedHttp01 {
-+    pub(crate) storage: Option<Arc<dyn Storage>>,
-+    pub(crate) issuer_prefixes: Vec<String>,
-+}
+ use bytes::Bytes;
+ use salvo_core::handler::Skipper;
+ use salvo_core::http::header::{
+-    AUTHORIZATION, CACHE_CONTROL, CONTENT_RANGE, COOKIE, IF_MATCH, IF_MODIFIED_SINCE,
+-    IF_NONE_MATCH, IF_RANGE, IF_UNMODIFIED_SINCE, RANGE, SET_COOKIE, VARY,
++    AUTHORIZATION, CACHE_CONTROL, CONTENT_RANGE, COOKIE, HeaderName, HeaderValue, IF_MATCH,
++    IF_MODIFIED_SINCE, IF_NONE_MATCH, IF_RANGE, IF_UNMODIFIED_SINCE, RANGE, SET_COOKIE, VARY,
+ };
+ use salvo_core::http::{BufferedBody, HeaderMap, ResBody, StatusCode};
+ use salvo_core::{Depot, Error, FlowCtrl, Handler, Request, Response, async_trait, cfg_feature};
+@@ -145,6 +146,16 @@ pub trait CacheIssuer: Send + Sync + 'static {
+         req: &mut Request,
+         depot: &Depot,
+     ) -> impl Future<Output = Option<Self::Key>> + Send;
 +
- /// Handler for HTTP-01 ACME challenges.
- ///
- /// Reads challenge tokens from a shared map that is populated by the ACME
--/// issuance flow. This handler should be registered on the router at
-+/// issuance flow, falling back to distributed [`Storage`] when configured.
-+/// This handler should be registered on the router at
- /// `/.well-known/acme-challenge/{token}`.
- pub struct Http01Handler {
-     pub(crate) keys: Arc<RwLock<HashMap<String, String>>>,
-+    pub(crate) distributed: Arc<std::sync::RwLock<DistributedHttp01>>,
- }
- impl std::fmt::Debug for Http01Handler {
-     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-         f.debug_struct("Http01Handler").finish()
-     }
- }
- 
-+impl Http01Handler {
-+    fn request_host(req: &Request) -> Option<&str> {
-+        req.uri().authority().map(|a| a.as_str()).or_else(|| {
-+            req.headers()
-+                .get(salvo_core::http::header::HOST)
-+                .and_then(|h| h.to_str().ok())
-+        })
++    /// Returns `true` when keys produced by this issuer incorporate user-, session-,
++    /// or credential-identifying context suitable for [`Cache::cache_private`].
++    ///
++    /// Custom [`CacheIssuer`] implementations default to `true`; [`RequestIssuer`]
++    /// returns `false` unless at least one header was added via
++    /// [`RequestIssuer::with_vary_header`].
++    fn is_private_scoped(&self) -> bool {
++        true
 +    }
-+}
+ }
+ impl<F, K> CacheIssuer for F
+ where
+@@ -188,6 +199,7 @@ pub struct RequestIssuer {
+     normalize_path: bool,
+     use_query: bool,
+     use_method: bool,
++    vary_headers: Vec<HeaderName>,
+ }
+ impl Default for RequestIssuer {
+     fn default() -> Self {
+@@ -205,6 +217,7 @@ impl RequestIssuer {
+             normalize_path: false,
+             use_query: true,
+             use_method: true,
++            vary_headers: Vec::new(),
+         }
+     }
+     /// Whether to use the request's URI scheme when generating the key.
+@@ -257,6 +270,38 @@ impl RequestIssuer {
+         self.use_method = value;
+         self
+     }
 +
- #[async_trait]
- impl Handler for Http01Handler {
-     async fn handle(
-@@ -194,6 +212,46 @@ impl Handler for Http01Handler {
-                 return;
-             }
++    /// Include all values of `header` in the generated cache key so representations are
++    /// isolated per header value (for example `Authorization`, `Cookie`, or a tenant header
++    /// when [`Cache::cache_private`] is enabled).
++    #[must_use]
++    pub fn with_vary_header(mut self, header: HeaderName) -> Self {
++        if !self.vary_headers.contains(&header) {
++            self.vary_headers.push(header);
++        }
++        self
++    }
++
++    /// Include all values of each header in `headers` in the generated cache key.
++    #[must_use]
++    pub fn with_vary_headers<I>(mut self, headers: I) -> Self
++    where
++        I: IntoIterator<Item = HeaderName>,
++    {
++        for header in headers {
++            if !self.vary_headers.contains(&header) {
++                self.vary_headers.push(header);
++            }
++        }
++        self
++    }
++
++    /// Returns `true` if at least one request header was added via [`Self::with_vary_header`]
++    /// or [`Self::with_vary_headers`].
++    #[must_use]
++    pub fn has_vary_headers(&self) -> bool {
++        !self.vary_headers.is_empty()
++    }
+ }
  
-+            // Fall back to shared certon storage for distributed HTTP-01 challenges.
-+            let distributed = self
-+                .distributed
-+                .read()
-+                .unwrap_or_else(|e| e.into_inner())
-+                .clone();
-+            if let (Some(storage), Some(host)) = (distributed.storage, Self::request_host(req)) {
-+                let challenge_path = format!("{WELL_KNOWN_PATH}/{token}");
-+                let prefixes = if distributed.issuer_prefixes.is_empty() {
-+                    vec![String::new()]
-+                } else {
-+                    distributed.issuer_prefixes
-+                };
-+                for prefix in prefixes {
-+                    let lookup = certon::http_handler::HttpChallengeHandler::with_prefix(
-+                        self.keys.clone(),
-+                        Some(storage.clone()),
-+                        prefix,
-+                    );
-+                    match lookup
-+                        .try_handle_http_request(req.method().as_str(), host, &challenge_path)
-+                        .await
-+                    {
-+                        Ok(Some((200, value))) => {
-+                            res.render(value.as_bytes());
-+                            return;
-+                        }
-+                        Ok(_) => {}
-+                        Err(error) => {
-+                            tracing::warn!(
-+                                error = ?error,
-+                                "distributed ACME HTTP-01 challenge storage lookup failed"
-+                            );
-+                            res.render(StatusError::service_unavailable());
-+                            return;
-+                        }
+ impl CacheIssuer for RequestIssuer {
+@@ -358,8 +403,31 @@ impl CacheIssuer for RequestIssuer {
+         if self.use_method {
+             push_component(&mut key, req.method().as_str());
+         }
++        if !self.vary_headers.is_empty() {
++            let _ = write!(key, "{}:", self.vary_headers.len());
++            for header_name in &self.vary_headers {
++                push_component(&mut key, header_name.as_str());
++                let values: Vec<&[u8]> = req
++                    .headers()
++                    .get_all(header_name)
++                    .iter()
++                    .map(HeaderValue::as_bytes)
++                    .collect();
++                let _ = write!(key, "{}:", values.len());
++                for val_bytes in values {
++                    let _ = write!(key, "{}:", val_bytes.len());
++                    for &b in val_bytes {
++                        let _ = write!(key, "{b:02x}");
 +                    }
 +                }
 +            }
-+
-             // Log only the length, not the token itself, so log/APM/SIEM
-             // pipelines do not become a credential surface for the ACME
-             // challenge flow.
-@@ -239,7 +297,10 @@ mod tests {
-             "known".to_owned(),
-             "key-authorization".to_owned(),
-         )])));
--        let handler = Http01Handler { keys };
-+        let handler = Http01Handler {
-+            keys,
-+            distributed: Default::default(),
-+        };
-         let router = Router::with_path(format!("{WELL_KNOWN_PATH}/{{token}}")).goal(handler);
- 
-         let mut response = TestClient::get("http://127.0.0.1/.well-known/acme-challenge/known")
-@@ -258,6 +319,7 @@ mod tests {
-     async fn http01_handler_rejects_unknown_token() {
-         let handler = Http01Handler {
-             keys: Arc::new(RwLock::new(HashMap::new())),
-+            distributed: Default::default(),
-         };
-         let router = Router::with_path(format!("{WELL_KNOWN_PATH}/{{token}}")).goal(handler);
- 
-@@ -267,4 +329,76 @@ mod tests {
- 
-         assert_eq!(response.status_code, Some(StatusCode::NOT_FOUND));
++        }
+         Some(key)
      }
 +
-+    #[tokio::test]
-+    async fn http01_handler_loads_distributed_challenge_from_shared_storage() {
-+        struct NoopLocalSolver;
-+        #[async_trait]
-+        impl Solver for NoopLocalSolver {
-+            async fn present(&self, _: &str, _: &str, _: &str) -> certon::Result<()> {
-+                Ok(())
-+            }
-+            async fn cleanup(&self, _: &str, _: &str, _: &str) -> certon::Result<()> {
-+                Ok(())
-+            }
-+        }
-+
-+        let shared_storage: Arc<dyn Storage> = Arc::new(memory_storage::MemoryStorage::default()
++    fn is_private_scoped(&self) -> bool {
++        self.has_vary_headers()
++    }
+ }
+ 
+ fn percent_decode_path_segment(raw: &str) -> Option<Cow<'_, str>> {
+@@ -830,6 +898,7 @@ where
+     /// Skipper.
+     pub skipper: Box<dyn Skipper>,
+     cache_private: bool,
++    warned_unscoped_private: AtomicBool,
+     max_body_bytes: Option<usize>,
+     in_flight: Arc<InFlight<S::Key>>,
+ }
+@@ -862,6 +931,7 @@ where
+             issuer,
+             skipper: Box::new(skipper),
+             cache_private: false,
++            warned_unscoped_private: AtomicBool::new(false),
+             max_body_bytes: None,
+             in_flight: Arc::new(InFlight::default()),
+         }
+@@ -1182,6 +1252,16 @@ where
+             ctrl.call_next(req, depot, res
 ```
 
-**File**: `crates/acme/src/listener.rs` (modified, +21/-8)
+**File**: `crates/rate-limiter/src/moka_store.rs` (modified, +253/-8)
 ```diff
-@@ -150,10 +150,16 @@ async fn retry_missing_certificates(
-         if let Err(error) = manager.manage(&domains).await {
-             tracing::warn!(?domains, error = ?error, "retrying initial ACME certificate issuance failed");
-         }
-+        let managed = manager.cache.get_managed_certificates().await;
-         let mut pending = Vec::new();
-         for domain in domains {
--            if let Err(error) = manager.cache_certificate(&domain).await {
--                tracing::debug!(domain, error = ?error, "certificate still unavailable after retry");
-+            let is_cached = managed.iter().any(|cert| {
-+                cert.names
-+                    .iter()
-+                    .any(|name| name.eq_ignore_ascii_case(&domain))
-+            });
-+            if !is_cached {
-+                tracing::debug!(domain, "certificate still unavailable after retry");
-                 pending.push(domain);
-             }
-         }
-@@ -199,7 +205,9 @@ impl<T> AcmeListenerBuilder<T> {
-     /// Applies a complete public ACME configuration, including custom solvers
-     /// and renewal/account settings. It is validated when this listener binds.
+@@ -1,5 +1,8 @@
++use std::collections::BTreeMap;
+ use std::convert::Infallible;
+ use std::hash::Hash;
++use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::{Arc, Mutex};
+ use std::time::{Duration, Instant};
+ 
+ use moka::Expiry;
+@@ -10,12 +13,15 @@ use super::{RateGuard, RateLimitState, RateStore};
+ 
+ const DEFAULT_MAX_CAPACITY: u64 = 100_000;
+ const DEFAULT_TIME_TO_IDLE: Duration = Duration::from_secs(60 * 60);
++const OPPORTUNISTIC_EXPIRED_SWEEP_BATCH: usize = 64;
+ 
+ /// A bounded, in-memory store for rate limiter state.
+ ///
+ /// Guards verified through [`RateStore::verify_guard`] are retained until at
+ /// least their reported retention deadline, even when the idle duration is shorter.
+-/// Capacity eviction and process restarts can still discard active guards and
++/// Expired entries are proactively reclaimed ahead of capacity eviction so expired
++/// one-shot keys do not displace active blocked buckets. Capacity eviction across
++/// concurrently live keys and process restarts can still discard active guards and
+ /// restore quota early. Use a persistent shared store for strict quotas across
+ /// restarts or multiple server processes.
+ #[derive(Debug)]
+@@ -26,12 +32,17 @@ where
+ {
+     inner: MokaCache<K, StoredGuard<G>>,
+     time_to_idle: Option<Duration>,
++    max_capacity: Option<u64>,
++    next_seq: AtomicU64,
++    expirations: Arc<Mutex<BTreeMap<(Instant, u64), K>>>,
+ }
+ 
+ #[derive(Clone, Debug)]
+ struct StoredGuard<G> {
+     guard: G,
+     retain_for: Duration,
++    expires_at: Option<Instant>,
++    seq: u64,
+ }
+ 
+ #[derive(Debug)]
+@@ -102,12 +113,26 @@ where
+     /// retention deadline. The capacity limit can still evict guards earlier.
      #[must_use]
--    pub fn config(mut self, config: AcmeConfig) -> Self {
-+    pub fn config(mut self, mut config: AcmeConfig) -> Self {
-+        config.http01_distributed = self.config_builder.http01_distributed;
-+        config.sync_http01_distributed();
-         self.config_builder = config;
+     pub fn with_capacity_and_time_to_idle(max_capacity: u64, time_to_idle: Duration) -> Self {
++        let expirations: Arc<Mutex<BTreeMap<(Instant, u64), K>>> =
++            Arc::new(Mutex::new(BTreeMap::new()));
++        let listener_expirations = Arc::clone(&expirations);
+         Self {
+             inner: MokaCache::builder()
+                 .max_capacity(max_capacity)
+                 .expire_after(GuardExpiry { time_to_idle })
++                .eviction_listener(move |_key, value: StoredGuard<G>, _cause| {
++                    if let Some(expires_at) = value.expires_at {
++                        listener_expirations
++                            .lock()
++                            .unwrap_or_else(|e| e.into_inner())
++                            .remove(&(expires_at, value.seq));
++                    }
++                })
+                 .build(),
+             time_to_idle: Some(time_to_idle),
++            max_capacity: Some(max_capacity),
++            next_seq: AtomicU64::new(1),
++            expirations,
+         }
+     }
+ 
+@@ -123,8 +148,80 @@ where
+         Self {
+             inner: MokaCache::new(u64::MAX),
+             time_to_idle: None,
++            max_capacity: None,
++            next_seq: AtomicU64::new(1),
++            expirations: Arc::new(Mutex::new(BTreeMap::new())),
+         }
+     }
++
++    fn hard_expiration_index_cap(max_capacity: u64) -> usize {
++        usize::try_from(max_capacity)
++            .unwrap_or(usize::MAX)
++            .saturating_mul(2)
++            .max(OPPORTUNISTIC_EXPIRED_SWEEP_BATCH)
++    }
++
++    async fn reclaim_expired(&self, now: Instant) {
++        let Some(max_capacity) = self.max_capacity else {
++            return;
++        };
++        let near_capacity = self.inner.entry_count().saturating_add(1) >= max_capacity;
++        let max_pops = if near_capacity {
++            usize::MAX
++        } else {
++            OPPORTUNISTIC_EXPIRED_SWEEP_BATCH
++        };
++        let mut due = Vec::new();
++        {
++            let mut index = self.expirations.lock().unwrap_or_else(|e| e.into_inner());
++            while due.len() < max_pops {
++                let Some((&(expires_at, _), _)) = index.first_key_value() else {
++                    break;
++                };
++                if expires_at > now {
++                    break;
++                }
++                if let Some((( _exp, seq), key)) = index.pop_first() {
++                    due.push((seq, key));
++                }
++            }
++        }
++        if due.is_empty() {
++            if near_capacity {
++                self.inner.run_pending_tasks().await;
++            }
++            return;
++        }
++        for (item_seq, key) in due {
++            // Perform all removals strictly inside Moka's per-key serialized computation
++            // (`ValueInitializer` waiter lock). When `GuardExpiry` has already hidden an
++            // expired entry, Moka passes `current = None` while the expired node still
++            // occupies a table/policy slot until invalidated; returning `Op::Remove` on
++            // `None` runs `invalidate_with_hash` under the same per-key lock without
++            // risking a post-lock clobber of a concurrently inserted fresh guard (which
++            // would instead appear as `Some(existing)` with
+```
+
+**File**: `crates/serve-static/src/dir.rs` (modified, +110/-25)
+```diff
+@@ -218,6 +218,10 @@ pub struct StaticDir {
+     pub disposition_type: Option<String>,
+     /// Whether to send `X-Content-Type-Options: nosniff`
+     pub use_content_type_options: bool,
++    /// Harden file delivery for untrusted/user-uploaded content by forcing
++    /// `Content-Disposition: attachment`, `Content-Security-Policy: sandbox`,
++    /// `X-Content-Type-Options: nosniff`, and disabling directory default index files.
++    pub untrusted_files: bool,
+ }
+ impl Debug for StaticDir {
+     fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+@@ -237,6 +241,7 @@ impl Debug for StaticDir {
+             .field("fallback", &self.fallback)
+             .field("disposition_type", &self.disposition_type)
+             .field("use_content_type_options", &self.use_content_type_options)
++            .field("untrusted_files", &self.untrusted_files)
+             .finish()
+     }
+ }
+@@ -267,6 +272,7 @@ impl StaticDir {
+             fallback: None,
+             disposition_type: None,
+             use_content_type_options: true,
++            untrusted_files: false,
+         }
+     }
+ 
+@@ -298,6 +304,20 @@ impl StaticDir {
          self
      }
-@@ -292,6 +300,7 @@ impl<T> AcmeListenerBuilder<T> {
-         if let Some(keys_for_http01) = &config_builder.keys_for_http01 {
-             let handler = Http01Handler {
-                 keys: keys_for_http01.clone(),
-+                distributed: config_builder.http01_distributed.clone(),
-             };
-             router.routers.insert(
-                 0,
-@@ -434,6 +443,7 @@ impl<T> AcmeListenerBuilder<T> {
-         } else {
-             Arc::new(super::memory_storage::MemoryStorage::default())
-         };
-+        config.sync_http01_distributed_with_storage(Some(storage.clone()));
  
-         // Build the ACME issuer via builder pattern.
-         let mut acme_builder = configure_contacts(
-@@ -551,7 +561,6 @@ impl<T> AcmeListenerBuilder<T> {
-                                 certon::Error::Config("ACME listener has stopped".into())
-                             })?;
-                             manager.obtain(&domain).await?;
--                            manager.cache_certificate(&domain).await?;
-                             Ok(())
-                         })
-                     })),
-@@ -660,13 +669,17 @@ where
-             handshakes.abort_all();
-             while handshakes.join_next().await.is_some() {}
-         }
--        // Certon's obtain path persists new certificates, but unlike its load
--        // path does not put them in the resolver's cache.
-+        let managed = certon_manager.cache.get_managed_certificates().await;
-         let mut missing = Vec::new();
-         for domain in &acme_config.domains {
--            if let Err(error) = certon_manager.cache_certificate(domain).await {
-+            let is_cached = managed.iter().any(|cert| {
-+                cert.names
-+                    .iter()
-+                    .any(|name| name.eq_ignore_ascii_case(domain))
-+            });
-+            if !is_cached {
-                 missing.push(domain.clone());
--                tracing::warn!(domain, error = ?error, "certificate unavailable after initial management");
-+                tracing::warn!(domain, "certificate unavailable after initial management");
-             }
-         }
++    /// Harden delivery for directories that may contain untrusted or user-uploaded files.
++    ///
++    /// When enabled (`true`):
++    /// - Every served file carries `Content-Disposition: attachment` (never `inline`),
++    ///   `Content-Security-Policy: sandbox`, and `X-Content-Type-Options: nosniff`, preventing
++    ///   uploaded `.html` / `.svg` files from executing scripts in the application's origin.
++    /// - Directory [`defaults`](Self::defaults) (such as `index.html`) are not auto-resolved.
++    #[inline]
++    #[must_use]
++    pub fn untrusted_files(mut self, enabled: bool) -> Self {
++        self.untrusted_files = enabled;
++        self
++    }
++
+     /// Sets include_dot_files.
+     #[inline]
+     #[must_use]
+@@ -861,31 +881,33 @@ impl Handler for StaticDir {
+                             return;
+                         }
  
+-                        for default_file in &self.defaults {
+-                            let default_path = path.logical_path.join(default_file);
+-                            let Ok(candidate) = self
+-                                .resolve_in_canonical_dir(
+-                                    &path.configured_root,
+-                                    &path.canonical_root,
+-                                    &path.path,
+-                                    default_path,
+-                                    Path::new(default_file),
+-                                )
+-                                .await
+-                            else {
+-                                res.render(StatusError::not_found());
+-                                return;
+-                            };
+-                            let Some(mut default_path) = candidate else {
+-                                continue;
+-                            };
+-                            if default_path.metadata.is_file() {
+-                                if !self.authorize_path(req, depot, &mut default_path).await {
++                        if !self.untrusted_files {
++                            for default_file in &self.defaults {
++                                let default_path = path.logical_path.join(default_file);
++                                let Ok(candidate) = self
++                                    .resolve_in_canonical_dir(
++                                        &path.configured_root,
++                                        &path.canonical_root,
++                                        &path.path,
++                                        default_path,
++                                        Path::new(default_file),
++                                    )
++                                    .await
++                                else {
+                                     res.render(StatusError::not_found());
+                                     return;
++                                };
++                                let Some(mut default_path) = candidate else {
++                                    continue;
++                                };
++                                if default_path.metadata.is_file() {
++                                    if !self.authorize_path(req, depot, &mut default_path).await {
++                                        res.render(StatusError::not_found());
++                                        return;
++                                    }
++                                    abs_path = Some(default_path);
++                                    break;
+                                 }
+-                                abs_path = Some(default_path);
+-                                break;
+                             }
+                         }
+ 
+@@ -1134,16 +1156,28 @@ impl Handler for StaticDir {
+                 if let Some(requested_name) = requested_name {
+                     builder = builder.disposit
 ```
 
-**File**: `crates/acme/src/solvers.rs` (modified, +175/-15)
+---
+
+### Incident Patch 3: `c518b89d` (2027-01-01)
+**Commit Message**: fix(security): harden OAPI UI templates, flash cookie expiry, and OIDC JWKS URI validation (#2209)
+
+* fix(security): harden OAPI UI templates, flash cookie expiry, and OIDC JWKS URI validation
+
+* fix(flash): measure percent-encoded Set-Cookie wire length against 4 KiB cap
+
+**File**: `crates/flash/src/cookie_store.rs` (modified, +183/-6)
 ```diff
-@@ -104,36 +104,63 @@ impl Drop for CleanupGuard {
-     }
- }
+@@ -1,14 +1,40 @@
+ use std::fmt::{self, Debug, Formatter};
++use std::time::{SystemTime, UNIX_EPOCH};
  
--/// Certon's acceptance-error path returns before calling solver cleanup. Scope
--/// every issuance (including maintenance renewals) so temporary presentations
--/// are also removed on that path and when the issuance future is cancelled.
-+/// Certon's acceptance-error path returns before calling solver cleanup, and
-+/// dropping an issuance future outside a Tokio runtime context needs a captured
-+/// runtime handle to schedule cleanup. Scope every issuance (including ARI
-+/// `replaces` renewals) and forward all `CertIssuer` capabilities.
- pub(crate) struct AcmeIssuer<I = certon::AcmeIssuer>(pub(crate) I);
+ use salvo_core::http::SecureCookiePolicy;
+ use salvo_core::http::cookie::time::Duration;
+ use salvo_core::http::cookie::{Cookie, CookieJar, Key, SameSite};
+ use salvo_core::{Depot, Request, Response};
++use serde::{Deserialize, Serialize};
  
-+async fn run_scoped<F>(fut: F) -> certon::Result<certon::IssuedCertificate>
-+where
-+    F: Future<Output = certon::Result<certon::IssuedCertificate>> + Send,
-+{
-+    let entries = Arc::new(Mutex::new(Vec::new()));
-+    let guard = CleanupGuard {
-+        entries: entries.clone(),
-+        runtime: tokio::runtime::Handle::current(),
-+    };
-+    let result = PRESENTATIONS.scope(entries, fut).await;
-+    if let Some(cleanup) = guard.start_cleanup() {
-+        let _ = cleanup.await;
-+    }
-+    result
+ use super::{Flash, FlashHandler, FlashStore};
+ 
++const MAX_FLASH_COOKIE_BYTES: usize = 4096;
++
++#[derive(Serialize)]
++struct SignedFlashPayloadRef<'a> {
++    name: &'a str,
++    flash: &'a Flash,
++    expires_at_unix: Option<i64>,
 +}
 +
- #[async_trait]
- impl<I: certon::CertIssuer> certon::CertIssuer for AcmeIssuer<I> {
-     async fn issue(
-         &self,
-         csr: &[u8],
-         domains: &[String],
-     ) -> certon::Result<certon::IssuedCertificate> {
--        let entries = Arc::new(Mutex::new(Vec::new()));
--        let guard = CleanupGuard {
--            entries: entries.clone(),
--            runtime: tokio::runtime::Handle::current(),
--        };
--        let result = PRESENTATIONS
--            .scope(entries, self.0.issue(csr, domains))
--            .await;
--        if let Some(cleanup) = guard.start_cleanup() {
--            let _ = cleanup.await;
--        }
--        result
-+        run_scoped(self.0.issue(csr, domains)).await
-+    }
++#[derive(Deserialize)]
++struct SignedFlashPayload {
++    name: String,
++    flash: Flash,
++    expires_at_unix: Option<i64>,
++}
 +
-+    async fn issue_replacement(
-+        &self,
-+        csr: &[u8],
-+        domains: &[String],
-+        replaces: Option<certon::ReplacementHint<'_>>,
-+    ) -> certon::Result<certon::IssuedCertificate> {
-+        run_scoped(self.0.issue_replacement(csr, domains, replaces)).await
++fn current_unix_timestamp() -> i64 {
++    SystemTime::now()
++        .duration_since(UNIX_EPOCH)
++        .map(|d| i64::try_from(d.as_secs()).unwrap_or(i64::MAX))
++        .unwrap_or(0)
++}
++
+ /// Stores flash messages in a signed cookie. The signature covers the cookie
+-/// name and the messages. Older cookies without a name binding are ignored.
++/// name, the messages, and a server-verified expiration timestamp when
++/// `max_age` is positive. Older cookies without this envelope are ignored.
+ /// Signing does not hide the contents from the client.
+ #[non_exhaustive]
+ pub struct CookieStore {
+@@ -165,12 +191,50 @@ impl CookieStore {
+             .build()
      }
  
-     fn issuer_key(&self) -> String {
-         self.0.issuer_key()
-     }
- 
-+    fn legacy_issuer_key(&self) -> Option<String> {
-+        self.0.legacy_issuer_key()
++    fn compute_expires_at_unix(&self) -> Option<i64> {
++        if !self.max_age.is_positive() {
++            return None;
++        }
++        let ttl = std::time::Duration::try_from(self.max_age).ok()?;
++        let deadline = SystemTime::now().checked_add(ttl)?;
++        let since_epoch = deadline.duration_since(UNIX_EPOCH).ok()?;
++        let secs = since_epoch
++            .as_secs()
++            .saturating_add(u64::from(since_epoch.subsec_nanos() > 0));
++        Some(i64::try_from(secs).unwrap_or(i64::MAX))
 +    }
 +
-+    async fn renewal_info(&self, leaf_der: &[u8]) -> certon::Result<Option<certon::RenewalInfo>> {
-+        self.0.renewal_info(leaf_der).await
-+    }
-+
-+    fn as_pre_checker(&self) -> Option<&dyn certon::PreChecker> {
-+        self.0.as_pre_checker()
-+    }
-+
-     fn as_revoker(&self) -> Option<&dyn certon::Revoker> {
-         self.0.as_revoker()
-     }
-@@ -331,4 +358,137 @@ mod tests {
-             .unwrap();
-         });
-     }
-+
-+    #[tokio::test]
-+    async fn acme_issuer_wrapper_forwards_ari_replacement_legacy_key_and_pre_checker() {
-+        struct FullMockIssuer {
-+            solver: Arc<dyn Solver>,
-+            last_replaces: Mutex<Option<(String, Option<String>)>>,
-+        }
-+
-+        #[async_trait]
-+        impl certon::PreChecker for FullMockIssuer {
-+            async fn pre_check(&self, _names: &[String], _interactive: bool) -> certon::Result<()> {
-+                Ok(())
-+            }
-+        }
-+
-+        #[async_trait]
-+        impl certon::Revoker for FullMockIssuer {
-+            async fn revoke(&self, _cert_pem: &[u8], _reason: Option<u8>) -> certon::Result<()> {
-+                Ok(())
-+            }
-+        }
-+
-+        #[async_trait]
-+        impl CertIssuer for FullMockIssuer {
-+            async fn issue(
-+                &self,
-+                _csr: &[u8],
-+                _domains: &[String],
-+            ) -> certon::Result<certon::IssuedCertificate> {
-+                Err(certon::Error::Other("unexpected plain issue call".into()))
-+            }
-+
-+            async fn issue_replacement(
-+                &self,
-+                _csr: &[u8],
-+                domains: &[String],
-+                replaces: Option<certon::ReplacementHint<'_>>,
-+            ) -> certon::Result<certon::IssuedCertificate> {
-+                *self.last_replaces.lock().unwrap_or_else(|e| e.into_inner()) =
-+                    replaces.map(|hint| {
-+                        (
-+                            hint.certificate_id.to_owned(),
-+                            hint.account_location.map(str::to_owned),
-+                        )
-+                    });
-+                self.solver
-+                    .present(&domains[0], "ari-tok", "ari-tok.proof")
-+                    .await?;
-+                Err(certon::Error::Other(
-+                    "replacement error after present".into(),
-+                ))
-+            }
-+
-+            fn issuer_key(&self) -> String {
-+                "v2-key".into()
-+            }
-+
-+            fn legacy_issuer_key(&self) -> Option<String> {
-+                Some("legacy-v1-key".into())
-+            }
-+
-+            async fn r
-```
-
-**File**: `crates/cors/src/allow_origin.rs` (modified, +64/-1)
-```diff
-@@ -89,12 +89,39 @@ impl AllowOrigin {
-         )))
-     }
- 
--    /// Allow any origin, by mirroring the request origin.
-+    /// Allow any non-`null` origin by mirroring the request `Origin` header.
-+    ///
-+    /// Requests with `Origin: null` (for example from sandboxed `<iframe>`s, `data:` URLs, or
-+    /// `file:` documents) are not reflected, because reflecting `null` alongside
-+    /// `Access-Control-Allow-Credentials: true` allows any origin to bypass CORS checks via a
-+    /// sandboxed iframe. If you explicitly need to reflect `Origin: null`, use
-+    /// [`Self::mirror_request_including_null`].
-     ///
-     /// See [`Cors::allow_origin`] for more details.
-     ///
-     /// [`Cors::allow_origin`]: super::Cors::allow_origin
-     pub fn mirror_request() -> Self {
-+        Self::dynamic(|v, _, _| {
-+            v.filter(|origin| !origin.as_bytes().trim_ascii().eq_ignore_ascii_case(b"null"))
-+                .cloned()
++    fn encode_payload(&self, flash: &Flash, expires_at_unix: Option<i64>) -> String {
++        serde_json::to_string(&SignedFlashPayloadRef {
++            name: &self.name,
++            flash,
++            expires_at_unix,
 +        })
++        .unwrap_or_default()
 +    }
 +
-+    /// Allow any origin — **including `Origin: null`** — by mirroring the request `Origin` header.
-+    ///
-+    /// # Security Warning
-+    ///
-+    /// Reflecting `Origin: null` is dangerous, especially when combined with
-+    /// `allow_credentials(true)`: any third-party website can create an
-+    /// `<iframe sandbox="allow-scripts">` whose requests carry `Origin: null`, allowing it to
-+    /// make credentialed cross-origin requests and read sensitive responses. Prefer
-+    /// [`Self::mirror_request`] unless you specifically need to support `null` origins on
-+    /// unauthenticated endpoints.
-+    ///
-+    /// See [`Cors::allow_origin`] for more details.
-+    ///
-+    /// [`Cors::allow_origin`]: super::Cors::allow_origin
-+    pub fn mirror_request_including_null() -> Self {
-         Self::dynamic(|v, _, _| v.cloned())
-     }
- 
-@@ -208,4 +235,40 @@ mod tests {
-     fn test_list_with_wildcard() {
-         let _: AllowOrigin = vec![WILDCARD.clone()].into();
-     }
-+
-+    #[tokio::test]
-+    async fn mirror_request_rejects_null_origin_by_default() {
-+        use salvo_core::http::header::ACCESS_CONTROL_ALLOW_ORIGIN;
-+        use salvo_core::{Depot, Request};
-+
-+        let mirror = AllowOrigin::mirror_request();
-+        let req = Request::new();
-+        let depot = Depot::new();
-+
-+        let normal = HeaderValue::from_static("https://app.example.com");
-+        assert_eq!(
-+            mirror.to_header(Some(&normal), &req, &depot).await,
-+            Some((ACCESS_CONTROL_ALLOW_ORIGIN, normal.clone()))
-+        );
-+
-+        for null_val in ["null", "NULL", "Null", " null "] {
-+            let null_header = HeaderValue::from_static(null_val);
-+            assert!(
-+                mirror
-+                    .to_header(Some(&null_header), &req, &depot)
-+                    .await
-+                    .is_none(),
-+                "mirror_request() must not reflect Origin: {null_val:?}"
-+            );
-+        }
-+
-+        let mirror_with_null = AllowOrigin::mirror_request_including_null();
-+        let null_header = HeaderValue::from_static("null");
-+        assert_eq!(
-+            mirror_with_null
-+                .to_header(Some(&null_header), &req, &depot)
-+                .await,
-+            Some((ACCESS_CONTROL_ALLOW_ORIGIN, null_header))
-+        );
+     fn verify_and_parse_value(&self, value: &str) -> Option<Flash> {
++        self.verify_and_parse_value_at(value, current_unix_timestamp())
 +    }
- }
-```
-
-**File**: `crates/cors/src/lib.rs` (modified, +66/-0)
-```diff
-@@ -1288,4 +1288,70 @@ mod tests {
-         );
-         assert!(!disallowed.headers().contains_key(ACCESS_CONTROL_MAX_AGE));
-     }
 +
-+    #[tokio::test]
-+    async fn mirror_request_does_not_reflect_null_origin_with_credentials() {
-+        #[handler]
-+        async fn secret() -> &'static str {
-+            "secret"
-+        }
-+
-+        let default_mirror = Service::new(Router::new().get(secret)).hoop(
-+            Cors::new()
-+                .allow_origin(AllowOrigin::mirror_request())
-+                .allow_credentials(true)
-+                .allow_methods([Method::GET])
-+                .into_handler(),
-+        );
-+
-+        for null_origin in ["null", "NULL"] {
-+            let get_res = TestClient::get("http://localhost/")
-+                .add_header(ORIGIN, null_origin, true)
-+                .send(&default_mirror)
-+                .await;
-+            assert!(
-+                !get_res.headers().contains_key(ACCESS_CONTROL_ALLOW_ORIGIN),
-+                "Origin: {null_origin} must not be reflected on GET"
-+            );
-+            assert!(
-+                !get_res
-+                    .headers()
-+                    .contains_key(ACCESS_CONTROL_ALLOW_CREDENTIALS),
-+                "Allow-Credentials must not be sent when Origin: {null_origin} is rejected"
-+            );
-+
-+            let preflight_res = TestClient::options("http://localhost/")
-+                .add_header(ORIGIN, null_origin, true)
-+                .add_header(ACCESS_CONTROL_REQUEST_METHOD, "GET", true)
-+                .send(&default_mirror)
-+                .await;
-+            assert!(
-+                !preflight_res
-+                    .headers()
-+                    .contains_key(ACCESS_CONTROL_ALLOW_ORIGIN)
-+            );
-+            assert!(
-+                !preflight_res
-+                    .headers()
-+                    .contains_key(ACCESS_CONTROL_ALLOW_CREDENTIALS)
-+            );
-+            assert!(
-+                !preflight_res
-+                    .headers()
-+                    .contains_key(ACCESS_CONTROL_ALLOW_METHODS)
-+            );
-+        }
-+
-+        let explicit_null_mirror = Service::new(Router::new().get(secret)).hoop(
-+            Cors::new()
-+                .allow_origin(AllowOrigin::mirror_request_including_null())
-+                .allow_methods([Method::GET])
-+                .into_handler(),
-+        );
-+        let opted_in = TestClient::get("http://localhost/")
-+            .add_header(ORIGIN, "null", true)
-+            .send(&explicit_null_mirror)
-+            .await;
-+        assert_eq!(opted_in.headers()[ACCESS_CONTROL_ALLOW_ORIGIN], "null");
-+    }
- }
-```
-
-**File**: `crates/proxy/src/lib.rs` (modified, +172/-1)
-```diff
-@@ -78,6 +78,106 @@ cfg_feature! {
- type HyperRequest = hyper::Request<ReqBody>;
- type HyperResponse = hyper::Response<ResBody>;
- 
-+#[derive(Clone, Debug, PartialEq, Eq)]
-+pub(crate) struct TrustedUnixSocketPath(pub(crate) Result<Option<String>, String>);
-+
-+pub(crate) fn extract_trusted_unix_socket_path(
-+    upstream_base: &str,
-+) -> Result<Option<String>, String> {
-+    let upstream_path = if let Some((_, rest)) = upstream_base.split_once("://") {
-+        match rest.find('/') {
-+            Some(idx) => &rest[idx..],
-+            None => return Ok(None),
-+        }
-+    } else if upstream_base.starts_with('/') {
-+        upstream_base
-+    } else {
-+        return Ok(None);
-+    };
-+
-+    let Some((sock_end_index, _)) = upstream_path.match_indices(".sock").find(|(index, _)| {
-+        let remainder = &upstream_path[index + ".sock".len()..];
-+        remainder.is_empty() || remainder.starts_with('/')
-+    }) else {
-+        return Ok(None);
-+    };
-+
-+    let sock_path = &upstream_path[..sock_end_index + ".sock".len()];
-+    if contains_parent_dir_component(sock_path) {
-+        return Err("Invalid socket path: directory traversal ('..') is not allowed.".into());
-+    }
-+    Ok(Some(sock_path.to_owned()))
-+}
-+
-+#[cfg(any(test, all(unix, feature = "unix-sock-client")))]
-+pub(crate) fn extract_unix_paths_from_uri(uri: &Uri) -> Result<(String, String), Error> {
-+    let full_path = uri.path();
-+    let Some((sock_end_index, _)) = full_path.match_indices(".sock").find(|(index, _)| {
-+        let remainder = &full_path[index + ".sock".len()..];
-+        remainder.is_empty() || remainder.starts_with('/')
-+    }) else {
-+        return Err(Error::other(
-+            "Could not find a .sock file in the URI path to determine the unix socket path.",
-+        ));
-+    };
-+    let sock_path_end = sock_end_index + ".sock".len();
-+    let sock_path_str = full_path.get(..sock_path_end).ok_or_else(|| {
-+        Error::other("Invalid URI path: socket path boundary is not valid UTF-8.")
-+    })?;
-+    if contains_parent_dir_component(sock_path_str) {
-+        return Err(Error::other(
-+            "Invalid socket path: directory traversal ('..') is not allowed.",
-+        ));
-+    }
-+    let mut request_path = full_path
-+        .get(sock_path_end..)
-+        .ok_or_else(|| Error::other("Invalid URI path: request path boundary is not valid UTF-8."))?
-+        .to_owned();
-+    if request_path.is_empty() {
-+        request_path = "/".to_owned();
-+    }
-+    if let Some(query) = uri.query() {
-+        request_path.push('?');
-+        request_path.push_str(query);
-+    }
-+    Ok((sock_path_str.to_owned(), request_path))
-+}
-+
-+#[cfg(any(test, all(unix, feature = "unix-sock-client")))]
-+pub(crate) fn resolve_unix_target(
-+    uri: &Uri,
-+    trusted: Option<&TrustedUnixSocketPath>,
-+) -> Result<(String, String), Error> {
-+    match trusted {
-+        Some(TrustedUnixSocketPath(Err(message))) => Err(Error::other(message.clone())),
-+        Some(TrustedUnixSocketPath(Ok(None))) => Err(Error::other(
-+            "Upstream URI does not specify a trusted .sock path; client request paths cannot select a Unix socket.",
-+        )),
-+        Some(TrustedUnixSocketPath(Ok(Some(sock_path)))) => {
-+            let full_path = uri.path();
-+            let remainder = full_path.strip_prefix(sock_path.as_str()).ok_or_else(|| {
-+                Error::other("Proxied URI path does not match the trusted Unix socket prefix.")
-+            })?;
-+            if !remainder.is_empty() && !remainder.starts_with('/') {
-+                return Err(Error::other(
-+                    "Proxied URI path altered the trusted Unix socket boundary.",
-+                ));
++    fn verify_and_parse_value_at(&self, value: &str, now_unix: i64) -> Option<Flash> {
+         let mut jar = CookieJar::new();
+         jar.add_original(Cookie::new(self.name.clone(), value.to_owned()));
+         let cookie = jar.signed(&self.key).get(&self.name)?;
+-        match serde_json::from_str::<(String, Flash)>(cookie.value()) {
+-            Ok((name, flash)) if name == self.name => Some(flash),
++        match serde_json::from_str::<SignedFlashPayload>(cookie.value()) {
++            Ok(payload) if payload.name == self.name => {
++                if self.max_age.is_positive() {
++                    let expires_at = payload.expires_at_unix?;
++                    if now_unix > expires_at {
++                        return None;
++                    }
++                } else if let Some(expires_at) = payload.expires_at_unix
++                    && now_unix > expires_at
++                {
++                    return None;
++                }
++                Some(payload.flash)
 +            }
-+            let mut request_path = if remainder.is_empty() {
-+                "/".to_owned()
-+            } else {
-+                remainder.to_owned()
-+            };
-+            if let Some(query) = uri.query() {
-+                request_path.push('?');
-+                request_path.push_str(query);
-+            }
-+            Ok((sock_path.clone(), request_path))
+             Ok(_) => None,
+             Err(e) => {
+                 tracing::error!(error = ?e, "deserialize flash cookie failed");
+@@ -272,15 +336,27 @@ impl FlashStore for CookieStore {
+         flash: Flash,
+     ) {
+         let secure = self.secure_for_request(req);
+-        let value = serde_json::to_string(&(&self.name, &flash)).unwrap_or_default();
++        let value = self.encode_payload(&flash, self.compute_expires_at_unix());
+         let cookie = Cookie::build((self.name.clone(), value))
+             .max_age(self.max_age)
+             .path(self.cookie_path())
+             .same_site(self.same_site)
+             .secure(secure)
+             .http_only(self.http_only)
+             .build();
+-        res.add_cookie(self.sign_cookie(cookie));
++        let signed = self.sign_cookie(cookie);
++        let encoded_bytes = signed.encoded().to_string().len();
++        if encoded_bytes > MAX_FLASH_COOKIE_BYTES {
++            tracing::warn!(
++                cookie_name = %self.name,
++                cookie_bytes = encoded_bytes,
++                max_bytes = MAX_FLASH_COOKIE_BYTES,
++                "flash cookie exceeds maximum browser cookie size; clearing cookie instead"
++            );
++            res.add_cookie(self.clear_cookie(secure));
++            return;
 +        }
-+        None => extract_unix_paths_from_uri(uri),
-+    }
-+}
-+
- /// Inspect the final forwarded headers before a shared transport can acquire a connection.
- #[cfg(any(feature = "hyper-client", feature = "reqwest-client"))]
- fn reject_connection_bound_auth(headers: &HeaderMap) -> Option<HyperResponse> {
-@@ -712,6 +812,7 @@ where
-         let (upstream, fixed_query) = upstream
-             .split_once('?')
-             .map_or((upstream, None), |(base, query)| (base, Some(query)));
-+        let trusted_unix_socket = TrustedUnixSocketPath(extract_trusted_unix_socket_path(upstream));
-         let path_and_query = if let Some(query) = query {
-             if let Some(stripped) = query.strip_prefix('?') {
-                 format!("{path}?{}", utf8_percent_encode(stripped, QUERY_ENCODE_SET))
-@@ -750,7 +851,8 @@ where
-         let forward_url: Uri = TryFrom::try_from(forward_url).map_err(Error::other)?;
++        res.add_cookie(signed);
+     }
+     async fn clear_flash(&self, req: &mut Request, _depot: &mut Depot, res: &mut Response) {
+         res.add_cookie(self.clear_cookie(self.secure_for_request(req)));
+@@ -596,7 +672,7 @@ mod tests {
+         let make_signed_value = |msg: &'static str| {
+             let mut flash = Flash::default();
       
 ```
 
----
-
-### Incident Patch 3: `1d151275` (2026-12-30)
-**Commit Message**: perf(core,cache,cors,csrf): pre-cache Catcher chain, zero-clone Cache hits, bound Accept ranges, and add fallible CORS/CSRF builders (#2189)
-
-* perf(core,cache,cors,csrf): pre-cache Catcher chain, zero-alloc Depot/Cache hits, bound Accept ranges, and add fallible CORS/CSRF builders
-
-- core/catcher & routing/flow_ctrl: pre-flatten and cache Catcher's handler chain in a OnceLock<Arc<[Arc<dyn Handler>]>> (invalidated on hoop, hoop_when, and hoops_mut) and execute via FlowCtrl::for_catcher_chain(HandlerChain::Shared) to eliminate per-error Vec allocation.
-- core/depot: store named keys as Cow<'static, str> backed by IntoDepotKey so &'static str insertions avoid heap allocation while preserving ergonomic String, &String, Cow<'static, str>, and Box<str> keys.
-- core/http/mime: cap parsed Accept media ranges at MAX_ACCEPT_RANGES (64) to bound allocation and negotiation work while preserving q=0 specificity exclusions per RFC 9110 §12.5.1.
-- cache: wrap CachedEntry's outer_headers in Option<Arc<HeaderMap>> for zero-clone hit validation and re-enter singleflight leader election on upstream 5xx outcomes to prevent waiting followers from stampeding a failing origin simultaneously.
-- cors & cs
-
-**File**: `crates/cache/src/lib.rs` (modified, +182/-16)
+**File**: `crates/jwt-auth/src/oidc.rs` (modified, +132/-8)
 ```diff
-@@ -494,13 +494,14 @@ impl<K> FlightGuard<K>
- where
-     K: Hash + Eq,
- {
--    fn finish(mut self, entry: Option<CachedEntry>) {
--        self.complete(FlightOutcome::Finished, entry);
-+    fn finish(mut self, outcome: FlightOutcome, entry: Option<CachedEntry>) {
-+        self.complete(outcome, entry);
-     }
+@@ -29,7 +29,7 @@ use jsonwebtoken::{Algorithm, DecodingKey, TokenData, Validation};
+ use salvo_core::Depot;
+ use salvo_core::http::header::{AGE, CACHE_CONTROL};
+ use salvo_core::http::headers::{Date, HeaderMapExt};
+-use salvo_core::http::uri::Uri;
++use salvo_core::http::uri::{Scheme, Uri};
+ use salvo_core::http::{HeaderMap, HeaderValue, StatusCode};
+ use salvo_core::hyper::Request as HyperRequest;
+ use serde::Deserialize;
+@@ -243,6 +243,7 @@ where
+             allow_symmetric_jwks,
+         } = self;
+         let raw_issuer = issuer.as_ref();
++        let _ = parse_validated_oidc_uri(raw_issuer, false)?;
  
-     fn complete(&mut self, outcome: FlightOutcome, entry: Option<CachedEntry>) {
-         if let Some(key) = self.key.take() {
--            // A cancelled flight must be gone before its waiters re-enter.
-+            // Remove the completed flight before waking waiters so re-entering
-+            // followers elect at most one fresh leader instead of re-attaching.
-             self.in_flight.remove(&key, &self.flight);
-             self.flight.finish(outcome, entry);
+         // Create an empty JWKS to initialize our Cache
+         let jwks = JwkSet { keys: Vec::new() };
+@@ -309,12 +310,10 @@ impl OidcDecoder {
+         )
+     }
+     async fn get_config(&self) -> Result<OidcConfig, JwtAuthError> {
+-        let res = timeout(
+-            OIDC_HTTP_TIMEOUT,
+-            self.http_client.get(self.config_url().parse::<Uri>()?),
+-        )
+-        .await
+-        .map_err(|_| JwtAuthError::OidcHttpTimeout)??;
++        let config_uri = parse_validated_oidc_uri(&self.config_url(), false)?;
++        let res = timeout(OIDC_HTTP_TIMEOUT, self.http_client.get(config_uri))
++            .await
++            .map_err(|_| JwtAuthError::OidcHttpTimeout)??;
+         if !res.status().is_success() {
+             return Err(JwtAuthError::OidcHttpStatus(res.status()));
          }
-@@ -526,6 +527,7 @@ struct Flight {
- #[derive(Clone, Copy)]
- enum FlightOutcome {
-     Finished,
-+    ServerError,
-     Cancelled,
+@@ -328,7 +327,8 @@ impl OidcDecoder {
+         Ok(config)
+     }
+     async fn discover_jwks_uri(&self) -> Result<Uri, JwtAuthError> {
+-        let uri = self.get_config().await?.jwks_uri.parse::<Uri>()?;
++        let config = self.get_config().await?;
++        let uri = validate_discovered_jwks_uri(&self.issuer, &config.jwks_uri)?;
+         *self.jwks_uri.write().await = Some((uri.clone(), Instant::now()));
+         Ok(uri)
+     }
+@@ -731,6 +731,32 @@ struct OidcConfig {
+     jwks_uri: String,
  }
  
-@@ -637,7 +639,7 @@ pub struct CachedEntry {
-     pub body: CachedBody,
-     // Preconditions for headers whose ownership cannot be inferred from a value diff.
-     // None denotes a manually constructed entry without provenance.
--    outer_headers: Option<HeaderMap>,
-+    outer_headers: Option<Arc<HeaderMap>>,
- }
- impl CachedEntry {
-     /// Create a new `CachedEntry` without outer-header provenance.
-@@ -675,7 +677,7 @@ impl CachedEntry {
-     /// Complete response headers on entry to the cache, including any names later
-     /// modified by the handler. Stores must preserve these when reconstructing entries.
-     pub fn outer_header_context(&self) -> Option<&HeaderMap> {
--        self.outer_headers.as_ref()
-+        self.outer_headers.as_deref()
-     }
- 
-     /// Restore the header context previously obtained from [`Self::outer_header_context`].
-@@ -685,12 +687,12 @@ impl CachedEntry {
-     /// Discard older persisted entries that omitted modified names from this context.
-     #[must_use]
-     pub fn with_outer_header_context(mut self, context: HeaderMap) -> Self {
--        self.outer_headers = Some(context);
-+        self.outer_headers = Some(Arc::new(context));
-         self
-     }
- 
-     fn matches_outer_headers(&self, current: &HeaderMap) -> bool {
--        self.outer_headers.as_ref() == Some(current)
-+        self.outer_headers.as_deref() == Some(current)
-     }
- }
- 
-@@ -790,6 +792,15 @@ where
-     }
- }
- 
-+fn response_is_server_error(res: &Response) -> bool {
-+    let effective_status = res.status_code.unwrap_or(match &res.body {
-+        ResBody::None => StatusCode::NOT_FOUND,
-+        ResBody::Error(err) => err.code,
-+        _ => StatusCode::OK,
-+    });
-+    effective_status.is_server_error()
++fn parse_validated_oidc_uri(raw: &str, require_https: bool) -> Result<Uri, JwtAuthError> {
++    let uri = raw.parse::<Uri>()?;
++    let Some(scheme) = uri.scheme() else {
++        return Err(JwtAuthError::DiscoverError);
++    };
++    if scheme != &Scheme::HTTPS && scheme != &Scheme::HTTP {
++        return Err(JwtAuthError::DiscoverError);
++    }
++    if require_https && scheme != &Scheme::HTTPS {
++        return Err(JwtAuthError::DiscoverError);
++    }
++    let Some(authority) = uri.authority() else {
++        return Err(JwtAuthError::DiscoverError);
++    };
++    if authority.as_str().contains('@') {
++        return Err(JwtAuthError::DiscoverError);
++    }
++    Ok(uri)
 +}
 +
- async fn call_next_and_cache<S>(
-     store: &S,
-     key: S::Key,
-@@ -798,7 +809,7 @@ async fn call_next_and_cache<S>(
-     depot: &mut Depot,
-     res: &mut Response,
-     ctrl: &mut FlowCtrl,
--) -> Option<CachedEntry>
-+) -> (FlightOutcome, Option<CachedEntry>)
- where
-     S: CacheStore,
- {
-@@ -808,13 +819,18 @@ where
-     ctrl.call_next(req, depot, res).await;
-     if ctrl.is_ceased() {
-         // Finish the flight without publishing a response to its waiters.
--        return None;
-+        return (FlightOutcome::Finished, None);
-+    }
-+    if response_is_server_error(res) {
-+        return (FlightOutcome::ServerError, None);
-     }
--    let cached_data = cached_response(res, headers_before, cache_private)?;
-+    let Some(cached_data) = cached_response(res, headers_before, cache_private) else {
-+        return (FlightOutcome::Finished, None);
-+    };
-     if let Err(e) = store.save_entry(key, cached_data.clone()).await {
-         tracing::error!(error = ?e, "cache failed");
-     }
--    Some(cached_data)
-+    (FlightOutcome::Finished, Some(cached_data))
- }
- 
- fn cached_response(
-@@ -1014,9 +1030,15 @@ where
-             let guard = match self.in_flight.enter(key.clone()) {
-                 FlightPermit::Leader(guard) => Some(guard),
-                 FlightPermit::Follower(flight) => {
--                    // Retry only on cancellation. A completed but uncacheable
--                    // response must not serialize all subsequent origin calls.
--                    if matches!(flight.wait().await, FlightOutcome::Cancelled) {
-+                    // Re-enter singleflight on cancellation or upstream 5xx so
-+                    // waiting followers elect at most one replacement leader
-+                    // instead of stampeding a failing origin simultaneously.
-+                    // Non-error uncacheable responses (such as streaming, Vary,
-+                    // or no-store) fall through without serializing subsequent calls.
-+                    if matches!(
-+                        flight.wait().await,
-+                        FlightOutcome::Cancelled | FlightOutcome::ServerError
-+                    ) {
-                         continue;
-                     }
-                     if let Some(cache) = flight
-@@ -1031,11 +1053,11 @@ where
-                 }
-                 FlightPer
-```
-
-**File**: `crates/core/src/catcher.rs` (modified, +56/-5)
-```diff
-@@ -115,7 +115,7 @@ use std::borrow::Cow;
- use std::collections::HashSet;
- use std::env;
- use std::fmt::{self, Debug, Formatter};
--use std::sync::{Arc, LazyLock};
-+use std::sync::{Arc, LazyLock, OnceLock};
- 
- use async_trait::async_trait;
- use bytes::Bytes;
-@@ -175,13 +175,15 @@ const SALVO_LINK: &str = r#"<a href="https://salvo.rs" target="_blank">salvo</a>
- pub struct Catcher {
-     goal: Arc<dyn Handler>,
-     hoops: Vec<Arc<dyn Handler>>,
-+    cached_chain: OnceLock<Arc<[Arc<dyn Handler>]>>,
- }
- impl Default for Catcher {
-     /// Creates a new `Catcher` with [`DefaultGoal`] as its handler.
-     fn default() -> Self {
-         Self {
-             goal: Arc::new(DefaultGoal::new()),
-             hoops: vec![],
-+            cached_chain: OnceLock::new(),
-         }
-     }
- }
-@@ -196,6 +198,7 @@ impl Catcher {
-         Self {
-             goal: Arc::new(goal),
-             hoops: vec![],
-+            cached_chain: OnceLock::new(),
-         }
-     }
- 
-@@ -208,6 +211,7 @@ impl Catcher {
-     /// Get current catcher's middlewares mutable reference.
-     #[inline]
-     pub fn hoops_mut(&mut self) -> &mut Vec<Arc<dyn Handler>> {
-+        self.cached_chain = OnceLock::new();
-         &mut self.hoops
-     }
- 
-@@ -216,6 +220,7 @@ impl Catcher {
-     #[must_use]
-     pub fn hoop<H: Handler>(mut self, hoop: H) -> Self {
-         self.hoops.push(Arc::new(hoop));
-+        self.cached_chain = OnceLock::new();
-         self
-     }
- 
-@@ -232,6 +237,7 @@ impl Catcher {
-             inner: hoop,
-             filter,
-         }));
-+        self.cached_chain = OnceLock::new();
-         self
-     }
- 
-@@ -243,10 +249,16 @@ impl Catcher {
-         res: &mut Response,
-         conn: crate::ConnCtrl,
-     ) {
--        let mut ctrl = FlowCtrl::for_catcher(
--            self.hoops.iter().chain([&self.goal]).cloned().collect(),
--            conn,
--        );
-+        let chain = self
-+            .cached_chain
-+            .get_or_init(|| {
-+                let mut handlers = Vec::with_capacity(self.hoops.len() + 1);
-+                handlers.extend(self.hoops.iter().cloned());
-+                handlers.push(self.goal.clone());
-+                Arc::from(handlers)
-+            })
-+            .clone();
-+        let mut ctrl = FlowCtrl::for_catcher_chain(chain, conn);
-         ctrl.call_next(req, depot, res).await;
-     }
- }
-@@ -788,6 +800,45 @@ mod tests {
-         assert_eq!(access(&service, "notfound").await, "Custom 404 Error Page");
-     }
- 
-+    #[tokio::test]
-+    async fn catcher_reuses_cached_chain_and_invalidates_on_hoop_mutations() {
-+        let mut catcher = Catcher::default();
-+        let mut req = Request::new();
-+        let mut depot = Depot::new();
-+        let mut res = Response::new();
-+        res.status_code(StatusCode::NOT_FOUND);
-+        catcher
-+            .catch(&mut req, &mut depot, &mut res, crate::ConnCtrl::new())
-+            .await;
++fn validate_discovered_jwks_uri(issuer: &str, jwks_uri: &str) -> Result<Uri, JwtAuthError> {
++    let issuer_uri = parse_validated_oidc_uri(issuer, false)?;
++    let require_https = issuer_uri.scheme() == Some(&Scheme::HTTPS);
++    parse_validated_oidc_uri(jwks_uri, require_https)
++}
 +
-+        let first_ptr = catcher.cached_chain.get().map(Arc::as_ptr).unwrap();
-+
-+        let mut req = Request::new();
-+        let mut depot = Depot::new();
-+        let mut res = Response::new();
-+        res.status_code(StatusCode::NOT_FOUND);
-+        catcher
-+            .catch(&mut req, &mut depot, &mut res, crate::ConnCtrl::new())
-+            .await;
-+        assert_eq!(
-+            catcher.cached_chain.get().map(Arc::as_ptr).unwrap(),
-+            first_ptr
-+        );
-+
-+        catcher.hoops_mut().push(Arc::new(handle404));
-+        assert!(catcher.cached_chain.get().is_none());
-+
-+        let mut req = Request::new();
-+        let mut depot = Depot::new();
-+        let mut res = Response::new();
-+        res.status_code(StatusCode::NOT_FOUND);
-+        catcher
-+            .catch(&mut req, &mut depot, &mut res, crate::ConnCtrl::new())
-+            .await;
-+        assert!(catcher.cached_chain.get().is_some());
-+        assert_eq!(catcher.hoops().len(), 1);
-+    }
-+
-     #[cfg(feature = "rfc9457")]
-     #[tokio::test]
-     async fn test_problem_goal() {
-```
-
-**File**: `crates/core/src/depot.rs` (modified, +41/-0)
-```diff
-@@ -364,6 +364,47 @@ mod test {
-         assert_eq!(depot.get_typed::<String>().unwrap(), "typed");
-     }
+ async fn collect_limited_body(
+     body: salvo_core::hyper::body::Incoming,
+     max_size: usize,
+@@ -1776,4 +1802,102 @@ mod tests {
  
+         server.abort();
+     }
++
 +    #[test]
-+    fn test_depot_insert_key_types_and_inner_map_contract() {
-+        use std::borrow::Cow;
++    fn https_issuer_rejects_downgraded_or_userinfo_jwks_uri() {
++        assert!(matches!(
++            validate_discovered_jwks_uri(
++                "https://issuer.example",
++                "https://issuer.example/.well-known/jwks.json"
++            ),
++            Ok(uri) if uri == "https://issuer.example/.well-known/jwks.json"
++        ));
++        assert!(matches!(
++            validate_discovered_jwks_uri("http://127.0.0.1:8080", "http://127.0.0.1:8080/jwks"),
++            Ok(uri) if uri == "http://127.0.0.1:8080/jwks"
++        ));
 +
-+        struct CustomKey(&'static str);
++        for (issuer, jwks_uri) in [
++            ("https://issuer.example", "http://issuer.example/jwks"),
++            ("https://issuer.example", "ftp://issuer.example/jwks"),
++            ("https://issuer.example", "https://user@issuer.example/jwks"),
++            ("https://user@issuer.example", "https://issuer.example/jwks"),
++            ("http://user@127.0.0.1:8080", "http://127.0.0.1:8080/jwks"),
++            ("http://127.0.0.1:8080", "http://user@127.0.0.1:8080/jwks"),
++            ("ftp://issuer.example", "https://issuer.example/jwks"),
++        ] {
++            assert!(
++                matches!(
++                    validate_discovered_jwks_uri(issuer, jwks_uri),
++                    Err(JwtAuthError::DiscoverError)
++                ),
++                "issuer={issuer} jwks_uri={jwks_uri}"
++            );
++        }
++    }
 +
-+        impl From<CustomKey> for String {
-+            fn from(key: CustomKey) -> Self {
-+                key.0.to_owned()
++    #[tokio::test]
++    async fn builder_and_discovery_reject_userinfo_and_disallowed_schemes_before_fetching_jwks() {
++        let _ = crate::install_crypto_provider();
++        let bad_issuer_err = OidcDecoder::builder("https://user@issuer.example")
++            .audience("test-client")
++            .http_client(test_http_client())
++            .build()
++            .await
++            .unwrap_err();
++        assert!(matches!(bad_issuer_err, JwtAuthError::DiscoverError));
++
++        for bad_jwks in ["userinf
+```
+
+**File**: `crates/oapi/src/html.rs` (modified, +97/-0)
+```diff
+@@ -58,6 +58,60 @@ pub(crate) fn sri_attrs(integrity: Option<&str>) -> String {
+     }
+ }
+ 
++/// Renders `template` in a single forward pass so substituted placeholder values
++/// are never re-scanned for subsequent `{{...}}` placeholders.
++#[cfg(any(test, feature = "scalar", feature = "rapidoc", feature = "redoc"))]
++pub(crate) fn render_template(mut template: &str, replacements: &[(&str, &str)]) -> String {
++    let mut rendered = String::with_capacity(template.len() + 128);
++    while !template.is_empty() {
++        let next_match = replacements
++            .iter()
++            .filter(|(placeholder, _)| !placeholder.is_empty())
++            .filter_map(|&(placeholder, value)| {
++                template
++                    .find(placeholder)
++                    .map(|idx| (idx, placeholder, value))
++            })
++            .min_by_key(|&(idx, ..)| idx);
++
++        if let Some((idx, placeholder, value)) = next_match {
++            rendered.push_str(&template[..idx]);
++            rendered.push_str(value);
++            template = &template[idx + placeholder.len()..];
++        } else {
++            rendered.push_str(template);
++            break;
++        }
++    }
++    rendered
++}
++
++/// Neutralizes executable/inline pseudo-schemes (`javascript:`, `vbscript:`, `data:`)
++/// in OpenAPI UI script and specification URLs, even when obfuscated with ASCII
++/// whitespace or control characters.
++#[cfg(any(test, feature = "scalar", feature = "rapidoc", feature = "redoc"))]
++pub(crate) fn sanitize_ui_url(url: &str) -> &str {
++    let trimmed = url.trim_matches(|ch: char| ch.is_ascii_whitespace() || ch.is_ascii_control());
++    if let Some(colon_idx) = trimmed.find(':') {
++        let prefix = &trimmed[..colon_idx];
++        if !prefix.contains(['/', '?', '#']) {
++            let mut normalized_scheme = String::with_capacity(prefix.len());
++            for ch in prefix.chars() {
++                if !ch.is_ascii_whitespace() && !ch.is_ascii_control() {
++                    normalized_scheme.push(ch.to_ascii_lowercase());
++                }
++            }
++            if matches!(
++                normalized_scheme.as_str(),
++                "javascript" | "vbscript" | "data"
++            ) {
++                return "about:blank";
 +            }
 +        }
-+
-+        fn insert_non_static_str(depot: &mut Depot, key: &str, value: u32) {
-+            depot.insert(key, value);
-+        }
-+
-+        fn insert_non_static_cow(depot: &mut Depot, key: Cow<'_, str>, value: u32) {
-+            depot.insert(key, value);
-+        }
-+
-+        let mut depot = Depot::new();
-+
-+        let local = format!("k-{}", 1);
-+        depot.insert(local.as_str(), 10_u32);
-+        insert_non_static_str(&mut depot, local.as_str(), 10_u32);
-+
-+        let cow_local = format!("cow-{}", 2);
-+        depot.insert(Cow::Borrowed(cow_local.as_str()), 20_u32);
-+        insert_non_static_cow(&mut depot, Cow::Borrowed(cow_local.as_str()), 20_u32);
-+
-+        depot.insert(CustomKey("custom-key"), 30_u32);
-+
-+        let map: &HashMap<String, Box<dyn Any + Send + Sync>> = depot.inner();
-+        assert!(map.get(&local).is_some());
-+        assert!(map.get(&cow_local).is_some());
-+
-+        assert_eq!(depot.get::<u32>(&local).copied().unwrap(), 10);
-+        assert_eq!(depot.get::<u32>(&cow_local).copied().unwrap(), 20);
-+        assert_eq!(depot.get::<u32>("custom-key").copied().unwrap(), 30);
 +    }
++    trimmed
++}
 +
-     #[tokio::test]
-     async fn test_middleware_use_depot() {
-         #[handler]
-```
-
-**File**: `crates/core/src/http/mime.rs` (modified, +79/-0)
-```diff
-@@ -66,6 +66,8 @@ fn without_quality(mime: &Mime) -> Mime {
-         .unwrap_or_else(|_| mime.essence_str().parse().expect("MIME essence is valid"))
- }
- 
-+const MAX_ACCEPT_RANGES: usize = 64;
-+
- fn accepted_ranges(req: &Request) -> Vec<(Mime, u16)> {
-     let mut ranges = Vec::new();
-     for field in req.headers().get_all(crate::http::header::ACCEPT) {
-@@ -88,6 +90,9 @@ fn accepted_ranges(req: &Request) -> Vec<(Mime, u16)> {
-                             .map(|q| quality(q.as_str()))
-                             .unwrap_or(1000);
-                         ranges.push((mime, quality));
-+                        if ranges.len() >= MAX_ACCEPT_RANGES {
-+                            return ranges;
-+                        }
-                     }
-                     start = index + 1;
-                 }
-@@ -208,4 +213,78 @@ mod tests {
-         let mime = guess_accept_mime(&req, None);
-         assert_eq!(mime, "application/javascript".parse::<Mime>().unwrap());
+ fn meta_tag(name: &str, value: &str) -> String {
+     format!(
+         "<meta name=\"{}\" content=\"{}\">",
+@@ -112,4 +166,47 @@ mod tests {
+             r#" integrity="sha384-abc&quot; onload=&quot;alert(1)" crossorigin="anonymous""#
+         );
      }
 +
 +    #[test]
-+    fn negotiate_accept_mime_honors_q_zero_specificity_exclusions() {
-+        let offered = [mime::TEXT_HTML, mime::TEXT_PLAIN, mime::APPLICATION_JSON];
-+
-+        // RFC 9110 §12.5.1: explicit `text/html;q=0` is more specific than `*/*;q=0.8`,
-+        // so `text/html` must be excluded and fallback `text/plain` selected.
-+        let mut req = Request::default();
-+        req.headers_mut()
-+            .insert(ACCEPT, HeaderValue::from_static("text/html;q=0, */*;q=0.8"));
-+        assert_eq!(
-+            negotiate_accept_mime(&req, &offered),
-+            Some(mime::TEXT_PLAIN)
++    fn test_render_template_single_pass_does_not_expand_substituted_placeholders() {
++        let tmpl = "<title>{{title}}</title><script src=\"{{lib_url}}\"{{sri_attrs}}></script>";
++        let rendered = render_template(
++            tmpl,
++            &[
++                ("{{lib_url}}", "https://cdn.example/app.js?x={{sri_attrs}}"),
++                ("{{sri_attrs}}", " integrity=\"sha384-ok\""),
++                ("{{title}}", "{{lib_url}}"),
++            ],
 +        );
-+
-+        // Subtype wildcard exclusion `text/*;q=0` excludes both `text/html` and `text/plain`,
-+        // selecting `application/json` under `*/*;q=0.8`.
-+        let mut req = Request::default();
-+        req.headers_mut()
-+            .insert(ACCEPT, HeaderValue::from_static("text/*;q=0, */*;q=0.8"));
 +        assert_eq!(
-+            negotiate_accept_mime(&req, &offered),
-+            Some(mime::APPLICATION_JSON)
++            rendered,
++            "<title>{{lib_url}}</title><script src=\"https://cdn.example/app.js?x={{sri_attrs}}\" integrity=\"sha384-ok\"></script>"
 +        );
-+
-+        // Explicit exclusion without wildcard match returns `None`.
-+        let mut req = Request::default();
-+        req.headers_mut()
-+            .insert(ACCEPT, HeaderValue::from_static("text/html;q=0"));
-+        assert_eq!(negotiate_accept_mime(&req, &[mime::TEXT_HTML]), None);
 +    }
 +
 +    #[test]
-+    fn accepted_ranges_caps_at_max_accept_ranges() {
-+        let mut many_ranges: Vec<String> = (0..MAX_ACCEPT_RANGES)
-+            .map(|idx| format!("application/x-filler-{idx};q=0.1"))
-+            .collect();
-+        // Append trailing high-priority ranges past the cap; they must be ignored.
-+        for idx in 0..128 {
-+            many_ranges.push(format!("text/plain;q=1.0, application/x-extra-{idx};q=0.9"));
++    fn test_sanitize_ui_url_rejects_executable_pseudo_schemes() {
++        for dangerous in [
++            "javascript:alert(1)",
++            "JAVASCRIPT:alert(1)",
++            "  \tjava\nscript:alert(1) ",
++            "\x01vbscript:msgbox(1)",
++            "data:text/html,<script>alert(1)</script>",
++        ] {
++            assert_eq!(sanitize_ui_url(dangerous), "about:blank", "{dangerous:?}");
 +        }
-+        let header_val = HeaderValue::from_str(&many_ranges.join(", ")).unwrap();
 +
-+        let mut req = Request::default();
-+        req.headers_mut().insert(ACCEPT, header_val);
-+        req.headers_mut()
-+            .append(ACCEPT, HeaderValue::from_static("application/json;q=1.0"));
-+
-+        let parsed = accepted_ranges(&req);
-+        assert_eq!(parsed.len(), MAX_ACCEPT_RANGES);
 +        assert_eq!(
-+            negotiate_accept_mime(&req, &[mime::TEXT_PLAIN, mime::APPLICATION_JSON]),
-+            None
++            sanitize_ui_url("/api-docs/openapi.json"),
++            "/api-docs/openapi.json"
 +        );
-+
-+        // A valid match placed within the first `MAX_ACCEPT_RANGES` entries still succeeds,
-+        // including `q=0` exclusions paired with `*/*`.
-+        let mut within_cap: Vec<String> = (0..(MAX_ACCEPT_RANGES - 2))
-+            .map(|idx| format!("application/x-filler-{idx};q=0.1"))
-+            .collect();
-+        within_cap.push("text/html;q=0".to_owned());
-+        within_cap.push("*/*;q=0.5".to_owned());
-+        within_cap.push("text/html;q=1.0".to_owned());
-+        let mut req = Request::default();
-+        req.headers_mut().insert(
-+            ACCEPT,
-+            HeaderValue::from_str(&within_cap.join(", ")).unwrap(),
-+        );
-+        assert_eq!(accepted_ranges(&req).len(), MAX_ACCEPT_RANGES);
 +        assert_eq!(
-+            negotiate_accept_mime(&req, &[mime::TEXT_HTML, mime::TEXT_PLAIN]),
-+            Some(mime::TEXT_PLAIN)
++            sanitize_ui_url("  https://example.com/openapi.json  "),
++            "https://example.com/openapi.json"
++        );
++        assert_eq!(
++            sanitize_ui_url("/docs/v1:openapi.json"),
++            "/docs/v1:openapi.json"
 +        );
 +    }
  }
 ```
 
-**File**: `crates/core/src/routing/flow_ctrl.rs` (modified, +18/-0)
+**File**: `crates/oapi/src/rapidoc.rs` (modified, +49/-8)
 ```diff
-@@ -142,6 +142,7 @@ impl FlowCtrl {
-     /// Creates a handler flow for [`Catcher`](crate::catcher::Catcher) execution.
-     #[inline]
-     #[must_use]
-+    #[allow(dead_code)]
-     pub(crate) fn for_catcher(handlers: Vec<Arc<dyn Handler>>, conn: ConnCtrl) -> Self {
-         Self {
-             catching: Some(true),
-@@ -155,6 +156,23 @@ impl FlowCtrl {
-         }
-     }
+@@ -9,7 +9,9 @@ use std::borrow::Cow;
+ use salvo_core::writing::Text;
+ use salvo_core::{async_trait, Depot, FlowCtrl, Handler, Request, Response, Router};
  
-+    /// Creates a handler flow for [`Catcher`](crate::catcher::Catcher) execution
-+    /// from a pre-flattened shared handler slice without allocating.
-+    #[inline]
-+    #[must_use]
-+    pub(crate) fn for_catcher_chain(chain: Arc<[Arc<dyn Handler>]>, conn: ConnCtrl) -> Self {
-+        Self {
-+            catching: Some(true),
-+            baseline_status: None,
-+            is_ceased: false,
-+            is_skipped: false,
-+            delegated: false,
-+            cursor: 0,
-+            handlers: HandlerChain::Shared(chain),
-+            conn,
-+        }
-+    }
-+
-     /// Creates a service middleware flow when a fallback error status has already
-     /// been populated on the response before middleware runs.
-     #[inline]
-```
-
-**File**: `crates/cors/src/allow_headers.rs` (modified, +46/-2)
-```diff
-@@ -6,7 +6,7 @@ use salvo_core::http::header::{self, HeaderName, HeaderValue};
- use salvo_core::{Depot, Request};
+-use crate::html::{description_meta, escape_html, keywords_meta, sri_attrs};
++use crate::html::{
++    description_meta, escape_html, keywords_meta, render_template, sanitize_ui_url, sri_attrs,
++};
  
- use super::inner::HeaderValueInner;
--use super::{Any, WILDCARD, separated_by_commas};
-+use super::{Any, CorsError, WILDCARD, separated_by_commas};
- 
- /// Holds configuration for how to set the [`Access-Control-Allow-Headers`][mdn] header.
- ///
-@@ -28,6 +28,16 @@ impl AllowHeaders {
-         Self(HeaderValueInner::Exact(WILDCARD.clone()))
-     }
- 
-+    /// Set a single allowed header name without panicking on invalid input.
-+    pub fn try_exact<T>(header: T) -> Result<Self, CorsError>
-+    where
-+        T: TryInto<HeaderName>,
-+        T::Error: Into<CorsError>,
-+    {
-+        let name = header.try_into().map_err(Into::into)?;
-+        Ok(Self(HeaderValueInner::Exact(HeaderValue::from(name))))
-+    }
-+
-     /// Set multiple allowed headers
-     ///
-     /// See [`Cors::allow_headers`] for more details.
-@@ -44,6 +54,20 @@ impl AllowHeaders {
-         }
-     }
- 
-+    /// Fallibly set multiple allowed headers without panicking on invalid header names.
-+    pub fn try_list<I, T>(headers: I) -> Result<Self, CorsError>
-+    where
-+        I: IntoIterator<Item = T>,
-+        T: TryInto<HeaderName>,
-+        T::Error: Into<CorsError>,
-+    {
-+        let names = headers
-+            .into_iter()
-+            .map(|h| h.try_into().map_err(Into::into))
-+            .collect::<Result<Vec<_>, CorsError>>()?;
-+        Ok(Self::list(names))
-+    }
-+
-     /// Set allow headers by a closure
-     ///
-     /// See [`Cors::allow_headers`] for more details.
-@@ -158,7 +182,27 @@ mod tests {
-     use salvo_core::{Depot, Request};
- 
-     use super::super::inner::HeaderValueInner;
--    use super::{AllowHeaders, Any};
-+    use super::{AllowHeaders, Any, CorsError};
-+
-+    #[test]
-+    fn try_exact_and_try_list_validate_header_names() {
-+        use std::error::Error as StdError;
-+
-+        let exact = AllowHeaders::try_exact("x-custom-header").unwrap();
-+        assert!(matches!(exact.0, HeaderValueInner::Exact(ref v) if v == "x-custom-header"));
-+
-+        let list = AllowHeaders::try_list(["content-type", "authorization"]).unwrap();
-+        assert!(
-+            matches!(list.0, HeaderValueInner::Exact(ref v) if v == "content-type,authorization")
+ const INDEX_TMPL: &str = r#"
+ <!doctype html>
+@@ -126,13 +128,20 @@ impl Handler for RapiDoc {
+             .map(|s| description_meta(s))
+             .unwrap_or_default();
+         let sri = sri_attrs(self.integrity.as_deref());
+-        let html = INDEX_TMPL
+-            .replacen("{{spec_url}}", &escape_html(&self.spec_url), 1)
+-            .replacen("{{lib_url}}", &escape_html(&self.lib_url), 1)
+-            .replacen("{{sri_attrs}}", &sri, 1)
+-            .replacen("{{description}}", &description, 1)
+-            .replacen("{{keywords}}", &keywords, 1)
+-            .replacen("{{title}}", &escape_html(&self.title), 1);
++        let title = escape_html(&self.title);
++        let spec_url = escape_html(sanitize_ui_url(&self.spec_url));
++        let lib_url = escape_html(sanitize_ui_url(&self.lib_url));
++        let html = render_template(
++            INDEX_TMPL,
++            &[
++                ("{{title}}", &title),
++                ("{{keywords}}", &keywords),
++                ("{{description}}", &description),
++                ("{{lib_url}}", &lib_url),
++                ("{{sri_attrs}}", &sri),
++                ("{{spec_url}}", &spec_url),
++            ],
 +        );
+         res.render(Text::Html(html));
+     }
+ }
+@@ -159,4 +168,36 @@ mod tests {
+             r#"<script type="module" src="https://unpkg.com/rapidoc@9.3.8/dist/rapidoc-min.js" integrity="sha384-rapidocdigest" crossorigin="anonymous"></script>"#
+         ));
+     }
 +
-+        let bad_exact = AllowHeaders::try_exact("bad header\nname").unwrap_err();
-+        assert!(matches!(bad_exact, CorsError::InvalidHeaderName(_)));
-+        assert!(StdError::source(&bad_exact).is_some());
++    #[tokio::test]
++    async fn rapidoc_prevents_placeholder_reexpansion_and_dangerous_url_schemes() {
++        let doc = RapiDoc::new("/openapi.json?x={{sri_attrs}}")
++            .title("{{lib_url}}")
++            .lib_url("https://unpkg.com/rapidoc/dist/rapidoc-min.js?m={{sri_attrs}}")
++            .integrity("sha384-rapidocdigest");
++        let html = TestClient::get("http://127.0.0.1:5801/")
++            .send(Router::new().get(doc))
++            .await
++            .take_string()
++            .await
++            .unwrap();
 +
-+        let bad_list = AllowHeaders::try_list(["content-type", "invalid header"]).unwrap_err();
-+        assert!(matches!(bad_list, CorsError::InvalidHeaderName(_)));
++        assert!(html.contains("<title>{{lib_url}}</title>"));
++        assert!(html.contains(r#"<rapi-doc spec-url="/openapi.json?x={{sri_attrs}}"></rapi-doc>"#));
++        assert!(html.contains(
++            r#"<script type="module" src="https://unpkg.com/rapidoc/dist/rapidoc-min.js?m={{sri_attrs}}" integrity="sha384-rapidocdigest" crossorigin="anonymous"></script>"#
++        ));
++
++        let dangerous =
++            RapiDoc::new("javascript:alert(1)").lib_url("vbscript:msgbox(1)");
++        let html = TestClient::get("http://127.0.0.1:5801/")
++            .send(Router::new().get(dangerous))
++            .await
++            .take_string()
++            .await
++            .unwrap();
++
++        assert!(html.contains(r#"<rapi-doc spec-url="about:blank"></rapi-doc>"#));
++        assert!(html.contains(r#"<script type="module" src="about:blank"></script>"#));
 +    }
- 
-     #[test]
-     fn test_from_any() {
+ }
 ```
 
-**File**: `crates/cors/src/allow_methods.rs` (modified, +52/-2)
+**File**: `crates/oapi/src/redoc.rs` (modified, +50/-8)
 ```diff
-@@ -6,7 +6,7 @@ use salvo_core::http::header::{self, HeaderName, HeaderValue};
- use salvo_core::{Depot, Request};
+@@ -8,7 +8,10 @@ use salvo_core::writing::Text;
+ use salvo_core::{async_trait, Depot, FlowCtrl, Handler, Request, Response, Router};
+ use std::borrow::Cow;
  
- use super::inner::HeaderValueInner;
--use super::{Any, WILDCARD, separated_by_commas};
-+use super::{Any, CorsError, WILDCARD, separated_by_commas};
+-use crate::html::{description_meta, escape_html, json_string, keywords_meta, sri_attrs};
++use crate::html::{
++    description_meta, escape_html, json_string, keywords_meta, render_template, sanitize_ui_url,
++    sri_attrs,
++};
  
- /// Holds configuration for how to set the [`Access-Control-Allow-Methods`][mdn] header.
- ///
-@@ -38,6 +38,17 @@ impl AllowMethods {
-         Self(HeaderValueInner::Exact(value))
+ const INDEX_TMPL: &str = r#"
+ <!DOCTYPE html>
+@@ -141,13 +144,20 @@ impl Handler for ReDoc {
+             .map(|s| description_meta(s))
+             .unwrap_or_default();
+         let sri = sri_attrs(self.integrity.as_deref());
+-        let html = INDEX_TMPL
+-            .replacen("{{spec_url}}", &json_string(&self.spec_url), 1)
+-            .replacen("{{lib_url}}", &escape_html(&self.lib_url), 1)
+-            .replacen("{{sri_attrs}}", &sri, 1)
+-            .replacen("{{description}}", &description, 1)
+-            .replacen("{{keywords}}", &keywords, 1)
+-            .replacen("{{title}}", &escape_html(&self.title), 1);
++        let title = escape_html(&self.title);
++        let spec_url = json_string(sanitize_ui_url(&self.spec_url));
++        let lib_url = escape_html(sanitize_ui_url(&self.lib_url));
++        let html = render_template(
++            INDEX_TMPL,
++            &[
++                ("{{title}}", &title),
++                ("{{keywords}}", &keywords),
++                ("{{description}}", &description),
++                ("{{lib_url}}", &lib_url),
++                ("{{sri_attrs}}", &sri),
++                ("{{spec_url}}", &spec_url),
++            ],
++        );
+         res.render(Text::Html(html));
      }
- 
-+    /// Fallibly set a single allowed method without panicking on invalid input.
-+    pub fn try_exact<M>(method: M) -> Result<Self, CorsError>
-+    where
-+        M: TryInto<Method>,
-+        M::Error: Into<CorsError>,
-+    {
-+        let method = method.try_into().map_err(Into::into)?;
-+        let value = HeaderValue::from_str(method.as_str())?;
-+        Ok(Self(HeaderValueInner::Exact(value)))
-+    }
-+
-     /// Set multiple allowed methods
-     ///
-     /// See [`Cors::allow_methods`] for more details.
-@@ -56,6 +67,26 @@ impl AllowMethods {
-         }
+ }
+@@ -174,4 +184,36 @@ mod tests {
+             r#"<script src="https://cdn.redoc.ly/redoc/v2.1.5/bundles/redoc.standalone.js" integrity="sha384-redocdigest" crossorigin="anonymous"></script>"#
+         ));
      }
- 
-+    /// Fallibly set multiple allowed methods without panicking on invalid input.
-+    pub fn try_list<I, M>(methods: I) -> Result<Self, CorsError>
-+    where
-+        I: IntoIterator<Item = M>,
-+        M: TryInto<Method>,
-+        M::Error: Into<CorsError>,
-+    {
-+        let methods = methods
-+            .into_iter()
-+            .map(|m| {
-+                let method = m.try_into().map_err(Into::into)?;
-+                HeaderValue::from_str(method.as_str()).map_err(CorsError::from)
-+            })
-+            .collect::<Result<Vec<_>, CorsError>>()?;
-+        Ok(match separated_by_commas(methods.into_iter()) {
-+            None => Self(HeaderValueInner::None),
-+            Some(v) => Self(HeaderValueInner::Exact(v)),
-+        })
++
++    #[tokio::test]
++    async fn redoc_prevents_placeholder_reexpansion_and_dangerous_url_schemes() {
++        let doc = ReDoc::new("/openapi.json?x={{sri_attrs}}")
++            .title("{{lib_url}}")
++            .lib_url("https://cdn.redoc.ly/redoc/v2.1.5/bundles/redoc.standalone.js?m={{sri_attrs}}")
++            .integrity("sha384-redocdigest");
++        let html = TestClient::get("http://127.0.0.1:5801/")
++            .send(Router::new().get(doc))
++            .await
++            .take_string()
++            .await
++            .unwrap();
++
++        assert!(html.contains("<title>{{lib_url}}</title>"));
++        assert!(html.contains(r#""/openapi.json?x={{sri_attrs}}""#));
++        assert!(html.contains(
++            r#"<script src="https://cdn.redoc.ly/redoc/v2.1.5/bundles/redoc.standalone.js?m={{sri_attrs}}" integrity="sha384-redocdigest" crossorigin="anonymous"></script>"#
++        ));
++
++        let dangerous =
++            ReDoc::new("javascript:alert(1)").lib_url("data:text/javascript,alert(1)");
++        let html = TestClient::get("http://127.0.0.1:5801/")
++            .send(Router::new().get(dangerous))
++            .await
++            .take_string()
++            .await
++            .unwrap();
++
++        assert!(html.contains(r#""about:blank","#));
++        assert!(html.contains(r#"<script src="about:blank"></script>"#));
 +    }
-+
-     /// Set allow methods by a closure
-     ///
-     /// See [`Cors::allow_methods`] for more details.
-@@ -145,9 +176,28 @@ mod tests {
-     use salvo_core::http::{Method, header};
-     use salvo_core::{Depot, Request};
- 
--    use super::{AllowMethods, Any};
-+    use super::{AllowMethods, Any, CorsError};
-     use crate::inner::HeaderValueInner;
- 
-+    #[test]
-+    fn try_exact_and_try_list_validate_methods() {
-+        use std::error::Error as StdError;
-+
-+        let exact = AllowMethods::try_exact("PATCH").unwrap();
-+        assert!(matches!(exact.0, HeaderValueInner::Exact(ref v) if v == "PATCH"));
-+        assert!(AllowMethods::try_exact(Method::GET).is_ok());
-+
-+        let list = AllowMethods::try_list(["GET", "DELETE"]).unwrap();
-+        assert!(matches!(list.0, HeaderValueInner::Exact(ref v) if v == "GET,DELETE"));
-+
-+        let bad_exact = AllowMethods::try_exact("BAD METHOD").unwrap_err();
-+        assert!(matches!(bad_exact, CorsError::InvalidMethod(_)));
-+        assert!(StdError::source(&bad_exact).is_some());
-+
-+        let bad_list = AllowMethods::try_list(["GET", "INVALID\nMETHOD"]).unwrap_err();
-+        assert!(matches!(bad_list, CorsError::InvalidMethod(_)));
-+    }
-+
-     #[test]
-     fn test_from_any() {
-         let methods: AllowMethods = Any.into();
+ }
 ```
 
-**File**: `crates/cors/src/allow_origin.rs` (modified, +58/-7)
+**File**: `crates/oapi/src/scalar.rs` (modified, +51/-10)
 ```diff
-@@ -4,7 +4,7 @@ use std::sync::Arc;
- use salvo_core::http::header::{self, HeaderName, HeaderValue};
- use salvo_core::{Depot, Request};
+@@ -9,7 +9,10 @@ use std::borrow::Cow;
+ use salvo_core::writing::Text;
+ use salvo_core::{async_trait, Depot, FlowCtrl, Handler, Request, Response, Router};
  
--use super::{Any, WILDCARD};
-+use super::{Any, CorsError, WILDCARD};
- use crate::inner::HeaderValueListInner;
+-use crate::html::{description_meta, escape_html, keywords_meta, sri_attrs, style_text};
++use crate::html::{
++    description_meta, escape_html, keywords_meta, render_template, sanitize_ui_url, sri_attrs,
++    style_text,
++};
  
- /// Holds configuration for how to set the [`Access-Control-Allow-Origin`][mdn] header.
-@@ -36,6 +36,16 @@ impl AllowOrigin {
-         Self(HeaderValueListInner::Exact(origin))
+ const INDEX_TMPL: &str = r#"
+ <!DOCTYPE html>
+@@ -142,15 +145,22 @@ impl Handler for Scalar {
+             .unwrap_or_default();
+         let header = self.header.as_deref().map(escape_html).unwrap_or_default();
+         let sri = sri_attrs(self.integrity.as_deref());
+-        let html = INDEX_TMPL
+-            .replacen("{{lib_url}}", &escape_html(&self.lib_url), 1)
+-            .replacen("{{sri_attrs}}", &sri, 1)
+-            .replacen("{{spec_url}}", &escape_html(&self.spec_url), 1)
+-            .replacen("{{header}}", &header, 1)
+-            .replacen("{{style}}", &style, 1)
+-            .replacen("{{description}}", &description, 1)
+-            .replacen("{{keywords}}", &keywords, 1)
+-            .replacen("{{title}}", &escape_html(&self.title), 1);
++        let title = escape_html(&self.title);
++        let spec_url = escape_html(sanitize_ui_url(&self.spec_url));
++        let lib_url = escape_html(sanitize_ui_url(&self.lib_url));
++        let html = render_template(
++            INDEX_TMPL,
++            &[
++                ("{{title}}", &title),
++                ("{{keywords}}", &keywords),
++                ("{{description}}", &description),
++                ("{{style}}", &style),
++                ("{{header}}", &header),
++                ("{{spec_url}}", &spec_url),
++                ("{{lib_url}}", &lib_url),
++                ("{{sri_attrs}}", &sri),
++            ],
++        );
+         res.render(Text::Html(html));
      }
- 
-+    /// Fallibly set a single allowed origin without panicking on invalid header values.
-+    pub fn try_exact<T>(origin: T) -> Result<Self, CorsError>
-+    where
-+        T: TryInto<HeaderValue>,
-+        T::Error: Into<CorsError>,
-+    {
-+        let origin = origin.try_into().map_err(Into::into)?;
-+        Ok(Self::exact(origin))
-+    }
+ }
+@@ -309,4 +319,35 @@ mod tests {
+             r#"<script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.25.0" integrity="sha384-testdigest" crossorigin="anonymous"></script>"#
+         ));
+     }
 +
-     /// Set multiple allowed origins
++    #[tokio::test]
++    async fn scalar_prevents_placeholder_reexpansion_and_dangerous_url_schemes() {
++        let scalar = Scalar::new("/openapi.json?x={{style}}")
++            .title("{{sri_attrs}}")
++            .lib_url("https://cdn.jsdelivr.net/npm/@scalar/api-reference?m={{sri_attrs}}")
++            .integrity("sha384-testdigest");
++        let html = TestClient::get("http://127.0.0.1:5801/")
++            .send(Router::new().get(scalar))
++            .await
++            .take_string()
++            .await
++            .unwrap();
++
++        assert!(html.contains("<title>{{sri_attrs}}</title>"));
++        assert!(html.contains(r#"data-url="/openapi.json?x={{style}}""#));
++        assert!(html.contains(
++            r#"<script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference?m={{sri_attrs}}" integrity="sha384-testdigest" crossorigin="anonymous"></script>"#
++        ));
++
++        let dangerous = Scalar::new("javascript:alert(1)").lib_url("data:text/javascript,alert(1)");
++        let html = TestClient::get("http://127.0.0.1:5801/")
++            .send(Router::new().get(dangerous))
++            .await
++            .take_string()
++            .await
++            .unwrap();
++
++        assert!(html.contains(r#"data-url="about:blank""#));
++        assert!(html.contains(r#"<script src="about:blank"></script>"#));
++    }
+ }
+```
+
+**File**: `crates/oapi/src/swagger_ui/config.rs` (modified, +9/-0)
+```diff
+@@ -339,6 +339,15 @@ impl<'a> Config<'a> {
      ///
-     /// See [`Cors::allow_origin`] for more details.
-@@ -49,13 +59,30 @@ impl AllowOrigin {
-     where
-         I: IntoIterator<Item = HeaderValue>,
-     {
--        let origins = origins.into_iter().collect::<Vec<_>>();
--        if origins.contains(&WILDCARD) {
--            panic!(
-+        Self::try_list(origins).unwrap_or_else(|err| match err {
-+            CorsError::WildcardOriginInList => panic!(
-                 "Wildcard origin (`*`) cannot be passed to `AllowOrigin::list`. Use `AllowOrigin::any()` instead"
--            );
-+            ),
-+            other => panic!("{other}"),
-+        })
-+    }
-+
-+    /// Fallibly set multiple allowed origins without panicking on invalid header values
-+    /// or wildcard (`*`) entries.
-+    pub fn try_list<I, T>(origins: I) -> Result<Self, CorsError>
-+    where
-+        I: IntoIterator<Item = T>,
-+        T: TryInto<HeaderValue>,
-+        T::Error: Into<CorsError>,
-+    {
-+        let origins = origins
-+            .into_iter()
-+            .map(|origin| origin.try_into().map_err(Into::into))
-+            .collect::<Result<Vec<_>, CorsError>>()?;
-+        if origins.contains(&WILDCARD) {
-+            Err(CorsError::WildcardOriginInList)
-         } else {
--            Self(HeaderValueListInner::List(origins))
-+            Ok(Self(HeaderValueListInner::List(origins)))
-         }
-     }
- 
-@@ -214,7 +241,7 @@ impl From<&Vec<String>> for AllowOrigin {
- mod tests {
-     use salvo_core::http::header::HeaderValue;
- 
--    use super::{AllowOrigin, Any, HeaderValueListInner, WILDCARD};
-+    use super::{AllowOrigin, Any, CorsError, HeaderValueListInner, WILDCARD};
- 
-     #[test]
-     fn test_from_any() {
-@@ -236,6 +263,30 @@ mod tests {
-         let _: AllowOrigin = vec![WILDCARD.clone()].into();
-     }
- 
-+    #[test]
-+    fn try_exact_and_try_list_reject_invalid_values_and_wildcards() {
-+        use std::error::Error as StdError;
-+
-+        assert!(AllowOrigin::try_exact("https://example.com").is_ok());
-+        let bad_val = AllowOrigin::try_exact("https://bad\r\norigin.example").unwrap_err();
-+        assert!(matches!(bad_val, CorsError::InvalidHeaderValue(_)));
-+        assert!(StdError::source(&bad_val).is_some());
-+
-+        assert!(AllowOrigin::try_list(["https://a.example", "https://b.example"]).is_ok());
-+        assert!(matches!(
-+            AllowOrigin::try_list(["https://a.example", "*"]).unwrap_err(),
-+            CorsError::WildcardOriginInList
-+        ));
-+        assert!(matches!(
-+            AllowOrigin::try_list([WILDCARD.clone()]).unwrap_err(),
-+            CorsError::WildcardOriginInList
-+        ));
-+        assert!(matches!(
-+            AllowOrigin::try_list(["https://bad\norigin.example"]).unwrap_err(),
-+            CorsError::InvalidHeaderValue(_)
-+        ));
-+    }
-+
-     #[tokio::test]
-     async fn mirror_request_rejects_null_origin_by_default() {
-         use salvo_core::http::header::ACCESS_CONTROL_ALLOW_ORIGIN;
+     /// Default value is `false`.
+     ///
++    /// # Security Warning
++    ///
++    /// Enabling `query_config_enabled` lets untrusted callers override the OpenAPI specification
++    /// URL via `?url=` or `?configUrl=` query parameters, causing Swagger UI to fetch and render
++    /// attacker-controlled external specifications (a class of phishing and script-injection risk
++    /// historically tracked under CVE-2020-35846). Keep this setting disabled (`false`) in
++    /// internet-facing or untrusted deployments unless strict Content-Security-Policy
++    /// (`connect-src`) restrictions are enforced.
++    ///
+     /// # Examples
+     ///
+     /// Enable query config.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2200** (2026-12-31): feat(oapi,core)!: align OpenAPI extraction metadata, path templates, and container ordering (@chrislearn)
-- **PR #2199** (2026-12-31): feat(core,acme): document and verify Unix socket and ACME key directory access boundaries (@chrislearn)
-- **PR #2198** (2026-12-30): fix(core): enforce WebTransport session establishment deadline and teardown (@chrislearn)
-- **PR #2197** (2026-12-30): fix(cache): bypass lookup, storage, and coalescing for pre-populated responses (@chrislearn)
-- **PR #2196** (2026-12-31): feat(proxy): opt-in sanitized HTTP trailer forwarding with transport-bound framing (@chrislearn)
-- **PR #2195** (2026-12-30): perf(core,cache,extra): extend CompiledRouter, inspect observed buffered bodies, and fix HTTP/3 graceful drain (@chrislearn)
+- **PR #2215** (2027-01-02): fix(core): populate TlsInfo across TLS backends, add SNI/Host 421 enforcement, and support %5c rejection (@chrislearn)
+- **PR #2214** (2027-01-02): fix(security): reclaim expired rate-limit buckets first, scope private caches, bound on-demand ACME cache, and add StaticDir untrusted mode (@chrislearn)
+- **PR #2213** (2027-01-02): fix(jwt-auth): add DNS-rebinding-safe OIDC non-global IP guard and ConstDecoder claim builders (@chrislearn)
+- **PR #2212** (2027-01-02): feat(extra): add SecurityHeaders middleware and WebSocket idle/size limits (@chrislearn)
+- **PR #2211** (2027-01-02): fix(tus): add stalled-download idle watchdog and periodic expired-upload cleanup task (@chrislearn)
+- **PR #2210** (2027-01-02): fix(oapi): pin default CDN bundles with verified SRI and disable external Swagger validator (@chrislearn)
 
 ---
 
@@ -4344,68 +3667,32 @@ The 2026-12-29 nightly fails with E0308 in asn1-rs 0.7.2 on main and PRs. Use th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): reject userinfo authorities, enforce first-wins cookies, and harden TLS &
+## X. extra): add SecurityHeaders middleware and WebSocket idle/size limits
 
 **RULE**:
-When implementing operations in `crates/core/src/conn/native_tls/config.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/extra/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54272568`: core): reject userinfo authorities, enforce first-wins cookies, and harden TLS & body limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81edaa47`: extra): add SecurityHeaders middleware and WebSocket idle/size limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/conn/native_tls/config.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/extra/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        self.pkcs12.clear();
-        self.pkcs12_path = None;
-    fn resolve_pkcs12(&mut self) -> IoResult<&[u8]> {
-            let mut pkcs12 = Vec::new();
-            file.read_to_end(&mut pkcs12)?;
-            self.pkcs12 = pkcs12;
-        Ok(&self.pkcs12)
-    }
-
-    /// Build identity
-    pub fn build_identity(mut self) -> IoResult<Identity> {
-        let password = self.password.clone();
-        let pkcs12 = self.resolve_pkcs12()?;
-        Identity::from_pkcs12(pkcs12, &password).map_err(IoError::other)
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn pkcs12_and_pkcs12_path_replace_each_other() {
-        let dir = tempfile::tempdir().unwrap();
-        let p12_path = dir.path().join("identity.p12");
-        std::fs::write(&p12_path, b"path-p12").unwrap();
-
-        let mut from_path = NativeTlsConfig::new()
-            .pkcs12(b"stale-inline".to_vec())
-            .pkcs12_path(&p12_path);
-        assert_eq!(from_path.resolve_pkcs12().unwrap(), b"path-p12");
-
-        let mut from_bytes = NativeTlsConfig::new()
-            .pkcs12_path(&p12_path)
-            .pkcs12(b"fresh-inline".to_vec());
-        assert!(from_bytes.pkcs12_path.is_none());
-        assert_eq!(from
+//! | [`security_headers`] | Browser security response headers (HSTS, CSP, COOP, etc.) |
+pub mod security_headers;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// Build identity
-    pub fn build_identity(mut self) -> IoResult<Identity> {
-            file.read_to_end(&mut self.pkcs12)?;
-        Identity::from_pkcs12(&self.pkcs12, &self.password).map_err(IoError::other)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54272568` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81edaa47` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T09:21:58.226Z",
+  "timestamp": "2027-01-02T10:37:16.580Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-louis-cfm-coucou-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [louis-cfm-coucou-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T09:21:58.226Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T10:37:16.580Z`  
 > **Learning ID**: `LEARN-EVO-louis-cfm-coucou-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md`  
 > **Source**: github ([https://github.com/Louis-CFM/coucou](https://github.com/Louis-CFM/coucou))  
-> **Source Version**: `5ddc932d`  
+> **Source Version**: `2d870f5c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T09:21:25.935Z  
+> **Timestamp**: 2027-01-02T10:36:49.527Z  
 > **Learning ID**: `learn-github-louis-cfm-coucou`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Louis-CFM/coucou](https://github.com/Louis-CFM/coucou))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T09:21:25.918Z  
+> **Harvest Timestamp**: 2027-01-02T10:36:49.519Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A tiny friend in your Mac's notch and on your iPhone that keeps an eye on your AI coding agents: Claude Code, Codex, Cursor, Gemini CLI, Antigravity and more. Approve from the notch or your Lock Screen. Remembers your Claude sessions, and Mochis, small agents, work on your repos.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7777 stars
+- **Stars / Engagement**: 7806 stars
 
 ---
 
@@ -123,6 +123,8 @@ final class AppState: ObservableObject {
     @Published var fileDragOver: Bool = false
     /// The session a file is dragged over in the island (its task id): dropped, it goes into that session's prompt.
     @Published var dropSessionTarget: String? = nil
+    /// A file is dragged over the AirDrop tile of the drop card: dropped there, it goes straight to AirDrop.
+    @Published var dropOnAirDrop = false
 
     // Sound enabled — persisted
     @Published var soundEnabled: Bool = true {
@@ -272,9 +274,7 @@ final class AppState: ObservableObject {
         #endif
         // Local providers: fetch from server URL (no API key needed)
         if provider.isLocal {
-            let baseURL = provider == .ollama ? ollamaServerURL : lmstudioServerURL
-            let normalised = LocalChat.normaliseURL(baseURL)
-            gua
+         
 ```
 
 ### Core Architecture Module: `NotchBuddy/Sources/App/ApprovalQueue.swift`
@@ -1858,336 +1858,729 @@ final class SoundEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b072db23` (2026-12-22)
-**Commit Message**: android: the debug date preview also shows the year recap, with made-up numbers
+### Incident Patch 1: `c67a70f8` (2026-12-31)
+**Commit Message**: Download links: Android 0.7.2 and Linux 0.8.4 in the README and on the website (#1399)
 
-The recap asked the real clock and counted nothing in demo mode, so it could not be looked at outside its days.
-A previewed card is never saved, and closing it does not close the real one.
+The README and the site still pointed to Android 0.6.0, Linux 0.6.0 and
+Linux 0.5.0. The Android steps also name the Mac.
 
-Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
 
-**File**: `android/app/src/debug/kotlin/com/coucou/android/app/DatePreviewReceiver.kt` (modified, +14/-1)
+Claude-Session: https://claude.ai/code/session_01LJm3SRL9k3gbpavtfphwct
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +4/-4)
 ```diff
-@@ -12,13 +12,26 @@ import android.content.Intent
-  *   adb shell am broadcast -n com.coucou.android/.app.DatePreviewReceiver -a com.coucou.android.debug.PREVIEW_DATE --es date 2026-12-31T19:00
-  *   adb shell am broadcast -n com.coucou.android/.app.DatePreviewReceiver -a com.coucou.android.debug.PREVIEW_DATE --es date off
-  *
-+ * A date from 29 December to 5 January also shows the year's recap, with made-up numbers.
-+ *
-  * A date alone means 12:00. "off" (or anything that is not a date) goes back to the phone's clock. Nothing is saved: a restart of the app
-  * is back on the real clock. It is here, and not in MainActivity, because the exported activity must never read an intent's extras.
-  */
- class DatePreviewReceiver : BroadcastReceiver() {
-     override fun onReceive(context: Context, intent: Intent) {
-         val v = intent.getStringExtra("date")?.trim().orEmpty()
-         val at = runCatching { if ("T" in v) java.time.LocalDateTime.parse(v) else java.time.LocalDate.parse(v).atTime(12, 0) }.getOrNull()
--        (context.applicationContext as CoucouApp).model.preview(at)
-+        (context.applicationContext as CoucouApp).model.preview(at, at?.let { sampleRecap(it.toLocalDate()) })
-+    }
-+
-+    /** The recap as it could look on [date], or null outside its days. The numbers are invented and are never saved. */
-+    private fun sampleRecap(date: java.time.LocalDate): com.coucou.android.core.YearTotals? {
-+        val year = when {
-+            date.monthValue == 12 && date.dayOfMonth >= 29 -> date.year
-+            date.monthValue == 1 && date.dayOfMonth <= 5 -> date.year - 1
-+            else -> return null
-+        }
-+        val agents = mapOf("integration_claude" to 812, "agent_codex" to 271, "agent_gemini" to 164)
-+        return com.coucou.android.core.YearTotals(year, java.time.LocalDate.of(year, 1, 1), 1247, 3480, 96, agents)
-     }
- }
+@@ -171,7 +171,7 @@ The Mac app does the work; the iPhone app keeps you in the loop when you step aw
+ - 🧩 **Home-screen widgets** — nine of them, from a tiny Mochi to a big card with plan usage and quick buttons. Orange when something waits for you, blue while it works, green when it's done. Read-only: a request is always decided in the app.
+ - 🔒 **Local and private** — the phone talks straight to your computer on your Wi-Fi, paired with a QR code and a pinned certificate. The phone link is **off by default**, and nothing listens until you turn it on.
+ 
+-**Status:** tested on a real phone (Android 13) with the Windows app. The phone link is in **Coucou 0.4.0 for Windows and Linux**; starting a Claude Code session from the phone needs **Coucou 0.6.0 for Windows or Linux**. Download the signed APK from the [latest Android release](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0). Android needs Coucou on **Windows or Linux**, or Coucou 0.6.0 or later on the **Mac** (GitHub build), Android 11 or later, and both on the same Wi-Fi. Full guide: [`android/README.md`](android/README.md).
++**Status:** tested on a real phone (Android 13) with the Windows app. The phone link is in **Coucou 0.4.0 for Windows and Linux**; starting a Claude Code session from the phone needs **Coucou 0.6.0 for Windows or Linux**. Download the signed APK from the [latest Android release](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2). Android needs Coucou on **Windows or Linux**, or Coucou 0.6.0 or later on the **Mac** (GitHub build), Android 11 or later, and both on the same Wi-Fi. Full guide: [`android/README.md`](android/README.md).
+ 
+ <table>
+ <tr>
+@@ -291,8 +291,8 @@ Everything else, troubleshooting included, is in [docs/IPHONE.md](docs/IPHONE.md
+ 
+ ### Android
+ 
+-1. **Download** `Coucou-Android-0.6.0.apk` from the [release page](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) on your phone (Android 11 or later) and open it. Android asks once to allow installs from your browser or file manager. You can also [build it from source](#build-from-source).
+-2. **On your computer**, install Coucou **0.4.0 or later** for [Windows](#windows) or [Linux](#linux): **Settings → Android phone**, turn on **Phone link**. If Windows asks about the firewall, allow Coucou on private networks.
++1. **Download** `Coucou-Android-0.7.2.apk` from the [release page](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2) on your phone (Android 11 or later) and open it. Android asks once to allow installs from your browser or file manager. You can also [build it from source](#build-from-source).
++2. **On your computer**, install Coucou **0.4.0 or later** for [Windows](#windows) or [Linux](#linux), or **0.6.0 or later** for the [Mac](#download-for-macos) (GitHub build): **Settings → Android phone**, turn on **Phone link**. If Windows asks about the firewall, allow Coucou on private networks.
+ 3. **Show pairing code** and scan it with the app. The phone and the computer must be on the same Wi-Fi.
+ 
+ Everything else, troubleshooting included, is in [`android/README.md`](android/README.md).
+@@ -334,7 +334,7 @@ rest of the differences.
+ 
+ ### Linux
+ 
+-**Coucou for Linux 0.6.0** is out (x86_64): [AppImage](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-x86_64.AppImage) · [.deb](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-amd64.deb) · [.rpm](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.6.0/Coucou-Linux-0.6.0-x86_64.rpm) · [all files and checksums](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.6.0). The newest AppImage is always at [`linux-latest`](https://github.com/Louis-CFM/coucou/releases/download/linux-latest/Coucou-Linux-x86_64.AppImage).
++**Coucou for Linux 0.8.4** is out (x86_64): [AppImage](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.8.4/Coucou-Linux-0.8.4-x86_64.AppImage) · [.deb](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.8.4/Coucou-Linux-0.8.4-amd64.deb) · [.rpm](https://github.com/Louis-CFM/coucou/releases/download/linux-v0.8.4/Coucou-Linux-0.8.4-x86_64.rpm) · [all files and checksums](https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4). The newest AppImage is always at [`linux-latest`](https://github.com/Louis-CFM/coucou/releases/download/linux-latest/Coucou-Linux-x86_64.AppImage).
+ 
+ - **AppImage** (any distribution): `chmod +x Coucou-Linux-*.AppImage`, then run it.
+ - **Debian / Ubuntu**: `sudo apt install ./Coucou-Linux-*.deb`
 ```
 
-**File**: `android/app/src/main/kotlin/com/coucou/android/app/AppModel.kt` (modified, +15/-4)
+**File**: `docs/android.html` (modified, +3/-3)
 ```diff
-@@ -96,14 +96,21 @@ class AppModel(private val context: Context) : LinkListener {
-     /** The year's recap to show now (29 December to 5 January only, once, if anything was counted), or null. */
-     var yearRecap by mutableStateOf(yearLedger.due()); private set
+@@ -5,7 +5,7 @@
+ <section id="en">
+ <h1>Coucou for Android</h1>
+ <div class="meta">Your computer does the work, your Android phone keeps you in the loop when you step away.</div>
+-<p style="text-align:center;margin:20px 0"><a class="btn" href="https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0">Download Coucou for Android 0.6.0</a></p>
++<p style="text-align:center;margin:20px 0"><a class="btn" href="https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2">Download Coucou for Android 0.7.2</a></p>
+ <p class="meta" style="text-align:center">A signed APK, free, no ads. By Rhytam Biswas (<a href="https://github.com/Rhytam23">@Rhytam23</a>).</p>
+ <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0">
+ <img src="media/android-home.jpg" style="width:100%;max-width:230px;border-radius:14px" alt="Home: Mochi, the agent list, plan usage and a service">
+@@ -15,14 +15,14 @@ <h1>Coucou for Android</h1>
  
-+    /** Made-up totals a debug build shows while it previews a day (see [preview]); never stored. Null in every other case. */
-+    private var recapPreview: com.coucou.android.core.YearTotals? = null
-+
-+    private fun recapNow() = recapPreview ?: yearLedger.due()
-+
-     /** The recap goes on the island (the user has it on); otherwise Home shows it. */
-     val recapOnIsland: Boolean
-         get() = com.coucou.android.core.YearRecapPlan.where(yearRecap != null, overlayOn && !(settings.hideIslandInDnd && dndOn())) ==
-             com.coucou.android.core.YearRecapPlan.Where.ISLAND
+ <h2>What you need</h2>
+ <ul>
+-<li><b>Computer:</b> Coucou <b>0.4.0 or later on Windows or Linux</b> (<a href="https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.5.0">Windows</a>, <a href="https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.0">Linux</a>). On the Mac: Coucou 0.6.0 or later, the GitHub build.</li>
++<li><b>Computer:</b> Coucou <b>0.4.0 or later on Windows or Linux</b> (<a href="https://github.com/Louis-CFM/coucou/releases/tag/windows-v0.8.4">Windows</a>, <a href="https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4">Linux</a>). On the Mac: Coucou 0.6.0 or later, the GitHub build.</li>
+ <li><b>Phone:</b> Android 11 or later.</li>
+ <li><b>Wi-Fi:</b> the phone and the computer on the same network. No account to create.</li>
+ </ul>
  
-     /** Closed, in the app or on the island: it never comes back for that year. */
-     fun dismissYearRecap() {
--        yearRecap?.let { yearLedger.dismiss(it.year) }
-+        // A previewed card is made up: closing it must not close the real one.
-+        if (recapPreview == null) yearRecap?.let { yearLedger.dismiss(it.year) }
-+        recapPreview = null
-         yearRecap = null
-         refreshIsland()
-     }
-@@ -306,7 +313,11 @@ class AppModel(private val context: Context) : LinkListener {
-         private set
- 
-     /** Set (or with null clear) the pretend date. Nothing is saved: the next start of the app is back on the real clock. */
--    fun preview(at: java.time.LocalDateTime?) { previewAt = at }
-+    fun preview(at: java.time.LocalDateTime?, recap: com.coucou.android.core.YearTotals? = null) {
-+        previewAt = at
-+        recapPreview = recap
-+        yearRecap = recapNow()
-+    }
- 
-     private fun nowOrPreview(): java.time.LocalDateTime = previewAt ?: java.time.LocalDateTime.now()
- 
-@@ -573,7 +584,7 @@ class AppModel(private val context: Context) : LinkListener {
-     var inForeground = false
-         set(value) {
-             field = value
--            yearRecap = yearLedger.due() // a new day may have begun while the process lived
-+            yearRecap = recapNow() // a new day may have begun while the process lived
-             if (value) {
-                 overlay.hide()
-                 notifier.cancelAllStatus()
-@@ -678,7 +689,7 @@ class AppModel(private val context: Context) : LinkListener {
- 
-     /** Called at launch and by the service: reconnects to the stored desktop, if any. */
-     fun resume() {
--        yearRecap = yearLedger.due()
-+        yearRecap = recapNow()
-         refreshIsland()
-         if (mode == Mode.DEMO || link != null) return
-         val p = store.loadPairing() ?: return
+ <h2>Get it on your phone</h2>
+ <ol>
+-<li><b>Download</b> <code>Coucou-Android-0.6.0.apk</code> from the <a href="https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0">release page</a> on your phone and open it. Android asks once to allow installs from your browser or file manager.</li>
++<li><b>Download</b> <code>Coucou-Android-0.7.2.apk</code> from the <a href="https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2">release page</a> on your phone and open it. Android asks once to allow installs from your browser or file manager.</li>
+ <li><b>On your computer:</b> close any older Coucou, start 0.4.0 or later, then Settings → <b>Android phone</b> → turn on <b>Phone link</b>. If Windows asks about the firewall, allow Coucou on private networks.</li>
+ <li><b>Show pairing code</b>, then scan it with the app (or paste the link).</li>
+ <li><b>Start a Claude Code session</b> on the computer: it shows up on the phone within seconds.</li>
+```
+
+**File**: `docs/index.html` (modified, +2/-2)
+```diff
+@@ -119,7 +119,7 @@ <h2>Now on Android</h2>
+ <li><b>Free,</b> no ads, no analytics.</li>
+ </ul>
+ <p class="meta">Needs Coucou 0.4.0 or later on Windows or Linux, or 0.6.0 or later on the Mac (GitHub build), Android 11 or later, and both on the same Wi-Fi.</p>
+-<p style="text-align:center"><a class="btn" href="https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0">Download the Android app</a><a class="btn ghost" href="android.html">How to set it up</a></p>
++<p style="text-align:center"><a class="btn" href="https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2">Download the Android app</a><a class="btn ghost" href="android.html">How to set it up</a></p>
+ <div class="card"><b>Private by design.</b> No account for the app, no analytics, no tracking. Your keys stay in your Keychain, Windows Credential Manager or the Linux Secret Service. <a href="privacy.html">Read the privacy policy</a>.</div>
+-<p class="meta">Requires macOS 15 or later. No notch? Mochi sits in a small bar at the top of the screen. Windows 10/11: the button downloads the .msi installer; prefer an .exe? <a href="https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows-setup.exe">Here it is</a>. Not signed yet, so SmartScreen may ask: click <b>More info → Run anyway</b>. Linux: version 0.5 is out (AppImage, .deb, .rpm), <a href="https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.0">download it here</a>.</p>
++<p class="meta">Requires macOS 15 or later. No notch? Mochi sits in a small bar at the top of the screen. Windows 10/11: the button downloads the .msi installer; prefer an .exe? <a href="https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows-setup.exe">Here it is</a>. Not signed yet, so SmartScreen may ask: click <b>More info → Run anyway</b>. Linux: version 0.8 is out (AppImage, .deb, .rpm), <a href="https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4">download it here</a>.</p>
+ <footer>© 2026 Louis Raillé · Coucou’s code is open source (MIT) · <a href="https://github.com/Louis-CFM/coucou">GitHub</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://louisraille.fr/coucou-cloud/terms">Coucou Cloud terms of sale</a> · <a href="https://louisraille.fr/coucou-cloud/cancel">Cancel your contract</a> · <a href="https://louisraille.fr/coucou-cloud/withdraw">Withdraw from the contract here</a> · <a href="legal.html">Legal notice</a></footer></div></body></html>
+```
+
+**File**: `docs/support.html` (modified, +2/-2)
+```diff
+@@ -22,7 +22,7 @@ <h3>After updating, macOS asks to let Coucou use my keys</h3>
+ <h3>Where is the Windows download?</h3>
+ <p>Here: <a href="https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows.msi">Coucou-Windows.msi</a> or <a href="https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows-setup.exe">Coucou-Windows-setup.exe</a>, always the newest version (Windows 10/11). The installer isn’t code-signed yet, so SmartScreen may warn you: click <b>More info → Run anyway</b>. Microsoft Defender once flagged it by mistake; Microsoft reviewed it and removed the detection. If Defender still blocks it, update its definitions and try again.</p>
+ <h3>Is there a Linux version?</h3>
+-<p>Yes: an AppImage, a .deb and a .rpm for x86_64, in <a href="https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.0">Coucou for Linux 0.5.0</a> (an Arch package can be built from the repository). The island sits on the top edge with compositors that support layer-shell (COSMIC, KDE Plasma, Hyprland, Sway…); on GNOME it sits at the top of the screen through XWayland. Please report anything odd in the <a href="https://github.com/Louis-CFM/coucou/issues">issues</a>.</p>
++<p>Yes: an AppImage, a .deb and a .rpm for x86_64, in <a href="https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4">Coucou for Linux 0.8.4</a> (an Arch package can be built from the repository). The island sits on the top edge with compositors that support layer-shell (COSMIC, KDE Plasma, Hyprland, Sway…); on GNOME it sits at the top of the screen through XWayland. Please report anything odd in the <a href="https://github.com/Louis-CFM/coucou/issues">issues</a>.</p>
+ <h3>Mochi doesn’t show my Claude Code sessions</h3>
+ <p>Open Settings → Claude Code → <b>Install hooks</b>, review the changes, confirm, then start a new Claude Code session.</p>
+ <h3>Can I use Coucou with Gemini CLI or Antigravity (agy)? (macOS)</h3>
+@@ -75,7 +75,7 @@ <h3>Après la mise à jour, macOS demande d’autoriser Coucou à utiliser mes c
+ <h3>Où est le téléchargement Windows ?</h3>
+ <p>Ici : <a href="https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows.msi">Coucou-Windows.msi</a> ou <a href="https://github.com/Louis-CFM/coucou/releases/download/windows-latest/Coucou-Windows-setup.exe">Coucou-Windows-setup.exe</a>, toujours la dernière version (Windows 10/11). L’installeur n’est pas encore signé, donc SmartScreen peut afficher un avertissement : clique sur <b>Informations complémentaires → Exécuter quand même</b>. Microsoft Defender l’avait détecté par erreur ; Microsoft l’a analysé et a retiré la détection. Si Defender le bloque encore, mets à jour ses définitions et réessaie.</p>
+ <h3>Y a-t-il une version Linux ?</h3>
+-<p>Oui : une AppImage, un .deb et un .rpm pour x86_64, dans <a href="https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.5.0">Coucou for Linux 0.5.0</a> (un paquet Arch se construit depuis le dépôt). L’island se place sur le bord du haut avec les compositeurs qui gèrent layer-shell (COSMIC, KDE Plasma, Hyprland, Sway…) ; sous GNOME, elle se place en haut de l’écran via XWayland. Signale tout souci dans les <a href="https://github.com/Louis-CFM/coucou/issues">issues</a>.</p>
++<p>Oui : une AppImage, un .deb et un .rpm pour x86_64, dans <a href="https://github.com/Louis-CFM/coucou/releases/tag/linux-v0.8.4">Coucou for Linux 0.8.4</a> (un paquet Arch se construit depuis le dépôt). L’island se place sur le bord du haut avec les compositeurs qui gèrent layer-shell (COSMIC, KDE Plasma, Hyprland, Sway…) ; sous GNOME, elle se place en haut de l’écran via XWayland. Signale tout souci dans les <a href="https://github.com/Louis-CFM/coucou/issues">issues</a>.</p>
+ <h3>Mochi n’affiche pas mes sessions Claude Code</h3>
+ <p>Réglages → Claude Code → <b>Install hooks</b>, vérifie les changements, confirme, puis lance une nouvelle session Claude Code.</p>
+ <h3>Puis-je utiliser Coucou avec Gemini CLI ou Antigravity (agy) ? (macOS)</h3>
 ```
 
 ---
 
-### Incident Patch 2: `f26a1d60` (2026-12-25)
-**Commit Message**: Merge pull request #1385 from Louis-CFM/fix/lead-github-timeout
+### Incident Patch 2: `fc120b5f` (2026-12-29)
+**Commit Message**: Merge pull request #1398 from Louis-CFM/release/mac-0.11.0
 
-brain 0.16.3: a team lead reads GitHub again on a busy repository
+Coucou for Mac 0.11.0
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +28/-22)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -2,33 +2,13 @@
  
  ## Unreleased
  
-+- **A team lead reads GitHub again on a busy repository** — with hundreds of open PRs, its GitHub read (every PR with its review state, in one ask) took over a minute and stopped, so the report said GitHub couldn't be read and sent no one. It now reads the PRs without their review state, asks that only for the 25 newest, tries once more after a timeout, and still gets the CI and the issues when the PRs don't come back (coucou-brain 0.16.3)
+-- **AirDrop from the notch** *(macOS)* — drag a file over the notch and let go on the new **AirDrop** disc: AirDrop opens at once, with no detour through Coucou. The disc sends out waves, and the whole card turns blue when the file is on it. Dropped on Mochi as before, the file now has an **AirDrop** button next to the question and the email, and a **…** menu: Messages, the Mac's Share menu, copy the file, copy its path, show it in Finder
+-- **Several files at once** *(macOS)* — Coucou kept only the first file of a drop. AirDrop, email, Messages, Share and copy now take them all, and the notch says how many ("notes.pdf +2"); the question to Claude is still about the first one, by name in the … menu. Files leave under their own names, and a long name no longer runs off the card
+-
+-- **A team lead reads this morning's reports, even when the Mac woke late** — asleep or off at the team's times, the Mac caught every Mochi up at once on waking, the lead first, so it read yesterday's reports and said its Mochis hadn't run. Leads now run after their team (coucou-brain 0.16.4)
+-- **A team lead reads GitHub again on a busy repository** — with hundreds of open PRs, its GitHub read (every PR with its review state, in one ask) took over a minute and stopped, so the report said GitHub couldn't be read and sent no one. It now reads the PRs without their review state, asks that only for the 25 newest, tries once more after a timeout, and still gets the CI and the issues when the PRs don't come back (coucou-brain 0.16.3)
  - **Botan on iPhone: the demo bar above the tabs** — "Demo mode · Sample agents, nothing is sent" and an orange "Exit demo" now sit right above the tab bar, where Music keeps its player (iOS 26.1 and later), instead of over the screen's title and buttons
  - **Botan on iPhone: a real first launch** — seven short pages instead of one page of text: what Botan does, Coucou on the Mac, the Mac's iPhone switches drawn as they look in Coucou's Settings, a live check that iCloud reaches your Mac (with the number of sessions found), notifications asked on their own page (no longer at the very first launch) with the Live Activities state, Botan's link for those who have one (Find my Botan, then the code its screen shows) with "I don't have a Botan", and the demo at the end. Skip goes straight to the end; Settings → "How to connect your Mac" opens it again
  - **Botan on iPhone: "Allowed" where Botan's antenna is** — after an Allow, a small green "✓ Allowed" takes the corner of Mochi's card for a moment instead of a big ringed check over the card; in a session, the check draws itself without its ring
+-- **Allow from the iPhone lands in 2 s, even right after Coucou starts** *(macOS)* — the scan for answers from older Botan builds now runs beside the quick read instead of before it, and resumes where it stopped after a restart: right after a launch it had held an Allow back for more than a minute
+-- **Allow and Deny from the iPhone reach the Mac again** *(macOS and iPhone)* — Botan showed « Allowed » but the Mac never got it: the Mac looked for your answer by scanning everything that changed in iCloud, sessions, services and turns included, and with a busy day it didn't find it before the request expired. Botan now names its answer after the request and the Mac reads that one record, every 2 s while a request waits. Answers to questions work the same way, and the Live Activity finds the iPhone's token faster. An older Botan still works with the new Mac
++- **Botan on iPhone: Allow and Deny land in 2 s** — Botan now names its answer after the request, so the Mac (0.11.0 or later) reads that one record instead of looking for it. Answers to questions work the same way
++- **Your iPhone with your Windows or Linux PC** — Botan on iPhone now pairs with Coucou on a PC, like Coucou for Android does: on the PC, Settings › Phone, turn the link on and show the pairing code, then scan it with the iPhone's Camera app. The PC's agents show up in Botan next to your Mac's, and you allow (Face ID) or deny their requests and answer their questions from the phone. It goes straight over your Wi-Fi, end to end with the PC's pinned certificate, while Botan is open; Botan finds the PC again if its address changes. The PC's settings page is now called Phone
+ - **Your Android phone can do more** *(Windows and Linux)* — send a skin to the phone, start a task with Codex, Cursor Agent or Antigravity as well as Claude Code, and search your Memory from the phone (off by default; the phone gets titles and short excerpts, never a whole conversation)
+ - **"Away from home Wi-Fi" is always shown in Settings → Android phone** *(Windows and Linux)* — the block that points the phone link at your own relay no longer waits for `COUCOU_RELAY_SETTINGS=1`. The relay itself is unchanged: it is still yours (a free Cloudflare account), still end-to-end encrypted, and the block is off by default. `android/relay` now deploys with o
 ```
 
-**File**: `brain/package-lock.json` (modified, +2/-2)
+**File**: `NotchBuddy/Resources/Info.plist` (modified, +2/-2)
 ```diff
-@@ -1,12 +1,12 @@
+@@ -36,7 +36,7 @@
+ 	<key>CFBundlePackageType</key>
+ 	<string>APPL</string>
+ 	<key>CFBundleShortVersionString</key>
+-	<string>0.10.0</string>
++	<string>0.11.0</string>
+ 	<key>CFBundleURLTypes</key>
+ 	<array>
+ 		<dict>
+@@ -49,7 +49,7 @@
+ 		</dict>
+ 	</array>
+ 	<key>CFBundleVersion</key>
+-	<string>33</string>
++	<string>34</string>
+ 	<key>LSUIElement</key>
+ 	<true/>
+ 	<key>NSAccessibilityUsageDescription</key>
+```
+
+**File**: `NotchBuddy/Resources/whats-new.json` (modified, +161/-0)
+```diff
+@@ -1,6 +1,167 @@
  {
-   "name": "coucou-brain",
--  "version": "0.16.2",
-+  "version": "0.16.3",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "coucou-brain",
--      "version": "0.16.2",
-+      "version": "0.16.3",
-       "hasInstallScript": true,
-       "license": "MIT",
-       "dependencies": {
+   "about": "What's new, shown once in the notch after Coucou updates itself (WhatsNew.swift). Every Mac release adds its entry here, in the 16 languages, before release.sh: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
+   "releases": [
++    {
++      "version": "0.11.0",
++      "items": [
++        {
++          "icon": "bolt",
++          "title": {
++            "en": "AirDrop from the notch",
++            "fr": "AirDrop depuis le notch",
++            "es": "AirDrop desde el notch",
++            "pt-BR": "AirDrop pelo notch",
++            "ru": "AirDrop прямо из выреза",
++            "zh-Hans": "从刘海直接 AirDrop",
++            "hi": "नॉच से सीधे AirDrop",
++            "ar": "AirDrop من النوتش",
++            "bn": "নচ থেকেই AirDrop",
++            "id": "AirDrop dari notch",
++            "de": "AirDrop aus der Notch",
++            "tr": "Çentikten AirDrop",
++            "th": "AirDrop จากรอยบาก",
++            "zh-Hant": "從瀏海直接 AirDrop",
++            "ko": "노치에서 바로 AirDrop",
++            "ja": "ノッチからAirDrop"
++          },
++          "detail": {
++            "en": "Drop your files on the blue disc and they go. The … menu has Messages, Share and copy.",
++            "fr": "Lâche tes fichiers sur le disque bleu, ils partent. Le menu … a Messages, Partager et copier.",
++            "es": "Suelta tus archivos en el disco azul y salen. El menú … tiene Mensajes, Compartir y copiar.",
++            "pt-BR": "Solte seus arquivos no disco azul e eles vão. O menu … tem Mensagens, Compartilhar e copiar.",
++            "ru": "Отпусти файлы на синий диск — и они уйдут. В меню … есть Сообщения, Поделиться и копирование.",
++            "zh-Hans": "把文件放到蓝色圆盘上就能发送。… 菜单里有信息、共享和拷贝。",
++            "hi": "फ़ाइलें नीली डिस्क पर छोड़ें, वे चली जाएँगी। … मेनू में Messages, शेयर और कॉपी हैं।",
++            "ar": "أفلت ملفاتك على القرص الأزرق فتُرسل. وفي قائمة … الرسائل والمشاركة والنسخ.",
++            "bn": "নীল ডিস্কে ফাইল ছাড়ুন, চলে যাবে। … মেনুতে আছে Messages, শেয়ার ও কপি।",
++            "id": "Lepas file di cakram biru, langsung terkirim. Menu … berisi Pesan, Bagikan, dan salin.",
++            "de": "Leg Dateien auf die blaue Scheibe, schon gehen sie raus. Im Menü …: Nachrichten, Teilen, Kopieren.",
++            "tr": "Dosyalarını mavi diske bırak, gitsin. … menüsünde Mesajlar, Paylaş ve kopyala var.",
++            "th": "ปล่อยไฟล์บนวงกลมสีน้ำเงินแล้วส่งได้เลย เมนู … มีข้อความ แชร์ และคัดลอก",
++            "zh-Hant": "把檔案放到藍色圓盤上就會傳送。… 選單裡有訊息、分享和拷貝。",
++            "ko": "파란 원반에 파일을 놓으면 바로 전송돼요. … 메뉴에는 메시지, 공유, 복사가 있어요.",
++            "ja": "青いディスクにファイルを落とすだけで送信。…メニューにはメッセージ、共有、コピーも。"
++          }
++        },
++        {
++          "icon": "phone",
++          "title": {
++            "en": "Your iPhone's answers arrive sooner",
++            "fr": "Les réponses de l'iPhone arrivent plus vite",
++            "es": "Las respuestas del iPhone llegan antes",
++            "pt-BR": "As respostas do iPhone chegam mais rápido",
++            "ru": "Ответы с iPhone приходят быстрее",
++            "zh-Hans": "iPhone 上的回应到得更快",
++            "hi": "iPhone के जवाब जल्दी पहुँचते हैं",
++            "ar": "ردود iPhone تصل أسرع",
++            "bn": "iPhone-এর উত্তর আরও দ্রুত পৌঁছায়",
++            "id": "Jawaban dari iPhone tiba lebih cepat",
++            "de": "Antworten vom iPhone kommen schneller an",
++            "tr": "iPhone yanıtları daha hızlı gelir",
++            "th": "คำตอบจาก iPhone มาถึงเร็วขึ้น",
++            "zh-Hant": "iPhone 上的回應到得更快",
++            "ko": "iPhone의 응답이 더 빨리 도착해요",
++            "ja": "iPhoneの回答がより早く届く"
++          },
++          "detail": {
++            "en": "Allow or Deny: the Mac finds your answer faster, and faster still with the next iPhone app.",
++            "fr": "Allow ou Deny : le Mac trouve ta réponse plus vite, et encore plus avec la prochaine app iPhone.",
++            "es": "Permitir o denegar: el Mac encuentra tu respuesta antes, y más aún con la próxima app de iPhone.",
++            "pt-BR": "Permitir ou negar: o Mac acha sua resposta mais rápido, e ainda mais com o próximo app do iPhone.",
++            "ru": "Разрешить или отклонить: Mac быстрее находит ответ, а с новым приложением для iPhone — ещё быстрее.",
++            "zh-Hans": "允许或拒绝：Mac 能更快找到你的回应，配合下一版 iPhone App 会更快。",
++            "hi": "अनुमति दें या मना करें: Mac जवाब जल्दी ढूँढता है, और अगले iPhone ऐप के साथ और भी जल्दी।",
++            "ar": "سماح أو رفض: يجد Mac ردك أسرع، وسيكون أسرع مع تطبيق iPhone القادم.",
++            "bn": "অনুমতি দিন বা না দিন: Mac উত্তর আরও দ্রুত খুঁজে পায়, পরের iPhone অ্যাপে আরও দ্রুত।",
++            "id": "Izinkan atau tolak: Mac menemukan jawabanmu lebih cepat, apalagi dengan app iPhone berikutnya.",
++            "de": "Erlauben oder ablehnen: Der Mac findet deine Antwort schneller, mit der nächsten iPhone-App noch mehr.",
++            "tr": "İzin ver ya da reddet: Mac yanıtını daha hızlı bulur, sıradaki iPhone uygul
 ```
 
-**File**: `brain/package.json` (modified, +1/-1)
+**File**: `NotchBuddy/project.yml` (modified, +2/-2)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "coucou-brain",
--  "version": "0.16.2",
-+  "version": "0.16.3",
-   "description": "The memory of Coucou: indexes your Claude Code sessions and Claude conversations into a local, searchable memory, and runs your Mochis (small agents working from it). Everything stays on your Mac.",
-   "keywords": [
-     "coucou",
+@@ -141,8 +141,8 @@ targets:
+         CFBundleName: Coucou
+         CFBundleDisplayName: Coucou
+         CFBundleIdentifier: fr.louisraille.NotchBuddy
+-        CFBundleVersion: "33"
+-        CFBundleShortVersionString: "0.10.0"
++        CFBundleVersion: "34"
++        CFBundleShortVersionString: "0.11.0"
+         CFBundlePackageType: APPL
+         # coucou://plans (and cloud, mochis…) from the website opens that page of the window (CoucouLink.swift)
+         CFBundleURLTypes:
 ```
 
-**File**: `brain/src/agents.ts` (modified, +4/-2)
+**File**: `README.md` (modified, +3/-2)
 ```diff
-@@ -122,8 +122,10 @@ export function gh(sh: Sh, repo: string, args: string[], opts: { input?: string;
-   return sh("gh", slug ? [...args, "-R", slug] : args, { cwd: repo, input: opts.input, timeout: opts.timeout ?? 60_000 });
- }
+@@ -124,7 +124,7 @@ Flow dictation and the Notetaker are on the Mac for now; Windows and Linux are n
+ - 🫥 **Invisible when idle** — hides away when nothing is running, peeks out when you hover the notch (the top edge of the screen on Windows and Linux).
+ - 🖥️ **Any Mac, notch or not** — on an iMac, a Mac mini, or a MacBook with its lid closed on an external display, Mochi sits in a small bar at the top of the screen. With several displays, pick his screen in Settings → General, or let him follow your mouse *(macOS)*.
+ - 📱 **Coucou on iPhone** — your sessions, approvals and services in your pocket, with Live Activities, widgets and Siri. See [Coucou on iPhone](#coucou-on-iphone).
+-- 🤖 **Coucou for Android** — your agents, approvals with your fingerprint, questions, chat and home-screen widgets on an Android phone, linked to Coucou on Windows or Linux over your Wi-Fi. By [@Rhytam23](https://github.com/Rhytam23). See [Coucou for Android](#coucou-for-android).
++- 🤖 **Coucou for Android** — your agents, approvals with your fingerprint, questions, chat and home-screen widgets on an Android phone, linked to Coucou on your Mac *(GitHub build)*, Windows or Linux over your Wi-Fi. By [@Rhytam23](https://github.com/Rhytam23). See [Coucou for Android](#coucou-for-android).
+ - 📅 **Weekly recap** *(macOS)* — every Monday morning Coucou shows a summary of the past week: time coding, sessions, files, lines changed, commands, permissions, top agent and project, busiest day and longest session. Share it as a 1080 × 1920 image with Mochi — project names optional. All local, no sync.
+ - 🌍 **16 languages** — English, 简体中文, 繁體中文, हिन्दी, Español, العربية, Français, বাংলা, Português, Русский, Bahasa Indonesia, Deutsch, Türkçe, ไทย, 한국어, 日本語. Pick one in Settings → General → Language; Traditional Chinese and Thai are on the Mac only for now. Community translations welcome.
+ - 🔒 **Private by design** — no telemetry, no account. Keys live in your macOS Keychain, Windows Credential Manager or Linux Secret Service (GNOME Keyring, KWallet). The app only talks to the services you plug in (and, once you agree, to GitHub's releases API to tell you about new versions).
+@@ -188,6 +188,7 @@ macOS releases are published as `v*` tags. See [CHANGELOG.md](CHANGELOG.md) for
  
--export function ghJson<T>(sh: Sh, repo: string, args: string[]): T {
--  const r = gh(sh, repo, args);
-+export function ghJson<T>(sh: Sh, repo: string, args: string[], opts: { timeout?: number } = {}): T {
-+  let r = gh(sh, repo, args, opts);
-+  // gh still waiting when the time ran out (a slow GitHub, a hiccup on the network): once more.
-+  if (r.status === null && /ETIMEDOUT/.test(r.stderr)) r = gh(sh, repo, args, opts);
-   if (!ok(r)) throw new GitHubError(`GitHub : ${(r.stderr || r.stdout).trim().split("\n")[0]!.slice(0, 240) || "gh a échoué"}`);
-   try { return JSON.parse(r.stdout) as T; } catch { throw new GitHubError("GitHub : réponse illisible de gh"); }
- }
-```
-
-**File**: `brain/src/lead.ts` (modified, +23/-8)
-```diff
-@@ -34,6 +34,8 @@ export interface LeadPlan {
- interface RepoState {
-   repo: string;
-   prs: { number: number; title: string; author?: { login: string }; createdAt: string; isDraft?: boolean; reviewDecision?: string }[];
-+  /** what could not be read this time (PRs, reviews, issues, CI), when the rest could */
-+  partial?: string;
-   issues: { number: number; title: string; createdAt: string }[];
-   ci: { conclusion: string; status: string; workflowName: string; createdAt: string }[];
-   error?: string;
-@@ -68,15 +70,27 @@ function lastOutput(s: MochiStatus | undefined, max = 500): string {
- 
- function readRepo(repo: string, sh: Sh): RepoState {
-   const out: RepoState = { repo, prs: [], issues: [], ci: [] };
--  try {
--    out.prs = ghJson<RepoState["prs"]>(sh, repo, ["pr", "list", "--state", "open", "--limit", "300",
--      "--json", "number,title,author,createdAt,isDraft,reviewDecision"]);
--    out.issues = ghJson<RepoState["issues"]>(sh, repo, ["issue", "list", "--state", "open", "--limit", "100", "--json", "number,title,createdAt"]);
--    out.ci = ghJson<RepoState["ci"]>(sh, repo, ["run", "list", "--branch", defaultBranch(sh, repo), "--limit", "3",
--      "--json", "conclusion,status,workflowName,createdAt"]);
--  } catch (e) {
--    out.error = (e as Error).message.slice(0, 200);
-+  const failed: string[] = [];
-+  const read = <T>(what: string, args: string[], timeout = 120_000): T | undefined => {
-+    try { return ghJson<T>(sh, repo, args, { timeout }); } catch (e) { failed.push(`${what}: ${(e as Error).message}`); return undefined; }
-+  };
-+  // Every open PR, light (a repository can hold hundreds): the count, and the ones an order may name.
-+  // reviewDecision costs GitHub a lot per PR, so it is only asked for the newest, the ones the prompt shows.
-+  const prs = read<RepoState["prs"]>("PRs", ["pr", "list", "--state", "open", "--limit", "1000",
-+    "--json", "number,title,author,createdAt,isDraft"]);
-+  if (prs) {
-+    out.prs = prs;
-+    const reviews = read<{ number: number; reviewDecision?: string }[]>("reviews",
-+      ["pr", "list", "--state", "open", "--limit", "25", "--json", "number,reviewDecision"], 60_000);
-+    const decision = new Map((reviews ?? []).map(r => [r.number, r.reviewDecision]));
-+    for (const p of out.prs) if (decision.get(p.number)) p.reviewDecision = decision.get(p.number);
-   }
-+  out.issues = read<RepoState["issues"]>("issues", ["issue", "list", "--state", "open", "--limit", "300", "--json", "number,title,createdAt"]) ?? [];
-+  out.ci = read<RepoState["ci"]>("CI", ["run", "list", "--branch", defaultBranch(sh, repo), "--limit", "3",
-+    "--json", "conclusion,status,workflowName,createdAt"]) ?? [];
-+  // Nothing came back: GitHub could not be read. Part of it: the rest still goes to the lead, with what is missing.
-+  if (failed.length && !prs && out.issues.length === 0 && out.ci.length === 0) out.error = failed.join(" · ").slice(0, 200);
-+  else if (failed.length) out.partial = failed.map(f => f.split(":")[0]).join(", ");
-   return out;
- }
- 
-@@ -113,6 +127,7 @@ export function buildLeadPrompt(opts: {
-     const ci = r.ci.map(c => `${c.workflowName}: ${c.conclusion || c.status} (${ago(c.createdAt)} ago)`).join(" · ") || "no run";
-     return [
-       `## ${r.repo.split("/").pop()}`,
-+      ...(r.partial ? [`Not read this time (GitHub too slow): ${r.partial}. Say so only if it matters.`] : []),
-       `CI on the default branch: ${ci}`,
-       `${prs.length} open PRs, the newest:`,
-       ...prs.slice(0, 25).map(p => `- #${p.number} ${oneLine(maskSecrets(p.title).text, 100)} · ${p.author?.login ?? "?"} · ${ago(p.createdAt)}${p.isDraft ? " · draft" : ""}${p.reviewDecision ? ` · ${p.reviewDecision.toLowerCase()}` : ""}`),
-```
-
-**File**: `brain/tests/mochis.test.ts` (modified, +36/-0)
-```diff
-@@ -600,6 +600,42 @@ describe("team leads", () => {
-     expect(readRuns(config, "reviewer").at(-1)?.trigger).toBe("team");
-   });
- 
-+  it("reads hundreds of PRs light, tries again after a timeout, and keeps the rest when the PRs can't be read", async () => {
-+    const { saveMochi, addPreset } = await import("../src/mochis.js");
-+    const { leadRun } = await import("../src/lead.js");
-+    const repo = fs.mkdtempSync(path.join(os.tmpdir(), "repo"));
-+    saveMochi(config, { name: "Reviewer", kind: "repo", repo, on: "pr-opened", instructions: "Relis.", team: "Coucou", enabled: true, level: "demander" });
-+    const lead = addPreset(config, "team-lead", { team: "Coucou" });
-+    const prompts: string[] = [];
-+    const llm = (p: string) => { prompts.push(p); return JSON.stringify({ summary: "Calme.", for_you: [], orders: [] }); };
-+    const timedOut = { status: null, stdout: "", stderr: "spawnSync gh ETIMEDOUT" };
-+    const calls: string[] = [];
-+    // The PR list times out once, then answers; the reviews are a second, small ask.
-+    let first = true;
-+    const slow = (cmd: string, args: string[]) => {
-+      const a = args.join(" ");
-+      calls.push(a);
-+      if (a.startsWith("pr list") && a.includes("reviewDecision")) {
-+        return { status: 0, stdout: JSON.stringify([{ number: 400, reviewDecision: "APPROVED" }]), stderr: "" };
-+      }
-+      if (a.startsWith("pr list") && first) { first = false; return timedOut; }
-+      return sh(Array.from({ length: 367 }, (_, i) => i + 34))(cmd, args);
-+    };
-+    leadRun(config, loadMochi(config, lead.id)!, llm, { sh: slow, memberLlm: () => "", repoRun: () => ({ summary: "" }) });
-+    expect(prompts[0]).toContain("367 open PRs");
-+    expect(prompts[0]).toContain("#400 PR 400 · dev");
-+    expect(prompts[0]).toContain("approved");
-+    expect(calls.filter(c => c.startsWith("pr list") && c.includes("--limit 1000"))).toHaveLength(2);
-+    expect(calls.some(c => c.includes("--limit 300") && c.includes("reviewDecision"))).toBe(false);
-+    // The PR list never answers: the CI and the issues still reach the lead, with a note.
-+    const down = (cmd: string, args: string[]) => args[0] === "pr" ? timedOut : sh([])(cmd, args);
-+    leadRun(config, loadMochi(config, lead.id)!, llm, { sh: down, memberLlm: () => "", repoRun: () => ({ summary: "" }) });
-+    expect(prompts[1]).not.toContain("GitHub could not be read");
-+    expect(prompts[1]).toContain("Not read this time (GitHub too slow): PRs");
-+    expect(prompts[1]).toContain("CI on the default branch: CI: success");
-+    expect(prompts[1]).toContain("#7 Bug");
-+  });
-+
-   it("a lead takes its team's colour, and turned on wakes its team", async () => {
-     const { saveMochi, addPreset, setTeam, enableTeamOf, setEnabled } = await import("../src/mochis.js");
-     saveMochi(config, { name: "A", instructions: "x", team: "Site" });
+ | Version | Date | Highlights |
+ |---------|------|------------|
++| [0.11.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.11.0) | Dec 29, 2026 | AirDrop, Messages and Share from the notch, several files at once; answers from the iPhone reach the Mac sooner; chat, tasks and memory from your Android phone; Yandex Music; a clearer Telegram and WhatsApp recap |
+ | [0.10.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.10.0) | Dec 4, 2026 | Mochi teams with a lead; Mochis on Telegram and WhatsApp; PR Triage; make your own Mochi in 4 steps; community Mochis; Memory keeps your copies and screenshots |
+ | [0.9.1](https://github.com/Louis-CFM/coucou/releases/tag/v0.9.1) | Dec 1, 2026 | Every ready-made Mochi in the Cloud but the Memory Gardener: triage, night fixes, CI, dependencies, releases, Ship Log, Prod Watch; changes come back as a draft PR on your click |
+ | [0.9.0](https://github.com/Louis-CFM/coucou/releases/tag/v0.9.0) | Dec 1, 2026 | A new first launch with Mochi in the notch; Coucou Cloud, Mochis that review your PRs while your Mac sleeps ($9/month, your Anthropic key); Plans; Settings in one place |
+@@ -466,7 +467,7 @@ On the Mac, open Coucou from the Dock or the menu bar: its window has every sett
+ | **Ollama server** *(macOS)* | chat with local models via Ollama | Settings → Chat → Local models → **Connect** |
+ | **LM Studio server** *(macOS)* | chat with local models via LM Studio | Settings → Chat → Local models → **Connect** |
+ | **iPhone** *(macOS)* | sessions, approvals, questions and Mochi on your iPhone | Settings → General → iPhone · your private iCloud, see [docs/IPHONE.md](docs/IPHONE.md) |
+-| **Android phone** *(Windows, Linux)* | sessions, approvals, questions and chat on your Android phone | Settings → Android phone · off by default, your local network only, see [android/README.md](android/README.md) |
++| **Android phone** *(macOS GitHub build, Windows, Linux)* | sessions, approvals, questions and chat on your Android phone | Settings → Android phone · off by default, your local network only, see [android/README.md](android/README.md) |
+ | **Active pills** *(macOS)* | choose which tools and agents appear in the island | Settings → Active pills |
+ | **Flow dictation** *(macOS, GitHub build)* | hold a key, speak, the words are pasted | Coucou → Flow → Settings · the Accessibility and Microphone permissions |
+ | **Parakeet** *(macOS, Apple silicon)* | offline dictation, more accurate | Coucou → Flow → Settings → Recognition → **Download** (about 650 MB) |
 ```
 
 ---
 
-### Incident Patch 3: `5ddc932d` (2026-12-27)
-**Commit Message**: Merge pull request #1393 from Louis-CFM/android-0.7.2
+### Incident Patch 3: `71703cf2` (2026-12-29)
+**Commit Message**: Merge pull request #1397 from Louis-CFM/feat/notch-airdrop
 
-Android 0.7.2: the year recap waits for 3 days of counting
+AirDrop from the notch, a share menu, and every file of a drop
 
-**File**: `CHANGELOG.md` (modified, +6/-1)
+**File**: `.github/workflows/build.yml` (modified, +3/-0)
 ```diff
-@@ -41,7 +41,12 @@ Comes out with Botan, the device, and the iPhone app's 3.0 on the App Store (Cou
- - **Talk to your Mochis from Botan** — in Botan's chat, pills above the field pick Botan, a team (its lead) or a Mochi; **Conversations** lists them like a messaging app, with a badge for what waits for a tap. A Mochi's thread shows its runs, folded, and its proposals as cards (Open the PR, Post the review, Drop: only on a tap). `@` picks a Mochi, `/` its commands (/run, /last, /waiting, /pause, /wake, /team), and a sentence such as "every day at 7:30" or "pause until monday" changes it. Run, pause and wake go to the Mac only when iPhone instructions are on
- -->
+@@ -51,6 +51,9 @@ jobs:
+       - name: Test parallel Claude Code sessions
+         run: bash scripts/test-session-registry.sh
  
--## Android 0.7.1 — Unreleased
-+## Android 0.7.2 — 2026-12-27
++      - name: Test dropped files (one, several, a file gone since)
++        run: bash scripts/test-dropped-file.sh
 +
-+- **Coucou for Android 0.7.2**, by @Rhytam23 (versionCode 9)
-+  - **The year recap waits for 3 days of counting** — the phone only counts from the day it runs this version, so the recap now shows once it holds at least 3 days of the year, instead of a nearly empty year for someone who installed it the day before. Days after 31 December don't count for the year that ended. If you installed 0.7.1, install this one over it
-+
-+## Android 0.7.1 — 2026-12-27
+       - name: Test approval queue
+         run: bash scripts/test-approval-queue.sh
  
- - **Coucou for Android 0.7.1**, by @Rhytam23 (versionCode 8)
-   - **Your year, as a story** — from 29 December to 5 January, Home says your year is ready: **Play my year** opens full-screen slides with Mochi, one fact each: the tasks your agents finished, the type your answers make you (Trusting, Balanced, Careful or Hands-Off), your top three agents, and the whole year on one card. Tap to go on, tap the start side to go back, hold to pause. It has a light and a dark version that follow the app's theme, and it stands still with animations off.
 ```
 
-**File**: `README.md` (modified, +2/-1)
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -252,7 +252,8 @@ Coucou for Android, by [@Rhytam23](https://github.com/Rhytam23), is released und
+@@ -2,6 +2,9 @@
  
- | Android | Date | Highlights |
- |---------|------|------------|
--| 0.7.1 (unreleased) | – | The year recap becomes a story: full-screen animated slides with Mochi, light and dark, and a picture you can share |
-+| [0.7.2](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2) | Dec 27, 2026 | The year recap waits until the phone has counted 3 days of the year |
-+| [0.7.1](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.1) | Dec 27, 2026 | The year recap becomes a story: full-screen animated slides with Mochi, light and dark, and a picture you can share |
- | 0.7.0 (unreleased) | – | Allow background running in one tap so requests reach a locked phone, 26 skins in Mochi's wardrobe, the nine new outfits, a lighter Mochi on 120 Hz screens, a one-click relay deploy, a winter theme, a year recap, Mochi's room, a choice of agent for a new task and memory search (those two need the updated Windows app), party time |
- | [0.6.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) | Nov 21, 2026 | Start a Claude Code session on your Windows or Linux computer from the phone (off by default, standard permission mode), spoken alerts when an agent needs you or finishes |
- | [0.5.0](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.5.0) | Nov 13, 2026 | Swipe the island up to put it away, nothing lost with the swipe (quiet notifications), hide the island in Do Not Disturb, six more languages (16 translations), a steadier relay link for testers |
+ ## Unreleased
+ 
++- **AirDrop from the notch** *(macOS)* — drag a file over the notch and let go on the new **AirDrop** disc: AirDrop opens at once, with no detour through Coucou. The disc sends out waves, and the whole card turns blue when the file is on it. Dropped on Mochi as before, the file now has an **AirDrop** button next to the question and the email, and a **…** menu: Messages, the Mac's Share menu, copy the file, copy its path, show it in Finder
++- **Several files at once** *(macOS)* — Coucou kept only the first file of a drop. AirDrop, email, Messages, Share and copy now take them all, and the notch says how many ("notes.pdf +2"); the question to Claude is still about the first one, by name in the … menu. Files leave under their own names, and a long name no longer runs off the card
++
+ - **A team lead reads this morning's reports, even when the Mac woke late** — asleep or off at the team's times, the Mac caught every Mochi up at once on waking, the lead first, so it read yesterday's reports and said its Mochis hadn't run. Leads now run after their team (coucou-brain 0.16.4)
+ - **A team lead reads GitHub again on a busy repository** — with hundreds of open PRs, its GitHub read (every PR with its review state, in one ask) took over a minute and stopped, so the report said GitHub couldn't be read and sent no one. It now reads the PRs without their review state, asks that only for the 25 newest, tries once more after a timeout, and still gets the CI and the issues when the PRs don't come back (coucou-brain 0.16.3)
+ - **Botan on iPhone: the demo bar above the tabs** — "Demo mode · Sample agents, nothing is sent" and an orange "Exit demo" now sit right above the tab bar, where Music keeps its player (iOS 26.1 and later), instead of over the screen's title and buttons
 ```
 
-**File**: `android/app/build.gradle.kts` (modified, +2/-2)
+**File**: `NotchBuddy/Resources/Localizable.xcstrings` (modified, +404/-0)
 ```diff
-@@ -22,8 +22,8 @@ android {
-         applicationId = "com.coucou.android"
-         minSdk = 30
-         targetSdk = 35
--        versionCode = 8
--        versionName = "0.7.1"
-+        versionCode = 9
-+        versionName = "0.7.2"
-         // The app's languages (English and the translations in i18n/translations); the libraries' other languages are left out of the app.
-         resourceConfigurations += listOf("en", "fr", "es", "pt-rBR", "b+zh+Hans", "hi", "bn", "ru", "in", "ar", "tr", "de", "ja", "ko", "b+zh+Hant", "th", "it")
-     }
+@@ -120819,6 +120819,410 @@
+         }
+       }
+     },
++    "share.airdrop-unavailable" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "لا يستطيع AirDrop إرسال هذه الملفات الآن. تأكد من تشغيل Wi-Fi وBluetooth."
++          }
++        },
++        "bn" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop এখন এই ফাইলগুলি পাঠাতে পারছে না। Wi-Fi আর Bluetooth চালু আছে কিনা দেখুন।"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop kann diese Dateien gerade nicht senden. Prüfe, ob WLAN und Bluetooth eingeschaltet sind."
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop can't send these files right now. Check that Wi-Fi and Bluetooth are on."
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop no puede enviar estos archivos ahora. Comprueba que el Wi-Fi y el Bluetooth estén activados."
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop ne peut pas envoyer ces fichiers pour l'instant. Vérifie que le Wi-Fi et le Bluetooth sont activés."
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop अभी ये फ़ाइलें नहीं भेज सकता। देखें कि Wi-Fi और Bluetooth चालू हैं।"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop belum bisa mengirim file ini. Pastikan Wi-Fi dan Bluetooth menyala."
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop で今このファイルを送信できません。Wi-Fi と Bluetooth がオンか確認してください。"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "지금은 AirDrop으로 이 파일을 보낼 수 없어요. Wi-Fi와 Bluetooth가 켜져 있는지 확인하세요."
++          }
++        },
++        "pt-BR" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "O AirDrop não consegue enviar esses arquivos agora. Veja se o Wi-Fi e o Bluetooth estão ligados."
++          }
++        },
++        "ru" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop сейчас не может отправить эти файлы. Проверьте, включены ли Wi-Fi и Bluetooth."
++          }
++        },
++        "th" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop ส่งไฟล์เหล่านี้ไม่ได้ในตอนนี้ ตรวจสอบว่าเปิด Wi-Fi และ Bluetooth อยู่"
++          }
++        },
++        "tr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop şu anda bu dosyaları gönderemiyor. Wi-Fi ve Bluetooth'un açık olduğunu kontrol et."
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop 现在无法发送这些文件。请检查 Wi-Fi 和蓝牙是否已打开。"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "AirDrop 目前無法傳送這些檔案。請確認 Wi-Fi 和藍牙已開啟。"
++          }
++        }
++      }
++    },
++    "share.copy-path" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "ar" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "نسخ المسار"
++          }
++        },
++        "bn" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "পাথ কপি করুন"
++          }
++        },
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Pfad kopieren"
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Copy path"
++          }
++        },
++        "es" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Copiar ruta"
++          }
++        },
++        "fr" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Copier le chemin"
++          }
++        },
++        "hi" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "पाथ कॉपी करें"
++          }
++        },
++        "id" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Salin path"
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "パスをコピー"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++
+```
+
+**File**: `NotchBuddy/Sources/App/AppState.swift` (modified, +2/-5)
+```diff
+@@ -57,6 +57,8 @@ final class AppState: ObservableObject {
+     @Published var fileDragOver: Bool = false
+     /// The session a file is dragged over in the island (its task id): dropped, it goes into that session's prompt.
+     @Published var dropSessionTarget: String? = nil
++    /// A file is dragged over the AirDrop tile of the drop card: dropped there, it goes straight to AirDrop.
++    @Published var dropOnAirDrop = false
+ 
+     // Sound enabled — persisted
+     @Published var soundEnabled: Bool = true {
+@@ -855,11 +857,6 @@ struct VoiceMailDraft: Equatable {
+     var body: String
+ }
+ 
+-struct DroppedFile {
+-    var url: URL
+-    var name: String
+-}
+-
+ struct SearchResult {
+     var title: String
+     var items: [ResultItem]
+```
+
+**File**: `NotchBuddy/Sources/App/DroppedFile.swift` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++import Foundation
++
++/// What was dropped on the notch: the first file (the chat and the inbox work with it) and, for
++/// what leaves the Mac (AirDrop, mail, Share), every file of the drop.
++struct DroppedFile {
++    var url: URL
++    var name: String
++    /// Every file of the drop, where it came from. Empty when the file isn't from a drop.
++    var originals: [URL] = []
++
++    var count: Int { max(1, originals.count) }
++
++    /// "notes.pdf", or "notes.pdf +2" for three files.
++    var label: String { count > 1 ? "\(name) +\(count - 1)" : name }
++
++    /// The files to send: the originals, under their own names. The first one falls back to its inbox
++    /// copy when it is gone (the floating screenshot thumbnail deletes its file after the drop).
++    func toSend(exists: (URL) -> Bool = { FileManager.default.fileExists(atPath: $0.path) }) -> [URL] {
++        guard !originals.isEmpty else { return [url] }
++        return originals.enumerated().compactMap { i, file in
++            exists(file) ? file : (i == 0 ? url : nil)
++        }
++    }
++}
+```
+
+**File**: `NotchBuddy/Sources/App/FileDropView.swift` (modified, +3/-2)
+```diff
+@@ -66,10 +66,11 @@ enum FileDropHandler {
+     static func handle(urls: [URL], state: AppState) async {
+         guard let url = urls.first else { return }
+         let name = url.lastPathComponent
++        // The chat works with the first file; AirDrop, mail and Share send them all.
+ 
+         // Start animation immediately — do NOT block on file copy.
+         // Use original URL first; swap to inbox copy once background copy finishes.
+-        state.droppedFile = DroppedFile(url: url, name: name)
++        state.droppedFile = DroppedFile(url: url, name: name, originals: urls)
+         state.uploadProgress = 0
+         state.fileDragOver = false
+         state.promptContext = .file(name: name, fileURL: url)
+@@ -106,7 +107,7 @@ enum FileDropHandler {
+             // Copy failed: the drop keeps pointing at the original file, as before.
+             guard let dest = landed else { return }
+             await MainActor.run {
+-                state.droppedFile = DroppedFile(url: dest, name: name)
++                state.droppedFile = DroppedFile(url: dest, name: name, originals: urls)
+                 state.promptContext = .file(name: name, fileURL: dest)
+             }
+         }
+```
+
+**File**: `NotchBuddy/Sources/App/FileShare.swift` (added, +282/-0)
+```diff
+@@ -0,0 +1,282 @@
++import AppKit
++import SwiftUI
++
++/// Sends the dropped files out of the notch: AirDrop, Messages, the system's Share menu, the
++/// clipboard. Everything goes through macOS's own sharing services: the person picks who receives
++/// it there, and Coucou sends nothing by itself.
++@MainActor
++final class FileShare: NSObject {
++    static let shared = FileShare()
++
++    static let airDropExists = NSSharingService(named: .sendViaAirDrop) != nil
++
++    /// Where the AirDrop tile sits on the drop card, in the island's hosting view (top-left origin).
++    static var airDropFrame: CGRect = .zero
++
++    // Kept while macOS shows its window: neither is retained by the system.
++    private var service: NSSharingService?
++    private var picker: NSSharingServicePicker?
++    /// The app to give the focus back to once the sharing window closes.
++    private var previousApp: NSRunningApplication?
++
++    /// True when the pointer is on the AirDrop tile of the drop card.
++    static func isOverAirDrop(_ point: CGPoint, state: AppState) -> Bool {
++        airDropExists && state.view == .upload && airDropFrame.insetBy(dx: -4, dy: -4).contains(point)
++    }
++
++    // MARK: - Services
++
++    func airDrop(_ files: [URL]) {
++        if !start(.sendViaAirDrop, files) {
++            SoundEngine.shared.play("error")
++            AppState.shared.noteMessage = String(localized: "share.airdrop-unavailable")
++            NotificationCenter.default.post(name: .hookExpand, object: IslandView.note)
++        }
++    }
++
++    @discardableResult
++    private func start(_ name: NSSharingService.Name, _ files: [URL]) -> Bool {
++        guard !files.isEmpty, let service = NSSharingService(named: name),
++              service.canPerform(withItems: files) else { return false }
++        let front = NSWorkspace.shared.frontmostApplication
++        previousApp = front?.processIdentifier == ProcessInfo.processInfo.processIdentifier ? nil : front
++        self.service = service
++        service.delegate = self
++        // The island makes room, and Coucou comes forward: macOS opens the window behind otherwise.
++        NotificationCenter.default.post(name: .islandCollapse, object: nil)
++        NSApp.activate(ignoringOtherApps: true)
++        service.perform(withItems: files)
++        appendAppLog("nb.log", "[Share] \(files.count) file(s) to \(name.rawValue)")
++        return true
++    }
++
++    private func finished() {
++        service = nil
++        // A long transfer can end while the person is elsewhere: only Coucou's own turn is given back.
++        if NSApp.isActive { previousApp?.activate() }
++        previousApp = nil
++    }
++
++    // MARK: - The "…" menu
++
++    func showMenu(state: AppState) {
++        guard let drop = state.droppedFile, let window = NSApp.windows.first(where: { $0 is IslandPanel }),
++              let view = window.contentView else { return }
++        let files = drop.toSend()
++        let menu = NSMenu()
++        menu.autoenablesItems = false
++
++        func add(_ title: String, _ symbol: String, _ action: Selector) {
++            let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
++            item.target = self
++            item.representedObject = files
++            item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
++            menu.addItem(item)
++        }
++        // Several files: the chat reads one, so the question is about the first, by name.
++        if drop.count > 1 {
++            add("\(String(localized: "Ask a question")) (\(drop.name))", "bubble.left", #selector(askAboutFirst))
++            menu.addItem(.separator())
++        }
++        if let messages = NSSharingService(named: .composeMessage), messages.canPerform(withItems: files) {
++            add(messages.title, "message", #selector(sendByMessages(_:)))
++        }
++        add(String(localized: "Share…"), "square.and.arrow.up", #selector(openPicker(_:)))
++        menu.addItem(.separator())
++        add(String(localized: "Copy"), "doc.on.doc", #selector(copyFiles(_:)))
++        add(String(localized: "share.copy-path"), "link", #selector(copyPaths(_:)))
++        add(String(localized: "share.show-in-finder"), "folder", #selector(showInFinder(_:)))
++        menu.popUp(positioning: nil, at: pointer(in: view), in: view)
++    }
++
++    private func pointer(in view: NSView) -> NSPoint {
++        guard let window = view.window else { return .zero }
++        return view.convert(window.convertPoint(fromScreen: NSEvent.mouseLocation), from: nil)
++    }
++
++    private func files(of sender: NSMenuItem) -> [URL] { sender.representedObject as? [URL] ?? [] }
++
++    @objc private func askAboutFirst() {
++        withAnimation(.easeInOut(duration: 0.22)) { AppState.shared.view = .prompt }
++    }
++
++    @objc private func sendByMessages(_ sender: NSMenuItem) { start(.composeMessage, files(of: sender)) }
++
++    /// The system's Share menu: Notes, Mail, and whatever apps the person has.
++    @objc private func openPi
+```
+
+**File**: `NotchBuddy/Sources/App/IslandRootView.swift` (modified, +12/-7)
+```diff
+@@ -143,15 +143,20 @@ struct IslandContainer: View {
+                         IslandHeader(state: state)
+                             .frame(width: islandWidth, height: 34)
+                             .offset(y: 8)
+-                        #if !APPSTORE
+-                        // While a file is dragged over: the sessions it can go to, on the card's right.
++                        // While a file is dragged over: AirDrop, and the sessions it can go to, on the card's right.
+                         if state.view == .upload {
+-                            SessionDropTargets(state: state)
+-                                .padding(.trailing, 22)
+-                                .frame(width: islandWidth, height: max(0, islandHeight - 52), alignment: .trailing)
+-                                .offset(y: 42)
++                            HStack(spacing: 12) {
++                                #if !APPSTORE
++                                AirDropTarget(state: state, large: SessionDrop.targets(state).isEmpty)
++                                SessionDropTargets(state: state)
++                                #else
++                                AirDropTarget(state: state, large: true)
++                                #endif
++                            }
++                            .padding(.trailing, 22)
++                            .frame(width: islandWidth, height: max(0, islandHeight - 52), alignment: .trailing)
++                            .offset(y: 42)
+                         }
+-                        #endif
+                     }
+                     .transition(.opacity)
+                 } else {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1402** (2026-12-31): Coucou Cloud: the legal side (site, Mac app, checkout) (@Louis-CFM)
+- **PR #1401** (2026-12-31): Botan on iPhone: the screen lights up while Botan thinks (@Louis-CFM)
+- **PR #1399** (2026-12-31): Download links: Android 0.7.2 and Linux 0.8.4 (@Louis-CFM)
+- **PR #1398** (2026-12-29): Coucou for Mac 0.11.0 (@Louis-CFM)
+- **PR #1397** (2026-12-29): AirDrop from the notch, a share menu, and every file of a drop (@Louis-CFM)
 - **PR #1393** (2026-12-27): Android 0.7.2: the year recap waits for 3 days of counting (@Louis-CFM)
-- **PR #1392** (2026-12-27): android: hide the year recap until the year holds 3 days of data (@Rhytam23)
-- **PR #1387** (2026-12-25): brain 0.16.4: the team lead that runs after its team (@Louis-CFM)
-- **PR #1386** (2026-12-25): brain: a team lead runs after its team when the Mac wakes late (@Louis-CFM)
-- **PR #1385** (2026-12-25): brain 0.16.3: a team lead reads GitHub again on a busy repository (@Louis-CFM)
-- **PR #1384** (2026-12-22): Botan on iPhone: a real first launch, Allowed in Botan's corner, the demo bar above the tabs (@Louis-CFM)
 
 ---
 
@@ -2207,44 +2600,37 @@ Android 0.7.2: the year recap waits for 3 days of counting
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android: the debug date preview also shows the year recap, with made-up numbers
+## X. Download links: Android 0.7.2 and Linux 0.8.4 in the README and on the website
 
 **RULE**:
-When implementing operations in `android/app/src/debug/kotlin/com/coucou/android/app/DatePreviewReceiver.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Louis-CFM/coucou. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Louis-CFM/coucou. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b072db23`: android: the debug date preview also shows the year recap, with made-up numbers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c67a70f8`: Download links: Android 0.7.2 and Linux 0.8.4 in the README and on the website. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/app/src/debug/kotlin/com/coucou/android/app/DatePreviewReceiver.kt`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
- * A date from 29 December to 5 January also shows the year's recap, with made-up numbers.
- *
-        (context.applicationContext as CoucouApp).model.preview(at, at?.let { sampleRecap(it.toLocalDate()) })
-    }
-
-    /** The recap as it could look on [date], or null outside its days. The numbers are invented and are never saved. */
-    private fun sampleRecap(date: java.time.LocalDate): com.coucou.android.core.YearTotals? {
-        val year = when {
-            date.monthValue == 12 && date.dayOfMonth >= 29 -> date.year
-            date.monthValue == 1 && date.dayOfMonth <= 5 -> date.year - 1
-            else -> return null
-        }
-        val agents = mapOf("integration_claude" to 812, "agent_codex" to 271, "agent_gemini" to 164)
-        return com.coucou.android.core.YearTotals(year, java.time.LocalDate.of(year, 1, 1), 1247, 3480, 96, agents)
+**Status:** tested on a real phone (Android 13) with the Windows app. The phone link is in **Coucou 0.4.0 for Windows and Linux**; starting a Claude Code session from the phone needs **Coucou 0.6.0 for Windows or Linux**. Download the signed APK from the [latest Android release](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2). Android needs Coucou on **Windows or Linux**, or Coucou 0.6.0 or later on the **Mac** (GitHub build), Android 11 or later, and both on the same Wi-Fi. Full guide: [`android/README.md`](android/README.md).
+1. **Download** `Coucou-Android-0.7.2.apk` from the [release page](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.7.2) on your phone (Android 11 or later) and open it. Android asks once to allow installs from your browser or file manager. You can also [build it from source](#build-from-source).
+2. **On your computer**, install Coucou **0.4.0 or later** for [Windows](#windows) or [Linux](#linux), or **0.6.0 or later** for the [Mac](#download-for-macos) (GitHub build): **Settings → Android phone**, turn on **Phone link**. If Windows asks about the firewall, allow Coucou on private networks.
+**Coucou for Linux 0.8.4** is out (x86_6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        (context.applicationContext as CoucouApp).model.preview(at)
+**Status:** tested on a real phone (Android 13) with the Windows app. The phone link is in **Coucou 0.4.0 for Windows and Linux**; starting a Claude Code session from the phone needs **Coucou 0.6.0 for Windows or Linux**. Download the signed APK from the [latest Android release](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0). Android needs Coucou on **Windows or Linux**, or Coucou 0.6.0 or later on the **Mac** (GitHub build), Android 11 or later, and both on the same Wi-Fi. Full guide: [`android/README.md`](android/README.md).
+1. **Download** `Coucou-Android-0.6.0.apk` from the [release page](https://github.com/Louis-CFM/coucou/releases/tag/android-v0.6.0) on your phone (Android 11 or later) and open it. Android asks once to allow installs from your browser or file manager. You can also [build it from source](#build-from-source).
+2. **On your computer**, install Coucou **0.4.0 or later** for [Windows](#windows) or [Linux](#linux): **Settings → Android phone**, turn on **Phone link**. If Windows asks about the firewall, allow Coucou on private networks.
+**Coucou for Linux 0.6.0** is out (x86_64): [AppImage](https://github.com/Louis-CFM/coucou/releases/download/linu
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b072db23` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c67a70f8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

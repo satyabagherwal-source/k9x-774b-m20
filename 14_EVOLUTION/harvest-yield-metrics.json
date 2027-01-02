@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T10:13:09.825Z",
-  "total_cycles_completed": 22103,
-  "total_learnings_persisted": 22103,
-  "total_rules_promoted": 18480,
+  "last_updated": "2027-01-02T10:36:52.086Z",
+  "total_cycles_completed": 22106,
+  "total_learnings_persisted": 22106,
+  "total_rules_promoted": 18482,
   "history": [
-    {
-      "timestamp": "2027-01-01T13:21:09.927Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T13:45:15.554Z",
-      "repository": "Amazon-FMR/Ergo",
-      "learningId": "learn-huggingface-amazon-fmr-ergo",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T13:45:17.180Z",
-      "repository": "iii-hq/iii",
-      "learningId": "learn-github-iii-hq-iii",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T13:45:25.169Z",
       "repository": "argoproj/argo-events",
@@ -1403,6 +1382,27 @@
       "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
       "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T10:36:43.974Z",
+      "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "learningId": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T10:36:46.874Z",
+      "repository": "salvo-rs/salvo",
+      "learningId": "learn-github-salvo-rs-salvo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T10:36:52.086Z",
+      "repository": "Louis-CFM/coucou",
+      "learningId": "learn-github-louis-cfm-coucou",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "711cbac0",
+    "sourceVersion": "54d2bbd8",
     "license": "Apache-2.0",
-    "contentHash": "443e506ec0fe6eca935191b37962fe4a311929cae9715f260c081adad27368f7",
-    "lastHarvestedAt": "2026-12-31T10:40:27.684Z",
+    "contentHash": "b01fea33e9d4c1f9392742a1eaca4acafb97fb6fa7dcd60742ead81ccdc0e5d1",
+    "lastHarvestedAt": "2027-01-02T10:36:46.865Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {
@@ -9303,10 +9303,10 @@
     "repository": "Louis-CFM/coucou",
     "platform": "github",
     "sourceUrl": "https://github.com/Louis-CFM/coucou",
-    "sourceVersion": "5ddc932d",
+    "sourceVersion": "2d870f5c",
     "license": "MIT",
-    "contentHash": "894a03b922801daf38cb40d037ae6e1ecd94fe81a7e500170dde6b916a8192a7",
-    "lastHarvestedAt": "2026-12-29T09:21:28.991Z",
+    "contentHash": "a9ff5a8200c523df180cdbcb5377dcd690269f20283faa18ac185c70210d847d",
+    "lastHarvestedAt": "2027-01-02T10:36:52.076Z",
     "learningId": "learn-github-louis-cfm-coucou"
   },
   "lxml-lxml": {
@@ -15145,8 +15145,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
     "sourceVersion": "hf-nvidia-nemotron-labs-cascade-3-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "84c128567682949e3fa51d0cdcbdc1e1655b1c22e518fdc1908509d5f9d41f79",
-    "lastHarvestedAt": "2026-12-19T16:25:12.096Z",
+    "contentHash": "56749dd888955d8fcee7ab86fbd7234e85ad95074349816606737b9e7e918615",
+    "lastHarvestedAt": "2027-01-02T10:36:43.961Z",
     "learningId": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b"
   },
   "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf": {

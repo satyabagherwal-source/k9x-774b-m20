@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-2VC6",
-    "timestamp": "2026-12-31T06:40:28.710Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "229d95ad9db7c3fa50cb1b69aac44d625efad346da6725d156684213dda7fb6b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-2XWL",
-    "timestamp": "2026-12-31T06:40:32.037Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "6369a4c4181bc71e68b4369bf9ff16fe0469aa2f57aac483f1c9d6b100c1b203",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-2YZ1",
-    "timestamp": "2026-12-31T06:40:33.421Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "4273cf9cbaedeed6184ca0efb97c78a2b2d6cd8d8b38b5e7107e879eaa1412cd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-PJC3",
     "timestamp": "2026-12-31T06:58:06.243Z",
     "repository": "RunMaestro/Maestro",
@@ -7492,6 +7447,51 @@
     "contentHash": "439c53419208074165dd74a158caea5ee5f003de05f9306d8f458ead80a57549",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-EECV",
+    "timestamp": "2027-01-02T10:36:43.951Z",
+    "repository": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+    "learningId": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b",
+    "contentHash": "56749dd888955d8fcee7ab86fbd7234e85ad95074349816606737b9e7e918615",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-EGLM",
+    "timestamp": "2027-01-02T10:36:46.858Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "b01fea33e9d4c1f9392742a1eaca4acafb97fb6fa7dcd60742ead81ccdc0e5d1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-EKMD",
+    "timestamp": "2027-01-02T10:36:52.069Z",
+    "repository": "Louis-CFM/coucou",
+    "learningId": "learn-github-louis-cfm-coucou",
+    "contentHash": "a9ff5a8200c523df180cdbcb5377dcd690269f20283faa18ac185c70210d847d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

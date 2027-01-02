@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T10:13:54.222Z",
+  "last_updated": "2027-01-02T10:37:16.840Z",
   "directives": [
     {
       "id": "CD-001",
@@ -216652,6 +216652,48 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2636F9-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-EH3Y",
+      "directive_title": "add SecurityHeaders middleware and WebSocket idle/size limits",
+      "source_repo": "salvo-rs/salvo",
+      "source_commit": "54d2bbd8",
+      "staged_file": "11_INBOX/candidate-directives/CD-EH3Y-add-securityheaders-middleware-and-websocket-idle-size-limits.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-F3QE",
+      "directive_title": "Download links: Android 0.7.2 and Linux 0.8.4 in the README and on the website",
+      "source_repo": "louis-cfm-coucou-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F3QE-download-links-android-0-7-2-and-linux-0-8-4-in-the-readme-and-on-the-website.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-EVOU",
+      "directive_title": "extra): add SecurityHeaders middleware and WebSocket idle/size limits",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EVOU-extra-add-securityheaders-middleware-and-websocket-idle-size-limits.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-3269C8",
+      "directive_title": "Download links: Android 0.7.2 and Linux 0.8.4 in the README and on the website",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "louis-cfm-coucou",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3269C8-download-links-android-0-7-2-and-linux-0.md",
       "staged_date": "2027-01-02"
     }
   ]

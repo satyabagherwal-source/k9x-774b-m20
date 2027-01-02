@@ -23621,3 +23621,6 @@ Every entry in this ledger must capture:
 | `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `23c00a95` | Multi-dimensional audit evidence | 2027-01-02T10:10:58.415Z |
 | `learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf` | `https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2027-01-02T10:13:09.818Z |
 | `learn-dom-d-b6097320` | `project://hf-unsloth-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md` | 2027-01-02T10:13:45.603Z |
+| `learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-02T10:36:43.961Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `54d2bbd8` | Multi-dimensional audit evidence | 2027-01-02T10:36:46.865Z |
+| `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `2d870f5c` | Multi-dimensional audit evidence | 2027-01-02T10:36:52.076Z |
