@@ -4,22 +4,22 @@
 {
   "source_repository": "StarTrail-org/LEANN",
   "source_url": "https://github.com/StarTrail-org/LEANN",
-  "source_version": "84bb0825",
+  "source_version": "e84ba1c7",
   "license": "MIT",
-  "timestamp": "2026-12-29T04:51:40.836Z",
+  "timestamp": "2027-01-02T16:27:38.130Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-startrail-org-leann",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `84bb0825`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T04:51:40.836Z`  
+> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `e84ba1c7`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T16:27:38.130Z`  
 > **Learning ID**: `learn-github-startrail-org-leann`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarTrail-org/LEANN` (Commit: `84bb0825`)
+- **Target Repository**: `StarTrail-org/LEANN` (Commit: `e84ba1c7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T04:51:38.867Z  
+> **Harvest Timestamp**: 2027-01-02T16:27:35.789Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13882 stars
+- **Stars / Engagement**: 13885 stars
 
 ---
 
@@ -746,6 +746,10 @@ from .settings import (
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+DEFAULT_OPENAI_MODEL = "gpt-6-luna"
+# With the provider prefix, LiteLLM releases that don't know the model yet can route it too.
+DEFAULT_LITELLM_MODEL = f"openai/{DEFAULT_OPENAI_MODEL}"
+
 
 def check_ollama_models(host: str) -> list[str]:
     """Check available Ollama models and return a list"""
@@ -1002,10 +1006,7 @@ def search_hf_models_fuzzy(query: str, limit: int = 10) -> list[str]:
             elif "bert" in query.lower():
                 variations.extend(["roberta", "distilbert", "albert"])
 
-            # Search with variations
-            for var in variations[:2]:  # Limit to 2 variations to avoid too many API calls
-                try:
-                    var_models = list_m
+  
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/chunking_utils.py`
@@ -1021,6 +1022,7 @@ from pathlib import Path
 from typing import Any, Optional
 
 from llama_index.core.node_parser import SentenceSplitter
+from llama_index.core.node_parser.text.utils import split_by_sentence_tokenizer_internal
 
 logger = logging.getLogger(__name__)
 
@@ -1038,6 +1040,17 @@ CHUNK_TOKEN_BUDGET_RATIO = 0.7
 def cap_chunk_size(chunk_size: int, model_token_limit: int) -> int:
     """Cap a SentenceSplitter chunk size (tiktoken tokens) so chunks fit the embedding model."""
     return min(chunk_size, max(1, int(model_token_limit * CHUNK_TOKEN_BUDGET_RATIO)))
+
+
+def split_into_sentences(text: str) -> list[str]:
+    """Split text into the same sentences as SentenceSplitter does by default.
+
+    The default also loads nltk's stopwords, which it does not use. nltk refuses to read them
+    from an environment that uv or conda hard-linked (nltk/nltk#4034) or that is group-writable.
+    """
+    from nltk.tokenize import PunktSentenceTokenizer
+
+    return split_by_sentence_tokenizer_internal(text, PunktSentenceTokenizer())
 
 
 def estimate_token_count(text: str) -> int:
@@ -1255,16 +1268,6 @@ def _add_missing_text(
             piece_cols = cols[i : i + max_chunk_size]
             start, end = piece_cols[0], piece_cols[-1] + 1
             piece = " " * len(text[:start].encode("utf-8")) + text[start:end]
-            if in_run and i == 0 and size + len(piece_cols) <= max_chunk_size:
-                last_text, last_metadata = added[-1]
-                gap = "\n" * (r - last_metadata["end_line_no"])
-                added[-1] = (f"{last_text}{gap}{piece}", {**last_metadata, "end_line_no": r})
-                size += len(piece_cols)
-            else:
-                added.append((piece, {"start_line_no": r, "end_line_no": r}))
-                size = len(piece_cols)
-            in_run = True
-    return sorted(chunks + added, key=lambda chunk: chunk[1]["
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/cli.py`
@@ -1287,10 +1290,12 @@ from typing import Any, Optional, Union
 
 from llama_index.core import SimpleDirectoryReader
 from llama_index.core.node_parser import SentenceSplitter
+from llama_index.core.readers.file.base import default_file_metadata_func
 from tqdm import tqdm
 
 from .api import Fts5BM25Index, LeannBuilder, LeannChat, LeannSearcher
 from .chat import ChatError
+from .chunking_utils import split_into_sentences
 from .embedding_server_manager import EmbeddingServerManager
 from .index_offsets import load_offset_map
 from .interactive_utils import create_cli_session
@@ -1384,6 +1389,16 @@ class _CaseInsensitiveExtensions(frozenset):
 TEXT_FILE_EXTRACTOR = _build_text_file_extractor()
 
 
+def _overlap_covers(previous: str, chunk: str, first_line: str) -> bool:
+    """Whether chunk's first line is overlap, so that the previous chunk holds all of it.
+
+    A line can also be cut because it did not fit the previous chunk. The rest of it is then
+    in no other chunk.
+    """
+    start = previous.rfind(first_line)
+    return start >= 0 and chunk.startswith(previous[start:])
+
+
 def _non_negative_int(value: str) -> int:
     parsed_value = int(value)
     if parsed_value < 0:
@@ -1462,6 +1477,11 @@ def _app_index_files(index_dir: Path, file_base: str) -> list[Path]:
     return [*index_dir.glob(f"{file_base}.leann*"), *(f for f in stem_files if f.is_file())]
 
 
+def _has_indexes_below(index_dir: Path) -> bool:
+    """Whether folders below index_dir hold other indexes, as `team` does for `team/notes`."""
+    return any((path / "documents.leann.meta.json").exists() for path in index_dir.rglob("*"))
+
+
 def _publish_rebuilt_index(staging_dir: Path, index_dir: Path) -> None:
     """Publish a staged full rebuild, restoring the previous directory if publish fails."""
     backup_dir = index_dir.with_name(f".{index_dir.name}.backup-{uuid.uuid4().hex}")
@@ -1532,28 +1552,7 @@ def suppress_cpp_output(suppress: bool = True):
         handler
         for logger in loggers
         for handler in logger.handlers
-        if isinstance(handler, logging.StreamHandler) and handler.stream is old_sys_stderr
-    ]
-
-    try:
-        # 3. Redirect OS-level fds to /dev/null → silences C++ output
-        devnull = os.open(os.devnull, os.O_WRONLY)
-        os.dup2(devnull, 1)
-        os.dup2(devnull, 2)
-        os.close(devnull)
-
-        # 4. Point Python's sys.stdout/stderr at the real terminal
-        sys.stdout = py_stdout
-        sys.stderr = py_stderr
-        for handler in stderr_handlers:
-            handler.setStream(py_stderr)
-
-        yield
-    finally:
-        # 5. Restore everything
-        #    sys.stderr goes before the handlers: a logging._StderrHandler (dill has one, and torch
-        #    imports dill if it is installed) always uses sys.stderr and refuses another stream.
-        sys.st
+        if isinstance(handler, logging
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_compute.py`
@@ -2190,11 +2189,11 @@ class EmbeddingServerManager:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #670** (2027-01-02): **leann build indexes nothing when the folder has a .pptx or .docx file (python-pptx and docx2txt aren't installed)**
+  *Symptoms*: ### What happened?  On a new install, `leann build` stops at the first .pptx or .docx file and nothing gets indexed. Both types are read by default, but python-pptx and docx2txt aren't in leann-core's dependencies. If the index already exists, the run exits 0 and skips every other new file too.  #168 reported docx2txt in 2025. It was added to the repo's `documents` extra, not to the package. Adding both to packages/leann-core/pyproject.toml fixes it for me. Would a PR with a test help?  AI helped me check this.  ### How to reproduce  1. `uv pip install leann` in a new Python 3.12 environment 2. Put one .pptx and one .md in `docs/` 3. `leann build demo --docs ./docs`  Same result with main (84bb082).  ### Error message  ```shell ImportError: No module named 'pptx' ```  ### LEANN Version  0.3.9  ### Operating System  Linux
+
 - **Issue #479** (2026-11-24): **Metadata filters return fewer than top_k results (often none) when the top hits don't match**
   *Symptoms*: ### What happened?  When I search with `--metadata-filters`, the filter is only applied to the top_k hits that come back from the backend. If the best-ranked passages don't match the filter, I get fewer than top_k results, and often an empty list, even though plenty of passages in the index do match.  `docs/metadata_filtering.md` describes this as post-search filtering, but it doesn't mention that the candidate pool isn't widened, so a selective filter can silently return nothing. I have a fix ready and will open a PR.  ### How to reproduce  1. Build an index from a few markdown files, e.g. some of the repo's own docs:    `leann build play --docs <folder with 5 files from docs/>` 2. Search with a filter on one of the files:    `leann search play "metadata" --metadata-filters '{"file_name":{"==":"faq.md"}}' --top-k 3 --json` 3. The output is `[]`, even though faq.md has 18 chunks in the index.  The Python API behaves the same way. On a 5-passage index where only one passage has chapter 8:  ```python searcher.search("...", top_k=1, metadata_filters={"chapter": {">": 7}}) # returns [] ```  ### Error message  ```shell No error, the result is just empty (CLI prints "Search results for 'metadata' (top 0):"). ```  ### LEANN Version  0.3.9 (main at dd64641)  ### Operating System  macOS
-
-- **Issue #424** (2026-09-26): **build_index_from_arrays loses passages when custom IDs follow add_text**
-  *Symptoms*: ### What happened?  `build_index_from_arrays()` accepts document IDs with precomputed embeddings. When the same builder has already received real passages through `add_text()`, the build completes but searches cannot return those passages if the supplied IDs differ from the IDs generated by `add_text()`. This affects a common use of the array API: keeping stable IDs from another data source while reusing embeddings computed elsewhere.  The passage JSONL and offset map are written from each chunk's generated ID (`0`, `1`, ...). The vector backend and ID map are built from the explicit `ids` argument (`doc-a`, `doc-b`, ...). Search receives the vector IDs, cannot find matching passages, and skips those hits. Existing array-build examples use `range(n)`, so both sets of IDs happen to match.  Expected: each supplied ID identifies both its embedding and its passage. Actual: the index builds, but the corresponding text is absent from search results. #422 aligns the stored IDs and adds a regression test for this path.  ### How to reproduce  Using a consistent embedding model, add text first and then build from vectors with non-sequential IDs:  ```python from leann.api import LeannBuilder, LeannSearcher, compute_embeddings  texts = ["Alpha document", "Beta document"] model = "facebook/contriever" embeddings = compute_embeddings(     texts, model_name=model, mode="sentence-transformers",     use_server=False, is_build=True, ) builder = LeannBuilder(     backend_name="hnsw", embedding_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2211,496 +2210,495 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84bb0825` (2026-12-27)
-**Commit Message**: fix(core): skip the Hub config lookup when the embedding model is cached (#626)
+### Incident Patch 1: `05944acb` (2027-01-02)
+**Commit Message**: fix(readers): read Chrome history while its database is locked (#689)
 
-_assert_remote_code_available() ran before the model cache check, and
-AutoConfig.from_pretrained() contacts the Hugging Face Hub even for a model
-on disk. Every embedding call therefore waited for the network, including
-those the embedding server makes while a search recomputes embeddings.
+Chromium keeps History in SQLite's exclusive locking mode. The reader
+in apps/history_data then returned nothing ("database is locked"), and
+leann.readers.ChromeHistoryReader never returned, because backup()
+retries a locked source without a limit.
 
-Run the check only when the model is loaded. A refused model never reaches
-the cache, so it is still refused on every call.
+Both now copy History with its journal or WAL file into a temporary
+directory and read the copy. The copy is not atomic.
 
-Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
+apps/history_data imports the new helper optionally, because the apps
+also run against the released leann-core, which does not have it yet.
 
-**File**: `docs/changelog.d/2026-12-26-cached-model-config-lookup.md` (added, +4/-0)
+Co-authored-by: Nico Bauer <[REDACTED_EMAIL]>
+
+**File**: `apps/history_data/history.py` (modified, +10/-2)
 ```diff
-@@ -0,0 +1,4 @@
-+## 2026-12-26: Skip the Hugging Face Hub lookup when the embedding model is cached
+@@ -7,6 +7,14 @@
+ from llama_index.core import Document
+ from llama_index.core.readers.base import BaseReader
+ 
++# Optional import: older PyPI builds may not include open_browser_history_snapshot
++try:
++    from leann.readers import open_browser_history_snapshot
++except ImportError:
 +
-+- `compute_embeddings_sentence_transformers()` read the model's config from the Hugging Face Hub on every call, to refuse models that need `LEANN_TRUST_REMOTE_CODE`, even when the model was already loaded. Each call waited for the network: 187 ms instead of 3 ms for one short text with `all-MiniLM-L6-v2` on an Apple M4. Searches that recompute embeddings go through the same function in the embedding server.
-+- The config is now read only when the model is loaded. A model that needs `LEANN_TRUST_REMOTE_CODE` is still refused on every call.
++    def open_browser_history_snapshot(history_db: str | Path) -> sqlite3.Connection:
++        return sqlite3.connect(history_db)
++
+ 
+ class ChromeHistoryReader(BaseReader):
+     """
+@@ -49,7 +57,7 @@ def load_data(self, input_dir: str | None = None, **load_kwargs: Any) -> list[Do
+         try:
+             # Connect to the Chrome history database
+             print(f"Connecting to database: {history_db_path}")
+-            conn = sqlite3.connect(history_db_path)
++            conn = open_browser_history_snapshot(history_db_path)
+             cursor = conn.cursor()
+ 
+             # Query to get browsing history with metadata (removed created_time column)
+@@ -166,7 +174,7 @@ def export_history_to_file(
+             return
+ 
+         try:
+-            conn = sqlite3.connect(history_db_path)
++            conn = open_browser_history_snapshot(history_db_path)
+             cursor = conn.cursor()
+ 
+             query = """
 ```
 
-**File**: `packages/leann-core/src/leann/embedding_compute.py` (modified, +2/-1)
+**File**: `docs/changelog.d/2026-12-31-browser-history-locked.md` (added, +10/-0)
 ```diff
-@@ -649,7 +649,6 @@ def compute_embeddings_sentence_transformers(
-         batch_size = _resolve_adaptive_batch_size(device, model_name)
+@@ -0,0 +1,10 @@
++## 2026-12-31: Read Chrome history while its database is locked
++
++- Chromium keeps its `History` database in SQLite's exclusive locking mode. The reader in
++  `apps/history_data` then indexed nothing and reported `database is locked`, and
++  `leann.readers.ChromeHistoryReader` never returned, because `Connection.backup()` retries a
++  locked source without a limit.
++- Both readers now copy `History`, with its rollback journal or WAL file, into a private
++  temporary directory that is deleted right away, and read the copy
++  (`leann.readers.open_browser_history_snapshot`). The copy is not atomic, so a write by the
++  browser during the copy can still make one run fail or return mixed rows.
+```
+
+**File**: `packages/leann-core/src/leann/readers.py` (modified, +29/-9)
+```diff
+@@ -1,5 +1,8 @@
++import contextlib
+ import os
++import shutil
+ import sqlite3
++import tempfile
+ from codecs import BOM_UTF8, BOM_UTF16_BE, BOM_UTF16_LE, BOM_UTF32_BE, BOM_UTF32_LE
+ from datetime import datetime, timezone
+ from pathlib import Path
+@@ -58,6 +61,31 @@ def _open_sqlite_snapshot(db_path: Path) -> sqlite3.Connection:
+     return conn
  
-     trust_remote_code = _resolve_trust_remote_code()
--    _assert_remote_code_available(model_name, trust_remote_code)
  
-     # Create cache key
-     cache_key = (
-@@ -668,6 +667,8 @@ def compute_embeddings_sentence_transformers(
-         logger.info(f"Using cached optimized model: {model_name}")
-         model = cast(_SentenceTransformerLike, _model_cache[cache_key])
-     else:
-+        # Reads the config from the Hugging Face Hub, so only check on a cache miss.
-+        _assert_remote_code_available(model_name, trust_remote_code)
-         logger.info(f"Loading and caching optimized SentenceTransformer model: {model_name}")
-         from sentence_transformers import SentenceTransformer
++def open_browser_history_snapshot(history_db: str | Path) -> sqlite3.Connection:
++    """Copy a Chromium ``History`` database into memory, also while the browser is running.
++
++    Chromium holds the file in SQLite's exclusive locking mode, so SQLite cannot read it:
++    a query raises "database is locked" and ``backup()`` retries without a limit. The files
++    are copied instead, with the rollback journal or WAL, so that SQLite can undo
++    uncommitted changes or add rows that are not in the main file yet. The copy is not
++    atomic, so a write by the browser during it can leave the copy inconsistent.
++    """
++    conn = sqlite3.connect(":memory:")
++    try:
++        with tempfile.TemporaryDirectory() as tmp:
++            copy = Path(tmp) / "History"
++            shutil.copyfile(history_db, copy)
++            for suffix in ("-journal", "-wal"):
++                with contextlib.suppress(FileNotFoundError):
++                    shutil.copyfile(f"{history_db}{suffix}", f"{copy}{suffix}")
++            with contextlib.closing(sqlite3.connect(copy)) as copy_conn:
++                copy_conn.backup(conn)
++    except Exception:
++        conn.close()
++        raise
++    return conn
++
++
+ class ChromeHistoryReader(BaseReader):
+     """
+     Chrome/Brave browser history reader that extracts browsing data from SQLite database.
+@@ -84,15 +112,9 @@ def load_data(
+             print(f"⚠️ Browser history database not found at: {history_db_path}")
+             return docs
+ 
+-        source_conn = None
+         conn = None
+         try:
+-            # SQLite's backup API captures committed rows from the main database and its WAL
+-            # while keeping the live browser database untouched.
+-            source_uri = f"{Path(history_db_path).resolve().as_uri()}?mode=ro"
+-            source_conn = sqlite3.connect(source_uri, uri=True)
+-            conn = sqlite3.connect(":memory:")
+-            source_conn.backup(conn)
++            conn = open_browser_history_snapshot(history_db_path)
+             cursor = conn.cursor()
+ 
+             query = """
+@@ -133,8 +155,6 @@ def load_data(
+         finally:
+             if conn is not None:
+                 conn.close()
+-            if source_conn is not None:
+-                source_conn.close()
+ 
+         return docs
  
 ```
 
-**File**: `tests/test_trust_remote_code.py` (modified, +49/-1)
+**File**: `tests/test_chrome_history_reader.py` (modified, +90/-0)
 ```diff
-@@ -11,7 +11,14 @@
- import unittest
- from unittest.mock import patch
- 
--from leann.embedding_compute import _assert_remote_code_available, _resolve_trust_remote_code
-+import numpy as np
-+import torch
-+from leann.embedding_compute import (
-+    _assert_remote_code_available,
-+    _model_cache,
-+    _resolve_trust_remote_code,
-+    compute_embeddings_sentence_transformers,
-+)
- 
- JINA_AUTO_MAP = {
-     "AutoConfig": "jinaai/jina-bert-v2-qk-post-norm--configuration_bert.JinaBertConfig",
-@@ -71,5 +78,46 @@ def test_unreadable_config_does_not_block_loading(self):
-             _assert_remote_code_available("some/model", False)
- 
- 
-+class _FakeSentenceTransformer(torch.nn.Module):
-+    def __init__(self, *args, **kwargs):
-+        super().__init__()
-+
-+    def encode(self, texts, **kwargs):
-+        return np.ones((len(texts), 4), dtype=np.float32)
-+
-+
-+class TestConfigLookupPerModelLoad(unittest.TestCase):
-+    """AutoConfig.from_pretrained asks the Hugging Face Hub on every call, even
-+    for a model on disk, so it belongs to loading a model, not to each batch."""
-+
-+    def _embed_twice(self, config):
-+        outcomes = []
-+        with (
-+            patch.dict(_model_cache, clear=True),
-+            patch.dict("os.environ", {"LEANN_TRUST_REMOTE_CODE": "0"}),
-+            patch("sentence_transformers.SentenceTransformer", _FakeSentenceTransformer),
-+            patch("transformers.AutoConfig.from_pretrained", return_value=config) as lookup,
-+        ):
-+            for _ in range(2):
-+                try:
-+                    outcomes.append(
-+                        compute_embeddings_sentence_transformers(["a"], "some/model", device="cpu")
-+                    )
-+                except ValueError as exc:
-+                    outcomes.append(exc)
-+        return outcomes, lookup.call_count
-+
-+    def test_cached_model_does_not_look_up_its_config_again(self):
-+        outcomes, lookups = self._embed_twice(_Config())
-+        for embeddings in outcomes:
-+            np.testing.assert_array_equal(embeddings, np.ones((1, 4)))
-+        self.assertEqual(lookups, 1)
-+
-+    def test_custom_encoder_is_refused_every_time(self):
-+        outcomes, _ = self._embed_twice(_Config(JINA_AUTO_MAP))
-+        for outcome in outcomes:
-+            self.assertIsInstance(outcome, ValueError)
-+
-+
- if __name__ == "__main__":
-     unittest.main()
-```
-
----
-
-### Incident Patch 2: `607e0195` (2026-12-27)
-**Commit Message**: fix(apps): read conversations from official ChatGPT exports (#625)
-
-**File**: `apps/chatgpt_data/chatgpt_reader.py` (modified, +86/-0)
-```diff
-@@ -4,7 +4,9 @@
- Reads and processes ChatGPT export data from chat.html files.
- """
- 
-+import json
- import re
-+from datetime import datetime, timezone
+@@ -2,11 +2,15 @@
+ import os
+ import shutil
+ import sqlite3
++import subprocess
+ import sys
++import threading
+ import types
  from pathlib import Path
  from typing import Any
- from zipfile import ZipFile
-@@ -80,6 +82,10 @@ def _parse_chatgpt_html(self, html_content: str) -> list[dict]:
-         Returns:
-             List of conversation dictionaries
-         """
-+        conversations = self._parse_embedded_json(html_content)
-+        if conversations is not None:
-+            return conversations
-+
-         soup = BeautifulSoup(html_content, "html.parser")
-         conversations = []
  
-@@ -112,6 +118,86 @@ def _parse_chatgpt_html(self, html_content: str) -> list[dict]:
- 
-         return conversations
- 
-+    def _parse_embedded_json(self, html_content: str) -> list[dict] | None:
-+        """
-+        Read the conversations an official export keeps in a script as `var jsonData = [...]`.
-+
-+        The page's own script renders them in the browser, so the HTML itself has no messages.
-+
-+        Args:
-+            html_content: HTML content from ChatGPT export
-+
-+        Returns:
-+            List of conversation dictionaries, or None if the page has no such data
-+        """
-+        match = re.search(r"^\s*var\s+jsonData\s*=\s*(?=\[)", html_content, re.MULTILINE)
-+        if not match:
-+            return None
-+        try:
-+            data, _ = json.JSONDecoder().raw_decode(html_content, match.end())
-+        except ValueError as e:
-+            print(f"Error decoding the conversations in the HTML: {e}")
-+            return None
-+
-+        conversations = []
-+        for item in data:
-+            if not isinstance(item, dict) or not isinstance(item.get("mapping"), dict):
-+                continue
-+
-+            # Edits and regenerated answers branch the tree. Like the page, follow the parents
-+            # from the current node, which gives the branch the user last saw. Popping each node
-+            # ends the walk if a damaged export links in a circle.
-+            mapping = item["mapping"]
-+            messages = []
-+            node = mapping.pop(item.get("current_node"), None)
-+            while node:
-+                message = self._extract_message_from_node(node)
-+                if message:
-+                    messages.append(message)
-+                node = mapping.pop(node.get("parent"), None)
-+
-+            if messages:
-+                conversations.append(
-+                    {
-+                        "title": item.get("title") or "ChatGPT Conversation",
-+                        "messages": messages[::-1],
-+                        "timestamp": self._format_epoch(item.get("create_time")),
-+                    }
-+                )
-+        return conversations
-+
-+    def _extract_message_from_node(self, node: dict) -> dict | None:
-+        """Extract a user or assistant text message from a node of the exported tree."""
-+        message = node.get("message") or {}
-+        role = (message.get("author") or {}).get("role")
-+        content = message.get("content") or {}
-+        # Leave out system prompts, tool calls and tool output
-+        if role not in ("user", "assistant") or content.get("content_type") not in (
-+            "text",
-+            "multimodal_text",
-+        ):
-+            return None
-+        if message.get("recipient") not in (None, "all"):
-+            return None
-+
-+        # Images and other attachments are dicts among the text parts
-+        parts = [part for part in content.get("parts") or [] if isinstance(part, str)]
-+        text = "\n".join(parts).strip()
-+        if not text:
-+            return None
-+        return {
-+            "role": role,
-+            "content": text,
-+            "timestamp": self._format_epoch(message.get("create_time")),
-+        }
-+
-+    @staticmethod
-+    def _format_epoch(seconds: float | None) -> str | None:
-+        """Convert the export's Unix time to an ISO 8601 string."""
-+        if not seconds:
-+            return None
-+        return datetime.fromtimestamp(seconds, timezone.utc).isoformat(timespec="seconds")
-+
-     def _extract_conversation_from_container(self, container) -> dict | None:
-         """
-         Extract conversation data from a container element.
-```
-
-**File**: `docs/changelog.d/2026-12-25-chatgpt-export-reader.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+## 2026-12-25: ChatGPT exports load in `leann index-chatgpt` and `apps.chatgpt_rag`
-+
-+- An official export keeps its conversations as JSON in a script inside `chat.html`, but the reader
-+  only looked at the page's HTML elements. Every export was indexed as one document holding nothing
-+  but the page title, "ChatGPT Data Export".
-+- The reader now decodes that JSON into one document per conversation, with roles, titles and
-+  dates. As in the browser, only the current branch of an edited conversation is used. Tool calls
-+  and tool output are left out.
-```
-
-**File**: `tests/test_chatgpt_reader.py` (added, +149/-0)
-```diff
-@@ -0,0 +1,149 @@
-+"""Regression tests for the ChatGPT reader that `leann index-chatgpt` and `apps.chatgpt_rag` run."""
-+
-+import json
-+import zipfile
-+
 +import pytest
 +
-+from apps.chatgpt_data.chatgpt_reader import ChatGPTReader
+ 
+ def _stub_module(name: str) -> Any:
+     """A stand-in module object whose attributes are set dynamically below."""
+@@ -98,3 +102,89 @@ def redirected_exists(path):
+     source.close()
+ 
+     assert [document.metadata["url"] for document in documents] == ["https://example.com/recent"]
 +
 +
-+def _node(node_id, parent, role, parts, content_type="text", recipient="all"):
-+    return {
-+        "id": node_id,
-+        "parent": parent,
-+        "message": {
-+            "author": {"role": role},
-+            "recipient": recipient,
-+            "create_time": 1764583200.5,
-+            "content": {"content_type": content_type, "parts": parts},
-+        },
-+    }
-+
-+
-+def _conversation(title, *nodes, current_node=None):
-+    """A conversation as an official export writes it to chat.html and conversations.json."""
-+    return {
-+        "title": title,
-+        "create_time": 1764583200.5,
-+        "mapping": {
-+            "root": {"id": "root", "message": None, "parent": None},
-+            **{node["id"]: node for node in nodes},
-+        },
-+        "current_node": current_node or nodes[-1]["id"],
-+    }
-+
-+
-+EXPORT = [
-+    _conversation(
-+        "Python dicts",
-+        _node("q", "root", "user", ["How do I merge two dicts?"]),
-+        _node("a", "q", "assistant", ["Use the | operator."]),
-+    ),
-+    _conversation("Zebras", _node("q", "root", "user", ["Why do zebras have </div> stripes?"])),
-+]
-+
-+
-+def _page(data):
-+    """The parts of an official chat.html that matter: its script renders into an empty body."""
-+    return f"""<html>
-+  <head>
-+    <title>ChatGPT Data Export</title>
-+    <script>
-+      var jsonData = {json.dumps(data)};
-+      window.onload = function() {{ var root = document.getElementById("root"); }}
-+    </script>
-+  </head>
-+  <body>
-+    <div id="root"></div>
-+  </body>
-+</html>"""
-+
-+
-+def _load(tmp_path, html, **reader_kwargs):
-+    export = tmp_path / "chat.html"
-+    export.write_text(html, encoding="utf-8")
-+    return ChatGPTReader(**reader_kwargs).load_data(str(export))
-+
-+
-+def test_official_export_loads_every_conversation(tmp_path):
-+    docs = _load(tmp_path, _page(EXPORT))
-+
-+    assert [doc.metadata["title"] for doc in docs] == ["Python dicts", "Zebras"]
-+    assert docs[0].metadata["timestamp"] == "2025-12-01T10:00:00+00:00"
-+    assert docs[0].metadata["message_count"] == 2
-+    question = docs[0].text.index("[You] (2025-12-01T10:00:00+00:00): How do I merge two dicts?")
-+    answer = docs[0].text.index("[ChatGPT] (2025-12-01T10:00:00+00:00): Use the | operator.")
-+    assert question < answer
-+
-+
-+def test_official_export_zip(tmp_path):
-+    export = tmp_path / "export.zip"
-+    with zipfile.ZipFile(export, "w") as archive:
-+        archive.writestr("conversations.json", json.dumps(EXPORT))
-+        archive.writestr("chat.html", _page(EXPORT))
-+
-+    docs = ChatGPTReader().load_data(str(export))
-+
-+    assert [doc.metadata["title"] for doc in docs] == ["Python dicts", "Zebras"]
-+
-+
-+def test_separate_messages_keep_their_own_role(tmp_path):
-+    docs = _load(tmp_path, _page(EXPORT), concatenate_conversations=False)
-+
-+    assert [doc.metadata["role"] for doc in docs] == ["user", "assistant", "user"]
-+
-+
-+def test_only_the_current_branch_and_its_text_are_indexed(tmp_path):
-+    conversation = _conversation(
-+        "Branches",
-+        _node("s", "root", "system", ["hidden prompt"]),
-+        _node("old", "s", "user", ["first wording"]),
-+        _node("q", "s", "user", [{"content_type": "image_asset_pointer"}, "final wording"]),
-+        _node("call", "q", "assistant", ["tool call"], content_type="code"),
-+        _node("result", "call", "tool", ["tool output"]),
-+        _node("image", "result", "assistant", ["image prompt"], recipient="dalle.text2im"),
-+        _node("a", "image", "assistant", ["answer"]),
-+        current_node="a",
-+    )
-+    conversation["mapping"]["q"]["message"]["content"]["content_type"] = "multimodal_text"
-+
-+    docs = _load(tmp_path, _page([conversation]))
-+
-+    assert docs[0].metadata["message_count"] == 2
-+    assert "final wording" in docs[0].text
-+    assert "answer" in docs[0].text
-+    for hidden in (
-+        "hidden prompt",
-+        "first wording",
-+        "image_asset",
-+        "tool call",
-+        "tool output",
-+        "image prompt",
-+    ):
-+        assert hidden not in docs[0].text
-+
-+
-+@pytest.mark.parametrize(
-+    "data", [[], [_conversation("Image", _node("q", "root", "user", [{"asset_pointer": "x"}]))]]
++# Holds a History file the way Chromium does while it runs: exclusive locking mode, so SQLite
++# lets nobody else read it. The one-page cache pushes uncommitted rows into the files, so a
++# reader also needs the rollback journal (or WAL) to get the committed titles.
++_BROWSER = """
++import sqlite3, sys
++db = sqlite3.connect(sys.argv[1], isolation_level=None)
++db.execute("PRAGMA locking_mode=EXCLUSIVE")
++db.execute(f"PRAGMA journal_mode={sys.argv[2]}")
++db.execute(
++    "CREATE TABLE urls (last_visit_time INTEGER, url TEXT, title TEXT,"
++    " visit_count INTEGER, typed_count INTEGER, hidden INTEGER)"
 +)
-+def test_official_export_without_text_gives_no_documents(tmp_path, data):
-+    assert _load(tmp_path, _page(data)) == []
++db.execute("BEGIN")
++db.executemany(
++    "INSERT INTO urls VALUES (?, ?, ?, 1, 0, 0)",
++    [(13300000000000000 + i, f"https://example.com/{i}", f"Page {i}") for i in range(2000)],
++)
++db.execute("COMMIT")
++db.execute("PRAGMA cache_size=1")
++db.execute("BEGIN")
++db.execute("UPDATE urls SET title = 'uncommitted'")
++print("locked", flush=True)
++sys.stdin.read()
++"""
 +
 +
-+def test_circular_parent_links_do_not_hang(tmp_path):
-+    loop = _conversation(
-+        "Loop", _node("q", "a", "user", ["Hi"]), _node("a", "q", "assistant", ["Hello"])
++@pytest.mark.parametrize("journal_mode", ["truncate", "wal"])
++@pytest.mark.parametrize("source", ["core", "app"])
++def test_history_is_read_while_the_browser_holds_it(tmp_path, source, journal_mode):
++    if source == "app":
++        from apps.history_data.history import ChromeHistoryReader as Reader
++    else:
++        Reader = ChromeHistoryReader
++
++    profile_dir = tmp_path / "profile"
++    profile_dir.mkdir()
++    browser = subprocess.Popen(
++        [sys.executable, "-c", _BROWSER, str(profile_dir / "History"), journal_mode],
++        stdin=subprocess.PIPE,
++        stdout=subprocess.PIPE,
++        text=True,
 +    )
++    documents = []
++    try:
++        assert browser.stdout is not None
++        assert browser.stdout.readline() == "locked\n"
++        # In a thread, so that a reader that waits for the lock fails instead of hanging.
++        reading = threading.Thread(
++            target=lambda: documents.extend(
++                Reader().load_data(chrome_profile_path=str(profile_dir), max_count=5000)
++            ),
++            daemon=True,
++        )
++        reading.start()
++        reading.join(timeout=30)
++        assert not reading.is_alive(), "the reader is still waiting for the lock"
++    finally:
++        browser.communicate()
 +
-+    docs = _load(tmp_path, _page([loop]))
++    titles = [document.metadata["title"] for document in documents]
++    assert titles == [f"Page {i}" for i in reversed(range(2000))]
 +
-+    assert docs[0].metadata["message_count"] == 2
 +
++def test_app_reader_reads_with_a_leann_core_that_has_no_snapshot(tmp_path, monkeypatch):
++    # The apps also run against the released leann-core, which may be older than the checkout.
++    history = sqlite3.connect(tmp_path / "History")
++    history.execute(
++        "CREATE TABLE urls (last_visit_time INTEGER, url TEXT, title TEXT,"
++        " visit_count INTEGER, typed_count INTEGER, hidden INTEGER)"
++    )
++    history.execute("INSERT INTO urls VALUES (13300000000000000, 'https://a.test', 'A', 1, 0, 0)")
++    history.commit()
++    history.close()
 +
-+def test_page_with_rendered_messages_still_loads(tmp_path):
-+    html = """<div class="conversation"><h4>Saved page</h4>
-+    <pre class="message user">A rendered qu
++    monkeypatch.setitem(sys.modules, "leann.readers", _stub_module("leann.readers"))
++    app_path = Path(__file__).parents[1] / "apps/history_data/history.py"
++    spec = importlib.util.spec_from_file_location("history_with_old_core", app_path)
++    assert spec is not None and spec.loader is not None
++    app = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(app)
++
++    documents = app.ChromeHistoryReader().load_data(chrome_profile_path=str(tmp_path))
++
++    assert [document.metadata["title"] for document in documents] == ["A"]
 ```
 
 ---
 
-### Incident Patch 3: `3b59dc3a` (2026-12-27)
-**Commit Message**: fix(chat): don't add special tokens twice in HFChat (#608)
+### Incident Patch 2: `79a4f65c` (2027-01-02)
+**Commit Message**: fix(cli): index a --docs directory that is inside node_modules or venv (#614)
 
-Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
+Indexing the docs or source of an installed package creates no index:
 
-**File**: `packages/leann-core/src/leann/chat.py` (modified, +6/-0)
+    leann build lib-docs --docs ./node_modules/some-lib
+
+On main this prints
+
+    Index up to date.
+
+although there is no index. If other --docs paths are given too, the
+index is built without the package's files ("Loaded 0 documents from
+node_modules/some-lib").
+
+When the --docs directory has no .gitignore, a fallback skips `.git`,
+`.DS_Store`, `__pycache__`, `node_modules`, `.venv` and `venv`. It looked
+for those names in the whole absolute path, so every file below such a
+directory was skipped, even when the user named that directory. It now
+looks only at the part of the path below the --docs directory. With this
+change the command above indexes the package:
+
+    Loaded 2 documents from node_modules/some-lib
+    Building index 'lib-docs' with hnsw backend...
+
+A `node_modules` folder inside the --docs directory is still skipped.
+
+Limit: `.venv` is also a hidden directory, and the directory scan needs
+`--include-hidden` for text files below one. That is unchanged.
+
+Tests: the new test in tests/test_watch_sync_scope.py checks the file
+
+**File**: `docs/changelog.d/2026-12-22-build-inside-node-modules.md` (added, +8/-0)
 ```diff
-@@ -734,11 +734,16 @@ def ask(self, prompt: str, **kwargs) -> str:
-         messages = [{"role": "user", "content": prompt}]
- 
-         # Apply chat template if available
-+        add_special_tokens = True
-         if hasattr(self.tokenizer, "apply_chat_template"):
-             try:
-                 formatted_prompt = self.tokenizer.apply_chat_template(
-                     messages, tokenize=False, add_generation_prompt=True
-                 )
-+                # The template already wrote the special tokens the model needs, so the
-+                # tokenizer must not add them again (Llama, Gemma and Mistral would get
-+                # two BOS tokens).
-+                add_special_tokens = False
-             except Exception as e:
-                 logger.warning(f"Chat template failed, using raw prompt: {e}")
-                 formatted_prompt = prompt
-@@ -755,6 +760,7 @@ def ask(self, prompt: str, **kwargs) -> str:
-             padding=True,
-             truncation=True,
-             max_length=2048,
-+            add_special_tokens=add_special_tokens,
-         )
- 
-         # Move inputs to device
+@@ -0,0 +1,8 @@
++## 2026-12-22: `leann build --docs` indexes a directory inside `node_modules` or `venv`
++
++- When the `--docs` directory has no `.gitignore`, `leann build` skips `.git`, `.DS_Store`,
++  `__pycache__`, `node_modules`, `.venv` and `venv`. It looked for those names in the whole
++  absolute path, so `leann build lib-docs --docs ./node_modules/some-lib` skipped every file,
++  printed "Index up to date." and created no index.
++- Only the part of the path below the `--docs` directory is checked now. A `node_modules`
++  folder inside that directory is still skipped.
 ```
 
-**File**: `tests/test_hf_chat_special_tokens.py` (added, +51/-0)
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,51 @@
-+"""HFChat must not add special tokens that the chat template has already written."""
-+
-+from unittest.mock import MagicMock
-+
+@@ -1138,7 +1138,9 @@ def scope(directory: Path) -> tuple[bool, list]:
+ 
+         def matches(file_path) -> bool:
+             path = Path(file_path)
+-            if use_essential_patterns and any(part in essential_patterns for part in path.parts):
++            # Only names below the root count: --docs can itself point inside node_modules.
++            parts = path.relative_to(root).parts if path.is_relative_to(root) else path.parts
++            if use_essential_patterns and any(part in essential_patterns for part in parts):
+                 return True
+             ignored, rules = scope(path.parent)
+             return ignored or handle_negation(path.as_posix(), rules)
+```
+
+**File**: `tests/test_watch_sync_scope.py` (modified, +18/-0)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ from pathlib import Path
+ 
 +import pytest
-+from leann import chat
+ from leann.cli import LeannCLI
+ from leann.sync import FileSynchronizer
+ 
+@@ -163,3 +164,20 @@ def test_nested_gitignore_rules_take_precedence_as_in_git(tmp_path):
+     }
+ 
+     assert ignored == {"notes.txt", "keep/draft.txt", "build/out.md"}
 +
-+TEMPLATE = (
-+    "{{ bos_token }}{% for m in messages %} <user> {{ m['content'] }}{% endfor %}"
-+    "{% if add_generation_prompt %} <assistant>{% endif %}"
-+)
++
++@pytest.mark.parametrize("parent", ["node_modules", "venv"])
++def test_a_root_inside_a_skipped_directory_is_indexed(tmp_path, parent):
++    """Naming a package on --docs indexes it; only what is skipped below it stays out."""
++    docs = tmp_path / parent / "some-lib"
++    (docs / "node_modules" / "dep").mkdir(parents=True)
++    (docs / "README.md").write_text("How to use some-lib.", encoding="utf-8")
++    (docs / "node_modules" / "dep" / "README.md").write_text("A dependency.", encoding="utf-8")
++    cli = LeannCLI()
++
++    scanned = {chunk["metadata"]["file_path"] for chunk in cli.load_documents([str(docs)])}
++    [fs] = cli._build_synchronizers([str(docs)], tmp_path / "index")
++
++    expected = {str((docs / "README.md").resolve())}
++    assert {str(Path(p).resolve()) for p in scanned} == expected
++    assert set(fs.generate_file_hashes()) == expected
+```
+
+---
+
+### Incident Patch 3: `1fd6a5bb` (2027-01-02)
+**Commit Message**: fix(cli): rebuild and watch an index in the project that holds it (#599)
+
+`leann rebuild` and `leann watch` find an index by name in every
+registered project, like `leann search`, but the build they start writes
+to `.leann/indexes` of the current directory:
+
+    cd ~/project-a && leann build my-docs --docs ./docs
+    echo "second note" > docs/b.md
+    cd ~/elsewhere && leann rebuild my-docs
+
+On main the last command ends with
+
+    Index built at ~/elsewhere/.leann/indexes/my-docs/documents.leann
+
+The index in project-a still has 1 passage, and a second full copy with
+2 passages now sits in `elsewhere`. From then on `rebuild` and `watch`
+in that directory only update the copy, so searches in project-a keep
+returning old content. `leann watch my-docs --once` does the same.
+
+With this change both commands update the index they found:
+
+    Index updated at ~/project-a/.leann/indexes/my-docs/documents.leann
+
+`rebuild_index()` and `watch_index()` now point `self.indexes_dir` at the
+project of the resolved index, and `register_project_dir()` registers
+that project instead of the current directory. Nothing changes for an
+index in the current project, or for `leann build`.
+
+Limit: a copy th
+
+**File**: `docs/changelog.d/2026-12-22-rebuild-in-index-project.md` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++## 2026-12-22: `leann rebuild` and `leann watch` update an index of another project in place
++
++- `leann rebuild <name>` and `leann watch <name>` also find an index that belongs to another
++  registered project (a directory listed in `~/.leann/projects.json`), but the build they
++  started wrote to `.leann/indexes` of the current directory. The index they had found stayed
++  out of date, and a second full copy appeared under the current directory, which later
++  commands run there used instead.
++- Both commands now build in the project that holds the index. For an index in the current
++  project nothing changes. A copy left by an earlier run can be deleted with `leann remove`.
+```
+
+**File**: `packages/leann-core/src/leann/cli.py` (modified, +10/-2)
+```diff
+@@ -1109,8 +1109,8 @@ def _add_index_args(p, default_name):
+         return parser
+ 
+     def register_project_dir(self):
+-        """Register current project directory in global registry"""
+-        register_project_directory()
++        """Register the project directory that holds self.indexes_dir in global registry"""
++        register_project_directory(self.indexes_dir.parent.parent)
+ 
+     def _build_gitignore_parser(self, docs_dir: str, announce: bool = True):
+         """Build a matcher that applies every .gitignore under docs_dir the way git does."""
+@@ -3332,6 +3332,11 @@ async def rebuild_index(self, args) -> None:
+         only re-indexes added/changed/removed files). Pass --force to do a full
+         rebuild from scratch.
+         """
++        resolved = self._resolve_index_for_watch(args.index_name)
++        if not resolved:
++            return
++        # The index can be in another registered project; build_index() must write there.
++        self.indexes_dir = resolved["index_dir"].parent
+         build_args_list = self._reconstruct_build_args(
+             args.index_name, force=getattr(args, "force", False), verbose=True
+         )
+@@ -3509,6 +3514,9 @@ async def watch_index(self, args):
+             )
+             return
+ 
++        # The index can be in another registered project; build_index() must write there.
++        self.indexes_dir = index_dir.parent
++
+         dry_run = getattr(args, "dry_run", False)
+         once = getattr(args, "once", False)
+         interval = getattr(args, "interval", 5)
+```
+
+**File**: `tests/test_rebuild_cli.py` (modified, +39/-0)
+```diff
+@@ -6,6 +6,7 @@
+ import numpy as np
+ import pytest
+ from leann.cli import LeannCLI
++from leann.registry import register_project_directory
+ 
+ 
+ def test_reconstruct_build_args_replays_stored_build_config(tmp_path, monkeypatch):
+@@ -458,3 +459,41 @@ def test_rebuild_follows_an_update_that_asks_for_no_recompute(
+ 
+     replayed = cli.create_parser().parse_args(cli._reconstruct_build_args("sample", force=True))
+     assert replayed.recompute is recompute
 +
 +
-+@pytest.mark.parametrize(
-+    "template, expected",
-+    [
-+        (TEMPLATE, ["<s>", "<user>", "question", "<assistant>"]),
-+        # Without a template the raw prompt is used, and only the tokenizer can add the BOS.
-+        (None, ["<s>", "question"]),
-+    ],
-+)
-+def test_prompt_starts_with_one_bos(template, expected):
-+    pytest.importorskip("torch")
-+    tokenizers = pytest.importorskip("tokenizers")
-+    transformers = pytest.importorskip("transformers")
-+
-+    words = ["[UNK]", "[PAD]", "<s>", "<user>", "<assistant>", "question"]
-+    backend = tokenizers.Tokenizer(
-+        tokenizers.models.WordLevel({w: i for i, w in enumerate(words)}, unk_token="[UNK]")
++@pytest.mark.parametrize("command", [["rebuild", "notes"], ["watch", "notes", "--once"]])
++def test_rebuild_and_watch_update_the_index_of_another_project(tmp_path, monkeypatch, command):
++    """An index found in another registered project is updated there, not copied to the cwd."""
++    home = tmp_path / "home"
++    monkeypatch.setattr(Path, "home", lambda: home)
++    project = tmp_path / "project"
++    docs_root = project / "docs"
++    docs_root.mkdir(parents=True)
++    (docs_root / "a.md").write_text("first note", encoding="utf-8")
++    index_dir = project / ".leann" / "indexes" / "notes"
++    index_dir.mkdir(parents=True)
++    (index_dir / "documents.leann.meta.json").write_text(
++        json.dumps({"backend_name": "hnsw"}), encoding="utf-8"
 +    )
-+    backend.pre_tokenizer = tokenizers.pre_tokenizers.WhitespaceSplit()
-+    # Llama-style tokenizers add the BOS token in a post-processor.
-+    backend.post_processor = tokenizers.processors.TemplateProcessing(
-+        single="<s> $A", special_tokens=[("<s>", words.index("<s>"))]
++    (index_dir / "sync_roots.json").write_text(
++        json.dumps({"directories": [str(docs_root)], "ignore_patterns": ["**/.*"]}),
++        encoding="utf-8",
 +    )
-+    tokenizer = transformers.PreTrainedTokenizerFast(
-+        tokenizer_object=backend, unk_token="[UNK]", pad_token="[PAD]", bos_token="<s>"
-+    )
-+    tokenizer.chat_template = template
++    register_project_directory(project)
++    elsewhere = tmp_path / "elsewhere"
++    elsewhere.mkdir()
++    monkeypatch.chdir(elsewhere)
 +
-+    # Skip __init__ so no model is downloaded.
-+    llm = chat.HFChat.__new__(chat.HFChat)
-+    llm.tokenizer = tokenizer
-+    llm.model = MagicMock()
-+    llm.model.config._name_or_path = "fake/model"
-+    llm.device = "cpu"
++    cli = LeannCLI()
++    built: list[Path] = []
 +
-+    llm.ask("question")
++    async def fake_build_index(args):
++        built.append(Path(cli.get_index_path(args.index_name)).parent)
++        cli.register_project_dir()
 +
-+    input_ids = llm.model.generate.call_args.kwargs["input_ids"][0].tolist()
-+    assert tokenizer.convert_ids_to_tokens(input_ids) == expected
++    monkeypatch.setattr(cli, "build_index", fake_build_index)
++    asyncio.run(cli.run(cli.create_parser().parse_args(command)))
++
++    assert [path.resolve() for path in built] == [index_dir.resolve()]
++    registered = json.loads((home / ".leann" / "projects.json").read_text(encoding="utf-8"))
++    assert registered == [str(project.resolve())]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #638** (closed): fix(tests): assert search positionals after "--", not by index (@ASuresh0524)
-- **PR #633** (2026-12-26): fix(tests): check MCP search encoding with the CLI parser (@leo-chen-ai)
-- **PR #626** (2026-12-27): fix(core): skip the Hub config lookup when the embedding model is cached (@masatakashiwagi)
-- **PR #625** (2026-12-27): fix(apps): read conversations from official ChatGPT exports (@fluffydans)
-- **PR #623** (closed): docs: list MartLLM under cloud providers (@al-global-tech)
-- **PR #622** (2026-12-26): fix(core): keep words with combining marks whole in BM25 search (@alialrikabi313)
+- **PR #693** (2027-01-02): fix(core): report an index that was updated while a searcher had it open (@masatakashiwagi)
+- **PR #692** (2027-01-02): fix(core): declare docx and pptx reader dependencies (@lorenzozanee)
+- **PR #689** (2027-01-02): fix(readers): read Chrome history while its database is locked (@NicoBauer1)
+- **PR #687** (2027-01-02): fix(cli): load explicit input files independently in load_documents (@ahadkhan9)
+- **PR #683** (2027-01-02): fix(settings): use Ollama's default port when OLLAMA_HOST has none (@Adidimble)
+- **PR #682** (closed): fix(settings): use Ollama's default port when OLLAMA_HOST has none (@Adidimble)
 
 ---
 
@@ -2720,34 +2718,41 @@ Co-authored-by: Aakash Suresh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): skip the Hub config lookup when the embedding model is cached
+## X. readers): read Chrome history while its database is locked
 
 **RULE**:
-When implementing operations in `docs/changelog.d/2026-12-26-cached-model-config-lookup.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/history_data/history.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84bb0825`: core): skip the Hub config lookup when the embedding model is cached. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05944acb`: readers): read Chrome history while its database is locked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-26-cached-model-config-lookup.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/history_data/history.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-## 2026-12-26: Skip the Hugging Face Hub lookup when the embedding model is cached
+# Optional import: older PyPI builds may not include open_browser_history_snapshot
+try:
+    from leann.readers import open_browser_history_snapshot
+except ImportError:
 
-- `compute_embeddings_sentence_transformers()` read the model's config from the Hugging Face Hub on every call, to refuse models that need `LEANN_TRUST_REMOTE_CODE`, even when the model was already loaded. Each call waited for the network: 187 ms instead of 3 ms for one short text with `all-MiniLM-L6-v2` on an Apple M4. Searches that recompute embeddings go through the same function in the embedding server.
-- The config is now read only when the model is loaded. A model that needs `LEANN_TRUST_REMOTE_CODE` is still refused on every call.
+    def open_browser_history_snapshot(history_db: str | Path) -> sqlite3.Connection:
+        return sqlite3.connect(history_db)
+
+            conn = open_browser_history_snapshot(history_db_path)
+            conn = open_browser_history_snapshot(history_db_path)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            conn = sqlite3.connect(history_db_path)
+            conn = sqlite3.connect(history_db_path)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84bb0825` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05944acb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

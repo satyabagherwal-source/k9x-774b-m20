@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T15:55:11.068Z",
+  "updated_at": "2027-01-02T16:27:46.170Z",
   "stats": {
-    "total_discovered": 25727,
-    "approved_pending_harvest": 24471,
+    "total_discovered": 25730,
+    "approved_pending_harvest": 24474,
     "harvested_count": 0,
     "rejected_count": 1256,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24458,
+      "COMMUNITY_AND_EXPERT": 24461,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -557238,6 +557238,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
         "fileName": "ytsaurus-ytsaurus-learnings.md"
+      }
+    },
+    "SRC-F64E53BB019E": {
+      "id": "SRC-F64E53BB019E",
+      "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.32/lean-ctx-3.12.32-source.tar.gz",
+      "title": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.32/lean-ctx-3.12.32-source.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T16:27:42.802Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
+        "fileName": "yvgude-lean-ctx-learnings.md"
+      }
+    },
+    "SRC-CDEE66FC949E": {
+      "id": "SRC-CDEE66FC949E",
+      "url": "https://example.com/recent",
+      "title": "https://example.com/recent",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T16:27:45.910Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
+      }
+    },
+    "SRC-5B00004486A7": {
+      "id": "SRC-5B00004486A7",
+      "url": "https://example.com/%7Bi",
+      "title": "https://example.com/%7Bi",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T16:27:46.170Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/startrail-org-leann-learnings.md",
+        "fileName": "startrail-org-leann-learnings.md"
       }
     }
   }

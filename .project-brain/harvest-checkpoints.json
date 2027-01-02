@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T16:13:00.212Z",
+  "last_updated": "2027-01-02T16:27:37.736Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8632,14 +8632,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "6f41ac55d20129c4d73999beca173c4faf7721110bc9004f418694e4e9245d9f",
-      "verified_at": "2026-12-29T04:51:40.257Z",
+      "content_hash": "3422f6339e93d739776de86506e61532e4c18d321490930a0c86b6f611b6c17f",
+      "verified_at": "2027-01-02T16:27:37.735Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T04:51:40.257Z"
+      "last_updated": "2027-01-02T16:27:37.735Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -9472,14 +9472,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "23fb5214fa61c7a902b43996717446093eec85f94616bf9552d7e3403761d19c",
-      "verified_at": "2026-12-31T15:47:11.960Z",
+      "content_hash": "ec9420298f8e6c708ed533b31d4f5e696ce6e9f18e9bbb67e2c63c82935351c9",
+      "verified_at": "2027-01-02T16:27:24.901Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T15:47:11.960Z"
+      "last_updated": "2027-01-02T16:27:24.901Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
@@ -23332,14 +23332,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-actionmeshv2",
-      "content_hash": "f2be750690d275a35bf16719fba5c4eda9bdd4e7b95a0ff1c5802e93cdce76aa",
-      "verified_at": "2026-12-24T03:15:52.225Z",
+      "content_hash": "2da2cd42cfa5380ab40a0743d239c110cad97c4f3914e8a31e312e76c64010bc",
+      "verified_at": "2027-01-02T16:27:22.626Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-24T03:15:52.225Z"
+      "last_updated": "2027-01-02T16:27:22.626Z"
     },
     "inclusionAI/AntOmniEvo": {
       "repository": "inclusionAI/AntOmniEvo",

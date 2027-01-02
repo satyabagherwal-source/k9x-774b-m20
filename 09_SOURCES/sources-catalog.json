@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "84bb0825",
+    "sourceVersion": "e84ba1c7",
     "license": "MIT",
-    "contentHash": "6f41ac55d20129c4d73999beca173c4faf7721110bc9004f418694e4e9245d9f",
-    "lastHarvestedAt": "2026-12-29T04:51:40.082Z",
+    "contentHash": "3422f6339e93d739776de86506e61532e4c18d321490930a0c86b6f611b6c17f",
+    "lastHarvestedAt": "2027-01-02T16:27:37.727Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "eb77eb6a",
+    "sourceVersion": "b5f3f9a8",
     "license": "Apache-2.0",
-    "contentHash": "23fb5214fa61c7a902b43996717446093eec85f94616bf9552d7e3403761d19c",
-    "lastHarvestedAt": "2026-12-31T15:47:11.689Z",
+    "contentHash": "ec9420298f8e6c708ed533b31d4f5e696ce6e9f18e9bbb67e2c63c82935351c9",
+    "lastHarvestedAt": "2027-01-02T16:27:24.792Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -15415,8 +15415,8 @@
     "sourceUrl": "https://huggingface.co/facebook/ActionMeshV2",
     "sourceVersion": "hf-facebook-actionmeshv2",
     "license": "Open-Source",
-    "contentHash": "f2be750690d275a35bf16719fba5c4eda9bdd4e7b95a0ff1c5802e93cdce76aa",
-    "lastHarvestedAt": "2026-12-24T03:15:52.216Z",
+    "contentHash": "2da2cd42cfa5380ab40a0743d239c110cad97c4f3914e8a31e312e76c64010bc",
+    "lastHarvestedAt": "2027-01-02T16:27:22.617Z",
     "learningId": "learn-huggingface-facebook-actionmeshv2"
   },
   "inclusionai-antomnievo": {

@@ -23671,3 +23671,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-embeddinggemma-biomed` | `https://huggingface.co/google/embeddinggemma-biomed` | `hf-google-` | Multi-dimensional audit evidence | 2027-01-02T16:12:43.530Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `f4091e29` | Multi-dimensional audit evidence | 2027-01-02T16:12:55.572Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f02dc0e8` | Multi-dimensional audit evidence | 2027-01-02T16:13:00.201Z |
+| `learn-huggingface-facebook-actionmeshv2` | `https://huggingface.co/facebook/ActionMeshV2` | `hf-faceboo` | Multi-dimensional audit evidence | 2027-01-02T16:27:22.617Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `b5f3f9a8` | Multi-dimensional audit evidence | 2027-01-02T16:27:24.792Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `e84ba1c7` | Multi-dimensional audit evidence | 2027-01-02T16:27:37.727Z |

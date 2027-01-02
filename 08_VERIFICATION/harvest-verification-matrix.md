@@ -23638,3 +23638,6 @@
 | `CYCLE-20270102-EHKZ` | `2027-01-02T16:12:43.523Z` | `google/embeddinggemma-biomed` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-biomed-learnings.md` | Yes (`31db89e9...`) |
 | `CYCLE-20270102-EQVH` | `2027-01-02T16:12:55.565Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17129` | Yes (`99eaf8aa...`) |
 | `CYCLE-20270102-EUG2` | `2027-01-02T16:13:00.194Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17130` | Yes (`ef1c7c92...`) |
+| `CYCLE-20270102-XBW1` | `2027-01-02T16:27:22.609Z` | `facebook/ActionMeshV2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-actionmeshv2-learnings.md` | Yes (`2da2cd42...`) |
+| `CYCLE-20270102-XDKJ` | `2027-01-02T16:27:24.787Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`ec942029...`) |
+| `CYCLE-20270102-XNJU` | `2027-01-02T16:27:37.722Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17131` | Yes (`3422f633...`) |

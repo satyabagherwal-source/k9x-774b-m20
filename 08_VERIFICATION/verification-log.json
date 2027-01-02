@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-IQEL",
-    "timestamp": "2026-12-31T12:00:44.589Z",
-    "repository": "thinkingmachines/Inkling-2-Small",
-    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-    "contentHash": "069c4732bb00a4b94cd60d10cfc9dce27dc50d3759cb2e05687a046c8fa3b899",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-BUZC",
-    "timestamp": "2026-12-31T12:23:23.544Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "08ee0ce4b27ff5fdcd749ed8050afafe76dfc328b224d5f63753355170d1f5b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-FYZG",
-    "timestamp": "2026-12-31T12:26:35.356Z",
-    "repository": "meituan-longcat/LongCat-2.5",
-    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-    "contentHash": "c204b3fb85796876ade274b8fb73911c6ba0776f1cddb5b778c6bffca5675c9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-71EL",
     "timestamp": "2026-12-31T12:47:38.205Z",
     "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "ef1c7c92a040b2418ba9cc15d216ad9b27a45034a2063f94cbe015a1bff1e863",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-XBW1",
+    "timestamp": "2027-01-02T16:27:22.609Z",
+    "repository": "facebook/ActionMeshV2",
+    "learningId": "learn-huggingface-facebook-actionmeshv2",
+    "contentHash": "2da2cd42cfa5380ab40a0743d239c110cad97c4f3914e8a31e312e76c64010bc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-XDKJ",
+    "timestamp": "2027-01-02T16:27:24.787Z",
+    "repository": "yvgude/lean-ctx",
+    "learningId": "learn-github-yvgude-lean-ctx",
+    "contentHash": "ec9420298f8e6c708ed533b31d4f5e696ce6e9f18e9bbb67e2c63c82935351c9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-XNJU",
+    "timestamp": "2027-01-02T16:27:37.722Z",
+    "repository": "StarTrail-org/LEANN",
+    "learningId": "learn-github-startrail-org-leann",
+    "contentHash": "3422f6339e93d739776de86506e61532e4c18d321490930a0c86b6f611b6c17f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T16:13:09.450Z",
+  "last_updated": "2027-01-02T16:27:47.273Z",
   "total_records": 5249,
   "domains": {
     "A": {
@@ -30668,8 +30668,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "566fc1477c4681c4ac52e71b982471df5fb9bf09812fc824968e8ab20a14a578",
-      "created_at": "2026-12-29T04:51:41.324Z"
+      "content_hash": "d5463f98567588c8746b4afa8feda724e96d84f8594319ad6fac30262ce1c3e2",
+      "created_at": "2027-01-02T16:27:38.584Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -30677,8 +30677,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "e927528e90d40d1b660fc4699a91b45333fa20860dbd77f55f667a37f5ed4d9d",
-      "created_at": "2026-12-29T04:51:52.218Z"
+      "content_hash": "5a3a74ab3a34eb0ffad94f966d484ef60c0781a9ffb9aa9737ace1610fb22bcd",
+      "created_at": "2027-01-02T16:27:47.273Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",
@@ -43679,8 +43679,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "77996bd4b47fb13156c0d678d181d0d617311454bcaadd3564cade731ba10d7e",
-      "created_at": "2026-12-31T15:47:13.041Z"
+      "content_hash": "19975b4f88f4311d6d462d76c92836758b756ce050e0787b922ecf3c9829026f",
+      "created_at": "2027-01-02T16:27:25.671Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -43688,8 +43688,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "2cfd03f4902acd1a25591b06b1a5c8942bac5e5f8b516316ac774f4fcafde006",
-      "created_at": "2026-12-31T15:49:04.850Z"
+      "content_hash": "326ab937d6c3f9cf61e7d52a1b6b3fc1e6a69ac506acce76d8bc31930d8e6e86",
+      "created_at": "2027-01-02T16:27:43.820Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",
@@ -86174,8 +86174,8 @@
       "title": "Research & Knowledge Intelligence: facebook/ActionMeshV2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-actionmeshv2-research-knowledge-intelligence-facebook-actionmeshv2-c.md",
       "repository": "facebook/ActionMeshV2",
-      "content_hash": "64c39734d507b54eb81ee32220e01b8f52c241f1e14c5dde3ff196d6b2fef1fa",
-      "created_at": "2026-12-24T03:15:52.611Z"
+      "content_hash": "64c016a233214d9b42472bf6bee2247179b183fbcc8639e035e8f74ae8c66202",
+      "created_at": "2027-01-02T16:27:23.030Z"
     },
     "DOM-D-9A8D26DC": {
       "record_id": "DOM-D-9A8D26DC",
@@ -86225,8 +86225,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-actionmeshv2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-actionmeshv2-learnings-research-knowledge-intelligence-hf-facebook-a.md",
       "repository": "hf-facebook-actionmeshv2-learnings",
-      "content_hash": "1fed042b0cfa7c47b196f40bbef823fd9237916bc4c6a38dd48be9024e070e1a",
-      "created_at": "2026-12-24T03:16:36.973Z"
+      "content_hash": "8b5cdfd35d113e0b33da1f3888c37ef3fae494e164027972a4686d5c77edc147",
+      "created_at": "2027-01-02T16:27:45.076Z"
     },
     "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-inclusionai-antomnievo-core-invariants",
