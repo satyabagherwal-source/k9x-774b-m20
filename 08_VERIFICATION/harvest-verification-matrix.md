@@ -23552,3 +23552,6 @@
 | `CYCLE-20270102-8FS3` | `2027-01-02T05:52:09.699Z` | `fishaudio/realtime1-mini-thinker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md` | Yes (`84299276...`) |
 | `CYCLE-20270102-8GO3` | `2027-01-02T05:52:10.851Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15729` | Yes (`002a24f0...`) |
 | `CYCLE-20270102-SBDZ` | `2027-01-02T06:07:37.127Z` | `banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf-learnings.md` | Yes (`9ae4b89a...`) |
+| `CYCLE-20270102-B1XU` | `2027-01-02T06:22:11.346Z` | `LoyalAI/loyal-6gb` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md` | Yes (`ea07bc4e...`) |
+| `CYCLE-20270102-BBE2` | `2027-01-02T06:22:23.594Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17074` | Yes (`8560240d...`) |
+| `CYCLE-20270102-BET9` | `2027-01-02T06:22:28.029Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17075` | Yes (`23966e3e...`) |

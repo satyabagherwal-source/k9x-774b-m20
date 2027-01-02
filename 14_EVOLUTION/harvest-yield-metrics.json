@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T06:07:37.145Z",
-  "total_cycles_completed": 22072,
-  "total_learnings_persisted": 22072,
-  "total_rules_promoted": 18450,
+  "last_updated": "2027-01-02T06:22:28.043Z",
+  "total_cycles_completed": 22075,
+  "total_learnings_persisted": 22075,
+  "total_rules_promoted": 18452,
   "history": [
-    {
-      "timestamp": "2027-01-01T09:27:48.134Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T09:29:22.066Z",
-      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T09:44:33.896Z",
-      "repository": "TableProApp/TablePro",
-      "learningId": "learn-github-tableproapp-tablepro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T09:44:35.459Z",
       "repository": "stencil-hq/tern",
@@ -1403,6 +1382,27 @@
       "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
       "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T06:22:11.362Z",
+      "repository": "LoyalAI/loyal-6gb",
+      "learningId": "learn-huggingface-loyalai-loyal-6gb",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T06:22:23.608Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T06:22:28.043Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

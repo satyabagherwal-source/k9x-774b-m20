@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-XRJN",
-    "timestamp": "2026-12-31T03:48:32.819Z",
-    "repository": "microsoft/Florence-2-base",
-    "learningId": "learn-huggingface-microsoft-florence-2-base",
-    "contentHash": "6cd0e528f0d0957e1eafc41c9a2e159876afb9ebc16469bf7cc9f36497451d64",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-XZPQ",
-    "timestamp": "2026-12-31T03:48:43.406Z",
-    "repository": "koderover/zadig",
-    "learningId": "learn-github-koderover-zadig",
-    "contentHash": "527f1afbc19d50bdd8fd7b429a5ae111b8127e91f0e310d3739d9086b549ced5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-GJO6",
-    "timestamp": "2026-12-31T04:03:09.078Z",
-    "repository": "webAI-Official/TwIL-8B",
-    "learningId": "learn-huggingface-webai-official-twil-8b",
-    "contentHash": "db67e4e5101a4f073083c4b4deaefc263948ded29338e981cb5ba4befa9307d5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-GRKF",
     "timestamp": "2026-12-31T04:03:19.311Z",
     "repository": "dosco/deeporg",
@@ -7492,6 +7447,51 @@
     "contentHash": "9ae4b89aab8fb29abcecd60aba808c5092d78290a384b6c0a16ce3d4c002e985",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-B1XU",
+    "timestamp": "2027-01-02T06:22:11.346Z",
+    "repository": "LoyalAI/loyal-6gb",
+    "learningId": "learn-huggingface-loyalai-loyal-6gb",
+    "contentHash": "ea07bc4e9b907e93c6835e9756c53572bac2c1954d905f424a7bebe3486e93e8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-BBE2",
+    "timestamp": "2027-01-02T06:22:23.594Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "8560240dec01864d8cc84463cb75b9e58d9129b35e119fb29920dd66826594bb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-BET9",
+    "timestamp": "2027-01-02T06:22:28.029Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "23966e3ec6704419fbb55d8e86d5ecce80190210a102d50ca737228aa863c726",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

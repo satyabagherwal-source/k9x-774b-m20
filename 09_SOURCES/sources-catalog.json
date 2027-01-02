@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "cb37261e",
+    "sourceVersion": "a216cfbf",
     "license": "Apache-2.0",
-    "contentHash": "37f36c10ee62c8557d1de62c960db4e4c8cacf0cea8b5ed3775990fbf881f0df",
-    "lastHarvestedAt": "2027-01-02T05:25:26.829Z",
+    "contentHash": "23966e3ec6704419fbb55d8e86d5ecce80190210a102d50ca737228aa863c726",
+    "lastHarvestedAt": "2027-01-02T06:22:28.036Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "88d8e565",
+    "sourceVersion": "057dc9c7",
     "license": "NOASSERTION",
-    "contentHash": "5a4e6eb43b3050ece05bd6bc3e484ca820551d9874701a0d2fe5384718370d4c",
-    "lastHarvestedAt": "2027-01-01T22:31:41.482Z",
+    "contentHash": "8560240dec01864d8cc84463cb75b9e58d9129b35e119fb29920dd66826594bb",
+    "lastHarvestedAt": "2027-01-02T06:22:23.601Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -14975,8 +14975,8 @@
     "sourceUrl": "https://huggingface.co/LoyalAI/loyal-6gb",
     "sourceVersion": "hf-loyalai-loyal-6gb",
     "license": "Open-Source",
-    "contentHash": "e3be679685d3c31822a5901f38d6467328f0c57e64492b8dfdf3c2ca01104224",
-    "lastHarvestedAt": "2026-12-22T17:10:51.279Z",
+    "contentHash": "ea07bc4e9b907e93c6835e9756c53572bac2c1954d905f424a7bebe3486e93e8",
+    "lastHarvestedAt": "2027-01-02T06:22:11.354Z",
     "learningId": "learn-huggingface-loyalai-loyal-6gb"
   },
   "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf": {

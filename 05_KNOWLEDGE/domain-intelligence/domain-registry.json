@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T06:07:55.391Z",
+  "last_updated": "2027-01-02T06:22:37.544Z",
   "total_records": 5217,
   "domains": {
     "A": {
@@ -12583,8 +12583,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "ec0be0ca1685fdb8defe11bddc556694ea3d5da8e50ab84f042761ecdb433de7",
-      "created_at": "2027-01-01T22:31:42.312Z"
+      "content_hash": "087c1585cd7d82459e51bfabff984e1295b5ff1d50672b501d4a4b738a372d63",
+      "created_at": "2027-01-02T06:22:24.411Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -12661,8 +12661,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "e706704227c05562820af3e38b28640e8bfee6e8462aa9d5eb2d3807e5ff198c",
-      "created_at": "2027-01-01T22:31:50.049Z"
+      "content_hash": "4576da65cadebd4825dda6e7b688631724cc4338197be11358a2b05d42326afe",
+      "created_at": "2027-01-02T06:22:34.344Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -18980,8 +18980,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "b9bc96ee423d3a3d911769316c57ef4318a5ece6d5ff2430b62da8a95724785f",
-      "created_at": "2027-01-02T05:25:27.638Z"
+      "content_hash": "5eb4a780c4e3bd3d740f263c9b67b34c32d47449ca930f5e11b109898c43d619",
+      "created_at": "2027-01-02T06:22:28.828Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19040,8 +19040,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "660de49361a45caa59d1064e15191b6a5851f3887582cadcf879cadac06f2c0b",
-      "created_at": "2027-01-02T04:25:30.051Z"
+      "content_hash": "1d791f83102474f9d2678b70c1fac0464d816d79299a2ba719961d98eedea1f9",
+      "created_at": "2027-01-02T06:22:37.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -76560,8 +76560,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/loyal-6gb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-loyalai-loyal-6gb-research-knowledge-intelligence-loyalai-loyal-6gb-core-inva.md",
       "repository": "LoyalAI/loyal-6gb",
-      "content_hash": "07347e495bc62bd85194b891c5ba93ffdefb2f89442e641e42e6cb5d18a565b9",
-      "created_at": "2026-12-22T17:10:51.673Z"
+      "content_hash": "eaa54921f4a4cfa6e7d7b2c7ce3387a44f6890eb58643b8f836072ed2250ca9a",
+      "created_at": "2027-01-02T06:22:11.772Z"
     },
     "DOM-D-A1EA3236": {
       "record_id": "DOM-D-A1EA3236",
@@ -76611,8 +76611,8 @@
       "title": "Research & Knowledge Intelligence: hf-loyalai-loyal-6gb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-loyalai-loyal-6gb-learnings-research-knowledge-intelligence-hf-loyalai-loyal-.md",
       "repository": "hf-loyalai-loyal-6gb-learnings",
-      "content_hash": "93a625a85719c833edcf8e2b22229e4d4dc71f61be9cb00b142fb4e705f5f7f9",
-      "created_at": "2026-12-22T17:11:15.697Z"
+      "content_hash": "906b47ec91e8f8c17e5253710e09bcb8b618c24afc0ba7eb09c5574fa0cecd62",
+      "created_at": "2027-01-02T06:22:33.074Z"
     },
     "DOM-D-8961C30A": {
       "record_id": "DOM-D-8961C30A",

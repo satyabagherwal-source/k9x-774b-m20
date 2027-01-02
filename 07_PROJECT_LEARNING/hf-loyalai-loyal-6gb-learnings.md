@@ -3,7 +3,7 @@
 > **Source Version**: `hf-loyalai-l`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T17:10:50.400Z  
+> **Timestamp**: 2027-01-02T06:22:10.386Z  
 > **Learning ID**: `learn-huggingface-loyalai-loyal-6gb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-loyalai-loyal-6gb-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/LoyalAI/loyal-6gb](https://huggingface.co/LoyalAI/loyal-6gb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T17:10:50.283Z  
+> **Harvest Timestamp**: 2027-01-02T06:22:10.268Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 340642 downloads | 791 likes
+- **Stars / Engagement**: 638692 downloads | 1361 likes
 
 ---
 

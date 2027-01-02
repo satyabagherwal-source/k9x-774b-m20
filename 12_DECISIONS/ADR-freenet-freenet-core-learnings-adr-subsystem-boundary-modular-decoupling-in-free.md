@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T09:33:49.224Z",
+  "timestamp": "2027-01-02T06:22:33.772Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T09:33:49.224Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T06:22:33.772Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of freenet-freenet-core-learnings, modular boundaries, pe
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `996e7d63`  
+> **Source Version**: `057dc9c7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T09:33:37.312Z  
+> **Timestamp**: 2027-01-02T06:22:21.595Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of freenet-freenet-core-learnings, modular boundaries, pe
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T09:33:37.304Z  
+> **Harvest Timestamp**: 2027-01-02T06:22:21.589Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,7 +54,7 @@ During deep inspection of freenet-freenet-core-learnings, modular boundaries, pe
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3147 stars
+- **Stars / Engagement**: 3410 stars
 
 ---
 
@@ -318,14 +318,15 @@ use freenet::simulation::{TimeSource, VirtualTime};
 use freenet::transport::mock_transport::{Channels, PacketDelayPolicy, PacketDropPolicy};
 use std::hint::black_box as std_black_box;
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use super::common::create_peer_pair_with_virtual_time;
 
-/// Benchmark connection establishment between two mock peers with VirtualTime.
+/// Benchmark connection establishment between two mock peers.
 ///
 /// This measures the full handshake: key exchange, encryption setup, etc.
-/// With VirtualTime, handshakes complete instantly while tracking virtual elapsed time.
+/// Reports wall-clock time: nothing advances the peers' VirtualTime here, so it
+/// would read zero, and Criterion drops a benchmark with a zero sample.
 pub fn bench_connection_establishment(c: &mut Criterion) {
     let rt = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
@@ -343,7 +344,7 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
         b.to_async(&rt).iter_custom(|iters| {
             let ts = ts.clone();
             async move {
-                let mut total_virtual_time = Duration::ZERO;
+                let mut total_time = Duration::ZERO;
 
                 for _ in 0..iters {
                     let channels: Channels = Arc::new(DashMap::new());
@@ -381,7 +382,7 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
                             }
                         };
 
-                    let start_virtual = ts.now_nanos();
+                    let start = Instant::now();
 
                     // Establish connection from both sides
                     let (conn_a_inner, conn_b_inner) = futures::join!(
@@ -390,16 +391,14 @@ pub fn bench_connection_establishment(c: &mut Criterion) {
                     );
                     let (conn_a, conn_b) = futures::join!(conn_a_inner, conn_b_inner);
 
-                    let end_virtual = ts.now_nanos();
-                    total_virtual_time +=
-                        Duration::from_nanos(end_virtual.saturating_sub(start_virtual));
+                    total_time += start.elapsed();
 
                     // Connection established - drop the connections
                     drop(conn_a.ok());
                     drop(conn_b.ok());
                 }
 
-                total_virtual_time
+                total_time
             }
         });
     });
@@ -549,10 +548,10 @@ pub fn create_benchmark_runtime() -> tokio::runtime::Runtime {
 ///
 /// ```bash
 /// # Run benchmarks with BBR for comparison
-/// FREENET_CONGESTION_ALGO=bbr cargo bench --bench transport_ci
+/// FREENET_CONGESTION_ALGO=bbr cargo bench --bench transport_ci --features bench
 ///
 /// # Run benchmarks with production default
-/// cargo bench --bench transport_ci
+/// cargo bench --bench transport_ci --features bench
 /// ```
 pub fn get_congestion_algorithm() -> CongestionControlAlgorithm {
     match std::env::var("FREENET_CONGESTION_ALGO")
@@ -746,7 +745,7 @@ pub async fn create_peer_pair(channels: Channels) -> PeerPair {
             .expect("create peer A");
 
     let (peer_b_pub, peer_b, peer_b_addr) =
-        create_mock_peer(PacketDropPolicy::ReceiveAll, channels.clon
+        create_mock_peer(PacketDro
 ```
 
 ### Core Architecture Module: `crates/core/benches/transport/ledbat_validation.rs`
@@ -1765,11 +1764,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6920** (2026-12-23): **fix(hosting): free code when it fills the disk budget and writes fail**
-  *Symptoms*: ## Problem  Disk admission counts contract state, parameters, contract code and the compile cache. Eviction charges each contract only for its state and parameters. A nearly full node can therefore refuse writes while eviction sees nothing to remove, and it stays that way until something else frees space.  #6650 closed the common case by subtracting code and cache from the eviction ceiling. Two cases remained:  - **Code alone fills the disk budget.** Little state is ever over the ceiling, so nothing is evicted while every new write is refused. - **A larger write is refused just under the admission ceiling.** The compile cache was only pruned at or over the ceiling, so the refusal freed nothing.  ## Approach  Both fixes act only on a node that has actually refused a write, so healthy nodes are unaffected.  - When code has filled the budget for three budget recomputes in a row and a write was refused since the last one, the sweep evicts 1/32 of the unsubscribed contracts. It picks only code that no subscribed hosted contract shares, so each eviction works towards freeing a blob. It never runs during the startup grace, when contracts users subscribe to still look unsubscribed. - A refused write now counts as an admission wedge, so the compile cache is pruned.  What stays refused:  - Writes on a node whose disk is filled by code that belongs to, or is shared with, subscribed contracts. Those are not dropped. Unsubscribed contracts with unshared code are shed first, even if that i
+- **Issue #7141** (2027-01-02): **fix(broadcast): keep the idle upload share open during its own sends**
+  *Symptoms*: ## Problem  When a contract has used up its own broadcast budget, a node sends its updates from the idle upload allowance, one send at a time, while other traffic is below half the upload cap. Two faults made that allowance close when it should have been open:  - It counted its own sends as other traffic. In a round longer than 2 seconds it then closed for 2 seconds after every 2 seconds of use, which halved its speed. - After any gap of more than 10 seconds between measurements it waited 2 seconds before opening, even if the node had been quiet.  For a busy chat room this delayed each message. On a private 25-node network, the last neighbour got a message from the node in the middle after a median of 5.3 s.  ## Solution  - Leave the allowance's own sends, plus 5% for packet headers, out of the measurement of other traffic. - After a long gap, open at once if the other traffic in the whole gap was less than one busy window's worth. - Settle a streamed send when it ends, and give it credit only for bytes sent since it started. A stream that failed, stalled or was compressed then does not hide other traffic for longer than it was being sent.  Other traffic still closes the allowance when it reaches half the cap. The allowance's rate, its one-send-at-a-time rule and the node's upload cap are unchanged.  **Known limit:** while a stream that fails or shrinks when compressed is being sent, it can hide some other traffic. The upload cap still holds.  ## Testing  - `idle_legs_alone_n
 
-- **Issue #6919** (2026-12-23): **fix: open the extension approval page from Firefox tabs.create**
-  *Symptoms*: ## Problem  When a Firefox extension opens an app grant's `approve_url` with `tabs.create`, the approval page answers `403 {"error":"open this page directly from the program that asked"}`. The user cannot approve the extension without clicking the address bar and pressing Enter. HostFat reported it on 0.2.180 (#6861).  Firefox reports that load as `Sec-Fetch-Site: cross-site`. The page accepted only `none` or `same-origin`, because the docs assumed `tabs.create` is always reported as a direct navigation.  ## Solution  Accept a cross-site load of the approval page only when the browser says it is a top-level document navigation (`Sec-Fetch-Dest: document` and `Sec-Fetch-Mode: navigate`) and the pending request came from an extension. Native requests stay strict, because a native client opens the page from outside the browser.  - The request is looked up before anything else changes, so a refused load does not replace the nonce of a page that is already open. - `Referer` is not a condition, because any site can suppress it. The random `approve_id`, the framing headers, the exact `Origin` check and the single-use nonce still protect the approval, and none of them change. - Every refused load still gets one answer. Its text now also mentions expiry, because a Firefox tab opened after the request expired is refused too. - The `tabs.create` text in the module docs and `docs/client-api-exposure.md` is corrected.  ## Testing  Live, with a small throwaway extension in Firefox 162.0.1:
+- **Issue #7139** (2027-01-02): **fix(transport): deliver the message that completes a handshake**
+  *Symptoms*: ## Problem  The last packet of a legacy UDP handshake, the final ack, is sent once. If it is lost or arrives after the remote's first real message (a ConnectRequest, say), that message completes the handshake on our side and was then thrown away. The new connection's first message had to wait for a retransmit.  Review of the fix found a second fault at the same point: a refusal that arrived there counted as success. It left a dead session until the idle timeout (up to two minutes), or replaced a working session when a peer restarted.  ## Approach  - The packet that completes the handshake is handed to the new session, ahead of the packets queued behind it (#7067 already forwards those). This covers `gateway_connection`, which also serves restart handshakes, and the `RemoteInbound` arm of `traverse_nat`. - A refusal now fails the handshake. On the accepting side its text is not read as a version mismatch, because anyone can send an intro and a mismatch can trigger an update check. - The ack that completes a hole punch is now included in the received-bytes count, as on the other two paths. - `StartOutbound` does not hold early data. A remote can send data only after receiving a packet under its own key, which we do not have in that phase. The exception is an acceptor older than 0.2.164 that gets a stray packet from an earlier session the same day; that data still waits for a retransmit, as before. The code comment and docs say so.  ## Testing  - New unit tests drive both comple
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1786,635 +1785,687 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `996e7d63` (2026-12-23)
-**Commit Message**: fix(hosting): free code when it fills the disk budget and writes fail (#6920)
+### Incident Patch 1: `500cf684` (2027-01-02)
+**Commit Message**: fix(connect): score the hop that supplied a failed acceptor (#7138)
 
-**File**: `crates/core/src/ring/hosting.rs` (modified, +378/-11)
+**File**: `.claude/rules/operations.md` (modified, +8/-3)
 ```diff
-@@ -99,7 +99,7 @@ pub(crate) use disk_usage::{
- use freenet_stdlib::prelude::{ContractInstanceId, ContractKey};
- use parking_lot::RwLock;
- use std::collections::HashSet;
--use std::sync::atomic::{AtomicU64, Ordering};
-+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
- use std::time::Duration;
- use tokio::time::Instant;
+@@ -376,7 +376,9 @@ refusal is answered `Rejected`). It is separate because a CONNECT driver waits
+ up to `OPERATION_TTL` on its downstream hop and never uses the relay lane, and
+ its per-source cap is higher (`CONNECT_PER_SOURCE_CAP`) because a gateway
+ relays all its joiners under one address. The driver ends when its transaction
+-times out or when it has run for `OPERATION_TTL`, whichever is first.
++times out or when it has run for `OPERATION_TTL`, whichever is first. Keep both:
++a transaction's age is read from its id, which the peer that made it stamped
++with its own clock, so it does not bound how long this node's driver runs.
  
-@@ -1257,6 +1257,17 @@ pub(crate) struct HostingManager {
-     /// budget so transient host free-disk dips do not immediately bulk-evict
-     /// hosted contracts.
-     disk_budget_debounce: parking_lot::Mutex<DiskBudgetDebounce>,
-+    /// Consecutive budget recomputes in which code blobs (plus the compile
-+    /// cache's floor) left no room for state above the eviction floor (#5652).
-+    /// Eviction charges state and parameters, not code, so the disk axis alone
-+    /// cannot act then.
-+    code_pressure_readings: AtomicU64,
-+    /// A disk admission was refused since the last budget recompute.
-+    disk_write_refused: AtomicBool,
-+    /// Set by a recompute when code pressure has lasted
-+    /// [`DISK_BUDGET_SHRINK_WINDOW`] readings and writes are being refused;
-+    /// the next sweep then sheds one batch to free code.
-+    code_shed_due: AtomicBool,
- 
-     /// Bounded in-memory collector for per-contract eviction observations and
-     /// forwarded-GET outcome observations (#6636).
-@@ -1339,6 +1350,9 @@ impl HostingManager {
-             startup_hold_target: AtomicU64::new(NO_STARTUP_HOLD),
-             startup_grace_until: parking_lot::Mutex::new(None),
-             disk_budget_debounce: parking_lot::Mutex::new(DiskBudgetDebounce::default()),
-+            code_pressure_readings: AtomicU64::new(0),
-+            disk_write_refused: AtomicBool::new(false),
-+            code_shed_due: AtomicBool::new(false),
-             observations: parking_lot::Mutex::new(HostingObservations::new()),
-             alt_retrievability: RwLock::new(estimators::AltRetrievabilityEstimator::new()),
-         }
-@@ -1579,6 +1593,7 @@ impl HostingManager {
-     ///    - `stats.total_bytes >= admission_budget` (the disk budget, plus
-     ///      [`WRITE_ADMISSION_HEADROOM_BYTES`] while the mount has room) with
-     ///      `projected_debounced <= raw_effective`
-+    ///      or a write refused since the last recompute (#5652)
-     ///      (pre-write admission is already wedged, including when `current_state <= 16 MiB`
-     ///      and `raw_state_ceiling` hit `MIN_STATE_DISK_FLOOR_BYTES`).
-     ///
-@@ -1665,8 +1680,11 @@ impl HostingManager {
-         } else {
-             disk_budget
-         };
--        let confirmed_admission_wedge =
--            stats.total_bytes >= admission_budget && projected_debounced <= raw_effective;
-+        // A refused write is a wedge even below the gate: the write that does
-+        // not fit may be the only one arriving (#5652).
-+        let confirmed_admission_wedge = (stats.total_bytes >= admission_budget
-+            || self.disk_write_refused.load(Ordering::Relaxed))
-+            && projected_debounced <= raw_effective;
-         if !confirmed_state_squeeze && !confirmed_admission_wedge {
-             return CompileCachePruneOutcome::default();
-         }
-@@ -1731,7 +1749,7 @@ impl HostingManager {
-     /// transient host free-disk dips do not bulk-evict hosted contracts. Initial
-     /// post-seed sizing and upward recoveries apply immediately.
-     pub(crate) fn recompute_effective_budget(&self, available: u64) -> Option<u64> {
--        let (used, non_state_disk) = {
-+        let (used, non_state_disk, unprunable_disk) = {
-             let guard = self.disk_tracker.read();
-             let tracker = guard.as_ref()?;
-             if !tracker.is_seeded() {
-@@ -1741,6 +1759,11 @@ impl HostingManager {
-             (
-                 stats.total_bytes,
-                 stats.wasm_bytes.saturating_add(stats.compile_cache_bytes),
-+                stats.wasm_bytes.saturating_add(
-+                    stats
-+                        .compile_cache_bytes
-+                        .min(MIN_RUNTIME_COMPILE_CACHE_FLOOR_BYTES),
-+                ),
-             )
-         };
-         let pct = f64::from_bits(self.disk_pct_bits.load(Ordering::Relaxed));
-@@ -1751,8 +1774,22 @@ impl HostingManager {
-         // Retain a minimum 16 MiB floor (capped by `disk_budget`) so a tight disk
-         // full of WASM/compile cache never collapses the hard `DiskBytes` ceiling
-         // to `0` and wipes locally-subscribed Tier 2 contracts while still
--        // eliminating the `#5652` dead-band on all normal disks.
-+        // eliminating the `#5652` dead-band whenever state is what can be shed.
-+        // When code itself leaves no room above the floor and writes are being
-+        // refused, the sweep sheds contracts to reclaim it (`code_shed_due`).
-         let floor = cache::MIN_STATE_DISK_FLOOR_BYTES.min(disk_budget);
-+        let refused = self.disk_write_refused.swap(false, Ordering::Relaxed);
-+        let code_pressure = unprunable_disk.saturating_add(floor) >= disk_budget;
-+    
+ Relay drivers bound the relay lane per peer. `start_relay_get`,
+ `start_relay_put`, `start_relay_put_streaming`, `start_relay_probe`,
+@@ -859,11 +861,14 @@ Pins (source-scrape, fail the build on regression):
+ A message for a waiting transaction reaches the waiter only if it comes from
+ a peer this node sent a request awaiting a reply for that transaction to
+ (`dispatch::waiter_for_message`, `EventListenerState::reply_sources`), and only
+-if it is a message of the transaction's own operation. One exception: a relay's
++if it is a message of the transaction's own operation (a GET, PUT or SUBSCRIBE
++driver would end its attempt on any other message). One exception: a relay's
+ CONNECT driver also takes a `ConnectFailed` from the peer that sent it the
+ request, as `WaiterReply::UpstreamConnectFailed`. Only that one may count
+ against an acceptor; the same message from a downstream hop is that hop's own
+-failure to re-route. The
++failure to re-route. A failed acceptor counts against the hop that answered with
++it (`RelayedAcceptors`), which need not be the hop the relay is on now; if it
++is, that hop is first asked to re-route, and is not charged if it does. The
+ peers are recorded in the `OutboundMessageWithTarget` arm, which every
+ outbound message passes, and kept per transaction rather than per waiter, so a
+ retry that reuses the transaction for another peer still accepts a late reply
 ```
 
-**File**: `crates/core/src/ring/hosting/cache.rs` (modified, +146/-20)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +2/-1)
 ```diff
-@@ -21,10 +21,11 @@
- //!    usage, closing `#5652`), while in-RAM hosting overhead is bounded
- //!    separately by the resident-overhead memory axis (`#5647`).
- 
-+use std::cmp::Reverse;
- use std::collections::HashMap;
- use std::time::Duration;
- 
--use freenet_stdlib::prelude::{ContractInstanceId, ContractKey};
-+use freenet_stdlib::prelude::{CodeHash, ContractInstanceId, ContractKey};
- use tokio::time::Instant;
- 
- use super::decision::{
-@@ -1103,8 +1104,40 @@ impl<T: TimeSource> HostingCache<T> {
-             emit_shedding_log!(info);
-         }
- 
--        let mut evicted = Vec::with_capacity(plan.victims.len());
--        for (key, dom_axis) in plan.victims {
-+        let evicted = self.evict_victims(plan.victims, &sub_snapshot, own_location, now);
-+
-+        // Tripwire when op-scoped backstop keeps an oversized in-flight contract
-+        // while still over disk or memory budget.
-+        if let Some(protected_key) = protected {
-+            if (self.current_bytes > self.budget_bytes
-+                || self.resident_overhead_bytes() > self.resident_overhead_budget_bytes)
-+                && self.contracts.contains_key(protected_key)
-+            {
-+                tracing::warn!(
-+                    contract = %protected_key,
-+                    current_bytes = self.current_bytes,
-+                    budget_bytes = self.budget_bytes,
-+                    resident_overhead_bytes = self.resident_overhead_bytes(),
-+                    resident_overhead_budget_bytes = self.resident_overhead_budget_bytes,
-+                    "op-scoped backstop kept an in-flight contract while still over budget"
-+                );
-+            }
-+        }
-+
-+        evicted
-+    }
-+
-+    /// Remove `victims` from the cache, with the accounting every eviction
-+    /// shares. `sub_snapshot` holds each victim's (local, downstream) counts.
-+    fn evict_victims(
-+        &mut self,
-+        victims: Vec<(ContractKey, ResourceAxis)>,
-+        sub_snapshot: &HashMap<ContractKey, (usize, usize)>,
-+        own_location: Option<Location>,
-+        now: Instant,
-+    ) -> Vec<EvictedContract> {
-+        let mut evicted = Vec::with_capacity(victims.len());
-+        for (key, dom_axis) in victims {
-             let Some(entry) = self.contracts.remove(&key) else {
-                 continue;
-             };
-@@ -1187,26 +1220,71 @@ impl<T: TimeSource> HostingCache<T> {
-                 observation,
-             });
-         }
-+        evicted
-+    }
- 
--        // Tripwire when op-scoped backstop keeps an oversized in-flight contract
--        // while still over disk or memory budget.
--        if let Some(protected_key) = protected {
--            if (self.current_bytes > self.budget_bytes
--                || self.resident_overhead_bytes() > self.resident_overhead_budget_bytes)
--                && self.contracts.contains_key(protected_key)
--            {
--                tracing::warn!(
--                    contract = %protected_key,
--                    current_bytes = self.current_bytes,
--                    budget_bytes = self.budget_bytes,
--                    resident_overhead_bytes = self.resident_overhead_bytes(),
--                    resident_overhead_budget_bytes = self.resident_overhead_budget_bytes,
--                    "op-scoped backstop kept an in-flight contract while still over budget"
--                );
-+    /// Evict up to 1/`divisor` (at least one) of the unsubscribed contracts,
-+    /// picking only code that no subscribed contract shares, so that the code
-+    /// can be reclaimed once all its copies are gone (#5652). Codes with the
-+    /// fewest copies go first, then the least recently used.
-+    ///
-+    /// Writes stay refused if all the code filling the disk belongs to, or is
-+    /// shared with, subscribed contracts: those are not dropped for this.
-+    pub(crate) fn evict_for_code<G>(
-+        &mut self,
-+        subscriber_counts: G,
-+        own_location: Option<Location>,
-+        divisor: u64,
-+    ) -> Vec<EvictedContract>
-+    where
-+        G: Fn(&ContractKey) -> (usize, usize),
-+    {
-+        // Per code hash: its copies, or `None` once any of them is subscribed.
-+        type Copies = Option<Vec<(Duration, u64, ContractKey)>>;
-+        // Longest idle first, with key bytes so ties do not depend on the
-+        // maps' iteration order.
-+        fn order(
-+            &(idle, seq, ref key): &(Duration, u64, ContractKey),
-+        ) -> (Reverse<Duration>, u64, &[u8]) {
-+            (Reverse(idle), seq, key.as_bytes())
-+        }
-+        let now = self.time_source.now();
-+        let mut by_code: HashMap<CodeHash, Copies> = HashMap::new();
-+        let mut sub_snapshot = HashMap::new();
-+        let mut unsubscribed = 0u64;
-+        for (key, entry) in &self.contracts {
-+            let (local, downstream) = subscriber_counts(key);
-+            let copies = by_code
-+                .entry(*key.code_hash())
-+                .or_insert_with(|| Some(Vec::new()));
-+            if SubscriptionTier::fro
+@@ -569,7 +569,8 @@ pub(super) fn sweep_client_waiters(state: &mut EventListenerState, now: Instant)
+ /// was recorded for is not checked.
+ ///
+ /// Every driver waits on a transaction of its own operation, so only messages of
+-/// that operation are passed on.
++/// that operation are passed on. To a GET, PUT or SUBSCRIBE driver any other
++/// message is an answer that does not fit its request, which ends the attempt.
+ pub(super) fn waiter_for_message(
+     state: &EventListenerState,
+     msg: &NetMessage,
 ```
 
-**File**: `docs/design/hosting-eviction.md` (modified, +4/-3)
+**File**: `crates/core/src/operations/connect.rs` (modified, +64/-29)
 ```diff
-@@ -15,11 +15,12 @@ A peer hosts the contracts it is most likely to be asked for, within a budget si
- Hosting retention and transit offer admission are governed by one unified multi-resource optimization decision (`ring/hosting/decision.rs` and `ring/hosting/estimators.rs`), replacing the separate legacy triggers (byte-budget LRU, 150s-debounced resident-overhead rate-capped eviction, 7-day idle-TTL with closer-co-host quorum, `#4861` cost-pressure eviction + binary quarantine, the unwired `MemoryPressure::Overflow` valve, and the dormant MAD governance reaper).
- 
- - **Objective.** Each hosted contract's expected retrievability loss if dropped is `B_i = lambda_i * (1 - P_alt(d_i))`, where `lambda_i` is the discounted Gamma-Poisson posterior read rate (`H = 4 days`, separating local client+delegate reads from transit reads with online empirical-Bayes negative-binomial MoM priors fitted over Tier-0 unsubscribed contracts using post-admission Tier-0 reads only) and `P_alt(d_i)` is the monotone non-decreasing PAV alternative-retrievability curve fitted from unbiased `!was_hosted` forwarded-GET outcomes and evaluated with prequential Brier skill (`SkillTracker`), with `P_alt(d_i)` gently blending up to 25% of the cold-start prior floor beyond `d = 0.06` so outer-ring misses cannot flatten `P_alt` below the blended prior floor (or inflate `loss_weight` above the corresponding cap) across `[0.06, 0.50]`.
--- **Six resource ceilings.** An 8-pass coordinate-ascent Lagrangian dual computes non-negative shadow prices `p_r >= 0` across six ceilings: disk state bytes (`disk_budget - wasm_bytes - compile_cache_bytes`, fixing `#5652`), resident memory overhead (`1/8` of host/cgroup memory limit, `#5647`, with `--hosting-mem-share` retired as a hidden no-op), update CPU rate, broadcast fan-out bandwidth rate (wired live to `LiveBandwidthControl`), broadcast update message rate, and the Tier-0 (unsubscribed) hosted-contract count bound (`DEFAULT_MAX_TIER0_HOSTED_CONTRACTS = 8,192`, derived as half of `MAX_CACHED_INTEREST_HASHES_PER_PEER = 16,384` and strictly below `MAX_ADVERTISED_CONTRACTS_PER_NEIGHBOR = 65,536`). Subscribed (Tier 1/2) copies are never counted against `Tier0ContractCount` and never evicted by it.
--- **Zero slack eviction.** When all six ceilings have headroom, all shadow prices are `0.0` and zero contracts are evicted.
-+- **Six resource ceilings.** An 8-pass coordinate-ascent Lagrangian dual computes non-negative shadow prices `p_r >= 0` across six ceilings: disk state bytes (`disk_budget - wasm_bytes - compile_cache_bytes`, fixing `#5652` while state is what can be shed; see "Code pressure" below for when code is not), resident memory overhead (`1/8` of host/cgroup memory limit, `#5647`, with `--hosting-mem-share` retired as a hidden no-op), update CPU rate, broadcast fan-out bandwidth rate (wired live to `LiveBandwidthControl`), broadcast update message rate, and the Tier-0 (unsubscribed) hosted-contract count bound (`DEFAULT_MAX_TIER0_HOSTED_CONTRACTS = 8,192`, derived as half of `MAX_CACHED_INTEREST_HASHES_PER_PEER = 16,384` and strictly below `MAX_ADVERTISED_CONTRACTS_PER_NEIGHBOR = 65,536`). Subscribed (Tier 1/2) copies are never counted against `Tier0ContractCount` and never evicted by it.
-+- **Code pressure (`#5652`).** No ceiling charges code. When code (plus the compile cache's floor) has left no room above the state floor for three recomputes, and a disk admission was refused since the last one, the sweep also sheds 1/32 of the unsubscribed contracts, choosing only code that no subscribed contract shares (fewest copies first, then least recently used). Never during `STARTUP_SHRINK_GRACE`. Writes stay refused if the code filling the disk all belongs to, or is shared with, subscribed contracts.
-+- **Zero slack eviction.** Apart from code pressure above, when all six ceilings have headroom, all shadow prices are `0.0` and zero contracts are evicted.
- - **Subscription-first tiering.** Unsubscribed contracts (Tier 0) are always evicted before downstream-subscribed contracts (Tier 1), which are always evicted before locally-subscribed contracts (Tier 2). Within a tier, victims are ordered ascending by net score `B_i - sum_r p_r * C_{i,r}` with deterministic `recency_seq` and key-bytes tiebreaks.
- - **Transit offers (`AdmissionPolicy::Offer`, `#4735`).** Non-terminus transit PUT hops and non-subscribing transit GET return paths evaluate `evaluate_offer` before storing: they admit under slack or when strictly beating Tier 0 victims, never displacing subscribed incumbents or higher-value Tier 0 incumbents. Recently evicted contracts' ongoing CPU/bandwidth/message costs are remembered in a bounded decaying LRU (`PostEvictionCostHistory`, cap 1024, `H = 4 days`) so storm contracts re-offered on transit are priced honestly without a binary quarantine.
--- **Disk-sized default state budget and gradual shrink pacing.** Contract state lives on disk, not in RAM. When no explicit `--max-hosting-storage` cap is set
-```
-
----
-
-### Incident Patch 2: `09a5aff8` (2026-12-23)
-**Commit Message**: fix: open the extension approval page from Firefox tabs.create (#6919)
-
-**File**: `crates/core/src/server/client_api/app_grants.rs` (modified, +62/-14)
-```diff
-@@ -44,11 +44,15 @@
- //! waiting for the user and [`MAX_POLLS_PER_ORIGIN`] polls open, so one
- //! extension the user never approved cannot take every slot.
- //!
--//! The extension should open `approve_url` as a new top-level tab of its own
--//! (`chrome.tabs.create` / `browser.tabs.create`), which the browser reports
--//! as a direct navigation. A link or `window.open` from the extension's page
--//! is reported as a cross-site load, which the approval page refuses like any
--//! other site's.
-+//! The extension should open `approve_url` as a new top-level tab
-+//! (`chrome.tabs.create` / `browser.tabs.create`). Chromium reports that as a
-+//! direct navigation (`Sec-Fetch-Site: none`), but Firefox reports it as a
-+//! `cross-site` one (#6910), as both do a link or `window.open` from the
-+//! extension's page. So for a request an extension made, the approval page
-+//! also accepts a cross-site load that is a top-level document navigation.
-+//! The headers do not say who started it: what keeps web sites out is that
-+//! only the extension that asked is given the random `approve_id`, and that
-+//! answering needs the page's nonce and the node's own `Origin`.
- //!
- //! On the WebSocket the extension presents the token as the subprotocol
- //! `freenet-grant.<token>` (`new WebSocket(url, ["freenet-grant." + token])`),
-@@ -114,7 +118,9 @@
- //! - Approval page and approve POST: loopback peer and loopback `Host` (so a
- //!   DNS-rebound page is refused), no forwarding headers, not hosted. The page
- //!   is refused when the browser says it was requested by another site or not
--//!   as a top-level document. The POST additionally needs an `Origin` exactly
-+//!   as a top-level document, except that a request an extension made may be
-+//!   opened by a cross-site top-level navigation (see above). A refused load
-+//!   changes nothing. The POST additionally needs an `Origin` exactly
- //!   equal to the node's own origin and the single-use nonce minted for the
- //!   page. The page may not be framed.
- //! - The Apps and permissions list and revoke routes use the same loopback
-@@ -957,16 +963,48 @@ async fn extension_preflight(
-     with_cors(response, &origin)
- }
- 
--/// The approval page is meant to be opened directly, as a top-level page,
--/// from the program that asked. Refuse a load the browser reports as coming
--/// from another site or as a subresource/frame (which would also rotate the
--/// page's nonce). Browsers that send no `Sec-Fetch-*` headers are not refused.
--fn page_fetch_is_direct(headers: &HeaderMap) -> bool {
-+/// How the browser says the approval page was requested.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+enum PageFetch {
-+    /// Opened directly as a top-level page, or by a client that sends no
-+    /// `Sec-Fetch-*` headers.
-+    Direct,
-+    /// A top-level document navigation started by another site. Firefox
-+    /// reports an extension's `tabs.create` this way (#6910).
-+    CrossSiteNavigation,
-+    /// Anything else: a frame, a subresource, a script's fetch, or a
-+    /// same-site load.
-+    Other,
-+}
-+
-+/// Classify a load of the approval page from its `Sec-Fetch-*` headers.
-+/// `CrossSiteNavigation` needs all three headers present: only a missing
-+/// header on an otherwise direct load is given the benefit of the doubt.
-+fn classify_page_fetch(headers: &HeaderMap) -> PageFetch {
-     let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok());
-+    let is = |name: &str, want: &str| header(name).is_some_and(|v| v.eq_ignore_ascii_case(want));
-     let dest_ok = header("sec-fetch-dest").is_none_or(|d| d.eq_ignore_ascii_case("document"));
-     let site_ok = header("sec-fetch-site")
-         .is_none_or(|s| s.eq_ignore_ascii_case("none") || s.eq_ignore_ascii_case("same-origin"));
--    dest_ok && site_ok
-+    if dest_ok && site_ok {
-+        PageFetch::Direct
-+    } else if is("sec-fetch-site", "cross-site")
-+        && is("sec-fetch-dest", "document")
-+        && is("sec-fetch-mode", "navigate")
-+    {
-+        PageFetch::CrossSiteNavigation
-+    } else {
-+        PageFetch::Other
-+    }
-+}
-+
-+/// Whether `approve_id` names a live request made by a browser extension.
-+fn is_extension_request(state: &AppGrantState, approve_id: &str) -> bool {
-+    let mut pending = state.0.pending.lock();
-+    sweep_expired(&mut pending, Instant::now());
-+    pending
-+        .values()
-+        .any(|p| p.approve_id == approve_id && p.extension_origin.is_some())
- }
- 
- #[derive(Deserialize)]
-@@ -1581,10 +1619,20 @@ async fn approve_page(
-     if let Some(r) = local_gate(connect_info.as_ref(), &headers) {
-         return r;
+@@ -833,6 +833,12 @@ impl ConnectForwardEstimator {
+             .map(|p| p.clamp(0.0, 1.0))
      }
--    if !page_fetch_is_direct(&headers) {
-+    // Decided before the grant store is read or a nonce is minted, so that a
-+    // refused load leaves a page that is already open usable.
-+    let allowed = match classify_page_fetch(&headers) {
-+        PageFetch::Direct => true,
-+        PageFetch::CrossSiteNavigation => is_extension_request(&state, &approve_id),
-+     
-```
-
-**File**: `crates/core/src/server/client_api/app_grants/tests.rs` (modified, +136/-0)
-```diff
-@@ -710,6 +710,126 @@ async fn approval_page_refuses_framed_and_cross_site_loads() {
-     assert_eq!(send(&r, req).await.0, StatusCode::OK);
+ 
++    /// The outcomes in the window recorded for the peer at `addr`, oldest first.
++    #[cfg(test)]
++    fn results_for(&self, addr: SocketAddr) -> Vec<f64> {
++        self.estimator.results_for(addr)
++    }
++
+     /// Return the sampled PAV curve, data range, event count, and peer adjustment count.
+     #[allow(clippy::type_complexity)]
+     pub(crate) fn snapshot(&self) -> (Vec<(f64, f64)>, (f64, f64), usize, usize) {
+@@ -1641,35 +1647,46 @@ impl<'a> RelayEnv<'a> {
+ ///
+ /// Only a report from the joiner's side uses an answer up
+ /// (`WaiterReply::UpstreamConnectFailed`), since that side made the punch.
++///
++/// Each answer is kept with the hop that supplied it, so that the report counts
++/// against that hop even if the relay has moved on to another one since.
+ #[derive(Debug, Default)]
+ pub(crate) struct RelayedAcceptors {
+-    addrs: Vec<SocketAddr>,
++    answers: Vec<RelayedAnswer>,
++}
++
++/// One acceptor answer a relay passed upstream.
++#[derive(Debug, PartialEq)]
++pub(crate) struct RelayedAnswer {
++    acceptor: SocketAddr,
++    /// The hop the relay was forwarding to when the answer came. A reply does
++    /// not say which hop sent it, so a late one from an earlier hop is taken
++    /// for the current hop's. `None` if the relay had no hop then.
++    pub(crate) hop: Option<PeerKeyLocation>,
  }
  
-+/// The headers Firefox sends when an extension opens a page with
-+/// `tabs.create` (#6910).
-+const FIREFOX_TABS_CREATE: [(&str, &str); 3] = [
-+    ("sec-fetch-site", "cross-site"),
-+    ("sec-fetch-mode", "navigate"),
-+    ("sec-fetch-dest", "document"),
-+];
-+
-+fn page_req_with(approve_id: &str, headers: &[(&'static str, &str)]) -> Request<Body> {
-+    let mut req = page_req(approve_id);
-+    for (name, value) in headers {
-+        req.headers_mut().insert(*name, value.parse().unwrap());
+ impl RelayedAcceptors {
+     /// More answers than any transaction's acceptor budget; a downstream peer
+     /// sending more cannot grow this.
+     const MAX: usize = 64;
+ 
+-    /// Record an acceptor answer relayed upstream.
+-    pub(crate) fn relayed(&mut self, acceptor: Option<SocketAddr>) {
+-        if let Some(addr) = acceptor {
+-            if self.addrs.len() < Self::MAX && !self.addrs.contains(&addr) {
+-                self.addrs.push(addr);
++    /// Record an acceptor answer from `hop` relayed upstream. An acceptor that
++    /// is already recorded stays with the hop that named it first.
++    pub(crate) fn relayed(&mut self, acceptor: Option<SocketAddr>, hop: Option<PeerKeyLocation>) {
++        if let Some(acceptor) = acceptor {
++            if self.answers.len() < Self::MAX
++                && !self.answers.iter().any(|a| a.acceptor == acceptor)
++            {
++                self.answers.push(RelayedAnswer { acceptor, hop });
+             }
+         }
+     }
+ 
+-    /// Whether a report of `failed` is backed by a relayed answer, consuming
+-    /// that answer so it backs no other report.
+-    pub(crate) fn take_backing(&mut self, failed: SocketAddr) -> bool {
+-        match self.addrs.iter().position(|a| *a == failed) {
+-            Some(i) => {
+-                self.addrs.swap_remove(i);
+-                true
+-            }
+-            None => false,
+-        }
++    /// The relayed answer that backs a report of `failed`, if there is one. It
++    /// is removed, so it backs no other report.
++    pub(crate) fn take_backing(&mut self, failed: SocketAddr) -> Option<RelayedAnswer> {
++        let i = self.answers.iter().position(|a| a.acceptor == failed)?;
++        Some(self.answers.swap_remove(i))
+     }
+ }
+ 
+@@ -5706,19 +5723,37 @@ mod tests {
+         let b: SocketAddr = "198.51.100.31:5000".parse().unwrap();
+         let never: SocketAddr = "198.51.100.32:5000".parse().unwrap();
+         let mut relayed = RelayedAcceptors::default();
+-        assert!(!relayed.take_backing(a), "nothing relayed yet");
+-        relayed.relayed(Some(a));
+-        relayed.relayed(Some(a));
+-        relayed.relayed(None);
+-        relayed.relayed(Some(b));
+-        assert!(!relayed.take_backing(never));
+-        assert!(relayed.take_backing(a));
+-        assert!(
+-            !relayed.take_backing(a),
++        assert_eq!(relayed.take_backing(a), None, "nothing relayed yet");
++        relayed.relayed(Some(a), None);
++        relayed.relayed(Some(a), None);
++        relayed.relayed(None, None);
++        relayed.relayed(Some(b), None);
++        assert_eq!(relayed.take_backing(never), None);
++        assert!(relayed.take_backing(a).is_some());
++        assert_eq!(
++            relayed.take_backing(a),
++            None,
+             "one answer must not back a second (echoed) report"
+         );
+-        assert!(relayed.take_backing(b));
+-        assert!(!relayed.take_backing(b));
++        assert!(relayed.take_backing(b).is_some());
++        assert_eq!(relayed.take_backing(b), None);
 +    }
-+    req
-+}
 +
-+/// #6910: Firefox reports an extension's `tabs.create` as a cross-site
-+/// navigation. The page must open, and Allow on it must complete the grant.
-+#[tokio::test]
-+async fn firefox_tabs_create_opens_the_page_and_allow_completes_the_grant() {
-+    let (state, _) = new_state();
-+    let r = router(&state);
-+    let (request_id, approve_id) = ext_create(&r, FIREFOX).await;
-+
-+    let (status, html) = send(&r, page_req_with(&approve_id, &FIREFOX_TABS_CREATE)).await;
-+    assert_eq!(status, StatusCode::OK, "{html}");
-+    assert!(
-+        html.contains(FIREFOX),
-+        "the page shows the extension origin"
-+    );
-+
-+    let allow = approve_req(&approve_id, &nonce_of(&html), true, Some(SELF_ORIGIN));
-+    let (status, body) = send(&r, allow).await;
-+    assert_eq!(status, StatusCode::OK, "{body}");
-+    // Reloaded before the extension connects, the page says it was answered.
-+    let (status, _) = send(&r, page_req_with(&approve_id, &FIREFOX_TABS_CREATE)).await;
-+    assert_eq!(status, StatusCode::GONE);
-+
-+    let (status, _, body) = send_cors(&r, ext_poll_req(&request_id, FIREFOX)).await;
-+    assert_eq!(status, StatusCode::OK, "{body}");
-+    let token = json(&body)["token"].as_str().unwrap().to_string();
-+    assert!(matches!(
-+        resolve_ext(&state, &token, FIREFOX).await,
-+        GrantLookup::Granted(_)
-+    ));
-+}
-+
-+/// The cross-site exception is for extension requests only: a native client
-+/// opens the page from outside the browser, so no site is ever its initiator.
-+/// An id that names no request is refused the same way.
-+#[tokio::test]
-+async fn cross_site_navigation_is_refused_unless_an_extension_asked() {
-+    let (state, _) = new_state();
-+    let r = router(&state);
-+    let (_, native) = create(&r).await;
-+    let nonce = open_page(&r, &native).await;
-+    for id in [native.as_str(), &"a".repeat(64)] {
-+        let (status, _) = send(&r, page_req_with(id, &FIREFOX_TABS_CREATE)).await;
-+        assert_eq!(status, StatusCode::FORBIDDEN, "{id}");
-+    }
-+    // An expired extension request is refused like an unknown one.
-+    let (request_id, expired) = ext_create(&r, FIREFOX).await;
-+    state.0.pending.lock().get_mut(&request_id).unwrap().expires = Instant::now();
-+    let (status, body) = send(&r, page_req_with(&expired, &FIREFOX_TABS_CREATE)).await;
-+    assert_eq!(status, StatusCode::FORBIDDEN);
-+    assert!(body.contains("expired"), "{body}");
-+    // The refused load did not replace the open page's nonce.
-+    let allow = approve_req(&native, &nonce, true, Some(SELF_ORIGIN));
-+    assert_eq!(send(&r, allow).await.0, StatusCode::OK);
-+}
-+
-+/// Even for an extension request, a cross-site load is accepted only as a
-+/// top-level document navigation that the browser reports as one, and no
-+/// refused load replaces the nonce of the page already open.
-+#[tokio::test]
-+async fn extension_page_refuses_other_cross_site_loads_and_keeps_its_nonce() {
-+    let (state, _) = new_state();
-+    let r = router(&state);
-+    let (_, approve_id) = ext_create(&r, FIREFOX).await;
-+    let nonce = open_page(&r, &approve_id).await;
-+    let cross = ("sec-fetch-site", "cross-site");
-+    let navigate = ("sec-fetch-mode", "navigate");
-+    let document = ("sec-fetch-dest", "document");
-+    let refused: &[&[(&'static str, &str)]] = &[
-+        &[cross, navigate, ("sec-fetch-dest", "iframe")],
-+        &[cross, navigate, ("sec-fetch-dest", "object")],
-+        &[cross, navigate, ("sec-fetch-dest", "empty")],
-+        &[cross, document, ("sec-fetch-mode", "no-cors")],
-+        &[cross, document, ("sec-fetch-mode", "cors")],
-+        // A header the exception needs is missing.
-+        &[cross, navigate],
-+        &[cross, document],
-+        &[cross],
-+        // Never how a browser reports an extension: another port or subdomain
-+        // of this host.
-+        &[("sec-fetch-site", "same-site"), navigate, document],
-+    ];
-+    for headers in refused {
-+        let (status, _) = send(&r, page_req_with(&approve_id, headers)).await;
-+        assert_eq!(status, StatusCode::FORBIDDEN, "{headers:?}");
-+    }
-+    let allow = approve_req(&approve_id, &nonce, true, Some(SELF_ORIGIN));
-+    assert_eq!(send(&r, allow).await.0, StatusCode::OK);
-+}
-+
-+/// A refused load is answered before the grant store is consulted, so a full
-+/// store does not turn the
++    /// An answer is returned with the hop that supplied it: the first one to name
++    /// the acceptor, until a report has used that answer up.
++    #[test]
++    fn relayed_acceptors_keep_the_hop_that_answered_first() {
++        let a: SocketAddr = "198.51.100.30:5000".parse().unwrap();
++        let b: SocketAddr = "198.51.100.31:5000".parse().unwrap();
++        let (first, second) = (make_peer(5101), make_peer(5102));
++        let mut relayed = RelayedAcceptors::default();
++        relayed.relayed(Some(a), Some(first.clone()
 ```
 
-**File**: `docs/client-api-exposure.md` (modified, +4/-1)
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +162/-22)
 ```diff
-@@ -267,7 +267,10 @@ the user and two polls open. The approval page shows the extension's origin
- next to the app, and the grant is bound to that origin and listed with it on
- the Apps and permissions page. Extension grants count toward the same limit
- as native grants. The extension should open the approval page with
--`tabs.create`; the page refuses a load the browser reports as cross-site.
-+`tabs.create`. Firefox reports that as a cross-site load (#6910), so for a
-+request an extension made, the page accepts a cross-site load that is a
-+top-level document navigation. It refuses every other cross-site load, such as
-+a frame or a script's fetch, and refuses all of them for a native request.
+@@ -1989,9 +1989,9 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+     // Acceptor answers this driver relayed upstream for the transaction; each
+     // backs one failed-acceptor report naming that acceptor.
+     let mut relayed_acceptors = super::RelayedAcceptors::default();
+-    // The failed acceptor this driver last passed down to `forwarded_to` for
+-    // re-routing. A report naming it from that hop is its answer that it could
+-    // not re-route.
++    // The failed acceptor this driver last passed down for re-routing to
++    // `forwarded_to`, the hop that had answered with it. A report naming it from
++    // that hop is its answer that it could not re-route.
+     let mut reroute_asked: Option<SocketAddr> = None;
  
- An upgrade whose `Origin` is an extension's is never accepted for its scheme
- alone. It is accepted only when its single `freenet-grant.<token>` WebSocket
+     let initial_pre_budget = (state.request.ttl, state.request.uphill_budget);
+@@ -2195,6 +2195,10 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+ 
+     // Drain re-entry replies (and any synthetic retry from an unsent or
+     // disconnected forward) until terminal-or-TTL.
++    //
++    // The transaction's age alone does not bound this driver: it is read from
++    // the id, which the peer that made the transaction stamped with its own
++    // clock. The driver therefore also counts the time it has run itself.
+     loop {
+         if should_exit_for_ttl(&incoming_tx) || started.elapsed() >= crate::config::OPERATION_TTL {
+             tracing::debug!(
+@@ -2317,7 +2321,7 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 )
+                 .await?;
+                 state.response_forwarded = true;
+-                relayed_acceptors.relayed(relayed_acceptor);
++                relayed_acceptors.relayed(relayed_acceptor, state.forwarded_to.clone());
+                 pre_forward_budget = None;
+                 active_connect_failed = None;
+                 // Stay in the loop so a subsequent `ConnectFailed` can
+@@ -2519,10 +2523,16 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 //       accept locally, or propagate ConnectFailed upstream).
+                 let now = Instant::now();
+                 active_connect_failed = Some(failed_acceptor_addr);
+-                // Whether the joiner's side reports an acceptor whose answer
+-                // this driver relayed. Any other report re-routes and scores at
+-                // most the hop itself.
+-                let backed = from_upstream && relayed_acceptors.take_backing(failed_acceptor_addr);
++                // The answer behind a report from the joiner's side of an
++                // acceptor whose answer this driver relayed. Any other report
++                // re-routes and scores at most the hop itself.
++                let backing = from_upstream
++                    .then(|| relayed_acceptors.take_backing(failed_acceptor_addr))
++                    .flatten();
++                let backed = backing.is_some();
++                let answered_by = backing.and_then(|answer| answer.hop);
++                let current_hop_answered =
++                    answered_by.is_some() && answered_by == state.forwarded_to;
+                 let hop_gave_up = !from_upstream
+                     && !is_synthetic_retry
+                     && reroute_asked == Some(failed_acceptor_addr);
+@@ -2533,6 +2543,16 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                         now,
+                     );
+                 }
++                // A hop the relay has moved on from will not be asked to
++                // re-route, so its failed acceptor counts against it now. The
++                // current hop is charged below, unless it re-routes.
++                if let Some(earlier_hop) = answered_by.filter(|_| !current_hop_answered) {
++                    op_manager.connect_forward_estimator.write().record(
++                        &earlier_hop,
++                        desired_location,
++                        false,
++                    );
++                }
+                 if from_upstream
+                     && !downstream_receiver
+                         .as_ref()
+@@ -2559,7 +2579,8 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                                 )
+                                 .await?;
+                                 state.response_forwarded = false;
+-                                reroute_asked = backed.then_some(failed_acceptor_addr);
++                                reroute_asked =
++                                    current_hop_answered.then_some(failed_acceptor_addr);
+                                 pre_forward_budget = None;
+                                 continue;
+                             }
+@@ -2579,10 +2600,10 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 } else {
+                     pre_forward_budget = None;
+                 }
+-                // The hop is charged
+```
+
+**File**: `crates/core/src/operations/relay_admission.rs` (modified, +4/-0)
+```diff
+@@ -58,6 +58,10 @@ pub(crate) const NODE_WIDE_CAP: usize = 4096;
+ /// (a gateway forwards all its joiners under one address). It is higher than
+ /// [`PER_SOURCE_CAP`] because these drivers do not use the contract handler;
+ /// at least four sources still share [`NODE_WIDE_CAP`].
++///
++/// In the first 28 hours of 1.0.3, the busiest node in telemetry relayed about
++/// 970 joins a minute from all its sources together (its highest half-hour
++/// average), and no join was seen refused.
+ pub(crate) const CONNECT_PER_SOURCE_CAP: usize = NODE_WIDE_CAP / 4;
+ 
+ // One source cannot fill the contract handler's relay lane on its own.
+```
+
+**File**: `crates/core/src/router/isotonic_estimator.rs` (modified, +10/-0)
+```diff
+@@ -667,6 +667,16 @@ impl IsotonicEstimator {
+         self.refit_if_stale();
+     }
+ 
++    /// The results in the window recorded for the peer at `addr`, oldest first.
++    #[cfg(test)]
++    pub(crate) fn results_for(&self, addr: std::net::SocketAddr) -> Vec<f64> {
++        self.raw_events
++            .iter()
++            .filter(|event| event.peer.socket_addr() == Some(addr))
++            .map(|event| event.result)
++            .collect()
++    }
++
+     /// The incremental half of [`Self::add_event`]: extend the window by one
+     /// event, rebuild the global fit over it, and update this peer's EWMA,
+     /// WITHOUT considering a scheduled refit. The one refit it does make is
 ```
 
 ---
 
-### Incident Patch 3: `e95c26e7` (2026-12-23)
-**Commit Message**: fix(put): end the attempt when the code-hash hop times out (#6918)
+### Incident Patch 2: `057dc9c7` (2027-01-02)
+**Commit Message**: fix: replace a stored contract code file that has wrong bytes (#7137)
 
-**File**: `.claude/rules/operations.md` (modified, +7/-0)
+**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +18/-10)
 ```diff
-@@ -402,6 +402,13 @@ cap still allows one, the driver asks that hop once more if it is still
- connected (`reask_live_hop`, once per PUT): a stream failure usually leaves the
- connection up, and on a one-peer node that hop is the only retry. A dispatch
- failure clears the hop, so it is never re-asked.
-+A code-hash forward (#5707) waits on a transaction of its own, so once the
-+loopback relay's `OPERATION_TTL` wait for it elapses nothing can answer the
-+attempt: the relay reports `PUT_HOP_TIMED_OUT_CAUSE` and the driver treats it
-+as an ambiguous timeout (#3465). A relay path that stops listening for an
-+attempt's reply should likewise end the attempt, not leave it to the stall
-+watchdog. Not yet done for a code-hash waiter that closes without a reply (a
-+local callback drop): that arm still defers to the originator's own timeout.
- Each undelivered attempt raises the advancement cap by one, up to
- `MAX_PEER_ADVANCEMENTS_NON_STREAMING`, and a streaming PUT's retries share one
- `STREAMING_ATTEMPT_TIMEOUT_CAP` wall-clock budget. A timeout alone stays
+@@ -3337,25 +3337,30 @@ mod update_by_instance_id_tests {
+         );
+     }
+ 
+-    /// A held contract whose code was cut short on disk gets its code back from
++    /// A held contract whose code was damaged on disk gets its code back from
+     /// a PUT of the state it already has, even one the merge refuses (here the
+     /// synthetic code cannot run). That must work in the order a GET does it:
+     /// it finds the code missing, fetches it, caches it in memory
+     /// (`cache_recent_code`), asks again whether the code is held, and sends
+     /// the PUT only if it is not. It must also work when the PUT comes first and
+     /// finds the damaged blob itself.
+     #[tokio::test]
+-    async fn a_put_of_the_held_state_replaces_a_truncated_code_blob() {
+-        // Empty, cut short in its 40-byte header (neither loads), and after it.
+-        for kept in [0, 20, 45] {
+-            for after_get in [true, false] {
+-                replace_truncated_blob(kept, after_get).await;
++    async fn a_put_of_the_held_state_replaces_a_damaged_code_blob() {
++        for after_get in [true, false] {
++            // Empty, cut short in its 40-byte header (neither loads), and after it.
++            for kept in [0, 20, 45] {
++                replace_damaged_blob(&format!("kept = {kept}"), after_get, |blob| {
++                    blob.truncate(kept)
++                })
++                .await;
+             }
++            // The right length, but wrong bytes.
++            replace_damaged_blob("zeroed", after_get, |blob| blob.fill(0)).await;
+         }
+     }
+ 
+-    async fn replace_truncated_blob(kept: usize, after_get: bool) {
+-        let name = "repair-truncated-blob";
++    async fn replace_damaged_blob(damage: &str, after_get: bool, apply: impl Fn(&mut Vec<u8>)) {
++        let name = "repair-damaged-blob";
+         let temp_dir = crate::util::tests::get_temp_dir();
+         let db = Storage::new(temp_dir.path())
+             .await
+@@ -3373,7 +3378,10 @@ mod update_by_instance_id_tests {
+             .join(key.code_hash().encode())
+             .with_extension("wasm");
+         let whole = std::fs::read(&blob).expect("the seeded blob");
+-        std::fs::write(&blob, &whole[..kept]).expect("truncate the blob");
++        let mut damaged = whole.clone();
++        apply(&mut damaged);
++        assert_ne!(damaged, whole);
++        std::fs::write(&blob, &damaged).expect("damage the blob");
+ 
+         let shared = SharedStores::new(10_000);
+         let mut executor = build_executor_on(&temp_dir, db, name, &shared).await;
+@@ -3411,7 +3419,7 @@ mod update_by_instance_id_tests {
+         assert_eq!(
+             std::fs::read(&blob).expect("the repaired blob"),
+             whole,
+-            "kept = {kept}, after_get = {after_get}"
++            "{damage}, after_get = {after_get}"
+         );
+         let (_, code) = executor
+             .fetch_contract(key, true)
 ```
 
-**File**: `crates/core/src/operations/op_ctx.rs` (modified, +10/-7)
+**File**: `crates/core/src/wasm_runtime/contract_store.rs` (modified, +148/-11)
 ```diff
-@@ -587,14 +587,15 @@ pub(crate) trait RetryDriver {
-     /// that peer as a later attempt's FIRST hop (see
-     /// [`Self::first_hop_exclusions`]), and nowhere else: a relay also answers
-     /// `NotFound` when its own downstream send failed or its connection
--    /// dropped, so the peer may still be the only route to a host. Timeouts
--    /// and disconnects are not reported here. Default: ignore.
-+    /// dropped, so the peer may still be the only route to a host. The loop's
-+    /// own timeouts and disconnects are not reported here. Default: ignore.
-     fn on_not_found_hop(&mut self, _hop: Option<&crate::ring::PeerKeyLocation>) {}
+@@ -206,14 +206,74 @@ impl ContractStore {
+         }
+     }
  
-     /// How the router labels the attempt that just ended in
-     /// [`AttemptOutcome::Retry`]. Defaults to `NotFound`; a driver whose
-     /// `classify` saw a reply for a different contract than the one requested
--    /// returns `WrongReply`, a definite failure for the peer that sent it.
-+    /// returns `WrongReply`, a definite failure for the peer that sent it, and
-+    /// PUT returns `Timeout` for a hop its loopback relay reports as silent.
-     /// Called once per `Retry`, after [`Self::on_not_found_hop`].
-     fn retry_failure_label(&mut self) -> crate::operations::route_attempt::AttemptFailure {
-         crate::operations::route_attempt::AttemptFailure::NotFound
-@@ -1121,11 +1122,13 @@ pub(crate) async fn drive_retry_loop<D: RetryDriver>(
-                     outcome = "retry",
-                     "{op_label}: peer indicated retry; advancing"
-                 );
--                // `Retry` means the peer answered but could not serve the
--                // request: GET's `NotFound`, and PUT's `ReplyClass::Overloaded`
-+                // `Retry` means the attempt got an answer that did not serve
-+                // the request: GET's `NotFound`, PUT's `ReplyClass::Overloaded`
-                 // (a hop that could not take the PUT for overload,
--                // ANT-2026-K0YQ8CG4). Both are recorded as a NotFound-class
--                // attempt failure against that hop.
-+                // ANT-2026-K0YQ8CG4) or `WrongKey`, and PUT's `HopTimedOut`,
-+                // where the loopback relay answers for a silent hop (#3465).
-+                // The driver's `retry_failure_label` says how the hop is
-+                // labelled.
-                 driver.on_not_found_hop(attempt_hop.as_ref());
-                 let retry_label = driver.retry_failure_label();
-                 record_attempt_failure(driver, attempt_hop, retry_label);
+-    /// Whether the blob at `path` is as long as a complete blob of `code`. A
+-    /// write that a crash or a full disk cut short leaves a shorter one. (A
+-    /// blob of the right length can still hold wrong bytes: loading it checks
+-    /// the hash.)
++    /// Whether the blob at `path` has a readable version and is as long as a
++    /// complete blob of `code`. A write that a crash or a full disk cut short
++    /// leaves a shorter one.
++    ///
++    /// This does not read the code itself, which would cost what the cache
++    /// saves. Wrong code bytes are found by the first lookup that loads the
++    /// blob, which empties it ([`Self::empty_damaged_blob`]), so that it fails
++    /// this check from then on.
+     fn blob_is_whole(path: &std::path::Path, code: &ContractCode<'_>) -> bool {
+-        // `to_bytes_versioned` puts an 8-byte version and the code hash first.
++        // `to_bytes_versioned` puts the version and the code hash first. The
++        // only version so far is written as zero.
++        const VERSION: [u8; 8] = [0; 8];
+         const HEADER_LEN: u64 = 8 + 32;
+-        std::fs::metadata(path).is_ok_and(|m| m.len() == HEADER_LEN + code.data().len() as u64)
++        let read_start = || -> std::io::Result<(u64, [u8; 8])> {
++            let mut file = std::fs::File::open(path)?;
++            let mut version = [0xFF; 8];
++            std::io::Read::read_exact(&mut file, &mut version)?;
++            Ok((file.metadata()?.len(), version))
++        };
++        read_start().is_ok_and(|(len, version)| {
++            version == VERSION && len == HEADER_LEN + code.data().len() as u64
++        })
++    }
++
++    /// Empty the blob at `path` if the code in it does not hash to `code_hash`.
++    ///
++    /// The next GET caches the code it fetched before it asks whether this node
++    /// holds the code, and [`Self::blob_is_whole`] would accept the damaged
++    /// blob. Emptied, it is treated like one that a crash cut short, and
++    /// storing the code replaces it.
++    ///
++    /// This needs no `contract_blob_lock`, which not every caller can reach.
++    /// `store_contract` never writes into an existing blob but renames a new
++    /// file over it, so the file opened here is either the damaged one, even if
++    /// it is replaced meanwhile, or the new one, whose hash is right. Deleting
++    /// by path could delete the replacement.
++    ///
++    /// A blob whose version is unknown is not emptied, because a later release
++    /// may have written it. `blob_is_whole` refuses it, so storing the code
++    /// still replaces it.
++    fn empty_damaged_blob(path: &std::path::Path, code_hash: &CodeHash) {
++        let empty = || -> std::io::Result<()> {
++            let mut file = std::fs::OpenOptions::new()
++                .read(true)
++                .write(true)
++                .open(path)?;
++            let mut bytes = Vec::new();
++            std::io::Read::read_to_end(&mut file, &mut bytes)?;
++            if bytes.is_empty() {
++                // Another lookup emptied it first.
++                return Ok(());
++            }
++            let (code, _ver) = ContractCode::load_versioned_from_bytes(bytes)?;
++            if code.hash() != code_hash {
++                file.set_len(0)?;
++            }
++            Ok(())
++        };
++        // A blob that is gone was removed meanwhile, which is as good.
++        if let Err(error) = empty()
++            && error.kind() != std::io::ErrorKind::NotFound
++        {
++            tracing::warn!(
++                path = %path.display(),
++                %error,
++                "Could not empty a damaged contract .wasm blob"
++            );
++        }
+     }
+ 
+     /// Install the test-only post-blob-write hook (issue #4216 regression test).
+@@ -288,7 +348,8 @@ impl ContractStore {
+         // Loading hashes the bytes but does not compare the result with
+         // anything, so a damaged blob loads without error. Caching it would
+         // hand the damaged bytes to every executor. `None` sends a GET to the
+-        // network, and storing the code it brings back replaces the blob.
++        // network, and storing the code it brings back replaces the blob, which
++        // is emptied here because that code is cached before it is stored.
+         if code.hash() != &code_hash {
+             tracing::warn!(
+                 contract = %key,
+@@ -297,6 +358,7 @@ impl ContractStore {
+                 path = %key_path.display(),
+                 "Contract .wasm blob on disk is damaged; not serving it"
+             );
++            Self::empty_damaged_blob(&key_path, &code_hash);
+             return None;
+         }
+         let params = params.clone().into_owned();
+@@ -313,8 +375,9 @@ impl ContractStore {
+     ///
+     /// Verifies `CodeHash::from_code(code.data()) == *code_hash` before
+     /// returning or caching. If an on-disk `.wasm` blob is corrupted, logs a
+-    /// warning, invalidates the cac
 ```
 
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +271/-25)
+---
+
+### Incident Patch 3: `855757c8` (2027-01-02)
+**Commit Message**: fix(broadcast): keep the idle upload share open during its own sends (#7141)
+
+**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (modified, +493/-34)
 ```diff
-@@ -241,8 +241,9 @@ fn exclude_first_hop(excluded: &mut Vec<std::net::SocketAddr>, hop: Option<&Peer
- /// A streaming PUT gets one attempt
- /// (`MAX_PEER_ADVANCEMENTS_STREAMING == 0`), plus one more for each attempt
- /// known not to have left this node (see "Known-undelivered attempts" below).
--/// Its watchdog abandoning the wait for a downstream reply is the way it
--/// reaches `Exhausted` with the last attempt ambiguous, and by construction (`drive_relay_put`'s Step 1) the contract is already
-+/// Giving up on a downstream reply (its stall watchdog, or the first hop
-+/// leaving the code-hash request unanswered) is the way it reaches `Exhausted`
-+/// with the last attempt ambiguous, and by construction (`drive_relay_put`'s Step 1) the contract is already
- /// durably stored on this node before any downstream dispatch is even
- /// attempted. So "exhausted" there means "we gave up waiting to hear back",
- /// not "the PUT failed" — PROVIDED the local store had actually finished
-@@ -649,6 +650,10 @@ async fn drive_client_put_inner(
-         /// while another candidate exists; `retry_failure_label` then
-         /// consumes it.
-         last_reply_wrong_key: bool,
-+        /// The last classified reply said the first hop timed out
-+        /// ([`PUT_HOP_TIMED_OUT_CAUSE`]). Gets the same hop exclusion and router
-+        /// label as an attempt that timed out in `drive_retry_loop`.
-+        last_reply_hop_timed_out: bool,
-         /// The first hop of the attempt that just ended with its connection
-         /// reported lost (`on_attempt_peer_disconnected`). Cleared when the
-         /// next attempt starts. Read by `advance`, which may ask that hop
-@@ -712,6 +717,7 @@ async fn drive_client_put_inner(
+@@ -38,10 +38,11 @@
+ //!   never touches the main bucket, so large legs are paced exactly as before.
+ //!   Without it, a tombstone queued behind one 5 MB leg on a 100 KB/s relay
+ //!   waited out the whole debt, about 20 minutes.
+-//! - Idle share (#6854): while no other queued leg may be sent and the node has
+-//!   recently sent less than half its upload cap, ONE leg at a time of a
+-//!   contract in debt may still go, against a single node-wide allowance that
+-//!   refills at [`IDLE_UPLINK_SHARE`] of the cap. Contracts share it equally by
++//! - Idle share (#6854): while no other queued leg may be sent and the node's
++//!   other traffic has recently used less than half its upload cap, ONE leg at
++//!   a time of a contract in debt may still go, against a single node-wide
++//!   allowance that refills at [`IDLE_UPLINK_SHARE`] of the cap. Legs sent this
++//!   way are not part of that other traffic. Contracts share it equally by
+ //!   bytes: the turn goes to the one that has used the fewest. Without the
+ //!   share a relay with an idle uplink sat on a 5 MB leg for about 20 minutes.
+ //!   The allowance is shared, so creating contracts does not enlarge it. A leg
+@@ -207,9 +208,9 @@ pub(crate) const SMALL_LEG_BURST_BYTES: f64 = 64.0 * 1024.0;
+ pub(crate) const SMALL_LEG_RATE_BYTES_PER_SEC: f64 = 512.0;
  
-         fn classify(&mut self, reply: NetMessage) -> AttemptOutcome<Self::Terminal> {
-             self.last_reply_wrong_key = false;
-+            self.last_reply_hop_timed_out = false;
-             match classify_reply(&self.key, &reply) {
-                 // The loopback relay's own local finalization (no peer left to
-                 // forward to) answers `Stored` with hop_count 0, which no
-@@ -739,6 +745,12 @@ async fn drive_client_put_inner(
-                     // hop never saw the request.
-                     AttemptOutcome::Retry
-                 }
-+                // Neither undelivered nor a failure to report: `advance` treats
-+                // it as it does a driver-side timeout (#5458).
-+                ReplyClass::HopTimedOut => {
-+                    self.last_reply_hop_timed_out = true;
-+                    AttemptOutcome::Retry
-+                }
-                 ReplyClass::TerminalError { cause } => AttemptOutcome::Terminal((Err(cause), None)),
-                 ReplyClass::Overloaded => {
-                     self.last_reply_overloaded = true;
-@@ -872,12 +884,12 @@ async fn drive_client_put_inner(
+ /// Share of the node's upload cap at which the idle share (#6854) refills, and
+-/// the recent sending rate, as a share of the cap, below which the uplink
+-/// counts as idle. One number for both, so the idle share plus the traffic it
+-/// yields to fit in the cap.
++/// the recent rate of all other sending, as a share of the cap, below which the
++/// uplink counts as idle. One number for both, so the idle share plus the
++/// traffic it yields to fit in the cap.
+ ///
+ /// This is what contracts already over their own budget can add, all together,
+ /// by updating without pause: about 43 GB a day on a default 1 MB/s peer. The
+@@ -245,11 +246,17 @@ const UNCAPPED_IDLE_BASIS_BYTES_PER_SEC: usize = crate::config::DEFAULT_PEER_TOT
+ /// the uplink is idle.
+ const UPLINK_WINDOW: Duration = Duration::from_secs(2);
+ 
+-/// A measurement that began longer ago than this is discarded: averaged over a
+-/// long gap, a burst that is still running would look idle. Longer than
+-/// [`MAX_WAKE_POLL_INTERVAL`], so a waiting lane's own polling completes one.
++/// A measurement that began longer ago than this is not averaged: over a long
++/// gap, a burst that is still running would look idle. It counts as idle only
++/// if the whole gap's bytes, sent within one [`UPLINK_WINDOW`], would. Longer
++/// than [`MAX_WAKE_POLL_INTERVAL`], so a waiting lane's own polling completes
++/// a measurement in time, except while an idle leg is being sent.
+ const UPLINK_WINDOW_MAX: Duration = Duration::from_secs(10);
+ 
++/// What a leg takes on the wire for packet headers, as a share of the bytes it
++/// is charged. Measured at 3.3% for 48 KB legs on an isolated test network.
++const PACKET_OVERHEAD_SHARE: f64 = 0.05;
++
+ /// Cap on the sleep duration returned to `drain_lane` for a paced contract.
+ /// Ensures that raising or clearing the node's live upload cap in the
+ /// dashboard takes effect within a few seconds without cross-module notify
+@@ -523,9 +530,14 @@ struct IdleShare {
+     last_refill: Instant,
+     /// An [`IdleSlot`] is held.
+     in_flight: bool,
+-    /// Start of the current sending-rate measurement and the bytes sent by
++    /// Start of the current measurement of other traffic and the bytes sent by
+     /// then.
+     window: Option<(Instant, u64)>,
++    /// What legs of this share charged since then, with
++    /// [`PACKET_OVERHEAD_SHARE`] added, apart from streams.
++    own_bytes: u64,
++    /// The same for the leg that holds the slot.
++    leg_bytes: u64,
+     /// Result of the measurement before the current one.
+     quiet: bool,
+ }
+@@ -549,43 +561,91 @@ impl IdleShare {
+         self.tokens = (self.tokens + elapsed * rate_bps).min(0.0);
+         self.last_refill = self.last_refill.max(now);
+         if self.in_flight {
++            // The end of the leg wakes the lanes, which then ask again.
+             return IdleCheck::NotYet { wake_in: None };
+         }
++        // Also while a leg is being repaid, which can take minutes, so that
++        // the answer is ready and recent when it has been.
++        let busy_for = self.uplink_busy_for(now, rate_bps);
+         if self.tokens < 0.0 {
+             return IdleCheck::NotYet {
+                 wake_in: Some(clamped_wait(-self.tokens, rate_bps)),
+             };
+         }
+-        match self.uplink_busy_for(now, rate_bps) {
++        match busy_for {
+             Some(wait) => IdleCheck::NotYet {
+                 wake_in: Some(wait.max(MIN_NONZERO_WAIT)),
+             },
+             None => IdleCheck::Open,
+         }
+     }
+ 
+-    /// `None` if the node sent less than `limit_bps` over the last measurement
+-    /// window, else how long until the next answer. Measured 
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +91/-7)
+```diff
+@@ -148,9 +148,12 @@ async fn await_stream_completion<T>(
+ /// done. Only the lane's concurrency slot comes back early.
+ pub(super) async fn await_stream_completion_releasing_permit<T>(
+     mut completion_rx: tokio::sync::oneshot::Receiver<T>,
+-    lane_permit: Option<SendLanePermit>,
++    mut lane_permit: Option<SendLanePermit>,
+     timeout: Duration,
+ ) -> Result<Result<T, tokio::sync::oneshot::error::RecvError>, tokio::time::error::Elapsed> {
++    if let Some(slot) = lane_permit.as_mut().and_then(|p| p.idle_slot.as_mut()) {
++        slot.stream_started();
++    }
+     let hold = STREAM_PERMIT_HOLD.min(timeout);
+     if let Ok(done) = tokio::time::timeout(hold, &mut completion_rx).await {
+         return Ok(done);
+@@ -4264,7 +4267,8 @@ mod queue {
+                                     let mut left = entry.state_size;
+                                     while left > 0 {
+                                         let step = left.min(RELAY_CAP / 10);
+-                                        sent.fetch_add(step as u64, Ordering::Relaxed);
++                                        // With 5% for packet headers.
++                                        sent.fetch_add(step as u64 * 21 / 20, Ordering::Relaxed);
+                                         left -= step;
+                                         tokio::time::sleep(Duration::from_millis(100)).await;
+                                     }
+@@ -4438,6 +4442,41 @@ mod queue {
+             rig.stop().await;
          }
  
-         // Called on every `Retry`, with the hop the loopback relay forwarded
--        // that attempt to. For PUT only an overload reply or a reply for
--        // another contract produces `Retry`; the flags keep it so if that
--        // ever changes.
-+        // that attempt to. For PUT only an overload reply, a reply for another
-+        // contract or a first-hop timeout excludes the hop. An undelivered
-+        // forward does not: the hop never saw it.
-         fn on_not_found_hop(&mut self, hop: Option<&PeerKeyLocation>) {
-             let overloaded = std::mem::take(&mut self.last_reply_overloaded);
--            if !overloaded && !self.last_reply_wrong_key {
-+            if !overloaded && !self.last_reply_wrong_key && !self.last_reply_hop_timed_out {
-                 return;
-             }
-             exclude_first_hop(&mut self.excluded_first_hops, hop);
-@@ -886,6 +898,8 @@ async fn drive_client_put_inner(
-         fn retry_failure_label(&mut self) -> crate::operations::route_attempt::AttemptFailure {
-             if std::mem::take(&mut self.last_reply_wrong_key) {
-                 crate::operations::route_attempt::AttemptFailure::WrongReply
-+            } else if std::mem::take(&mut self.last_reply_hop_timed_out) {
-+                crate::operations::route_attempt::AttemptFailure::Timeout
-             } else {
-                 crate::operations::route_attempt::AttemptFailure::NotFound
-             }
-@@ -962,6 +976,7 @@ async fn drive_client_put_inner(
-         excluded_first_hops: initial_exclusions,
-         last_reply_overloaded: false,
-         last_reply_wrong_key: false,
-+        last_reply_hop_timed_out: false,
-         last_disconnected_hop: None,
-         reasked_live_hop: false,
-         undelivered_attempts: 0,
-@@ -1871,6 +1886,10 @@ enum ReplyClass {
-     /// (`PUT_FORWARD_UNDELIVERED_CAUSE`): the PUT is known not to have left
-     /// this node. Not terminal: the driver tries its next peer.
-     ForwardUndelivered,
-+    /// The originator-loopback relay's code-hash request to the first hop went
-+    /// unanswered (`PUT_HOP_TIMED_OUT_CAUSE`). An ambiguo
++        /// A round of updates to many peers goes out at the full rate of the
++        /// idle share, without a stop each time the round's own bytes fill a
++        /// measurement. The next round, after a quiet pause, starts at once.
++        /// FALSIFY: in `uplink_busy_for`, do not subtract `own_bytes`, or call every window
++        /// older than `UPLINK_WINDOW_MAX` busy.
++        #[tokio::test(start_paused = true)]
++        #[serial_test::serial(broadcast_queue_depth_gauge)]
++        async fn a_round_of_idle_legs_goes_out_without_a_stop() {
++            const LEGS: u16 = 60;
++            const LEG: usize = 10_000;
++            let mut rig = IdleRig::new();
++            let room = contract(0xCC);
++            rig.sink_into_debt(&room);
++            // 60 legs of 10 KB at 50 KB/s; the very first measurement is extra.
++            for (round, allowed) in [(0, 15), (1, 13)] {
++                let begun = tokio::time::Instant::now();
++                for port in 1..=LEGS {
++                    rig.enqueue_in(QueuedPayloadClass::Small, room, port, LEG)
++                        .await;
++                }
++                for _ in 0..LEGS {
++                    rig.next_start(Duration::from_secs(60))
++                        .await
++                        .expect("an idle uplink must carry the next leg");
++                }
++                let took = begun.elapsed();
++                assert!(
++                    took <= Duration::from_secs(allowed),
++                    "round {round} took {took:?}"
++                );
++                tokio::time::sleep(Duration::from_secs(20)).await;
++            }
++            rig.stop().await;
++        }
++
+         /// A busy chat room's leg and a large website's leg.
+         const ROOM_LEG: usize = 52_000;
+         const SITE_LEG: usize = 600_000;
+@@ -4619,15 +4658,60 @@ mod queue {
+             assert_eq!(budget.idle_check(), IdleCheck::NotYet { wake_in: None });
+             tokio::time::sleep(Duration::from_secs(2)).await;
+             assert!(!send.is_finished(), "the send itself is still waiting");
+-            assert!(matches!(
+-                budget.idle_check(),
+-                IdleCheck::NotYet { wake_in: Some(_) }
+-            ));
+-            tokio::time::sleep(Duration::from_secs(2)).await;
+             assert_eq!(budget.idle_check(), IdleCheck::Open);
+             send.abort();
+         }
+ 
++        /// A stream tells its idle slot when it starts, so one that fails at
++        /// once leaves nothing behind that could hide other traffic.
++        /// FALSIFY: in `await_stream_completion_releasing_permit`, do not call
++        /// `stream_started`.
++        #[tokio::test(start_paused = true)]
++        async fn a_failed_stream_does_not_hide_traffic_from_the_idle_share() {
++            let sent = Arc::new(std::sync::atomic::AtomicU64::new(0));
++            let counter = Arc::clone(&sent);
++            let budget = Arc::new(
++                BroadcastBudget::new(Arc::new(crate::util::time_source::InstantTimeSrc::new()))
++                    .with_idle_share(move || counter.load(Ordering::Relaxed)),
++            );
++            let key = contract(0xC7);
++            let (notify, pool) = (Arc::new(Notify::new()), Arc::new(Semaphore::new(2)));
++            match budget.try_acquire(key.id(), 1, &notify, &notify) {
++                BudgetDecision::Ready(claim) => claim.commit_wire_bytes(100 * 1024 * 1024),
++                BudgetDecision::Deferred { .. } | BudgetDecision::InFlightSerialized => {
++ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6920** (2026-12-23): fix(hosting): free code when it fills the disk budget and writes fail (@sanity)
-- **PR #6919** (2026-12-23): fix: open the extension approval page from Firefox tabs.create (@sanity)
-- **PR #6918** (2026-12-23): fix(put): end the attempt when the code-hash hop times out (@sanity)
-- **PR #6917** (2026-12-23): fix(gateway): follow dark mode on the shell page background (@sanity)
-- **PR #6916** (2026-12-23): fix(config): state the real connection-count defaults in --help (@sanity)
-- **PR #6915** (2026-12-23): fix: bound the contract handler response and control queues (@sanity)
+- **PR #7141** (2027-01-02): fix(broadcast): keep the idle upload share open during its own sends (@sanity)
+- **PR #7139** (2027-01-02): fix(transport): deliver the message that completes a handshake (@sanity)
+- **PR #7138** (2027-01-02): fix(connect): score the hop that supplied a failed acceptor (@sanity)
+- **PR #7137** (2027-01-02): fix: replace a stored contract code file that has wrong bytes (@sanity)
+- **PR #7136** (2027-01-02): fix(contract): shed queued background work only when it helps (@sanity)
+- **PR #7135** (2027-01-02): fix: keep the exit code when stderr cannot be written (@sanity)
 
 ---
 
@@ -2434,55 +2485,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hosting): free code when it fills the disk budget and writes fail
+## X. connect): score the hop that supplied a failed acceptor
 
 **RULE**:
-When implementing operations in `crates/core/src/ring/hosting.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `996e7d63`: hosting): free code when it fills the disk budget and writes fail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `500cf684`: connect): score the hop that supplied a failed acceptor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/ring/hosting.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-    /// Consecutive budget recomputes in which code blobs (plus the compile
-    /// cache's floor) left no room for state above the eviction floor (#5652).
-    /// Eviction charges state and parameters, not code, so the disk axis alone
-    /// cannot act then.
-    code_pressure_readings: AtomicU64,
-    /// A disk admission was refused since the last budget recompute.
-    disk_write_refused: AtomicBool,
-    /// Set by a recompute when code pressure has lasted
-    /// [`DISK_BUDGET_SHRINK_WINDOW`] readings and writes are being refused;
-    /// the next sweep then sheds one batch to free code.
-    code_shed_due: AtomicBool,
-            code_pressure_readings: AtomicU64::new(0),
-            disk_write_refused: AtomicBool::new(false),
-            code_shed_due: AtomicBool::new(false),
-    ///      or a write refused since the last recompute (#5652)
-        // A refused write is a wedge even below the gate: the write that does
-        // not fit may be the only one arriving (#5652).
-        let confirmed_admission_wedge = (stats.total_bytes >= admission_budget
-            || self.disk_write_refused.load(Ordering::Relaxed))
-       
+times out or when it has run for `OPERATION_TTL`, whichever is first. Keep both:
+a transaction's age is read from its id, which the peer that made it stamped
+with its own clock, so it does not bound how long this node's driver runs.
+if it is a message of the transaction's own operation (a GET, PUT or SUBSCRIBE
+driver would end its attempt on any other message). One exception: a relay's
+failure to re-route. A failed acceptor counts against the hop that answered with
+it (`RelayedAcceptors`), which need not be the hop the relay is on now; if it
+is, that hop is first asked to re-route, and is not charged if it does. The
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::sync::atomic::{AtomicU64, Ordering};
-        let confirmed_admission_wedge =
-            stats.total_bytes >= admission_budget && projected_debounced <= raw_effective;
-        let (used, non_state_disk) = {
-        // eliminating the `#5652` dead-band on all normal disks.
+times out or when it has run for `OPERATION_TTL`, whichever is first.
+if it is a message of the transaction's own operation. One exception: a relay's
+failure to re-route. The
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `996e7d63` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `500cf684` are properly handled with clean fallback behavior.
 
 
 ## Consequences

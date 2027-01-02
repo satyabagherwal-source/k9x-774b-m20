@@ -23585,3 +23585,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fishaudio-realtime1-mini-thinker` | `https://huggingface.co/fishaudio/realtime1-mini-thinker` | `hf-fishaud` | Multi-dimensional audit evidence | 2027-01-02T05:52:09.707Z |
 | `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `61bc4bba` | Multi-dimensional audit evidence | 2027-01-02T05:52:10.858Z |
 | `learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf` | `https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF` | `hf-banyoha` | Multi-dimensional audit evidence | 2027-01-02T06:07:37.136Z |
+| `learn-huggingface-loyalai-loyal-6gb` | `https://huggingface.co/LoyalAI/loyal-6gb` | `hf-loyalai` | Multi-dimensional audit evidence | 2027-01-02T06:22:11.354Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `057dc9c7` | Multi-dimensional audit evidence | 2027-01-02T06:22:23.601Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a216cfbf` | Multi-dimensional audit evidence | 2027-01-02T06:22:28.036Z |

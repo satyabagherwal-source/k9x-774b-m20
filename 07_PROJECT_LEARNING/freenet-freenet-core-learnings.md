@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `88d8e565`  
+> **Source Version**: `057dc9c7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T22:31:39.361Z  
+> **Timestamp**: 2027-01-02T06:22:21.595Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T22:31:39.353Z  
+> **Harvest Timestamp**: 2027-01-02T06:22:21.589Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3409 stars
+- **Stars / Engagement**: 3410 stars
 
 ---
 
@@ -1737,11 +1737,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7119** (2027-01-01): **fix(connect): stop gateways taking in joiners they did not choose**
-  *Symptoms*: ## Problem  A gateway should hold long-lived connections only to the peers its admission rule (`should_accept`) chooses, and otherwise carry a connection just long enough for a node to join.  Since 0.2.175 the first hop made an exception. After three failed joins it took the joiner into its own ring, up to 3/4 of `max_connections`: #6719 when no acceptor could reach the joiner, #6738 when every relay was full.  On production gateway 1, on 2027-01-01, joiners admitted that way held 109 of 229 ring connections. The gateway sat at the 3/4 ceiling and refused about 6,000 such requests an hour (median). Raising its limit from 200 to 300 on Dec 20 only moved the ceiling: it was full again by Dec 26. The measurements are on #6813.  ## Solution  Remove the exception, with its report table, limits, counters and logs. The first hop now re-routes, or passes the refusal on. The maintainer (@sanity) chose this over keeping the exception or raising the limit again.  Unchanged: the other accept paths, acceptor scoring (`RelayedAcceptors`), and the separate admission of IPv6-only leaves (#7074). No wire message changes.  **What it costs** - A joiner that no other peer can reach keeps only its transient connection. It is not in the ring and gets no updates. - A reachable joiner that arrives when every relay it tries is full waits for a re-route to find room, which took minutes in the #6735 simulations. This path was 12 of gateway 1's first 1,035 admissions under the exception. - The nightly n
+- **Issue #7141** (2027-01-02): **fix(broadcast): keep the idle upload share open during its own sends**
+  *Symptoms*: ## Problem  When a contract has used up its own broadcast budget, a node sends its updates from the idle upload allowance, one send at a time, while other traffic is below half the upload cap. Two faults made that allowance close when it should have been open:  - It counted its own sends as other traffic. In a round longer than 2 seconds it then closed for 2 seconds after every 2 seconds of use, which halved its speed. - After any gap of more than 10 seconds between measurements it waited 2 seconds before opening, even if the node had been quiet.  For a busy chat room this delayed each message. On a private 25-node network, the last neighbour got a message from the node in the middle after a median of 5.3 s.  ## Solution  - Leave the allowance's own sends, plus 5% for packet headers, out of the measurement of other traffic. - After a long gap, open at once if the other traffic in the whole gap was less than one busy window's worth. - Settle a streamed send when it ends, and give it credit only for bytes sent since it started. A stream that failed, stalled or was compressed then does not hide other traffic for longer than it was being sent.  Other traffic still closes the allowance when it reaches half the cap. The allowance's rate, its one-send-at-a-time rule and the node's upload cap are unchanged.  **Known limit:** while a stream that fails or shrinks when compressed is being sent, it can hide some other traffic. The upload cap still holds.  ## Testing  - `idle_legs_alone_n
 
-- **Issue #7118** (2027-01-01): **ci: watch advisories for every dependency and document triage**
-  *Symptoms*: ## Problem  The daily RustSec watch failed only for advisories against the QUIC/TLS stack and the WASM runtime. Advisories against any other crate were listed in a green run, and the weekly cargo-deny advisories job had `continue-on-error`, so it could not fail. Nothing in the repository said how to triage a finding, how soon to act, or to check before a release.  ## Solution  - `scripts/rustsec-watch.sh` now gates on every crate in the root `Cargo.lock`. Accepted advisories are listed in `scripts/rustsec-baseline.tsv` with a reason and an expiry. - A new `list [<ref>]` mode prints the advisories nobody has accepted in a commit or release tag. Exit 0 means none, 1 means findings, and 3 means it could not check, so a failed check never looks clear. - The weekly cargo-deny advisories job is removed, because the daily watch covers it. The bans, licenses and sources checks are unchanged. - `docs/security-advisories.md` covers triage, privacy, deadlines and the check before each release. `docs/RELEASING.md` has the matching step.  Accepted advisories stay out of `ignore` in `deny.toml`, because `ignore` has no expiry and cargo-deny cannot see advisories against the crates behind our quinn fork.  Not watched: lock files outside the root one, such as those of test crates.  ## Testing  - `scripts/rustsec-watch_test.sh`, which runs in CI, covers the wider gate, `list` and `pr` modes, expiry, usage errors and the could-not-check exit. - In a trial merge with main at 7601ae378, the watc
+- **Issue #7139** (2027-01-02): **fix(transport): deliver the message that completes a handshake**
+  *Symptoms*: ## Problem  The last packet of a legacy UDP handshake, the final ack, is sent once. If it is lost or arrives after the remote's first real message (a ConnectRequest, say), that message completes the handshake on our side and was then thrown away. The new connection's first message had to wait for a retransmit.  Review of the fix found a second fault at the same point: a refusal that arrived there counted as success. It left a dead session until the idle timeout (up to two minutes), or replaced a working session when a peer restarted.  ## Approach  - The packet that completes the handshake is handed to the new session, ahead of the packets queued behind it (#7067 already forwards those). This covers `gateway_connection`, which also serves restart handshakes, and the `RemoteInbound` arm of `traverse_nat`. - A refusal now fails the handshake. On the accepting side its text is not read as a version mismatch, because anyone can send an intro and a mismatch can trigger an update check. - The ack that completes a hole punch is now included in the received-bytes count, as on the other two paths. - `StartOutbound` does not hold early data. A remote can send data only after receiving a packet under its own key, which we do not have in that phase. The exception is an acceptor older than 0.2.164 that gets a stray packet from an earlier session the same day; that data still waits for a retransmit, as before. The code comment and docs say so.  ## Testing  - New unit tests drive both comple
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1758,449 +1758,687 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5836519d` (2027-01-01)
-**Commit Message**: build: update serde_json, wasmtime, zstd and related locks (#7116)
+### Incident Patch 1: `500cf684` (2027-01-02)
+**Commit Message**: fix(connect): score the hop that supplied a failed acceptor (#7138)
 
-**File**: `Cargo.lock` (modified, +66/-66)
+**File**: `.claude/rules/operations.md` (modified, +8/-3)
 ```diff
-@@ -1032,37 +1032,37 @@ dependencies = [
+@@ -376,7 +376,9 @@ refusal is answered `Rejected`). It is separate because a CONNECT driver waits
+ up to `OPERATION_TTL` on its downstream hop and never uses the relay lane, and
+ its per-source cap is higher (`CONNECT_PER_SOURCE_CAP`) because a gateway
+ relays all its joiners under one address. The driver ends when its transaction
+-times out or when it has run for `OPERATION_TTL`, whichever is first.
++times out or when it has run for `OPERATION_TTL`, whichever is first. Keep both:
++a transaction's age is read from its id, which the peer that made it stamped
++with its own clock, so it does not bound how long this node's driver runs.
  
- [[package]]
- name = "cranelift-assembler-x64"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
-+checksum = "3e47c69ebe7c131d863ea4c02108172896eda698e6c6860209d87bf99a2ab9b6"
- dependencies = [
-  "cranelift-assembler-x64-meta",
- ]
- 
- [[package]]
- name = "cranelift-assembler-x64-meta"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
-+checksum = "4454f050afe9e7ffed5e8ccd672fed5a5a1ed1b23276f0c67d24387321ad65d2"
- dependencies = [
-  "cranelift-srcgen",
- ]
- 
- [[package]]
- name = "cranelift-bforest"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a"
-+checksum = "dc448af2ea4634a6e0d19ff215c4bc0b8d3aec00de085666b1ae0ee83337de29"
- dependencies = [
-  "cranelift-entity",
-  "wasmtime-internal-core",
- ]
- 
- [[package]]
- name = "cranelift-bitset"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9787d9909b83e3285efd86d3bed3957ea93d8f5a6aedb0598fb474ea019ec187"
-+checksum = "78d480b52a97ad8f60578acb36a9dcefad5c4210bd333ab19ab7dbff7b6867d7"
- dependencies = [
-  "serde",
-  "serde_derive",
-@@ -1071,9 +1071,9 @@ dependencies = [
- 
- [[package]]
- name = "cranelift-codegen"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d88b15d1e66baf56ca818720083a0a2da977bd5f64753e230baf75b445e9198d"
-+checksum = "ca5b89a8078de3fa58ec882dd8d4551e814dcc51bc39fe591632a0cf094a3e45"
- dependencies = [
-  "bumpalo",
-  "cranelift-assembler-x64",
-@@ -1102,9 +1102,9 @@ dependencies = [
- 
- [[package]]
- name = "cranelift-codegen-meta"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f7d6ac2b767fac71add05f2f83d40529e41aa547c2e0d50b5baeaeb048cb5d71"
-+checksum = "fc0def693bc925b30d4348b910cf9ed2004f5dfa70247d5304097bcd92f39a7e"
- dependencies = [
-  "cranelift-assembler-x64-meta",
-  "cranelift-codegen-shared",
-@@ -1115,24 +1115,24 @@ dependencies = [
- 
- [[package]]
- name = "cranelift-codegen-shared"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6e240be46447cdb2fd4352df46285409e7dcf01d6275573d5d3d66f496d8beaa"
-+checksum = "bd40b8bc093a0e602e96007dfb922d667030a750244dbb090f9eb04016f5d476"
- 
- [[package]]
- name = "cranelift-control"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2a44569a8462b4e153652bc84c5431e38ad7a3294adf1ada4faebc10a371174"
-+checksum = "6f433530f5a1d466da7c142745460ca58730157b621d854e3b6e5362024b6961"
- dependencies = [
-  "arbitrary",
- ]
- 
- [[package]]
- name = "cranelift-entity"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d76fca35f3d807525c4fbd84907641d20a148f4b4b498b25716feb2500aa8088"
-+checksum = "8b55458bd6a0f6d43089074f08414fd4e95db6c972e649827d14f2f080fb4a0b"
- dependencies = [
-  "cranelift-bitset",
-  "serde",
-@@ -1142,9 +1142,9 @@ dependencies = [
- 
- [[package]]
- name = "cranelift-frontend"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "85008f31bc7451eff816da043172858760b028bcb395b821a435284b395a1882"
-+checksum = "95b138b51457996134cb62ec8c13dd678e65a8d9e5d6ab537002356deddf2c6d"
- dependencies = [
-  "cranelift-codegen",
-  "hashbrown 0.17.1",
-@@ -1155,15 +1155,15 @@ dependencies = [
- 
- [[package]]
- name = "cranelift-isle"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0b656e66f121bf33cc58adf734b681de36af65cb334cfec26fe2674d1e8f56cc"
-+checksum = "761b38e5b617b726eab7bd6227a284c001ace6c47f131acce135a3cf26810eac"
- 
- [[package]]
- name = "cranelift-native"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5f7365bbcb8a5bc1682cbc98d09405f6f4d3839ef9855201d65842baa2801574"
-+checksum = "e701ba99a01df8c36f594cd800487c508944f19607d20fd6f6c5049db6ca0e49"
- dependencies = [
-  "cranelift-codegen",
-  "libc",
-@@ -1172,9 +1172,9 @@ dependencies = [
- 
- [[package]]
- name = "cranelift-srcgen"
--version = "0.135.11"
-+version = "0.135.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f3bf17ca9970796968718fdfc1285ac5ac21e2973e69a494ffb3ddac92263016"
-+checksum = "8c69d2f8978c83c433dd156570a5511469bd0df0d70767fee51322c3a838c0b5"
- 
- [[package]]
- name = "crc"
-@@ -2980,9 +2980,9 @@ dependencies = [
- 
- [[package]]
- name = "h2"
-
+ Relay drivers bound the relay lane per peer. `start_relay_get`,
+ `start_relay_put`, `start_relay_put_streaming`, `start_relay_probe`,
+@@ -859,11 +861,14 @@ Pins (source-scrape, fail the build on regression):
+ A message for a waiting transaction reaches the waiter only if it comes from
+ a peer this node sent a request awaiting a reply for that transaction to
+ (`dispatch::waiter_for_message`, `EventListenerState::reply_sources`), and only
+-if it is a message of the transaction's own operation. One exception: a relay's
++if it is a message of the transaction's own operation (a GET, PUT or SUBSCRIBE
++driver would end its attempt on any other message). One exception: a relay's
+ CONNECT driver also takes a `ConnectFailed` from the peer that sent it the
+ request, as `WaiterReply::UpstreamConnectFailed`. Only that one may count
+ against an acceptor; the same message from a downstream hop is that hop's own
+-failure to re-route. The
++failure to re-route. A failed acceptor counts against the hop that answered with
++it (`RelayedAcceptors`), which need not be the hop the relay is on now; if it
++is, that hop is first asked to re-route, and is not charged if it does. The
+ peers are recorded in the `OutboundMessageWithTarget` arm, which every
+ outbound message passes, and kept per transaction rather than per waiter, so a
+ retry that reuses the transaction for another peer still accepts a late reply
 ```
 
----
-
-### Incident Patch 2: `cb84a491` (2027-01-01)
-**Commit Message**: fix(report): do not panic on multi-byte log lines (#7107)
-
-**File**: `crates/core/src/bin/commands/report.rs` (modified, +29/-1)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +2/-1)
 ```diff
-@@ -1925,7 +1925,7 @@ fn extract_timestamp(line: &str) -> Option<String> {
-     }
- 
-     // Check if it starts with a valid timestamp format
--    let potential = &remaining[..std::cmp::min(30, remaining.len())];
-+    let potential = &remaining[..remaining.floor_char_boundary(30)];
-     if potential.len() >= 19
-         && potential.chars().nth(4) == Some('-')
-         && potential.chars().nth(7) == Some('-')
-@@ -2832,6 +2832,34 @@ mod tests {
-         assert!(result.unwrap().ends_with('Z'));
-     }
- 
-+    #[test]
-+    fn test_extract_timestamp_multibyte_char_across_scan_limit() {
-+        // Each line has a multi-byte character spanning byte 30, where the scan stops.
-+        let no_timestamp = format!("{}\u{65e5} refused", "x".repeat(29));
-+        let short_timestamp = "2025-12-26T17:28:28Z \u{e9}\u{65e5}\u{672c}\u{8a9e}";
-+        for (line, expected) in [
-+            (no_timestamp.as_str(), None),
-+            (short_timestamp, Some("2025-12-26T17:28:28Z".to_string())),
-+        ] {
-+            assert!(!line.is_char_boundary(30), "{line:?}");
-+            assert_eq!(extract_timestamp(line), expected, "{line:?}");
-+        }
-+    }
-+
-+    #[test]
-+    fn test_read_log_file_keeps_localized_continuation_line() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let log_path = dir.path().join("freenet.log");
-+        let now = Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Micros, true);
-+        let localized = format!("{}\u{65e5}\u{672c}\u{8a9e}", "x".repeat(29));
-+        let log = format!("{now} ERROR freenet: failed\n{localized}");
-+        fs::write(&log_path, &log).unwrap();
-+
-+        let (content, _) = read_log_file(&log_path, &mut LogProblems::default());
-+
-+        assert_eq!(content, Some(log));
-+    }
-+
-     #[test]
-     fn test_parse_ws_port_from_config() {
-         // Test with ws-api-port
+@@ -569,7 +569,8 @@ pub(super) fn sweep_client_waiters(state: &mut EventListenerState, now: Instant)
+ /// was recorded for is not checked.
+ ///
+ /// Every driver waits on a transaction of its own operation, so only messages of
+-/// that operation are passed on.
++/// that operation are passed on. To a GET, PUT or SUBSCRIBE driver any other
++/// message is an answer that does not fit its request, which ends the attempt.
+ pub(super) fn waiter_for_message(
+     state: &EventListenerState,
+     msg: &NetMessage,
 ```
 
----
-
-### Incident Patch 3: `9531cb47` (2027-01-01)
-**Commit Message**: fix(update): report failed macOS app updates as failures (#7106)
-
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +33/-0)
+**File**: `crates/core/src/operations/connect.rs` (modified, +64/-29)
 ```diff
-@@ -4852,6 +4852,39 @@ echo "RC=$?"
-         }
+@@ -833,6 +833,12 @@ impl ConnectForwardEstimator {
+             .map(|p| p.clamp(0.0, 1.0))
      }
  
-+    /// A tray "Check for Updates" that failed must not show "Up to date": only
-+    /// the exit code that means it says so. Every tray handler gets its status
-+    /// from `nothing_installed_report`, so wrapper.rs names `UpToDate` once.
-+    #[cfg(unix)]
-+    #[test]
-+    fn a_failed_tray_update_is_not_shown_as_up_to_date() {
-+        use crate::commands::tray::WrapperStatus;
-+        use crate::commands::update::EXIT_CODE_ALREADY_UP_TO_DATE;
-+        use std::os::unix::process::ExitStatusExt;
-+        let exited = |code: i32| Ok(std::process::ExitStatus::from_raw(code << 8));
-+        for resting in [WrapperStatus::Running, WrapperStatus::Stopped] {
-+            let report =
-+                |result| super::wrapper::nothing_installed_report(&result, resting.clone());
-+            assert_eq!(
-+                report(exited(EXIT_CODE_ALREADY_UP_TO_DATE)),
-+                (WrapperStatus::UpToDate, "No update available".to_string())
-+            );
-+            for failed in [
-+                exited(1),
-+                Ok(std::process::ExitStatus::from_raw(9)),
-+                Err(std::io::Error::from(std::io::ErrorKind::NotFound)),
-+                Err(std::io::Error::from(std::io::ErrorKind::Interrupted)),
-+            ] {
-+                let (status, message) = report(failed);
-+                assert_eq!(status, resting, "{message}");
-+                assert!(message.starts_with("Update failed: "), "{message}");
-+            }
-+        }
-+        let wrapper = include_str!("service/wrapper.rs");
-+        assert_eq!(wrapper.matches("WrapperStatus::UpToDate").count(), 1);
-+        assert_eq!(wrapper.matches("nothing_installed_report(").count(), 4);
++    /// The outcomes in the window recorded for the peer at `addr`, oldest first.
++    #[cfg(test)]
++    fn results_for(&self, addr: SocketAddr) -> Vec<f64> {
++        self.estimator.results_for(addr)
 +    }
 +
-     /// #6667: the wrapper's probation gate. Graceful, already-running,
-     /// update-needed and port-conflict exits never take the probation path;
-     /// any other exit does only while an unexpired marker exists.
-```
-
-**File**: `crates/core/src/bin/commands/service/wrapper.rs` (modified, +40/-47)
-```diff
-@@ -2128,18 +2128,13 @@ fn run_wrapper_loop(
-                                     drop(child.wait());
-                                     return Ok(());
-                                 }
--                                Ok(_) => {
--                                    // Exit code 2 = already up to date, or other
--                                    // non-zero = update failed. Either way, no restart.
--                                    log_wrapper_event(log_dir, "No update available");
--                                    status_tx.send(WrapperStatus::UpToDate).ok();
--                                }
--                                Err(e) => {
--                                    log_wrapper_event(
--                                        log_dir,
--                                        &format!("Update check failed: {e}"),
-+                                not_installed => {
-+                                    let (status, message) = nothing_installed_report(
-+                                        &not_installed,
-+                                        WrapperStatus::Running,
-                                     );
--                                    status_tx.send(WrapperStatus::Running).ok();
-+                                    log_wrapper_event(log_dir, &message);
-+                                    status_tx.send(status).ok();
-                                 }
-                             }
-                         }
-@@ -2657,36 +2652,13 @@ fn run_wrapper_loop(
-                                         status_tx.send(WrapperStatus::UpdatedRestarting).ok();
-                                         return Ok(());
-                                     }
--                                    super::super::update::UpdateSubprocessOutcome::AlreadyUpToDate => {
--                                        log_wrapper_event(log_dir, "No update available");
--                                        status_tx.send(WrapperStatus::UpToDate).ok();
--                                    }
--                                    super::super::update::UpdateSubprocessOutcome::SpawnFailed => {
--                                        let msg = match &result {
--                                            Err(e) => {
--                                                format!("Update subprocess failed to spawn: {e}")
--                                            }
--                                            Ok(_) => {
--                                                // Unreachable: classify only returns
--                                                // SpawnFailed for Err results.
--                                                "Update subprocess failed to spawn".to_string()
--                                            }
--                                        };
--                                        log_wrapper_event(log_dir, &msg);
--                                        status_tx.send(WrapperStatus::Stopped).ok();
--                                    }
--                                    super::super::update::UpdateSubprocessOutcome::OtherFailure => {
--                                        let msg = if let Ok(s) = &result {
--                                            format!(
--                                                "Update check failed with exit code {:?}",
--                                                s.code()
--                                            )
--                                        } else {
--                                            // Stopped by a wrapper shutdown.
--                                            "Update check failed".to_string()
--                                        };
--                                        log_wrapper_event(log_dir, &msg);
--                                        status_tx.send(WrapperStatus::Stopped).ok();
-+                                    super::super::update::UpdateSubprocessOutcome::AlreadyUpToDate
-+                                    | super::super::update::UpdateSubprocessOutcome::SpawnFailed
-+                                    | super::super::update::UpdateSubprocessOutcome::OtherFailure => {
-+                                        let (status, message) =
-+                                            nothing_installed_report(&result, WrapperStatus::Stopped);
-+                                        log_wrapper_event(log_dir, &message);
-+                                        status_tx.send(status).ok();
-                                     }
-                                 }
-                             }
-@@ -3133,6 +3105,28 @@ pub(super) fn next_tray_action(
-     rx.try_recv().ok()
- }
- 
-+/// The status to show and the line to log after a tray "Check for Updates"
-+/// that installed nothing. Only a run that found nothing to install is "up to
-+/// date"; a failed one goes back to `resting`, the node's state before it.
-+#[cfg(any(target_os = "windows", target_os = "macos", test))]
-+pub(super) fn nothing_installed_report(
-+    resul
-```
-
-**File**: `crates/core/src/bin/commands/update.rs` (modified, +45/-13)
-```diff
-@@ -326,6 +326,19 @@ fn install_record(result: &Result<InstallOutcome>) -> InstallRecord {
-     }
- }
- 
-+/// What `freenet update` itself returns for the outcome of an install attempt,
-+/// and so its exit status. A skipped bundle update is an error: the run
-+/// wrapper reads exit 0 as "installed" ([`classify_update_subprocess`]), and
-+/// would report success, clear the update-failure count and restart.
-+fn install_exit(result: Result<InstallOutcome>) -> Result<()> {
-+    match result? {
-+        InstallOutcome::Installed => Ok(()),
-+        InstallOutcome::BundleSkipped { reason, .. } => {
-+            anyhow::bail!("the app bundle update was not installed: {reason}")
-+        }
-+    }
+     /// Return the sampled PAV curve, data range, event count, and peer adjustment count.
+     #[allow(clippy::type_complexity)]
+     pub(crate) fn snapshot(&self) -> (Vec<(f64, f64)>, (f64, f64), usize, usize) {
+@@ -1641,35 +1647,46 @@ impl<'a> RelayEnv<'a> {
+ ///
+ /// Only a report from the joiner's side uses an answer up
+ /// (`WaiterReply::UpstreamConnectFailed`), since that side made the punch.
++///
++/// Each answer is kept with the hop that supplied it, so that the report counts
++/// against that hop even if the relay has moved on to another one since.
+ #[derive(Debug, Default)]
+ pub(crate) struct RelayedAcceptors {
+-    addrs: Vec<SocketAddr>,
++    answers: Vec<RelayedAnswer>,
 +}
 +
- /// The meter an updater run's downloads charge to the node's daily byte
- /// budget, which staging shares (#5799), or `None` when that budget is
- /// already spent and the run is `limited`. Only a run the supervisor started
-@@ -493,17 +506,17 @@ fn is_release_verification_failure(err: &anyhow::Error) -> bool {
++/// One acceptor answer a relay passed upstream.
++#[derive(Debug, PartialEq)]
++pub(crate) struct RelayedAnswer {
++    acceptor: SocketAddr,
++    /// The hop the relay was forwarding to when the answer came. A reply does
++    /// not say which hop sent it, so a late one from an earlier hop is taken
++    /// for the current hop's. `None` if the relay had no hop then.
++    pub(crate) hop: Option<PeerKeyLocation>,
+ }
  
- /// Outcome of [`UpdateCommand::download_and_install`] that the caller needs to
- /// drive the per-target-version install-failure gate (#4073). A plain `Ok(())`
--/// is ambiguous on macOS: the bundle path returns `Ok(())` BOTH on a real
--/// install (handled by exiting the process) and on a DMG-swap *failure* that is
--/// deliberately swallowed to avoid corrupting the signed bundle. The caller must
--/// not treat the latter as a success (which would clear the gate and let a
--/// failing DMG retry forever), so we distinguish them explicitly.
-+/// would be ambiguous on macOS, where a failed DMG-swap ends the attempt early
-+/// instead of replacing the binary inside the signed bundle. The caller must
-+/// not treat that as a success: it would clear the gate, let a failing DMG
-+/// retry forever, and exit 0 as if the update were installed
-+/// ([`install_exit`]). So we distinguish them explicitly.
- #[derive(Debug, Clone, PartialEq, Eq)]
- enum InstallOutcome {
-     /// A new binary/bundle was actually installed: clear the install-failure gate.
-     Installed,
--    /// The macOS DMG-swap failed and was swallowed (return `Ok` to protect the
--    /// signed bundle) — NO update was installed. `verification_failure` is true
-+    /// The macOS DMG-swap failed and the signed bundle was left alone: NO
-+    /// update was installed. `verification_failure` is true
-     /// when the cause was a deterministic DMG checksum/signature failure (counts
-     /// toward the gate) and false for a transient failure (leaves the gate
-     /// unchanged so a flaky network does not gate a good release).
-@@ -884,7 +897,7 @@ impl UpdateCommand {
-         // install clears the counter (we have moved forward).
-         //
-         // On the macOS DMG-swap path `download_and_install` exits the process on
--        // success and never returns here; a swallowed bundle FAILURE returns
-+        // success and never returns here; a bundle FAILURE returns
-         // `BundleSkipped { verification_failure }`, which carries the same
-         // deterministic-vs-transient distinction.
-         let install_result = self
-@@ -912,7 +925,7 @@ impl UpdateCommand {
-             InstallRecord::CoolDown(error) => note_install_failure(latest_version, &error),
-             InstallRecord::Hold(error) => exit_for_spent_budget(latest_version, &error),
+ impl RelayedAcceptors {
+     /// More answers than any transaction's acceptor budget; a downstream peer
+     /// sending more cannot grow this.
+     const MAX: usize = 64;
+ 
+-    /// Record an acceptor answer relayed upstream.
+-    pub(crate) fn relayed(&mut self, acceptor: Option<SocketAddr>) {
+-        if let Some(addr) = acceptor {
+-            if self.addrs.len() < Self::MAX && !self.addrs.contains(&addr) {
+-                self.addrs.push(addr);
++    /// Record an acceptor answer from `hop` relayed upstream. An acceptor that
++    /// is already recorded stays with the hop that named it first.
++    pub(crate) fn relayed(&mut self, acceptor: Option<SocketAddr>, hop: Option<PeerKeyLocation>) {
++        if let Some(acceptor) = acceptor {
++            if self.answers.len() < Self::MAX
++                && !self.answers.iter().any(|a| a.acceptor == acceptor)
++            {
++                self.answers.push(RelayedAnswer { acceptor, hop });
+             }
          }
--        install_result.map(|_| ())
-+        install_exit(install_result)
      }
  
-     async fn download_and_install(
-@@ -1015,8 +1028,8 @@ impl UpdateCommand {
-                     // whether the cause was a deterministic DMG checksum,
-                     // signature, or binary version failure (counts toward the
-                     // gate, #4073) vs a transient one (leaves the gate
--                    // unchanged), even though we exit 0 to protect the signed
--                    // bundle.
-+                    // unchanged). Returning here is what protects the signed
-+                    // bundle; `install_exit` still makes the process fail.
-                     let verification_failure = is_release_verification_failure(&e);
-                     return Ok(InstallOutcome::BundleSkipped {
-                         verification_failure,
-@@ -5977,7 +5990,7 @@ done
-             .split_once(".download_and_install(&latest, current_version, &meter)")
-             .expect("download_and_install call site not found");
-         let (matchbody, _) = run_async
--            .split_once("install_result.map(|_| ())")
-+            .split_once("install_exit(install_result)")
-             .expect("end of install-result match not found");
+-    /// Whether a report of `failed` is backed by a relayed answer, consuming
+-    /// that answer so it backs no other report.
+-    pub(crate) fn take_backing(&mut self, failed: SocketAddr) -> bool {
+-        match self.addrs.iter().position(|a| *a == failed) {
+-            Some(i) => {
+-                self.addrs.swap_remove(i);
+-                true
+-            }
+-            None => false,
+-        }
++    /// The relayed answer that backs a report of `failed`, if there is one. It
++    /// is removed, so it backs no other report.
++    pub(crate) fn take_backing(&mut self, failed: SocketAddr) -> Option<RelayedAnswer> {
++        let i = self.answers.iter().position(|a| a.acceptor == failed)?;
++        Some(self.answers.swap_remove(i))
+     }
+ }
  
-         // Which outcome is which is decided by `install_record`, tested by
-@@ -6623,6 +6636,24 @@ done
-         assert!(holds_on_skip(false));
+@@ -5706,19 +5723,37 @@ mod tests {
+         let b: SocketAddr = "198.51.100.31:5000".parse().unwrap();
+         let never: SocketAddr = "198.51.100.32:5000".parse().unwrap();
+         let mut relayed = RelayedAcceptors::default();
+-        assert!(!relayed.take_backing(a), "nothing relayed yet");
+-        relayed.relayed(Some(a));
+-        relayed.relayed(Some(a));
+-        relayed.relayed(None);
+-        relayed.relayed(Some(b));
+-        assert!(!relayed.take_backing(never));
+-        assert!(relayed.take_backing(a));
+-        assert!(
+-            !relayed.take_backing(a),
++        assert_eq!(relayed.take_backing(a), None, "nothing relayed yet");
++        relayed.relayed(Some(a), None);
++        relayed.relayed(Some(a), None);
++        relayed.relayed(None, None);
++        relayed.relayed(Some(b), None);
++        assert_eq!(relayed.take_backing(never), None);
++        assert!(relayed.take_backing(a).is_some());
++        assert_eq!(
++            relayed.take_backing(a),
++            None,
+             "one answer must not back a second (echoed) report"
+         );
+-        assert!(relayed.take_backing(b));
+-        assert!(!relayed.take_backing(b));
++        assert!(relayed.take_backing(b).is_some());
++        assert_eq!(relayed.take_backing(b), None);
++    }
++
++    /// An answer is returned with the hop that supplied it: the first one to name
++    /// the acceptor, until a report has used that answer up.
++    #[test]
++    fn relayed_acceptors_keep_the_hop_that_answered_first() {
++        let a: SocketAddr = "198.51.100.30:5000".parse().unwrap();
++        let b: SocketAddr = "198.51.100.31:5000".parse().unwrap();
++        let (first, second) = (make_peer(5101), make_peer(5102));
++        let mut relayed = RelayedAcceptors::default();
++        relayed.relayed(Some(a), Some(first.clone()
+```
+
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +162/-22)
+```diff
+@@ -1989,9 +1989,9 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+     // Acceptor answers this driver relayed upstream for the transaction; each
+     // backs one failed-acceptor report naming that acceptor.
+     let mut relayed_acceptors = super::RelayedAcceptors::default();
+-    // The failed acceptor this driver last passed down to `forwarded_to` for
+-    // re-routing. A report naming it from that hop is its answer that it could
+-    // not re-route.
++    // The failed acceptor this driver last passed down for re-routing to
++    // `forwarded_to`, the hop that had answered with it. A report naming it from
++    // that hop is its answer that it could not re-route.
+     let mut reroute_asked: Option<SocketAddr> = None;
+ 
+     let initial_pre_budget = (state.request.ttl, state.request.uphill_budget);
+@@ -2195,6 +2195,10 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+ 
+     // Drain re-entry replies (and any synthetic retry from an unsent or
+     // disconnected forward) until terminal-or-TTL.
++    //
++    // The transaction's age alone does not bound this driver: it is read from
++    // the id, which the peer that made the transaction stamped with its own
++    // clock. The driver therefore also counts the time it has run itself.
+     loop {
+         if should_exit_for_ttl(&incoming_tx) || started.elapsed() >= crate::config::OPERATION_TTL {
+             tracing::debug!(
+@@ -2317,7 +2321,7 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 )
+                 .await?;
+                 state.response_forwarded = true;
+-                relayed_acceptors.relayed(relayed_acceptor);
++                relayed_acceptors.relayed(relayed_acceptor, state.forwarded_to.clone());
+                 pre_forward_budget = None;
+                 active_connect_failed = None;
+                 // Stay in the loop so a subsequent `ConnectFailed` can
+@@ -2519,10 +2523,16 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 //       accept locally, or propagate ConnectFailed upstream).
+                 let now = Instant::now();
+                 active_connect_failed = Some(failed_acceptor_addr);
+-                // Whether the joiner's side reports an acceptor whose answer
+-                // this driver relayed. Any other report re-routes and scores at
+-                // most the hop itself.
+-                let backed = from_upstream && relayed_acceptors.take_backing(failed_acceptor_addr);
++                // The answer behind a report from the joiner's side of an
++                // acceptor whose answer this driver relayed. Any other report
++                // re-routes and scores at most the hop itself.
++                let backing = from_upstream
++                    .then(|| relayed_acceptors.take_backing(failed_acceptor_addr))
++                    .flatten();
++                let backed = backing.is_some();
++                let answered_by = backing.and_then(|answer| answer.hop);
++                let current_hop_answered =
++                    answered_by.is_some() && answered_by == state.forwarded_to;
+                 let hop_gave_up = !from_upstream
+                     && !is_synthetic_retry
+                     && reroute_asked == Some(failed_acceptor_addr);
+@@ -2533,6 +2543,16 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                         now,
+                     );
+                 }
++                // A hop the relay has moved on from will not be asked to
++                // re-route, so its failed acceptor counts against it now. The
++                // current hop is charged below, unless it re-routes.
++                if let Some(earlier_hop) = answered_by.filter(|_| !current_hop_answered) {
++                    op_manager.connect_forward_estimator.write().record(
++                        &earlier_hop,
++                        desired_location,
++                        false,
++                    );
++                }
+                 if from_upstream
+                     && !downstream_receiver
+                         .as_ref()
+@@ -2559,7 +2579,8 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                                 )
+                                 .await?;
+                                 state.response_forwarded = false;
+-                                reroute_asked = backed.then_some(failed_acceptor_addr);
++                                reroute_asked =
++                                    current_hop_answered.then_some(failed_acceptor_addr);
+                                 pre_forward_budget = None;
+                                 continue;
+                             }
+@@ -2579,10 +2600,10 @@ async fn drive_relay_connect_with_env<'a, C: super::RelayContext + 'a>(
+                 } else {
+                     pre_forward_budget = None;
+                 }
+-                // The hop is charged
+```
+
+**File**: `crates/core/src/operations/relay_admission.rs` (modified, +4/-0)
+```diff
+@@ -58,6 +58,10 @@ pub(crate) const NODE_WIDE_CAP: usize = 4096;
+ /// (a gateway forwards all its joiners under one address). It is higher than
+ /// [`PER_SOURCE_CAP`] because these drivers do not use the contract handler;
+ /// at least four sources still share [`NODE_WIDE_CAP`].
++///
++/// In the first 28 hours of 1.0.3, the busiest node in telemetry relayed about
++/// 970 joins a minute from all its sources together (its highest half-hour
++/// average), and no join was seen refused.
+ pub(crate) const CONNECT_PER_SOURCE_CAP: usize = NODE_WIDE_CAP / 4;
+ 
+ // One source cannot fill the contract handler's relay lane on its own.
+```
+
+**File**: `crates/core/src/router/isotonic_estimator.rs` (modified, +10/-0)
+```diff
+@@ -667,6 +667,16 @@ impl IsotonicEstimator {
+         self.refit_if_stale();
      }
  
-+    /// A macOS app update that installed nothing must fail `freenet update`.
-+    /// Exit 0 means "installed" to the run wrapper, which then reported
-+    /// success, cleared the update-failure count and restarted the old versi
++    /// The results in the window recorded for the peer at `addr`, oldest first.
++    #[cfg(test)]
++    pub(crate) fn results_for(&self, addr: std::net::SocketAddr) -> Vec<f64> {
++        self.raw_events
++            .iter()
++            .filter(|event| event.peer.socket_addr() == Some(addr))
++            .map(|event| event.result)
++            .collect()
++    }
++
+     /// The incremental half of [`Self::add_event`]: extend the window by one
+     /// event, rebuild the global fit over it, and update this peer's EWMA,
+     /// WITHOUT considering a scheduled refit. The one refit it does make is
+```
+
+---
+
+### Incident Patch 2: `057dc9c7` (2027-01-02)
+**Commit Message**: fix: replace a stored contract code file that has wrong bytes (#7137)
+
+**File**: `crates/core/src/contract/executor/runtime.rs` (modified, +18/-10)
+```diff
+@@ -3337,25 +3337,30 @@ mod update_by_instance_id_tests {
+         );
+     }
+ 
+-    /// A held contract whose code was cut short on disk gets its code back from
++    /// A held contract whose code was damaged on disk gets its code back from
+     /// a PUT of the state it already has, even one the merge refuses (here the
+     /// synthetic code cannot run). That must work in the order a GET does it:
+     /// it finds the code missing, fetches it, caches it in memory
+     /// (`cache_recent_code`), asks again whether the code is held, and sends
+     /// the PUT only if it is not. It must also work when the PUT comes first and
+     /// finds the damaged blob itself.
+     #[tokio::test]
+-    async fn a_put_of_the_held_state_replaces_a_truncated_code_blob() {
+-        // Empty, cut short in its 40-byte header (neither loads), and after it.
+-        for kept in [0, 20, 45] {
+-            for after_get in [true, false] {
+-                replace_truncated_blob(kept, after_get).await;
++    async fn a_put_of_the_held_state_replaces_a_damaged_code_blob() {
++        for after_get in [true, false] {
++            // Empty, cut short in its 40-byte header (neither loads), and after it.
++            for kept in [0, 20, 45] {
++                replace_damaged_blob(&format!("kept = {kept}"), after_get, |blob| {
++                    blob.truncate(kept)
++                })
++                .await;
+             }
++            // The right length, but wrong bytes.
++            replace_damaged_blob("zeroed", after_get, |blob| blob.fill(0)).await;
+         }
+     }
+ 
+-    async fn replace_truncated_blob(kept: usize, after_get: bool) {
+-        let name = "repair-truncated-blob";
++    async fn replace_damaged_blob(damage: &str, after_get: bool, apply: impl Fn(&mut Vec<u8>)) {
++        let name = "repair-damaged-blob";
+         let temp_dir = crate::util::tests::get_temp_dir();
+         let db = Storage::new(temp_dir.path())
+             .await
+@@ -3373,7 +3378,10 @@ mod update_by_instance_id_tests {
+             .join(key.code_hash().encode())
+             .with_extension("wasm");
+         let whole = std::fs::read(&blob).expect("the seeded blob");
+-        std::fs::write(&blob, &whole[..kept]).expect("truncate the blob");
++        let mut damaged = whole.clone();
++        apply(&mut damaged);
++        assert_ne!(damaged, whole);
++        std::fs::write(&blob, &damaged).expect("damage the blob");
+ 
+         let shared = SharedStores::new(10_000);
+         let mut executor = build_executor_on(&temp_dir, db, name, &shared).await;
+@@ -3411,7 +3419,7 @@ mod update_by_instance_id_tests {
+         assert_eq!(
+             std::fs::read(&blob).expect("the repaired blob"),
+             whole,
+-            "kept = {kept}, after_get = {after_get}"
++            "{damage}, after_get = {after_get}"
+         );
+         let (_, code) = executor
+             .fetch_contract(key, true)
+```
+
+**File**: `crates/core/src/wasm_runtime/contract_store.rs` (modified, +148/-11)
+```diff
+@@ -206,14 +206,74 @@ impl ContractStore {
+         }
+     }
+ 
+-    /// Whether the blob at `path` is as long as a complete blob of `code`. A
+-    /// write that a crash or a full disk cut short leaves a shorter one. (A
+-    /// blob of the right length can still hold wrong bytes: loading it checks
+-    /// the hash.)
++    /// Whether the blob at `path` has a readable version and is as long as a
++    /// complete blob of `code`. A write that a crash or a full disk cut short
++    /// leaves a shorter one.
++    ///
++    /// This does not read the code itself, which would cost what the cache
++    /// saves. Wrong code bytes are found by the first lookup that loads the
++    /// blob, which empties it ([`Self::empty_damaged_blob`]), so that it fails
++    /// this check from then on.
+     fn blob_is_whole(path: &std::path::Path, code: &ContractCode<'_>) -> bool {
+-        // `to_bytes_versioned` puts an 8-byte version and the code hash first.
++        // `to_bytes_versioned` puts the version and the code hash first. The
++        // only version so far is written as zero.
++        const VERSION: [u8; 8] = [0; 8];
+         const HEADER_LEN: u64 = 8 + 32;
+-        std::fs::metadata(path).is_ok_and(|m| m.len() == HEADER_LEN + code.data().len() as u64)
++        let read_start = || -> std::io::Result<(u64, [u8; 8])> {
++            let mut file = std::fs::File::open(path)?;
++            let mut version = [0xFF; 8];
++            std::io::Read::read_exact(&mut file, &mut version)?;
++            Ok((file.metadata()?.len(), version))
++        };
++        read_start().is_ok_and(|(len, version)| {
++            version == VERSION && len == HEADER_LEN + code.data().len() as u64
++        })
++    }
++
++    /// Empty the blob at `path` if the code in it does not hash to `code_hash`.
++    ///
++    /// The next GET caches the code it fetched before it asks whether this node
++    /// holds the code, and [`Self::blob_is_whole`] would accept the damaged
++    /// blob. Emptied, it is treated like one that a crash cut short, and
++    /// storing the code replaces it.
++    ///
++    /// This needs no `contract_blob_lock`, which not every caller can reach.
++    /// `store_contract` never writes into an existing blob but renames a new
++    /// file over it, so the file opened here is either the damaged one, even if
++    /// it is replaced meanwhile, or the new one, whose hash is right. Deleting
++    /// by path could delete the replacement.
++    ///
++    /// A blob whose version is unknown is not emptied, because a later release
++    /// may have written it. `blob_is_whole` refuses it, so storing the code
++    /// still replaces it.
++    fn empty_damaged_blob(path: &std::path::Path, code_hash: &CodeHash) {
++        let empty = || -> std::io::Result<()> {
++            let mut file = std::fs::OpenOptions::new()
++                .read(true)
++                .write(true)
++                .open(path)?;
++            let mut bytes = Vec::new();
++            std::io::Read::read_to_end(&mut file, &mut bytes)?;
++            if bytes.is_empty() {
++                // Another lookup emptied it first.
++                return Ok(());
++            }
++            let (code, _ver) = ContractCode::load_versioned_from_bytes(bytes)?;
++            if code.hash() != code_hash {
++                file.set_len(0)?;
++            }
++            Ok(())
++        };
++        // A blob that is gone was removed meanwhile, which is as good.
++        if let Err(error) = empty()
++            && error.kind() != std::io::ErrorKind::NotFound
++        {
++            tracing::warn!(
++                path = %path.display(),
++                %error,
++                "Could not empty a damaged contract .wasm blob"
++            );
++        }
+     }
+ 
+     /// Install the test-only post-blob-write hook (issue #4216 regression test).
+@@ -288,7 +348,8 @@ impl ContractStore {
+         // Loading hashes the bytes but does not compare the result with
+         // anything, so a damaged blob loads without error. Caching it would
+         // hand the damaged bytes to every executor. `None` sends a GET to the
+-        // network, and storing the code it brings back replaces the blob.
++        // network, and storing the code it brings back replaces the blob, which
++        // is emptied here because that code is cached before it is stored.
+         if code.hash() != &code_hash {
+             tracing::warn!(
+                 contract = %key,
+@@ -297,6 +358,7 @@ impl ContractStore {
+                 path = %key_path.display(),
+                 "Contract .wasm blob on disk is damaged; not serving it"
+             );
++            Self::empty_damaged_blob(&key_path, &code_hash);
+             return None;
+         }
+         let params = params.clone().into_owned();
+@@ -313,8 +375,9 @@ impl ContractStore {
+     ///
+     /// Verifies `CodeHash::from_code(code.data()) == *code_hash` before
+     /// returning or caching. If an on-disk `.wasm` blob is corrupted, logs a
+-    /// warning, invalidates the cac
+```
+
+---
+
+### Incident Patch 3: `855757c8` (2027-01-02)
+**Commit Message**: fix(broadcast): keep the idle upload share open during its own sends (#7141)
+
+**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (modified, +493/-34)
+```diff
+@@ -38,10 +38,11 @@
+ //!   never touches the main bucket, so large legs are paced exactly as before.
+ //!   Without it, a tombstone queued behind one 5 MB leg on a 100 KB/s relay
+ //!   waited out the whole debt, about 20 minutes.
+-//! - Idle share (#6854): while no other queued leg may be sent and the node has
+-//!   recently sent less than half its upload cap, ONE leg at a time of a
+-//!   contract in debt may still go, against a single node-wide allowance that
+-//!   refills at [`IDLE_UPLINK_SHARE`] of the cap. Contracts share it equally by
++//! - Idle share (#6854): while no other queued leg may be sent and the node's
++//!   other traffic has recently used less than half its upload cap, ONE leg at
++//!   a time of a contract in debt may still go, against a single node-wide
++//!   allowance that refills at [`IDLE_UPLINK_SHARE`] of the cap. Legs sent this
++//!   way are not part of that other traffic. Contracts share it equally by
+ //!   bytes: the turn goes to the one that has used the fewest. Without the
+ //!   share a relay with an idle uplink sat on a 5 MB leg for about 20 minutes.
+ //!   The allowance is shared, so creating contracts does not enlarge it. A leg
+@@ -207,9 +208,9 @@ pub(crate) const SMALL_LEG_BURST_BYTES: f64 = 64.0 * 1024.0;
+ pub(crate) const SMALL_LEG_RATE_BYTES_PER_SEC: f64 = 512.0;
+ 
+ /// Share of the node's upload cap at which the idle share (#6854) refills, and
+-/// the recent sending rate, as a share of the cap, below which the uplink
+-/// counts as idle. One number for both, so the idle share plus the traffic it
+-/// yields to fit in the cap.
++/// the recent rate of all other sending, as a share of the cap, below which the
++/// uplink counts as idle. One number for both, so the idle share plus the
++/// traffic it yields to fit in the cap.
+ ///
+ /// This is what contracts already over their own budget can add, all together,
+ /// by updating without pause: about 43 GB a day on a default 1 MB/s peer. The
+@@ -245,11 +246,17 @@ const UNCAPPED_IDLE_BASIS_BYTES_PER_SEC: usize = crate::config::DEFAULT_PEER_TOT
+ /// the uplink is idle.
+ const UPLINK_WINDOW: Duration = Duration::from_secs(2);
+ 
+-/// A measurement that began longer ago than this is discarded: averaged over a
+-/// long gap, a burst that is still running would look idle. Longer than
+-/// [`MAX_WAKE_POLL_INTERVAL`], so a waiting lane's own polling completes one.
++/// A measurement that began longer ago than this is not averaged: over a long
++/// gap, a burst that is still running would look idle. It counts as idle only
++/// if the whole gap's bytes, sent within one [`UPLINK_WINDOW`], would. Longer
++/// than [`MAX_WAKE_POLL_INTERVAL`], so a waiting lane's own polling completes
++/// a measurement in time, except while an idle leg is being sent.
+ const UPLINK_WINDOW_MAX: Duration = Duration::from_secs(10);
+ 
++/// What a leg takes on the wire for packet headers, as a share of the bytes it
++/// is charged. Measured at 3.3% for 48 KB legs on an isolated test network.
++const PACKET_OVERHEAD_SHARE: f64 = 0.05;
++
+ /// Cap on the sleep duration returned to `drain_lane` for a paced contract.
+ /// Ensures that raising or clearing the node's live upload cap in the
+ /// dashboard takes effect within a few seconds without cross-module notify
+@@ -523,9 +530,14 @@ struct IdleShare {
+     last_refill: Instant,
+     /// An [`IdleSlot`] is held.
+     in_flight: bool,
+-    /// Start of the current sending-rate measurement and the bytes sent by
++    /// Start of the current measurement of other traffic and the bytes sent by
+     /// then.
+     window: Option<(Instant, u64)>,
++    /// What legs of this share charged since then, with
++    /// [`PACKET_OVERHEAD_SHARE`] added, apart from streams.
++    own_bytes: u64,
++    /// The same for the leg that holds the slot.
++    leg_bytes: u64,
+     /// Result of the measurement before the current one.
+     quiet: bool,
+ }
+@@ -549,43 +561,91 @@ impl IdleShare {
+         self.tokens = (self.tokens + elapsed * rate_bps).min(0.0);
+         self.last_refill = self.last_refill.max(now);
+         if self.in_flight {
++            // The end of the leg wakes the lanes, which then ask again.
+             return IdleCheck::NotYet { wake_in: None };
+         }
++        // Also while a leg is being repaid, which can take minutes, so that
++        // the answer is ready and recent when it has been.
++        let busy_for = self.uplink_busy_for(now, rate_bps);
+         if self.tokens < 0.0 {
+             return IdleCheck::NotYet {
+                 wake_in: Some(clamped_wait(-self.tokens, rate_bps)),
+             };
+         }
+-        match self.uplink_busy_for(now, rate_bps) {
++        match busy_for {
+             Some(wait) => IdleCheck::NotYet {
+                 wake_in: Some(wait.max(MIN_NONZERO_WAIT)),
+             },
+             None => IdleCheck::Open,
+         }
+     }
+ 
+-    /// `None` if the node sent less than `limit_bps` over the last measurement
+-    /// window, else how long until the next answer. Measured 
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +91/-7)
+```diff
+@@ -148,9 +148,12 @@ async fn await_stream_completion<T>(
+ /// done. Only the lane's concurrency slot comes back early.
+ pub(super) async fn await_stream_completion_releasing_permit<T>(
+     mut completion_rx: tokio::sync::oneshot::Receiver<T>,
+-    lane_permit: Option<SendLanePermit>,
++    mut lane_permit: Option<SendLanePermit>,
+     timeout: Duration,
+ ) -> Result<Result<T, tokio::sync::oneshot::error::RecvError>, tokio::time::error::Elapsed> {
++    if let Some(slot) = lane_permit.as_mut().and_then(|p| p.idle_slot.as_mut()) {
++        slot.stream_started();
++    }
+     let hold = STREAM_PERMIT_HOLD.min(timeout);
+     if let Ok(done) = tokio::time::timeout(hold, &mut completion_rx).await {
+         return Ok(done);
+@@ -4264,7 +4267,8 @@ mod queue {
+                                     let mut left = entry.state_size;
+                                     while left > 0 {
+                                         let step = left.min(RELAY_CAP / 10);
+-                                        sent.fetch_add(step as u64, Ordering::Relaxed);
++                                        // With 5% for packet headers.
++                                        sent.fetch_add(step as u64 * 21 / 20, Ordering::Relaxed);
+                                         left -= step;
+                                         tokio::time::sleep(Duration::from_millis(100)).await;
+                                     }
+@@ -4438,6 +4442,41 @@ mod queue {
+             rig.stop().await;
+         }
+ 
++        /// A round of updates to many peers goes out at the full rate of the
++        /// idle share, without a stop each time the round's own bytes fill a
++        /// measurement. The next round, after a quiet pause, starts at once.
++        /// FALSIFY: in `uplink_busy_for`, do not subtract `own_bytes`, or call every window
++        /// older than `UPLINK_WINDOW_MAX` busy.
++        #[tokio::test(start_paused = true)]
++        #[serial_test::serial(broadcast_queue_depth_gauge)]
++        async fn a_round_of_idle_legs_goes_out_without_a_stop() {
++            const LEGS: u16 = 60;
++            const LEG: usize = 10_000;
++            let mut rig = IdleRig::new();
++            let room = contract(0xCC);
++            rig.sink_into_debt(&room);
++            // 60 legs of 10 KB at 50 KB/s; the very first measurement is extra.
++            for (round, allowed) in [(0, 15), (1, 13)] {
++                let begun = tokio::time::Instant::now();
++                for port in 1..=LEGS {
++                    rig.enqueue_in(QueuedPayloadClass::Small, room, port, LEG)
++                        .await;
++                }
++                for _ in 0..LEGS {
++                    rig.next_start(Duration::from_secs(60))
++                        .await
++                        .expect("an idle uplink must carry the next leg");
++                }
++                let took = begun.elapsed();
++                assert!(
++                    took <= Duration::from_secs(allowed),
++                    "round {round} took {took:?}"
++                );
++                tokio::time::sleep(Duration::from_secs(20)).await;
++            }
++            rig.stop().await;
++        }
++
+         /// A busy chat room's leg and a large website's leg.
+         const ROOM_LEG: usize = 52_000;
+         const SITE_LEG: usize = 600_000;
+@@ -4619,15 +4658,60 @@ mod queue {
+             assert_eq!(budget.idle_check(), IdleCheck::NotYet { wake_in: None });
+             tokio::time::sleep(Duration::from_secs(2)).await;
+             assert!(!send.is_finished(), "the send itself is still waiting");
+-            assert!(matches!(
+-                budget.idle_check(),
+-                IdleCheck::NotYet { wake_in: Some(_) }
+-            ));
+-            tokio::time::sleep(Duration::from_secs(2)).await;
+             assert_eq!(budget.idle_check(), IdleCheck::Open);
+             send.abort();
+         }
+ 
++        /// A stream tells its idle slot when it starts, so one that fails at
++        /// once leaves nothing behind that could hide other traffic.
++        /// FALSIFY: in `await_stream_completion_releasing_permit`, do not call
++        /// `stream_started`.
++        #[tokio::test(start_paused = true)]
++        async fn a_failed_stream_does_not_hide_traffic_from_the_idle_share() {
++            let sent = Arc::new(std::sync::atomic::AtomicU64::new(0));
++            let counter = Arc::clone(&sent);
++            let budget = Arc::new(
++                BroadcastBudget::new(Arc::new(crate::util::time_source::InstantTimeSrc::new()))
++                    .with_idle_share(move || counter.load(Ordering::Relaxed)),
++            );
++            let key = contract(0xC7);
++            let (notify, pool) = (Arc::new(Notify::new()), Arc::new(Semaphore::new(2)));
++            match budget.try_acquire(key.id(), 1, &notify, &notify) {
++                BudgetDecision::Ready(claim) => claim.commit_wire_bytes(100 * 1024 * 1024),
++                BudgetDecision::Deferred { .. } | BudgetDecision::InFlightSerialized => {
++ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7119** (2027-01-01): fix(connect): stop gateways taking in joiners they did not choose (@sanity)
-- **PR #7118** (2027-01-01): ci: watch advisories for every dependency and document triage (@sanity)
-- **PR #7117** (2027-01-01): fix(broadcast): share the idle upload allowance by bytes, not by turns (@sanity)
-- **PR #7116** (2027-01-01): build: update serde_json, wasmtime, zstd and related locks (@sanity)
-- **PR #7115** (2027-01-01): ci: let the runner on nova take only the nightly netcheck (@sanity)
-- **PR #7114** (2027-01-01): fix: keep overlapping updates from breaking the installed service (@sanity)
+- **PR #7141** (2027-01-02): fix(broadcast): keep the idle upload share open during its own sends (@sanity)
+- **PR #7139** (2027-01-02): fix(transport): deliver the message that completes a handshake (@sanity)
+- **PR #7138** (2027-01-02): fix(connect): score the hop that supplied a failed acceptor (@sanity)
+- **PR #7137** (2027-01-02): fix: replace a stored contract code file that has wrong bytes (@sanity)
+- **PR #7136** (2027-01-02): fix(contract): shed queued background work only when it helps (@sanity)
+- **PR #7135** (2027-01-02): fix: keep the exit code when stderr cannot be written (@sanity)
 
 ---
 
@@ -2220,76 +2458,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: update serde_json, wasmtime, zstd and related locks
+## X. connect): score the hop that supplied a failed acceptor
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5836519d`: build: update serde_json, wasmtime, zstd and related locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `500cf684`: connect): score the hop that supplied a failed acceptor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.135.12"
-checksum = "3e47c69ebe7c131d863ea4c02108172896eda698e6c6860209d87bf99a2ab9b6"
-version = "0.135.12"
-checksum = "4454f050afe9e7ffed5e8ccd672fed5a5a1ed1b23276f0c67d24387321ad65d2"
-version = "0.135.12"
-checksum = "dc448af2ea4634a6e0d19ff215c4bc0b8d3aec00de085666b1ae0ee83337de29"
-version = "0.135.12"
-checksum = "78d480b52a97ad8f60578acb36a9dcefad5c4210bd333ab19ab7dbff7b6867d7"
-version = "0.135.12"
-checksum = "ca5b89a8078de3fa58ec882dd8d4551e814dcc51bc39fe591632a0cf094a3e45"
-version = "0.135.12"
-checksum = "fc0def693bc925b30d4348b910cf9ed2004f5dfa70247d5304097bcd92f39a7e"
-version = "0.135.12"
-checksum = "bd40b8bc093a0e602e96007dfb922d667030a750244dbb090f9eb04016f5d476"
-version = "0.135.12"
-checksum = "6f433530f5a1d466da7c142745460ca58730157b621d854e3b6e5362024b6961"
-version = "0.135.12"
-checksum = "8b55458bd6a0f6d43089074f08414fd4e95db6c972e649827d14f2f080fb4a0b"
-version = "0.135.12"
-checksum = "95b138b51457996134cb62ec8c13dd678e65a8d9e5d6ab537002356deddf2c6d"
-version = "0.135.12"
-checksum = "761b38e5b617b726eab7bd6227a284c001ace6c47f131acce135a3cf26810eac"
-version = "0.135.12"
-checksum = "e701ba99a01df8c36f594cd800487c508944f19607d20fd6f6c5049db6ca0e49"
-version = "0
+times out or when it has run for `OPERATION_TTL`, whichever is first. Keep both:
+a transaction's age is read from its id, which the peer that made it stamped
+with its own clock, so it does not bound how long this node's driver runs.
+if it is a message of the transaction's own operation (a GET, PUT or SUBSCRIBE
+driver would end its attempt on any other message). One exception: a relay's
+failure to re-route. A failed acceptor counts against the hop that answered with
+it (`RelayedAcceptors`), which need not be the hop the relay is on now; if it
+is, that hop is first asked to re-route, and is not charged if it does. The
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.135.11"
-checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
-version = "0.135.11"
-checksum = "7b69c441ed6d52e123f6ecb3d0347c6fdf290333f82ee55d153419f250e99f94"
-version = "0.135.11"
-checksum = "623f68af32e80294d3b979a94c06d56124891cb6d1fe9a125535cdc5d618505a"
-version = "0.135.11"
-checksum = "9787d9909b83e3285efd86d3bed3957ea93d8f5a6aedb0598fb474ea019ec187"
-version = "0.135.11"
-checksum = "d88b15d1e66baf56ca818720083a0a2da977bd5f64753e230baf75b445e9198d"
-version = "0.135.11"
-checksum = "f7d6ac2b767fac71add05f2f83d40529e41aa547c2e0d50b5baeaeb048cb5d71"
-version = "0.135.11"
-checksum = "6e240be46447cdb2fd4352df46285409e7dcf01d6275573d5d3d66f496d8beaa"
-version = "0.135.11"
-checksum = "d2a44569a8462b4e153652bc84c5431e38ad7a3294adf1ada4faebc10a371174"
-version = "0.135.11"
-checksum = "d76fca35f3d807525c4fbd84907641d20a148f4b4b498b25716feb2500aa8088"
-version = "0.135.11"
-checksum = "85008f31bc7451eff816da043172858760b028bcb395b821a435284b395a1882"
-version = "0.135.11"
-checksum = "0b656e66f121bf33cc58adf734b681de36af65cb334cfec26fe2674d1e8f56cc"
-version = "0.135.11"
-checksum = "5f7365bbcb8a5bc1682cbc98d09405f6f4d3839ef9855201d65842baa2801574"
-version = "0
+times out or when it has run for `OPERATION_TTL`, whichever is first.
+if it is a message of the transaction's own operation. One exception: a relay's
+failure to re-route. The
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5836519d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `500cf684` are properly handled with clean fallback behavior.
