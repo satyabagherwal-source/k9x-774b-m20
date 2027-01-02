@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T04:37:49.996Z",
+  "last_updated": "2027-01-02T04:56:05.570Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44117,
+  "total_items": 44122,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "95355fe2dcca25a3479c44b7c2b4ecee970e1de5ca41820c1c7d26ab189e2a2d",
+      "content_hash": "9da17b36459f576d35dd28afcde0d1fd3d8457e6811d2f560ce187c205a4f3fd",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T04:37:49.544Z"
+      "persisted_at": "2027-01-02T04:56:05.178Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0058513ab82d89b409a60724ddf1cd47f5ecdad85298eef7396b97f99bb6daf4",
+      "content_hash": "3a037dff8f182239cf0c85e2324397e0f6e04c9b45155bcb5fe0c79925c93aaf",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T04:37:49.996Z"
+      "persisted_at": "2027-01-02T04:56:05.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -237023,8 +237023,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "6c2346c5",
-      "content_hash": "5ea9bfed304f36a597217425ebadcb83fc10a25e1433b713907e71b5987bdf4b",
+      "source_version": "39dda39f",
+      "content_hash": "5ef07ba1b63ba647bdabfd1324a758b5115915ef1c00c68bc2e2f737bbd8085c",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -237247,6 +237247,11 @@
           "number": 16824,
           "title": "Type string_agg as nullable with a FILTER or an empty frame",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17068,
+          "title": "say why a region can't be enabled, and track the enable region flow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237254,7 +237259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T18:25:34.470Z",
+      "verified_at": "2027-01-02T04:55:52.170Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237308,10 +237313,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "6c2346c5",
-      "content_hash": "46b7fd3445b7a891cc2648c527ce7278c703c87b838b2a453c940567de8f8a76",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-31T18:25:36.335Z"
+      "source_version": "39dda39f",
+      "content_hash": "29c9f9f6ec58712581afc1ef91b6646d947bc56f20e64077640ae14223ba78b5",
+      "domain_letter": "A",
+      "persisted_at": "2027-01-02T04:55:54.376Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -237320,10 +237325,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "778d84e9",
-      "content_hash": "306daf0516f5704b88d7dc35632edd61205705834dc2032feb9aeb6bba452b08",
+      "source_version": "39dda39f",
+      "content_hash": "2935837a507d314bd202d230e4c4f3c71276e53893cd63ee55bd01e9fc2e77bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T04:55:32.130Z"
+      "persisted_at": "2027-01-02T04:55:54.771Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -273571,9 +273576,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a9ca748cd3ddc380abf5bca8d3f7c0eac8d69ca033e4740eec71dbd5e761efd",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-31T18:25:44.748Z"
+      "content_hash": "488e01f90ee87b5f2af5e9597ef4b487e10421b9df9b879c6ecc9aa15ebb19a7",
+      "domain_letter": "A",
+      "persisted_at": "2027-01-02T04:56:01.521Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -273583,9 +273588,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "4693f9e596da660436ca536efdac79d876233917a4f4141daa6993c88fe88891",
+      "content_hash": "af2b3e5fbda48a5a7eed12c373972c7497ca630ea394c4b625e3da30c11df91a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T18:25:45.079Z"
+      "persisted_at": "2027-01-02T04:56:01.911Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -278655,9 +278660,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "42248392648bc53c44e65e5a3eea63ea3cbd338b0bf65277dca6c456d87ef17c",
+      "content_hash": "d1ce9c2e74ef29542093ed55a70917a02fa778a5c86a33bcdfe0dc6dbc62806f",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T04:37:49.146Z"
+      "persisted_at": "2027-01-02T04:56:04.725Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -517445,7 +517450,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "901d79742251646f49d7c6941269601561db19b35b7c488bc74d26a193c1c76c",
+      "content_hash": "8fd4aff46c339bb6f11db89464bf30af2ad9c7878ce87b57ee29c8ceba48f48f",
       "dossier_path": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -517454,7 +517459,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T08:42:57.293Z",
+      "verified_at": "2027-01-02T04:55:35.116Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -517471,9 +517476,9 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
       "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
       "source_version": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
-      "content_hash": "9ac83ab0f1ead3bce0f47d5653e7fffa4b8de9011180c62fea182331be59c61a",
+      "content_hash": "5be5c0d5bfe1b4047fac68465375228fe2d1c1e7ba257be20a953eaa2f92ded2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T08:42:58.136Z"
+      "persisted_at": "2027-01-02T04:55:36.329Z"
     },
     "rule-14183": {
       "learning_id": "rule-14183",
@@ -517535,9 +517540,9 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4d1de6274ae4053894e785ef14e200bdee0e8b082365fd96014f60dcc615c84",
+      "content_hash": "c69453400001e660dfb7465bff2fe8c23c15e3abf371d5c78d2cd21e555f48af",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T08:47:52.078Z"
+      "persisted_at": "2027-01-02T04:55:58.865Z"
     },
     "rule-14185": {
       "learning_id": "rule-14185",
@@ -603269,13 +603274,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KTOR-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8AYN-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c63ec87dc48f70a851d424fdc14751cf31682b6955c4e8b55fd68f4fa192e96",
+      "content_hash": "b8bb6c1b0e9b6c452fbc626904a2b6833d7c120795f3b69aae5b530f2d7951bf",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T04:37:48.747Z"
+      "persisted_at": "2027-01-02T04:56:04.224Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -623290,6 +623295,68 @@
       "content_hash": "7c86f73e8913b53ae7f5d701448f0b247dfd5b23f25a70a097bb23b13d00c250",
       "domain_letter": "I",
       "persisted_at": "2027-01-02T04:37:46.443Z"
+    },
+    "rule-17068": {
+      "learning_id": "rule-17068",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17068,
+      "title": "say why a region can't be enabled, and track the enable region flow",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "39dda39f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T04:55:52.170Z"
+    },
+    "candidate_directive-say-why-a-region-can-t-be-enabled-and-track-the-enable-region-flow": {
+      "item_id": "candidate_directive-say-why-a-region-can-t-be-enabled-and-track-the-enable-region-flow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-82MB-say-why-a-region-can-t-be-enabled-and-track-the-enable-region-flow.md",
+      "title": "say why a region can't be enabled, and track the enable region flow",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "39dda39f",
+      "content_hash": "f47e228736b07ecddec6a2aff86c7cab4b11528ebb547efb7fae48a2b51f7fbc",
+      "domain_letter": "A",
+      "persisted_at": "2027-01-02T04:55:53.413Z"
+    },
+    "domain_intelligence-human-need-intelligence-materializeinc-materialize-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-materializeinc-materialize-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-materializeinc-materialize-human-need-intelligence-materializeinc-materialize-co.md",
+      "title": "Human & Need Intelligence: MaterializeInc/materialize Core Invariants",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "39dda39f",
+      "content_hash": "ff0679ad02e13750cc847898fcbc58ebcc51bde4ce6649a949593af6ed68b6bf",
+      "domain_letter": "A",
+      "persisted_at": "2027-01-02T04:55:53.919Z"
+    },
+    "candidate_directive-console-say-why-a-region-can-t-be-enabled-and-track-the-enable-region-flow": {
+      "item_id": "candidate_directive-console-say-why-a-region-can-t-be-enabled-and-track-the-enable-region-flow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-884T-console-say-why-a-region-can-t-be-enabled-and-track-the-enable-region-flow.md",
+      "title": "console: say why a region can't be enabled, and track the enable region flow",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d9cf2f66850712e115be4a763c0204534a5794a075e06f78c252efd15483905b",
+      "domain_letter": "A",
+      "persisted_at": "2027-01-02T04:56:00.558Z"
+    },
+    "domain_intelligence-human-need-intelligence-materializeinc-materialize-learnings-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-materializeinc-materialize-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-materializeinc-materialize-learnings-human-need-intelligence-materializeinc-mate.md",
+      "title": "Human & Need Intelligence: materializeinc-materialize-learnings Core Invariants",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cd5f9039c13b25776ebf2b41bc443d5e6c62e399d25b1c074b066522c5ead800",
+      "domain_letter": "A",
+      "persisted_at": "2027-01-02T04:56:01.064Z"
     }
   },
   "ai-builder-brain": {

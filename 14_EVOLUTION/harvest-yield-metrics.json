@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T04:37:39.961Z",
-  "total_cycles_completed": 22059,
-  "total_learnings_persisted": 22059,
-  "total_rules_promoted": 18443,
+  "last_updated": "2027-01-02T04:55:52.819Z",
+  "total_cycles_completed": 22061,
+  "total_learnings_persisted": 22061,
+  "total_rules_promoted": 18444,
   "history": [
-    {
-      "timestamp": "2027-01-01T07:43:03.476Z",
-      "repository": "tickernelz/opencode-mem",
-      "learningId": "learn-github-tickernelz-opencode-mem",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T07:55:18.717Z",
-      "repository": "OpenUncensored/Inkling-2-Mini-Uncensored",
-      "learningId": "learn-huggingface-openuncensored-inkling-2-mini-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T07:55:21.688Z",
       "repository": "NeuralNomadsAI/CodeNomad",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T04:37:39.961Z",
       "repository": "touchlab/Kermit",
       "learningId": "learn-github-touchlab-kermit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T04:55:35.744Z",
+      "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+      "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T04:55:52.819Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

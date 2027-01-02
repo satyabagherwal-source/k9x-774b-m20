@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T04:37:44.038Z",
-    "lastVerified": "2027-01-02T04:37:44.038Z",
+    "lastChecked": "2027-01-02T04:55:57.758Z",
+    "lastVerified": "2027-01-02T04:55:57.758Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -179,12 +179,12 @@
     "revisionIdentifier": "e324d79e"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T03:49:54.265Z",
-    "lastVerified": "2027-01-02T03:49:54.265Z",
+    "lastChecked": "2027-01-02T04:55:46.683Z",
+    "lastVerified": "2027-01-02T04:55:46.683Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -193,7 +193,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c630efb1"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -666,8 +667,8 @@
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T20:51:31.085Z",
-    "lastVerified": "2027-01-01T20:51:31.085Z",
+    "lastChecked": "2027-01-02T04:55:41.630Z",
+    "lastVerified": "2027-01-02T04:55:41.630Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -4289,14 +4290,14 @@
     "officialUrl": "https://github.com/MaterializeInc/materialize",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T18:25:33.199Z",
-    "lastVerified": "2026-12-31T18:25:33.199Z",
+    "lastChecked": "2027-01-02T04:55:50.303Z",
+    "lastVerified": "2027-01-02T04:55:50.303Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "5ea9bfed304f36a597217425ebadcb83fc10a25e1433b713907e71b5987bdf4b",
+    "contentHash": "5ef07ba1b63ba647bdabfd1324a758b5115915ef1c00c68bc2e2f737bbd8085c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4380,9 +4381,9 @@
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
-    "lastChecked": "2026-12-31T05:01:16.365Z",
+    "lastChecked": "2027-01-02T04:55:31.614Z",
     "revisionIdentifier": "2071114c",
-    "lastVerified": "2026-12-31T05:01:16.365Z"
+    "lastVerified": "2027-01-02T04:55:31.614Z"
   },
   "hf-black-forest-labs-flux.1-schnell": {
     "name": "black-forest-labs/FLUX.1-schnell",
@@ -7360,12 +7361,12 @@
     "lastVerified": "2026-12-31T22:02:48.485Z"
   },
   "dosco-deeporg": {
-    "name": "dosco/deeporg",
+    "name": "deeporg",
     "officialUrl": "https://github.com/dosco/deeporg",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T21:30:44.303Z",
-    "lastVerified": "2026-12-31T21:30:44.303Z",
+    "lastChecked": "2027-01-02T04:55:39.408Z",
+    "lastVerified": "2027-01-02T04:55:39.408Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
@@ -7374,7 +7375,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "818114de"
   },
   "open-source-legal-opencontracts": {
     "name": "Open-Source-Legal/OpenContracts",
@@ -10585,9 +10587,9 @@
   "kevinnzou-compose-webview-multiplatform": {
     "name": "compose-webview-multiplatform",
     "officialUrl": "https://github.com/KevinnZou/compose-webview-multiplatform",
-    "lastChecked": "2026-12-29T04:03:28.774Z",
+    "lastChecked": "2027-01-02T04:55:36.841Z",
     "revisionIdentifier": "68e76907",
-    "lastVerified": "2026-12-29T04:03:28.774Z"
+    "lastVerified": "2027-01-02T04:55:36.841Z"
   },
   "agamm-pseo-next": {
     "name": "pseo-next",
@@ -17221,6 +17223,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
     "contentHash": "fcf79d449337dc100fa9394112df98be184d77d6d6184ce7c8a924523b8a1f13",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf": {
+    "name": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "officialUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T04:55:34.282Z",
+    "lastVerified": "2027-01-02T04:55:34.282Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
+    "contentHash": "8fd4aff46c339bb6f11db89464bf30af2ad9c7878ce87b57ee29c8ceba48f48f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

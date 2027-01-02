@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "6c2346c5",
+    "sourceVersion": "39dda39f",
     "license": "NOASSERTION",
-    "contentHash": "5ea9bfed304f36a597217425ebadcb83fc10a25e1433b713907e71b5987bdf4b",
-    "lastHarvestedAt": "2026-12-31T18:25:35.029Z",
+    "contentHash": "5ef07ba1b63ba647bdabfd1324a758b5115915ef1c00c68bc2e2f737bbd8085c",
+    "lastHarvestedAt": "2027-01-02T04:55:52.811Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -14905,8 +14905,8 @@
     "sourceUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
     "sourceVersion": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "901d79742251646f49d7c6941269601561db19b35b7c488bc74d26a193c1c76c",
-    "lastHarvestedAt": "2026-12-21T08:42:57.768Z",
+    "contentHash": "8fd4aff46c339bb6f11db89464bf30af2ad9c7878ce87b57ee29c8ceba48f48f",
+    "lastHarvestedAt": "2027-01-02T04:55:35.735Z",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf"
   },
   "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored": {

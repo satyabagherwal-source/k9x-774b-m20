@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
   "source_version": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T08:42:58.135Z",
+  "timestamp": "2027-01-02T04:55:36.328Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF) (Revision: `hf-huihui-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T08:42:58.135Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T04:55:36.328Z`  
 > **Learning ID**: `learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T08:41:52.161Z  
+> **Harvest Timestamp**: 2027-01-02T04:55:34.282Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3138748 downloads | 720 likes
+- **Stars / Engagement**: 5273066 downloads | 973 likes
 
 ---
 

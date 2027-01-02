@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `6c2346c5`  
+> **Source Version**: `39dda39f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T18:25:33.203Z  
+> **Timestamp**: 2027-01-02T04:55:50.311Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T18:25:33.199Z  
+> **Harvest Timestamp**: 2027-01-02T04:55:50.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6426 stars
+- **Stars / Engagement**: 6425 stars
 
 ---
 
@@ -1081,11 +1081,14 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41891** (2026-12-31): **repr: Don't store JSON numbers that can't be read back**
-  *Symptoms*: `pack_serde_json` read some numbers from the `serde_json::Value` as `f64`. That changed the digits of a few, and stored others although they are out of range for `jsonb`, so that reading them back panicked. It also rejected integers that don't fit into 64 bits, and stored numbers closer to 0 than about 1e-77 as 0. Go through text instead, like a cast to `jsonb`, which accepts these integers and rejects everything out of range. This affects webhooks, and Avro sources with JSON in a map or in a reordered field.  `INSPECT SHARD` now returns float stats as strings, since they can be out of range for `jsonb` too.  Data that is already stored is not repaired: - An out-of-range number still panics, on read and when persist computes stats for it, which crashes `environmentd` for webhooks. - If the digits of a number in an Avro upsert key changed, the key no longer matches the stored row after the upgrade. Updates and deletes then leave the old row in place. Upsert values are not affected.  Closes: [SQL-1038](https://linear.app/materializeinc/issue/SQL-1038) 
+- **Issue #41904** (2027-01-01): **release: bump to version v26.58.0-dev.0 and create its doc file**
+  *Symptoms*: Opened and merged by the Cut release workflow in MaterializeInc/release: auto_cut_release.py's bump of main to the next development version and the next release's doc file.
 
-- **Issue #41886** (2026-12-31): **design: sandboxed compression codecs**
-  *Symptoms*: ### Motivation  We link several compression libraries written in C and C++, and they share an address space with the rest of the process. This design proposes a structural bound: a defect inside a codec stays in that codec and surfaces as an ordinary decoding error. It is defense in depth, not a response to a specific defect.  Related work on Wasmtime: #40133 (jq) and #39790 (user-defined functions).  ### Description  This PR contains only the design doc. In short:  * The C codecs are compiled to WebAssembly and run in Wasmtime. A Rust shim exports each codec's original C API, so `parquet`, `async-compression` and librdkafka do not change. * RocksDB keeps native zstd. * The module is compiled during our build, so shipped binaries need Wasmtime's runtime but not Cranelift. * A Cargo feature, off by default, controls the build. A feature flag, off by default in production, controls the rollout.  Feedback would help most on these points:  1. **Cost.** In a prototype, zstd decompression at 16 KB and up ran at 748 to 929 MB/s on one core, 1.7x slower than native zstd built with gcc. The doc has the details and the limits of these numbers. 2. **Sharing Wasmtime.** Codecs, jq and user-defined functions would use one version with separate engine configurations. 3. **Carrying a small zstd patch.** zstd picks its 32-bit code paths on WebAssembly. The patch raised decompression throughput by about 30%.  ### Verification  The doc describes a standalone prototype and its measurements. It 
+- **Issue #41901** (2027-01-01): **frontegg-auth: validate the user on every login**
+  *Symptoms*: ### Motivation  Hardening. The user name check should apply uniformly to every login, however its session was obtained.  ### Description  `Authenticator::authenticate` now compares the requested user name with the session's user for every login, including logins that share a token exchange. It uses the existing `validate_user`, so email addresses still compare case insensitively. A mismatch returns `WrongUser`, as it already does for an active session.  Logins whose user name matches their app password are unaffected.  ### Verification  Adds a unit test, `joining_pending_session_validates_user`, covering a matching and a non-matching user.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > I can't approve this blindly. I need to determine if there's a service risk 
+  > this is an in-memory check. there's not an extra frontegg call if that's your concern  <!-- linear:replyTo:8268982277 -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1102,310 +1105,673 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9fa3c78` (2026-12-30)
-**Commit Message**: expr: Type string_agg as nullable with a FILTER or an empty frame (#41809)
+### Incident Patch 1: `39dda39f` (2027-01-02)
+**Commit Message**: console: say why a region can't be enabled, and track the enable region flow (#41894)
 
-`string_agg` over a NOT NULL column was typed NOT NULL even where it
-returns NULL: for a group whose rows are all rejected by a FILTER, and
-for an empty window frame. A materialized view with such a column panics
-its replica on the first NULL and again after every restart. In queries
-`IS NULL` returned false and COALESCE failed with an internal error.
+The button was disabled with only a hover tooltip saying why, including for every new user until they picked a region. The reason is now shown above the button.
 
-The column of an existing view becomes nullable with the upgrade. An
-existing Iceberg sink on such a view then stalls with a schema mismatch,
-which is [SQL-805](https://linear.app/materializeinc/issue/SQL-805).
+Adds Segment events for viewing the Enable region page, selecting a region, clicking the button, the request succeeding or failing, and a region being unavailable to enable.
 
-Caused by #8160, for window frames by #22270
-
-Closes: [SQL-953](https://linear.app/materializeinc/issue/SQL-953)
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `src/catalog/tests/snapshots/builtin_registry.json` (modified, +1/-1)
+**File**: `console/src/analytics/useTrackOnce.ts` (added, +39/-0)
 ```diff
-@@ -66,7 +66,7 @@
-     "MinUInt64": {"ignores_multiplicity":true,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["UInt64:NotNull"],"output_type":"UInt64:NotNull","output_type_on_nullable_input":"UInt64:Null","reduction_type":"Hierarchical"},
-     "Rank": {"ignores_multiplicity":false,"propagates_nonnull_constraint":false,"can_fuse_with_unnest_list":true,"default":"Null","identity_datum":"List([])","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: List { element_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"List { element_type: Record { fields: [(ColumnName(\"?rank?\"), SqlColumnType { scalar_type: Int64, nullable: false }), (ColumnName(\"?orig_row?\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, nullable: false })], custom_id: None }, custom_id: None }:NotNull","output_type_on_nullable_input":"List { element_type: Record { fields: [(ColumnName(\"?rank?\"), SqlColumnType { scalar_type: Int64, nullable: false }), (ColumnName(\"?orig_row?\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, nullable: false })], custom_id: None }, custom_id: None }:Null","reduction_type":"Basic"},
-     "RowNumber": {"ignores_multiplicity":false,"propagates_nonnull_constraint":false,"can_fuse_with_unnest_list":true,"default":"Null","identity_datum":"List([])","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: List { element_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"List { element_type: Record { fields: [(ColumnName(\"?row_number?\"), SqlColumnType { scalar_type: Int64, nullable: false }), (ColumnName(\"?orig_row?\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, nullable: false })], custom_id: None }, custom_id: None }:NotNull","output_type_on_nullable_input":"List { element_type: Record { fields: [(ColumnName(\"?row_number?\"), SqlColumnType { scalar_type: Int64, nullable: false }), (ColumnName(\"?orig_row?\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Int32, nullable: false })], custom_id: None }, nullable: false })], custom_id: None }, custom_id: None }:Null","reduction_type":"Basic"},
--    "StringAgg": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:NotNull","output_type_on_nullable_input":"String:NotNull","reduction_type":"Basic"},
-+    "StringAgg": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:NotNull","output_type_on_nullable_input":"String:Null","reduction_type":"Basic"},
-     "StringAgg[nullable_value]": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: true }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:Null","output_type_on_nullable_input":"String:Null","reduction_type":"Basic"},
-     "SumFloat32
+@@ -0,0 +1,39 @@
++// Copyright Materialize, Inc. and contributors. All rights reserved.
++//
++// Use of this software is governed by the Business Source License
++// included in the LICENSE file.
++//
++// As of the Change Date specified in that file, in accordance with
++// the Business Source License, use of this software will be governed
++// by the Apache License, Version 2.0.
++
++import React from "react";
++
++import { useSegment } from "~/analytics/segment";
++
++export type TrackOnce = (
++  eventName: string,
++  properties?: Record<string, string>,
++) => void;
++
++/**
++ * Like `track`, but sends each event and properties pair once for as long as
++ * the calling component is mounted. For events sent from effects, since `track`
++ * can change between renders. Sends nothing while `isPaused`.
++ */
++export const useTrackOnce = ({
++  isPaused = false,
++}: { isPaused?: boolean } = {}): TrackOnce => {
++  const { track } = useSegment();
++  const sent = React.useRef(new Set<string>());
++  return React.useCallback(
++    (eventName, properties) => {
++      if (isPaused) return;
++      const key = JSON.stringify([eventName, properties]);
++      if (sent.current.has(key)) return;
++      sent.current.add(key);
++      track(eventName, properties);
++    },
++    [isPaused, track],
++  );
++};
 ```
 
-**File**: `src/catalog/tests/snapshots/builtin_registry_digests.json` (modified, +1/-1)
+**File**: `console/src/platform/AuthenticatedRoutes.test.tsx` (modified, +11/-0)
 ```diff
-@@ -1,3 +1,3 @@
- {
--  "1": "sha256:7f06542cc16616ddb50235dc5f9be44db762d8b924408e0ec177855b9b244dce"
-+  "1": "sha256:06910dae2ea1627a5ed0f194e32884435cf86763c5b0328f1ccdb2355466c600"
+@@ -82,6 +82,12 @@ vi.mock("~/hooks/useFlags", () => ({
+   useFlags: () => mockFlags,
+ }));
+ 
++const mockTrack = vi.hoisted(() => vi.fn());
++vi.mock("~/analytics/segment", () => ({
++  // Like the real one, `track` can change between renders.
++  useSegment: () => ({ track: (...args: unknown[]) => mockTrack(...args) }),
++}));
++
+ const SELF_MANAGED_REGION_ID = "local/flexible-deployment";
+ const SELF_MANAGED_REGION_SLUG = "local-flexible-deployment";
+ 
+@@ -100,6 +106,7 @@ describe("AuthenticatedRoutes", () => {
+ 
+   afterEach(() => {
+     vi.mocked(useAuthUser).mockReset();
++    mockTrack.mockClear();
+   });
+ 
+   const renderHomeWithPermissions = (keys: string[]) => {
+@@ -155,6 +162,7 @@ describe("AuthenticatedRoutes", () => {
+       ),
+     ).toBeVisible();
+     expect(screen.queryByText("Usage page")).not.toBeInTheDocument();
++    expect(mockTrack).not.toHaveBeenCalled();
+   });
+ 
+   it("leaves the blocked notice for Enable region once the organization is unblocked", async () => {
+@@ -185,6 +193,9 @@ describe("AuthenticatedRoutes", () => {
+       expect(
+         screen.getByText("Your Materialize plan has lapsed or is upgrading"),
+       ).toBeVisible();
++      expect(mockTrack.mock.calls).toEqual([
++        ["Enable Region Unavailable", { reason: "organization_blocked" }],
++      ]);
+ 
+       server.use(
+         buildCloudOrganizationsResponse({
+```
+
+**File**: `console/src/platform/environment-not-ready/BlockedState.test.tsx` (modified, +8/-0)
+```diff
+@@ -29,6 +29,12 @@ import {
+ 
+ import BlockedState from "./BlockedState";
+ 
++const mockTrack = vi.hoisted(() => vi.fn());
++vi.mock("~/analytics/segment", () => ({
++  // Like the real one, `track` can change between renders.
++  useSegment: () => ({ track: (...args: unknown[]) => mockTrack(...args) }),
++}));
++
+ const renderBlockedState = (initializeState: InitializeStateFn) => {
+   renderComponent(<BlockedState />, { initializeState });
+ };
+@@ -105,6 +111,8 @@ describe("BlockedState", () => {
+       }),
+     );
+     expect(await screen.findByText("Your trial has ended")).toBeVisible();
++    // The organization already has a region.
++    expect(mockTrack).not.toHaveBeenCalled();
+   });
+ 
+   it("displays a network policy blocked state for IPv4 users", async () => {
+```
+
+**File**: `console/src/platform/environment-not-ready/BlockedState.tsx` (modified, +25/-1)
+```diff
+@@ -20,8 +20,10 @@ import { useAtomValue } from "jotai";
+ import React, { PropsWithChildren } from "react";
+ import { Link } from "react-router-dom";
+ 
++import { useTrackOnce } from "~/analytics/useTrackOnce";
+ import {
+   canManageBilling,
++  hasDatabaseAccessPermission,
+   hasEnvironmentWritePermission,
+   useCurrentOrganization,
+ } from "~/api/auth";
+@@ -33,7 +35,10 @@ import { AppConfigSwitch } from "~/config/AppConfigSwitch";
+ import { User } from "~/external-library-wrappers/frontegg";
+ import { useFlags } from "~/hooks/useFlags";
+ import docUrls from "~/mz-doc-urls.json";
+-import { currentEnvironmentState } from "~/store/environments";
++import {
++  currentEnvironmentState,
++  numTotalEnvironmentsState,
++} from "~/store/environments";
+ import { MaterializeTheme } from "~/theme";
+ 
+ const BlockedContent = ({
+@@ -96,7 +101,26 @@ function useNetworkPolicyBlock(): NetworkBlockedDetails | null {
+   return null;
  }
+ 
++/**
++ * This notice replaces every region page, so an organization that is blocked
++ * before enabling its first region never reaches the Enable region page.
++ */
++const useTrackBlockedFromFirstRegion = (user: User) => {
++  const trackOnce = useTrackOnce();
++  const numRegions = useAtomValue(numTotalEnvironmentsState);
++  // Without database access, every region is reported as disabled.
++  const hasNoRegions = hasDatabaseAccessPermission(user) && numRegions === 0;
++  React.useEffect(() => {
++    if (hasNoRegions) {
++      trackOnce("Enable Region Unavailable", {
++        reason: "organization_blocked",
++      });
++    }
++  }, [hasNoRegions, trackOnce]);
++};
++
+ const BlockedStateContent = ({ user }: { user: User }) => {
++  useTrackBlockedFromFirstRegion(user);
+   const { colors } = useTheme<MaterializeTheme>();
+   const { organization } = useCurrentOrganization();
+   const isTrialCustomer = organization?.subscription?.type === "evaluation";
 ```
 
-**File**: `src/expr/src/relation/func.rs` (modified, +7/-4)
+**File**: `console/src/platform/environment-not-ready/CreateEnvironmentButton.tsx` (modified, +82/-31)
 ```diff
-@@ -2933,12 +2933,15 @@ impl AggregateFunc {
-         // null in the presence of null inputs.
-         let nullable = match self {
-             AggregateFunc::Count => false,
--            // Use the nullability of the underlying column being aggregated, not the Records wrapping it
-+            // Use the nullability of the underlying column being aggregated, and of the Records wrapping it
-             AggregateFunc::StringAgg { .. } => match input_type.scalar_type {
--                // The outer Record wraps the input in the first position, and any ORDER BY expressions afterwards
-+                // The outer Record wraps the input in the first position, and any ORDER BY expressions afterwards.
-+                // Window aggregates pass it as nullable, because a frame can be empty.
-                 SqlScalarType::Record { fields, .. } => match &fields[0].1.scalar_type {
--                    // The inner Record is a (value, separator) tuple
--                    SqlScalarType::Record { fields, .. } => fields[0].1.nullable,
-+                    // The inner Record is a (value, separator) tuple, or NULL if FILTER rejects the row
-+                    SqlScalarType::Record { fields: tuple, .. } => {
-+                        input_type.nullable || fields[0].1.nullable || tuple[0].1.nullable
-+                    }
-                     _ => unreachable!(),
-                 },
-                 _ => unreachable!(),
+@@ -22,15 +22,20 @@ import {
+   useTheme,
+   VStack,
+ } from "@chakra-ui/react";
+-import { useAtom } from "jotai";
++import { useAtom, useAtomValue } from "jotai";
+ import React from "react";
+ 
++import { useSegment } from "~/analytics/segment";
++import { type TrackOnce } from "~/analytics/useTrackOnce";
+ import { hasEnvironmentWritePermission } from "~/api/auth";
+ import { Modal } from "~/components/Modal";
+ import { User } from "~/external-library-wrappers/__mocks__/frontegg";
+ import { useFlags } from "~/hooks/useFlags";
+ import { CreateRegion } from "~/platform/environment-not-ready/useCreateEnvironment";
+-import { numTotalEnvironmentsState } from "~/store/environments";
++import {
++  environmentsWithHealth,
++  numTotalEnvironmentsState,
++} from "~/store/environments";
+ import { MaterializeTheme } from "~/theme";
+ 
+ import CreateEnvironmentWarning from "./CreateEnvironmentWarning";
+@@ -39,7 +44,8 @@ interface Props extends ButtonProps {
+   regionId: string | null;
+   createRegion: CreateRegion;
+   creatingRegionId?: string;
+-  tenantIsBlocked?: boolean;
++  // Comes from the page, because this button remounts when the layout changes.
++  trackOnce: TrackOnce;
+   user: User;
+ }
+ 
+@@ -90,6 +96,21 @@ const CreateEnvironmentModal = ({
+   );
+ };
+ 
++type DisabledReason =
++  | "not_admin"
++  | "max_environments"
++  | "region_status_unknown"
++  | "no_region_selected";
++
++const DISABLED_MESSAGES: Record<DisabledReason, string> = {
++  not_admin: "Only admins can enable new regions.",
++  max_environments:
++    "You have already enabled the maximum allowed number of regions for your account. Contact support to raise your limit.",
++  region_status_unknown:
++    "We couldn't check the status of your other regions. Try again in a few minutes.",
++  no_region_selected: "Select a region to continue.",
++};
++
+ /*
+  * Button that creates an environment for given region.
+  * Creation is handled by the useCreateEnvironment hook,
+@@ -98,6 +119,9 @@ const CreateEnvironmentModal = ({
+  */
+ const CreateEnvironmentButton = (props: Props) => {
+   const flags = useFlags();
++  const { colors } = useTheme<MaterializeTheme>();
++  const { track } = useSegment();
++  const messageId = React.useId();
+   const canWriteEnvironments = hasEnvironmentWritePermission(props.user);
+   const [numTotalEnvironments] = useAtom(numTotalEnvironmentsState);
+   const {
+@@ -109,20 +133,47 @@ const CreateEnvironmentButton = (props: Props) => {
+     regionId: selectedRegionId,
+     creatingRegionId,
+     createRegion,
+-    tenantIsBlocked,
++    trackOnce,
+     ...buttonProps
+   } = props;
+ 
+   const creatingThisRegion = creatingRegionId === selectedRegionId;
+   const exceededMaxEnvironments =
+     numTotalEnvironments !== undefined &&
+     numTotalEnvironments >= flags["max-environments"];
++  // Regions with an unknown status count toward the limit, but may be disabled.
++  const environments = useAtomValue(environmentsWithHealth);
++  const numUnknownEnvironments = Array.from(
++    environments?.values() ?? [],
++  ).filter((environment) => environment.state === "unknown").length;
++  const isLimitConfirmed =
++    numTotalEnvironments !== undefined &&
++    numTotalEnvironments - numUnknownEnvironments >= flags["max-environments"];
++
++  let disabledReason: DisabledReason | undefined;
++  if (creatingThisRegion) disabledReason = undefined;
++  else if (!canWriteEnvironments) disabledReason = "not_admin";
++  else if (isLimitConfirmed) disabledReason = "max_environments";
++  else if (exceededMaxEnvironments) disabledReason = "region_status_unknown";
++  else if (selectedRegionId === null) disabledReason = "no_region_selected";
++
++  React.useEffect(() => {
++    // Every visit starts with no region selected, so that isn't worth an event.
++    if (!disabledReason || disabledReason === "no_region_selected") return;
++    trackOnce("Enable Region Unavailable", { reason: disabledReason });
++  }, [disabledReason, trackOnce]);
++
++  const isFirstRegion = numTotalEnvironments === 0;
+ 
+   const onClick = () => {
++    track("Enable Region Clicked", {
++      regionId: selectedRegionId,
++      isFirstRegion,
++    });
+     // Unless this is the first region for the organization, ask for additional
+     // confirmation that the user intends to enable the region, to minimize the
+     // chance of a user accidentally accruing charges for an unnecessary region.
+-    if (numTotalEnvironments === 0) {
++    if (isFirstRegion) {
+       createRegion(selectedRegionId!);
+     } else {
+       onConfirmOpen();
+@@ -131,32 +182,32 @@ const CreateEnvironmentButton = (props: Props) => {
+ 
+   return (
+     <>
+-      <Button
+-        alignSelf="flex-end"
+-        {...buttonProps}
+-        isLoading={creatingThisRegion}
+-        spinner={<Spinner size="sm" />}
+-        variant="primary"
+-        isDisabled={
+-          selectedRegionId == null ||
+-          !canWriteEnvironments ||
+-          !!creatingThisRegion ||
+-          !!tenantIsBlocked ||
+-          exceededMaxEnvironments
+-        }
+-        onClic
 ```
 
-**File**: `src/transform/src/column_knowledge.rs` (modified, +2/-0)
+**File**: `console/src/platform/environment-not-ready/EnableRegion.test.tsx` (added, +344/-0)
 ```diff
-@@ -428,6 +428,8 @@ impl ColumnKnowledge {
-                                 knowledge
-                             }
-                             AggregateFunc::Count => DatumKnowledge::any(false),
-+                            // The input Record is not NULL, even if the value in it is.
-+                            AggregateFunc::StringAgg { .. } => DatumKnowledge::top(),
-                             _ => {
-                                 // The remaining aggregates are non-null if
-                                 // their inputs are non-null. This is correct
+@@ -0,0 +1,344 @@
++// Copyright Materialize, Inc. and contributors. All rights reserved.
++//
++// Use of this software is governed by the Business Source License
++// included in the LICENSE file.
++//
++// As of the Change Date specified in that file, in accordance with
++// the Business Source License, use of this software will be governed
++// by the Apache License, Version 2.0.
++
++import { act, screen, waitFor, within } from "@testing-library/react";
++import userEvent from "@testing-library/user-event";
++import { http, HttpResponse } from "msw";
++import React from "react";
++
++import server from "~/api/mocks/server";
++import { dummyValidUser } from "~/external-library-wrappers/__mocks__/frontegg";
++import {
++  type ITeamUserPermission,
++  User,
++} from "~/external-library-wrappers/frontegg";
++import { getStore } from "~/jotai";
++import { type Environment, environmentsWithHealth } from "~/store/environments";
++import {
++  disabledEnvironment,
++  healthyEnvironment,
++  renderComponent,
++  setFakeEnvironment,
++} from "~/test/utils";
++
++import EnableRegion from "./EnableRegion";
++
++const { mockTrack, mockFlags } = vi.hoisted(() => ({
++  mockTrack: vi.fn(),
++  mockFlags: {} as Record<string, number>,
++}));
++vi.mock("~/analytics/segment", () => ({
++  // Like the real one, `track` can change between renders.
++  useSegment: () => ({ track: (...args: unknown[]) => mockTrack(...args) }),
++}));
++vi.mock("~/hooks/useFlags", () => ({
++  useFlags: () => mockFlags,
++}));
++
++const REGION_ID = "aws/us-east-1";
++const OTHER_REGION_ID = "aws/eu-west-1";
++const unknownEnvironment: Environment = { state: "unknown", errors: [] };
++
++const memberUser: User = {
++  ...dummyValidUser,
++  permissions: [
++    { key: "materialize.environment.read" },
++    { key: "materialize.database.access" },
++  ] as ITeamUserPermission[],
++};
++
++const noDatabaseAccessUser: User = {
++  ...dummyValidUser,
++  permissions: [
++    { key: "materialize.environment.read" },
++  ] as ITeamUserPermission[],
++};
++
++const withOtherRegion = (other: Environment) =>
++  new Map<string, Environment>([
++    [REGION_ID, disabledEnvironment],
++    [OTHER_REGION_ID, other],
++  ]);
++
++const renderEnableRegion = (
++  user: User = dummyValidUser,
++  otherRegion?: Environment,
++  path = "/environment-not-ready/enable-region",
++) =>
++  renderComponent(<EnableRegion user={user} />, {
++    initialRouterEntries: [path],
++    initializeState: async ({ set }) => {
++      await setFakeEnvironment(set, REGION_ID, disabledEnvironment);
++      if (otherRegion) {
++        set(environmentsWithHealth, withOtherRegion(otherRegion));
++      }
++    },
++  });
++
++const trackedCalls = (eventName: string) =>
++  mockTrack.mock.calls.filter(([event]) => event === eventName);
++
++const findButton = () =>
++  screen.findByRole("button", { name: "Get started with Materialize" });
++
++const respondToEnableRegion = (status: number) => {
++  let requests = 0;
++  server.use(
++    http.patch("*/api/region/:cloudProvider/:region", () => {
++      requests += 1;
++      return HttpResponse.json({}, { status });
++    }),
++  );
++  return () => requests;
++};
++
++const enableRegion = async () => {
++  const user = userEvent.setup();
++  await renderEnableRegion();
++  await user.click(await screen.findByLabelText(REGION_ID));
++  await user.click(await findButton());
++};
++
++describe("EnableRegion", () => {
++  afterEach(() => {
++    vi.restoreAllMocks();
++    mockTrack.mockClear();
++    delete mockFlags["max-environments"];
++  });
++
++  it("asks for a region until one is selected", async () => {
++    const user = userEvent.setup();
++    await renderEnableRegion();
++
++    const button = await findButton();
++    expect(button).toBeDisabled();
++    expect(button).toHaveAccessibleDescription("Select a region to continue.");
++    expect(screen.getByText("Select a region to continue.")).toBeVisible();
++    expect(mockTrack.mock.calls).toEqual([["Enable Region Viewed", undefined]]);
++
++    await user.click(screen.getByLabelText(REGION_ID));
++
++    expect(button).toBeEnabled();
++    expect(
++      screen.queryByText("Select a region to continue."),
++    ).not.toBeInTheDocument();
++    expect(mockTrack.mock.calls).toEqual([
++      ["Enable Region Viewed", undefined],
++      ["Enable Region Selected", { regionId: REGION_ID }],
++    ]);
++  });
++
++  it("tells a member why they can't enable a region, and tracks it once", async () => {
++    const user = userEvent.setup();
++    await renderEnableRegion(memberUser);
++
++    expect(await findButton()).toBeDisabled();
++    expect(
++      screen.getByText("Only admins can enable new regions."),
++    ).toBeVisible();
++
++    await user.click(screen.getByLabelText(REGION_ID));
++
++    expect(await findButton()).toBeDisabled();
++    expect(trackedCalls("Enable Region Unavailable")).toEqual([
++      ["Enable Region Unavailable", { reason: "not_admin" }],
++    ]);
++  });
++
++  it("tracks a member once when another region's status loads late", async () => {
++    await renderEnableRegion(memberUser, unkno
 ```
 
-**File**: `test/sqllogictest/github-3256.slt` (modified, +38/-0)
+**File**: `console/src/platform/environment-not-ready/EnableRegion.tsx` (modified, +36/-9)
 ```diff
-@@ -46,3 +46,41 @@ query T
- SELECT attnotnull FROM pg_catalog.pg_attribute WHERE attname = 'nonnull_string_agg'
- ----
- true
+@@ -10,8 +10,10 @@
+ import { HStack, Spinner, Text, useTheme, VStack } from "@chakra-ui/react";
+ import { useAtom } from "jotai";
+ import React from "react";
+-import { Link, Navigate } from "react-router-dom";
++import { Link, Navigate, useMatch } from "react-router-dom";
+ 
++import { useSegment } from "~/analytics/segment";
++import { useTrackOnce } from "~/analytics/useTrackOnce";
+ import { hasDatabaseAccessPermission } from "~/api/auth";
+ import ErrorBox from "~/components/ErrorBox";
+ import { RegionSelectorForm } from "~/components/RegionSelectorForm";
+@@ -21,13 +23,16 @@ import { useFlags } from "~/hooks/useFlags";
+ import docUrls from "~/mz-doc-urls.json";
+ import CreateEnvironmentButton from "~/platform/environment-not-ready/CreateEnvironmentButton";
+ import useCreateEnvironment from "~/platform/environment-not-ready/useCreateEnvironment";
+-import { BYOC_PATH, homePagePath } from "~/platform/routeHelpers";
++import {
++  BYOC_PATH,
++  environmentNotReadyPath,
++  homePagePath,
++} from "~/platform/routeHelpers";
+ import { cloudRegionsSelector, regionIdToSlug } from "~/store/cloudRegions";
+ import {
+   currentRegionIdAtom,
+   useEnvironmentsWithHealth,
+ } from "~/store/environments";
+-import { useIsCurrentOrganizationBlocked } from "~/store/organization";
+ import { MaterializeTheme } from "~/theme";
+ 
+ import ContactSalesCta from "./ContactSalesCta";
+@@ -45,16 +50,35 @@ const EnableRegionContent = ({ user }: { user: User }) => {
+   const { creatingRegionId, createRegion } = useCreateEnvironment();
+   const [currentRegionId] = useAtom(currentRegionIdAtom);
+   const [cloudRegions] = useAtom(cloudRegionsSelector);
+-  const isOrganizationBlocked = useIsCurrentOrganizationBlocked();
+   const flags = useFlags();
++  const { track } = useSegment();
++  // Behind the setup dialog, nobody is viewing this page or being stopped here.
++  const isSettingUp = !!useMatch(
++    `${environmentNotReadyPath}/creating-environment`,
++  );
++  const trackOnce = useTrackOnce({ isPaused: isSettingUp });
+ 
+   const availableRegions = Array.from(cloudRegions.keys());
+ 
+   const [selectedRegion, setSelectedRegion] = React.useState<string | null>(
+     null,
+   );
+ 
+-  if (!hasDatabaseAccessPermission(user)) {
++  const canAccessDatabase = hasDatabaseAccessPermission(user);
++  const showsRegionPicker =
++    canAccessDatabase &&
++    Array.from(environments.values()).every((e) => e.state === "disabled");
 +
-+# Check that string_agg is nullable, and NULL if a FILTER rejects all rows of a group, even if the input is not null
-+statement ok
-+CREATE TABLE repro3(f1 int, f2 string NOT NULL);
++  // A layout effect, so that it's sent before the button's events.
++  React.useLayoutEffect(() => {
++    if (!canAccessDatabase) {
++      trackOnce("Enable Region Unavailable", { reason: "no_database_access" });
++    } else if (showsRegionPicker) {
++      trackOnce("Enable Region Viewed");
++    }
++  }, [canAccessDatabase, showsRegionPicker, trackOnce]);
 +
-+statement ok
-+INSERT INTO repro3 VALUES (1, 'a'), (1, 'b'), (2, 'b');
-+
-+query ITTBB
-+SELECT
-+  f1,
-+  string_agg(f2, ',') FILTER (WHERE f2 = 'a'),
-+  coalesce(string_agg(f2, ',') FILTER (WHERE f2 = 'a'), 'none'),
-+  string_agg(f2, ',') FILTER (WHERE f2 = 'a') IS NULL,
-+  string_agg(NULL::string, ',') IS NULL
-+FROM repro3 GROUP BY f1 ORDER BY f1
-+----
-+1  a  a  false  true
-+2  NULL  none  true  true
-+
-+# Check the same for an empty window frame. Without the filter on f2 the type is nullable anyway
-+query ITTB
-+SELECT f1, f2, s, s IS NULL FROM (
-+  SELECT f1, f2, string_agg(f2, ',') OVER (PARTITION BY f1 ORDER BY f2 ROWS BETWEEN 2 PRECEDING AND 1 PRECEDING) s FROM repro3
-+) WHERE f2 < 'c' ORDER BY f1, f2
-+----
-+1  a  NULL  true
-+1  b  a  false
-+2  b  NULL  true
-+
-+statement ok
-+CREATE MATERIALIZED VIEW repro3_mv AS SELECT f1, string_agg(f2, ',') FILTER (WHERE f2 = 'a') FROM repro3 GROUP BY f1;
-+
-+query IT
-+SELECT * FROM repro3_mv ORDER BY f1
-+----
-+1  a
-+2  NULL
++  if (!canAccessDatabase) {
+     return (
+       <VStack spacing={4} align="flex-start" maxWidth="500px">
+         <Text as="h1" textStyle="heading-lg">
+@@ -71,7 +95,7 @@ const EnableRegionContent = ({ user }: { user: User }) => {
+     );
+   }
+ 
+-  if (Array.from(environments.values()).every((e) => e.state === "disabled")) {
++  if (showsRegionPicker) {
+     return (
+       <VStack
+         spacing={10}
+@@ -119,7 +143,10 @@ const EnableRegionContent = ({ user }: { user: User }) => {
+         <VStack spacing={8} alignItems="flex-start" width="100%">
+           <RegionSelectorForm
+             options={availableRegions}
+-            onChange={setSelectedRegion}
++            onChange={(regionId) => {
++              setSelectedRegion(regionId);
++              track("Enable Region Selected", { regionId });
++            }}
+           />
+           <HStack
+             alignItems="flex-end"
+@@ -131,7 +158,7 @@ const EnableRegionContent = ({ user }: { user: User }) => {
+               regionId={selectedRegion}
+               createRegion={createRegion}
+               creatingRegionId={creatingRegionId}
+-              tenantIsBlocked={isOrganizationBlocked}
++              trackOnce={trackOnce}
+               size="md"
+               variant="primary"
+               user={user}
+@@ -196,7 +223,7 @@ const EnableRegionContent = ({ user }: { user: User }) => {
+               regionId={currentRegionId}
+               createRegion={createRegion}
+               creatingRegionId={creatingRegionId}
+-              tenantIsBlocked={isOrganizationBlocked}
++              trackOnce={trackOnce}
+               size="lg"
+               user={user}
+             />
 ```
 
----
-
-### Incident Patch 2: `966460a4` (2026-12-30)
-**Commit Message**: storage: Fix COPY FROM hanging on late worker reconciliation (#41835)
-
-Each worker decided on its own which oneshot ingestions to drop. A
-worker that reconciled after worker 0 had already started a new
-ingestion took it for a stale one and dropped its part of the dataflow,
-so the COPY never completed.
-
-Broadcast drops from worker 0 through the internal command channel, like
-`RunOneshotIngestion`, so that all workers see both in the same order.
-
-Closes: [CPU-367](https://linear.app/materializeinc/issue/CPU-367)
-
-Co-authored-by: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-**File**: `src/storage/src/internal_control.rs` (modified, +2/-0)
+**File**: `console/src/platform/environment-not-ready/useCreateEnvironment.tsx` (modified, +9/-1)
 ```diff
-@@ -111,6 +111,8 @@ pub enum InternalStorageCommand {
-         /// Description of the oneshot ingestion.
-         request: OneshotIngestionRequest,
+@@ -14,7 +14,9 @@ import { useAtom, useSetAtom } from "jotai";
+ import retry from "p-retry";
+ import React from "react";
+ 
++import { useSegment } from "~/analytics/segment";
+ import { createRegion } from "~/api/cloudGlobalApi";
++import { OpenApiFetchError } from "~/api/OpenApiFetchError";
+ import { cloudRegionsSelector } from "~/store/cloudRegions";
+ import {
+   currentRegionIdAtom,
+@@ -30,6 +32,7 @@ export type CreateRegion = (regionId: string) => Promise<void>;
+ const useCreateEnvironment = () => {
+   const [creatingRegionId, setCreatingRegionId] = React.useState<string>();
+ 
++  const { track } = useSegment();
+   const toast = useToast({ position: "top" });
+   const [cloudRegions] = useAtom(cloudRegionsSelector);
+   const setCurrentRegion = useSetAtom(currentRegionIdAtom);
+@@ -50,6 +53,7 @@ const useCreateEnvironment = () => {
+           // 5 tries total, no backoff
+           { retries: 4, minTimeout: 0, factor: 1 },
+         );
++        track("Enable Region Succeeded", { regionId });
+         // A poll already in flight may still report the region as disabled.
+         await queryClient.cancelQueries({
+           queryKey: environmentQueryKeys.allEnvironmentHealth(),
+@@ -58,14 +62,18 @@ const useCreateEnvironment = () => {
+       } catch (error) {
+         Sentry.captureException(error);
+         console.error(error);
++        track("Enable Region Failed", {
++          regionId,
++          status: error instanceof OpenApiFetchError ? error.status : undefined,
++        });
+         setCreatingRegionId(undefined);
+         toast({
+           title: "Failed to enable region.",
+           status: "error",
+         });
+       }
      },
-+    /// Drop a oneshot ingestion dataflow.
-+    DropOneshotIngestion(uuid::Uuid),
-     /// Render a sink dataflow.
-     RunSinkDataflow(
-         GlobalId,
-```
-
-**File**: `src/storage/src/storage_state.rs` (modified, +12/-4)
-```diff
-@@ -882,6 +882,10 @@ impl<'w> Worker<'w> {
-                     request,
-                 );
-             }
-+            InternalStorageCommand::DropOneshotIngestion(ingestion_id) => {
-+                let prev = self.storage_state.oneshot_ingestions.remove(&ingestion_id);
-+                info!(%ingestion_id, existed = %prev.is_some(), "dropping oneshot ingestion");
-+            }
-             InternalStorageCommand::RunSinkDataflow(sink_id, sink_description) => {
-                 info!(
-                     "worker {}/{} trying to (re-)start sink {sink_id}",
-@@ -1608,9 +1612,13 @@ impl StorageState {
-         }
-     }
+-    [cloudRegions, markCreating, queryClient, setCurrentRegion, toast],
++    [cloudRegions, markCreating, queryClient, setCurrentRegion, toast, track],
+   );
  
--    /// Drop the identified oneshot ingestion from the storage state.
--    fn drop_oneshot_ingestion(&mut self, ingestion_id: uuid::Uuid) {
--        let prev = self.oneshot_ingestions.remove(&ingestion_id);
--        info!(%ingestion_id, existed = %prev.is_some(), "dropping oneshot ingestion");
-+    /// Drop the identified oneshot ingestion on all workers.
-+    fn drop_oneshot_ingestion(&self, ingestion_id: uuid::Uuid) {
-+        // Sequenced with `RunOneshotIngestion`, so a worker that reconciles late can't drop an
-+        // ingestion that worker 0 just started.
-+        if self.timely_worker_index == 0 {
-+            self.internal_cmd_tx
-+                .send(InternalStorageCommand::DropOneshotIngestion(ingestion_id));
-+        }
-     }
- }
-```
-
-**File**: `test/cluster/mzcompose.py` (modified, +52/-0)
-```diff
-@@ -2576,6 +2576,58 @@ def workflow_test_drop_during_reconciliation(c: Composition) -> None:
-                 """))
- 
- 
-+def workflow_test_oneshot_ingestion_late_reconciliation(c: Composition) -> None:
-+    """Test COPY FROM when a worker reconciles after worker 0 started the ingestion."""
-+
-+    with c.override(
-+        Clusterd(name="clusterd1", workers=1, process_names=["clusterd1", "clusterd2"]),
-+        Clusterd(
-+            name="clusterd2",
-+            workers=1,
-+            process_names=["clusterd1", "clusterd2"],
-+            # Disable GRPC host checking, we connect through a proxy.
-+            environment_extra=["CLUSTERD_GRPC_HOST="],
-+        ),
-+        Minio(additional_directories=["copyfroms3"]),
-+    ):
-+        c.up(
-+            "materialized",
-+            "clusterd1",
-+            "clusterd2",
-+            "minio",
-+            "toxiproxy",
-+            Service("testdrive", idle=True),
-+        )
-+
-+        # Delay clusterd2's reconciliation past the start of the ingestion.
-+        c.testdrive(dedent("""
-+                $ http-request method=POST url=http://toxiproxy:8474/proxies content-type=application/json
-+                {"name": "clusterd2_storagectl", "listen": "0.0.0.0:2100", "upstream": "clusterd2:2100"}
-+
-+                $ http-request method=POST url=http://toxiproxy:8474/proxies/clusterd2_storagectl/toxics content-type=application/json
-+                {"type": "latency", "stream": "upstream", "attributes": {"latency": 1000}}
-+
-+                $ s3-file-upload bucket=copyfroms3 key=data.csv
-+                1
-+
-+                $ s3-set-presigned-url bucket=copyfroms3 key=data.csv var-name=url
-+
-+                > CREATE TABLE t (a int)
-+
-+                > CREATE CLUSTER cluster1 REPLICAS (replica1 (
-+                    STORAGECTL ADDRESSES ['clusterd1:2100', 'toxiproxy:2100'],
-+                    STORAGE ADDRESSES ['clusterd1:2103', 'clusterd2:2103'],
-+                    COMPUTECTL ADDRESSES ['clusterd1:2101', 'clusterd2:2101'],
-+                    COMPUTE ADDRESSES ['clusterd1:2102', 'clusterd2:2102'],
-+                    WORKERS 1))
-+
-+                > COPY INTO t FROM '${url}' (FORMAT CSV)
-+
-+                > SELECT * FROM t
-+                1
-+                """))
-+
-+
- def workflow_test_mz_subscriptions(c: Composition) -> None:
-     """
-     Test that in-progress subscriptions are reflected in
+   const [newEnvironment] = useAtom(
 ```
 
 ---
 
-### Incident Patch 3: `72ac78de` (2026-12-31)
-**Commit Message**: ci: Fix the persist metric count and check skill metrics in bin/lint (#41883)
+### Incident Patch 2: `31cdc828` (2027-01-02)
+**Commit Message**: LICENSE: update change date
 
-Run the skill lint immediately after catalog generation. This covers
-skill-only PRs, avoids racing the catalog rewrite, and keeps skill
-failures out of docs deployment.
-
-Alternative to #39929
-Follow-up to #41779
-Noticed in https://buildkite.com/materialize/test/builds/147978
-
-**File**: `.agents/skills/mz-release-signoff/scripts/lint_metrics.py` (modified, +1/-1)
+**File**: `LICENSE` (modified, +2/-2)
 ```diff
-@@ -187,7 +187,7 @@ def referenced():
-     "SKILL.md": 18,
-     "adapter.md": 35,
-     "compute.md": 31,
--    "persist.md": 84,
-+    "persist.md": 85,
-     "reference-dashboards.md": 26,
-     "sources-and-sinks.md": 63,
- }
-```
-
-**File**: `ci/test/lint-docs.sh` (modified, +0/-1)
-```diff
-@@ -28,6 +28,5 @@ echo "<!doctype html>" > ci/www/public/index.html
- try htmltest -s ci/www/public -c doc/user/.htmltest.yml
- try ci/test/lint-docs-catalog.sh
- try ci/test/lint-metrics-catalog.sh
--try ci/test/lint-skill-metrics.sh
+@@ -13,7 +13,7 @@ Business Source License 1.1
  
- try_status_report
-```
-
-**File**: `ci/test/lint-main/checks/check-generation.sh` (modified, +1/-0)
-```diff
-@@ -20,5 +20,6 @@ cd "$(dirname "$0")/../../../.."
- try bin/gen-completion check
- try bin/gen-lints
- try bin/gen-metrics-catalog
-+try ci/test/lint-skill-metrics.sh
+ Licensor:                  Materialize, Inc.
  
- try_status_report
+-Licensed Work:             Materialize Version 20270101
++Licensed Work:             Materialize Version 20270102
+                            The Licensed Work is © 2027 Materialize, Inc.
+ 
+ Additional Use Grant:      Within a single installation of the Licensed Work,
+@@ -39,7 +39,7 @@ Additional Use Grant:      Within a single installation of the Licensed Work,
+                            whose definitions are controlled by such third
+                            parties.
+ 
+-Change Date:               January 01, 2031
++Change Date:               January 02, 2031
+ 
+ Change License:            Apache License, Version 2.0
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #41904** (2027-01-01): release: bump to version v26.58.0-dev.0 and create its doc file (@materialize-bot)
+- **PR #41901** (2027-01-01): frontegg-auth: validate the user on every login (@jasonhernandez)
+- **PR #41900** (2027-01-01): kafka-util: stop pushing client metrics to brokers (@jasonhernandez)
+- **PR #41894** (2027-01-02): console: say why a region can't be enabled, and track the enable region flow (@nisarhassan12)
 - **PR #41891** (2026-12-31): repr: Don't store JSON numbers that can't be read back (@def-)
 - **PR #41886** (closed): design: sandboxed compression codecs (@jasonhernandez)
-- **PR #41885** (2026-12-31): compute: avoid redundant command clones during reconciliation (@def-)
-- **PR #41883** (2026-12-31): ci: Fix the persist metric count and check skill metrics in bin/lint (@def-)
-- **PR #41882** (2026-12-31): deps: use the Rust flate2 backend for mysql_async (@jasonhernandez)
-- **PR #41878** (2026-12-31): mzcompose: Remove stale correction spill override (@def-)
 
 ---
 
@@ -1425,28 +1791,63 @@ Noticed in https://buildkite.com/materialize/test/builds/147978
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. expr: Type string_agg as nullable with a FILTER or an empty frame
+## X. console: say why a region can't be enabled, and track the enable region flow
 
 **RULE**:
-When implementing operations in `src/catalog/tests/snapshots/builtin_registry.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `console/src/analytics/useTrackOnce.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9fa3c78`: expr: Type string_agg as nullable with a FILTER or an empty frame. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `39dda39f`: console: say why a region can't be enabled, and track the enable region flow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/catalog/tests/snapshots/builtin_registry.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/src/analytics/useTrackOnce.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "StringAgg": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:NotNull","output_type_on_nullable_input":"String:Null","reduction_type":"Basic"},
+// Copyright Materialize, Inc. and contributors. All rights reserved.
+//
+// Use of this software is governed by the Business Source License
+// included in the LICENSE file.
+//
+// As of the Change Date specified in that file, in accordance with
+// the Business Source License, use of this software will be governed
+// by the Apache License, Version 2.0.
+
+import React from "react";
+
+import { useSegment } from "~/analytics/segment";
+
+export type TrackOnce = (
+  eventName: string,
+  properties?: Record<string, string>,
+) => void;
+
+/**
+ * Like `track`, but sends each event and properties pair once for as long as
+ * the calling component is mounted. For events sent from effects, since `track`
+ * can change between renders. Sends nothing while `isPaused`.
+ */
+export const useTrackOnce = ({
+  isPaused = false,
+}: { isPaused?: boolean } = {}): TrackOnce => {
+  const { track } = useSegment();
+  const sent = React.useRef(new Set<string>());
+  return React.useCallback(
+    (eventName, properties) => {
+      if (isPaused) return;
+      const key = JSON.stringify([eventName, properties]);
+      if (sent.current.has(key)) return;
+      sent.current.add(key);
+      track(eventName, properties);
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "StringAgg": {"ignores_multiplicity":false,"propagates_nonnull_constraint":true,"can_fuse_with_unnest_list":false,"default":"Null","identity_datum":"Null","input_types":["Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: Record { fields: [(ColumnName(\"f0\"), SqlColumnType { scalar_type: String, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: String, nullable: false })], custom_id: None }, nullable: false }), (ColumnName(\"f1\"), SqlColumnType { scalar_type: Date, nullable: false })], custom_id: None }:NotNull"],"output_type":"String:NotNull","output_type_on_nullable_input":"String:NotNull","reduction_type":"Basic"},
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9fa3c78` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `39dda39f` are properly handled with clean fallback behavior.

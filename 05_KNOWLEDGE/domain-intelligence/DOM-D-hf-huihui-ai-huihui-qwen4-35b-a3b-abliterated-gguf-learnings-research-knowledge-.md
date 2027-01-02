@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-21T08:47:51.932Z",
+  "timestamp": "2027-01-02T04:55:58.644Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-21T08:47:51.932Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T04:55:58.644Z`  
 > **Learning ID**: `LEARN-EVO-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-huihui-ai`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-21T08:42:56.894Z  
+> **Timestamp**: 2027-01-02T04:55:34.450Z  
 > **Learning ID**: `learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-21T08:41:52.161Z  
+> **Harvest Timestamp**: 2027-01-02T04:55:34.282Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 3138748 downloads | 720 likes
+- **Stars / Engagement**: 5273066 downloads | 973 likes
 
 ---
 

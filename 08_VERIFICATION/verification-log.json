@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-9VWM",
-    "timestamp": "2026-12-31T02:33:59.494Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "0f1e7ca5130b6abc50d5c08a06124ea8b17ca920064c7d02425af31e9f653e55",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-9YE5",
-    "timestamp": "2026-12-31T02:34:02.717Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "4c9d086ca155b38934cee11c9672e74a05bd2129242a1f5b1c683ac2934ba9c2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-SYXH",
     "timestamp": "2026-12-31T02:48:49.877Z",
     "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
@@ -7490,6 +7460,36 @@
     "repository": "touchlab/Kermit",
     "learningId": "learn-github-touchlab-kermit",
     "contentHash": "77eaec4012c82cc1f4e373e7b4e0bcfc0742b682a5d0e2b3c0258335a87376d5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-7OZ4",
+    "timestamp": "2027-01-02T04:55:35.728Z",
+    "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
+    "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
+    "contentHash": "8fd4aff46c339bb6f11db89464bf30af2ad9c7878ce87b57ee29c8ceba48f48f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-825G",
+    "timestamp": "2027-01-02T04:55:52.804Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "5ef07ba1b63ba647bdabfd1324a758b5115915ef1c00c68bc2e2f737bbd8085c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

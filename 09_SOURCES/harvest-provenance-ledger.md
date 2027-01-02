@@ -23572,3 +23572,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `29187700` | Multi-dimensional audit evidence | 2027-01-02T04:25:18.188Z |
 | `learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb` | `https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB` | `hf-shinmeg` | Multi-dimensional audit evidence | 2027-01-02T04:37:32.332Z |
 | `learn-github-touchlab-kermit` | `https://github.com/touchlab/Kermit` | `aa3825c1` | Multi-dimensional audit evidence | 2027-01-02T04:37:39.955Z |
+| `learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2027-01-02T04:55:35.735Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `39dda39f` | Multi-dimensional audit evidence | 2027-01-02T04:55:52.811Z |

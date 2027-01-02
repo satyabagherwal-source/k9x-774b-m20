@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T04:37:49.146Z",
-  "total_records": 5215,
+  "last_updated": "2027-01-02T04:56:04.725Z",
+  "total_records": 5217,
   "domains": {
     "A": {
-      "total": 68,
+      "total": 70,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -74,7 +74,9 @@
         "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-core-invariants",
         "domain_intelligence-human-need-intelligence-open-source-legal-opencontracts-learnings-core-invariant",
         "domain_intelligence-human-need-intelligence-gocd-gocd-core-invariants",
-        "domain_intelligence-human-need-intelligence-gocd-gocd-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-gocd-gocd-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-materializeinc-materialize-core-invariants",
+        "domain_intelligence-human-need-intelligence-materializeinc-materialize-learnings-core-invariants"
       ]
     },
     "B": {
@@ -26386,8 +26388,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "42248392648bc53c44e65e5a3eea63ea3cbd338b0bf65277dca6c456d87ef17c",
-      "created_at": "2027-01-02T04:37:49.146Z"
+      "content_hash": "d1ce9c2e74ef29542093ed55a70917a02fa778a5c86a33bcdfe0dc6dbc62806f",
+      "created_at": "2027-01-02T04:56:04.725Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -74435,8 +74437,8 @@
       "title": "Research & Knowledge Intelligence: huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-research-knowledge-intelligen.md",
       "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
-      "content_hash": "9ac83ab0f1ead3bce0f47d5653e7fffa4b8de9011180c62fea182331be59c61a",
-      "created_at": "2026-12-21T08:42:58.136Z"
+      "content_hash": "5be5c0d5bfe1b4047fac68465375228fe2d1c1e7ba257be20a953eaa2f92ded2",
+      "created_at": "2027-01-02T04:55:36.329Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg",
@@ -74444,8 +74446,8 @@
       "title": "Research & Knowledge Intelligence: hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings-research-knowledge-.md",
       "repository": "hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings",
-      "content_hash": "b4d1de6274ae4053894e785ef14e200bdee0e8b082365fd96014f60dcc615c84",
-      "created_at": "2026-12-21T08:47:52.078Z"
+      "content_hash": "c69453400001e660dfb7465bff2fe8c23c15e3abf371d5c78d2cd21e555f48af",
+      "created_at": "2027-01-02T04:55:58.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor",
@@ -95375,6 +95377,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-02T03:50:36.011Z"
+    },
+    "domain_intelligence-human-need-intelligence-materializeinc-materialize-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-materializeinc-materialize-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: MaterializeInc/materialize Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-materializeinc-materialize-human-need-intelligence-materializeinc-materialize-co.md",
+      "repository": "MaterializeInc/materialize",
+      "content_hash": "ff0679ad02e13750cc847898fcbc58ebcc51bde4ce6649a949593af6ed68b6bf",
+      "created_at": "2027-01-02T04:55:53.919Z"
+    },
+    "domain_intelligence-human-need-intelligence-materializeinc-materialize-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-materializeinc-materialize-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: materializeinc-materialize-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-materializeinc-materialize-learnings-human-need-intelligence-materializeinc-mate.md",
+      "repository": "materializeinc-materialize-learnings",
+      "content_hash": "cd5f9039c13b25776ebf2b41bc443d5e6c62e399d25b1c074b066522c5ead800",
+      "created_at": "2027-01-02T04:56:01.064Z"
     }
   }
 }

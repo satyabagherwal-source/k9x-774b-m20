@@ -23539,3 +23539,5 @@
 | `CYCLE-20270102-4QJP` | `2027-01-02T04:25:18.181Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17066` | Yes (`95fc15b1...`) |
 | `CYCLE-20270102-KH0N` | `2027-01-02T04:37:32.327Z` | `shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md` | Yes (`fcf79d44...`) |
 | `CYCLE-20270102-KMWF` | `2027-01-02T04:37:39.951Z` | `touchlab/Kermit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17067` | Yes (`77eaec40...`) |
+| `CYCLE-20270102-7OZ4` | `2027-01-02T04:55:35.728Z` | `huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-learnings.md` | Yes (`8fd4aff4...`) |
+| `CYCLE-20270102-825G` | `2027-01-02T04:55:52.804Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17068` | Yes (`5ef07ba1...`) |
