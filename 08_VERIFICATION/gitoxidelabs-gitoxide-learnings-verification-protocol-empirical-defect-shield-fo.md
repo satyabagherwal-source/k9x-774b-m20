@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-31T00:17:43.597Z",
+  "timestamp": "2027-01-02T00:12:06.395Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-31T00:17:43.597Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T00:12:06.395Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `a2614082`  
+> **Source Version**: `a1bc86ff`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T00:17:24.533Z  
+> **Timestamp**: 2027-01-02T00:11:45.967Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T00:17:24.527Z  
+> **Harvest Timestamp**: 2027-01-02T00:11:45.963Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12300 stars
+- **Stars / Engagement**: 12305 stars
 
 ---
 
@@ -460,7 +460,7 @@ impl Engine {
         if tasks.is_empty() {
             bail!(validation("Cannot run without any task to perform on the repositories"));
         }
-        let (corpus_path, corpus_id) = self.prepare_corpus_path(corpus_path)?;
+        let (corpus_path, corpus_id) = self.prepare_corpus_path(corpus_path, &std::env::current_dir().or_error()?)?;
         let gitoxide_id = self.gitoxide_version_id_or_insert()?;
         let runner_id = self.runner_id_or_insert()?;
         let repos = self.find_repos_or_insert(&corpus_path, corpus_id, repo_sql_suffix)?;
@@ -468,7 +468,7 @@ impl Engine {
     }
 
     pub fn refresh(&mut self, corpus_path: PathBuf) -> Result<()> {
-        let (corpus_path, corpus_id) = self.prepare_corpus_path(corpus_path)?;
+        let (corpus_path, corpus_id) = self.prepare_corpus_path(corpus_path, &std::env::current_dir().or_error()?)?;
         let repos = self.refresh_repos(&corpus_path, corpus_id)?;
         self.state.progress.set_name("refresh repos".into());
         self.state.progress.info(format!(
@@ -630,8 +630,8 @@ impl Engine {
         Ok(())
     }
 
-    fn prepare_corpus_path(&self, corpus_path: PathBuf) -> Result<(PathBuf, db::Id)> {
-        let corpus_path = gix::path::realpath(corpus_path)?;
+    fn prepare_corpus_path(&self, corpus_path: PathBuf, cwd: &Path) -> Result<(PathBuf, db::Id)> {
+        let corpus_path = gix::path::realpath::Options::default().resolve_relative(corpus_path, cwd)?;
         let corpus_id = self.corpus_id_or_insert(&corpus_path)?;
         Ok((corpus_path, corpus_id))
     }
@@ -641,9 +641,7 @@ impl Engine {
         self.state.progress.init(None, gix::progress::count("repos"));
 
         self.con
-            .prepare(&format!(
-                "SELECT id, rela_path, odb_size, num_objects, num_references FROM repository WHERE corpus = ?1 {}",
-           
+            .prepare(&format
 ```
 
 ### Core Architecture Module: `gitoxide-core/src/corpus/mod.rs`
@@ -1662,11 +1660,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3460** (2026-12-30): **Keep consumer CI jobs from accessing GitHub Actions caches**
-  *Symptoms*: > [!NOTE] > This PR was written by Claude Opus 5.6 in Claude Code, at Eliah Kagan's direction. It investigated the caching, made the change, ran the tests, and wrote this description.  The `Consumer / *` jobs run code from other projects' current default branches, which isn't reviewed or pinned here. This came up while considering how to report consumer failures without making CI look red, [as discussed in #3305](https://github.com/GitoxideLabs/gitoxide/pull/3305#issuecomment-7539643286). Some ways of doing that would run these jobs on `main` again, where they could write caches that any other run restores. #3458 takes a different approach that doesn't do that, but this change is useful either way, since it doesn't depend on where these jobs run.  This sets `cache-mode: none` on the job and removes its `rust-cache` step. It isn't fixing a current way to affect `main`, because consumers haven't run there since [#3293](https://github.com/GitoxideLabs/gitoxide/pull/3293).  ### What is lost  - `rust-cache` only saved on `main`, so it no longer has anything to restore. When it did, it helped: checking `onefetch` typically took 12 seconds rather than 57. But bringing that back would mean running consumers on `main` again, and their caches would compete with those of the required jobs for the repository's 10 GB, which is already full. In early November, the two GitButler caches alone took over 3 GB. - `setup-zig` caches the Zig tarball even with `use-cache: false`. Now it always dow
+- **Issue #3488** (2027-01-01): **Avoid quadratic cost of long lines in `tix` structural diffs**
+  *Symptoms*: > [!NOTE] > Claude Opus 5.6, in Claude Code, wrote the change, the commit message, and this description at Eliah Kagan's direction.  `tix` structural diffs parse changed files from the repository, so a commit from someone else can supply the input. While two crashes in them were being fixed (#3480), it turned out that a small file with many declarations on one line could use a lot of memory: 1.2 GB for a 100 KB line of 10,000 empty Rust functions. Structural diffs aren't in any regular release yet, so this is meant to fix that before they are.  Each declaration is padded to its source column, which copied everything before it on its line. That preserves indentation, and indents fields of one-line tuple structs, so it stays, but is now limited to 256 characters. Keeping only the whitespace at the start of the line would change how those fields look, and wouldn't help with a line that starts with a lot of whitespace.  Finding the start of the line for each declaration also took quadratic time. This now uses the column that `tree-sitter` already provides.  | One line of | Before | After | | --- | --- | --- | | 10,000 Rust functions | 0.92 s, 1,177 MB | 0.03 s, 17 MB | | 10,000 Python assignments | 0.40 s, 576 MB | 0.03 s, 18 MB |  These are from a release build on macOS, for parsing and rendering a file as newly added. For such files, time and memory now grow linearly with the number of declarations.  Outlines of ordinary code don't change. Of about 80,000 Rust, Python, and TOML
 
-- **Issue #3454** (2026-12-30): **The error of `ssh` is sometimes lost: `failed to fill whole buffer` instead of `Permission denied (publickey)`**
-  *Symptoms*: ### Current behavior 😯  When `ssh` fails, `gix` sometimes reports only `failed to fill whole buffer`. The message of `ssh` is lost, and the error isn't an `ErrorKind::PermissionDenied`.  A thread reads the stderr of `ssh`. When a read from stdout comes up short, as it does when `ssh` exits, the reader waits at most 5ms for that thread to find an error. If the thread doesn't get to run in time, or the message comes later, it is dropped. I ran into this with a flaky test in one of my projects: with 160 test processes on two CPUs, it failed in 144 of 1600 runs.  The timeout came with 6ba799c9d6b17ed665d3c352c3c4bb35c9f771bb, which fixed a deadlock when cloning over `ssh` (mentioned in https://github.com/GitoxideLabs/gitoxide/issues/683#issuecomment-1369537681). So just waiting longer or without a limit isn't the answer. The comment in the code also calls it a workaround.  ### Expected behavior 🤔  The error contains what `ssh` said, however busy the machine is.  There is a draft PR, #3453. **It was written by an AI (Claude), not by me.** I think it achieves its goal, but I am not sure that there isn't a better way. It creates the stderr pipe itself, writes a marker to it once stdout ended and `ssh` exited, and waits until the thread has read the marker, with limits of one and five seconds. That is quite some machinery. The comment in the code mentions two alternatives: something like `read2`, or a native ssh transport.  Which direction would you prefer? I am happy to close the 
+- **Issue #3485** (2027-01-01): **Give each `tix` editor document its own file name**
+  *Symptoms*: > [!NOTE] > Claude Opus 5.6, in Claude Code, wrote the change, the commit message, and this description at Eliah Kagan's direction.  `command::reword::tests::checkout_ancestor_needs_no_pin` occasionally failed under `cargo test`, which was noticed while unrelated `tix` fix #3480 was being tested. The error was "could not create commit message file", with `File exists`. Such failures cast doubt on unrelated changes, so this removes the cause.  `tix reword` named its temporary file after the process ID and the abbreviated commit ID. `cargo test` runs tests as threads of one process, and two of them reword the same commit of the same deterministic fixture. When their edits overlapped, the second couldn't create its file. Two tests that reword `HEAD` had the same problem. CI doesn't show this because `cargo nextest` runs each test in its own process. The same kind of collision was avoided in one `tix new` test in c7f9c6fb78820a5be2680babc13baad068b81703 (#2842), by no longer opening an editor there. This fixes the cause.  The first of these files had a random name until 8aa8235dbea4c5b55c0e6d8a46adb349190a94ef (#2842) gave it an `.md` extension, so editors would highlight it as Markdown; later ones followed that pattern. This keeps the extension and the recognizable prefix, and adds a random number between them, as in `tix-reword-<pid>-<commit>.<random>.md`. The number comes from `gix::utils::rng`, which `gix-fs` already uses for temporary file names. It is added in the function 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1683,385 +1681,270 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5e376bd` (2026-12-29)
-**Commit Message**: fix(gix-sec): require local Windows volumes for ownership trust
+### Incident Patch 1: `3d47135c` (2027-01-01)
+**Commit Message**: fix(gix): reject blocked ancestors of additional watch paths
 
 <!-- agent -->
-Repository discovery uses path ownership to decide how much trust to place
-in repository configuration. On Windows, only grant ownership-based trust
-when the filesystem is on a volume Windows can verify as local.
+On Windows, querying a child below a file can report a missing path rather than
+a non-directory parent. Walking past that file registered a higher directory
+and incorrectly reported healthy coverage. Keep ordinary file targets valid, but
+reject a file encountered as an ancestor.
 
-Recognize UNC paths before filesystem access, following Git for Windows
-at `bc7d710cfd` in `compat/mingw.c`. Require a volume GUID on the handle
-used to check ownership so locality remains a property of the opened
-object. Keep the home directory exception on verified local volumes.
-
-The UNC classification test fails with the old assumption that every
-path can be checked for ownership. The classification and canonical
-local-path tests pass, as do the Windows `gix-sec` and `gix-discover`
-all-feature suites and the `gix` `safe.directory` tests.
+The existing subscription recovery test failed on Windows before the change and
+now passes unchanged on Windows and macOS.
 
 Assisted-by: GPT 6.3 Astra
 Co-authored-by: GPT 6.3 Astra <[REDACTED_EMAIL]>
 
-**File**: `gix-sec/src/identity.rs` (modified, +83/-19)
+**File**: `gix/src/notify/inventory.rs` (modified, +11/-1)
 ```diff
-@@ -31,6 +31,10 @@ pub enum Credentials {
+@@ -157,7 +157,17 @@ pub(super) fn additional_watches(paths: &[InvalidationPath]) -> Result<BTreeMap<
+                         break;
+                     }
+                 }
+-                Ok(_) => {}
++                Ok(_) if candidate == dependency.path => {}
++                // Some filesystems report a missing child rather than NotADirectory for a blocked path.
++                Ok(_) => {
++                    return Err(
++                        std::io::Error::from(std::io::ErrorKind::NotADirectory).and_raise(message!(
++                            "cannot watch {} because {} is not a directory",
++                            dependency.path.display(),
++                            candidate.display()
++                        )),
++                    );
++                }
+                 Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+                 Err(err) => {
+                     return Err(err.and_raise(message!(
+```
+
+---
+
+### Incident Patch 2: `fd39af5d` (2027-01-01)
+**Commit Message**: fix(gix-tix): allow some wide whitespace in Python in structural diffs
+
+Structural diffs report an error for Python files with any run of
+whitespace wider than 256 columns, because enough indentation levels
+crash `tree-sitter-python`. That also rejects harmless files, such as
+ones with 260 spaces in a string.
+
+A few wide runs can't cause the crash, which takes at least 384 levels.
+Each level is at least a column wider than the one around it. So at most
+256 levels fit in 256 columns, and every further level needs a wider run
+of its own. Only report the error if there are more than 100 of those,
+which limits the number of levels to 356.
+
+Checking if a wide run is indentation would be more precise, but that
+depends on strings, comments, and line continuations, and a mistake
+could bring the crash back.
+
+Co-authored-by: Eliah Kagan <[REDACTED_EMAIL]>
+
+**File**: `gix-tix/src/structural_diff/outline/parse.rs` (modified, +24/-4)
+```diff
+@@ -124,16 +124,19 @@ pub(super) fn parse(source: &str, language: Language) -> Result<Vec<Item>> {
+ /// Whether `source` could have enough indentation levels to crash `tree-sitter-python`.
  ///
- /// On Unix, when `root` checks a `path` owned by another user, it treats the path as owned if
- /// `SUDO_UID` matches that user's ID.
-+///
-+/// On Windows, ownership requires a verified local volume. UNC paths are rejected before
-+/// accessing the file system. The home directory exception applies only on a local volume.
-+///
- /// Note that this method is very specific to avoid having to deal with any operating system types.
- pub fn is_path_owned_by_current_user(path: &Path) -> std::io::Result<bool> {
-     impl_::is_path_owned_by_current_user(path)
-@@ -137,7 +141,7 @@ mod impl_ {
-             fs::OpenOptionsExt as _,
-             io::{AsRawHandle as _, FromRawHandle as _, OwnedHandle},
-         },
--        path::Path,
-+        path::{Component, Path, Prefix},
-         ptr,
-     };
+ /// With 384 or more levels, its scanner can write past the end of a buffer, which aborts the process.
+-/// Each level is at least a column wider than the one around it, so limiting columns limits levels.
++/// Each level is at least a column wider than the one around it, so at most 256 levels fit in 256 columns,
++/// and every further level needs a wider run of whitespace of its own. So a few wider runs are harmless.
+ // TODO: remove this once there is a release with https://github.com/tree-sitter/tree-sitter-python/pull/351.
+ fn indented_too_deeply(source: &str) -> bool {
+     const MAX_COLUMNS: usize = 256;
++    const MAX_WIDER_RUNS: usize = 100;
+     // The scanner adds up indentation across line continuations.
+     let source = source.replace("\\\r\n", "").replace("\\\n", "");
+-    source.split(|c| !matches!(c, ' ' | '\t')).any(|blank| {
++    let wider_runs = source.split(|c| !matches!(c, ' ' | '\t')).filter(|blank| {
+         let columns: usize = blank.bytes().map(|b| if b == b'\t' { 8 } else { 1 }).sum();
+         columns > MAX_COLUMNS
+-    })
++    });
++    wider_runs.count() > MAX_WIDER_RUNS
+ }
  
-@@ -225,15 +229,69 @@ mod impl_ {
-         }
-     }
+ /// Whether recursing into nodes below `root`, or into items made from them, could overflow the stack.
+@@ -870,14 +873,31 @@ Hidden prose
+         let tabs = |columns| "\t".repeat(columns / 8) + &" ".repeat(columns % 8);
+         let continued = |columns| " \\\n".repeat(columns);
+         let continued_crlf = |columns| " \\\r\n".repeat(columns);
++        // This backslash is part of the comment, so it doesn't continue the line.
++        let after_comment = |columns| "#\\\n".to_string() + &" ".repeat(columns);
+         // Open strings take up space in the scanner's buffer, so fewer levels fit.
+         let interpolated = "f'{".repeat(255) + "x" + &"}'".repeat(255);
  
-+    fn is_unc_path(path: &Path) -> bool {
-+        let Some(Component::Prefix(prefix)) = path.components().next() else {
-+            return false;
-+        };
-+        match prefix.kind() {
-+            Prefix::UNC(..) | Prefix::VerbatimUNC(..) => true,
-+            // Win32 accepts the UNC namespace marker without regard to case.
-+            Prefix::Verbatim(name) => name.as_encoded_bytes().eq_ignore_ascii_case(b"UNC"),
-+            _ => false,
-+        }
-+    }
-+
-     pub fn is_path_owned_by_current_user(path: &Path) -> io::Result<bool> {
-+        use windows_sys::Win32::{
-+            Foundation::ERROR_INVALID_FUNCTION,
-+            Storage::FileSystem::{
-+                FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_NAME_OPENED, GetFinalPathNameByHandleW,
-+                READ_CONTROL, VOLUME_NAME_GUID,
-+            },
-+        };
-+
-+        if is_unc_path(path) {
-+            return Ok(false);
-+        }
-         if !path.exists() {
-             return Err(io::Error::new(
-                 io::ErrorKind::NotFound,
-                 format!("\"{}\" does not exist.", path.display()),
-             ));
-         }
- 
--        let ownership = is_path_owned_by_current_token(path);
-+        // Let Rust normalize the path, including extended-length paths, and inspect the final link itself.
-+        let file = match std::fs::OpenOptions::new()
-+            .access_mode(READ_CONTROL)
-+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
-+            .open(path)
-+        {
-+            Ok(file) => file,
-+            Err(err) if err.raw_os_error() == Some(ERROR_INVALID_FUNCTION as _) => return Ok(false),
-+            Err(err) => error!(
-+                err,
-+                format!("Couldn't open path \"{}\" to check ownership", path.display())
-+            ),
-+        };
-+        // Windows provides volume GUID paths only for mounted local volumes. Check the same handle
-+        // used for ownership so that mapped drives and aliases cannot hide a remote volume.
-+        // The required buffer size is enough to establish that a volume GUID path exists.
-+        let mut buffer = [0u16; 1];
-+        #[expect(unsafe_code)]
-+        // SAFETY: `file` owns the live handle, and the buffer holds one writable UTF-16 code unit.
-+        let has_local_volume = unsafe {
-+            GetFinalPathNameByHandleW(
-+                file.as_raw_handle(),
-+                buffer.as_mut_ptr(),
-+                1,
-+                FILE_NAME_OPENED | VOLUME_NAME_GUID,
-+            ) != 0
-+        };
-+        if !has_local_volume {
-+            return Ok(false);
-+        }
-+
-+        let ownership = is_path_owned_by_current_token(path, &file);
-         if matches!(ownership, Ok(true)) {
-             return ownership;
-         }
-@@ -249,7 +307,7 @@ mod impl_ {
-         ownership
-     }
- 
--    fn is_path_owned_by_current_token(path: &Path) -> io::Result<bool> {
-+    fn is_path_owned_by_current_token(path: &Path, file: &std::fs::File) -> io::Result<bool> {
-         use windows_sys::Win32::{
-             Foundation::{ERROR_INVALID_FUNCTION, ERROR_SUCCESS, LocalFree},
-             Security::{
-@@ -258,25 +316,9 @@ mod impl_ {
-                 TOKEN_ELEVATION_TYPE, TOKEN_LINKED_TOKEN, TOKEN_QUERY, TOKEN_USER, TokenElevationType,
-                 TokenElevationTypeLimited, TokenLinkedToken, TokenUser, WinBuiltinAdministratorsSid,
-             },
--            Storage::FileSystem::{FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, READ_CONTROL},
-             System::Threading::{GetCurrentProcess, GetCurrentThread, OpenProcessToken, OpenThreadToken},
-         };
- 
--        // Let Rust handle Windows path normalization and extended-length prefixes. Inspect the
--        // final symlink itself, like GetNamedSecurityInfoW, and allow opening directories too.
--        let file = match std::fs::OpenOptions::new()
--            .access_mode(READ_CONTROL)
--            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
--            .open(path)
--        {
--            Ok(file) => file,
--            E
-```
-
-**File**: `gix-sec/tests/sec/identity.rs` (modified, +4/-0)
-```diff
-@@ -47,6 +47,10 @@ fn windows_ownership_of_long_paths() -> gix_error::TestResult {
-         gix_sec::identity::is_path_owned_by_current_user(&file)?,
-         "long file paths use the same ownership checks as directories"
-     );
-+    assert!(
-+        gix_sec::identity::is_path_owned_by_current_user(&file.canonicalize()?)?,
-+        "a canonical local path retains its ownership with a verbatim drive prefix"
-+    );
-     assert_eq!(
-         gix_sec::identity::is_path_owned_by_current_user(&long.join("missing"))
-             .expect_err("a nonexistent path has no owner")
+-        parse(&nested(200, spaces, "'a'"), Language::Python)?;
++        parse(&nested(356, spaces, &interpolated), Language::Python)?;
++        let wide = spaces(1000);
++        let padded = format!(
++            "a = '{wide}'
++b = '''
++{wide}'''
++c = (1,
++{wide}2)
++"
++        );
++        assert_eq!(
++            parse(&padded, Language::Python)?.len(),
++            3,
++            "a few wide runs of whitespace are harmless"
++        );
+         for source in [
+             nested(511, tabs, "'a'"),
+             nested(511, continued, "'a'"),
+             nested(511, continued_crlf, "'a'"),
++            nested(511, after_comment, "'a'"),
+             nested(384, spaces, &interpolated),
+         ] {
+             let err = parse(&source, Language::Python).expect_err("the scanner could overflow its buffer");
 ```
 
 ---
 
-### Incident Patch 2: `001d059a` (2026-12-30)
-**Commit Message**: Exercise terminal hangup in the built-in diff
+### Incident Patch 3: `f14e8bad` (2027-01-01)
+**Commit Message**: Merge pull request #3480 from EliahKagan/claude/run-ci/structural-diff-nesting-crashes
 
-The history view can detect a hangup through its readiness guard. The
-built-in diff waits directly for Crossterm input and reproduced the
-EOF hang consistently with the released dependency.
+Avoid crashes on deeply nested Rust and Python in `tix` structural diffs
 
-Run both views on a non-controlling PTY and close its master. Require
-exit status 1 and a trace diagnostic so the regression covers the
-input-error shutdown path without SIGHUP.
-
-The macOS library and terminal suites passed, and both hangup cases
-passed 20 additional repetitions.
-
-**File**: `gix-tix/spec.md` (modified, +3/-4)
+**File**: `gix-tix/src/structural_diff/outline/mod.rs` (modified, +2/-1)
 ```diff
-@@ -445,10 +445,9 @@ without trading responsiveness for metadata that is not visible.
-   termination without cleanup; `SIGKILL` and `SIGSTOP` cannot be handled.
-   An operation without a cancellation checkpoint, an external subprocess, or
-   protected worktree removal can delay exit until it finishes.
--- Closed terminal input (EOF or a permanent read error) fails promptly even
--  without `SIGHUP`, exits through terminal cleanup, and releases process-owned
--  descriptors instead of spinning in input reads. A disconnected terminal
--  may reject restoration commands; shutdown must still release its handles.
-+- Tix fails promptly on closed terminal input (EOF or a permanent read error)
-+  in the main UI and built-in diff, even without `SIGHUP`. Terminal cleanup
-+  releases process-owned descriptors even if the terminal rejects restoration commands.
- - `Ctrl-C` exits immediately from any normal tix focus without recovery
-   bookkeeping. Each deliberate `q` press returns from the ref-tree to history
-   first, then closes the commit message, then disables both changes panes
-```
-
-**File**: `gix-tix/src/terminal_wait.rs` (modified, +1/-1)
-```diff
-@@ -141,7 +141,7 @@ impl Wait {
-                 tokio::select! {
-                     ready = self.tty.ready(Interest::READABLE | Interest::ERROR) => {
-                         let mut ready = ready?;
--                        // shortcut: catch idle hangups here until Crossterm handles EOF itself.
-+                        // A hangup can report readiness without a decodable input event.
-                         if ready.ready().is_read_closed() || ready.ready().is_error() {
-                             return Err(io::Error::new(io::ErrorKind::BrokenPipe, "terminal input disconnected"));
-                         }
-```
-
-**File**: `gix-tix/tests/terminal_signals.rs` (modified, +14/-0)
-```diff
-@@ -637,10 +637,24 @@ fn structural_diff_color_can_be_enabled_from_no_color_and_persists() -> gix_erro
+@@ -111,7 +111,8 @@ pub struct PreparedDiff {
+ }
  
- #[test]
- fn terminal_hangup_exits_without_a_signal() -> gix_error::TestResult {
-+    check_terminal_hangup(View::Graph)
-+}
-+
-+#[test]
-+fn terminal_hangup_exits_from_the_builtin_diff_without_a_signal() -> gix_error::TestResult {
-+    check_terminal_hangup(View::BuiltinDiff)
-+}
-+
-+fn check_terminal_hangup(view: View) -> gix_error::TestResult {
-     let repository = fixture()?;
-     // Without a controlling terminal, closing the master generates no SIGHUP.
-     let (mut terminal, _) = Pty::spawn(repository.path(), false)?;
-     terminal.wait_for(|output| contains(output, b"second") && contains(output, b"\x1b[?25l"))?;
-+    if matches!(view, View::BuiltinDiff) {
-+        let viewer_start = terminal.output.len();
-+        terminal.master.write_all(b"\t\r")?;
-+        terminal.wait_for(|output| contains(&output[viewer_start..], b"/q/Esc back"))?;
+ impl PreparedDiff {
+-    /// Parse both inputs using `language`. Malformed inputs return an error rather than exposing their bodies.
++    /// Parse both inputs using `language`. Malformed inputs return an error rather than exposing their bodies,
++    /// and so do inputs nested too deeply to process safely.
+     pub fn new(before: &str, after: &str, language: Language) -> Result<Self> {
+         let before = parse::parse(before, language).or_raise(|| message("Could not outline the old input"))?;
+         let after = parse::parse(after, language).or_raise(|| message("Could not outline the new input"))?;
+```
+
+**File**: `gix-tix/src/structural_diff/outline/parse.rs` (modified, +127/-4)
+```diff
+@@ -87,6 +87,9 @@ impl Parameter {
+ }
+ 
+ pub(super) fn parse(source: &str, language: Language) -> Result<Vec<Item>> {
++    if language == Language::Python && indented_too_deeply(source) {
++        bail!(message("Python input is indented too deeply to parse"));
 +    }
-     let idle_until = Instant::now() + Duration::from_millis(300);
-     while Instant::now() < idle_until {
-         terminal.pump()?;
-```
-
----
-
-### Incident Patch 3: `d9fdf52b` (2026-12-29)
-**Commit Message**: fix(gix): honor repository-relative SSH revocation files
-
-<!-- agent -->
-Applications can verify a repository's commits without changing the process
-working directory. With a relative `gpg.ssh.revocationFile`, verification
-checked that directory for the file and could accept a signature from a
-revoked key whose revocation was recorded in the repository.
-
-Resolve the revocation path before checking for its existence, using the
-same repository-relative path to check the file and pass it to the verifier.
-This preserves verification when the resolved path is missing.
-
-Git 2.54.0 rejected the revoked fixture key from the worktree root and a
-subdirectory, and warned and accepted the signature with a missing list.
-In Git b8df996a24bc, `verify_ssh_signed_buffer()` checks the same path it
-passes to `ssh-keygen`. The read-only regression fixture uses a plain
-revoked-public-key list. Before the fix the regression accepted the revoked
-key. After the fix all 23 commit integration tests passed.
-
-Supersedes https://github.com/GitoxideLabs/gitoxide/pull/3443
-
-Assisted-by: GPT 6.3 Astra
-Co-authored-by: GPT 6.3 Astra <[REDACTED_EMAIL]>
-
-**File**: `gix/src/commit/verify.rs` (modified, +2/-1)
-```diff
-@@ -51,13 +51,14 @@ pub(crate) fn verify(commit: &crate::Commit<'_>) -> Result<Option<Outcome>> {
-             let revocation_file = config
-                 .trusted_path(gpg::Ssh::REVOCATION_FILE)
-                 .or_raise(|| message("Could not interpolate a configured signature-verification path"))?
-+                .map(|path| resolve_relative_to_repository(commit.repo, path))
-                 .filter(|path| path.exists());
-             gix_object::signature::verify::Options::Ssh {
-                 program,
-                 program_arguments: Vec::new(),
-                 environment: Vec::new(),
-                 allowed_signers: resolve_relative_to_repository(commit.repo, allowed_signers),
--                revocation_file: revocation_file.map(|path| resolve_relative_to_repository(commit.repo, path)),
-+                revocation_file,
-                 verify_time: commit.time()?,
-                 minimum_trust,
-             }
-```
-
-**File**: `gix/src/object/commit.rs` (modified, +10/-1)
-```diff
-@@ -203,7 +203,16 @@ impl<'repo> Commit<'repo> {
-     /// Returns `Ok(None)` if the commit has no signature. If it is signed, the returned
-     /// [`Outcome`](crate::commit::verify::Outcome) describes the signature's format, cryptographic status, trust,
-     /// signer identity, and verifier output. A successful call does not necessarily mean that the signature is valid;
--    /// use [`Outcome::is_valid()`](crate::commit::verify::Outcome::is_valid) to determine whether Git would accept it.
-+    /// use [`Outcome::is_valid()`](crate::commit::verify::Outcome::is_valid) to determine whether verification succeeded.
-+    ///
-+    /// ### Deviation from Git
-+    ///
-+    /// To keep verification independent of the caller's working directory, `gix` always resolves relative
-+    /// `gpg.ssh.allowedSignersFile` and `gpg.ssh.revocationFile` paths from the worktree root, or from the Git
-+    /// directory if there is no worktree. In contrast, `git verify-commit` uses the invocation directory when
-+    /// `GIT_DIR` selects a bare repository or when `GIT_DIR` and `GIT_WORK_TREE` select a checkout from outside it.
-+    /// A revocation file found only in the invocation directory is then ignored by `gix`. Hooks can explicitly
-+    /// select a different file by setting `gpg.ssh.revocationFile` to an absolute path.
-     #[cfg(feature = "command")]
-     pub fn verify_signature(&self) -> Result<Option<crate::commit::verify::Outcome>> {
-         crate::commit::verify::verify(self)
-```
-
-**File**: `gix/tests/gix/commit.rs` (modified, +27/-3)
-```diff
-@@ -178,6 +178,14 @@ mod signature {
+     let source: Arc<str> = Arc::from(source);
+     let grammar = match language {
+         Language::Rust => tree_sitter_rust::LANGUAGE,
+@@ -106,6 +109,10 @@ pub(super) fn parse(source: &str, language: Language) -> Result<Vec<Item>> {
+             "Input contains syntax errors; refusing to display potentially non-structural code"
+         ));
+     }
++    // TOML values aren't outlined, and Markdown can't be nested deeply enough to overflow the stack.
++    if matches!(language, Language::Rust | Language::Python) && nested_too_deeply(tree.root_node()) {
++        bail!(message("Input is nested too deeply to outline"));
++    }
+     Ok(match language {
+         Language::Rust => rust_children(tree.root_node(), &source),
+         Language::Python => python_children(tree.root_node(), &source),
+@@ -114,6 +121,47 @@ pub(super) fn parse(source: &str, language: Language) -> Result<Vec<Item>> {
+     })
+ }
  
-     #[test]
-     fn sign_write_and_verify_an_ssh_commit() -> TestResult {
-+        const REVOKED_KEYS: &str = "relative-ssh-revoked-keys";
-+        let (fixture, ()) = gix_testtools::scripted_fixture_read_only_with_post("make_basic_repo.sh", 2, |state| {
-+            if let gix_testtools::FixtureState::Uninitialized(path) = state {
-+                // OpenSSH accepts a plain list of public keys as a revocation file.
-+                std::fs::copy(signature::fixture("ssh-private.pub"), path.join(REVOKED_KEYS))?;
++/// Whether `source` could have enough indentation levels to crash `tree-sitter-python`.
++///
++/// With 384 or more levels, its scanner can write past the end of a buffer, which aborts the process.
++/// Each level is at least a column wider than the one around it, so limiting columns limits levels.
++// TODO: remove this once there is a release with https://github.com/tree-sitter/tree-sitter-python/pull/351.
++fn indented_too_deeply(source: &str) -> bool {
++    const MAX_COLUMNS: usize = 256;
++    // The scanner adds up indentation across line continuations.
++    let source = source.replace("\\\r\n", "").replace("\\\n", "");
++    source.split(|c| !matches!(c, ' ' | '\t')).any(|blank| {
++        let columns: usize = blank.bytes().map(|b| if b == b'\t' { 8 } else { 1 }).sum();
++        columns > MAX_COLUMNS
++    })
++}
++
++/// Whether recursing into nodes below `root`, or into items made from them, could overflow the stack.
++///
++/// Function bodies aren't outlined, so their often deep expressions don't count.
++fn nested_too_deeply(root: Node<'_>) -> bool {
++    const MAX_DEPTH: usize = 256;
++    let mut cursor = root.walk();
++    let mut parents = Vec::new();
++    loop {
++        let kind = cursor.node().kind();
++        let outlined = kind != "block" || parents.last() == Some(&"class_definition");
++        if outlined && cursor.goto_first_child() {
++            parents.push(kind);
++            if parents.len() > MAX_DEPTH {
++                return true;
 +            }
-+            Ok(())
-+        })?;
-         let (_key_home, key) = signature::ssh_private_key()?;
-         let options = gix::open::Options::isolated().config_overrides([
-             User::NAME.validated_assignment_fmt(&"Gitoxide Signing Fixture")?,
-@@ -187,9 +195,7 @@ mod signature {
-             gpg::Ssh::ALLOWED_SIGNERS_FILE
-                 .validated_assignment_fmt(&signature::fixture("ssh-allowed-signers").display())?,
-         ]);
--        let mut repo = crate::util::repo_opts("make_basic_repo.sh", options)?
--            .to_thread_local()
--            .with_object_memory();
-+        let mut repo = gix::open_opts(fixture, options)?.with_object_memory();
-         let mut signing_options = repo.commit_signing_options()?;
-         assert_eq!(signing_options.format, gix::commit::sign::Format::Ssh);
-         let expected_program = if cfg!(windows) {
-@@ -221,6 +227,24 @@ mod signature {
-         let commit_id = signed.id;
-         drop(signed);
- 
-+        for (path, expected_valid) in [("missing-ssh-revoked-keys", true), (REVOKED_KEYS, false)] {
-+            let mut config = repo.config_snapshot_mut();
-+            config.append_config(
-+                [gpg::Ssh::REVOCATION_FILE.validated_assignment_fmt(&path)?],
-+                gix_config::Source::Api,
-+            )?;
-+            let configured_repo = config.commit_auto_rollback()?;
-+            let outcome = configured_repo
-+                .find_commit(commit_id)?
-+                .verify_signature()?
-+                .expect("the written commit has a signature");
-+            assert_eq!(
-+                outcome.is_valid(),
-+                expected_valid,
-+                "verification honors the repository-relative revocation file {path:?} when present"
-+            );
++            continue;
 +        }
++        while !cursor.goto_next_sibling() {
++            if !cursor.goto_parent() {
++                return false;
++            }
++            parents.pop();
++        }
++    }
++}
 +
-         repo.config_snapshot_mut()
-             .append_config(["gpg.minTrustLevel=ultimate"], gix_config::Source::Api)?;
-         for untrusted in [None, Some("undefined"), Some("invalid")] {
-```
+ fn rust_children(parent: Node<'_>, source: &Arc<str>) -> Vec<Item> {
+     let mut items = Vec::new();
+     let mut attributes = Vec::new();
+@@ -213,11 +261,12 @@ fn test_attribute(node: Node<'_>, source: &str) -> bool {
+         .named_children(&mut cursor)
+         .filter(|node| !matches!(node.kind(), "line_comment" | "block_comment"))
+         .collect();
+-    cfg_without_tests(&tokens, source) == Some(false)
++    cfg_without_tests(&tokens, source, 32) == Some(false)
+ }
+ 
+-// Unknown platform and feature predicates must not hide potentially production code.
+-fn cfg_without_tests(tokens: &[Node<'_>], source: &str) -> Option<bool> {
++// Predicates that are unknown, or nested beyond `max_depth`, must not hide potentially production code.
++fn cfg_without_tests(tokens: &[Node<'_>], source: &str, max_depth: usize) -> Option<bool> {
++    let max_depth = max_depth.checked_sub(1)?;
+     if let [name] = tokens {
+         return (text(source, *name) == "test").then_some(false);
+     }
+@@ -236,7 +285,7 @@ fn cfg_without_tests(tokens: &[Node<'_>], source: &str) -> Option<bool> {
+     let mut values = children
+         .split(|node| node.kind() == ",")
+         .filter(|tokens| !tokens.is_empty())
+-        .map(|tokens| cfg_without_tests(tokens, source));
++        .map(|tokens| cfg_without_tests(tokens, source, max_depth));
+     match text(source, *name) {
+         "all" | "any" => {
+             let decisive = text(source, *name) == "any";
+@@ -766,4 +815,78 @@ Hidden prose
+         );
+         Ok(())
+     }
++
++    #[test]
++    fn deep_nesting_does_not_overflow_the_stack() -> gix_testtools::TestResult {
++        let modules = |depth| "mod a { ".repeat(depth) + &"} ".repeat(depth);
++        let tuples = |depth| format!("type T = {}u8{};", "(".repeat(depth), ",)".repeat(depth));
++        let cfgs = |depth| format!("#[cfg({}test{})] fn f() {{}}", "all(".repeat(depth), ")".repeat(depth));
++        let methods = |depth| {
++            format!(
++                "class A:\n def f(a={}1{}): pass\n",
++                "(".repeat(depth),
++                ",)".repeat(depth)
++            )
++        };
 
-**File**: `src/plumbing/options/mod.rs` (modified, +4/-0)
-```diff
-@@ -1524,6 +1524,10 @@ pub mod commit {
-     #[derive(Debug, clap::Subcommand)]
-     pub enum Subcommands {
-         /// Verify the signature of a commit.
-+        ///
-+        /// Unlike Git, `gix` always resolves relative SSH allowed-signers and revocation file paths from the
-+        /// worktree root, or from the Git directory for bare repositories, even when invoked from elsewhere.
-+        /// A hook can override the revocation file with `gix -c gpg.ssh.revocationFile=/path/to/revoked commit verify`.
-         Verify {
-             /// A specification of the revision to verify, or the current `HEAD` if unset.
-             rev_spec: Option<String>,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3460** (2026-12-30): Keep consumer CI jobs from accessing GitHub Actions caches (@EliahKagan)
-- **PR #3449** (2026-12-30): Use curl’s effective URL for HTTP follow-up requests (@Byron)
-- **PR #3448** (2026-12-30): Require a local Windows volume for ownership trust (@Byron)
-- **PR #3447** (2026-12-30): fix(gix): honor repository-relative SSH revocation files (@Byron)
-- **PR #3444** (2026-12-29): fix(gix-sec): only honor `SUDO_UID` when running as root (@nab-iha3)
-- **PR #3443** (closed): fix(gix): resolve `gpg.ssh.revocationFile` before checking it exists (@nab-iha3)
+- **PR #3488** (2027-01-01): Avoid quadratic cost of long lines in `tix` structural diffs (@EliahKagan)
+- **PR #3485** (2027-01-01): Give each `tix` editor document its own file name (@EliahKagan)
+- **PR #3484** (2027-01-01): Reject and hide fewer files unnecessarily in `tix` structural diffs (@EliahKagan)
+- **PR #3483** (2027-01-01): Add interactive status for multiple repositories and worktrees (@Byron)
+- **PR #3482** (closed): bump the cargo group across 1 directory with 32 updates (@dependabot[bot])
+- **PR #3481** (2027-01-01): Queue exhaustive CI runs for pushes to main (@Byron)
 
 ---
 
@@ -2081,72 +1964,41 @@ Co-authored-by: GPT 6.3 Astra <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-sec): require local Windows volumes for ownership trust
+## X. gix): reject blocked ancestors of additional watch paths
 
 **RULE**:
-When implementing operations in `gix-sec/src/identity.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix/src/notify/inventory.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5e376bd`: gix-sec): require local Windows volumes for ownership trust. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d47135c`: gix): reject blocked ancestors of additional watch paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-sec/src/identity.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix/src/notify/inventory.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-///
-/// On Windows, ownership requires a verified local volume. UNC paths are rejected before
-/// accessing the file system. The home directory exception applies only on a local volume.
-///
-        path::{Component, Path, Prefix},
-    fn is_unc_path(path: &Path) -> bool {
-        let Some(Component::Prefix(prefix)) = path.components().next() else {
-            return false;
-        };
-        match prefix.kind() {
-            Prefix::UNC(..) | Prefix::VerbatimUNC(..) => true,
-            // Win32 accepts the UNC namespace marker without regard to case.
-            Prefix::Verbatim(name) => name.as_encoded_bytes().eq_ignore_ascii_case(b"UNC"),
-            _ => false,
-        }
-    }
-
-        use windows_sys::Win32::{
-            Foundation::ERROR_INVALID_FUNCTION,
-            Storage::FileSystem::{
-                FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_NAME_OPENED, GetFinalPathNameByHandleW,
-                READ_CONTROL, VOLUME_NAME_GUID,
-            },
-        };
-
-        if is_unc_path(path) {
-            return Ok(false);
-        }
-        // Let Rust normalize the path, including extended-length paths, and inspect the final link itself.
-        let file =
+                Ok(_) if candidate == dependency.path => {}
+                // Some filesystems report a missing child rather than NotADirectory for a blocked path.
+                Ok(_) => {
+                    return Err(
+                        std::io::Error::from(std::io::ErrorKind::NotADirectory).and_raise(message!(
+                            "cannot watch {} because {} is not a directory",
+                            dependency.path.display(),
+                            candidate.display()
+                        )),
+                    );
+                }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        path::Path,
-        let ownership = is_path_owned_by_current_token(path);
-    fn is_path_owned_by_current_token(path: &Path) -> io::Result<bool> {
-            Storage::FileSystem::{FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, READ_CONTROL},
-        // Let Rust handle Windows path normalization and extended-length prefixes. Inspect the
-        // final symlink itself, like GetNamedSecurityInfoW, and allow opening directories too.
-        let file = match std::fs::OpenOptions::new()
-            .access_mode(READ_CONTROL)
-            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
-            .open(path)
-        {
-            Ok(file) => file,
-            E
+                Ok(_) => {}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5e376bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d47135c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-01T23:59:25.593Z",
+  "last_updated": "2027-01-02T00:12:15.130Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-01T19:47:28.273Z",
@@ -643,7 +643,7 @@
       "staged_for_review": 1
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-31T00:17:42.517Z",
+      "processed_at": "2027-01-02T00:12:05.766Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2233,7 +2233,7 @@
       "staged_for_review": 1
     },
     "bitterbot-ai-bitterbot-desktop-learnings.md": {
-      "processed_at": "2027-01-01T23:03:31.173Z",
+      "processed_at": "2027-01-02T00:12:09.040Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4648,7 +4648,7 @@
       "staged_for_review": 0
     },
     "hf-syzygyresearch-majorana-1-learnings.md": {
-      "processed_at": "2026-12-18T15:32:14.271Z",
+      "processed_at": "2027-01-02T00:12:08.041Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5608,7 +5608,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15417,
+  "total_dossiers_evaluated": 15420,
   "total_canonical_promoted": 1337,
-  "total_staged_for_review": 11399
+  "total_staged_for_review": 11401
 }

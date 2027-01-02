@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-01T23:59:24.699Z",
-  "total_records": 5203,
+  "last_updated": "2027-01-02T00:12:14.327Z",
+  "total_records": 5205,
   "domains": {
     "A": {
       "total": 68,
@@ -159,7 +159,7 @@
       ]
     },
     "D": {
-      "total": 1630,
+      "total": 1632,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1790,7 +1790,9 @@
         "DOM-D-CEE95526",
         "domain_intelligence-research-knowledge-intelligence-alissonerdx-magi-2-comfyui-core-invariants",
         "DOM-D-B96F3318",
-        "domain_intelligence-research-knowledge-intelligence-hf-alissonerdx-magi-2-comfyui-learnings-core-inv"
+        "domain_intelligence-research-knowledge-intelligence-hf-alissonerdx-magi-2-comfyui-learnings-core-inv",
+        "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants"
       ]
     },
     "E": {
@@ -21481,8 +21483,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "a01d0b73b52c89a9cfb10a91302bf1751a874df78985174fba5256dd5d2ecd39",
-      "created_at": "2027-01-01T18:32:40.016Z"
+      "content_hash": "88a4684c7aefdbaeae394f993d0b21fec96b8b65174cbddfc4270d82648b09d9",
+      "created_at": "2027-01-02T00:12:02.086Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -31093,8 +31095,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "11a56ac489c9e96739d73524cea7f3833d17c06ad526e5fc5729ba2328fdaf29",
-      "created_at": "2027-01-01T18:33:28.826Z"
+      "content_hash": "0aabd138bbed334f5eab8a55ed9c8d01bb64e962ea0e77fe9ae6f4e755e356b5",
+      "created_at": "2027-01-02T00:12:14.327Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -66429,8 +66431,8 @@
       "title": "Research & Knowledge Intelligence: SyzygyResearch/Majorana-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-syzygyresearch-majorana-1-research-knowledge-intelligence-syzygyresearch-majo.md",
       "repository": "SyzygyResearch/Majorana-1",
-      "content_hash": "bd06a86f8e5dd0dab521dba82b498648c60c6f5e05f7bbf26225d822b4a6ac76",
-      "created_at": "2026-12-18T15:31:52.613Z"
+      "content_hash": "ae5fd9e4e5500b6b65117f0d4229d7c7e5c2e0864cc886283d113be90c800f5d",
+      "created_at": "2027-01-02T00:11:44.992Z"
     },
     "DOM-D-70744FA0": {
       "record_id": "DOM-D-70744FA0",
@@ -66480,8 +66482,8 @@
       "title": "Research & Knowledge Intelligence: hf-syzygyresearch-majorana-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-syzygyresearch-majorana-1-learnings-research-knowledge-intelligence-hf-syzygy.md",
       "repository": "hf-syzygyresearch-majorana-1-learnings",
-      "content_hash": "a2ec4cec86a1becc9f7bdb8b27662aecf36d8320afc553320e917fd995f0949e",
-      "created_at": "2026-12-18T15:32:14.630Z"
+      "content_hash": "83a0ea575a10c20fdab143c71377271a71cc974f449550ab198a2f18f72840e8",
+      "created_at": "2027-01-02T00:12:08.553Z"
     },
     "DOM-L-3229544D": {
       "record_id": "DOM-L-3229544D",
@@ -95131,6 +95133,24 @@
       "repository": "hf-alissonerdx-magi-2-comfyui-learnings",
       "content_hash": "e763ef05c2b6c8f8ed514cf0d6f56b5e02c3d575d2cee9585937260c4ab022d6",
       "created_at": "2027-01-01T23:41:28.103Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: GitoxideLabs/gitoxide Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-gitoxidelabs-gitoxide-research-knowledge-intelligence-gitoxidelabs-gitoxide-core.md",
+      "repository": "GitoxideLabs/gitoxide",
+      "content_hash": "1cbe4a6284a093ba76becb02a9b841a700a61cdf706197c2c13ca89b141f8ac0",
+      "created_at": "2027-01-02T00:11:49.201Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-gitoxidelabs-gitoxide-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-gitoxidelabs-gitoxide-learnings-research-knowledge-intelligence-gitoxidelabs-git.md",
+      "repository": "gitoxidelabs-gitoxide-learnings",
+      "content_hash": "a4efea8758574f0f8298aeefe50e626a171febd7233c82a69a64c65e447c26ae",
+      "created_at": "2027-01-02T00:12:06.968Z"
     }
   }
 }

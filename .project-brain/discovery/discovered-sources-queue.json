@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-01T23:41:27.269Z",
+  "updated_at": "2027-01-02T00:12:13.193Z",
   "stats": {
-    "total_discovered": 25484,
-    "approved_pending_harvest": 24233,
+    "total_discovered": 25501,
+    "approved_pending_harvest": 24250,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24220,
+      "COMMUNITY_AND_EXPERT": 24237,
       "OFFICIAL_DOCUMENTATION": 724,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -551927,6 +551927,380 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-alissonerdx-magi-2-comfyui-learnings.md",
         "fileName": "hf-alissonerdx-magi-2-comfyui-learnings.md"
+      }
+    },
+    "SRC-4A1CAED5DCB2": {
+      "id": "SRC-4A1CAED5DCB2",
+      "url": "https://github.com/tree-sitter/tree-sitter-python/pull/351",
+      "title": "https://github.com/tree-sitter/tree-sitter-python/pull/351",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:05.980Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-DF3E85DB5235": {
+      "id": "SRC-DF3E85DB5235",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.19.0...v1.20.0",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.19.0...v1.20.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:09.653Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-9462FF770D00": {
+      "id": "SRC-9462FF770D00",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/cd6f84a60047683a4d5e6f4926de8fb8332cb62d",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/cd6f84a60047683a4d5e6f4926de8fb8332cb62d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:09.884Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-895EC4BF742D": {
+      "id": "SRC-895EC4BF742D",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/7d01c3230b5012cc109c71403eb117d7bc2a945a",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/7d01c3230b5012cc109c71403eb117d7bc2a945a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:10.093Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-9229C0EC0705": {
+      "id": "SRC-9229C0EC0705",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaf8e54d6ef1e1103b630ff2220f434a82e79ea",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaf8e54d6ef1e1103b630ff2220f434a82e79ea",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:10.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-B6F4BC30811D": {
+      "id": "SRC-B6F4BC30811D",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/2126b119b317ba94a37e2e90031625fb082bb6b4",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/2126b119b317ba94a37e2e90031625fb082bb6b4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:10.548Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-0E31A211922C": {
+      "id": "SRC-0E31A211922C",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/490",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/490",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:10.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-8A1433E05186": {
+      "id": "SRC-8A1433E05186",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/0d950f7cecb24a940cb7bf5db88872fe684dd5a0",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/0d950f7cecb24a940cb7bf5db88872fe684dd5a0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:11.000Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-E2D0E4579F58": {
+      "id": "SRC-E2D0E4579F58",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/09957bb86fb7746f00642b8f720bff57014df3b2",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/09957bb86fb7746f00642b8f720bff57014df3b2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:11.216Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-F3DFD040E07C": {
+      "id": "SRC-F3DFD040E07C",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/487",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/487",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:11.426Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-A3193847D633": {
+      "id": "SRC-A3193847D633",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c55232c600e8075d4c6e2f7b405d5136bbb6a990",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c55232c600e8075d4c6e2f7b405d5136bbb6a990",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:11.667Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-F5624A878730": {
+      "id": "SRC-F5624A878730",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/491",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/491",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:11.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-ADCF174CF8E7": {
+      "id": "SRC-ADCF174CF8E7",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c6c7f398574f8c82ede33dc7a258e0062c1f34fb",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c6c7f398574f8c82ede33dc7a258e0062c1f34fb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:12.281Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-310C017D0B25": {
+      "id": "SRC-310C017D0B25",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/6ca3f28ad36f8b82187ac2accb609ec5df530aa0",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/6ca3f28ad36f8b82187ac2accb609ec5df530aa0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:12.534Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-BDA9B0E1B21B": {
+      "id": "SRC-BDA9B0E1B21B",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/489",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/issues/489",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:12.752Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-74219C13697E": {
+      "id": "SRC-74219C13697E",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/1bb2d7a930caf003c3c5d24df6904cdda2eb4d7f",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/commit/1bb2d7a930caf003c3c5d24df6904cdda2eb4d7f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:12.954Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-B58C2FD5FF86": {
+      "id": "SRC-B58C2FD5FF86",
+      "url": "https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.18.0...v1.19.0",
+      "title": "https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.18.0...v1.19.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:12:13.193Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
       }
     }
   }

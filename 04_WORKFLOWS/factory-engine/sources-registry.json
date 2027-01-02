@@ -80,14 +80,14 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-01T23:03:23.171Z",
-    "lastVerified": "2027-01-01T23:03:23.171Z",
+    "lastChecked": "2027-01-02T00:12:00.103Z",
+    "lastVerified": "2027-01-02T00:12:00.103Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "8bfb4be8a0cb117521cade0db69aa02d7e7d7ee10e22b0246f5cd065d24f30ee",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "contentHash": "14dcb34a743803273ff1ad8e26e4ecce5aaa108d9015ba689daed94e1abd9227",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-01T23:59:19.267Z",
-    "lastVerified": "2027-01-01T23:59:19.267Z",
+    "lastChecked": "2027-01-02T00:12:05.429Z",
+    "lastVerified": "2027-01-02T00:12:05.429Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1681,8 +1681,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T15:58:59.912Z",
-    "lastVerified": "2027-01-01T15:58:59.912Z",
+    "lastChecked": "2027-01-02T00:11:50.965Z",
+    "lastVerified": "2027-01-02T00:11:50.965Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -3222,9 +3222,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-31T13:23:53.571Z",
+    "lastChecked": "2027-01-02T00:11:53.227Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-31T13:23:53.571Z"
+    "lastVerified": "2027-01-02T00:11:53.227Z"
   },
   "orf-gping": {
     "name": "orf/gping",
@@ -3371,14 +3371,14 @@
     "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T00:17:24.527Z",
-    "lastVerified": "2026-12-31T00:17:24.527Z",
+    "lastChecked": "2027-01-02T00:11:45.963Z",
+    "lastVerified": "2027-01-02T00:11:45.963Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "85b2d47c89eddebeea95bbbe99557e0c4c7f0c997e6119b6d83a1ffc7476e6c2",
+    "contentHash": "883113fcd31630b766e0f0600b17e959babb90d246427dfd398fb74a8a5977ee",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6242,9 +6242,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-31T16:58:40.206Z",
+    "lastChecked": "2027-01-02T00:11:48.433Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-31T16:58:40.206Z"
+    "lastVerified": "2027-01-02T00:11:48.433Z"
   },
   "netflix-dynomite": {
     "name": "dynomite",
@@ -10201,9 +10201,9 @@
   "hi-manshu-charty": {
     "name": "charty",
     "officialUrl": "https://github.com/hi-manshu/charty",
-    "lastChecked": "2026-12-28T23:09:05.435Z",
+    "lastChecked": "2027-01-02T00:11:46.085Z",
     "revisionIdentifier": "c7ba0b05",
-    "lastVerified": "2026-12-28T23:09:05.435Z"
+    "lastVerified": "2027-01-02T00:11:46.085Z"
   },
   "crawlcove-crawlcove-robots-txt-tester": {
     "name": "CrawlCove/robots-txt-tester",
@@ -16822,6 +16822,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sergiogmn-qwen4-35b-a3b-cyber-gguf",
     "contentHash": "11b4e884de22628ee690f5d30394281de6a84392b34a0c47f2a56334f655c2aa",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-syzygyresearch-majorana-1": {
+    "name": "SyzygyResearch/Majorana-1",
+    "officialUrl": "https://huggingface.co/SyzygyResearch/Majorana-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T00:11:43.376Z",
+    "lastVerified": "2027-01-02T00:11:43.376Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-syzygyresearch-majorana-1",
+    "contentHash": "d258ff8bf68d1fbab47624c39229903b97aa404cf59bd7d233832c9423331a7d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

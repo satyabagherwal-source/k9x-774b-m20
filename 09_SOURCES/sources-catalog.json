@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "5aaf8e54",
+    "sourceVersion": "657b9321",
     "license": "MIT",
-    "contentHash": "8bfb4be8a0cb117521cade0db69aa02d7e7d7ee10e22b0246f5cd065d24f30ee",
-    "lastHarvestedAt": "2027-01-01T23:03:25.315Z",
+    "contentHash": "14dcb34a743803273ff1ad8e26e4ecce5aaa108d9015ba689daed94e1abd9227",
+    "lastHarvestedAt": "2027-01-02T00:12:01.116Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "a2614082",
+    "sourceVersion": "a1bc86ff",
     "license": "Apache-2.0",
-    "contentHash": "85b2d47c89eddebeea95bbbe99557e0c4c7f0c997e6119b6d83a1ffc7476e6c2",
-    "lastHarvestedAt": "2026-12-31T00:17:26.407Z",
+    "contentHash": "883113fcd31630b766e0f0600b17e959babb90d246427dfd398fb74a8a5977ee",
+    "lastHarvestedAt": "2027-01-02T00:11:47.924Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -14535,8 +14535,8 @@
     "sourceUrl": "https://huggingface.co/SyzygyResearch/Majorana-1",
     "sourceVersion": "hf-syzygyresearch-majorana-1",
     "license": "Open-Source",
-    "contentHash": "2f3e921cd051228047f8c64d7e5333a3f9a4902bc1f53030d533a32ca0eee750",
-    "lastHarvestedAt": "2026-12-18T15:31:52.276Z",
+    "contentHash": "d258ff8bf68d1fbab47624c39229903b97aa404cf59bd7d233832c9423331a7d",
+    "lastHarvestedAt": "2027-01-02T00:11:44.536Z",
     "learningId": "learn-huggingface-syzygyresearch-majorana-1"
   },
   "bilalgursen-liquid-glass": {

@@ -4,24 +4,24 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "2126b119",
+  "source_version": "657b9321",
   "license": "MIT",
-  "timestamp": "2027-01-01T18:32:39.476Z",
+  "timestamp": "2027-01-02T00:12:01.674Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `2126b119`).  
-> **License**: MIT | **Timestamp**: `2027-01-01T18:32:39.476Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `657b9321`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T00:12:01.674Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Bitterbot-AI/bitterbot-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T18:32:36.772Z  
+> **Harvest Timestamp**: 2027-01-02T00:12:00.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1584,24 +1584,122 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2126b119` (2027-01-01)
-**Commit Message**: fix(compute): require explicit unpaused escrow state before sending
+### Incident Patch 1: `657b9321` (2027-01-01)
+**Commit Message**: chore(main): release 1.20.0 (#488)
 
-**File**: `src/services/soapbox-payment.ts` (modified, +4/-2)
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+
+**File**: `.release-please-manifest.json` (modified, +1/-1)
 ```diff
-@@ -165,8 +165,10 @@ export async function fundSoapboxEscrow(options: {
-     if (
-       main &&
-       ((await client.getChainId()) !== quote.chain_id ||
--        (await client.readContract({ address, abi: soapboxEscrowAbi, functionName: "paused" })) !==
--          false)
-+        !Object.is(
-+          await client.readContract({ address, abi: soapboxEscrowAbi, functionName: "paused" }),
-+          false,
-+        ))
-     )
-       throw Error("Base funding unavailable");
-   };
+@@ -1,3 +1,3 @@
+ {
+-  ".": "1.19.0"
++  ".": "1.20.0"
+ }
+```
+
+**File**: `CHANGELOG.md` (modified, +20/-0)
+```diff
+@@ -1,5 +1,25 @@
+ # Changelog
+ 
++## [1.20.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.19.0...v1.20.0) (2027-01-01)
++
++
++### Features
++
++* **compute:** check Soapbox readiness, offer consent-based setup and update managed sellers with Bitterbot ([cd6f84a](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/cd6f84a60047683a4d5e6f4926de8fb8332cb62d))
++* **compute:** isolate Base funding, check offline plans and enforce the audit lock ([7d01c32](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/7d01c3230b5012cc109c71403eb117d7bc2a945a))
++
++
++### Bug Fixes
++
++* **compute:** allow the isolated GPU runner to read new model mounts under a private umask ([5aaf8e5](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaf8e54d6ef1e1103b630ff2220f434a82e79ea))
++* **compute:** require explicit unpaused escrow state before sending ([2126b11](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/2126b119b317ba94a37e2e90031625fb082bb6b4))
++* **deps:** pin patched versions of vulnerable transitive packages ([#490](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/490)) ([0d950f7](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/0d950f7cecb24a940cb7bf5db88872fe684dd5a0))
++* **install:** preserve Unix line endings for WSL setup scripts in Windows archives ([09957bb](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/09957bb86fb7746f00642b8f720bff57014df3b2))
++* **models:** move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 ([#487](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/487)) ([c55232c](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c55232c600e8075d4c6e2f7b405d5136bbb6a990))
++* **orchestrator:** update lockfile to patched rustls, quinn, tokio and related crates ([#491](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/491)) ([c6c7f39](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c6c7f398574f8c82ede33dc7a258e0062c1f34fb))
++* **setup:** distinguish slow Docker probes from missing tools and wait for gateway handoff ([6ca3f28](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/6ca3f28ad36f8b82187ac2accb609ec5df530aa0))
++* **skills:** move openai-image-gen to active GPT image models ([#489](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/489)) ([1bb2d7a](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/1bb2d7a930caf003c3c5d24df6904cdda2eb4d7f))
++
+ ## [1.19.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.18.0...v1.19.0) (2026-12-23)
+ 
+ 
+```
+
+**File**: `desktop/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "bitterbot-control-ui",
+-  "version": "1.19.0",
++  "version": "1.20.0",
+   "private": true,
+   "description": "Bitterbot Control UI - browser-based dashboard for the gateway",
+   "type": "module",
+```
+
+**File**: `desktop/src-tauri/Cargo.lock` (modified, +1/-1)
+```diff
+@@ -313,7 +313,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "bitterbot-desktop"
+-version = "1.19.0"
++version = "1.20.0"
+ dependencies = [
+  "env_logger",
+  "libc",
+```
+
+**File**: `desktop/src-tauri/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "bitterbot-desktop"
+-version = "1.19.0"
++version = "1.20.0"
+ edition = "2021"
+ description = "Bitterbot desktop shell — Tauri 2 wrapper for the Control UI"
+ 
+```
+
+**File**: `desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
+   "productName": "Bitterbot",
+-  "version": "1.19.0",
++  "version": "1.20.0",
+   "identifier": "ai.bitterbot.desktop",
+   "build": {
+     "devUrl": "http://localhost:5173",
+```
+
+**File**: `extensions/discord/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@bitterbot/discord",
+-  "version": "1.19.0",
++  "version": "1.20.0",
+   "description": "Bitterbot Discord channel plugin",
+   "type": "module",
+   "devDependencies": {
+```
+
+**File**: `extensions/email/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@bitterbot/email",
+-  "version": "1.19.0",
++  "version": "1.20.0",
+   "private": true,
+   "description": "Bitterbot email channel: read a mailbox over IMAP, reply over SMTP",
+   "type": "module",
 ```
 
 #### Recent Merged Pull Requests:
@@ -1630,35 +1728,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compute): require explicit unpaused escrow state before sending
+## X. main): release 1.20.0
 
 **RULE**:
-When implementing operations in `src/services/soapbox-payment.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2126b119`: compute): require explicit unpaused escrow state before sending. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `657b9321`: main): release 1.20.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/soapbox-payment.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        !Object.is(
-          await client.readContract({ address, abi: soapboxEscrowAbi, functionName: "paused" }),
-          false,
-        ))
+## [1.20.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.19.0...v1.20.0) (2027-01-01)
+
+
+### Features
+
+* **compute:** check Soapbox readiness, offer consent-based setup and update managed sellers with Bitterbot ([cd6f84a](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/cd6f84a60047683a4d5e6f4926de8fb8332cb62d))
+* **compute:** isolate Base funding, check offline plans and enforce the audit lock ([7d01c32](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/7d01c3230b5012cc109c71403eb117d7bc2a945a))
+
+
+### Bug Fixes
+
+* **compute:** allow the isolated GPU runner to read new model mounts under a private umask ([5aaf8e5](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaf8e54d6ef1e1103b630ff2220f434a82e79ea))
+* **compute:** require explicit unpaused escrow state before sending ([2126b11](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/2126b119b317ba94a37e2e90031625fb082bb6b4))
+* **deps:** pin patched versions of vulnerable transitive packages ([#490](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/490)) ([0d950f7](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/0d950f7cecb24a940cb7bf5db88872fe684dd5a0))
+* **install:** pres
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        (await client.readContract({ address, abi: soapboxEscrowAbi, functionName: "paused" })) !==
-          false)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2126b119` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `657b9321` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

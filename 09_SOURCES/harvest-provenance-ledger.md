@@ -23519,3 +23519,6 @@ Every entry in this ledger must capture:
 | `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `4ee71e9e` | Multi-dimensional audit evidence | 2027-01-01T23:58:58.898Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `620d16cb` | Multi-dimensional audit evidence | 2027-01-01T23:59:13.133Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fe67a3f9` | Multi-dimensional audit evidence | 2027-01-01T23:59:14.242Z |
+| `learn-huggingface-syzygyresearch-majorana-1` | `https://huggingface.co/SyzygyResearch/Majorana-1` | `hf-syzygyr` | Multi-dimensional audit evidence | 2027-01-02T00:11:44.536Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `a1bc86ff` | Multi-dimensional audit evidence | 2027-01-02T00:11:47.924Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `657b9321` | Multi-dimensional audit evidence | 2027-01-02T00:12:01.116Z |

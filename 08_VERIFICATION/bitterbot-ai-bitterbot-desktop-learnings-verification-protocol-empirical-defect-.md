@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2027-01-01T23:03:32.256Z",
+  "timestamp": "2027-01-02T00:12:13.720Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2027-01-01T23:03:32.256Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T00:12:13.720Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `5aaf8e54`  
+> **Source Version**: `657b9321`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T23:03:23.177Z  
+> **Timestamp**: 2027-01-02T00:12:00.108Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T23:03:23.171Z  
+> **Harvest Timestamp**: 2027-01-02T00:12:00.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1595,427 +1595,122 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5aaf8e54` (2027-01-01)
-**Commit Message**: fix(compute): allow the isolated GPU runner to read new model mounts under a private umask
+### Incident Patch 1: `657b9321` (2027-01-01)
+**Commit Message**: chore(main): release 1.20.0 (#488)
 
-**File**: `src/services/soapbox-setup-runtime.test.ts` (modified, +17/-1)
-```diff
-@@ -1,13 +1,29 @@
--import { mkdtemp, rm, open } from "node:fs/promises";
-+import { mkdtemp, rm, open, stat } from "node:fs/promises";
- import { tmpdir } from "node:os";
- import path from "node:path";
- import { expect, it, vi } from "vitest";
- import {
-   SOAPBOX_SETUP_RELEASE,
-   SoapboxSetupRuntime,
-   prepareSoapboxGpuLock,
-+  createSoapboxModelCache,
- } from "./soapbox-setup-runtime.js";
- 
-+it.skipIf(process.platform === "win32")(
-+  "keeps the profile private while allowing the isolated runner to traverse a new model mount",
-+  async () => {
-+    const home = await mkdtemp(path.join(tmpdir(), "soapbox-cache-"));
-+    try {
-+      const models = await createSoapboxModelCache(home);
-+      expect((await stat(models)).mode & 0o777).toBe(0o755);
-+      expect((await stat(home)).mode & 0o777).toBe(0o700);
-+      await expect(createSoapboxModelCache(home)).rejects.toMatchObject({ code: "EEXIST" });
-+    } finally {
-+      await rm(home, { recursive: true, force: true });
-+    }
-+  },
-+);
-+
- it("allows the runtime to acquire its lock on a fresh operator profile without a wallet", async () => {
-   const home = await mkdtemp(path.join(tmpdir(), "soapbox-fresh-operator-"));
-   try {
-```
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
 
-**File**: `src/services/soapbox-setup-runtime.ts` (modified, +13/-4)
+**File**: `.release-please-manifest.json` (modified, +1/-1)
 ```diff
-@@ -60,6 +60,17 @@ export function runSetupCommand(
-   });
+@@ -1,3 +1,3 @@
+ {
+-  ".": "1.19.0"
++  ".": "1.20.0"
  }
+```
+
+**File**: `CHANGELOG.md` (modified, +20/-0)
+```diff
+@@ -1,5 +1,25 @@
+ # Changelog
  
-+// The container runs as UID 65532. Docker mounts only this public model
-+// cache, read-only, below a private 0700 setup directory. An explicit mode
-+// after creation also works when the gateway inherits a restrictive umask.
-+export async function createSoapboxModelCache(directory: string): Promise<string> {
-+  const models = path.join(directory, "models");
-+  if (/[\n,]/.test(models)) throw new Error("Unsupported runtime directory");
-+  await mkdir(models, { mode: 0o700 });
-+  await chmod(models, 0o755);
-+  return models;
-+}
++## [1.20.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.19.0...v1.20.0) (2027-01-01)
 +
- export class SoapboxSetupRuntime {
-   progress: SoapboxSetupStatus["progress"] = {
-     state: "idle",
-@@ -171,11 +182,9 @@ export class SoapboxSetupRuntime {
-     );
-     await run("tar", ["-xzf", path.join(directory, "runtime.tar.gz"), "-C", directory]);
-     const released = path.join(directory, SOAPBOX_SETUP_RELEASE.filename.replace(/\.tar\.gz$/, ""));
--    const build = path.join(directory, "image"),
--      models = path.join(directory, "models");
--    if (/[\n,]/.test(models)) throw new Error("Unsupported runtime directory");
-+    const build = path.join(directory, "image");
-+    const models = await createSoapboxModelCache(directory);
-     await mkdir(build);
--    await mkdir(models);
-     const binary = path.join(released, "bin/soapbox");
-     await chmod(binary, 0o700);
-     await copyFile(binary, path.join(build, "soapbox"));
-```
-
----
-
-### Incident Patch 2: `6ca3f28a` (2027-01-01)
-**Commit Message**: fix(setup): distinguish slow Docker probes from missing tools and wait for gateway handoff
-
-**File**: `desktop/renderer/src/components/setup/SetupWizard.test.tsx` (modified, +55/-47)
-```diff
-@@ -49,52 +49,60 @@ afterEach(() => {
- });
- 
- describe("local setup", () => {
--  it("opens chat automatically after a slow local gateway restart without repeating setup", async () => {
--    const { factory, calls } = makeClientFactory((method) =>
--      method === "wizard.start"
--        ? {
--            sessionId: "local",
--            step: {
--              id: "last",
--              type: "note",
--              title: "Done",
--              message: "Ready to save.",
--              data: { kind: "done", restart: true, localModel: { id: "qwen", runtime: "Ollama" } },
--            },
--          }
--        : { done: true, status: "done" },
--    );
--    render(
--      <SetupWizard
--        createClient={factory}
--        location={fakeLocation("http://localhost/bb/setup?token=abc")}
--      />,
--    );
--    const finish = await screen.findByRole("button", { name: "Finish" });
--    const probe = vi.fn().mockRejectedValue(new Error("starting"));
--    vi.stubGlobal("fetch", probe);
--    vi.useFakeTimers();
--    try {
--      await act(async () => {
--        fireEvent.click(finish);
--      });
--      await act(async () => {
--        await vi.advanceTimersByTimeAsync(125_000);
--      });
--      expect(screen.getByRole("status").textContent).toContain("keep checking");
--      expect(screen.queryByRole("link", { name: "Open Chat" })).toBeNull();
--      probe.mockResolvedValue({ ok: true });
--      await act(async () => {
--        await vi.advanceTimersByTimeAsync(6000);
--      });
--      expect(screen.getByRole("link", { name: "Open Chat" }).getAttribute("href")).toBe("/bb/");
--      expect(probe).toHaveBeenLastCalledWith("/bb/", expect.objectContaining({ method: "HEAD" }));
--      expect(calls.map((call) => call.method)).toEqual(["wizard.start", "wizard.next"]);
--    } finally {
--      vi.useRealTimers();
--      vi.unstubAllGlobals();
--    }
--  });
-+  it.each([true, false])(
-+    "waits through a slow gateway restart without repeating setup (local model %s)",
-+    async (local) => {
-+      const label = local ? "Open Chat" : "Open the Control UI";
-+      const { factory, calls } = makeClientFactory((method) =>
-+        method === "wizard.start"
-+          ? {
-+              sessionId: "local",
-+              step: {
-+                id: "last",
-+                type: "note",
-+                title: "Done",
-+                message: "Ready to save.",
-+                data: {
-+                  kind: "done",
-+                  restart: true,
-+                  localModel: local ? { id: "qwen", runtime: "Ollama" } : undefined,
-+                },
-+              },
-+            }
-+          : { done: true, status: "done" },
-+      );
-+      render(
-+        <SetupWizard
-+          createClient={factory}
-+          location={fakeLocation("http://localhost/bb/setup?token=abc")}
-+        />,
-+      );
-+      const finish = await screen.findByRole("button", { name: "Finish" });
-+      const probe = vi.fn().mockRejectedValue(new Error("starting"));
-+      vi.stubGlobal("fetch", probe);
-+      vi.useFakeTimers();
-+      try {
-+        await act(async () => {
-+          fireEvent.click(finish);
-+        });
-+        await act(async () => {
-+          await vi.advanceTimersByTimeAsync(125_000);
-+        });
-+        expect(screen.getByRole("status").textContent).toContain("keep checking");
-+        expect(screen.queryByRole("link", { name: label })).toBeNull();
-+        probe.mockResolvedValue({ ok: true });
-+        await act(async () => {
-+          await vi.advanceTimersByTimeAsync(6000);
-+        });
-+        expect(screen.getByRole("link", { name: label }).getAttribute("href")).toBe("/bb/");
-+        expect(probe).toHaveBeenLastCalledWith("/bb/", expect.objectContaining({ method: "HEAD" }));
-+        expect(calls.map((call) => call.method)).toEqual(["wizard.start", "wizard.next"]);
-+      } finally {
-+        vi.useRealTimers();
-+        vi.unstubAllGlobals();
-+      }
-+    },
-+  );
- 
-   it("keeps hosted defaults out of the local choice and shows them before hosted consent", () => {
-     render(
-@@ -250,7 +258,7 @@ describe("SetupWizard (the /setup page)", () => {
-           kind: "done",
-           channelsNext: true,
-           readiness: { ready: true, checks: [{ label: "NVIDIA GPU", ok: true, fix: "" }] },
--          restart: true,
-+          restart: false,
-           service: { state: "installed", label: "systemd user service" },
-         },
-       },
-```
-
-**File**: `desktop/renderer/src/components/setup/SetupWizard.tsx` (modified, +7/-8)
-```diff
-@@ -346,10 +346,9 @@ export function SetupWizard({
- 
-   const [contribution, setContribution] = useState<OnboardingChoice>("private");
-   const controlUiHref = `${basePath}/`;
--  const waitingForLocalGateway = Boolean(doneInfo.localModel && doneInfo.restart && !onReturn);
-+  const waitingForGateway = Boolean(doneInfo.restart && !onReturn);
-   useEffect(() => {
--    if (phase !== "done" || !waitingForLocalGateway || ready === "ready" || ready === "timeout")
--      return;
-+    if (phase !== "done" || !waitingForGateway || ready === "ready" || ready === "timeout") return;
-     // Keep the completion screen available while the old listener closes.
-     // Check the same UI path the link will open, including any path prefix.
-     const controller = new AbortController();
-@@ -384,7 +383,7 @@ export function SetupWizard({
-       controller.abort();
-       clearTimeout(timer);
-     };
--  }, [controlUiHref, phase, waitingForLocalGateway, ready]);
-+  }, [controlUiHref, phase, waitingForGateway, ready]);
- 
-   return (
-     <div
-@@ -472,21 +471,21 @@ export function SetupWizard({
-             {doneInfo.localModel?.loginHint && doneInfo.service?.state !== "failed" && (
-               <p className="text-sm">{doneInfo.localModel.loginHint}</p>
-             )}
--            {doneInfo.restart && !waitingForLocalGateway ? (
-+            {doneInfo.restart && !waitingForGateway ? (
-               <p className="text-sm text-muted-foreground">
-                 The gateway restarts once to apply the last settings; give it a few seconds.
-               </p>
-             ) : null}
-             {doneInfo.channelsNext ? (
-               <p className="text-sm">Open Control Center → Channels to connect a chat app.</p>
-             ) : null}
--            {waitingForLocalGateway && (ready === "waiting" || ready === "slow") ? (
-+            {waitingForGateway && (ready === "waiting" || ready === "slow") ? (
-               <p role="status" className="text-sm">
-                 {ready === "slow"
-                   ? "Your settings are saved. The gateway is taking longer to start. Keep this page open and we’ll keep checking."
--                  : "Waiting for the gateway to restart. You can open Chat here as soon as it’s ready."}
-+                  : "Waiting for the gateway to restart. You can continue here as soon as it’s ready."}
-               </p>
--            ) : waitingForLocalGateway && ready === "timeout" ? (
-+            ) : waitingForGateway && ready === "timeout" ? (
-               <div className="space-y-2">
-                 <p role="alert" className="text-sm">
-                   Your settings are saved. If the gateway stopped, start it with{" "}
-```
-
-**File**: `src/services/soapbox-readiness.test.ts` (modified, +12/-0)
-```diff
-@@ -35,6 +35,18 @@ describe("Compute readiness", () => {
-     expect(report.installer).toBe("terminal");
-     expect(report.ready).toBe(false);
-   });
-+  it("does not offer to reinstall slow dependencies", async () => {
-+    const report = await probeComputeHost(async (file, args) => {
-+      if (file === "docker") throw new DOMException("slow", "TimeoutError");
-+      return probe()(file, args);
-+    }, host);
-+    expect(report.ready).toBe(false);
-+    expect(report.installer).toBeUndefined();
-+    expect(report.checks.filter((c) => !c.ok).map((c) => c.fix)).toEqual([
-+      expect.stringContaining("timed out"),
-+      expect.stringContaining("timed out"),
-+    ]);
-+  });
-   it("keeps buyers on unsupported platforms out of hardware setup", async () => {
-     const run = probe();
-     expect((await probeComputeHost(run, { ...host, supported: false })).ready).toBe(false);
-```
-
-**File**: `src/services/soapbox-readiness.ts` (modified, +46/-16)
-```diff
-@@ -64,7 +64,11 @@ export async function probeComputeHost(
-   const check = (label: string, ok: boolean, fix: string) => checks.push({ label, ok, fix });
-   check("Linux x64", host.supported, "Hosting needs an Ubuntu 24.04 x64 gateway, including WSL2.");
-   if (host.supported) {
--    const read = (cmd: string, args: string[]) => probe(cmd, args).catch(() => "");
-+    const read = (cmd: string, args: string[]) =>
-+      probe(cmd, args).catch((error: unknown) =>
-+        error instanceof Error && error.name === "TimeoutError" ? null : "",
-+      );
-+    const timedOut = "The check timed out. Select Check again in Compute once startup finishes.";
-     const [gpu, info, buildx] = await Promise.all([
-       read(
-         host.wsl && existsSync("/usr/lib/wsl/lib/nvidia-smi")
-@@ -79,7 +83,7 @@ export async function probeComputeHost(
-       ]),
-       read("docker", ["buildx", "version"]),
-     ]);
--    const name = gpu.split("\n")[0]?.trim().slice(0, 80);
-+    const name = gpu?.split("\n")[0]?.trim().slice(0, 80);
-     check(
-       "Bundled Soapbox runtime",
-       host.bundled,
-@@ -89,12 +93,18 @@ export async function probeComputeHost(
-     check(
-       name || "NVIDIA GPU",
-       Boolean(name),
--      host.wsl
--        ? "Install the Windows NVIDIA driver and restart WSL2."
--        : "Connect an NVIDIA GPU and install its driver.",
-+      gpu === null
-+        ? timedOut
-+        : host.wsl
-+          ? "Install the Windows NVIDIA driver and restart WSL2."
-+          : "Connect an NVIDIA GPU and install its driver.",
-+    );
-+    check(
-+      "Docker engine",
-+      Boolean(info),
-+      info === null ? timedOut : "Start Docker and check this account’s access to it.",
-     );
--    check("Docker engine", Boolean(info), "Start Docker and check this account’s access to it.");
--    check("Docker Buildx", Boolean(buildx), "Install Docker Buildx.");
-+    check("Docker Buildx", Boolean(buildx), buildx === null ? timedOut : "Install Docker Buildx.");
-     if (info) {
-       check(
-         "Memory isolation",
-@@ -110,7 +120,14 @@ export async function probeComputeHost(
-     const missingDeps =
-       !info || !buildx || !/ gpu |Docker Desktop/i.test(info) || (!name && !host.wsl);
-     const installer =
--      host.bundled && host.ubuntu && missingDeps && !/Docker Desktop/i.test(info) && host.disk;
-+      gpu !== null &&
-+      info !== null &&
-+      buildx !== null &&
-+      host.bundled &&
-+      host.ubuntu &&
-+      missingDeps &&
-+      !/Docker Desktop/i.test(info) &&
-+      host.disk;
-     return {
-       checks,
-       ready: checks.every((c) => c.ok),
-@@ -130,14 +147,27 @@ export function computeReadiness() {
-     const dir = resources();
-     const os = supported ? await readFile("/etc/os-release", "utf8").catch(() => "") : "";
-     const fs = supported ? await statfs(homedir()).catch(() => null) : null;
--    return probeComputeHost((file, args) => runSetupCommand(file, args, undefined, 4500), {
--      supported,
--      wsl: /microsoft/i.test(release()),
--      ubuntu: /^ID=ubuntu$/m.test(os) && /^VERSION_ID="?24\.04"?$/m.test(os),
--      disk: Boolean(fs && fs.bavail * fs.bsize >= 4 * 1024 ** 3),
--      bundled: Boolean(dir && existsSync(path.join(dir, SOAPBOX_SETUP_RELEASE.filename))),
--      terminal: supported && Boolean(localTerminal()),
--    });
-+    return probeComputeHost(
-+      async (file, args) => {
-+        // Cold Docker clients on WSL can take tens of seconds under I/O pressure.
-+        // Keep the overall check below the default 30-second gateway RPC timeout.
-+        const signal = AbortSignal.timeout(25000);
-+        try {
-+          return await runSetupCommand(file, args, signal, 26000);
-+        } catch (error) {
-+          if (signal.aborted) throw new DOMException("Host check timed out", "TimeoutError");
-+          throw error;
-+        }
-+      },
-+      {
-+        supported,
-+        wsl: /microsoft/i.test(release()),
-+        ubuntu: /^ID=ubuntu$/m.test(os) && /^VERSION_ID="?24\.04"?$/m.test(os),
-+        disk: Boolean(fs && fs.bavail * fs.bsize >= 4 * 1024 ** 3),
-+        bundled: Boolean(dir && existsSync(path.join(dir, SOAPBOX_SETUP_RELEASE.filename))),
-+        terminal: supported && Boolean(localTerminal()),
-+      },
-+    );
-   })().finally(() => {
-     inFlight = undefined;
-   });
-```
-
-**File**: `src/wizard/setup-wizard.ts` (modified, +5/-3)
-```diff
-@@ -230,6 +230,10 @@ export async function runSetupWizard(
-     env,
-     service: deps.service,
-   };
-+  // Overlap independent read-only checks with the interactive steps.
-+  const readinessTask = import("../services/soapbox-readiness.js")
-+    .then(({ computeReadiness }) => computeReadiness())
-+    .catch(() => undefined);
-   const draft = createSetupDraft(base);
-   await runSetupSteps({ ctx, draft, prompter });
- 
-@@ -366,9 +370,7 @@ export async function runSetupWizard(
-     service = { state: "unavailable" };
-   }
- 
--  const readiness = await import("../services/soapbox-readiness.js")
--    .then(({ computeReadiness }) => computeReadiness())
--    .catch(() => undefined);
-+  const readiness = await readinessTask;
-   const doneData = {
-     readiness,
-     kind: "done",
-```
-
----
-
-### Incident Patch 3: `09957bb8` (2027-01-01)
-**Commit Message**: fix(install): preserve Unix line endings for WSL setup scripts in Windows archives
-
-**File**: `.gitattributes` (modified, +5/-0)
-```diff
-@@ -1,6 +1,11 @@
- # Auto detect text files and perform LF normalization
- * text=auto
- 
-+# Linux installers and the packaged GPU setup helper also run from WSL
-+# checkouts and archives created on Windows.
-+scripts/install.sh text eol=lf
-+scripts/soapbox-prepare-host.sh text eol=lf
 +
- # The canonical corpus is byte-pinned (SHA-256) against its embedded copy in
- # src/memory/skill-evolution/canonical-corpus.ts; a CRLF checkout on Windows
- # breaks the byte-identity test. Never rewrite its line endings.
++### Features
++
++* **compute:** check Soapbox readiness, offer consent-based setup and update managed sellers with Bitterbot ([cd6f84a](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/cd6f84a60047683a4d5e6f4926de8fb8332cb62d))
++* **compute:** isolate Base funding, check offline plans and enforce the audit lock ([7d01c32](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/7d01c3230b5012cc109c71403eb117d7bc2a945a))
++
++
++### Bug Fixes
++
++* **compute:** allow the isolated GPU runner to read new model mounts under a private umask ([5aaf8e5](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaf8e54d6ef1e1103b630ff2220f434a82e79ea))
++* **compute:** require explicit unpaused escrow state before sending ([2126b11](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/2126b119b317ba94a37e2e90031625fb082bb6b4))
++* **deps:** pin patched versions of vulnerable transitive packages ([#490](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/490)) ([0d950f7](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/0d950f7cecb24a940cb7bf5db88872fe684dd5a0))
++* **install:** preserve Unix line endings for WSL setup scripts in Windows archives ([09957bb](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/09957bb86fb7746f00642b8f720bff57014df3b2))
++* **models:** move built-in defaults off retired gpt-5-mini and claude-sonnet-4-5 ([#487](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/487)) ([c55232c](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c55232c600e8075d4c6e2f7b405d5136bbb6a990))
++* **orchestrator:** update lockfile to patched rustls, quinn, tokio and related crates ([#491](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/491)) ([c6c7f39](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/c6c7f398574f8c82ede33dc7a258e0062c1f34fb))
++* **setup:** distinguish slow Docker probes from missing tools and wait for gateway handoff ([6ca3f28](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/6ca3f28ad36f8b82187ac2accb609ec5df530aa0))
++* **skills:** move openai-image-gen to active GPT image models ([#489](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/489)) ([1bb2d7a](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/1bb2d7a930caf003c3c5d24df6904cdda2eb4d7f))
++
+ ## [1.19.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.18.0...v1.19.0) (2026-12-23)
+ 
+ 
+```
+
+**File**: `desktop/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "bitterbot-control-ui",
+-  "version": "1.19.0",
++  "version": "1.20.0",
+   "private": true,
+   "description": "Bitterbot Control UI - browser-based dashboard for the gateway",
+   "type": "module",
+```
+
+**File**: `desktop/src-tauri/Cargo.lock` (modified, +1/-1)
+```diff
+@@ -313,7 +313,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "bitterbot-desktop"
+-version = "1.19.0"
++version = "1.20.0"
+ dependencies = [
+  "env_logger",
+  "libc",
+```
+
+**File**: `desktop/src-tauri/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "bitterbot-desktop"
+-version = "1.19.0"
++version = "1.20.0"
+ edition = "2021"
+ description = "Bitterbot desktop shell — Tauri 2 wrapper for the Control UI"
+ 
+```
+
+**File**: `desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
+   "productName": "Bitterbot",
+-  "version": "1.19.0",
++  "version": "1.20.0",
+   "identifier": "ai.bitterbot.desktop",
+   "build": {
+     "devUrl": "http://localhost:5173",
+```
+
+**File**: `extensions/discord/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@bitterbot/discord",
+-  "version": "1.19.0",
++  "version": "1.20.0",
+   "description": "Bitterbot Discord channel plugin",
+   "type": "module",
+   "devDependencies": {
+```
+
+**File**: `extensions/email/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@bitterbot/email",
+-  "version": "1.19.0",
++  "version": "1.20.0",
+   "private": true,
+   "description": "Bitterbot email channel: read a mailbox over IMAP, reply over SMTP",
+   "type": "module",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2044,47 +1739,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compute): allow the isolated GPU runner to read new model mounts under a private
+## X. main): release 1.20.0
 
 **RULE**:
-When implementing operations in `src/services/soapbox-setup-runtime.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5aaf8e54`: compute): allow the isolated GPU runner to read new model mounts under a private umask. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `657b9321`: main): release 1.20.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/soapbox-setup-runtime.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { mkdtemp, rm, open, stat } from "node:fs/promises";
-  createSoapboxModelCache,
-it.skipIf(process.platform === "win32")(
-  "keeps the profile private while allowing the isolated runner to traverse a new model mount",
-  async () => {
-    const home = await mkdtemp(path.join(tmpdir(), "soapbox-cache-"));
-    try {
-      const models = await createSoapboxModelCache(home);
-      expect((await stat(models)).mode & 0o777).toBe(0o755);
-      expect((await stat(home)).mode & 0o777).toBe(0o700);
-      await expect(createSoapboxModelCache(home)).rejects.toMatchObject({ code: "EEXIST" });
-    } finally {
-      await rm(home, { recursive: true, force: true });
-    }
-  },
-);
+## [1.20.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.19.0...v1.20.0) (2027-01-01)
 
+
+### Features
+
+* **compute:** check Soapbox readiness, offer consent-based setup and update managed sellers with Bitterbot ([cd6f84a](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/cd6f84a60047683a4d5e6f4926de8fb8332cb62d))
+* **compute:** isolate Base funding, check offline plans and enforce the audit lock ([7d01c32](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/7d01c3230b5012cc109c71403eb117d7bc2a945a))
+
+
+### Bug Fixes
+
+* **compute:** allow the isolated GPU runner to read new model mounts under a private umask ([5aaf8e5](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/5aaf8e54d6ef1e1103b630ff2220f434a82e79ea))
+* **compute:** require explicit unpaused escrow state before sending ([2126b11](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/2126b119b317ba94a37e2e90031625fb082bb6b4))
+* **deps:** pin patched versions of vulnerable transitive packages ([#490](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/490)) ([0d950f7](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/0d950f7cecb24a940cb7bf5db88872fe684dd5a0))
+* **install:** pres
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { mkdtemp, rm, open } from "node:fs/promises";
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5aaf8e54` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `657b9321` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

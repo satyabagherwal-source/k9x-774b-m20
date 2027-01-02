@@ -23486,3 +23486,6 @@
 | `CYCLE-20270101-M8UJ` | `2027-01-01T23:58:58.891Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17036` | Yes (`a9d92b70...`) |
 | `CYCLE-20270101-MJTY` | `2027-01-01T23:59:13.126Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17037` | Yes (`4f6b3fe6...`) |
 | `CYCLE-20270101-MKOR` | `2027-01-01T23:59:14.235Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17038` | Yes (`1a8b5000...`) |
+| `CYCLE-20270102-2NMA` | `2027-01-02T00:11:44.530Z` | `SyzygyResearch/Majorana-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md` | Yes (`d258ff8b...`) |
+| `CYCLE-20270102-2Q8F` | `2027-01-02T00:11:47.919Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17039` | Yes (`883113fc...`) |
+| `CYCLE-20270102-30EV` | `2027-01-02T00:12:01.111Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`14dcb34a...`) |
