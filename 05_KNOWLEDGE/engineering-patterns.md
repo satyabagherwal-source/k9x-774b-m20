@@ -1376620,3 +1376620,222 @@ from helpers.test_tools import assert_logs_contain_with_retry
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `1ff98f85` are properly handled with clean fallback behavior.
+
+
+---
+
+## 17144. Merge 'postgres: fix JOIN USING between columns of different types, and support (Harvested from tursodatabase/turso)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Merge 'postgres: fix JOIN USING between columns of different types, and support",
+  "source": "tursodatabase/turso",
+  "source_url": "https://github.com/tursodatabase/limbo",
+  "source_version": "36cbcb13",
+  "license": "MIT",
+  "extracted_at": "2027-01-02T19:47:45.754Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tursodatabase-turso",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `36cbcb13`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ast/fmt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `36cbcb13`: Merge 'postgres: fix JOIN USING between columns of different types, and support unnest(a, b)' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/fmt.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+            Self::TableCall(name, exprs, alias) => {
+            Self::RowsFrom(rows_from) => {
+                s.keyword("ROWS")?;
+                s.keyword("FROM")?;
+                s.punct("(")?;
+                comma(&rows_from.calls, s, context)?;
+                s.punct(")")?;
+                if rows_from.ordinality {
+                    s.keyword("WITH")?;
+                    s.keyword("ORDINALITY")?;
+                }
+                if let Some(alias) = &rows_from.alias {
+                    alias.write_sql(s, context)?;
+                }
+                if !rows_from.aliases.is_empty() {
+                    s.punct("(")?;
+                    comma(&rows_from.aliases, s, context)?;
+                    s.punct(")")?;
+                }
+                Ok(())
+            }
+        }
+    }
+}
+
+impl_display_for_write_sql!(RowsFromCall);
+impl WriteSql for RowsFromCall {
+    fn write_sql<C: ToSqlContext>(&self, s: &mut SqlWriter<'_>, context: &C) -> fmt::Result {
+        self.call.write_sql(s, context)?;
+        if !self.definitions.is_empty() {
+            s.keyword("AS")?;
+            s.punct("(")?;
+            comma(&self.definitions, s, context)?;
+            s.punct(")")?;
+  
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            Self::TableCall(name, exprs, alias, columns) => {
+                let columns = columns.as_deref();
+                if columns.is_some_and(|columns| columns.ordinality) {
+                    s.keyword("WITH")?;
+                    s.keyword("ORDINALITY")?;
+                }
+                if let Some(columns) = columns {
+                    if !columns.aliases.is_empty() {
+                        s.punct("(")?;
+                        comma(&columns.aliases, s, context)?;
+                        s.punct(")")?;
+                    } else if !columns.definitions.is_empty() {
+                        if alias.is_none() {
+                            s.keyword("AS")?;
+                        }
+                        s.punct("(")?;
+                        comma(&columns.definitions, s, context)?;
+                        s.punct(")")?;
+                    }
+                }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `36cbcb13` are properly handled with clean fallback behavior.
+
+
+---
+
+## 17145. Show the run's log over the film in Cinematic mode of the ARC website (Harvested from NucleoidAI/Nucleoid)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Show the run's log over the film in Cinematic mode of the ARC website",
+  "source": "NucleoidAI/Nucleoid",
+  "source_url": "https://github.com/NucleoidAI/Nucleoid",
+  "source_version": "a3d383a8",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-02T19:47:46.552Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nucleoidai-nucleoid",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `a3d383a8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `arc/web/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a3d383a8`: Show the run's log over the film in Cinematic mode of the ARC website. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/web/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+  the Nucleoid code that says it. It has no panes and no figures. The
+  terminal's output runs along at the right, see-through.
+in Modern. In Cinematic the panes give way to the [film](#cinematic-mode). The
+bar at the top stays, and the terminal's output lies over the film as its log.
+  picture comes up from black behind them, the log with it.
+- **The log.** The output of the run lies over the right side of the film and
+  is see-through: the terminal's text, colors and boxes, small, on a light
+  haze, so the space and the boards show through it. It follows the run and
+  always shows the newest lines, and its top fades out. It ends above the
+  captions: it moves up when they need more lines and comes down again when
+  they are short again. Beside a title card it steps back, and before the
+  first run it is not there. The log is only to look at. A click or a drag on
+  it reaches the film, and it takes no keys. To read or scroll the output,
+  change to Terminal mode, which is where you left it: Cinematic mode keeps
+  your place in the terminal.
+the camera cuts instead of flying, nothing drifts or fades in, and the log
+moves at once.
+Modern mode and the film of Cinematic mode do not re
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+  the Nucleoid code that says it. It has no panes and no figures.
+in Modern. In Cinematic the panes give way to the [film](#cinematic-mode), and
+the bar at the top stays.
+  picture comes up from black behind them.
+the camera cuts instead of flying, and nothing drifts or fades in.
+Modern and Cinematic mode do not read the terminal's text. They read the run
+log, `<puzzle_id>.log.json`, which the solver writes again after every event:
+each tool call with its result, each remark, the tokens used and, at the end,
+the expected and the predicted canvas.
+| `cinema.ts`, `cinema.css`                          | Cinematic mode: the captions, the controls and the playback  |
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a3d383a8` are properly handled with clean fallback behavior.

@@ -54,9 +54,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2027-01-02T10:36:50.156Z",
+    "lastChecked": "2027-01-02T19:47:34.976Z",
     "revisionIdentifier": "33388992",
-    "lastVerified": "2027-01-02T10:36:50.156Z"
+    "lastVerified": "2027-01-02T19:47:34.976Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T19:32:04.067Z",
-    "lastVerified": "2027-01-02T19:32:04.067Z",
+    "lastChecked": "2027-01-02T19:47:52.810Z",
+    "lastVerified": "2027-01-02T19:47:52.810Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -127,12 +127,12 @@
     "officialUrl": "https://huggingface.co/convaiinnovations/laya",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-26T07:36:22.298Z",
-    "lastVerified": "2026-12-26T07:36:22.298Z",
+    "lastChecked": "2027-01-02T19:47:27.613Z",
+    "lastVerified": "2027-01-02T19:47:27.613Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-convaiinnovations-laya",
-    "contentHash": "324d43d51b2448ad6fe98c59f69a61da62c59e52aea517e9d60a691e3274c24b",
+    "contentHash": "41f8987e37d175dbf80c064085a8480133211c90fdb57da6547f379db0f1e862",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -343,12 +343,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T18:32:19.463Z",
-    "lastVerified": "2027-01-02T18:32:19.463Z",
+    "lastChecked": "2027-01-02T19:47:45.481Z",
+    "lastVerified": "2027-01-02T19:47:45.481Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "3850a158ba287a406286e249569a3af7ee6e13ab9916b41c5c31e7b1f3a2b729",
+    "contentHash": "7a57ff100acc72f9fe146d7ebd3b6a57b00944c2f6ef636626c4497df9cbf964",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -3616,12 +3616,12 @@
     "lastVerified": "2026-12-31T03:48:33.953Z"
   },
   "koderover-zadig": {
-    "name": "koderover/zadig",
+    "name": "zadig",
     "officialUrl": "https://github.com/koderover/zadig",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T11:23:09.336Z",
-    "lastVerified": "2027-01-01T11:23:09.336Z",
+    "lastChecked": "2027-01-02T19:47:32.698Z",
+    "lastVerified": "2027-01-02T19:47:32.698Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-koderover-zadig",
@@ -3630,7 +3630,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "13c3e344"
   },
   "doobidoo-mcp-memory-service": {
     "name": "doobidoo/mcp-memory-service",
@@ -6945,9 +6946,9 @@
   "pauljuliusmartinez-jless": {
     "name": "jless",
     "officialUrl": "https://github.com/PaulJuliusMartinez/jless",
-    "lastChecked": "2026-12-31T18:41:56.443Z",
+    "lastChecked": "2027-01-02T19:47:24.896Z",
     "revisionIdentifier": "e6cdef71",
-    "lastVerified": "2026-12-31T18:41:56.443Z"
+    "lastVerified": "2027-01-02T19:47:24.896Z"
   },
   "hf-baai-bge-large-en-v1.5": {
     "name": "BAAI/bge-large-en-v1.5",
@@ -7345,14 +7346,14 @@
     "officialUrl": "https://github.com/tursodatabase/limbo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T07:08:03.562Z",
-    "lastVerified": "2027-01-01T07:08:03.562Z",
+    "lastChecked": "2027-01-02T19:47:44.683Z",
+    "lastVerified": "2027-01-02T19:47:44.683Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "e4284bf5726f90d11fcb850f9a3aab59d8e82af2c5dc77f41356d0af4050c32c",
+    "contentHash": "d520c1baa4a742571e9fc3d081f2158c6acaa7e4bf7c5dd545d29c79efcd4c51",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11665,9 +11666,9 @@
   "dodo-reach-hermes-desktop": {
     "name": "hermes-desktop",
     "officialUrl": "https://github.com/dodo-reach/hermes-desktop",
-    "lastChecked": "2026-12-29T18:48:22.171Z",
+    "lastChecked": "2027-01-02T19:47:30.211Z",
     "revisionIdentifier": "3b772afa",
-    "lastVerified": "2026-12-29T18:48:22.171Z"
+    "lastVerified": "2027-01-02T19:47:30.211Z"
   },
   "webpack-webpack": {
     "name": "webpack/webpack",

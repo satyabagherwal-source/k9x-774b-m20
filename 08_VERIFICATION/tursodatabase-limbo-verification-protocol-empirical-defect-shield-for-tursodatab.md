@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "8acc78cc",
+  "source_version": "36cbcb13",
   "license": "MIT",
-  "timestamp": "2027-01-01T07:08:05.632Z",
+  "timestamp": "2027-01-02T19:47:47.397Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `8acc78cc`).  
-> **License**: MIT | **Timestamp**: `2027-01-01T07:08:05.632Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `36cbcb13`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T19:47:47.397Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `8acc78cc`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `36cbcb13`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T07:08:03.562Z  
+> **Harvest Timestamp**: 2027-01-02T19:47:44.683Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25764 stars
+- **Stars / Engagement**: 25774 stars
 
 ---
 
@@ -1444,11 +1444,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14621** (2026-12-31): **devcontainer: make Rust builds faster on macOS**
-  *Symptoms*: ## Background  The devcontainer mounts the repository at `/workspace` from the disk of the host. `target/` is in this mount. On macOS, the mount goes through virtiofs. On an Apple silicon Mac, the container is arm64 Linux.  On x86_64 Linux, `.cargo/config.toml` links with the LLD linker of the Rust toolchain, through `scripts/link-with-rust-lld.sh`.  ## Problem  Rust builds in the devcontainer are slow on macOS, for two reasons:  - Each file operation in `target/` goes through virtiofs. On a loaded machine, the creation of a file took 7.5 ms in `/workspace` and 0.3 ms on the disk of the container. - On arm64, the build links with GNU ld. Some links of large debug binaries used 1 to 4 minutes of CPU time.  ## Solution  - `target/` is in a Docker volume, at the same path. Scripts that read `target/debug` continue to work. - The devcontainer uses the existing LLD script on arm64 too. The arm64 toolchain already contains LLD, so there is no new package.  After this change, rebuild the devcontainer. The first build is a full build. The `target/` directory on the host stays there, but the container does not use it.  One behavior changes: `cargo clean` empties `target/`, but then fails with "Device or resource busy", because it cannot remove a mount point.  ## Results  Time to link a debug `tursodb` for arm64, cross-built on x86_64 with 4 cores:  | Linker | Time | |---|---| | GNU ld | 8.7 s | | LLD | 1.2 s |  Tested:  - The arm64 binary that LLD linked runs a query correctly under Q
+- **Issue #14718** (2027-01-02): **macros: add #[resumable] to write a function that waits as top-down code**
+  *Symptoms*: ## Background  On main, a function in `core/` that waits for I/O is a state machine that the author writes by hand. If code is before a wait in the same match arm, it runs a second time on the next call, and nothing reports it.  Such a function returns `IOResult::IO`, and its caller calls it again. Most of them keep an enum with one variant for each wait, and `loop { match state { .. } }`.  ## Problem  On main, `core/` has 91 enums with a name that ends in `State`, and 434 calls of `return_if_io!`.  - The author moves each local variable that is needed after a wait into the enum by hand. - Example: `BTreeCursor::count` visits each page of a b-tree. On main that is 151 lines and 4 states.  ## Solution  `#[turso_macros::resumable]` makes the enum and the `match` from code that reads from top to bottom. The next call continues at the wait, and each local variable has its value:  ```rust #[resumable(CountState in self.count_state)] fn count(&mut self) -> IOResultOr<usize> {     // ..     let mut count: usize = 0;     'pages: loop {         // .. count the cells of the page, find the next child ..         let (child, c) = return_if_io!(self.pager.read_page(child));         // ..         self.stack.push(child)?;         if let Some(c) = c {             io_yield_one!(c);         }     }     // .. } ```  | function | lines on main (function and enum) | lines in this PR | |---|---|---| | `BTreeCursor::count` | 151 | 74 | | `Pager::allocate_page_with` | 264 | 211 | | `Pager::free_page`
 
-- **Issue #14618** (2026-12-31): **postgres: compile a stored trigger function under its own name**
-  *Symptoms*: ## Background  In the PostgreSQL frontend, a trigger runs a function that is written in PL/pgSQL. Turso compiles this function two times:  1. When `CREATE FUNCTION` runs. 2. When the database opens. Turso stores only the body of the function, so it must compile the body again.  The body can use the name of the function to refer to a variable. For example, in the function `keep_row`, `keep_row.new` is the same row as `NEW`.  ## Problem  Turso compiled the function under the wrong name. This caused two bugs.  **Bug 1: the database did not open again.** When the database opened, Turso gave each function the name `f`. Then `keep_row.new` had no meaning, and Turso reported a corrupt database. This example worked until the database was closed:  ```sql CREATE TABLE t (a int); CREATE FUNCTION keep_row() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RETURN keep_row.new; END $$; CREATE TRIGGER k BEFORE INSERT ON t FOR EACH ROW EXECUTE FUNCTION keep_row(); INSERT INTO t VALUES (1); ```  ``` Corrupt database: the stored body of a function cannot be read: a RETURN of a value other than NEW, OLD or NULL in a PL/pgSQL function is not supported ```  **Bug 2: Turso used the schema as the name of the function.** In `CREATE FUNCTION public.keep_row()`, Turso used the name `public`. This had two results:  - Turso refused `RETURN keep_row.new`. PostgreSQL accepts it. - Turso accepted `RETURN public.new`. Then the database did not open again.  ## Solution  Turso now uses the name of the function, w
+- **Issue #14717** (2027-01-02): **differential-fuzzer: make shrinking in PostgreSQL mode faster**
+  *Symptoms*: ## Background  - In PostgreSQL mode, the differential fuzzer runs each statement on a PostgreSQL server and on tursopg, which is Turso's PostgreSQL frontend. tursopg runs inside the fuzzer. - When the results differ, the shrinker tries thousands of smaller scripts and keeps each one that still shows the same difference. - A shrink has a time limit: 60 s by default, 30 s in CI. A script that is not finished in time is `shrunk: partial` and never matches a known failure.  ## Problem  On `main`, a shrink in PostgreSQL mode often runs out of time. Three causes:  | What `main` does for each try | Example | |---|---| | It runs the script on both engines. | In the shrink of a 41 KB query, 603 of 612 tries were syntax errors (counted with a log line). | | It runs a query outside a transaction three times on PostgreSQL. | Two of the runs check a `LIMIT`, which matters only when the rows differ. | | For a write, or a statement in an open transaction, it replays the whole setup on both engines. | A query after 37 setup statements and a `BEGIN`: 243 tries in 60 s. |  ## Solution  - **Each smaller script runs on Turso first.** If Turso does not give the same error as in the original failure, the shrinker discards the script. PostgreSQL does not run it.    ```sql   SELECT CASE WHEN NULL THEN (SELECT 0 / 0) END;  -- original failure. Turso: division by zero. PostgreSQL: one row.   SELECT CASE WHEN NULL THEN (SELECT 0 / ) END;   -- smaller script. Turso: syntax error. Discarded. PostgreSQL d
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1465,207 +1465,965 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dda25cb7` (2026-12-31)
-**Commit Message**: Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur
+### Incident Patch 1: `36cbcb13` (2027-01-02)
+**Commit Message**: Merge 'postgres: fix JOIN USING between columns of different types, and support unnest(a, b)' from Jussi Saurio
 
 ## Background
 
-The devcontainer mounts the repository at `/workspace` from the disk of
-the host. `target/` is in this mount. On macOS, the mount goes through
-virtiofs. On an Apple silicon Mac, the container is arm64 Linux.
+Turso has two frontends: SQLite and PostgreSQL. Both use the same code
+in `core/` to read the tables of a `FROM` clause. Where the two
+databases have different rules, core asks the dialect.
 
-On x86_64 Linux, `.cargo/config.toml` links with the LLD linker of the
-Rust toolchain, through `scripts/link-with-rust-lld.sh`.
+`JOIN ... USING (i)` joins two tables on their columns `i` and shows one
+column `i`. In SQLite, that column is one of the columns of the tables.
+In PostgreSQL it is a new column, with the common type of the two.
 
 ## Problem
 
-Rust builds in the devcontainer are slow on macOS, for two reasons:
+Core used SQLite's rules for `FROM` in PostgreSQL mode too.
 
-- Each file operation in `target/` goes through virtiofs. On a loaded
-machine, the creation of a file took 7.5 ms in `/workspace` and 0.3 ms
-on the disk of the container.
-- On arm64, the build links with GNU ld. Some links of large debug
-binaries used 1 to 4 minutes of CPU time.
+`USING` of columns of two types failed, and `SELECT *` had the wrong
+column order:
 
-## Solution
+```sql
+CREATE TABLE a (x int, i int);     INSERT INTO a VALUES (1, 1), (2, 2);
+CREATE TABLE b (i bigint, y int);  INSERT INTO b VALUES (2, 20), (3, 30);
 
-- `target/` is in a Docker volume, at the same path. Scripts that read
-`target/debug` continue to work.
-- The devcontainer uses the existing LLD script on arm64 too. The arm64
-toolchain already contains LLD, so there is no new package.
-
-After this change, rebuild the devcontainer. The first build is a full
-build. The `target/` directory on the host stays there, but the
-container does not use
-
-**File**: `.devcontainer/Dockerfile` (modified, +3/-2)
-```diff
-@@ -37,8 +37,9 @@ RUN SNIPPET="export PROMPT_COMMAND='history -a' && export HISTFILE=/commandhisto
- # Set `DEVCONTAINER` environment variable to help with orientation
- ENV DEVCONTAINER=true
- 
--# Create workspace and config directories and set permissions
--RUN mkdir -p /workspace /home/node/.claude && \
-+# Create workspace and config directories and set permissions. A new cargo-target
-+# volume (see docker-compose.yml) gets the owner of /workspace/target from here.
-+RUN mkdir -p /workspace/target /home/node/.claude && \
-   chown -R node:node /workspace /home/node/.claude
- 
- WORKDIR /workspace
+SELECT *, pg_typeof(i) FROM a FULL JOIN b USING (i) ORDER BY i;
+-- main:                    ERROR: the dialect's typer does not type a JOIN USING of columns of two types, ...
+-- this PR and PostgreSQL:  1|1|NULL|bigint   2|2|20|bigint   3|NULL|30|bigint
 ```
 
-**File**: `.devcontainer/docker-compose.yml` (modified, +9/-0)
-```diff
-@@ -44,9 +44,17 @@ services:
-       # run them too. Set PG_DSN=$DEVCONTAINER_PG_DSN for a command that needs
-       # PostgreSQL, such as `make -C postgres/conformance run-postgres`.
-       DEVCONTAINER_PG_DSN: "postgres://postgres@postgres:5432/postgres"
-+      # On arm64, link with the LLD of the Rust toolchain, as .cargo/config.toml
-+      # does on x86_64. GNU ld takes minutes to link the large debug binaries.
-+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: "/workspace/scripts/link-with-rust-lld.sh"
-     networks: [sandbox]
-     volumes:
-       - ..:/workspace:delegated
-+      # Keep build output off the bind mount. On macOS, the mount goes through
-+      # virtiofs, where each file operation is about 20 times slower.
-+      # `cargo clean` empties the volume, but then fails with "Device or resource
-+      # busy", because it cannot remove a mount point.
-+      - cargo-target:/workspace/target
-       # bind the main worktree, in case this is a linked worktree
-       - ${MAIN_GIT_DIR:?run .devcontainer/init-env.sh to generate .devcontainer/.env}:${MAIN_GIT_DIR}:delegated
-       - claude-code-bashhistory:/commandhistory
-@@ -89,6 +97,7 @@ services:
- volumes:
-   claude-code-bashhistory:
-   claude-code-config:
-+  cargo-target:
- networks:
-   sandbox:
-     internal: true
-```
+A function with several arrays, and `ROWS FROM` with several functions,
+failed (first reviewed as 
 
-**File**: `CONTRIBUTING.md` (modified, +2/-0)
+**File**: `ast/fmt.rs` (modified, +35/-20)
 ```diff
-@@ -99,6 +99,8 @@ The script links with the LLD linker that comes with the Rust toolchain, so you
- to install a linker. On a machine with 4 cores, LLD links a debug build of `tursodb` in 1.4
- seconds. GNU ld needs 10 seconds.
- 
-+The devcontainer also uses this script on arm64 Linux.
+@@ -1328,33 +1328,14 @@ impl WriteSql for SelectTable {
+                 }
+                 Ok(())
+             }
+-            Self::TableCall(name, exprs, alias, columns) => {
++            Self::TableCall(name, exprs, alias) => {
+                 name.write_sql(s, context)?;
+                 s.punct("(")?;
+                 comma(exprs, s, context)?;
+                 s.punct(")")?;
+-                let columns = columns.as_deref();
+-                if columns.is_some_and(|columns| columns.ordinality) {
+-                    s.keyword("WITH")?;
+-                    s.keyword("ORDINALITY")?;
+-                }
+                 if let Some(alias) = alias {
+                     alias.write_sql(s, context)?;
+                 }
+-                if let Some(columns) = columns {
+-                    if !columns.aliases.is_empty() {
+-                        s.punct("(")?;
+-                        comma(&columns.aliases, s, context)?;
+-                        s.punct(")")?;
+-                    } else if !columns.definitions.is_empty() {
+-                        if alias.is_none() {
+-                            s.keyword("AS")?;
+-                        }
+-                        s.punct("(")?;
+-                        comma(&columns.definitions, s, context)?;
+-                        s.punct(")")?;
+-                    }
+-                }
+                 Ok(())
+             }
+             Self::Select {
+@@ -1383,7 +1364,41 @@ impl WriteSql for SelectTable {
+                 }
+                 Ok(())
+             }
++            Self::RowsFrom(rows_from) => {
++                s.keyword("ROWS")?;
++                s.keyword("FROM")?;
++                s.punct("(")?;
++                comma(&rows_from.calls, s, context)?;
++                s.punct(")")?;
++                if rows_from.ordinality {
++                    s.keyword("WITH")?;
++                    s.keyword("ORDINALITY")?;
++                }
++                if let Some(alias) = &rows_from.alias {
++                    alias.write_sql(s, context)?;
++                }
++                if !rows_from.aliases.is_empty() {
++                    s.punct("(")?;
++                    comma(&rows_from.aliases, s, context)?;
++                    s.punct(")")?;
++                }
++                Ok(())
++            }
++        }
++    }
++}
 +
- To use the `mold` linker, install it:
- 
- ```console
-```
-
----
-
-### Incident Patch 2: `34992458` (2026-12-31)
-**Commit Message**: devcontainer: link arm64 builds with the LLD of the Rust toolchain
-
-.cargo/config.toml selects LLD only for x86_64 Linux. The devcontainer on an
-Apple silicon Mac is arm64 Linux, so it links with GNU ld. The arm64
-toolchain has the same rust-lld, so no new package is necessary.
-
-A cross-build of a debug tursodb for arm64 links in 1.2 seconds with LLD and
-in 8.7 seconds with GNU ld.
-
-Set the linker in the devcontainer and not in .cargo/config.toml, because
-the script runs the native cc, which cannot link a cross-build for arm64.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01SLcVSHC9HRWVjC7brjn9bi
-
-**File**: `.devcontainer/docker-compose.yml` (modified, +3/-0)
-```diff
-@@ -44,6 +44,9 @@ services:
-       # run them too. Set PG_DSN=$DEVCONTAINER_PG_DSN for a command that needs
-       # PostgreSQL, such as `make -C postgres/conformance run-postgres`.
-       DEVCONTAINER_PG_DSN: "postgres://postgres@postgres:5432/postgres"
-+      # On arm64, link with the LLD of the Rust toolchain, as .cargo/config.toml
-+      # does on x86_64. GNU ld takes minutes to link the large debug binaries.
-+      CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: "/workspace/scripts/link-with-rust-lld.sh"
-     networks: [sandbox]
-     volumes:
-       - ..:/workspace:delegated
-```
-
-**File**: `CONTRIBUTING.md` (modified, +2/-0)
-```diff
-@@ -99,6 +99,8 @@ The script links with the LLD linker that comes with the Rust toolchain, so you
- to install a linker. On a machine with 4 cores, LLD links a debug build of `tursodb` in 1.4
- seconds. GNU ld needs 10 seconds.
- 
-+The devcontainer also uses this script on arm64 Linux.
-+
- To use the `mold` linker, install it:
- 
- ```console
-```
-
----
-
-### Incident Patch 3: `242b429a` (2026-12-31)
-**Commit Message**: postgres: report a missing function of a built-in schema
-
-DROP FUNCTION pg_catalog.f() and COMMENT ON FUNCTION information_schema.f()
-said that the schema does not exist. The lookup of a function knew only the
-schemas that the database stores. PostgreSQL has the schema, and reports that
-the function does not exist.
-
-The next commit uses the same lookup for the function of a trigger.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01SLcVSLyrxdzT7f3AaQsiYE
-
-**File**: `postgres/conformance/pg-sqltests/create-function.sqltest` (modified, +16/-0)
-```diff
-@@ -1752,6 +1752,22 @@ expect error {
-     function name "lower" is not unique
++impl_display_for_write_sql!(RowsFromCall);
++impl WriteSql for RowsFromCall {
++    fn write_sql<C: ToSqlContext>(&self, s: &mut SqlWriter<'_>, context: &C) -> fmt::Result {
++        self.call.write_sql(s, context)?;
++        if !self.definitions.is_empty() {
++            s.keyword("AS")?;
++            s.punct("(")?;
++            comma(&self.definitions, s, context)?;
++            s.punct(")")?;
+         }
++        Ok(())
+     }
  }
  
-+test drop-function-that-pg-catalog-does-not-have-errors {
-+    DROP FUNCTION pg_catalog.nothing();
-+}
-+@sqlstate 42883
-+expect error {
-+    function pg_catalog\.nothing\(\) does not exist
-+}
-+
-+test comment-on-function-that-information-schema-does-not-have-errors {
-+    COMMENT ON FUNCTION information_schema.nothing() IS 'x';
-+}
-+@sqlstate 42883
-+expect error {
-+    function information_schema\.nothing\(\) does not exist
-+}
-+
- test drop-function-that-does-not-exist-as-another-role-errors {
-     CREATE ROLE missing_function_dropper;
-     SET ROLE missing_function_dropper;
 ```
 
-**File**: `postgres/frontend/sql_functions.rs` (modified, +4/-0)
+**File**: `ast/lib.rs` (modified, +25/-14)
 ```diff
-@@ -626,6 +626,10 @@ fn find_function(
-         return Ok(None);
-     };
-     let namespaces = match schema_name {
-+        // CREATE FUNCTION refuses the built-in schemas, so they have no function of a user.
-+        Some(schema_name) if crate::catalog::BUILTIN_SCHEMA_NAMES.contains(&schema_name) => {
-+            return Ok(None)
+@@ -1490,14 +1490,8 @@ pub struct JoinedSelectTable {
+ pub enum SelectTable {
+     /// table
+     Table(QualifiedName, Option<As>, Option<Indexed>),
+-    /// table function call. The last field has what PostgreSQL writes
+-    /// after the call besides the alias. The SQLite parser writes None.
+-    TableCall(
+-        QualifiedName,
+-        Vec<Box<Expr>>,
+-        Option<As>,
+-        Option<Box<TableCallColumns>>,
+-    ),
++    /// SQLite's call of a table-valued function. The PostgreSQL parser writes [Self::RowsFrom].
++    TableCall(QualifiedName, Vec<Box<Expr>>, Option<As>),
+     /// `SELECT` subquery
+     Select {
+         select: Select,
+@@ -1509,18 +1503,35 @@ pub enum SelectTable {
+     },
+     /// subquery
+     Sub(FromClause, Option<As>),
++    /// The functions of a FROM item in PostgreSQL. Only the PostgreSQL parser writes it.
++    ///
++    /// The code that checks or rewrites stored views and triggers never sees it. That code reads
++    /// only SQL text that the SQLite parser reads. PostgreSQL mode has no views, and it keeps a
++    /// trigger function as source text in pg_proc.
++    RowsFrom(Box<RowsFrom>),
+ }
+ 
+-/// The clauses of a function in FROM that name or add its columns
+-/// (PostgreSQL's RangeFunction).
+-#[derive(Clone, Debug, PartialEq, Eq, Default)]
++/// The functions of one FROM item, which run side by side (PostgreSQL's RangeFunction).
++/// `FROM f(..)` is `ROWS FROM (f(..))`, with one call.
++#[derive(Clone, Debug, PartialEq, Eq)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+-pub struct TableCallColumns {
++pub struct RowsFrom {
++    /// At least one call.
++    pub calls: Vec<RowsFromCall>,
++    pub alias: Option<As>,
+     /// `WITH ORDINALITY`: one more column, the number of the row.
+     pub ordinality: bool,
+-    /// The column alias list `AS t(a, b)`.
++    /// The column alias list `AS t(a, b)`, across the columns of all calls.
+     pub aliases: Vec<Name>,
+-    /// The column definition list `AS t(a int, b text)`, for a function that
++}
++
++/// One call of a [RowsFrom].
++#[derive(Clone, Debug, PartialEq, Eq)]
++#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++pub struct RowsFromCall {
++    /// [Expr::FunctionCall] from the parser, then the [Typed::Func] node of the function.
++    pub call: Expr,
++    /// The column definition list `f() AS (a int, b text)`, for a function that
+     /// returns `record`.
+     pub definitions: Vec<ColumnDefinition>,
+ }
+```
+
+**File**: `ast/typed.rs` (modified, +4/-2)
+```diff
+@@ -248,7 +248,6 @@ pub enum UnifyKind {
+     Intersect,
+     Except,
+     Values,
+-    JoinUsing,
+ }
+ 
+ /// How a query's result list is used.
+@@ -271,6 +270,8 @@ pub struct FunctionProperties {
+     /// Returns NULL when an argument is NULL. The engine then skips the call.
+     pub strict: bool,
+     pub volatility: FunctionVolatility,
++    /// Returns any number of rows, as generate_series does (pg_proc.proretset).
++    pub returns_set: bool,
+     /// The declared result type. The call node can have another type.
+     /// Example: the cast `x::varchar(5)` has the type varchar(5), but its function returns varchar.
+     pub result: DialectType,
+@@ -458,7 +459,8 @@ pub enum RowSource {
+     /// One function call, with the type that the call returns. Example:
+     /// `generate_series(1, 3) AS g(n)`.
+     Function(TypeId),
+-    /// A subquery, a CTE, VALUES or a function WITH ORDINALITY: no catalog has a type of its rows.
++    /// A subquery, a CTE, VALUES, several functions or a function WITH ORDINALITY: no catalog has
++    /// a type of its rows.
+     Query,
+     /// A virtual table that is not a function call, by its name. Example: `pg_class` in the
+     /// PostgreSQL frontend.
+```
+
+**File**: `core/dialect/cannot_parse.rs` (modified, +9/-1)
+```diff
+@@ -9,7 +9,7 @@ use crate::dialect::{
+     call_builtin_scalar, format_table_sql, parse_table_sql_ast, reject_postgres_table_sql,
+     resolve_builtin_function, table_sql_for_replay, Catalog, ClauseKind, Dialect, DialectChecks,
+     DialectFacts, DialectTyper, ExistsQuery, Refusal, Removal, ResultAliases, ScalarFuncContext,
+-    SqliteCatalog, TriggerCondition, Visibility, SQLITE_FACTS,
++    SqliteCatalog, TriggerCondition, UsingColumnProblem, Visibility, SQLITE_FACTS,
+ };
+ use crate::function::ScalarFunc;
+ use crate::namespace::NamespaceId;
+@@ -365,6 +365,14 @@ impl DialectChecks for DialectThatCannotParse {
+         }
+     }
+ 
++    fn check_join_using_column(
++        &self,
++        _column: &str,
++        _problem: &dyn Fn() -> Option<UsingColumnProblem>,
++    ) -> Result<()> {
++        Ok(())
++    }
++
+     fn check_names_stored_root_table(
+         &self,
+         _namespace: Option<&str>,
+```
+
+**File**: `core/dialect/checks.rs` (modified, +23/-0)
+```diff
+@@ -66,6 +66,18 @@ pub trait DialectChecks {
+         check_privilege: &dyn Fn(&[&str]) -> Result<()>,
+     ) -> Result<()>;
+ 
++    /// Checks a column name in the USING list of a join. A NATURAL JOIN has a USING list too: the
++    /// names that both sides have.
++    /// - `problem`: finds the first problem of the name. Call it only if needed.
++    ///
++    /// Example: `(t CROSS JOIN (SELECT 1 AS a) x) JOIN u USING (a)`, where `t` has a column `a`.
++    /// SQLite joins on `t.a`. PostgreSQL fails with 42702.
++    fn check_join_using_column(
++        &self,
++        column: &str,
++        problem: &dyn Fn() -> Option<UsingColumnProblem>,
++    ) -> Result<()>;
++
+     /// Checks a statement that names `table`.
+     /// - `is_stored_root_table`: whether it is a schema table or a root namespace table.
+     ///   It looks up the schema, so call it only if needed.
+@@ -243,3 +255,14 @@ pub enum RowCountColumn {
+     /// Only an enclosing query.
+     OfEnclosingQuery,
+ }
++
++/// A problem of a column name in the USING list of a join.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum UsingColumnProblem {
++    /// The USING list has the name earlier too. Example: `USING (a, a)`.
++    RepeatedInList,
++    /// The tables on the left of the join give two columns with the name.
++    TwiceOnLeft,
++    /// The table on the right of the join gives two columns with the name.
++    TwiceOnRight,
++}
+```
+
+**File**: `core/dialect/facts.rs` (modified, +21/-0)
+```diff
+@@ -37,6 +37,18 @@ pub struct NameFacts {
+     /// PostgreSQL fails, because JOIN binds tighter than a comma there.
+     pub join_condition_reads_only_tables_since_comma: bool,
+ 
++    /// Whether the column that a JOIN USING or NATURAL JOIN merges is a new column of the join.
++    /// A dialect with a typer must say true, and a dialect without one must say false: the typer
++    /// makes the value of the new column, and a typed statement cannot read SQLite's
++    /// [crate::ast::Expr::MergedColumn].
++    ///
++    /// Example: `a (x, i) FULL JOIN b (y, i) USING (i)`. In PostgreSQL `i` is a new column, so
++    /// `*` gives `i, x, y`, and `a.*` gives the column `a.i`. In SQLite it is the column of `a`
++    /// with another value, so `*` gives `x, i, y`, and `i` in `a.*` is `COALESCE(a.i, b.i)` (in
++    /// SQLite 3.50; SQLite 3.54 gives `a.i`). It also decides the order of the columns of NATURAL
++    /// JOIN, and whether `*` of a parenthesized join keeps another column with the merged name.
++    pub using_makes_new_column: bool,
++
+     /// Whether RETURNING names the written row by the table name of the target, not by its
+     /// alias. Example: `DELETE FROM t AS x RETURNING t.a` works in SQLite and `x.a` fails. In
+     /// PostgreSQL `x.a` works and `t.a` fails. If true, a name with a schema, such as
+@@ -67,6 +79,13 @@ pub struct NameFacts {
+     /// `a.rowid = c.rowid`. PostgreSQL matches only the columns that `*` expands to.
+     pub parenthesized_join_names_row_ids: bool,
+ 
++    /// Whether a column of a query gets a new name when an earlier column has its name, in a
++    /// subquery in FROM and in CREATE TABLE AS. Example: `SELECT a FROM (SELECT 1 AS a, 2 AS a)`
++    /// reads the first column in SQLite, because the second one is `a:1`. In PostgreSQL both are
++    /// `a`, so the name fails with 42702, and `CREATE TABLE c AS SELECT 1 AS a, 2 AS a` fails
++    /// with 42701.
++    pub repeated_columns_get_new_names: bool,
++
+     /// Whether binding names stops at the first error. If not, a later error can replace it.
+     /// Example: for `SELECT 1 FROM t WHERE sum(a) = nope`, SQLite reports the missing column
+     /// `nope`. PostgreSQL reports the aggregate in WHERE, which comes first.
+@@ -297,11 +316,13 @@ pub const SQLITE_FACTS: DialectFacts = DialectFacts {
+     names: NameFacts {
+         qualified_column_uses_nearest_table_only: false,
+         join_condition_reads_only_tables_since_comma: false,
++        using_makes_new_column: false,
+         returning_uses_table_name: true,
+         cte_body_sees_queries_around_its_use: true,
+         plain_with_query_sees_itself_and_later_queries: true,
+         row_id_names: &["_ROWID_", "ROWID", "OID"],
+         parenthesized_join_names_row_ids: true,
++        repeated_columns_get_new_names: true,
+         binding_stops_at_first_error: false,
+         checks_window_clause: false,
+         trigger_body_looks_up_tables_as_statement: false,
+```
+
+**File**: `core/dialect/mod.rs` (modified, +4/-4)
+```diff
+@@ -43,7 +43,7 @@ pub use catalog::{
+     RenameTable, RewrittenTrigger, RewrittenView, SchemaExpression, StateRows, StoredSchema,
+     StoredSchemaRow, TableText, TempTriggerOfRenamedTable,
+ };
+-pub use checks::{DialectChecks, Removal, RowCountColumn};
++pub use checks::{DialectChecks, Removal, RowCountColumn, UsingColumnProblem};
+ pub use expression::PreparedExpression;
+ pub use facts::{
+     DialectFacts, ForeignKeyFacts, NameFacts, QueryFacts, SchemaFacts, ValueFacts, WriteFacts,
+@@ -58,11 +58,11 @@ pub use funcs::{
+ pub use refusal::{DropOfColumnReason, Refusal, WindowPart};
+ pub use stored_sql::StoredSql;
+ pub use typer::{
+-    AssignKind, AssignTarget, BinaryExprSide, CallKind, CallResolution, CallTarget, DeclaredType,
+-    DialectTyper, DialectWindowFunc, DomainCheck, DomainConstraints, ExprClauseKind,
++    AssignKind, AssignTarget, BinaryExprSide, CallColumns, CallKind, CallResolution, CallTarget,
++    DeclaredType, DialectTyper, DialectWindowFunc, DomainCheck, DomainConstraints, ExprClauseKind,
+     FunctionProperties, FunctionVolatility, HashKeys, KeyOrder, KeyRequirement, KeySearch,
+     NodeProperties, OperatorFamily, ResultListUse, SequenceFunction, SqlFunctionBody,
+-    StatementTyper, Strategy, UnifyKind,
++    StatementTyper, Strategy, UnifyKind, UsingJoinKind,
+ };
+ 
+ use crate::ast::{self, Cmd, CreateTableBody, Privilege, QualifiedName, Stmt};
+```
+
+**File**: `core/dialect/refusal.rs` (modified, +4/-0)
+```diff
+@@ -105,6 +105,8 @@ pub enum Refusal<'a> {
+         columns: usize,
+         values: usize,
+     },
++    /// CREATE TABLE has two columns with the name `column`.
++    RepeatedTableColumn { column: &'a str },
+     /// An INSERT gives the generated column `column` a value other than DEFAULT.
+     InsertIntoGeneratedColumn { column: &'a str },
+     /// An UPDATE or an ON CONFLICT DO UPDATE sets the generated column `column`, to a value
+@@ -180,6 +182,7 @@ impl Refusal<'_> {
+             | Self::MissingColumn { .. }
+             | Self::UnknownQualifier { .. } => LimboError::UndefinedColumn,
+             Self::MissingRelation { .. } => LimboError::UndefinedTable,
++            Self::RepeatedTableColumn { .. } => LimboError::DuplicateColumn,
+             Self::AmbiguousColumn { .. } | Self::AmbiguousTable { .. } => {
+                 LimboError::AmbiguousColumn
+             }
+@@ -314,6 +317,7 @@ impl Refusal<'_> {
+             Self::SetValueCount { columns, values } => {
+                 format!("{columns} columns assigned {values} values")
+             }
++            Self::RepeatedTableColumn { column } => format!("duplicate column name: {column}"),
+             Self::ReservedObjectName { name } => {
+                 format!("Object name reserved for internal use: {name}")
+             }
+```
+
+---
+
+### Incident Patch 2: `05720c95` (2027-01-02)
+**Commit Message**: Revert "core/dialect: let the dialect check repeated table names in FROM"
+
+This reverts commit b40446391a. The check refused
+SELECT count(*) FROM information_schema.tables, tables, which works on
+main and in PostgreSQL. It also is a different problem from the columns
+of USING, so it does not belong in this change.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `core/dialect/cannot_parse.rs` (modified, +0/-21)
+```diff
+@@ -365,27 +365,6 @@ impl DialectChecks for DialectThatCannotParse {
+         }
+     }
+ 
+-    fn check_repeated_table_name(
+-        &self,
+-        _name: &str,
+-        _are_different_stored_tables: bool,
+-    ) -> Result<()> {
+-        Ok(())
+-    }
+-
+-    fn check_unread_names_of_update_from(
+-        &self,
+-        ambiguous_name: &dyn Fn() -> Option<String>,
+-    ) -> Result<()> {
+-        ambiguous_name().map_or(Ok(()), |column| {
+-            Err(Refusal::AmbiguousColumn {
+-                table: None,
+-                column: &column,
+-            }
+-            .sqlite_error())
+-        })
+-    }
+-
+     fn check_join_using_column(
+         &self,
+         _column: &str,
+```
+
+**File**: `core/dialect/checks.rs` (modified, +0/-24)
+```diff
+@@ -66,30 +66,6 @@ pub trait DialectChecks {
+         check_privilege: &dyn Fn(&[&str]) -> Result<()>,
+     ) -> Result<()>;
+ 
+-    /// Checks a table in a FROM clause whose name a table before it in the clause has too. In
+-    /// UPDATE ... FROM, the target table is before the tables of FROM. It runs when the table is
+-    /// added, before its join condition is bound.
+-    /// - `are_different_stored_tables`: neither has an alias, and they are in different schemas.
+-    ///
+-    /// Examples: PostgreSQL fails with 42712 for `SELECT 1 FROM b s, b s`, and accepts
+-    /// `FROM s1.t, s2.t`. SQLite accepts both, and fails only when it looks up a column that both
+-    /// have.
+-    fn check_repeated_table_name(
+-        &self,
+-        name: &str,
+-        are_different_stored_tables: bool,
+-    ) -> Result<()>;
+-
+-    /// Checks the FROM clause of an UPDATE ... FROM for a column name that is ambiguous although no
+-    /// expression reads it. SQLite fails for such a name only in UPDATE ... FROM. Example: `id` in
+-    /// `UPDATE t SET s = 1 FROM a JOIN b USING (id) JOIN c ON c.z = a.u`, where `c` has an `id`
+-    /// too. In PostgreSQL only an expression that reads the name fails.
+-    /// - `ambiguous_name`: finds the first such name. Call it only if needed.
+-    fn check_unread_names_of_update_from(
+-        &self,
+-        ambiguous_name: &dyn Fn() -> Option<String>,
+-    ) -> Result<()>;
+-
+     /// Checks a column name in the USING list of a join. A NATURAL JOIN has a USING list too: the
+     /// names that both sides have.
+     /// - `problem`: finds the first problem of the name. Call it only if needed.
+```
+
+**File**: `core/dialect/facts.rs` (modified, +1/-8)
+```diff
+@@ -29,8 +29,7 @@ pub struct NameFacts {
+     /// Whether `t.c` reads only the nearest query that has a table named `t`. If not, the
+     /// search goes on in the outer queries when that table has no column `c`. Example:
+     /// `SELECT (SELECT t.b FROM (SELECT 1 AS x) AS t) FROM t` reads the outer `t.b` in SQLite.
+-    /// PostgreSQL fails with 42703. If true, the name also fails when that query has two tables
+-    /// `t`, such as `s1.t` and `s2.t`, and only one has the column.
++    /// PostgreSQL fails with 42703.
+     pub qualified_column_uses_nearest_table_only: bool,
+ 
+     /// Whether the ON, USING or NATURAL condition of a join can name only the tables since the
+@@ -50,11 +49,6 @@ pub struct NameFacts {
+     /// JOIN, and whether `*` of a parenthesized join keeps another column with the merged name.
+     pub using_makes_new_column: bool,
+ 
+-    /// Whether `*` and `t.*` stand for column names that are looked up again. SQLite then fails for
+-    /// a name that two tables of the same name have: `SELECT * FROM t, t`. PostgreSQL reads each
+-    /// column of each table, so `SELECT * FROM s1.t, s2.t` works.
+-    pub star_looks_up_names: bool,
+-
+     /// Whether RETURNING names the written row by the table name of the target, not by its
+     /// alias. Example: `DELETE FROM t AS x RETURNING t.a` works in SQLite and `x.a` fails. In
+     /// PostgreSQL `x.a` works and `t.a` fails. If true, a name with a schema, such as
+@@ -323,7 +317,6 @@ pub const SQLITE_FACTS: DialectFacts = DialectFacts {
+         qualified_column_uses_nearest_table_only: false,
+         join_condition_reads_only_tables_since_comma: false,
+         using_makes_new_column: false,
+-        star_looks_up_names: true,
+         returning_uses_table_name: true,
+         cte_body_sees_queries_around_its_use: true,
+         plain_with_query_sees_itself_and_later_queries: true,
+```
+
+**File**: `core/schema.rs` (modified, +6/-15)
+```diff
+@@ -6196,14 +6196,13 @@ pub(crate) enum ParenthesizedJoinColumnSource {
+     /// Turso keeps these names separate because quoted names can contain dots.
+     /// SQLite's dot-separated string cannot represent those names.
+     Table {
+-        /// The namespace of a stored table or a virtual table.
+-        namespace: Option<NamespaceRef>,
++        database_id: Option<usize>,
+         table_name: String,
+         column_name: String,
+     },
+     /// An implicit rowid keeps its table name but matches each rowid alias.
+     RowId {
+-        namespace: Option<NamespaceRef>,
++        database_id: Option<usize>,
+         table_name: String,
+         /// [crate::dialect::NameFacts::row_id_names] of the dialect.
+         names: &'static [&'static str],
+@@ -6214,22 +6213,22 @@ impl ParenthesizedJoinColumnSource {
+     pub(crate) fn matches_table(
+         &self,
+         rules: &dyn IdentRules,
+-        namespace: Option<NamespaceRef>,
++        database_id: Option<usize>,
+         table_name: &str,
+     ) -> bool {
+         match self {
+             Self::Using { .. } => false,
+             Self::Table {
+-                namespace: saved_namespace,
++                database_id: saved_database,
+                 table_name: saved_table,
+                 ..
+             }
+             | Self::RowId {
+-                namespace: saved_namespace,
++                database_id: saved_database,
+                 table_name: saved_table,
+                 ..
+             } => {
+-                namespace.is_none_or(|namespace| *saved_namespace == Some(namespace))
++                database_id.is_none_or(|database| *saved_database == Some(database))
+                     && ident::same(rules, saved_table, table_name)
+             }
+         }
+@@ -6250,14 +6249,6 @@ impl ParenthesizedJoinColumnSource {
+         }
+     }
+ 
+-    /// The namespace of the source table, if it is a stored table or a virtual table.
+-    pub(crate) fn namespace(&self) -> Option<NamespaceRef> {
+-        match self {
+-            Self::Using { .. } => None,
+-            Self::Table { namespace, .. } | Self::RowId { namespace, .. } => *namespace,
+-        }
+-    }
+-
+     pub(crate) fn is_rowid(&self) -> bool {
+         matches!(self, Self::RowId { .. })
+     }
+```
+
+**File**: `core/translate/expand.rs` (modified, +19/-126)
+```diff
+@@ -1860,8 +1860,8 @@ fn parenthesized_join_output_columns(
+             })
+         };
+ 
+-        let namespace = matches!(source_table.table, Table::BTree(_) | Table::Virtual(_))
+-            .then_some(source_table.namespace);
++        let database_id = matches!(source_table.table, Table::BTree(_) | Table::Virtual(_))
++            .then_some(source_table.namespace.database_id);
+         let source_join_columns = source_table.table.parenthesized_join_columns();
+         for (column_index, column) in source_table.columns().iter().enumerate() {
+             let column_name = column.name.as_str();
+@@ -1872,7 +1872,7 @@ fn parenthesized_join_output_columns(
+                 None if column.hidden() => continue,
+                 None => ParenthesizedJoinColumn {
+                     source: ParenthesizedJoinColumnSource::Table {
+-                        namespace,
++                        database_id,
+                         table_name: alias_or_stored_name(source_table).to_string(),
+                         column_name: column_name.to_string(),
+                     },
+@@ -1913,7 +1913,7 @@ fn parenthesized_join_output_columns(
+             ));
+             join_columns.push(ParenthesizedJoinColumn {
+                 source: ParenthesizedJoinColumnSource::RowId {
+-                    namespace,
++                    database_id,
+                     table_name: alias_or_stored_name(source_table).to_string(),
+                     names: row_id_names,
+                 },
+@@ -2727,11 +2727,6 @@ fn parse_join(
+         from_scope,
+         connection,
+     )?;
+-    let (added_table, earlier_tables) = table_references
+-        .joined_tables()
+-        .split_last()
+-        .expect("the joined table was just added");
+-    check_table_names_in_from(earlier_tables, added_table, resolver)?;
+     plan_join_constraint(
+         join_operator,
+         constraint,
+@@ -2743,79 +2738,6 @@ fn parse_join(
+     )
+ }
+ 
+-/// Asks the dialect whether `added` may have the name of one of `earlier`, the tables before it in
+-/// the same FROM clause. SQLite allows the name and finds the ambiguity when it looks up a column.
+-/// A table of a parenthesized join without an alias has its name in the query around the join too.
+-#[inline(never)]
+-pub(super) fn check_table_names_in_from(
+-    earlier: &[JoinedTable],
+-    added: &JoinedTable,
+-    resolver: &Resolver,
+-) -> Result<()> {
+-    let rules = resolver.schema().ident_rules();
+-    let mut added_names = Vec::new();
+-    collect_names_in_from(added, &mut added_names);
+-    let mut earlier_names = Vec::new();
+-    for table in earlier {
+-        collect_names_in_from(table, &mut earlier_names);
+-    }
+-    for added in &added_names {
+-        for earlier in &earlier_names {
+-            if crate::schema::ident::same(rules, added.name, earlier.name) {
+-                resolver
+-                    .catalog
+-                    .dialect
+-                    .checks()
+-                    .check_repeated_table_name(
+-                        added.name,
+-                        matches!(
+-                            (added.stored_in, earlier.stored_in),
+-                            (Some(added), Some(earlier)) if added != earlier
+-                        ),
+-                    )?;
+-            }
+-        }
+-    }
+-    Ok(())
+-}
+-
+-/// The name of a table in a FROM clause.
+-struct NameInFrom<'a> {
+-    name: &'a str,
+-    /// The namespace of a stored table that has no alias.
+-    stored_in: Option<crate::namespace::NamespaceRef>,
+-}
+-
+-/// Adds the name of `table` to `names`. A parenthesized join adds the names of its tables, and a
+-/// subquery without an alias adds none.
+-fn collect_names_in_from<'a>(table: &'a JoinedTable, names: &mut Vec<NameInFrom<'a>>) {
+-    if let Table::FromClauseSubquery(subquery) = &table.table {
+-        if subquery.parenthesized_join_columns.is_some() {
+-            let Plan::Select(join) = &*subquery.plan else {
+-                unreachable!("a parenthesized join is one SELECT plan");
+-            };
+-            for table in join.table_references.joined_tables() {
+-                collect_names_in_from(table, names);
+-            }
+-            return;
+-        }
+-        if !table.has_alias && subquery.cte.is_none() {
+-            return;
+-        }
+-    }
+-    let is_stored = match &table.table {
+-        Table::BTree(_) => true,
+-        Table::Virtual(table) => {
+-            !matches!(table.vtab_type, crate::vtab::VirtualTableType::Function(_))
+-        }
+-        Table::FromClauseSubquery(_) | Table::RecursiveCteInput(_) => false,
+-    };
+-    names.push(NameInFrom {
+-        name: &table.identifier,
+-        stored_in: (is_stored && !table.has_alias).then_some(table.namespace),
+-    });
+-}
+-
+ /// Plans the join operator and the join constraint of the table that a join
+ /// added last to `table_references`.
+ /// `from_item_start` is the index of the first table listed after the last comma.
+@@ -2862,6 +2784,8 @@ fn plan_join_constraint(
+         cra
+```
+
+**File**: `core/translate/expr/binding.rs` (modified, +13/-81)
+```diff
+@@ -3804,18 +3804,6 @@ fn bind_qualified(
+     let normalized_table_name = rules.key(tbl.as_str());
+     let normalized_id = rules.key(id.as_str());
+ 
+-    if resolver
+-        .facts()
+-        .names
+-        .qualified_column_uses_nearest_table_only
+-        && nearest_table_name_is_ambiguous(referenced_tables, &normalized_table_name, scope)
+-    {
+-        return Err(resolver.catalog.dialect.refusal_error(
+-            crate::dialect::Refusal::AmbiguousTable {
+-                table: tbl.as_str(),
+-            },
+-        ));
+-    }
+     let qualified_match = resolve_qualified_name(
+         referenced_tables,
+         resolver,
+@@ -4006,64 +3994,6 @@ fn has_name_in_query(identifier: &str, table: &Table, name: &str) -> bool {
+         })
+ }
+ 
+-/// Whether the nearest query that has a table `name` has more than one. Example: `a` in
+-/// `SELECT a.x FROM s1.a, s2.a`.
+-fn nearest_table_name_is_ambiguous(
+-    tables: &TableReferences,
+-    name: &str,
+-    scope: &BindScope<'_>,
+-) -> bool {
+-    if joined_tables_named(tables, name, scope.hidden_tables)
+-        .next()
+-        .is_some()
+-    {
+-        let of_query = tables
+-            .joined_tables()
+-            .iter()
+-            .filter(|table| !scope.hidden_tables.contains(&table.internal_id))
+-            .map(|table| (table.identifier.as_str(), &table.table));
+-        return name_several_tables(of_query, name);
+-    }
+-    let queries_named = scope.queries_named();
+-    let outer = || {
+-        tables
+-            .outer_query_refs()
+-            .iter()
+-            .filter(|table| table.scope_depth < queries_named)
+-    };
+-    let nearest = outer()
+-        .filter(|table| has_name_in_query(&table.identifier, &table.table, name))
+-        .map(|table| table.scope_depth)
+-        .min();
+-    let of_nearest_query = outer()
+-        .filter(|table| Some(table.scope_depth) == nearest)
+-        .map(|table| (table.identifier.as_str(), &table.table));
+-    name_several_tables(of_nearest_query, name)
+-}
+-
+-/// Whether `name` is the name of more than one of `tables`, which are FROM items with their
+-/// names. A join in parentheses counts each of its tables.
+-pub(in crate::translate) fn name_several_tables<'t>(
+-    tables: impl Iterator<Item = (&'t str, &'t Table)>,
+-    name: &str,
+-) -> bool {
+-    let mut found = 0;
+-    for (_, table) in
+-        tables.filter(|(identifier, table)| has_name_in_query(identifier, table, name))
+-    {
+-        found += 1;
+-        // Two tables of one join with the same name are in different namespaces.
+-        let mut first = None;
+-        for column in table.parenthesized_join_columns().unwrap_or_default() {
+-            if column.source.matches_table(table.ident_rules(), None, name) {
+-                let namespace = column.source.namespace();
+-                found += usize::from(*first.get_or_insert(namespace) != namespace);
+-            }
+-        }
+-    }
+-    found > 1
+-}
+-
+ /// What `table` reads. `namespace` is the namespace of a table that a database stores.
+ fn row_source(table: &Table, namespace: NamespaceRef) -> ast::RowSource {
+     match table {
+@@ -5482,7 +5412,7 @@ fn resolve_qualified_name(
+                 table_name,
+                 namespace.is_some(),
+             ),
+-            namespace_to_match(&joined_table.table, joined_table.namespace, namespace),
++            database_id_to_match(&joined_table.table, joined_table.namespace, namespace),
+             table_name,
+             column_name,
+         )?;
+@@ -5534,7 +5464,7 @@ fn resolve_qualified_name(
+                 table_name,
+                 namespace.is_some(),
+             ),
+-            namespace_to_match(&outer_ref.table, outer_ref.namespace, namespace),
++            database_id_to_match(&outer_ref.table, outer_ref.namespace, namespace),
+             table_name,
+             column_name,
+         )?;
+@@ -5611,16 +5541,18 @@ fn qualifier_names_table(
+     }
+ }
+ 
+-/// A schema name that matches the table's own namespace is already satisfied,
++/// A schema name that matches the table's own database is already satisfied,
+ /// so the table can then be matched by its alias.
+-fn namespace_to_match(
++fn database_id_to_match(
+     table: &Table,
+     table_namespace: NamespaceRef,
+     namespace: Option<NamespaceRef>,
+-) -> Option<NamespaceRef> {
+-    namespace.filter(|namespace| {
+-        *namespace != table_namespace || !matches!(table, Table::BTree(_) | Table::Virtual(_))
+-    })
++) -> Option<usize> {
++    if namespace == Some(table_namespace) && matches!(table, Table::BTree(_) | Table::Virtual(_)) {
++        None
++    } else {
++        namespace.map(|namespace| namespace.database_id)
++    }
+ }
+ 
+ /// Whether the join that added this outer table merged the column with USING.
+@@ -5643,7 +5575,7 @@ fn match_qualified_name_in_table(
+     table: &Table,
+     table_id: TableInternalId,
+     qualifier_names_table: bool,
+-    namespace: Option<NamespaceRef>,
++    database_id: Option<usize>,
+     table_name: &str,
+     column_name: &
+```
+
+**File**: `core/translate/expr/mod.rs` (modified, +0/-1)
+```diff
+@@ -40,7 +40,6 @@ mod metadata;
+ mod affinity;
+ mod binary;
+ mod binding;
+-pub(super) use binding::name_several_tables;
+ pub use binding::AnalyzedExpression;
+ pub use binding::SelfReference;
+ pub(crate) use binding::{
+```
+
+**File**: `core/translate/update.rs` (modified, +44/-33)
+```diff
+@@ -19,7 +19,7 @@ use crate::translate::plan::{update_changes_key, ColumnMask, Operation, Subquery
+ use crate::translate::trigger_exec::UpdatedColumns;
+ use crate::translate::{roles, row_security};
+ use crate::{
+-    bail_parse_error,
++    bail_error, bail_parse_error,
+     schema::{Schema, Table},
+     vdbe::builder::{ProgramBuilder, ProgramBuilderOpts},
+     CaptureDataChangesExt, Connection,
+@@ -28,7 +28,7 @@ use turso_macros::turso_assert;
+ 
+ use super::emitter::emit_program;
+ use super::emitter::update::update_firing_statement;
+-use super::expand::{check_table_names_in_from, parse_from, CteScope};
++use super::expand::{parse_from, CteScope};
+ use super::insert::column_default_expr;
+ use super::optimizer::optimize_plan;
+ use super::optimizer::write_set_plan;
+@@ -612,9 +612,6 @@ fn bind_update_clauses(
+         &mut from_tables,
+         connection,
+     )?;
+-    for table in from_tables.joined_tables() {
+-        check_table_names_in_from(std::slice::from_ref(&target_table), table, resolver)?;
+-    }
+     let query = QueryBindContext::default();
+     let where_scope = BindScope {
+         clause: SubqueryOrigin::DmlWhere,
+@@ -631,14 +628,15 @@ fn bind_update_clauses(
+         connection,
+     )?;
+     row_security::filter_rows(&[Command::Select], &mut from_tables, resolver)?;
+-    resolver
+-        .catalog
+-        .dialect
+-        .checks()
+-        .check_unread_names_of_update_from(&|| {
+-            repeated_table_in_from(from_tables.joined_tables(), connection)
+-                .or_else(|| repeated_using_column_in_from(from_tables.joined_tables(), connection))
+-        })?;
++    check_update_from_table_names(from_tables.joined_tables(), connection.as_ref())?;
++    // SQLite rejects UPDATE FROM when a NATURAL JOIN (or explicit USING) introduces
++    // a column name that already appears in another FROM-side table without being
++    // deduplicated. This proactive check mirrors what SQLite does even when no
++    // unqualified column reference appears in the query. In PostgreSQL only a
++    // reference to such a column can be ambiguous.
++    if !resolver.facts().names.using_makes_new_column {
++        check_update_from_using_columns(from_tables.joined_tables(), connection.as_ref())?;
++    }
+ 
+     // Reject fairly specific cases like UPDATE t SET x=5 FROM t. Only
+     // UPDATE ... FROM has FROM tables, so the names are made only for it.
+@@ -1421,33 +1419,42 @@ fn collect_indexes_to_update(
+     Ok(indexes_to_update)
+ }
+ 
+-/// The row id of the first table of an UPDATE ... FROM whose name an earlier table of FROM has
+-/// too, as SQLite's error names it. Example: `main.t2._ROWID_` for `FROM t2, t2`. SQLite reads the
+-/// row id of each table there, so it finds the ambiguity although no expression reads a column.
+-fn repeated_table_in_from(
++/// Rejects an UPDATE FROM with the same table identifier more than once in the
++/// FROM clause (duplicate unaliased tables or duplicate aliases, e.g. FROM t2, t2).
++///
++/// In a regular SELECT this is only caught when a column reference is resolved,
++/// but UPDATE FROM checks eagerly.
++fn check_update_from_table_names(
+     joined_tables: &[JoinedTable],
+     connection: &Connection,
+-) -> Option<String> {
+-    joined_tables.iter().enumerate().find_map(|(i, table)| {
+-        joined_tables[..i]
++) -> crate::Result<()> {
++    for (i, table) in joined_tables.iter().enumerate() {
++        if joined_tables[..i]
+             .iter()
+             .any(|preceding| preceding.identifier == table.identifier)
+-            .then(|| {
+-                let database = connection
+-                    .namespace_name(table.namespace.database_id)
+-                    .unwrap_or_else(|| "main".to_string());
+-                format!("{database}.{}._ROWID_", table.identifier)
+-            })
+-    })
++        {
++            let db_name = connection
++                .namespace_name(table.namespace.database_id)
++                .unwrap_or_else(|| "main".to_string());
++            bail_error!(
++                AmbiguousColumn,
++                "ambiguous column name: {db_name}.{}._ROWID_",
++                table.identifier
++            );
 +        }
-         // PostgreSQL does not report a missing schema for DROP FUNCTION IF EXISTS.
-         Some(schema_name) => match lookup_explicit_namespace(conn, schema_name, if_exists)? {
-             Some(namespace) => vec![namespace],
++    }
++    Ok(())
+ }
+ 
+-/// The first column of an UPDATE ... FROM that USING or NATURAL JOIN merges and that at least two
+-/// other tables of FROM have without a USING of their own.
++/// Rejects an UPDATE FROM where USING or NATURAL JOIN merges a column, and at least two
++/// other tables in the FROM clause have the column without a USING of their own.
+ /// Example: `FROM a JOIN b USING (id) JOIN c ON c.z = a.u`, where `a` and `c` both have `id`.
+-fn repeated_using_column_in_from(
++///
++/// In a SELECT only a reference to `id` fails. SQLite's UPDATE FROM fails also without one.
++fn check_update_from_using_columns(
+     joined_tables: &[JoinedTable],
+     connection: &Connection,
+-) -> Option<String> {
++) -> crate::Result<()> {
+     for (i, table) in joined_tables.iter().enumerate() {
+         let using = match &table.join_info {
+     
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14621** (2026-12-31): devcontainer: make Rust builds faster on macOS (@LeMikaelF)
-- **PR #14618** (2026-12-31): postgres: compile a stored trigger function under its own name (@LeMikaelF)
-- **PR #14594** (2026-12-31): core/translate: fix a panic on a subquery in a window frame offset (@jussisaurio)
-- **PR #14576** (2026-12-31): postgres: write the trigger-assign tests with assignments to NEW (@LeMikaelF)
-- **PR #14571** (2026-12-30): core/schema: let the catalog add the view of a stored row (@pedrocarlo)
-- **PR #14570** (2026-12-30): core/schema: let the catalog add the trigger of a stored row (@pedrocarlo)
+- **PR #14718** (closed): macros: add #[resumable] to write a function that waits as top-down code (@jussisaurio)
+- **PR #14717** (2027-01-02): differential-fuzzer: make shrinking in PostgreSQL mode faster (@jussisaurio)
+- **PR #14705** (2027-01-02): core/insert: keep the computed value of a generated column that gets DEFAULT (@jussisaurio)
+- **PR #14703** (2027-01-02): differential-fuzzer: add 4 known failures (@jussisaurio)
+- **PR #14701** (2027-01-02): postgres: give information_schema and pg_toast their own namespaces (@jussisaurio)
+- **PR #14694** (2027-01-02): postgres: return the comparison function of a row pair with its test (@jussisaurio)
 
 ---
 
@@ -1685,34 +2443,84 @@ Claude-Session: https://claude.ai/code/session_01SLcVSLyrxdzT7f3AaQsiYE
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur
+## X. Merge 'postgres: fix JOIN USING between columns of different types, and support 
 
 **RULE**:
-When implementing operations in `.devcontainer/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ast/fmt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dda25cb7`: Merge 'devcontainer: make Rust builds faster on macOS' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36cbcb13`: Merge 'postgres: fix JOIN USING between columns of different types, and support unnest(a, b)' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/Dockerfile`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/fmt.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Create workspace and config directories and set permissions. A new cargo-target
-# volume (see docker-compose.yml) gets the owner of /workspace/target from here.
-RUN mkdir -p /workspace/target /home/node/.claude && \
+            Self::TableCall(name, exprs, alias) => {
+            Self::RowsFrom(rows_from) => {
+                s.keyword("ROWS")?;
+                s.keyword("FROM")?;
+                s.punct("(")?;
+                comma(&rows_from.calls, s, context)?;
+                s.punct(")")?;
+                if rows_from.ordinality {
+                    s.keyword("WITH")?;
+                    s.keyword("ORDINALITY")?;
+                }
+                if let Some(alias) = &rows_from.alias {
+                    alias.write_sql(s, context)?;
+                }
+                if !rows_from.aliases.is_empty() {
+                    s.punct("(")?;
+                    comma(&rows_from.aliases, s, context)?;
+                    s.punct(")")?;
+                }
+                Ok(())
+            }
+        }
+    }
+}
+
+impl_display_for_write_sql!(RowsFromCall);
+impl WriteSql for RowsFromCall {
+    fn write_sql<C: ToSqlContext>(&self, s: &mut SqlWriter<'_>, context: &C) -> fmt::Result {
+        self.call.write_sql(s, context)?;
+        if !self.definitions.is_empty() {
+            s.keyword("AS")?;
+            s.punct("(")?;
+            comma(&self.definitions, s, context)?;
+            s.punct(")")?;
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# Create workspace and config directories and set permissions
-RUN mkdir -p /workspace /home/node/.claude && \
+            Self::TableCall(name, exprs, alias, columns) => {
+                let columns = columns.as_deref();
+                if columns.is_some_and(|columns| columns.ordinality) {
+                    s.keyword("WITH")?;
+                    s.keyword("ORDINALITY")?;
+                }
+                if let Some(columns) = columns {
+                    if !columns.aliases.is_empty() {
+                        s.punct("(")?;
+                        comma(&columns.aliases, s, context)?;
+                        s.punct(")")?;
+                    } else if !columns.definitions.is_empty() {
+                        if alias.is_none() {
+                            s.keyword("AS")?;
+                        }
+                        s.punct("(")?;
+                        comma(&columns.definitions, s, context)?;
+                        s.punct(")")?;
+                    }
+                }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dda25cb7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36cbcb13` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

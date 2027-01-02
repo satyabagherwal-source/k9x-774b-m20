@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T19:32:15.051Z",
+  "last_updated": "2027-01-02T19:47:59.109Z",
   "total_records": 5261,
   "domains": {
     "A": {
@@ -11470,10 +11470,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "bc49f1cd56945a153b7756beed955d3cf74fe4227fd87419aded7755372cc03f",
-      "created_at": "2027-01-01T16:15:06.272Z"
+      "content_hash": "784cacda61518d53409f1a17a3523a15763f7a1d2394ed0ab045d62ae07a54f8",
+      "created_at": "2027-01-02T19:47:47.907Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -19024,8 +19024,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "62c461aae0a8db7d8ec1a796d04edb55ec9ffa23354cc06e365943c996b749eb",
-      "created_at": "2027-01-02T18:32:22.099Z"
+      "content_hash": "3a8b72e15ef202a4323dbf040c086cc6db21d3cbf1ba871727ca61a9ac549835",
+      "created_at": "2027-01-02T19:47:48.942Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19084,8 +19084,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "fd42c774f6f77cd6dc6001ea4196e01733ed49c7651b69ec0b7c72da2bb238e5",
-      "created_at": "2027-01-02T18:32:31.761Z"
+      "content_hash": "01c58bfe71e2ff7604394aed57211c474d4868dd5286d8504107c04885de1d69",
+      "created_at": "2027-01-02T19:47:59.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -26933,8 +26933,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "9595b4d8c7032838b0d11bdf2e671957119aa313541b655c1702ba64b6fb8f13",
-      "created_at": "2026-12-29T07:45:02.037Z"
+      "content_hash": "736f9512da8284d2cc14daefbcba93b6e089338df4cca04eb34bd52261724d44",
+      "created_at": "2027-01-02T19:47:55.455Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -31938,8 +31938,8 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-research-knowledge-intelligence-convaiinnovations-laya.md",
       "repository": "convaiinnovations/laya",
-      "content_hash": "974c057a789a13469b6f18e86c60c60b1ba595274860eaf737318d21ec415d73",
-      "created_at": "2026-12-26T07:36:23.928Z"
+      "content_hash": "7b58ce3e77d86a3786f34825a574297e1b371787d41d4719e72e89e028487d64",
+      "created_at": "2027-01-02T19:47:29.453Z"
     },
     "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants",
@@ -31965,8 +31965,8 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-learnings-research-knowledge-intelligence-hf-convaiinn.md",
       "repository": "hf-convaiinnovations-laya-learnings",
-      "content_hash": "d484114d157c57fb0f3fbe27c94c75ac46d670a2cc204d70c9bd1bd9a62394c2",
-      "created_at": "2026-12-26T07:36:35.597Z"
+      "content_hash": "4395c45d687263cc22b6e07cd24c258911d588cd0f6645cdf542dc225593de2b",
+      "created_at": "2027-01-02T19:47:53.693Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants",

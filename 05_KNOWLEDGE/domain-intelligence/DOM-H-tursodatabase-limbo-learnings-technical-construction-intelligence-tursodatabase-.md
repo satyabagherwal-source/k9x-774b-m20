@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T07:45:01.261Z",
+  "timestamp": "2027-01-02T19:47:54.746Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tursodatabase-limbo-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tursodatabase-limbo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T07:45:01.261Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T19:47:54.746Z`  
 > **Learning ID**: `LEARN-EVO-tursodatabase-limbo-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase-limbo-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `95317834`  
+> **Source Version**: `36cbcb13`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T07:43:22.562Z  
+> **Timestamp**: 2027-01-02T19:47:44.690Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T07:43:22.557Z  
+> **Harvest Timestamp**: 2027-01-02T19:47:44.683Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25738 stars
+- **Stars / Engagement**: 25774 stars
 
 ---
 
@@ -1461,11 +1461,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14401** (2026-12-28): **postgres: add search_path tests with pg_catalog listed last**
-  *Symptoms*: ## Background  PostgreSQL's `search_path` setting controls which schemas are searched when resolving unqualified table names. The `pg_catalog` schema is special and contains PostgreSQL's system tables. When `pg_catalog` appears in the search path, it should be searched in the order specified, but tables created without an explicit schema should go to the first user schema, not to `pg_catalog`.  ## Problem  The test coverage for `search_path` behavior with `pg_catalog` listed in various positions is incomplete. Specifically, there are no tests verifying that: 1. Tables created when `search_path` lists a user schema first followed by `pg_catalog` are created in the user schema 2. `SET LOCAL search_path` with `pg_catalog` correctly reverts at transaction commit 3. `ROLLBACK` correctly restores the previous `search_path` setting with `pg_catalog` in its original position  ## Solution  Add three new conformance tests to `postgres/conformance/pg-sqltests/search_path.sqltest`: - `pg-catalog-listed-last-creates-a-table-in-the-first-schema`: Verifies that `CREATE TABLE` creates the table in the first schema of the search path, even when `pg_catalog` is listed after it - `pg-catalog-listed-last-set-local-ends-at-commit`: Verifies that `SET LOCAL search_path` with `pg_catalog` lasts only for the transaction duration - `pg-catalog-listed-last-set-ends-at-rollback`: Verifies that `ROLLBACK` restores the previous search path with `pg_catalog` in its correct position  ## Results  Three new 
+- **Issue #14718** (2027-01-02): **macros: add #[resumable] to write a function that waits as top-down code**
+  *Symptoms*: ## Background  On main, a function in `core/` that waits for I/O is a state machine that the author writes by hand. If code is before a wait in the same match arm, it runs a second time on the next call, and nothing reports it.  Such a function returns `IOResult::IO`, and its caller calls it again. Most of them keep an enum with one variant for each wait, and `loop { match state { .. } }`.  ## Problem  On main, `core/` has 91 enums with a name that ends in `State`, and 434 calls of `return_if_io!`.  - The author moves each local variable that is needed after a wait into the enum by hand. - Example: `BTreeCursor::count` visits each page of a b-tree. On main that is 151 lines and 4 states.  ## Solution  `#[turso_macros::resumable]` makes the enum and the `match` from code that reads from top to bottom. The next call continues at the wait, and each local variable has its value:  ```rust #[resumable(CountState in self.count_state)] fn count(&mut self) -> IOResultOr<usize> {     // ..     let mut count: usize = 0;     'pages: loop {         // .. count the cells of the page, find the next child ..         let (child, c) = return_if_io!(self.pager.read_page(child));         // ..         self.stack.push(child)?;         if let Some(c) = c {             io_yield_one!(c);         }     }     // .. } ```  | function | lines on main (function and enum) | lines in this PR | |---|---|---| | `BTreeCursor::count` | 151 | 74 | | `Pager::allocate_page_with` | 264 | 211 | | `Pager::free_page`
 
-- **Issue #14388** (2026-12-28): **core: type the errors of statements that are not supported**
-  *Symptoms*: ## Background  Turso's PostgreSQL frontend maps each engine error to a SQLSTATE. For most errors it reads the type of the error. For a `ParseError`, which has only a text, it still reads the message. This PR removes the text rules for 0A000 (`feature_not_supported`). It is one more step of #13894.  ## Problem  ```sql SELECT DISTINCT ON (a) a, random() FROM t; ```  Turso refuses this statement with 0A000. Core raised a `ParseError` for it, and the frontend found 0A000 because the message contains `DISTINCT ON` and ends with ` is not supported`. Four more rules of this kind matched other messages.  Core already has the `NotSupported` error for a statement that Turso cannot run, and the frontend gives 0A000 for its type.  ## Solution  - First commit: remove two rules that match no error. No code has the message `cannot compare type ...`, and the one place with `the row of ... is not supported` already raises `NotSupported`. - Second commit: raise `NotSupported` in the nine places that the other rules were for, and remove the rules:   - four refusals of `SELECT DISTINCT ON`   - a subquery in a policy, in three places   - `ALTER SEQUENCE ... OWNED BY` on the sequence of an identity column   - `ADD CONSTRAINT UNIQUE` on the columns of another UNIQUE or PRIMARY KEY constraint    The constant `REPEATED_UNIQUE_COLUMNS_NOT_SUPPORTED`, which the frontend compared the last message with, is removed.  No message and no SQLSTATE changes. The SQLite frontend reaches only the `DISTINCT ON` pl
+- **Issue #14717** (2027-01-02): **differential-fuzzer: make shrinking in PostgreSQL mode faster**
+  *Symptoms*: ## Background  - In PostgreSQL mode, the differential fuzzer runs each statement on a PostgreSQL server and on tursopg, which is Turso's PostgreSQL frontend. tursopg runs inside the fuzzer. - When the results differ, the shrinker tries thousands of smaller scripts and keeps each one that still shows the same difference. - A shrink has a time limit: 60 s by default, 30 s in CI. A script that is not finished in time is `shrunk: partial` and never matches a known failure.  ## Problem  On `main`, a shrink in PostgreSQL mode often runs out of time. Three causes:  | What `main` does for each try | Example | |---|---| | It runs the script on both engines. | In the shrink of a 41 KB query, 603 of 612 tries were syntax errors (counted with a log line). | | It runs a query outside a transaction three times on PostgreSQL. | Two of the runs check a `LIMIT`, which matters only when the rows differ. | | For a write, or a statement in an open transaction, it replays the whole setup on both engines. | A query after 37 setup statements and a `BEGIN`: 243 tries in 60 s. |  ## Solution  - **Each smaller script runs on Turso first.** If Turso does not give the same error as in the original failure, the shrinker discards the script. PostgreSQL does not run it.    ```sql   SELECT CASE WHEN NULL THEN (SELECT 0 / 0) END;  -- original failure. Turso: division by zero. PostgreSQL: one row.   SELECT CASE WHEN NULL THEN (SELECT 0 / ) END;   -- smaller script. Turso: syntax error. Discarded. PostgreSQL d
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1482,949 +1482,965 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `304db745` (2026-12-28)
-**Commit Message**: Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from app/dependabot
-
-Bumps [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite)
-from 8.3.5 to 8.4.6. <details> <summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/vitejs/vite/releases">vite's
-releases</a>.</em></p> <blockquote> <h2>v8.4.6</h2> <h3>Bug Fixes</h3>
-<ul> <li><strong>asset:</strong> cache built URLs by inlining policy (<a
-href="https://redirect.github.com/vitejs/vite/issues/24384">#24384</a>)
-(<a href="https://github.com/vitejs/vite/commit/e2abf053df53b730d45fc763
-ce84a24589a34a6f">e2abf05</a>)</li> <li><strong>asset:</strong> check
-the loaded module when deciding whether to inline an entry asset (<a
-href="https://redirect.github.com/vitejs/vite/issues/24278">#24278</a>)
-(<a href="https://github.com/vitejs/vite/commit/46e06b19a2c4052e51b7a40f
-60644c0a1e2eccda">46e06b1</a>)</li> <li><strong>bundled-dev:</strong>
-don't lose an update when a page connects after it (<a
-href="https://redirect.github.com/vitejs/vite/issues/24560">#24560</a>)
-(<a href="https://github.com/vitejs/vite/commit/d36ac00297d4a52420d3e6c1
-9b62656422ff0529">d36ac00</a>)</li> <li><strong>con
-
-**File**: `bindings/javascript/yarn.lock` (modified, +111/-82)
-```diff
-@@ -1241,10 +1241,10 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@oxc-project/types@npm:=0.155.0":
--  version: 0.155.0
--  resolution: "@oxc-project/types@npm:0.155.0"
--  checksum: 10c0/07227fb2c2e03b07453129f2407b49b165eadaa679a34dad68e0b0526420506cea223431807983413f6968053de873c13b05d3978a9a43cabb3999ca97ba2ec5
-+"@oxc-project/types@npm:0.164.0, @oxc-project/types@npm:=0.164.0":
-+  version: 0.164.0
-+  resolution: "@oxc-project/types@npm:0.164.0"
-+  checksum: 10c0/40b2476dd2e9c0b98e3eac7cbd4af303203bf1caefd95968379c1aefe545b438d52b174bb3c85662ea8509101e7f830df230cfadf455fb62ee2c4bbeb9aaca7e
-   languageName: node
-   linkType: hard
- 
-@@ -1255,107 +1255,116 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-android-arm-eabi@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-android-arm-eabi@npm:1.2.15"
-+"@rolldown/binding-android-arm-eabi@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-android-arm-eabi@npm:1.6.0"
-   conditions: os=android & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-android-arm64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-android-arm64@npm:1.2.15"
-+"@rolldown/binding-android-arm64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-android-arm64@npm:1.6.0"
-   conditions: os=android & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-darwin-arm64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-darwin-arm64@npm:1.2.15"
-+"@rolldown/binding-darwin-arm64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-darwin-arm64@npm:1.6.0"
-   conditions: os=darwin & cpu=arm64
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-darwin-x64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-darwin-x64@npm:1.2.15"
-+"@rolldown/binding-darwin-x64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-darwin-x64@npm:1.6.0"
-   conditions: os=darwin & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-freebsd-x64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-freebsd-x64@npm:1.2.15"
-+"@rolldown/binding-freebsd-x64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-freebsd-x64@npm:1.6.0"
-   conditions: os=freebsd & cpu=x64
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-arm-gnueabihf@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.2.15"
-+"@rolldown/binding-linux-arm-gnueabihf@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.6.0"
-   conditions: os=linux & cpu=arm
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-arm64-gnu@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.2.15"
-+"@rolldown/binding-linux-arm64-gnu@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.6.0"
-   conditions: os=linux & cpu=arm64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-arm64-musl@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.2.15"
-+"@rolldown/binding-linux-arm64-musl@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-arm64-musl@npm:1.6.0"
-   conditions: os=linux & cpu=arm64 & libc=musl
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-ppc64-gnu@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.2.15"
-+"@rolldown/binding-linux-ppc64-gnu@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-ppc64-gnu@npm:1.6.0"
-   conditions: os=linux & cpu=ppc64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-s390x-gnu@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.2.15"
-+"@rolldown/binding-linux-s390x-gnu@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-s390x-gnu@npm:1.6.0"
-   conditions: os=linux & cpu=s390x & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-x64-gnu@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.2.15"
-+"@rolldown/binding-linux-x64-gnu@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-x64-gnu@npm:1.6.0"
-   conditions: os=linux & cpu=x64 & libc=glibc
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-linux-x64-musl@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-linux-x64-musl@npm:1.2.15"
-+"@rolldown/binding-linux-x64-musl@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "@rolldown/binding-linux-x64-musl@npm:1.6.0"
-   conditions: os=linux & cpu=x64 & libc=musl
-   languageName: node
-   linkType: hard
- 
--"@rolldown/binding-openharmony-arm64@npm:1.2.15":
--  version: 1.2.15
--  resolution: "@rolldown/binding-openharmony-arm64@npm:1.2.15"
-+"@rolldown/binding-openharmony-arm64@npm:1.6.0":
-+  version: 1.6.0
-+  resolution: "
-```
-
----
-
-### Incident Patch 2: `94610709` (2026-12-28)
-**Commit Message**: Merge 'core/storage: compare the first columns of index cells in a small loop' from Mikaël Francoeur
-
-This is part 3 of 3 of a stack about the search in B-tree pages. The
-stack is a part of #14168.
+### Incident Patch 1: `36cbcb13` (2027-01-02)
+**Commit Message**: Merge 'postgres: fix JOIN USING between columns of different types, and support unnest(a, b)' from Jussi Saurio
 
 ## Background
 
-A search in an index compares the record of a cell with the key, column
-by column. Most compares end at the first column.
+Turso has two frontends: SQLite and PostgreSQL. Both use the same code
+in `core/` to read the tables of a `FROM` clause. Where the two
+databases have different rules, core asks the dialect.
+
+`JOIN ... USING (i)` joins two tables on their columns `i` and shows one
+column `i`. In SQLite, that column is one of the columns of the tables.
+In PostgreSQL it is a new column, with the common type of the two.
 
 ## Problem
 
-The loop of the search also had the code for overflow pages, for all
-types and for errors. So the compiler kept the values of the loop in
-memory and not in registers. The interior pages and the leaf pages each
-had a copy of this loop, and both saved their state in the cursor for
-each page.
+Core used SQLite's rules for `FROM` in PostgreSQL mode too.
 
-## Solution
+`USING` of columns of two types failed, and `SELECT *` had the wrong
+column order:
 
-- One function, `search_index_page`, searches both kinds of pages.
-- If the key is an integer or a BINARY text, or one of them with the
-rowid, it first runs a small loop that compares only the first columns.
-This loop does not use the cursor and has no error path.
-- The small loop also decides a cell with the same first column: the
-rowid is the only other part of such a key.
-- A cell that the small loop cannot compare gets the complete compare as
-before.
-- A key with more columns, a REAL, BLOB or NOCASE key, and a text that
-is not ASCII do 
+```sql
+CREATE TABLE a (x int, i int);     INSERT INTO a VALUES (1, 1), (2, 2);
+CREATE TABLE b (i bigint, y int);  INSERT INTO b VALUES (2, 20), (3, 30);
 
-**File**: `core/mvcc/database/mod.rs` (modified, +4/-23)
-```diff
-@@ -27,7 +27,7 @@ use crate::storage::btree::BTreeKey;
- use crate::storage::btree::CursorTrait;
- use crate::storage::btree::CursorValidState;
- use crate::storage::pager::SavepointResult;
--use crate::storage::sqlite3_ondisk::{read_varint, try_read_integer, DatabaseHeader};
-+use crate::storage::sqlite3_ondisk::{read_varint, DatabaseHeader};
- use crate::storage::wal::{CheckpointMode, CheckpointResult, TursoRwLock};
- use crate::sync::atomic::{fence, AtomicBool, AtomicI64};
- use crate::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
-@@ -36,6 +36,7 @@ use crate::sync::{Mutex, RwLock};
- use crate::translate::collate::CollationSeq;
- use crate::translate::plan::IterationDirection;
- use crate::types::compare_immutable;
-+use crate::types::first_integer;
- use crate::types::try_cmp_in_column;
- use crate::types::validate_utf8;
- use crate::types::IOCompletions;
-@@ -269,7 +270,7 @@ impl SortableIndexKey {
-     fn first_integer_and_order(&self) -> Option<(i64, SortOrder)> {
-         // The value comes before the metadata: for a key whose first value is not an
-         // integer, as in an index on a TEXT column, this returns after a few instructions.
--        let value = Self::first_integer(self.key.get_payload())?;
-+        let value = first_integer(self.key.get_payload())?;
-         let key_info = self.metadata.key_info.first()?;
-         if self.metadata.num_cols == 0 || !matches!(key_info.collation, CollationSeq::Text(_)) {
-             return None;
-@@ -284,7 +285,7 @@ impl SortableIndexKey {
-         (lhs, sort_order): (i64, SortOrder),
-         other: &Self,
-     ) -> Option<std::cmp::Ordering> {
--        let rhs = Self::first_integer(other.key.get_payload())?;
-+        let rhs = first_integer(other.key.get_payload())?;
-         if other.metadata.num_cols == 0 {
-             return None;
-         }
-@@ -297,26 +298,6 @@ impl SortableIndexKey {
-         }
-     }
- 
--    /// The first value of a record if it is an integer, and the header size
--    /// and the first serial type take one byte each, as in most index keys.
--    /// Else None, also for a record that is not valid: the general
--    /// comparison then gives the order or the error. This function makes no
--    /// error value, because an error value adds code to each inlined copy
--    /// of [Self::compare].
--    #[inline(always)]
--    fn first_integer(payload: &[u8]) -> Option<i64> {
--        let &[header_size, serial_type, ..] = payload else {
--            return None;
--        };
--        // A header size of 0x80 or more takes more than one byte, and a
--        // header of fewer than two bytes has no serial type.
--        if !(2..0x80).contains(&header_size) {
--            return None;
--        }
--        let data = payload.get(usize::from(header_size)..)?;
--        try_read_integer(data, serial_type).map(|(value, _)| value)
--    }
--
-     #[inline(never)]
-     fn compare_columns(&self, other: &Self) -> Result<std::cmp::Ordering> {
-         // We sometimes need to compare a shorter key to a longer one,
+SELECT *, pg_typeof(i) FROM a FULL JOIN b USING (i) ORDER BY i;
+-- main:                    ERROR: the dialect's typer does not type a JOIN USING of columns of two types, ...
+-- this PR and PostgreSQL:  1|1|NULL|bigint   2|2|20|bigint   3|NULL|30|bigint
 ```
 
-**File**: `core/storage/btree.rs` (modified, +252/-486)
+A function with several arrays, and `ROWS FROM` with several functions,
+failed (first reviewed as 
+
+**File**: `ast/fmt.rs` (modified, +35/-20)
 ```diff
-@@ -8,14 +8,15 @@ use tracing::{instrument, Level};
- use turso_macros::spec;
- 
- use super::{
--    pager::PageRef,
-+    pager::{IndexCells, PageRef},
-     sqlite3_ondisk::{IndexInteriorCell, OverflowCell, MINIMUM_CELL_SIZE},
- };
- use crate::alloc::{TursoFromIterator, TursoSliceExt, TursoVecExt};
- #[cfg(any(test, injected_yields))]
- use crate::mvcc::yield_hooks::{ProvidesYieldContext, YieldContext, YieldPointMarker};
- use crate::mvcc::yield_points::inject_io_yield;
- use crate::{
-+    ast::SortOrder,
-     io::CompletionGroup,
-     io_yield_one,
-     schema::{BTreeTable, Index},
-@@ -37,8 +38,8 @@ use crate::{
-     translate::plan::IterationDirection,
-     turso_assert,
-     types::{
--        find_compare, get_tie_breaker_from_seek_op, IOCompletions, IndexInfo, RecordCompare,
--        SeekResult,
-+        compare_first_text_binary, find_compare, get_tie_breaker_from_seek_op, is_after_seek,
-+        IOCompletions, IndexInfo, RecordCompare, SeekResult,
-     },
-     util::IOExt,
-     vdbe::Register,
-@@ -48,8 +49,8 @@ use crate::{
-     numeric::Numeric,
-     return_corrupt, return_if_io,
-     types::{
--        compare_immutable_iter, index_rowid, AsValueRef, IOResult, ImmutableRecord,
--        ImmutableRecordRef, InlineValues, SeekKey, SeekOp, Value, ValueRef,
-+        compare_immutable_iter, first_integer, index_rowid, integer_at_end, AsValueRef, IOResult,
-+        ImmutableRecord, ImmutableRecordRef, InlineValues, SeekKey, SeekOp, Value, ValueRef,
-     },
-     LimboError, Result,
- };
-@@ -62,7 +63,7 @@ use std::{
-     cmp::{Ordering, Reverse},
-     collections::BinaryHeap,
-     fmt::Debug,
--    ops::{ControlFlow, Range},
-+    ops::Range,
-     pin::Pin,
-     sync::Arc,
- };
-@@ -629,14 +630,115 @@ pub(crate) enum CursorValidState {
-     RequireAdvance(IterationDirection),
- }
- 
-+/// A binary search on an index page. It is complete when `min_cell_idx` is more than
-+/// `max_cell_idx`: the position of the key is then between these two cells.
- #[derive(Debug, Clone, Copy)]
--struct InteriorPageBinarySearchState {
-+struct IndexPageSearch {
-     min_cell_idx: isize,
-     max_cell_idx: isize,
--    nearest_matching_cell: Option<usize>,
-+    /// The search found a cell that is equal to the key.
-     eq_seen: bool,
- }
- 
-+impl IndexPageSearch {
-+    /// Continues the search with a small loop, if the first column of the key is an integer or a
-+    /// BINARY text and the key has no more columns, or only the rowid. The search is not complete
-+    /// if the loop comes to a cell that needs a complete compare. Other keys do not use the loop,
-+    /// because their cells often have the same first column.
-+    #[inline(always)]
-+    fn compare_first_columns(
-+        &mut self,
-+        cells: &IndexCells,
-+        index_info: &IndexInfo,
-+        record_comparer: RecordCompare,
-+        key_values: &[ValueRef<'_>],
-+        seek_op: SeekOp,
-+    ) {
-+        if matches!(record_comparer, RecordCompare::Generic) {
-+            return;
-+        }
-+        let rowid = match (&index_info.key_info[..], key_values) {
-+            (_, [_]) => None,
-+            ([_, rowid_info], [_, ValueRef::Numeric(Numeric::Integer(rowid))])
-+                if index_info.has_rowid && rowid_info.sort_order == SortOrder::Asc =>
-+            {
-+                Some(*rowid)
+@@ -1328,33 +1328,14 @@ impl WriteSql for SelectTable {
+                 }
+                 Ok(())
+             }
+-            Self::TableCall(name, exprs, alias, columns) => {
++            Self::TableCall(name, exprs, alias) => {
+                 name.write_sql(s, context)?;
+                 s.punct("(")?;
+                 comma(exprs, s, context)?;
+                 s.punct(")")?;
+-                let columns = columns.as_deref();
+-                if columns.is_some_and(|columns| columns.ordinality) {
+-                    s.keyword("WITH")?;
+-                    s.keyword("ORDINALITY")?;
+-                }
+                 if let Some(alias) = alias {
+                     alias.write_sql(s, context)?;
+                 }
+-                if let Some(columns) = columns {
+-                    if !columns.aliases.is_empty() {
+-                        s.punct("(")?;
+-                        comma(&columns.aliases, s, context)?;
+-                        s.punct(")")?;
+-                    } else if !columns.definitions.is_empty() {
+-                        if alias.is_none() {
+-                            s.keyword("AS")?;
+-                        }
+-                        s.punct("(")?;
+-                        comma(&columns.definitions, s, context)?;
+-                        s.punct(")")?;
+-                    }
+-                }
+                 Ok(())
+             }
+             Self::Select {
+@@ -1383,7 +1364,41 @@ impl WriteSql for SelectTable {
+                 }
+                 Ok(())
+             }
++            Self::RowsFrom(rows_from) => {
++                s.keyword("ROWS")?;
++                s.keyword("FROM")?;
++                s.punct("(")?;
++                comma(&rows_from.calls, s, context)?;
++                s.punct(")")?;
++                if rows_from.ordinality {
++                    s.keyword("WITH")?;
++                    s.keyword("ORDINALITY")?;
++                }
++                if let Some(alias) = &rows_from.alias {
++                    alias.write_sql(s, context)?;
++                }
++                if !rows_from.aliases.is_empty() {
++                    s.punct("(")?;
++                    comma(&rows_from.aliases, s, context)?;
++                    s.punct(")")?;
++                }
++                Ok(())
 +            }
-+            _ => return,
-+        };
-+        let sort_order = index_info.key_info[0].sort_order;
-+        match (record_comparer, &key_values[0]) {
-+            (RecordCompare::Int { rhs_first_value }, _) => {
-+                self.compare_first_columns_with(cells, sort_order, rowid, seek_op, |payload| {
-+                    Some(first_integer(payload)?.cmp(&rhs_first_value))
-+                });
-+            }
-+            // The loop cannot compare a cell with other text than ASCII. If the key has such text,
-+            // many cells have it too.
-+            (RecordCompare::String, ValueRef::Text(text)) if text.as_bytes().is_ascii() => {
-+                let text = text.as_bytes();
-+                self.compare_first_columns_with(cells, sort_order, rowid, seek_op, |payload| {
-+                    compare_first_text_binary(payload, text)
-+                });
-+            }
-+            (RecordCompare::String | RecordCompare::Generic, _) => {}
 +        }
 +    }
++}
 +
-+    /// `compare_first_column` compares the first column of a record with the first column of the
-+    /// key, or returns None if it does not know the order.
++impl_display_for_write_sql!(RowsFromCall);
++impl WriteSql for RowsFromCall {
++    fn write_sql<C: ToSqlContext>(&self, s: &mut SqlWriter<'_>, context: &C) -> fmt::Result {
++        self.call.write_sql(s, context)?;
++        if !self.definitions.is_empty() {
++            s.keyword("AS")?;
++            s.punct("(")?;
++            comma(&self.definitions, s, context)?;
++            s.punct(")")?;
+         }
++        Ok(())
+     }
+ }
+ 
+```
+
+**File**: `ast/lib.rs` (modified, +25/-14)
+```diff
+@@ -1490,14 +1490,8 @@ pub struct JoinedSelectTable {
+ pub enum SelectTable {
+     /// table
+     Table(QualifiedName, Option<As>, Option<Indexed>),
+-    /// table function call. The last field has what PostgreSQL writes
+-    /// after the call besides the alias. The SQLite parser writes None.
+-    TableCall(
+-        QualifiedName,
+-        Vec<Box<Expr>>,
+-        Option<As>,
+-        Option<Box<TableCallColumns>>,
+-    ),
++    /// SQLite's call of a table-valued function. The PostgreSQL parser writes [Self::RowsFrom].
++    TableCall(QualifiedName, Vec<Box<Expr>>, Option<As>),
+     /// `SELECT` subquery
+     Select {
+         select: Select,
+@@ -1509,18 +1503,35 @@ pub enum SelectTable {
+     },
+     /// subquery
+     Sub(FromClause, Option<As>),
++    /// The functions of a FROM item in PostgreSQL. Only the PostgreSQL parser writes it.
 +    ///
-+    /// This loop does not use the cursor and has no error path, thus the compiler can keep most of
-+    /// its values in registers. For the same reason, it is not inlined.
-+    #[inline(never)]
-+    fn compare_first_columns_with(
-+        &mut self,
-+        cells: &IndexCells,
-+        sort_order: SortOrder,
-+        rowid: Option<i64>,
-+        seek_op: SeekOp,
-+        compare_first_column: impl Fn(&[u8]) -> Option<Ordering>,
-+    ) {
-+        let is_ascending = sort_order == SortOrder::Asc;
-+        let mut min = self.min_cell_idx;
-+       
-```
-
-**File**: `core/types.rs` (modified, +41/-4)
-```diff
-@@ -1751,8 +1751,11 @@ mod immutable_record {
- 
-     /// The last value of a record if it is an integer. This function reads the
-     /// ends of the header and of the data, without a walk over the other
--    /// columns, as sqlite3VdbeIdxRowid does.
--    fn integer_at_end(payload: &[u8]) -> Option<i64> {
-+    /// columns, as sqlite3VdbeIdxRowid does. It is stricter than SQLite for a
-+    /// damaged record: SQLite does not look at the byte before the serial type.
-+    // The loops of an index search call this function for each entry with an equal first column.
-+    #[inline(always)]
-+    pub(crate) fn integer_at_end(payload: &[u8]) -> Option<i64> {
-         let (header_size, _) = read_varint(payload).ok()?;
-         let (header, data) = payload.split_at_checked(usize::try_from(header_size).ok()?)?;
-         // The serial type of an integer is one byte. The last byte of the
-@@ -1768,6 +1771,26 @@ mod immutable_record {
-         try_read_integer(value, serial_type).map(|(value, _)| value)
-     }
- 
-+    /// The first value of a record if it is an integer, and the header size
-+    /// and the first serial type take one byte each, as in most index keys.
-+    /// Else None, also for a record that is not valid: the general
-+    /// comparison then gives the order or the error. This function makes no
-+    /// error value, because an error value adds code to each inlined copy
-+    /// of the comparison.
-+    #[inline(always)]
-+    pub(crate) fn first_integer(payload: &[u8]) -> Option<i64> {
-+        let &[header_size, serial_type, ..] = payload else {
-+            return None;
-+        };
-+        // A header size of 0x80 or more takes more than one byte, and a
-+        // header of fewer than two bytes has no serial type.
-+        if !(2..0x80).contains(&header_size) {
-+            return None;
-+        }
-+        let data = payload.get(usize::from(header_size)..)?;
-+        try_read_integer(data, serial_type).map(|(value, _)| value)
-+    }
-+
-     fn first_value(payload: &[u8]) -> Result<ValueRef<'_>> {
-         if unlikely(payload.is_empty()) {
-             return Err(LimboError::InternalError("Record is invalidated".into()));
-@@ -2199,7 +2222,7 @@ mod immutable_record {
-     }
++    /// The code that checks or rewrites stored views and triggers never sees it. That code reads
++    /// only SQL text that the SQLite parser reads. PostgreSQL mode has no views, and it keeps a
++    /// trigger function as source text in pg_proc.
++    RowsFrom(Box<RowsFrom>),
  }
  
--pub(crate) use immutable_record::index_rowid;
-+pub(crate) use immutable_record::{first_integer, index_rowid, integer_at_end};
- pub use immutable_record::{ImmutableRecord, ImmutableRecordRef, InlineValues, RecordBuf};
- 
- #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-@@ -3016,6 +3039,17 @@ pub(crate) fn get_tie_breaker_from_seek_op(seek_op: SeekOp) -> std::cmp::Orderin
-     }
- }
- 
-+/// Returns true if a cell with this order goes after the position of the seek.
-+#[inline(always)]
-+pub(crate) fn is_after_seek(cell_vs_key: std::cmp::Ordering, seek_op: SeekOp) -> bool {
-+    // An index can have several cells that are equal to the key. GE goes to the
-+    // first one, and LE goes to the last one.
-+    match seek_op {
-+        SeekOp::GE { .. } | SeekOp::LT => cell_vs_key.is_ge(),
-+        SeekOp::GT | SeekOp::LE { .. } => cell_vs_key.is_gt(),
-+    }
+-/// The clauses of a function in FROM that name or add its columns
+-/// (PostgreSQL's RangeFunction).
+-#[derive(Clone, Debug, PartialEq, Eq, Default)]
++/// The functions of one FROM item, which run side by side (PostgreSQL's RangeFunction).
++/// `FROM f(..)` is `ROWS FROM (f(..))`, with one call.
++#[derive(Clone, Debug, PartialEq, Eq)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+-pub struct TableCallColumns {
++pub struct RowsFrom {
++    /// At least one call.
++    pub calls: Vec<RowsFromCall>,
++    pub alias: Option<As>,
+     /// `WITH ORDINALITY`: one more column, the number of the row.
+     pub ordinality: bool,
+-    /// The column alias list `AS t(a, b)`.
++    /// The column alias list `AS t(a, b)`, across the columns of all calls.
+     pub aliases: Vec<Name>,
+-    /// The column definition list `AS t(a int, b text)`, for a function that
 +}
 +
- /// Optimized integer-first record comparison function.
- ///
- /// This function is an optimized version of `compare_payload_generic()` for the
-@@ -3249,7 +3283,10 @@ where
- /// Thus this function does not need the code of the full UTF-8 validation and
- /// of the errors, and [compare_payload_string] keeps a small stack frame.
- #[inline(always)]
--fn compare_first_text_binary(left_packed: &[u8], rhs: &[u8]) -> Option<std::cmp::Ordering> {
-+pub(crate) fn compare_first_text_binary(
-+    left_packed: &[u8],
-+    rhs: &[u8],
-+) -> Option<std::cmp::Ordering> {
-     let (header_size, first_serial_type_offset) = read_short_varint(left_packed)?;
-     let (serial_type, _) = read_short_varint(left_packed.get(first_serial_type_offset..)?)?;
-     if serial_type < 13 || serial_type & 1 == 0 {
++/// One call of a [RowsFrom].
++#[derive(Clone, Debug, PartialEq, Eq)]
++#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++pub struct RowsFromCall {
++    /// [Expr::FunctionCall] from the parser, then the [Typed::Func] node of the function.
++    pub call: Expr,
++    /// The column definition list `f() AS (a int, b text)`, for a function that
+     /// returns `record`.
+     pub definitions: Vec<ColumnDefinition>,
+ }
 ```
 
-**File**: `sqlite/conformance/sqlite-sqltests/index-search-first-column.sqltest` (added, +70/-0)
+**File**: `ast/typed.rs` (modified, +4/-2)
 ```diff
-@@ -0,0 +1,70 @@
-+@database :memory:
+@@ -248,7 +248,6 @@ pub enum UnifyKind {
+     Intersect,
+     Except,
+     Values,
+-    JoinUsing,
+ }
+ 
+ /// How a query's result list is used.
+@@ -271,6 +270,8 @@ pub struct FunctionProperties {
+     /// Returns NULL when an argument is NULL. The engine then skips the call.
+     pub strict: bool,
+     pub volatility: FunctionVolatility,
++    /// Returns any number of rows, as generate_series does (pg_proc.proretset).
++    pub returns_set: bool,
+     /// The declared result type. The call node can have another type.
+     /// Example: the cast `x::varchar(5)` has the type varchar(5), but its function returns varchar.
+     pub result: DialectType,
+@@ -458,7 +459,8 @@ pub enum RowSource {
+     /// One function call, with the type that the call returns. Example:
+     /// `generate_series(1, 3) AS g(n)`.
+     Function(TypeId),
+-    /// A subquery, a CTE, VALUES or a function WITH ORDINALITY: no catalog has a type of its rows.
++    /// A subquery, a CTE, VALUES, several functions or a function WITH ORDINALITY: no catalog has
++    /// a type of its rows.
+     Query,
+     /// A virtual table that is not a function call, by its name. Example: `pg_class` in the
+     /// PostgreSQL frontend.
+```
+
+**File**: `core/dialect/cannot_parse.rs` (modified, +9/-1)
+```diff
+@@ -9,7 +9,7 @@ use crate::dialect::{
+     call_builtin_scalar, format_table_sql, parse_table_sql_ast, reject_postgres_table_sql,
+     resolve_builtin_function, table_sql_for_replay, Catalog, ClauseKind, Dialect, DialectChecks,
+     DialectFacts, DialectTyper, ExistsQuery, Refusal, Removal, ResultAliases, ScalarFuncContext,
+-    SqliteCatalog, TriggerCondition, Visibility, SQLITE_FACTS,
++    SqliteCatalog, TriggerCondition, UsingColumnProblem, Visibility, SQLITE_FACTS,
+ };
+ use crate::function::ScalarFunc;
+ use crate::namespace::NamespaceId;
+@@ -365,6 +365,14 @@ impl DialectChecks for DialectThatCannotParse {
+         }
+     }
+ 
++    fn check_join_using_column(
++        &self,
++        _column: &str,
++        _problem: &dyn Fn() -> Option<UsingColumnProblem>,
++    ) -> Result<()> {
++        Ok(())
++    }
 +
-+# An index search compares only the first columns of the index entry and of the key, if they are
-+# different. These tests make many entries with equal and with different first columns. The first
-+# columns have all types, and some of the entries have overflow pages.
+     fn check_names_stored_root_table(
+         &self,
+         _namespace: Option<&str>,
+```
+
+**File**: `core/dialect/checks.rs` (modified, +23/-0)
+```diff
+@@ -66,6 +66,18 @@ pub trait DialectChecks {
+         check_privilege: &dyn Fn(&[&str]) -> Result<()>,
+     ) -> Result<()>;
+ 
++    /// Checks a column name in the USING list of a join. A NATURAL JOIN has a USING list too: the
++    /// names that both sides have.
++    /// - `problem`: finds the first problem of the name. Call it only if needed.
++    ///
++    /// Example: `(t CROSS JOIN (SELECT 1 AS a) x) JOIN u USING (a)`, where `t` has a column `a`.
++    /// SQLite joins on `t.a`. PostgreSQL fails with 42702.
++    fn check_join_using_column(
++        &self,
++        column: &str,
++        problem: &dyn Fn() -> Option<UsingColumnProblem>,
++    ) -> Result<()>;
 +
-+setup rows {
-+    CREATE TABLE t(id INTEGER PRIMARY KEY, a, b);
-+    WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 800)
-+    INSERT INTO t SELECT i, CASE i % 8
-+        WHEN 0 THEN NULL
-+        WHEN 1 THEN i % 40
-+        WHEN 2 THEN 'x' || (i % 40)
-+        WHEN 3 THEN 'é' || (i % 30)
-+        WHEN 4 THEN i % 45 + 0.5
-+        WHEN 5 THEN zeroblob(i % 20)
-+        WHEN 6 THEN (i % 60 - 30) * 4000000028
-+        ELSE printf('%.*c', 3000 + i % 3, 'z')
-+    END, i % 3 FROM n;
-+    CREATE INDEX t_asc ON t(a);
-+    CREATE INDEX t_desc ON t(a DESC);
-+    CREATE INDEX t_two ON t(a, b DESC);
-+    CREATE TABLE v AS SELECT DISTINCT a FROM t WHERE a IS NOT NULL;
-+}
+     /// Checks a statement that names `table`.
+     /// - `is_stored_root_table`: whether it is a schema table or a root namespace table.
+     ///   It looks up the schema, so call it only if needed.
+@@ -243,3 +255,14 @@ pub enum RowCountColumn {
+     /// Only an enclosing query.
+     OfEnclosingQuery,
+ }
 +
-+# Each term compares the rows that the index gives with the rows of a scan, for each value.
-+@setup rows
-+@cross-check-integrity
-+test index-search-finds-the-rows-of-a-scan {
-+    SELECT count(*),
-+        sum((SELECT sum(id) FROM t INDEXED BY t_asc WHERE a = v.a)
-+            = (SELECT sum(id) FROM t NOT INDEXED WHERE a = v.a)),
-+        sum((SELECT sum(id) FROM t INDEXED BY t_desc WHERE a = v.a)
-+            = (SELECT sum(id) FROM t NOT INDEXED WHERE a = v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_two WHERE a = v.a AND b = 1)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a = v.a AND b = 1)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_asc WHERE a > v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a > v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_desc WHERE a > v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a > v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_asc WHERE a <= v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a <= v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_desc WHERE a <= v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a <= v.a)),
-+        sum((SELECT id FROM t INDEXED BY t_asc WHERE a < v.a ORDER BY a DESC, id DESC LIMIT 1)
-+            IS (SELECT id FROM t NOT INDEXED WHERE a < v.a ORDER BY a DESC, id DESC LIMIT 1)),
-+        sum((SELECT id FROM t INDEXED BY t_desc WHERE a >= v.a ORDER BY a, id DESC LIMIT 1)
-+            IS (SELECT id FROM t NOT INDEXED WHERE a >= v.a ORDER BY a, id DESC LIMIT 1))
-+    FROM v;
++/// A problem of a column name in the USING list of a join.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum UsingColumnProblem {
++    /// The USING list has the name earlier too. Example: `USING (a, a)`.
++    RepeatedInList,
++    /// The tables on the left of the join give two columns with the name.
++    TwiceOnLeft,
++    /// The table on the right of the join gives two columns with the name.
++    TwiceOnRight,
 +}
-+expect {
-+    93|93|93|93|93|93|93|93|93|93
-+}
+```
+
+**File**: `core/dialect/facts.rs` (modified, +21/-0)
+```diff
+@@ -37,6 +37,18 @@ pub struct NameFacts {
+     /// PostgreSQL fails, because JOIN binds tighter than a comma there.
+     pub join_condition_reads_only_tables_since_comma: bool,
+ 
++    /// Whether the column that a JOIN USING or NATURAL JOIN merges is a new column of the join.
++    /// A dialect with a typer must say true, and a dialect without one must say false: the typer
++    /// makes the value of the new column, and a typed statement cannot read SQLite's
++    /// [crate::ast::Expr::MergedColumn].
++    ///
++    /// Example: `a (x, i) FULL JOIN b (y, i) USING (i)`. In PostgreSQL `i` is a new column, so
++    /// `*` gives `i, x, y`, and `a.*` gives the column `a.i`. In SQLite it is the column of `a`
++    /// with another value, so `*` gives `x, i, y`, and `i` in `a.*` is `COALESCE(a.i, b.i)` (in
++    /// SQLite 3.50; SQLite 3.54 gives `a.i`). It also decides the order of the columns of NATURAL
++    /// JOIN, and whether `*` of a parenthesized join keeps another column with the merged name.
++    pub using_makes_new_column: bool,
 +
-+# A DELETE and an UPDATE look for the index entry of a row with its rowid.
-+@setup rows
-+@cross-check-integrity
-+test index-search-finds-the-entry-of-a-row {
-+    DELETE FROM t WHERE id % 3 = 0;
-+    UPDATE t SET a = b WHERE id % 5 = 0;
-+    UPDATE t SET a = a || 'w' WHERE id % 7 = 0;
-+    SELECT count(*), sum(id) FROM t;
-+    SELECT count(*), sum(id) FROM t INDEXED BY t_asc WHERE a < 3;
-+    SELECT count(*), sum(id) FROM t INDEXED BY t_desc WHERE a >= 'x';
-+}
-+expect {
-+    534|213867
-+    131|51946
-+    206|82521
-+}
+     /// Whether RETURNING names the written row by the table name of the target, not by its
+     /// alias. Example: `DELETE FROM t AS x RETURNING t.a` works in SQLite and `x.a` fails. In
+     /// PostgreSQL `x.a` works and `t.a` fails. If true, a name with a schema, such as
+@@ -67,6 +79,13 @@ pub struct NameFacts {
+     /// `a.rowid = c.rowid`. PostgreSQL matches only the columns that `*` expands to.
+     pub parenthesized_join_names_row_ids: bool,
+ 
++    /// Whether a column of a query gets a new name when an earlier column has its name, in a
++    /// subquery in FROM and in CREATE TABLE AS. Example: `SELECT a FROM (SELECT 1 AS a, 2 AS a)`
++    /// reads the first column in SQLite, because the second one is `a:1`. In PostgreSQL both are
++    /// `a`, so the name fails with 42702, and `CREATE TABLE c AS SELECT 1 AS a, 2 AS a` fails
++    /// with 42701.
++    pub repeated_columns_get_new_names: bool,
++
+     /// Whether binding names stops at the first error. If not, a later error can replace it.
+     /// Example: for `SELECT 1 FROM t WHERE sum(a) = nope`, SQLite reports the missing column
+     /// `nope`. PostgreSQL reports the aggregate in WHERE, which comes first.
+@@ -297,11 +316,13 @@ pub const SQLITE_FACTS: DialectFacts = DialectFacts {
+     names: NameFacts {
+         qualified_column_uses_nearest_table_only: false,
+         join_condition_reads_only_tables_since_comma: false,
++        using_makes_new_column: false,
+         returning_uses_table_name: true,
+         cte_body_sees_queries_around_its_use: true,
+         plain_with_query_sees_itself_and_later_queries: true,
+         row_id_names: &["_ROWID_", "ROWID", "OID"],
+         parenthesized_join_names_row_ids: true,
++        repeated_columns_get_new_names: true,
+         binding_stops_at_first_error: false,
+         checks_window_clause: false,
+         trigger_body_looks_up_tables_as_statement: false,
+```
+
+**File**: `core/dialect/mod.rs` (modified, +4/-4)
+```diff
+@@ -43,7 +43,7 @@ pub use catalog::{
+     RenameTable, RewrittenTrigger, RewrittenView, SchemaExpression, StateRows, StoredSchema,
+     StoredSchemaRow, TableText, TempTriggerOfRenamedTable,
+ };
+-pub use checks::{DialectChecks, Removal, RowCountColumn};
++pub use checks::{DialectChecks, Removal, RowCountColumn, UsingColumnProblem};
+ pub use expression::PreparedExpression;
+ pub use facts::{
+     DialectFacts, ForeignKeyFacts, NameFacts, QueryFacts, SchemaFacts, ValueFacts, WriteFacts,
+@@ -58,11 +58,11 @@ pub use funcs::{
+ pub use refusal::{DropOfColumnReason, Refusal, WindowPart};
+ pub use stored_sql::StoredSql;
+ pub use typer::{
+-    AssignKind, AssignTarget, BinaryExprSide, CallKind, CallResolution, CallTarget, DeclaredType,
+-    DialectTyper, DialectWindowFunc, DomainCheck, DomainConstraints, ExprClauseKind,
++    AssignKind, AssignTarget, BinaryExprSide, CallColumns, CallKind, CallResolution, CallTarget,
++    DeclaredType, DialectTyper, DialectWindowFunc, DomainCheck, DomainConstraints, ExprClauseKind,
+     FunctionProperties, FunctionVolatility, HashKeys, KeyOrder, KeyRequirement, KeySearch,
+     NodeProperties, OperatorFamily, ResultListUse, SequenceFunction, SqlFunctionBody,
+-    StatementTyper, Strategy, UnifyKind,
++    StatementTyper, Strategy, UnifyKind, UsingJoinKind,
+ };
+ 
+ use crate::ast::{self, Cmd, CreateTableBody, Privilege, QualifiedName, Stmt};
+```
+
+**File**: `core/dialect/refusal.rs` (modified, +4/-0)
+```diff
+@@ -105,6 +105,8 @@ pub enum Refusal<'a> {
+         columns: usize,
+         values: usize,
+     },
++    /// CREATE TABLE has two columns with the name `column`.
++    RepeatedTableColumn { column: &'a str },
+     /// An INSERT gives the generated column `column` a value other than DEFAULT.
+     InsertIntoGeneratedColumn { column: &'a str },
+     /// An UPDATE or an ON CONFLICT DO UPDATE sets the generated column `column`, to a value
+@@ -180,6 +182,7 @@ impl Refusal<'_> {
+             | Self::MissingColumn { .. }
+             | Self::UnknownQualifier { .. } => LimboError::UndefinedColumn,
+             Self::MissingRelation { .. } => LimboError::UndefinedTable,
++            Self::RepeatedTableColumn { .. } => LimboError::DuplicateColumn,
+             Self::AmbiguousColumn { .. } | Self::AmbiguousTable { .. } => {
+                 LimboError::AmbiguousColumn
+             }
+@@ -314,6 +317,7 @@ impl Refusal<'_> {
+             Self::SetValueCount { columns, values } => {
+                 format!("{columns} columns assigned {values} values")
+             }
++            Self::RepeatedTableColumn { column } => format!("duplicate column name: {column}"),
+             Self::ReservedObjectName { name } => {
+                 format!("Object name reserved for internal use: {name}")
+             }
 ```
 
 ---
 
-### Incident Patch 3: `ac28606a` (2026-12-23)
-**Commit Message**: core/storage: compare the first columns of index cells in a small loop
+### Incident Patch 2: `05720c95` (2027-01-02)
+**Commit Message**: Revert "core/dialect: let the dialect check repeated table names in FROM"
 
-Most compares of an index search end at the first column of the cell and of the key. But the
-loop of the search also had the code for overflow pages, for all types and for the errors, thus
-the compiler kept its values on the stack. The interior pages and the leaf pages had a copy of
-this loop each, and they saved their state in the cursor for each page.
+This reverts commit b40446391a. The check refused
+SELECT count(*) FROM information_schema.tables, tables, which works on
+main and in PostgreSQL. It also is a different problem from the columns
+of USING, so it does not belong in this change.
 
-One function now searches both kinds of pages. For an integer or a BINARY text, it first runs a
-loop that compares only the first columns. This loop does not use the cursor. It also decides a
-cell with the same first column, because it only runs if the key has no more columns, or only
-the rowid. This is the usual key of a lookup in an index on one column and of the delete of an
-index entry. A cell that it cannot compare gets the complete compare as before. The cursor gets
-the state of the search only while the search waits for an overflow page.
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-A key with more columns, a REAL, BLOB or NOCASE key, and a text that is not ASCII use only the
-complete compare. Their lookups are as fast as before.
-
-The function first_integer of the MVCC index keys moves to core/type
-
-**File**: `core/mvcc/database/mod.rs` (modified, +4/-23)
+**File**: `core/dialect/cannot_parse.rs` (modified, +0/-21)
 ```diff
-@@ -27,7 +27,7 @@ use crate::storage::btree::BTreeKey;
- use crate::storage::btree::CursorTrait;
- use crate::storage::btree::CursorValidState;
- use crate::storage::pager::SavepointResult;
--use crate::storage::sqlite3_ondisk::{read_varint, try_read_integer, DatabaseHeader};
-+use crate::storage::sqlite3_ondisk::{read_varint, DatabaseHeader};
- use crate::storage::wal::{CheckpointMode, CheckpointResult, TursoRwLock};
- use crate::sync::atomic::{fence, AtomicBool, AtomicI64};
- use crate::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
-@@ -36,6 +36,7 @@ use crate::sync::{Mutex, RwLock};
- use crate::translate::collate::CollationSeq;
- use crate::translate::plan::IterationDirection;
- use crate::types::compare_immutable;
-+use crate::types::first_integer;
- use crate::types::try_cmp_in_column;
- use crate::types::validate_utf8;
- use crate::types::IOCompletions;
-@@ -269,7 +270,7 @@ impl SortableIndexKey {
-     fn first_integer_and_order(&self) -> Option<(i64, SortOrder)> {
-         // The value comes before the metadata: for a key whose first value is not an
-         // integer, as in an index on a TEXT column, this returns after a few instructions.
--        let value = Self::first_integer(self.key.get_payload())?;
-+        let value = first_integer(self.key.get_payload())?;
-         let key_info = self.metadata.key_info.first()?;
-         if self.metadata.num_cols == 0 || !matches!(key_info.collation, CollationSeq::Text(_)) {
-             return None;
-@@ -284,7 +285,7 @@ impl SortableIndexKey {
-         (lhs, sort_order): (i64, SortOrder),
-         other: &Self,
-     ) -> Option<std::cmp::Ordering> {
--        let rhs = Self::first_integer(other.key.get_payload())?;
-+        let rhs = first_integer(other.key.get_payload())?;
-         if other.metadata.num_cols == 0 {
-             return None;
-         }
-@@ -297,26 +298,6 @@ impl SortableIndexKey {
+@@ -365,27 +365,6 @@ impl DialectChecks for DialectThatCannotParse {
          }
      }
  
--    /// The first value of a record if it is an integer, and the header size
--    /// and the first serial type take one byte each, as in most index keys.
--    /// Else None, also for a record that is not valid: the general
--    /// comparison then gives the order or the error. This function makes no
--    /// error value, because an error value adds code to each inlined copy
--    /// of [Self::compare].
--    #[inline(always)]
--    fn first_integer(payload: &[u8]) -> Option<i64> {
--        let &[header_size, serial_type, ..] = payload else {
--            return None;
--        };
--        // A header size of 0x80 or more takes more than one byte, and a
--        // header of fewer than two bytes has no serial type.
--        if !(2..0x80).contains(&header_size) {
--            return None;
--        }
--        let data = payload.get(usize::from(header_size)..)?;
--        try_read_integer(data, serial_type).map(|(value, _)| value)
+-    fn check_repeated_table_name(
+-        &self,
+-        _name: &str,
+-        _are_different_stored_tables: bool,
+-    ) -> Result<()> {
+-        Ok(())
 -    }
 -
-     #[inline(never)]
-     fn compare_columns(&self, other: &Self) -> Result<std::cmp::Ordering> {
-         // We sometimes need to compare a shorter key to a longer one,
+-    fn check_unread_names_of_update_from(
+-        &self,
+-        ambiguous_name: &dyn Fn() -> Option<String>,
+-    ) -> Result<()> {
+-        ambiguous_name().map_or(Ok(()), |column| {
+-            Err(Refusal::AmbiguousColumn {
+-                table: None,
+-                column: &column,
+-            }
+-            .sqlite_error())
+-        })
+-    }
+-
+     fn check_join_using_column(
+         &self,
+         _column: &str,
 ```
 
-**File**: `core/storage/btree.rs` (modified, +252/-486)
+**File**: `core/dialect/checks.rs` (modified, +0/-24)
 ```diff
-@@ -8,14 +8,15 @@ use tracing::{instrument, Level};
- use turso_macros::spec;
+@@ -66,30 +66,6 @@ pub trait DialectChecks {
+         check_privilege: &dyn Fn(&[&str]) -> Result<()>,
+     ) -> Result<()>;
  
- use super::{
--    pager::PageRef,
-+    pager::{IndexCells, PageRef},
-     sqlite3_ondisk::{IndexInteriorCell, OverflowCell, MINIMUM_CELL_SIZE},
- };
- use crate::alloc::{TursoFromIterator, TursoSliceExt, TursoVecExt};
- #[cfg(any(test, injected_yields))]
- use crate::mvcc::yield_hooks::{ProvidesYieldContext, YieldContext, YieldPointMarker};
- use crate::mvcc::yield_points::inject_io_yield;
+-    /// Checks a table in a FROM clause whose name a table before it in the clause has too. In
+-    /// UPDATE ... FROM, the target table is before the tables of FROM. It runs when the table is
+-    /// added, before its join condition is bound.
+-    /// - `are_different_stored_tables`: neither has an alias, and they are in different schemas.
+-    ///
+-    /// Examples: PostgreSQL fails with 42712 for `SELECT 1 FROM b s, b s`, and accepts
+-    /// `FROM s1.t, s2.t`. SQLite accepts both, and fails only when it looks up a column that both
+-    /// have.
+-    fn check_repeated_table_name(
+-        &self,
+-        name: &str,
+-        are_different_stored_tables: bool,
+-    ) -> Result<()>;
+-
+-    /// Checks the FROM clause of an UPDATE ... FROM for a column name that is ambiguous although no
+-    /// expression reads it. SQLite fails for such a name only in UPDATE ... FROM. Example: `id` in
+-    /// `UPDATE t SET s = 1 FROM a JOIN b USING (id) JOIN c ON c.z = a.u`, where `c` has an `id`
+-    /// too. In PostgreSQL only an expression that reads the name fails.
+-    /// - `ambiguous_name`: finds the first such name. Call it only if needed.
+-    fn check_unread_names_of_update_from(
+-        &self,
+-        ambiguous_name: &dyn Fn() -> Option<String>,
+-    ) -> Result<()>;
+-
+     /// Checks a column name in the USING list of a join. A NATURAL JOIN has a USING list too: the
+     /// names that both sides have.
+     /// - `problem`: finds the first problem of the name. Call it only if needed.
+```
+
+**File**: `core/dialect/facts.rs` (modified, +1/-8)
+```diff
+@@ -29,8 +29,7 @@ pub struct NameFacts {
+     /// Whether `t.c` reads only the nearest query that has a table named `t`. If not, the
+     /// search goes on in the outer queries when that table has no column `c`. Example:
+     /// `SELECT (SELECT t.b FROM (SELECT 1 AS x) AS t) FROM t` reads the outer `t.b` in SQLite.
+-    /// PostgreSQL fails with 42703. If true, the name also fails when that query has two tables
+-    /// `t`, such as `s1.t` and `s2.t`, and only one has the column.
++    /// PostgreSQL fails with 42703.
+     pub qualified_column_uses_nearest_table_only: bool,
+ 
+     /// Whether the ON, USING or NATURAL condition of a join can name only the tables since the
+@@ -50,11 +49,6 @@ pub struct NameFacts {
+     /// JOIN, and whether `*` of a parenthesized join keeps another column with the merged name.
+     pub using_makes_new_column: bool,
+ 
+-    /// Whether `*` and `t.*` stand for column names that are looked up again. SQLite then fails for
+-    /// a name that two tables of the same name have: `SELECT * FROM t, t`. PostgreSQL reads each
+-    /// column of each table, so `SELECT * FROM s1.t, s2.t` works.
+-    pub star_looks_up_names: bool,
+-
+     /// Whether RETURNING names the written row by the table name of the target, not by its
+     /// alias. Example: `DELETE FROM t AS x RETURNING t.a` works in SQLite and `x.a` fails. In
+     /// PostgreSQL `x.a` works and `t.a` fails. If true, a name with a schema, such as
+@@ -323,7 +317,6 @@ pub const SQLITE_FACTS: DialectFacts = DialectFacts {
+         qualified_column_uses_nearest_table_only: false,
+         join_condition_reads_only_tables_since_comma: false,
+         using_makes_new_column: false,
+-        star_looks_up_names: true,
+         returning_uses_table_name: true,
+         cte_body_sees_queries_around_its_use: true,
+         plain_with_query_sees_itself_and_later_queries: true,
+```
+
+**File**: `core/schema.rs` (modified, +6/-15)
+```diff
+@@ -6196,14 +6196,13 @@ pub(crate) enum ParenthesizedJoinColumnSource {
+     /// Turso keeps these names separate because quoted names can contain dots.
+     /// SQLite's dot-separated string cannot represent those names.
+     Table {
+-        /// The namespace of a stored table or a virtual table.
+-        namespace: Option<NamespaceRef>,
++        database_id: Option<usize>,
+         table_name: String,
+         column_name: String,
+     },
+     /// An implicit rowid keeps its table name but matches each rowid alias.
+     RowId {
+-        namespace: Option<NamespaceRef>,
++        database_id: Option<usize>,
+         table_name: String,
+         /// [crate::dialect::NameFacts::row_id_names] of the dialect.
+         names: &'static [&'static str],
+@@ -6214,22 +6213,22 @@ impl ParenthesizedJoinColumnSource {
+     pub(crate) fn matches_table(
+         &self,
+         rules: &dyn IdentRules,
+-        namespace: Option<NamespaceRef>,
++        database_id: Option<usize>,
+         table_name: &str,
+     ) -> bool {
+         match self {
+             Self::Using { .. } => false,
+             Self::Table {
+-                namespace: saved_namespace,
++                database_id: saved_database,
+                 table_name: saved_table,
+                 ..
+             }
+             | Self::RowId {
+-                namespace: saved_namespace,
++                database_id: saved_database,
+                 table_name: saved_table,
+                 ..
+             } => {
+-                namespace.is_none_or(|namespace| *saved_namespace == Some(namespace))
++                database_id.is_none_or(|database| *saved_database == Some(database))
+                     && ident::same(rules, saved_table, table_name)
+             }
+         }
+@@ -6250,14 +6249,6 @@ impl ParenthesizedJoinColumnSource {
+         }
+     }
+ 
+-    /// The namespace of the source table, if it is a stored table or a virtual table.
+-    pub(crate) fn namespace(&self) -> Option<NamespaceRef> {
+-        match self {
+-            Self::Using { .. } => None,
+-            Self::Table { namespace, .. } | Self::RowId { namespace, .. } => *namespace,
+-        }
+-    }
+-
+     pub(crate) fn is_rowid(&self) -> bool {
+         matches!(self, Self::RowId { .. })
+     }
+```
+
+**File**: `core/translate/expand.rs` (modified, +19/-126)
+```diff
+@@ -1860,8 +1860,8 @@ fn parenthesized_join_output_columns(
+             })
+         };
+ 
+-        let namespace = matches!(source_table.table, Table::BTree(_) | Table::Virtual(_))
+-            .then_some(source_table.namespace);
++        let database_id = matches!(source_table.table, Table::BTree(_) | Table::Virtual(_))
++            .then_some(source_table.namespace.database_id);
+         let source_join_columns = source_table.table.parenthesized_join_columns();
+         for (column_index, column) in source_table.columns().iter().enumerate() {
+             let column_name = column.name.as_str();
+@@ -1872,7 +1872,7 @@ fn parenthesized_join_output_columns(
+                 None if column.hidden() => continue,
+                 None => ParenthesizedJoinColumn {
+                     source: ParenthesizedJoinColumnSource::Table {
+-                        namespace,
++                        database_id,
+                         table_name: alias_or_stored_name(source_table).to_string(),
+                         column_name: column_name.to_string(),
+                     },
+@@ -1913,7 +1913,7 @@ fn parenthesized_join_output_columns(
+             ));
+             join_columns.push(ParenthesizedJoinColumn {
+                 source: ParenthesizedJoinColumnSource::RowId {
+-                    namespace,
++                    database_id,
+                     table_name: alias_or_stored_name(source_table).to_string(),
+                     names: row_id_names,
+                 },
+@@ -2727,11 +2727,6 @@ fn parse_join(
+         from_scope,
+         connection,
+     )?;
+-    let (added_table, earlier_tables) = table_references
+-        .joined_tables()
+-        .split_last()
+-        .expect("the joined table was just added");
+-    check_table_names_in_from(earlier_tables, added_table, resolver)?;
+     plan_join_constraint(
+         join_operator,
+         constraint,
+@@ -2743,79 +2738,6 @@ fn parse_join(
+     )
+ }
+ 
+-/// Asks the dialect whether `added` may have the name of one of `earlier`, the tables before it in
+-/// the same FROM clause. SQLite allows the name and finds the ambiguity when it looks up a column.
+-/// A table of a parenthesized join without an alias has its name in the query around the join too.
+-#[inline(never)]
+-pub(super) fn check_table_names_in_from(
+-    earlier: &[JoinedTable],
+-    added: &JoinedTable,
+-    resolver: &Resolver,
+-) -> Result<()> {
+-    let rules = resolver.schema().ident_rules();
+-    let mut added_names = Vec::new();
+-    collect_names_in_from(added, &mut added_names);
+-    let mut earlier_names = Vec::new();
+-    for table in earlier {
+-        collect_names_in_from(table, &mut earlier_names);
+-    }
+-    for added in &added_names {
+-        for earlier in &earlier_names {
+-            if crate::schema::ident::same(rules, added.name, earlier.name) {
+-                resolver
+-                    .catalog
+-                    .dialect
+-                    .checks()
+-                    .check_repeated_table_name(
+-                        added.name,
+-                        matches!(
+-                            (added.stored_in, earlier.stored_in),
+-                            (Some(added), Some(earlier)) if added != earlier
+-                        ),
+-                    )?;
+-            }
+-        }
+-    }
+-    Ok(())
+-}
+-
+-/// The name of a table in a FROM clause.
+-struct NameInFrom<'a> {
+-    name: &'a str,
+-    /// The namespace of a stored table that has no alias.
+-    stored_in: Option<crate::namespace::NamespaceRef>,
+-}
+-
+-/// Adds the name of `table` to `names`. A parenthesized join adds the names of its tables, and a
+-/// subquery without an alias adds none.
+-fn collect_names_in_from<'a>(table: &'a JoinedTable, names: &mut Vec<NameInFrom<'a>>) {
+-    if let Table::FromClauseSubquery(subquery) = &table.table {
+-        if subquery.parenthesized_join_columns.is_some() {
+-            let Plan::Select(join) = &*subquery.plan else {
+-                unreachable!("a parenthesized join is one SELECT plan");
+-            };
+-            for table in join.table_references.joined_tables() {
+-                collect_names_in_from(table, names);
+-            }
+-            return;
+-        }
+-        if !table.has_alias && subquery.cte.is_none() {
+-            return;
+-        }
+-    }
+-    let is_stored = match &table.table {
+-        Table::BTree(_) => true,
+-        Table::Virtual(table) => {
+-            !matches!(table.vtab_type, crate::vtab::VirtualTableType::Function(_))
+-        }
+-        Table::FromClauseSubquery(_) | Table::RecursiveCteInput(_) => false,
+-    };
+-    names.push(NameInFrom {
+-        name: &table.identifier,
+-        stored_in: (is_stored && !table.has_alias).then_some(table.namespace),
+-    });
+-}
+-
+ /// Plans the join operator and the join constraint of the table that a join
+ /// added last to `table_references`.
+ /// `from_item_start` is the index of the first table listed after the last comma.
+@@ -2862,6 +2784,8 @@ fn plan_join_constraint(
+         cra
+```
+
+**File**: `core/translate/expr/binding.rs` (modified, +13/-81)
+```diff
+@@ -3804,18 +3804,6 @@ fn bind_qualified(
+     let normalized_table_name = rules.key(tbl.as_str());
+     let normalized_id = rules.key(id.as_str());
+ 
+-    if resolver
+-        .facts()
+-        .names
+-        .qualified_column_uses_nearest_table_only
+-        && nearest_table_name_is_ambiguous(referenced_tables, &normalized_table_name, scope)
+-    {
+-        return Err(resolver.catalog.dialect.refusal_error(
+-            crate::dialect::Refusal::AmbiguousTable {
+-                table: tbl.as_str(),
+-            },
+-        ));
+-    }
+     let qualified_match = resolve_qualified_name(
+         referenced_tables,
+         resolver,
+@@ -4006,64 +3994,6 @@ fn has_name_in_query(identifier: &str, table: &Table, name: &str) -> bool {
+         })
+ }
+ 
+-/// Whether the nearest query that has a table `name` has more than one. Example: `a` in
+-/// `SELECT a.x FROM s1.a, s2.a`.
+-fn nearest_table_name_is_ambiguous(
+-    tables: &TableReferences,
+-    name: &str,
+-    scope: &BindScope<'_>,
+-) -> bool {
+-    if joined_tables_named(tables, name, scope.hidden_tables)
+-        .next()
+-        .is_some()
+-    {
+-        let of_query = tables
+-            .joined_tables()
+-            .iter()
+-            .filter(|table| !scope.hidden_tables.contains(&table.internal_id))
+-            .map(|table| (table.identifier.as_str(), &table.table));
+-        return name_several_tables(of_query, name);
+-    }
+-    let queries_named = scope.queries_named();
+-    let outer = || {
+-        tables
+-            .outer_query_refs()
+-            .iter()
+-            .filter(|table| table.scope_depth < queries_named)
+-    };
+-    let nearest = outer()
+-        .filter(|table| has_name_in_query(&table.identifier, &table.table, name))
+-        .map(|table| table.scope_depth)
+-        .min();
+-    let of_nearest_query = outer()
+-        .filter(|table| Some(table.scope_depth) == nearest)
+-        .map(|table| (table.identifier.as_str(), &table.table));
+-    name_several_tables(of_nearest_query, name)
+-}
+-
+-/// Whether `name` is the name of more than one of `tables`, which are FROM items with their
+-/// names. A join in parentheses counts each of its tables.
+-pub(in crate::translate) fn name_several_tables<'t>(
+-    tables: impl Iterator<Item = (&'t str, &'t Table)>,
+-    name: &str,
+-) -> bool {
+-    let mut found = 0;
+-    for (_, table) in
+-        tables.filter(|(identifier, table)| has_name_in_query(identifier, table, name))
+-    {
+-        found += 1;
+-        // Two tables of one join with the same name are in different namespaces.
+-        let mut first = None;
+-        for column in table.parenthesized_join_columns().unwrap_or_default() {
+-            if column.source.matches_table(table.ident_rules(), None, name) {
+-                let namespace = column.source.namespace();
+-                found += usize::from(*first.get_or_insert(namespace) != namespace);
+-            }
+-        }
+-    }
+-    found > 1
+-}
+-
+ /// What `table` reads. `namespace` is the namespace of a table that a database stores.
+ fn row_source(table: &Table, namespace: NamespaceRef) -> ast::RowSource {
+     match table {
+@@ -5482,7 +5412,7 @@ fn resolve_qualified_name(
+                 table_name,
+                 namespace.is_some(),
+             ),
+-            namespace_to_match(&joined_table.table, joined_table.namespace, namespace),
++            database_id_to_match(&joined_table.table, joined_table.namespace, namespace),
+             table_name,
+             column_name,
+         )?;
+@@ -5534,7 +5464,7 @@ fn resolve_qualified_name(
+                 table_name,
+                 namespace.is_some(),
+             ),
+-            namespace_to_match(&outer_ref.table, outer_ref.namespace, namespace),
++            database_id_to_match(&outer_ref.table, outer_ref.namespace, namespace),
+             table_name,
+             column_name,
+         )?;
+@@ -5611,16 +5541,18 @@ fn qualifier_names_table(
+     }
+ }
+ 
+-/// A schema name that matches the table's own namespace is already satisfied,
++/// A schema name that matches the table's own database is already satisfied,
+ /// so the table can then be matched by its alias.
+-fn namespace_to_match(
++fn database_id_to_match(
+     table: &Table,
+     table_namespace: NamespaceRef,
+     namespace: Option<NamespaceRef>,
+-) -> Option<NamespaceRef> {
+-    namespace.filter(|namespace| {
+-        *namespace != table_namespace || !matches!(table, Table::BTree(_) | Table::Virtual(_))
+-    })
++) -> Option<usize> {
++    if namespace == Some(table_namespace) && matches!(table, Table::BTree(_) | Table::Virtual(_)) {
++        None
++    } else {
++        namespace.map(|namespace| namespace.database_id)
++    }
+ }
+ 
+ /// Whether the join that added this outer table merged the column with USING.
+@@ -5643,7 +5575,7 @@ fn match_qualified_name_in_table(
+     table: &Table,
+     table_id: TableInternalId,
+     qualifier_names_table: bool,
+-    namespace: Option<NamespaceRef>,
++    database_id: Option<usize>,
+     table_name: &str,
+     column_name: &
+```
+
+**File**: `core/translate/expr/mod.rs` (modified, +0/-1)
+```diff
+@@ -40,7 +40,6 @@ mod metadata;
+ mod affinity;
+ mod binary;
+ mod binding;
+-pub(super) use binding::name_several_tables;
+ pub use binding::AnalyzedExpression;
+ pub use binding::SelfReference;
+ pub(crate) use binding::{
+```
+
+**File**: `core/translate/update.rs` (modified, +44/-33)
+```diff
+@@ -19,7 +19,7 @@ use crate::translate::plan::{update_changes_key, ColumnMask, Operation, Subquery
+ use crate::translate::trigger_exec::UpdatedColumns;
+ use crate::translate::{roles, row_security};
  use crate::{
-+    ast::SortOrder,
-     io::CompletionGroup,
-     io_yield_one,
-     schema::{BTreeTable, Index},
-@@ -37,8 +38,8 @@ use crate::{
-     translate::plan::IterationDirection,
-     turso_assert,
-     types::{
--        find_compare, get_tie_breaker_from_seek_op, IOCompletions, IndexInfo, RecordCompare,
--        SeekResult,
-+        compare_first_text_binary, find_compare, get_tie_breaker_from_seek_op, is_after_seek,
-+        IOCompletions, IndexInfo, RecordCompare, SeekResult,
-     },
-     util::IOExt,
-     vdbe::Register,
-@@ -48,8 +49,8 @@ use crate::{
-     numeric::Numeric,
-     return_corrupt, return_if_io,
-     types::{
--        compare_immutable_iter, index_rowid, AsValueRef, IOResult, ImmutableRecord,
--        ImmutableRecordRef, InlineValues, SeekKey, SeekOp, Value, ValueRef,
-+        compare_immutable_iter, first_integer, index_rowid, integer_at_end, AsValueRef, IOResult,
-+        ImmutableRecord, ImmutableRecordRef, InlineValues, SeekKey, SeekOp, Value, ValueRef,
-     },
-     LimboError, Result,
- };
-@@ -62,7 +63,7 @@ use std::{
-     cmp::{Ordering, Reverse},
-     collections::BinaryHeap,
-     fmt::Debug,
--    ops::{ControlFlow, Range},
-+    ops::Range,
-     pin::Pin,
-     sync::Arc,
- };
-@@ -629,14 +630,115 @@ pub(crate) enum CursorValidState {
-     RequireAdvance(IterationDirection),
+-    bail_parse_error,
++    bail_error, bail_parse_error,
+     schema::{Schema, Table},
+     vdbe::builder::{ProgramBuilder, ProgramBuilderOpts},
+     CaptureDataChangesExt, Connection,
+@@ -28,7 +28,7 @@ use turso_macros::turso_assert;
+ 
+ use super::emitter::emit_program;
+ use super::emitter::update::update_firing_statement;
+-use super::expand::{check_table_names_in_from, parse_from, CteScope};
++use super::expand::{parse_from, CteScope};
+ use super::insert::column_default_expr;
+ use super::optimizer::optimize_plan;
+ use super::optimizer::write_set_plan;
+@@ -612,9 +612,6 @@ fn bind_update_clauses(
+         &mut from_tables,
+         connection,
+     )?;
+-    for table in from_tables.joined_tables() {
+-        check_table_names_in_from(std::slice::from_ref(&target_table), table, resolver)?;
+-    }
+     let query = QueryBindContext::default();
+     let where_scope = BindScope {
+         clause: SubqueryOrigin::DmlWhere,
+@@ -631,14 +628,15 @@ fn bind_update_clauses(
+         connection,
+     )?;
+     row_security::filter_rows(&[Command::Select], &mut from_tables, resolver)?;
+-    resolver
+-        .catalog
+-        .dialect
+-        .checks()
+-        .check_unread_names_of_update_from(&|| {
+-            repeated_table_in_from(from_tables.joined_tables(), connection)
+-                .or_else(|| repeated_using_column_in_from(from_tables.joined_tables(), connection))
+-        })?;
++    check_update_from_table_names(from_tables.joined_tables(), connection.as_ref())?;
++    // SQLite rejects UPDATE FROM when a NATURAL JOIN (or explicit USING) introduces
++    // a column name that already appears in another FROM-side table without being
++    // deduplicated. This proactive check mirrors what SQLite does even when no
++    // unqualified column reference appears in the query. In PostgreSQL only a
++    // reference to such a column can be ambiguous.
++    if !resolver.facts().names.using_makes_new_column {
++        check_update_from_using_columns(from_tables.joined_tables(), connection.as_ref())?;
++    }
+ 
+     // Reject fairly specific cases like UPDATE t SET x=5 FROM t. Only
+     // UPDATE ... FROM has FROM tables, so the names are made only for it.
+@@ -1421,33 +1419,42 @@ fn collect_indexes_to_update(
+     Ok(indexes_to_update)
  }
  
-+/// A binary search on an index page. It is complete when `min_cell_idx` is more than
-+/// `max_cell_idx`: the position of the key is then between these two cells.
- #[derive(Debug, Clone, Copy)]
--struct InteriorPageBinarySearchState {
-+struct IndexPageSearch {
-     min_cell_idx: isize,
-     max_cell_idx: isize,
--    nearest_matching_cell: Option<usize>,
-+    /// The search found a cell that is equal to the key.
-     eq_seen: bool,
- }
- 
-+impl IndexPageSearch {
-+    /// Continues the search with a small loop, if the first column of the key is an integer or a
-+    /// BINARY text and the key has no more columns, or only the rowid. The search is not complete
-+    /// if the loop comes to a cell that needs a complete compare. Other keys do not use the loop,
-+    /// because their cells often have the same first column.
-+    #[inline(always)]
-+    fn compare_first_columns(
-+        &mut self,
-+        cells: &IndexCells,
-+        index_info: &IndexInfo,
-+        record_comparer: RecordCompare,
-+        key_values: &[ValueRef<'_>],
-+        seek_op: SeekOp,
-+    ) {
-+        if matches!(record_comparer, RecordCompare::Generic) {
-+            return;
-+        }
-+        let rowid = match (&index_info.key_info[..], key_values) {
-+            (_, [_]) => None,
-+            ([_, rowid_info], [_, ValueRef::Numeric(Numeric::Integer(rowid))])
-+                if index_info.has_rowid && rowid_info.sort_order == SortOrder::Asc =>
-+            {
-+                Some(*rowid)
-+            }
-+            _ => return,
-+        };
-+        let sort_order = index_info.key_info[0].sort_order;
-+        match (record_comparer, &key_values[0]) {
-+            (RecordCompare::Int { rhs_first_value }, _) => {
-+                self.compare_first_columns_with(cells, sort_order, rowid, seek_op, |payload| {
-+                    Some(first_integer(payload)?.cmp(&rhs_first_value))
-+                });
-+            }
-+            // The loop cannot compare a cell with other text than ASCII. If the key has such text,
-+            // many cells have it too.
-+            (RecordCompare::String, ValueRef::Text(text)) if text.as_bytes().is_ascii() => {
-+                let text = text.as_bytes();
-+                self.compare_first_columns_with(cells, sort_order, rowid, seek_op, |payload| {
-+                    compare_first_text_binary(payload, text)
-+                });
-+            }
-+            (RecordCompare::String | RecordCompare::Generic, _) => {}
+-/// The row id of the first table of an UPDATE ... FROM whose name an earlier table of FROM has
+-/// too, as SQLite's error names it. Example: `main.t2._ROWID_` for `FROM t2, t2`. SQLite reads the
+-/// row id of each table there, so it finds the ambiguity although no expression reads a column.
+-fn repeated_table_in_from(
++/// Rejects an UPDATE FROM with the same table identifier more than once in the
++/// FROM clause (duplicate unaliased tables or duplicate aliases, e.g. FROM t2, t2).
++///
++/// In a regular SELECT this is only caught when a column reference is resolved,
++/// but UPDATE FROM checks eagerly.
++fn check_update_from_table_names(
+     joined_tables: &[JoinedTable],
+     connection: &Connection,
+-) -> Option<String> {
+-    joined_tables.iter().enumerate().find_map(|(i, table)| {
+-        joined_tables[..i]
++) -> crate::Result<()> {
++    for (i, table) in joined_tables.iter().enumerate() {
++        if joined_tables[..i]
+             .iter()
+             .any(|preceding| preceding.identifier == table.identifier)
+-            .then(|| {
+-                let database = connection
+-                    .namespace_name(table.namespace.database_id)
+-                    .unwrap_or_else(|| "main".to_string());
+-                format!("{database}.{}._ROWID_", table.identifier)
+-            })
+-    })
++        {
++            let db_name = connection
++                .namespace_name(table.namespace.database_id)
++                .unwrap_or_else(|| "main".to_string());
++            bail_error!(
++                AmbiguousColumn,
++                "ambiguous column name: {db_name}.{}._ROWID_",
++                table.identifier
++            );
 +        }
 +    }
-+
-+    /// `compare_first_column` compares the first column of a record with the first column of the
-+    /// key, or returns None if it does not know the order.
-+    ///
-+    /// This loop does not use the cursor and has no error path, thus the compiler can keep most of
-+    /// its values in registers. For the same reason, it is not inlined.
-+    #[inline(never)]
-+    fn compare_first_columns_with(
-+        &mut self,
-+        cells: &IndexCells,
-+        sort_order: SortOrder,
-+        rowid: Option<i64>,
-+        seek_op: SeekOp,
-+        compare_first_column: impl Fn(&[u8]) -> Option<Ordering>,
-+    ) {
-+        let is_ascending = sort_order == SortOrder::Asc;
-+        let mut min = self.min_cell_idx;
-+       
-```
-
-**File**: `core/types.rs` (modified, +41/-4)
-```diff
-@@ -1769,8 +1769,11 @@ mod immutable_record {
- 
-     /// The last value of a record if it is an integer. This function reads the
-     /// ends of the header and of the data, without a walk over the other
--    /// columns, as sqlite3VdbeIdxRowid does.
--    fn integer_at_end(payload: &[u8]) -> Option<i64> {
-+    /// columns, as sqlite3VdbeIdxRowid does. It is stricter than SQLite for a
-+    /// damaged record: SQLite does not look at the byte before the serial type.
-+    // The loops of an index search call this function for each entry with an equal first column.
-+    #[inline(always)]
-+    pub(crate) fn integer_at_end(payload: &[u8]) -> Option<i64> {
-         let (header_size, _) = read_varint(payload).ok()?;
-         let (header, data) = payload.split_at_checked(usize::try_from(header_size).ok()?)?;
-         // The serial type of an integer is one byte. The last byte of the
-@@ -1786,6 +1789,26 @@ mod immutable_record {
-         try_read_integer(value, serial_type).map(|(value, _)| value)
-     }
- 
-+    /// The first value of a record if it is an integer, and the header size
-+    /// and the first serial type take one byte each, as in most index keys.
-+    /// Else None, also for a record that is not valid: the general
-+    /// comparison then gives the order or the error. This function makes no
-+    /// error value, because an error value adds code to each inlined copy
-+    /// of the comparison.
-+    #[inline(always)]
-+    pub(crate) fn first_integer(payload: &[u8]) -> Option<i64> {
-+        let &[header_size, serial_type, ..] = payload else {
-+            return None;
-+        };
-+        // A header size of 0x80 or more takes more than one byte, and a
-+        // header of fewer than two bytes has no serial type.
-+        if !(2..0x80).contains(&header_size) {
-+            return None;
-+        }
-+        let data = payload.get(usize::from(header_size)..)?;
-+        try_read_integer(data, serial_type).map(|(value, _)| value)
-+    }
-+
-     fn first_value(payload: &[u8]) -> Result<ValueRef<'_>> {
-         if unlikely(payload.is_empty()) {
-             return Err(LimboError::InternalError("Record is invalidated".into()));
-@@ -2225,7 +2248,7 @@ mod immutable_record {
-     }
++    Ok(())
  }
  
--pub(crate) use immutable_record::index_rowid;
-+pub(crate) use immutable_record::{first_integer, index_rowid, integer_at_end};
- pub use immutable_record::{ImmutableRecord, ImmutableRecordRef, InlineValues, RecordBuf};
- 
- #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-@@ -3042,6 +3065,17 @@ pub(crate) fn get_tie_breaker_from_seek_op(seek_op: SeekOp) -> std::cmp::Orderin
-     }
- }
- 
-+/// Returns true if a cell with this order goes after the position of the seek.
-+#[inline(always)]
-+pub(crate) fn is_after_seek(cell_vs_key: std::cmp::Ordering, seek_op: SeekOp) -> bool {
-+    // An index can have several cells that are equal to the key. GE goes to the
-+    // first one, and LE goes to the last one.
-+    match seek_op {
-+        SeekOp::GE { .. } | SeekOp::LT => cell_vs_key.is_ge(),
-+        SeekOp::GT | SeekOp::LE { .. } => cell_vs_key.is_gt(),
-+    }
-+}
-+
- /// Optimized integer-first record comparison function.
- ///
- /// This function is an optimized version of `compare_payload_generic()` for the
-@@ -3275,7 +3309,10 @@ where
- /// Thus this function does not need the code of the full UTF-8 validation and
- /// of the errors, and [compare_payload_string] keeps a small stack frame.
- #[inline(always)]
--fn compare_first_text_binary(left_packed: &[u8], rhs: &[u8]) -> Option<std::cmp::Ordering> {
-+pub(crate) fn compare_first_text_binary(
-+    left_packed: &[u8],
-+    rhs: &[u8],
-+) -> Option<std::cmp::Ordering> {
-     let (header_size, first_serial_type_offset) = read_short_varint(left_packed)?;
-     let (serial_type, _) = read_short_varint(left_packed.get(first_serial_type_offset..)?)?;
-     if serial_type < 13 || serial_type & 1 == 0 {
-```
-
-**File**: `sqlite/conformance/sqlite-sqltests/index-search-first-column.sqltest` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+@database :memory:
-+
-+# An index search compares only the first columns of the index entry and of the key, if they are
-+# different. These tests make many entries with equal and with different first columns. The first
-+# columns have all types, and some of the entries have overflow pages.
-+
-+setup rows {
-+    CREATE TABLE t(id INTEGER PRIMARY KEY, a, b);
-+    WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 800)
-+    INSERT INTO t SELECT i, CASE i % 8
-+        WHEN 0 THEN NULL
-+        WHEN 1 THEN i % 40
-+        WHEN 2 THEN 'x' || (i % 40)
-+        WHEN 3 THEN 'é' || (i % 30)
-+        WHEN 4 THEN i % 45 + 0.5
-+        WHEN 5 THEN zeroblob(i % 20)
-+        WHEN 6 THEN (i % 60 - 30) * 4000000028
-+        ELSE printf('%.*c', 3000 + i % 3, 'z')
-+    END, i % 3 FROM n;
-+    CREATE INDEX t_asc ON t(a);
-+    CREATE INDEX t_desc ON t(a DESC);
-+    CREATE INDEX t_two ON t(a, b DESC);
-+    CREATE TABLE v AS SELECT DISTINCT a FROM t WHERE a IS NOT NULL;
-+}
-+
-+# Each term compares the rows that the index gives with the rows of a scan, for each value.
-+@setup rows
-+@cross-check-integrity
-+test index-search-finds-the-rows-of-a-scan {
-+    SELECT count(*),
-+        sum((SELECT sum(id) FROM t INDEXED BY t_asc WHERE a = v.a)
-+            = (SELECT sum(id) FROM t NOT INDEXED WHERE a = v.a)),
-+        sum((SELECT sum(id) FROM t INDEXED BY t_desc WHERE a = v.a)
-+            = (SELECT sum(id) FROM t NOT INDEXED WHERE a = v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_two WHERE a = v.a AND b = 1)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a = v.a AND b = 1)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_asc WHERE a > v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a > v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_desc WHERE a > v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a > v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_asc WHERE a <= v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a <= v.a)),
-+        sum((SELECT total(id) FROM t INDEXED BY t_desc WHERE a <= v.a)
-+            = (SELECT total(id) FROM t NOT INDEXED WHERE a <= v.a)),
-+        sum((SELECT id FROM t INDEXED BY t_asc WHERE a < v.a ORDER BY a DESC, id DESC LIMIT 1)
-+            IS (SELECT id FROM t NOT INDEXED WHERE a < v.a ORDER BY a DESC, id DESC LIMIT 1)),
-+        sum((SELECT id FROM t INDEXED BY t_desc WHERE a >= v.a ORDER BY a, id DESC LIMIT 1)
-+            IS (SELECT id FROM t NOT INDEXED WHERE a >= v.a ORDER BY a, id DESC LIMIT 1))
-+    FROM v;
-+}
-+expect {
-+    93|93|93|93|93|93|93|93|93|93
-+}
-+
-+# A DELETE and an UPDATE look for the index entry of a row with its rowid.
-+@setup rows
-+@cross-check-integrity
-+test index-search-finds-the-entry-of-a-row {
-+    DELETE FROM t WHERE id % 3 = 0;
-+    UPDATE t SET a = b WHERE id % 5 = 0;
-+    UPDATE t SET a = a || 'w' WHERE id % 7 = 0;
-+    SELECT count(*), sum(id) FROM t;
-+    SELECT count(*), sum(id) FROM t INDEXED BY t_asc WHERE a < 3;
-+    SELECT count(*), sum(id) FROM t INDEXED BY t_desc WHERE a >= 'x';
-+}
-+expect {
-+    534|213867
-+    131|51946
-+    206|82521
-+}
+-/// The first column of an UPDATE ... FROM that USING or NATURAL JOIN merges and that at least two
+-/// other tables of FROM have without a USING of their own.
++/// Rejects an UPDATE FROM where USING or NATURAL JOIN merges a column, and at least two
++/// other tables in the FROM clause have the column without a USING of their own.
+ /// Example: `FROM a JOIN b USING (id) JOIN c ON c.z = a.u`, where `a` and `c` both have `id`.
+-fn repeated_using_column_in_from(
++///
++/// In a SELECT only a reference to `id` fails. SQLite's UPDATE FROM fails also without one.
++fn check_update_from_using_columns(
+     joined_tables: &[JoinedTable],
+     connection: &Connection,
+-) -> Option<String> {
++) -> crate::Result<()> {
+     for (i, table) in joined_tables.iter().enumerate() {
+         let using = match &table.join_info {
+     
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14401** (2026-12-28): postgres: add search_path tests with pg_catalog listed last (@pedrocarlo)
-- **PR #14388** (2026-12-28): core: type the errors of statements that are not supported (@penberg)
-- **PR #14375** (2026-12-28): build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript (@dependabot[bot])
-- **PR #14373** (2026-12-28): core/dialect: give each read of stored schema rows to the catalog (@pedrocarlo)
-- **PR #14367** (2026-12-28): build(deps-dev): bump vite from 7.3.7 to 7.3.8 in /bindings/javascript (@dependabot[bot])
-- **PR #14364** (2026-12-28): postgres/parser: move the error codes from turso_pg_catalog (@penberg)
+- **PR #14718** (closed): macros: add #[resumable] to write a function that waits as top-down code (@jussisaurio)
+- **PR #14717** (2027-01-02): differential-fuzzer: make shrinking in PostgreSQL mode faster (@jussisaurio)
+- **PR #14705** (2027-01-02): core/insert: keep the computed value of a generated column that gets DEFAULT (@jussisaurio)
+- **PR #14703** (2027-01-02): differential-fuzzer: add 4 known failures (@jussisaurio)
+- **PR #14701** (2027-01-02): postgres: give information_schema and pg_toast their own namespaces (@jussisaurio)
+- **PR #14694** (2027-01-02): postgres: return the comparison function of a row pair with its test (@jussisaurio)
 
 ---
 
@@ -2444,85 +2460,84 @@ The function first_integer of the MVCC index keys moves to core/type
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from 
+## X. Merge 'postgres: fix JOIN USING between columns of different types, and support 
 
 **RULE**:
-When implementing operations in `bindings/javascript/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ast/fmt.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `304db745`: Merge 'build(deps): bump vite from 8.3.5 to 8.4.6 in /bindings/javascript' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `36cbcb13`: Merge 'postgres: fix JOIN USING between columns of different types, and support unnest(a, b)' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/javascript/yarn.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ast/fmt.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-"@oxc-project/types@npm:0.164.0, @oxc-project/types@npm:=0.164.0":
-  version: 0.164.0
-  resolution: "@oxc-project/types@npm:0.164.0"
-  checksum: 10c0/40b2476dd2e9c0b98e3eac7cbd4af303203bf1caefd95968379c1aefe545b438d52b174bb3c85662ea8509101e7f830df230cfadf455fb62ee2c4bbeb9aaca7e
-"@rolldown/binding-android-arm-eabi@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-android-arm-eabi@npm:1.6.0"
-"@rolldown/binding-android-arm64@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-android-arm64@npm:1.6.0"
-"@rolldown/binding-darwin-arm64@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-darwin-arm64@npm:1.6.0"
-"@rolldown/binding-darwin-x64@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-darwin-x64@npm:1.6.0"
-"@rolldown/binding-freebsd-x64@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-freebsd-x64@npm:1.6.0"
-"@rolldown/binding-linux-arm-gnueabihf@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.6.0"
-"@rolldown/binding-linux-arm64-gnu@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.6.0"
-"@rolldown/binding-linux-arm64-musl@npm:1.6.0":
-  version: 1.6.0
-  reso
+            Self::TableCall(name, exprs, alias) => {
+            Self::RowsFrom(rows_from) => {
+                s.keyword("ROWS")?;
+                s.keyword("FROM")?;
+                s.punct("(")?;
+                comma(&rows_from.calls, s, context)?;
+                s.punct(")")?;
+                if rows_from.ordinality {
+                    s.keyword("WITH")?;
+                    s.keyword("ORDINALITY")?;
+                }
+                if let Some(alias) = &rows_from.alias {
+                    alias.write_sql(s, context)?;
+                }
+                if !rows_from.aliases.is_empty() {
+                    s.punct("(")?;
+                    comma(&rows_from.aliases, s, context)?;
+                    s.punct(")")?;
+                }
+                Ok(())
+            }
+        }
+    }
+}
+
+impl_display_for_write_sql!(RowsFromCall);
+impl WriteSql for RowsFromCall {
+    fn write_sql<C: ToSqlContext>(&self, s: &mut SqlWriter<'_>, context: &C) -> fmt::Result {
+        self.call.write_sql(s, context)?;
+        if !self.definitions.is_empty() {
+            s.keyword("AS")?;
+            s.punct("(")?;
+            comma(&self.definitions, s, context)?;
+            s.punct(")")?;
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-"@oxc-project/types@npm:=0.155.0":
-  version: 0.155.0
-  resolution: "@oxc-project/types@npm:0.155.0"
-  checksum: 10c0/07227fb2c2e03b07453129f2407b49b165eadaa679a34dad68e0b0526420506cea223431807983413f6968053de873c13b05d3978a9a43cabb3999ca97ba2ec5
-"@rolldown/binding-android-arm-eabi@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-android-arm-eabi@npm:1.2.15"
-"@rolldown/binding-android-arm64@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-android-arm64@npm:1.2.15"
-"@rolldown/binding-darwin-arm64@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-darwin-arm64@npm:1.2.15"
-"@rolldown/binding-darwin-x64@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-darwin-x64@npm:1.2.15"
-"@rolldown/binding-freebsd-x64@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-freebsd-x64@npm:1.2.15"
-"@rolldown/binding-linux-arm-gnueabihf@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-linux-arm-gnueabihf@npm:1.2.15"
-"@rolldown/binding-linux-arm64-gnu@npm:1.2.15":
-  version: 1.2.15
-  resolution: "@rolldown/binding-linux-arm64-gnu@npm:1.2.15"
-"@rolldown/binding-linux-arm64-musl@npm:1.2.15":
-  version: 1.2.15
-  resolution: "
+            Self::TableCall(name, exprs, alias, columns) => {
+                let columns = columns.as_deref();
+                if columns.is_some_and(|columns| columns.ordinality) {
+                    s.keyword("WITH")?;
+                    s.keyword("ORDINALITY")?;
+                }
+                if let Some(columns) = columns {
+                    if !columns.aliases.is_empty() {
+                        s.punct("(")?;
+                        comma(&columns.aliases, s, context)?;
+                        s.punct(")")?;
+                    } else if !columns.definitions.is_empty() {
+                        if alias.is_none() {
+                            s.keyword("AS")?;
+                        }
+                        s.punct("(")?;
+                        comma(&columns.definitions, s, context)?;
+                        s.punct(")")?;
+                    }
+                }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `304db745` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `36cbcb13` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

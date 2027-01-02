@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T19:32:15.530Z",
+  "last_updated": "2027-01-02T19:47:59.970Z",
   "total_verified_learnings": 9482,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44353,
+  "total_items": 44356,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "e9fd2759",
-      "content_hash": "bc49f1cd56945a153b7756beed955d3cf74fe4227fd87419aded7755372cc03f",
+      "source_version": "36cbcb13",
+      "content_hash": "784cacda61518d53409f1a17a3523a15763f7a1d2394ed0ab045d62ae07a54f8",
       "domain_letter": "H",
-      "persisted_at": "2027-01-01T16:15:06.272Z"
+      "persisted_at": "2027-01-02T19:47:47.907Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "e9fd2759",
-      "content_hash": "5c92667402b542b0fb3e9a1788e2cc3d7df9e049456e3f8bdeca289c3144f905",
+      "source_version": "36cbcb13",
+      "content_hash": "09a3366348cc2b27149616ca9d84840c4d8a58c6bc5ea15c2f64ac2458217932",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T16:15:06.694Z"
+      "persisted_at": "2027-01-02T19:47:48.477Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -214682,13 +214682,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "e9fd2759",
-      "content_hash": "c2360c9a4623ab0fdaf2551f1de0f86efc330208e2405ee584d7013b007be9e9",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "36cbcb13",
+      "content_hash": "d520c1baa4a742571e9fc3d081f2158c6acaa7e4bf7c5dd545d29c79efcd4c51",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214994,6 +214994,11 @@
           "number": 16988,
           "title": "do not report a known failure as fixed when its setup does",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17144,
+          "title": "Merge 'postgres: fix JOIN USING between columns of different types, and support",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215001,7 +215006,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T16:15:04.887Z",
+      "verified_at": "2027-01-02T19:47:46.333Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242429,10 +242434,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "492a6784",
-      "content_hash": "52eb4e2c399bfb8b5a288881a1dac383056cc617b4437c919589ba2f831f3fc7",
+      "source_version": "a3d383a8",
+      "content_hash": "1c294c3a28d324791fe492d0b30c6c37cc002ad1be3b70541bb6935c4350ae01",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T18:32:22.838Z"
+      "persisted_at": "2027-01-02T19:47:49.810Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244218,9 +244223,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0867569cdd23e22c89f2dae5aaa043973e718a60ba2f358eb8ee61d9ef2f2b6f",
+      "content_hash": "f0856bbe8dee99f9a2030a3cabc8e787b52d82ca808ac2934be8137d36aa86bc",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T18:32:32.549Z"
+      "persisted_at": "2027-01-02T19:47:59.970Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244815,10 +244820,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "492a6784",
-      "content_hash": "62c461aae0a8db7d8ec1a796d04edb55ec9ffa23354cc06e365943c996b749eb",
+      "source_version": "a3d383a8",
+      "content_hash": "3a8b72e15ef202a4323dbf040c086cc6db21d3cbf1ba871727ca61a9ac549835",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T18:32:22.099Z"
+      "persisted_at": "2027-01-02T19:47:48.942Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244840,9 +244845,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd42c774f6f77cd6dc6001ea4196e01733ed49c7651b69ec0b7c72da2bb238e5",
+      "content_hash": "01c58bfe71e2ff7604394aed57211c474d4868dd5286d8504107c04885de1d69",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T18:32:31.761Z"
+      "persisted_at": "2027-01-02T19:47:59.109Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -281703,9 +281708,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "9595b4d8c7032838b0d11bdf2e671957119aa313541b655c1702ba64b6fb8f13",
+      "content_hash": "736f9512da8284d2cc14daefbcba93b6e089338df4cca04eb34bd52261724d44",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T07:45:02.037Z"
+      "persisted_at": "2027-01-02T19:47:55.455Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -281715,9 +281720,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a687e4e1ac0637790aa985ec53bcc94e35f48415724fc388615354a99995c6f",
+      "content_hash": "9897592086e0c06d59766f4b4d9e6196b7aa3108ab7b7010acd3fabb81f4870e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T07:45:02.560Z"
+      "persisted_at": "2027-01-02T19:47:55.930Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -309364,7 +309369,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "324d43d51b2448ad6fe98c59f69a61da62c59e52aea517e9d60a691e3274c24b",
+      "content_hash": "41f8987e37d175dbf80c064085a8480133211c90fdb57da6547f379db0f1e862",
       "dossier_path": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "promoted_rules": [
@@ -309389,7 +309394,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T07:36:22.944Z",
+      "verified_at": "2027-01-02T19:47:28.339Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309406,9 +309411,9 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "repository": "convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "974c057a789a13469b6f18e86c60c60b1ba595274860eaf737318d21ec415d73",
+      "content_hash": "7b58ce3e77d86a3786f34825a574297e1b371787d41d4719e72e89e028487d64",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T07:36:23.928Z"
+      "persisted_at": "2027-01-02T19:47:29.453Z"
     },
     "rule-9054": {
       "learning_id": "rule-9054",
@@ -309532,9 +309537,9 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "repository": "hf-convaiinnovations-laya-learnings",
       "source_version": "HEAD",
-      "content_hash": "d484114d157c57fb0f3fbe27c94c75ac46d670a2cc204d70c9bd1bd9a62394c2",
+      "content_hash": "4395c45d687263cc22b6e07cd24c258911d588cd0f6645cdf542dc225593de2b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T07:36:35.597Z"
+      "persisted_at": "2027-01-02T19:47:53.693Z"
     },
     "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case": {
       "item_id": "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case",
@@ -380252,10 +380257,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "492a6784",
-      "content_hash": "63439bd03aa2cedb73f7334fd7b0f0f904d75f3339ee6edd022ac0c52879bd82",
+      "source_version": "a3d383a8",
+      "content_hash": "8cf8bd518323967ace5033e84880e8fa597e96701bfabf4cdbcaaad48936bbca",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T18:32:22.469Z"
+      "persisted_at": "2027-01-02T19:47:49.390Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -551204,9 +551209,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb17bf630527939636cdb1b0ab0ca89e6c5bcc1d50ed4a8d866ac9437a824891",
+      "content_hash": "dde6865110381a884ff534fdf3637f3001f98c90110cdc62d9d2b055cbda17c1",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T18:32:32.165Z"
+      "persisted_at": "2027-01-02T19:47:59.548Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -626785,6 +626790,44 @@
       "content_hash": "6cbd1a1561df2fb06c4cfb8bf5d5976e8389849acc39db9ed3c186aad2919642",
       "domain_letter": "I",
       "persisted_at": "2027-01-02T19:32:08.582Z"
+    },
+    "rule-17144": {
+      "learning_id": "rule-17144",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17144,
+      "title": "Merge 'postgres: fix JOIN USING between columns of different types, and support",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "36cbcb13",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T19:47:46.333Z"
+    },
+    "candidate_directive-merge-postgres-fix-join-using-between-columns-of-different-types-and-support": {
+      "item_id": "candidate_directive-merge-postgres-fix-join-using-between-columns-of-different-types-and-support",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-383L-merge-postgres-fix-join-using-between-columns-of-different-types-and-support.md",
+      "title": "Merge 'postgres: fix JOIN USING between columns of different types, and support",
+      "repository": "tursodatabase-limbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "383bfbac397ca42a89ca719593c899b771797a815af27b44c9b3f2c33ffc5869",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T19:47:54.946Z"
+    },
+    "candidate_directive-show-the-run-s-log-over-the-film-in-cinematic-mode-of-the-arc-website": {
+      "item_id": "candidate_directive-show-the-run-s-log-over-the-film-in-cinematic-mode-of-the-arc-website",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3AVN-show-the-run-s-log-over-the-film-in-cinematic-mode-of-the-arc-website.md",
+      "title": "Show the run's log over the film in Cinematic mode of the ARC website",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5ee926e6acf38121eebb28fb2643fd6ddce555d16694aeaeb843db7216df1ca",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T19:47:58.549Z"
     }
   },
   "ai-builder-brain": {

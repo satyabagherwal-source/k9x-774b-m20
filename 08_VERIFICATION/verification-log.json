@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-9N17",
-    "timestamp": "2026-12-31T15:09:37.627Z",
-    "repository": "callstack/agent-device",
-    "learningId": "learn-github-callstack-agent-device",
-    "contentHash": "cbb73d56940279541e99a2f5a86007fadd2def3faa739ae78d9f29fcf106787f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-9OQ1",
-    "timestamp": "2026-12-31T15:09:39.817Z",
-    "repository": "octodns/octodns",
-    "learningId": "learn-github-octodns-octodns",
-    "contentHash": "2174b2730cae4549bc376811e73a50f8232ddc952b4a641cb25c1209be85ef10",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-9RWK",
-    "timestamp": "2026-12-31T15:09:43.940Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "8ef3049495bea064b4fe901c88890d01439c5a02a6c280bc9c9bda2a9cfabcf7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-YVRY",
     "timestamp": "2026-12-31T15:29:15.358Z",
     "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -7490,6 +7445,51 @@
     "repository": "buriy/python-readability",
     "learningId": "learn-github-buriy-python-readability",
     "contentHash": "71f4e5e3356d6c1baccf5b8581da1d5c1df9d48e8fa99dd713f33c6d14ada953",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-2O0L",
+    "timestamp": "2027-01-02T19:47:28.917Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "41f8987e37d175dbf80c064085a8480133211c90fdb57da6547f379db0f1e862",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-31V5",
+    "timestamp": "2027-01-02T19:47:46.865Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "d520c1baa4a742571e9fc3d081f2158c6acaa7e4bf7c5dd545d29c79efcd4c51",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-32L5",
+    "timestamp": "2027-01-02T19:47:47.801Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "7a57ff100acc72f9fe146d7ebd3b6a57b00944c2f6ef636626c4497df9cbf964",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

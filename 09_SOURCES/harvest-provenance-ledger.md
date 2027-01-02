@@ -23698,3 +23698,6 @@ Every entry in this ledger must capture:
 | `learn-github-mikelikesdesign-swiftui-experiments` | `https://github.com/mikelikesdesign/SwiftUI-experiments` | `a2e06980` | Multi-dimensional audit evidence | 2027-01-02T19:10:13.411Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `ec6115df` | Multi-dimensional audit evidence | 2027-01-02T19:10:23.097Z |
 | `learn-github-buriy-python-readability` | `https://github.com/buriy/python-readability` | `42281ab2` | Multi-dimensional audit evidence | 2027-01-02T19:31:57.673Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2027-01-02T19:47:28.923Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `36cbcb13` | Multi-dimensional audit evidence | 2027-01-02T19:47:46.872Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a3d383a8` | Multi-dimensional audit evidence | 2027-01-02T19:47:47.807Z |
