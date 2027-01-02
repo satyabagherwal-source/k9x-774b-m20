@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `34a617d8`  
+> **Source Version**: `ec6115df`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2027-01-01T06:37:38.746Z  
+> **Timestamp**: 2027-01-02T19:10:20.495Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T06:37:38.742Z  
+> **Harvest Timestamp**: 2027-01-02T19:10:20.489Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51861 stars
+- **Stars / Engagement**: 51894 stars
 
 ---
 
@@ -1480,11 +1480,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #148326** (2026-12-31): **`flameGraphMerge` drops untracked allocation totals above `INT64_MAX`**
-  *Symptoms*: ### Describe what is wrong  A `flameGraph` state can accumulate an untracked allocation total greater than `INT64_MAX`, but merging that state silently discards the total. Two valid positive `Int64` inputs are sufficient; the total does not overflow the internal `UInt64` counter.  ### How to reproduce  ```sql SET allow_introspection_functions = 1; SET max_threads = 1;  SELECT flameGraph(tr, n) FROM values('tr Array(String), n Int64',     (['a'], 9223372036854775807), (['a'], 1)); -- ['a 9223372036854775808']  SELECT flameGraphMerge(s) FROM (     SELECT flameGraphState(tr, n) AS s     FROM values('tr Array(String), n Int64',         (['a'], 9223372036854775807), (['a'], 1)) ); -- Expected: ['a 9223372036854775808'] -- Actual:   [] ```  ### Evidence and cause  Reproduced with the `Build (arm_release)` master binary of `a66647171eab3d4daf04ca5a5e26eee85d917126` (version `27.1.1.2726`). Its `AggregateFunctionFlameGraph.cpp` is byte-for-byte identical to the base of PR 148268 (`9345d8295fc319fc44c5706517909b5c96276d27`). The PR retains the same conversion.  `AggregateFunctionFlameGraphData::merge` passes the `UInt64` untracked leaf total to `add`, whose size parameter is `Int64`. Totals in the upper half of the unsigned range become negative. In the `ptr == 0` branch, `add` ignores negative sizes, so the entire leaf is lost. This also affects copying stored states and aggregation plans that merge partial states.  The unsigned leaf counter passed to signed `add` is already present 
+- **Issue #148786** (2027-01-02): **`Bool` CSV fields reject multi-character delimiters in `CustomSeparated` and `Template`**
+  *Symptoms*: ### Describe what's wrong  The `CustomSeparated` and `Template` input formats reject valid `Bool` fields using the `CSV` escaping rule when the following delimiter has multiple characters. The boolean reader checks `csv.delimiter` and ignores `csv.custom_delimiter`, so it rejects the end of a valid boolean value.  ### How to reproduce  Run either query independently:  ```sql SELECT * FROM format(CustomSeparated, 'b Bool, s String', 'true||x;;') SETTINGS format_custom_escaping_rule = 'CSV',          format_custom_field_delimiter = '||',          format_custom_row_after_delimiter = ';;',          input_format_custom_detect_header = 0; -- Expected: true, x. -- Actual: CANNOT_PARSE_BOOL: Cannot parse boolean value here: 'true||x;;'. ```  ```sql SELECT * FROM format(Template, 'b Bool, s String', 'true||x;;') SETTINGS format_template_row_format = '${b:CSV}||${s:CSV};;',          input_format_parallel_parsing = 0; -- Expected: true, x. -- Actual: CANNOT_PARSE_BOOL: Cannot parse boolean value here: 'true||x;;'. ```  Reproduced with `Build (arm_release)` of master commit `61aed14e80aa5348f0ecc939edc7947938d9df35`, version `27.1.1.2940`. The relevant readers are unchanged from the base of PR 148775. That PR changes the nullable reader and does not claim to fix this independent boolean parsing defect; a non-null token beginning with `t` bypasses its modified null-detection path.  ### Cause and attribution  At `src/DataTypes/Serializations/SerializationBool.cpp:364` and `:372`, the predi
 
-- **Issue #148325** (2026-12-31): **`flameGraphMerge` drops untracked counts on prefix stacks and empty stacks**
-  *Symptoms*: ### Describe what is wrong  Merging a `flameGraph` state loses samples or bytes without a pointer when their stack is a prefix of another stack in that state. Empty stacks lose their untracked counts as well. This affects explicit `flameGraphMerge`, copies of stored states through `finalizeAggregation`, and parallel aggregation.  ### How to reproduce  ```sql SET allow_introspection_functions = 1; SET max_threads = 1;  SELECT arraySort(flameGraph(tr)) FROM values('tr Array(String)', (['a']), (['a', 'b'])); -- ['a 1','a;b 1']  SELECT arraySort(flameGraphMerge(s)) FROM (     SELECT flameGraphState(tr) AS s     FROM values('tr Array(String)', (['a']), (['a', 'b'])) ); -- Expected: ['a 1','a;b 1'] -- Actual:   ['a;b 1']  SELECT flameGraph(CAST([] AS Array(String))); -- [' 1'] SELECT flameGraphMerge(s) FROM (SELECT flameGraphState(CAST([] AS Array(String))) AS s); -- Expected: [' 1'] -- Actual:   [] ```  ### Evidence and cause  Reproduced with the `Build (arm_release)` master binary of `a66647171eab3d4daf04ca5a5e26eee85d917126` (version `27.1.1.2726`). Its `AggregateFunctionFlameGraph.cpp` is byte-for-byte identical to the base of PR 148268 (`9345d8295fc319fc44c5706517909b5c96276d27`). The PR preserves this behavior.  In `AggregateFunctionFlameGraphData::merge`, the tree traversal copies counters only for leaves. It never copies the self count of an internal node and starts below the root, so the root self count is omitted too. Pointer-backed allocations take a different replay pat
+- **Issue #148478** (2027-01-01): **Nonzero pager exit leaves subsequent queries failing with `CANNOT_WAITPID`**
+  *Symptoms*: ### Describe what's wrong  After a pager exits unsuccessfully, subsequent queries in the same session fail with `CANNOT_WAITPID`, even though there is no longer a child process to wait for. This affects the shared output cleanup in `clickhouse-client` and `clickhouse-local`; the reproduction below was run with `clickhouse-local`.  ### How to reproduce  ```bash clickhouse local --ignore-error --multiquery --pager 'cat; exit 1' \     --query 'SELECT 1; SELECT 2; SELECT 3;' ```  Expected: each query prints its result (`1`, `2`, and `3`). Reporting the pager's nonzero exit is reasonable, but with `--ignore-error` the next query should run with a new pager.  Actual: only `1` is printed. The first query reports `CHILD_WAS_NOT_EXITED_NORMALLY`, and both later queries fail before execution with `Cannot waitpid` / `No child process` (`CANNOT_WAITPID`). In an interactive session this leaves the session unable to execute further queries.  ### Evidence and cause  Reproduced with `Build (arm_release)` of master commit `396344646ccebbe00a913d6013e2340713e1ef8a`, version `27.1.1.2848`. The same code is present in PR #148472's base, `c64a33117496ffc651adba6b346aeeb86870f752`.  In `ClientBase::resetOutput`, `pager_cmd->wait` reaps the child and then throws for its nonzero exit status. The exception skips `pager_cmd = nullptr` and signal restoration. The next `resetOutput` calls `wait` on the retained, already-reaped child, and `waitpid` fails with `ECHILD`.  Relevant code: [`ClientBase.cpp:29
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1501,420 +1501,494 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16f6d1df` (2026-12-31)
-**Commit Message**: Merge pull request #148776 from groeneai/fix-limit-with-ties-mixed-key-representations
+### Incident Patch 1: `1ff98f85` (2027-01-02)
+**Commit Message**: Fix flaky test_refresh_lock_cleared_by_another_replica_during_refresh
 
-Fix a crash of `LIMIT ... WITH TIES` when blocks hold the sort key in different representations
+The test needs node2 to get its Keeper session back while node2's first
+refresh attempt is still in flight. Nothing enforced that: the attempt was a
+SELECT of 30 seconds, and the partition had to be over before it ended. In the
+failed run `docker exec ... iptables -D`, which removes the partition, took
+15.6 seconds (the median in that job was 42 ms). node2 reconnected about 3
+seconds after its SELECT had ended, when the INSERT was already retrying its
+commit. The INSERT committed 6 ms after the refresh was cancelled, the
+cancelled attempt was retried, and the target table had 2 rows.
 
-**File**: `src/Processors/FractionalLimitTransform.cpp` (modified, +8/-4)
+Hold the first attempt with the existing failpoint
+`refresh_mv_pause_after_executor_published` and resume it only after node2 has
+logged that it cancelled the attempt. A pipeline that is cancelled before it
+starts writes nothing, so only the retry inserts a row. The SELECT does not
+have to be slow any more.
+
+Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
+
+**File**: `tests/integration/test_refreshable_mv_keeper_loss/test.py` (modified, +24/-12)
 ```diff
-@@ -2,6 +2,7 @@
- #include <Processors/Chunk.h>
- #include <Processors/FractionalLimitTransform.h>
+@@ -6,6 +6,7 @@
  
-+#include <Columns/ColumnSparse.h>
- #include <Columns/IColumn.h>
- #include <Processors/Port.h>
- #include <Storages/MergeTree/ReplicatedMergeTreeLogEntry.h>
-@@ -86,11 +87,14 @@ Chunk FractionalLimitTransform::makeChunkWithPreviousRow(const Chunk & chunk, UI
- {
-     chassert(row < chunk.getNumRows());
-     ColumnRawPtrs current_columns = extractSortColumns(chunk.getColumns());
--    MutableColumns last_row_sort_columns;
--    for (size_t i = 0; i < current_columns.size(); ++i)
-+    Columns last_row_sort_columns;
-+    last_row_sort_columns.reserve(current_columns.size());
-+    for (const auto * column : current_columns)
-     {
--        last_row_sort_columns.emplace_back(current_columns[i]->cloneEmpty());
--        last_row_sort_columns[i]->insertFrom(*current_columns[i], row);
-+        auto row_column = column->cloneEmpty();
-+        row_column->insertFrom(*column, row);
-+        /// The next chunk can hold the key in another representation, and a full column compares only with a full one.
-+        last_row_sort_columns.push_back(removeSpecialRepresentations(std::move(row_column)));
-     }
-     return Chunk(std::move(last_row_sort_columns), 1);
- }
-```
-
-**File**: `src/Processors/LimitTransform.cpp` (modified, +8/-4)
-```diff
-@@ -1,5 +1,6 @@
- #include <Processors/LimitTransform.h>
+ from helpers.cluster import ClickHouseCluster
+ from helpers.network import PartitionManager
++from helpers.test_tools import assert_logs_contain_with_retry
  
-+#include <Columns/ColumnSparse.h>
- #include <Columns/IColumn.h>
- #include <Processors/Port.h>
+ cluster = ClickHouseCluster(__file__, zookeeper_config_path="configs/zookeeper.xml")
  
-@@ -66,11 +67,14 @@ Chunk LimitTransform::makeChunkWithPreviousRow(const Chunk & chunk, UInt64 row)
- {
-     chassert(row < chunk.getNumRows());
-     ColumnRawPtrs current_columns = extractSortColumns(chunk.getColumns());
--    MutableColumns last_row_sort_columns;
--    for (size_t i = 0; i < current_columns.size(); ++i)
-+    Columns last_row_sort_columns;
-+    last_row_sort_columns.reserve(current_columns.size());
-+    for (const auto * column : current_columns)
-     {
--        last_row_sort_columns.emplace_back(current_columns[i]->cloneEmpty());
--        last_row_sort_columns[i]->insertFrom(*current_columns[i], row);
-+        auto row_column = column->cloneEmpty();
-+        row_column->insertFrom(*column, row);
-+        /// The next chunk can hold the key in another representation, and a full column compares only with a full one.
-+        last_row_sort_columns.push_back(removeSpecialRepresentations(std::move(row_column)));
-     }
-     return Chunk(std::move(last_row_sort_columns), 1);
- }
-```
-
-**File**: `src/Processors/NegativeLimitTransform.cpp` (modified, +6/-3)
-```diff
-@@ -1,3 +1,4 @@
-+#include <Columns/ColumnSparse.h>
- #include <Columns/IColumn.h>
- #include <Processors/NegativeLimitTransform.h>
- #include <Processors/Port.h>
-@@ -237,15 +238,17 @@ bool NegativeLimitTransform::sortKeysEqual(const Chunk & lhs, UInt64 lhs_row, co
-         const size_t pos = sort_column_positions[i];
-         const auto & desc = description[i];
-         const auto & lhs_col = *lhs_cols[pos];
--        const auto & rhs_col = *rhs_cols[pos];
+@@ -218,8 +219,7 @@ def test_refresh_lock_cleared_by_another_replica_during_refresh(started_cluster)
+         SETTINGS refresh_coordination_jitter_ms = 0, refresh_retry_initial_backoff_ms = 0
+         APPEND TO re2.tgt
+         EMPTY
+-        AS SELECT now() AS t, sum(sleepEachRow(1) + 1) AS i
+-           FROM numbers(30) SETTINGS max_block_size = 1
++        AS SELECT now() AS t, toUInt64(1) AS i
+         """
+     )
+     wait_for_status(node1, view, "Scheduled")
+@@ -231,18 +231,30 @@ def test_refresh_lock_cleared_by_another_replica_during_refresh(started_cluster)
+         f"SELECT next_refresh_time FROM system.view_refreshes WHERE view = '{view}'"
+     ).strip()
+     assert next_refresh, "Expected node2 to have a scheduled next refresh"
+-    node2.query(f"SYSTEM TEST VIEW re2.{view} SET FAKE TIME '{next_refresh}'")
+-    wait_for_status(node2, view, "Running", timeout=30)
+-    wait_for_status(node1, view, "RunningOnAnotherReplica", timeout=30)
+ 
+-    with PartitionManager() as pm:
+-        pm.drop_instance_zk_connections(node2)
+-        # node1 is on the real clock, so its grace period elapses. It then clears
+-        # node2's lock and, being stopped, goes to Disabled.
+-        wait_for_status(node1, view, "Disabled", timeout=60)
+-        pm.restore_instance_zk_connections(node2)
++    # Holds node2's refresh until node2 has reconnected and cancelled it, however long that takes.
++    failpoint = "refresh_mv_pause_after_executor_published"
++    node2.query(f"SYSTEM ENABLE FAILPOINT {failpoint}")
++    try:
++        node2.query(f"SYSTEM TEST VIEW re2.{view} SET FAKE TIME '{next_refresh}'")
++        node2.query(f"SYSTEM WAIT FAILPOINT {failpoint} PAUSE", timeout=60)
++        wait_for_status(node2, view, "Running", timeout=30)
++        wait_for_status(node1, view, "RunningOnAnotherReplica", timeout=30)
 +
-+        /// The chunks can hold the key in different representations, and a full column compares only with a full one.
-+        const auto rhs_key = removeSpecialRepresentations(rhs_cols[pos]->cut(rhs_row, 1));
++        with PartitionManager() as pm:
++            pm.drop_instance_zk_connections(node2)
++            # node1 is on the real clock, so its grace period elapses. It then clears
++            # node2's lock and, being stopped, goes to Disabled.
++            wait_for_status(node1, view, "Disabled", timeout=60)
++            pm.restore_instance_zk_connections(node2)
++
++        assert_logs_contain_with_retry(
++            node2, f"Cancelling refresh in re2.{view}", retry_count=240
++        )
++    finally:
++        # Resumes the held refresh.
++        node2.query(f"SYSTEM DISABLE FAILPOINT {failpoint}")
  
-         /// Compare ties using the same collation as ORDER BY, otherwise rows that are equal
-         /// according to the collation would be treated as distinct and the tie run would be cut short.
-         int res = 0;
-         if (desc.collator && lhs_col.isCollationSupported())
--            res = lhs_col.compareAtWithCollation(lhs_row, rhs_row, rhs_col, desc.nulls_direction, *desc.collator);
-+            res = lhs_col.compareAtWithCollation(lhs_row, 0, *rhs_key, desc.nulls_direction, *desc.collator);
-         else
--            res = lhs_col.compareAt(lhs_row, rhs_row, rhs_col, desc.nulls_direction);
-+            res = lhs_col.compareAt(lhs_row, 0, *rhs_key, desc.nulls_direction);
+-    # node2 comes back while its SELECT still runs, and keeper says it holds no lock.
+     wait_for_status(node2, view, "Scheduled", timeout=180)
+     assert node2.contains_in_log(
+         f"RefreshTask(re2.{view}): RMV refresh is running locally, but keeper says"
+```
+
+---
+
+### Incident Patch 2: `40e39d06` (2027-01-02)
+**Commit Message**: Merge pull request #149242 from groeneai/fix-nightly-per-test-coverage-oom
+
+Fix the nightly per-test coverage job failing on an OOM-killed server
+
+**File**: `ci/jobs/scripts/integration_tests_configs.py` (modified, +4/-0)
+```diff
+@@ -46,6 +46,10 @@ class TC:
+     # `max_memory_usage_soft_limit` of the test, so it refuses every write and the
+     # test times out.
+     "test_keeper_memory_soft_limit/",
++    # A server of this build loads the coverage map of the whole binary when it exits,
++    # which takes it to 1.5 GiB. The container of the test has 1 GiB, so the kernel
++    # kills the server and the module gets no coverage.
++    "test_tcp_query_body_oversized_read/",
+ ]
  
-         if (res != 0)
+ TEST_CONFIGS = [
+```
+
+**File**: `ci/praktika/runner.py` (modified, +3/-2)
+```diff
+@@ -825,11 +825,12 @@ def _attach_oom_evidence(cls, result, oom_kill_count, allow_oom_process_re=None)
+         # collector stamps the counter-baseline time (oom_kill_since_ts) at job
+         # start; bound --since to it (realtime epoch, same clock as journald).
+         since_ts = metrics.get("oom_kill_since_ts")
+-        since = f"--since @{int(since_ts)} " if since_ts else ""
++        # Not both: with `--since`, older systemd takes the oldest `-n` lines, not the newest.
++        window = f"--since @{int(since_ts)}" if since_ts else "-n 2000"
+         kernel_log = ""
+         try:
+             kernel_log = (
+-                Shell.get_output(f"journalctl -k --no-pager {since}-n 2000 2>/dev/null")
++                Shell.get_output(f"journalctl -k --no-pager {window} 2>/dev/null")
+                 or ""
+             )
+         except Exception:
+```
+
+---
+
+### Incident Patch 3: `5c2f4b4d` (2027-01-02)
+**Commit Message**: Merge pull request #147414 from groeneai/count-releasable-caches-as-free-memory
+
+Count the columns cache as free memory for the number of threads and for spilling
+
+**File**: `src/Common/CacheBase.h` (modified, +5/-2)
+```diff
+@@ -196,11 +196,14 @@ class CacheBase
+ 
+     /// `set`, and whether `mapped` is in the cache right after it: the policy can refuse it or evict it at once.
+     /// If it is, calls `on_resident` under the same lock, so nothing else can replace it before the call returns.
+-    template <typename OnResident>
+-    bool setAndContains(const Key & key, const MappedPtr & mapped, OnResident && on_resident)
++    /// `on_replaced` gets the previous value of the key, if there is one, under the same lock.
++    template <typename OnReplaced, typename OnResident>
++    bool setAndContains(const Key & key, const MappedPtr & mapped, OnReplaced && on_replaced, OnResident && on_resident)
+     {
+         [[maybe_unused]] auto server_owned_scope = serverOwnedScope();
+         std::lock_guard lock(mutex);
++        if (const auto replaced = cache_policy->get(key))
++            on_replaced(replaced);
+         cache_policy->set(key, mapped);
+         if (!cache_policy->contains(key))
              return false;
 ```
 
-**File**: `tests/queries/0_stateless/04312_limit_with_ties_collation.reference` (modified, +13/-0)
+**File**: `src/Common/CurrentMetrics.cpp` (modified, +1/-0)
 ```diff
-@@ -45,4 +45,17 @@ SELECT k, x FROM (SELECT k, x FROM (SELECT arrayJoin([(0, '1'), (1, '3'), (1, '0
- -- negative limit, constant collated sort key
- SELECT x FROM (SELECT x FROM test ORDER BY 'k' COLLATE 'en-u-kn-true', x COLLATE 'en-u-kn-true' LIMIT -1 WITH TIES) ORDER BY x;
- 10
-+-- a key replicated by a JOIN, every row in a chunk of its own
-+SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT 1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
-+01
-+1
-+1
-+SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT 0.1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
-+01
-+1
-+1
-+SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT -1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
-+03
-+03
-+3
- DROP TABLE test;
+@@ -468,6 +468,7 @@
+     M(UncompressedCacheBytes, "Total size of uncompressed cache in bytes. Uncompressed cache does not usually improve the performance and should be mostly avoided") \
+     M(UncompressedCacheCells, "Total number of entries in the uncompressed cache. Each entry represents a decompressed block of data. Uncompressed cache does not usually improve performance and should be mostly avoided") \
+     M(ColumnsCacheBytes, "Total size of columns cache in bytes. The columns cache stores deserialized columns from MergeTree tables to avoid repeated decompression and deserialization.") \
++    M(ColumnsCacheDictionaryBytes, "The part of `ColumnsCacheBytes` taken by the dictionaries of `LowCardinality` columns. Entries that share a dictionary are each charged for it, so evicting them can free less memory than that. Available since version 27.1.") \
+     M(ColumnsCacheEntries, "Total number of entries in the columns cache.") \
+     M(ColumnsCacheSizeLimit, "The size limit of the columns cache in bytes currently in effect. It is lowered below the configured `columns_cache_size` while the rest of the server is short of memory, and raised back towards it once that usage subsides, see `columns_cache_free_memory_ratio`.") \
+     M(IndexMarkCacheBytes, "Total size of mark cache for secondary indices in bytes") \
 ```
 
-**File**: `tests/queries/0_stateless/04312_limit_with_ties_collation.sql` (modified, +5/-0)
+**File**: `src/Common/IMemoryReleasableCache.h` (modified, +3/-0)
 ```diff
-@@ -37,4 +37,9 @@ SELECT k, x FROM (SELECT k, x FROM (SELECT arrayJoin([(0, '1'), (1, '3'), (1, '0
- -- negative limit, constant collated sort key
- SELECT x FROM (SELECT x FROM test ORDER BY 'k' COLLATE 'en-u-kn-true', x COLLATE 'en-u-kn-true' LIMIT -1 WITH TIES) ORDER BY x;
- 
-+-- a key replicated by a JOIN, every row in a chunk of its own
-+SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT 1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
-+SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT 0.1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
-+SELECT x FROM (SELECT x FROM (SELECT arrayJoin(['1', '01', '2', '3', '03']) AS x) AS l LEFT JOIN (SELECT arrayJoin(['1', '1', '03', '03']) AS x) AS r USING (x) ORDER BY x COLLATE 'en-u-kn-true' LIMIT -1 WITH TIES) ORDER BY x SETTINGS enable_lazy_columns_replication = 1, max_block_size = 1;
+@@ -23,6 +23,9 @@ class IMemoryReleasableCache
+     /// towards the configured size if it leaves room. Returns true if the usage fits the limit after
+     /// the resize.
+     virtual bool autoResize(Int64 memory_usage, size_t memory_limit) = 0;
 +
- DROP TABLE test;
++    /// The part of the size of the cache that `autoResize` can give back.
++    [[nodiscard]] virtual size_t releasableSizeInBytes() const = 0;
+ };
+ 
+ /// The cache the global `MemoryTracker` asks to release memory when an allocation is about to exceed
 ```
 
-**File**: `tests/queries/0_stateless/06571_limit_with_ties_mixed_key_representations.reference` (added, +25/-0)
+**File**: `src/Common/MemoryTracker.cpp` (modified, +4/-1)
 ```diff
-@@ -0,0 +1,25 @@
-+replicated, then full
-+a
-+a
-+a
-+full, then replicated
-+a
-+a
-+a
-+b
-+b
-+b
-+fractional limit
-+a
-+a
-+a
-+negative limit
-+b
-+b
-+b
-+constant in every chunk after the filter
-+a
-+a
-+a
-+sparse, then full
-+19
+@@ -537,7 +537,10 @@ AllocationTrace MemoryTracker::allocImpl(Int64 size, bool enforce_memory_limit,
+             if (overcommit_result == OvercommitResult::NONE && level == VariableContext::Global)
+             {
+                 DB::IMemoryReleasableCache * releasable_cache_ptr = DB::getMemoryReleasableCache();
+-                if (releasable_cache_ptr && releasable_cache_ptr->autoResize(std::max(will_be, will_be_rss), current_hard_limit))
++                /// The page cache may have given back a part of `will_be`.
++                if (releasable_cache_ptr
++                    && releasable_cache_ptr->autoResize(
++                        std::max(amount.load(std::memory_order_relaxed), rss.load(std::memory_order_relaxed)), current_hard_limit))
+                     overcommit_result = OvercommitResult::MEMORY_FREED;
+             }
+ 
 ```
 
-**File**: `tests/queries/0_stateless/06571_limit_with_ties_mixed_key_representations.sql` (added, +38/-0)
+**File**: `src/Common/MemoryTrackerUtils.cpp` (modified, +22/-6)
 ```diff
-@@ -0,0 +1,38 @@
-+-- The sort key of LIMIT ... WITH TIES can be full in one chunk and replicated or sparse in the next one.
-+
-+SET max_threads = 1, max_block_size = 1, optimize_read_in_order = 1;
-+SET enable_lazy_columns_replication = 1, query_plan_read_in_order_through_join = 1;
-+SET join_algorithm = 'hash', query_plan_join_swap_table = 0, query_plan_optimize_join_order_limit = 1;
-+
-+DROP TABLE IF EXISTS l;
-+DROP TABLE IF EXISTS r;
-+DROP TABLE IF EXISTS s;
-+
-+CREATE TABLE l (k String, id UInt64) ENGINE = MergeTree ORDER BY (k, id) SETTINGS index_granularity = 1;
-+CREATE TABLE r (id UInt64) ENGINE = Memory;
-+INSERT INTO l VALUES ('a', 0), ('a', 1), ('b', 2), ('b', 3);
-+INSERT INTO r VALUES (0), (0), (3), (3);
-+
-+SELECT 'replicated, then full';
-+SELECT k FROM l LEFT JOIN r USING (id) ORDER BY k LIMIT 1 WITH TIES;
-+SELECT 'full, then replicated';
-+SELECT k FROM l LEFT JOIN r USING (id) ORDER BY k LIMIT 4 WITH TIES;
-+SELECT 'fractional limit';
-+SELECT k FROM l LEFT JOIN r USING (id) ORDER BY k LIMIT 0.3 WITH TIES;
-+SELECT 'negative limit';
-+SELECT k FROM l LEFT JOIN r USING (id) ORDER BY k LIMIT -1 WITH TIES;
-+SELECT 'constant in every chunk after the filter';
-+SELECT k FROM l LEFT JOIN r USING (id) WHERE k = 'a' ORDER BY k LIMIT 1 WITH TIES
-+SETTINGS optimize_move_to_prewhere = 0, query_plan_optimize_prewhere = 0;
-+
-+-- A function of a sparse key is sparse for a chunk with default values and full for a chunk without them.
-+CREATE TABLE s (d Date, i UInt64) ENGINE = MergeTree ORDER BY (d, i)
-+SETTINGS index_granularity = 1, ratio_of_defaults_for_sparse_serialization = 0.9, min_bytes_for_wide_part = 0;
-+INSERT INTO s SELECT if(number < 19, toDate(0), toDate('2020-10-10')), number FROM numbers(20);
-+
-+SELECT 'sparse, then full';
-+SELECT count() FROM (SELECT toStartOfMonth(d) AS m FROM s ORDER BY m LIMIT 1 WITH TIES);
-+
-+DROP TABLE l;
-+DROP TABLE r;
-+DROP TABLE s;
-```
-
----
-
-### Incident Patch 2: `fcec390b` (2026-12-31)
-**Commit Message**: Merge pull request #140465 from itsKarad/fix-and-filter-block-size-138265
-
-Fix incorrect results when splitting AND filters with block-dependent functions
-
-**File**: `src/Functions/FunctionDynamicAdaptor.h` (modified, +2/-0)
-```diff
-@@ -64,6 +64,8 @@ class FunctionBaseDynamicAdaptor final : public IFunctionBase
- 
-     bool isStateful() const override { return function_overload_resolver->isStateful(); }
- 
-+    bool isBlockDependent() const override { return function_overload_resolver->isBlockDependent(arguments); }
-+
-     bool isDeterministic() const override { return function_overload_resolver->isDeterministic(); }
- 
-     bool isDeterministicInScopeOfQuery() const override { return function_overload_resolver->isDeterministicInScopeOfQuery(); }
-```
-
-**File**: `src/Functions/FunctionVariantAdaptor.h` (modified, +2/-0)
-```diff
-@@ -70,6 +70,8 @@ class FunctionBaseVariantAdaptor final : public IFunctionBase
- 
-     bool isStateful() const override { return function_overload_resolver->isStateful(); }
- 
-+    bool isBlockDependent() const override { return function_overload_resolver->isBlockDependent(arguments); }
-+
-     bool isDeterministic() const override { return function_overload_resolver->isDeterministic(); }
- 
-     bool isDeterministicInScopeOfQuery() const override { return function_overload_resolver->isDeterministicInScopeOfQuery(); }
-```
-
-**File**: `src/Functions/FunctionsMiscellaneous.h` (modified, +9/-0)
-```diff
-@@ -197,6 +197,13 @@ inline bool isLambdaBodyStateful(const ExpressionActions & expression_actions)
-     return !allLambdaBodyFunctions(expression_actions, [](const IFunctionBase & function) { return !function.isStateful(); });
+@@ -2,6 +2,7 @@
+ #include <limits>
+ #include <Common/CurrentThread.h>
+ #include <Common/Exception.h>
++#include <Common/IMemoryReleasableCache.h>
+ #include <Common/Logger.h>
+ #include <Common/MemoryTracker.h>
+ #include <Common/MemoryTrackerUtils.h>
+@@ -14,16 +15,31 @@ namespace DB::ErrorCodes
+     extern const int BAD_ARGUMENTS;
  }
  
-+/// A lambda depends on its block if any function in its body does: `arrayExists(x -> blockSize() > x, arr)`
-+/// returns another result on a part of the rows, although `arrayExists` itself looks at one row at a time.
-+inline bool isLambdaBodyBlockDependent(const ExpressionActions & expression_actions)
+-static std::optional<UInt64> getMostStrictAvailableMemory(MemoryTracker * memory_tracker, bool exclude_releasable_page_cache = false)
++/// `MemoryTracker::allocImpl` evicts the releasable caches before it refuses an allocation.
++static Int64 getUsedMemoryWithoutReleasableCaches(const MemoryTracker & memory_tracker)
 +{
-+    return !allLambdaBodyFunctions(expression_actions, [](const IFunctionBase & function) { return !function.isBlockDependent(); });
++    Int64 used = memory_tracker.get();
++
++    /// Only the server tracker is charged for the caches.
++    if (memory_tracker.level == VariableContext::Global)
++    {
++        if (const auto * page_cache = memory_tracker.getPageCache())
++            used -= static_cast<Int64>(page_cache->releasableSizeInBytes());
++        if (const auto * releasable_cache = DB::getMemoryReleasableCache())
++            used -= static_cast<Int64>(releasable_cache->releasableSizeInBytes());
++    }
++
++    return std::max<Int64>(used, 0);
 +}
 +
- inline bool isLambdaBodyExpensive(const ExpressionActions & expression_actions)
++static std::optional<UInt64> getMostStrictAvailableMemory(MemoryTracker * memory_tracker, bool exclude_releasable_caches = false)
  {
-     return !allLambdaBodyFunctions(expression_actions, [](const IFunctionBase & function) { return !function.isExpensive(); });
-@@ -309,6 +316,7 @@ class FunctionExpression final : public IFunctionBase
-     bool isDeterministicInScopeOfQuery() const override { return isLambdaBodyDeterministicInScopeOfQuery(*expression_actions); }
-     bool isStateful() const override { return isLambdaBodyStateful(*expression_actions); }
-     bool dependsOnArgumentNames() const override { return isLambdaBodyDependentOnArgumentNames(*expression_actions); }
-+    bool isBlockDependent() const override { return isLambdaBodyBlockDependent(*expression_actions); }
-     bool isExpensive() const override { return isLambdaBodyExpensive(*expression_actions); }
-     bool hasObservableSideEffects() const override { return isLambdaBodyWithObservableSideEffects(*expression_actions); }
-     bool isSuitableForConstantFolding() const override { return isLambdaBodySuitableForConstantFolding(*expression_actions); }
-@@ -463,6 +471,7 @@ class FunctionCapture final : public IFunctionBase
-     bool isDeterministicInScopeOfQuery() const override { return isLambdaBodyDeterministicInScopeOfQuery(*expression_actions); }
-     bool isStateful() const override { return isLambdaBodyStateful(*expression_actions); }
-     bool dependsOnArgumentNames() const override { return isLambdaBodyDependentOnArgumentNames(*expression_actions); }
-+    bool isBlockDependent() const override { return isLambdaBodyBlockDependent(*expression_actions); }
-     bool hasObservableSideEffects() const override { return isLambdaBodyWithObservableSideEffects(*expression_actions); }
- 
-     bool isExpensive() const override { return isLambdaBodyExpensive(*expression_actions); }
-```
-
-**File**: `src/Functions/IFunction.h` (modified, +25/-0)
-```diff
-@@ -271,6 +271,26 @@ class IFunctionBase : public IResolvedFunction
- 
-     virtual bool isStateful() const { return false; }
- 
-+    /** Returns true if the result of the function for a row depends on the block the function is executed on,
-+      * and not only on the values of the arguments in this row:
-+      * - on the number of rows in the block: `blockSize`, `blockSerializedSize`;
-+      * - on the position of the row and on the rows before it: every stateful function (`rowNumberInBlock`,
-+      *   `runningDifference`), and `arrayShuffle` with a seed, whose generator is advanced by each row;
-+      * - on the representation of the columns of the block: `isConstant`, `lowCardinalityIndices`, `dumpColumnStructure`,
-+      *   `toColumnTypeName`, `byteSize`.
-+      * Such a function returns another result if rows are removed from its block before it is executed, for example
-+      * by a filter that is applied before it instead of after it. An optimization that changes the block
-+      * an expression is evaluated on has to leave such an expression alone.
-+      *
-+      * This is not the same as being non-deterministic. `rand` is not deterministic, but it is not block-dependent:
-+      * its values are as good on a part of the rows as on all of them. `isConstant` is deterministic in the scope
-+      * of a query, but it is block-dependent.
-+      *
-+      * A function declares this property itself, and `ActionsDAG::hasBlockDependentFunctions` checks an expression,
-+      * so that an optimization does not need a list of such functions of its own.
-+      */
-+    virtual bool isBlockDependent() const { return isStateful(); }
-+
-     /** Returns true if evaluating the function is observable outside of the value it returns: it spends a
-       * noticeable amount of time, performs an external request, or accounts profile events that a user can
-       * read back. `sleep` and `sleepEachRow` are the in-tree examples.
-@@ -588,6 +608,9 @@ class IFunctionOverloadResolver : public std::enable_shared_from_this<IFunctionO
-     /// Override and return true if function needs to depend on the state of the data.
-     virtual bool isStateful() const { return false; }
- 
-+    /// See `IFunctionBase::isBlockDependent`. The answer can depend on the arguments: `arrayShuffle` is block-dependent with a seed.
-+    virtual bool isBlockDependent(const DataTypes & /*arguments*/) const { return isStateful(); }
-+
-     /// Override and return true if function could take different number of arguments.
-     virtual bool isVariadic() const { return false; }
- 
-@@ -889,6 +912,8 @@ class IFunction
-     /// See `IFunctionBase::getUsedArgumentNames`.
-     [[nodiscard]] virtual std::optional<Names> getUsedArgumentNames() const { return {}; }
-     [[nodiscard]] virtual bool isStateful() const { return false; }
-+    /// See `IFunctionBase::isBlockDependent`. The answer can depend on the arguments: `arrayShuffle` is block-dependent with a seed.
-+    [[nodiscard]] virtual bool isBlockDependent(const DataTypes & /*arguments*/) const { return isStateful(); }
-     /// See `IFunctionBase::hasObservableSideEffects`.
-     [[nodiscard]] virtual bool hasObservableSideEffects() const { return false; }
-     /// See `IFunctionBase::isVolumeReducing`.
-```
-
-**File**: `src/Functions/IFunctionAdaptors.h` (modified, +2/-0)
-```diff
-@@ -124,6 +124,7 @@ class FunctionToFunctionBaseAdaptor final : public IFunctionBase
-     }
- 
-     bool isStateful() const override { return function->isStateful(); }
-+    bool isBlockDependent() const override { return function->isBlockDependent(arguments); }
-     bool hasObservableSideEffects() const override { return function->hasObservableSideEffects(); }
-     bool isSpatialPredicate() const override { return function->isSpatialPredicate(); }
-     bool isBooleanValued() const override { return function->isBooleanValued(); }
-@@ -222,6 +223,7 @@ class FunctionToOverloadResolverAdaptor : public IFunctionOverloadResolver
-     void checkAccessOnBuild() const override { function->checkAccessOnBuild(); }
-     void checkArgumentsAccessOnBuild(const ColumnsWithTypeAndName & arguments) const override { function->checkArgumentsAccessOnBuild(arguments); }
-     bool isStateful() const override { return function->isStateful(); }
-+    bool isBlockDependent(const DataTypes & arguments) const override { return function->isBlockDependent(arguments); }
-     bool isVariadic() const override { return function->isVariadic(); }
-     bool isServerConstant() const override { return function->isServerConstant(); }
-     bool isVolumeReducing() const override { return function->isVolumeReducing(); }
-```
-
-**File**: `src/Functions/JSONPaths.cpp` (modified, +2/-0)
-```diff
-@@ -107,6 +107,8 @@ class FunctionJSONPaths final : public IFunction
- 
-     [[nodiscard]] size_t getNumberOfArguments() const override { return 1; }
-     [[nodiscard]] bool useDefaultImplementationForConstants() const override { return true; }
-+    /// Filtering rows before a cast to `JSON` can change which paths fit in `max_dynamic_paths`.
-+    [[nodiscard]] bool isBlockDependent(const DataTypes & /*arguments*/) const override { return Impl::paths_mode != PathsMode::ALL_PATHS; }
-     [[nodiscard]] bool isSuitableForShortCircuitArgumentsExecution(const DataTypesWithConstInfo & /*arguments*/) const override { return false; }
- 
-     [[nodiscard]] String getSignatureString() const override
-```
-
-**File**: `src/Functions/array/arrayShuffle.cpp` (modified, +2/-0)
-```diff
-@@ -65,6 +65,8 @@ class FunctionArrayShuffleImpl final : public IFunction
-     [[nodiscard]] bool isSuitableForShortCircuitArgumentsExecution(const DataTypesWithConstInfo & /*arguments*/) const override { return true; }
-     [[nodiscard]] bool isDeterministic() const override { return false; }
-     [[nodiscard]] bool isDeterministicInScopeOfQuery() const override { return false; }
-+    /// The rows of a block share one generator. With a seed, the result for a row is then determined by the rows before it.
-+    [[nodiscard]] bool isBlockDependent(const DataTypes & arguments) const override { return arguments.size() == Traits::max_num_params; }
- 
-     static FunctionPtr create(ContextPtr) { return std::make_shared<FunctionArrayShuffleImpl<Traits>>(); }
- 
-```
-
-**File**: `src/Functions/blockSerializedSize.cpp` (modified, +1/-0)
-```diff
-@@ -30,6 +30,7 @@ class FunctionBlockSerializedSize final : public IFunction
-     [[nodiscard]] bool isSuitableForShortCircuitArgumentsExecution(const DataTypesWithConstInfo & /*arguments*/) const override { return false; }
-     [[nodiscard]] bool isDeterministic() const override { return false; }
-     [[nodiscard]] bool isDeterministicInScopeOfQuery() const override { return false; }
-+    [[nodiscard]] bool isBlockDependent(const DataTypes & /*arguments*/) const override { return true; }
- 
-     [[nodiscard]] String getSignatureString() const override
+     std::optional<UInt64> available;
+     for (; memory_tracker; memory_tracker = memory_tracker->getParent())
      {
-```
-
----
-
-### Incident Patch 3: `7b738594` (2027-01-01)
-**Commit Message**: Merge pull request #148796 from groeneai/fix-pco-lookback-window-oom
-
-Fix out-of-memory in `pco_codec_decompress_fuzzer` on a stream with a huge lookback window
-
-**File**: `contrib/pcodec` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--Subproject commit 0815fe389d95e3a1cff897b52c2aa925cd5b4d44
-+Subproject commit 13ab648f85c5b8d03082c78bf9de92cf7e0c190c
-```
-
-**File**: `src/Compression/PcoDecoder.cpp` (modified, +1/-1)
-```diff
-@@ -957,7 +957,7 @@ void decodeLookback(LatentVar<L> & var, const DeltaEncoding & delta, const UInt3
-     L * __restrict window = var.delta_state.data();
-     L * __restrict latents = var.latents;
-     const size_t window_size = var.window_size;
--    /// A window of 2^32 does not fit, and no lookback is in it: the reference implementation does the same.
-+    /// A window of 2^32 does not fit, and no lookback is in it.
-     const UInt32 max_lookback = static_cast<UInt32>(1ULL << delta.window_size_log);
+         if (Int64 tracker_limit = memory_tracker->getHardLimit(); tracker_limit > 0)
+         {
+-            Int64 used = memory_tracker->get();
+-            if (const auto * page_cache = exclude_releasable_page_cache ? memory_tracker->getPageCache() : nullptr)
+-                used = std::max<Int64>(used - static_cast<Int64>(page_cache->releasableSizeInBytes()), 0);
++            Int64 used = exclude_releasable_caches ? getUsedMemoryWithoutReleasableCaches(*memory_tracker) : memory_tracker->get();
+             UInt64 tracker_available = static_cast<UInt64>(std::max<Int64>(tracker_limit - used, 0));
+             available = available ? std::min(*available, tracker_available) : tracker_available;
+         }
+@@ -40,7 +56,7 @@ std::optional<UInt64> getAvailableMemoryForSpilling()
+     if (!memory_tracker || memory_tracker->level != VariableContext::Process)
+         return {};
  
-     size_t pos = var.window_pos;
+-    return getMostStrictAvailableMemory(memory_tracker, /*exclude_releasable_page_cache=*/ true);
++    return getMostStrictAvailableMemory(memory_tracker, /*exclude_releasable_caches=*/ true);
+ }
+ 
+ size_t getMaxBytesBeforeExternalProcessing(size_t max_bytes, double max_bytes_ratio, std::string_view ratio_setting_name)
+@@ -146,7 +162,7 @@ std::optional<Int64> getServerFreeMemory()
+     Int64 hard_limit = total_memory_tracker.getHardLimit();
+     if (hard_limit <= 0)
+         return std::nullopt;
+-    return hard_limit - total_memory_tracker.get();
++    return hard_limit - getUsedMemoryWithoutReleasableCaches(total_memory_tracker);
+ }
+ 
+ static size_t getMaxThreadsForFreeMemoryImpl(size_t max_threads, UInt64 min_free_per_thread, std::optional<Int64> free_memory)
+```
+
+**File**: `src/Common/MemoryTrackerUtils.h` (modified, +3/-3)
+```diff
+@@ -7,13 +7,13 @@
+ #include <Common/MemoryTracker.h>
+ 
+ /// What the current query can still allocate under the strictest hard limit of the query, user or server, counting the
+-/// releasable page cache as free. None without a limit, or outside a query.
++/// releasable page cache and columns cache as free. None without a limit, or outside a query.
+ std::optional<UInt64> getAvailableMemoryForSpilling();
+ 
+ /// The query memory threshold at which an operator spills to disk, from its absolute setting `max_bytes` and
+ /// its ratio setting `max_bytes_ratio`, where 0 disables either. The ratio applies to the memory available
+ /// under the strictest query (`max_memory_usage`), user or server limit, where the userspace page cache above
+-/// its minimum size counts as available because the server tracker evicts it on demand, and has no effect
++/// its minimum size and the releasable part of the columns cache count as available, and has no effect
+ /// without such a limit. When both apply, the smaller threshold is used. An enabled ratio gives at least one
+ /// byte, because 0 disables spilling. `ratio_setting_name` names the ratio setting in the error for a ratio
+ /// outside [0, 1) and in the log.
+@@ -37,7 +37,7 @@ MemoryTracker * getCurrentUserMemoryTracker();
+ /// Create a memory tracker under the current query memory tracker.
+ std::unique_ptr<MemoryTracker> tryCreateMemoryTrackerUnderCurrentQuery(VariableContext level = VariableContext::Thread);
+ 
+-/// The server memory limit minus tracked memory, or `nullopt` if no server memory limit is set.
++/// The server memory limit minus tracked memory other than the releasable caches, or `nullopt` if no server memory limit is set.
+ std::optional<Int64> getServerFreeMemory();
+ 
+ /// Limit number of threads based on free memory (see `getServerFreeMemory`).
+```
+
+**File**: `src/Common/tests/gtest_memory_tracker.cpp` (modified, +155/-0)
+```diff
+@@ -4,18 +4,24 @@
+ #include <functional>
+ #include <future>
+ #include <memory>
++#include <optional>
++#include <string>
+ #include <thread>
+ 
+ #include <Common/CurrentMemoryTracker.h>
+ #include <Common/CurrentMetrics.h>
+ #include <Common/CurrentThread.h>
+ #include <Common/Exception.h>
++#include <Common/IMemoryReleasableCache.h>
+ #include <Common/LockMemoryExceptionInThread.h>
+ #include <Common/MemoryTracker.h>
+ #include <Common/MemoryTrackerBlockerInThread.h>
+ #include <Common/MemoryTrackerUntrackedAllocationsBlockerInThread.h>
++#include <Common/MemoryTrackerUtils.h>
+ #include <Common/OvercommitTracker.h>
++#include <Common/PageCache.h>
+ #include <Common/ProfileEvents.h>
++#include <Common/ServerOwnedMemory.h>
+ #include <Common/ThreadStatus.h>
+ #include <Common/TraceSender.h>
+ #include <Interpreters/ProcessList.h>
+@@ -159,6 +165,155 @@ TEST(MemoryTracker, GlobalLimitFailureRollsBackAmountAndRSS)
+     EXPECT_LE(std::abs(total_memory_tracker.getRSS() - rss_before), GLOBAL_TOLERANCE);
+ }
+ 
++/// Holds memory of the server and gives all of it back when asked, like the columns cache under a limit that leaves no room for it.
++class ReleasableCacheForTest : public DB::IMemoryReleasableCache
++{
++public:
++    ~ReleasableCacheForTest() override { clear(); }
++
++    void fill(Int64 size_)
++    {
++        ServerOwnedMemoryScope scope;
++        std::ignore = CurrentMemoryTracker::alloc(size_);
++        size += size_;
++    }
++
++    bool autoResize(Int64 memory_usage, size_t memory_limit) override
++    {
++        const Int64 usage_after = memory_usage - size;
++        clear();
++        return usage_after <= static_cast<Int64>(memory_limit);
++    }
++
++    [[nodiscard]] size_t releasableSizeInBytes() const override { return size; }
++
++private:
++    void clear()
++    {
++        ServerOwnedMemoryScope scope;
++        std::ignore = CurrentMemoryTracker::free(size);
++        size = 0;
++    }
++
++    Int64 size = 0;
++};
++
++/// The server tracker with a limit, a page cache and another cache that it evicts before it refuses an allocation.
++class MemoryTrackerReleasableCaches : public ::testing::Test
++{
++protected:
++    static constexpr Int64 CACHE_SIZE = 32 * MB;
++    static constexpr Int64 FREE_MEMORY = 10 * CACHE_SIZE;
++
++    /// The caches are empty when `body` starts.
++    void runWithCaches(size_t page_cache_min_size, const std::function<void()> & body)
++    {
++        const Int64 hard_limit_before = total_memory_tracker.getHardLimit();
++        runInThread(hierarchy, [&](MemoryTracker &)
++        {
++            page_cache.emplace(
++                /*history_window=*/ std::chrono::milliseconds(0), "LRU", /*size_ratio=*/ 0.5,
++                page_cache_min_size, /*max_size_in_bytes=*/ 2 * CACHE_SIZE, /*free_memory_ratio=*/ 0.0, /*num_shards=*/ 1);
++            /// The page cache starts at its minimum size and grows when the server has free memory.
++            page_cache->autoResize(0, 2 * CACHE_SIZE);
++            releasable_cache.emplace();
++
++            total_memory_tracker.setPageCache(&*page_cache);
++            DB::setMemoryReleasableCache(&*releasable_cache);
++            total_memory_tracker.setHardLimit(total_memory_tracker.get() + FREE_MEMORY);
++            SCOPE_EXIT({
++                total_memory_tracker.setHardLimit(hard_limit_before);
++                DB::setMemoryReleasableCache(nullptr);
++                total_memory_tracker.resetPageCache();
++                releasable_cache.reset();
++                page_cache.reset();
++            });
++
++            body();
++        });
++    }
++
++    void fillCaches()
++    {
++        const Int64 total_before = total_memory_tracker.get();
++
++        DB::PageCacheFile file;
++        file.path = "file";
++        for (Int64 offset = 0; offset < CACHE_SIZE; offset += MB)
++            page_cache->getOrSet(
++                file, {static_cast<size_t>(offset), static_cast<size_t>(MB)},
++                /*detached_if_missing=*/ false, /*inject_eviction=*/ false, [](const auto &) {});
++        releasable_cache->fill(CACHE_SIZE);
++
++        expectNear(page_cache->sizeInBytes(), CACHE_SIZE);
++        expectNear(total_memory_tracker.get() - total_before, 2 * CACHE_SIZE);
++    }
++
++    MemoryTrackerHierarchy hierarchy;
++    std::optional<DB::PageCache> page_cache;
++    std::optional<ReleasableCacheForTest> releasable_cache;
++};
++
++TEST_F(MemoryTrackerReleasableCaches, CountAsFreeServerMemory)
++{
++    runWithCaches(/*page_cache_min_size=*/ 0, [&]
++    {
++        expectNear(getServerFreeMemory().value(), FREE_MEMORY);
++        fillCaches();
++        expectNear(getServerFreeMemory().value(), FREE_MEMORY);
++
++        total_memory_tracker.setHardLimit(0);
++        EXPECT_FALSE(getServerFreeMemory().has_value());
++    });
++
++    /// The page cache never shrinks below its minimum size.
++    runWithCaches(/*page_cache_min_size=*/ 2 * CACHE_SIZE, [&]
++    {
++        fillCaches();
++        expectNear(getServerFreeMemory().value(), FREE_MEMORY - CACHE_SIZE);
++    });
++}
++
++TEST_F(MemoryTrackerReleasable
+```
+
+**File**: `src/Core/Settings.cpp` (modified, +7/-3)
+```diff
+@@ -464,7 +464,7 @@ See the settings tab in the Cloud console for a list of all service sizes.
+     DECLARE(UInt64, max_threads_min_free_memory_per_thread, 1_GiB, R"(
+ Lowers `max_threads` when the server is under memory pressure, to avoid starting highly-parallel queries that are likely to hit the memory limit.
+ 
+-Free memory is computed as the server's `max_server_memory_usage` minus the memory currently tracked by the global memory tracker. If that free memory is less than `max_threads` multiplied by this value, `max_threads` is reduced to the largest N such that `N * value <= free_memory`, with a minimum of `1`. Free memory is taken once per query, when its plan is built, so that all parts of the query are planned with the same number of threads.
++Free memory is computed as the server's `max_server_memory_usage` minus the memory currently tracked by the global memory tracker. Since version 27.1, the columns cache (except for the dictionaries of `LowCardinality` columns) and the userspace page cache above `page_cache_min_size` count as free memory, because the server evicts them on demand. If that free memory is less than `max_threads` multiplied by this value, `max_threads` is reduced to the largest N such that `N * value <= free_memory`, with a minimum of `1`. Free memory is taken once per query, when its plan is built, so that all parts of the query are planned with the same number of threads.
+ 
+ Set to `0` to disable this limit.
+ 
+@@ -4438,6 +4438,7 @@ external memory is used for aggregation.
+ For example, if set to `0.6`, `GROUP BY` will allow using 60% of the available memory
+ (under the query's `max_memory_usage` and the server/user/merges limits) at the beginning of the execution, after that, it will
+ start using external aggregation. The userspace page cache above `page_cache_min_size` counts as available memory.
++Since version 27.1, the columns cache counts as available memory too, except for the dictionaries of `LowCardinality` columns.
+ )", 0, \
+         {"25.1", 0.0, 0.5, "Enable automatic spilling to disk by default."}, \
+         {"24.12", 0., 0., "New setting."}) \
+@@ -4496,7 +4497,7 @@ Possible values:
+     DECLARE(Double, max_bytes_ratio_before_external_sort, 0.5, R"(
+ The ratio of available memory that is allowed for `ORDER BY`. Once reached, external sort is used.
+ 
+-For example, if set to `0.6`, `ORDER BY` will allow using `60%` of available memory (under the query's `max_memory_usage` and the server/user/merges limits) at the beginning of the execution, after that, it will start using external sort. The userspace page cache above `page_cache_min_size` counts as available memory.
++For example, if set to `0.6`, `ORDER BY` will allow using `60%` of available memory (under the query's `max_memory_usage` and the server/user/merges limits) at the beginning of the execution, after that, it will start using external sort. The userspace page cache above `page_cache_min_size` counts as available memory. Since version 27.1, the columns cache counts as available memory too, except for the dictionaries of `LowCardinality` columns.
+ 
+ Note, that `max_bytes_before_external_sort` is still respected, spilling to disk will be done only if the sorting block is bigger then `max_bytes_before_external_sort`, unless `min_bytes_before_external_sort` is set.
+ )", 0, \
+@@ -4537,6 +4538,7 @@ See [DISTINCT in external memory](/reference/statements/select/distinct#distinct
+ Fraction of the memory available under the query's `max_memory_usage` and the server or user memory limits,
+ used to calculate the external `DISTINCT` threshold at the start of execution. For example, `0.5` uses half
+ of the available memory. The userspace page cache above `page_cache_min_size` counts as available memory.
++Since version 27.1, the columns cache counts as available memory too, except for the dictionaries of `LowCardinality` columns.
+ 
+ Values must be at least `0` and less than `1`. `0` disables this threshold. Without an applicable
+ query, server or user memory limit, the ratio has no effect.
+@@ -4557,6 +4559,7 @@ See [LIMIT BY in external memory](/reference/statements/select/limit-by#limit-by
+ Fraction of the memory available under the query's `max_memory_usage` and the server or user memory limits,
+ used to calculate the external `LIMIT BY` threshold at the start of execution. For example, `0.5` uses half
+ of the available memory. The userspace page cache above `page_cache_min_size` counts as available memory.
++Since version 27.1, the columns cache counts as available memory too, except for the dictionaries of `LowCardinality` columns.
+ 
+ Values must be at least `0` and less than `1`. `0` disables this threshold. Without an applicable
+ query, server or user memory limit, the ratio has no effect.
+@@ -4579,6 +4582,7 @@ Fraction of the memory available under the query's `max_memory_usage` and the se
+ used to calculate the threshold for spilling the set of `IN` with a subquery to disk, at the start of
+ execution. For example, `0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #148841** (2027-01-01): Backport #112844 to 26.12: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
-- **PR #148840** (2027-01-01): Backport #112844 to 26.11: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
-- **PR #148839** (2027-01-01): Backport #112844 to 26.10: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
-- **PR #148838** (2027-01-01): Backport #112844 to 26.8: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
-- **PR #148836** (2027-01-01): Backport #112844 to 26.3: Fix data loss when a ReplicatedMergeTree INSERT is cancelled during ambiguous-commit recovery (@robot-ch-test-poll4)
-- **PR #148816** (2027-01-01): Update README.md (@zoesteinkamp)
+- **PR #149258** (2027-01-02): Fix flaky `test_refresh_lock_cleared_by_another_replica_during_refresh` (@groeneai)
+- **PR #149254** (2027-01-02): Fix flaky `test_concurrent_threads_soft_limit_defined_50` (@groeneai)
+- **PR #149247** (2027-01-02): Fix flaky `test_no_ttl_merges_in_busy_pool` around midnight at a month end (@groeneai)
+- **PR #149244** (2027-01-02): AST fuzzer oracle: skip a mismatch when a data lake table changed between the reads (@groeneai)
+- **PR #149243** (2027-01-02): Fix flaky test_replicated_database::test_detach_attach_table (@groeneai)
+- **PR #149242** (2027-01-02): Fix the nightly per-test coverage job failing on an OOM-killed server (@groeneai)
 
 ---
 
@@ -1934,38 +2008,62 @@ Fix out-of-memory in `pco_codec_decompress_fuzzer` on a stream with a huge lookb
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in FractionalLimitTransform.cpp
+## X. flaky test_refresh_lock_cleared_by_another_replica_during_refresh
 
 **RULE**:
-When implementing operations in `src/Processors/FractionalLimitTransform.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration/test_refreshable_mv_keeper_loss/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16f6d1df`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ff98f85`: flaky test_refresh_lock_cleared_by_another_replica_during_refresh. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Processors/FractionalLimitTransform.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/test_refreshable_mv_keeper_loss/test.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <Columns/ColumnSparse.h>
-    Columns last_row_sort_columns;
-    last_row_sort_columns.reserve(current_columns.size());
-    for (const auto * column : current_columns)
-        auto row_column = column->cloneEmpty();
-        row_column->insertFrom(*column, row);
-        /// The next chunk can hold the key in another representation, and a full column compares only with a full one.
-        last_row_sort_columns.push_back(removeSpecialRepresentations(std::move(row_column)));
+from helpers.test_tools import assert_logs_contain_with_retry
+        AS SELECT now() AS t, toUInt64(1) AS i
+    # Holds node2's refresh until node2 has reconnected and cancelled it, however long that takes.
+    failpoint = "refresh_mv_pause_after_executor_published"
+    node2.query(f"SYSTEM ENABLE FAILPOINT {failpoint}")
+    try:
+        node2.query(f"SYSTEM TEST VIEW re2.{view} SET FAKE TIME '{next_refresh}'")
+        node2.query(f"SYSTEM WAIT FAILPOINT {failpoint} PAUSE", timeout=60)
+        wait_for_status(node2, view, "Running", timeout=30)
+        wait_for_status(node1, view, "RunningOnAnotherReplica", timeout=30)
+
+        with PartitionManager() as pm:
+            pm.drop_instance_zk_connections(node2)
+            # node1 is on the real clock, so its grace period elapses. It then clears
+            # node2's lock and, being stopped, goes to Disabled.
+            wait_for_status(node1, view, "Disabled", timeout=60)
+            pm.restore_instance_zk_connections(node2)
+
+        assert_logs_contain_with_retry(
+            node2, f"Cancelling refresh in re2.{view}", retry_count=240
+        )
+    finally:
+        # Resumes the held refresh.
+        node2.query(f"SYSTEM DISABLE FA
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    MutableColumns last_row_sort_columns;
-    for (size_t i = 0; i < current_columns.size(); ++i)
-        last_row_sort_columns.emplace_back(current_columns[i]->cloneEmpty());
-        last_row_sort_columns[i]->insertFrom(*current_columns[i], row);
+        AS SELECT now() AS t, sum(sleepEachRow(1) + 1) AS i
+           FROM numbers(30) SETTINGS max_block_size = 1
+    node2.query(f"SYSTEM TEST VIEW re2.{view} SET FAKE TIME '{next_refresh}'")
+    wait_for_status(node2, view, "Running", timeout=30)
+    wait_for_status(node1, view, "RunningOnAnotherReplica", timeout=30)
+    with PartitionManager() as pm:
+        pm.drop_instance_zk_connections(node2)
+        # node1 is on the real clock, so its grace period elapses. It then clears
+        # node2's lock and, being stopped, goes to Disabled.
+        wait_for_status(node1, view, "Disabled", timeout=60)
+        pm.restore_instance_zk_connections(node2)
+    # node2 comes back while its SELECT still runs, and keeper says it holds no lock.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16f6d1df` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ff98f85` are properly handled with clean fallback behavior.

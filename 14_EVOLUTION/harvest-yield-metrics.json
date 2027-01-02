@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T18:46:07.205Z",
-  "total_cycles_completed": 22169,
-  "total_learnings_persisted": 22169,
-  "total_rules_promoted": 18522,
+  "last_updated": "2027-01-02T19:10:23.107Z",
+  "total_cycles_completed": 22172,
+  "total_learnings_persisted": 22172,
+  "total_rules_promoted": 18524,
   "history": [
-    {
-      "timestamp": "2027-01-01T20:04:36.915Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T20:19:35.194Z",
-      "repository": "OBLITERATUS/Qwen4-35B-A3B-OBLITERATED",
-      "learningId": "learn-huggingface-obliteratus-qwen4-35b-a3b-obliterated",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T20:19:50.549Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T20:36:32.805Z",
       "repository": "sliderforthewin/Looped-Qwen4-35B-A3B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T18:46:07.205Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T19:10:05.158Z",
+      "repository": "Zyphra/ZONOS3-Small",
+      "learningId": "learn-huggingface-zyphra-zonos3-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T19:10:13.421Z",
+      "repository": "mikelikesdesign/SwiftUI-experiments",
+      "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T19:10:23.107Z",
+      "repository": "ClickHouse/ClickHouse",
+      "learningId": "learn-github-clickhouse-clickhouse",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T18:46:16.102Z",
+  "last_updated": "2027-01-02T19:10:42.206Z",
   "total_records": 5261,
   "domains": {
     "A": {
@@ -11262,8 +11262,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "ec06f331374785c5f05916fce45f8f09735fb508ac538b68c5793af11cd45f79",
-      "created_at": "2026-12-27T19:45:35.303Z"
+      "content_hash": "349ed2c686a8e2fe63c180f003a9202f6ae28d46f3099b7d226f1b593fc67b38",
+      "created_at": "2027-01-02T19:10:24.293Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -21503,8 +21503,8 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-learnings-technical-construction-intelligence-clickhouse-c.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "3b033b4a837dbd6cf2fc82e340e1952a80551840d6a646479998c66688f07b50",
-      "created_at": "2026-12-26T06:26:07.290Z"
+      "content_hash": "0eb2477cf8834ed7fb69c1aa2a839ffb669194ab86ac020f9c62f3068068b8fe",
+      "created_at": "2027-01-02T19:10:42.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-",
@@ -51599,8 +51599,8 @@
       "title": "Architecture Intelligence: mikelikesdesign/SwiftUI-experiments Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-architecture-intelligence-mikelikesdesign-sw.md",
       "repository": "mikelikesdesign/SwiftUI-experiments",
-      "content_hash": "1517300ab60616a1637ef4536e08e21da75d2088813091caab28872982b59538",
-      "created_at": "2026-12-29T18:09:11.657Z"
+      "content_hash": "fbc535673302848dc6b16bf086664148e551c3de3ee851fec30d3c745735875f",
+      "created_at": "2027-01-02T19:10:14.628Z"
     },
     "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv",
@@ -51608,8 +51608,8 @@
       "title": "Architecture Intelligence: mikelikesdesign-swiftui-experiments-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-learnings-architecture-intelligence-mikelike.md",
       "repository": "mikelikesdesign-swiftui-experiments-learnings",
-      "content_hash": "97b63d862f56a475a643202353f2b9edc2700113af692c7a855eac9824317926",
-      "created_at": "2026-12-29T18:10:00.124Z"
+      "content_hash": "2f2ab6d97a2b29c8cd55a0d1ad05e331c3598991e6156f3c9657dd7e8911a803",
+      "created_at": "2027-01-02T19:10:39.246Z"
     },
     "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-devexpress-testcafe-core-invariants",
@@ -88265,8 +88265,8 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-small-research-knowledge-intelligence-zyphra-zonos3-small-core-.md",
       "repository": "Zyphra/ZONOS3-Small",
-      "content_hash": "bcab0ee2786d782a940d51e99dfbadd57b7b0b18ffd83a1fc0181b92501a37aa",
-      "created_at": "2026-12-26T07:20:17.224Z"
+      "content_hash": "6a55a4fdc4e5adabb5d5e1db7b55b469e6399f97e0b001fe82b4b48587e9e422",
+      "created_at": "2027-01-02T19:10:05.749Z"
     },
     "domain_intelligence-content-information-intelligence-buriy-python-readability-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-buriy-python-readability-core-invariants",
@@ -88325,8 +88325,8 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zyphra-zonos3-small-learnings-research-knowledge-intelligence-hf-zyphra-zonos.md",
       "repository": "hf-zyphra-zonos3-small-learnings",
-      "content_hash": "ae44cd2a3ca52a401f98663367b0f6915b2c3083cfc0995522e08f7d297fab45",
-      "created_at": "2026-12-26T07:21:13.117Z"
+      "content_hash": "f827463c3b8e50ead36c7ae986c6282f38f517296ed0ee0b22708c6585e15494",
+      "created_at": "2027-01-02T19:10:28.871Z"
     },
     "domain_intelligence-content-information-intelligence-buriy-python-readability-learnings-core-invaria": {
       "record_id": "domain_intelligence-content-information-intelligence-buriy-python-readability-learnings-core-invaria",

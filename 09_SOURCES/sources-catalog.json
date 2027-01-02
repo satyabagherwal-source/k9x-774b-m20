@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "34a617d8",
+    "sourceVersion": "ec6115df",
     "license": "Apache-2.0",
-    "contentHash": "6fd250ff378c62cc07fbb4ca7343e884353e7ac5b114a66e79878092947c2cec",
-    "lastHarvestedAt": "2027-01-01T06:37:40.499Z",
+    "contentHash": "24efcfad3d6461a7c86bf997c6508cc3ad7ce3dae7067f98155ccfb7abe49266",
+    "lastHarvestedAt": "2027-01-02T19:10:23.097Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -9763,10 +9763,10 @@
     "repository": "mikelikesdesign/SwiftUI-experiments",
     "platform": "github",
     "sourceUrl": "https://github.com/mikelikesdesign/SwiftUI-experiments",
-    "sourceVersion": "1bbf0b72",
+    "sourceVersion": "a2e06980",
     "license": "MIT",
-    "contentHash": "f5c63ee363c143b1a31ae79708737139d757185e11601bae863e25c3840ad0f8",
-    "lastHarvestedAt": "2026-12-29T18:09:11.155Z",
+    "contentHash": "8583f56dc64229a6599ad2928f7adadcdbc01a24a9a257a06f8ba271f512d38f",
+    "lastHarvestedAt": "2027-01-02T19:10:13.411Z",
     "learningId": "learn-github-mikelikesdesign-swiftui-experiments"
   },
   "jsonld-java-jsonld-java": {
@@ -15595,8 +15595,8 @@
     "sourceUrl": "https://huggingface.co/Zyphra/ZONOS3-Small",
     "sourceVersion": "hf-zyphra-zonos3-small",
     "license": "Open-Source",
-    "contentHash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
-    "lastHarvestedAt": "2026-12-26T07:20:16.661Z",
+    "contentHash": "5456354da9d447bad02c4db06e3be19168a56d3b1d80abfb183b3982baa52aa4",
+    "lastHarvestedAt": "2027-01-02T19:10:05.147Z",
     "learningId": "learn-huggingface-zyphra-zonos3-small"
   },
   "flohoeller-affectui": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-26T07:21:12.925Z",
+  "timestamp": "2027-01-02T19:10:28.623Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-zyphra-zonos3-small-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-zyphra-zonos3-small-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-26T07:21:12.925Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T19:10:28.623Z`  
 > **Learning ID**: `LEARN-EVO-hf-zyphra-zonos3-small-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-zyphra-zo`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-26T07:20:15.492Z  
+> **Timestamp**: 2027-01-02T19:10:03.803Z  
 > **Learning ID**: `learn-huggingface-zyphra-zonos3-small`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Zyphra/ZONOS3-Small](https://huggingface.co/Zyphra/ZONOS3-Small))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-26T07:20:15.294Z  
+> **Harvest Timestamp**: 2027-01-02T19:10:03.606Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: any-to-any
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 50293 downloads | 205 likes
+- **Stars / Engagement**: 203102 downloads | 283 likes
 
 ---
 

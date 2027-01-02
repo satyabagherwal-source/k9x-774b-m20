@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-QIGE",
-    "timestamp": "2026-12-31T14:54:45.230Z",
-    "repository": "ConceptCountry/qwen-concept-27b",
-    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
-    "contentHash": "48a6f012bbb6b4e3730f5a738f4611f16fc1336dd0863600ff42c37c3b3ffc18",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-QQLG",
-    "timestamp": "2026-12-31T14:54:55.780Z",
-    "repository": "DNSControl/dnscontrol",
-    "learningId": "learn-github-dnscontrol-dnscontrol",
-    "contentHash": "48a016d8ee696ad2d1a98a15c1874c3168ceeaf75800e533f69f1e9a6a6a135b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-9EQM",
-    "timestamp": "2026-12-31T15:09:26.878Z",
-    "repository": "babysor/UniversalThroat",
-    "learningId": "learn-github-babysor-universalthroat",
-    "contentHash": "661fd87bd99ed4da4891aec0272cc484cf5551d834ac296b2b50ffb0d500d2be",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-9G5V",
     "timestamp": "2026-12-31T15:09:28.723Z",
     "repository": "Abiray/MiniMax-H3-Image-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "cbeece3319839df7874b37ed1eba04575cf0261f75cde4bdfe4cd18b70295721",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-QKPE",
+    "timestamp": "2027-01-02T19:10:05.138Z",
+    "repository": "Zyphra/ZONOS3-Small",
+    "learningId": "learn-huggingface-zyphra-zonos3-small",
+    "contentHash": "5456354da9d447bad02c4db06e3be19168a56d3b1d80abfb183b3982baa52aa4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-QR2X",
+    "timestamp": "2027-01-02T19:10:13.401Z",
+    "repository": "mikelikesdesign/SwiftUI-experiments",
+    "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
+    "contentHash": "8583f56dc64229a6599ad2928f7adadcdbc01a24a9a257a06f8ba271f512d38f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-QYK1",
+    "timestamp": "2027-01-02T19:10:23.089Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "24efcfad3d6461a7c86bf997c6508cc3ad7ce3dae7067f98155ccfb7abe49266",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

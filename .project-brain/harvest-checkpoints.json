@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T18:46:07.208Z",
+  "last_updated": "2027-01-02T19:10:23.112Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9232,14 +9232,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "6fd250ff378c62cc07fbb4ca7343e884353e7ac5b114a66e79878092947c2cec",
-      "verified_at": "2027-01-01T06:37:40.508Z",
+      "content_hash": "24efcfad3d6461a7c86bf997c6508cc3ad7ce3dae7067f98155ccfb7abe49266",
+      "verified_at": "2027-01-02T19:10:23.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T06:37:40.508Z"
+      "last_updated": "2027-01-02T19:10:23.111Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -14692,14 +14692,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikelikesdesign-swiftui-experiments",
-      "content_hash": "f5c63ee363c143b1a31ae79708737139d757185e11601bae863e25c3840ad0f8",
-      "verified_at": "2026-12-29T18:09:11.168Z",
+      "content_hash": "8583f56dc64229a6599ad2928f7adadcdbc01a24a9a257a06f8ba271f512d38f",
+      "verified_at": "2027-01-02T19:10:13.426Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T18:09:11.168Z"
+      "last_updated": "2027-01-02T19:10:13.426Z"
     },
     "jsonld-java/jsonld-java": {
       "repository": "jsonld-java/jsonld-java",
@@ -23602,14 +23602,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zyphra-zonos3-small",
-      "content_hash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
-      "verified_at": "2026-12-26T07:20:16.675Z",
+      "content_hash": "5456354da9d447bad02c4db06e3be19168a56d3b1d80abfb183b3982baa52aa4",
+      "verified_at": "2027-01-02T19:10:05.162Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T07:20:16.675Z"
+      "last_updated": "2027-01-02T19:10:05.162Z"
     },
     "flohoeller/affectui": {
       "repository": "flohoeller/affectui",

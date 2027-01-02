@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T18:46:16.491Z",
+  "last_updated": "2027-01-02T19:10:42.736Z",
   "total_verified_learnings": 9482,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44347,
+  "total_items": 44351,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112658,10 +112658,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "d6938504",
-      "content_hash": "ec06f331374785c5f05916fce45f8f09735fb508ac538b68c5793af11cd45f79",
+      "source_version": "ec6115df",
+      "content_hash": "349ed2c686a8e2fe63c180f003a9202f6ae28d46f3099b7d226f1b593fc67b38",
       "domain_letter": "H",
-      "persisted_at": "2026-12-27T19:45:35.303Z"
+      "persisted_at": "2027-01-02T19:10:24.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse",
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "60ef4581",
-      "content_hash": "89364e73c8b162a5f9761f2fba6b72cd85463d21041fa82e2df915cf13335f98",
+      "source_version": "ec6115df",
+      "content_hash": "19a313ea83d868ac081240c3f083bb03a7824db640e7f5a06d2a1a41afd4f1b3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-30T20:33:47.922Z"
+      "persisted_at": "2027-01-02T19:10:24.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -258035,8 +258035,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "34a617d8",
-      "content_hash": "6fd250ff378c62cc07fbb4ca7343e884353e7ac5b114a66e79878092947c2cec",
+      "source_version": "ec6115df",
+      "content_hash": "24efcfad3d6461a7c86bf997c6508cc3ad7ce3dae7067f98155ccfb7abe49266",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -258229,6 +258229,11 @@
           "number": 16906,
           "title": "Empirical Invariant Guard in FractionalLimitTransform.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17143,
+          "title": "flaky test_refresh_lock_cleared_by_another_replica_during_refresh",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258236,7 +258241,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T06:37:40.014Z",
+      "verified_at": "2027-01-02T19:10:22.358Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258330,9 +258335,9 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b033b4a837dbd6cf2fc82e340e1952a80551840d6a646479998c66688f07b50",
+      "content_hash": "0eb2477cf8834ed7fb69c1aa2a839ffb669194ab86ac020f9c62f3068068b8fe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-26T06:26:07.290Z"
+      "persisted_at": "2027-01-02T19:10:42.206Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clickhouse-clickhouse-learning",
@@ -258342,9 +258347,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "b58acacf80eae5cc5ea5f23d9482f2c36955d8b123395233046cc3b9d856e5cf",
+      "content_hash": "f1b68e55f85e4b77962ef176c9a437b3aefc5e01b32da5e4f4aef4fedd8a2ad0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-26T06:26:07.703Z"
+      "persisted_at": "2027-01-02T19:10:42.736Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -399731,8 +399736,8 @@
       "slug": "mikelikesdesign-swiftui-experiments",
       "platform": "github",
       "source_url": "https://github.com/mikelikesdesign/SwiftUI-experiments",
-      "source_version": "2e4daf05",
-      "content_hash": "0ad901a461c270ef03a3d0644b80d95b81016613242b44baab3f592fef344bd1",
+      "source_version": "a2e06980",
+      "content_hash": "8583f56dc64229a6599ad2928f7adadcdbc01a24a9a257a06f8ba271f512d38f",
       "dossier_path": "07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mikelikesdesign-swiftui-experiments-learnings.md",
       "promoted_rules": [
@@ -399745,6 +399750,11 @@
           "number": 11937,
           "title": "Remove drag delete scrub start lag",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17142,
+          "title": "Show the opening montage at full README width",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -399752,7 +399762,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T20:51:42.173Z",
+      "verified_at": "2027-01-02T19:10:12.782Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -399794,10 +399804,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mikelikesdesign-swiftui-experiments-architecture-intelligence-mikelikesdesign-sw.md",
       "title": "Architecture Intelligence: mikelikesdesign/SwiftUI-experiments Core Invariants",
       "repository": "mikelikesdesign/SwiftUI-experiments",
-      "source_version": "1bbf0b72",
-      "content_hash": "1517300ab60616a1637ef4536e08e21da75d2088813091caab28872982b59538",
+      "source_version": "a2e06980",
+      "content_hash": "fbc535673302848dc6b16bf086664148e551c3de3ee851fec30d3c745735875f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T18:09:11.657Z"
+      "persisted_at": "2027-01-02T19:10:14.628Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mikelikesdesign-swiftui-experi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mikelikesdesign-swiftui-experi",
@@ -399807,9 +399817,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mikelikesdesign-swiftui-experiments-learnings",
       "repository": "mikelikesdesign-swiftui-experiments-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf9627c1a52b2e87e9726b8697a1b0f8531a64cdd9d9d3a181a347a422b695ba",
+      "content_hash": "adad7739844fa1faa1099852557c8fedcdefcb7e5d88fe8467b200ad3af149fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T22:55:16.033Z"
+      "persisted_at": "2027-01-02T19:10:39.760Z"
     },
     "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv": {
       "item_id": "domain_intelligence-architecture-intelligence-mikelikesdesign-swiftui-experiments-learnings-core-inv",
@@ -399819,9 +399829,9 @@
       "title": "Architecture Intelligence: mikelikesdesign-swiftui-experiments-learnings Core Invariants",
       "repository": "mikelikesdesign-swiftui-experiments-learnings",
       "source_version": "HEAD",
-      "content_hash": "97b63d862f56a475a643202353f2b9edc2700113af692c7a855eac9824317926",
+      "content_hash": "2f2ab6d97a2b29c8cd55a0d1ad05e331c3598991e6156f3c9657dd7e8911a803",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T18:10:00.124Z"
+      "persisted_at": "2027-01-02T19:10:39.246Z"
     },
     "rule-11098": {
       "learning_id": "rule-11098",
@@ -585561,7 +585571,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Zyphra/ZONOS3-Small",
       "source_version": "hf-zyphra-zonos3-small",
-      "content_hash": "2c1fdbd25232725a70efb815880e1a98cc792480399553d702613fd72c54b36b",
+      "content_hash": "5456354da9d447bad02c4db06e3be19168a56d3b1d80abfb183b3982baa52aa4",
       "dossier_path": "07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md",
       "promoted_rules": [],
@@ -585570,7 +585580,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T07:20:16.102Z",
+      "verified_at": "2027-01-02T19:10:04.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -585587,9 +585597,9 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Small Core Invariants",
       "repository": "Zyphra/ZONOS3-Small",
       "source_version": "hf-zyphra-zonos3-small",
-      "content_hash": "bcab0ee2786d782a940d51e99dfbadd57b7b0b18ffd83a1fc0181b92501a37aa",
+      "content_hash": "6a55a4fdc4e5adabb5d5e1db7b55b469e6399f97e0b001fe82b4b48587e9e422",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T07:20:17.224Z"
+      "persisted_at": "2027-01-02T19:10:05.749Z"
     },
     "rule-16013": {
       "learning_id": "rule-16013",
@@ -585663,9 +585673,9 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-small-learnings Core Invariants",
       "repository": "hf-zyphra-zonos3-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae44cd2a3ca52a401f98663367b0f6915b2c3083cfc0995522e08f7d297fab45",
+      "content_hash": "f827463c3b8e50ead36c7ae986c6282f38f517296ed0ee0b22708c6585e15494",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T07:21:13.117Z"
+      "persisted_at": "2027-01-02T19:10:28.871Z"
     },
     "candidate_directive-readability-prepare-0-9-1-with-formatted-text": {
       "item_id": "candidate_directive-readability-prepare-0-9-1-with-formatted-text",
@@ -626694,6 +626704,58 @@
       "content_hash": "9bdf8460dc29bc2eea46e552d02feba558228a2510afaa69598ca0641ef8a400",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T18:46:15.677Z"
+    },
+    "rule-17142": {
+      "learning_id": "rule-17142",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17142,
+      "title": "Show the opening montage at full README width",
+      "source_url": "https://github.com/mikelikesdesign/SwiftUI-experiments",
+      "source_version": "a2e06980",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T19:10:12.782Z"
+    },
+    "candidate_directive-show-the-opening-montage-at-full-readme-width": {
+      "item_id": "candidate_directive-show-the-opening-montage-at-full-readme-width",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RAJY-show-the-opening-montage-at-full-readme-width.md",
+      "title": "Show the opening montage at full README width",
+      "repository": "mikelikesdesign-swiftui-experiments-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f61d445638608496cfeb1fae891aed2acff1d10ce70e5a729059891c78db39c1",
+      "domain_letter": "I",
+      "persisted_at": "2027-01-02T19:10:38.639Z"
+    },
+    "rule-17143": {
+      "learning_id": "rule-17143",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17143,
+      "title": "flaky test_refresh_lock_cleared_by_another_replica_during_refresh",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "ec6115df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T19:10:22.358Z"
+    },
+    "candidate_directive-flaky-test_refresh_lock_cleared_by_another_replica_during_refresh": {
+      "item_id": "candidate_directive-flaky-test_refresh_lock_cleared_by_another_replica_during_refresh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RCUI-flaky-test_refresh_lock_cleared_by_another_replica_during_refresh.md",
+      "title": "flaky test_refresh_lock_cleared_by_another_replica_during_refresh",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d805d218685cdc590fc66c1b3b7e744e33614024b77b7a4d1068b23f5253e5f",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T19:10:41.611Z"
     }
   },
   "ai-builder-brain": {

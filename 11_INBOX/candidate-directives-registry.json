@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T18:46:15.677Z",
+  "last_updated": "2027-01-02T19:10:41.611Z",
   "directives": [
     {
       "id": "CD-001",
@@ -217629,6 +217629,46 @@
       "source_repo": "projectdiscovery-nuclei",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B1A1C9-skip-templates-outside-affected-versions.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-RAJY",
+      "directive_title": "Show the opening montage at full README width",
+      "source_repo": "mikelikesdesign-swiftui-experiments-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RAJY-show-the-opening-montage-at-full-readme-width.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-RCUI",
+      "directive_title": "flaky test_refresh_lock_cleared_by_another_replica_during_refresh",
+      "source_repo": "clickhouse-clickhouse-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RCUI-flaky-test_refresh_lock_cleared_by_another_replica_during_refresh.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9BF6A3",
+      "directive_title": "Show the opening montage at full README width",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mikelikesdesign-swiftui-experiments",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9BF6A3-show-the-opening-montage-at-full-readme-.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-772321",
+      "directive_title": "flaky test_refresh_lock_cleared_by_another_replica_during_refresh",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clickhouse-clickhouse",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-772321-flaky-test-refresh-lock-cleared-by-anoth.md",
       "staged_date": "2027-01-02"
     }
   ]

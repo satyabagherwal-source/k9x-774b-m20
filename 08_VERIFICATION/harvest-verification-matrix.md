@@ -23661,3 +23661,6 @@
 | `CYCLE-20270102-VHH7` | `2027-01-02T18:45:54.619Z` | `ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf-learnings.md` | Yes (`62e13e5a...`) |
 | `CYCLE-20270102-VO2C` | `2027-01-02T18:46:03.156Z` | `wzh4869/AppPorts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17140` | Yes (`a12db777...`) |
 | `CYCLE-20270102-VR6H` | `2027-01-02T18:46:07.193Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17141` | Yes (`cbeece33...`) |
+| `CYCLE-20270102-QKPE` | `2027-01-02T19:10:05.138Z` | `Zyphra/ZONOS3-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-small-learnings.md` | Yes (`5456354d...`) |
+| `CYCLE-20270102-QR2X` | `2027-01-02T19:10:13.401Z` | `mikelikesdesign/SwiftUI-experiments` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17142` | Yes (`8583f56d...`) |
+| `CYCLE-20270102-QYK1` | `2027-01-02T19:10:23.089Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17143` | Yes (`24efcfad...`) |

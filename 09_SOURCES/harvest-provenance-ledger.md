@@ -23694,3 +23694,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-02T18:45:54.624Z |
 | `learn-github-wzh4869-appports` | `https://github.com/wzh4869/AppPorts` | `f42ddc0c` | Multi-dimensional audit evidence | 2027-01-02T18:46:03.161Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `c0cd0ba6` | Multi-dimensional audit evidence | 2027-01-02T18:46:07.198Z |
+| `learn-huggingface-zyphra-zonos3-small` | `https://huggingface.co/Zyphra/ZONOS3-Small` | `hf-zyphra-` | Multi-dimensional audit evidence | 2027-01-02T19:10:05.147Z |
+| `learn-github-mikelikesdesign-swiftui-experiments` | `https://github.com/mikelikesdesign/SwiftUI-experiments` | `a2e06980` | Multi-dimensional audit evidence | 2027-01-02T19:10:13.411Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `ec6115df` | Multi-dimensional audit evidence | 2027-01-02T19:10:23.097Z |
