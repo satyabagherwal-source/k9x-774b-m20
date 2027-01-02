@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md`  
 > **Source**: github ([https://github.com/ShiftHackZ/Stable-Diffusion-KMP](https://github.com/ShiftHackZ/Stable-Diffusion-KMP))  
-> **Source Version**: `83f38992`  
+> **Source Version**: `d3d68f34`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T07:28:24.254Z  
+> **Timestamp**: 2027-01-02T00:31:42.993Z  
 > **Learning ID**: `learn-github-shifthackz-sdai-kmp`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shifthackz-stable-diffusion-kmp-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShiftHackZ/Stable-Diffusion-KMP](https://github.com/ShiftHackZ/Stable-Diffusion-KMP))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T07:28:24.249Z  
+> **Harvest Timestamp**: 2027-01-02T00:31:42.988Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Stable Diffusion AI client app for Android and iOS
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1308 stars
+- **Stars / Engagement**: 1323 stars
 
 ---
 
@@ -763,30 +763,13 @@ internal actual fun platformCurrentTimeMillis(): Long = System.currentTimeMillis
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #713** (2026-11-15): **Title: ONNX sampling steps and CFG scale reset after app restart
+- **Issue #822** (2026-12-31): **[Bug] Android: generation fails with "Max frame size switch is not supported in OkHttp engine" (1.3.1 or newer)**
+  *Symptoms*: ### Affected platform  Android  ### SDAI version and build  1.3.1 or nighty  ### Android flavor  Full  ### Installation source  GitHub release  ### Device and OS version  VIVO X200 pro  ### What happened?  On Android, starting a remote image generation fails immediately with the error dialog:  `Max frame size switch is not supported in OkHttp engine.`  Testing the backend connection succeeds, and plain HTTP requests work fine. Browser-based WebUI generation against the same backend also works. The failure is deterministic on Android (100% reproducible) and appears to be a client-side configuration bug, not a server or connectivity problem.  <img width="864" height="1920" alt="image" src="https://github.com/user-attachments/assets/b337c3f1-b1e5-4b62-ae12-40872efa8149" />  ### Steps to reproduce  1. Configure a SwarmUI backend and confirm the connection test passes. 2. Open Text-to-Image and tap the generate button. 3. The error dialog appears immediately, before any generation starts.   ### Expected behavior  The generation request is sent and progress updates are received over the WebSocket.  A `WebSocketException` is thrown before any WebSocket frame is sent, so generation never starts.  Root cause  `network/src/commonMain/kotlin/com/shifthackz/aisdv1/network/client/HttpClientFactory.kt` (line 41 in 1.3.1):  ```kotlin install(WebSockets) { maxFrameSize = 64L * 1024 * 1024 }  On Android the actual engine is OkHttp (network/src/androidMain/.../PlatformHttpClient.android.kt: pl
 
-Device: Samsung Galaxy A55 5G, model SM-A556E
-RAM: approximately 11.4 GB
-SDAI provider: Microsoft ONNX
-Model: Absolute Reality
-Installed version: 1.1.2
-
-The ONNX benchmark recommends 512 x 512, 16 sampling steps, and CFG scale 6.0. Generation works successfully with those settings.
-
-However, after closing and reopening SDAI:
-- Absolute Reality remains selected
-- Width 512 remains selected
-- Height 512 remains selected
-- Sampling steps reset from 16 to 20
-- CFG scale resets from 6.0 to 7.0
-
-The numeric ONNX generation settings do not persist between app launches, while the model and resolution do persist.
-
-Please make the ONNX sampling steps and CFG scale values persistent.**
-  *Symptoms*: **Describe the bug** A clear and concise description of what the bug is.  **To Reproduce** Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error  **Expected behavior** A clear and concise description of what you expected to happen.  **Screenshots** If applicable, add screenshots to help explain your problem.  **Desktop (please complete the following information):**  - OS: [e.g. iOS]  - Browser [e.g. chrome, safari]  - Version [e.g. 22]  **Smartphone (please complete the following information):**  - Device: [e.g. iPhone6]  - OS: [e.g. iOS8.1]  - Browser [e.g. stock browser, safari]  - Version [e.g. 22]  **Additional context** Add any other context about the problem here. 
-
-- **Issue #622** (2026-11-24): **Empty "Sampling method" list after app unload**
-  *Symptoms*: **Describe the bug** When using Automatic 1111, if the app is unloaded by the system for resources, the "Sampling method" list will be empty when the app is reopened. It requires swiping the app from Recents to fix the problem.  **To Reproduce** Steps to reproduce the behavior: 1. Set up app for Automatic 1111 2. Use other apps for a while (or an app designed to fill RAM) 3. Return to this app  **Expected behavior** The list should either remember it's previous state or the app should fetch data from the server again.  **Smartphone**  - Device: Galaxy A25 5G  - OS: Android 16  **Screenshots** ![Image](https://github.com/user-attachments/assets/17b10af1-d390-4773-b92d-d2ada9cc6c13)
+- **Issue #800** (2026-12-31): **F-Droid can't build**
+  *Symptoms*: ### Affected platform  Android  ### SDAI version and build  -  ### Android flavor  Full  ### Installation source  GitHub release  ### Device and OS version  can you remove buildid from libsdai_mnn.so ?  some hints: https://f-droid.org/docs/Reproducible_Builds/#cmake  ### What happened?  -  ### Steps to reproduce  -  ### Expected behavior  -  ### Generation provider  -  ### Model details (generation or model download issues)  _No response_  ### Generation and server settings (if applicable)  _No response_  ### Screenshots, video, and logs  _No response_  ### Additional context  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > Hi, the issue have been addressed and new 1.3.1 release tagged.  Please let me know if it resolved reproducibility issue.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -803,159 +786,266 @@ Please make the ONNX sampling steps and CFG scale values persistent.**
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83f38992` (2026-12-05)
-**Commit Message**: Announce SDAI 1.4.0: Unfolding & Upscaling
+### Incident Patch 1: `0fe69ef0` (2026-12-10)
+**Commit Message**: Fix Android SwarmUI WebSocket generation and model picker reloads (#828)
 
-**File**: `CITATION.cff` (modified, +6/-3)
+**File**: `network/src/androidUnitTest/kotlin/com/shifthackz/aisdv1/network/client/HttpClientWebSocketTest.kt` (added, +71/-0)
 ```diff
-@@ -2,13 +2,15 @@ cff-version: 1.2.0
- message: "If you use this software, please cite it using the metadata below."
- title: "SDAI"
- type: software
--version: "1.3.1"
--date-released: "2026-11-25"
-+version: "1.4.0"
-+date-released: "2026-12-03"
- abstract: >-
-   SDAI is an independent, open-source AI image generation client for
-   Android and iOS. It provides a unified mobile workflow for self-hosted
-   AUTOMATIC1111 and SwarmUI servers, hosted image APIs, crowdsourced generation,
--  and supported on-device generation runtimes.
-+  and supported on-device generation runtimes. It provides adaptive layouts for
-+  foldables and tablets, and on-device upscaling for existing and newly
-+  generated images.
- authors:
-   - family-names: "Moroz"
-     given-names: "Dmytro"
-@@ -21,6 +23,7 @@ url: "https://sdai.moroz.cc"
- keywords:
-   - "artificial intelligence"
-   - "image generation"
-+  - "image upscaling"
-   - "diffusion models"
-   - "AUTOMATIC1111"
-   - "Android"
+@@ -0,0 +1,71 @@
++package com.shifthackz.aisdv1.network.client
++
++import io.ktor.client.plugins.websocket.webSocket
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.async
++import kotlinx.coroutines.runBlocking
++import kotlinx.coroutines.withTimeout
++import org.junit.Assert.assertTrue
++import org.junit.Test
++import java.net.InetAddress
++import java.net.ServerSocket
++import java.security.MessageDigest
++import java.util.Base64
++import kotlin.time.Duration.Companion.milliseconds
++
++/**
++ * Guards the production Android client against WebSocket settings unsupported by OkHttp.
++ *
++ * @author Dmitriy Moroz
++ */
++class HttpClientWebSocketTest {
++    @Test
++    fun `given production Android client, WebSocket upgrade succeeds, expected session opens without frame size exception`() =
++        runBlocking {
++            // Given
++            ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { server ->
++                server.soTimeout = 5_000
++                val handshake = async(Dispatchers.IO) {
++                    server.accept().use { socket ->
++                        socket.soTimeout = 5_000
++                        val reader = socket.getInputStream().bufferedReader()
++                        val headers = generateSequence { reader.readLine() }
++                            .takeWhile { it.isNotEmpty() }.toList()
++                        val key = headers.first {
++                            it.startsWith("Sec-WebSocket-Key:", ignoreCase = true)
++                        }.substringAfter(':').trim()
++                        val accept = Base64.getEncoder().encodeToString(
++                            MessageDigest.getInstance("SHA-1").digest(
++                                (key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").toByteArray()
++                            )
++                        )
++                        socket.getOutputStream().apply {
++                            write(
++                                ("HTTP/1.1 101 Switching Protocols\r\n" +
++                                        "Upgrade: websocket\r\n" +
++                                        "Connection: Upgrade\r\n" +
++                                        "Sec-WebSocket-Accept: $accept\r\n\r\n").toByteArray()
++                            )
++                            write(byteArrayOf(0x88.toByte(), 0))
++                            flush()
++                        }
++                        socket.getInputStream().read()
++                    }
++                }
++                createConfiguredHttpClient().use { client ->
++                    var hasOpenedSession = false
++
++                    // When
++                    withTimeout(5_000.milliseconds) {
++                        client.webSocket("ws://127.0.0.1:${server.localPort}/") {
++                            hasOpenedSession = true
++                        }
++                        handshake.await()
++                    }
++
++                    // Then
++                    assertTrue(hasOpenedSession)
++                }
++            }
++        }
++}
 ```
 
-**File**: `README.md` (modified, +8/-0)
+**File**: `network/src/commonMain/kotlin/com/shifthackz/aisdv1/network/client/HttpClientFactory.kt` (modified, +8/-8)
 ```diff
-@@ -23,6 +23,8 @@ SDAI is an independent, open-source AI image generation client for Android and i
+@@ -1,7 +1,5 @@
+ package com.shifthackz.aisdv1.network.client
  
- No ads. No telemetry. No lock-in to a single provider.
+-import io.ktor.client.plugins.websocket.WebSockets
+-
+ import io.ktor.client.HttpClient
+ import io.ktor.client.HttpClientConfig
+ import io.ktor.client.engine.HttpClientEngineConfig
+@@ -10,25 +8,27 @@ import io.ktor.client.plugins.HttpTimeout
+ import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+ import io.ktor.client.plugins.logging.LogLevel
+ import io.ktor.client.plugins.logging.Logging
++import io.ktor.client.plugins.websocket.WebSockets
+ import io.ktor.http.ContentType
+ import io.ktor.serialization.kotlinx.json.json
+ import kotlinx.serialization.json.Json
  
-+**[SDAI 1.4.0: Unfolding & Upscaling](https://sdai.moroz.cc/blog/1.4.0-release/)** adds adaptive layouts for foldables and tablets and 2× or 4× on-device image upscaling on Android and iOS.
-+
- ## Project Documentation
+ /**
+  * Selects the native HTTP engine for the current platform.
+  *
+- * @return Result produced by `platformHttpClientEngine`.
++ * @return Engine factory used for this platform's HTTP and WebSocket connections.
+  * @author Dmitriy Moroz
+  */
+ expect fun platformHttpClientEngine(): HttpClientEngineFactory<HttpClientEngineConfig>
  
- Root-level Markdown documents:
-@@ -112,6 +114,12 @@ iOS uses the shared mobile experience with remote generation providers, Silicon
- - Inpaint for A1111-powered Img2Img.
- - Prompt tagging, optional advanced controls, seed handling, steps, CFG scale, size controls, and provider-specific model options.
+ /**
+- * Creates the SDAI value produced by `createConfiguredHttpClient`.
++ * Creates a platform-native HTTP client with WebSockets, timeouts and provider JSON support.
++ * The caller owns the client and must close it when it is no longer needed.
+  *
+- * @param json json value consumed by the API.
+- * @param installContentNegotiation install content negotiation value consumed by the API.
++ * @param json Codec used to serialize requests and deserialize provider responses.
++ * @param installContentNegotiation Whether to install automatic JSON body conversion.
+  * @param connectionTimeoutProvider Optional live connection limit for AI provider clients.
+- * @param configure configure value consumed by the API.
++ * @param configure Additional client configuration applied after the shared defaults.
+  * @author Dmitriy Moroz
+  */
+ fun createConfiguredHttpClient(
+@@ -38,7 +38,7 @@ fun createConfiguredHttpClient(
+     configure: HttpClientConfig<HttpClientEngineConfig>.() -> Unit = {},
+ ): HttpClient = HttpClient(platformHttpClientEngine()) {
+     expectSuccess = true
+-    install(WebSockets) { maxFrameSize = 64L * 1024 * 1024 }
++    install(WebSockets)
  
-+### Upscale
-+
-+- Open **Upscaler** to enlarge an existing image, or enable **Upscale generated images** in Txt2Img or Img2Img to upscale the result automatically.
-+- Download an upscaler model in **Upscaler configuration**. MNN is available on Android and iOS, and Android also offers ESRGAN. Both run on-device and offer 2× and 4× output.
-+- The upscaler accepts up to 1,024 pixels per input edge. For larger standalone inputs, SDAI asks before resizing proportionally. For generation with upscaling enabled, set both generation dimensions to 1,024 pixels or less.
-+
- ### Save and Review
- 
- - Local in-app gallery for generated images.
+     if (installContentNegotiation) {
+         install(ContentNegotiation) {
 ```
 
-**File**: `docs/blog/1.4.0-release/BLOGPOST.md` (added, +42/-0)
+**File**: `presentation/components/src/androidUnitTest/kotlin/com/shifthackz/aisdv1/presentation/components/widget/engine/EngineSelectionViewModelTest.kt` (modified, +25/-0)
 ```diff
-@@ -0,0 +1,42 @@
-+---
-+title: "SDAI 1.4.0: Unfolding & Upscaling"
-+description: "SDAI 1.4.0 brings adaptive layouts to foldables and tablets, plus 2× and 4× on-device image upscaling. Try it on Android, iPhone, or iPad."
-+date: "2026-12-05"
-+category: "Release"
-+cover_alt: "SDAI 1.4.0: Unfolding & Upscaling. An illustrated foldable phone shows a mountain landscape transitioning from coarse pixels to fine detail."
-+---
+@@ -657,6 +657,31 @@ class EngineSelectionViewModelTest {
+             coVerify(exactly = 0) { stubFetchAndGetStabilityAiEnginesUseCase() }
+         }
+ 
++    @Test
++    fun `given SwarmUI model discovery, unrelated settings change during loading, expected request completes without restarting`() =
++        runTest(testDispatcher) {
++            // Given
++            mockInitialData(DataTestCase.Mock, ServerSource.SWARM_UI)
++            val response = CompletableDeferred<Unit>()
++            coEvery { stubFetchAndGetSwarmUiModelsUseCase() } coAnswers {
++                response.await()
++                mockSwarmUiModels
++            }
++            val model = createViewModel()
++            runCurrent()
 +
-+Open your foldable and the gallery makes room for more images. Pick a favorite and you can make it bigger right in SDAI. **Unfolding & Upscaling** is the SDAI 1.4.0 release, with layouts that adapt to foldables and tablets and a new on-device image upscaler for Android and iOS.
++            // When
++            stubSettings.value = stubSettings.value.copy(developerMode = true)
++            runCurrent()
++            response.complete(Unit)
++            advanceUntilIdle()
 +
-+[Update on Google Play](https://play.google.com/store/apps/details?id=com.shifthackz.aisdv1.app) · [Update on the App Store](https://apps.apple.com/us/app/sdai-ai-image-generator/id6778314183)
++            // Then
++            Assert.assertFalse(model.state.value.loading)
++            Assert.assertEquals(mockSwarmUiModels.map { it.name }, model.state.value.swarmModels)
++            coVerify(exactly = 1) { stubFetchAndGetSwarmUiModelsUseCase() }
++        }
 +
-+- [What changes when you unfold](#what-changes-when-you-unfold)
-+- [How to upscale an image](#how-to-upscale-an-image)
-+- [How to upscale after generation](#how-to-upscale-after-generation)
-+- [Does upscaling work offline?](#does-upscaling-work-offline)
-+
-+## What changes when you unfold
-+
-+On a wide Android screen, SDAI moves its main navigation to the side. The gallery fits more thumbnails across as space opens up and returns to your chosen column count in a compact window. The layout responds to the space the app actually has, so it can adapt when you unfold your phone, rotate a tablet, or resize a split-screen window.
-+
-+The release also gives iPad layouts room to use a wider window while keeping native navigation. The refreshed input controls are available on smaller screens, too. See the [gallery on an unfolded Android device](https://sdai.moroz.cc/screenshots/googleplay/en-US/foldableScreenshots/04-gallery-foldable-wide.png) for an example.
-+
-+## How to upscale an image
-+
-+SDAI’s on-device upscaler can enlarge an existing image to **2× or 4× its input width and height**. Use it with an image you import or one already in your SDAI gallery.
-+
-+1. Open **Upscaler** and download a model in **Upscaler configuration**. MNN is available on Android and iOS. Android also offers ESRGAN.
-+2. Pick an image, choose **2×** or **4×**, then check the output dimensions and tap **Upscale**.
-+3. Save the result from the preview or open it in the gallery.
-+
-+For example, a 768 × 512 image becomes 1,536 × 1,024 at 2× or 3,072 × 2,048 at 4×. If either side of an imported image exceeds 1,024 pixels, SDAI asks before resizing it to fit, keeping its proportions. The chosen factor then applies to the resized input.
-+
-+## How to upscale after generation
-+
-+In text-to-image or image-to-image, enable **Upscale generated images** and choose a downloaded model and scale factor. SDAI runs the upscaler as the final step, including when the image was generated by a remote provider. With the option enabled, set your generation width and height to 1,024 pixels or less.
-+
-+## Does upscaling work offline?
-+
-+Yes. After you download a model, the Upscaler can enlarge an existing image without an internet connection or an upload to an upscaling service. If you enable upscaling after generation, that last step also runs on-device. A remote generation provider still needs its usual connection.
-+
-+Try SDAI 1.4.0 with an image you already like, or turn on upscaling for your next generation. Find your backend in the [SDAI provider guides](/#providers) or browse the [source and release history on GitHub](https://github.com/ShiftHackZ/SDAI-KMP/releases).
+     /**
+      * Publishes the same captured connection through configuration, preferences and catalog discovery.
+      *
 ```
 
-**File**: `docs/blog/1.4.0-release/DISCORD.md` (added, +8/-0)
+**File**: `presentation/components/src/commonMain/kotlin/com/shifthackz/aisdv1/presentation/components/widget/engine/EngineSelectionViewModel.kt` (modified, +2/-8)
 ```diff
-@@ -0,0 +1,8 @@
-+**SDAI 1.4.0 — Unfolding & Upscaling** is out on Google Play and the App Store.
-+
-+- **Foldables and tablets:** The gallery fits more images on wider screens, and Android switches to side navigation when there’s room.
-+- **On-device Upscaler:** Import an image or pick one from your gallery, then enlarge it **2× or 4×**. Choose MNN on Android or iOS, or ESRGAN on Android.
-+- **Upscale after generation:** Turn on **Upscale generated images** in text-to-image or image-to-image. SDAI runs the extra step on your device, even if the generation ran remotely.
-+
-+Start in **Upscaler**, download a model, and try it on a favorite image. Here’s the walkthrough and download links:
-+https://sdai.moroz.cc/blog/1.4.0-release/
-```
-
-**File**: `docs/blog/1.4.0-release/LINKEDIN.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+SDAI 1.4.0: Unfolding & Upscaling
-+
-+Unfold an Android phone and SDAI moves navigation to the side, giving the gallery room for more images. The update also adapts to tablet layouts, including iPad.
-+
-+The new Upscaler enlarges imported images or gallery results by 2× or 4×. You can also run it as the final step after generating an image. Once the upscaler model is downloaded, that step runs on your device.
-+
-+SDAI 1.4.0 is available on Google Play and the App Store. See the release notes and how to try it:
-+https://sdai.moroz.cc/blog/1.4.0-release/
-```
-
-**File**: `docs/blog/1.4.0-release/TELEGRAM.md` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+**SDAI 1.4.0: Unfolding & Upscaling**
-+
-+Open your foldable and see more of your gallery. SDAI now adapts to foldables and tablets, with side navigation on wider Android screens.
-+
-+Want a bigger version of an image? The new **Upscaler** lets you enlarge it **2× or 4×** on your device. Pick something from your gallery or let SDAI upscale each result after generation.
-+
-+Available on Google Play and the App Store. See what’s new and how to try the Upscaler:
-+https://sdai.moroz.cc/blog/1.4.0-release/
+@@ -37,6 +37,7 @@ import com.shifthackz.aisdv1.domain.usecase.swarmmodel.FetchAndGetSwarmUiModelsU
+ import kotlinx.coroutines.flow.catch
+ import kotlinx.coroutines.flow.collectLatest
+ import kotlinx.coroutines.flow.combine
++import kotlinx.coroutines.flow.distinctUntilChanged
+ import kotlinx.coroutines.flow.map
+ import kotlinx.coroutines.withTimeoutOrNull
+ import kotlin.time.Duration.Companion.milliseconds
+@@ -167,6 +168,7 @@ class EngineSelectionViewModel(
+                 .combine(localMnnModels) { (config, localModels), mnnModels ->
+                     config to if (config.source == ServerSource.LOCAL_MNN) mnnModels else localModels
+                 }
++                .distinctUntilChanged()
+                 .catch { onError(it) }
+                 .collectLatest { (config, localModels) ->
+                     updateState {
+@@ -222,7 +224,6 @@ class EngineSelectionViewModel(
+      * Routes a user intent to its state transition or authorized side-effect handler.
+      *
+      * @param intent User event emitted by this screen’s production controls.
+-     *
+      * @author Dmitriy Moroz
+      */
+     override fun processIntent(intent: EngineSelectionIntent) {
+@@ -294,7 +295,6 @@ class EngineSelectionViewModel(
+      * Loads catalogs appropriate to one captured configuration without invoking unrelated providers.
+      *
+      * @param config Captured provider configuration associated with these model choices.
+-     *
+      * @author Dmitriy Moroz
+      */
+     private suspend fun loadOptions(config: Configuration): RemoteOptions {
+@@ -351,7 +351,6 @@ class EngineSelectionViewModel(
+      * Refreshes strict catalog operations and records failure for the explicit retry UI.
+      *
+      * @param options Current provider snapshot and initially empty catalog.
+-     *
+      * @author Dmitriy Moroz
+      */
+     private suspend fun loadEasyDiffusionOptions(options: RemoteOptions): RemoteOptions = try {
+@@ -380,7 +379,6 @@ class EngineSelectionViewModel(
+      *
+      * @param options Captured configuration associated with the fetched choices or refresh state.
+      * @param publish Immediate state update performed while provider replacement is excluded.
+-     *
+      * @author Dmitriy Moroz
+      */
+     private suspend fun publishCurrentOptions(options: RemoteOptions, publish: () -> Unit) {
+@@ -399,7 +397,6 @@ class EngineSelectionViewModel(
+      * Publishes checkpoint-switch loading state, changes the server model and reloads the selected catalog.
+      *
+      * @param value Exact AUTOMATIC1111 checkpoint title selected by the picker.
+-     *
+      * @author Dmitriy Moroz
+      */
+     private fun selectA1111Model(value: String) {
+@@ -439,7 +436,6 @@ class EngineSelectionViewModel(
+      * Bounds legacy remote discovery, reporting failures and returning an empty choice list for the picker.
+      *
+      * @param block Legacy provider catalog request subject to the model picker's discovery timeout.
+-     *
+      * @author Dmitriy Moroz
+      */
+     private suspend fun <T> loadList(block: suspend () -> List<T>): List<T> = runCatching {
+@@ -478,7 +474,6 @@ private fun Configuration.selectedLocalModelId(): String = when (source) {
+  * @param onnxModels Current ONNX model download/selection catalog.
+  * @param sdxlModels Current stable-diffusion.cpp model download/selection catalog.
+  * @param coreMlModels Current Core ML model download/selection catalog.
+- *
+  * @author Dmitriy Moroz
+  */
+ private data class LocalModelOptions(
+@@ -537,7 +532,6 @@ private fun String.safeHuggingFaceModelAlias(): String =
+  * @param hasEasyDiffusionModelLoadFailed Whether the latest strict checkpoint refresh failed; the UI offers an explicit retry.
+  * @param hfModels Supported Hugging Face model choices.
+  * @param stEngines Available Stability AI engines.
+- *
+  * @author Dmitriy Moroz
+  */
+ private data class RemoteOptions(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #821** (closed): Bump io.mockk:mockk from 1.14.12 to 1.14.13 (@dependabot[bot])
-- **PR #820** (2026-12-02): Add Google Play tips and unify donation options (@ShiftHackZ)
-- **PR #819** (2026-12-01): Add native iOS tip jar and independent donation tabs (@ShiftHackZ)
-- **PR #818** (closed): Bump gradle-wrapper from 8.13 to 9.9.3 (@dependabot[bot])
-- **PR #817** (closed): Bump ktor from 3.5.0 to 3.6.2 (@dependabot[bot])
-- **PR #816** (2026-12-01): Add module-level Koin DI tests (@ShiftHackZ)
+- **PR #841** (2026-12-31): Add SDAI 1.4.1 New Year announcement (@ShiftHackZ)
+- **PR #840** (closed): Bump com.mikepenz:multiplatform-markdown-renderer-m3 from 0.40.2 to 0.47.0 (@dependabot[bot])
+- **PR #839** (2026-12-31): Bump com.squareup.okio:okio from 3.17.0 to 3.19.0 (@dependabot[bot])
+- **PR #838** (2026-12-31): Bump com.google.protobuf:protobuf-java from 4.37.0 to 4.37.1 (@dependabot[bot])
+- **PR #837** (closed): Bump androidx.core:core-ktx from 1.18.0 to 1.20.0 (@dependabot[bot])
+- **PR #836** (2026-12-31): Bump com.google.devtools.ksp from 2.3.9 to 2.3.16 (@dependabot[bot])
 
 ---
 
@@ -975,35 +1065,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Announce SDAI 1.4.0: Unfolding & Upscaling
+## X. Android SwarmUI WebSocket generation and model picker reloads
 
 **RULE**:
-When implementing operations in `CITATION.cff`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `network/src/androidUnitTest/kotlin/com/shifthackz/aisdv1/network/client/HttpClientWebSocketTest.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiftHackZ/SDAI-KMP. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83f38992`: Announce SDAI 1.4.0: Unfolding & Upscaling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0fe69ef0`: Android SwarmUI WebSocket generation and model picker reloads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `CITATION.cff`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `network/src/androidUnitTest/kotlin/com/shifthackz/aisdv1/network/client/HttpClientWebSocketTest.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-version: "1.4.0"
-date-released: "2026-12-03"
-  and supported on-device generation runtimes. It provides adaptive layouts for
-  foldables and tablets, and on-device upscaling for existing and newly
-  generated images.
-  - "image upscaling"
+package com.shifthackz.aisdv1.network.client
+
+import io.ktor.client.plugins.websocket.webSocket
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.security.MessageDigest
+import java.util.Base64
+import kotlin.time.Duration.Companion.milliseconds
+
+/**
+ * Guards the production Android client against WebSocket settings unsupported by OkHttp.
+ *
+ * @author Dmitriy Moroz
+ */
+class HttpClientWebSocketTest {
+    @Test
+    fun `given production Android client, WebSocket upgrade succeeds, expected session opens without frame size exception`() =
+        runBlocking {
+            // Given
+            ServerSocket(0, 1, InetAddress.getByName("127.0.0.1")).use { server ->
+                server.soTimeout = 5_000
+                val handshake = async(Dispatchers.IO) {
+                    server.accept().use { socket ->
+                        socket.soTimeout = 5_000
+                        val reader = socket.getInputStream().bufferedReader()
+                        val headers 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-version: "1.3.1"
-date-released: "2026-11-25"
-  and supported on-device generation runtimes.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83f38992` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0fe69ef0` are properly handled with clean fallback behavior.

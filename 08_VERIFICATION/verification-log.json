@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-HT0Q",
-    "timestamp": "2026-12-30T22:00:12.842Z",
-    "repository": "burner22/numbat",
-    "learningId": "learn-huggingface-burner22-numbat",
-    "contentHash": "49651d7184fcaf6b8e3635174c5642931848aeccb5fceb9feb5888235e1384c0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-125B",
-    "timestamp": "2026-12-30T22:15:11.135Z",
-    "repository": "Edge0/Audio8-TTS-Realistic-Air",
-    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
-    "contentHash": "c1c769c0c1d3c267490166e2acd97267cc02c26e6da7e2ecd20626b00ecb8289",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-13AT",
-    "timestamp": "2026-12-30T22:15:12.629Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "d79ca8813f7162fbcb0740fc825d336c37bb431fc93dbf54dc597cca9b714078",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-1DGR",
     "timestamp": "2026-12-30T22:15:25.803Z",
     "repository": "volcengine/OpenViking",
@@ -7492,6 +7447,51 @@
     "contentHash": "14dcb34a743803273ff1ad8e26e4ecce5aaa108d9015ba689daed94e1abd9227",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-S5U1",
+    "timestamp": "2027-01-02T00:31:34.537Z",
+    "repository": "weightspacelabs/theta-3B",
+    "learningId": "learn-huggingface-weightspacelabs-theta-3b",
+    "contentHash": "990742868f4702b2c51720e6164b7c4639761424883eddef9de3a40c35795e91",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-SDYQ",
+    "timestamp": "2027-01-02T00:31:45.074Z",
+    "repository": "ShiftHackZ/SDAI-KMP",
+    "learningId": "learn-github-shifthackz-sdai-kmp",
+    "contentHash": "942ad784c6f26e21acd4768d4fabc26d5fc2a943d77c0c0fd91c74958e1e2ad8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-SJGD",
+    "timestamp": "2027-01-02T00:31:52.189Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "10fa7e1fd3a14303a5dc765c76f3edcb85827fbb4d51e9a9b61aa0ac330a27d1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

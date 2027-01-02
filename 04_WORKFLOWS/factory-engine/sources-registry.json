@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T00:12:05.429Z",
-    "lastVerified": "2027-01-02T00:12:05.429Z",
+    "lastChecked": "2027-01-02T00:31:56.220Z",
+    "lastVerified": "2027-01-02T00:31:56.220Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -178,22 +178,21 @@
     "revisionIdentifier": "e324d79e"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T23:23:12.466Z",
-    "lastVerified": "2027-01-01T23:23:12.466Z",
+    "lastChecked": "2027-01-02T00:31:50.111Z",
+    "lastVerified": "2027-01-02T00:31:50.111Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "08d717c4470215d10a57b1044b7b1ba67d8829085e5f60e36b3f4968b144b27e",
+    "contentHash": "10fa7e1fd3a14303a5dc765c76f3edcb85827fbb4d51e9a9b61aa0ac330a27d1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "fbaacf2e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1785,8 +1784,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T16:14:56.667Z",
-    "lastVerified": "2027-01-01T16:14:56.667Z",
+    "lastChecked": "2027-01-02T00:31:40.794Z",
+    "lastVerified": "2027-01-02T00:31:40.794Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -3285,12 +3284,12 @@
     "lastVerified": "2027-01-01T09:26:09.515Z"
   },
   "vasu-devs-justhireme": {
-    "name": "vasu-devs/JustHireMe",
+    "name": "JustHireMe",
     "officialUrl": "https://github.com/vasu-devs/JustHireMe",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-31T13:47:39.242Z",
-    "lastVerified": "2026-12-31T13:47:39.242Z",
+    "lastChecked": "2027-01-02T00:31:43.312Z",
+    "lastVerified": "2027-01-02T00:31:43.312Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vasu-devs-justhireme",
@@ -3299,7 +3298,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a72d7d51"
   },
   "o2sh-onefetch": {
     "name": "o2sh/onefetch",
@@ -3435,9 +3435,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-12-31T00:31:20.230Z",
+    "lastChecked": "2027-01-02T00:31:30.864Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-12-31T00:31:20.230Z"
+    "lastVerified": "2027-01-02T00:31:30.864Z"
   },
   "hf-cloudflare-clef": {
     "name": "Cloudflare/clef",
@@ -6297,9 +6297,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-12-31T17:15:06.352Z",
+    "lastChecked": "2027-01-02T00:31:38.163Z",
     "revisionIdentifier": "298d940a",
-    "lastVerified": "2026-12-31T17:15:06.352Z"
+    "lastVerified": "2027-01-02T00:31:38.163Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -10223,11 +10223,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "shifthackz-stable-diffusion-kmp": {
-    "name": "Stable-Diffusion-KMP",
+    "name": "ShiftHackZ/SDAI-KMP",
     "officialUrl": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
-    "lastChecked": "2026-12-28T23:31:03.725Z",
-    "revisionIdentifier": "83f38992",
-    "lastVerified": "2026-12-28T23:31:03.725Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2027-01-02T00:31:42.988Z",
+    "lastVerified": "2027-01-02T00:31:42.988Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-shifthackz-sdai-kmp",
+    "contentHash": "942ad784c6f26e21acd4768d4fabc26d5fc2a943d77c0c0fd91c74958e1e2ad8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "crawlcove-crawlcove-sitemap-validator": {
     "name": "CrawlCove/xml-sitemap-validator",
@@ -16839,6 +16849,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-syzygyresearch-majorana-1",
     "contentHash": "d258ff8bf68d1fbab47624c39229903b97aa404cf59bd7d233832c9423331a7d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-weightspacelabs-theta-3b": {
+    "name": "weightspacelabs/theta-3B",
+    "officialUrl": "https://huggingface.co/weightspacelabs/theta-3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T00:31:33.403Z",
+    "lastVerified": "2027-01-02T00:31:33.403Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-weightspacelabs-theta-3b",
+    "contentHash": "990742868f4702b2c51720e6164b7c4639761424883eddef9de3a40c35795e91",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

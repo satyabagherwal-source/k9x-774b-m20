@@ -23489,3 +23489,6 @@
 | `CYCLE-20270102-2NMA` | `2027-01-02T00:11:44.530Z` | `SyzygyResearch/Majorana-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-syzygyresearch-majorana-1-learnings.md` | Yes (`d258ff8b...`) |
 | `CYCLE-20270102-2Q8F` | `2027-01-02T00:11:47.919Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17039` | Yes (`883113fc...`) |
 | `CYCLE-20270102-30EV` | `2027-01-02T00:12:01.111Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`14dcb34a...`) |
+| `CYCLE-20270102-S5U1` | `2027-01-02T00:31:34.537Z` | `weightspacelabs/theta-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md` | Yes (`99074286...`) |
+| `CYCLE-20270102-SDYQ` | `2027-01-02T00:31:45.074Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17040` | Yes (`942ad784...`) |
+| `CYCLE-20270102-SJGD` | `2027-01-02T00:31:52.189Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17041` | Yes (`10fa7e1f...`) |

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-weightspa`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T15:44:59.504Z  
+> **Timestamp**: 2027-01-02T00:31:33.545Z  
 > **Learning ID**: `learn-huggingface-weightspacelabs-theta-3b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/weightspacelabs/theta-3B](https://huggingface.co/weightspacelabs/theta-3B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T15:44:59.366Z  
+> **Harvest Timestamp**: 2027-01-02T00:31:33.403Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: other
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4975 downloads | 572 likes
+- **Stars / Engagement**: 6628 downloads | 584 likes
 
 ---
 

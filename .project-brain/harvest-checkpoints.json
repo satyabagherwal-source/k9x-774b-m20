@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T00:12:01.242Z",
+  "last_updated": "2027-01-02T00:31:52.208Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3682,14 +3682,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "08d717c4470215d10a57b1044b7b1ba67d8829085e5f60e36b3f4968b144b27e",
-      "verified_at": "2027-01-01T22:15:54.480Z",
+      "content_hash": "10fa7e1fd3a14303a5dc765c76f3edcb85827fbb4d51e9a9b61aa0ac330a27d1",
+      "verified_at": "2027-01-02T00:31:52.207Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T22:15:54.480Z"
+      "last_updated": "2027-01-02T00:31:52.207Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -18307,14 +18307,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shifthackz-sdai-kmp",
-      "content_hash": "ce989414aed84bfcd368cce1de81963734bb5c33709cbd12ac1bed7e6be3e047",
-      "verified_at": "2026-12-08T07:28:25.342Z",
+      "content_hash": "942ad784c6f26e21acd4768d4fabc26d5fc2a943d77c0c0fd91c74958e1e2ad8",
+      "verified_at": "2027-01-02T00:31:45.092Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T07:28:25.342Z"
+      "last_updated": "2027-01-02T00:31:45.092Z"
     },
     "qybaihe/bla": {
       "repository": "qybaihe/bla",
@@ -22042,14 +22042,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-weightspacelabs-theta-3b",
-      "content_hash": "3c5b3f7a524ea679eae8d38a2df26fbf17a5b3c42d3bea06ee5bc91d5abdfd4a",
-      "verified_at": "2026-12-18T15:45:00.289Z",
+      "content_hash": "990742868f4702b2c51720e6164b7c4639761424883eddef9de3a40c35795e91",
+      "verified_at": "2027-01-02T00:31:34.557Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T15:45:00.289Z"
+      "last_updated": "2027-01-02T00:31:34.557Z"
     },
     "ideogram-ai/Ideogram-4.6-dev": {
       "repository": "ideogram-ai/Ideogram-4.6-dev",

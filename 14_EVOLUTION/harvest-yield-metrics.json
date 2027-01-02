@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T00:12:01.238Z",
-  "total_cycles_completed": 22013,
-  "total_learnings_persisted": 22013,
-  "total_rules_promoted": 18415,
+  "last_updated": "2027-01-02T00:31:52.204Z",
+  "total_cycles_completed": 22016,
+  "total_learnings_persisted": 22016,
+  "total_rules_promoted": 18417,
   "history": [
-    {
-      "timestamp": "2027-01-01T04:09:57.573Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T04:26:51.678Z",
-      "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-      "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T04:26:59.094Z",
-      "repository": "meshtastic/Meshtastic-Android",
-      "learningId": "learn-github-meshtastic-meshtastic-android",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T04:27:02.033Z",
       "repository": "chaos-mesh/chaos-mesh",
@@ -1403,6 +1382,27 @@
       "repository": "Bitterbot-AI/bitterbot-desktop",
       "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T00:31:34.554Z",
+      "repository": "weightspacelabs/theta-3B",
+      "learningId": "learn-huggingface-weightspacelabs-theta-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T00:31:45.089Z",
+      "repository": "ShiftHackZ/SDAI-KMP",
+      "learningId": "learn-github-shifthackz-sdai-kmp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T00:31:52.204Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "fbaacf2e",
+    "sourceVersion": "e358da86",
     "license": "NOASSERTION",
-    "contentHash": "08d717c4470215d10a57b1044b7b1ba67d8829085e5f60e36b3f4968b144b27e",
-    "lastHarvestedAt": "2027-01-01T22:15:54.470Z",
+    "contentHash": "10fa7e1fd3a14303a5dc765c76f3edcb85827fbb4d51e9a9b61aa0ac330a27d1",
+    "lastHarvestedAt": "2027-01-02T00:31:52.197Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -8593,10 +8593,10 @@
     "repository": "ShiftHackZ/SDAI-KMP",
     "platform": "github",
     "sourceUrl": "https://github.com/ShiftHackZ/Stable-Diffusion-KMP",
-    "sourceVersion": "83f38992",
+    "sourceVersion": "d3d68f34",
     "license": "AGPL-3.0",
-    "contentHash": "ce989414aed84bfcd368cce1de81963734bb5c33709cbd12ac1bed7e6be3e047",
-    "lastHarvestedAt": "2026-12-08T07:28:25.332Z",
+    "contentHash": "942ad784c6f26e21acd4768d4fabc26d5fc2a943d77c0c0fd91c74958e1e2ad8",
+    "lastHarvestedAt": "2027-01-02T00:31:45.081Z",
     "learningId": "learn-github-shifthackz-sdai-kmp"
   },
   "android-kotlin-multiplatform-samples": {
@@ -14555,8 +14555,8 @@
     "sourceUrl": "https://huggingface.co/weightspacelabs/theta-3B",
     "sourceVersion": "hf-weightspacelabs-theta-3b",
     "license": "Open-Source",
-    "contentHash": "3c5b3f7a524ea679eae8d38a2df26fbf17a5b3c42d3bea06ee5bc91d5abdfd4a",
-    "lastHarvestedAt": "2026-12-18T15:45:00.272Z",
+    "contentHash": "990742868f4702b2c51720e6164b7c4639761424883eddef9de3a40c35795e91",
+    "lastHarvestedAt": "2027-01-02T00:31:34.545Z",
     "learningId": "learn-huggingface-weightspacelabs-theta-3b"
   },
   "hf-ideogram-ai-ideogram-4.6-dev": {

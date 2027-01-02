@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "0a0cbd30",
+  "source_version": "e358da86",
   "license": "NOASSERTION",
-  "timestamp": "2027-01-01T17:35:47.863Z",
+  "timestamp": "2027-01-02T00:31:52.624Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `0a0cbd30`).  
-> **License**: NOASSERTION | **Timestamp**: `2027-01-01T17:35:47.863Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e358da86`).  
+> **License**: NOASSERTION | **Timestamp**: `2027-01-02T00:31:52.624Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T17:35:45.096Z  
+> **Harvest Timestamp**: 2027-01-02T00:31:50.111Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2217,11 +2217,11 @@ mod tests;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5296** (2027-01-01): **schema, tojsonl: gzip/parquet input and `schema -` silently give nulls or an empty schema**
+  *Symptoms*: `schema` and `tojsonl` silently lose data for some inputs in the default configuration, with exit code 0. Reproduced with 30.0.0.  ### gzip and parquet input  ``` $ printf 'id,name\n1,Ann\n2,Bob\n3,Cy\n' > a.csv $ gzip -k a.csv $ qsv tojsonl a.csv.gz {"id":null,"name":null} {"id":null,"name":null} {"id":null,"name":null} $ qsv schema --stdout a.csv.gz | jq -c .properties {} ```  A parquet file gives the same results. Uncompressed CSV and snappy (`.sz`) input work.  ### `schema` with an explicit `-`  ``` $ qsv schema --stdout - < a.csv | jq -c .properties {} ```  `qsv schema --stdout < a.csv` works, and so does `qsv tojsonl -`.  ### Cause  `get_stats_records_flexible` (`src/util/stats_cache.rs`) returns empty stats when the input is `-` or a special format. That is fine for callers that treat stats as optional, but `schema` and `tojsonl` can't infer types without them, and neither treats empty stats as an error.  ### Expected  Infer the types from the converted or spooled input. If stats still can't be computed for an input that has columns, fail with an error instead of writing nulls or an empty schema.  #5292 fixes the same symptom for `QSV_STATSCACHE_MODE=none`, but doesn't cover these cases.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+
 - **Issue #5222** (2026-12-22): **moarstats/pragmastat use a stale baseline when --stats-options stops stats from writing the stats CSV**
   *Symptoms*: `moarstats` and `pragmastat` read their baseline from `<FILESTEM>.stats.csv`. When that file is stale they rerun `stats` with `--stats-options` and then read the file back. If the options make `stats` not write `<FILESTEM>.stats.csv`, the stale file can survive the rerun and be used as the baseline. The command exits 0 and reports success after its "Recomputing baseline stats..." message.  Reproduced on master at 58b1db936 (after #5218), debug build, macOS.  ### Case 1: `--weight` in `--stats-options` (any directory)  A weighted `stats` run writes `<FILESTEM>.stats.weighted.csv`, so the stale unweighted file is left in place.  ```console $ printf 'v,w\n1,1\n2,1\n3,1\n' > data.csv $ qsv stats --everything data.csv > /dev/null $ sleep 1; printf 'v,w\n100,1\n200,1\n300,1\n' > data.csv $ qsv pragmastat --stats-options "--weight w" --output out.csv data.csv Stats CSV file is older than the input: .../data.stats.csv Recomputing baseline stats... Ran stats command to generate baseline stats... (elapsed: 0.02s) Added 7 pragmastat columns to out.csv $ qsv select 1-7 out.csv field,type,is_ascii,sum,min,max,range v,Integer,,6,1,3,2 w,Integer,,3,1,1,0 ```  `sum`, `min`, `max` and `range` for `v` are those of the old data (6, 1, 3, 2 instead of 600, 100, 300, 200). `moarstats` behaves the same way.  ### Case 2: a cache-discarding threshold in a read-only directory  With `--stats-options "--cache-threshold 0"`, `stats` skips installing the stats CSV (#5217) and tries to remove the existing
-
-- **Issue #5214** (2026-12-20): **stats fails on inputs in read-only directories at the default cache threshold**
-  *Symptoms*: ## Summary  `qsv stats` fails when the input CSV is in a directory it can't write to. This happens even with `--cache-threshold 0`, which the help describes as "0 to suppress caching". `stats` always copies its result next to the input as `<stem>.stats.csv` first. With `0`, it then deletes that file.  ## Reproduce  ```console $ mkdir ro && printf 'a,b\n1,x\n2,y\n' > ro/t.csv && chmod 555 ro $ qsv stats --cache-threshold 0 ro/t.csv Could not create a temp file for ro/t.stats.csv in ro: Permission denied (os error 13) $ echo $? 1 ```  - The default threshold (`5000`) fails the same way, even though a run this short would never be cached. - Reading the same file from stdin works (`cat ro/t.csv | qsv stats -c 0`). - Reproduced with released 30.0.0 and with master 6b9099318.  ## Cause  In `run()` (`src/cmd/stats.rs`, master 6b9099318): 1. After every fresh computation, `stats` installs the result from its temp file as `<stem>.stats.csv` next to the input (`DerivedFile::create(&path, &stats_pathbuf, "statscache")`, line 2731). This happens whatever `--cache-threshold` is set to. 2. Only after that does it check `flag_cache_threshold == 0` (or a negative value ending in 5). In that case it removes the file it just installed (`remove_stats_cache_pair`, line 2790).  So "suppress caching" really means "write the cache, then delete it". The time threshold also only decides whether the `.stats.csv.json` sidecar gets written (`create_cache`, line 2816 onward). The stats CSV itself is inst
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2238,301 +2238,302 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0a0cbd30` (2027-01-01)
-**Commit Message**: fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (#5292)
+### Incident Patch 1: `e358da86` (2027-01-01)
+**Commit Message**: fix(schema, tojsonl): infer types for compressed, Parquet and stdin input (#5297)
 
-* fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none
+`schema` and `tojsonl` gave an empty schema or null values for compressed,
+Parquet and other converted input, and `schema` also for `-`. Both now infer
+types from the converted CSV or stdin, and fail if an input with columns has
+no stats.
 
-Both commands get their column types from the stats. With "none" they got no
-stats at all, so tojsonl wrote every value as null and schema wrote a schema
-with no columns, both with exit code 0.
+- `schema --polars` infers types for converted input, and rejects JSON/JSONL.
+- With QSV_STATSCACHE_MODE=none, `schema --polars`, `sqlp --cache-schema` and
+  `joinp --cache-schema` no longer use a schema without columns.
+- Existing Polars schema files without columns are ignored.
+- `schema` reads stdin with QSV_DEFAULT_DELIMITER and from a private copy, and
+  no longer empties or cuts short a stdin.csv it is reading.
+- The size of converted input is checked before converting it.
 
-Compute the stats in that mode too, without using the cache: the input goes to
-`qsv stats` through stdin, so it leaves no files beside it, and the result is
-read from the temp file.
+Fixes #5296
 
+Co-authored-by: jzps333 <[REDACTED_EMAIL]>
 Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
 
-* docs(changelog): cite #5292
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(schema): read a snappy symlink with QSV_STATSCACHE_MODE=none
-
-A symlink like data.csv.sz can point to a file without the .sz extension. The
-input was only decompressed if the target had the extension, so schema failed
-with "stream did not contain valid UTF-8". Go by the given path instead, as the
-rest of qsv does.
-
-Co-Authored-By: Claude Opus 5.6 <[REDACTED_EMAIL]>
-
-* fix(schema, tojsonl): skip a sniffed preamble with QSV_STATSCACHE_MODE=none
-
-The stats child reads the input through stdin in this mode, and stdin is
-never sniffed, so wi
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.claude/skills/qsv/qsv-schema.json` (modified, +1/-1)
 ```diff
-@@ -107,6 +107,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -64,7 +64,7 @@
+       {
+         "flag": "--polars",
+         "type": "flag",
+-        "description": "Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported), and cannot be combined with the --stdout option."
++        "description": "Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported) that is not JSON/JSONL, and cannot be combined with the --stdout option."
+       },
+       {
+         "flag": "--prefer-dmy",
+```
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -107,6 +107,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
  ### Fixed
  
-+- `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
++- `schema` and `tojsonl` gave an empty schema or null values for gzip, zlib, zst, Parquet, Arrow, Avro and JSON/JSONL files, and `schema` also for zip files and `-`. They now infer types from the converted file or stdin, and fail if an input with columns has no stats. `schema < stdin.csv` no longer empties that file, and `cat stdin.csv | qsv schema` no longer cuts a large one short ([#5296](https://github.com/dathere/qsv/issues/5296)).
++- `schema --polars` wrote a Polars schema with no columns for those same formats. It now infers the types from the converted file, and rejects JSON/JSONL files, as the types could make them unreadable. With `QSV_STATSCACHE_MODE=none` it did so for any file, which also made `sqlp --cache-schema` return no rows and `joinp --cache-schema` fail. Existing `.pschema.json` files with no columns are now ignored ([#5297](https://github.com/dathere/qsv/pull/5297)).
++- `schema`: stdin is now read with `QSV_DEFAULT_DELIMITER`, and from a private copy, so runs in the same directory no longer mix up their data. The stats cache of stdin is no longer left beside `stdin.csv` ([#5297](https://github.com/dathere/qsv/pull/5297)).
+ - `profile` and `viz smart`: with `QSV_STATSCACHE_MODE=none`, `profile` wrote a profile with no stats and a `column_count` of 0, with exit code 0, and `viz smart` failed with a message that blamed the input format. They now compute the stats they need, without using or leaving a stats cache. In this mode, `viz smart --smarter` and `--bivariate` skip `moarstats` with a note, as it needs the stats cache ([#5305](https://github.com/dathere/qsv/pull/5305)).
+ - `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
  - `snappy compress`: compressing stdin with `--output` reported 0 decompressed bytes and `-inf%` space savings. It now reports the same stats as compressing a file ([#5304](https://github.com/dathere/qsv/pull/5304)).
- - `snappy`: a temp file was created on every run, though only URL inputs need one, so local files and stdin failed when the temp directory wasn't usable. It is now created only for URLs ([#5298](https://github.com/dathere/qsv/pull/5298)).
- - `json --jaq`: when the filter returned several arrays, as `.pages[].items` does, only the rows of the first one were written and the rest were silently dropped. The rows of all of them are now written. When a result has both arrays and objects, the objects now become rows too, so the output of filters that worked before can change: `--jaq .` on `[[{"id":1},{"id":2}],{"page":1,"total":2}]` used to write only the two `id` rows, and now adds a third row for `page` and `total`. Use `.[0]` to select only the first array. A filter that returns a value that can't become a row, such as the `null` of a page without `items`, now fails with an error that says so ([#5291](https://github.com/dathere/qsv/pull/5291)).
 ```
 
-**File**: `src/util/stats_cache.rs` (modified, +68/-33)
+**File**: `docs/help/schema.md` (modified, +1/-1)
 ```diff
-@@ -4,7 +4,7 @@ use std::{
-     env,
-     fs::File,
-     io::{self, BufRead, BufReader},
--    path::Path,
-+    path::{Path, PathBuf},
-     str,
- };
+@@ -97,7 +97,7 @@ qsv schema --help
+ | &nbsp;`‑‑stdout`&nbsp; | flag | Send generated JSON schema file to stdout instead. |  |
+ | &nbsp;`‑j,`<br>`‑‑jobs`&nbsp; | string | The number of jobs to run in parallel. When not set, the number of jobs is set to the number of CPUs detected. |  |
+ | &nbsp;`‑o,`<br>`‑‑output`&nbsp; | string | Write output to &lt;file&gt; instead of using the default filename. For JSON Schema, the default is &lt;input&gt;.schema.json. For Polars schema, the default is &lt;input&gt;.pschema.json. |  |
+-| &nbsp;`‑‑polars`&nbsp; | flag | Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported), and cannot be combined with the --stdout option. |  |
++| &nbsp;`‑‑polars`&nbsp; | flag | Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported) that is not JSON/JSONL, and cannot be combined with the --stdout option. |  |
  
-@@ -18,7 +18,10 @@ use super::{
+ <a name="common-options"></a>
+ 
+```
+
+**File**: `src/cmd/schema.rs` (modified, +76/-15)
+```diff
+@@ -114,8 +114,8 @@ Schema options:
+                                This option is only available if the `polars` feature is enabled.
+                                The generated Polars schema will be written to a file with the
+                                `.pschema.json` suffix appended to the input filename.
+-                               Requires an input file (stdin is not supported), and
+-                               cannot be combined with the --stdout option.
++                               Requires an input file (stdin is not supported) that is
++                               not JSON/JSONL, and cannot be combined with the --stdout option.
+ 
+ Common options:
+     -h, --help                 Display this message
+@@ -152,7 +152,7 @@ use stats::Frequencies;
+ use crate::{
+     CliResult,
+     cmd::stats::StatsData,
+-    config::Config,
++    config::{Config, Delimiter, STDIN_SPOOL, SpecialFormat, get_special_format},
+     regex_oncelock,
+     util::{self, StatsMode},
+ };
+@@ -169,8 +169,21 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 "--stdout is not supported with --polars. Use --output instead."
+             );
+         }
+-        if let Some(input) = args.arg_input {
++        if let Some(input) = args.arg_input
++            && input != "-"
++        {
+             let input_path = Path::new(&input);
++            // qsv reads JSON/JSONL files with the Polars schema beside them, and types inferred
++            // from the converted CSV can make them unreadable (e.g. an integer type for "00501")
++            if matches!(
++                get_special_format(input_path),
++                SpecialFormat::Json | SpecialFormat::Jsonl
++            ) {
++                return fail_incorrectusage_clierror!(
++                    "--polars does not support JSON/JSONL input. Convert it to CSV first."
++                );
++            }
++            let read_path = resolve_input(&input, args.flag_delimiter, args.flag_memcheck)?;
+             let schema_file = if let Some(output) = args.flag_output {
+                 PathBuf::from(output)
+             } else {
+@@ -179,7 +192,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+             if util::infer_polars_schema(
+                 args.flag_delimiter,
+                 log::log_enabled!(log::Level::Debug),
+-                input_path,
++                Path::new(&read_path),
+                 &schema_file,
+                 args.flag_prefer_dmy,
+             )? {
+@@ -204,25 +217,41 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     // We use a fixed "stdin.csv" filename instead of a temporary file with random characters
+     // so the name of the generated schema.json file is readable and predictable
+     // (stdin.csv.schema.json)
+-    let (input_path, input_filename) = if let Some(ref input) = args.arg_input {
++    let stdin_tmpdir;
++    let (input_path, input_filename, read_path) = if let Some(ref input) = args.arg_input
++        && input != "-"
++    {
+         let Some(filename) = Path::new(&input).file_name() else {
+             return fail_incorrectusage_clierror!("<input> must be a file path: {input}");
+         };
+         let filename = filename.to_string_lossy().to_string();
+-        (input.clone(), filename)
++        (input.clone(), filename, input.clone())
+     } else {
+-        let mut stdin_file = File::create(STDIN_CSV)?;
+-        let stdin = std::io::stdin();
+-        let mut stdin_handle = stdin.lock();
+-        std::io::copy(&mut stdin_handle, &mut stdin_file)?;
+-        drop(stdin_handle);
+-        args.arg_input = Some(STDIN_CSV.to_string());
+-        (STDIN_CSV.to_string(), STDIN_CSV.to_string())
++        // read all of stdin before writing stdin.csv, as it may come from that very file
++        stdin_tmpdir = tempfile::tempdir()?;
++        let spool = stdin_tmpdir.path().join(STDIN_CSV);
++        std::io::copy(&mut std::io::stdin().lock(), &mut File::create(&spool)?)?;
++        // so `Config` reads it with stdin's delimiter, not the one its extension implies
++        let _ = STDIN_SPOOL.set(spool.canonicalize()?);
++        // with `< stdin.csv`, leave the file alone: stdin may have been past its start
++        if util::check_not_input(None, Path::new(STDIN_CSV)).is_ok() {
++            std::io::copy(&mut File::open(&spool)?, &mut File::create(STDIN_CSV)?)?;
++        }
++        // read the private copy, as another qsv can replace stdin.csv at any time
++        (
++            STDIN_CSV.to_string(),
++            STDIN_CSV.to_string(),
++            spool.to_string_lossy().into_owned(),
++        )
+     };
+ 
++    // read from the converted file, but name the schema after the input
++    let read_path = resolve_input(&read_path, args.flag_delimiter, args.flag_memcheck)?;
++    args.arg_input = Some(read_path.clone());
++
+     // we're loading the entire file into memory, we need to check avail mem
+     util::mem_file_check(
+-        &std::path::PathBuf::from(&input_path),
++        &std::path::PathBuf::from(&read_path),
+         false,
+
+```
+
+**File**: `src/cmd/tojsonl.rs` (modified, +2/-1)
+```diff
+@@ -65,7 +65,7 @@ use serde::Deserialize;
+ use serde_json::Value;
+ use strum_macros::EnumString;
+ 
+-use super::schema::infer_schema_from_stats;
++use super::schema::{infer_schema_from_stats, resolve_input};
  use crate::{
      CliError, CliResult,
-     cmd::stats::{STATSDATA_TYPES_MAP, StatsData},
--    config::{Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format},
-+    config::{
-+        Config, DEFAULT_RDR_BUFFER_CAPACITY, Delimiter, SpecialFormat, get_special_format,
-+        is_snappy_extension,
-+    },
- };
+     config::{Config, Delimiter},
+@@ -120,6 +120,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+         .into_os_string()
+         .into_string()
+         .unwrap();
++    let input_filename = resolve_input(&input_filename, args.flag_delimiter, args.flag_memcheck)?;
+     let conf = Config::new(Some(&input_filename)).delimiter(args.flag_delimiter);
  
- const DEFAULT_STATSCACHE_MODE: &str = "auto";
-@@ -598,8 +601,12 @@ pub fn get_stats_records_flexible(
+     // we're loading the entire file into memory, we need to check avail mem
+```
+
+**File**: `src/cmd/writestat.rs` (modified, +4/-0)
+```diff
+@@ -1581,6 +1581,10 @@ enum StatsTypes {
+ }
+ 
+ fn stats_dtypes_from(input: &Path, delim: u8, force: bool) -> StatsTypes {
++    // polars can infer the types instead, so don't compute stats just for this
++    if util::stats_cache_disabled() {
++        return StatsTypes::Unavailable;
++    }
+     let Ok(pattern_columns) = crate::select::SelectColumns::parse("") else {
+         return StatsTypes::Unavailable;
+     };
+```
+
+**File**: `src/util/special_format.rs` (modified, +18/-2)
+```diff
+@@ -64,7 +64,8 @@ fn load_schema_from_file(path: &Path) -> Result<Option<Arc<Schema>>, Box<dyn std
+         let mut schema_json = String::with_capacity(100);
+         buf_reader.read_to_string(&mut schema_json)?;
+         let schema: Schema = serde_json::from_str(&schema_json)?;
+-        Ok(Some(Arc::new(schema)))
++        // one without columns would drop all the data (see `pschema_is_current`)
++        Ok((!schema.is_empty()).then(|| Arc::new(schema)))
+     } else {
+         Ok(None)
+     }
+@@ -494,7 +495,11 @@ pub fn pschema_path(canonical_input: &Path) -> PathBuf {
+ pub fn pschema_is_current(input: &Path, schema_file: &Path) -> bool {
+     let mtime = |p: &Path| std::fs::metadata(p).and_then(|m| m.modified()).ok();
+     match (mtime(schema_file), mtime(input)) {
+-        (Some(schema), Some(input)) => schema >= input,
++        // qsv 30.0.0 could write a schema without columns, which would drop all the data. An
++        // unreadable schema is left for the caller to report
++        (Some(schema), Some(input)) => {
++            schema >= input && read_pschema(schema_file).map_or(true, |schema| !schema.is_empty())
++        },
+         _ => false,
+     }
+ }
+@@ -641,6 +646,17 @@ pub fn infer_polars_schema(
+         flag_output:          None,
+     };
+     let (csv_fields, csv_stats) = get_stats_records(&schema_args, StatsMode::PolarsSchema)?;
++    // no stats is only right for an input without columns; reading any other with an empty schema
++    // would drop all its data
++    if csv_fields.is_empty()
++        && !Config::new(Some(&table_str))
++            .delimiter(delimiter)
++            .reader()?
++            .byte_headers()?
++            .is_empty()
++    {
++        return Ok(false);
++    }
+     let mut schema = polars::prelude::Schema::with_capacity(csv_stats.len());
+ 
+     // stats min/max of date columns are normalised to RFC3339, so whether polars
+```
+
+**File**: `src/util/stats_cache.rs` (modified, +15/-6)
+```diff
+@@ -606,12 +606,17 @@ pub fn get_stats_records_flexible(
          );
      }
  
-+    // Schema mode's callers (`schema` and `tojsonl`) can't infer types without stats, so with
-+    // "none" compute them anyway, but without reading, writing or removing any cache file.
-+    let bypass_cache = env_mode == "none" && requested_mode == StatsMode::Schema;
-+
+-    // The callers of these modes (`schema` and `tojsonl`; `profile` and `viz smart`) can't work
+-    // without stats, so with "none" compute them anyway, but without reading, writing or removing
+-    // any cache file.
++    // The callers of these modes (`schema` and `tojsonl`; `profile` and `viz smart`; `schema
++    // --polars` and `--cache-schema`) can't work without stats, so with "none" compute them anyway,
++    // but without reading, writing or removing any cache file.
+     let cache_disabled = stats_cache_disabled();
+-    let bypass_cache =
+-        cache_disabled && matches!(requested_mode, StatsMode::Schema | StatsMode::ProfileSchema);
++    let needs_stats = match requested_mode {
++        StatsMode::Schema | StatsMode::ProfileSchema => true,
++        #[cfg(feature = "polars")]
++        StatsMode::PolarsSchema => true,
++        _ => false,
++    };
++    let bypass_cache = cache_disabled && needs_stats;
+ 
      if requested_mode == StatsMode::None
--        || env_mode == "none"
-+        || (env_mode == "none" && !bypass_cache)
-         || args.arg_input.is_none()
-         || args.arg_input.as_ref() == Some(&"-".to_string())
-         // safety: we know that by this point, args.arg_input is not None as
-@@ -760,7 +767,7 @@ pub fn get_stats_records_flexible(
-     let mut csv_stats: Vec<StatsData> = Vec::with_capacity(csv_fields.len());
- 
-     // if stats_data file exists and is current, use it
--    if stats_data_current && !args.flag_force {
-+    if stats_data_current && !args.flag_force && !bypass_cache {
-         let statsdatajson_rdr =
-             BufReader::with_capacity(DEFAULT_RDR_BUFFER_CAPACITY, File::open(statsdata_path)?);
- 
-@@ -854,7 +861,12 @@ pub fn get_stats_records_flexible(
- 
-         let statsdatajson_path = &canonical_input_path.with_extension("stats.csv.data.jsonl");
- 
--        let input = stats_args.arg_input.unwrap_or_else(|| "-".to_string());
-+        // `stats` leaves its cache files beside the file it reads, but not when it reads stdin
-+        let input = if bypass_cache {
-+            "-".to_string()
-+        } else {
-+            stats_args.arg_input.unwrap_or_else(|| "-".to_string())
-+        };
- 
-         // for the date-inferring modes (Schema/ProfileSchema), default an unspecified
-         // whitelist to "sniff" so date/datetime columns are auto-detected rather than left as
-@@ -977,6 +989,22 @@ pub fn get_stats_records_flexible(
-         } else {
-             stats_cmd.args(stats_args_vec);
-         }
-+        // keeps a decompressed input around until the child has read it
-+        let stdin_tmpdir;
-+        if bypass_cache {
-+            // like `Config`, go by the given path: a symlink's target can have another extension
-+            let stdin_path = if is_snappy_extension(Path::new(input_path)) {
-+                stdin_tmpdir = tempfile::tempdir()?;
-+                PathBuf::from(super::decompress_snappy_file(
-+                    &canonical_input_path,
-+                    &stdin_tmpdir,
-+                )?)
-+            } else {
-+                canonical_input_path.clone()
-+            };
-+            // stdin is never sniffed, so start past any preamble that `QSV_SNIFF_PREAMBLE` finds
-+            stats_cmd.stdin(rconfig.open_past_preamble(&stdin_path)?);
-+        }
-         let stats_output = stats_cmd.output()?;
-         let status = stats_output.status;
-         if !status.success() {
-@@ -1012,38 +1040,45 @@ pub fn get_stats_records_flexible(
- 
-         // sync the canonical stats cache pair BEFORE writing the JSONL beside it, so the JSONL is
-         // not older than the sidecar `stats_jsonl_predates_stats_cache` compares it against
--        let canonical_synced =
--            sync_stats_cache_to_canonical(Path::new(input_path), &canonical_input_path);
-+        let canonical_synced = bypass_cache
-+            || sync_stats_cache_to_canonical(Path::new(input_path), &canonical_input_path);
- 
-         // create a stats data jsonl from the output of the stats command
-         // stats command always writes comma-delimited CSV to tempfile,
-         // so b',' is correct here regardless of the original input delimiter
--        let statsdatajson_rdr: Box<dyn BufRead> = match csv_to_jsonl(
--            &tempfile_path,
--            &STATSDATA_TYPES_MAP,
--            statsdatajson_path,
--            b',',
--            &canonical_input_path,
--        ) {
--            Ok(()) => Box::new(BufReader::with_capacity(
--                DEFAULT_RDR_BUFFER_CAPACITY,
--                File::open(statsdatajson_path)?,
--            )),
--            // This process may not write to the input's directory (read-only directory or mount):
--            // the stats are still in the child's --output tempfile, so use them for this
--            // run without a cache instead of failing the caller (#5214).
--            Err(e) => {
--                if !super::is_write_denied(&e, statsdatajson_path) {
--                    return Err(e);
--                }
--                log::warn!(
--                 
-```
-
-**File**: `tests/test_schema.rs` (modified, +86/-0)
-```diff
-@@ -1445,3 +1445,89 @@ fn schema_read_only_input_directory() {
-     assert!(!file_output.status.success());
-     assert_eq!(leftovers, ["data.csv"]);
- }
-+
-+#[test]
-+fn schema_statscache_mode_none() {
-+    // QSV_STATSCACHE_MODE=none wrote a schema without any columns
-+    let wrk = Workdir::new("schema_statscache_mode_none");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["id", "name", "date"],
-+            svec!["1", "Ann", "2024-01-31"],
-+            svec!["2", "", "2024-02-29"],
-+        ],
-+    );
-+    let schema = |mode: &str| -> String {
-+        let mut cmd = wrk.command("schema");
-+        cmd.env("QSV_STATSCACHE_MODE", mode)
-+            .args(["--stdout", "in.csv"]);
-+        wrk.stdout_on_success(&mut cmd)
-+    };
-+
-+    let without_cache = schema("none");
-+    // no stats cache is left beside the input
-+    for artifact in [
-+        "in.stats.csv",
-+        "in.stats.csv.json",
-+        "in.stats.csv.data.jsonl",
-+    ] {
-+        assert!(!wrk.path(artifact).exists(), "{artifact} was created");
-+    }
-+    assert_eq!(without_cache, schema("auto"));
-+
-+    // an existing cache is neither used, changed nor removed
-+    let jsonl = wrk.path("in.stats.csv.data.jsonl");
-+    std::fs::write(&jsonl, "not a stats cache").unwrap();
-+    assert_eq!(without_cache, schema("none"));
-+    assert_eq!(
-+        std::fs::read_to_string(&jsonl).unwrap(),
-+        "not a stats cache"
-+    );
-+}
-+
-+#[test]
-+#[cfg(unix)]
-+fn schema_statscache_mode_none_snappy_symlink() {
-+    // the symlink has the .sz extension, but its target does not
-+    let wrk = Workdir::new("schema_statscache_mode_none_snappy_symlink");
-+    wrk.create("in.csv", vec![svec!["id", "name"], svec!["1", "Ann"]]);
-+    let mut cmd = wrk.command("snappy");
-+    cmd.args(["compress", "in.csv", "--output", "blob"]);
-+    wrk.assert_success(&mut cmd);
-+    std::os::unix::fs::symlink(wrk.path("blob"), wrk.path("link.csv.sz")).unwrap();
-+
-+    let schema = |mode: &str| -> String {
-+        let mut cmd = wrk.command("schema");
-+        cmd.env("QSV_STATSCACHE_MODE", mode)
-+            .args(["--stdout", "link.csv.sz"]);
-+        wrk.stdout_on_success(&mut cmd)
-+    };
-+    assert_eq!(schema("none"), schema("auto"));
-+}
-+
-+#[test]
-+fn schema_statscache_mode_none_sniff_preamble() {
-+    // the stats child reads stdin, which is never sniffed, so it read the preamble as data
-+    let wrk = Workdir::new("schema_statscache_mode_none_sniff_preamble");
-+    wrk.create_from_string(
-+        "in.csv",
-+        "Report title\nGenerated today\n\nid,name\n1,Ann\n2,Bob\n3,Cy\n",
-+    );
-+    let run = |command: &str, mode: &str| -> String {
-+        let mut cmd = wrk.command(command);
-+        cmd.env("QSV_SNIFF_PREAMBLE", "1")
-+            .env("QSV_STATSCACHE_MODE", mode);
-+        if command == "schema" {
-+            cmd.arg("--stdout");
-+        }
-+        cmd.arg("in.csv");
-+        wrk.stdout_on_success(&mut cmd)
-+    };
-+
-+    assert_eq!(
-+        run("tojsonl", "none"),
-+        "{\"id\":1,\"name\":\"Ann\"}\n{\"id\":2,\"name\":\"Bob\"}\n{\"id\":3,\"name\":\"Cy\"}"
-+    );
-+    assert_eq!(run("schema", "none"), run("schema", "auto"));
-+}
-```
-
-**File**: `tests/test_tojsonl.rs` (modified, +24/-0)
-```diff
-@@ -909,3 +909,27 @@ fn tojsonl_stdin_default_delimiter_env() {
-         r#"{"a":1,"b":2}"#
-     );
- }
-+
-+#[test]
-+fn tojsonl_statscache_mode_none() {
-+    // QSV_STATSCACHE_MODE=none left every column without a type, so every value was written as null
-+    let wrk = Workdir::new("tojsonl_statscache_mode_none");
-+    wrk.create(
-+        "in.csv",
-+        vec![
-+            svec!["id", "name", "ok"],
-+            svec!["1", "Ann", "true"],
-+            svec!["2", "", "false"],
-+            svec!["3", "Bob", "true"],
-+        ],
-+    );
-+
-+    let mut cmd = wrk.command("tojsonl");
-+    cmd.env("QSV_STATSCACHE_MODE", "none").arg("in.csv");
-+
-+    let got: String = wrk.stdout_on_success(&mut cmd);
-+    let expected = r#"{"id":1,"name":"Ann","ok":true}
-+{"id":2,"name":null,"ok":false}
-+{"id":3,"name":"Bob","ok":true}"#;
-+    assert_eq!(got, expected);
-+}
+         || (cache_disabled && !bypass_cache)
+@@ -888,7 +893,11 @@ pub fn get_stats_records_flexible(
+         // Sniffing samples an indexed file throughout, but the child only sees stdin, which has no
+         // index, so sniff the file here. A list that can't be passed as an argument (it starts
+         // with a dash, or has the tab the arguments are split on) is left for the child to sniff.
+-        let sniffed_whitelist = if bypass_cache && dates_whitelist.eq_ignore_ascii_case("sniff") {
++        // The Polars schema mode only infers the dates of a list it was given.
++        let sniffed_whitelist = if bypass_cache
++            && matches!(requested_mode, StatsMode::Schema | StatsMode::ProfileSchema)
++            && dates_whitelist.eq_ignore_ascii_case("sniff")
++        {
+             crate::cmd::stats::resolve_sniff_whitelist(Path::new(input_path))
+                 .ok()
+                 .filter(|list| !list.starts_with('-') && !list.contains('\t'))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5306** (2027-01-01): fix(describegpt): leave no stats cache with QSV_STATSCACHE_MODE=none (@jqnatividad)
+- **PR #5305** (2027-01-01): fix(profile, viz): compute stats with QSV_STATSCACHE_MODE=none (@jqnatividad)
 - **PR #5304** (2027-01-01): fix(snappy): report the right stats when compressing stdin (@jqnatividad)
 - **PR #5298** (2027-01-01): fix(snappy): create the download temp file only for URL inputs (@jqnatividad)
-- **PR #5293** (2026-12-31): fix(tojsonl): keep each column's type when column names repeat (@fearlessbearman)
-- **PR #5292** (2027-01-01): fix(schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none (@fearlessbearman)
-- **PR #5291** (2027-01-01): fix(json): keep the rows of every array a --jaq filter returns (@AyazAI)
-- **PR #5289** (2026-12-30): fix(frequency): list every column of an indexed CSV with no data rows (@dayfarer)
+- **PR #5297** (2027-01-01): fix(schema, tojsonl): infer types for compressed, Parquet and stdin input (@jzps333)
+- **PR #5295** (2027-01-01): fix(jsonl): warn about fields that aren't in the first line (@prygw)
 
 ---
 
@@ -2552,31 +2553,31 @@ never sniffed, so wi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none
+## X. schema, tojsonl): infer types for compressed, Parquet and stdin input
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/qsv/qsv-schema.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0a0cbd30`: schema, tojsonl): infer types with QSV_STATSCACHE_MODE=none. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e358da86`: schema, tojsonl): infer types for compressed, Parquet and stdin input. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/qsv/qsv-schema.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `tojsonl` and `schema`: with `QSV_STATSCACHE_MODE=none`, `tojsonl` wrote every value as `null` and `schema` wrote a schema with no columns, both with exit code 0. They now compute the stats they need, without reading or leaving a stats cache ([#5292](https://github.com/dathere/qsv/pull/5292)).
+        "description": "Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported) that is not JSON/JSONL, and cannot be combined with the --stdout option."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        "description": "Infer a Polars schema instead of a JSON Schema. This option is only available if the `polars` feature is enabled. The generated Polars schema will be written to a file with the `.pschema.json` suffix appended to the input filename. Requires an input file (stdin is not supported), and cannot be combined with the --stdout option."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0a0cbd30` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e358da86` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

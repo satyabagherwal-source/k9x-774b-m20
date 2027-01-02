@@ -23522,3 +23522,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-syzygyresearch-majorana-1` | `https://huggingface.co/SyzygyResearch/Majorana-1` | `hf-syzygyr` | Multi-dimensional audit evidence | 2027-01-02T00:11:44.536Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `a1bc86ff` | Multi-dimensional audit evidence | 2027-01-02T00:11:47.924Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `657b9321` | Multi-dimensional audit evidence | 2027-01-02T00:12:01.116Z |
+| `learn-huggingface-weightspacelabs-theta-3b` | `https://huggingface.co/weightspacelabs/theta-3B` | `hf-weights` | Multi-dimensional audit evidence | 2027-01-02T00:31:34.545Z |
+| `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/Stable-Diffusion-KMP` | `d3d68f34` | Multi-dimensional audit evidence | 2027-01-02T00:31:45.081Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e358da86` | Multi-dimensional audit evidence | 2027-01-02T00:31:52.197Z |

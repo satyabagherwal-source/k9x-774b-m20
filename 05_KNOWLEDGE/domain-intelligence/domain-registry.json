@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T00:12:14.327Z",
+  "last_updated": "2027-01-02T00:32:02.531Z",
   "total_records": 5205,
   "domains": {
     "A": {
@@ -10993,8 +10993,8 @@
       "title": "Content & Information Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-content-information-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "ede8595add0a2e66c6fc26d0fa20039639fa621702ff40c4aad42a85db59e583",
-      "created_at": "2027-01-01T17:35:48.400Z"
+      "content_hash": "2740d5f483b1a33736e2eae81e1f1653a64739a1a2bf8830a1f236ad8e7e9c2b",
+      "created_at": "2027-01-02T00:31:53.017Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -11011,8 +11011,8 @@
       "title": "Content & Information Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dathere-qsv-learnings-content-information-intelligence-dathere-qsv-learnings-cor.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "e1e9246f3bf5719ca9685909a6f9cb00bf380974530ea077d8541c1e6ceb25a3",
-      "created_at": "2027-01-01T17:35:59.178Z"
+      "content_hash": "3b016a3bf3a32b6223a0aab9d4e421cd0a0ded1c5cabf69b21b7792a81a4a254",
+      "created_at": "2027-01-02T00:32:02.531Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -21768,8 +21768,8 @@
       "title": "Architecture Intelligence: ShiftHackZ/SDAI-KMP Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-architecture-intelligence-shifthackz-sdai-kmp-co.md",
       "repository": "ShiftHackZ/SDAI-KMP",
-      "content_hash": "e40c443f11a4a89826b87ba2516bcd5a9f692061efd54c9a6df3173489bd0377",
-      "created_at": "2026-12-08T07:28:25.900Z"
+      "content_hash": "d70cc31e8b50c7d523ffd4d8763e53a63b9e0a6c45be00d1507c45a785921da6",
+      "created_at": "2027-01-02T00:31:45.920Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-core-invariants",
@@ -38290,8 +38290,8 @@
       "title": "Architecture Intelligence: shifthackz-stable-diffusion-kmp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-shifthackz-stable-diffusion-kmp-learnings-architecture-intelligence-shifthackz-s.md",
       "repository": "shifthackz-stable-diffusion-kmp-learnings",
-      "content_hash": "af023dec7f8bc70ff256df9767ce39b91a01f8091661f6ff1e96486b5d02c8e3",
-      "created_at": "2026-12-08T07:28:30.678Z"
+      "content_hash": "22e4a92f271991c77c0b81552fe99c9ee74a6a78fc619dee7a1f2f536c48a5de",
+      "created_at": "2027-01-02T00:31:58.640Z"
     },
     "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants",
@@ -66671,8 +66671,8 @@
       "title": "Research & Knowledge Intelligence: weightspacelabs/theta-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-weightspacelabs-theta-3b-research-knowledge-intelligence-weightspacelabs-thet.md",
       "repository": "weightspacelabs/theta-3B",
-      "content_hash": "3ed237a026599dccdc353c71a05d1f238430af7bfb14d4c98da28d78b351ce9e",
-      "created_at": "2026-12-18T15:45:00.630Z"
+      "content_hash": "26635e0387fe358154a88352348a743b8767d6a7a88c1dfded71bd17ad6dfffb",
+      "created_at": "2027-01-02T00:31:34.981Z"
     },
     "DOM-D-B95950F9": {
       "record_id": "DOM-D-B95950F9",
@@ -66722,8 +66722,8 @@
       "title": "Research & Knowledge Intelligence: hf-weightspacelabs-theta-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-weightspacelabs-theta-3b-learnings-research-knowledge-intelligence-hf-weights.md",
       "repository": "hf-weightspacelabs-theta-3b-learnings",
-      "content_hash": "614b0c75fbc37c217f95500e29407fcf081424c61373f1df1bcf5ec2513614e9",
-      "created_at": "2026-12-18T15:45:22.519Z"
+      "content_hash": "1d5fd698e8b2a785a7c076a82d9a9c11a90161ae5d1df727b80001d05a6a3890",
+      "created_at": "2027-01-02T00:31:56.998Z"
     },
     "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-timvisee-ffsend-core-invariants",
