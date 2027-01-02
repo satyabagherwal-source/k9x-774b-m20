@@ -23549,3 +23549,5 @@
 | `CYCLE-20270102-A2ZQ` | `2027-01-02T05:25:26.822Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17072` | Yes (`37f36c10...`) |
 | `CYCLE-20270102-Q2JK` | `2027-01-02T05:37:52.736Z` | `AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md` | Yes (`97524c7c...`) |
 | `CYCLE-20270102-Q4L2` | `2027-01-02T05:37:55.382Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17073` | Yes (`0dc9d624...`) |
+| `CYCLE-20270102-8FS3` | `2027-01-02T05:52:09.699Z` | `fishaudio/realtime1-mini-thinker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md` | Yes (`84299276...`) |
+| `CYCLE-20270102-8GO3` | `2027-01-02T05:52:10.851Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 15729` | Yes (`002a24f0...`) |

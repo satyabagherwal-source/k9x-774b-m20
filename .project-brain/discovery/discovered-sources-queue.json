@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T05:38:05.143Z",
+  "updated_at": "2027-01-02T05:52:24.146Z",
   "stats": {
-    "total_discovered": 25586,
-    "approved_pending_harvest": 24335,
+    "total_discovered": 25597,
+    "approved_pending_harvest": 24346,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24321,
+      "COMMUNITY_AND_EXPERT": 24332,
       "OFFICIAL_DOCUMENTATION": 725,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -554171,6 +554171,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
         "fileName": "mtkennerly-ludusavi-learnings.md"
+      }
+    },
+    "SRC-00DA04FF7F05": {
+      "id": "SRC-00DA04FF7F05",
+      "url": "https://github.com/kucherenko/jscpd/pull/1453",
+      "title": "https://github.com/kucherenko/jscpd/pull/1453",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:22.045Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-8F451641DDBC": {
+      "id": "SRC-8F451641DDBC",
+      "url": "https://github.com/kamalbuilds",
+      "title": "https://github.com/kamalbuilds",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:22.265Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-3B32580CC39E": {
+      "id": "SRC-3B32580CC39E",
+      "url": "https://github.com/kucherenko/jscpd/pull/1464",
+      "title": "https://github.com/kucherenko/jscpd/pull/1464",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:22.475Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-AFF8A972ECC6": {
+      "id": "SRC-AFF8A972ECC6",
+      "url": "https://github.com/Mort1d",
+      "title": "https://github.com/Mort1d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:22.683Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-1B83BDAA9547": {
+      "id": "SRC-1B83BDAA9547",
+      "url": "https://github.com/kucherenko/jscpd/pull/1466",
+      "title": "https://github.com/kucherenko/jscpd/pull/1466",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:22.902Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-17A3A435A15D": {
+      "id": "SRC-17A3A435A15D",
+      "url": "https://github.com/HaseebUllahButt",
+      "title": "https://github.com/HaseebUllahButt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:23.105Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-00E26C3E5124": {
+      "id": "SRC-00E26C3E5124",
+      "url": "https://github.com/JetBrains/intellij-community/blob/master/tools/jscpd.MODULE.bazel",
+      "title": "https://github.com/JetBrains/intellij-community/blob/master/tools/jscpd.MODULE.bazel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:23.307Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-277B0CE2F7FF": {
+      "id": "SRC-277B0CE2F7FF",
+      "url": "https://github.com/microsoft/testfx/blob/main/.github/workflows/dedup-analysis.yml",
+      "title": "https://github.com/microsoft/testfx/blob/main/.github/workflows/dedup-analysis.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:23.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-43CB2613044F": {
+      "id": "SRC-43CB2613044F",
+      "url": "https://github.com/aws/aws-toolkit-vscode/blob/master/.github/workflows/node.js.yml",
+      "title": "https://github.com/aws/aws-toolkit-vscode/blob/master/.github/workflows/node.js.yml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:23.724Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-D91A50D1EA24": {
+      "id": "SRC-D91A50D1EA24",
+      "url": "https://github.com/GoogleCloudPlatform/document-ai-samples/blob/main/.github/linters/.jscpd.json",
+      "title": "https://github.com/GoogleCloudPlatform/document-ai-samples/blob/main/.github/linters/.jscpd.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:23.928Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-B0FFB43A5E30": {
+      "id": "SRC-B0FFB43A5E30",
+      "url": "https://titon.dev/moon",
+      "title": "https://titon.dev/moon",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T05:52:24.146Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
+        "fileName": "kucherenko-jscpd-learnings.md"
       }
     }
   }

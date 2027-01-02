@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T05:38:09.808Z",
+  "last_updated": "2027-01-02T05:52:28.191Z",
   "total_records": 5217,
   "domains": {
     "A": {
@@ -12679,8 +12679,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "4880a21db00c474cb4d482564614410afafd04e19cb13d960cad41d34fd9da88",
-      "created_at": "2026-12-31T06:10:25.484Z"
+      "content_hash": "9d55217c36ff3d3009285471804712ce1f74e33ae7916e7be3dfb2a011937a36",
+      "created_at": "2027-01-02T05:52:11.684Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -12697,8 +12697,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "413a847aaf5bf80ed1e8f5252b98c93c62b2514ce38851f9b70b22b8cc9dda2a",
-      "created_at": "2026-12-31T06:10:43.436Z"
+      "content_hash": "03d3b523b829bba509cd63fa55c3b2f8fb9c1543b687657cc818009aab1159fe",
+      "created_at": "2027-01-02T05:52:25.052Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -83714,8 +83714,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/realtime1-mini-thinker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-realtime1-mini-thinker-research-knowledge-intelligence-fishaudio-re.md",
       "repository": "fishaudio/realtime1-mini-thinker",
-      "content_hash": "0ad5fef2d1a8d5ff90728539e4e6a9aa708b3b91c70940396679b4d2035561fc",
-      "created_at": "2026-12-22T06:09:10.943Z"
+      "content_hash": "43b0e752a529f61701bd39150b53a983cd75bcf587475eacba3d330dc19e9f2c",
+      "created_at": "2027-01-02T05:52:10.141Z"
     },
     "DOM-D-CE4E3B51": {
       "record_id": "DOM-D-CE4E3B51",
@@ -83765,8 +83765,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-realtime1-mini-thinker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-realtime1-mini-thinker-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
-      "content_hash": "40b8aeabf346c74275ee2af3c21584bdf6f5af8baa5b2f71b8401462b4a38fe3",
-      "created_at": "2026-12-22T06:10:07.596Z"
+      "content_hash": "78711ea9731247f694fb44478c695462a703a4c95c22d327276dd28fe6faf864",
+      "created_at": "2027-01-02T05:52:26.213Z"
     },
     "DOM-K-E3284F75": {
       "record_id": "DOM-K-E3284F75",
@@ -86313,8 +86313,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a7f337bba26ebd2e05c655e503c88b5e2b788e5c51ae3c12c21e9d633e37beaf",
-      "created_at": "2027-01-02T03:36:45.810Z"
+      "content_hash": "0e9bf46b39805e843d070c944d74432cff25fcab7c7b458b41891f3d163f30a0",
+      "created_at": "2027-01-02T05:52:28.191Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",

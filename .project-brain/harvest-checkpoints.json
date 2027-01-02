@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T05:37:55.397Z",
+  "last_updated": "2027-01-02T05:52:10.868Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7597,14 +7597,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kucherenko-jscpd",
-      "content_hash": "9e3bdf3e2f346f22ab8018a27d128e361ace99db0e6211ec3c347fde91d88809",
-      "verified_at": "2026-12-31T06:10:24.259Z",
+      "content_hash": "002a24f038b0e8d313b318eb0a2181b48478453cf1e0e4b585d90279c1fcd461",
+      "verified_at": "2027-01-02T05:52:10.868Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T06:10:24.259Z"
+      "last_updated": "2027-01-02T05:52:10.868Z"
     },
     "akveo/kittenTricks": {
       "repository": "akveo/kittenTricks",
@@ -22627,14 +22627,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fishaudio-realtime1-mini-thinker",
-      "content_hash": "6d4a633ad60a57466c0daf16a8ceb929ce4cf5c4ff6272c687899cfed75fde99",
-      "verified_at": "2026-12-22T06:09:10.409Z",
+      "content_hash": "842992760898a25213868b78b27f075b9fab5c86e810eccb16e3c62b2e690612",
+      "verified_at": "2027-01-02T05:52:09.718Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T06:09:10.409Z"
+      "last_updated": "2027-01-02T05:52:09.718Z"
     },
     "future-agi/omega": {
       "repository": "future-agi/omega",

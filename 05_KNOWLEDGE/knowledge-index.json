@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T05:38:10.581Z",
+  "last_updated": "2027-01-02T05:52:28.527Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4aaa6103122f59361f3dfad6dea8593f5c7c452d72771d78abf8206a4328930c",
+      "content_hash": "bed80cd44f95553b2b7ff9d9681455b38cb5a9089390409c0fcde174dfee82f6",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T03:36:46.344Z"
+      "persisted_at": "2027-01-02T05:52:28.527Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114806,10 +114806,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "repository": "kucherenko/jscpd",
-      "source_version": "40ff7dca",
-      "content_hash": "4880a21db00c474cb4d482564614410afafd04e19cb13d960cad41d34fd9da88",
+      "source_version": "61bc4bba",
+      "content_hash": "9d55217c36ff3d3009285471804712ce1f74e33ae7916e7be3dfb2a011937a36",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T06:10:25.484Z"
+      "persisted_at": "2027-01-02T05:52:11.684Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd",
@@ -114818,10 +114818,10 @@
       "relative_path": "08_VERIFICATION/kucherenko-jscpd-verification-protocol-empirical-defect-shield-for-kucherenko-js.md",
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko/jscpd",
       "repository": "kucherenko/jscpd",
-      "source_version": "40ff7dca",
-      "content_hash": "ae276f011eaf4af78befef8e54da25d343bd8e1dd02513564a6c24ae69af417d",
+      "source_version": "61bc4bba",
+      "content_hash": "f4bf3f1544d74751994b099f368ec9d0f50665ac8bfb6cb996533f20261cfb21",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T06:10:26.036Z"
+      "persisted_at": "2027-01-02T05:52:12.034Z"
     },
     "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359": {
       "item_id": "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359",
@@ -114867,9 +114867,9 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "413a847aaf5bf80ed1e8f5252b98c93c62b2514ce38851f9b70b22b8cc9dda2a",
+      "content_hash": "03d3b523b829bba509cd63fa55c3b2f8fb9c1543b687657cc818009aab1159fe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T06:10:43.436Z"
+      "persisted_at": "2027-01-02T05:52:25.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings",
@@ -114879,9 +114879,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko-jscpd-learnings",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "92e8855db04370582d669befc3a27a3de7b90775fa82ee0ff7f9cc671d8911b7",
+      "content_hash": "61b62eca060ec6a12a5ff8fe9bb8c1b2c8b5482b244b42d2ec9cf83dfdf6dbeb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T06:10:43.879Z"
+      "persisted_at": "2027-01-02T05:52:25.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -334903,8 +334903,8 @@
       "slug": "kucherenko-jscpd",
       "platform": "github",
       "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "40ff7dca",
-      "content_hash": "9e3bdf3e2f346f22ab8018a27d128e361ace99db0e6211ec3c347fde91d88809",
+      "source_version": "61bc4bba",
+      "content_hash": "002a24f038b0e8d313b318eb0a2181b48478453cf1e0e4b585d90279c1fcd461",
       "dossier_path": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "promoted_rules": [
@@ -334966,7 +334966,7 @@
         {
           "number": 15729,
           "title": "Empirical Invariant Guard in rust.md",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 16113,
@@ -334989,7 +334989,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T06:10:23.700Z",
+      "verified_at": "2027-01-02T05:52:10.432Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -524950,7 +524950,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
       "source_version": "hf-fishaudio-realtime1-mini-thinker",
-      "content_hash": "6d4a633ad60a57466c0daf16a8ceb929ce4cf5c4ff6272c687899cfed75fde99",
+      "content_hash": "842992760898a25213868b78b27f075b9fab5c86e810eccb16e3c62b2e690612",
       "dossier_path": "07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md",
       "promoted_rules": [
@@ -524970,7 +524970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T06:09:09.900Z",
+      "verified_at": "2027-01-02T05:52:09.252Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -563040,9 +563040,9 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-realtime1-mini-thinker-learnings Core Invariants",
       "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
       "source_version": "HEAD",
-      "content_hash": "40b8aeabf346c74275ee2af3c21584bdf6f5af8baa5b2f71b8401462b4a38fe3",
+      "content_hash": "78711ea9731247f694fb44478c695462a703a4c95c22d327276dd28fe6faf864",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T06:10:07.596Z"
+      "persisted_at": "2027-01-02T05:52:26.213Z"
     },
     "candidate_directive-test-fix-windows-portability-across-extension-unit-and-integration-tests": {
       "item_id": "candidate_directive-test-fix-windows-portability-across-extension-unit-and-integration-tests",
@@ -574577,25 +574577,25 @@
       "rule_number": 15729,
       "title": "Empirical Invariant Guard in rust.md",
       "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "1db99d3d",
+      "source_version": "61bc4bba",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-24T08:06:30.858Z"
+      "verified_at": "2027-01-02T05:52:10.432Z"
     },
     "candidate_directive-empirical-invariant-guard-in-rust-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-rust-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2PFW-empirical-invariant-guard-in-rust-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8RC3-empirical-invariant-guard-in-rust-md.md",
       "title": "Empirical Invariant Guard in rust.md",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed647b61608223e719c693fde7a2808ea2cbc7ae5cf2c1248f431b226c310bac",
+      "content_hash": "1318d0557750c60f24a05d3837ceba33dcf9a81830e607003b82041ec35d3027",
       "domain_letter": "D",
-      "persisted_at": "2026-12-24T08:06:38.158Z"
+      "persisted_at": "2027-01-02T05:52:24.677Z"
     },
     "rule-15730": {
       "learning_id": "rule-15730",
@@ -574707,9 +574707,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7f337bba26ebd2e05c655e503c88b5e2b788e5c51ae3c12c21e9d633e37beaf",
+      "content_hash": "0e9bf46b39805e843d070c944d74432cff25fcab7c7b458b41891f3d163f30a0",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T03:36:45.810Z"
+      "persisted_at": "2027-01-02T05:52:28.191Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -607378,13 +607378,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EAS4-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8TR1-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "566d1eee92a154557cca66d93bb3ddafe325a6e894f986ae456d1e2f9a9b5070",
+      "content_hash": "38bfe0c56e15cb8bb4e06f834596b0be6c29691da092ca3da921d60fb2b25e3a",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T03:36:45.077Z"
+      "persisted_at": "2027-01-02T05:52:27.806Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",

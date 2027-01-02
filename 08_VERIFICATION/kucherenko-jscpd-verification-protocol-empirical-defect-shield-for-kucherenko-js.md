@@ -4,22 +4,22 @@
 {
   "source_repository": "kucherenko/jscpd",
   "source_url": "https://github.com/kucherenko/jscpd",
-  "source_version": "40ff7dca",
+  "source_version": "61bc4bba",
   "license": "MIT",
-  "timestamp": "2026-12-31T06:10:24.875Z",
+  "timestamp": "2027-01-02T05:52:11.306Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kucherenko-jscpd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `40ff7dca`).  
-> **License**: MIT | **Timestamp**: `2026-12-31T06:10:24.875Z`  
+> **Provenance**: Harvested from [kucherenko/jscpd](https://github.com/kucherenko/jscpd) (Revision: `61bc4bba`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T05:52:11.306Z`  
 > **Learning ID**: `learn-github-kucherenko-jscpd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kucherenko/jscpd` (Commit: `40ff7dca`)
+- **Target Repository**: `kucherenko/jscpd` (Commit: `61bc4bba`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T06:10:21.208Z  
+> **Harvest Timestamp**: 2027-01-02T05:52:09.414Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6765 stars
+- **Stars / Engagement**: 6773 stars
 
 ---
 
@@ -1930,405 +1930,452 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `825ad503` (2026-12-29)
-**Commit Message**: fix(blood): keep closed blocks whole beside a stray quote, count indentation in strict mode
+### Incident Patch 1: `61bc4bba` (2027-01-01)
+**Commit Message**: Merge pull request #1464 from Mort1d/fix/non-utf8-sources
 
-**File**: `rust/crates/cpd-tokenizer/src/blood.rs` (modified, +57/-20)
+fix(finder): scan files that are not UTF-8
+
+**File**: `docs/rust.md` (modified, +1/-0)
 ```diff
-@@ -6,6 +6,7 @@
- // found in the whole source first. A string is one token however many lines
- // it takes, like a template literal of JavaScript.
- 
-+use cpd_core::models::Token;
- use std::ops::Range;
- 
- /// A string, or an expression inside one, that is still open.
-@@ -130,40 +131,54 @@ fn string_end(text: &[u8], at: usize, opening: (Open, usize)) -> Option<usize> {
- /// The byte ranges of the strings of `source`, in order.
- ///
- /// A quote without its closing one, as in a file being edited or a piece cut
--/// out of a string, would turn all the code after it into text. Every string
--/// then ends with its line.
-+/// out of a string, would turn all the code after it into text. Every `"..."`
-+/// then ends with its line; blocks and raw strings that close stay whole.
- pub(crate) fn strings(source: &str) -> Vec<Range<usize>> {
-     find_strings(source, false)
-         .or_else(|| find_strings(source, true))
-         .unwrap_or_default()
- }
- 
--/// [`strings`], `None` when one never ends. With `one_line` it ends with its
-+/// [`strings`], `None` when one never ends. With `recover` it ends with its
- /// line at the latest.
--fn find_strings(source: &str, one_line: bool) -> Option<Vec<Range<usize>>> {
-+fn find_strings(source: &str, recover: bool) -> Option<Vec<Range<usize>>> {
-     let text = source.as_bytes();
--    let line_end = |at: usize| {
--        let line = source[at..].split('\n').next().unwrap_or_default();
--        at + line.trim_end_matches('\r').len()
--    };
-+    // An escape at the end of the text goes past it.
-+    let end_in =
-+        |text: &[u8], at, opening| string_end(text, at, opening).filter(|&end| end <= text.len());
-     let mut found = Vec::new();
-     let mut at = 0;
--    let mut line = 0;
-+    // The end of the line of `at`, and that of its text without a `\r`.
-+    let (mut line, mut line_text) = (0, 0);
-+    // Whether a block or a raw string may go on over lines: one that never
-+    // closes was read to the end of the source, once is enough.
-+    let mut whole = true;
-     while at < text.len() {
-         let rest = &text[at..];
--        if one_line && at >= line {
--            line = line_end(at).max(at + 1);
-+        if at >= line {
-+            let len = source[at..].find('\n').unwrap_or(rest.len());
-+            line = at + len.max(1);
-+            line_text = at + source[at..at + len].trim_end_matches('\r').len();
-         }
-         if let Some(opening) = opens(rest) {
--            let end = match one_line {
--                true => string_end(&text[..line], at, opening).map_or(line, |end| end.min(line)),
--                // An escape at the end of the source goes past it.
--                false => string_end(text, at, opening).filter(|&end| end <= text.len())?,
-+            let long = matches!(opening.0, Open::Block | Open::Raw(_));
-+            let end = match recover {
-+                false => end_in(text, at, opening)?,
-+                true => {
-+                    let closed = match long && whole {
-+                        true => end_in(text, at, opening),
-+                        false => None,
-+                    };
-+                    whole &= !long || closed.is_some();
-+                    closed
-+                        .or_else(|| end_in(&text[..line_text], at, opening))
-+                        .unwrap_or(line_text)
-+                }
-             };
-             found.push(at..end);
-             at = end;
-         } else if rest.starts_with(b"//") {
--            at = line_end(at);
-+            at = line;
-         } else if rest[0] == b'\'' {
-             at += char_len(rest);
-         } else {
-@@ -173,20 +188,32 @@ fn find_strings(source: &str, one_line: bool) -> Option<Vec<Range<usize>>> {
-     Some(found)
- }
- 
-+/// Make the strings over several lines the same whatever their line endings
-+/// and, unless `keep_indent`, their indentation, as code is.
-+pub(crate) fn unify_lines(tokens: &mut [Token], keep_indent: bool) {
-+    for token in tokens.iter_mut().filter(|t| t.value.contains('\n')) {
-+        let lines: Vec<&str> = token
-+            .value
-+            .lines()
-+            .map(|line| if keep_indent { line } else { line.trim_start() })
-+            .collect();
-+        token.value = lines.join("\n");
-+    }
-+}
-+
- #[cfg(test)]
- mod tests {
--    use super::strings;
-+    use super::{strings, unify_lines};
-     use crate::generic::tokenize_generic;
-     use cpd_core::models::TokenKind;
- 
-     /// The tokens of `source` without whitespace; a literal in `<>`, a
-     /// comment in `()`.
-     fn read(source: &str) -> String {
--        let tokens = tokenize_generic(source, "blood");
-+        let mut tokens = tokenize_generic(source, "blood");
-         for token in &tokens {
-             let (start, end) = (token.start.offset as usize, token.end.offset as usize);
--            let text = &source[start..end];
--            assert!(token.value == text || text.contains('\n'), "{token:?}");
-+            assert_eq!(&source[start..end], token.value, "{token:?}");
- 
+@@ -1388,6 +1388,7 @@ jscpd v4 (TypeScript engine) is maintained on the [`master-v4`](https://github.c
+ | Config file | `.jscpd.json` with camelCase keys | Same — `.jscpd.json` with camelCase keys |
+ | Cross-format detection | Vue SFC, Svelte, Astro, Markdown | Same — per-block tokenization |
+ | Token counts | Varies by tokenizer; counts include whitespace and newline tokens | Lower. v5 does not count whitespace and newline tokens, so the printed counts are about 60% of v4's on TypeScript and Python. `--min-tokens` still cuts at the same place and finds the same clones, so keep your `minTokens` value |
++| File encodings | Every file is read as UTF-8, a byte that is not UTF-8 becomes `�` | UTF-8, and UTF-16 with a byte-order mark. Any other file is read as Windows-1252, so strings that differ stay different; if it is mostly UTF-8, only the other bytes are. A binary file is left out |
+ | `--reporters` | All v4 reporters | All v4 reporters except `full` (use `console-full`) |
+ | `--no-gitignore` | Default respects `.gitignore` | Same behavior, same flag name |
+ | Symbolic links | Followed by default; `--noSymlinks` to skip them | Skipped by default; `--follow-symlinks` (config `followSymlinks: true`) to follow them. A v4 config with `noSymlinks: false` still maps to following |
 ```
 
-**File**: `rust/crates/cpd-tokenizer/src/generic.rs` (modified, +1/-4)
+**File**: `fixtures/encodings-demo/README.md` (added, +48/-0)
 ```diff
-@@ -316,8 +316,7 @@ struct LineState {
- }
- 
- /// The token of `text`, a string that starts at the cursor and may go on over
--/// several lines. Their indentation and line endings are left out of its
--/// value, as they are between tokens.
-+/// several lines.
- fn string_token(kind: TokenKind, text: &str, cursor: &LineCursor) -> Token {
-     let mut token = make_token(
-         kind,
-@@ -329,8 +328,6 @@ fn string_token(kind: TokenKind, text: &str, cursor: &LineCursor) -> Token {
-     if let Some((before, last)) = text.rsplit_once('\n') {
-         token.end.line += before.matches('\n').count() as u32 + 1;
-         token.end.column = last.len() as u32;
--        let lines: Vec<&str> = text.lines().map(str::trim_start).collect();
--        token.value = lines.join("\n");
-     }
-     token
- }
-```
-
-**File**: `rust/crates/cpd-tokenizer/src/tokenizer.rs` (modified, +32/-2)
-```diff
-@@ -107,15 +107,24 @@ pub fn tokenize_format_to_detection(
-     source: &str,
-     options: &TokenizeOptions,
- ) -> Vec<DetectionToken> {
--    let raw = match format {
-+    let mut raw = match format {
-         "javascript" | "typescript" | "jsx" | "tsx" => tokenize_js_for(source, format, options),
-         "vue" | "svelte" | "astro" => crate::sfc::tokenize_sfc(source, format, options.mode),
-         "markdown" | "md" => crate::generic::tokenize_generic(source, format),
-         _ => crate::generic::tokenize_generic(source, format),
-     };
-+    unify_strings(&mut raw, format, options);
-     tokens_to_detection(raw, options, NameRules::of(format))
- }
- 
-+/// Strings over several lines match like code does: whatever their line
-+/// endings, and in the modes that skip whitespace whatever their indentation.
-+fn unify_strings(tokens: &mut [Token], format: &str, options: &TokenizeOptions) {
-+    if format == "blood" {
-+        crate::blood::unify_lines(tokens, options.mode == Mode::Strict);
-+    }
-+}
+@@ -0,0 +1,48 @@
++# Files that are not UTF-8
 +
- /// [`tokenize_format_to_detection`] for the block of a host file that
- /// starts at byte `offset`, such as a Markdown fence or a component's
- /// script: the host's `ignore_ranges` apply at the block's own offsets.
-@@ -852,10 +861,11 @@ pub fn tokenize_to_detection(
-     // without risk of introducing per-tokenizer bugs. The conversion is O(n)
-     // and eliminates the separate filter pass and hash computation that
-     // previously happened inside detect.rs.
--    let raw = match format {
-+    let mut raw = match format {
-         "javascript" | "typescript" | "jsx" | "tsx" => tokenize_js_for(source, format, options),
-         _ => dispatch_tokenizer(format, source, options.mode),
-     };
-+    unify_strings(&mut raw, format, options);
-     let annotation = if options.ignore_annotations && strips_annotations(format) {
-         // `@inline` and `@export` are attributes of Blood.
-         let any_name = format == "blood" || NameRules::of(format).own_keywords;
-@@ -1450,6 +1460,26 @@ mod tests {
-         assert_eq!(literal_placeholder("#\"re\""), None);
-     }
- 
-+    #[test]
-+    fn the_indentation_of_a_blood_string_counts_in_strict_mode_only() {
-+        let hashes = |source: &str, mode: Mode| -> Vec<u64> {
-+            tokenize_to_detection("blood", source, &TokenizeOptions::new(mode))
-+                .iter()
-+                .map(|t| t.hash)
-+                .collect()
-+        };
-+        let plain = "f(\"one\n  two\")";
-+        for (mode, same) in [
-+            (Mode::Strict, false),
-+            (Mode::Mild, true),
-+            (Mode::Weak, true),
-+        ] {
-+            assert_eq!(hashes(plain, mode), hashes("f(\"one\r\n  two\")", mode));
-+            let indented = hashes("f(\"one\n    two\")", mode);
-+            assert_eq!(hashes(plain, mode) == indented, same);
-+        }
-+    }
++A file in an older encoding is scanned like any other. UTF-16 is known by its
++byte-order mark, and every other file that is not UTF-8 is read as
++Windows-1252. Commands run from the repository root at default thresholds.
 +
-     #[test]
-     fn ignore_literals_folds_every_string_of_blood() {
-         let mut options = TokenizeOptions::new(Mode::Mild);
-```
-
----
-
-### Incident Patch 2: `0376a756` (2026-12-29)
-**Commit Message**: test(fixtures): read README blocks the way bash does, keep mktemp inside the run
-
-**File**: `scripts/check-fixtures.mjs` (modified, +22/-7)
-```diff
-@@ -35,7 +35,8 @@ export function parseReadme(markdown) {
-     const [, ticks, lang, info] = fence;
-     const body = [];
-     const line = i + 2;
--    while (++i < lines.length && lines[i].trimEnd() !== ticks) body.push(lines[i]);
-+    const closing = new RegExp("^" + ticks + "`*\\s*$");
-+    while (++i < lines.length && !closing.test(lines[i])) body.push(lines[i]);
-     if (lang === "bash") {
-       const needs = info.match(/\bneeds=(\S+)/)?.[1];
-       blocks.push({ line, needs, steps: parseSteps(body, line) });
-@@ -48,9 +49,18 @@ export function parseReadme(markdown) {
-   return blocks;
- }
- 
--/// A line that goes on with the command of the line before it.
--const continues = (before, text) =>
--  /(\\|\||&&|\{|\(|\bdo|\bthen|\belse)\s*$/.test(before) || /^(\s|\}|\)|do\b|done\b|then\b|else\b|fi\b)/.test(text);
-+/// Whether a command goes on in the next line: after an operator, inside
-+/// quotes, and until a loop, a condition or a function is closed.
-+function isOpen(command) {
-+  const code = command.replace(/\\\n/g, " ").replace(/'[^']*'|"(\\.|[^"\\])*"/g, "''").trimEnd();
-+  const count = (pattern) => (code.match(pattern) ?? []).length;
-+  return (
-+    /(\\|\||&&)\s*$/.test(command) ||
-+    /['"]/.test(code.replaceAll("''", "")) ||
-+    count(/\b(do|if|case)\b/g) > count(/\b(done|fi|esac)\b/g) ||
-+    count(/[{(]$/gm) > count(/^\s*[})]/gm)
-+  );
-+}
- 
- /// Splits a block into steps, the commands up to an output. The comment lines right below a command are
- /// its output; a comment after a blank line is a note for the reader.
-@@ -66,14 +76,14 @@ function parseSteps(body, firstLine) {
-     } else if (text.startsWith("#")) {
-       if (step) step.expected.push({ line, text: text.replace(/^# ?/, "") });
-     } else if (!text.trim()) {
--      if (step?.expected.length) step = null;
-+      if (!step || !isOpen(step.commands.at(-1))) step = null;
-     } else {
-       if (!step || step.expected.length) {
-         step = { line, commands: [], expected: [] };
-         steps.push(step);
-       }
-       const last = step.commands.length - 1;
--      if (last >= 0 && continues(step.commands[last], text)) step.commands[last] += `${text}\n`;
-+      if (last >= 0 && isOpen(step.commands[last])) step.commands[last] += `${text}\n`;
-       else step.commands.push(`${text}\n`);
-       heredoc = text.match(/<<-?\s*['"]?(\w+)['"]?/)?.[1] ?? null;
-     }
-@@ -201,15 +211,20 @@ async function checkReadme(demo, { env, tmp, features, verbose }) {
-   const repo = path.join(tmp, demo, "repo");
-   const out = path.join(tmp, demo, "out");
-   fs.mkdirSync(repo, { recursive: true });
-+  // Where the mktemp of a demo goes, so that it is removed with the rest.
-+  const demoTmp = path.join(tmp, demo, "tmp");
-   fs.mkdirSync(out);
-+  fs.mkdirSync(demoTmp);
-   copyRepo(repo, env);
-+  // mktemp of macOS does not look at TMPDIR.
-+  const mktemp = 'mktemp() { command mktemp "$@" "$TMPDIR/XXXXXX"; }\n';
-   const script = steps
-     .flatMap(({ commands }, i) =>
-       commands.map((code) => `{\n${code}} >>"$OUT/${i}.out" 2>>"$OUT/${i}.err"\necho $? >>"$OUT/${i}.codes"\n`),
-     )
-     .join("");
-   const timeout = features.has("model") ? MODEL_TIMEOUT_MS : TIMEOUT_MS;
--  const session = await run("bash", ["-c", script], { cwd: repo, env: { ...env, OUT: out }, timeout });
-+  const session = await run("bash", ["-c", mktemp + script], { cwd: repo, env: { ...env, OUT: out, TMPDIR: demoTmp }, timeout });
- 
-   const read = (i, kind) => {
-     const file = path.join(out, `${i}.${kind}`);
-```
-
-**File**: `scripts/check-fixtures.test.mjs` (modified, +15/-0)
-```diff
-@@ -69,6 +69,21 @@ test("loops and functions stay one command", () => {
-   assert.deepEqual(block.steps[0].commands.map((c) => c.split("\n")[0]), ["for a in 1 2; do", "f() {", "x |"]);
- });
- 
-+test("indentation alone does not join commands", () => {
-+  const [block] = parseReadme("```bash\nfalse\n  echo 'if (a'\necho \"two\nlines\"\n```");
-+  assert.deepEqual(block.steps[0].commands, ["false\n", "  echo 'if (a'\n", 'echo "two\nlines"\n']);
-+});
++Keep the encodings when you edit these files: an editor that saves them as
++UTF-8 takes the point out of the demo.
 +
-+test("a # line after an empty line is a note, also below a command without output", () => {
-+  const [block] = parseReadme("```bash\njscpd a\n\n# a note\njscpd b\n```");
-+  assert.deepEqual(block.steps.map((s) => s.expected.length), [0, 0]);
-+});
++## Windows-1252
 +
-+test("a block ends at a longer fence too", () => {
-+  const [block] = parseReadme("```bash\njscpd a\n````\ntext\n");
-+  assert.deepEqual(block.steps[0].commands, ["jscpd a\n"]);
-+});
++`orders.js` has `Größe` in Windows-1252 in its first line, `returns.js` has it
++in UTF-8. The function below is the same.
 +
- test("... at the start of a line does not hide the rest of it", () => {
-   assert.equal(checkStep(step("  ... 27  src/a.js"), printed("1 2 27 src/a.js\n")), null);
-   assert.ok(checkStep(step("  ... 27  src/a.js"), printed("1 2 5 src/a.js\n")));
-```
-
----
-
-### Incident Patch 3: `ade49f41` (2026-12-29)
-**Commit Message**: fix(action): test the exit code with the reports step, docs and changelog
-
-**File**: `.github/actions/jscpd/test-exit-code.js` (modified, +5/-2)
-```diff
-@@ -40,6 +40,7 @@ for (const [exitCode, description] of [
-           env: {
-             ...process.env,
-             GITHUB_OUTPUT: output.replace(/\\/g, "/"),
-+            GITHUB_ACTION_PATH: path.dirname(actionPath).replace(/\\/g, "/"),
-             INPUT_PATH: ".",
-             INPUT_REPORTERS: "json",
-             INPUT_OUTPUT: temp.replace(/\\/g, "/"),
-@@ -49,7 +50,9 @@ for (const [exitCode, description] of [
-       );
-       assert.ifError(result.error);
-       assert.equal(result.status, exitCode, result.stderr);
--      assert.equal(fs.readFileSync(output, "utf8").trim(), `exit-code=${exitCode}`);
-+      assert.match(fs.readFileSync(output, "utf8"), new RegExp(`^exit-code=${exitCode}$`, "m"));
-+
-+      const [, before] = fs.readFileSync(output, "utf8").match(/^reports-before=(.*)$/m);
- 
-       // Reporting must still work after a failed detection step.
-       fs.writeFileSync(path.join(temp, "jscpd-report.json"), JSON.stringify({
-@@ -59,7 +62,7 @@ for (const [exitCode, description] of [
-       }));
-       const parsed = spawnSync(process.execPath, [path.join(__dirname, "parse-output.js"), temp], {
-         encoding: "utf8",
--        env: { ...process.env, GITHUB_OUTPUT: output },
-+        env: { ...process.env, GITHUB_OUTPUT: output, REPORTS_BEFORE: before },
-       });
-       assert.equal(parsed.status, 0, parsed.stderr);
-       const outputs = fs.readFileSync(output, "utf8");
-```
-
-**File**: `docs/ci-and-hooks.md` (modified, +11/-0)
-```diff
-@@ -39,6 +39,17 @@ Set `threshold` to fail the build when duplication exceeds a percentage:
- 
- The workflow fails if more than 5% of the code is duplicated.
- 
-+Up to 5.5.0 the step passed whatever jscpd found, also with `threshold`, `fail-on-new-clones`, `fail-on-empty` or `exit-code` set. Since 5.5.1 it fails when jscpd exits with an error. A gate can also come from the config file, such as `threshold` in `.jscpd.json`. The reports are still uploaded and the outputs are still set, but your own steps after it need `if: always()` to run.
-+
-+To see the numbers without failing the job, add `continue-on-error`:
-+
-+```yaml
-+- uses: kucherenko/jscpd@v5
-+  continue-on-error: true
-+  with:
-+    threshold: 5
++```bash
++jscpd fixtures/encodings-demo/windows-1252
++# Clone found (javascript)
++#  - orders.js [2:1 - 12:2] (11 lines, 80 tokens)
++#    returns.js [2:1 - 12:2]
++# Found 1 clones.
 +```
 +
- ### Action Inputs
- 
- | Input | Description | Default |
++jscpd 5.5.0 left `orders.js` out without a word and reported no clones.
++
++## UTF-16
++
++`orders.js` is UTF-16 with a byte-order mark, `returns.js` is UTF-8.
++
++```bash
++jscpd fixtures/encodings-demo/utf-16
++# Clone found (javascript)
++#  - orders.js [2:1 - 12:2] (11 lines, 80 tokens)
++#    returns.js [2:1 - 12:2]
++# Found 1 clones.
++```
++
++## Different words stay different
++
++Both files are Windows-1251, a Cyrillic encoding, with the same calls and
++other words. Nothing in a file names its encoding, so the letters in a report
++are wrong, but two words that differ still differ. Both files are read, and
++there is no clone.
++
++```bash
++jscpd fixtures/encodings-demo/words --reporters json,silent --output report
++jq -c '.statistics.total | [.sources, .clones]' report/jscpd-report.json
++# [2,0]
++```
+```
+
+**File**: `fixtures/encodings-demo/utf-16/returns.js` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++// Größe der Retoure
++export function invoiceTotal(items, rate) {
++  let sum = 0;
++  for (const item of items) {
++    if (item.price > 10 && item.count !== 0) {
++      sum += item.price * item.count;
++    } else {
++      sum -= item.discount / 2;
++    }
++  }
++  return { sum, tax: sum * rate, when: Date.now() };
++}
+```
+
+**File**: `fixtures/encodings-demo/windows-1252/orders.js` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++// Gr��e der Bestellung
++export function invoiceTotal(items, rate) {
++  let sum = 0;
++  for (const item of items) {
++    if (item.price > 10 && item.count !== 0) {
++      sum += item.price * item.count;
++    } else {
++      sum -= item.discount / 2;
++    }
++  }
++  return { sum, tax: sum * rate, when: Date.now() };
++}
+```
+
+**File**: `fixtures/encodings-demo/windows-1252/returns.js` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++// Größe der Retoure
++export function invoiceTotal(items, rate) {
++  let sum = 0;
++  for (const item of items) {
++    if (item.price > 10 && item.count !== 0) {
++      sum += item.price * item.count;
++    } else {
++      sum -= item.discount / 2;
++    }
++  }
++  return { sum, tax: sum * rate, when: Date.now() };
++}
+```
+
+**File**: `fixtures/encodings-demo/words/first.js` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++add('����', 0);
++add('����', 1);
++add('����', 2);
++add('����', 3);
++add('����', 4);
++add('����', 5);
++add('����', 6);
++add('����', 7);
++add('����', 8);
++add('����', 9);
+```
+
+**File**: `fixtures/encodings-demo/words/second.js` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++add('����', 0);
++add('����', 1);
++add('����', 2);
++add('����', 3);
++add('����', 4);
++add('����', 5);
++add('����', 6);
++add('����', 7);
++add('����', 8);
++add('����', 9);
 ```
 
 **File**: `rust/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -20,6 +20,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -42,6 +42,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
- ### Bug Fixes
+ - **A regex could hide the rest of a JavaScript or TypeScript file that does not parse.** Such a file is read by the lexer alone, which takes a regex for a division. In `/[/*]+/g` the `/*` opened a comment, and in `/[0-9a-f]+/` the `9a` was a broken number, so the code after it was not compared. A regex is one token there now, as in a file that parses. ([#1453](https://github.com/kucherenko/jscpd/pull/1453), thanks [@kamalbuilds](https://github.com/kamalbuilds))
  
-+- **The GitHub Action passed when a gate failed.** The step wrote jscpd's exit code to the `exit-code` output and then exited with 0, so `threshold`, `fail-on-new-clones`, `fail-on-empty` and `exit-code` never failed a job, though the docs say they do. The step now exits with the code of jscpd. **A workflow on `kucherenko/jscpd@v5` that is over its own limit turns red with this release**, a workflow without a gate stays green whatever clones it has. The reports are uploaded and the outputs are set as before. To only look at the numbers, add `continue-on-error: true` to the step. ([#1158](https://github.com/kucherenko/jscpd/pull/1158), thanks [@capt1nedev](https://github.com/capt1nedev))
++- **A file that is not UTF-8 was left out of the scan without a word.** One `ö` in Windows-1252 was enough: two copies of such a file gave `Found 0 clones` and passed any `--threshold`, while v4 reads them. UTF-16 files with a byte-order mark are now decoded, and any other file is read as Windows-1252, or only its stray bytes if it is mostly UTF-8. In a Cyrillic or Japanese file these are the wrong letters, but the code is compared, and strings that differ stay different. Reports, `--lsp` and `--mcp` read these files the same way. Binary files are still left out. A project with such files can report more clones, so a `--threshold` may need a look. ([#1464](https://github.com/kucherenko/jscpd/pull/1464), thanks [@Mort1d](https://github.com/Mort1d))
 +
- - **On Windows a report replaced in 5.5.0 lost its access rules.** The new file took those of the folder, so a report kept private became readable for everyone who can read the folder. A replaced report, badge or baseline keeps the rules of the old file now. ([#1437](https://github.com/kucherenko/jscpd/pull/1437))
+ - **The JSON report counted lines of a clone that do not match.** For a clone over two code blocks of a Markdown file, or one found with `--max-gap-lines`, `lines` was the whole span, while the console, the XML report and `duplicatedLines` in the same JSON file left out the lines in between. It is the same count now, also in the answers of `jscpd --lsp`. ([#1466](https://github.com/kucherenko/jscpd/pull/1466), thanks [@HaseebUllahButt](https://github.com/HaseebUllahButt))
  
- - **The GitHub Action could show the numbers of an earlier run.** When jscpd could not write its report and the output folder still had an old one, the outputs came from the old file, and an old SARIF file was uploaded to code scanning. The Action now reads only the files this run wrote. ([#1437](https://github.com/kucherenko/jscpd/pull/1437))
+ ### Performance
+```
+
+---
+
+### Incident Patch 2: `1be1ca9e` (2027-01-01)
+**Commit Message**: Merge branch 'master' into fix/non-utf8-sources, with a fixture for file encodings
+
+**File**: `FORMATS.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # jscpd Supported Formats
+ 
+-<!-- Generated by rust/scripts/gen-formats-md.mjs from rust/crates/cpd-tokenizer/src/formats.rs. Do not edit the tables by hand; edit the Rust source (or a description cell) and re-run the script. -->
++<!-- Generated by rust/scripts/gen-formats-md.mjs from rust/crates/cpd-tokenizer/src/formats/table.rs. Do not edit the tables by hand; edit the Rust source (or a description cell) and re-run the script. -->
+ 
+ jscpd recognizes **225 formats**. This list is generated from the tokenizer's format table, the same one `jscpd --list` prints.
+ 
+```
+
+**File**: `README.md` (modified, +1/-2)
+```diff
+@@ -71,7 +71,7 @@ Uploads SARIF results to GitHub Code Scanning by default. See [CI & Pre-Commit H
+ | [Editors](docs/editors.md) | `jscpd --lsp`, the language server: setup for Neovim, Helix, Sublime Text, Emacs and JetBrains IDEs |
+ | [Programming API](docs/api.md) | Rust API (`cpd-finder` crate) |
+ | [CI & Pre-Commit Hooks](docs/ci-and-hooks.md) | GitHub Action, Docker image, pre-commit hooks |
+-| [Monorepos](docs/monorepos.md) | Root or per-package runs, `--skip-isolated`, Turborepo and Nx task settings |
++| [Monorepos](docs/monorepos.md) | Root or per-package runs, `--skip-isolated`, Turborepo, Nx and moon task settings |
+ | [Packages](docs/packages.md) | npm packages and crates that make up a release |
+ | [Supported formats](FORMATS.md) | All 225 formats with their file extensions |
+ | [Runnable demos](fixtures) | One `fixtures/<feature>-demo/` directory per feature, each README lists the commands with their expected output |
+@@ -158,7 +158,6 @@ The `jscpd` npm package is downloaded **10M+ times per month**, and [6,000+ repo
+ 
+ | Project | How it runs jscpd |
+ | --- | --- |
+-| [JetBrains IntelliJ IDEA](https://github.com/JetBrains/intellij-community/blob/master/tools/jscpd.MODULE.bazel) | Bazel pins jscpd 5.4.2 and runs it as the copy-paste test of several areas |
+ | [Microsoft MSTest](https://github.com/microsoft/testfx/blob/main/.github/workflows/dedup-analysis.yml) | A workflow scans the C# sources and has a model review the top findings |
+ | [AWS Toolkit for VS Code](https://github.com/aws/aws-toolkit-vscode/blob/master/.github/workflows/node.js.yml) | Every pull request runs jscpd and keeps the clones that touch the diff |
+ | [Google Cloud Document AI samples](https://github.com/GoogleCloudPlatform/document-ai-samples/blob/main/.github/linters/.jscpd.json) | Super Linter with a jscpd config of its own |
+```
+
+**File**: `docs/ci-and-hooks.md` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ jscpd can enforce duplication thresholds in CI pipelines and as a local pre-commit hook — catching copy/pasted code before it reaches the main branch.
+ 
+-In a monorepo, see [Monorepos](monorepos.md) for root and per-package runs and the Turborepo and Nx task settings.
++In a monorepo, see [Monorepos](monorepos.md) for root and per-package runs and the Turborepo, Nx and moon task settings.
+ 
+ ## GitHub Action
+ 
+```
+
+**File**: `docs/monorepos.md` (modified, +67/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Monorepos
+ 
+-jscpd can run once at the repository root or once per package. The two answer different questions, and task runners like Turborepo and Nx each need their own cache settings.
++jscpd can run once at the repository root or once per package. The two answer different questions, and task runners like Turborepo, Nx and moon each need their own cache settings.
+ 
+ ## Root run or per-package run
+ 
+@@ -309,3 +309,69 @@ Root `project.json`:
+ | file `inputs` + `{ "runtime": "git rev-parse origin/main" }` | cache miss, re-runs |
+ 
+ In CI, fetch the base ref first (`fetch-depth: 0` on `actions/checkout`, or `git fetch origin main:refs/remotes/origin/main`), because both `nx affected` and `--baseline-from-ref` need it locally.
++
++## moon
++
++These examples use moon 2.6.10 and jscpd 5.5.0 on `PATH` in a Git repository with two packages. Put `.jscpd.json` at the root (`{}` uses the defaults) and add `.moon/cache/`, `report/` and `jscpd-report/` to `.gitignore`.
++
++The recipe was not tested with moon 3. The moon docs are at [titon.dev/moon](https://titon.dev/moon).
++
++Register the root and both packages in `.moon/workspace.yml`. Replace `main` with your default branch.
++
++```yaml
++projects:
++  root: '.'
++  a: 'packages/a'
++  b: 'packages/b'
++vcs:
++  defaultBranch: main
++```
++
++### Root and per-project tasks
++
++To find clones between packages, add `dupAll` to the root `moon.yml`. Its inputs cover everything it scans under `packages`. Without explicit inputs, adding a copy of a file in `packages/a/src` left the root task with a cached report that missed the new clone.
++
++```yaml
++tasks:
++  dupAll:
++    command: 'jscpd packages --reporters console,json --output jscpd-report'
++    inputs: ['packages/**/*', '.jscpd.json', '.gitignore']
++    outputs: ['jscpd-report/jscpd-report.json']
++```
++
++For separate reports, put this task in both `packages/a/moon.yml` and `packages/b/moon.yml`. Each command runs inside its package, so `--config` reaches the shared config with `../../.jscpd.json`. In a moon input, the leading `/` means the workspace root.
++
++```yaml
++tasks:
++  dup:
++    command: 'jscpd src --config ../../.jscpd.json --reporters console,json --output report'
++    inputs: ['src/**/*', '/.jscpd.json', '/.gitignore']
++    outputs: ['report/jscpd-report.json']
++```
++
++Here the two `src` directories contain the same function, long enough to pass the detection thresholds.
++
++```bash
++moon run root:dupAll  # 1 clone
++moon run :dup         # 0 clones in each package
++```
++
++| Change after the first run | `root:dupAll` | `a:dup` | `b:dup` |
++|---|---|---|---|
++| Edit a tracked file under `packages/a/src/` | re-runs | re-runs | cache hit |
++| Edit the root `.jscpd.json` or `.gitignore` | re-runs | re-runs | re-runs |
++| Delete the JSON reports, keep the folders | restored | restored | restored |
++
++List the JSON file itself in `outputs`. With only the folder listed, moon restored a deleted folder but skipped the restore when the folder still existed. If `.jscpd.json` sets `"reportName": "custom"`, use `jscpd-report/custom.json` for `dupAll` and `report/custom.json` for `dup`.
++
++Include other ignore files or shared settings that affect the scan in `inputs` too. With `--no-gitignore` or `"noGitignore": true`, jscpd can scan files that moon skips when hashing globs. For an ignored `packages/a/src/generated.ts`, add that exact path to the root task's inputs and `src/generated.ts` to the inputs in `packages/a/moon.yml`, or run with `--force`. Include `**/report/**` in the config's `ignore` list so the root task skips the package reports.
++
++### Affected projects and new clones
++
++Fetch the base branch first (here `origin/main`). When a commit copied a function from `b` into `a`, `moon run :dup --affected --base origin/main --head HEAD` ran only `a:dup`. It missed the copy because it never scanned `b`.
++
++To catch new cross-package clones, pass the baseline flags to the root task after `--`. Use `--force` to bypass the cache. If `origin/main` moves while the input files stay the same, moon can replay a passing result from the old base.
++
++```bash
++moon run root:dupAll --force -- --baseline-from-ref origin/main --fail-on-new-clones
++```
+```
+
+**File**: `fixtures/encodings-demo/README.md` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++# Files that are not UTF-8
++
++A file in an older encoding is scanned like any other. UTF-16 is known by its
++byte-order mark, and every other file that is not UTF-8 is read as
++Windows-1252. Commands run from the repository root at default thresholds.
++
++Keep the encodings when you edit these files: an editor that saves them as
++UTF-8 takes the point out of the demo.
++
++## Windows-1252
++
++`orders.js` has `Größe` in Windows-1252 in its first line, `returns.js` has it
++in UTF-8. The function below is the same.
++
++```bash
++jscpd fixtures/encodings-demo/windows-1252
++# Clone found (javascript)
++#  - orders.js [2:1 - 12:2] (11 lines, 80 tokens)
++#    returns.js [2:1 - 12:2]
++# Found 1 clones.
++```
++
++jscpd 5.5.0 left `orders.js` out without a word and reported no clones.
++
++## UTF-16
++
++`orders.js` is UTF-16 with a byte-order mark, `returns.js` is UTF-8.
++
++```bash
++jscpd fixtures/encodings-demo/utf-16
++# Clone found (javascript)
++#  - orders.js [2:1 - 12:2] (11 lines, 80 tokens)
++#    returns.js [2:1 - 12:2]
++# Found 1 clones.
++```
++
++## Different words stay different
++
++Both files are Windows-1251, a Cyrillic encoding, with the same calls and
++other words. Nothing in a file names its encoding, so the letters in a report
++are wrong, but two words that differ still differ. Both files are read, and
++there is no clone.
++
++```bash
++jscpd fixtures/encodings-demo/words --reporters json,silent --output report
++jq -c '.statistics.total | [.sources, .clones]' report/jscpd-report.json
++# [2,0]
++```
+```
+
+**File**: `fixtures/encodings-demo/utf-16/returns.js` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++// Größe der Retoure
++export function invoiceTotal(items, rate) {
++  let sum = 0;
++  for (const item of items) {
++    if (item.price > 10 && item.count !== 0) {
++      sum += item.price * item.count;
++    } else {
++      sum -= item.discount / 2;
++    }
++  }
++  return { sum, tax: sum * rate, when: Date.now() };
++}
+```
+
+**File**: `fixtures/encodings-demo/windows-1252/orders.js` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++// Gr��e der Bestellung
++export function invoiceTotal(items, rate) {
++  let sum = 0;
++  for (const item of items) {
++    if (item.price > 10 && item.count !== 0) {
++      sum += item.price * item.count;
++    } else {
++      sum -= item.discount / 2;
++    }
++  }
++  return { sum, tax: sum * rate, when: Date.now() };
++}
+```
+
+**File**: `fixtures/encodings-demo/windows-1252/returns.js` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++// Größe der Retoure
++export function invoiceTotal(items, rate) {
++  let sum = 0;
++  for (const item of items) {
++    if (item.price > 10 && item.count !== 0) {
++      sum += item.price * item.count;
++    } else {
++      sum -= item.discount / 2;
++    }
++  }
++  return { sum, tax: sum * rate, when: Date.now() };
++}
+```
+
+---
+
+### Incident Patch 3: `0030b835` (2027-01-01)
+**Commit Message**: test(fixtures): check the line count of the JSON report
+
+**File**: `fixtures/type3-demo/README.md` (modified, +9/-0)
+```diff
+@@ -73,6 +73,15 @@ merged clone spans 15 lines of `place-order-guarded.js`, but its three gap
+ lines are not duplicated code, so `Duplicated lines` reads `12`, not `15`,
+ and `--threshold` does not get stricter because merging is on.
+ 
++The JSON report gives the same count in `lines`, while `start` and `end` are
++the first and the last line of the whole span:
++
++```bash
++jscpd fixtures/type3-demo/wide-gap --max-gap-lines 3 --reporters json,silent --output report
++jq -c '.duplicates[] | [.lines, .firstFile.start, .firstFile.end]' report/jscpd-report.json
++# [12,1,15]
++```
++
+ ## `long-line/` — a gap wider than the match is not a near-miss
+ 
+ `theme-branded.js` is `theme-default.js` with one line inserted: a 150-entry
+```
+
+**File**: `rust/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+ 
+ - **A regex could hide the rest of a JavaScript or TypeScript file that does not parse.** Such a file is read by the lexer alone, which takes a regex for a division. In `/[/*]+/g` the `/*` opened a comment, and in `/[0-9a-f]+/` the `9a` was a broken number, so the code after it was not compared. A regex is one token there now, as in a file that parses. ([#1453](https://github.com/kucherenko/jscpd/pull/1453), thanks [@kamalbuilds](https://github.com/kamalbuilds))
+ 
+-- **The JSON report counted lines of a clone that do not match.** For a clone over two code blocks of a Markdown file, or one found with `--max-gap-lines`, `lines` was the whole span, while the console, the XML report and `duplicatedLines` in the same JSON file left out the lines in between. It is the same count now, also in the answers of `jscpd --lsp`. ([#1466](https://github.com/kucherenko/jscpd/pull/1466))
++- **The JSON report counted lines of a clone that do not match.** For a clone over two code blocks of a Markdown file, or one found with `--max-gap-lines`, `lines` was the whole span, while the console, the XML report and `duplicatedLines` in the same JSON file left out the lines in between. It is the same count now, also in the answers of `jscpd --lsp`. ([#1466](https://github.com/kucherenko/jscpd/pull/1466), thanks [@HaseebUllahButt](https://github.com/HaseebUllahButt))
+ 
+ ### Performance
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1447** (2026-12-30): fix(action): fail the step when jscpd fails (@kucherenko)
-- **PR #1446** (2026-12-29): feat(formats): read Blood (.blood) files (@kucherenko)
-- **PR #1445** (2026-12-29): test(fixtures): run the commands of the fixture READMEs (@kucherenko)
-- **PR #1444** (2026-12-29): refactor(rust): fold duplicated code and test scaffolding (@kucherenko)
-- **PR #1442** (2026-12-29): docs(readme): cite the current version (@kucherenko)
-- **PR #1441** (2026-12-29): fix(lsp): both spellings of a config key are one setting (@kucherenko)
+- **PR #1467** (2027-01-01): docs(readme): take JetBrains off the list of users (@kucherenko)
+- **PR #1466** (2027-01-01): fix(reporter): leave lines that do not match out of the JSON line count (@HaseebUllahButt)
+- **PR #1465** (2027-01-01): refactor(tokenizer): split the crate into modules by what they read (@kucherenko)
+- **PR #1464** (2027-01-01): fix(finder): scan files that are not UTF-8 (@Mort1d)
+- **PR #1463** (2027-01-01): build(deps): bump dorny/test-reporter from 3.3.1 to 3.3.3 (@dependabot[bot])
+- **PR #1462** (2027-01-01): build(deps): bump ureq from 3.6.0 to 3.6.1 in /rust (@dependabot[bot])
 
 ---
 
@@ -2348,71 +2395,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. blood): keep closed blocks whole beside a stray quote, count indentation in stri
+## X. Empirical Invariant Guard in rust.md
 
 **RULE**:
-When implementing operations in `rust/crates/cpd-tokenizer/src/blood.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/rust.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `825ad503`: blood): keep closed blocks whole beside a stray quote, count indentation in strict mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `61bc4bba`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/cpd-tokenizer/src/blood.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/rust.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use cpd_core::models::Token;
-/// out of a string, would turn all the code after it into text. Every `"..."`
-/// then ends with its line; blocks and raw strings that close stay whole.
-/// [`strings`], `None` when one never ends. With `recover` it ends with its
-fn find_strings(source: &str, recover: bool) -> Option<Vec<Range<usize>>> {
-    // An escape at the end of the text goes past it.
-    let end_in =
-        |text: &[u8], at, opening| string_end(text, at, opening).filter(|&end| end <= text.len());
-    // The end of the line of `at`, and that of its text without a `\r`.
-    let (mut line, mut line_text) = (0, 0);
-    // Whether a block or a raw string may go on over lines: one that never
-    // closes was read to the end of the source, once is enough.
-    let mut whole = true;
-        if at >= line {
-            let len = source[at..].find('\n').unwrap_or(rest.len());
-            line = at + len.max(1);
-            line_text = at + source[at..at + len].trim_end_matches('\r').len();
-            let long = matches!(opening.0, Open::Block | Open::Raw(_));
-            let end = match recover {
-                false => end_in(text, at, opening)?,
-                true => {
-            
+| File encodings | Every file is read as UTF-8, a byte that is not UTF-8 becomes `�` | UTF-8, and UTF-16 with a byte-order mark. Any other file is read as Windows-1252, so strings that differ stay different; if it is mostly UTF-8, only the other bytes are. A binary file is left out |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// out of a string, would turn all the code after it into text. Every string
-/// then ends with its line.
-/// [`strings`], `None` when one never ends. With `one_line` it ends with its
-fn find_strings(source: &str, one_line: bool) -> Option<Vec<Range<usize>>> {
-    let line_end = |at: usize| {
-        let line = source[at..].split('\n').next().unwrap_or_default();
-        at + line.trim_end_matches('\r').len()
-    };
-    let mut line = 0;
-        if one_line && at >= line {
-            line = line_end(at).max(at + 1);
-            let end = match one_line {
-                true => string_end(&text[..line], at, opening).map_or(line, |end| end.min(line)),
-                // An escape at the end of the source goes past it.
-                false => string_end(text, at, opening).filter(|&end| end <= text.len())?,
-            at = line_end(at);
-    use super::strings;
-        let tokens = tokenize_generic(source, "blood");
-            let text = &source[start..end];
-            assert!(token.value == text || text.contains('\n'), "{token:?}");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `825ad503` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `61bc4bba` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

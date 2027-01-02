@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T05:38:10.939Z",
+  "last_updated": "2027-01-02T05:52:28.823Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T05:10:42.231Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2027-01-02T03:36:41.672Z",
+      "processed_at": "2027-01-02T05:52:26.622Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -858,7 +858,7 @@
       "staged_for_review": 1
     },
     "kucherenko-jscpd-learnings.md": {
-      "processed_at": "2026-12-31T06:10:40.918Z",
+      "processed_at": "2027-01-02T05:52:21.442Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4938,8 +4938,8 @@
       "staged_for_review": 1
     },
     "hf-fishaudio-realtime1-mini-thinker-learnings.md": {
-      "processed_at": "2026-12-22T06:10:06.906Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-02T05:52:25.724Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "future-agi-omega-learnings.md": {
@@ -5623,7 +5623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15480,
+  "total_dossiers_evaluated": 15483,
   "total_canonical_promoted": 1341,
-  "total_staged_for_review": 11442
+  "total_staged_for_review": 11444
 }

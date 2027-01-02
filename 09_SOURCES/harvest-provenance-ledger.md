@@ -23582,3 +23582,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cb37261e` | Multi-dimensional audit evidence | 2027-01-02T05:25:26.829Z |
 | `learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-02T05:37:52.742Z |
 | `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `1abcf813` | Multi-dimensional audit evidence | 2027-01-02T05:37:55.387Z |
+| `learn-huggingface-fishaudio-realtime1-mini-thinker` | `https://huggingface.co/fishaudio/realtime1-mini-thinker` | `hf-fishaud` | Multi-dimensional audit evidence | 2027-01-02T05:52:09.707Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `61bc4bba` | Multi-dimensional audit evidence | 2027-01-02T05:52:10.858Z |

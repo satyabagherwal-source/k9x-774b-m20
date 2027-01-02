@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T05:37:55.393Z",
-  "total_cycles_completed": 22069,
-  "total_learnings_persisted": 22069,
-  "total_rules_promoted": 18449,
+  "last_updated": "2027-01-02T05:52:10.865Z",
+  "total_cycles_completed": 22071,
+  "total_learnings_persisted": 22071,
+  "total_rules_promoted": 18450,
   "history": [
-    {
-      "timestamp": "2027-01-01T09:04:25.450Z",
-      "repository": "vcaesar/riot",
-      "learningId": "learn-github-vcaesar-riot",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T09:04:28.183Z",
-      "repository": "ai-sage/GigaAM-v4",
-      "learningId": "learn-huggingface-ai-sage-gigaam-v4",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T09:04:32.951Z",
       "repository": "authelia/authelia",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T05:37:55.393Z",
       "repository": "mtkennerly/ludusavi",
       "learningId": "learn-github-mtkennerly-ludusavi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T05:52:09.714Z",
+      "repository": "fishaudio/realtime1-mini-thinker",
+      "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T05:52:10.865Z",
+      "repository": "kucherenko/jscpd",
+      "learningId": "learn-github-kucherenko-jscpd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

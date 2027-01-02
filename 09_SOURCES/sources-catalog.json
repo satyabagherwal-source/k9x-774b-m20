@@ -4983,10 +4983,10 @@
     "repository": "kucherenko/jscpd",
     "platform": "github",
     "sourceUrl": "https://github.com/kucherenko/jscpd",
-    "sourceVersion": "40ff7dca",
+    "sourceVersion": "61bc4bba",
     "license": "MIT",
-    "contentHash": "9e3bdf3e2f346f22ab8018a27d128e361ace99db0e6211ec3c347fde91d88809",
-    "lastHarvestedAt": "2026-12-31T06:10:24.246Z",
+    "contentHash": "002a24f038b0e8d313b318eb0a2181b48478453cf1e0e4b585d90279c1fcd461",
+    "lastHarvestedAt": "2027-01-02T05:52:10.858Z",
     "learningId": "learn-github-kucherenko-jscpd"
   },
   "akveo-kittentricks": {
@@ -14945,8 +14945,8 @@
     "sourceUrl": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
     "sourceVersion": "hf-fishaudio-realtime1-mini-thinker",
     "license": "Open-Source",
-    "contentHash": "6d4a633ad60a57466c0daf16a8ceb929ce4cf5c4ff6272c687899cfed75fde99",
-    "lastHarvestedAt": "2026-12-22T06:09:10.396Z",
+    "contentHash": "842992760898a25213868b78b27f075b9fab5c86e810eccb16e3c62b2e690612",
+    "lastHarvestedAt": "2027-01-02T05:52:09.707Z",
     "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker"
   },
   "future-agi-omega": {

@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T05:38:03.988Z",
-    "lastVerified": "2027-01-02T05:38:03.988Z",
+    "lastChecked": "2027-01-02T05:52:21.140Z",
+    "lastVerified": "2027-01-02T05:52:21.140Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,8 +183,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T04:55:46.683Z",
-    "lastVerified": "2027-01-02T04:55:46.683Z",
+    "lastChecked": "2027-01-02T05:52:21.131Z",
+    "lastVerified": "2027-01-02T05:52:21.131Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -320,9 +320,9 @@
   "nginx-kubernetes-ingress": {
     "name": "kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
-    "lastChecked": "2026-12-31T22:39:09.701Z",
+    "lastChecked": "2027-01-02T05:52:13.872Z",
     "revisionIdentifier": "f1832325",
-    "lastVerified": "2026-12-31T22:39:09.701Z"
+    "lastVerified": "2027-01-02T05:52:13.872Z"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -1028,9 +1028,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2027-01-01T22:00:54.597Z",
+    "lastChecked": "2027-01-02T05:52:16.246Z",
     "revisionIdentifier": "f3cb6f80",
-    "lastVerified": "2027-01-01T22:00:54.597Z"
+    "lastVerified": "2027-01-02T05:52:16.246Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -4543,8 +4543,8 @@
     "officialUrl": "https://github.com/typedb/typedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T19:25:01.690Z",
-    "lastVerified": "2026-12-31T19:25:01.690Z",
+    "lastChecked": "2027-01-02T05:52:18.620Z",
+    "lastVerified": "2027-01-02T05:52:18.620Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-typedb-typedb",
@@ -4616,14 +4616,14 @@
     "officialUrl": "https://github.com/kucherenko/jscpd",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T06:10:21.208Z",
-    "lastVerified": "2026-12-31T06:10:21.208Z",
+    "lastChecked": "2027-01-02T05:52:09.414Z",
+    "lastVerified": "2027-01-02T05:52:09.414Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kucherenko-jscpd",
-    "contentHash": "9e3bdf3e2f346f22ab8018a27d128e361ace99db0e6211ec3c347fde91d88809",
+    "contentHash": "002a24f038b0e8d313b318eb0a2181b48478453cf1e0e4b585d90279c1fcd461",
     "promotedRulesCount": 1,
-    "recentFixesCount": 17,
+    "recentFixesCount": 18,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10654,9 +10654,9 @@
   "yattee-yattee": {
     "name": "yattee",
     "officialUrl": "https://github.com/yattee/yattee",
-    "lastChecked": "2026-12-29T05:11:33.610Z",
+    "lastChecked": "2027-01-02T05:52:11.391Z",
     "revisionIdentifier": "10ea2798",
-    "lastVerified": "2026-12-29T05:11:33.610Z"
+    "lastVerified": "2027-01-02T05:52:11.391Z"
   },
   "scrapy-plugins-scrapy-splash": {
     "name": "scrapy-splash",
@@ -17292,6 +17292,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf",
     "contentHash": "97524c7cc0daa7b7e65917261624db436414358657aa631da0a2da91e2d02b61",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-fishaudio-realtime1-mini-thinker": {
+    "name": "fishaudio/realtime1-mini-thinker",
+    "officialUrl": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T05:52:08.627Z",
+    "lastVerified": "2027-01-02T05:52:08.627Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker",
+    "contentHash": "842992760898a25213868b78b27f075b9fab5c86e810eccb16e3c62b2e690612",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
