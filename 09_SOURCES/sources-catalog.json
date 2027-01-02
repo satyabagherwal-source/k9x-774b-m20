@@ -125,8 +125,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceVersion": "hf-edge0-audio8-asr-infinite",
     "license": "Open-Source",
-    "contentHash": "17eec7d799a8c557d7daafadbfee189bfd49be920570fefb61bc853d0de5c2c2",
-    "lastHarvestedAt": "2026-12-26T07:52:45.596Z",
+    "contentHash": "39c31074d5d24bfa8fc47eaba4d2530c2e05afbef34f1980b4d22ff9706a4c20",
+    "lastHarvestedAt": "2027-01-02T20:02:31.670Z",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "818114de",
+    "sourceVersion": "6f0d59e9",
     "license": "Apache-2.0",
-    "contentHash": "16fc14c713786d6698007fd8bb3db9f7d8e2f78f4986d73792c4cde869371354",
-    "lastHarvestedAt": "2026-12-31T04:03:19.318Z",
+    "contentHash": "8e5c6e0e5e351e7caa2400a2b7afe789c18a9a145ec5e3f54a09ee0f4e0a028b",
+    "lastHarvestedAt": "2027-01-02T20:02:43.553Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -6323,10 +6323,10 @@
     "repository": "Open-Source-Legal/OpenContracts",
     "platform": "github",
     "sourceUrl": "https://github.com/Open-Source-Legal/OpenContracts",
-    "sourceVersion": "86434d78",
+    "sourceVersion": "111bb06f",
     "license": "MIT",
-    "contentHash": "e28b95f346196c8282a9ae069f6d61bf7ffd43ff2cf5bec14cdd9ef3379fb010",
-    "lastHarvestedAt": "2027-01-01T07:26:22.564Z",
+    "contentHash": "97ad17167b5d9f320ce468e73a847a79612adcfbf111904a32c805bb305e4cb8",
+    "lastHarvestedAt": "2027-01-02T20:02:46.754Z",
     "learningId": "learn-github-open-source-legal-opencontracts"
   },
   "fastapi-fastapi": {

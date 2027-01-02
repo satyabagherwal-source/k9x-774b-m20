@@ -23701,3 +23701,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2027-01-02T19:47:28.923Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `36cbcb13` | Multi-dimensional audit evidence | 2027-01-02T19:47:46.872Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a3d383a8` | Multi-dimensional audit evidence | 2027-01-02T19:47:47.807Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2027-01-02T20:02:31.670Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `6f0d59e9` | Multi-dimensional audit evidence | 2027-01-02T20:02:43.553Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `111bb06f` | Multi-dimensional audit evidence | 2027-01-02T20:02:46.754Z |

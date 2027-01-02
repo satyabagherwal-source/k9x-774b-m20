@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-27T20:35:46.464Z",
+  "timestamp": "2027-01-02T20:02:54.457Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-source-legal-opencontracts-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-source-legal-opencontracts-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-27T20:35:46.464Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T20:02:54.457Z`  
 > **Learning ID**: `LEARN-EVO-open-source-legal-opencontracts-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain J (Search & Distribution Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-source-legal-opencontracts-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source**: github ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
-> **Source Version**: `ac8e7494`  
+> **Source Version**: `111bb06f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-27T20:35:36.095Z  
+> **Timestamp**: 2027-01-02T20:02:44.739Z  
 > **Learning ID**: `learn-github-open-source-legal-opencontracts`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-27T20:35:36.091Z  
+> **Harvest Timestamp**: 2027-01-02T20:02:44.733Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source document backend for legal AI: ingestion, annotation, permissions, citation graph and agents behind GraphQL, REST and MCP. Part of the Open Source Legal stack.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1593 stars
+- **Stars / Engagement**: 1600 stars
 
 ---
 
@@ -521,7 +521,7 @@ export default {
     }
 
     // Check if this is a deep-link URL we should handle
-    const route = parseRoute(url.pathname);
+    const route = parseRoute(url.pathname, url.searchParams);
 
     if (!route) {
       // Not a recognized deep-link pattern
@@ -632,6 +632,32 @@ import type {
 } from "./types";
 
 /**
+ * GraphQL query for a document in a corpus. It mentions the creator only if the link
+ * names them, so that other links keep working with a backend that lacks the argument.
+ */
+const documentInCorpusQuery = (namesCreator: boolean) => `
+    query OGDocumentInCorpus($userSlug: String!, $corpusSlug: String!, $documentSlug: String!${
+      namesCreator ? ", $documentCreatorSlug: String" : ""
+    }) {
+      ogDocumentInCorpusMetadata(
+        userSlug: $userSlug
+        corpusSlug: $corpusSlug
+        documentSlug: $documentSlug${
+          namesCreator ? "\n        documentCreatorSlug: $documentCreatorSlug" : ""
+        }
+      ) {
+        title
+        description
+        iconUrl
+        corpusTitle
+        corpusDescription
+        creatorName
+        isPublic
+      }
+    }
+  `;
+
+/**
  * GraphQL query definitions for each entity type
  */
 const QUERIES: Record<EntityType, string> = {
@@ -661,23 +687,7 @@ const QUERIES: Record<EntityType, string> = {
     }
   `,
 
-  document_in_corpus: `
-    query OGDocumentInCorpus($userSlug: String!, $corpusSlug: String!, $documentSlug: String!) {
-      ogDocumentInCorpusMetadata(
-        userSlug: $userSlug
-        corpusSlug: $corpusSlug
-        documentSlug: $documentSlug
-      ) {
-        title
-        description
-        iconUrl
-        corpusTitle
-        corpusDescription
-        creatorName
-        isPublic
-      }
-    }
-  `,
+  document_in_corpus: documentInCorpusQuery(false),
 
   thread: `
     query OGThread($userSlug: String!, $corpusSlug: String!, $threadId: String!) {
@@ -713,6 +723,8 @@ function buildVariables(route: ParsedRoute): Record<string, string> {
   if (route.userSlug) vars.userSlug = route.userSlug;
   if (route.corpusSlug) vars.corpusSlug = route.corpusSlug;
   if (route.documentSlug) vars.documentSlug = route.documentSlug;
+  if (route.documentCreatorSlug)
+    vars.documentCreatorSlug = route.documentCreatorSlug;
   if (route.extractId) vars.extractId = route.extractId;
   if (route.threadId) vars.threadId = route.threadId;
 
@@ -730,7 +742,9 @@ export async function fetchOGMetadata(
   route: ParsedRoute,
   env: Env
 ): Promise<OGMetadata | null> {
-  const query = QUERIES[route.type];
+  const query = route.documentCreatorSlug
+    ? documentInCorpusQuery(true)
+    : QUERIES[route.type];
   if (!query) {
     console.error(`No query defined for entity type: ${route.type}`);
     return null;
@@ -969,6 +983,12 @@ function extractMetadata(
 import type { EntityType, ParsedRoute } from "./types";
 
 /**
+ * Names the creator of a document in a corpus: /d/{user}/{corpus}/{document}?by={creator}
+ * Same as DOCUMENT_CREATOR_PARAM in the frontend's constants.ts
+ */
+const DOCUMENT_CREATOR_PARAM = "by";
+
+/**
  * Route pattern definitions
  * Order matters - more specific patterns should be checked first
  */
@@ -1034,6 +1054,7 @@ const ROUTE_PATTERNS: Array<{
  * Parse a URL pathname to extract deep-link route information
  *
  * @param pathname - The URL pathname (e.g., "/c/john/legal-contracts")
+ * @param searchParams - The URL query, which can name the creator of a document
  * @returns Parsed route information or null if not a recognized deep-link
  *
  * @example
@@ -1044,7 +1065,10 @@ const ROUTE_PATTERNS: Array<{
  * parseRoute('/d/john/legal-contracts/my-document')
  * // { type: 'document_in_corpus', userSlug: 'john', corpusSlug: 'legal-contracts', documentSlug: 'my-document' }
  */
-export function parseRoute(pathname: string): ParsedRoute | null {
+export function parseRoute(
+  pathname: string,
+  searchParams?: URLSearchParams
+): ParsedRoute | null {
   // Normalize pathname: remove trailing slash, handle encoded characters
   let normalizedPath: string;
   try {
@@ -1058,11 +1082,16 @@ export function parseRoute(pathname: string): ParsedRoute | null {
   for (const { pattern, type, extract } of ROUTE_PATTERNS) {
     const match = normalizedPath.match(pattern);
     if (match) {
-      return {
+      const route = {
         type,
         userSlug: "", // Will be overwritten by extract
         ...extract(match),
       } as ParsedRoute;
+      const creator = searchParams?.get(DOCUMENT_CREATOR_PARAM);
+      if (type === "document_in_corpus" && creator) {
+        route.documentCreatorSlug = creator;
+      }
+      return route;
     }
   }
 
@@ -1099,8 +1128,14 @@ export function buildCanonicalUrl(route: ParsedRoute, baseUrl: string): string {
     case "document":
       return `${base}/d/${route.userSlug}/${route.documentSlug}`;
 
-    case "document_in_corpus":
-      return `${base}/d/${route.userSlug}/${route.corpusSlug}/${route.documentSlug}`;
+    case "document_in_corpus": {
+      const url = `${base}/d/${route.userSlug}/${route.corpusSlug}/${route.documentSlug}`;
+      return route.documentCreatorSlug
+        ? `${url}?${new URLSearchParams({
+            [DOCUMENT_CREATOR_PARAM]: route.documentCreatorSlug,
+          })}`
+        : url;
+    }
 
     case "extract":
       return `${base}/e/${route.userSlug}/${route.extractId}`;
@@ -1165,6 +1200,8 @@ export interface ParsedRoute {
   userSlug: string;
   corpusSlug?: string;
   documentSlug?: string;
+  /** Creator of a document in a corpus, where others can have the same slug. */
+  documentCreatorSlug?: string;
   extractId?: string;
   threadId?: string;
 }
@@ -1334,8 +1371,6 @@ time (``config/graphql/schema.graphql``).
 from config.graphql.core.auth import (  # noqa: F401
     PermissionDenied,
     login_required,
-    staff_member_required,
-    superuser_required,
     user_passes_test,
 )
 from config.graphql.core.scalars import (  # noqa: F401
@@ -1364,7 +1399,6 @@ from functools import wraps
 from typing import Any, Callable
 
 from config.jwt_auth.exceptions import JSONWebTokenError, PermissionDenied  # noqa: F401
-from opencontractserver.shared.services.authorization.roles import site_admin
 
 
 def user_passes_test(
@@ -1389,8 +1423,6 @@ def user_passes_test(
 
 
 login_required = user_passes_test(lambda u: u.is_authenticated)
-staff_member_required = user_passes_test(lambda u: u.is_staff)
-superuser_required = user_passes_test(site_admin)
 
 
 def require_authenticated(info: Any) -> None:
@@ -1420,6 +1452,7 @@ import itertools
 from functools import lru_cache
 
 from django import forms
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -1430,7 +1463,16 @@ from django_filters.filterset import (
     FilterSet,
 )
 
-from opencontractserver.utils.ids import from_global_id
+from opencontractserver.shared.services.base import BaseService
+from opencontractserver.utils.ids import from_global_id, primary_key
+
+
+def visible_rows(filterset: FilterSet, model: type[models.Model]) -> models.QuerySet:
+    """What the caller may see of ``model``.
+
+    A filter that names another object must not tell whether a hidden one matches.
+    """
+    return BaseService.filter_visible(model, getattr(filterset.request, "user", None))
 
 
 def to_camel_case(snake_str: str) -> str:
@@ -1499,6 +1541,23 @@ class GlobalIDFilter(Filter):
         return super().filter(qs, _id)
 
 
+class VisibleReferenceFilter(Filter):
+    """Filter by the ID of a related row, which the caller must be able to see.
+
+    A bare number works too, because these arguments used to take nothing else.
+    """
+
+    field_class = forms.CharField
+
+    def filter(self, qs, value):
+        if not value:
+            return qs
+        relation = self.field_name.removesuffix("__id")
+        related = qs.model._meta.get_field(relation).related_model
+        named = visible_rows(self.parent, related).filter(pk=primary_key(value))
+        return qs.filter(**{f"{relation}__in": named})
+
+
 class GlobalIDMultipleChoiceFilter(MultipleChoiceFilter):
     field_class = GlobalIDMultipleChoiceField
 
@@ -1539,12 +1598,24 @@ def setup_filterset(filterset_class: type) -> type:
 
 def filterset_factory(model: type, fields: dict) -> type:
     """Create a FilterSet for ``model`` from a graphene-django
-    ``filter_fields`` mapping (port of ``custom_filterset_factory``)."""
+    ``filter_fields`` mapping (port of ``custom_filterset_factory``).
+
+    A row can be shown to somebody who may not see all that it refers to. So an ID
+    behind a relation, such as ``document__id``, matches only what the caller can see.
+    Who made a row is always shown.
+    """
+    named = {
+        name: VisibleReferenceFilter(field_name=name)
+        for name in fields
+        if name.endswith("__id")
+        and model._meta.get_field(name.removesuffix("__id")).related_model  # type: ignore[attr-defined]
+        is not get_user_model()
+    }
     meta_class = type("Meta", (object,), {"model": model, "fields": fields})
     return type(
         f"{model._meta.object_name}FilterSet",  # type: ignore[attr-defined]
         (FilterSet, GrapheneFilterSetMixin),
-        {"Meta": meta_class},
+        {"Meta": meta_class, **named},
     )
 
 ```
@@ -1576,536 +1647,437 @@ def filterset_factory(model: type, fields: dict) -> type:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26a445f0` (2026-12-27)
-**Commit Message**: Fix OCR of PNG authority sources in production
+### Incident Patch 1: `111bb06f` (2027-01-02)
+**Commit Message**: Merge pull request #2973 from Open-Source-Legal/claude/awesome-clarke-1wfrmy
 
-pytesseract was only listed for local development and the production image
-had no tesseract program. Move the package to base.txt, install tesseract
-with English data in the production image and check both at build time.
+Count the votes on threads
 
-**File**: `changelog.d/pytesseract-production.fixed.md` (added, +1/-0)
+**File**: `changelog.d/message-vote-counts.fixed.md` (added, +6/-0)
 ```diff
-@@ -0,0 +1 @@
-+- **OCR of PNG authority sources failed in production.** `opencontractserver/enrichment/authority_sources.py::extract_authority_text` imports `pytesseract`, which was only in `requirements/local.txt`, and the production image had no `tesseract` program either. The package moved to `requirements/base.txt`, and `compose/production/django/Dockerfile` installs `tesseract-ocr` with English data and checks both at build time. Rebuild the production image to pick this up.
+@@ -0,0 +1,6 @@
++- **Changing or removing a vote on a message returns the new counts.** `voteMessage` and `removeVote` answered with the
++  `upvoteCount` and `downvoteCount` from before the change, and `frontend/src/components/threads/VoteButtons.tsx` wrote
++  them into its cache, so a wrong score could stay on the screen until the next refetch. A signal had counted the votes
++  on another copy of the message. `opencontractserver/conversations/services/votes.py::DiscussionVoteService` now reads
++  the counts again before it returns the message (`_read_counts`). The stored counts were always right, and votes on
++  corpuses were not affected.
 ```
 
-**File**: `compose/production/django/Dockerfile` (modified, +7/-0)
+**File**: `changelog.d/thread-vote-counts.fixed.md` (added, +7/-0)
 ```diff
-@@ -105,6 +105,7 @@ RUN groupadd --system django \
- #                        not need a Dockerfile change. Drop if image size
- #                        ever needs the ~5 MB.
- #   poppler-utils      : pdf2image (pdftoppm/pdftocairo)
-+#   tesseract-ocr{,-eng}: pytesseract (OCR of PNG authority sources)
- #   libgl1, libsm6,    : opencv-python-headless transitive runtime deps
- #   libxext6,            (libGL, libSM, libXext, gthread-2.0, libgomp).
- #   libglib2.0-0,        On slim-bookworm none of these are present in the
-@@ -113,6 +114,8 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
-       libpq5 \
-       gettext \
-       poppler-utils \
-+      tesseract-ocr \
-+      tesseract-ocr-eng \
-       libgl1 \
-       libglib2.0-0 \
-       libgomp1 \
-@@ -134,6 +137,10 @@ RUN pip install --upgrade pip \
- # build time but immediate at first request).
- RUN python -c "import cv2; print(f'cv2 {cv2.__version__} import OK')"
+@@ -0,0 +1,7 @@
++- **Votes on threads are counted.** `voteConversation` stored the vote, but nothing counted it, so `upvoteCount` and
++  `downvoteCount` of every thread stayed 0 and `frontend/src/components/threads/ThreadListItem.tsx` showed a score of 0.
++  `opencontractserver/conversations/signals.py::recalculate_vote_counts` now counts the votes on messages and on threads
++  whenever one is saved or deleted, without touching `modified`. Two votes at the same time, of which PostgreSQL could
++  count only one (also on a message), are both counted. `DiscussionVoteService`
++  (`conversations/services/votes.py`) returns the thread with the new counts. Migration
++  `conversations.0022_count_thread_votes` counts the votes that threads already have.
+```
+
+**File**: `docs/commenting_system/README.md` (modified, +1/-1)
+```diff
+@@ -53,7 +53,7 @@ The frontend has partial implementation:
  
-+# Smoke test: OCR needs both the pytesseract package and the tesseract program
-+# with its English data. Without them PNG authority sources fail at request time.
-+RUN python -c "import pytesseract; assert 'eng' in pytesseract.get_languages(); print('tesseract OCR OK')"
+ ### 2. Voting & Reputation System
+ 
+-- Upvote/downvote functionality on messages
++- Upvote/downvote functionality on messages and threads
+ - User reputation tracking (both global and per-corpus)
+ - Denormalized vote counts for performance
+ - Asynchronous reputation calculation via signals
+```
+
+**File**: `docs/commenting_system/backend_architecture.md` (modified, +7/-3)
+```diff
+@@ -38,6 +38,10 @@ All models are defined in [`opencontractserver/conversations/models.py`](../../o
+ 
+ **Source**: `opencontractserver/conversations/models.py::MessageVote` — Tracks individual votes (`UPVOTE`/`DOWNVOTE`) on messages. Unique constraint on `(message, creator)` ensures one vote per user per message.
+ 
++#### ConversationVote
 +
- # Smoke test: spaCy models load. The wheels were installed alongside other
- # dependencies via the build-stage wheel cache (see the pinned-URL `wget`
- # block above). `spacy.load(...)` exercises the same code path used by
-```
-
-**File**: `opencontractserver/tests/test_authority_sources.py` (modified, +18/-0)
-```diff
-@@ -3,10 +3,12 @@
- from __future__ import annotations
- 
- import io
-+import shutil
- import sys
- import zipfile
- from datetime import datetime
- from typing import Any
-+from unittest import skipUnless
- from unittest.mock import MagicMock, patch
- 
- from django.test import SimpleTestCase
-@@ -842,6 +844,22 @@ def _tiny_png() -> bytes:
-         Image.new("RGB", (10, 10), color="white").save(buffer, format="PNG")
-         return buffer.getvalue()
- 
-+    @skipUnless(shutil.which("tesseract"), "tesseract system binary required")
-+    def test_png_ocr_reads_rendered_text(self):
-+        from PIL import Image, ImageDraw, ImageFont
++**Source**: `opencontractserver/conversations/models.py::ConversationVote` — The same for votes on threads. They do not count towards reputation.
 +
-+        image = Image.new("RGB", (900, 160), color="white")
-+        ImageDraw.Draw(image).text(
-+            (30, 40),
-+            "Section 101 Definitions",
-+            fill="black",
-+            font=ImageFont.load_default(size=56),
-+        )
-+        buffer = io.BytesIO()
-+        image.save(buffer, format="PNG")
-+        text = extract_authority_text(buffer.getvalue(), "image/png")
-+        self.assertIn("Section 101 Definitions", text)
+ #### UserReputation
+ 
+ **Source**: `opencontractserver/conversations/models.py::UserReputation` — Cached reputation scores per user, globally (`corpus=NULL`) and per-corpus. Denormalized for read performance; updated automatically via signals. Formula: `reputation_score = total_upvotes_received - total_downvotes_received`.
+@@ -89,9 +93,9 @@ Signals provide automatic updates when data changes, ensuring consistency withou
+ 
+ ### Vote Count Updates
+ 
+-**Triggers**: `post_save` and `post_delete` on `MessageVote`
++**Triggers**: `post_save` and `post_delete` on `MessageVote` and `ConversationVote`
+ 
+-Recalculates `upvote_count` and `downvote_count` on the parent `ChatMessage` from scratch using aggregation. See `opencontractserver/conversations/signals.py::recalculate_message_vote_counts`.
++Recalculates `upvote_count` and `downvote_count` on the parent `ChatMessage` or `Conversation` from scratch using aggregation. See `opencontractserver/conversations/signals.py::recalculate_vote_counts`.
+ 
+ ### Reputation Calculation
+ 
+@@ -120,7 +124,7 @@ Updates both global (`corpus=None`) and corpus-specific reputation for the messa
+ 
+ ### 1. Denormalized Vote Counts
+ 
+-`upvote_count` and `downvote_count` on `ChatMessage` are updated via signals on every vote change (recalculated from scratch to avoid drift). Fast reads without JOIN or COUNT queries.
++`upvote_count` and `downvote_count` on `ChatMessage` and `Conversation` are updated via signals on every vote change (recalculated from scratch to avoid drift). Fast reads without JOIN or COUNT queries.
+ 
+ ### 2. Denormalized Reputation Scores
+ 
+```
+
+**File**: `docs/commenting_system/graphql_api.md` (modified, +7/-0)
+```diff
+@@ -304,6 +304,11 @@ A moderator who deletes someone else's message leaves a ModerationAction.
+ 
+ **Implementation**: `opencontractserver/conversations/services/votes.py::DiscussionVoteService.take_back_from_message`. It is no error if there was no vote.
+ 
++#### voteConversation / removeConversationVote
 +
-     def test_png_ocr_extracts_text_via_pytesseract(self):
-         png_bytes = self._tiny_png()
-         with patch("pytesseract.image_to_string", return_value="Scanned text here"):
++**The same for a thread**, with `conversationId` instead of `messageId`. Both return the
++thread with its new counts. They do not change anybody's reputation.
++
+ ### Moderation Mutations
+ 
+ **Location**: `config/graphql/moderation_mutations.py`. Examples: [Moderation Workflows](./moderation.md#moderation-workflows).
+@@ -348,6 +353,8 @@ A moderator who deletes someone else's message leaves a ModerationAction.
+ | replyToMessage | 30/minute | Prevent reply spam |
+ | voteMessage | 60/minute | Prevent vote manipulation |
+ | removeVote | 60/minute | Prevent vote manipulation |
++| voteConversation | 60/minute | Prevent vote manipulation |
++| removeConversationVote | 60/minute | Prevent vote manipulation |
+ | lockThread | 20/minute | Prevent moderation abuse |
+ | unlockThread | 20/minute | Prevent moderation abuse |
+ | pinThread | 20/minute | Prevent moderation abuse |
 ```
 
-**File**: `opencontractserver/tests/test_pdf_redaction.py` (modified, +2/-3)
+**File**: `docs/commenting_system/voting_and_reputation.md` (modified, +26/-11)
 ```diff
-@@ -28,9 +28,8 @@
+@@ -2,17 +2,17 @@
  
- logger = logging.getLogger(__name__)
+ ## Overview
  
--# OCR-backed tests require both the ``pytesseract`` Python binding (now a
--# test-only dependency in ``requirements/local.txt`` since the dependency
--# audit) and the ``tesseract`` system binary (installed in
-+# OCR-backed tests require both the ``pytesseract`` Python binding
-+# (``requirements/base.txt``) and the ``tesseract`` system binary (installed in
- # ``compose/local/django/Dockerfile`` and used by ``test.yml``). Outside the
- # Docker test environment one or both may be absent, in which case the OCR
- # tests skip cleanly instead of raising ``ImportError``.
+-The voting and reputation system enables community-driven content curation by allowing users to vote on messages and earn reputation based on the votes their contributions receive. The system tracks reputation both globally and per-corpus.
++The voting and reputation system enables community-driven content curation by allowing users to vote on messages and threads, and to earn reputation based on the votes their messages receive. The system tracks reputation both globally and per-corpus.
+ 
+ ## Core Concepts
+ 
+ ### Voting
+ 
+ - **Upvote**: Positive vote indicating valuable content
+ - **Downvote**: Negative vote indicating low-quality content
+-- **One vote per user per message**: Users can only vote once on each message
++- **One vote per user**: Users can only vote once on each message and each thread
+ - **Vote changes allowed**: Users can change their vote (upvote → downvote or vice versa)
+-- **No self-voting**: Users cannot vote on their own messages
++- **No self-voting**: Users cannot vote on their own messages or threads
+ 
+ ### Reputation
+ 
+@@ -34,6 +34,15 @@ The voting and reputation system enables community-driven content curation by al
+ 1. **Unique Constraint**: `(message, creator)` ensures one vote per user per message
+ 2. **Cascade Delete**: Votes deleted when message or user is deleted
+ 
++### ConversationVote
++
++**Purpose**: Tracks individual votes on threads, in the same way as `MessageVote`.
++
++**Location**: `opencontractserver/conversations/models.py::ConversationVote`
++
++Votes on threads are counted on `Conversation`, but do not change anybody's reputation. The
++mutations are `voteConversation` and `removeConversationVote`.
++
+ ### UserReputation
+ 
+ **Purpose**: Caches reputation scores for fast access.
+@@ -69,20 +78,25 @@ mutation {
+ }
+ ```
+ 
+-**Implementation**: `opencontractserver/conversations/services/votes.py::DiscussionVoteService.vote_on_message`
++**Implementation**: `opencontractserver/conversations/services/votes.py::DiscussionVoteService.vote_on_message`, which returns the message with its new counts.
+ 
+ ### 2. Vote Count Update (Automatic)
+ 
+-**Triggered by**: Django signal on MessageVote save/delete
++**Triggered by**: Django signals on `MessageVote` and `ConversationVote` save/delete
+ 
+-**Signal Handlers**: `opencontractserver/conversations/signals.py::update_vote_counts_on_save` and `opencontractserver/conversations/signals.py::update_vote_counts_on_delete`. Both call `opencontractserver/conversations/signals.py::recalculate_message_vote_counts`, which counts the votes again and saves `upvote_count` and `downvote_count`.
++`opencontractserver/conversations/signals.py::recalculate_vote_counts` counts the votes on
++the message or the thread and stores both numbers. It uses `QuerySet.update`, so a vote does
++not look like an edit (`modified`), and deleting a message or a thread together with its
++votes works. Votes at the same time wait for each other (`hold_row`). The object in memory
++keeps its old counts: `DiscussionVoteService` reads them again before it returns it, and
++other code calls `refresh_from_db()`.
+ 
+ **Why Recalculate from Scratch?**
+ 
+ - Prevents drift from incremental updates
+ - Handles vote changes correctly (upvote → downvote)
+ - Self-correcting if counts get out of sync
+-- Small performance cost (only touches one message)
++- Small performance cost (only touches one message or thread)
+ 
+ ### 3. Reputation Update (Automatic)
+ 
+@@ -192,7 +206,7 @@ Scores are shown with the profile of the user, and those for a corpus to whoever
+ message.votes.filter(vote_type="upvote").count()
+ ```
+ 
+-**Solution**: Store counts on ChatMessage.
++**Solution**: Store counts on ChatMessage and Conversation.
+ 
+ ```python
+ # Fast query
+@@ -206,7 +220,7 @@ message.upvote_count  # Already computed
+ - Scales to millions of messages
+ 
+ **Trade-off**:
+-- Extra storage (8 bytes per message)
++- Extra storage (8 bytes per message or thread)
+ - Must keep in sync (handled by signals)
+ 
+ ### 2. Denormalized Reputation Scores
+@@ -368,9 +382,9 @@ messages_query = ChatMessage.objects.filter(
+ **Question**: What happens to votes when a user is deleted?
+ 
+ **Current Behavior**:
+-- CASCADE delete removes MessageVote records
++- CASCADE delete removes MessageVote and ConversationVote records
+ - Signals trigger reputation recalculation
+-- Message vote counts updated automatically
++- Message and thread vote counts updated automatically
+ 
+ ### 3. Negative Reputation
+ 
+@@ -435,6 +449,7 @@ The voting system has comprehensive test coverage.
+ 3. **Vote Removal**:
+    - User can remove their vote
+    - Counts update correctly
++   - The mutations answer with the stored counts
+ 
+ 4. **Self-Voting**:
+    - User cannot vote on own message
 ```
 
-**File**: `requirements/base.txt` (modified, +3/-0)
+**File**: `opencontractserver/conversations/migrations/0022_count_thread_votes.py` (added, +33/-0)
 ```diff
-@@ -50,6 +50,9 @@ drf-extra-fields==3.7.0  # https://github.com/Hipo/drf-extra-fields
- pypdf>=7.4.2,<8  # https://github.com/py-pdf/pypdf
- plasmapdf==0.2.2  # https://github.com/Jsv4/plasmapdf
- pdf2image>=1.17.1
-+# OCR for PNG authority sources (enrichment/authority_sources.py). Needs the
-+# ``tesseract`` program: the local and production Dockerfiles install it.
-+pytesseract==0.3.13  # https://github.com/madmaze/pytesseract
- openai>=3.74.1,<4  # https://github.com/openai/openai-python
- # Bumping pydantic-ai is a deliberate decision: this codebase relies on the
- # precedence rule that ``instructions=`` (not ``system_prompt=``) is the only
+@@ -0,0 +1,33 @@
++"""Count the votes that threads already have.
++
++Votes on threads were stored, but nothing counted them, so both numbers were 0. From now
++on ``conversations/signals.py::recalculate_vote_counts`` counts them.
++"""
++
++from django.db import migrations
++from django.db.models import Count, OuterRef, Subquery
++from django.db.models.functions import Coalesce
++
++
++def count_votes(apps, schema_editor):
++    alias = schema_editor.connection.alias
++    Conversation = apps.get_model("conversations", "Conversation")
++    ConversationVote = apps.get_model("conversations", "ConversationVote")
++    votes = ConversationVote._base_manager.using(alias)
++
++    def number_of(vote_type):
++        of_thread = votes.filter(conversation=OuterRef("pk"), vote_type=vote_type)
++        numbers = of_thread.values("conversation").annotate(number=Count("pk"))
++        return Coalesce(Subquery(numbers.values("number")), 0)
++
++    # ``_base_manager`` also has the deleted threads, which can be restored.
++    Conversation._base_manager.using(alias).filter(
++        pk__in=votes.values("conversation")
++    ).update(upvote_count=number_of("upvote"), downvote_count=number_of("downvote"))
++
++
++class Migration(migrations.Migration):
++
++    dependencies = [("conversations", "0021_drop_unread_grant_tables")]
++
++    operations = [migrations.RunPython(count_votes, migrations.RunPython.noop)]
 ```
 
-**File**: `requirements/local.txt` (modified, +0/-6)
+**File**: `opencontractserver/conversations/services/votes.py` (modified, +9/-0)
 ```diff
-@@ -48,12 +48,6 @@ python-docx
- openpyxl
- python-pptx
+@@ -46,6 +46,7 @@ def vote_on_message(
+         if is_creator(user, message):
+             return ServiceResult.failure("You cannot vote on your own messages")
+         before = cls._cast(user, MessageVote, wanted, message=message)
++        cls._read_counts(message)
+         return ServiceResult.success(Vote(message, before, wanted))
  
--# Test-only — OCR pipeline used by tests/test_pdf_redaction.py to verify the
--# docling-parser microservice's OCR behavior. Production OCR runs in the
--# docling-parser container, so this is not needed in base.txt.
--# ------------------------------------------------------------------------------
--pytesseract
--
- # Not directly required, pinned by Snyk to avoid a vulnerability
- # ------------------------------------------------------------------------------
- django==5.2.20  # https://www.djangoproject.com/
+     @classmethod
+@@ -66,6 +67,7 @@ def vote_on_thread(
+         if is_creator(user, thread):
+             return ServiceResult.failure("You cannot vote on your own threads")
+         before = cls._cast(user, ConversationVote, wanted, conversation=thread)
++        cls._read_counts(thread)
+         return ServiceResult.success(Vote(thread, before, wanted))
+ 
+     @classmethod
+@@ -79,6 +81,7 @@ def take_back_from_message(cls, user: Any, message_pk: Any) -> ServiceResult[Vot
+         if vote is None:
+             return ServiceResult.success(Vote(message, None, None))
+         vote.delete()
++        cls._read_counts(message)
+         return ServiceResult.success(Vote(message, vote.vote_type, None))
+ 
+     @classmethod
+@@ -99,8 +102,14 @@ def take_back_from_thread(
+         if vote is None:
+             return ServiceResult.success(Vote(thread, None, None))
+         vote.delete()
++        cls._read_counts(thread)
+         return ServiceResult.success(Vote(thread, vote.vote_type, None))
+ 
++    @staticmethod
++    def _read_counts(subject: Union["ChatMessage", "Conversation"]) -> None:
++        """A signal has counted the votes, but only in the database."""
++        subject.refresh_from_db(fields=["upvote_count", "downvote_count"])
++
+     @staticmethod
+     def _vote_type(given: str) -> str | None:
+         wanted = given.lower()
 ```
 
 ---
 
-### Incident Patch 2: `14d16e14` (2026-12-27)
-**Commit Message**: Close the gaps that a review of the permission fixes found
+### Incident Patch 2: `faf12df9` (2027-01-02)
+**Commit Message**: Merge pull request #2980 from Open-Source-Legal/claude/great-bell-33iva6
 
-- One rule for the labels that agents, imports and exports may use
-  (unavailable_labels, offered_labels). A label behind an ethical wall can no
-  longer be used by name, and exports leave out unused labels of a set that the
-  exporter cannot read.
-- Tracebacks of documents and corpus actions are only for whoever they belong to
-  and site administrators, as for analyses and cells.
-- Filters on corpus actions, label sets and analyzed documents, document counts
-  of agent tools, get_message_content, analyzer manifests and the notice of a
-  finished extract no longer confirm or name what the reader cannot open.
-- A metadata field that an extract uses cannot be deleted.
-- Authorities publish the corpus and its documents only, also while another job
-  works on the corpus.
-- A migration copies metadata that was saved into the cell of an extract into a
-  cell of its own.
-- Publishing a corpus with many contributors is as fast as before.
+Count queries instead of seconds in the vector search version test
 
-**File**: `changelog.d/permission-side-doors.fixed.md` (added, +8/-0)
+**File**: `opencontractserver/tests/test_version_aware_vector_store.py` (modified, +50/-42)
 ```diff
-@@ -0,0 +1,8 @@
-+- **Metadata that was saved into the cell of an extract is kept.** If an extract had run on
-+  the metadata schema of a corpus, `setMetadataValue` could overwrite its cell. Metadata is
-+  now read from cells without an extract only, so migration
-+  `extracts/0032_metadata_out_of_extract_cells` copies such values into cells of their own.
-+  Run it with the upgrade, or they will seem to be missing until you do. The cells of the
-+  extracts stay as they are.
-+- `annotations(createdWithAnalyzerId:)` works again. It raised an error for every real
-+  analyzer id, because those are text (`config/graphql/filters.py`).
-```
-
-**File**: `changelog.d/permission-side-doors.security.md` (modified, +27/-15)
-```diff
-@@ -1,21 +1,33 @@
--- **Ten ways around the permission rules are closed.** The rules did not change; these
--  places did not ask them (`tests/permissioning/test_side_doors.py`).
-+- **Ways around the permission rules are closed.** The rules did not change; these places
-+  did not ask them (`tests/permissioning/test_side_doors.py`).
-   - Metadata queries and mutations no longer read, overwrite or delete the cells of an
-     extract that uses the metadata schema
--    (`extracts/services/metadata.py::MetadataService.values`).
--  - `DatacellType.llmCallLog` and `stacktrace` are null except for whoever ran the
--    extract and site administrators, as for analyses.
-+    (`extracts/services/metadata.py::MetadataService.values`). `deleteMetadataColumn`
-+    refuses while an extract has results for the field, because they would go with it.
-+  - Tracebacks and logs are only for whoever the row belongs to and for site
-+    administrators (`config/graphql/core/permissions.py::resolve_diagnostics`):
-+    `DatacellType.llmCallLog` and `stacktrace` are null for others, and
-+    `processingErrorTraceback` of a document and `errorTraceback` of a corpus action are
-+    empty.
-   - `bootstrap_authority_corpus`, the authority crawler and authority packs publish
--    through `CorpusVisibilityService`. A creator who may not publish the corpus, or not
--    show its label set, now gets an error before any document is written.
--  - Private analyzers and schemas: `analyses(searchText:, analyzer_TaskName_In:)`,
--    `createdWithAnalyzerId` and `appliedAnalyzerIds` only match analyzers that the caller
--    can read. The agent tools `list_recent_extracts` and `list_recent_analyses` leave out
--    names that the caller cannot open.
--  - The agent tool `get_thread_context` names the corpus and document of a thread only if
--    the user of the agent can read them.
-+    through `CorpusVisibilityService.publish_documents`. A creator who may not publish the
-+    corpus, or not show its label set, gets an error before any document is written. If
-+    they lose that right meanwhile, the corpus stays private. Only the corpus and its
-+    documents become public.
-+  - Private analyzers, schemas, label sets and documents: the filters of `analyses`,
-+    `corpuses` and corpus actions, `createdWithAnalyzerId` and `appliedAnalyzerIds` only
-+    match what the caller can read. The agent tools `list_recent_extracts` and
-+    `list_recent_analyses` leave out such names and count only readable documents. The
-+    notice that an extract is complete names its schema only if its recipient can read it.
-+  - The agent tools `get_thread_context` and `get_message_content` name a thread, its
-+    corpus and its document only if the user of the agent can read them.
-   - Publishing a corpus no longer notifies the creator of a document who is behind an
-     ethical wall.
--  - Label lists in GraphQL and MCP, `smartLabelSearchOrCreate` and exports leave out
--    labels behind an ethical wall (`authorization/labels.py::unscreened_labels`).
-+  - A label behind an ethical wall is left out of label lists in GraphQL and MCP, analyzer
-+    manifests and `smartLabelSearchOrCreate`. Agents and imports cannot use it by name
-+    (`authorization/corpuses.py::unavailable_labels`).
-+  - Exports and forks leave out unused labels that the exporter cannot see: those behind
-+    an ethical wall, and those of a label set that they cannot read
-+    (`authorization/labels.py::offered_labels`). Labels on exported rows stay.
-   - `communityStats` checks cached badges again before it shows them.
-+  - Assignments could be filtered by the email address of a colleague.
-```
-
-**File**: `config/graphql/agent_types.py` (modified, +1/-1)
-```diff
-@@ -701,7 +701,7 @@ def error_message(self, info: strawberry.Info) -> str:
-         description="Full traceback for debugging (truncated to 10KB)",
-     )
-     def error_traceback(self, info: strawberry.Info) -> str:
--        return coerce_str(getattr(self, "error_traceback", None))
-+        return core_permissions.resolve_diagnostics(self, info, "error_traceback") or ""
+@@ -8,7 +8,9 @@
+ from unittest.mock import patch
  
-     @strawberry.field(name="executionMetadata")
-     def execution_metadata(self, info: strawberry.Info) -> JSONString | None:
-```
-
-**File**: `config/graphql/core/permissions.py` (modified, +17/-0)
-```diff
-@@ -9,6 +9,7 @@
- import strawberry
  from django.contrib.auth import get_user_model
++from django.db import connection
+ from django.test import TestCase
++from django.test.utils import CaptureQueriesContext
  
-+from config.graphql._util import coerce_str
- from config.graphql.core.pages import answer_for_page
- from opencontractserver.shared.grant_cache import model_permission_grants
- from opencontractserver.shared.request_memo import request_memo
-@@ -22,6 +23,10 @@
-     row_rights,
- )
- from opencontractserver.shared.services.authorization.policies import takes_grants
-+from opencontractserver.shared.services.authorization.roles import (
-+    is_creator,
-+    site_admin,
-+)
- from opencontractserver.shared.services.base import BaseService
- from opencontractserver.types.enums import PermissionTypes
+ from opencontractserver.annotations.models import Annotation, AnnotationLabel, Embedding
+ from opencontractserver.corpuses.models import Corpus
+@@ -561,62 +563,68 @@ def test_cross_corpus_search_independence(self, mock_generate):
  
-@@ -45,6 +50,18 @@ def get_anonymous_user_id(info: Any) -> int | None:
-     return memo["id"]
+         logger.info("✓ Cross-corpus search independence maintained")
  
+-    def test_vector_store_performance_with_versions(self):
+-        """Test that vector search maintains good performance with many versions."""
+-        import time
++    @patch(
++        "opencontractserver.llms.vector_stores.base_vector_store.generate_embeddings_from_text"
++    )
++    def test_vector_store_performance_with_versions(self, mock_generate):
++        """Test that old versions of a document do not make a search more expensive.
  
-+def resolve_diagnostics(row: Any, info: Any, field: str) -> str | None:
-+    """A log or traceback of ``row``, for whoever it belongs to and site administrators.
-+
-+    Logs name files and hosts, so not everyone who reads the row gets them. The log of
-+    a cell also holds its prompt and the text it was looked up in.
-+    """
-+    user = info.context.user
-+    if not (is_creator(user, row) or site_admin(user)):
-+        return None
-+    return coerce_str(getattr(row, field))
-+
-+
- def resolve_my_permissions(instance: Any, info: Any) -> list[str]:
-     """What the viewer may do with ``instance``, as names like ``update_corpus``.
+-        # Create many versions
+-        doc = None
+-        for i in range(20):
+-            doc, _, _ = import_document(
+-                corpus=self.corpus,
+-                path="/perf.pdf",
+-                content=f"Version {i+1}".encode(),
+-                user=self.user,
+-            )
++        Compares numbers of queries, which do not depend on the machine the way
++        seconds do.
++        """
++        mock_generate.return_value = (TEST_EMBEDDER_PATH, mock_embeddings())
  
-```
-
-**File**: `config/graphql/corpus_types.py` (modified, +2/-16)
-```diff
-@@ -50,12 +50,11 @@
- )
- from config.graphql.core.scalars import GenericScalar, JSONString
- from config.graphql.custom_resolvers import requests_doc_type_labels
--from config.graphql.filters import AnnotationFilter
-+from config.graphql.filters import AnnotationFilter, CorpusActionFilter
- from opencontractserver.agents.models import AgentConfiguration
- from opencontractserver.analyzer.models import Analyzer
- from opencontractserver.corpuses.models import (
-     Corpus,
--    CorpusAction,
-     CorpusActionExecution,
-     CorpusCategory,
-     CorpusEngagementMetrics,
-@@ -812,20 +811,7 @@ def actions(
-             info=info,
-             args=kwargs,
-             node_type_name="CorpusActionType",
--            filterset_class=filterset_factory(
--                CorpusAction,
--                fields={
--                    "id": ["exact"],
--                    "name": ["exact", "icontains", "istartswith"],
--                    "corpus__id": ["exact"],
--                    "fieldset__id": ["exact"],
--                    "analyzer__id": ["exact"],
--                    "agent_config__id": ["exact"],
--                    "trigger": ["exact"],
--                    "creator__id": ["exact"],
--                    "source_template__id": ["exact"],
--                },
--            ),
-+            filterset_class=setup_filterset(CorpusActionFilter),
-             filter_args={
-                 "id": "id",
-                 "name": "name",
-```
-
-**File**: `config/graphql/document_types.py` (modified, +6/-1)
-```diff
-@@ -1078,7 +1078,12 @@ def processing_error(self, info: strawberry.Info) -> str | None:
-         description="Full traceback if processing failed",
-     )
-     def processing_error_traceback(self, info: strawberry.Info) -> str:
--        return coerce_str(getattr(self, "processing_error_traceback", None))
-+        return (
-+            core_permissions.resolve_diagnostics(
-+                self, info, "processing_error_traceback"
-+            )
-+            or ""
-+        )
+-            # Add searchable annotations
+-            for j in range(3):
+-                annot = Annotation.objects.create(
+-                    document=doc,
++        def count_search_queries(new_versions: range) -> int:
++            """Import ``new_versions`` of one document, then count a search's queries."""
++            for version in new_versions:
++                doc, _, _ = import_document(
+                     corpus=self.corpus,
+-                    raw_text=f"V{i+1} searchable {j}",
+-                    creator=self.user,
+-                    is_public=True,
+-                )
+-                Embedding.objects.create(
+-                    annotation=annot,
+-                    embedder_path=TEST_EMBEDDER_PATH,
+-                    vector_384=mock_embeddings(),
+-                    creator=self.user,
+-                    configuration=embedding_fixtures.fingerprint(TEST_EMBEDDER_PATH),
++                    path="/perf.pdf",
++                    content=f"Version {version}".encode(),
++                    user=self.user,
+                 )
  
-     @strawberry.field(name="assignmentSet")
-     def assignment_set(
-```
-
-**File**: `config/graphql/extract_mutations.py` (modified, +8/-0)
-```diff
-@@ -1924,6 +1924,8 @@ def _mutate_DeleteMetadataColumn(payload_cls, root, info, column_id):
+-        # Time the search with version filtering
+-        with patch(
+-            "opencontractserver.llms.vector_stores.base_vector_store.generate_embeddings_from_text"
+-        ) as mock_gen:
+-            mock_gen.return_value = (TEST_EMBEDDER_PATH, mock_embeddings())
++                # Add searchable annotations
++                for j in range(3):
++                    annot = Annotation.objects.create(
++                        document=doc,
++                        corpus=self.corpus,
++                        raw_text=f"V{version} searchable {j}",
++                        creator=self.user,
++                        is_public=True,
++                    )
++                    Embedding.objects.create(
++                        annotation=annot,
++                        embedder_path=TEST_EMBEDDER_PATH,
++                        vector_384=mock_embeddings(),
++                        creator=self.user,
++                        configuration=embedding_fixtures.fingerprint(
++                            TEST_EMBEDDER_PATH
++                        ),
++                    )
  
-     Port of DeleteMetadataColumn.mutate
-     """
-+    from opencontractserver.extracts.services import MetadataService
-+
-     # @login_required (graphql_jwt) — inlined; see _mutate_CreateFieldset.
-     require_authenticated(info)
- 
-@@ -1957,6 +1959,12 @@ def _mutate_DeleteMetadataColumn(payload_cls, root, info, column_id):
-             return payload_cls(
-                 ok=False, message="Only manual entry columns can be deleted"
+             vector_store = CoreAnnotationVectorStore(
+                 corpus_id=self.corpus.id,
+                 user_id=self.user.id,
+                 embedder_path=TEST_EMBEDDER_PATH,
              )
-+        # Whoever may edit the corpus has no say over the results of an extract.
-+        if MetadataService.is_used_by_extract(column):
-+            return payload_cls(
-+                ok=False,
-+                message="An extract uses this field, so it cannot be deleted.",
-+            )
- 
-         column.delete()
-         return payload_cls(ok=True, message="Metadata field deleted successfully")
-```
-
-**File**: `config/graphql/extract_types.py` (modified, +15/-50)
-```diff
-@@ -48,16 +48,15 @@
-     visible_model_queryset,
- )
- from config.graphql.core.scalars import GenericScalar
--from config.graphql.filters import AnnotationFilter
-+from config.graphql.filters import AnnotationFilter, CorpusActionFilter
- from opencontractserver.analyzer.models import Analysis, Analyzer, GremlinEngine
- from opencontractserver.constants.extracts import MAX_FULL_DATACELL_LIST_LIMIT
--from opencontractserver.corpuses.models import CorpusAction, CorpusActionExecution
-+from opencontractserver.corpuses.models import CorpusActionExecution
- from opencontractserver.extracts.models import Column, Datacell, Extract, Fieldset
- from opencontractserver.notifications.models import Notification
--from opencontractserver.shared.services.authorization.labels import unscreened_labels
--from opencontractserver.shared.services.authorization.roles import (
--    is_creator,
--    site_admin,
-+from opencontractserver.shared.services.authorization.labels import (
-+    unscreened_labels,
-+    without_walled_labels,
- )
- from opencontractserver.shared.services.authorization.sources import (
-     analysis_details,
-@@ -68,17 +67,6 @@
- from opencontractserver.utils.ids import from_global_id
- 
- 
--def _diagnostics(row, info, field: str) -> str | None:
--    """Logs name files and hosts, so not everyone who reads the results gets them.
 -
--    The log of a cell also holds its prompt and the text it was looked up in.
--    """
--    user = info.context.user
--    if not (is_creator(user, row) or site_admin(user)):
--        return None
--    return coerce_str(getattr(row, field))
--
--
- def _get_datacell_qs(extract, user) -> Any:
-     """Return the permission-filtered, deterministically ordered queryset.
+             query = VectorSearchQuery(query_text="searchable", similarity_top_k=20)
  
-@@ -135,7 +123,10 @@ class AnalyzerType(Node):
-     )
-     created: datetime.datetime = strawberry.field(name="created", default=None)
-     modified: datetime.datetime = strawberry.field(name="modified", default=None)
--    manifest: GenericScalar | None = strawberry.field(name="manifest", default=None)
+-            start = time.time()
+-            results = vector_store.search(query)
+-            duration = time.time() - start
++            with CaptureQueriesContext(connection) as queries:
++                results = vector_store.search(query)
+ 
+             # Should only find current version (3 annotations)
+             self.assertEqual(len(results), 3)
+-            # Should be fast
+-            self.assertLess(
+-                duration, 0.2, f"Search took {duration:.3f}s, expected < 0.2s"
+-            )
++            self.assertEqual({r.annotation.document_id for r in results}, {doc.id})
++            return len(queries)
+ 
+-            logger.info(
+-                f"✓ Vector search performance: {duration:.3f}s for {len(results)} results"
+-            )
++        with_2_versions = count_search_queries(range(1, 3))
++        with_20_versions = count_search_queries(range(3, 21))
 +
-+    @strawberry.field(name="manifest")
-+    def manifest(self, info: strawberry.Info) -> GenericScalar | None:
-+        return without_walled_labels(info.context.user, self)
- 
-     @strawberry.field(name="description")
-     def description(self, info: strawberry.Info) -> str:
-@@ -247,20 +238,7 @@ def corpusaction_set(
-             info=info,
-             args=kwargs,
-             node_type_name="CorpusActionType",
--            filterset_class=filterset_factory(
--                CorpusAction,
--                fields={
--                    "id": ["exact"],
--                    "name": ["exact", "icontains", "istartswith"],
--                    "corpus__id": ["exact"],
--                    "fieldset__id": ["exact"],
--                    "analyzer__id": ["exact"],
--                    "agent_config__id": ["exact"],
--                    "trigger": ["exact"],
--                    "creator__id": ["exact"],
--                    "source_template__id": ["exact"],
--                },
--            ),
-+            filterset_class=setup_filterset(CorpusActionFilter),
-             filter_args={
-                 "id": "id",
-                 "name": "name",
-@@ -1396,20 +1374,7 @@ def corpusaction_set(
-             info=info,
-             args=kwargs,
-             node_type_name="CorpusActionType",
--            filterset_class=filterset_factory(
--                CorpusAction,
--                fields={
--                    "id": ["exact"],
--                    "name": ["exact", "icontains", "istartswith"],
--                    "corpus__id": ["exact"],
--                    "fieldset__id": ["exact"],
--                    "analyzer__id": ["exact"],
--                    "agent_config__id": ["exact"],
--                    "trigger": ["exact"],
--                    "creator__id": ["exact"],
--                    "source_template__id": ["exact"],
--                },
--            ),
-+            filterset_class=setup_filterset(CorpusActionFilter),
-             filter_args={
-                 "id": "id",
-                 "name": "name",
-@@ -1859,7 +1824,7 @@ def data_definition(self, info: strawberry.Info) -> str:
- 
-     @strawberry.field(name="stacktrace")
-     def stacktrace(self, info: strawberry.Info) -> str | None:
--        return _diagnostics(self, info, "stacktrace")
-+        return core_permissions.resolve_diagnostics(self, info, "stacktrace")
- 
-     approved_by: None | (
-         Annotated[UserType, strawberry.lazy("config.graphql.user_types")]
-@@ -1876,7 +1841,7 @@ def stacktrace(self, info: strawberry.Info) -> str | None:
-         description="Captured LLM message history for debugging extraction issues",
-     )
-     def llm_call_log(self, info: strawberry.Info) -> str | None:
--        return _diagnostics(self, info, "llm_call_log")
-+        return core_permissions.resolve_diagnostics(self, info, "llm_call_log")
- 
-     @strawberry.field(name="rows")
-     def rows(
-@@ -2012,7 +1977,7 @@ def corpus_action(
- 
-     @strawberry.field(name="importLog")
-     def im
-```
-
----
-
-### Incident Patch 3: `660da2bc` (2026-12-27)
-**Commit Message**: Sync mypy hook pins with the updated requirements
-
-Dependabot bumped anthropic, preshed and django-tree-queries in
-requirements/ but does not update pre-commit additional_dependencies.
-
-Co-Authored-By: Claude Sonnet 5.6 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01EwtJos341eLej4qZNPSaXA
-
-**File**: `.pre-commit-config.yaml` (modified, +3/-3)
-```diff
-@@ -117,7 +117,7 @@ repos:
-           - django-redis==7.0.0
-           - django-filter==26.2
-           - django-storages[boto3,google]==1.14.6
--          - django-tree-queries[admin]==0.29.0
-+          - django-tree-queries[admin]==0.32.0
-           - django-cte==5.0.1
-           - django-walls==0.2.0
-           - django-celery-beat==2.9.0
-@@ -160,10 +160,10 @@ repos:
-           # The shared data model types. Match requirements/base.txt.
-           - contract-data-model==0.1.1
-           # Match requirements/analyzers/claude_highlighter.txt (#2273).
--          - anthropic>=1.17.0,<2
-+          - anthropic>=2.24.0,<3
-           - spacy
-           # Match the tokenizer compatibility pin in requirements/base.txt.
--          - preshed==3.0.15
-+          - preshed==3.0.16
-           - tokenizers>=0.21,<0.23
-           - posthog==7.91.2
-           # Range matches requirements/base.txt's runtime pin exactly.
-```
-
-**File**: `changelog.d/mypy-hook-pins-dependabot.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+- **mypy pre-commit hook pins match the runtime again** (`.pre-commit-config.yaml`): `anthropic` (`>=2.24.0,<3`), `preshed` (`3.0.16`) and `django-tree-queries` (`0.32.0`) now agree with `requirements/`. Dependabot does not update `additional_dependencies`, so the hook had been type-checking against different versions than the ones installed.
++        self.assertEqual(
++            with_20_versions,
++            with_2_versions,
++            "Old versions change the number of queries of a search",
++        )
++
++        logger.info("✓ Ol
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2869** (2026-12-27): Read PNG authority sources through the pipeline; enable Gotenberg by default (@JSv4)
-- **PR #2868** (2026-12-27): Remove the automatic Claude PR review workflow (@JSv4)
-- **PR #2867** (2026-12-27): Improve Service Layer (@JSv4)
-- **PR #2866** (2026-12-27): Remove unused frontend and backend dependencies (@JSv4)
-- **PR #2865** (2026-12-27): Sync mypy hook pins with the updated requirements (@JSv4)
-- **PR #2864** (2026-12-27): Hash client addresses with a random salt per installation (@JSv4)
+- **PR #2980** (2027-01-02): Count queries instead of seconds in the vector search version test (@JSv4)
+- **PR #2978** (closed): Test that upgrading a lite database counts the votes on threads (@JSv4)
+- **PR #2976** (2027-01-02): Open the right document when two in a corpus share a slug (@JSv4)
+- **PR #2975** (2027-01-02): Count both of two votes on a corpus at the same time (@JSv4)
+- **PR #2974** (2027-01-02): Clear open Dependabot alerts (@JSv4)
+- **PR #2973** (2027-01-02): Count the votes on threads (@JSv4)
 
 ---
 
@@ -2125,21 +2097,26 @@ Claude-Session: https://claude.ai/code/session_01EwtJos341eLej4qZNPSaXA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. OCR of PNG authority sources in production
+## X. Empirical Invariant Guard in message-vote-counts.fixed.md
 
 **RULE**:
-When implementing operations in `changelog.d/pytesseract-production.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/message-vote-counts.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26a445f0`: OCR of PNG authority sources in production. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `111bb06f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/pytesseract-production.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/message-vote-counts.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **OCR of PNG authority sources failed in production.** `opencontractserver/enrichment/authority_sources.py::extract_authority_text` imports `pytesseract`, which was only in `requirements/local.txt`, and the production image had no `tesseract` program either. The package moved to `requirements/base.txt`, and `compose/production/django/Dockerfile` installs `tesseract-ocr` with English data and checks both at build time. Rebuild the production image to pick this up.
+- **Changing or removing a vote on a message returns the new counts.** `voteMessage` and `removeVote` answered with the
+  `upvoteCount` and `downvoteCount` from before the change, and `frontend/src/components/threads/VoteButtons.tsx` wrote
+  them into its cache, so a wrong score could stay on the screen until the next refetch. A signal had counted the votes
+  on another copy of the message. `opencontractserver/conversations/services/votes.py::DiscussionVoteService` now reads
+  the counts again before it returns the message (`_read_counts`). The stored counts were always right, and votes on
+  corpuses were not affected.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2149,7 +2126,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26a445f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `111bb06f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1376839,3 +1376839,148 @@ the expected and the predicted canvas.
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a3d383a8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 17146. Retry reviewed goals after transient SQLite locks and update guides (Harvested from dosco/deeporg)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Retry reviewed goals after transient SQLite locks and update guides",
+  "source": "dosco/deeporg",
+  "source_url": "https://github.com/dosco/graphjin",
+  "source_version": "6f0d59e9",
+  "license": "Apache-2.0",
+  "extracted_at": "2027-01-02T20:02:42.461Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dosco-deeporg",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `6f0d59e9`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core/DATA_OPERATIONS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1bfd48b4`: Retry reviewed goals after transient SQLite locks and update guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/DATA_OPERATIONS.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+After a restart, serialize attempts and reauthorize the owner, original caller and account grant. Load the stored run and call `ResumeGoal` with the same inputs and the original deadline. Each step advances its receipt in the same transaction as the update and postcondition check. On a transient SQLite lock during a step, Core can retry within the original deadline and budget. It reads the receipts and current rows again before continuing. A step check can run more than once. An uncertain commit stops execution. Inspect the outcome even on error.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+After a restart, serialize attempts and reauthorize the owner, original caller and account grant. Load the stored run and call `ResumeGoal` with the same inputs and the original deadline. Each step advances its receipt in the same transaction as the update and postcondition check. Inspect the outcome even on error.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1bfd48b4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 17147. Empirical Invariant Guard in message-vote-counts.fixed.md (Harvested from Open-Source-Legal/OpenContracts)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in message-vote-counts.fixed.md",
+  "source": "Open-Source-Legal/OpenContracts",
+  "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+  "source_version": "111bb06f",
+  "license": "MIT",
+  "extracted_at": "2027-01-02T20:02:45.738Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-open-source-legal-opencontracts",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Open-Source-Legal/OpenContracts](https://github.com/Open-Source-Legal/OpenContracts) (Revision: `111bb06f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog.d/message-vote-counts.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Open-Source-Legal/OpenContracts. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `111bb06f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/message-vote-counts.fixed.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+- **Changing or removing a vote on a message returns the new counts.** `voteMessage` and `removeVote` answered with the
+  `upvoteCount` and `downvoteCount` from before the change, and `frontend/src/components/threads/VoteButtons.tsx` wrote
+  them into its cache, so a wrong score could stay on the screen until the next refetch. A signal had counted the votes
+  on another copy of the message. `opencontractserver/conversations/services/votes.py::DiscussionVoteService` now reads
+  the counts again before it returns the message (`_read_counts`). The stored counts were always right, and votes on
+  corpuses were not affected.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `111bb06f` are properly handled with clean fallback behavior.

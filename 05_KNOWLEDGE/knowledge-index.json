@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T19:47:59.970Z",
+  "last_updated": "2027-01-02T20:02:55.418Z",
   "total_verified_learnings": 9482,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44356,
+  "total_items": 44360,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113187,9 +113187,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-source-legal-opencontracts-learnings",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ec6e8d4a1aceeab5e4003222f23ad7b1a8642b0da7642179badeb7d1989f8f9",
+      "content_hash": "602eefe58958d147a3769ee4d61fe4eb34c3c4f8836b074849e651d36e7fed3a",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T07:26:36.039Z"
+      "persisted_at": "2027-01-02T20:02:55.418Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -244391,9 +244391,9 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a7db3ab4f49e063bf10254f6a91632bca6c77102013a10c6618dd6e2c6e07d9",
+      "content_hash": "d2b7ea0895e5ad9ed98d7a751719c7d65dfb1c960356e9b7c63abcd407814f3e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T04:03:30.215Z"
+      "persisted_at": "2027-01-02T20:02:53.099Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-graphjin-learnings",
@@ -244403,9 +244403,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-graphjin-learnings",
       "repository": "dosco-graphjin-learnings",
       "source_version": "HEAD",
-      "content_hash": "908460a90a9d8a5b7e30afa4a48fbdf7a4b960ce55743c07d49a229dab46e323",
+      "content_hash": "8e3ca0534eaae11a4d8748ef79dfd3be78755f2775de0d1611233c1ac2cb64fd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T04:03:30.546Z"
+      "persisted_at": "2027-01-02T20:02:53.457Z"
     },
     "learn-github-react-metro": {
       "learning_id": "learn-github-react-metro",
@@ -309562,7 +309562,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "17eec7d799a8c557d7daafadbfee189bfd49be920570fefb61bc853d0de5c2c2",
+      "content_hash": "39c31074d5d24bfa8fc47eaba4d2530c2e05afbef34f1980b4d22ff9706a4c20",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "promoted_rules": [
@@ -309587,7 +309587,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-26T07:52:45.156Z",
+      "verified_at": "2027-01-02T20:02:31.202Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309604,9 +309604,9 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "repository": "Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "2f9266d2df373ab8c1d31c53b1fded9292e594e2802980425cf476e851419638",
+      "content_hash": "2dc42a4294f9ec0e2e128c789f724e6e3daf305daeca545aa652f63acac53860",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T07:52:46.009Z"
+      "persisted_at": "2027-01-02T20:02:32.098Z"
     },
     "rule-9057": {
       "learning_id": "rule-9057",
@@ -309706,9 +309706,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f35136319a01ee74079349d794710202536f7fe4c15952c33a0f67eca343843",
+      "content_hash": "fb9e51cde4253b91b0a793fd0c8ba2bd0219e023b17a83980cd298276df9d350",
       "domain_letter": "D",
-      "persisted_at": "2026-12-26T07:52:58.750Z"
+      "persisted_at": "2027-01-02T20:02:51.627Z"
     },
     "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf": {
       "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
@@ -336638,8 +336638,8 @@
       "slug": "open-source-legal-opencontracts",
       "platform": "github",
       "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-      "source_version": "86434d78",
-      "content_hash": "e28b95f346196c8282a9ae069f6d61bf7ffd43ff2cf5bec14cdd9ef3379fb010",
+      "source_version": "111bb06f",
+      "content_hash": "97ad17167b5d9f320ce468e73a847a79612adcfbf111904a32c805bb305e4cb8",
       "dossier_path": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "promoted_rules": [
@@ -336727,6 +336727,11 @@
           "number": 16916,
           "title": "Empirical Invariant Guard in one-answer-for-rights.changed.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17147,
+          "title": "Empirical Invariant Guard in message-vote-counts.fixed.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -336734,7 +336739,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-01T07:26:21.896Z",
+      "verified_at": "2027-01-02T20:02:46.309Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -336776,10 +336781,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "ac8e7494",
-      "content_hash": "500f614c48343c4cc873817aba16cdbf121d9504fba035b05b9d997f03ba0bfc",
+      "source_version": "111bb06f",
+      "content_hash": "31e2de1bb08d849ad2c3f1a4db7dc8e5e684a39c5ef98a4302fd1295b10ce8eb",
       "domain_letter": "J",
-      "persisted_at": "2026-12-27T20:35:38.580Z"
+      "persisted_at": "2027-01-02T20:02:47.592Z"
     },
     "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1": {
       "item_id": "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1",
@@ -336801,9 +336806,9 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "repository": "open-source-legal-opencontracts-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a3104cbab71e3ff90f4f1d8ea3397ba2cf1fe21a9d30681f844e2ed5f5176f5",
+      "content_hash": "5b01001d2a6cd247271bd05f2dfb4549b4b31243823c7d52962e3a7bd7dc2027",
       "domain_letter": "J",
-      "persisted_at": "2026-12-27T20:35:47.006Z"
+      "persisted_at": "2027-01-02T20:02:55.062Z"
     },
     "rule-9581": {
       "learning_id": "rule-9581",
@@ -341846,13 +341851,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-deeporg",
+      "slug": "dosco-graphjin",
       "platform": "github",
-      "source_url": "https://github.com/dosco/deeporg",
-      "source_version": "818114de",
-      "content_hash": "9f3b8a69313482dbce62a2591ed30a1bf56f395dcbb282cc1cb74f7da79d087a",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "6f0d59e9",
+      "content_hash": "8e5c6e0e5e351e7caa2400a2b7afe789c18a9a145ec5e3f54a09ee0f4e0a028b",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -342063,6 +342068,11 @@
           "number": 16842,
           "title": "bump version to v4.0.20 [skip-release] [skip ci]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17146,
+          "title": "Retry reviewed goals after transient SQLite locks and update guides",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -342070,7 +342080,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T21:30:45.848Z",
+      "verified_at": "2027-01-02T20:02:43.037Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -342095,13 +342105,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "818114de",
-      "content_hash": "2416b791857fcd8acb6a22e36b0c39cb1850345a8e40a044d66af0e2a4de8aa5",
+      "source_version": "6f0d59e9",
+      "content_hash": "0e92128d130756c8bc8bbe06f09439b3636a7ea74c3099957a8d2d864c7352f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T21:30:47.526Z"
+      "persisted_at": "2027-01-02T20:02:44.778Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -350131,13 +350141,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "818114de",
-      "content_hash": "d7101c85e99d9c0e1bb984b2c8d9e534ed8418101c19ab2062b75b5a67fb2d4a",
+      "source_version": "6f0d59e9",
+      "content_hash": "d1167c0f69ff2b7efa92ab8f5e0c2a9686360dbbfcac99b32fa8f0f5a6882766",
       "domain_letter": "D",
-      "persisted_at": "2026-12-31T21:30:47.176Z"
+      "persisted_at": "2027-01-02T20:02:44.408Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -626828,6 +626838,58 @@
       "content_hash": "a5ee926e6acf38121eebb28fb2643fd6ddce555d16694aeaeb843db7216df1ca",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T19:47:58.549Z"
+    },
+    "rule-17146": {
+      "learning_id": "rule-17146",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17146,
+      "title": "Retry reviewed goals after transient SQLite locks and update guides",
+      "source_url": "https://github.com/dosco/graphjin",
+      "source_version": "6f0d59e9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T20:02:43.037Z"
+    },
+    "candidate_directive-retry-reviewed-goals-after-transient-sqlite-locks-and-update-guides": {
+      "item_id": "candidate_directive-retry-reviewed-goals-after-transient-sqlite-locks-and-update-guides",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MGTB-retry-reviewed-goals-after-transient-sqlite-locks-and-update-guides.md",
+      "title": "Retry reviewed goals after transient SQLite locks and update guides",
+      "repository": "dosco-graphjin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b08c887dfc88e60ee83c0bd58803d01fcbd3a22ddfe672f6e561d7d082749a8",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T20:02:52.704Z"
+    },
+    "rule-17147": {
+      "learning_id": "rule-17147",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17147,
+      "title": "Empirical Invariant Guard in message-vote-counts.fixed.md",
+      "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "source_version": "111bb06f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T20:02:46.309Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-message-vote-counts-fixed-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-message-vote-counts-fixed-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MIC1-empirical-invariant-guard-in-message-vote-counts-fixed-md.md",
+      "title": "Empirical Invariant Guard in message-vote-counts.fixed.md",
+      "repository": "open-source-legal-opencontracts-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5ecc103d729599af84c8ace5fc22669b939b1eab591e63ec5945718a83fba1ba",
+      "domain_letter": "D",
+      "persisted_at": "2027-01-02T20:02:54.674Z"
     }
   },
   "ai-builder-brain": {

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T19:47:47.815Z",
-  "total_cycles_completed": 22176,
-  "total_learnings_persisted": 22176,
-  "total_rules_promoted": 18527,
+  "last_updated": "2027-01-02T20:02:46.761Z",
+  "total_cycles_completed": 22179,
+  "total_learnings_persisted": 22179,
+  "total_rules_promoted": 18529,
   "history": [
-    {
-      "timestamp": "2027-01-01T20:51:24.627Z",
-      "repository": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-qwen4-35b-a3b-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T20:51:27.044Z",
-      "repository": "zeronsh/zeron",
-      "learningId": "learn-github-zeronsh-zeron",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T20:51:35.149Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T20:51:39.394Z",
       "repository": "infiniflow/infinity",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T19:47:47.815Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T20:02:31.677Z",
+      "repository": "Edge0/Audio8-ASR-Infinite",
+      "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T20:02:43.561Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T20:02:46.761Z",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "learningId": "learn-github-open-source-legal-opencontracts",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

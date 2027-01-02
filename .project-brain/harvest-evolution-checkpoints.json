@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T19:48:00.391Z",
+  "last_updated": "2027-01-02T20:02:55.724Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T17:32:23.804Z",
@@ -1713,7 +1713,7 @@
       "staged_for_review": 0
     },
     "hf-edge0-audio8-asr-infinite-learnings.md": {
-      "processed_at": "2026-12-26T07:52:58.281Z",
+      "processed_at": "2027-01-02T20:02:51.101Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1963,7 +1963,7 @@
       "staged_for_review": 1
     },
     "open-source-legal-opencontracts-learnings.md": {
-      "processed_at": "2027-01-01T07:26:34.116Z",
+      "processed_at": "2027-01-02T20:02:53.848Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2588,7 +2588,7 @@
       "staged_for_review": 0
     },
     "dosco-graphjin-learnings.md": {
-      "processed_at": "2026-12-31T04:03:29.049Z",
+      "processed_at": "2027-01-02T20:02:52.095Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5653,7 +5653,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15612,
+  "total_dossiers_evaluated": 15615,
   "total_canonical_promoted": 1353,
-  "total_staged_for_review": 11535
+  "total_staged_for_review": 11537
 }

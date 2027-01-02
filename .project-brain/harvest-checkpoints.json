@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T19:47:47.821Z",
+  "last_updated": "2027-01-02T20:02:46.765Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -52,14 +52,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-edge0-audio8-asr-infinite",
-      "content_hash": "17eec7d799a8c557d7daafadbfee189bfd49be920570fefb61bc853d0de5c2c2",
-      "verified_at": "2026-12-26T07:52:45.606Z",
+      "content_hash": "39c31074d5d24bfa8fc47eaba4d2530c2e05afbef34f1980b4d22ff9706a4c20",
+      "verified_at": "2027-01-02T20:02:31.680Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T07:52:45.606Z"
+      "last_updated": "2027-01-02T20:02:31.680Z"
     },
     "abenzerps/Qwen-Image-2.1-Uncensored-GGUF": {
       "repository": "abenzerps/Qwen-Image-2.1-Uncensored-GGUF",
@@ -201,14 +201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "e28b95f346196c8282a9ae069f6d61bf7ffd43ff2cf5bec14cdd9ef3379fb010",
-      "verified_at": "2027-01-01T07:26:22.631Z",
+      "content_hash": "97ad17167b5d9f320ce468e73a847a79612adcfbf111904a32c805bb305e4cb8",
+      "verified_at": "2027-01-02T20:02:46.764Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T07:26:22.631Z"
+      "last_updated": "2027-01-02T20:02:46.764Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -19777,14 +19777,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "9f3b8a69313482dbce62a2591ed30a1bf56f395dcbb282cc1cb74f7da79d087a",
-      "verified_at": "2026-12-31T21:30:46.356Z",
+      "content_hash": "8e5c6e0e5e351e7caa2400a2b7afe789c18a9a145ec5e3f54a09ee0f4e0a028b",
+      "verified_at": "2027-01-02T20:02:43.564Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T21:30:46.356Z"
+      "last_updated": "2027-01-02T20:02:43.564Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

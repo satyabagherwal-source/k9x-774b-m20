@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-YVRY",
-    "timestamp": "2026-12-31T15:29:15.358Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
-    "contentHash": "3e7b02439e48d2a64c11ae56497421775a31e404bc77243779e4a64ec546d4dd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-Z4DK",
-    "timestamp": "2026-12-31T15:29:26.504Z",
-    "repository": "Checkmarx/kics",
-    "learningId": "learn-github-checkmarx-kics",
-    "contentHash": "8c9acd66181bd53d81e119ee07bd8b8bef62ef3a96f59feefe3d27c94eb1e70b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-Z8MS",
-    "timestamp": "2026-12-31T15:29:32.020Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "bd5933e2af6a3a8d0528b37830b6eb841008ec08ec8cfc321e1d7d46174a8a8f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-LY9U",
     "timestamp": "2026-12-31T15:47:11.682Z",
     "repository": "yvgude/lean-ctx",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "7a57ff100acc72f9fe146d7ebd3b6a57b00944c2f6ef636626c4497df9cbf964",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-M0KV",
+    "timestamp": "2027-01-02T20:02:31.663Z",
+    "repository": "Edge0/Audio8-ASR-Infinite",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "39c31074d5d24bfa8fc47eaba4d2530c2e05afbef34f1980b4d22ff9706a4c20",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-M9QY",
+    "timestamp": "2027-01-02T20:02:43.546Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "8e5c6e0e5e351e7caa2400a2b7afe789c18a9a145ec5e3f54a09ee0f4e0a028b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-MC7V",
+    "timestamp": "2027-01-02T20:02:46.747Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "97ad17167b5d9f320ce468e73a847a79612adcfbf111904a32c805bb305e4cb8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

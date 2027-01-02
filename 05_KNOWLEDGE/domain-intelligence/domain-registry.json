@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T19:47:59.109Z",
+  "last_updated": "2027-01-02T20:02:55.062Z",
   "total_records": 5261,
   "domains": {
     "A": {
@@ -18868,8 +18868,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "1a7db3ab4f49e063bf10254f6a91632bca6c77102013a10c6618dd6e2c6e07d9",
-      "created_at": "2026-12-31T04:03:30.215Z"
+      "content_hash": "d2b7ea0895e5ad9ed98d7a751719c7d65dfb1c960356e9b7c63abcd407814f3e",
+      "created_at": "2027-01-02T20:02:53.099Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -31974,8 +31974,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-research-knowledge-intelligence-edge0-audio8-asr-in.md",
       "repository": "Edge0/Audio8-ASR-Infinite",
-      "content_hash": "2f9266d2df373ab8c1d31c53b1fded9292e594e2802980425cf476e851419638",
-      "created_at": "2026-12-26T07:52:46.009Z"
+      "content_hash": "2dc42a4294f9ec0e2e128c789f724e6e3daf305daeca545aa652f63acac53860",
+      "created_at": "2027-01-02T20:02:32.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva",
@@ -31983,8 +31983,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-learnings-research-knowledge-intelligence-hf-edge0-.md",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
-      "content_hash": "7f35136319a01ee74079349d794710202536f7fe4c15952c33a0f67eca343843",
-      "created_at": "2026-12-26T07:52:58.750Z"
+      "content_hash": "fb9e51cde4253b91b0a793fd0c8ba2bd0219e023b17a83980cd298276df9d350",
+      "created_at": "2027-01-02T20:02:51.627Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear",
@@ -39102,8 +39102,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "500f614c48343c4cc873817aba16cdbf121d9504fba035b05b9d997f03ba0bfc",
-      "created_at": "2026-12-27T20:35:38.580Z"
+      "content_hash": "31e2de1bb08d849ad2c3f1a4db7dc8e5e684a39c5ef98a4302fd1295b10ce8eb",
+      "created_at": "2027-01-02T20:02:47.592Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -39111,8 +39111,8 @@
       "title": "Search & Distribution Intelligence: open-source-legal-opencontracts-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-learnings-search-distribution-intelligence-open-.md",
       "repository": "open-source-legal-opencontracts-learnings",
-      "content_hash": "8a3104cbab71e3ff90f4f1d8ea3397ba2cf1fe21a9d30681f844e2ed5f5176f5",
-      "created_at": "2026-12-27T20:35:47.006Z"
+      "content_hash": "5b01001d2a6cd247271bd05f2dfb4549b4b31243823c7d52962e3a7bd7dc2027",
+      "created_at": "2027-01-02T20:02:55.062Z"
     },
     "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sentinel7-h3-core-invariants",
@@ -41963,10 +41963,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "d7101c85e99d9c0e1bb984b2c8d9e534ed8418101c19ab2062b75b5a67fb2d4a",
-      "created_at": "2026-12-31T21:30:47.176Z"
+      "content_hash": "d1167c0f69ff2b7efa92ab8f5e0c2a9686360dbbfcac99b32fa8f0f5a6882766",
+      "created_at": "2027-01-02T20:02:44.408Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
