@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-NE98",
-    "timestamp": "2026-12-31T10:40:23.276Z",
-    "repository": "Zyphra/ZONOS3-Mini",
-    "learningId": "learn-huggingface-zyphra-zonos3-mini",
-    "contentHash": "1b2dd99636803b05180b08c982943b04b29a3e87ccaebc55ca13a018e611ace8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-NHNG",
-    "timestamp": "2026-12-31T10:40:27.676Z",
-    "repository": "salvo-rs/salvo",
-    "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "443e506ec0fe6eca935191b37962fe4a311929cae9715f260c081adad27368f7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-NST8",
     "timestamp": "2026-12-31T10:40:42.140Z",
     "repository": "giancarloerra/SocratiCode",
@@ -7490,6 +7460,36 @@
     "repository": "ydb-platform/ydb",
     "learningId": "learn-github-ydb-platform-ydb",
     "contentHash": "eec7534794b90ad1302833b723249595d9d42bff468ea44937bb85918cc8d68b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-SSK9",
+    "timestamp": "2027-01-02T14:59:52.089Z",
+    "repository": "KingNish/Chotu-TTS-v0.3",
+    "learningId": "learn-huggingface-kingnish-chotu-tts-v0-3",
+    "contentHash": "394c7bf3dc9cdb510849f877d9b20e8647c848ebc0a7b374dca59f18acb4043f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-T6J6",
+    "timestamp": "2027-01-02T15:00:10.194Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "3029e059520d2fe084cbd445548363bd878afe7d22c39ea587d2eec0ddd87f79",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

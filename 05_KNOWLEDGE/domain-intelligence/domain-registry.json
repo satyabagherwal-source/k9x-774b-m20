@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T14:43:04.872Z",
+  "last_updated": "2027-01-02T15:00:20.660Z",
   "total_records": 5248,
   "domains": {
     "A": {
@@ -19011,8 +19011,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a3baa781a42afe27e7cccff124df3b60d8c0cd7de3115e0d3cdff12dbde85ad0",
-      "created_at": "2027-01-02T13:51:15.923Z"
+      "content_hash": "784498ba8ce608a3c81bec11d0b1d2d16f5214c1556c3e10235bd520cc71820d",
+      "created_at": "2027-01-02T15:00:11.029Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19071,8 +19071,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "a0d901f686f14cd955baa88b52214f914a024acbccfe3707892f9ad4c4ae26b4",
-      "created_at": "2027-01-02T13:51:23.721Z"
+      "content_hash": "5f81cb1f4039bbe8eb27199e71f132516dccbd4be86e60948086f97b2687ecda",
+      "created_at": "2027-01-02T15:00:17.970Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -84619,8 +84619,8 @@
       "title": "Research & Knowledge Intelligence: KingNish/Chotu-TTS-v0.3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kingnish-chotu-tts-v0-3-research-knowledge-intelligence-kingnish-chotu-tts-v0.md",
       "repository": "KingNish/Chotu-TTS-v0.3",
-      "content_hash": "83ed345a550d7d6d3abbdf87337685107b31bdd3bdbb4ee5ca02cf104b226674",
-      "created_at": "2026-12-22T22:57:02.217Z"
+      "content_hash": "c8cc194f9c80da163cbed4b00ce5ae6d76427977769f5ec09f947e38810745fd",
+      "created_at": "2027-01-02T14:59:52.523Z"
     },
     "DOM-D-F6A08263": {
       "record_id": "DOM-D-F6A08263",
@@ -84670,8 +84670,8 @@
       "title": "Research & Knowledge Intelligence: hf-kingnish-chotu-tts-v0.3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kingnish-chotu-tts-v0-3-learnings-research-knowledge-intelligence-hf-kingnish.md",
       "repository": "hf-kingnish-chotu-tts-v0.3-learnings",
-      "content_hash": "4ae9457a5b7fb04e0e6122d277f389cbbeeae5fd5d9d352fb1d3fff66f91cc2a",
-      "created_at": "2026-12-22T22:57:56.236Z"
+      "content_hash": "e0db9a5e3446dfa4f2aab211fb8876c16db0141566ef3a321ed1c239df2a085b",
+      "created_at": "2027-01-02T15:00:15.448Z"
     },
     "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-core-inv": {
       "record_id": "domain_intelligence-quality-verification-intelligence-software-mansion-react-native-screens-core-inv",
@@ -92290,8 +92290,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "3fe460c9fec621d58aa0957800843f0a08c4b8f62248005139b99102d388daa3",
-      "created_at": "2027-01-02T12:02:58.224Z"
+      "content_hash": "4c6b0faef299d24cb7071a2990bc1f8a62fe1f2c990bea6092a2f8630c377f31",
+      "created_at": "2027-01-02T15:00:20.660Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",

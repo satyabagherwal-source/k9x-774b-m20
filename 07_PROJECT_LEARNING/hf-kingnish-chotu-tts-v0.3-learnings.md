@@ -3,7 +3,7 @@
 > **Source Version**: `hf-kingnish-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T22:57:00.877Z  
+> **Timestamp**: 2027-01-02T14:59:51.125Z  
 > **Learning ID**: `learn-huggingface-kingnish-chotu-tts-v0-3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/KingNish/Chotu-TTS-v0.3](https://huggingface.co/KingNish/Chotu-TTS-v0.3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:57:00.733Z  
+> **Harvest Timestamp**: 2027-01-02T14:59:50.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2167 downloads | 322 likes
+- **Stars / Engagement**: 3845 downloads | 580 likes
 
 ---
 

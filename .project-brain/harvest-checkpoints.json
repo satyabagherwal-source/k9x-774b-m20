@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T14:42:56.009Z",
+  "last_updated": "2027-01-02T15:00:10.212Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
-      "verified_at": "2027-01-02T13:51:15.142Z",
+      "content_hash": "3029e059520d2fe084cbd445548363bd878afe7d22c39ea587d2eec0ddd87f79",
+      "verified_at": "2027-01-02T15:00:10.211Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T13:51:15.142Z"
+      "last_updated": "2027-01-02T15:00:10.211Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -23227,14 +23227,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-kingnish-chotu-tts-v0-3",
-      "content_hash": "2970f0a3ce34aa1bcc6dd1f7f75be35e26478a1895f250147a280325ca694a6d",
-      "verified_at": "2026-12-22T22:57:01.865Z",
+      "content_hash": "394c7bf3dc9cdb510849f877d9b20e8647c848ebc0a7b374dca59f18acb4043f",
+      "verified_at": "2027-01-02T14:59:52.104Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T22:57:01.865Z"
+      "last_updated": "2027-01-02T14:59:52.104Z"
     },
     "meta-models/Muse-Glimmer-1.5-30B-NVFP4": {
       "repository": "meta-models/Muse-Glimmer-1.5-30B-NVFP4",

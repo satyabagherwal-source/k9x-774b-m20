@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T14:42:59.961Z",
-    "lastVerified": "2027-01-02T14:42:59.961Z",
+    "lastChecked": "2027-01-02T15:00:14.745Z",
+    "lastVerified": "2027-01-02T15:00:14.745Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -342,12 +342,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T13:51:13.148Z",
-    "lastVerified": "2027-01-02T13:51:13.148Z",
+    "lastChecked": "2027-01-02T15:00:08.365Z",
+    "lastVerified": "2027-01-02T15:00:08.365Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
+    "contentHash": "3029e059520d2fe084cbd445548363bd878afe7d22c39ea587d2eec0ddd87f79",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -841,12 +841,12 @@
     "lastVerified": "2027-01-02T07:27:03.227Z"
   },
   "bee-san-ciphey": {
-    "name": "bee-san/Ciphey",
+    "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T05:25:19.062Z",
-    "lastVerified": "2027-01-02T05:25:19.062Z",
+    "lastChecked": "2027-01-02T14:59:58.309Z",
+    "lastVerified": "2027-01-02T14:59:58.309Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
@@ -855,7 +855,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "ce43ddc3"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2596,9 +2597,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2027-01-01T06:08:34.241Z",
+    "lastChecked": "2027-01-02T14:59:55.881Z",
     "revisionIdentifier": "b2615316",
-    "lastVerified": "2027-01-01T06:08:34.241Z"
+    "lastVerified": "2027-01-02T14:59:55.881Z"
   },
   "crate-crate": {
     "name": "crate",
@@ -6047,12 +6048,12 @@
     "lastVerified": "2027-01-02T13:51:05.919Z"
   },
   "u-root-u-root": {
-    "name": "u-root/u-root",
+    "name": "u-root",
     "officialUrl": "https://github.com/u-root/u-root",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-31T14:17:18.036Z",
-    "lastVerified": "2026-12-31T14:17:18.036Z",
+    "lastChecked": "2027-01-02T14:59:48.398Z",
+    "lastVerified": "2027-01-02T14:59:48.398Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-u-root-u-root",
@@ -6061,7 +6062,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e6b78b41"
   },
   "hf-facebookai-xlm-roberta-base": {
     "name": "FacebookAI/xlm-roberta-base",
@@ -6303,9 +6305,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2027-01-01T02:55:56.973Z",
+    "lastChecked": "2027-01-02T15:00:00.776Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2027-01-01T02:55:56.973Z"
+    "lastVerified": "2027-01-02T15:00:00.776Z"
   },
   "yvgude-lean-ctx": {
     "name": "yvgude/lean-ctx",
@@ -11259,9 +11261,9 @@
   "sdwebimage-sdwebimageswiftui": {
     "name": "SDWebImageSwiftUI",
     "officialUrl": "https://github.com/SDWebImage/SDWebImageSwiftUI",
-    "lastChecked": "2026-12-29T13:54:04.271Z",
+    "lastChecked": "2027-01-02T14:59:53.616Z",
     "revisionIdentifier": "d1f7b2b4",
-    "lastVerified": "2026-12-29T13:54:04.271Z"
+    "lastVerified": "2027-01-02T14:59:53.616Z"
   },
   "digitalbazaar-jsonld.js": {
     "name": "jsonld.js",
@@ -17842,6 +17844,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
     "contentHash": "bf5284e57a6f6300197960543ba8ecd0a9c90fb4b25df303d027ae9da791355c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-kingnish-chotu-tts-v0.3": {
+    "name": "KingNish/Chotu-TTS-v0.3",
+    "officialUrl": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T14:59:50.986Z",
+    "lastVerified": "2027-01-02T14:59:50.986Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-kingnish-chotu-tts-v0-3",
+    "contentHash": "394c7bf3dc9cdb510849f877d9b20e8647c848ebc0a7b374dca59f18acb4043f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

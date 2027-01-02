@@ -23659,3 +23659,5 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c02984bd` | Multi-dimensional audit evidence | 2027-01-02T14:25:57.538Z |
 | `learn-huggingface-ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2027-01-02T14:42:39.248Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `5a8a3023` | Multi-dimensional audit evidence | 2027-01-02T14:42:55.998Z |
+| `learn-huggingface-kingnish-chotu-tts-v0-3` | `https://huggingface.co/KingNish/Chotu-TTS-v0.3` | `hf-kingnis` | Multi-dimensional audit evidence | 2027-01-02T14:59:52.094Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `21eb4600` | Multi-dimensional audit evidence | 2027-01-02T15:00:10.202Z |

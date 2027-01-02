@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "48a50264",
+    "sourceVersion": "21eb4600",
     "license": "Apache-2.0",
-    "contentHash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
-    "lastHarvestedAt": "2027-01-02T13:51:15.132Z",
+    "contentHash": "3029e059520d2fe084cbd445548363bd878afe7d22c39ea587d2eec0ddd87f79",
+    "lastHarvestedAt": "2027-01-02T15:00:10.202Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -15345,8 +15345,8 @@
     "sourceUrl": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
     "sourceVersion": "hf-kingnish-chotu-tts-v0.3",
     "license": "Open-Source",
-    "contentHash": "2970f0a3ce34aa1bcc6dd1f7f75be35e26478a1895f250147a280325ca694a6d",
-    "lastHarvestedAt": "2026-12-22T22:57:01.856Z",
+    "contentHash": "394c7bf3dc9cdb510849f877d9b20e8647c848ebc0a7b374dca59f18acb4043f",
+    "lastHarvestedAt": "2027-01-02T14:59:52.094Z",
     "learningId": "learn-huggingface-kingnish-chotu-tts-v0-3"
   },
   "hf-meta-models-muse-glimmer-1.5-30b-nvfp4": {

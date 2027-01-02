@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T14:43:05.529Z",
+  "last_updated": "2027-01-02T15:00:21.020Z",
   "total_verified_learnings": 9479,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44292,
+  "total_items": 44294,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240859,8 +240859,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "48a50264",
-      "content_hash": "678382897980b3f9980bda7efc7e6fe8035006546544900a4621110db65970a6",
+      "source_version": "21eb4600",
+      "content_hash": "3029e059520d2fe084cbd445548363bd878afe7d22c39ea587d2eec0ddd87f79",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242323,6 +242323,11 @@
           "number": 17121,
           "title": "Add ARC dataset for puzzle 6e19193c",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17126,
+          "title": "Add Cinematic mode to the ARC website and restyle its two other modes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242330,7 +242335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-02T13:51:14.637Z",
+      "verified_at": "2027-01-02T15:00:09.631Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242384,10 +242389,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "48a50264",
-      "content_hash": "4ad5143e04d8245e4a68bc854fc83886b887a735c6f845873c60aba84261cb8e",
+      "source_version": "21eb4600",
+      "content_hash": "54f5a142986ca2c9da7360e09c4129343ddc4b66330689a20a7752b34e8aeafa",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T13:51:16.556Z"
+      "persisted_at": "2027-01-02T15:00:11.890Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244168,9 +244173,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "16888174e039a8128e999d2a83dfebec0affb3f784254c1b73052e37a9d44793",
+      "content_hash": "ca5c54b3124e1f62b48e95c78f711d452ca53a3988668fbf52b4697750a70698",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T13:51:24.358Z"
+      "persisted_at": "2027-01-02T15:00:18.699Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244765,10 +244770,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "48a50264",
-      "content_hash": "a3baa781a42afe27e7cccff124df3b60d8c0cd7de3115e0d3cdff12dbde85ad0",
+      "source_version": "21eb4600",
+      "content_hash": "784498ba8ce608a3c81bec11d0b1d2d16f5214c1556c3e10235bd520cc71820d",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T13:51:15.923Z"
+      "persisted_at": "2027-01-02T15:00:11.029Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244790,9 +244795,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0d901f686f14cd955baa88b52214f914a024acbccfe3707892f9ad4c4ae26b4",
+      "content_hash": "5f81cb1f4039bbe8eb27199e71f132516dccbd4be86e60948086f97b2687ecda",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T13:51:23.721Z"
+      "persisted_at": "2027-01-02T15:00:17.970Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -380172,10 +380177,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "48a50264",
-      "content_hash": "b187b19538521daf7950d53bb5554221f063ce6359e15eee197d79c8397c19fd",
+      "source_version": "21eb4600",
+      "content_hash": "5b065144ec182187686e2fbaca9fc16b38e0b695873f8f0bf9f5f55f0d19ccc8",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T13:51:16.267Z"
+      "persisted_at": "2027-01-02T15:00:11.512Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -551119,9 +551124,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1433770ac0c29af5b2f63794b80ab00ec7555f60f273894b28bb9a6d28fd85d",
+      "content_hash": "d6f7b6774bd94ca0fa4c74d3ad4db1e42d72ab6c353847b3509afcd6e5ce1d1e",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T13:51:24.053Z"
+      "persisted_at": "2027-01-02T15:00:18.352Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -551279,9 +551284,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-op-studio-learnings",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0e2c80f2697cb3261f365983b6a45f4485a464c0ea05c3c3ef98bcd2dbb79c4",
+      "content_hash": "adf60d28d9467805865290b9b67f67c09d0230331de30a198ae98579cca2def7",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T12:02:58.644Z"
+      "persisted_at": "2027-01-02T15:00:21.020Z"
     },
     "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups": {
       "item_id": "candidate_directive-transport-commons-do-not-match-object-prototype-members-in-router-lookups",
@@ -567506,7 +567511,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
       "source_version": "hf-kingnish-chotu-tts-v0.3",
-      "content_hash": "2970f0a3ce34aa1bcc6dd1f7f75be35e26478a1895f250147a280325ca694a6d",
+      "content_hash": "394c7bf3dc9cdb510849f877d9b20e8647c848ebc0a7b374dca59f18acb4043f",
       "dossier_path": "07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md",
       "promoted_rules": [],
@@ -567515,7 +567520,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T22:57:01.273Z",
+      "verified_at": "2027-01-02T14:59:51.594Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -567532,9 +567537,9 @@
       "title": "Research & Knowledge Intelligence: KingNish/Chotu-TTS-v0.3 Core Invariants",
       "repository": "KingNish/Chotu-TTS-v0.3",
       "source_version": "hf-kingnish-chotu-tts-v0.3",
-      "content_hash": "83ed345a550d7d6d3abbdf87337685107b31bdd3bdbb4ee5ca02cf104b226674",
+      "content_hash": "c8cc194f9c80da163cbed4b00ce5ae6d76427977769f5ec09f947e38810745fd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:57:02.217Z"
+      "persisted_at": "2027-01-02T14:59:52.523Z"
     },
     "rule-15521": {
       "learning_id": "rule-15521",
@@ -567596,9 +567601,9 @@
       "title": "Research & Knowledge Intelligence: hf-kingnish-chotu-tts-v0.3-learnings Core Invariants",
       "repository": "hf-kingnish-chotu-tts-v0.3-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ae9457a5b7fb04e0e6122d277f389cbbeeae5fd5d9d352fb1d3fff66f91cc2a",
+      "content_hash": "e0db9a5e3446dfa4f2aab211fb8876c16db0141566ef3a321ed1c239df2a085b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-22T22:57:56.236Z"
+      "persisted_at": "2027-01-02T15:00:15.448Z"
     },
     "rule-15523": {
       "learning_id": "rule-15523",
@@ -607577,13 +607582,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XKI6-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TE9P-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-openpencil-learnings",
+      "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "908c649381e64bea937a8c9e151d4cd38d878abed17f5818ddcf08277dc00f32",
+      "content_hash": "48377e2d849af59a8bdc4a6d6097eace5f767c600319611e4e5a0f971eeb08b3",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T14:07:35.694Z"
+      "persisted_at": "2027-01-02T15:00:20.222Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -607593,9 +607598,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "repository": "zseven-w-op-studio-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fe460c9fec621d58aa0957800843f0a08c4b8f62248005139b99102d388daa3",
+      "content_hash": "4c6b0faef299d24cb7071a2990bc1f8a62fe1f2c990bea6092a2f8630c377f31",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T12:02:58.224Z"
+      "persisted_at": "2027-01-02T15:00:20.660Z"
     },
     "rule-16621": {
       "learning_id": "rule-16621",
@@ -625870,6 +625875,32 @@
       "content_hash": "be9a4b8ca26e436308c0b618c81993ea9ba8ac9e323b84f8107051093c4e73bf",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T14:43:02.161Z"
+    },
+    "rule-17126": {
+      "learning_id": "rule-17126",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17126,
+      "title": "Add Cinematic mode to the ARC website and restyle its two other modes",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "21eb4600",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T15:00:09.631Z"
+    },
+    "candidate_directive-add-cinematic-mode-to-the-arc-website-and-restyle-its-two-other-modes": {
+      "item_id": "candidate_directive-add-cinematic-mode-to-the-arc-website-and-restyle-its-two-other-modes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TC7H-add-cinematic-mode-to-the-arc-website-and-restyle-its-two-other-modes.md",
+      "title": "Add Cinematic mode to the ARC website and restyle its two other modes",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5a919ff0d23cd84457a48e94d36f57c1383447a5a7038c78a0a737c5c4720d50",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T15:00:17.550Z"
     }
   },
   "ai-builder-brain": {

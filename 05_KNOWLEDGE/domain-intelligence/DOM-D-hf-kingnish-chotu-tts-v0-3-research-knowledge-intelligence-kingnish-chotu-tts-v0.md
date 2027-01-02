@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/KingNish/Chotu-TTS-v0.3",
   "source_version": "hf-kingnish-chotu-tts-v0.3",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T22:57:02.216Z",
+  "timestamp": "2027-01-02T14:59:52.522Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-kingnish-chotu-tts-v0-3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [KingNish/Chotu-TTS-v0.3](https://huggingface.co/KingNish/Chotu-TTS-v0.3) (Revision: `hf-kingnis`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T22:57:02.216Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T14:59:52.522Z`  
 > **Learning ID**: `learn-huggingface-kingnish-chotu-tts-v0-3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-kingnish-chotu-tts-v0.3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/KingNish/Chotu-TTS-v0.3](https://huggingface.co/KingNish/Chotu-TTS-v0.3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T22:57:00.733Z  
+> **Harvest Timestamp**: 2027-01-02T14:59:50.986Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 2167 downloads | 322 likes
+- **Stars / Engagement**: 3845 downloads | 580 likes
 
 ---
 
