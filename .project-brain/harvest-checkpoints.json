@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T11:44:00.765Z",
+  "last_updated": "2027-01-02T12:01:21.534Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -23002,14 +23002,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf",
-      "content_hash": "571da4b4716c52d719ac1cd5b0d5b5a492a0f896be887befb1bc55184d42396d",
-      "verified_at": "2026-12-20T11:14:40.140Z",
+      "content_hash": "ade94ff4ec7c7265819212f3e6f9064de59e6eb3ca24d024c2a3fefdef8d1e9e",
+      "verified_at": "2027-01-02T12:01:21.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-20T11:14:40.140Z"
+      "last_updated": "2027-01-02T12:01:21.533Z"
     },
     "kokonut-labs/kokonutui": {
       "repository": "kokonut-labs/kokonutui",
@@ -23557,14 +23557,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authelia-authelia",
-      "content_hash": "45e498f6380509555b1db17ff516ad08086ad0dd61e06a9f83f5d22847cd7ba6",
-      "verified_at": "2027-01-02T03:04:28.136Z",
+      "content_hash": "ba491dea45336d52d78850b44accaf6071ed5c71d8162c0c0900450f4602a09f",
+      "verified_at": "2027-01-02T12:00:31.946Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T03:04:28.136Z"
+      "last_updated": "2027-01-02T12:00:31.946Z"
     },
     "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF",

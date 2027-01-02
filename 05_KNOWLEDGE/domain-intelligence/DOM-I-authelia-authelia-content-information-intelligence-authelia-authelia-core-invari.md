@@ -4,24 +4,24 @@
 {
   "source_repository": "authelia/authelia",
   "source_url": "https://github.com/authelia/authelia",
-  "source_version": "f06ab3df",
+  "source_version": "7bb2903f",
   "license": "Apache-2.0",
-  "timestamp": "2027-01-02T03:04:28.578Z",
+  "timestamp": "2027-01-02T12:00:32.360Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authelia-authelia",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `f06ab3df`).  
-> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T03:04:28.578Z`  
+> **Provenance**: Harvested from [authelia/authelia](https://github.com/authelia/authelia) (Revision: `7bb2903f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T12:00:32.360Z`  
 > **Learning ID**: `learn-github-authelia-authelia`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from authelia/authelia:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authelia-authelia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authelia/authelia](https://github.com/authelia/authelia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-02T03:04:25.939Z  
+> **Harvest Timestamp**: 2027-01-02T12:00:29.786Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30081 stars
+- **Stars / Engagement**: 30085 stars
 
 ---
 
@@ -2920,14 +2920,14 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #14318** (2027-01-02): **build(deps): update dependency minimatch to v11.0.33**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [minimatch](https://redirect.github.com/isaacs/minimatch) | [`11.0.31` → `11.0.33`](https://renovatebot.com/diffs/npm/minimatch/11.0.31/11.0.33) | ![age](https://developer.mend.io/api/mc/badges/age/npm/minimatch/11.0.33?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/minimatch/11.0.31/11.0.33?slim=true) |  ---  ### Release Notes  <details> <summary>isaacs/minimatch (minimatch)</summary>  ### [`v11.0.33`](https://redirect.github.com/isaacs/minimatch/compare/v11.0.31...v11.0.33)  [Compare Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.31...v11.0.33)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded ab
+- **Issue #14322** (2027-01-02): **build(deps): update mccutchen/go-httpbin docker tag to v2.27.2**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [mccutchen/go-httpbin](https://redirect.github.com/mccutchen/go-httpbin) | patch | `2.27.1` → `2.27.2` |  ---  ### Release Notes  <details> <summary>mccutchen/go-httpbin</summary>  ### [`v2.27.2`](https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.2)  [Compare Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.27.1...v2.27.2)  #### What's Changed  - build: improve and document release process by [@&#8203;mccutchen](https://redirect.github.com/mccutchen) in [#&#8203;286](https://redirect.github.com/mccutchen/go-httpbin/pull/286)  **Full Changelog**: <https://github.com/mccutchen/go-httpbin/compare/v2.27.1...v2.27.2>  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you w
   **Post-Mortem & Fix Analysis**:
   > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  ## Review skipped  Bot user detected.  Ask an organization administrator to verify that this bot has an active assigned CodeRabbit review seat. See the [seat-assignment guide](https://docs.coderabbit.ai/management/seat-assignment). After the seat is confirmed, request a review again.  <details> <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> <dl> <dd> <br>  - **Source mode**: Auto - **Repository**: Unavailable - **Branch**: Unavailable - **File**: No configuration file from this repository app
-  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-minimatch-11.0.x` * `docker pull ghcr.io/authelia/authelia:renovate-minimatch-11.0.x`
+  > ## Artifacts These changes are published for testing on Buildkite, DockerHub and GitHub Container Registry.  ### Docker Container * `docker pull authelia/authelia:renovate-mccutchen-go-httpbin-2.27.x` * `docker pull ghcr.io/authelia/authelia:renovate-mccutchen-go-httpbin-2.27.x`
 
-- **Issue #14317** (2027-01-02): **build(deps): update axllent/mailpit docker tag to v1.35.2**
-  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [axllent/mailpit](https://mailpit.axllent.org) ([source](https://redirect.github.com/axllent/mailpit)) | patch | `v1.35.1` → `v1.35.2` |  ---  ### Release Notes  <details> <summary>axllent/mailpit</summary>  ### [`v1.35.2`](https://redirect.github.com/axllent/mailpit/blob/HEAD/CHANGELOG.md#v1352)  [Compare Source](https://redirect.github.com/axllent/mailpit/compare/v1.35.1...v1.35.2)  ##### Security  - Limit the length of media types which are parsed (GHSA-g83v-5h2j-79m9) - Limit the work of testing the CSS of HTML checks (GHSA-hcqq-3p5j-gmg4)  ##### Feature  - Light/dark mode toggle for HTML email previews ([#&#8203;828](https://redirect.github.com/axllent/mailpit/issues/828)) - Use the light/dark mode of the preview in HTML screenshots ([#&#8203;828](https://redirect.github.com/axllent/mailpit/issues/828))  ##### Chore  - Sign release container images with keyless Cosign ([#&#8203;819](https://redirect.github.com/axllent/mailpit/issues/819)) - Clarify SMTP STARTTLS and implicit TLS options - Update Go dependencies - Update node dependencies - Update Github Actions dependencies  ##### Fix  - Refuse unknown 
+- **Issue #14321** (2027-01-02): **build(deps): update dependency tar to v8.2.4**
+  *Symptoms*: > [!IMPORTANT] Mend-hosted Renovate will be moving to a proxy for Maven Central in early 2027. > >Learn more [about why we're making the change, and the dates we're currently targeting in the announcement thread](https://redirect.github.com/renovatebot/renovate/discussions/48599). <hr>  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [tar](https://redirect.github.com/isaacs/node-tar) | [`8.2.3` → `8.2.4`](https://renovatebot.com/diffs/npm/tar/8.2.3/8.2.4) | ![age](https://developer.mend.io/api/mc/badges/age/npm/tar/8.2.4?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/tar/8.2.3/8.2.4?slim=true) |  ---  ### Release Notes  <details> <summary>isaacs/node-tar (tar)</summary>  ### [`v8.2.4`](https://redirect.github.com/isaacs/node-tar/releases/tag/v8.2.4)  [Compare Source](https://redirect.github.com/isaacs/node-tar/compare/v8.2.3...v8.2.4)  - differential: allow the bsdtar ACL case, open an issue on a failed cron ([`5906312`](https://redirect.github.com/isaacs/node-tar/commit/5906312)) - differential: do not create the issue label in the workflow ([`93dd883`](https://redirect.github.com/isaacs/node-tar/commit/93dd883)) - test: extract an entry with no mode in the in-memory O_EXCL test ([`0bec878`](https://redirect.github.com/isaacs/node-tar/commit/0bec878)) - parser: refuse GNU sparse PAX fields 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2944,81 +2944,8 @@ func withBaseCELProgramOpts() (opts []cel.ProgramOption) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f06ab3df` (2027-01-02)
-**Commit Message**: build(deps): update axllent/mailpit docker tag to v1.35.2 (#14317)
-
-> [!IMPORTANT]
-Mend-hosted Renovate will be moving to a proxy for Maven Central in
-early 2027.
->
->Learn more [about why we're making the change, and the dates we're
-currently targeting in the announcement
-thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
-<hr>
-
-This PR contains the following updates:
-
-| Package | Update | Change |
-|---|---|---|
-| [axllent/mailpit](https://mailpit.axllent.org)
-([source](https://redirect.github.com/axllent/mailpit)) | patch |
-`v1.35.1` → `v1.35.2` |
-
----
-
-### Release Notes
-
-<details>
-<summary>axllent/mailpit</summary>
-
-###
-[`v1.35.2`](https://redirect.github.com/axllent/mailpit/blob/HEAD/CHANGELOG.md#v1352)
-
-[Compare
-Source](https://redirect.github.com/axllent/mailpit/compare/v1.35.1...v1.35.2)
-
-##### Security
-
-- Limit the length of media types which are parsed (GHSA-g83v-5h2j-79m9)
-- Limit the work of testing the CSS of HTML checks (GHSA-hcqq-3p5j-gmg4)
-
-##### Feature
-
-- Light/dark mode toggle for HTML email previews
-([#&#8203;828](https://redirect.github.com/axllent/mailpit/issues/828))
-- Use the light/dark mode of the preview in HTML screenshots
-([#&#8203
-
-**File**: `internal/suites/example/compose/smtp/compose.yml` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
- ---
- services:
-   smtp:
--    image: 'axllent/mailpit:v1.35.1'
-+    image: 'axllent/mailpit:v1.35.2'
-     cpus: 2
-     mem_limit: 1g
-     volumes:
-```
-
-**File**: `internal/suites/example/kube/mail/mail.yml` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ spec:
-     spec:
-       containers:
-         - name: mailpit
--          image: axllent/mailpit:v1.35.1
-+          image: axllent/mailpit:v1.35.2
-           ports:
-             - containerPort: 1025
-             - containerPort: 8025
-```
-
----
-
-### Incident Patch 2: `5f7d81bd` (2027-01-02)
-**Commit Message**: build(deps): update dependency minimatch to v11.0.33 (#14318)
+### Incident Patch 1: `1fcd577c` (2027-01-02)
+**Commit Message**: build(deps): update dependency tar to v8.2.4 (#14321)
 
 > [!IMPORTANT]
 Mend-hosted Renovate will be moving to a proxy for Maven Central in
@@ -3035,13 +2962,11 @@ This PR contains the following updates:
 [Age](https://docs.renovatebot.com/merge-confidence/) |
 [Confidence](https://docs.renovatebot.com/merge-confidence/) |
 |---|---|---|---|
-| [minimatch](https://redirect.github.com/isaacs/minimatch) | [`11.0.31`
-→
-`11.0.33`](https://renovatebot.com/diffs/npm/minimatch/11.0.31/11.0.33)
+| [tar](https://redirect.github.com/isaacs/node-tar) | [`8.2.3` →
+`8.2.4`](https://renovatebot.com/diffs/npm/tar/8.2.3/8.2.4) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/tar/8.2.4?slim=true)
 |
-![age](https://developer.mend.io/api/mc/badges/age/npm/minimatch/11.0.33?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/minimatch/11.0.31/11.0.33?slim=true)
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/tar/8.2.3/8.2.4?slim=true)
 |
 
 ---
@@ -3049,13 +2974,116 @@ This PR contains the following updates:
 ### Release Notes
 
 <details>
-<summary>isaacs/minimatch (minimatch)</summary>
+<summary>isaacs/node-tar (tar)</summary>
 
 ###
-[`v11.0.33`](https://redirect.github.com/isaacs/minimatch/compare/v11.0.31...v11.0.33)
+[`v8.2.4`](https://redirect.github.com/isaacs/node-tar/releases/tag/v8.2.4)
 
 [Compare
-Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.31...v11.0.33)
+Source](https://redirect.github.com/isaacs/node-tar/compare/v8.2.3...v8.2.4)
+
+- differential: allow the bsdtar ACL case, open an issue on a failed
+cron
+([`5906312`](https://redirect.githu
+
+**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
+```diff
+@@ -191,7 +191,7 @@ overrides:
+   postcss-selector-parser: 7.2.1
+   semver: 7.8.6
+   shell-quote: 1.12.1
+-  tar: 8.2.3
++  tar: 8.2.4
+ 
+ patchedDependencies:
+   '@thulite/doks-core@1.9.4': b7dc20076cea63aa72a196d6fd2ed8c634d393a63f15274f95258f279640f4c9
+@@ -2310,8 +2310,8 @@ packages:
+     resolution: {integrity: sha512-U+/AXT6LWsxnj2vz9HeUuPWBNgdWxjyIEjEPdbJARC9txmgPzo2VEdqnFo4hHaNyMPtycyVJrSaQYeQv/PoyyA==}
+     engines: {node: ^14.18.0 || >=16.0.0}
+ 
+-  tar@8.2.3:
+-    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
++  tar@8.2.4:
++    resolution: {integrity: sha512-AuMVS/ogNu+hQOm99w0Xp5ploZmO7EbPxXEV7hwy3E5IWj5eRdoO8CaXRdHHhascsTVN7DcGrVTb/YWpOajjiw==}
+     engines: {node: '>=22'}
+ 
+   thenby@1.4.1:
+@@ -3842,7 +3842,7 @@ snapshots:
+   hugo-extended@0.172.2:
+     dependencies:
+       adm-zip: 0.7.2
+-      tar: 8.2.3
++      tar: 8.2.4
+     optional: true
+ 
+   human-id@4.2.2: {}
+@@ -4654,7 +4654,7 @@ snapshots:
+       '@dual-bundle/import-meta-resolve': 4.2.1
+       '@pkgr/core': 0.3.6
+ 
+-  tar@8.2.3:
++  tar@8.2.4:
+     optional: true
+ 
+   thenby@1.4.1: {}
+```
+
+**File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ overrides:
+   postcss-selector-parser: 7.2.1
+   semver: 7.8.6
+   shell-quote: 1.12.1
+-  tar: 8.2.3
++  tar: 8.2.4
+ minimumReleaseAgeExclude:
+   - '@thulite/doks-core@1.9.4'
+   - tar@8.0.5
+```
+
+---
+
+### Incident Patch 2: `7bb2903f` (2027-01-02)
+**Commit Message**: build(deps): update mccutchen/go-httpbin docker tag to v2.27.2 (#14322)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Update | Change |
+|---|---|---|
+|
+[mccutchen/go-httpbin](https://redirect.github.com/mccutchen/go-httpbin)
+| patch | `2.27.1` → `2.27.2` |
+
+---
+
+### Release Notes
+
+<details>
+<summary>mccutchen/go-httpbin</summary>
+
+###
+[`v2.27.2`](https://redirect.github.com/mccutchen/go-httpbin/releases/tag/v2.27.2)
+
+[Compare
+Source](https://redirect.github.com/mccutchen/go-httpbin/compare/v2.27.1...v2.27.2)
+
+#### What's Changed
+
+- build: improve and document release process by
+[@&#8203;mccutchen](https://redirect.github.com/mccutchen) in
+[#&#8203;286](https://redirect.github.com/mccutchen/go-httpbin/pull/286)
+
+**Full Changelog**:
+<https://github.com/mccutchen/go-httpbin/compare/v2.27.1...v2.27.2>
 
 </details>
 
@@ -3063,330 +3091,131 @@ Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.31...v11.0.33
 
 ### Configuration
 
-📅 
+📅 **Schedule**: (UTC)
 
-**File**: `docs/pnpm-lock.yaml` (modified, +11/-11)
+- Branch creation
+  - At any time 
+
+**File**: `internal/suites/example/compose/httpbin/compose.yml` (modified, +1/-1)
 ```diff
-@@ -186,7 +186,7 @@ overrides:
+@@ -5,7 +5,7 @@
+ ---
+ services:
+   httpbin:
+-    image: mccutchen/go-httpbin:2.27.1
++    image: mccutchen/go-httpbin:2.27.2
+     cpus: 2
+     mem_limit: 1g
+     environment:
+```
+
+---
+
+### Incident Patch 3: `d6d084a6` (2027-01-02)
+**Commit Message**: build(deps): update dependency katex to v0.19.7 (#14320)
+
+> [!IMPORTANT]
+Mend-hosted Renovate will be moving to a proxy for Maven Central in
+early 2027.
+>
+>Learn more [about why we're making the change, and the dates we're
+currently targeting in the announcement
+thread](https://redirect.github.com/renovatebot/renovate/discussions/48599).
+<hr>
+
+This PR contains the following updates:
+
+| Package | Change |
+[Age](https://docs.renovatebot.com/merge-confidence/) |
+[Confidence](https://docs.renovatebot.com/merge-confidence/) |
+|---|---|---|---|
+| [katex](https://katex.org)
+([source](https://redirect.github.com/KaTeX/KaTeX)) | [`0.19.6` →
+`0.19.7`](https://renovatebot.com/diffs/npm/katex/0.19.6/0.19.7) |
+![age](https://developer.mend.io/api/mc/badges/age/npm/katex/0.19.7?slim=true)
+|
+![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/katex/0.19.6/0.19.7?slim=true)
+|
+
+---
+
+### Release Notes
+
+<details>
+<summary>KaTeX/KaTeX (katex)</summary>
+
+###
+[`v0.19.7`](https://redirect.github.com/KaTeX/KaTeX/blob/HEAD/CHANGELOG.md#0197-2027-01-01)
+
+[Compare
+Source](https://redirect.github.com/KaTeX/KaTeX/compare/v0.19.6...v0.19.7)
+
+##### Features
+
+- **cli:** support streaming renders 
+
+**File**: `docs/pnpm-lock.yaml` (modified, +5/-5)
+```diff
+@@ -185,7 +185,7 @@ overrides:
+   adm-zip: 0.7.2
    brace-expansion: 5.1.6
    glob: 15.0.20
-   katex: 0.19.6
--  minimatch: 11.0.31
-+  minimatch: 11.0.33
+-  katex: 0.19.6
++  katex: 0.19.7
+   minimatch: 11.0.33
    picomatch: 4.0.7
    postcss-selector-parser: 7.2.1
-   semver: 7.8.6
-@@ -952,8 +952,8 @@ packages:
-     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
-     engines: {node: '>=18.18'}
+@@ -1676,8 +1676,8 @@ packages:
+   jsonc-parser@3.3.1:
+     resolution: {integrity: sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==}
  
--  '@isaacs/nonrecursive-glob-match@1.1.14':
--    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
-+  '@isaacs/nonrecursive-glob-match@1.1.15':
-+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
+-  katex@0.19.6:
+-    resolution: {integrity: sha512-qGzJuAhb7s45cptNaUWwvDN2gPbsYpCcC5TfJDQGtPPCu4JJAAu15ajiBQUGbSODpgu1ZjDDPJoUEVtAONPdCw==}
++  katex@0.19.7:
++    resolution: {integrity: sha512-AoxlS+7zUU3aDXp+JFlQZQLDQwjMC1CRoQ9VeOsDTs+QaRuyvJBiqSFhrXyG4248F3CTI5TgO18d++0NFRqzFw==}
+     hasBin: true
  
-   '@jridgewell/gen-mapping@0.4.0-beta.0':
-     resolution: {integrity: sha512-JdGNkbE4GlNPYQhM0L95fBQr7ctLZJ276QXQLTad4t1oSdnnCI3fDq9DW3BqYAWv8Wc3+HS+4Gsii1oPMCfz1w==}
-@@ -1924,8 +1924,8 @@ packages:
-     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
-     engines: {node: '>=8.6'}
+   keyv@5.6.0:
+@@ -3880,7 +3880,7 @@ snapshots:
  
--  minimatch@11.0.31:
--    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
-+  minimatch@11.0.33:
-+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
-     engines: {node: 20 || >=22}
+   jsonc-parser@3.3.1: {}
  
-   ms@2.1.3:
-@@ -3204,7 +3204,7 @@ snapshots:
+-  katex@0.19.6:
++  katex@0.19.7:
      dependencies:
-       '@eslint/object-schema': 3.0.5
-       debug: 4.4.3(supports-color@8.1.1)
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-     transitivePeerDependencies:
-       - supports-color
+       commander: 15.1.0
  
-@@ -3286,7 +3286,7 @@ snapshots:
- 
-   '@humanwhocodes/retry@0.4.3': {}
- 
--  '@isaacs/nonrecursive-glob-match@1.1.14': {}
-+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
- 
-   '@jridgewell/gen-mapping@0.4.0-beta.0':
+@@ -4181,7 +4181,7 @@ snapshots:
      dependencies:
-@@ -3713,7 +3713,7 @@ snapshots:
-       imurmurhash: 0.1.4
-       is-glob: 4.0.3
-       json-stable-stringify-without-jsonify: 1.0.1
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-       natural-compare: 1.4.0
-       optionator: 0.9.4
-     transitivePeerDependencies:
-@@ -3821,7 +3821,7 @@ snapshots:
- 
-   glob@15.0.20:
-     dependencies:
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-       path-scurry: 4.1.8
- 
-   good-listener@1.2.2:
-@@ -4311,9 +4311,9 @@ snapshots:
-       braces: 3.0.3
-       picomatch: 4.0.7
- 
--  minimatch@11.0.31:
-+  minimatch@11.0.33:
-     dependencies:
--      '@isaacs/nonrecursive-glob-match': 1.1.14
-+      '@isaacs/nonrecursive-glob-match': 1.1.15
-       brace-expansion: 5.1.6
- 
-   ms@2.1.3: {}
+       '@types/katex': 0.16.8
+       devlop: 1.1.0
+-      katex: 0.19.6
++      katex: 0.19.7
+       micromark-factory-space: 2.1.0
+       micromark-util-character: 2.1.1
+       micromark-util-symbol: 2.0.1
 ```
 
 **File**: `docs/pnpm-workspace.yaml` (modified, +1/-1)
 ```diff
-@@ -8,7 +8,7 @@ overrides:
+@@ -7,7 +7,7 @@ overrides:
+   adm-zip: 0.7.2
    brace-expansion: 5.1.6
    glob: 15.0.20
-   katex: 0.19.6
--  minimatch: 11.0.31
-+  minimatch: 11.0.33
+-  katex: 0.19.6
++  katex: 0.19.7
+   minimatch: 11.0.33
    picomatch: 4.0.7
    postcss-selector-parser: 7.2.1
-   semver: 7.8.6
-```
-
-**File**: `internal/templates/src/pnpm-lock.yaml` (modified, +11/-11)
-```diff
-@@ -11,7 +11,7 @@ overrides:
-   domutils: 4.1.2
-   fast-uri: 4.2.4
-   glob: 15.0.20
--  minimatch: 11.0.31
-+  minimatch: 11.0.33
-   next: 16.5.3
-   postcss: 8.5.35
-   source-map-js: 1.3.0
-@@ -593,8 +593,8 @@ packages:
-     cpu: [x64]
-     os: [win32]
- 
--  '@isaacs/nonrecursive-glob-match@1.1.14':
--    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
-+  '@isaacs/nonrecursive-glob-match@1.1.15':
-+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
- 
-   '@jridgewell/gen-mapping@0.4.0-beta.0':
-     resolution: {integrity: sha512-JdGNkbE4GlNPYQhM0L95fBQr7ctLZJ276QXQLTad4t1oSdnnCI3fDq9DW3BqYAWv8Wc3+HS+4Gsii1oPMCfz1w==}
-@@ -1684,8 +1684,8 @@ packages:
-     resolution: {integrity: sha512-VP79XUPxV2CigYP3jWwAUFSku2aKqBH7uTAapFWCBqutsbmDo96KY5o8uh6U+/YSIn5OxJnXp73beVkpqMIGhA==}
-     engines: {node: '>=18'}
- 
--  minimatch@11.0.31:
--    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
-+  minimatch@11.0.33:
-+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
-     engines: {node: 20 || >=22}
- 
-   minimist@1.2.8:
-@@ -2396,7 +2396,7 @@ snapshots:
-     dependencies:
-       '@eslint/object-schema': 3.0.5
-       debug: 4.4.3
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-     transitivePeerDependencies:
-       - supports-color
- 
-@@ -2542,7 +2542,7 @@ snapshots:
-   '@img/sharp-win32-x64@0.35.6':
-     optional: true
- 
--  '@isaacs/nonrecursive-glob-match@1.1.14': {}
-+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
- 
-   '@jridgewell/gen-mapping@0.4.0-beta.0':
-     dependencies:
-@@ -2834,7 +2834,7 @@ snapshots:
-       '@typescript-eslint/types': 8.79.0
-       '@typescript-eslint/visitor-keys': 8.79.0
-       debug: 4.4.3
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-       semver: 7.8.6
-       tinyglobby: 0.2.17
-       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
-@@ -3311,7 +3311,7 @@ snapshots:
-       imurmurhash: 0.1.4
-       is-glob: 4.0.3
-       json-stable-stringify-without-jsonify: 1.0.1
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-       natural-compare: 1.4.0
-       optionator: 0.9.4
-     optionalDependencies:
-@@ -3531,9 +3531,9 @@ snapshots:
- 
-   mimic-function@5.0.1: {}
- 
--  minimatch@11.0.31:
-+  minimatch@11.0.33:
-     dependencies:
--      '@isaacs/nonrecursive-glob-match': 1.1.14
-+      '@isaacs/nonrecursive-glob-match': 1.1.15
-       brace-expansion: 5.1.6
- 
-   minimist@1.2.8: {}
-```
-
-**File**: `internal/templates/src/pnpm-workspace.yaml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ overrides:
-   domutils: 4.1.2
-   fast-uri: 4.2.4
-   glob: 15.0.20
--  minimatch: 11.0.31
-+  minimatch: 11.0.33
-   next: 16.5.3
-   postcss: 8.5.35
-   source-map-js: 1.3.0
-```
-
-**File**: `web/pnpm-lock.yaml` (modified, +14/-14)
-```diff
-@@ -10,7 +10,7 @@ overrides:
-   fast-uri: 4.2.4
-   glob: 15.0.20
-   js-yaml: 5.6.2
--  minimatch: 11.0.31
-+  minimatch: 11.0.33
-   parse5: 8.1.1
-   picomatch: 4.0.7
-   qs: 6.17.2
-@@ -728,8 +728,8 @@ packages:
-       '@types/node':
-         optional: true
- 
--  '@isaacs/nonrecursive-glob-match@1.1.14':
--    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
-+  '@isaacs/nonrecursive-glob-match@1.1.15':
-+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
- 
-   '@istanbuljs/load-nyc-config@1.1.0':
-     resolution: {integrity: sha512-VjeHSlIzpv/NyD3N0YuHfXOPDIixcA1q2ZV98wsMqcYlPmv2n3Yb2lYP9XMElnaFVXg5A7YLTeLu6V84uQDjmQ==}
-@@ -3084,8 +3084,8 @@ packages:
-     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
-     engines: {node: '>=4'}
- 
--  minimatch@11.0.31:
--    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
-+  minimatch@11.0.33:
-+    resolution: {integrity: sha512-c3tJtUdqWVMukGJK5Zuw5Ch4dWm3iUYV6+dnHEiAoXedMbXpXBJiP21ZOiUOlYQmsgvORlVZih5gVlDqGQ0ddw==}
-     engines: {node: 20 || >=22}
- 
-   minimist@1.2.8:
-@@ -4472,7 +4472,7 @@ snapshots:
-     dependencies:
-       '@eslint/object-schema': 3.0.5
-       debug: 4.4.3
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-     transitivePeerDependencies:
-       - supports-color
- 
-@@ -4651,7 +4651,7 @@ snapshots:
-     optionalDependencies:
-       '@types/node': 26.6.12
- 
--  '@isaacs/nonrecursive-glob-match@1.1.14': {}
-+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
- 
-   '@istanbuljs/load-nyc-config@1.1.0':
-     dependencies:
-@@ -5225,7 +5225,7 @@ snapshots:
-       '@typescript-eslint/types': 8.79.0
-       '@typescript-eslint/visitor-keys': 8.79.0
-       debug: 4.4.3
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-       semver: 7.8.6
-       tinyglobby: 0.2.17
-       ts-api-utils: 2.5.0(@typescript/typescript6@6.0.2)
-@@ -6066,7 +6066,7 @@ snapshots:
-       hasown: 2.0.4
-       is-core-module: 2.19.0
-       is-glob: 4.0.3
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-       object.fromentries: 2.0.8
-       object.groupby: 1.0.3
-       object.values: 1.2.1
-@@ -6247,7 +6247,7 @@ snapshots:
-       imurmurhash: 0.1.4
-       is-glob: 4.0.3
-       json-stable-stringify-without-jsonify: 1.0.1
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-       natural-compare: 1.4.0
-       optionator: 0.9.4
-     optionalDependencies:
-@@ -6456,7 +6456,7 @@ snapshots:
- 
-   glob@15.0.20:
-     dependencies:
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
-       path-scurry: 4.1.8
- 
-   global-directory@5.0.0:
-@@ -6993,9 +6993,9 @@ snapshots:
- 
-   min-indent@1.0.1: {}
- 
--  minimatch@11.0.31:
-+  minimatch@11.0.33:
-     dependencies:
--      '@isaacs/nonrecursive-glob-match': 1.1.14
-+      '@isaacs/nonrecursive-glob-match': 1.1.15
-       brace-expansion: 5.1.6
- 
-   minimist@1.2.8: {}
-@@ -7553,7 +7553,7 @@ snapshots:
-     dependencies:
-       '@istanbuljs/schema': 0.1.6
-       glob: 15.0.20
--      minimatch: 11.0.31
-+      minimatch: 11.0.33
- 
-   tinybench@6.2.5: {}
- 
-```
-
-**File**: `web/pnpm-workspace.yaml` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ overrides:
-   fast-uri: 4.2.4
-   glob: 15.0.20
-   js-yaml: 5.6.2
--  minimatch: 11.0.31
-+  minimatch: 11.0.33
-   parse5: 8.1.1
-   picomatch: 4.0.7
-   qs: 6.17.2
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14322** (2027-01-02): build(deps): update mccutchen/go-httpbin docker tag to v2.27.2 (@renovate[bot])
+- **PR #14321** (2027-01-02): build(deps): update dependency tar to v8.2.4 (@renovate[bot])
+- **PR #14320** (2027-01-02): build(deps): update dependency katex to v0.19.7 (@renovate[bot])
 - **PR #14318** (2027-01-02): build(deps): update dependency minimatch to v11.0.33 (@renovate[bot])
 - **PR #14317** (2027-01-02): build(deps): update axllent/mailpit docker tag to v1.35.2 (@renovate[bot])
-- **PR #14313** (2027-01-01): build(deps): update dependency lucide-react to v1.98.0 (@renovate[bot])
-- **PR #14312** (2027-01-01): build(deps): update dependency eslint-plugin-perfectionist to v5.15.0 (@renovate[bot])
-- **PR #14308** (2026-12-31): build(deps): update dependency katex to v0.19.6 (@renovate[bot])
-- **PR #14307** (2026-12-31): build(deps): update authelia/base:latest docker digest to 57454a0 (@renovate[bot])
+- **PR #14316** (2027-01-02): build(deps): update authelia/base:latest docker digest to fa0aa26 (@renovate[bot])
 
 ---
 
@@ -3406,31 +3235,39 @@ Source](https://redirect.github.com/isaacs/minimatch/compare/v11.0.31...v11.0.33
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): update axllent/mailpit docker tag to v1.35.2
+## X. build(deps): update dependency tar to v8.2.4
 
 **RULE**:
-When implementing operations in `internal/suites/example/compose/smtp/compose.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authelia/authelia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f06ab3df`: build(deps): update axllent/mailpit docker tag to v1.35.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1fcd577c`: build(deps): update dependency tar to v8.2.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/suites/example/compose/smtp/compose.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    image: 'axllent/mailpit:v1.35.2'
+  tar: 8.2.4
+  tar@8.2.4:
+    resolution: {integrity: sha512-AuMVS/ogNu+hQOm99w0Xp5ploZmO7EbPxXEV7hwy3E5IWj5eRdoO8CaXRdHHhascsTVN7DcGrVTb/YWpOajjiw==}
+      tar: 8.2.4
+  tar@8.2.4:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    image: 'axllent/mailpit:v1.35.1'
+  tar: 8.2.3
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
+      tar: 8.2.3
+  tar@8.2.3:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f06ab3df` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1fcd577c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

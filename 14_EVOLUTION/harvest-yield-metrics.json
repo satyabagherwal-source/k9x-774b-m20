@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T11:44:00.760Z",
-  "total_cycles_completed": 22114,
-  "total_learnings_persisted": 22114,
-  "total_rules_promoted": 18486,
+  "last_updated": "2027-01-02T12:01:21.530Z",
+  "total_cycles_completed": 22116,
+  "total_learnings_persisted": 22116,
+  "total_rules_promoted": 18489,
   "history": [
-    {
-      "timestamp": "2027-01-01T14:49:16.362Z",
-      "repository": "typicode/kachi",
-      "learningId": "learn-github-typicode-kachi",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T14:49:34.062Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T15:06:20.506Z",
       "repository": "alesha-pro/Looped-Qwen3.8-Flash-Next",
@@ -1403,6 +1389,20 @@
       "repository": "ego-ai/convo-behavior-v0",
       "learningId": "learn-huggingface-ego-ai-convo-behavior-v0",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T12:00:31.943Z",
+      "repository": "authelia/authelia",
+      "learningId": "learn-github-authelia-authelia",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T12:01:21.530Z",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T11:44:49.360Z",
-  "total_records": 5241,
+  "last_updated": "2027-01-02T12:02:58.224Z",
+  "total_records": 5245,
   "domains": {
     "A": {
       "total": 70,
@@ -2851,7 +2851,7 @@
       ]
     },
     "H": {
-      "total": 1451,
+      "total": 1453,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4303,11 +4303,13 @@
         "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin",
         "DOM-H-86657E1A",
         "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-learnings-core-inva"
+        "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-learnings-core-inva",
+        "domain_intelligence-technical-construction-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-i",
+        "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-lea"
       ]
     },
     "I": {
-      "total": 310,
+      "total": 311,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -4618,11 +4620,12 @@
         "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-core-invariants",
         "domain_intelligence-content-information-intelligence-hasaneyldrm-exercises-dataset-learnings-core-in",
         "domain_intelligence-content-information-intelligence-falkordb-falkordb-core-invariants",
-        "domain_intelligence-content-information-intelligence-falkordb-falkordb-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-falkordb-falkordb-learnings-core-invariants",
+        "DOM-I-9FDDA99D"
       ]
     },
     "J": {
-      "total": 121,
+      "total": 122,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -4744,7 +4747,8 @@
         "domain_intelligence-search-distribution-intelligence-valeriansaliou-sonic-core-invariants",
         "domain_intelligence-search-distribution-intelligence-valeriansaliou-sonic-learnings-core-invariants",
         "DOM-J-CEA17B01",
-        "DOM-J-71C20BE3"
+        "DOM-J-71C20BE3",
+        "DOM-J-712F6B3A"
       ]
     },
     "K": {
@@ -89385,8 +89389,8 @@
       "title": "Content & Information Intelligence: authelia/authelia Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-content-information-intelligence-authelia-authelia-core-invari.md",
       "repository": "authelia/authelia",
-      "content_hash": "5e277f11f130c560695429dd5502ae77ca951eda8051618c6f0f9ffbb7b62e25",
-      "created_at": "2027-01-02T03:04:28.984Z"
+      "content_hash": "84288f2c1ca4df0e2e08ff2809a60e55adf895fc54ac5720b4a8ec6d68f93429",
+      "created_at": "2027-01-02T12:00:32.751Z"
     },
     "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-authelia-authelia-learnings-core-invariants",
@@ -89394,8 +89398,8 @@
       "title": "Content & Information Intelligence: authelia-authelia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-authelia-authelia-learnings-content-information-intelligence-authelia-authelia-l.md",
       "repository": "authelia-authelia-learnings",
-      "content_hash": "123308db8230b3625053be57c1f8deedf4ab4f60340d57cf07b9e93d88c1aaa9",
-      "created_at": "2027-01-02T03:05:15.199Z"
+      "content_hash": "6796a18a1a5072eea730659aa93dd519d23fdaf06a6e02cfa037e2af1f0fab58",
+      "created_at": "2027-01-02T12:02:55.339Z"
     },
     "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -92283,8 +92287,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-op-studio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-op-studio-learnings-quality-verification-intelligence-zseven-w-op-studi.md",
       "repository": "zseven-w-op-studio-learnings",
-      "content_hash": "409ef6b2e97be9d07a29516a3080d8ff2d482fd3f9f95492ee0d86adedeab687",
-      "created_at": "2027-01-02T09:52:37.383Z"
+      "content_hash": "3fe460c9fec621d58aa0957800843f0a08c4b8f62248005139b99102d388daa3",
+      "created_at": "2027-01-02T12:02:58.224Z"
     },
     "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-lapce-lapce-core-invariants",
@@ -95842,6 +95846,92 @@
       "repository": "hf-ego-ai-convo-behavior-v0-learnings",
       "content_hash": "7913b348e6065a85841e1253c5bc2b5c8186169667096e8185334e28f2a23e6f",
       "created_at": "2027-01-02T11:44:43.219Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: meta-models/Muse-Glimmer-1.5-30B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-models-muse-glimmer-1-5-30b-gguf-technical-construction-intelligence-met.md",
+      "repository": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "content_hash": "06b7364ed51b1fc894793ee43b54418349e914f6c1decbff7fd7bdef41b28aed",
+      "created_at": "2027-01-02T12:01:22.282Z"
+    },
+    "DOM-I-9FDDA99D": {
+      "record_id": "DOM-I-9FDDA99D",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "RoPE Contamination on Global Context Attention Layers (BUG-MUSE-01)",
+      "content": "Architectural layer-heterogeneity must be encoded explicitly into graph-building invariants; never infer block-level execution flags solely from global hyperparameters.",
+      "content_hash": "5f4e0571d81d926f7281897349e5f5fd3408a70dd79505e6c01a0050460269b4",
+      "summary": "The standard GGUF metadata schema assumed that position embeddings are homogeneous across all transformer blocks. The loader lacked a per-la -> Architectural layer-heterogeneity must be encoded explicitly into graph-building invariants; never infer block-level execution flags solely ",
+      "provenance": {
+        "source_uri": "project://hf-meta-models-muse-glimmer-1.5-30b-gguf/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T12:01:26.094Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-glimmer-1.5-30b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` architecture specification table:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T12:01:59.826Z"
+    },
+    "DOM-J-712F6B3A": {
+      "record_id": "DOM-J-712F6B3A",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "ViT-G/14 Multimodal Projector Dimensionality Misalignment (BUG-MUSE-02)",
+      "content": "Model loaders must dynamically extract projector input/output channel dimensions from tensor descriptors instead of hardcoding upstream standard configurations.",
+      "content_hash": "fae1ae58f06061527191b7c9cf2f449e61c6b702320f04600c37552fba6c82a8",
+      "summary": "Hardcoded assumption that multimodal projectors project from 1024 or 1280 dimension ViT outputs to 4096 language dimension, ignoring the $15 -> Model loaders must dynamically extract projector input/output channel dimensions from tensor descriptors instead of hardcoding upstream stan",
+      "provenance": {
+        "source_uri": "project://hf-meta-models-muse-glimmer-1.5-30b-gguf/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T12:01:26.094Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-meta-models-muse-glimmer-1.5-30b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` overview:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T12:02:43.224Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-lea": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-lea",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-meta-models-muse-glimmer-1-5-30b-gguf-learnings-technical-construction-intell.md",
+      "repository": "hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings",
+      "content_hash": "91d4d53fc3ce349fd165452980c46b8436573955013a0c6813a1126454a39f59",
+      "created_at": "2027-01-02T12:02:44.972Z"
     }
   }
 }

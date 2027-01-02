@@ -23634,3 +23634,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-muse-glimmer-1-5-30b-uncensored-gguf` | `https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-02T11:43:46.167Z |
 | `learn-huggingface-ego-ai-convo-behavior-v0` | `https://huggingface.co/ego-ai/convo-behavior-v0` | `hf-ego-ai-` | Multi-dimensional audit evidence | 2027-01-02T11:44:00.752Z |
 | `learn-dom-d-66a856d6` | `project://hf-ego-ai-convo-behavior-v0` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ego-ai-convo-behavior-v0-learnings.md` | 2027-01-02T11:44:42.155Z |
+| `learn-github-authelia-authelia` | `https://github.com/authelia/authelia` | `7bb2903f` | Multi-dimensional audit evidence | 2027-01-02T12:00:31.934Z |
+| `learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf` | `https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF` | `hf-meta-mo` | Multi-dimensional audit evidence | 2027-01-02T12:01:21.522Z |
+| `learn-dom-i-9fdda99d` | `project://hf-meta-models-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md` | 2027-01-02T12:01:59.905Z |
+| `learn-dom-j-712f6b3a` | `project://hf-meta-models-muse-glimmer-1.5-30b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-meta-models-muse-glimmer-1.5-30b-gguf-learnings.md` | 2027-01-02T12:02:43.303Z |

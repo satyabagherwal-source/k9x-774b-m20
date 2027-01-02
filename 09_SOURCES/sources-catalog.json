@@ -15195,8 +15195,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF",
     "sourceVersion": "hf-meta-models-muse-glimmer-1.5-30b-gguf",
     "license": "Open-Source",
-    "contentHash": "571da4b4716c52d719ac1cd5b0d5b5a492a0f896be887befb1bc55184d42396d",
-    "lastHarvestedAt": "2026-12-20T11:14:40.128Z",
+    "contentHash": "ade94ff4ec7c7265819212f3e6f9064de59e6eb3ca24d024c2a3fefdef8d1e9e",
+    "lastHarvestedAt": "2027-01-02T12:01:21.522Z",
     "learningId": "learn-huggingface-meta-models-muse-glimmer-1-5-30b-gguf"
   },
   "kokonut-labs-kokonutui": {
@@ -15563,10 +15563,10 @@
     "repository": "authelia/authelia",
     "platform": "github",
     "sourceUrl": "https://github.com/authelia/authelia",
-    "sourceVersion": "f06ab3df",
+    "sourceVersion": "7bb2903f",
     "license": "Apache-2.0",
-    "contentHash": "45e498f6380509555b1db17ff516ad08086ad0dd61e06a9f83f5d22847cd7ba6",
-    "lastHarvestedAt": "2027-01-02T03:04:28.124Z",
+    "contentHash": "ba491dea45336d52d78850b44accaf6071ed5c71d8162c0c0900450f4602a09f",
+    "lastHarvestedAt": "2027-01-02T12:00:31.934Z",
     "learningId": "learn-github-authelia-authelia"
   },
   "hf-ista-daslab-nemochonk-nano-95b-a7b-preview-gsq-rco-gguf": {
