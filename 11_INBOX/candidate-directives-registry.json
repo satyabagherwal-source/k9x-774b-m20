@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T09:52:36.929Z",
+  "last_updated": "2027-01-02T10:13:54.222Z",
   "directives": [
     {
       "id": "CD-001",
@@ -206782,11 +206782,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-TNWG",
+      "id": "CD-L1GU",
       "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "source_repo": "zseven-w-op-studio-learnings",
+      "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TNWG-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-L1GU-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -216592,6 +216592,66 @@
       "source_repo": "zseven-w-op-studio",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A41231-desktop-move-linux-d-bus-consumers-to-pa.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-KZAJ",
+      "directive_title": "Stop conflicting cookie and storage scriptlets from looping",
+      "source_repo": "0xcub3-wblock-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KZAJ-stop-conflicting-cookie-and-storage-scriptlets-from-looping.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EFF381",
+      "directive_title": "Context Window Truncation on GGUF Metadata Header (BUG-MUSE-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EFF381-context-window-truncation-on-gguf-metada.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-KVE6",
+      "directive_title": "Mixed-Precision Multimodal Block Preservation Rule",
+      "source_repo": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KVE6-mixed-precision-multimodal-block-preservation-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KVE7",
+      "directive_title": "RoPE Frequency Scaling Boundary Invariant for Million-Token Contexts",
+      "source_repo": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KVE7-rope-frequency-scaling-boundary-invariant-for-million-token-contexts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-072356",
+      "directive_title": "Stop conflicting cookie and storage scriptlets from looping",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "0xcub3-wblock",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-072356-stop-conflicting-cookie-and-storage-scri.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-2636F9",
+      "directive_title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2636F9-desktop-move-linux-d-bus-consumers-to-pa.md",
       "staged_date": "2027-01-02"
     }
   ]

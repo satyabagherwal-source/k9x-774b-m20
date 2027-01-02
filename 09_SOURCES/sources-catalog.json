@@ -9273,10 +9273,10 @@
     "repository": "0xCUB3/wBlock",
     "platform": "github",
     "sourceUrl": "https://github.com/0xCUB3/wBlock",
-    "sourceVersion": "d2695f51",
+    "sourceVersion": "23c00a95",
     "license": "GPL-3.0",
-    "contentHash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
-    "lastHarvestedAt": "2026-12-29T08:59:26.962Z",
+    "contentHash": "94a29282776283b419f8a2fd508f604a0d40c75bbf1803cfd1eacd6478662f81",
+    "lastHarvestedAt": "2027-01-02T10:10:58.415Z",
     "learningId": "learn-github-0xcub3-wblock"
   },
   "archivebox-archivebox": {
@@ -15105,8 +15105,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
     "sourceVersion": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
     "license": "Open-Source",
-    "contentHash": "dbcc9468ec779db39945013115ccf8f8dccf3ef0ccf551b24cd5d64ad9c8211d",
-    "lastHarvestedAt": "2026-12-19T10:25:27.929Z",
+    "contentHash": "439c53419208074165dd74a158caea5ee5f003de05f9306d8f458ead80a57549",
+    "lastHarvestedAt": "2027-01-02T10:13:09.818Z",
     "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf"
   },
   "clipy-recorder-clipy": {

@@ -23585,3 +23585,6 @@
 | `CYCLE-20270102-XVIL` | `2027-01-02T09:27:53.805Z` | `Comfy-Org/Direct3D-v3` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17094, Rule 17095` | Yes (`178e80cd...`) |
 | `CYCLE-20270102-SL4Z` | `2027-01-02T09:51:46.691Z` | `naklecha/caramel-2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17096, Rule 17097, Rule 17098` | Yes (`4b37c1f7...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T09:52:27.898Z` | `hf-naklecha-caramel-2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CCD17E3B` [Domain H] | Yes (`5b1cb94d...`) |
+| `CYCLE-20270102-H9T6` | `2027-01-02T10:10:58.410Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17099` | Yes (`94a29282...`) |
+| `CYCLE-20270102-K379` | `2027-01-02T10:13:09.813Z` | `unsloth/Muse-Glimmer-1.5-30B-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17100, Rule 17101` | Yes (`439c5341...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T10:13:45.603Z` | `hf-unsloth-muse-glimmer-1.5-30b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B6097320` [Domain D] | Yes (`24791ab1...`) |

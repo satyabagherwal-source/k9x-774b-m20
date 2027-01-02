@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-K8MM",
-    "timestamp": "2026-12-31T06:25:59.470Z",
-    "repository": "midudev/preguntas-entrevista-react",
-    "learningId": "learn-github-midudev-preguntas-entrevista-react",
-    "contentHash": "341c2f48dd0c79b802d708ac8f69365d803c86799fe6c2427b30e0c05bfaf74e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-2M61",
-    "timestamp": "2026-12-31T06:40:16.825Z",
-    "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-    "contentHash": "5e7439becf897157022b1568197e31ce92774200e2feb5551ba6b084901916b3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-2VC6",
     "timestamp": "2026-12-31T06:40:28.710Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7492,6 +7462,36 @@
     "contentHash": "4b37c1f70b72daa2b55ec9b733f7ba7d37e83b1dc4cd81db5e8018f93f19da7f",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-H9T6",
+    "timestamp": "2027-01-02T10:10:58.410Z",
+    "repository": "0xCUB3/wBlock",
+    "learningId": "learn-github-0xcub3-wblock",
+    "contentHash": "94a29282776283b419f8a2fd508f604a0d40c75bbf1803cfd1eacd6478662f81",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-K379",
+    "timestamp": "2027-01-02T10:13:09.813Z",
+    "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+    "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf",
+    "contentHash": "439c53419208074165dd74a158caea5ee5f003de05f9306d8f458ead80a57549",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

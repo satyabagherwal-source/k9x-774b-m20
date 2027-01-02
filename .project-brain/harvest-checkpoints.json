@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T09:51:46.711Z",
+  "last_updated": "2027-01-02T10:13:09.828Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13957,14 +13957,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-0xcub3-wblock",
-      "content_hash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
-      "verified_at": "2026-12-29T08:59:26.977Z",
+      "content_hash": "94a29282776283b419f8a2fd508f604a0d40c75bbf1803cfd1eacd6478662f81",
+      "verified_at": "2027-01-02T10:10:58.424Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T08:59:26.977Z"
+      "last_updated": "2027-01-02T10:10:58.424Z"
     },
     "ArchiveBox/ArchiveBox": {
       "repository": "ArchiveBox/ArchiveBox",
@@ -22867,14 +22867,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf",
-      "content_hash": "dbcc9468ec779db39945013115ccf8f8dccf3ef0ccf551b24cd5d64ad9c8211d",
-      "verified_at": "2026-12-19T10:25:27.951Z",
+      "content_hash": "439c53419208074165dd74a158caea5ee5f003de05f9306d8f458ead80a57549",
+      "verified_at": "2027-01-02T10:13:09.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T10:25:27.951Z"
+      "last_updated": "2027-01-02T10:13:09.827Z"
     },
     "clipy-recorder/clipy": {
       "repository": "clipy-recorder/clipy",

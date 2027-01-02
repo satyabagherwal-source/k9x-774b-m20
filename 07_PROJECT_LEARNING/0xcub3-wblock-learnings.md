@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source**: github ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
-> **Source Version**: `d2695f51`  
+> **Source Version**: `23c00a95`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T08:59:24.231Z  
+> **Timestamp**: 2027-01-02T10:10:56.507Z  
 > **Learning ID**: `learn-github-0xcub3-wblock`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/0xcub3-wblock-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/0xCUB3/wBlock](https://github.com/0xCUB3/wBlock))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T08:59:21.431Z  
+> **Harvest Timestamp**: 2027-01-02T10:10:56.348Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Free, open-source Safari ad blocker for macOS, iOS, iPadOS and visionOS. Up to 750,000 rules, custom filter lists, userscripts and userstyles. No subscription.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3513 stars
+- **Stars / Engagement**: 3530 stars
 
 ---
 
@@ -2161,11 +2161,11 @@ fn just_origin(r: &NetworkRule) -> bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1294** (2026-12-24): **[BUG] Unable to import AdGuard Tracking protection filter and load a certain website properly**
-  *Symptoms*: ### Describe the bug  Hello, thank you for your amazing work.  I tried to add ADG’s tracking protection filter manually by adding the following URL as mentioned in #1247: `https://filters.adtidy.org/extension/chromium/filters/3.txt`  but the app gave me an error saying “Couldn’t download this filter list. It was kept as not downloaded.” I was able to open it on Safari so I don't think it's a network issue.  Tried this optimized version of the filter instead and it worked:  `https://filters.adtidy.org/ios/filters/3_optimized.txt`  If you need a log file, here it is: [wBlock_logs_24-12-2026.txt](https://github.com/user-attachments/files/36811553/wBlock_logs_24-12-2026.txt)   Also, when I enable ADG Base filter, this site does not load properly:  `https://www.kurashiru.com/`  Note that this website utilizes Ad-Shield and I have enabled other filters including tinyShield. Without ADG Base filter, wBlock does neutralize Ad-Shield.  I'm not sure if it's wBlock's bug or something else, but this doesn't happen when I use AdGuard's Safari protection with ADG Base filter enabled.   Thanks!  ### To reproduce  Steps to reproduce the behavior:  ADG filter download error: 1. Add `https://filters.adtidy.org/extension/chromium/filters/3.txt` in the app  kurashiru.com not loading properly: 1. Enable AdGuard Base filter 2. Access `https://www.kurashiru.com/`  ### Expected behavior  1. Encounter an error downloading. 2. Loading kurashiru.com fails  ### Screenshot or video  kurashiru.com w/ ADG 
+- **Issue #1308** (2027-01-01): **[BUG] AdGuard Mobile Ads appears as a custom filter on iPadOS after iCloud sync**
+  *Symptoms*: ### Describe the bug  AdGuard Mobile Ads is available as a built-in filter on iOS, but I don't see it in the built-in list on iPadOS. After syncing filter selections through iCloud, it appears as a custom filter on iPadOS. Is this expected, or is it an inconsistency between the platform filter catalogs?  ### To reproduce  Enable AdGuard Mobile Ads in wBlock on iOS, then sync filter selections through iCloud to iPadOS. Check the filter list on iPadOS.  ### Expected behavior  I expected the filter's classification to be consistent across devices, though I don't know whether its absence from the iPadOS built-in list is intentional.  ### Screenshot or video  _No response_  ### Environment  iOS 27.3.1, iPadOS 27.3.1, and wBlock 4.0.2.  ### Troubleshooting checklist  - [ ] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [ ] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [ ] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
 
-- **Issue #1292** (2026-12-23): **wBlock installation: Failed to install removeparam DNR rules...**
-  *Symptoms*: ### Describe the bug  On a clean install of wBlock 4.0.2 on an iMac running current OS, the following appears in Safari>Settings>Extensions: [wBlock] Failed to install removeparam DNR rules: Invalid call to declarativeNetRequest.updateDynamicRules(). Unable to load declarativeNetRequest rules. (background.js:170:268) Only default filters, etc. are running.  ### To reproduce  Delete prior versions of wBlock.  Restart Safari.  Install wBlock from GitHub. Error appears...   ### Expected behavior  _No response_  ### Screenshot or video  _No response_  ### Environment  - OS: [e.g. iOS 26.5, macOS 26.5] - wBlock Version: [e.g. 2.0.4] - Intel or Apple Silicon (macOS only): [e.g. Apple M2]   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [ ] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [ ] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [x] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
+- **Issue #1306** (2026-12-31): **[BUG]YouTube在启用扩展时UI布局发生偏移**
+  *Symptoms*: ### Describe the bug  _No response_  ### To reproduce  Steps to reproduce the behavior: 1. Go to '...' 2. Click on '....' 3. Scroll down to '....' 4. See error   ### Expected behavior  _No response_  ### Screenshot or video  这是截图，可以看到Live的选中条发生了偏移  <img width="900" height="585" alt="Snipaste_2026-12-31_10-49-06" src="https://github.com/user-attachments/assets/4cebd7e0-bc6a-4cfb-8078-066d0c598f50" /> <img width="900" height="585" alt="Snipaste_2026-12-31_10-50-04" src="https://github.com/user-attachments/assets/bedd200b-fedb-46d4-8cf8-61145e4ca05d" />  ### Environment  - OS: macOS15.8.5 - wBlock Version: 4.0.2 - Intel or Apple Silicon (macOS only): Apple M4 - Safari: 27.3.1 - 没有启用其他任何插件，仅开启了wBlock   ### Troubleshooting checklist  - [x] I have enabled all 5 wBlock Content Blocker extensions in Safari _(including Profiles, if applicable)_. - [x] I have enabled `wBlock Scripts` and set it to `Allow` on all websites (`Always Allow on Every Website`) in Safari settings. - [x] I have enabled `Allow in Private Browsing` for `wBlock Scripts` and all 5 content blockers _(Safari → Settings → Extensions)_. - [x] I have opened wBlock and pressed `Apply Changes` after changing filters, userscripts, whitelist, and/or extension settings. - [x] For filtering issues, I have restarted iOS/iPadOS and/or macOS, opened wBlock, manually checked for updates 🔄, and reopened Safari. _(Optional)_  ### Additional context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2182,607 +2182,302 @@ fn just_origin(r: &NetworkRule) -> bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a13d64c4` (2026-12-26)
-**Commit Message**: Merge pull request #1298 from huseyinbal05/fix/cross-blocker-invalidation
+### Incident Patch 1: `aa14a0f4` (2026-12-30)
+**Commit Message**: Stop conflicting cookie and storage scriptlets from looping (#1303)
 
-Rebuild only the changed blocker when one list updates and fix two #1290 gaps
+When both uBlock filters - Cookie Notices and AdGuard Cookie Notices are enabled, both lists can emit reload scriptlets for the same cookie with different values (such as cb on threads.com), causing an infinite reload loop.
 
-**File**: `Packages/wblock-engine/crates/wbe/src/apply.rs` (modified, +172/-182)
+Deduplicate cookie, localStorage, and sessionStorage setters per key in wbe's frame lookup (keeping site-specific rules over generic ones), and guard set-cookie and set-local-storage-item scriptlets per document so cached entries cannot overwrite an already-claimed key on the same load.
+
+**File**: `Packages/wblock-engine/crates/wbe/src/runtime.rs` (modified, +94/-0)
 ```diff
-@@ -178,8 +178,6 @@ pub struct TargetOutput {
- struct Parsed {
-     /// Byte offset of the line in the list's text.
-     offset: usize,
--    /// 1-based line number, the rule's `source.line`.
--    line: u32,
-     identity: u64,
-     /// Exceptions and `$badfilter` stay in every shard and drive #681.
-     shared: bool,
-@@ -427,8 +425,6 @@ pub struct Plan {
-     extras: Vec<Extra>,
-     /// List index -> rule identities a blocker other than this one owns (#681).
-     duplicates: Vec<Vec<HashSet<u64>>>,
--    /// Hash of each list's text, for `fingerprint`.
--    text_hashes: Vec<u64>,
-     /// Where the blocks exceptions can reach go, when they go to one blocker.
-     wide: Option<Wide>,
-     capacity: Option<Capacity>,
-@@ -511,7 +507,7 @@ impl Default for Limits {
- /// The other blocks go to the fewest blockers that have room for them, the
- /// wide one among them: each blocker with a block still keeps the exceptions
- /// not anchored at a host.
--#[derive(Clone, Debug, Hash)]
-+#[derive(Clone, Debug)]
- struct Wide {
-     target: usize,
-     /// Dedicated slot holding non-affinity cosmetic rules so network slots stay
-@@ -698,7 +694,6 @@ impl Plan {
-             limits: request.limits,
-             extras: request.extras,
-             duplicates: Vec::new(),
--            text_hashes: keys.iter().map(|key| key.text).collect(),
-             wide: None,
-             capacity: None,
-             known_targets: request.known_targets,
-@@ -860,7 +855,7 @@ impl Plan {
-     /// fit, and sets their shares. False when none fits within `budget`
-     /// compiles, or when a blocker the wide blocker cannot move is over a limit.
-     fn split_wide(&mut self, budget: &mut usize) -> bool {
--        let Some(target) = self.wide.as_ref().map(|wide| wide.target) else {
-+        let Some((target, cosmetic_target)) = self.wide.as_ref().map(|w| (w.target, w.cosmetic_target)) else {
-             return false;
-         };
-         let limits = self.limits;
-@@ -871,16 +866,19 @@ impl Plan {
-             return false;
-         }
-         if base[target].within(&limits) {
--            return self.rebalance(&base, budget).is_some();
-+            return self.rebalance(&base, cosmetic_target, budget).is_some()
-+                || (cosmetic_target.is_some() && self.rebalance(&base, None, budget).is_some());
-         }
-         // Each wide blocker can fill about 0.85 of a limit before its fixed
-         // blocks alone leave too little room, so fewer blockers would not fit.
-         let fewest = (base[target].ratio(&limits) / 0.85).ceil() as usize;
-         let blockers = self.targets.len();
-+        let mut others: Vec<usize> = (0..blockers).filter(|&t| t != target).collect();
-+        others.sort_by_key(|&t| Some(t) == cosmetic_target);
-         for k in fewest.max(2)..=blockers {
--            // The wide blocker, then the others in index order.
-+            // The wide blocker, then cosmetic-free slots, with cosmetic_target last.
-             let mut slots = vec![target];
--            slots.extend((0..blockers).filter(|&t| t != target).take(k - 1));
-+            slots.extend(others.iter().copied().take(k - 1));
-             let mut weights = vec![1.0; k];
-             let mut fixed = Vec::new();
-             for _ in 0..3 {
-@@ -897,7 +895,9 @@ impl Plan {
-                     *weight /= fixed[t].ratio(&limits).max(1e-6);
-                 }
-             }
--            if fixed.iter().all(|s| s.within(&limits)) && self.rebalance(&fixed, budget).is_some() {
-+            if fixed.iter().all(|s| s.within(&limits))
-+                && self.rebalance(&fixed, cosmetic_target.filter(|_| k < blockers), budget).is_some()
-+            {
-                 return true;
-             }
-         }
-@@ -907,10 +907,13 @@ impl Plan {
-     /// Shares of the movable blocks, corrected from each blocker's measured
-     /// size over its fixed occupancy `fixed`. Returns the sizes once all fit,
-     /// leaving those shares set; None when they do not fit within six rounds.
--    fn rebalance(&mut self, fixed: &[Size], budget: &mut usize) -> Option<Vec<Size>> {
-+    fn rebalance(&mut self, fixed: &[Size], exclude: Option<usize>, budget: &mut usize) -> Option<Vec<Size>> {
-         let limits = self.limits;
--        let targets: Vec<usize> = (0..fixed.len()).collect();
--        let mut weights: Vec<f64> = fixed.iter().map(|s| (1.0 - s.ratio(&limits)).max(0.0)).collect();
-+        let targets: Vec<usize> = (0..fixed.len()).filter(|&t| Some(t) != exclude).collect();
-+        if targets.is_empty() {
-+            return None;
-+        }
-+        let mut weights: Vec<f64> = targets.iter().map(|&t| (1.0 - fixed[t].ratio(&limits)).max(0.0)).collect();
-         let mut last = None;
-         for _ in 0..6 {
-             if weights.iter().sum::<f64>() == 0.0 {
-@@ -925,7 +928,8 @@ impl Plan {
-             if sizes.iter().all(|s| s.within(&limits)) {
-                 return Some(sizes);
-             }
--            for ((weight, size), base) in weights.iter_mut().zip(&sizes).zip(fixed
-```
-
-**File**: `Packages/wblock-engine/crates/wbe/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@ pub use parse::parse_line;
- /// Version of everything the engine writes: Safari JSON, runtime rules, and
- /// the serialized per-page engine. Bump it whenever any of them changes for
- /// the same input, so callers discard outputs cached by an older engine.
--pub const OUTPUT_VERSION: u32 = 55;
-+pub const OUTPUT_VERSION: u32 = 56;
- 
- /// Whether `host` equals `domain` or is a subdomain of it.
- #[inline]
-```
-
-**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +44/-17)
-```diff
-@@ -17,6 +17,7 @@ struct ContentBlockerPipelineTests {
-         try testRuleAnalysisAndAppliedRuleCounts()
-         testURLIdentityAndSiteExclusionMetadata()
-         testCompileOrderAndDistribution()
-+        try testSingleListUpdateDirtyScan()
-         try testAffinityReorderCacheAndDisplayOrder()
-         try testDedupBehavior()
-         try testCrossTargetExceptions()
-@@ -156,20 +157,18 @@ struct ContentBlockerPipelineTests {
-                        lastUpdated: updated.map { Date(timeIntervalSince1970: $0) })
-         }
-         let big = list("big-old", rules: 100_000, updated: 1_000)
--        let small = list("small-new", rules: 1_000, updated: 5_000)
-+        var small = list("small-new", rules: 1_000, updated: 5_000)
-         let never = list("never-checked", rules: 50_000, updated: nil)
-         let mid = list("mid", rules: 20_000, updated: 3_000)
-         checkEqual(ContentBlockerMappingService.orderedForDistribution([small, never, mid, big]).map(\.name),
-                    ["big-old", "never-checked", "mid", "small-new"], "distribution packs largest first")
--        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.name),
--                   ["small-new", "mid", "big-old", "never-checked"], "compile order is newest first")
--
--        let pasted = list("pasted", rules: 2, updated: 6_000, url: URL(string: "wblock://userlist/local")!)
--        let fileImported = list("file", rules: 2, updated: 4_000, url: URL(fileURLWithPath: "/Users/example/list.txt"))
--        checkEqual(ContentBlockerMappingService.orderedForCompilation([big, pasted, fileImported]).map(\.name),
--                   ["pasted", "file", "big-old"], "local imports use stored update dates")
--        checkEqual(ContentBlockerMappingService.orderedForCompilation([list("tie-a", rules: 10, updated: 7_000), list("tie-b", rules: 20, updated: 7_000)]).map(\.name),
--                   ["tie-b", "tie-a"], "equal dates fall back to distribution order")
-+        let idSorted = [small, never, mid, big].sorted { $0.id.uuidString < $1.id.uuidString }.map(\.id)
-+        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.id),
-+                   idSorted, "compile order is deterministic by ID")
-+        small.lastUpdated = Date(timeIntervalSince1970: 500)
-+        small.sourceRuleCount = 900_000
-+        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.id),
-+                   idSorted, "compile order stays stable across date and size updates")
- 
-         let dup = list("duplicate-id", rules: 1, updated: 8_000)
-         let dupCopy = FilterList(id: dup.id, name: "duplicate-id-copy", url: URL(string: "https://example.com/dup.txt")!,
-@@ -192,6 +191,34 @@ struct ContentBlockerPipelineTests {
-         checkEqual(refreshed.map(\.isSelected), stale.map(\.isSelected), "metadata refresh preserves selection")
-     }
- 
-+    private static func testSingleListUpdateDirtyScan() throws {
-+        try withTempContainer("single-list-dirty-scan") { container, group in
-+            let targets = ContentBlockerTargetManager.shared.allTargets(forPlatform: .iOS)
-+            let ads = mkFilter("ads", cat: .ads, rules: 20, updated: 1_000)
-+            let priv = mkFilter("privacy", cat: .privacy, rules: 10, updated: 2_000)
-+            var aff = mkFilter("affinity", cat: .security, rules: 5, updated: 3_000)
-+            try writeFilter(ads, (0..<20).map { "||ad\($0).example^" }.joined(separator: "\n") + "\n##.ad-box\n", in: container)
-+            try writeFilter(priv, "||priv.example^\n@@||priv.example^\n", in: container)
-+            try writeFilter(aff, "!#safari_cb_affinity(security)\n||sec0.example^\n@@||sec-ok.example^\n!#safari_cb_affinity\n", in: container)
-+
-+            func recompiled(_ selection: [FilterList]) throws -> Int {
-+                let ordered = ContentBlockerMappingService.orderedForCompilation(selection)
-+                let mapping = ContentBlockerMappingService.distribute(selectedFilters: selection, across: targets)
-+                return try targets.filter { try !compileTarget(mapping[$0] ?? [], ordered: ordered, target: $0, all: targets, group: group, container: container).reusedCachedBase }.count
-+            }
-+            _ = try recompiled([ads, priv, aff])
-+
-+            aff.lastUpdated = Date(timeIntervalSince1970: 9_000)
-+            try writeFilter(aff, "!#safari_cb_affinity(security)\n||sec1.example^\n||sec0.example^\n@@||sec-ok.example^\n!#safari_cb_affinity\n", in: container, bumpMtime: true)
-+            let scan = try ContentBlockerService.targetRebuildScan(
-+                orderedSelectedFilters: [ads, priv, aff], allTargets: targets, disabledSites: [],
-+                extraRulesText: { _ in nil }, groupIdentifier: group, containerURL: container
-+            )
-+            check(scan.fitsLimits && scan.dirtyIndices.count == 1, "1-list affinity update should dirty 1 blocker, got \(scan.dirtyIndice
-```
-
-**File**: `wBlockCoreService/ContentBlockerMappingService.swift` (modified, +6/-24)
-```diff
-@@ -34,34 +34,16 @@ public enum ContentBlockerMappingService {
-         }
-     }
- 
--    /// Order in which a target's lists are fed to the converter (#645). Safari's
--    /// converter keeps the first rules and drops the rest when a target overflows,
--    /// so the most recently updated lists go first and stale content is what gets
--    /// cut. Ties fall back to the distribution order for determinism.
-+    /// Stable compile order by list ID so routine list updates do not shift
-+    /// list indices or `#681` duplicate ownership across unrelated blockers.
-     public static func orderedForCompilation(_ selectedFilters: [FilterList]) -> [FilterList] {
--        orderedForDistribution(selectedFilters).enumerated()
--            .sorted { lhs, rhs in
--                let lhsDate = lhs.element.lastUpdated ?? .distantPast
--                let rhsDate = rhs.element.lastUpdated ?? .distantPast
--                if lhsDate != rhsDate { return lhsDate > rhsDate }
--                return lhs.offset < rhs.offset
--            }
--            .map(\.element)
-+        let latestByID = Dictionary(selectedFilters.map { ($0.id, $0) }, uniquingKeysWith: { _, newer in newer })
-+        return ContentBlockerIncrementalCache.canonicalFilterOrder(Array(latestByID.values))
-     }
- 
-     public static func orderedForDistribution(_ selectedFilters: [FilterList]) -> [FilterList] {
--        var latestByID: [UUID: FilterList] = [:]
--        var firstIDs = Set<UUID>()
--        for filter in selectedFilters {
--            latestByID[filter.id] = filter
--            firstIDs.insert(filter.id)
--        }
--        let uniqueFilters = firstIDs.compactMap { latestByID[$0] }
--        return uniqueFilters.sorted { lhs, rhs in
--            let lhsCount = lhs.sourceRuleCount ?? 0
--            let rhsCount = rhs.sourceRuleCount ?? 0
--            if lhsCount != rhsCount { return lhsCount > rhsCount }
--            return lhs.id.uuidString < rhs.id.uuidString
-+        orderedForCompilation(selectedFilters).sorted {
-+            ($1.sourceRuleCount ?? 0, $0.id.uuidString) < ($0.sourceRuleCount ?? 0, $1.id.uuidString)
-         }
-     }
- 
-```
-
-**File**: `wBlockCoreService/Utils.swift` (modified, +2/-3)
-```diff
-@@ -397,7 +397,7 @@ public enum FilterListContentProcessing {
+@@ -863,6 +863,39 @@ fn key(m: &DomainMatcher) -> String {
+     m.text()
  }
  
- public enum ContentBlockerIncrementalCache {
--    private static let inputSignatureSchemaVersion = "13"
-+    private static let inputSignatureSchemaVersion = "14"
-     private struct State: Codable { var inputSignature: String; var updatedAt: Int64 }
- 
-     private static func resolvedContainerURL(groupIdentifier: String, override: URL?) -> URL? {
-@@ -411,7 +411,7 @@ public enum ContentBlockerIncrementalCache {
-     public static func computeInputSignature(
-         filters: [FilterList], affinityContributors: [FilterList] = [], groupIdentifier: String,
-         extraRulesText: String? = nil, cosmeticSites: CosmeticFilteringPreference.Sites = .all,
--        compileOrder: [FilterList] = [], containerURL explicitContainerURL: URL? = nil
-+        containerURL explicitContainerURL: URL? = nil
-     ) -> String? {
-         guard let containerURL = resolvedContainerURL(groupIdentifier: groupIdentifier, override: explicitContainerURL) else { return nil }
-         var canonical = "schema=\(inputSignatureSchemaVersion)\ncompiler=\(SafariVersionDetection.compilerIdentity)\ncount=\(filters.count)\njsonBudget=\(ContentBlockerService.safariContentBlockerJSONSizeLimit)\n"
-@@ -430,7 +430,6 @@ public enum ContentBlockerIncrementalCache {
-         for filter in canonicalFilterOrder(filters + affinityContributors) {
-             canonical.append("distribution=\(filter.id.uuidString)|\(filter.sourceRuleCount ?? 0)|\(filter.sourceSizeBytes ?? 0)\n")
-         }
--        if !compileOrder.isEmpty { canonical.append("compileOrder=\(compileOrder.map(\.id.uuidString).joined(separator: ","))\n") }
-         if let marker = cosmeticSites.cacheMarker { canonical.append("cosmetic=\(marker)\n") }
-         return DigestSupport.sha256Hex(canonical)
-     }
-```
-
-**File**: `wBlockCoreService/wBlockCoreService.swift` (modified, +1/-3)
-```diff
-@@ -1997,8 +1997,7 @@ web.facebook.com,www.facebook.com,m.facebook.com##+js(trusted-prevent-dom-bypass
-         if Task.isCancelled || isCancelled?() == true {
-             throw CancellationError()
-         }
--        // Normalize display ordering without losing newest-first overflow
--        // priority. Both cache identity and conversion use this same order.
-+        // Use a stable ID order so updating one list does not shift indices or #681 ownership.
-         let orderedSelectedFilters = ContentBlockerMappingService.orderedForCompilation(orderedSelectedFilters)
-         let filters = ContentBlockerIncrementalCache.canonicalFilterOrder(filters)
-         let rulesFilename = targetInfo.rulesFilename
-@@ -2020,7 +2019,6 @@ web.facebook.com,www.facebook.com,m.facebook.com##+js(trusted-prevent-dom-bypass
-             groupIdentifier: groupIdentifier,
-             extraRulesText: signatureExtras,
-             cosmeticSites: cosmeticSites,
--            compileOrder: orderedSelectedFilters,
-             containerURL: containerURL
-         )
-         let storedSignature = ContentBlockerIncrementalCache.loadInputSignature(
-```
-
----
-
-### Incident Patch 2: `03d937e8` (2026-12-26)
-**Commit Message**: fix(engine,core): avoid cross-blocker invalidation and keep cosmetics isolated
-
-**File**: `Packages/wblock-engine/crates/wbe/src/apply.rs` (modified, +149/-70)
-```diff
-@@ -427,8 +427,6 @@ pub struct Plan {
-     extras: Vec<Extra>,
-     /// List index -> rule identities a blocker other than this one owns (#681).
-     duplicates: Vec<Vec<HashSet<u64>>>,
--    /// Hash of each list's text, for `fingerprint`.
--    text_hashes: Vec<u64>,
-     /// Where the blocks exceptions can reach go, when they go to one blocker.
-     wide: Option<Wide>,
-     capacity: Option<Capacity>,
-@@ -511,7 +509,7 @@ impl Default for Limits {
- /// The other blocks go to the fewest blockers that have room for them, the
- /// wide one among them: each blocker with a block still keeps the exceptions
- /// not anchored at a host.
--#[derive(Clone, Debug, Hash)]
-+#[derive(Clone, Debug)]
- struct Wide {
-     target: usize,
-     /// Dedicated slot holding non-affinity cosmetic rules so network slots stay
-@@ -698,7 +696,6 @@ impl Plan {
-             limits: request.limits,
-             extras: request.extras,
-             duplicates: Vec::new(),
--            text_hashes: keys.iter().map(|key| key.text).collect(),
-             wide: None,
-             capacity: None,
-             known_targets: request.known_targets,
-@@ -860,7 +857,7 @@ impl Plan {
-     /// fit, and sets their shares. False when none fits within `budget`
-     /// compiles, or when a blocker the wide blocker cannot move is over a limit.
-     fn split_wide(&mut self, budget: &mut usize) -> bool {
--        let Some(target) = self.wide.as_ref().map(|wide| wide.target) else {
-+        let Some((target, cosmetic_target)) = self.wide.as_ref().map(|w| (w.target, w.cosmetic_target)) else {
-             return false;
-         };
-         let limits = self.limits;
-@@ -871,16 +868,23 @@ impl Plan {
-             return false;
-         }
-         if base[target].within(&limits) {
--            return self.rebalance(&base, budget).is_some();
-+            return self.rebalance(&base, cosmetic_target, budget).is_some()
-+                || (cosmetic_target.is_some() && self.rebalance(&base, None, budget).is_some());
-         }
-         // Each wide blocker can fill about 0.85 of a limit before its fixed
-         // blocks alone leave too little room, so fewer blockers would not fit.
-         let fewest = (base[target].ratio(&limits) / 0.85).ceil() as usize;
-         let blockers = self.targets.len();
-+        let mut others: Vec<usize> = (0..blockers)
-+            .filter(|&t| t != target && Some(t) != cosmetic_target)
-+            .collect();
-+        if let Some(ct) = cosmetic_target {
-+            others.push(ct);
-+        }
-         for k in fewest.max(2)..=blockers {
--            // The wide blocker, then the others in index order.
-+            // The wide blocker, then cosmetic-free slots, with cosmetic_target last.
-             let mut slots = vec![target];
--            slots.extend((0..blockers).filter(|&t| t != target).take(k - 1));
-+            slots.extend(others.iter().copied().take(k - 1));
-             let mut weights = vec![1.0; k];
-             let mut fixed = Vec::new();
-             for _ in 0..3 {
-@@ -897,7 +901,9 @@ impl Plan {
-                     *weight /= fixed[t].ratio(&limits).max(1e-6);
-                 }
-             }
--            if fixed.iter().all(|s| s.within(&limits)) && self.rebalance(&fixed, budget).is_some() {
-+            if fixed.iter().all(|s| s.within(&limits))
-+                && self.rebalance(&fixed, cosmetic_target.filter(|_| k < blockers), budget).is_some()
-+            {
-                 return true;
-             }
-         }
-@@ -907,10 +913,13 @@ impl Plan {
-     /// Shares of the movable blocks, corrected from each blocker's measured
-     /// size over its fixed occupancy `fixed`. Returns the sizes once all fit,
-     /// leaving those shares set; None when they do not fit within six rounds.
--    fn rebalance(&mut self, fixed: &[Size], budget: &mut usize) -> Option<Vec<Size>> {
-+    fn rebalance(&mut self, fixed: &[Size], exclude: Option<usize>, budget: &mut usize) -> Option<Vec<Size>> {
-         let limits = self.limits;
--        let targets: Vec<usize> = (0..fixed.len()).collect();
--        let mut weights: Vec<f64> = fixed.iter().map(|s| (1.0 - s.ratio(&limits)).max(0.0)).collect();
-+        let targets: Vec<usize> = (0..fixed.len()).filter(|&t| Some(t) != exclude).collect();
-+        if targets.is_empty() {
-+            return None;
-+        }
-+        let mut weights: Vec<f64> = targets.iter().map(|&t| (1.0 - fixed[t].ratio(&limits)).max(0.0)).collect();
-         let mut last = None;
-         for _ in 0..6 {
-             if weights.iter().sum::<f64>() == 0.0 {
-@@ -925,7 +934,8 @@ impl Plan {
-             if sizes.iter().all(|s| s.within(&limits)) {
-                 return Some(sizes);
-             }
--            for ((weight, size), base) in weights.iter_mut().zip(&sizes).zip(fixed) {
-+            for (weight, &t) in weights.iter_mut().zip(&targets) {
-+                let (size, base) = (sizes[t], fixed[t]);
-                 let rules = (limits.rules as f64 - base.rules) / (size.rules - base.rules).max(1.0);
-      
-```
-
-**File**: `Packages/wblock-engine/crates/wbe/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@ pub use parse::parse_line;
- /// Version of everything the engine writes: Safari JSON, runtime rules, and
- /// the serialized per-page engine. Bump it whenever any of them changes for
- /// the same input, so callers discard outputs cached by an older engine.
--pub const OUTPUT_VERSION: u32 = 55;
-+pub const OUTPUT_VERSION: u32 = 56;
- 
- /// Whether `host` equals `domain` or is a subdomain of it.
- #[inline]
-```
-
-**File**: `scripts/test_content_blocker_pipeline.swift` (modified, +46/-17)
-```diff
-@@ -17,6 +17,7 @@ struct ContentBlockerPipelineTests {
-         try testRuleAnalysisAndAppliedRuleCounts()
-         testURLIdentityAndSiteExclusionMetadata()
-         testCompileOrderAndDistribution()
-+        try testSingleListUpdateDirtyScan()
-         try testAffinityReorderCacheAndDisplayOrder()
-         try testDedupBehavior()
-         try testCrossTargetExceptions()
-@@ -156,20 +157,18 @@ struct ContentBlockerPipelineTests {
-                        lastUpdated: updated.map { Date(timeIntervalSince1970: $0) })
-         }
-         let big = list("big-old", rules: 100_000, updated: 1_000)
--        let small = list("small-new", rules: 1_000, updated: 5_000)
-+        var small = list("small-new", rules: 1_000, updated: 5_000)
-         let never = list("never-checked", rules: 50_000, updated: nil)
-         let mid = list("mid", rules: 20_000, updated: 3_000)
-         checkEqual(ContentBlockerMappingService.orderedForDistribution([small, never, mid, big]).map(\.name),
-                    ["big-old", "never-checked", "mid", "small-new"], "distribution packs largest first")
--        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.name),
--                   ["small-new", "mid", "big-old", "never-checked"], "compile order is newest first")
--
--        let pasted = list("pasted", rules: 2, updated: 6_000, url: URL(string: "wblock://userlist/local")!)
--        let fileImported = list("file", rules: 2, updated: 4_000, url: URL(fileURLWithPath: "/Users/example/list.txt"))
--        checkEqual(ContentBlockerMappingService.orderedForCompilation([big, pasted, fileImported]).map(\.name),
--                   ["pasted", "file", "big-old"], "local imports use stored update dates")
--        checkEqual(ContentBlockerMappingService.orderedForCompilation([list("tie-a", rules: 10, updated: 7_000), list("tie-b", rules: 20, updated: 7_000)]).map(\.name),
--                   ["tie-b", "tie-a"], "equal dates fall back to distribution order")
-+        let idSorted = [small, never, mid, big].sorted { $0.id.uuidString < $1.id.uuidString }.map(\.id)
-+        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.id),
-+                   idSorted, "compile order is deterministic by ID")
-+        small.lastUpdated = Date(timeIntervalSince1970: 500)
-+        small.sourceRuleCount = 900_000
-+        checkEqual(ContentBlockerMappingService.orderedForCompilation([small, never, mid, big]).map(\.id),
-+                   idSorted, "compile order stays stable across date and size updates")
- 
-         let dup = list("duplicate-id", rules: 1, updated: 8_000)
-         let dupCopy = FilterList(id: dup.id, name: "duplicate-id-copy", url: URL(string: "https://example.com/dup.txt")!,
-@@ -192,6 +191,36 @@ struct ContentBlockerPipelineTests {
-         checkEqual(refreshed.map(\.isSelected), stale.map(\.isSelected), "metadata refresh preserves selection")
-     }
- 
-+    private static func testSingleListUpdateDirtyScan() throws {
-+        try withTempContainer("single-list-dirty-scan") { container, group in
-+            let targets = ContentBlockerTargetManager.shared.allTargets(forPlatform: .iOS)
-+            let ads = mkFilter("ads", cat: .ads, rules: 20, updated: 1_000)
-+            let priv = mkFilter("privacy", cat: .privacy, rules: 10, updated: 2_000)
-+            var aff = mkFilter("affinity", cat: .security, rules: 5, updated: 3_000)
-+            try writeFilter(ads, (0..<20).map { "||ad\($0).example^" }.joined(separator: "\n") + "\n##.ad-box\n", in: container)
-+            try writeFilter(priv, "||priv.example^\n@@||priv.example^\n", in: container)
-+            try writeFilter(aff, "!#safari_cb_affinity(security)\n||sec0.example^\n@@||sec-ok.example^\n!#safari_cb_affinity\n", in: container)
++#[derive(PartialEq, Eq, Hash)]
++enum StateTarget<'a> {
++    Cookie(&'a str),
++    LocalStorage(&'a str),
++    SessionStorage(&'a str),
++}
 +
-+            func compileAll(_ selection: [FilterList]) throws -> [ContentBlockerService.ContentBlockerTargetOutcome] {
-+                let ordered = ContentBlockerMappingService.orderedForCompilation(selection)
-+                let mapping = ContentBlockerMappingService.distribute(selectedFilters: selection, across: targets)
-+                return try CompilationScope.$current.withValue(CompilationScope()) {
-+                    try targets.map { try compileTarget(mapping[$0] ?? [], ordered: ordered, target: $0, all: targets, group: group, container: container) }
-+                }
-+            }
-+            _ = try compileAll([ads, priv, aff])
-+
-+            aff.lastUpdated = Date(timeIntervalSince1970: 9_000)
-+            try writeFilter(aff, "!#safari_cb_affinity(security)\n||sec1.example^\n||sec0.example^\n@@||sec-ok.example^\n!#safari_cb_affinity\n", in: container, bumpMtime: true)
-+            let scan = try ContentBlockerService.targetRebuildScan(
-+                orderedSelectedFilters: [ads, priv, aff], allTargets: targets, disabledSites: [],
-+                extraRulesText: { _ in nil }, groupIdentifier: group, containerURL: container
-+            )
-+            ch
-```
-
-**File**: `wBlockCoreService/ContentBlockerMappingService.swift` (modified, +8/-20)
-```diff
-@@ -34,30 +34,18 @@ public enum ContentBlockerMappingService {
-         }
-     }
- 
--    /// Order in which a target's lists are fed to the converter (#645). Safari's
--    /// converter keeps the first rules and drops the rest when a target overflows,
--    /// so the most recently updated lists go first and stale content is what gets
--    /// cut. Ties fall back to the distribution order for determinism.
-+    private static func deduplicated(_ selectedFilters: [FilterList]) -> [FilterList] {
-+        Array(Dictionary(selectedFilters.map { ($0.id, $0) }, uniquingKeysWith: { _, newer in newer }).values)
++fn state_target<'a>(call: &[&'a str]) -> Option<StateTarget<'a>> {
++    let key = *call.get(1)?;
++    if key.is_empty() {
++        return None;
 +    }
++    match call[0] {
++        "set-cookie"
++        | "set-cookie-reload"
++        | "trusted-set-cookie"
++        | "trusted-set-cookie-reload"
++        | "adg:set-cookie"
++        | "adg:set-cookie-reload"
++        | "adg:trusted-set-cookie"
++        | "adg:trusted-set-cookie-reload" => Some(StateTarget::Cookie(key)),
++        "set-local-storage-item"
++        | "trusted-set-local-storage-item"
++        | "adg:set-local-storage-item"
++        | "adg:trusted-set-local-storage-item" => Some(StateTarget::LocalStorage(key)),
++        "set-session-storage-item"
++        | "trusted-set-session-storage-item"
++        | "adg:set-session-storage-item"
++        | "adg:trusted-set-session-storage-item" => Some(StateTarget::SessionStorage(key)),
++        _ => None,
++    }
++}
 +
-+    /// Stable compile order by list ID so routine list updates do not shift
-+    /// list indices or `#681` duplicate ownership across unrelated blockers.
-     public static func orderedForCompilation(_ selectedFilters: [FilterList]) -> [FilterList] {
--        orderedForDistribution(selectedFilters).enumerated()
--            .sorted { lhs, rhs in
--                let lhsDate = lhs.element.lastUpdated ?? .distantPast
--                let rhsDate = rhs.element.lastUpdated ?? .distantPast
--                if lhsDate != rhsDate { return lhsDate > rhsDate }
--                return lhs.offset < rhs.offset
--            }
--            .map(\.element)
-+        deduplicated(selectedFilters).sorted { $0.id.uuidString < $1.id.uuidString }
+ /// `""`, the host and each parent, and the entity form (`label.*`) of each of
+ /// those that ends in the host's public suffix.
+ fn host_keys(host: &str) -> Vec<String> {
+@@ -1160,12 +1193,27 @@ impl Engine {
+             self.scriptlets.lookup(&host, &mut keys, top.as_deref(), !specific_off, !generic_off)
+         };
+         let (mut hide, mut styles, mut procedural, mut scriptlets, mut generic_scriptlets) = (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
++        // Keep only one cookie/storage setter per target key so overlapping lists
++        // (for example uBlock + AdGuard Cookie Notices on threads.com, #1303)
++        // cannot overwrite each other and trigger an endless reload loop.
++        let mut state_owners: HashMap<StateTarget<'_>, (usize, bool)> = HashMap::new();
+         for (call, generic) in calls {
+             let list = match call[0] {
+                 "wbe:hide" => &mut hide,
+                 "wbe:css" => &mut styles,
+                 "wbe:procedural" => &mut procedural,
+                 _ => {
++                    if let Some(target) = state_target(&call) {
++                        if let Some(&(idx, owner_generic)) = state_owners.get(&target) {
++                            if owner_generic && !generic {
++                                scriptlets[idx] = call.into_iter().map(str::to_owned).collect();
++                                state_owners.insert(target, (idx, false));
++                                generic_scriptlets.retain(|&i| i != idx);
++                            }
++                            continue;
++                        }
++                        state_owners.insert(target, (scriptlets.len(), generic));
++                    }
+                     if generic {
+                         generic_scriptlets.push(scriptlets.len());
+                     }
+@@ -2268,4 +2316,50 @@ example.com##.spaced:style(margin: 0 ! important; padding: 0 !important)
+         assert_eq!(example.generic_scriptlets, vec![1]);
      }
  
-     public static func orderedForDistribution(_ selectedFilters: [FilterList]) -> [FilterList] {
--        var latestByID: [UUID: FilterList] = [:]
--        var firstIDs = Set<UUID>()
--        for filter in selectedFilters {
--            latestByID[filter.id] = filter
--            firstIDs.insert(filter.id)
--        }
--        let uniqueFilters = firstIDs.compactMap { latestByID[$0] }
--        return uniqueFilters.sorted { lhs, rhs in
-+        deduplicated(selectedFilters).sorted { lhs, rhs in
-             let lhsCount = lhs.sourceRuleCount ?? 0
-             let rhsCount = rhs.sourceRuleCount ?? 0
-             if lhsCount != rhsCount { return lhsCount > rhsCount }
++    #[test]
++    fn conflicting_cookie_and_storage_scriptlets_keep_one_winner_per_key() {
++        // Exact pair from uBlock filters - Cookie Notices and AdGuard Cookie Notices (#1303).
++        let ubo = r#"threads.com##+js(trusted-set-cookie, cb, '{"version":"1","date":"2029_07_03","third_party_consent":"withdrawn","categories":{},"integration_controls":{}}', , ,reload, 1)"#;
++        let adg = "wit.ai,threads.com#%#//scriptlet('trusted-set-cookie-reload', 'cb', '5_2030_01_01_1')";
++
++        let (_, eng_ubo_first) = compiled(&format!("{ubo}\n{adg}\n"), true);
++        let hits = eng_ubo_first.lookup("https://www.threads.com/").scriptlets;
++        assert_eq!(hits.len(), 1, "expected one cb rule, got {hits:?}");
++        assert_eq!(hits[0][0], "trusted-set-cookie");
++        assert_eq!(hits[0][1], "cb");
++
++        let (_, eng_adg_first) = compiled(&format!("{adg}\n{ubo}\n"), true);
++        let hits = eng_adg_first.lookup("https://www.threads.com/").scriptlets;
++        assert_eq!(hits.len(), 1, "expected one cb rule, got {hits:?}");
++        assert_eq!(hits[0][0], "trusted-set-cookie-reload");
++        assert_eq!(hits[0][1], "cb");
++        assert_eq!(hits[0][2], "5_2030_01_01_1");
++
++        // Site-specific cookie/storage rules override generic ones, while distinct keys
++        // and distinct storage namespaces remain intact.
++        let rules = "\
++##+js(set-cookie, consent, true)
++##+js(set-cookie, other, 1)
++example.com##+js(trusted-set-cookie-reload, consent, custom_value)
++example.com#%#//scriptlet('set-cookie-reload', 'consent', '1', '/', 'example.com')
++example.com##+js(set-local-storage-item, consent, true)
++example.com##+js(trusted-set-local-storage-item, consent, other, reload, 100)
++example.com##+js(set-session-storage-item, consent, true)
++example.com##+js(trusted-set-session-storage-item, con
 ```
 
-**File**: `wBlockCoreService/Utils.swift` (modified, +2/-3)
+**File**: `Packages/wblock-engine/js/build-scriptlets.mjs` (modified, +36/-0)
 ```diff
-@@ -397,7 +397,7 @@ public enum FilterListContentProcessing {
- }
+@@ -219,6 +219,42 @@ patch('trap-property-access.fn', [
+             ? { get: new Proxy(get, aborting), set: new Proxy(set, aborting) }
+             : { get, set });`],
+ ]);
++// Guard against two conflicting cookie/storage rules (for example cached
++// uBlock + AdGuard Cookie Notices entries) overwriting the same key on one
++// page load and causing a reload loop (#1303).
++patch('set-cookie.fn', [
++  ['    const cookieBefore = getCookieFn(name);\n    if ( cookieBefore !== undefined && options.dontOverwrite ) { return; }\n    if ( cookieBefore === value && options.reload ) { return; }',
++    `    if ( path !== '' && path !== '/' && path !== 'none' ) { return; }
++    const claimedKey = Symbol.for('wbe.cookiesClaimed');
++    let claimed = globalThis[claimedKey];
++    if ( !claimed || typeof claimed !== 'object' ) {
++        claimed = Object.create(null);
++        try { Object.defineProperty(globalThis, claimedKey, { value: claimed, configurable: true }); } catch {}
++    }
++    if ( claimed[name] ) { return; }
++    claimed[name] = 1;
++
++    const cookieBefore = getCookieFn(name);
++    if ( cookieBefore !== undefined && options.dontOverwrite ) { return; }
++    if ( cookieBefore === value && options.reload ) { return; }`],
++]);
++patch('set-local-storage-item.fn', [
++  ['    let modified = false;\n\n    try {\n        const storage = self[`${which}Storage`];',
++    `    const claimedKey = Symbol.for('wbe.storageClaimed');
++    let claimed = globalThis[claimedKey];
++    if ( !claimed || typeof claimed !== 'object' ) {
++        claimed = Object.create(null);
++        try { Object.defineProperty(globalThis, claimedKey, { value: claimed, configurable: true }); } catch {}
++    }
++    const slot = \`\${which}:\${key}\`;
++    if ( claimed[slot] ) { return; }
++    claimed[slot] = 1;
++
++    let modified = false;
++
++    try {
++        const storage = self[\`\${which}Storage\`];`],
++]);
  
- public enum ContentBlockerIncrementalCache {
--    private static let inputSignatureSchemaVersion = "13"
-+    private static let inputSignatureSchemaVersion = "14"
-     private struct State: Codable { var inputSignature: String; var updatedAt: Int64 }
- 
-     private static func resolvedContainerURL(groupIdentifier: String, override: URL?) -> URL? {
-@@ -411,7 +411,7 @@ public enum ContentBlockerIncrementalCache {
-     public static func computeInputSignature(
-         filters: [FilterList], affinityContributors: [FilterList] = [], groupIdentifier: String,
-         extraRulesText: String? = nil, cosmeticSites: CosmeticFilteringPreference.Sites = .all,
--        compileOrder: [FilterList] = [], containerURL explicitContainerURL: URL? = nil
-+        containerURL explicitContainerURL: URL? = nil
-     ) -> String? {
-         guard let containerURL = resolvedContainerURL(groupIdentifier: groupIdentifier, override: explicitContainerURL) else { return nil }
-         var canonical = "schema=\(inputSignatureSchemaVersion)\ncompiler=\(SafariVersionDetection.compilerIdentity)\ncount=\(filters.count)\njsonBudget=\(ContentBlockerService.safariContentBlockerJSONSizeLimit)\n"
-@@ -430,7 +430,6 @@ public enum ContentBlockerIncrementalCache {
-         for filter in canonicalFilterOrder(filters + affinityContributors) {
-             canonical.append("distribution=\(filter.id.uuidString)|\(filter.sourceRuleCount ?? 0)|\(filter.sourceSizeBytes ?? 0)\n")
-         }
--        if !compileOrder.isEmpty { canonical.append("compileOrder=\(compileOrder.map(\.id.uuidString).joined(separator: ","))\n") }
-         if let marker = cosmeticSites.cacheMarker { canonical.append("cosmetic=\(marker)\n") }
-         return DigestSupport.sha256Hex(canonical)
-     }
+ // Dependencies first, each once.
+ function withDependencies(name, seen = new Set(), parts = []) {
 ```
 
-**File**: `wBlockCoreService/wBlockCoreService.swift` (modified, +1/-3)
+**File**: `Packages/wblock-engine/js/test/set-cookie-conflict.test.mjs` (added, +94/-0)
 ```diff
-@@ -1997,8 +1997,7 @@ web.facebook.com,www.facebook.com,m.facebook.com##+js(trusted-prevent-dom-bypass
-         if Task.isCancelled || isCancelled?() == true {
-             throw CancellationError()
-         }
--        // Normalize display ordering without losing newest-first overflow
--        // priority. Both cache identity and conversion use this same order.
-+        // Use a stable ID order so updating one list does not shift indices or #681 ownership.
-         let orderedSelectedFilters = ContentBlockerMappingService.orderedForCompilation(orderedSelectedFilters)
-         let filters = ContentBlockerIncrementalCache.canonicalFilterOrder(filters)
-         let rulesFilename = targetInfo.rulesFilename
-@@ -2020,7 +2019,6 @@ web.facebook.com,www.facebook.com,m.facebook.com##+js(trusted-prevent-dom-bypass
-             groupIdentifier: groupIdentifier,
-             extraRulesText: signatureExtras,
-             cosmeticSites: cosmeticSites,
--            compileOrder: orderedSelectedFilters,
-             containerURL: containerURL
-         )
-         let storedSignature = ContentBlockerIncrementalCache.loadInputSignature(
+@@ -0,0 +1,94 @@
++import assert from 'node:assert/strict';
++import { execFileSync } from 'node:child_process';
++import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import test from 'node:test';
++import { CookieJar, JSDOM, VirtualConsole } from 'jsdom';
++
++const dir = mkdtempSync(join(tmpdir(), 'wbe-cookie-conflict-'));
++let trustedSetCookieSrc;
++let trustedSetCookieReloadSrc;
++let trustedSetLocalStorageSrc;
++let trustedSetSessionStorageSrc;
++try {
++    execFileSync(process.execPath, [new URL('../build-scriptlets.mjs', import.meta.url).pathname, dir]);
++    trustedSetCookieSrc = readFileSync(join(dir, 'trusted-set-cookie.js'), 'utf8');
++    trustedSetCookieReloadSrc = readFileSync(join(dir, 'trusted-set-cookie-reload.js'), 'utf8');
++    trustedSetLocalStorageSrc = readFileSync(join(dir, 'trusted-set-local-storage-item.js'), 'utf8');
++    trustedSetSessionStorageSrc = readFileSync(join(dir, 'trusted-set-session-storage-item.js'), 'utf8');
++} finally { rmSync(dir, { recursive: true, force: true }); }
++
++test('conflicting cookie reload scriptlets settle after one reload instead of looping (#1303)', () => {
++    const cookieJar = new CookieJar();
++    const uboValue = '{"version":"1","date":"2029_07_03","third_party_consent":"withdrawn","categories":{},"integration_controls":{}}';
++    const adgValue = '5_2030_01_01_1';
++
++    const runPageLoad = () => {
++        let reloads = 0;
++        const virtualConsole = new VirtualConsole();
++        virtualConsole.on('jsdomError', err => {
++            if (String(err?.message || err).includes('Not implemented: navigation')) reloads += 1;
++        });
++        const dom = new JSDOM('<!doctype html><html><body></body></html>', {
++            url: 'https://www.threads.com/',
++            cookieJar,
++            virtualConsole,
++            runScripts: 'outside-only',
++        });
++        const w = dom.window;
++        w.Request = Request;
++        try {
++            w.__wbeScriptletCalls = {
++                'trusted-set-cookie': [['cb', uboValue, '', '', 'reload', '1']],
++                'trusted-set-cookie-reload': [['cb', adgValue]],
++            };
++            w.eval(trustedSetCookieSrc);
++            w.eval(trustedSetCookieReloadSrc);
++            return { reloads, cookie: w.document.cookie };
++        } finally {
++            w.close();
++        }
++    };
++
++    const first = runPageLoad();
++    assert.equal(first.reloads, 1);
++    assert.ok(first.cookie.includes(`cb=${uboValue}`), `expected uBO cookie value, got: ${first.cookie}`);
++    assert.ok(!first.cookie.includes(adgValue), `second rule must not overwrite cb: ${first.cookie}`);
++
++    const second = runPageLoad();
++    assert.equal(second.reloads, 0, 'second load must not reload again');
++    assert.ok(second.cookie.includes(`cb=${uboValue}`));
++});
++
++test('conflicting storage reload scriptlets only apply the first writer per namespace and key', () => {
++    const dom = new JSDOM('<!doctype html><html><body></body></html>', {
++        url: 'https://example.com/',
++        runScripts: 'outside-only',
++    });
++    const w = dom.window;
++    w.Request = Request;
++    const timeouts = [];
++    w.setTimeout = (fn, ms) => { timeouts.push(ms); return timeouts.length; };
++    try {
++        w.__wbeScriptletCalls = {
++            'trusted-set-local-storage-item': [
++                ['consent', 'first', 'reload', '100'],
++                ['consent', 'second', 'reload', '100'],
++                ['other', 'kept'],
++            ],
++            'trusted-set-session-storage-item': [
++                ['consent', 'session-first', 'reload', '50'],
++                ['consent', 'session-second', 'reload', '50'],
++            ],
++        };
++        w.eval(trustedSetLocalStorageSrc);
++        w.eval(trustedSetSessionStorageSrc);
++        assert.equal(w.localStorage.getItem('consent'), 'first');
++        assert.equal(w.localStorage.getItem('other'), 'kept');
++        assert.equal(w.sessionStorage.getItem('consent'), 'session-first');
++        assert.deepEqual(timeouts, [100, 50]);
++    } finally {
++        w.close();
++    }
++});
 ```
 
----
-
-### Incident Patch 3: `a3955c19` (2026-12-27)
-**Commit Message**: Compile the sheet test with the files SwiftUICompatibility now needs
-
-**File**: `scripts/test_apply_sheet_presentation.sh` (modified, +2/-1)
+**File**: `wBlock Scripts (iOS)/Resources/scriptlets/set-cookie-reload.js` (modified, +1/-1)
 ```diff
-@@ -13,7 +13,8 @@ app="$work/ApplySheetProbe.app"
- mkdir -p "$app"
- xcrun --sdk iphonesimulator swiftc -parse-as-library -target "$(uname -m)-apple-ios17.0-simulator" \
-     -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" \
--    "$source" "$root/scripts/test_apply_sheet_presentation.swift" -o "$app/ApplySheetProbe"
-+    "$source" "$root/wBlock/LiquidGlassDesignSystem.swift" "$root/wBlock/Haptics.swift" \
-+    "$root/scripts/test_apply_sheet_presentation.swift" -o "$app/ApplySheetProbe"
- /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string $bundle" \
-     -c 'Add :CFBundleExecutable string ApplySheetProbe' \
-     -c 'Add :CFBundlePackageType string APPL' \
+@@ -1 +1 @@
+-(function(){try{let m=function(){return["accept","reject","accepted","rejected","notaccepted","allow","disallow","deny","allowed","denied","approved","disapproved","checked","unchecked","dismiss","dismissed","enable","disable","enabled","disabled","essential","nonessential","forbidden","forever","hide","hidden","necessary","required","ok","on","off","true","t","false","f","yes","y","no","n","all","none","functional","granted","done","decline","declined","closed","next","mandatory","disagree","agree","set","unset","given"]},l=function(){if(l.safe)return l.safe;const t=globalThis,r={Array_from:Array.from,Error:t.Error,Function_toString:Function.prototype.call.bind(t.Function.prototype.toString),Math_floor:Math.floor,Math_max:Math.max,Math_min:Math.min,Math_random:Math.random,Object,Object_defineProperty:Object.defineProperty.bind(Object),Object_defineProperties:Object.defineProperties.bind(Object),Object_fromEntries:Object.fromEntries.bind(Object),Object_getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor.bind(Object),Object_hasOwn:Object.hasOwn.bind(Object),Object_toString:Object.prototype.toString,RegExp:t.RegExp,RegExp_test:Function.prototype.call.bind(t.RegExp.prototype.test),RegExp_exec:t.RegExp.prototype.exec,Request_clone:t.Request.prototype.clone,String:t.String,String_fromCharCode:String.fromCharCode,String_includes:String.prototype.includes,String_split:String.prototype.split,XMLHttpRequest:t.XMLHttpRequest,XMLHttpRequest_open:Function.prototype.call.bind(t.XMLHttpRequest.prototype.open),XMLHttpRequest_send:Function.prototype.call.bind(t.XMLHttpRequest.prototype.send),addEventListener:t.EventTarget.prototype.addEventListener,removeEventListener:t.EventTarget.prototype.removeEventListener,fetch:t.fetch,JSON:t.JSON,JSON_parse:(()=>{const e=Symbol.for("wbe.nativeJSONParse");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.parse,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.parse,t.JSON)})(),JSON_stringify:(()=>{const e=Symbol.for("wbe.nativeJSONStringify");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.stringify,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.stringify,t.JSON)})(),structuredClone:Function.prototype.call.bind(t.structuredClone,t),log:console.log.bind(console),logLevel:0,makeLogPrefix(...e){return this.sendToLogger&&`[${e.join(" \u205D ")}]`||""},uboLog(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("info",...e)},uboErr(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("error",...e)},escapeRegexChars(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")},initPattern(e,o={}){if(e==="")return{matchAll:!0,expect:!0};const n=o.canNegate!==!0||e.startsWith("!")===!1;n===!1&&(e=e.slice(1));const c=/^\/(.+)\/([gimsu]*)$/.exec(e);return c!==null?{re:new this.RegExp(c[1],c[2]||o.flags),expect:n}:o.flags!==void 0?{re:new this.RegExp(this.escapeRegexChars(e),o.flags),expect:n}:{pattern:e,expect:n}},testPattern(e,o){return e.matchAll?!0:e.re?this.RegExp_test(e.re,o)===e.expect:this.String_includes.call(`${o}`,e.pattern)===e.expect},patternToRegex(e,o=void 0,n=!1){if(e==="")return/^/;const c=/^\/(.+)\/([gimsu]*)$/.exec(e);if(c===null){const i=this.escapeRegexChars(e);return new RegExp(n?`^${i}$`:i,o)}try{return new RegExp(c[1],c[2]||void 0)}catch{}return/^/},parseVarargs(e){const o=e.reduce((n,c,i,u)=>{if(i&1)return n;const d=u[i+1],p=/^\d+$/.test(d)?parseInt(d,10):d;return n.push([u[i],p]),n},[]);return this.Object_fromEntries(o)}};if(l.safe=r,b.bcSecret===void 0)return r;r.logLevel=b.logLevel||1;let s="",f="",a=0;r.toLogText=(e,...o)=>{if(o.length===0)return;const n=`[${document.location.hostname||document.location.href}]${o.join(" ")}`;if(!(n===f&&e===s&&Date.now()-a<5e3))return s=e,f=n,a=Date.now(),n};try{const e=new t.BroadcastChannel(b.bcSecret);let o=[];r.sendToLogger=(n,...c)=>{const i=r.toLogText(n,...c);if(i!==void 0){if(o===void 0)return e.postMessage({what:"messageToLogger",type:n,text:i});o.push({type:n,text:i})}},e.onmessage=n=>{switch(n.data){case"iamready!":if(o===void 0)break;o.forEach(({type:i,text:u})=>e.postMessage({what:"messageToLogger",type:i,text:u})),o=void 0;break;case"setScriptletLogLevelToOne":r.logLevel=1;break;case"setScriptletLogLevelToTwo":r.logLevel=2;break}},e.postMessage("areyouready?")}catch{r.sendToLogger=(e,...o)=>{const n=r.toLogText(e,...o);n!==void 0&&r.log(`uBO ${n}`)}}return r},h=function(t=""){const r=l();for(const s of r.String_split.call(document.cookie,/\s*;\s*/)){const f=s.indexOf("=");if(f!==-1&&s.slice(0,f)===t)return s.slice(f+1).trim()}},O=function(t=!1,r="",s="",f="",a="",e={}){t===!1&&/[^!#$%&'*+\-.0-9A-Z[\]^_`a-z|~]/.test(r)&&(r=encodeURIComponent(r)),/[^ -:<-[\]-~]/.test(s)&&(s=encodeURIComponent(s));const o=h(r);if(o!==void 0&&e.dontOverwr
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/scriptlets/set-cookie.js` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-(function(){try{let m=function(){return["accept","reject","accepted","rejected","notaccepted","allow","disallow","deny","allowed","denied","approved","disapproved","checked","unchecked","dismiss","dismissed","enable","disable","enabled","disabled","essential","nonessential","forbidden","forever","hide","hidden","necessary","required","ok","on","off","true","t","false","f","yes","y","no","n","all","none","functional","granted","done","decline","declined","closed","next","mandatory","disagree","agree","set","unset","given"]},l=function(){if(l.safe)return l.safe;const t=globalThis,r={Array_from:Array.from,Error:t.Error,Function_toString:Function.prototype.call.bind(t.Function.prototype.toString),Math_floor:Math.floor,Math_max:Math.max,Math_min:Math.min,Math_random:Math.random,Object,Object_defineProperty:Object.defineProperty.bind(Object),Object_defineProperties:Object.defineProperties.bind(Object),Object_fromEntries:Object.fromEntries.bind(Object),Object_getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor.bind(Object),Object_hasOwn:Object.hasOwn.bind(Object),Object_toString:Object.prototype.toString,RegExp:t.RegExp,RegExp_test:Function.prototype.call.bind(t.RegExp.prototype.test),RegExp_exec:t.RegExp.prototype.exec,Request_clone:t.Request.prototype.clone,String:t.String,String_fromCharCode:String.fromCharCode,String_includes:String.prototype.includes,String_split:String.prototype.split,XMLHttpRequest:t.XMLHttpRequest,XMLHttpRequest_open:Function.prototype.call.bind(t.XMLHttpRequest.prototype.open),XMLHttpRequest_send:Function.prototype.call.bind(t.XMLHttpRequest.prototype.send),addEventListener:t.EventTarget.prototype.addEventListener,removeEventListener:t.EventTarget.prototype.removeEventListener,fetch:t.fetch,JSON:t.JSON,JSON_parse:(()=>{const e=Symbol.for("wbe.nativeJSONParse");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.parse,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.parse,t.JSON)})(),JSON_stringify:(()=>{const e=Symbol.for("wbe.nativeJSONStringify");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.stringify,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.stringify,t.JSON)})(),structuredClone:Function.prototype.call.bind(t.structuredClone,t),log:console.log.bind(console),logLevel:0,makeLogPrefix(...e){return this.sendToLogger&&`[${e.join(" \u205D ")}]`||""},uboLog(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("info",...e)},uboErr(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("error",...e)},escapeRegexChars(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")},initPattern(e,o={}){if(e==="")return{matchAll:!0,expect:!0};const n=o.canNegate!==!0||e.startsWith("!")===!1;n===!1&&(e=e.slice(1));const s=/^\/(.+)\/([gimsu]*)$/.exec(e);return s!==null?{re:new this.RegExp(s[1],s[2]||o.flags),expect:n}:o.flags!==void 0?{re:new this.RegExp(this.escapeRegexChars(e),o.flags),expect:n}:{pattern:e,expect:n}},testPattern(e,o){return e.matchAll?!0:e.re?this.RegExp_test(e.re,o)===e.expect:this.String_includes.call(`${o}`,e.pattern)===e.expect},patternToRegex(e,o=void 0,n=!1){if(e==="")return/^/;const s=/^\/(.+)\/([gimsu]*)$/.exec(e);if(s===null){const i=this.escapeRegexChars(e);return new RegExp(n?`^${i}$`:i,o)}try{return new RegExp(s[1],s[2]||void 0)}catch{}return/^/},parseVarargs(e){const o=e.reduce((n,s,i,a)=>{if(i&1)return n;const d=a[i+1],p=/^\d+$/.test(d)?parseInt(d,10):d;return n.push([a[i],p]),n},[]);return this.Object_fromEntries(o)}};if(l.safe=r,b.bcSecret===void 0)return r;r.logLevel=b.logLevel||1;let c="",u="",f=0;r.toLogText=(e,...o)=>{if(o.length===0)return;const n=`[${document.location.hostname||document.location.href}]${o.join(" ")}`;if(!(n===u&&e===c&&Date.now()-f<5e3))return c=e,u=n,f=Date.now(),n};try{const e=new t.BroadcastChannel(b.bcSecret);let o=[];r.sendToLogger=(n,...s)=>{const i=r.toLogText(n,...s);if(i!==void 0){if(o===void 0)return e.postMessage({what:"messageToLogger",type:n,text:i});o.push({type:n,text:i})}},e.onmessage=n=>{switch(n.data){case"iamready!":if(o===void 0)break;o.forEach(({type:i,text:a})=>e.postMessage({what:"messageToLogger",type:i,text:a})),o=void 0;break;case"setScriptletLogLevelToOne":r.logLevel=1;break;case"setScriptletLogLevelToTwo":r.logLevel=2;break}},e.postMessage("areyouready?")}catch{r.sendToLogger=(e,...o)=>{const n=r.toLogText(e,...o);n!==void 0&&r.log(`uBO ${n}`)}}return r},h=function(t=""){const r=l();for(const c of r.String_split.call(document.cookie,/\s*;\s*/)){const u=c.indexOf("=");if(u!==-1&&c.slice(0,u)===t)return c.slice(u+1).trim()}},O=function(t=!1,r="",c="",u="",f="",e={}){t===!1&&/[^!#$%&'*+\-.0-9A-Z[\]^_`a-z|~]/.test(r)&&(r=encodeURIComponent(r)),/[^ -:<-[\]-~]/.test(c)&&(c=encodeURIComponent(c));const o=h(r);if(o!==void 0&&e.dontOverwr
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/scriptlets/set-local-storage-item.js` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-(function(){try{let u=function(){if(u.safe)return u.safe;const t=globalThis,i={Array_from:Array.from,Error:t.Error,Function_toString:Function.prototype.call.bind(t.Function.prototype.toString),Math_floor:Math.floor,Math_max:Math.max,Math_min:Math.min,Math_random:Math.random,Object,Object_defineProperty:Object.defineProperty.bind(Object),Object_defineProperties:Object.defineProperties.bind(Object),Object_fromEntries:Object.fromEntries.bind(Object),Object_getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor.bind(Object),Object_hasOwn:Object.hasOwn.bind(Object),Object_toString:Object.prototype.toString,RegExp:t.RegExp,RegExp_test:Function.prototype.call.bind(t.RegExp.prototype.test),RegExp_exec:t.RegExp.prototype.exec,Request_clone:t.Request.prototype.clone,String:t.String,String_fromCharCode:String.fromCharCode,String_includes:String.prototype.includes,String_split:String.prototype.split,XMLHttpRequest:t.XMLHttpRequest,XMLHttpRequest_open:Function.prototype.call.bind(t.XMLHttpRequest.prototype.open),XMLHttpRequest_send:Function.prototype.call.bind(t.XMLHttpRequest.prototype.send),addEventListener:t.EventTarget.prototype.addEventListener,removeEventListener:t.EventTarget.prototype.removeEventListener,fetch:t.fetch,JSON:t.JSON,JSON_parse:(()=>{const e=Symbol.for("wbe.nativeJSONParse");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.parse,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.parse,t.JSON)})(),JSON_stringify:(()=>{const e=Symbol.for("wbe.nativeJSONStringify");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.stringify,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.stringify,t.JSON)})(),structuredClone:Function.prototype.call.bind(t.structuredClone,t),log:console.log.bind(console),logLevel:0,makeLogPrefix(...e){return this.sendToLogger&&`[${e.join(" \u205D ")}]`||""},uboLog(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("info",...e)},uboErr(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("error",...e)},escapeRegexChars(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")},initPattern(e,r={}){if(e==="")return{matchAll:!0,expect:!0};const n=r.canNegate!==!0||e.startsWith("!")===!1;n===!1&&(e=e.slice(1));const c=/^\/(.+)\/([gimsu]*)$/.exec(e);return c!==null?{re:new this.RegExp(c[1],c[2]||r.flags),expect:n}:r.flags!==void 0?{re:new this.RegExp(this.escapeRegexChars(e),r.flags),expect:n}:{pattern:e,expect:n}},testPattern(e,r){return e.matchAll?!0:e.re?this.RegExp_test(e.re,r)===e.expect:this.String_includes.call(`${r}`,e.pattern)===e.expect},patternToRegex(e,r=void 0,n=!1){if(e==="")return/^/;const c=/^\/(.+)\/([gimsu]*)$/.exec(e);if(c===null){const o=this.escapeRegexChars(e);return new RegExp(n?`^${o}$`:o,r)}try{return new RegExp(c[1],c[2]||void 0)}catch{}return/^/},parseVarargs(e){const r=e.reduce((n,c,o,a)=>{if(o&1)return n;const l=a[o+1],b=/^\d+$/.test(l)?parseInt(l,10):l;return n.push([a[o],b]),n},[]);return this.Object_fromEntries(r)}};if(u.safe=i,p.bcSecret===void 0)return i;i.logLevel=p.logLevel||1;let f="",s="",d=0;i.toLogText=(e,...r)=>{if(r.length===0)return;const n=`[${document.location.hostname||document.location.href}]${r.join(" ")}`;if(!(n===s&&e===f&&Date.now()-d<5e3))return f=e,s=n,d=Date.now(),n};try{const e=new t.BroadcastChannel(p.bcSecret);let r=[];i.sendToLogger=(n,...c)=>{const o=i.toLogText(n,...c);if(o!==void 0){if(r===void 0)return e.postMessage({what:"messageToLogger",type:n,text:o});r.push({type:n,text:o})}},e.onmessage=n=>{switch(n.data){case"iamready!":if(r===void 0)break;r.forEach(({type:o,text:a})=>e.postMessage({what:"messageToLogger",type:o,text:a})),r=void 0;break;case"setScriptletLogLevelToOne":i.logLevel=1;break;case"setScriptletLogLevelToTwo":i.logLevel=2;break}},e.postMessage("areyouready?")}catch{i.sendToLogger=(e,...r)=>{const n=i.toLogText(e,...r);n!==void 0&&i.log(`uBO ${n}`)}}return i},m=function(){return["accept","reject","accepted","rejected","notaccepted","allow","disallow","deny","allowed","denied","approved","disapproved","checked","unchecked","dismiss","dismissed","enable","disable","enabled","disabled","essential","nonessential","forbidden","forever","hide","hidden","necessary","required","ok","on","off","true","t","false","f","yes","y","no","n","all","none","functional","granted","done","decline","declined","closed","next","mandatory","disagree","agree","set","unset","given"]},y=function(t="local",i=!1,f="",s="",d={}){if(f==="")return;s==="emptyArr"?s="[]":s==="emptyObj"&&(s="{}");const e=["","undefined","null","{}","[]",'""',"$remove$",...m()];if(i)s.includes("$now$")&&(s=s.replaceAll("$now$",Date.now())),s.includes("$currentDate$")&&(s=s.replaceAll("$currentDate$",`${Date()}`)),s.includes("$currentISODate$")&&(s=s.replaceAll("$currentISODate$",new Da
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/scriptlets/set-session-storage-item.js` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-(function(){try{let u=function(){if(u.safe)return u.safe;const t=globalThis,i={Array_from:Array.from,Error:t.Error,Function_toString:Function.prototype.call.bind(t.Function.prototype.toString),Math_floor:Math.floor,Math_max:Math.max,Math_min:Math.min,Math_random:Math.random,Object,Object_defineProperty:Object.defineProperty.bind(Object),Object_defineProperties:Object.defineProperties.bind(Object),Object_fromEntries:Object.fromEntries.bind(Object),Object_getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor.bind(Object),Object_hasOwn:Object.hasOwn.bind(Object),Object_toString:Object.prototype.toString,RegExp:t.RegExp,RegExp_test:Function.prototype.call.bind(t.RegExp.prototype.test),RegExp_exec:t.RegExp.prototype.exec,Request_clone:t.Request.prototype.clone,String:t.String,String_fromCharCode:String.fromCharCode,String_includes:String.prototype.includes,String_split:String.prototype.split,XMLHttpRequest:t.XMLHttpRequest,XMLHttpRequest_open:Function.prototype.call.bind(t.XMLHttpRequest.prototype.open),XMLHttpRequest_send:Function.prototype.call.bind(t.XMLHttpRequest.prototype.send),addEventListener:t.EventTarget.prototype.addEventListener,removeEventListener:t.EventTarget.prototype.removeEventListener,fetch:t.fetch,JSON:t.JSON,JSON_parse:(()=>{const e=Symbol.for("wbe.nativeJSONParse");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.parse,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.parse,t.JSON)})(),JSON_stringify:(()=>{const e=Symbol.for("wbe.nativeJSONStringify");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.stringify,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.stringify,t.JSON)})(),structuredClone:Function.prototype.call.bind(t.structuredClone,t),log:console.log.bind(console),logLevel:0,makeLogPrefix(...e){return this.sendToLogger&&`[${e.join(" \u205D ")}]`||""},uboLog(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("info",...e)},uboErr(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("error",...e)},escapeRegexChars(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")},initPattern(e,r={}){if(e==="")return{matchAll:!0,expect:!0};const n=r.canNegate!==!0||e.startsWith("!")===!1;n===!1&&(e=e.slice(1));const c=/^\/(.+)\/([gimsu]*)$/.exec(e);return c!==null?{re:new this.RegExp(c[1],c[2]||r.flags),expect:n}:r.flags!==void 0?{re:new this.RegExp(this.escapeRegexChars(e),r.flags),expect:n}:{pattern:e,expect:n}},testPattern(e,r){return e.matchAll?!0:e.re?this.RegExp_test(e.re,r)===e.expect:this.String_includes.call(`${r}`,e.pattern)===e.expect},patternToRegex(e,r=void 0,n=!1){if(e==="")return/^/;const c=/^\/(.+)\/([gimsu]*)$/.exec(e);if(c===null){const o=this.escapeRegexChars(e);return new RegExp(n?`^${o}$`:o,r)}try{return new RegExp(c[1],c[2]||void 0)}catch{}return/^/},parseVarargs(e){const r=e.reduce((n,c,o,a)=>{if(o&1)return n;const l=a[o+1],b=/^\d+$/.test(l)?parseInt(l,10):l;return n.push([a[o],b]),n},[]);return this.Object_fromEntries(r)}};if(u.safe=i,p.bcSecret===void 0)return i;i.logLevel=p.logLevel||1;let f="",s="",d=0;i.toLogText=(e,...r)=>{if(r.length===0)return;const n=`[${document.location.hostname||document.location.href}]${r.join(" ")}`;if(!(n===s&&e===f&&Date.now()-d<5e3))return f=e,s=n,d=Date.now(),n};try{const e=new t.BroadcastChannel(p.bcSecret);let r=[];i.sendToLogger=(n,...c)=>{const o=i.toLogText(n,...c);if(o!==void 0){if(r===void 0)return e.postMessage({what:"messageToLogger",type:n,text:o});r.push({type:n,text:o})}},e.onmessage=n=>{switch(n.data){case"iamready!":if(r===void 0)break;r.forEach(({type:o,text:a})=>e.postMessage({what:"messageToLogger",type:o,text:a})),r=void 0;break;case"setScriptletLogLevelToOne":i.logLevel=1;break;case"setScriptletLogLevelToTwo":i.logLevel=2;break}},e.postMessage("areyouready?")}catch{i.sendToLogger=(e,...r)=>{const n=i.toLogText(e,...r);n!==void 0&&i.log(`uBO ${n}`)}}return i},m=function(){return["accept","reject","accepted","rejected","notaccepted","allow","disallow","deny","allowed","denied","approved","disapproved","checked","unchecked","dismiss","dismissed","enable","disable","enabled","disabled","essential","nonessential","forbidden","forever","hide","hidden","necessary","required","ok","on","off","true","t","false","f","yes","y","no","n","all","none","functional","granted","done","decline","declined","closed","next","mandatory","disagree","agree","set","unset","given"]},y=function(t="local",i=!1,f="",s="",d={}){if(f==="")return;s==="emptyArr"?s="[]":s==="emptyObj"&&(s="{}");const e=["","undefined","null","{}","[]",'""',"$remove$",...m()];if(i)s.includes("$now$")&&(s=s.replaceAll("$now$",Date.now())),s.includes("$currentDate$")&&(s=s.replaceAll("$currentDate$",`${Date()}`)),s.includes("$currentISODate$")&&(s=s.replaceAll("$currentISODate$",new Da
+```
+
+**File**: `wBlock Scripts (iOS)/Resources/scriptlets/trusted-set-cookie-reload.js` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-(function(){try{let a=function(){if(a.safe)return a.safe;const t=globalThis,r={Array_from:Array.from,Error:t.Error,Function_toString:Function.prototype.call.bind(t.Function.prototype.toString),Math_floor:Math.floor,Math_max:Math.max,Math_min:Math.min,Math_random:Math.random,Object,Object_defineProperty:Object.defineProperty.bind(Object),Object_defineProperties:Object.defineProperties.bind(Object),Object_fromEntries:Object.fromEntries.bind(Object),Object_getOwnPropertyDescriptor:Object.getOwnPropertyDescriptor.bind(Object),Object_hasOwn:Object.hasOwn.bind(Object),Object_toString:Object.prototype.toString,RegExp:t.RegExp,RegExp_test:Function.prototype.call.bind(t.RegExp.prototype.test),RegExp_exec:t.RegExp.prototype.exec,Request_clone:t.Request.prototype.clone,String:t.String,String_fromCharCode:String.fromCharCode,String_includes:String.prototype.includes,String_split:String.prototype.split,XMLHttpRequest:t.XMLHttpRequest,XMLHttpRequest_open:Function.prototype.call.bind(t.XMLHttpRequest.prototype.open),XMLHttpRequest_send:Function.prototype.call.bind(t.XMLHttpRequest.prototype.send),addEventListener:t.EventTarget.prototype.addEventListener,removeEventListener:t.EventTarget.prototype.removeEventListener,fetch:t.fetch,JSON:t.JSON,JSON_parse:(()=>{const e=Symbol.for("wbe.nativeJSONParse");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.parse,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.parse,t.JSON)})(),JSON_stringify:(()=>{const e=Symbol.for("wbe.nativeJSONStringify");if(typeof t[e]!="function")try{Object.defineProperty(t,e,{value:Function.prototype.call.bind(t.JSON.stringify,t.JSON),configurable:!0})}catch{}return typeof t[e]=="function"?t[e]:Function.prototype.call.bind(t.JSON.stringify,t.JSON)})(),structuredClone:Function.prototype.call.bind(t.structuredClone,t),log:console.log.bind(console),logLevel:0,makeLogPrefix(...e){return this.sendToLogger&&`[${e.join(" \u205D ")}]`||""},uboLog(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("info",...e)},uboErr(...e){if(this.sendToLogger!==void 0&&!(e===void 0||e[0]===""))return this.sendToLogger("error",...e)},escapeRegexChars(e){return e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")},initPattern(e,o={}){if(e==="")return{matchAll:!0,expect:!0};const n=o.canNegate!==!0||e.startsWith("!")===!1;n===!1&&(e=e.slice(1));const s=/^\/(.+)\/([gimsu]*)$/.exec(e);return s!==null?{re:new this.RegExp(s[1],s[2]||o.flags),expect:n}:o.flags!==void 0?{re:new this.RegExp(this.escapeRegexChars(e),o.flags),expect:n}:{pattern:e,expect:n}},testPattern(e,o){return e.matchAll?!0:e.re?this.RegExp_test(e.re,o)===e.expect:this.String_includes.call(`${o}`,e.pattern)===e.expect},patternToRegex(e,o=void 0,n=!1){if(e==="")return/^/;const s=/^\/(.+)\/([gimsu]*)$/.exec(e);if(s===null){const c=this.escapeRegexChars(e);return new RegExp(n?`^${c}$`:c,o)}try{return new RegExp(s[1],s[2]||void 0)}catch{}return/^/},parseVarargs(e){const o=e.reduce((n,s,c,l)=>{if(c&1)return n;const g=l[c+1],p=/^\d+$/.test(g)?parseInt(g,10):g;return n.push([l[c],p]),n},[]);return this.Object_fromEntries(o)}};if(a.safe=r,b.bcSecret===void 0)return r;r.logLevel=b.logLevel||1;let i="",u="",f=0;r.toLogText=(e,...o)=>{if(o.length===0)return;const n=`[${document.location.hostname||document.location.href}]${o.join(" ")}`;if(!(n===u&&e===i&&Date.now()-f<5e3))return i=e,u=n,f=Date.now(),n};try{const e=new t.BroadcastChannel(b.bcSecret);let o=[];r.sendToLogger=(n,...s)=>{const c=r.toLogText(n,...s);if(c!==void 0){if(o===void 0)return e.postMessage({what:"messageToLogger",type:n,text:c});o.push({type:n,text:c})}},e.onmessage=n=>{switch(n.data){case"iamready!":if(o===void 0)break;o.forEach(({type:c,text:l})=>e.postMessage({what:"messageToLogger",type:c,text:l})),o=void 0;break;case"setScriptletLogLevelToOne":r.logLevel=1;break;case"setScriptletLogLevelToTwo":r.logLevel=2;break}},e.postMessage("areyouready?")}catch{r.sendToLogger=(e,...o)=>{const n=r.toLogText(e,...o);n!==void 0&&r.log(`uBO ${n}`)}}return r},h=function(t=""){const r=a();for(const i of r.String_split.call(document.cookie,/\s*;\s*/)){const u=i.indexOf("=");if(u!==-1&&i.slice(0,u)===t)return i.slice(u+1).trim()}},O=function(t=!1,r="",i="",u="",f="",e={}){t===!1&&/[^!#$%&'*+\-.0-9A-Z[\]^_`a-z|~]/.test(r)&&(r=encodeURIComponent(r)),/[^ -:<-[\]-~]/.test(i)&&(i=encodeURIComponent(i));const o=h(r);if(o!==void 0&&e.dontOverwrite||o===i&&e.reload)return;const n=[r,"=",i];if(u!==""&&n.push("; expires=",u),f===""?f="/":f==="none"&&(f=""),f!==""&&f!=="/")return;if(f==="/"&&n.push("; path=/"),t){if(e.domain){let c=e.domain;if(/^\/.+\//.test(c)){const l=new URL(document.baseURI),p=new RegExp(c.slice(1,-1)).exec(l.hostname);c=p?p[0]:void 0}c&&n.push(`; domain=${c}`)}n.push("; Secure")}else/^__(Host|Secure)-/.test(r)&&n.push("; Secure");try{document.cookie=n.join("")}catch{}const s=h(r)===i;return s&&e.reload&&window.location.reload
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1307** (closed): Add Shadow DOM support to Element Zapper (@huseyinbal05)
 - **PR #1300** (closed): ci: catch changes that put the job token back in the signing builds, with Plumber (@Totara-thib)
 - **PR #1298** (2026-12-26): Rebuild only the changed blocker when one list updates and fix two #1290 gaps (@huseyinbal05)
 - **PR #1293** (2026-12-24): Keep generic cosmetic hides native, stop warming generic scriptlets, and throttle the blank-frame observer (@huseyinbal05)
 - **PR #1291** (2026-12-23): Improve Japanese translation (@Lark8037)
 - **PR #1286** (2026-12-21): ci: keep the job token out of the signing and release builds (@Totara-thib)
-- **PR #1283** (2026-12-20): Improve Japanese translation (@Lark8037)
 
 ---
 
@@ -2802,58 +2497,63 @@ Rebuild only the changed blocker when one list updates and fix two #1290 gaps
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in apply.rs
+## X. Stop conflicting cookie and storage scriptlets from looping
 
 **RULE**:
-When implementing operations in `Packages/wblock-engine/crates/wbe/src/apply.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Packages/wblock-engine/crates/wbe/src/runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 0xCUB3/wBlock. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a13d64c4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa14a0f4`: Stop conflicting cookie and storage scriptlets from looping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Packages/wblock-engine/crates/wbe/src/apply.rs`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Packages/wblock-engine/crates/wbe/src/runtime.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-#[derive(Clone, Debug)]
-        let Some((target, cosmetic_target)) = self.wide.as_ref().map(|w| (w.target, w.cosmetic_target)) else {
-            return self.rebalance(&base, cosmetic_target, budget).is_some()
-                || (cosmetic_target.is_some() && self.rebalance(&base, None, budget).is_some());
-        let mut others: Vec<usize> = (0..blockers).filter(|&t| t != target).collect();
-        others.sort_by_key(|&t| Some(t) == cosmetic_target);
-            // The wide blocker, then cosmetic-free slots, with cosmetic_target last.
-            slots.extend(others.iter().copied().take(k - 1));
-            if fixed.iter().all(|s| s.within(&limits))
-                && self.rebalance(&fixed, cosmetic_target.filter(|_| k < blockers), budget).is_some()
-            {
-    fn rebalance(&mut self, fixed: &[Size], exclude: Option<usize>, budget: &mut usize) -> Option<Vec<Size>> {
-        let targets: Vec<usize> = (0..fixed.len()).filter(|&t| Some(t) != exclude).collect();
-        if targets.is_empty() {
-            return None;
-        }
-        let mut weights: Vec<f64> = targets.iter().map(|&t| (1.0 - fixed[t].ratio(&limits)).max(0.0)).collect();
+#[derive(PartialEq, Eq, Hash)]
+enum StateTarget<'a> {
+    Cookie(&'a str),
+    LocalStorage(&'a str),
+    SessionStorage(&'a str),
+}
+
+fn state_target<'a>(call: &[&'a str]) -> Option<StateTarget<'a>> {
+    let key = *call.get(1)?;
+    if key.is_empty() {
+        return None;
+    }
+    match call[0] {
+        "set-cookie"
+        | "set-cookie-reload"
+        | "trusted-set-cookie"
+        | "trusted-set-cookie-reload"
+        | "adg:set-cookie"
+        | "adg:set-cookie-reload"
+        | "adg:trusted-set-cookie"
+        | "adg:trusted-set-cookie-reload" => Some(StateTarget::Cookie(key)),
+        "set-local-storage-item"
+        | "trusted-set-local-storage-item"
+        | "adg:set-local-storage-item"
+        | "adg:trusted-set-local-storage-item" => Some(StateTarget::LocalStorage(key)),
+        "set-session-storage-item"
+        | "trusted-set-session-storage-item"
+        | "adg:set-session-storage-item"
+        | "adg:trusted-set-session-storage-item" => Some(StateTarget::SessionStorage(key)),
+        _ => None,
+    }
+}
+
+        // Keep only one cookie/storage setter per target key so overlapping lists
+        // (for example uBlock + AdGuard Cookie Notices on threads.com, #1303)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    /// 1-based line number, the rule's `source.line`.
-    line: u32,
-    /// Hash of each list's text, for `fingerprint`.
-    text_hashes: Vec<u64>,
-#[derive(Clone, Debug, Hash)]
-            text_hashes: keys.iter().map(|key| key.text).collect(),
-        let Some(target) = self.wide.as_ref().map(|wide| wide.target) else {
-            return self.rebalance(&base, budget).is_some();
-            // The wide blocker, then the others in index order.
-            slots.extend((0..blockers).filter(|&t| t != target).take(k - 1));
-            if fixed.iter().all(|s| s.within(&limits)) && self.rebalance(&fixed, budget).is_some() {
-    fn rebalance(&mut self, fixed: &[Size], budget: &mut usize) -> Option<Vec<Size>> {
-        let targets: Vec<usize> = (0..fixed.len()).collect();
-        let mut weights: Vec<f64> = fixed.iter().map(|s| (1.0 - s.ratio(&limits)).max(0.0)).collect();
-            for ((weight, size), base) in weights.iter_mut().zip(&sizes).zip(fixed
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a13d64c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa14a0f4` are properly handled with clean fallback behavior.

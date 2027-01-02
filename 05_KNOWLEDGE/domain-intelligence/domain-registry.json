@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T09:52:37.383Z",
-  "total_records": 5232,
+  "last_updated": "2027-01-02T10:13:54.718Z",
+  "total_records": 5235,
   "domains": {
     "A": {
       "total": 70,
@@ -161,7 +161,7 @@
       ]
     },
     "D": {
-      "total": 1639,
+      "total": 1640,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1801,7 +1801,8 @@
         "DOM-D-6E9C8889",
         "DOM-D-47A10592",
         "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-kruszoneq-macusb-learnings-core-invariants",
+        "DOM-D-B6097320"
       ]
     },
     "E": {
@@ -2847,7 +2848,7 @@
       ]
     },
     "H": {
-      "total": 1446,
+      "total": 1448,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4294,7 +4295,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-comfy-org-direct3d-v3-learnings-core-inva",
         "domain_intelligence-technical-construction-intelligence-naklecha-caramel-2-core-invariants",
         "DOM-H-CCD17E3B",
-        "domain_intelligence-technical-construction-intelligence-hf-naklecha-caramel-2-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-hf-naklecha-caramel-2-learnings-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invar",
+        "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin"
       ]
     },
     "I": {
@@ -27198,8 +27201,8 @@
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "repository": "0xCUB3/wBlock",
-      "content_hash": "26adbd1d7c9684a6bda750fae2a3da41b437fa672140f0e648ac190475a2b644",
-      "created_at": "2026-12-29T08:59:28.178Z"
+      "content_hash": "d77941eb2ba6dbace395c07c63fee2dcde45c4ae4cbb9f6a56705b77da48673c",
+      "created_at": "2027-01-02T10:10:59.236Z"
     },
     "DOM-L-497D3321": {
       "record_id": "DOM-L-497D3321",
@@ -27250,8 +27253,8 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-learnings-technical-construction-intelligence-0xcub3-wblock-learni.md",
       "repository": "0xcub3-wblock-learnings",
-      "content_hash": "33569047363702fb3565359eb55353a558076085083915d3f56d0804a180a95f",
-      "created_at": "2026-12-29T08:59:43.690Z"
+      "content_hash": "a81cbe9e4a4b393085c480e04544ff5e012d827ddca78db404f80008c4f8b85b",
+      "created_at": "2027-01-02T10:13:51.918Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-core-invariants",
@@ -86328,8 +86331,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "1faed0f2bb7dad72e77224937051abef2a86960be7fe2cbd486dd116275c70bc",
-      "created_at": "2027-01-02T08:29:05.118Z"
+      "content_hash": "2468f623c63b308e6b36e945f80361ce2833e6df90a6d6e4fc908acf6fcc4b2c",
+      "created_at": "2027-01-02T10:13:54.718Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -95661,6 +95664,58 @@
       "repository": "hf-naklecha-caramel-2-learnings",
       "content_hash": "850e158cb0a2de1df6ac3ff09a03a579999fd94ebd2d9b7dbad47f8481452d60",
       "created_at": "2027-01-02T09:52:29.922Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invar": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invar",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: unsloth/Muse-Glimmer-1.5-30B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-muse-glimmer-1-5-30b-gguf-technical-construction-intelligence-unsloth.md",
+      "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "content_hash": "f7145b8b0192c0cb509e3067e1e756dd483cd13aada7445856acc69c23449257",
+      "created_at": "2027-01-02T10:13:10.533Z"
+    },
+    "DOM-D-B6097320": {
+      "record_id": "DOM-D-B6097320",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "INT4 QAT to GGUF Scale Zero-Point Misalignment (BUG-MUSE-01)",
+      "content": "Never allow an exporter to reconstruct continuous floating-point arrays from a model trained via QAT just to re-run an offline quantization pass. Map QAT scales directly to target block scales.",
+      "content_hash": "24791ab147475516605367884a41560903f1655c3a83224b0a19cd530f29571b",
+      "summary": "The source weights were already quantized at training time via simulated INT4/NVFP4 QAT, but the exporter treated them as continuous BF16 we -> Never allow an exporter to reconstruct continuous floating-point arrays from a model trained via QAT just to re-run an offline quantization ",
+      "provenance": {
+        "source_uri": "project://hf-unsloth-muse-glimmer-1.5-30b-gguf/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2027-01-02T10:13:14.439Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-muse-glimmer-1.5-30b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Dynamic v3.1 GGUF conversion notes documenting INT4 and NVFP4 QAT near-lossless extraction logic."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T10:13:45.516Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-technical-construction-intelligen.md",
+      "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "content_hash": "ce3432e3890ec979d361e401f9fabc8b3f2597bbe8999ace66ef064fc9c05625",
+      "created_at": "2027-01-02T10:13:47.370Z"
     }
   }
 }

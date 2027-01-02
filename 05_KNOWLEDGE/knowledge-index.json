@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T09:52:37.797Z",
+  "last_updated": "2027-01-02T10:13:55.186Z",
   "total_verified_learnings": 9476,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44211,
+  "total_items": 44221,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a65ffe12e85dcfff36663740f0a0f42cce9299dacfbd65d8f11a3a281c72896f",
+      "content_hash": "76703ab0a3a43b86d473588729a9547f6b343d67e32a2198fb9379e0b5febdeb",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T08:29:05.641Z"
+      "persisted_at": "2027-01-02T10:13:55.186Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -283828,8 +283828,8 @@
       "slug": "0xcub3-wblock",
       "platform": "github",
       "source_url": "https://github.com/0xCUB3/wBlock",
-      "source_version": "d2695f51",
-      "content_hash": "aaa3d1bde2a886ca1c6faa8b8a2e0de85be9363ce488ebb37089c96bd6352814",
+      "source_version": "23c00a95",
+      "content_hash": "94a29282776283b419f8a2fd508f604a0d40c75bbf1803cfd1eacd6478662f81",
       "dossier_path": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/0xcub3-wblock-learnings.md",
       "promoted_rules": [
@@ -283892,6 +283892,11 @@
           "number": 16405,
           "title": "Empirical Invariant Guard in apply.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17099,
+          "title": "Stop conflicting cookie and storage scriptlets from looping",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283899,7 +283904,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T08:59:26.186Z",
+      "verified_at": "2027-01-02T10:10:57.914Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283941,10 +283946,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-0xcub3-wblock-technical-construction-intelligence-0xcub3-wblock-core-invariants.md",
       "title": "Technical Construction Intelligence: 0xCUB3/wBlock Core Invariants",
       "repository": "0xCUB3/wBlock",
-      "source_version": "d2695f51",
-      "content_hash": "26adbd1d7c9684a6bda750fae2a3da41b437fa672140f0e648ac190475a2b644",
+      "source_version": "23c00a95",
+      "content_hash": "d77941eb2ba6dbace395c07c63fee2dcde45c4ae4cbb9f6a56705b77da48673c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T08:59:28.178Z"
+      "persisted_at": "2027-01-02T10:10:59.236Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock",
@@ -283953,10 +283958,10 @@
       "relative_path": "08_VERIFICATION/0xcub3-wblock-verification-protocol-empirical-defect-shield-for-0xcub3-wblock.md",
       "title": "Verification Protocol: Empirical Defect Shield for 0xCUB3/wBlock",
       "repository": "0xCUB3/wBlock",
-      "source_version": "d2695f51",
-      "content_hash": "f5dd5197db56449469b11edb322a1f66af2db918f8cf1930f43fd8ab663c51e8",
+      "source_version": "23c00a95",
+      "content_hash": "1304b619bf9d67a40d4697dc4807c1160ccbc7b36c88956a7cb9c6ecef9321c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T08:59:28.676Z"
+      "persisted_at": "2027-01-02T10:10:59.639Z"
     },
     "candidate_directive-update-cilium-runtime-builder": {
       "item_id": "candidate_directive-update-cilium-runtime-builder",
@@ -284203,9 +284208,9 @@
       "title": "Technical Construction Intelligence: 0xcub3-wblock-learnings Core Invariants",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "33569047363702fb3565359eb55353a558076085083915d3f56d0804a180a95f",
+      "content_hash": "a81cbe9e4a4b393085c480e04544ff5e012d827ddca78db404f80008c4f8b85b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-29T08:59:43.690Z"
+      "persisted_at": "2027-01-02T10:13:51.918Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-0xcub3-wblock-learnings",
@@ -284215,9 +284220,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 0xcub3-wblock-learnings",
       "repository": "0xcub3-wblock-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e1fc14240be818d5d29325f9fc088aa5f9b92b03fe45692d56e65c3b5e0e45b",
+      "content_hash": "358e8171e91b061151d4dee0b3b1bd070f628eba0d3eb96689bbc9db517462a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T08:59:44.143Z"
+      "persisted_at": "2027-01-02T10:13:52.374Z"
     },
     "learn-github-louis-cfm-coucou": {
       "learning_id": "learn-github-louis-cfm-coucou",
@@ -546918,16 +546923,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
       "source_version": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
-      "content_hash": "dbcc9468ec779db39945013115ccf8f8dccf3ef0ccf551b24cd5d64ad9c8211d",
+      "content_hash": "439c53419208074165dd74a158caea5ee5f003de05f9306d8f458ead80a57549",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 17100,
+          "title": "Mixed-Precision Multimodal Block Preservation Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17101,
+          "title": "RoPE Frequency Scaling Boundary Invariant for Million-Token Contexts",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T10:25:27.438Z",
+      "verified_at": "2027-01-02T10:13:09.347Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -574789,9 +574805,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1faed0f2bb7dad72e77224937051abef2a86960be7fe2cbd486dd116275c70bc",
+      "content_hash": "2468f623c63b308e6b36e945f80361ce2833e6df90a6d6e4fc908acf6fcc4b2c",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T08:29:05.118Z"
+      "persisted_at": "2027-01-02T10:13:54.718Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -607460,13 +607476,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TNWG-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-L1GU-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a6bfc8e21dc8ed39e16849fcb1f6a5bc8c1640db2979b19ac2dfabafffd82f6",
+      "content_hash": "7e2d8f1f5b6d2db9119fd3e23034b4f2a0aeda4d3a9c1e73f48f25966f9771ce",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T09:52:36.929Z"
+      "persisted_at": "2027-01-02T10:13:54.222Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -624667,6 +624683,132 @@
       "content_hash": "39c35cb60623c7fbc00f888d2332962183c8fa2d0210972c62b82ab47d8a9e86",
       "domain_letter": "K",
       "persisted_at": "2027-01-02T09:52:30.332Z"
+    },
+    "rule-17099": {
+      "learning_id": "rule-17099",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17099,
+      "title": "Stop conflicting cookie and storage scriptlets from looping",
+      "source_url": "https://github.com/0xCUB3/wBlock",
+      "source_version": "23c00a95",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T10:10:57.914Z"
+    },
+    "candidate_directive-stop-conflicting-cookie-and-storage-scriptlets-from-looping": {
+      "item_id": "candidate_directive-stop-conflicting-cookie-and-storage-scriptlets-from-looping",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KZAJ-stop-conflicting-cookie-and-storage-scriptlets-from-looping.md",
+      "title": "Stop conflicting cookie and storage scriptlets from looping",
+      "repository": "0xcub3-wblock-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6e900ea1c7329d8a0f2ecc68f794b0cb30d02c2f04652885af7ac18ce2e00905",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T10:13:51.404Z"
+    },
+    "rule-17100": {
+      "learning_id": "rule-17100",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17100,
+      "title": "Mixed-Precision Multimodal Block Preservation Rule",
+      "source_url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "source_version": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T10:13:09.347Z"
+    },
+    "rule-17101": {
+      "learning_id": "rule-17101",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17101,
+      "title": "RoPE Frequency Scaling Boundary Invariant for Million-Token Contexts",
+      "source_url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "source_version": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T10:13:09.347Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invar": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-muse-glimmer-1-5-30b-gguf-technical-construction-intelligence-unsloth.md",
+      "title": "Technical Construction Intelligence: unsloth/Muse-Glimmer-1.5-30B-GGUF Core Invariants",
+      "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "source_version": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+      "content_hash": "f7145b8b0192c0cb509e3067e1e756dd483cd13aada7445856acc69c23449257",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T10:13:10.533Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-muse-glimmer-1-5-30b-g": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-muse-glimmer-1-5-30b-g",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-unsloth-muse-glimmer-1-5-30b-gguf-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "source_version": "hf-unsloth-muse-glimmer-1.5-30b-gguf",
+      "content_hash": "7752962fbe91e6aa3e1d237830871a72324659ed3c6b61d363b0a6a12fdb1550",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T10:13:11.032Z"
+    },
+    "candidate_directive-mixed-precision-multimodal-block-preservation-rule": {
+      "item_id": "candidate_directive-mixed-precision-multimodal-block-preservation-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KVE6-mixed-precision-multimodal-block-preservation-rule.md",
+      "title": "Mixed-Precision Multimodal Block Preservation Rule",
+      "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df7d4c0e3d7b861ace0a38cc80fa6f10c6e87398c738d61a0e07d9451b5216c1",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T10:13:46.352Z"
+    },
+    "candidate_directive-rope-frequency-scaling-boundary-invariant-for-million-token-contexts": {
+      "item_id": "candidate_directive-rope-frequency-scaling-boundary-invariant-for-million-token-contexts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KVE7-rope-frequency-scaling-boundary-invariant-for-million-token-contexts.md",
+      "title": "RoPE Frequency Scaling Boundary Invariant for Million-Token Contexts",
+      "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e475bbe1fb16fd21d19357b7ffdfc0b62c42eb7dff13417c254a873305f86c12",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T10:13:46.856Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-technical-construction-intelligen.md",
+      "title": "Technical Construction Intelligence: hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings Core Invariants",
+      "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ce3432e3890ec979d361e401f9fabc8b3f2597bbe8999ace66ef064fc9c05625",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T10:13:47.370Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-muse-glimmer-1-5-30": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-muse-glimmer-1-5-30",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-unsloth-muse-glimmer-1-5-30b-gguf-learnings-verification-protocol-empirical-d.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cd1c9d7d8c48390ed44772a99042b285b0b82c49922370d017d94756d2724b6",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T10:13:47.842Z"
     }
   },
   "ai-builder-brain": {

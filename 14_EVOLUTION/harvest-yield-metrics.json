@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T09:51:46.707Z",
-  "total_cycles_completed": 22101,
-  "total_learnings_persisted": 22101,
-  "total_rules_promoted": 18477,
+  "last_updated": "2027-01-02T10:13:09.825Z",
+  "total_cycles_completed": 22103,
+  "total_learnings_persisted": 22103,
+  "total_rules_promoted": 18480,
   "history": [
-    {
-      "timestamp": "2027-01-01T12:57:28.362Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T13:20:51.788Z",
-      "repository": "ibm-granite/granite-docling-v2-500m",
-      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T13:21:09.927Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1403,6 +1389,20 @@
       "repository": "naklecha/caramel-2",
       "learningId": "learn-huggingface-naklecha-caramel-2",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T10:10:58.421Z",
+      "repository": "0xCUB3/wBlock",
+      "learningId": "learn-github-0xcub3-wblock",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T10:13:09.825Z",
+      "repository": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "learningId": "learn-huggingface-unsloth-muse-glimmer-1-5-30b-gguf",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]
