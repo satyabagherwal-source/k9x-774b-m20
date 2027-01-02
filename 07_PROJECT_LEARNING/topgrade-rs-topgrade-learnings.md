@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source**: github ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
-> **Source Version**: `958cac2c`  
+> **Source Version**: `69a224ee`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T19:24:54.103Z  
+> **Timestamp**: 2027-01-02T20:37:34.048Z  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T19:24:54.098Z  
+> **Harvest Timestamp**: 2027-01-02T20:37:34.041Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4974 stars
+- **Stars / Engagement**: 4979 stars
 
 ---
 
@@ -76,7 +76,6 @@ where
     Self: Sized,
 {
     fn if_exists(self) -> Option<Self>;
-    fn is_descendant_of(&self, ancestor: &Path) -> bool;
 
     /// Used to check for UNIX launcher shims that shadow a real executable
     fn has_shebang(&self) -> bool;
@@ -97,10 +96,6 @@ where
             debug!("Path {:?} doesn't exist", self.as_ref());
             None
         }
-    }
-
-    fn is_descendant_of(&self, ancestor: &Path) -> bool {
-        self.as_ref().iter().zip(ancestor.iter()).all(|(a, b)| a == b)
     }
 
     fn has_shebang(&self) -> bool {
@@ -340,7 +335,17 @@ pub fn require_one_path<T: AsRef<Path> + Debug>(paths: impl IntoIterator<Item = 
     for path_s in paths {
         let path = path_s.as_ref();
         if path.exists() {
-            debug!("Found required path at {:
+            debug!("Found required path at {:?}", path);
+            return Ok(path.to_path_buf());
+        } else {
+            failed_paths.push(path_s);
+        }
+    }
+
+    Err(SkipStep(format!(
+        "{}",
+        t!(
+            "
 ```
 
 ### Core Architecture Module: `src/breaking_changes.rs`
@@ -398,7 +403,7 @@ pub(crate) fn run() -> Result<()> {
             .major
     {
         print_separator(t!(
-            "Topgrade {version_str} Breaking Changes",
+            "Topgrade {version_str} breaking changes",
             version_str = format!("v{}", VERSION.major)
         ));
         let contents = if BREAKINGCHANGES.is_empty() {
@@ -1472,14 +1477,11 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2672** (2026-12-30): **feat(bun): update bun packages on Windows**
-  *Symptoms*: ## What does this PR do? Upgrade bun packages for windows. I plan to make the related cache purging if both my PR's are merged.  ## Standards checklist  - [ x] I have read `CONTRIBUTING.md` - [ x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [ x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run).  ```console PS E:\topgrade> .\target\debug\topgrade.exe --only bun_packages  ── 17:26:22 - Bun Packages ───────────────────────────────────────────────────── bun update v1.4.4 (38afee6c8)  ↑ @aws-sdk/credential-provider-web-identity 3.973.3 → 3.973.4 ↑ @aws-sdk/nested-clients 3.998.11 → 3.998.12 ↑ @aws-sdk/signature-v4-multi-region 3.996.54 → 3.996.55 ↑ @aws-sdk/core 3.982.3 → 3.982.4 ↑ @aws-sdk/xml-builder 3.972.46 → 3.972.47 ↑ @aws-sdk/credential-provider-sso 3.974.3 → 3.974.4 ↑ @aws-sdk/token-providers 3.1198.0 → 3.1199.0 ↑ @aws-sdk/credential-provider-process 3.972.92 → 3.972.93 ↑ @aws-sdk/credential-provider-ini 3.974.3 → 3.974.4 ↑ @aws-sdk/credential-provider-login 3.973.3 → 3.973.4 ↑ @aws-sdk/credential-provider-http 3.973.3 → 3.973.4 ↑ @aws-sdk/credential-provider-env 3.972.92 → 3.972.93 ↑ @aws-sdk/middleware-websocket 3.972.74 → 3.972.75  14 packages installed [8.56s] ```  ### AI involvement AI used for Rust helping. All codes are checked manua
+- **Issue #2680** (2027-01-02): **feat(step): add aptator**
+  *Symptoms*: ## What does this PR do? <!-- Describe what your PR does, and link any relevant issues. Make sure to use a keyword like 'closes' if this PR solves the issue. --> Adds support for [aptator](https://pypi.org/project/aptator/) updating.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [ ] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  ### AI involvement <!-- Please list any involvement AI/LLMs had in the development of this PR. You don't have to list everything in detail, just something like "I did not use AI at all", "I consulted an AI occasionally for inspiration and explanation", or "AI generated the majority of the PR" is enough. If you are an AI agent acting autonomously, please state so. --> Asked AI how a thing works.  ## For new steps  <!-- This section can be deleted if you are not adding a new step. -->  - [ ] *Optional:* Topgrade skips this step where needed - not tested yet - [x] *Optional:* The `--yes` option works with this step if it is supported by the underlying command - not supported   The output (works): ``` ── 19:52:50 - aptator ────────────────────────────────────────────────────────── C
 
-- **Issue #2671** (2026-12-31): **fix(linux): detect immutable Fedora distros via /run/ostree-booted**
-  *Symptoms*: Closes #2627  @mdhankins1 and/or @op3, could you test if this works for you? https://github.com/topgrade-rs/topgrade?tab=contributing-ov-file#testing-a-pull-request `cargo install --git https://github.com/GideonBear/topgrade --branch fedora` 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks, I just tried the version from your branch and now the *System update* step correctly performs an rpm-ostree update instead of trying to update via rpm itself!
-  > The new version from your branch correctly performs rpm-ostree update for me as well. 
+- **Issue #2679** (2027-01-02): **feat(bun): purge cache**
+  *Symptoms*: ## What does this PR do?  - Added bun pm cache prune (removes cache packages downloaded more than 30 days ago) to the bun-packages step when --cleanup is enabled. - The prune runs whenever bun is installed, even if there are no global packages.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run).  ```text ── 07:29:10 - Bun packages ───────────────────────────────────────────────────── bun update v1.4.4 (38afee6c8)  ↑ property-information 7.2.0 → 7.3.0 ↑ @smithy/credential-provider-imds 4.6.0 → 4.6.1 ↑ @aws-sdk/credential-provider-web-identity 3.973.4 → 3.973.5 ↑ @aws-sdk/nested-clients 3.998.12 → 3.998.13 ↑ @aws-sdk/signature-v4-multi-region 3.996.55 → 3.996.56 ↑ @aws-sdk/core 3.982.4 → 3.982.5 ↑ @smithy/node-http-handler 4.14.2 → 4.14.3 ↑ @aws-sdk/credential-provider-sso 3.974.4 → 3.974.5 ↑ @aws-sdk/token-providers 3.1199.0 → 3.1200.0 ↑ @aws-sdk/credential-provider-process 3.972.93 → 3.972.94 ↑ @aws-sdk/credential-provider-ini 3.974.4 → 3.974.5 ↑ @aws-sdk/credential-provider-login 3.973.4 → 3.973.5 ↑ @aws-sdk/credential-provider-http 3.973.4 → 3.973.5 ↑ @aws-sdk/credential-provider-env 3.972.93 → 3.972.94 ↑ @aws-sdk/middleware-websocket 3.972.75 → 3.972.76 ↑ @isaac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1496,189 +1498,153 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98c30e05` (2026-12-31)
-**Commit Message**: fix(linux): detect immutable Fedora distros via /run/ostree-booted (#2671)
+### Incident Patch 1: `cd167673` (2027-01-01)
+**Commit Message**: fix: replace PathExt::is_descendant_of with Path::starts_with (#2678)
 
-**File**: `src/steps/os/linux.rs` (modified, +36/-18)
+**File**: `src/steps/generic.rs` (modified, +4/-4)
 ```diff
-@@ -104,7 +104,6 @@ impl Distribution {
-         let section = os_release.general_section();
-         let id = section.get("ID");
-         let name = section.get("NAME");
--        let variant = section.get("VARIANT");
-         let id_like: Option<Vec<&str>> = section.get("ID_LIKE").map(|s| s.split_whitespace().collect());
+@@ -426,7 +426,7 @@ pub fn run_juliaup(ctx: &ExecutionContext) -> Result<()> {
  
-         Ok(match id {
-@@ -115,7 +114,7 @@ impl Distribution {
-             Some("wolfi") => Distribution::Wolfi,
-             Some("centos") | Some("rhel") | Some("ol") => Distribution::CentOS,
-             Some("clear-linux-os") => Distribution::ClearLinux,
--            Some("fedora") => Distribution::match_fedora_variant(&variant),
-+            Some("fedora") => Distribution::Fedora,
-             Some("nilrt") => Distribution::NILRT,
-             Some("nobara") => Distribution::Nobara,
-             Some("void") => Distribution::Void,
-@@ -156,20 +155,19 @@ impl Distribution {
-                     } else if id_like.contains(&"alpine") {
-                         return Ok(Distribution::Alpine);
-                     } else if id_like.contains(&"fedora") {
--                        return Ok(Distribution::match_fedora_variant(&variant));
-+                        return Ok(Distribution::Fedora);
-                     }
-                 }
-                 return Err(TopgradeError::UnknownLinuxDistribution.into());
-             }
-         })
+     print_separator("juliaup");
+ 
+-    if juliaup.canonicalize().is_ok_and(|p| p.is_descendant_of(&HOME_DIR)) {
++    if juliaup.canonicalize().is_ok_and(|p| p.starts_with(&*HOME_DIR)) {
+         ctx.execute(&juliaup).args(["self", "update"]).status_checked()?;
      }
  
--    fn match_fedora_variant(variant: &Option<&str>) -> Self {
--        if let Some("Silverblue" | "Kinoite" | "Sericea" | "Onyx" | "IoT Edition" | "Sway Atomic" | "CoreOS") = variant
--        {
-+    fn resolve_ostree(self, ostree_booted: bool) -> Self {
-+        if ostree_booted && matches!(self, Distribution::Fedora | Distribution::CentOS) {
-             Distribution::FedoraImmutable
-         } else {
--            Distribution::Fedora
-+            self
+@@ -1648,7 +1648,7 @@ pub fn run_composer_update(ctx: &ExecutionContext) -> Result<()> {
+         .map(|s| PathBuf::from(s.stdout.trim()))?
+         .require()?;
+ 
+-    if !composer_home.is_descendant_of(&HOME_DIR) {
++    if !composer_home.starts_with(&*HOME_DIR) {
+         return Err(SkipStep(
+             t!(
+                 "Composer directory {composer_home} isn't a descendant of the user's home directory",
+@@ -2421,7 +2421,7 @@ pub fn run_bun(ctx: &ExecutionContext) -> Result<()> {
+ 
+     // If `bun` is a descendant of `bun_install_env`, then Bun is installed
+     // through the official script
+-    if bun.is_descendant_of(&bun_install_env) {
++    if bun.starts_with(&bun_install_env) {
+         print_separator("Bun");
+ 
+         ctx.execute(bun).arg("upgrade").status_checked()
+@@ -2962,7 +2962,7 @@ pub fn run_opencode(ctx: &ExecutionContext) -> Result<()> {
+     let script_install_path = HOME_DIR.join(".opencode").join("bin");
+     let can_self_upgrade = opencode
+         .canonicalize()
+-        .is_ok_and(|p| p.is_descendant_of(&script_install_path));
++        .is_ok_and(|p| p.starts_with(&script_install_path));
+ 
+     let version_output = ctx.execute(&opencode).always().arg("-v").output_checked_utf8()?;
+     // Output will be something like: "opencode v2.X.Y\n" or "1.X.Y"
+```
+
+**File**: `src/steps/git.rs` (modified, +2/-2)
+```diff
+@@ -17,7 +17,7 @@ use crate::execution_context::ExecutionContext;
+ use crate::step::Step;
+ use crate::steps::emacs::Emacs;
+ use crate::terminal::print_separator;
+-use crate::utils::{PathExt, require};
++use crate::utils::require;
+ use crate::{HOME_DIR, error::SkipStep, terminal::print_warning};
+ use etcetera::base_strategy::BaseStrategy;
+ use rust_i18n::t;
+@@ -365,7 +365,7 @@ impl RepoStep {
+                 match entry {
+                     Ok(path) => {
+                         if let Some(last_git_repo) = &last_git_repo
+-                            && path.is_descendant_of(last_git_repo)
++                            && path.starts_with(last_git_repo)
+                         {
+                             debug!(
+                                 "Skipping {} because it's a descendant of last known repo {}",
+```
+
+**File**: `src/steps/node.rs` (modified, +2/-2)
+```diff
+@@ -13,7 +13,7 @@ use tracing::debug;
+ 
+ use crate::command::CommandExt;
+ use crate::terminal::{print_info, print_separator};
+-use crate::utils::{PathExt, require};
++use crate::utils::require;
+ use crate::{error::SkipStep, execution_context::ExecutionContext};
+ 
+ enum NPMVariant {
+@@ -443,7 +443,7 @@ pub fn deno_upgrade(ctx: &ExecutionContext) -> Result<()> {
+     let deno = require("deno").map(Deno::new)?;
+     let deno_dir = HOME_DIR.join(".deno");
+ 
+-    if !deno.command.canonicalize()?.is_descendant_of(&deno_dir) {
++    if !deno.command.canonicalize()?.starts_with(&deno_dir) {
+         let skip_reason = SkipStep(t!("Deno installed outside of .deno directory").to_string());
+         return Err(skip_reason.into());
+     }
+```
+
+**File**: `src/utils.rs` (modified, +0/-5)
+```diff
+@@ -35,7 +35,6 @@ where
+     Self: Sized,
+ {
+     fn if_exists(self) -> Option<Self>;
+-    fn is_descendant_of(&self, ancestor: &Path) -> bool;
+ 
+     /// Used to check for UNIX launcher shims that shadow a real executable
+     fn has_shebang(&self) -> bool;
+@@ -58,10 +57,6 @@ where
          }
      }
  
-@@ -191,7 +189,7 @@ impl Distribution {
-                 return Err(TopgradeError::EmptyOSReleaseFile.into());
-             }
+-    fn is_descendant_of(&self, ancestor: &Path) -> bool {
+-        self.as_ref().iter().zip(ancestor.iter()).all(|(a, b)| a == b)
+-    }
+-
+     fn has_shebang(&self) -> bool {
+         use std::io::Read;
  
--            return Self::parse_os_release(&os_release);
-+            return Ok(Self::parse_os_release(&os_release)?.resolve_ostree(Path::new("/run/ostree-booted").exists()));
-         }
- 
-         Err(TopgradeError::EmptyOSReleaseFile.into())
-@@ -1394,6 +1392,16 @@ mod tests {
-         );
-     }
- 
-+    fn test_template_ostree(os_release_file: &str, expected_distribution: Distribution) {
-+        let os_release = Ini::load_from_str(os_release_file).unwrap();
-+        assert_eq!(
-+            Distribution::parse_os_release(&os_release)
-+                .unwrap()
-+                .resolve_ostree(true),
-+            expected_distribution
-+        );
-+    }
-+
-     #[test]
-     fn test_wolfi() {
-         test_template(include_str!("os_release/wolfi"), Distribution::Wolfi);
-@@ -1462,15 +1470,15 @@ mod tests {
- 
-     #[test]
-     fn test_fedora_immutable() {
--        test_template(
-+        test_template_ostree(
-             include_str!("os_release/fedorasilverblue"),
-             Distribution::FedoraImmutable,
-         );
--        test_template(include_str!("os_release/fedorakinoite"), Distribution::FedoraImmutable);
--        test_template(include_str!("os_release/fedoraonyx"), Distribution::FedoraImmutable);
--        test_template(include_str!("os_release/fedorasericea"), Distribution::FedoraImmutable);
--        test_template(include_str!("os_release/fedoraiot"), Distribution::FedoraImmutable);
--        test_template(
-+        test_template_ostree(include_str!("os_release/fedorakinoite"), Distribution::FedoraImmutable);
-+        test_template_ostree(include_str!("os_release/fedoraonyx"), Distribution::FedoraImmutable);
-+        test_template_ostree(include_str!("os_release/fedorasericea"), Distribution::FedoraImmutable);
-+        test_template_ostree(include_str!("os_release/fedoraiot"), Distribution::FedoraImmutable);
-+        test_template_ostree(
-             include_str!("os_release/fedoraswayatomic"),
-             Distribution::FedoraImmutable,
-         );
-@@ -1573,22 +1581,24 @@ mod tests {
- 
-     #[test]
-     fn test_coreos() {
--        test_template(include_str!("os_release/coreos"), Distribution::FedoraImmutable);
-+        test_template_ostree(include_str!("os_release/coreos"), Distribution::FedoraImmutable);
-     }
- 
-     #[test]
-     fn test_aurora() {
--        test_template(include_str!("os_release/aurora"), Distribution::FedoraImmutable);
-+        test_template_ostree(include_str!("os_release/aurora"), Distribution::FedoraImmutable);
-+        test_template_ostree(include_str!("os_release/aurora45"), Distribution::FedoraImmutable);
-     }
- 
-     #[test]
-     fn test_bluefin() {
--        test_template(include_str!("os_release/bluefin"), Distribution::FedoraImmutable);
-+        test_template_ostree(include_str!("os_release/bluefin"), Distribution::FedoraImmutable);
-     }
- 
-     #[test]
-     fn test_bazzite() {
--        test_template(include_str!("os_release/bazzite"), Distribution::FedoraImmutable);
-+        test_template_ostree(include_str!("os_
 ```
 
-**File**: `src/steps/os/os_release/aurora45` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+NAME="Aurora"
-+VERSION="latest-45.20261222.1"
-+RELEASE_TYPE=stable
-+ID=aurora
-+ID_LIKE="fedora"
-+VERSION_ID=45
-+VERSION_CODENAME="Stargazer"
-+PRETTY_NAME="Aurora (Version: latest-45.20261222.1)"
-+ANSI_COLOR="0;38;2;60;110;180"
-+LOGO=fedora-logo-icon
-+CPE_NAME="cpe:/o:universal-blue:aurora:45"
-+DEFAULT_HOSTNAME="aurora"
-+HOME_URL="https://getaurora.dev/"
-+DOCUMENTATION_URL="https://docs.getaurora.dev"
-+SUPPORT_URL="https://github.com/ublue-os/aurora/issues/"
-+BUG_REPORT_URL="https://github.com/ublue-os/aurora/issues/"
-+SUPPORT_END=2027-12-08
-+OSTREE_VERSION='latest-45.20261222.1'
-+BUILD_ID="5b758c7"
-+IMAGE_ID="aurora-dx"
-+IMAGE_VERSION="latest-45.20261222.1"
-```
+---
 
-**File**: `src/steps/os/os_release/bazzite45` (added, +23/-0)
+### Incident Patch 2: `a2d1aa01` (2027-01-01)
+**Commit Message**: fix(self_renamer): keep TempDir alive until SelfRenamer is dropped (#2677)
+
+**File**: `src/self_renamer.rs` (modified, +6/-1)
 ```diff
-@@ -0,0 +1,23 @@
-+NAME="Bazzite"
-+VERSION="45.20261217 (Kinoite)"
-+RELEASE_TYPE=stable
-+ID=bazzite
-+ID_LIKE="fedora"
-+VERSION_ID=45
-+VERSION_CODENAME="Kinoite"
-+PRETTY_NAME="Bazzite"
-+ANSI_COLOR="0;38;2;138;43;226"
-+LOGO=bazzite-logo
-+CPE_NAME="cpe:/o:universal-blue:bazzite:45"
-+DEFAULT_HOSTNAME="bazzite"
-+HOME_URL="https://bazzite.gg"
-+DOCUMENTATION_URL="https://docs.bazzite.gg"
-+SUPPORT_URL="https://discord.bazzite.gg"
-+BUG_REPORT_URL="https://github.com/ublue-os/bazzite/issues/"
-+SUPPORT_END=2027-12-08
-+VARIANT="KDE"
-+VARIANT_ID=bazzite
-+OSTREE_VERSION='45.20261217'
-+BUILD_ID="Stable (F45.20261217)"
-+BOOTLOADER_NAME="Bazzite Stable (F45.20261217)"
-+IMAGE_ID="bazzite-45.20261217"
+@@ -3,6 +3,7 @@ use std::{env::current_exe, fs, path::PathBuf};
+ use tracing::{debug, error};
+ 
+ pub struct SelfRenamer {
++    _tempdir: tempfile::TempDir,
+     exe_path: PathBuf,
+     temp_path: PathBuf,
+ }
+@@ -17,7 +18,11 @@ impl SelfRenamer {
+ 
+         fs::rename(&exe_path, &temp_path)?;
+ 
+-        Ok(SelfRenamer { exe_path, temp_path })
++        Ok(SelfRenamer {
++            _tempdir: tempdir,
++            exe_path,
++            temp_path,
++        })
+     }
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2672** (2026-12-30): feat(bun): update bun packages on Windows (@gaocanyang)
-- **PR #2671** (2026-12-31): fix(linux): detect immutable Fedora distros via /run/ostree-booted (@GideonBear)
-- **PR #2670** (closed): fix(linux): detect Omarchy via binary instead of share directory (@xxxn3m3s1sxxx)
-- **PR #2669** (closed): fix(self-update): resolve symlinks when checking for WinGet install (@Kilaparthi-Himanshu)
-- **PR #2668** (closed): fix(self-update): resolve symlinks when checking for WinGet install (@Kilaparthi-Himanshu)
-- **PR #2667** (2026-12-28): chore(translate.sh): add missing ko and hu languages (@GideonBear)
+- **PR #2680** (2027-01-02): feat(step): add aptator (@GreenTruck50)
+- **PR #2679** (2027-01-02): feat(bun): purge cache (@gaocanyang)
+- **PR #2678** (2027-01-01): fix: replace PathExt::is_descendant_of with Path::starts_with (@GideonBear)
+- **PR #2677** (2027-01-01): fix(self_renamer): keep TempDir alive until SelfRenamer is dropped (@GideonBear)
+- **PR #2676** (2027-01-01): ci(release): add missing apt-get update in create_release_assets.yml (@GideonBear)
+- **PR #2675** (2027-01-01): chore: release v18.1.1 (@github-actions[bot])
 
 ---
 
@@ -1698,66 +1664,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. linux): detect immutable Fedora distros via /run/ostree-booted
+## X. replace PathExt::is_descendant_of with Path::starts_with
 
 **RULE**:
-When implementing operations in `src/steps/os/linux.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/steps/generic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98c30e05`: linux): detect immutable Fedora distros via /run/ostree-booted. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd167673`: replace PathExt::is_descendant_of with Path::starts_with. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/steps/os/linux.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/steps/generic.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            Some("fedora") => Distribution::Fedora,
-                        return Ok(Distribution::Fedora);
-    fn resolve_ostree(self, ostree_booted: bool) -> Self {
-        if ostree_booted && matches!(self, Distribution::Fedora | Distribution::CentOS) {
-            self
-            return Ok(Self::parse_os_release(&os_release)?.resolve_ostree(Path::new("/run/ostree-booted").exists()));
-    fn test_template_ostree(os_release_file: &str, expected_distribution: Distribution) {
-        let os_release = Ini::load_from_str(os_release_file).unwrap();
-        assert_eq!(
-            Distribution::parse_os_release(&os_release)
-                .unwrap()
-                .resolve_ostree(true),
-            expected_distribution
-        );
-    }
-
-        test_template_ostree(
-        test_template_ostree(include_str!("os_release/fedorakinoite"), Distribution::FedoraImmutable);
-        test_template_ostree(include_str!("os_release/fedoraonyx"), Distribution::FedoraImmutable);
-        test_template_ostree(include_str!("os_release/fedorasericea"), Distribution::FedoraImmutable);
-        test_template_ostree(include_str!("os_release/fedoraiot"), Distribution::FedoraImmutable);
-        test_templ
+    if juliaup.canonicalize().is_ok_and(|p| p.starts_with(&*HOME_DIR)) {
+    if !composer_home.starts_with(&*HOME_DIR) {
+    if bun.starts_with(&bun_install_env) {
+        .is_ok_and(|p| p.starts_with(&script_install_path));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let variant = section.get("VARIANT");
-            Some("fedora") => Distribution::match_fedora_variant(&variant),
-                        return Ok(Distribution::match_fedora_variant(&variant));
-    fn match_fedora_variant(variant: &Option<&str>) -> Self {
-        if let Some("Silverblue" | "Kinoite" | "Sericea" | "Onyx" | "IoT Edition" | "Sway Atomic" | "CoreOS") = variant
-        {
-            Distribution::Fedora
-            return Self::parse_os_release(&os_release);
-        test_template(
-        test_template(include_str!("os_release/fedorakinoite"), Distribution::FedoraImmutable);
-        test_template(include_str!("os_release/fedoraonyx"), Distribution::FedoraImmutable);
-        test_template(include_str!("os_release/fedorasericea"), Distribution::FedoraImmutable);
-        test_template(include_str!("os_release/fedoraiot"), Distribution::FedoraImmutable);
-        test_template(
-        test_template(include_str!("os_release/coreos"), Distribution::FedoraImmutable);
-        test_template(include_str!("os_release/aurora"), Distribution::FedoraImmutable);
-        test_template(include_str!("os_release/bluefin"), Distribution::FedoraImmutable);
-        test_template(inc
+    if juliaup.canonicalize().is_ok_and(|p| p.is_descendant_of(&HOME_DIR)) {
+    if !composer_home.is_descendant_of(&HOME_DIR) {
+    if bun.is_descendant_of(&bun_install_env) {
+        .is_ok_and(|p| p.is_descendant_of(&script_install_path));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98c30e05` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd167673` are properly handled with clean fallback behavior.

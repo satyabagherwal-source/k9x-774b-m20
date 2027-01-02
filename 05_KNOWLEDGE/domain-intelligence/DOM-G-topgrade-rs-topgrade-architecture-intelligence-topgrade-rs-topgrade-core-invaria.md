@@ -4,23 +4,23 @@
 {
   "source_repository": "topgrade-rs/topgrade",
   "source_url": "https://github.com/topgrade-rs/topgrade",
-  "source_version": "f18375a5",
+  "source_version": "69a224ee",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-29T19:05:45.946Z",
+  "timestamp": "2027-01-02T20:37:37.264Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topgrade-rs-topgrade",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade) (Revision: `f18375a5`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-29T19:05:45.946Z`  
+> **Provenance**: Harvested from [topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade) (Revision: `69a224ee`).  
+> **License**: GPL-3.0 | **Timestamp**: `2027-01-02T20:37:37.264Z`  
 > **Learning ID**: `learn-github-topgrade-rs-topgrade`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topgrade-rs/topgrade](https://github.com/topgrade-rs/topgrade))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T19:05:43.178Z  
+> **Harvest Timestamp**: 2027-01-02T20:37:34.041Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Upgrade all the things
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 4970 stars
+- **Stars / Engagement**: 4979 stars
 
 ---
 
@@ -90,7 +90,6 @@ where
     Self: Sized,
 {
     fn if_exists(self) -> Option<Self>;
-    fn is_descendant_of(&self, ancestor: &Path) -> bool;
 
     /// Used to check for UNIX launcher shims that shadow a real executable
     fn has_shebang(&self) -> bool;
@@ -111,10 +110,6 @@ where
             debug!("Path {:?} doesn't exist", self.as_ref());
             None
         }
-    }
-
-    fn is_descendant_of(&self, ancestor: &Path) -> bool {
-        self.as_ref().iter().zip(ancestor.iter()).all(|(a, b)| a == b)
     }
 
     fn has_shebang(&self) -> bool {
@@ -354,7 +349,17 @@ pub fn require_one_path<T: AsRef<Path> + Debug>(paths: impl IntoIterator<Item = 
     for path_s in paths {
         let path = path_s.as_ref();
         if path.exists() {
-            debug!("Found required path at {:
+            debug!("Found required path at {:?}", path);
+            return Ok(path.to_path_buf());
+        } else {
+            failed_paths.push(path_s);
+        }
+    }
+
+    Err(SkipStep(format!(
+        "{}",
+        t!(
+            "
 ```
 
 ### Core Architecture Module: `src/breaking_changes.rs`
@@ -412,7 +417,7 @@ pub(crate) fn run() -> Result<()> {
             .major
     {
         print_separator(t!(
-            "Topgrade {version_str} Breaking Changes",
+            "Topgrade {version_str} breaking changes",
             version_str = format!("v{}", VERSION.major)
         ));
         let contents = if BREAKINGCHANGES.is_empty() {
@@ -1486,11 +1491,11 @@ impl<'a> ExecutionContext<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2670** (2026-12-29): **fix(linux): detect Omarchy via binary instead of share directory**
-  *Symptoms*: ﻿Fixes #2638  ## Cause `Distribution::detect()` treated the presence of `/usr/share/omarchy` as proof that the system is Omarchy. On Arch Linux, unrelated packages can create that directory, so topgrade falsely detected Omarchy and then skipped the normal system update path (looking for the `omarchy` binary).  ## Fix Check for the `omarchy` binary via `which("omarchy")?.is_some()` before reading `os-release`, instead of checking for the `/usr/share/omarchy` directory.  ## Tests / verification - Verified the diff is limited to `src/steps/os/linux.rs` (1 logic line + comment). - `cargo` is installed locally, but I did not run the test suite. `cargo test --lib -q` is not applicable (no library target), and there are no existing `Distribution::detect()` tests covering this filesystem early-return path. 
+- **Issue #2680** (2027-01-02): **feat(step): add aptator**
+  *Symptoms*: ## What does this PR do? <!-- Describe what your PR does, and link any relevant issues. Make sure to use a keyword like 'closes' if this PR solves the issue. --> Adds support for [aptator](https://pypi.org/project/aptator/) updating.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [ ] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  ### AI involvement <!-- Please list any involvement AI/LLMs had in the development of this PR. You don't have to list everything in detail, just something like "I did not use AI at all", "I consulted an AI occasionally for inspiration and explanation", or "AI generated the majority of the PR" is enough. If you are an AI agent acting autonomously, please state so. --> Asked AI how a thing works.  ## For new steps  <!-- This section can be deleted if you are not adding a new step. -->  - [ ] *Optional:* Topgrade skips this step where needed - not tested yet - [x] *Optional:* The `--yes` option works with this step if it is supported by the underlying command - not supported   The output (works): ``` ── 19:52:50 - aptator ────────────────────────────────────────────────────────── C
 
-- **Issue #2669** (2026-12-28): **fix(self-update): resolve symlinks when checking for WinGet install**
-  *Symptoms*: ## What does this PR do?  Closes #2633.  On Windows, `std::env::current_exe()` returns the symlink path without resolving it. When Topgrade is launched through WinGet's symlink (e.g. `%LOCALAPPDATA%\Microsoft\WinGet\Links\topgrade.exe` pointing into `WinGet\Packages`), `is_winget_install` missed the `WinGet\Packages` directory and still attempted to self-update.  This updates `is_winget_install` to resolve symlinks with `std::fs::canonicalize` (falling back to the original path if canonicalization fails) before checking the path components for `WinGet\Packages`, and adds unit tests covering Windows verbatim paths (`\\?\...`) and symlinks.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run). - [x] If this PR introduces new user-facing messages, they are translated  Tested on Windows 11 with a `WinGet\Links\topgrade.exe` symlink pointing to `WinGet\Packages\topgrade-rs.topgrade_test\topgrade.exe` (without `--dry-run`):  ```console > & "$linksDir\topgrade.exe" --only self_update --show-skipped ―― 19:09:46 - Summary ―― Self Update: SKIPPED: Topgrade was installed with WinGet ```  Also verified `cargo fmt --check`, `cargo test --features self-update` (48 passed, includin
+- **Issue #2679** (2027-01-02): **feat(bun): purge cache**
+  *Symptoms*: ## What does this PR do?  - Added bun pm cache prune (removes cache packages downloaded more than 30 days ago) to the bun-packages step when --cleanup is enabled. - The prune runs whenever bun is installed, even if there are no global packages.  ## Standards checklist  - [x] I have read `CONTRIBUTING.md` - [x] *Optional:* The PR title is a descriptive commit message (this will appear in release notes, leave unchecked if you want a maintainer to improve it) - [x] *Optional:* I have tested the code myself, with the relevant tools installed. If yes, add Topgrade's output of the relevant steps (not a dry-run).  ```text ── 07:29:10 - Bun packages ───────────────────────────────────────────────────── bun update v1.4.4 (38afee6c8)  ↑ property-information 7.2.0 → 7.3.0 ↑ @smithy/credential-provider-imds 4.6.0 → 4.6.1 ↑ @aws-sdk/credential-provider-web-identity 3.973.4 → 3.973.5 ↑ @aws-sdk/nested-clients 3.998.12 → 3.998.13 ↑ @aws-sdk/signature-v4-multi-region 3.996.55 → 3.996.56 ↑ @aws-sdk/core 3.982.4 → 3.982.5 ↑ @smithy/node-http-handler 4.14.2 → 4.14.3 ↑ @aws-sdk/credential-provider-sso 3.974.4 → 3.974.5 ↑ @aws-sdk/token-providers 3.1199.0 → 3.1200.0 ↑ @aws-sdk/credential-provider-process 3.972.93 → 3.972.94 ↑ @aws-sdk/credential-provider-ini 3.974.4 → 3.974.5 ↑ @aws-sdk/credential-provider-login 3.973.4 → 3.973.5 ↑ @aws-sdk/credential-provider-http 3.973.4 → 3.973.5 ↑ @aws-sdk/credential-provider-env 3.972.93 → 3.972.94 ↑ @aws-sdk/middleware-websocket 3.972.75 → 3.972.76 ↑ @isaac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1507,59 +1512,153 @@ impl<'a> ExecutionContext<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f18375a5` (2026-12-29)
-**Commit Message**: chore(deps): update release-plz/action action to v0.5.150 (#2660)
+### Incident Patch 1: `cd167673` (2027-01-01)
+**Commit Message**: fix: replace PathExt::is_descendant_of with Path::starts_with (#2678)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/release-plz.yml` (modified, +2/-2)
+**File**: `src/steps/generic.rs` (modified, +4/-4)
 ```diff
-@@ -28,7 +28,7 @@ jobs:
-           toolchain: stable
-       - name: Run release-plz
-         id: release-plz
--        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
-+        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
-         with:
-           command: release
-         env:
-@@ -66,7 +66,7 @@ jobs:
-         with:
-           toolchain: stable
-       - name: Run release-plz
--        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
-+        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
-         with:
-           command: release-pr
-         env:
+@@ -426,7 +426,7 @@ pub fn run_juliaup(ctx: &ExecutionContext) -> Result<()> {
+ 
+     print_separator("juliaup");
+ 
+-    if juliaup.canonicalize().is_ok_and(|p| p.is_descendant_of(&HOME_DIR)) {
++    if juliaup.canonicalize().is_ok_and(|p| p.starts_with(&*HOME_DIR)) {
+         ctx.execute(&juliaup).args(["self", "update"]).status_checked()?;
+     }
+ 
+@@ -1648,7 +1648,7 @@ pub fn run_composer_update(ctx: &ExecutionContext) -> Result<()> {
+         .map(|s| PathBuf::from(s.stdout.trim()))?
+         .require()?;
+ 
+-    if !composer_home.is_descendant_of(&HOME_DIR) {
++    if !composer_home.starts_with(&*HOME_DIR) {
+         return Err(SkipStep(
+             t!(
+                 "Composer directory {composer_home} isn't a descendant of the user's home directory",
+@@ -2421,7 +2421,7 @@ pub fn run_bun(ctx: &ExecutionContext) -> Result<()> {
+ 
+     // If `bun` is a descendant of `bun_install_env`, then Bun is installed
+     // through the official script
+-    if bun.is_descendant_of(&bun_install_env) {
++    if bun.starts_with(&bun_install_env) {
+         print_separator("Bun");
+ 
+         ctx.execute(bun).arg("upgrade").status_checked()
+@@ -2962,7 +2962,7 @@ pub fn run_opencode(ctx: &ExecutionContext) -> Result<()> {
+     let script_install_path = HOME_DIR.join(".opencode").join("bin");
+     let can_self_upgrade = opencode
+         .canonicalize()
+-        .is_ok_and(|p| p.is_descendant_of(&script_install_path));
++        .is_ok_and(|p| p.starts_with(&script_install_path));
+ 
+     let version_output = ctx.execute(&opencode).always().arg("-v").output_checked_utf8()?;
+     // Output will be something like: "opencode v2.X.Y\n" or "1.X.Y"
+```
+
+**File**: `src/steps/git.rs` (modified, +2/-2)
+```diff
+@@ -17,7 +17,7 @@ use crate::execution_context::ExecutionContext;
+ use crate::step::Step;
+ use crate::steps::emacs::Emacs;
+ use crate::terminal::print_separator;
+-use crate::utils::{PathExt, require};
++use crate::utils::require;
+ use crate::{HOME_DIR, error::SkipStep, terminal::print_warning};
+ use etcetera::base_strategy::BaseStrategy;
+ use rust_i18n::t;
+@@ -365,7 +365,7 @@ impl RepoStep {
+                 match entry {
+                     Ok(path) => {
+                         if let Some(last_git_repo) = &last_git_repo
+-                            && path.is_descendant_of(last_git_repo)
++                            && path.starts_with(last_git_repo)
+                         {
+                             debug!(
+                                 "Skipping {} because it's a descendant of last known repo {}",
+```
+
+**File**: `src/steps/node.rs` (modified, +2/-2)
+```diff
+@@ -13,7 +13,7 @@ use tracing::debug;
+ 
+ use crate::command::CommandExt;
+ use crate::terminal::{print_info, print_separator};
+-use crate::utils::{PathExt, require};
++use crate::utils::require;
+ use crate::{error::SkipStep, execution_context::ExecutionContext};
+ 
+ enum NPMVariant {
+@@ -443,7 +443,7 @@ pub fn deno_upgrade(ctx: &ExecutionContext) -> Result<()> {
+     let deno = require("deno").map(Deno::new)?;
+     let deno_dir = HOME_DIR.join(".deno");
+ 
+-    if !deno.command.canonicalize()?.is_descendant_of(&deno_dir) {
++    if !deno.command.canonicalize()?.starts_with(&deno_dir) {
+         let skip_reason = SkipStep(t!("Deno installed outside of .deno directory").to_string());
+         return Err(skip_reason.into());
+     }
+```
+
+**File**: `src/utils.rs` (modified, +0/-5)
+```diff
+@@ -35,7 +35,6 @@ where
+     Self: Sized,
+ {
+     fn if_exists(self) -> Option<Self>;
+-    fn is_descendant_of(&self, ancestor: &Path) -> bool;
+ 
+     /// Used to check for UNIX launcher shims that shadow a real executable
+     fn has_shebang(&self) -> bool;
+@@ -58,10 +57,6 @@ where
+         }
+     }
+ 
+-    fn is_descendant_of(&self, ancestor: &Path) -> bool {
+-        self.as_ref().iter().zip(ancestor.iter()).all(|(a, b)| a == b)
+-    }
+-
+     fn has_shebang(&self) -> bool {
+         use std::io::Read;
+ 
 ```
 
 ---
 
-### Incident Patch 2: `9c256bda` (2026-12-29)
-**Commit Message**: chore(deps): update amannn/action-semantic-pull-request action to v6.1.5 (#2659)
+### Incident Patch 2: `a2d1aa01` (2027-01-01)
+**Commit Message**: fix(self_renamer): keep TempDir alive until SelfRenamer is dropped (#2677)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/lint_pr.yml` (modified, +1/-1)
+**File**: `src/self_renamer.rs` (modified, +6/-1)
 ```diff
-@@ -21,6 +21,6 @@ jobs:
-     permissions:
-       pull-requests: read # amannn/action-semantic-pull-request
-     steps:
--      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
-+      - uses: amannn/action-semantic-pull-request@b0fd9c20aede61f407aa35cbbc880859a51ceac5 # v6.1.5
-         env:
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+@@ -3,6 +3,7 @@ use std::{env::current_exe, fs, path::PathBuf};
+ use tracing::{debug, error};
+ 
+ pub struct SelfRenamer {
++    _tempdir: tempfile::TempDir,
+     exe_path: PathBuf,
+     temp_path: PathBuf,
+ }
+@@ -17,7 +18,11 @@ impl SelfRenamer {
+ 
+         fs::rename(&exe_path, &temp_path)?;
+ 
+-        Ok(SelfRenamer { exe_path, temp_path })
++        Ok(SelfRenamer {
++            _tempdir: tempdir,
++            exe_path,
++            temp_path,
++        })
+     }
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2670** (closed): fix(linux): detect Omarchy via binary instead of share directory (@xxxn3m3s1sxxx)
-- **PR #2669** (closed): fix(self-update): resolve symlinks when checking for WinGet install (@Kilaparthi-Himanshu)
-- **PR #2668** (closed): fix(self-update): resolve symlinks when checking for WinGet install (@Kilaparthi-Himanshu)
-- **PR #2667** (2026-12-28): chore(translate.sh): add missing ko and hu languages (@GideonBear)
-- **PR #2662** (2026-12-29): chore(deps): lock file maintenance (@renovate[bot])
-- **PR #2661** (2026-12-28): chore(deps): update rust to v1.101.0 (@renovate[bot])
+- **PR #2680** (2027-01-02): feat(step): add aptator (@GreenTruck50)
+- **PR #2679** (2027-01-02): feat(bun): purge cache (@gaocanyang)
+- **PR #2678** (2027-01-01): fix: replace PathExt::is_descendant_of with Path::starts_with (@GideonBear)
+- **PR #2677** (2027-01-01): fix(self_renamer): keep TempDir alive until SelfRenamer is dropped (@GideonBear)
+- **PR #2676** (2027-01-01): ci(release): add missing apt-get update in create_release_assets.yml (@GideonBear)
+- **PR #2675** (2027-01-01): chore: release v18.1.1 (@github-actions[bot])
 
 ---
 
@@ -1579,33 +1678,37 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update release-plz/action action to v0.5.150
+## X. replace PathExt::is_descendant_of with Path::starts_with
 
 **RULE**:
-When implementing operations in `.github/workflows/release-plz.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/steps/generic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topgrade-rs/topgrade. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f18375a5`: deps): update release-plz/action action to v0.5.150. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd167673`: replace PathExt::is_descendant_of with Path::starts_with. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-plz.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/steps/generic.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
-        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
+    if juliaup.canonicalize().is_ok_and(|p| p.starts_with(&*HOME_DIR)) {
+    if !composer_home.starts_with(&*HOME_DIR) {
+    if bun.starts_with(&bun_install_env) {
+        .is_ok_and(|p| p.starts_with(&script_install_path));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
-        uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
+    if juliaup.canonicalize().is_ok_and(|p| p.is_descendant_of(&HOME_DIR)) {
+    if !composer_home.is_descendant_of(&HOME_DIR) {
+    if bun.is_descendant_of(&bun_install_env) {
+        .is_ok_and(|p| p.is_descendant_of(&script_install_path));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f18375a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd167673` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -145,8 +145,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
     "sourceVersion": "hf-sentence-transformers-all-minilm-l6-v2",
     "license": "Open-Source",
-    "contentHash": "faaded48fd53b04f72a6c4cd03828755c9a39247c0f064b81018c94040e84dce",
-    "lastHarvestedAt": "2026-12-26T08:41:17.288Z",
+    "contentHash": "4bf855f24826535aaaaac566892ab5cc55bd0043091ab5038ae4bfb7d942efaf",
+    "lastHarvestedAt": "2027-01-02T20:37:32.844Z",
     "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
@@ -6863,10 +6863,10 @@
     "repository": "topgrade-rs/topgrade",
     "platform": "github",
     "sourceUrl": "https://github.com/topgrade-rs/topgrade",
-    "sourceVersion": "958cac2c",
+    "sourceVersion": "69a224ee",
     "license": "GPL-3.0",
-    "contentHash": "a51c49c9b1eece4cb04fa74495acaeb597f5145df616214d626cd1278ff8c9f4",
-    "lastHarvestedAt": "2026-12-31T19:24:56.059Z",
+    "contentHash": "0083981d2670321ebe79821cf1f64bc97a3c6ffdafa3fd5cbd882a6d6872715f",
+    "lastHarvestedAt": "2027-01-02T20:37:36.730Z",
     "learningId": "learn-github-topgrade-rs-topgrade"
   },
   "lucide-icons-lucide": {

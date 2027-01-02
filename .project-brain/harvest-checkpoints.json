@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T20:19:00.988Z",
+  "last_updated": "2027-01-02T20:37:36.745Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -81,14 +81,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "faaded48fd53b04f72a6c4cd03828755c9a39247c0f064b81018c94040e84dce",
-      "verified_at": "2026-12-26T08:41:17.301Z",
+      "content_hash": "4bf855f24826535aaaaac566892ab5cc55bd0043091ab5038ae4bfb7d942efaf",
+      "verified_at": "2027-01-02T20:37:32.858Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-26T08:41:17.301Z"
+      "last_updated": "2027-01-02T20:37:32.858Z"
     },
     "cross-encoder/ms-marco-MiniLM-L6-v2": {
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -10357,14 +10357,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-topgrade-rs-topgrade",
-      "content_hash": "a51c49c9b1eece4cb04fa74495acaeb597f5145df616214d626cd1278ff8c9f4",
-      "verified_at": "2026-12-31T19:24:56.068Z",
+      "content_hash": "0083981d2670321ebe79821cf1f64bc97a3c6ffdafa3fd5cbd882a6d6872715f",
+      "verified_at": "2027-01-02T20:37:36.744Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T19:24:56.068Z"
+      "last_updated": "2027-01-02T20:37:36.744Z"
     },
     "lucide-icons/lucide": {
       "repository": "lucide-icons/lucide",

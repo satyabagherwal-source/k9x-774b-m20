@@ -23707,3 +23707,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-GGUF` | `hf-abenzer` | Multi-dimensional audit evidence | 2027-01-02T20:18:49.544Z |
 | `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `e50c00c2` | Multi-dimensional audit evidence | 2027-01-02T20:18:51.800Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `fec2d7d1` | Multi-dimensional audit evidence | 2027-01-02T20:19:00.976Z |
+| `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2027-01-02T20:37:32.844Z |
+| `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `69a224ee` | Multi-dimensional audit evidence | 2027-01-02T20:37:36.730Z |

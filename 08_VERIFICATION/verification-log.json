@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-FI19",
-    "timestamp": "2026-12-31T16:10:10.317Z",
-    "repository": "mitmproxy/mitmproxy",
-    "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "a7360c6cc1a96e921ab43578e92c2a3693a83c2440ed0b6db459619c7b645d09",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-FL9K",
-    "timestamp": "2026-12-31T16:10:14.504Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "8fc0800f35b7ef1132f3cae23923b90660df22c0975e41cc70ae1f43bcca8a8f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-ZXSK",
     "timestamp": "2026-12-31T16:26:03.860Z",
     "repository": "n4ze3m/tiny-voca",
@@ -7490,6 +7460,36 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "eb6db4e52e972eb7e0769210db14c97394a5fedc22c85b580e4f3a8422586794",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-V1US",
+    "timestamp": "2027-01-02T20:37:32.836Z",
+    "repository": "sentence-transformers/all-MiniLM-L6-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+    "contentHash": "4bf855f24826535aaaaac566892ab5cc55bd0043091ab5038ae4bfb7d942efaf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-V4UQ",
+    "timestamp": "2027-01-02T20:37:36.722Z",
+    "repository": "topgrade-rs/topgrade",
+    "learningId": "learn-github-topgrade-rs-topgrade",
+    "contentHash": "0083981d2670321ebe79821cf1f64bc97a3c6ffdafa3fd5cbd882a6d6872715f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

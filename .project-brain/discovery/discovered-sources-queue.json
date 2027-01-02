@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T20:19:08.257Z",
+  "updated_at": "2027-01-02T20:37:44.522Z",
   "stats": {
-    "total_discovered": 25803,
-    "approved_pending_harvest": 24543,
+    "total_discovered": 25804,
+    "approved_pending_harvest": 24544,
     "harvested_count": 0,
     "rejected_count": 1260,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24533,
+      "COMMUNITY_AND_EXPERT": 24534,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 283,
       "ENGINEERING_BLOGS": 16,
@@ -558882,6 +558882,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
         "fileName": "domcyrus-rustnet-learnings.md"
+      }
+    },
+    "SRC-71E49C95C5B6": {
+      "id": "SRC-71E49C95C5B6",
+      "url": "https://pypi.org/project/aptator",
+      "title": "https://pypi.org/project/aptator",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T20:37:44.521Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
+        "fileName": "topgrade-rs-topgrade-learnings.md"
       }
     }
   }
