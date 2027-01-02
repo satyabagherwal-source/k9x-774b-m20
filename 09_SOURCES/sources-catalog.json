@@ -4123,10 +4123,10 @@
     "repository": "gluesql/gluesql",
     "platform": "github",
     "sourceUrl": "https://github.com/gluesql/gluesql",
-    "sourceVersion": "ea9e2423",
+    "sourceVersion": "d3cb4b9f",
     "license": "Apache-2.0",
-    "contentHash": "07c17e983af1b68074efb4fe04cbea6022019e5c963bc816748a12a8580c918f",
-    "lastHarvestedAt": "2026-12-22T20:28:24.955Z",
+    "contentHash": "963b3cc2185cd86ded572afe5ac8da2c34d58678cb22c939acb078ed9bcac029",
+    "lastHarvestedAt": "2027-01-02T08:00:41.258Z",
     "learningId": "learn-github-gluesql-gluesql"
   },
   "mui-base-ui": {
@@ -7043,10 +7043,10 @@
     "repository": "flux-iac/tofu-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/flux-iac/tofu-controller",
-    "sourceVersion": "aba84032",
+    "sourceVersion": "bc99ec27",
     "license": "Apache-2.0",
-    "contentHash": "4e63390963bdc113f9f55747967bcf8e1507c2970fb10744281636b192f0976f",
-    "lastHarvestedAt": "2027-01-01T00:57:08.086Z",
+    "contentHash": "558c92f9bea3a26d9d9dbc95a5bc8362a32720693d7a2bc1d0af861c3fa0623a",
+    "lastHarvestedAt": "2027-01-02T08:00:30.076Z",
     "learningId": "learn-github-flux-iac-tofu-controller"
   },
   "clockworklabs-spacetimedb": {
@@ -15045,8 +15045,8 @@
     "sourceUrl": "https://huggingface.co/apple/FLiTo",
     "sourceVersion": "hf-apple-flito",
     "license": "Open-Source",
-    "contentHash": "1965cc438d5de4431ecf57bb5fe63f60ba77fdb27ea552f2d1b62ec643d1d69e",
-    "lastHarvestedAt": "2026-12-18T06:19:57.552Z",
+    "contentHash": "568a55b7f00371b6511b1a23e2f4a0fb47bd2e4f1bd75ed3069a4319e2db4def",
+    "lastHarvestedAt": "2027-01-02T08:00:18.705Z",
     "learningId": "learn-huggingface-apple-flito"
   },
   "fossasia-arnstack": {

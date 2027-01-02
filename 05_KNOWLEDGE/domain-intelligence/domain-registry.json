@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T07:44:56.029Z",
-  "total_records": 5218,
+  "last_updated": "2027-01-02T08:00:49.321Z",
+  "total_records": 5220,
   "domains": {
     "A": {
       "total": 70,
@@ -4730,7 +4730,7 @@
       ]
     },
     "K": {
-      "total": 447,
+      "total": 449,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -5178,7 +5178,9 @@
         "domain_intelligence-quality-verification-intelligence-modelcontextprotocol-kotlin-sdk-core-invariant",
         "domain_intelligence-quality-verification-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core",
         "domain_intelligence-quality-verification-intelligence-rainbow-me-rainbow-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-rainbow-me-rainbow-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-rainbow-me-rainbow-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-learnings-core-invariants"
       ]
     },
     "L": {
@@ -15128,8 +15130,8 @@
       "title": "Architecture Intelligence: flux-iac/tofu-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flux-iac-tofu-controller-architecture-intelligence-flux-iac-tofu-controller-core.md",
       "repository": "flux-iac/tofu-controller",
-      "content_hash": "56301d213162a7e6083fa5bb662ae6efd24a59527d705ffad2b2413cecb56169",
-      "created_at": "2027-01-01T00:57:08.898Z"
+      "content_hash": "c41621dce1d2ece9e1507260287f7fa7c8bbd71264f1d390dedd9115ab0fbe1c",
+      "created_at": "2027-01-02T08:00:30.927Z"
     },
     "DOM-D-C4A2A37A": {
       "record_id": "DOM-D-C4A2A37A",
@@ -15188,8 +15190,8 @@
       "title": "Architecture Intelligence: flux-iac-tofu-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-flux-iac-tofu-controller-learnings-architecture-intelligence-flux-iac-tofu-contr.md",
       "repository": "flux-iac-tofu-controller-learnings",
-      "content_hash": "6266d8775d22b82042df6a14bc90fda69370f58fba8a1ae820a5550f04d095ad",
-      "created_at": "2026-12-23T19:02:56.640Z"
+      "content_hash": "9e3b2c72a2204ea398cd6dbe8ff945bee3463966a4c6ef473f62435f0e456554",
+      "created_at": "2027-01-02T08:00:47.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-scantist-glm-5-3-slim-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-scantist-glm-5-3-slim-gguf-core-invariants",
@@ -78575,8 +78577,8 @@
       "title": "Research & Knowledge Intelligence: apple/FLiTo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-flito-research-knowledge-intelligence-apple-flito-core-invariants.md",
       "repository": "apple/FLiTo",
-      "content_hash": "fd671f9956e49ac4e3ac8063ca18a7487bd2af0f96854609289748a150dae2ce",
-      "created_at": "2026-12-18T06:19:57.982Z"
+      "content_hash": "c0af47c79b467ea024060eca16965ac260a5e40974eb59ca468fa50c5de75873",
+      "created_at": "2027-01-02T08:00:19.141Z"
     },
     "DOM-D-20337977": {
       "record_id": "DOM-D-20337977",
@@ -78626,8 +78628,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-flito-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-flito-learnings-research-knowledge-intelligence-hf-apple-flito-learning.md",
       "repository": "hf-apple-flito-learnings",
-      "content_hash": "4d9ec08c2eb76195cdfc82dd6e7d0a71aedb832baffceff7e69819ffb047e289",
-      "created_at": "2026-12-18T06:20:54.299Z"
+      "content_hash": "1a66c04aab9eabb3350fce1f56fcc211bfcfa2ff82419aaad5dc0fc1e31a12e9",
+      "created_at": "2027-01-02T08:00:46.108Z"
     },
     "DOM-D-EDC48575": {
       "record_id": "DOM-D-EDC48575",
@@ -95405,6 +95407,24 @@
       "repository": "explosivecoderflome-ai-novel-writing-assistant-learnings",
       "content_hash": "935bd99cff466bc9d57a2d2d2a182fa2af0487888244856b16eb0ab81c133597",
       "created_at": "2027-01-02T06:40:13.976Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: gluesql/gluesql Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-gluesql-gluesql-quality-verification-intelligence-gluesql-gluesql-core-invariant.md",
+      "repository": "gluesql/gluesql",
+      "content_hash": "6dcbd3e85f637d92583e6e43edc644bc4caca65ef82fe2ccb220a79fea413408",
+      "created_at": "2027-01-02T08:00:42.100Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-gluesql-gluesql-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: gluesql-gluesql-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-gluesql-gluesql-learnings-quality-verification-intelligence-gluesql-gluesql-lear.md",
+      "repository": "gluesql-gluesql-learnings",
+      "content_hash": "9fd0e6d079a5b9ae90914536dfd2e4c2e4f22db564f91eb7445bfb30bfcb8ffb",
+      "created_at": "2027-01-02T08:00:49.321Z"
     }
   }
 }

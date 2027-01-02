@@ -4,24 +4,24 @@
 {
   "source_repository": "flux-iac/tofu-controller",
   "source_url": "https://github.com/flux-iac/tofu-controller",
-  "source_version": "aba84032",
+  "source_version": "bc99ec27",
   "license": "Apache-2.0",
-  "timestamp": "2027-01-01T00:57:08.508Z",
+  "timestamp": "2027-01-02T08:00:30.523Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flux-iac-tofu-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `aba84032`).  
-> **License**: Apache-2.0 | **Timestamp**: `2027-01-01T00:57:08.508Z`  
+> **Provenance**: Harvested from [flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller) (Revision: `bc99ec27`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T08:00:30.523Z`  
 > **Learning ID**: `learn-github-flux-iac-tofu-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flux-iac/tofu-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2027-01-01T00:57:06.044Z  
+> **Harvest Timestamp**: 2027-01-02T08:00:16.976Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1095,11 +1095,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1972** (2027-01-01): **fix(runner): decode typed secret values in varsFrom**
+  *Symptoms*: This change decodes typed `Secret` keys in `varsFrom` using their declared `cty` type, skips `*__type` metadata keys when `varsKeys` is unset, and leaves untyped keys encoded as strings.  Fixes #1481
+
 - **Issue #1970** (2026-12-31): **fix(branch-planner): post each plan comment once**
   *Symptoms*: Fixes #1947  The Branch Planner posts the same plan to the pull request twice.  `updateHandler` replaces the new object of the update event with the one from the API server before it checks for a new plan. The controller patches the conditions first and the rest of the status right after that. So for the first event, the object from the API server often has the plan already. The plan is posted then, and again for the second event.  This change compares the two objects of the same event. A `!replan` still gets one comment, because `lastPlanAt` changes.  #1614 is about plans with an unchanged revision. This change does not cover that case.  Tests: - New test with two plans, fails on main with 2 comments instead of 1. - Real informer on envtest, status written with `SerialPatcher`, API reads of the informer delayed by 10 ms, 10 plans: 2 comments per plan on main, 1 with this change. - Not run: a real cluster with a Git provider. 
-
-- **Issue #1969** (2026-12-22): **fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0**
-  *Symptoms*: ## What  The Trivy job in the `scan` workflow is failing on `main` (and therefore on every open PR, e.g. [this run](https://github.com/flux-iac/tofu-controller/actions/runs/50732750610/job/156550206024)) with 8 HIGH findings in the controller binary.  | Library | CVEs | Installed | Fixed in | | --- | --- | --- | --- | | stdlib | CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053 | 1.27.3 | 1.27.5 | | `golang.org/x/net` | CVE-2026-97044, CVE-2026-97047 | 0.63.0 | 0.64.0 |  ## Changes  - Go 1.27.3 → 1.27.5 in `go.mod`, `api/go.mod`, `tfctl/go.mod`, `.go-version`, and the `GO_VERSION` build arg in `Dockerfile`, `planner.Dockerfile` and `runner-base.Dockerfile` - `golang.org/x/net` 0.63.0 → 0.64.0 in all three modules - `golang.org/x/crypto` 0.59.0 → 0.60.0 in the root module (required by x/net 0.64.0)  ## Verification  - `go build ./...` and `go vet ./...` pass in all three modules with Go 1.27.5 - Linux binaries for `manager`, `runner`, `branch-planner` and `tfctl` built with Go 1.27.5 and scanned with `trivy rootfs --severity HIGH,CRITICAL --ignore-unfixed`: 0 findings  The container images and test suites were not run locally; CI covers those.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1116,148 +1116,251 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aba84032` (2026-12-31)
-**Commit Message**: fix(branch-planner): post each plan comment once (#1970)
+### Incident Patch 1: `bc99ec27` (2027-01-01)
+**Commit Message**: fix(runner): decode typed secret values in varsFrom (#1972)
 
-updateHandler compared the old object of an update event with a new object read from the API server. The controller patches the conditions before the rest of the status, so the object read for the first event often already had the plan, and the plan was posted for both events. Compare the two objects of the same event instead.
+* fix(runner): decode typed secret values in varsFrom
 
-Signed-off-by: Bungic <[REDACTED_EMAIL]>
-Co-authored-by: Alex Marston <[REDACTED_EMAIL]>
+Signed-off-by: Thorben Below <[REDACTED_EMAIL]>
 
-**File**: `internal/informer/branch-planner/informer.go` (modified, +5/-1)
+* fix(runner): redact malformed secret type decode errors
+
+Signed-off-by: Thorben Below <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Thorben Below <[REDACTED_EMAIL]>
+
+**File**: `runner/characterisation_vars_test.go` (modified, +99/-23)
 ```diff
-@@ -150,6 +150,10 @@ func (i *Informer) updateHandler(oldObj, newObj any) {
- 		return
- 	}
- 
-+	// Compare the two objects of the event. The object from the API server may
-+	// already hold the plan of a later event, which would post that plan twice.
-+	newPlan := i.isNewPlan(old, new)
+@@ -164,6 +164,66 @@ func TestCharacterisation_GenerateVarsForTF(t *testing.T) {
+ 		g.Expect(err).NotTo(HaveOccurred())
+ 		g.Expect(out).To(Equal(`{"values":{"count":"2","first":"1","last":"2"}}`))
+ 	})
 +
- 	ctx := context.Background()
- 
- 	// The informer cache does not update when the status field is updated, so we need to get the object from api server.
-@@ -194,7 +198,7 @@ func (i *Informer) updateHandler(oldObj, newObj any) {
- 		return
- 	}
- 
--	if !i.isNewPlan(old, new) {
-+	if !newPlan {
- 		i.log.Info("Plan not updated", "namespace", new.Namespace, "name", new.Name, "pr-id", new.Labels[config.LabelPRIDKey])
- 
- 		return
-```
-
-**File**: `internal/informer/branch-planner/informer_test.go` (modified, +85/-0)
-```diff
-@@ -18,6 +18,8 @@ import (
- 	sourcev1 "github.com/fluxcd/source-controller/api/v1"
- 	corev1 "k8s.io/api/core/v1"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime"
- 	"k8s.io/client-go/dynamic"
- 	"k8s.io/client-go/dynamic/dynamicinformer"
- 	"k8s.io/client-go/tools/cache"
-@@ -277,6 +279,89 @@ func TestInformerReadsProviderSecretJustInTime(t *testing.T) {
- 	g.Expect(token).To(gom.Equal("token-2"))
++	t.Run("varsFrom secret with typed outputs", func(t *testing.T) {
++		g := NewWithT(t)
++		tf := newTerraform("app")
++		tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "out"}}
++
++		out, err := generateVars(t, tf, secret("out", map[string]string{
++			"string":       `s`,
++			"number":       `3`,
++			"number__type": `"number"`,
++			"bool":         `true`,
++			"bool__type":   `"bool"`,
++			"null":         `null`,
++			"null__type":   `"dynamic"`,
++			"list":         `["a","b"]`,
++			"list__type":   `["list","string"]`,
++			"tuple":        `[1,"a"]`,
++			"tuple__type":  `["tuple",["number","string"]]`,
++			"set":          `[1,2,2]`,
++			"set__type":    `["set","number"]`,
++			"map":          `{"k":"v"}`,
++			"map__type":    `["map","string"]`,
++			"object":       `{"a":1}`,
++			"object__type": `["object",{"a":"number"}]`,
++		}))
++
++		g.Expect(err).NotTo(HaveOccurred())
++		g.Expect(out).To(Equal(`{"bool":true,"list":["a","b"],"map":{"k":"v"},"null":null,"number":3,"object":{"a":1},"set":[1,2],"string":"s","tuple":[1,"a"]}`))
++	})
++
++	t.Run("varsFrom secret varsKeys rename preserves type", func(t *testing.T) {
++		g := NewWithT(t)
++		tf := newTerraform("app")
++		tf.Spec.VarsFrom = []infrav1.VarsReference{
++			{Kind: "Secret", Name: "out", VarsKeys: []string{"list:renamed"}},
++		}
++
++		out, err := generateVars(t, tf, secret("out", map[string]string{
++			"list":       `["a","b"]`,
++			"list__type": `["list","string"]`,
++		}))
++
++		g.Expect(err).NotTo(HaveOccurred())
++		g.Expect(out).To(Equal(`{"renamed":["a","b"]}`))
++	})
++
++	t.Run("varsFrom untyped secret preserves json-like strings", func(t *testing.T) {
++		g := NewWithT(t)
++		tf := newTerraform("app")
++		tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "raw"}}
++
++		out, err := generateVars(t, tf, secret("raw", map[string]string{
++			"bool":   `true`,
++			"list":   `["a","b"]`,
++			"number": `42`,
++		}))
++
++		g.Expect(err).NotTo(HaveOccurred())
++		g.Expect(out).To(Equal(`{"bool":"true","list":"[\"a\",\"b\"]","number":"42"}`))
++	})
  }
  
-+// TestInformerPostsEachPlanOnce verifies that a plan is posted once, even when
-+// the plan is already stored in the cluster while the informer still handles
-+// the update events from before it.
-+func TestInformerPostsEachPlanOnce(t *testing.T) {
-+	g := gom.NewWithT(t)
-+	ns := newNamespace(t, g)
-+	ctx := t.Context()
-+
-+	source := &sourcev1.GitRepository{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name:      "once-source",
-+			Namespace: ns.Name,
+ func TestCharacterisation_GenerateVarsForTF_SetOfObjects(t *testing.T) {
+@@ -244,31 +304,47 @@ func TestCharacterisation_Inventory(t *testing.T) {
+ 	})
+ }
+ 
+-// A secret input whose type information is bad fails the call, and neither
+-// the error nor anything else the runner logs carries the secret value.
+-func TestCharacterisation_ReadInputsBadTypeDoesNotLogValue(t *testing.T) {
+-	for name, data := range map[string]map[string]string{
+-		"type does not parse":           {"pw": "hunter2", "pw__type": `not a type`},
++// A secret whose type information is bad fails the call, and neither the error
++// nor anything else the runner logs carries the secret value.
++func TestCharacterisation_SecretBadTypeDoesNotLogValue(t *testing.T) {
++	consumers := map[string]func(*infrav1.Terraform){
++		"readInputsFromSecrets": func(tf *infrav1.Terraform) {
++			tf.Spec.ReadInputsFromSecrets = []infrav1.ReadInputsFromSecretSpec{{Name: "in", As: "in"}}
 +		},
-+		Spec: sourcev1.GitRepositorySpec{
-+			URL: "https://github.com/tf-controller/helloworld",
-+			Reference: &sourcev1.GitRepositoryRef{
-+				Branch: "main",
-+			},
++		"varsFrom": func(tf *infrav1.Terraform) {
++			tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "in"}}
 +		},
-+	}
-+	expectToSucceed(t, g, k8sClient.Create(ctx, source))
-+
-+	tf := &infrav1.Terraform{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name:      "once-helloworld",
-+			Namespace: ns.Name,
-+			Labels: map[string]string{
-+				config.LabelKey:     config.LabelValue,
-+				config.LabelPRIDKey: "1",
-+			},
-+		},
-+		Spec: infrav1.TerraformSpec{
-+			SourceRef: infrav1.CrossNamespaceSourceReference{
-+				Name:      source.Name,
-+				Namespace: ns.Name,
-+				Kind:      "GitRepository",
-+			},
++		"varsFrom varsKeys": func(tf *infrav1.Terraform) {
++			tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "in", VarsKeys: []string{"pw:out"}}}
 +		},
 +	}
-+	expectToSucceed(t, g, k8sClient.Create(ctx, tf))
-+
-+	gitProvider := &providerfakes.FakeProvider{}
-+	informer, err := NewInformer(
-+		WithLogger(logr.Discard()),
-+		WithClusterClient(k8sClient),
-+		WithGitProvider(gitProvider),
-+	)
-+	g.Expect(err).NotTo(gom.HaveOccurred())
-+	informer.synced = true
-+
-+	// writePlan stores the status in the same steps as the controller and
-+	// returns the object after each step.
-+	writePlan := func(revision string, planAt time.Time) []*unstructured.Unstructured {
-+		states := []*unstructured.Unstructured{toUnstructured(g, tf)}
-+		for _, step := range []func(){
-+			func() { tf.Status.LastAttemptedRevision = revision },
-+			func() { tf.Status.LastPlanAt = &metav1.Time{Time: planAt} },
-+			func() { tf.Status.LastPlannedRevision = revision },
-+		} {
-+			patch := client.MergeFrom(tf.DeepCopy())
-+			step()
-+			expectToSucceed(t, g, k8sClient.Status().Patch(ctx, tf, patch))
-+			states = append(states, toUnstructured(g, tf))
-+		}
-+		return states
++	cases := map[string]map[string]string{
++		"type does not parse":           {"pw": "hunter2", "pw__type": "hunter2"},
++		"unknown type name":             {"pw": "x", "pw__type": `"hunter2"`},
+ 		"value does not match type":     {"pw": `"hunter2"`, "pw__type": `"number"`},
+ 		"unquoted string":               {"pw": "hunter2", "pw__type": `"string"`},
+ 		"object with an unexpected key": {"pw": `{"hunter2":"x"}`, "pw__type": `["object",{"a":"string"}]`},
+-	} {
+-		t.Run(name, func(t *testing.T) {
+-			g := NewWithT(t)
+-			tf := newTerraform("app")
+-			tf.Spec.ReadInputsFromSecrets = []infrav1.ReadInputsFromSecretSpec{{Name: "in", As: "in"}}
+-			h := newHarness(t, secret("in", data))
+-			wd := t.TempDir()
+-			id := h.newSession(t, tf, newStubTerraform(t).Path(), wd)
+-
+-			_, err := h.Client.GenerateVarsForTF(t.Context(), &runner.GenerateVarsForTFRequest{TfInstance: id, WorkingDir: wd})
+-
+-			g.Expect(err).To(HaveOccurred())
+-			for _, text := range []string{status.Convert(err).Message(), h.Logs.String()} {
+-				g.Expect(text).NotTo(ContainSubstring("hunter2"))
+-				g.Expect(text).NotTo(ContainSubstring("'h'"))
+-			}
+-			g.Expect(h.Logs.String()).To(ContainSubstring(`"msg"="rpc failed"`))
+-		})
++	}
++	for consumer, configure := range consumers {
++		for name, data := range cases {
++			t.Run(consumer+"/"+name, func(t *testing.T) {
++				g := NewWithT(t)
++				tf := newTerraform("app")
++				configure(tf)
++				h := newHarness(t, secret("in", data))
++				wd := t.TempDir()
++				id := h.new
+```
+
+**File**: `runner/vars.go` (modified, +45/-18)
+```diff
+@@ -134,6 +134,40 @@ func ctyValueToGoValue(ctyValue cty.Value) (any, error) {
+ 	return nil, fmt.Errorf("unsupported type: %s", ctyValue.Type().FriendlyName())
+ }
+ 
++func decodeSecretValue(secret *v1.Secret, key string) (cty.Value, bool, error) {
++	typeInfo, exist := secret.Data[key+typeinfo.Suffix]
++	if !exist {
++		return cty.NilVal, false, nil
 +	}
 +
-+	now := time.Now()
-+	for i, planAt := range []time.Time{now, now.Add(time.Minute)} {
-+		states := writePlan(fmt.Sprintf("main@sha1:%d", i), planAt)
-+		for j := 1; j < len(states); j++ {
-+			informer.updateHandler(states[j-1], states[j])
-+		}
-+		g.Expect(gitProvider.AddCommentToPullRequestCallCount()).To(gom.Equal(i+1), "comments after plan %d", i+1)
++	ct, err := json.UnmarshalType(typeInfo)
++	if err != nil {
++		return cty.NilVal, false, &InvalidInputError{Err: fmt.Errorf("secret %s key %q: invalid type", secret.Name, key+typeinfo.Suffix)}
 +	}
++
++	cv, err := json.Unmarshal(secret.Data[key], ct)
++	if err != nil {
++		return cty.NilVal, false, &InvalidInputError{Err: fmt.Errorf("secret %s key %q: value does not match its declared type", secret.Name, key)}
++	}
++
++	return cv, true, nil
 +}
 +
-+func toUnstructured(g *gom.WithT, tf *infrav1.Terraform) *unstructured.Unstructured {
-+	obj, err := runtime.DefaultUnstructuredConverter.ToUnstructured(tf)
-+	g.Expect(err).NotTo(gom.HaveOccurred())
-+	return &unstructured.Unstructured{Object: obj}
++func encodeSecretVar(secret *v1.Secret, key string) (*apiextensionsv1.JSON, error) {
++	cv, typed, err := decodeSecretValue(secret, key)
++	if err != nil {
++		return nil, err
++	}
++	if !typed {
++		return utils.JSONEncodeBytes(secret.Data[key])
++	}
++	raw, err := json.SimpleJSONValue{Value: cv}.MarshalJSON()
++	if err != nil {
++		return nil, err
++	}
++	return &apiextensionsv1.JSON{Raw: raw}, nil
 +}
 +
- func createSharedInformer(g *gom.WithT, ctx context.Context, client client.Client, dynamicClient dynamic.Interface) cache.SharedIndexInformer {
- 	restMapper := client.RESTMapper()
- 	mapping, err := restMapper.RESTMapping(infrav1.GroupVersion.WithKind(infrav1.TerraformKind).GroupKind())
+ func convertSecretDataToInputs(secret *v1.Secret) (map[string]any, error) {
+ 	var keys []string
+ 	for k := range secret.Data {
+@@ -145,21 +179,11 @@ func convertSecretDataToInputs(secret *v1.Secret) (map[string]any, error) {
+ 
+ 	data := map[string]any{}
+ 	for _, key := range keys {
+-		typeInfo, exist := secret.Data[key+typeinfo.Suffix]
+-		if exist {
+-			raw := secret.Data[key]
+-			ct, err := json.UnmarshalType(typeInfo)
+-			if err != nil {
+-				return nil, err
+-			}
+-
+-			// The decode error can quote part of the value, so it is not
+-			// passed on.
+-			cv, err := json.Unmarshal(raw, ct)
+-			if err != nil {
+-				return nil, &InvalidInputError{Err: fmt.Errorf("secret %s key %q: value does not match its declared type", secret.Name, key)}
+-			}
+-
++		cv, typed, err := decodeSecretValue(secret, key)
++		if err != nil {
++			return nil, err
++		}
++		if typed {
+ 			result, err := ctyValueToGoValue(cv)
+ 			if err != nil {
+ 				return nil, err
+@@ -258,8 +282,11 @@ func (r *TerraformRunnerServer) GenerateVarsForTF(ctx context.Context, req *Gene
+ 			}
+ 			// if VarsKeys is null, use all
+ 			if vf.VarsKeys == nil {
+-				for key, val := range s.Data {
+-					vars[key], err = utils.JSONEncodeBytes(val)
++				for key := range s.Data {
++					if strings.HasSuffix(key, typeinfo.Suffix) {
++						continue
++					}
++					vars[key], err = encodeSecretVar(&s, key)
+ 					if err != nil {
+ 						return nil, fmt.Errorf("failed to encode key %s with error: %w", key, err)
+ 					}
+@@ -271,7 +298,7 @@ func (r *TerraformRunnerServer) GenerateVarsForTF(ctx context.Context, req *Gene
+ 						return nil, err
+ 					}
+ 
+-					vars[newKey], err = utils.JSONEncodeBytes(s.Data[oldKey])
++					vars[newKey], err = encodeSecretVar(&s, oldKey)
+ 					if err != nil {
+ 						return nil, fmt.Errorf("failed to encode key %q with error: %w", pattern, err)
+ 					}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1972** (2027-01-01): fix(runner): decode typed secret values in varsFrom (@thorbenbelow)
 - **PR #1970** (2026-12-31): fix(branch-planner): post each plan comment once (@Bungic)
 - **PR #1969** (2026-12-22): fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0 (@alexandermarston)
 - **PR #1967** (2026-12-23): fix(controllers): honour break-the-glass when a deletion destroys (@tlq5l)
 - **PR #1966** (closed): chore(deps): bump the go-patch group across 3 directories with 10 updates (@dependabot[bot])
 - **PR #1965** (2026-12-18): chore(deps): bump the go-minor group across 3 directories with 18 updates (@dependabot[bot])
-- **PR #1964** (closed): chore(deps): bump the go-patch group across 3 directories with 15 updates (@dependabot[bot])
 
 ---
 
@@ -1277,35 +1380,86 @@ Co-authored-by: Alex Marston <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. branch-planner): post each plan comment once
+## X. runner): decode typed secret values in varsFrom
 
 **RULE**:
-When implementing operations in `internal/informer/branch-planner/informer.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `runner/characterisation_vars_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aba84032`: branch-planner): post each plan comment once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc99ec27`: runner): decode typed secret values in varsFrom. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/informer/branch-planner/informer.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `runner/characterisation_vars_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Compare the two objects of the event. The object from the API server may
-	// already hold the plan of a later event, which would post that plan twice.
-	newPlan := i.isNewPlan(old, new)
 
-	if !newPlan {
+	t.Run("varsFrom secret with typed outputs", func(t *testing.T) {
+		g := NewWithT(t)
+		tf := newTerraform("app")
+		tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "out"}}
+
+		out, err := generateVars(t, tf, secret("out", map[string]string{
+			"string":       `s`,
+			"number":       `3`,
+			"number__type": `"number"`,
+			"bool":         `true`,
+			"bool__type":   `"bool"`,
+			"null":         `null`,
+			"null__type":   `"dynamic"`,
+			"list":         `["a","b"]`,
+			"list__type":   `["list","string"]`,
+			"tuple":        `[1,"a"]`,
+			"tuple__type":  `["tuple",["number","string"]]`,
+			"set":          `[1,2,2]`,
+			"set__type":    `["set","number"]`,
+			"map":          `{"k":"v"}`,
+			"map__type":    `["map","string"]`,
+			"object":       `{"a":1}`,
+			"object__type": `["object",{"a":"number"}]`,
+		}))
+
+		g.Expect(err).NotTo(HaveOccurred())
+		g.Expect(out).To(Equal(`{"bool":true,"list":["a","b"],"map":{"k":"v"},"null":null,"number":3,"object":{"a":1},"set":[1,2],"string":"s","tuple":[1,"a"]}`))
+	})
+
+	t.Run("varsFrom secret varsKeys rename preserves type", func(t *testing.T) {
+		g := NewWithT(t)
+		tf := newTerraform("app")
+		tf.Spec.VarsFrom = []infrav1.VarsReference
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if !i.isNewPlan(old, new) {
+// A secret input whose type information is bad fails the call, and neither
+// the error nor anything else the runner logs carries the secret value.
+func TestCharacterisation_ReadInputsBadTypeDoesNotLogValue(t *testing.T) {
+	for name, data := range map[string]map[string]string{
+		"type does not parse":           {"pw": "hunter2", "pw__type": `not a type`},
+	} {
+		t.Run(name, func(t *testing.T) {
+			g := NewWithT(t)
+			tf := newTerraform("app")
+			tf.Spec.ReadInputsFromSecrets = []infrav1.ReadInputsFromSecretSpec{{Name: "in", As: "in"}}
+			h := newHarness(t, secret("in", data))
+			wd := t.TempDir()
+			id := h.newSession(t, tf, newStubTerraform(t).Path(), wd)
+
+			_, err := h.Client.GenerateVarsForTF(t.Context(), &runner.GenerateVarsForTFRequest{TfInstance: id, WorkingDir: wd})
+
+			g.Expect(err).To(HaveOccurred())
+			for _, text := range []string{status.Convert(err).Message(), h.Logs.String()} {
+				g.Expect(text).NotTo(ContainSubstring("hunter2"))
+				g.Expect(text).NotTo(ContainSubstring("'h'"))
+			}
+			g.Expect(h.Logs.String()).To(ContainSubstring(`"msg"="rpc failed"`))
+		})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aba84032` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc99ec27` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

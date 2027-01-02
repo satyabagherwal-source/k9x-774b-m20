@@ -23599,3 +23599,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview` | `https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview` | `hf-mistral` | Multi-dimensional audit evidence | 2027-01-02T07:44:36.293Z |
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `27fa6888` | Multi-dimensional audit evidence | 2027-01-02T07:44:40.651Z |
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `b7645614` | Multi-dimensional audit evidence | 2027-01-02T07:44:45.777Z |
+| `learn-huggingface-apple-flito` | `https://huggingface.co/apple/FLiTo` | `hf-apple-f` | Multi-dimensional audit evidence | 2027-01-02T08:00:18.705Z |
+| `learn-github-flux-iac-tofu-controller` | `https://github.com/flux-iac/tofu-controller` | `bc99ec27` | Multi-dimensional audit evidence | 2027-01-02T08:00:30.076Z |
+| `learn-github-gluesql-gluesql` | `https://github.com/gluesql/gluesql` | `d3cb4b9f` | Multi-dimensional audit evidence | 2027-01-02T08:00:41.258Z |

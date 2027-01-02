@@ -23566,3 +23566,6 @@
 | `CYCLE-20270102-91H9` | `2027-01-02T07:44:36.285Z` | `mistralai/NemoChonk-Flash-422B-A24B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md` | Yes (`09c38c20...`) |
 | `CYCLE-20270102-94UC` | `2027-01-02T07:44:40.644Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17079` | Yes (`2fbef351...`) |
 | `CYCLE-20270102-98SQ` | `2027-01-02T07:44:45.770Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17080` | Yes (`753e695f...`) |
+| `CYCLE-20270102-T8NE` | `2027-01-02T08:00:18.698Z` | `apple/FLiTo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-flito-learnings.md` | Yes (`568a55b7...`) |
+| `CYCLE-20270102-THF9` | `2027-01-02T08:00:30.069Z` | `flux-iac/tofu-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17081` | Yes (`558c92f9...`) |
+| `CYCLE-20270102-TQ1T` | `2027-01-02T08:00:41.249Z` | `gluesql/gluesql` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17082` | Yes (`963b3cc2...`) |

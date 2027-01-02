@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-JDI1",
-    "timestamp": "2026-12-31T05:01:20.281Z",
-    "repository": "NousResearch/Arete-27B",
-    "learningId": "learn-huggingface-nousresearch-arete-27b",
-    "contentHash": "0c707a6542d36349500bef4bf64ee7626d518361c12a36c223a10a467a93f2f0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-JNLP",
-    "timestamp": "2026-12-31T05:01:33.373Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "3b904da21efe54e07c2a5fc8b7969154c0e69bc103ccb60a4cec7b2fae72d867",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-8M5G",
-    "timestamp": "2026-12-31T05:20:57.892Z",
-    "repository": "aome510/spotify-player",
-    "learningId": "learn-github-aome510-spotify-player",
-    "contentHash": "45850ed8982bafb602097cb23171ba246d6c5ab3c974d961ce669672ad1190b1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-8Q62",
     "timestamp": "2026-12-31T05:21:03.098Z",
     "repository": "wcandillon/react-native-skia",
@@ -7490,6 +7445,51 @@
     "repository": "duongductrong/Snapzy",
     "learningId": "learn-github-duongductrong-snapzy",
     "contentHash": "753e695f533a5945bf4c1aaaa5b079127677ae7cee74a993447cbead6f59af5e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-T8NE",
+    "timestamp": "2027-01-02T08:00:18.698Z",
+    "repository": "apple/FLiTo",
+    "learningId": "learn-huggingface-apple-flito",
+    "contentHash": "568a55b7f00371b6511b1a23e2f4a0fb47bd2e4f1bd75ed3069a4319e2db4def",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-THF9",
+    "timestamp": "2027-01-02T08:00:30.069Z",
+    "repository": "flux-iac/tofu-controller",
+    "learningId": "learn-github-flux-iac-tofu-controller",
+    "contentHash": "558c92f9bea3a26d9d9dbc95a5bc8362a32720693d7a2bc1d0af861c3fa0623a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-TQ1T",
+    "timestamp": "2027-01-02T08:00:41.249Z",
+    "repository": "gluesql/gluesql",
+    "learningId": "learn-github-gluesql-gluesql",
+    "contentHash": "963b3cc2185cd86ded572afe5ac8da2c34d58678cb22c939acb078ed9bcac029",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

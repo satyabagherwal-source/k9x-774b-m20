@@ -3,7 +3,7 @@
 > **Source Version**: `hf-apple-fli`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T06:19:56.579Z  
+> **Timestamp**: 2027-01-02T08:00:17.642Z  
 > **Learning ID**: `learn-huggingface-apple-flito`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-apple-flito-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/apple/FLiTo](https://huggingface.co/apple/FLiTo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:19:56.429Z  
+> **Harvest Timestamp**: 2027-01-02T08:00:07.211Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-to-3d
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 211 likes
+- **Stars / Engagement**: 118232 downloads | 1325 likes
 
 ---
 

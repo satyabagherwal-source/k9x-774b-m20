@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T06:20:54.122Z",
+  "timestamp": "2027-01-02T08:00:45.894Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-apple-flito-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-apple-flito-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T06:20:54.122Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T08:00:45.894Z`  
 > **Learning ID**: `LEARN-EVO-hf-apple-flito-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-apple-fli`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T06:19:56.579Z  
+> **Timestamp**: 2027-01-02T08:00:17.642Z  
 > **Learning ID**: `learn-huggingface-apple-flito`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-apple-flito-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/apple/FLiTo](https://huggingface.co/apple/FLiTo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:19:56.429Z  
+> **Harvest Timestamp**: 2027-01-02T08:00:07.211Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-3d
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 211 likes
+- **Stars / Engagement**: 118232 downloads | 1325 likes
 
 ---
 

@@ -4,22 +4,22 @@
 {
   "source_repository": "gluesql/gluesql",
   "source_url": "https://github.com/gluesql/gluesql",
-  "source_version": "ea9e2423",
+  "source_version": "d3cb4b9f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-22T20:28:25.476Z",
+  "timestamp": "2027-01-02T08:00:41.700Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gluesql-gluesql",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gluesql/gluesql](https://github.com/gluesql/gluesql) (Revision: `ea9e2423`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-22T20:28:25.476Z`  
+> **Provenance**: Harvested from [gluesql/gluesql](https://github.com/gluesql/gluesql) (Revision: `d3cb4b9f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T08:00:41.700Z`  
 > **Learning ID**: `learn-github-gluesql-gluesql`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gluesql/gluesql` (Commit: `ea9e2423`)
+- **Target Repository**: `gluesql/gluesql` (Commit: `d3cb4b9f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gluesql-gluesql-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gluesql/gluesql](https://github.com/gluesql/gluesql))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T20:28:22.685Z  
+> **Harvest Timestamp**: 2027-01-02T08:00:22.203Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: GlueSQL is quite sticky. It sticks to anything.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3152 stars
+- **Stars / Engagement**: 3155 stars
 
 ---
 
@@ -2069,124 +2069,436 @@ impl BigDecimalExt for BigDecimal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea9e2423` (2026-12-22)
-**Commit Message**: Fix LEFT, RIGHT, LPAD, and RPAD for multibyte strings (#2120)
+### Incident Patch 1: `d3cb4b9f` (2027-01-02)
+**Commit Message**: Fix SUBSTR panics and wrong results with multibyte text and nested slices (#2052)
 
-These functions used byte lengths to extract, truncate, and pad
-strings, producing incorrect results or panicking when slicing
-through a UTF-8 character.
+Count SUBSTR positions and lengths in Unicode characters within the
+input slice. This prevents panics at UTF-8 boundaries and keeps nested
+calls from returning text outside the input range.
 
-Use character counts consistently with LENGTH and repeat padding
-by character. An empty fill string now adds no padding, avoiding
-division by zero.
+Resolve byte offsets in a single pass while preserving the original
+string. Handle extreme start positions without integer overflow and
+return the remaining substring when the length is omitted.
 
-Add SQL regression tests for multibyte input, multibyte padding,
-and empty fill strings.
+Update the documentation and SQL fixtures to cover multibyte text,
+nested slices, boundary conditions, and invalid arguments.
 
-**File**: `core/src/executor/evaluate/function.rs` (modified, +7/-16)
+Co-authored-by: Taehoon Moon <[REDACTED_EMAIL]>
+
+**File**: `core/src/executor/evaluate/evaluated.rs` (modified, +21/-22)
 ```diff
-@@ -214,18 +214,11 @@ pub fn left_or_right<'a>(
-         .into_control_flow()?;
+@@ -376,36 +376,35 @@ impl<'a> Evaluated<'a> {
+             }
+         };
  
-     let converted = if name == "LEFT" {
--        string.get(..size).map(ToOwned::to_owned).unwrap_or(string)
-+        string.chars().take(size).collect()
-     } else {
--        let start_pos = if size > string.len() {
--            0
+-        let start = {
+-            let value = start.try_into()?;
+-            match value {
+-                Value::I64(num) => num,
+-                _ => return exceptional_int_val_to_eval(name, &value),
+-            }
+-        } - 1;
+-
++        let start = match start.try_into()? {
++            Value::I64(num) => num.saturating_sub(1),
++            value => return exceptional_int_val_to_eval(name, &value),
++        };
+         let count = match count {
+-            Some(eval) => {
+-                let value = eval.try_into()?;
+-                match value {
+-                    Value::I64(num) => num,
+-                    _ => return exceptional_int_val_to_eval(name, &value),
++            Some(eval) => match eval.try_into()? {
++                Value::I64(num) if num < 0 => {
++                    return Err(EvaluateError::NegativeSubstrLenNotAllowed.into());
+                 }
+-            }
+-            None => source.len() as i64,
++                // Positions before the first character consume part of an explicit length.
++                Value::I64(num) => Some(num + start.min(0)),
++                value => return exceptional_int_val_to_eval(name, &value),
++            },
++            None => None,
+         };
+ 
+-        let end = if count < 0 {
+-            return Err(EvaluateError::NegativeSubstrLenNotAllowed.into());
 -        } else {
--            string.len() - size
--        };
-+        let skip = string.chars().count().saturating_sub(size);
+-            (range.start as i64 + start + count).clamp(0, source.len() as i64) as usize
++        let mut chars = source[range.clone()].char_indices();
++        let mut advance_by_chars = |n: i64| {
++            if n > 0 {
++                chars.nth(usize::try_from(n - 1).unwrap_or(usize::MAX));
++            }
++            range.start + chars.offset()
+         };
+-
+-        let start = (start + range.start as i64).clamp(0, source.len() as i64) as usize;
++        let start_byte = advance_by_chars(start);
++        let end_byte = count.map_or(range.end, advance_by_chars);
  
--        string
--            .get(start_pos..)
--            .map(ToOwned::to_owned)
--            .unwrap_or(string)
-+        string.chars().skip(skip).collect()
-     };
+         Ok(Evaluated::StrSlice {
+             source,
+-            range: start..end,
++            range: start_byte..end_byte,
+         })
+     }
  
-     Continue(Evaluated::Value(Cow::Owned(Value::Str(converted))))
-@@ -248,19 +241,17 @@ pub fn lpad_or_rpad<'a>(
-         None => " ".to_owned(),
-     };
+```
+
+**File**: `docs/docs/sql-syntax/functions/text/substr.md` (modified, +7/-5)
+```diff
+@@ -5,18 +5,20 @@ The `SUBSTR` function in SQL is used to extract a substring from a string.
+ ## Syntax
  
--    let result = if size > string.len() {
--        let padding_size = size - string.len();
--        let repeat_count = padding_size / fill.len();
--        let plus_count = padding_size % fill.len();
--        let fill = fill.repeat(repeat_count) + &fill[0..plus_count];
-+    let len = string.chars().count();
-+    let result = if size > len {
-+        let fill: String = fill.chars().cycle().take(size - len).collect();
+ ```sql
+-SUBSTR(string, start_position, length)
++SUBSTR(string, start_position[, length])
+ ```
  
-         if name == "LPAD" {
-             fill + &string
-         } else {
-             string + &fill
+ ## Parameters
+ 
+ - `string`: The original string.
+-- `start_position`: The position in the string where the extraction of the substring will begin. The position of the first character is 1. If `start_position` is 0 or negative, the function treats it as 1.
+-- `length` (optional): The number of characters to extract. If `length` is not included, the function will return all characters starting from `start_position`.
++- `start_position`: The first character is at position 1. Positions count Unicode characters (code points).
++- `length` (optional): The number of character positions to include, starting at `start_position`. Positions before the first character count toward this length. If omitted, the substring extends to the end of the input.
+ 
+ ## Return Value
+ 
+-The function returns a string which is a substring of the original string. The substring starts at `start_position` and has `length` number of characters.
++Only characters within the input string are returned. If the requested range does not overlap the input, the result is an empty string.
++
++For example, `SUBSTR('ABC', 0, 3)` requests positions 0 through 2 and returns `'AB'`. With no length, `SUBSTR('ABC', 0)` returns `'ABC'`.
+ 
+ ## Errors
+ 
+@@ -47,4 +49,4 @@ lop mc blee
+ teven the &long named$ folken!
+ ```
+ 
+-The function takes the substring starting from the second character until the end for each `name` value.
+\ No newline at end of file
++The function takes the substring starting from the second character until the end for each `name` value.
+```
+
+**File**: `test-suite/fixtures/function/substr.sql` (modified, +155/-109)
+```diff
+@@ -5,27 +5,77 @@ INSERT INTO Item VALUES ('Blop mc blee'), ('B'), ('Steven the &long named$ folke
+ -- @expect: payload Insert
+ -- @json: 3
+ 
+-CREATE TABLE SingleItem (food TEXT)
+--- @expect: payload Create
+-
+-INSERT INTO SingleItem VALUES (SUBSTR('LobSter',1))
+--- @expect: payload Insert
+--- @json: 1
+-
+-CREATE TABLE NullName (name TEXT NULL)
+--- @expect: payload Create
+-
+-INSERT INTO NullName VALUES (NULL)
+--- @expect: payload Insert
+--- @json: 1
+-
+-CREATE TABLE NullNumber (number INTEGER NULL)
+--- @expect: payload Create
+-
+-INSERT INTO NullNumber VALUES (NULL)
+--- @expect: payload Insert
+--- @json: 1
++-- @name: Omitted length - read from the start position to the end
++SELECT
++    SUBSTR(name, 2) AS suffix,
++    SUBSTR(name, 999) AS past_end
++FROM Item
++-- @expect:
++-- | suffix: Str                      | past_end: Str |
++-- | -------------------------------- | ------------- |
++-- | "lop mc blee"                    | ""            |
++-- | ""                               | ""            |
++-- | "teven the &long named$ folken!" | ""            |
++
++-- @name: Omitted length - a start before position 1 returns the entire input slice
++SELECT
++    SUBSTR('ABC', 0) AS at_zero,
++    SUBSTR(SUBSTR('a가나다z', 2, 3), -1) AS before_start
++-- @expect:
++-- | at_zero: Str | before_start: Str |
++-- | ------------ | ----------------- |
++-- | "ABC"        | "가나다"             |
++
++-- @name: Explicit length - positions before the first character count toward the length
++SELECT
++    SUBSTR('ABC', 1, 3) AS at_one,
++    SUBSTR('ABC', 0, 3) AS at_zero,
++    SUBSTR('ABC', -1, 3) AS at_minus_one
++-- @expect:
++-- | at_one: Str | at_zero: Str | at_minus_one: Str |
++-- | ----------- | ------------ | ----------------- |
++-- | "ABC"       | "AB"         | "A"               |
++
++-- @name: Explicit length - only the part overlapping the input is returned
++SELECT
++    SUBSTR('ABC', -1, 4) AS early_start,
++    SUBSTR('ABC', -1000, 1003) AS far_before,
++    SUBSTR('ABC', 1, 999) AS past_end
++-- @expect:
++-- | early_start: Str | far_before: Str | past_end: Str |
++-- | ---------------- | --------------- | ------------- |
++-- | "AB"             | "AB"            | "ABC"         |
++
++-- @name: Empty ranges - zero length or no overlap with the input
++SELECT
++    SUBSTR('가나다', -1, 1) AS before_start,
++    SUBSTR('ABC', -3, 0) AS zero_before,
++    SUBSTR('가나다', 2, 0) AS zero_inside
++-- @expect:
++-- | before_start: Str | zero_before: Str | zero_inside: Str |
++-- | ----------------- | ---------------- | ---------------- |
++-- | ""                | ""               | ""               |
++
++-- @name: Extreme positions - both i64 limits return an empty string
++SELECT
++    SUBSTR('ABC', -9223372036854775808, 2) AS min_start,
++    SUBSTR('ABC', 9223372036854775807, 2) AS max_start
++-- @expect:
++-- | min_start: Str | max_start: Str |
++-- | -------------- | -------------- |
++-- | ""             | ""             |
++
++-- @name: Unicode - count characters in both the start position and length
++SELECT
++    SUBSTR('가나다', 2, 1) AS middle,
++    SUBSTR('héllo', 2) AS suffix,
++    SUBSTR('가나다', 0, 2) AS overlap
++-- @expect:
++-- | middle: Str | suffix: Str | overlap: Str |
++-- | ----------- | ----------- | ------------ |
++-- | "나"         | "éllo"      | "가"          |
+ 
++-- @name: Nested slices - starting at position 1 preserves each input row
+ SELECT SUBSTR(SUBSTR(name, 1), 1) AS test FROM Item
+ -- @expect:
+ -- | test: Str                         |
+@@ -34,171 +84,163 @@ SELECT SUBSTR(SUBSTR(name, 1), 1) AS test FROM Item
+ -- | "B"                               |
+ -- | "Steven the &long named$ folken!" |
+ 
++-- @name: Nested slices - count from the start of the inner slice
++SELECT
++    SUBSTR(SUBSTR('ABC', 2, 3), 1, 1) AS ascii_text,
++    SUBSTR(SUBSTR('가나다라', 2), 2, 1) AS unicode_text
++-- @expect:
++-- | ascii_text: Str | unicode_text: Str |
++-- | --------------- | ----------------- |
++-- | "B"             | "다"               |
++
++-- @name: Nested slices - neither end can extend beyond the inner slice
++SELECT
++    SUBSTR(SUBSTR('ABCDEF', 3), -1, 3) AS before_start,
++    SUBSTR(SUBSTR('ABCDEF', 1, 3), 2, 10) AS past_end
++-- @expect:
++-- | before_start: Str | past_end: Str |
++-- | ----------------- | ------------- |
++-- | "C"               | "BC"          |
++
++-- @name: Equality - column and substring
+ SELECT * FROM Item WHERE name = SUBSTR('ABC', 2, 1)
+ -- @expect:
+ -- | name: Str |
+ -- | --------- |
+ -- | "B"       |
+ 
++-- @name: Equality - substring and literal
+ SELECT * FROM Item WHERE SUBSTR(name, 1, 1) = 'B'
+ -- @expect:
+ -- | name: Str      |
+ -- | -------------- |
+ -- | "Blop mc blee" |
+ -- | "B"            |
+ 
++-- @name: Equality - literal and substring
+ SELECT * FROM Item WHERE 'B' = SUBSTR(name, 1, 1)
+ -- @expect:
+ -- | name: Str      |
+ -- | -------------- |
+ -- | "Blop mc blee" |
+ -- | "B"            |
+ 
++-- @name: Equality - substring and function result
+ SELECT * FROM Item WHERE SUBSTR(name, 1, 1) = UPPER('b')
+ -- @expect:
+ -- | name: Str      |
+ -- | ----
+```
+
+---
+
+### Incident Patch 2: `ae9bb978` (2027-01-02)
+**Commit Message**: Fix LAST_DAY for dates at the end of a month (#2123)
+
+Adding one month to a date can clamp the day to the last day of
+the following month. Subtracting the original day number then
+produces an incorrect result for dates such as January 31.
+
+Calculate LAST_DAY by advancing from the first day of the input
+month to the first day of the next month and subtracting one day.
+
+Add regression tests for DATE and TIMESTAMP inputs near month
+boundaries.
+
+**File**: `core/src/executor/evaluate/function.rs` (modified, +4/-1)
+```diff
+@@ -791,8 +791,11 @@ pub fn last_day<'a>(name: &str, expr: Evaluated<'_>) -> ControlFlow<Evaluated<'a
          }
-     } else {
--        string[0..size].to_owned()
-+        string.chars().take(size).collect()
      };
  
-     Continue(Evaluated::Value(Cow::Owned(Value::Str(result))))
++    // Adding a month to the 31st can move the day back, so start from the first day.
++    let first_day = date - Duration::days(i64::from(date.day0()));
++
+     Continue(Evaluated::Value(Cow::Owned(Value::Date(
+-        date + Months::new(1) - Duration::days(i64::from(date.day())),
++        first_day + Months::new(1) - Duration::days(1),
+     ))))
+ }
+ 
 ```
 
-**File**: `test-suite/fixtures/function/left_right.sql` (modified, +10/-0)
+**File**: `test-suite/fixtures/function/last_day.sql` (modified, +24/-0)
 ```diff
-@@ -131,3 +131,13 @@ SELECT RIGHT('Words', 1.1) AS test FROM SingleItem
- SELECT RIGHT('Words', -4) AS test FROM SingleItem
- -- @expect: error Evaluate.FunctionRequiresUSizeValue
- -- @json: "RIGHT"
-+
-+-- @name: LEFT and RIGHT count characters, not bytes
-+SELECT
-+    LEFT(CHR(233) || 'abc', 2) AS head,
-+    RIGHT('ab' || CHR(233) || 'c', 2) AS tail
-+FROM SingleItem
+@@ -45,6 +45,30 @@ SELECT LAST_DAY(timestamp) as date FROM LastDay WHERE id = 4;
+ -- | ------------ |
+ -- | "2017-01-31" |
+ 
++-- @name: Should return the same date when it is already the last day of a month
++VALUES
++    (LAST_DAY(DATE '2017-01-31')),
++    (LAST_DAY(DATE '2017-02-28')),
++    (LAST_DAY(DATE '2017-03-31')),
++    (LAST_DAY(DATE '2017-12-31'));
 +-- @expect:
-+-- | head: Str | tail: Str |
-+-- | --------- | --------- |
-+-- | "\u00e9a" | "\u00e9c" |
++-- | column1: Date |
++-- | ------------- |
++-- | "2017-01-31"  |
++-- | "2017-02-28"  |
++-- | "2017-03-31"  |
++-- | "2017-12-31"  |
++
++-- @name: Should return the last day of January when the next month has no such day
++VALUES
++    (LAST_DAY(DATE '2017-01-29')),
++    (LAST_DAY(TIMESTAMP '2024-01-30 12:12:20'));
++-- @expect:
++-- | column1: Date |
++-- | ------------- |
++-- | "2017-01-31"  |
++-- | "2024-01-31"  |
++
+ -- @name: Should only give date or timestamp value to LAST_DAY function
+ VALUES (LAST_DAY('dfafsdf3243252454325342'));
+ -- @expect: error Evaluate.FunctionRequiresDateOrDateTimeValue
 ```
 
-**File**: `test-suite/fixtures/function/lpad_rpad.sql` (modified, +21/-0)
+---
+
+### Incident Patch 3: `1207137f` (2027-01-02)
+**Commit Message**: Add asc() and desc() to the non_clustered index builder (#2128)
+
+non_clustered("idx") always produced an index access with asc: None, so
+a directional index without a predicate could only be built by writing
+TableAccessNode::Index by hand. IndexPredicateNode already has both
+methods; NonClusteredNode now has them too.
+
+**File**: `core/src/planner/index.rs` (modified, +1/-5)
 ```diff
-@@ -142,3 +142,24 @@ SELECT LPAD(name, 10.1, 'ab') FROM Item
- SELECT RPAD(name, 10.1, 'ab') FROM Item
- -- @expect: error Evaluate.FunctionRequiresIntegerValue
- -- @json: "RPAD"
+@@ -795,11 +795,7 @@ CREATE TABLE Other (other_id INTEGER);
+         let sql = "SELECT * FROM Test ORDER BY desc_name DESC";
+         let actual = plan_index(&storage, sql);
+         let expected = table("Test")
+-            .index_by(TableAccessNode::Index {
+-                name: "idx_desc_name".to_owned(),
+-                asc: Some(false),
+-                predicate: None,
+-            })
++            .index_by(non_clustered("idx_desc_name".to_owned()).desc())
+             .select();
+         test!(actual, expected, "uses descending index:\n{sql}");
+ 
+```
+
+**File**: `core/src/query_builder/table_access/non_clustered.rs` (modified, +39/-1)
+```diff
+@@ -1,5 +1,5 @@
+ use {
+-    super::IndexPredicateNode,
++    super::{IndexPredicateNode, TableAccessNode},
+     crate::{ast::IndexOperator, query_builder::ExprNode},
+ };
+ 
+@@ -28,6 +28,22 @@ impl<'a> NonClusteredNode {
+     pub fn eq<T: Into<ExprNode<'a>>>(self, expr: T) -> IndexPredicateNode<'a> {
+         IndexPredicateNode::new(self.index_name, IndexOperator::Eq, expr.into())
+     }
 +
-+-- @name: LPAD and RPAD count characters, not bytes
-+SELECT
-+    LPAD(CHR(233), 3, 'a') AS lpad,
-+    RPAD('ab', 4, CHR(233)) AS rpad,
-+    LPAD(CHR(233) || 'abc', 1) AS cut
-+FROM Item
-+-- @expect:
-+-- | lpad: Str  | rpad: Str        | cut: Str |
-+-- | ---------- | ---------------- | -------- |
-+-- | "aa\u00e9" | "ab\u00e9\u00e9" | "\u00e9" |
++    pub fn asc(self) -> TableAccessNode<'a> {
++        TableAccessNode::Index {
++            name: self.index_name,
++            asc: Some(true),
++            predicate: None,
++        }
++    }
 +
-+-- @name: LPAD and RPAD add nothing with an empty fill string
-+SELECT
-+    LPAD('a', 3, '') AS lpad,
-+    RPAD('a', 3, '') AS rpad
-+FROM Item
-+-- @expect:
-+-- | lpad: Str | rpad: Str |
-+-- | --------- | --------- |
-+-- | "a"       | "a"       |
++    pub fn desc(self) -> TableAccessNode<'a> {
++        TableAccessNode::Index {
++            name: self.index_name,
++            asc: Some(false),
++            predicate: None,
++        }
++    }
+ }
+ 
+ pub fn non_clustered(index_name: String) -> NonClusteredNode {
+@@ -114,6 +130,28 @@ mod tests {
+         };
+         assert_eq!(actual, expected);
+ 
++        let actual = non_clustered("idx".to_owned())
++            .asc()
++            .build_table_access_plan()
++            .unwrap();
++        let expected = TableAccessPlan::Index {
++            name: "idx".to_owned(),
++            asc: Some(true),
++            predicate: None,
++        };
++        assert_eq!(actual, expected);
++
++        let actual = non_clustered("idx".to_owned())
++            .desc()
++            .build_table_access_plan()
++            .unwrap();
++        let expected = TableAccessPlan::Index {
++            name: "idx".to_owned(),
++            asc: Some(false),
++            predicate: None,
++        };
++        assert_eq!(actual, expected);
++
+         let index_node: TableAccessNode = non_clustered("idx".to_owned()).eq(num(f64::NAN)).into();
+         let actual = index_node.build_table_access_plan();
+         let expected = Err(Error::QueryBuilder(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2120** (2026-12-22): Count characters in LEFT, RIGHT, LPAD and RPAD (@sevenv1)
-- **PR #2119** (2026-12-22): Upgrade redb to 5.0.1 and introduce GlueSQL storage format v6 (@panarch)
-- **PR #2117** (2026-12-22): Declare Rust 1.94 as the MSRV and enforce it in CI (@panarch)
-- **PR #2114** (2026-12-22): Bump Rust toolchain to 1.95 (@arriqaaq)
-- **PR #2107** (2026-11-27): Align floating-point Key ordering with equality (@seungsang2000)
-- **PR #2106** (2026-11-26): Allow UPDATE to keep a row's own UNIQUE value (@panarch)
+- **PR #2131** (2027-01-02): Simplify the ascending index expectation in the planner test (@panarch)
+- **PR #2128** (2027-01-02): Add asc() and desc() to the non_clustered index builder (@pawell67)
+- **PR #2127** (2027-01-02): Replace AggregateExprPlan payloads in aggregate evaluation errors (@boudyai)
+- **PR #2125** (2027-01-02): Report missing leading field for interval values (@abiralpokhrel-learns)
+- **PR #2123** (2027-01-02): Fix LAST_DAY for dates at the end of a month (@draarivpatel-ui)
+- **PR #2121** (2027-01-02): Let LIKE wildcards match line breaks (@sevenv1)
 
 ---
 
@@ -2206,52 +2518,72 @@ and empty fill strings.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. LEFT, RIGHT, LPAD, and RPAD for multibyte strings
+## X. SUBSTR panics and wrong results with multibyte text and nested slices
 
 **RULE**:
-When implementing operations in `core/src/executor/evaluate/function.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gluesql/gluesql. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/src/executor/evaluate/evaluated.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gluesql/gluesql. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ea9e2423`: LEFT, RIGHT, LPAD, and RPAD for multibyte strings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3cb4b9f`: SUBSTR panics and wrong results with multibyte text and nested slices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/src/executor/evaluate/function.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/src/executor/evaluate/evaluated.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        string.chars().take(size).collect()
-        let skip = string.chars().count().saturating_sub(size);
-        string.chars().skip(skip).collect()
-    let len = string.chars().count();
-    let result = if size > len {
-        let fill: String = fill.chars().cycle().take(size - len).collect();
-        string.chars().take(size).collect()
+        let start = match start.try_into()? {
+            Value::I64(num) => num.saturating_sub(1),
+            value => return exceptional_int_val_to_eval(name, &value),
+        };
+            Some(eval) => match eval.try_into()? {
+                Value::I64(num) if num < 0 => {
+                    return Err(EvaluateError::NegativeSubstrLenNotAllowed.into());
+                // Positions before the first character consume part of an explicit length.
+                Value::I64(num) => Some(num + start.min(0)),
+                value => return exceptional_int_val_to_eval(name, &value),
+            },
+            None => None,
+        let mut chars = source[range.clone()].char_indices();
+        let mut advance_by_chars = |n: i64| {
+            if n > 0 {
+                chars.nth(usize::try_from(n - 1).unwrap_or(usize::MAX));
+            }
+            range.start + chars.offset()
+        let start_byte = advance_by_chars(start);
+        let end_byte = count.map_or(range.end, advance_by_chars);
+            range: start_byte..end_byte,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        string.get(..size).map(ToOwned::to_owned).unwrap_or(string)
-        let start_pos = if size > string.len() {
-            0
+        let start = {
+            let value = start.try_into()?;
+            match value {
+                Value::I64(num) => num,
+                _ => return exceptional_int_val_to_eval(name, &value),
+            }
+        } - 1;
+
+            Some(eval) => {
+                let value = eval.try_into()?;
+                match value {
+                    Value::I64(num) => num,
+                    _ => return exceptional_int_val_to_eval(name, &value),
+            }
+            None => source.len() as i64,
+        let end = if count < 0 {
+            return Err(EvaluateError::NegativeSubstrLenNotAllowed.into());
         } else {
-            string.len() - size
-        };
-        string
-            .get(start_pos..)
-            .map(ToOwned::to_owned)
-            .unwrap_or(string)
-    let result = if size > string.len() {
-        let padding_size = size - string.len();
-        let repeat_count = padding_size / fill.len();
-        let plus_count = padding_size % fill.len();
-        let fill = fill.repeat(repeat_count) + &fill[0..plus_count];
-        string[0..size].to_owned()
+            (range.start as i64 + start + count).clamp(0, source.len() as i64) as usize
+
+        let start = (start + range.start as i64).clamp(0, source.len() as i64) as usize;
+            range: start..end,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ea9e2423` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3cb4b9f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

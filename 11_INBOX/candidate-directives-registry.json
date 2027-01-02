@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T07:44:55.496Z",
+  "last_updated": "2027-01-02T08:00:48.938Z",
   "directives": [
     {
       "id": "CD-001",
@@ -216300,6 +216300,48 @@
       "source_repo": "duongductrong-snapzy",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CEDF34-handle-toml-edge-cases-and-restore-defau.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-THRV",
+      "directive_title": "decode typed secret values in varsFrom",
+      "source_repo": "flux-iac/tofu-controller",
+      "source_commit": "bc99ec27",
+      "staged_file": "11_INBOX/candidate-directives/CD-THRV-decode-typed-secret-values-in-varsfrom.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-TVZE",
+      "directive_title": "SUBSTR panics and wrong results with multibyte text and nested slices",
+      "source_repo": "gluesql-gluesql-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TVZE-substr-panics-and-wrong-results-with-multibyte-text-and-nested-slices.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-TUM1",
+      "directive_title": "runner): decode typed secret values in varsFrom",
+      "source_repo": "flux-iac-tofu-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TUM1-runner-decode-typed-secret-values-in-varsfrom.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-CD5E93",
+      "directive_title": "SUBSTR panics and wrong results with multibyte text and nested slices",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gluesql-gluesql",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CD5E93-substr-panics-and-wrong-results-with-mul.md",
       "staged_date": "2027-01-02"
     }
   ]

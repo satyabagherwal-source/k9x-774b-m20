@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T19:02:55.860Z",
+  "timestamp": "2027-01-02T08:00:46.955Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-flux-iac-tofu-controller-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [flux-iac-tofu-controller-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T19:02:55.860Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T08:00:46.955Z`  
 > **Learning ID**: `LEARN-EVO-flux-iac-tofu-controller-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from flux-iac-tofu-controller-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source**: github ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
-> **Source Version**: `35544ff7`  
+> **Source Version**: `bc99ec27`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-23T19:02:43.165Z  
+> **Timestamp**: 2027-01-02T08:00:27.944Z  
 > **Learning ID**: `learn-github-flux-iac-tofu-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flux-iac-tofu-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flux-iac/tofu-controller](https://github.com/flux-iac/tofu-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T19:02:43.159Z  
+> **Harvest Timestamp**: 2027-01-02T08:00:16.976Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A GitOps OpenTofu and Terraform controller for Flux
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 1747 stars
+- **Stars / Engagement**: 1750 stars
 
 ---
 
@@ -1109,11 +1109,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1969** (2026-12-22): **fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0**
-  *Symptoms*: ## What  The Trivy job in the `scan` workflow is failing on `main` (and therefore on every open PR, e.g. [this run](https://github.com/flux-iac/tofu-controller/actions/runs/50732750610/job/156550206024)) with 8 HIGH findings in the controller binary.  | Library | CVEs | Installed | Fixed in | | --- | --- | --- | --- | | stdlib | CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053 | 1.27.3 | 1.27.5 | | `golang.org/x/net` | CVE-2026-97044, CVE-2026-97047 | 0.63.0 | 0.64.0 |  ## Changes  - Go 1.27.3 → 1.27.5 in `go.mod`, `api/go.mod`, `tfctl/go.mod`, `.go-version`, and the `GO_VERSION` build arg in `Dockerfile`, `planner.Dockerfile` and `runner-base.Dockerfile` - `golang.org/x/net` 0.63.0 → 0.64.0 in all three modules - `golang.org/x/crypto` 0.59.0 → 0.60.0 in the root module (required by x/net 0.64.0)  ## Verification  - `go build ./...` and `go vet ./...` pass in all three modules with Go 1.27.5 - Linux binaries for `manager`, `runner`, `branch-planner` and `tfctl` built with Go 1.27.5 and scanned with `trivy rootfs --severity HIGH,CRITICAL --ignore-unfixed`: 0 findings  The container images and test suites were not run locally; CI covers those.
+- **Issue #1972** (2027-01-01): **fix(runner): decode typed secret values in varsFrom**
+  *Symptoms*: This change decodes typed `Secret` keys in `varsFrom` using their declared `cty` type, skips `*__type` metadata keys when `varsKeys` is unset, and leaves untyped keys encoded as strings.  Fixes #1481
 
-- **Issue #1967** (2026-12-23): **fix(controllers): honour break-the-glass when a deletion destroys**
-  *Symptoms*: Setting break-the-glass on a Terraform that is being deleted now keeps its resources: the destroy plan no longer runs.  A destroying deletion runs its destroy plan without the break-the-glass check. The normal pass has it: a break-the-glass request replaces the rest of the pass. Not allowed, the deletion stops with an error and the object stays. Allowed, the session starts.  Testing: two new deletion tests in controllers/finalize_test.go.  Fixes #1782  AI-assisted. 
+- **Issue #1970** (2026-12-31): **fix(branch-planner): post each plan comment once**
+  *Symptoms*: Fixes #1947  The Branch Planner posts the same plan to the pull request twice.  `updateHandler` replaces the new object of the update event with the one from the API server before it checks for a new plan. The controller patches the conditions first and the rest of the status right after that. So for the first event, the object from the API server often has the plan already. The plan is posted then, and again for the second event.  This change compares the two objects of the same event. A `!replan` still gets one comment, because `lastPlanAt` changes.  #1614 is about plans with an unchanged revision. This change does not cover that case.  Tests: - New test with two plans, fails on main with 2 comments instead of 1. - Real informer on envtest, status written with `SerialPatcher`, API reads of the informer delayed by 10 ms, 10 plans: 2 comments per plan on main, 1 with this change. - Not run: a real cluster with a Git provider. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1130,243 +1130,251 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15ab18ec` (2026-12-22)
-**Commit Message**: fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0 (#1969)
+### Incident Patch 1: `bc99ec27` (2027-01-01)
+**Commit Message**: fix(runner): decode typed secret values in varsFrom (#1972)
 
-Resolves the HIGH severity findings failing the Trivy scan:
+* fix(runner): decode typed secret values in varsFrom
 
-- stdlib (fixed in Go 1.27.5): CVE-2026-97044, CVE-2026-97047,
-  CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, CVE-2026-97053
-- golang.org/x/net (fixed in 0.64.0): CVE-2026-97044, CVE-2026-97047
+Signed-off-by: Thorben Below <[REDACTED_EMAIL]>
 
-golang.org/x/crypto moves to 0.60.0 in the root module as a
-requirement of x/net 0.64.0.
+* fix(runner): redact malformed secret type decode errors
 
-Signed-off-by: Alexander Marston <[REDACTED_EMAIL]>
+Signed-off-by: Thorben Below <[REDACTED_EMAIL]>
 
-**File**: `.go-version` (modified, +1/-1)
+---------
+
+Signed-off-by: Thorben Below <[REDACTED_EMAIL]>
+
+**File**: `runner/characterisation_vars_test.go` (modified, +99/-23)
 ```diff
-@@ -1 +1 @@
--1.27.3
-+1.27.5
-```
-
-**File**: `Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--ARG GO_VERSION=1.27.3
-+ARG GO_VERSION=1.27.5
- FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
- 
- WORKDIR /build
-```
-
-**File**: `api/go.mod` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/flux-iac/tofu-controller/api
- 
--go 1.27.3
-+go 1.27.5
- 
- require (
- 	github.com/fluxcd/pkg/apis/meta v1.40.0
-@@ -52,7 +52,7 @@ require (
- 	github.com/x448/float16 v0.8.4 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
- 	go.yaml.in/yaml/v3 v3.0.6 // indirect
--	golang.org/x/net v0.63.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/term v0.48.0 // indirect
-```
-
-**File**: `api/go.sum` (modified, +2/-2)
-```diff
-@@ -122,8 +122,8 @@ go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
- go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
- golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
- golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
--golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
--golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
- golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-```
-
-**File**: `go.mod` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/flux-iac/tofu-controller
- 
--go 1.27.3
-+go 1.27.5
- 
- replace github.com/flux-iac/tofu-controller/api => ./api
- 
-@@ -226,9 +226,9 @@ require (
- 	go.uber.org/zap v1.28.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.4 // indirect
- 	go.yaml.in/yaml/v3 v3.0.6 // indirect
--	golang.org/x/crypto v0.59.0 // indirect
-+	golang.org/x/crypto v0.60.0 // indirect
- 	golang.org/x/mod v0.42.0 // indirect
--	golang.org/x/net v0.63.0 // indirect
-+	golang.org/x/net v0.64.0 // indirect
- 	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
-```
-
-**File**: `go.sum` (modified, +4/-4)
-```diff
-@@ -535,8 +535,8 @@ golang.org/x/crypto v0.0.0-20190426145343-a29dc8fdc734/go.mod h1:yigFU9vqHzYiE8U
- golang.org/x/crypto v0.0.0-20200622213623-75b288015ac9/go.mod h1:LzIPMQfyMNhhGPhUkYOs5KpL4U8rLKemX1yGLhDgUto=
- golang.org/x/crypto v0.0.0-20210513164829-c07d793c2f9a/go.mod h1:P+XmwS30IXTQdn5tA2iutPOUgjI07+tq3H3K9MVA1s8=
- golang.org/x/crypto v0.0.0-20220622213112-05595931fe9d/go.mod h1:IxCIyHEi3zRg3s0A5j5BB6A9Jmi73HwBIUl50j+osU4=
--golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
--golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
-+golang.org/x/crypto v0.60.0 h1:ZZMKc4TJTB73XU6H3cfAlI5bOWTnn47DUwAop52Vv/I=
-+golang.org/x/crypto v0.60.0/go.mod h1:NhOHI5RBk/SM9yMD4GtHS6kNo+dnvAWYDXffMinM6+U=
- golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
- golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
- golang.org/x/net v0.0.0-20180811021610-c39426892332/go.mod h1:mL1N/T3taQHkDXs73rZJwtUhF3w3ftmwwsq0BUmARs4=
-@@ -545,8 +545,8 @@ golang.org/x/net v0.0.0-20190404232315-eb5bcb51f2a3/go.mod h1:t9HGtf8HONx5eT2rtn
- golang.org/x/net v0.0.0-20190502183928-7f726cade0ab/go.mod h1:t9HGtf8HONx5eT2rtn7q6eTqICYqUVnKs3thJo3Qplg=
- golang.org/x/net v0.0.0-20210226172049-e18ecbb05110/go.mod h1:m0MpNAwzfU5UDzcl9v0D8zg8gWTRqZa9RBIspLL5mdg=
- golang.org/x/net v0.0.0-20211112202133-69e39bad7dc2/go.mod h1:9nx3DQGgdP8bBQD5qxJ1jj9UTztislL4KSBs9R2vV5Y=
--golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
--golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
-+golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
-+golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
- golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
- golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.0.0-20180314180146-1d60e4601c6f/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-```
-
-**File**: `planner.Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--ARG GO_VERSION=1.27.3
-+ARG GO_VERSION=1.27.5
- FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
- 
- WORKDIR /build
-```
-
-**File**: `runner-base.Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- # Build the manager binary
--ARG GO_VERSION=1.27.3
-+ARG GO_VERSION=1.27.5
- FROM --platform=$BUILDPLATFORM golang:${GO_VERSION} AS builder
- 
- ARG BUILD_SHA
-```
-
----
-
-### Incident Patch 2: `35544ff7` (2026-12-23)
-**Commit Message**: fix(controllers): honour break-the-glass when a deletion destroys (#1967)
-
-A deletion that destroys resources ran the destroy plan without checking
-spec.breakTheGlass, so a break-the-glass request was ignored. The deletion
-pass now starts the break-the-glass session first, as a normal pass does.
-
-
-Agent: claude
-
-Signed-off-by: Terry <[REDACTED_EMAIL]>
-Co-authored-by: Alex Marston <[REDACTED_EMAIL]>
-
-**File**: `controllers/finalize.go` (modified, +8/-1)
-```diff
-@@ -82,7 +82,8 @@ func (r *TerraformReconciler) reconcileDelete(ctx context.Context, patcher *patc
- }
- 
- // finalize runs the runner side of a deletion: destroy when
--// destroy is true (setup, destroy plan, apply unless there is nothing to
-+// destroy is true (setup, then a break-the-glass session if one is requested,
-+// else destroy plan, apply unless there is nothing to
- // destroy), finalize the runner's secrets, and remove the dependant and own
- // finalizers. On error it patches status before returning.
- func (r *TerraformReconciler) finalize(ctx context.Context, s *runnerSession, obj *infrav1.Terraform, src sourcev1.Source, destroy bool) (result ctrl.Result, retErr error) {
-@@ -106,6 +107,12 @@ func (r *TerraformReconciler) finalize(ctx context.Context, s *runnerSession, ob
- 			return ctrl.Result{}, err
- 		}
- 
-+		// A break-the-glass request replaces the destroy, as it replaces the
-+		// rest of a normal pass (see reconcileNormal).
-+		if breakGlassRequested(obj) {
-+			return ctrl.Result{}, r.breakGlass(ctx, s, obj)
+@@ -164,6 +164,66 @@ func TestCharacterisation_GenerateVarsForTF(t *testing.T) {
+ 		g.Expect(err).NotTo(HaveOccurred())
+ 		g.Expect(out).To(Equal(`{"values":{"count":"2","first":"1","last":"2"}}`))
+ 	})
++
++	t.Run("varsFrom secret with typed outputs", func(t *testing.T) {
++		g := NewWithT(t)
++		tf := newTerraform("app")
++		tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "out"}}
++
++		out, err := generateVars(t, tf, secret("out", map[string]string{
++			"string":       `s`,
++			"number":       `3`,
++			"number__type": `"number"`,
++			"bool":         `true`,
++			"bool__type":   `"bool"`,
++			"null":         `null`,
++			"null__type":   `"dynamic"`,
++			"list":         `["a","b"]`,
++			"list__type":   `["list","string"]`,
++			"tuple":        `[1,"a"]`,
++			"tuple__type":  `["tuple",["number","string"]]`,
++			"set":          `[1,2,2]`,
++			"set__type":    `["set","number"]`,
++			"map":          `{"k":"v"}`,
++			"map__type":    `["map","string"]`,
++			"object":       `{"a":1}`,
++			"object__type": `["object",{"a":"number"}]`,
++		}))
++
++		g.Expect(err).NotTo(HaveOccurred())
++		g.Expect(out).To(Equal(`{"bool":true,"list":["a","b"],"map":{"k":"v"},"null":null,"number":3,"object":{"a":1},"set":[1,2],"string":"s","tuple":[1,"a"]}`))
++	})
++
++	t.Run("varsFrom secret varsKeys rename preserves type", func(t *testing.T) {
++		g := NewWithT(t)
++		tf := newTerraform("app")
++		tf.Spec.VarsFrom = []infrav1.VarsReference{
++			{Kind: "Secret", Name: "out", VarsKeys: []string{"list:renamed"}},
 +		}
 +
- 		// This will create the "destroy" plan because deletion timestamp is set.
- 		if err := r.plan(ctx, s, obj); err != nil {
- 			return ctrl.Result{}, err
-```
-
-**File**: `controllers/finalize_test.go` (modified, +39/-0)
-```diff
-@@ -124,6 +124,45 @@ func TestReconcileDeleteSuspendedSkipsDestroy(t *testing.T) {
- 	g.Expect(recorded[0]).To(ContainSubstring(infrav1.DestroySkippedReason))
++		out, err := generateVars(t, tf, secret("out", map[string]string{
++			"list":       `["a","b"]`,
++			"list__type": `["list","string"]`,
++		}))
++
++		g.Expect(err).NotTo(HaveOccurred())
++		g.Expect(out).To(Equal(`{"renamed":["a","b"]}`))
++	})
++
++	t.Run("varsFrom untyped secret preserves json-like strings", func(t *testing.T) {
++		g := NewWithT(t)
++		tf := newTerraform("app")
++		tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "raw"}}
++
++		out, err := generateVars(t, tf, secret("raw", map[string]string{
++			"bool":   `true`,
++			"list":   `["a","b"]`,
++			"number": `42`,
++		}))
++
++		g.Expect(err).NotTo(HaveOccurred())
++		g.Expect(out).To(Equal(`{"bool":"true","list":"[\"a\",\"b\"]","number":"42"}`))
++	})
  }
  
-+// TestReconcileDeleteBreakGlassNotAllowedBlocksDestroy checks that a destroying
-+// deletion honours spec.breakTheGlass: not allowed, it stops before the destroy plan.
-+func TestReconcileDeleteBreakGlassNotAllowedBlocksDestroy(t *testing.T) {
-+	g := NewWithT(t)
-+	src := helloWorldSource(newArtifactServer(t))
-+	obj := fakeTerraform("delete-break-glass-not-allowed")
-+	obj.Spec.DestroyResourcesOnDeletion = true
-+	obj.Spec.BreakTheGlass = true
-+	f := newDeleteFixture(t, obj, src)
+ func TestCharacterisation_GenerateVarsForTF_SetOfObjects(t *testing.T) {
+@@ -244,31 +304,47 @@ func TestCharacterisation_Inventory(t *testing.T) {
+ 	})
+ }
+ 
+-// A secret input whose type information is bad fails the call, and neither
+-// the error nor anything else the runner logs carries the secret value.
+-func TestCharacterisation_ReadInputsBadTypeDoesNotLogValue(t *testing.T) {
+-	for name, data := range map[string]map[string]string{
+-		"type does not parse":           {"pw": "hunter2", "pw__type": `not a type`},
++// A secret whose type information is bad fails the call, and neither the error
++// nor anything else the runner logs carries the secret value.
++func TestCharacterisation_SecretBadTypeDoesNotLogValue(t *testing.T) {
++	consumers := map[string]func(*infrav1.Terraform){
++		"readInputsFromSecrets": func(tf *infrav1.Terraform) {
++			tf.Spec.ReadInputsFromSecrets = []infrav1.ReadInputsFromSecretSpec{{Name: "in", As: "in"}}
++		},
++		"varsFrom": func(tf *infrav1.Terraform) {
++			tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "in"}}
++		},
++		"varsFrom varsKeys": func(tf *infrav1.Terraform) {
++			tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "in", VarsKeys: []string{"pw:out"}}}
++		},
++	}
++	cases := map[string]map[string]string{
++		"type does not parse":           {"pw": "hunter2", "pw__type": "hunter2"},
++		"unknown type name":             {"pw": "x", "pw__type": `"hunter2"`},
+ 		"value does not match type":     {"pw": `"hunter2"`, "pw__type": `"number"`},
+ 		"unquoted string":               {"pw": "hunter2", "pw__type": `"string"`},
+ 		"object with an unexpected key": {"pw": `{"hunter2":"x"}`, "pw__type": `["object",{"a":"string"}]`},
+-	} {
+-		t.Run(name, func(t *testing.T) {
+-			g := NewWithT(t)
+-			tf := newTerraform("app")
+-			tf.Spec.ReadInputsFromSecrets = []infrav1.ReadInputsFromSecretSpec{{Name: "in", As: "in"}}
+-			h := newHarness(t, secret("in", data))
+-			wd := t.TempDir()
+-			id := h.newSession(t, tf, newStubTerraform(t).Path(), wd)
+-
+-			_, err := h.Client.GenerateVarsForTF(t.Context(), &runner.GenerateVarsForTFRequest{TfInstance: id, WorkingDir: wd})
+-
+-			g.Expect(err).To(HaveOccurred())
+-			for _, text := range []string{status.Convert(err).Message(), h.Logs.String()} {
+-				g.Expect(text).NotTo(ContainSubstring("hunter2"))
+-				g.Expect(text).NotTo(ContainSubstring("'h'"))
+-			}
+-			g.Expect(h.Logs.String()).To(ContainSubstring(`"msg"="rpc failed"`))
+-		})
++	}
++	for consumer, configure := range consumers {
++		for name, data := range cases {
++			t.Run(consumer+"/"+name, func(t *testing.T) {
++				g := NewWithT(t)
++				tf := newTerraform("app")
++				configure(tf)
++				h := newHarness(t, secret("in", data))
++				wd := t.TempDir()
++				id := h.new
+```
+
+**File**: `runner/vars.go` (modified, +45/-18)
+```diff
+@@ -134,6 +134,40 @@ func ctyValueToGoValue(ctyValue cty.Value) (any, error) {
+ 	return nil, fmt.Errorf("unsupported type: %s", ctyValue.Type().FriendlyName())
+ }
+ 
++func decodeSecretValue(secret *v1.Secret, key string) (cty.Value, bool, error) {
++	typeInfo, exist := secret.Data[key+typeinfo.Suffix]
++	if !exist {
++		return cty.NilVal, false, nil
++	}
 +
-+	_, err := f.reconcile(t, obj)
-+	g.Expect(err).To(MatchError(ContainSubstring("break the glass is not allowed")))
-+	g.Expect(f.fr.Calls()).NotTo(ContainElement("Plan"))
-+	g.Expect(f.fr.Calls()).NotTo(ContainElement("FinalizeSecrets"))
-+	g.Expect(f.gone(t, obj)).To(BeFalse())
-+	g.Expect(stored(t, f.c, obj).Finalizers).To(ContainElement(infrav1.TerraformFinalizer))
++	ct, err := json.UnmarshalType(typeInfo)
++	if err != nil {
++		return cty.NilVal, false, &InvalidInputError{Err: fmt.Errorf("secret %s key %q: invalid type", secret.Name, key+typeinfo.Suffix)}
++	}
++
++	cv, err := json.Unmarshal(secret.Data[key], ct)
++	if err != nil {
++		return cty.NilVal, false, &InvalidInputError{Err: fmt.Errorf("secret %s key %q: value does not match its declared type", secret.Name, key)}
++	}
++
++	return cv, true, nil
 +}
 +
-+// TestReconcileDeleteBreakGlassSessionBeforeDestroy checks that, when allowed, the
-+// annotation starts a session instead of the destroy plan (done-check fails to end it).
-+func TestReconcileDeleteBreakGlassSessionBeforeDestroy(t *testing.T) {
-+	g := NewWithT(t)
-+	src := helloWorldSource(newArtifactServer(t))
-+	obj := fakeTerraform("delete-break-glass-session")
-+	obj.Spec.DestroyResourcesOnDeletion = true
-+	obj.Annotations = map[string]string{infrav1.BreakTheGlassAnnotation: "now"}
-+	f := newDeleteFixture(t, obj, src)
-+	f.r.AllowBreakTheGlass = true
-+	f.fr.errs["HasBreakTheGlassSessionDone"] = errors.New("runner went away")
-+
-+	_, err := f.reconcile(t, obj)
-+	g.Expect(err).To(HaveOccurred())
-+	g.Expect(f.fr.Calls()).To(ContainElements("StartBreakTheGlassSession", "HasBreakTheGlassSessionDone"))
-+	g.Expect(f.fr.Calls()).NotTo(ContainElement("Plan"))
-+	g.Expect(f.fr.Calls()).NotTo(ContainElement("FinalizeSecrets"))
-+	g.Expect(f.gone(t, obj)).To(BeFalse())
-+	g.Expect(stored(t, f.c, obj).Finalizers).To(ContainElement(infrav1.TerraformFinalizer))
++func encodeSecretVar(secret *v1.Secret, key string) (*apiextensionsv1.JSON, error) {
++	cv, typed, err := decodeSecretValue(secret, key)
++	if err != nil {
++		return nil, err
++	}
++	if !typed {
++		return utils.JSONEncodeBytes(secret.Data[key])
++	}
++	raw, err := json.SimpleJSONValue{Value: cv}.MarshalJSON()
++	if err != nil {
++		return nil, err
++	}
++	return &apiextensionsv1.JSON{Raw: raw}, nil
 +}
 +
- // TestReconcileDeleteWithoutSourceSkipsDestroyWhenNotRequested checks that
- // without destroyResourcesOnDeletion a missing source does not block
- // deletion, and the runner session carries no source revision.
+ func convertSecretDataToInputs(secret *v1.Secret) (map[string]any, error) {
+ 	var keys []string
+ 	for k := range secret.Data {
+@@ -145,21 +179,11 @@ func convertSecretDataToInputs(secret *v1.Secret) (map[string]any, error) {
+ 
+ 	data := map[string]any{}
+ 	for _, key := range keys {
+-		typeInfo, exist := secret.Data[key+typeinfo.Suffix]
+-		if exist {
+-			raw := secret.Data[key]
+-			ct, err := json.UnmarshalType(typeInfo)
+-			if err != nil {
+-				return nil, err
+-			}
+-
+-			// The decode error can quote part of the value, so it is not
+-			// passed on.
+-			cv, err := json.Unmarshal(raw, ct)
+-			if err != nil {
+-				return nil, &InvalidInputError{Err: fmt.Errorf("secret %s key %q: value does not match its declared type", secret.Name, key)}
+-			}
+-
++		cv, typed, err := decodeSecretValue(secret, key)
++		if err != nil {
++			return nil, err
++		}
++		if typed {
+ 			result, err := ctyValueToGoValue(cv)
+ 			if err != nil {
+ 				return nil, err
+@@ -258,8 +282,11 @@ func (r *TerraformRunnerServer) GenerateVarsForTF(ctx context.Context, req *Gene
+ 			}
+ 			// if VarsKeys is null, use all
+ 			if vf.VarsKeys == nil {
+-				for key, val := range s.Data {
+-					vars[key], err = utils.JSONEncodeBytes(val)
++				for key := range s.Data {
++					if strings.HasSuffix(key, typeinfo.Suffix) {
++						continue
++					}
++					vars[key], err = encodeSecretVar(&s, key)
+ 					if err != nil {
+ 						return nil, fmt.Errorf("failed to encode key %s with error: %w", key, err)
+ 					}
+@@ -271,7 +298,7 @@ func (r *TerraformRunnerServer) GenerateVarsForTF(ctx context.Context, req *Gene
+ 						return nil, err
+ 					}
+ 
+-					vars[newKey], err = utils.JSONEncodeBytes(s.Data[oldKey])
++					vars[newKey], err = encodeSecretVar(&s, oldKey)
+ 					if err != nil {
+ 						return nil, fmt.Errorf("failed to encode key %q with error: %w", pattern, err)
+ 					}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1972** (2027-01-01): fix(runner): decode typed secret values in varsFrom (@thorbenbelow)
+- **PR #1970** (2026-12-31): fix(branch-planner): post each plan comment once (@Bungic)
 - **PR #1969** (2026-12-22): fix(deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0 (@alexandermarston)
 - **PR #1967** (2026-12-23): fix(controllers): honour break-the-glass when a deletion destroys (@tlq5l)
 - **PR #1966** (closed): chore(deps): bump the go-patch group across 3 directories with 10 updates (@dependabot[bot])
 - **PR #1965** (2026-12-18): chore(deps): bump the go-minor group across 3 directories with 18 updates (@dependabot[bot])
-- **PR #1964** (closed): chore(deps): bump the go-patch group across 3 directories with 15 updates (@dependabot[bot])
-- **PR #1962** (closed): chore(deps): bump the go-patch group across 3 directories with 14 updates (@dependabot[bot])
 
 ---
 
@@ -1386,31 +1394,86 @@ Co-authored-by: Alex Marston <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0
+## X. runner): decode typed secret values in varsFrom
 
 **RULE**:
-When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `runner/characterisation_vars_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flux-iac/tofu-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15ab18ec`: deps): bump Go to 1.27.5 and golang.org/x/net to 0.64.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc99ec27`: runner): decode typed secret values in varsFrom. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `runner/characterisation_vars_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-ARG GO_VERSION=1.27.5
+
+	t.Run("varsFrom secret with typed outputs", func(t *testing.T) {
+		g := NewWithT(t)
+		tf := newTerraform("app")
+		tf.Spec.VarsFrom = []infrav1.VarsReference{{Kind: "Secret", Name: "out"}}
+
+		out, err := generateVars(t, tf, secret("out", map[string]string{
+			"string":       `s`,
+			"number":       `3`,
+			"number__type": `"number"`,
+			"bool":         `true`,
+			"bool__type":   `"bool"`,
+			"null":         `null`,
+			"null__type":   `"dynamic"`,
+			"list":         `["a","b"]`,
+			"list__type":   `["list","string"]`,
+			"tuple":        `[1,"a"]`,
+			"tuple__type":  `["tuple",["number","string"]]`,
+			"set":          `[1,2,2]`,
+			"set__type":    `["set","number"]`,
+			"map":          `{"k":"v"}`,
+			"map__type":    `["map","string"]`,
+			"object":       `{"a":1}`,
+			"object__type": `["object",{"a":"number"}]`,
+		}))
+
+		g.Expect(err).NotTo(HaveOccurred())
+		g.Expect(out).To(Equal(`{"bool":true,"list":["a","b"],"map":{"k":"v"},"null":null,"number":3,"object":{"a":1},"set":[1,2],"string":"s","tuple":[1,"a"]}`))
+	})
+
+	t.Run("varsFrom secret varsKeys rename preserves type", func(t *testing.T) {
+		g := NewWithT(t)
+		tf := newTerraform("app")
+		tf.Spec.VarsFrom = []infrav1.VarsReference
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-ARG GO_VERSION=1.27.3
+// A secret input whose type information is bad fails the call, and neither
+// the error nor anything else the runner logs carries the secret value.
+func TestCharacterisation_ReadInputsBadTypeDoesNotLogValue(t *testing.T) {
+	for name, data := range map[string]map[string]string{
+		"type does not parse":           {"pw": "hunter2", "pw__type": `not a type`},
+	} {
+		t.Run(name, func(t *testing.T) {
+			g := NewWithT(t)
+			tf := newTerraform("app")
+			tf.Spec.ReadInputsFromSecrets = []infrav1.ReadInputsFromSecretSpec{{Name: "in", As: "in"}}
+			h := newHarness(t, secret("in", data))
+			wd := t.TempDir()
+			id := h.newSession(t, tf, newStubTerraform(t).Path(), wd)
+
+			_, err := h.Client.GenerateVarsForTF(t.Context(), &runner.GenerateVarsForTFRequest{TfInstance: id, WorkingDir: wd})
+
+			g.Expect(err).To(HaveOccurred())
+			for _, text := range []string{status.Convert(err).Message(), h.Logs.String()} {
+				g.Expect(text).NotTo(ContainSubstring("hunter2"))
+				g.Expect(text).NotTo(ContainSubstring("'h'"))
+			}
+			g.Expect(h.Logs.String()).To(ContainSubstring(`"msg"="rpc failed"`))
+		})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15ab18ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc99ec27` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

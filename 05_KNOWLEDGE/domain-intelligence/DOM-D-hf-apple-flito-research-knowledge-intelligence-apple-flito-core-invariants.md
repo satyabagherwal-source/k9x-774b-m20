@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/apple/FLiTo",
   "source_version": "hf-apple-flito",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T06:19:57.981Z",
+  "timestamp": "2027-01-02T08:00:19.141Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-apple-flito",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apple/FLiTo](https://huggingface.co/apple/FLiTo) (Revision: `hf-apple-f`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T06:19:57.981Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T08:00:19.141Z`  
 > **Learning ID**: `learn-huggingface-apple-flito`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-apple-flito-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/apple/FLiTo](https://huggingface.co/apple/FLiTo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T06:19:56.429Z  
+> **Harvest Timestamp**: 2027-01-02T08:00:07.211Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-3d
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 211 likes
+- **Stars / Engagement**: 118232 downloads | 1325 likes
 
 ---
 

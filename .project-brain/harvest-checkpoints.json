@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T07:44:45.791Z",
+  "last_updated": "2027-01-02T08:00:41.270Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6307,14 +6307,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gluesql-gluesql",
-      "content_hash": "07c17e983af1b68074efb4fe04cbea6022019e5c963bc816748a12a8580c918f",
-      "verified_at": "2026-12-22T20:28:24.967Z",
+      "content_hash": "963b3cc2185cd86ded572afe5ac8da2c34d58678cb22c939acb078ed9bcac029",
+      "verified_at": "2027-01-02T08:00:41.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T20:28:24.967Z"
+      "last_updated": "2027-01-02T08:00:41.269Z"
     },
     "mui/base-ui": {
       "repository": "mui/base-ui",
@@ -10612,14 +10612,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flux-iac-tofu-controller",
-      "content_hash": "4e63390963bdc113f9f55747967bcf8e1507c2970fb10744281636b192f0976f",
-      "verified_at": "2027-01-01T00:57:08.096Z",
+      "content_hash": "558c92f9bea3a26d9d9dbc95a5bc8362a32720693d7a2bc1d0af861c3fa0623a",
+      "verified_at": "2027-01-02T08:00:30.087Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-01T00:57:08.096Z"
+      "last_updated": "2027-01-02T08:00:30.087Z"
     },
     "clockworklabs/SpacetimeDB": {
       "repository": "clockworklabs/SpacetimeDB",
@@ -22777,14 +22777,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-flito",
-      "content_hash": "1965cc438d5de4431ecf57bb5fe63f60ba77fdb27ea552f2d1b62ec643d1d69e",
-      "verified_at": "2026-12-18T06:19:57.570Z",
+      "content_hash": "568a55b7f00371b6511b1a23e2f4a0fb47bd2e4f1bd75ed3069a4319e2db4def",
+      "verified_at": "2027-01-02T08:00:18.717Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T06:19:57.570Z"
+      "last_updated": "2027-01-02T08:00:18.717Z"
     },
     "fossasia/arnstack": {
       "repository": "fossasia/arnstack",
