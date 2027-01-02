@@ -80,8 +80,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2027-01-02T05:38:03.977Z",
-    "lastVerified": "2027-01-02T05:38:03.977Z",
+    "lastChecked": "2027-01-02T06:40:11.698Z",
+    "lastVerified": "2027-01-02T06:40:11.698Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T06:22:32.307Z",
-    "lastVerified": "2027-01-02T06:22:32.307Z",
+    "lastChecked": "2027-01-02T06:40:11.707Z",
+    "lastVerified": "2027-01-02T06:40:11.707Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -576,9 +576,9 @@
   "projectcontour-contour": {
     "name": "contour",
     "officialUrl": "https://github.com/projectcontour/contour",
-    "lastChecked": "2026-12-31T23:30:16.298Z",
+    "lastChecked": "2027-01-02T06:40:04.192Z",
     "revisionIdentifier": "bca22474",
-    "lastVerified": "2026-12-31T23:30:16.298Z"
+    "lastVerified": "2027-01-02T06:40:04.192Z"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -1296,9 +1296,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2027-01-01T22:48:50.815Z",
+    "lastChecked": "2027-01-02T06:40:06.692Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2027-01-01T22:48:50.815Z"
+    "lastVerified": "2027-01-02T06:40:06.692Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4728,9 +4728,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-31T20:10:28.756Z",
+    "lastChecked": "2027-01-02T06:40:09.189Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-31T20:10:28.756Z"
+    "lastVerified": "2027-01-02T06:40:09.189Z"
   },
   "gitui-org-gitui": {
     "name": "gitui",
@@ -10697,9 +10697,9 @@
   "shubham0812-swiftui-animations": {
     "name": "SwiftUI-Animations",
     "officialUrl": "https://github.com/Shubham0812/SwiftUI-Animations",
-    "lastChecked": "2026-12-29T05:57:19.115Z",
+    "lastChecked": "2027-01-02T06:40:01.854Z",
     "revisionIdentifier": "494a3635",
-    "lastVerified": "2026-12-29T05:57:19.115Z"
+    "lastVerified": "2027-01-02T06:40:01.854Z"
   },
   "scrapy-plugins-scrapy-zyte-api": {
     "name": "scrapy-zyte-api",
@@ -17344,6 +17344,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-loyalai-loyal-6gb",
     "contentHash": "ea07bc4e9b907e93c6835e9756c53572bac2c1954d905f424a7bebe3486e93e8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "explosivecoderflome-ai-novel-writing-assistant": {
+    "name": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+    "officialUrl": "https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2027-01-02T06:39:55.278Z",
+    "lastVerified": "2027-01-02T06:39:55.278Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-explosivecoderflome-ai-novel-writing-assistant",
+    "contentHash": "1e4212a6dc9d21793d72c4ca04e3e1593093bc70e746a09bdf84d9e25a6a42e4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf": {
+    "name": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T06:39:59.581Z",
+    "lastVerified": "2027-01-02T06:39:59.581Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+    "contentHash": "1081e9e9880f10b97e7d0c5982685220b805a9e7c6c3462d159f36129ba063e8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

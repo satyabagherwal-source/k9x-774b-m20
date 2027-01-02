@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T05:52:24.146Z",
+  "updated_at": "2027-01-02T06:40:13.103Z",
   "stats": {
-    "total_discovered": 25597,
-    "approved_pending_harvest": 24346,
+    "total_discovered": 25601,
+    "approved_pending_harvest": 24350,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24332,
+      "COMMUNITY_AND_EXPERT": 24336,
       "OFFICIAL_DOCUMENTATION": 725,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -554413,6 +554413,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
         "fileName": "kucherenko-jscpd-learnings.md"
+      }
+    },
+    "SRC-A5FC43A2FA2D": {
+      "id": "SRC-A5FC43A2FA2D",
+      "url": "https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+      "title": "https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T06:40:12.114Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/explosivecoderflome-ai-novel-writing-assistant-learnings.md",
+        "fileName": "explosivecoderflome-ai-novel-writing-assistant-learnings.md"
+      }
+    },
+    "SRC-C3F6E1D5FA43": {
+      "id": "SRC-C3F6E1D5FA43",
+      "url": "https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest",
+      "title": "https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T06:40:12.311Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/explosivecoderflome-ai-novel-writing-assistant-learnings.md",
+        "fileName": "explosivecoderflome-ai-novel-writing-assistant-learnings.md"
+      }
+    },
+    "SRC-B9D5656E9523": {
+      "id": "SRC-B9D5656E9523",
+      "url": "https://pullfrog.com/trigger/Explos",
+      "title": "https://pullfrog.com/trigger/Explos",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T06:40:12.804Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/explosivecoderflome-ai-novel-writing-assistant-learnings.md",
+        "fileName": "explosivecoderflome-ai-novel-writing-assistant-learnings.md"
+      }
+    },
+    "SRC-0413B53D2882": {
+      "id": "SRC-0413B53D2882",
+      "url": "https://open.bigmodel.cn/api/paas/v4",
+      "title": "https://open.bigmodel.cn/api/paas/v4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T06:40:13.103Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/explosivecoderflome-ai-novel-writing-assistant-learnings.md",
+        "fileName": "explosivecoderflome-ai-novel-writing-assistant-learnings.md"
       }
     }
   }

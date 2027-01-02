@@ -25657,5 +25657,20 @@
     "downloads": 54,
     "qualityScore": 2164,
     "discoveredAt": "2027-01-02T03:01:53.804Z"
+  },
+  {
+    "name": "AI-Novel-Writing-Assistant",
+    "fullName": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+    "url": "https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Biz Novel Studio · 开源 AI 小说写作助手 | Open-source AI novel writing assistant. 支持中英文长篇小说、网文连载和短篇创作。自动导演分卷规划、逐章写作与审校，追踪人物关系和伏笔，支持拆书与写法引擎。AI agent workflows for long-form fiction, web novels, worldbuilding and revision. Optional RAG · Windows / macOS / Linux · Self-hosted Web · API or local Ollama.",
+    "stars": 3992,
+    "forks": 729,
+    "openIssues": 145,
+    "language": "TypeScript",
+    "qualityScore": 2665,
+    "verifiedOrg": false,
+    "discoveredAt": "2027-01-02T06:36:05.332Z"
   }
 ]

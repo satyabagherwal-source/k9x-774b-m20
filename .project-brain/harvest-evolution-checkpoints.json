@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T06:22:38.467Z",
+  "last_updated": "2027-01-02T06:40:18.282Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T05:10:42.231Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2027-01-02T06:07:49.792Z",
+      "processed_at": "2027-01-02T06:40:15.796Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     },
     "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-23T05:35:28.909Z",
+      "processed_at": "2027-01-02T06:40:14.878Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5621,9 +5621,14 @@
       "processed_at": "2027-01-02T03:05:07.270Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "explosivecoderflome-ai-novel-writing-assistant-learnings.md": {
+      "processed_at": "2027-01-02T06:40:11.998Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15489,
+  "total_dossiers_evaluated": 15492,
   "total_canonical_promoted": 1341,
-  "total_staged_for_review": 11449
+  "total_staged_for_review": 11451
 }

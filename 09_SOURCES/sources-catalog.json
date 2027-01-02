@@ -14985,8 +14985,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "6443f508a219deea796154a3e8c953fda62e714498af7dd06b2957914a1ce197",
-    "lastHarvestedAt": "2026-12-23T05:35:15.626Z",
+    "contentHash": "1081e9e9880f10b97e7d0c5982685220b805a9e7c6c3462d159f36129ba063e8",
+    "lastHarvestedAt": "2027-01-02T06:40:00.539Z",
     "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf"
   },
   "hf-sandflow-dust-research-v1-9b": {
@@ -15988,5 +15988,15 @@
     "contentHash": "ef3dac3e1ec60155b3b910275795db6d4056b331c6ad83d106b41cad5f71be31",
     "lastHarvestedAt": "2027-01-02T03:04:08.785Z",
     "learningId": "learn-huggingface-pewdsiepie-ajax-9b"
+  },
+  "explosivecoderflome-ai-novel-writing-assistant": {
+    "repository": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+    "platform": "github",
+    "sourceUrl": "https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+    "sourceVersion": "1da69635",
+    "license": "AGPL-3.0",
+    "contentHash": "1e4212a6dc9d21793d72c4ca04e3e1593093bc70e746a09bdf84d9e25a6a42e4",
+    "lastHarvestedAt": "2027-01-02T06:39:57.325Z",
+    "learningId": "learn-github-explosivecoderflome-ai-novel-writing-assistant"
   }
 }

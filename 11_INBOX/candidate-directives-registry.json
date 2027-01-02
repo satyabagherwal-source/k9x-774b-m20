@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T06:22:37.148Z",
+  "last_updated": "2027-01-02T06:40:17.032Z",
   "directives": [
     {
       "id": "CD-001",
@@ -204183,11 +204183,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-SMCY",
+      "id": "CD-YBNR",
       "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SMCY-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YBNR-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2027-01-02",
@@ -216146,6 +216146,35 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-272283-add-arc-dataset-for-puzzle-72ca375d.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-Y90S",
+      "directive_title": "Empirical Invariant Guard in chapterProtection.test.js",
+      "source_repo": "explosivecoderflome-ai-novel-writing-assistant-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Y90S-empirical-invariant-guard-in-chapterprotection-test-js.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-A066C9",
+      "directive_title": "Empirical Invariant Guard in chapterProtection.test.js",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "explosivecoderflome-ai-novel-writing-assistant",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A066C9-empirical-invariant-guard-in-chapterprot.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-8B6E9F",
+      "directive_title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8B6E9F-graph-clear-rebuild-stale-names-and-skip.md",
       "staged_date": "2027-01-02"
     }
   ]

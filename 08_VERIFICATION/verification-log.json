@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-GRKF",
-    "timestamp": "2026-12-31T04:03:19.311Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "16fc14c713786d6698007fd8bb3db9f7d8e2f78f4986d73792c4cde869371354",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-GV4H",
-    "timestamp": "2026-12-31T04:03:23.921Z",
-    "repository": "clockworklabs/SpacetimeDB",
-    "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "4bcefec7083d37520fc5fa0883d127034f3daa1da66a36a996690b6316045cf6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-WS9Y",
     "timestamp": "2026-12-31T04:15:46.726Z",
     "repository": "vllm-sr/mobius-1-flash",
@@ -7492,6 +7462,36 @@
     "contentHash": "23966e3ec6704419fbb55d8e86d5ecce80190210a102d50ca737228aa863c726",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-XWG6",
+    "timestamp": "2027-01-02T06:39:57.318Z",
+    "repository": "ExplosiveCoderflome/AI-Novel-Writing-Assistant",
+    "learningId": "learn-github-explosivecoderflome-ai-novel-writing-assistant",
+    "contentHash": "1e4212a6dc9d21793d72c4ca04e3e1593093bc70e746a09bdf84d9e25a6a42e4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-XYXH",
+    "timestamp": "2027-01-02T06:40:00.533Z",
+    "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
+    "contentHash": "1081e9e9880f10b97e7d0c5982685220b805a9e7c6c3462d159f36129ba063e8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

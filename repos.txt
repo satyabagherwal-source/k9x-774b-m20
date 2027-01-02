@@ -6400,3 +6400,7 @@ https://huggingface.co/ByteDance/DreamLite2
 # --- Automatically Discovered by AI Scout Engine [2027-01-02T03:04:01.784Z] ---
 # [HUGGINGFACE-AI-MODELS] pewdsiepie/Ajax-9B (2164 score) - Verified Hugging Face Model: pewdsiepie/Ajax-9B (211 likes, 54 downloads)
 https://huggingface.co/pewdsiepie/Ajax-9B
+
+# --- Automatically Discovered by AI Scout Engine [2027-01-02T06:39:51.226Z] ---
+# [AI-AGENTS] ExplosiveCoderflome/AI-Novel-Writing-Assistant (2665 score) - Biz Novel Studio · 开源 AI 小说写作助手 | Open-source AI novel writing assistant. 支持中英文长
+https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant

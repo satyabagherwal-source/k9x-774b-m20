@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
   "source_version": "hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-23T05:35:15.986Z",
+  "timestamp": "2027-01-02T06:40:00.926Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF) (Revision: `hf-ukisai-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-23T05:35:15.986Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T06:40:00.926Z`  
 > **Learning ID**: `learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-23T05:35:14.609Z  
+> **Harvest Timestamp**: 2027-01-02T06:39:59.581Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 614640 downloads | 533 likes
+- **Stars / Engagement**: 821394 downloads | 560 likes
 
 ---
 
