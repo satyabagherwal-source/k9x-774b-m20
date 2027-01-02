@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-PJC3",
-    "timestamp": "2026-12-31T06:58:06.243Z",
-    "repository": "RunMaestro/Maestro",
-    "learningId": "learn-github-runmaestro-maestro",
-    "contentHash": "c03a3f54eab78aaed78b88e97875fbe382c652dd2c29b03447f8fe0234600558",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-POA1",
-    "timestamp": "2026-12-31T06:58:12.649Z",
-    "repository": "Aloxaf/silicon",
-    "learningId": "learn-github-aloxaf-silicon",
-    "contentHash": "bb2e641c2eb727cc6419d30734574458cd01c2a8cc100ab543062cf3045b38ce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-PSE4",
-    "timestamp": "2026-12-31T06:58:17.980Z",
-    "repository": "wix/react-native-ui-lib",
-    "learningId": "learn-github-wix-react-native-ui-lib",
-    "contentHash": "491e9e07bc5cfdd88dc93f414378c65aa538b22050b4332025a60ee9c705ab1b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-EC5E",
     "timestamp": "2026-12-31T07:17:23.330Z",
     "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
@@ -7490,6 +7445,51 @@
     "repository": "Louis-CFM/coucou",
     "learningId": "learn-github-louis-cfm-coucou",
     "contentHash": "a9ff5a8200c523df180cdbcb5377dcd690269f20283faa18ac185c70210d847d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-2LF6",
+    "timestamp": "2027-01-02T10:55:32.850Z",
+    "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "learningId": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+    "contentHash": "f30b47d2446e2bd6175af3d9296405417ac9bd03b1432200f73f0bb96f44bb7f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-2YYU",
+    "timestamp": "2027-01-02T10:55:50.406Z",
+    "repository": "apache/shardingsphere",
+    "learningId": "learn-github-apache-shardingsphere",
+    "contentHash": "ccd2c526632fc69ba590cba6782eb206278e8ef79620e9872c938817bc75d9f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-2ZSZ",
+    "timestamp": "2027-01-02T10:55:51.491Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "530d602c107b24540d5c7cb89525249407e5da2270567b052fa7e382a2bb04ae",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

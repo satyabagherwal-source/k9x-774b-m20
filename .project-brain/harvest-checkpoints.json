@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T10:36:52.091Z",
+  "last_updated": "2027-01-02T10:55:51.539Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "dfec1ad290192cd2bed94a0dbea5b19055cd69fc6e541c7186224cdda3efe40b",
-      "verified_at": "2027-01-02T09:24:51.111Z",
+      "content_hash": "530d602c107b24540d5c7cb89525249407e5da2270567b052fa7e382a2bb04ae",
+      "verified_at": "2027-01-02T10:55:51.539Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T09:24:51.111Z"
+      "last_updated": "2027-01-02T10:55:51.539Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7432,14 +7432,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
-      "verified_at": "2026-12-31T23:30:30.953Z",
+      "content_hash": "ccd2c526632fc69ba590cba6782eb206278e8ef79620e9872c938817bc75d9f1",
+      "verified_at": "2027-01-02T10:55:50.421Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T23:30:30.953Z"
+      "last_updated": "2027-01-02T10:55:50.421Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -22942,14 +22942,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
-      "content_hash": "57eb78ebd93a5affd9801649c9448c4101849b5fb6f1b5ba0f4f9826eaa129ef",
-      "verified_at": "2026-12-19T17:11:50.577Z",
+      "content_hash": "f30b47d2446e2bd6175af3d9296405417ac9bd03b1432200f73f0bb96f44bb7f",
+      "verified_at": "2027-01-02T10:55:32.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-19T17:11:50.577Z"
+      "last_updated": "2027-01-02T10:55:32.864Z"
     },
     "GeneralReasoning/Relic-Y2K-20B-Chat": {
       "repository": "GeneralReasoning/Relic-Y2K-20B-Chat",

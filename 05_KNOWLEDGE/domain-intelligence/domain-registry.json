@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T10:37:17.348Z",
-  "total_records": 5235,
+  "last_updated": "2027-01-02T10:56:29.208Z",
+  "total_records": 5236,
   "domains": {
     "A": {
       "total": 70,
@@ -2848,7 +2848,7 @@
       ]
     },
     "H": {
-      "total": 1448,
+      "total": 1449,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4297,7 +4297,8 @@
         "DOM-H-CCD17E3B",
         "domain_intelligence-technical-construction-intelligence-hf-naklecha-caramel-2-learnings-core-invaria",
         "domain_intelligence-technical-construction-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invar",
-        "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin"
+        "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin",
+        "DOM-H-86657E1A"
       ]
     },
     "I": {
@@ -18998,8 +18999,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "ce6edeb75d0a4de338e872a5d1d1deebb82d028c8a392c2adf5b3279564d4202",
-      "created_at": "2027-01-02T09:24:52.214Z"
+      "content_hash": "dbd8cdcae608d8423c5d909f81ecc61206819ec129d9113305003d5249bf53dd",
+      "created_at": "2027-01-02T10:55:52.374Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -19058,8 +19059,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "35718f717f57a43b15ac57863f183a610b4139b0978f1010443d2d6322bd404c",
-      "created_at": "2027-01-02T07:27:26.175Z"
+      "content_hash": "087aa02222f8877e936b4ada1f14801db917de79e18439f0f19284700f87f070",
+      "created_at": "2027-01-02T10:56:29.208Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -29488,8 +29489,8 @@
       "title": "Technical Construction Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-technical-construction-intelligence-apache-shardingsphere-.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "a81e12b1fd6d0160884c54693ffa8b76b5383e1e9dd1ef64f3de2338f6546fab",
-      "created_at": "2026-12-31T23:30:31.996Z"
+      "content_hash": "d8bb7b18ca51f4ca5a82e927f0ab4f81be39e136a1b111994f8300297ce85769",
+      "created_at": "2027-01-02T10:55:51.354Z"
     },
     "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-embassy-rs-embassy-core-invariants",
@@ -33350,8 +33351,8 @@
       "title": "Technical Construction Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-learnings-technical-construction-intelligence-apache-shard.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "7d54b26082a1fa95c314ac0adacb66bf566bdc3b74f0fc2b836762eb21d0140c",
-      "created_at": "2026-12-31T23:30:40.578Z"
+      "content_hash": "34b9a1840c429a511145e0128ea02d971b3be917c654a1e0a6396f68bd8bbef7",
+      "created_at": "2027-01-02T10:56:25.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy4-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy4-flash-core-invariants",
@@ -81060,8 +81061,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-research-knowledge-intelligence-u.md",
       "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
-      "content_hash": "29462fd280ac90949d6eb03e7bc3643223daa5476a69cbb397a88e8de94594b4",
-      "created_at": "2026-12-19T17:11:50.913Z"
+      "content_hash": "08506064b2cc1c69d3ed921d1c9017bf9fefb1c288a5670f5336cd4387fb7a30",
+      "created_at": "2027-01-02T10:55:33.243Z"
     },
     "DOM-D-A54B6E65": {
       "record_id": "DOM-D-A54B6E65",
@@ -81111,8 +81112,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings-research-knowledge-inte.md",
       "repository": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings",
-      "content_hash": "aabb7d7e8391e229b5b59be56cd1e12294eb850f6618b68e952ae06a53633757",
-      "created_at": "2026-12-19T17:12:39.270Z"
+      "content_hash": "c92561a0d949582c8fff2daaf383ffe12f2df5786d3c558933ef54dac53223c5",
+      "created_at": "2027-01-02T10:55:56.879Z"
     },
     "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-abue-ammar-tinycast-core-invariants",
@@ -95716,6 +95717,48 @@
       "repository": "hf-unsloth-muse-glimmer-1.5-30b-gguf-learnings",
       "content_hash": "ce3432e3890ec979d361e401f9fabc8b3f2597bbe8999ace66ef064fc9c05625",
       "created_at": "2027-01-02T10:13:47.370Z"
+    },
+    "DOM-H-86657E1A": {
+      "record_id": "DOM-H-86657E1A",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Replace ShardingSphereIdentifier with String in Pipeline required column extract",
+      "content": "When implementing operations in `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/importer/ImporterConfiguration.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "0882c8b10866808bbfd78a48d1a856df8a7f79c8fa9410c99413075e18a763de",
+      "summary": "Prevents defects observed in production commit `f417978c`: Replace ShardingSphereIdentifier with String in Pipeline required column extracti -> When implementing operations in `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/importer/ImporterConfiguratio",
+      "provenance": {
+        "source_uri": "project://apache-shardingsphere/apache-shardingsphere-learnings.md",
+        "source_version": "5bd41444",
+        "observed_at": "2027-01-02T10:55:48.575Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-shardingsphere)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apache-shardingsphere"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2027-01-02T10:56:24.468Z"
     }
   }
 }

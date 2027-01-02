@@ -23591,3 +23591,7 @@
 | `CYCLE-20270102-EECV` | `2027-01-02T10:36:43.951Z` | `nvidia/Nemotron-Labs-Cascade-3-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-cascade-3-30b-a3b-learnings.md` | Yes (`56749dd8...`) |
 | `CYCLE-20270102-EGLM` | `2027-01-02T10:36:46.858Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17102` | Yes (`b01fea33...`) |
 | `CYCLE-20270102-EKMD` | `2027-01-02T10:36:52.069Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17103` | Yes (`a9ff5a82...`) |
+| `CYCLE-20270102-2LF6` | `2027-01-02T10:55:32.850Z` | `unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md` | Yes (`f30b47d2...`) |
+| `CYCLE-20270102-2YYU` | `2027-01-02T10:55:50.406Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17104` | Yes (`ccd2c526...`) |
+| `CYCLE-20270102-2ZSZ` | `2027-01-02T10:55:51.491Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17105` | Yes (`530d602c...`) |
+| `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T10:56:24.555Z` | `apache-shardingsphere` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-86657E1A` [Domain H] | Yes (`0882c8b1...`) |

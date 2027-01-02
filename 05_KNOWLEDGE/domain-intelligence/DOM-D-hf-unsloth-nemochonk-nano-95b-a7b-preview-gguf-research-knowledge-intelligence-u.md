@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
   "source_version": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T17:11:50.912Z",
+  "timestamp": "2027-01-02T10:55:33.242Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) (Revision: `hf-unsloth`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T17:11:50.912Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T10:55:33.242Z`  
 > **Learning ID**: `learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T17:11:49.671Z  
+> **Harvest Timestamp**: 2027-01-02T10:55:31.739Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 480233 downloads | 223 likes
+- **Stars / Engagement**: 4138567 downloads | 852 likes
 
 ---
 

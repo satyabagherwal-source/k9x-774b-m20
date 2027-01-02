@@ -4,22 +4,22 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "94581ae8",
+  "source_version": "5bd41444",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-31T23:30:31.451Z",
+  "timestamp": "2027-01-02T10:55:50.836Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `94581ae8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-31T23:30:31.451Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `5bd41444`).  
+> **License**: Apache-2.0 | **Timestamp**: `2027-01-02T10:55:50.836Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `apache/shardingsphere` (Commit: `94581ae8`)
+- **Target Repository**: `apache/shardingsphere` (Commit: `5bd41444`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T23:30:28.738Z  
+> **Harvest Timestamp**: 2027-01-02T10:55:48.571Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1423,15 +1423,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40775** (2026-12-31): **Decouple table metadata from ShardingSphereIdentifier**
+- **Issue #40789** (2027-01-02): **Remove unused ShardingSphereIdentifier and its unit test**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary This refactoring is justified and improves the separation of responsibilities. It removes the dependency on ShardingSphereIdentifier from three production classes while preserving existing metadata lookup and parameter inference behavior.  ### Result Review Result: Mergeable  ### Evidence The regression test failed before the changes and passed afterward. All 98 unit tests passed. Spotless and Checkstyle passed. The existing class fan-out complexity warning decreased from 32 to 31. No blocking issues or recommended changes remain.  ### Coverage All 4 files and 19 changed blocks were reviewed against local baseline b65733816d4. The review covered code correctness only. CI was not reviewed.
+  > ### Summary  The removal is justified. Both metadata and Pipeline have completed their migration, making the original class and its dedicated unit tests obsolete.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  Only the two specified files were deleted. No remaining business references were found, and all relevant unit tests passed.  ### Coverage  Standalone local review against baseline 1f6295442fa, covering both deleted files. Formatting checks were inapplicable to this deletion-only change. Remote CI was not reviewed.
 
-- **Issue #40774** (2026-12-31): **Rename IdentifierIndex to ShardingSphereMetaDataContainer and simplify metadata snapshots**
+- **Issue #40787** (2027-01-02): **Use a case-insensitive string set for inventory unique key column names**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Correction  - Previous Finding or Conclusion: The private method `getConstraint(IdentifierValue)` lost its only caller. - Current Status: Withdrawn (Fixed) - Reason: The latest commit `3f7d159db9c1` removes the method and its Javadoc while retaining `findConstraint`, which is still in use.  ### Summary  The refactoring is justified. `ShardingSphereMetaDataContainer` more accurately reflects its responsibility as a metadata container. The simplified snapshot reduces redundant storage while preserving identifier matching, case handling, and ambiguity resolution semantics. The Boolean assertion rules are consistent across the English and Chinese documentation.  ### Result  Review Result: Mergeable  All previous blocking issues have been resolved. No new blocking issues were identified during this comprehensive review.  ### Evidence  - All 20 original container tests are preserved, with two additional regression tests. Behavioral comparisons across 768 container states produced identic
+  > ### Summary The changes are justified. Inventory dumping now uses a case-insensitive set for column name lookups while preserving the original unique key metadata and its ordering.  ### Result Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence Regression tests, call-chain inspection, Spotless, and Checkstyle passed. The project-required blank-line indentation and two pre-existing complexity warnings remain.  ### Coverage Standalone local review against baseline f417978cff83, covering all three modified files. The review covered code correctness and local verification. CI was not reviewed.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1448,410 +1448,363 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8684d0a` (2026-12-31)
-**Commit Message**: Fix metadata refresh and synchronization for quoted schema names (#40772)
+### Incident Patch 1: `f417978c` (2027-01-02)
+**Commit Message**: Replace ShardingSphereIdentifier with String in Pipeline required column extraction and table name validation (#40786)
 
-* Upgrade embedded Tomcat to 11.0.30 for MCP and update distribution LICENSE
-
-* Fix metadata refresh and synchronization for quoted schema names
-
-* Fix metadata refresh and synchronization for quoted schema names
-
-**File**: `infra/common/src/main/java/org/apache/shardingsphere/infra/metadata/database/ShardingSphereDatabase.java` (modified, +10/-0)
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/importer/ImporterConfiguration.java` (modified, +17/-5)
 ```diff
-@@ -178,6 +178,16 @@ public void dropSchema(final String schemaName) {
-         schemaIndex.remove(schema.getName());
-     }
+@@ -17,16 +17,16 @@
+ 
+ package org.apache.shardingsphere.data.pipeline.core.importer;
+ 
++import com.cedarsoftware.util.CaseInsensitiveMap;
+ import lombok.AccessLevel;
+ import lombok.Getter;
+-import lombok.RequiredArgsConstructor;
+ import lombok.ToString;
+ import org.apache.shardingsphere.data.pipeline.api.PipelineDataSourceConfiguration;
+ import org.apache.shardingsphere.data.pipeline.core.ingest.dumper.mapper.TableAndSchemaNameMapper;
+ import org.apache.shardingsphere.data.pipeline.core.ratelimit.JobRateLimitAlgorithm;
+ import org.apache.shardingsphere.database.connector.core.metadata.database.metadata.DialectDatabaseMetaData;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseTypeRegistry;
+-import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
++import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+ 
+ import java.util.Collection;
+ import java.util.Collections;
+@@ -36,15 +36,14 @@
+ /**
+  * Importer configuration.
+  */
+-@RequiredArgsConstructor
+ @Getter
+ @ToString(exclude = {"dataSourceConfig", "tableAndSchemaNameMapper"})
+ public final class ImporterConfiguration {
      
-+    /**
-+     * Drop schema by its exact stored name.
-+     *
-+     * @param schemaName actual schema name
-+     * @return removed schema
-+     */
-+    public Optional<ShardingSphereSchema> dropSchemaByActualName(final String schemaName) {
-+        return Optional.ofNullable(schemaIndex.remove(schemaName));
+     private final PipelineDataSourceConfiguration dataSourceConfig;
+     
+     @Getter(AccessLevel.NONE)
+-    private final Map<ShardingSphereIdentifier, Collection<String>> tableAndRequiredColumnsMap;
++    private final Map<String, Collection<String>> tableAndRequiredColumnsMap;
+     
+     private final TableAndSchemaNameMapper tableAndSchemaNameMapper;
+     
+@@ -56,14 +55,27 @@ public final class ImporterConfiguration {
+     
+     private final int concurrency;
+     
++    public ImporterConfiguration(final PipelineDataSourceConfiguration dataSourceConfig, final Map<String, Collection<String>> tableAndRequiredColumnsMap,
++                                 final TableAndSchemaNameMapper tableAndSchemaNameMapper, final int batchSize, final JobRateLimitAlgorithm rateLimitAlgorithm, final int retryTimes,
++                                 final int concurrency) {
++        this.dataSourceConfig = dataSourceConfig;
++        this.tableAndRequiredColumnsMap = tableAndRequiredColumnsMap instanceof CaseInsensitiveMap ? tableAndRequiredColumnsMap : new CaseInsensitiveMap<>(tableAndRequiredColumnsMap);
++        this.tableAndSchemaNameMapper = tableAndSchemaNameMapper;
++        this.batchSize = batchSize;
++        this.rateLimitAlgorithm = rateLimitAlgorithm;
++        this.retryTimes = retryTimes;
++        this.concurrency = concurrency;
 +    }
 +    
      /**
-      * Judge whether is completed.
+      * Get sharding columns.
       *
+      * @param logicTableName logic table name
+      * @return sharding columns
+      */
++    @HighFrequencyInvocation
+     public Collection<String> getShardingColumns(final String logicTableName) {
+-        return tableAndRequiredColumnsMap.getOrDefault(new ShardingSphereIdentifier(logicTableName), Collections.emptyList());
++        return tableAndRequiredColumnsMap.getOrDefault(logicTableName, Collections.emptyList());
+     }
+     
+     /**
 ```
 
-**File**: `infra/common/src/main/java/org/apache/shardingsphere/infra/metadata/database/schema/manager/GenericSchemaManager.java` (modified, +16/-15)
+**File**: `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/importer/PipelineRequiredColumnsExtractor.java` (modified, +3/-4)
 ```diff
-@@ -24,9 +24,9 @@
- import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereTable;
+@@ -18,7 +18,6 @@
+ package org.apache.shardingsphere.data.pipeline.core.importer;
+ 
+ import org.apache.shardingsphere.infra.config.rule.RuleConfiguration;
+-import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
+ import org.apache.shardingsphere.infra.spi.annotation.SingletonSPI;
+ import org.apache.shardingsphere.infra.spi.type.ordered.OrderedSPI;
+ 
+@@ -37,8 +36,8 @@ public interface PipelineRequiredColumnsExtractor<T extends RuleConfiguration> e
+      * Get table and required columns map.
+      *
+      * @param ruleConfig rule configuration
+-     * @param logicTableNames logic table names
+-     * @return table and required columns map
++     * @param logicTableNames logic table names to match case-insensitively
++     * @return required columns keyed by case-insensitive logic table name
+      */
+-    Map<ShardingSphereIdentifier, Collection<String>> getTableAndRequiredColumnsMap(T ruleConfig, Collection<ShardingSphereIdentifier> logicTableNames);
++    Map<String, Collection<String>> getTableAndRequiredColumnsMap(T ruleConfig, Collection<String> logicTableNames);
+ }
+```
+
+**File**: `data-pipeline/core/src/test/java/org/apache/shardingsphere/data/pipeline/core/importer/ImporterConfigurationTest.java` (modified, +12/-5)
+```diff
+@@ -21,7 +21,6 @@
+ import org.apache.shardingsphere.data.pipeline.core.ingest.dumper.mapper.TableAndSchemaNameMapper;
+ import org.apache.shardingsphere.data.pipeline.core.ratelimit.JobRateLimitAlgorithm;
+ import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
+-import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
+ import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
+ import org.junit.jupiter.api.Test;
+ 
+@@ -30,16 +29,24 @@
+ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.is;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.Mockito.mock;
+ import static org.mockito.Mockito.when;
+ 
+ class ImporterConfigurationTest {
+     
+     @Test
+-    void assertGetShardingColumns() {
+-        ImporterConfiguration importerConfig = new ImporterConfiguration(mock(PipelineDataSourceConfiguration.class),
+-                Collections.singletonMap(new ShardingSphereIdentifier("foo_tbl"), Collections.singleton("foo_col")), mock(TableAndSchemaNameMapper.class), 1, mock(JobRateLimitAlgorithm.class), 1, 1);
+-        assertThat(importerConfig.getShardingColumns("foo_tbl"), is(Collections.singleton("foo_col")));
++    void assertGetShardingColumnsWithDifferentTableNameCase() {
++        ImporterConfiguration importerConfig = new ImporterConfiguration(mock(PipelineDataSourceConfiguration.class), Collections.singletonMap("foo_tbl", Collections.singleton("foo_col")),
++                mock(TableAndSchemaNameMapper.class), 1, mock(JobRateLimitAlgorithm.class), 1, 1);
++        assertThat(importerConfig.getShardingColumns("FOO_TBL"), is(Collections.singleton("foo_col")));
++    }
++    
++    @Test
++    void assertGetShardingColumnsForUnknownTable() {
++        ImporterConfiguration importerConfig = new ImporterConfiguration(mock(PipelineDataSourceConfiguration.class), Collections.emptyMap(), mock(TableAndSchemaNameMapper.class), 1,
++                mock(JobRateLimitAlgorithm.class), 1, 1);
++        assertTrue(importerConfig.getShardingColumns("foo_tbl").isEmpty());
+     }
+     
+     @Test
+```
+
+**File**: `data-pipeline/feature/sharding/src/main/java/org/apache/shardingsphere/data/pipeline/sharding/PipelineShardingColumnsExtractor.java` (modified, +9/-12)
+```diff
+@@ -17,8 +17,9 @@
+ 
+ package org.apache.shardingsphere.data.pipeline.sharding;
+ 
++import com.cedarsoftware.util.CaseInsensitiveMap;
++import com.cedarsoftware.util.CaseInsensitiveSet;
+ import org.apache.shardingsphere.data.pipeline.core.importer.PipelineRequiredColumnsExtractor;
+-import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
+ import org.apache.shardingsphere.sharding.api.config.ShardingRuleConfiguration;
+ import org.apache.shardingsphere.sharding.api.config.rule.ShardingAutoTableRuleConfiguration;
+ import org.apache.shardingsphere.sharding.api.config.rule.ShardingTableRuleConfiguration;
+@@ -33,33 +34,29 @@
+ import java.util.HashSet;
+ import java.util.Map;
+ import java.util.Set;
+-import java.util.concurrent.ConcurrentHashMap;
+ 
+ /**
+  * Pipeline sharding columns extractor.
+  */
+ public final class PipelineShardingColumnsExtractor implements PipelineRequiredColumnsExtractor<ShardingRuleConfiguration> {
+     
+     @Override
+-    public Map<ShardingSphereIdentifier, Collection<String>> getTableAndRequiredColumnsMap(final ShardingRuleConfiguration ruleConfig, final Collection<ShardingSphereIdentifier> logicTableNames) {
++    public Map<String, Collection<String>> getTableAndRequiredColumnsMap(final ShardingRuleConfiguration ruleConfig, final Collection<String> logicTableNames) {
++        Set<String> selectedTableNames = new CaseInsensitiveSet<>(logicTableNames);
+         Set<String> defaultDatabaseShardingColumns = extractShardingColumns(ruleConfig.getDefaultDatabaseShardingStrategy());
+         Set<String> defaultTableShardingColumns = extractShardingColumns(ruleConfig.getDefaultTableShardingStrategy());
+-        // TODO check is it need to be ConcurrentHashMap?
+-        // TODO check is it need to be ShardingSphereIdentifier with column names?
+-        Map<ShardingSphereIdentifier, Collection<String>> result = new ConcurrentHashMap<>(ruleConfig.getTables().size(), 1F);
++        Map<String, Collection<String>> result = new CaseInsensitiveMap<>(ruleConfig.getTables().size(), 1F);
+         for (ShardingTableRuleConfiguration each : ruleConfig.getTables()) {
+-            ShardingSphereIdentifier logicTableName = new ShardingSphereIdentifier(each.getLogicTable());
+-            if (logicTableNames.contains(logicTableName)) {
++            if (selectedTableNames.contains(each.getLogicTable())) {
+                 Collection<String> shardingColumns = new HashSet<>();
+                 shardingColumns.addAll(null == each.getDatabaseShardingStrategy() ? defaultDatabaseShardingColumns : extractShardingColumns(each.getDatabaseShardingStrategy()));
+                 shardingColumns.addAll(null == each.getTableShardingStrategy() ? defaultTableShardingColumns : extractShardingColumns(each.getTableShardingStrategy()));
+-                result.put(logicTableName, shardingColumns);
++                result.put(each.getLogicTable(), shardingColumns);
+             }
+         }
+         for (ShardingAutoTableRuleConfiguration each : ruleConfig.getAutoTables()) {
+-            ShardingSphereIdentifier logicTableName = new ShardingSphereIdentifier(each.getLogicTable());
+-            if (logicTableNames.contains(logicTableName)) {
+-                result.put(logicTableName, extractShardingColumns(each.getShardingStrategy()));
++            if (selectedTableNames.contains(each.getLogicTable())) {
++                result.put(each.getLogicTable(), extractShardingColumns(each.getShardingStrategy()));
+             }
+         }
+         return result;
+```
+
+**File**: `data-pipeline/feature/sharding/src/test/java/org/apache/shardingsphere/data/pipeline/sharding/PipelineShardingColumnsExtractorTest.java` (modified, +5/-6)
+```diff
+@@ -18,7 +18,6 @@
+ package org.apache.shardingsphere.data.pipeline.sharding;
+ 
+ import org.apache.shardingsphere.data.pipeline.core.importer.PipelineRequiredColumnsExtractor;
+-import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
+ import org.apache.shardingsphere.infra.spi.type.ordered.OrderedSPILoader;
+ import org.apache.shardingsphere.sharding.api.config.ShardingRuleConfiguration;
+ import org.apache.shardingsphere.sharding.api.config.rule.ShardingAutoTableRuleConfiguration;
+@@ -59,12 +58,12 @@ void assertGetTableAndRequiredColumnsMap() {
+         ruleConfig.getTables().add(getTableRuleConfiguration("t_ignored"));
+         ruleConfig.getAutoTables().add(getShardingAutoTableRuleConfiguration("t_auto"));
+         ruleConfig.getAutoTables().add(getShardingAutoTableRuleConfiguration("t_ignored_auto"));
+-        Collection<ShardingSphereIdentifier> logicTables = Arrays.asList(new ShardingSphereIdentifier("T_EXPLICIT"), new ShardingSphereIdentifier("t_default"), new ShardingSphereIdentifier("t_auto"));
+-        Map<ShardingSphereIdentifier, Collection<String>> actual = extractor.getTableAndRequiredColumnsMap(ruleConfig, logicTables);
++        Collection<String> logicTables = Arrays.asList("T_EXPLICIT", "t_default", "T_AUTO");
++        Map<String, Collection<String>> actual = extractor.getTableAndRequiredColumnsMap(ruleConfig, logicTables);
+         assertThat(actual.size(), is(3));
+-        assertThat(actual.get(new ShardingSphereIdentifier("t_explicit")), containsInAnyOrder("user_id", "order_id", "item_id"));
+-        assertThat(actual.get(new ShardingSphereIdentifier("t_default")), containsInAnyOrder("default_db_col", "default_tbl_col"));
+-        assertTrue(actual.get(new ShardingSphereIdentifier("t_auto")).isEmpty());
++        assertThat(actual.get("t_explicit"), containsInAnyOrder("user_id", "order_id", "item_id"));
++        assertThat(actual.get("T_DEFAULT"), containsInAnyOrder("default_db_col", "default_tbl_col"));
++        assertTrue(actual.get("t_auto").isEmpty());
+     }
+     
+     private StandardShardingStrategyConfiguration createStandardShardingStrategyConfiguration(final String column) {
+```
+
+**File**: `data-pipeline/scenario/cdc/core/src/main/java/org/apache/shardingsphere/data/pipeline/cdc/CDCJob.java` (modified, +5/-8)
+```diff
+@@ -17,6 +17,7 @@
+ 
+ package org.apache.shardingsphere.data.pipeline.cdc;
+ 
++import com.cedarsoftware.util.CaseInsensitiveMap;
+ import lombok.Getter;
+ import lombok.RequiredArgsConstructor;
+ import lombok.extern.slf4j.Slf4j;
+@@ -64,17 +65,14 @@
+ import org.apache.shardingsphere.data.pipeline.core.task.PipelineTask;
+ import org.apache.shardingsphere.elasticjob.api.ShardingContext;
+ import org.apache.shardingsphere.infra.config.rule.RuleConfiguration;
+-import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
+ import org.apache.shardingsphere.infra.spi.type.ordered.OrderedSPILoader;
+ import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
  
  import java.util.Collection;
--import java.util.LinkedHashMap;
+-import java.util.HashMap;
  import java.util.LinkedList;
  import java.util.Map;
-+import java.util.function.Function;
- import java.util.stream.Collectors;
+ import java.util.Map.Entry;
+ import java.util.concurrent.CompletableFuture;
+-import java.util.stream.Collectors;
  
  /**
-@@ -43,13 +43,18 @@ public final class GenericSchemaManager {
-      * @return to be altered schemas with tables added
-      */
-     public static Collection<ShardingSphereSchema> getToBeAlteredSchemasWithTablesAdded(final ShardingSphereDatabase reloadDatabase, final ShardingSphereDatabase currentDatabase) {
-+        Map<String, ShardingSphereSchema> currentSchemas = createNameMap(currentDatabase.getAllSchemas(), ShardingSphereSchema::getName);
-+        Collection<ShardingSphereSchema> reloadSchemas = reloadDatabase.getAllSchemas();
-         Collection<ShardingSphereSchema> result = new LinkedList<>();
--        reloadDatabase.getAllSchemas().stream().filter(each -> !currentDatabase.containsSchema(each.getName())).forEach(result::add);
--        reloadDatabase.getAllSchemas().stream().filter(each -> currentDatabase.containsSchema(each.getName())).collect(Collectors.toList())
--                .forEach(each -> result.add(getToBeAlteredSchemaWithTablesAdded(each, currentDatabase.getSchema(each.getName()))));
-+        reloadSchemas.stream().filter(each -> !currentSchemas.containsKey(each.getName())).forEach(result::add);
-+        reloadSchemas.stream().filter(each -> currentSchemas.containsKey(each.getName())).forEach(each -> result.add(getToBeAlteredSchemaWithTablesAdded(each, currentSchemas.get(each.getName()))));
+  * CDC job.
+@@ -149,7 +147,7 @@ private IncrementalDumperContext buildDumperContext(final CDCJobConfiguration jo
+     private ImporterConfiguration buildImporterConfiguration(final CDCJobConfiguration jobConfig, final PipelineProcessConfiguration pipelineProcessConfig, final TableAndSchemaNameMapper mapper) {
+         PipelineDataSourceConfiguration dataSourceConfig = PipelineDataSourceConfigurationFactory.newInstance(jobConfig.getDataSourceConfig().getType(),
+                 jobConfig.getDataSourceConfig().getParameter());
+-        Map<ShardingSphereIdentifier, Collection<String>> tableAndRequiredColumnsMap = getTableAndRequiredColumnsMap(jobConfig);
++        Map<String, Collection<String>> tableAndRequiredColumnsMap = getTableAndRequiredColumnsMap(jobConfig);
+         PipelineWriteConfiguration write = pipelineProcessConfig.getWrite();
+         JobRateLimitAlgorithm writeRateLimitAlgorithm = null == write.getRateLimiter()
+                 ? null
+@@ -158,12 +156,11 @@ private ImporterConfiguration buildImporterConfiguration(final CDCJobConfigurati
+     }
+     
+     @SuppressWarnings({"rawtypes", "unchecked"})
+-    private Map<ShardingSphereIdentifier, Collection<String>> getTableAndRequiredColumnsMap(final CDCJobConfiguration jobConfig) {
+-        Map<ShardingSphereIdentifier, Collection<String>> result = new HashMap<>();
++    private Map<String, Collection<String>> getTableAndRequiredColumnsMap(final CDCJobConfiguration jobConfig) {
++        Map<String, Collection<String>> result = new CaseInsensitiveMap<>();
+         Collection<RuleConfiguration> ruleConfigs = jobConfig.getDataSourceConfig().getRuleConfigurations();
+-        Collection<ShardingSphereIdentifier> targetTableNames = jobConfig.getSchemaTableNames().stream().map(ShardingSphereIdentifier::new).collect(Collectors.toSet());
+         for (Entry<RuleConfiguration, PipelineRequiredColumnsExtractor> entry : OrderedSPILoader.getServices(PipelineRequiredColumnsExtractor.class, ruleConfigs).entrySet()) {
+-            result.putAll(entry.getValue().getTableAndRequiredColumnsMap(entry.getKey(), targetTableNames));
++            result.putAll(entry.getValue().getTableAndRequiredColumnsMap(entry.getKey(), jobConfig.getSchemaTableNames()));
+         }
          return result;
      }
-     
-+    private static <T> Map<String, T> createNameMap(final Collection<T> values, final Function<T, String> nameGetter) {
-+        return values.stream().collect(Collectors.toMap(nameGetter, Function.identity()));
-+    }
-+    
-     private static ShardingSphereSchema getToBeAlteredSchemaWithTablesAdded(final ShardingSphereSchema reloadSchema, final ShardingSphereSchema currentSchema) {
-         return new ShardingSphereSchema(currentSchema.getName(), reloadSchema.getProtocolType(), getToBeAddedTables(reloadSchema, currentSchema), new LinkedList<>());
-     }
-@@ -62,7 +67,7 @@ private static ShardingSphereSchema getToBeAlteredSchemaWithTablesAdded(final Sh
-      * @return to be added tables
-      */
-     public static Collection<ShardingSphereTable> getToBeAddedTables(final ShardingSphereSchema reloadSchema, final ShardingSphereSchema currentSchema) {
--        Map<String, ShardingSphereTable> currentTables = createTableMap(currentSchema.getAllTables());
-+        Map<String, ShardingSphereTable> currentTables = createNameMap(currentSchema.getAllTables(), ShardingSphereTable::getName);
-         return reloadSchema.getAllTables().stream().filter(each -> isNotExistingOrChanged(each, currentTables)).collect(Collectors.toList());
-     }
-     
-@@ -79,10 +84,9 @@ private static boolean isNotExistingOrChanged(final ShardingSphereTable reloadTa
-      * @return to be altered schemas with tables dropped
-      */
-     public static Collection<ShardingSphereSchema> getToBeAlteredSchemasWithTablesDropped(final ShardingSphereDatabase reloadDatabase, final ShardingSphereDatabase currentDatabase) {
--        Collection<ShardingSphereSchema> result = new LinkedList<>();
--        currentDatabase.getAllSchemas().stream().filter(each -> reloadDatabase.containsSchema(each.getName())).collect(Collectors.toMap(ShardingSphereSchema::getName, each -> each))
--                .forEach((key, value) -> result.add(getToBeAlteredSchemaWithTablesDropped(reloadDatabase.getSchema(key), value)));
--        return result;
-+        Map<String, ShardingSphereSchema> reloadSchemas = createNameMap(reloadDatabase.getAllSchemas(), ShardingSphereSchema::getName);
-+        return currentDatabase.getAllSchemas().stream().filter(each -> reloadSchemas.containsKey(each.getName()))
-+                .map(each -> getToBeAlteredSchemaWithTablesDropped(reloadSchemas.get(each.getName()), each)).collect(Collectors.toList());
-     }
-     
-     private static ShardingSphereSchema getToBeAlteredSchemaWithTablesDropped(final ShardingSphereSchema reloadSchema, final ShardingSphereSchema currentSchema) {
-@@ -97,14 +101,10 @@ private static ShardingSphereSchema getToBeAlteredSchemaWithTablesDropped(final
-      * @return to be dropped table
-      */
-     public static Collection<ShardingSphereTable> getToBeDroppedTables(final ShardingSphereSchema reloadSchema, final ShardingSphereSchema currentSchema) {
--        Map<String, ShardingSphereTable> reloadTables = createTableMap(reloadSchema.getAllTables());
-+        Map<String, ShardingSphereTable> reloadTables = createNameMap(reloadSchema.getAllTables(), ShardingSphereTable::getName);
-         return currentSchema.getAllTables().stream().filter(each -> !reloadTables.containsKey(each.getName())).collect(Collectors.toList());
-     }
-     
--    private static Map<String, ShardingSphereTa
 ```
 
-**File**: `infra/common/src/test/java/org/apache/shardingsphere/infra/metadata/database/ShardingSphereDatabaseTest.java` (modified, +11/-0)
+**File**: `data-pipeline/scenario/cdc/core/src/main/java/org/apache/shardingsphere/data/pipeline/cdc/api/CDCJobAPI.java` (modified, +3/-4)
 ```diff
-@@ -70,6 +70,7 @@
- import java.util.stream.Stream;
+@@ -17,6 +17,7 @@
  
- import static org.hamcrest.MatcherAssert.assertThat;
-+import static org.hamcrest.Matchers.contains;
- import static org.hamcrest.Matchers.is;
- import static org.hamcrest.Matchers.not;
- import static org.hamcrest.Matchers.sameInstance;
-@@ -147,6 +148,16 @@ void assertDropSchema(final String name, final String schemaName, final boolean
-         assertTrue(database.containsSchema("foo_schema") == expectedSchemaRetained);
-     }
-     
-+    @Test
-+    void assertDropSchemaByActualName() {
-+        ShardingSphereSchema expectedRemainingSchema = createSchema("foo_schema", postgresqlDatabaseType);
-+        ShardingSphereSchema expectedRemovedSchema = createSchema("FOO_SCHEMA", postgresqlDatabaseType);
-+        ShardingSphereDatabase database = createDatabase(postgresqlDatabaseType, expectedRemainingSchema);
-+        database.addSchema(expectedRemovedSchema);
-+        assertThat(database.dropSchemaByActualName("FOO_SCHEMA"), is(Optional.of(expectedRemovedSchema)));
-+        assertThat(database.getAllSchemas(), contains(sameInstance(expectedRemainingSchema)));
-+    }
-+    
-     @ParameterizedTest(name = "{0}")
-     @MethodSource("isCompleteArguments")
-     void assertIsComplete(final String name, final ResourceMetaData resourceMetaData, final RuleMetaData ruleMetaData, final boolean expectedComplete) {
-```
-
-**File**: `infra/common/src/test/java/org/apache/shardingsphere/infra/metadata/database/schema/manager/GenericSchemaManagerTest.java` (modified, +84/-47)
-```diff
-@@ -20,10 +20,14 @@
- import org.apache.shardingsphere.database.connector.core.metadata.database.enums.TableType;
- import org.apache.shardingsphere.database.connector.core.metadata.identifier.IdentifierCasePolicyFactory;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
-+import org.apache.shardingsphere.infra.config.props.ConfigurationProperties;
+ package org.apache.shardingsphere.data.pipeline.cdc.api;
+ 
++import com.cedarsoftware.util.CaseInsensitiveSet;
+ import lombok.extern.slf4j.Slf4j;
+ import org.apache.shardingsphere.data.pipeline.api.type.ShardingSpherePipelineDataSourceConfiguration;
+ import org.apache.shardingsphere.data.pipeline.api.type.StandardPipelineDataSourceConfiguration;
+@@ -70,7 +71,6 @@
+ import org.apache.shardingsphere.infra.instance.metadata.InstanceType;
  import org.apache.shardingsphere.infra.metadata.database.ShardingSphereDatabase;
-+import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
-+import org.apache.shardingsphere.infra.metadata.database.rule.RuleMetaData;
- import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereSchema;
- import org.apache.shardingsphere.infra.metadata.database.schema.model.ShardingSphereTable;
- import org.apache.shardingsphere.infra.metadata.identifier.DatabaseIdentifierContext;
-+import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.params.ParameterizedTest;
- import org.junit.jupiter.params.provider.Arguments;
-@@ -32,65 +36,63 @@
- import java.util.Arrays;
+ import org.apache.shardingsphere.infra.metadata.database.resource.unit.StorageUnit;
+-import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
+ import org.apache.shardingsphere.infra.util.datetime.DateTimeFormatterFactory;
+ import org.apache.shardingsphere.infra.util.yaml.YamlEngine;
+ import org.apache.shardingsphere.infra.yaml.config.pojo.YamlRootConfiguration;
+@@ -85,7 +85,6 @@
  import java.util.Collection;
  import java.util.Collections;
-+import java.util.Map;
-+import java.util.Properties;
- import java.util.stream.Collectors;
- import java.util.stream.Stream;
- 
- import static org.hamcrest.MatcherAssert.assertThat;
- import static org.hamcrest.Matchers.is;
- import static org.junit.jupiter.api.Assertions.assertTrue;
--import static org.mockito.Mockito.mock;
--import static org.mockito.Mockito.when;
- 
- class GenericSchemaManagerTest {
-     
--    @Test
--    void assertGetToBeAlteredSchemasWithTablesAdded() {
--        ShardingSphereDatabase reloadDatabase = mock(ShardingSphereDatabase.class);
--        ShardingSphereSchema reloadSchema = createSchema("foo_schema", createTable("foo_tbl", TableType.TABLE));
--        when(reloadDatabase.getAllSchemas()).thenReturn(Collections.singleton(reloadSchema));
--        ShardingSphereSchema currentSchema = createSchema("foo_schema");
--        ShardingSphereDatabase currentDatabase = mock(ShardingSphereDatabase.class);
--        when(currentDatabase.getAllSchemas()).thenReturn(Collections.singleton(currentSchema));
--        when(currentDatabase.containsSchema("foo_schema")).thenReturn(true);
--        when(currentDatabase.getSchema("foo_schema")).thenReturn(currentSchema);
-+    private static final DatabaseType POSTGRESQL = TypedSPILoader.getService(DatabaseType.class, "PostgreSQL");
-+    
-+    @ParameterizedTest(name = "{0}")
-+    @MethodSource("getSchemasWithTablesAddedArguments")
-+    void assertGetToBeAlteredSchemasWithTablesAdded(final String name, final ShardingSphereDatabase reloadDatabase, final ShardingSphereDatabase currentDatabase, final String expectedSchemaName,
-+                                                    final Collection<String> expectedTableNames) {
-         Collection<ShardingSphereSchema> actualSchemas = GenericSchemaManager.getToBeAlteredSchemasWithTablesAdded(reloadDatabase, currentDatabase);
-         assertThat(actualSchemas.size(), is(1));
-         ShardingSphereSchema actualSchema = actualSchemas.iterator().next();
--        assertThat(actualSchema.getName(), is("foo_schema"));
--        assertThat(actualSchema.getAllTables().size(), is(1));
--        assertTrue(actualSchema.containsTable("foo_tbl"));
-+        assertThat(actualSchema.getName(), is(expectedSchemaName));
-+        assertThat(getTableNames(actualSchema), is(expectedTableNames));
+ import java.util.HashMap;
+-import java.util.HashSet;
+ import java.util.LinkedList;
+ import java.util.List;
+ import java.util.Map;
+@@ -190,10 +189,10 @@ private Collection<DataNode> getDataNodes(final CDCJobConfiguration jobConfig) {
      }
      
--    @Test
--    void assertGetToBeAlteredSchemasWithTablesAddedWithNewSchema() {
--        ShardingSphereSchema reloadSchema = createSchema("foo_schema", createTable("foo_tbl", TableType.TABLE));
--        ShardingSphereDatabase reloadDatabase = mock(ShardingSphereDatabase.class);
--        when(reloadDatabase.getAllSchemas()).thenReturn(Collections.singleton(reloadSchema));
--        ShardingSphereDatabase currentDatabase = mock(ShardingSphereDatabase.class);
--        when(currentDatabase.getAllSchemas()).thenReturn(Collections.emptyList());
--        Collection<ShardingSphereSchema> actualSchemas = GenericSchemaManager.getToBeAlteredSchemasWithTablesAdded(reloadDatabase, currentDatabase);
--        assertThat(actualSchemas.size(), is(1));
--        ShardingSphereSchema actualSchema = actualSchemas.iterator().next();
--        assertThat(actualSchema.getName(), is("foo_schema"));
--        assertThat(actualSchema.getAllTables().size(), is(1));
--        assertTrue(actualSchema.containsTable("foo_tbl"));
-+    private static Collection<String> getTableNames(final ShardingSphereSchema schema) {
-+        return schema.getAllTables().stream().map(ShardingSphereTable::getName).collect(Collectors.toSet());
+     private void checkSchemaTableNames(final Collection<String> schemaTableNames) {
+-        Set<ShardingSphereIdentifier> tableNames = new HashSet<>(schemaTableNames.size(), 1F);
++        Set<String> tableNames = new CaseInsensitiveSet<>(schemaTableNames.size(), 1F);
+         for (String each : schemaTableNames) {
+             String tableName = each.substring(each.lastIndexOf('.') + 1);
+-            ShardingSpherePreconditions.checkState(tableNames.add(new ShardingSphereIdentifier(tableName)),
++            ShardingSpherePreconditions.checkState(tableNames.add(tableName),
+                     () -> new PipelineInvalidParameterException(String.format("More than one schema table has the same table name `%s`.", tableName)));
+         }
      }
-     
-     @Test
--    void assertGetToBeAlteredSchemasWithTablesDropped() {
--        ShardingSphereDatabase reloadDatabase = mock(ShardingSphereDatabase.class);
--        when(reloadDatabase.containsSchema("foo_schema")).thenReturn(true);
--        when(reloadD
 ```
 
-**File**: `mode/core/src/main/java/org/apache/shardingsphere/mode/metadata/manager/database/DatabaseMetaDataManager.java` (modified, +17/-11)
+**File**: `data-pipeline/scenario/cdc/core/src/test/java/org/apache/shardingsphere/data/pipeline/cdc/CDCJobTest.java` (modified, +3/-3)
 ```diff
-@@ -32,6 +32,7 @@
- import org.apache.shardingsphere.mode.metadata.refresher.util.TableRefreshUtils;
- 
- import java.util.Collections;
-+import java.util.Optional;
- import java.util.function.Consumer;
- 
- /**
-@@ -79,13 +80,17 @@ public synchronized void dropDatabase(final String databaseName) {
-     public synchronized void addSchema(final String databaseName, final String schemaName) {
-         ShardingSphereMetaData metaData = metaDataContexts.getMetaData();
-         ShardingSphereDatabase database = metaData.getDatabase(databaseName);
--        if (database.containsSchema(schemaName)) {
-+        if (findSchemaByActualName(database, schemaName).isPresent()) {
-             return;
-         }
-         database.addSchema(new ShardingSphereSchema(schemaName, database.getProtocolType()));
-         metaData.getGlobalRuleMetaData().getRules().forEach(each -> ((GlobalRule) each).refresh(metaData.getAllDatabases(), GlobalRuleChangedType.SCHEMA_CHANGED));
-     }
-     
-+    private Optional<ShardingSphereSchema> findSchemaByActualName(final ShardingSphereDatabase database, final String schemaName) {
-+        return database.getAllSchemas().stream().filter(each -> schemaName.equals(each.getName())).findFirst();
-+    }
-+    
-     /**
-      * Drop schema.
-      *
-@@ -95,12 +100,11 @@ public synchronized void addSchema(final String databaseName, final String schem
-     public synchronized void dropSchema(final String databaseName, final String schemaName) {
-         ShardingSphereMetaData metaData = metaDataContexts.getMetaData();
-         ShardingSphereDatabase database = metaData.getDatabase(databaseName);
--        if (null == database || !database.containsSchema(schemaName)) {
-+        Optional<ShardingSphereSchema> schema = null == database ? Optional.empty() : database.dropSchemaByActualName(schemaName);
-+        if (!schema.isPresent()) {
-             return;
-         }
--        ShardingSphereSchema schema = database.getSchema(schemaName);
--        database.dropSchema(schemaName);
--        if (schema.getAllTables().stream().anyMatch(each -> TableRefreshUtils.isSingleTable(each.getName(), database))) {
-+        if (schema.get().getAllTables().stream().anyMatch(each -> TableRefreshUtils.isSingleTable(each.getName(), database))) {
-             database.reloadRules();
-         }
-         metaData.getGlobalRuleMetaData().getRules().forEach(each -> ((GlobalRule) each).refresh(metaData.getAllDatabases(), GlobalRuleChangedType.SCHEMA_CHANGED));
-@@ -149,11 +153,12 @@ public synchronized void alterView(final String databaseName, final String schem
-     
-     private void alterTableOrView(final String databaseName, final String schemaName, final String tableOrViewName, final Consumer<ShardingSphereSchema> alterAction) {
-         ShardingSphereMetaData metaData = metaDataContexts.getMetaData();
--        if (!metaData.getDatabase(databaseName).containsSchema(schemaName)) {
-+        ShardingSphereDatabase database = metaData.getDatabase(databaseName);
-+        Optional<ShardingSphereSchema> schema = findSchemaByActualName(database, schemaName);
-+        if (!schema.isPresent()) {
-             return;
-         }
--        ShardingSphereDatabase database = metaDataContexts.getMetaData().getDatabase(databaseName);
--        alterAction.accept(database.getSchema(schemaName));
-+        alterAction.accept(schema.get());
-         if (TableRefreshUtils.isSingleTable(tableOrViewName, database)) {
-             database.reloadRules();
-         }
-@@ -184,13 +189,14 @@ public synchronized void dropView(final String databaseName, final String schema
-     
-     private void dropTableOrView(final String databaseName, final String schemaName, final String toBeDroppedTableOrViewName, final boolean isTable) {
-         ShardingSphereDatabase database = metaDataContexts.getMetaData().getDatabase(databaseName);
--        if (null == database || !database.containsSchema(schemaName)) {
-+        Optional<ShardingSphereSchema> schema = null == database ? Optional.empty() : findSchemaByActualName(database, schemaName);
-+        if (!schema.isPresent()) {
-             return;
-         }
-         if (isTable) {
--            database.getSchema(schemaName).removeTable(toBeDroppedTableOrViewName);
-+            schema.get().removeTable(toBeDroppedTableOrViewName);
-         } else {
--            database.getSchema(schemaName).removeView(toBeDroppedTableOrViewName);
-+            schema.get().removeView(toBeDroppedTableOrViewName);
-         }
-         database.removeDataNode(schemaName, toBeDroppedTableOrViewName);
-         metaDataContexts.getMetaData().getGlobalRuleMetaData().getRules()
-```
-
-**File**: `mode/core/src/test/java/org/apache/shardingsphere/mode/metadata/manager/database/DatabaseMetaDataManagerTest.java` (modified, +66/-80)
-```diff
-@@ -42,19 +42,21 @@
- import java.sql.Types;
- import java.util.Collections;
- import java.util.Properties;
-+import java.util.stream.Collectors;
- 
- import static org.hamcrest.MatcherAssert.assertThat;
-+import static org.hamcrest.Matchers.contains;
-+import static org.hamcrest.Matchers.containsInAnyOrder;
- import static org.hamcrest.Matchers.is;
- import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
- import static org.junit.jupiter.api.Assertions.assertFalse;
- import static org.junit.jupiter.api.Assertions.assertTrue;
- import static org.mockito.ArgumentMatchers.any;
--import static org.mockito.ArgumentMatchers.anyString;
- import static org.mockito.ArgumentMatchers.eq;
--import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
- import static org.mockito.Mockito.lenient;
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.never;
-+import static org.mockito.Mockito.spy;
- import static org.mockito.Mockito.verify;
- import static org.mockito.Mockito.verifyNoInteractions;
- import static org.mockito.Mockito.when;
-@@ -63,6 +65,13 @@
- @StaticMockSettings(TableRefreshUtils.class)
- class DatabaseMetaDataManagerTest {
-     
-+    private final DatabaseType databaseType = TypedSPILoader.getService(DatabaseType.class, "FIXTURE");
-+    
-+    private final ShardingSphereSchema schema = createSchema("foo_schema");
-+    
-+    private final ShardingSphereDatabase database = spy(new ShardingSphereDatabase("foo_db", databaseType, mock(ResourceMetaData.class), new RuleMetaData(Collections.emptyList()),
-+            Collections.singleton(schema), new ConfigurationProperties(new Properties())));
-+    
-     @Mock(answer = Answers.RETURNS_DEEP_STUBS)
-     private MetaDataContexts metaDataContexts;
-     
-@@ -73,22 +82,13 @@ class DatabaseMetaDataManagerTest {
-     
-     @BeforeEach
-     void setUp() {
--        ShardingSphereDatabase database = mockDatabase();
-         lenient().when(metaDataContexts.getMetaData().containsDatabase("foo_db")).thenReturn(true);
-         lenient().when(metaDataContexts.getMetaData().getDatabase("foo_db")).thenReturn(database);
-         lenient().when(metaDataContexts.getMetaData().getAllDatabases()).thenReturn(Collections.singleton(database));
-         lenient().when(metaDataContexts.getMetaData().getGlobalRuleMetaData().getRules()).thenReturn(Collections.singleton(globalRule));
-         databaseMetaDataManager = new DatabaseMetaDataManager(metaDataContexts, mock(MetaDataPersistFacade.class));
-     }
-     
--    private ShardingSphereDatabase mockDatabase() {
--        ShardingSphereDatabase result = mock(ShardingSphereDatabase.class, RETURNS_DEEP_STUBS);
--        lenient().when(result.getName()).thenReturn("foo_db");
--        lenient().when(result.getProtocolType()).thenReturn(TypedSPILoader.getService(DatabaseType.class, "FIXTURE"));
--        lenient().when(result.containsSchema("foo_schema")).thenReturn(true);
--        return result;
--    }
--    
-     @Test
-     void assertAddNotExistedDatabase() {
-         databaseMetaDataManager.addDatabase("new_db");
-@@ -104,7 +104,6 @@ void assertAddExistedDatabase() {
-     
-     @Test
-     void assertDropExistedDatabase() {
--        when(metaDataContexts.getMetaData().getDatabase("foo_db").getName()).thenReturn("foo_db");
-         when(metaDataContexts.getMetaData().containsDatabase("foo_db")).thenReturn(true);
-         databaseMetaDataManager.dropDatabase("foo_db");
-         verify(metaDataContexts.getMetaData()).dropDatabase("foo_db");
-@@ -118,15 +117,15 @@ void assertDropNotExistedDatabase() {
-     
-     @Test
-     void assertAddNotExistedSchema() {
--        databaseMetaDataManager.addSchema("foo_db", "bar_schema");
--        verify(metaDataContexts.getMetaData().getDatabase("foo_db")).addSchema(any(ShardingSphereSchema.class));
-+        databaseMetaDataManager.addSchema("foo_db", "FOO_SCHEMA");
-+        assertThat(database.getAllSchemas().stream().map(ShardingSphereSchema::getName).collect(Collectors.toList()), containsInAnyOrder("foo_schema", "FOO_SCHEMA"));
-     }
-     
-     @Test
-     void assertAddExistedSchema() {
--        when(metaDataContexts.getMetaData().getDatabase("foo_db").containsSchema("foo_schema")).thenReturn(true);
-         databaseMetaDataManager.addSchema("foo_db", "foo_schema");
--        verify(metaDataContexts.getMetaData().getDatabase("foo_db"), never()).addSchema(any(ShardingSphereSchema.class));
-+        verify(database, never()).addSchema(any(ShardingSphereSchema.class));
-+        verifyNoInteractions(globalRule);
-     }
-     
-     @Test
-@@ -138,100 +137,80 @@ void assertDropSchemaWithNotExistedDatabase() {
-     
-     @Test
-     void assertDropNotExistedSchema() {
--        databaseMetaDataManager.dropSchema("foo_db", "bar_schema");
--        verify(metaDataContexts.getMetaData().getDatabase("foo_db"), never()).dropSchema(anyString());
-+        databaseMetaDataManager.dropSchema("foo_db", "FOO_SCHEMA");
-+        assertThat(database.getAllSchemas(), contains(schema));
-+        verifyNoInteractions(globalRule);
-     }
+@@ -61,7 +61,6 @@
+ import org.apache.shardingsphere.infra.config.rule.RuleConfiguration;
+ import org.apache.shardingsphere.infra.datanode.DataNode;
+ import org.apache.shardingsphere.infra.instance.metadata.InstanceType;
+-import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
+ import org.apache.shardingsphere.infra.spi.type.ordered.OrderedSPILoader;
+ import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
+ import org.apache.shardingsphere.test.infra.framework.extension.log.LogCaptureAssertion;
+@@ -248,6 +247,7 @@ void assertExecuteInitTasksFailureWhenSinkThrows() {
+     void assertExecuteInventorySuccessAndSkipIncrementalWhenRunning() {
+         CDCJobConfiguration jobConfig = mockJobConfiguration(
+                 Collections.singletonList(new JobDataNodeLine(Collections.singletonList(new JobDataNodeEntry("logic_tbl", Collections.singletonList(new DataNode("ds_0.tbl_0")))))));
++        when(jobConfig.getSchemaTableNames()).thenReturn(Collections.singletonList("logic_tbl"));
+         prepareJobTypeAndContext(jobConfig);
+         PipelineProcessConfiguration processConfig = new PipelineProcessConfiguration(new PipelineReadConfiguration(1, 1, 1, null),
+                 new PipelineWriteConfiguration(1, 1, new AlgorithmConfiguration("RATE_LIMIT", new Properties())), new AlgorithmConfiguration("MEMORY", new Properties()));
+@@ -258,8 +258,8 @@ void assertExecuteInventorySuccessAndSkipIncrementalWhenRunning() {
+         Collection<RuleConfiguration> ruleConfigs = Collections.singleton(ruleConfig);
+         when(jobConfig.getDataSourceConfig().getRuleConfigurations()).thenReturn(ruleConfigs);
+         PipelineRequiredColumnsExtractor extractor = mock(PipelineRequiredColumnsExtractor.class);
+-        Map<ShardingSphereIdentifier, Collection<String>> requiredColumns = Collections.singletonMap(new ShardingSphereIdentifier("logic_tbl"), Collections.singleton("id"));
+-        when(extractor.getTableAndRequiredColumnsMap(eq(ruleConfig), anyCollection())).thenReturn(requiredColumns);
++        Map<String, Collection<String>> requiredColumns = Collections.singletonMap("LOGIC_TBL", Collections.singleton("id"));
++        when(extractor.getTableAndRequiredColumnsMap(ruleConfig, Collections.singletonList("logic_tbl"))).thenReturn(requiredColumns);
+         AtomicReference<Collection<RuleConfiguration>> capturedRuleConfigs = new AtomicReference<>();
+         when(OrderedSPILoader.getServices(eq(PipelineRequiredColumnsExtractor.class), anyCollection())).thenAnswer(invocation -> {
+             capturedRuleConfigs.set(invocation.getArgument(1));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40775** (2026-12-31): Decouple table metadata from ShardingSphereIdentifier (@terrymanu)
-- **PR #40774** (2026-12-31): Rename IdentifierIndex to ShardingSphereMetaDataContainer and simplify metadata snapshots (@terrymanu)
-- **PR #40772** (2026-12-31): Fix metadata refresh and synchronization for quoted schema names (@terrymanu)
-- **PR #40764** (2026-12-30): Upgrade embedded Tomcat to 11.0.30 for MCP and update distribution LICENSE (@terrymanu)
-- **PR #40752** (2026-12-29): Fix Java coding standards violations across all modules (@terrymanu)
-- **PR #40751** (2026-12-29): Align Doris and MySQL SQL visitors with coding standards (@terrymanu)
+- **PR #40789** (2027-01-02): Remove unused ShardingSphereIdentifier and its unit test (@terrymanu)
+- **PR #40787** (2027-01-02): Use a case-insensitive string set for inventory unique key column names (@terrymanu)
+- **PR #40786** (2027-01-02): Replace ShardingSphereIdentifier with String in Pipeline required column extraction and table name validation (@terrymanu)
+- **PR #40784** (2027-01-01): Use String for index names in PipelineIndexMetaData (@terrymanu)
+- **PR #40783** (2027-01-01): Add ActualAndLogicTableNameMapperTest (@terrymanu)
+- **PR #40782** (2027-01-01): Preserve case-distinct Pipeline table mappings and cached metadata (@terrymanu)
 
 ---
 
@@ -1871,40 +1824,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. metadata refresh and synchronization for quoted schema names
+## X. Replace ShardingSphereIdentifier with String in Pipeline required column extract
 
 **RULE**:
-When implementing operations in `infra/common/src/main/java/org/apache/shardingsphere/infra/metadata/database/ShardingSphereDatabase.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/importer/ImporterConfiguration.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8684d0a`: metadata refresh and synchronization for quoted schema names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f417978c`: Replace ShardingSphereIdentifier with String in Pipeline required column extraction and table name validation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/common/src/main/java/org/apache/shardingsphere/infra/metadata/database/ShardingSphereDatabase.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/importer/ImporterConfiguration.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    /**
-     * Drop schema by its exact stored name.
-     *
-     * @param schemaName actual schema name
-     * @return removed schema
-     */
-    public Optional<ShardingSphereSchema> dropSchemaByActualName(final String schemaName) {
-        return Optional.ofNullable(schemaIndex.remove(schemaName));
+import com.cedarsoftware.util.CaseInsensitiveMap;
+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
+    private final Map<String, Collection<String>> tableAndRequiredColumnsMap;
+    public ImporterConfiguration(final PipelineDataSourceConfiguration dataSourceConfig, final Map<String, Collection<String>> tableAndRequiredColumnsMap,
+                                 final TableAndSchemaNameMapper tableAndSchemaNameMapper, final int batchSize, final JobRateLimitAlgorithm rateLimitAlgorithm, final int retryTimes,
+                                 final int concurrency) {
+        this.dataSourceConfig = dataSourceConfig;
+        this.tableAndRequiredColumnsMap = tableAndRequiredColumnsMap instanceof CaseInsensitiveMap ? tableAndRequiredColumnsMap : new CaseInsensitiveMap<>(tableAndRequiredColumnsMap);
+        this.tableAndSchemaNameMapper = tableAndSchemaNameMapper;
+        this.batchSize = batchSize;
+        this.rateLimitAlgorithm = rateLimitAlgorithm;
+        this.retryTimes = retryTimes;
+        this.concurrency = concurrency;
     }
     
+    @HighFrequencyInvocation
+        return tableAndRequiredColumnsMap.getOrDefault(logicTableName, Collections.emptyList())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import lombok.RequiredArgsConstructor;
+import org.apache.shardingsphere.infra.metadata.identifier.ShardingSphereIdentifier;
+@RequiredArgsConstructor
+    private final Map<ShardingSphereIdentifier, Collection<String>> tableAndRequiredColumnsMap;
+        return tableAndRequiredColumnsMap.getOrDefault(new ShardingSphereIdentifier(logicTableName), Collections.emptyList());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8684d0a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f417978c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -23624,3 +23624,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2027-01-02T10:36:43.961Z |
 | `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `54d2bbd8` | Multi-dimensional audit evidence | 2027-01-02T10:36:46.865Z |
 | `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `2d870f5c` | Multi-dimensional audit evidence | 2027-01-02T10:36:52.076Z |
+| `learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf` | `https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2027-01-02T10:55:32.855Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `5bd41444` | Multi-dimensional audit evidence | 2027-01-02T10:55:50.411Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `697e4389` | Multi-dimensional audit evidence | 2027-01-02T10:55:51.529Z |
+| `learn-dom-h-86657e1a` | `project://apache-shardingsphere` | `5bd41444` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-shardingsphere-learnings.md` | 2027-01-02T10:56:24.555Z |

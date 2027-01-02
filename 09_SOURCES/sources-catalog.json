@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "de84cd17",
+    "sourceVersion": "697e4389",
     "license": "Apache-2.0",
-    "contentHash": "dfec1ad290192cd2bed94a0dbea5b19055cd69fc6e541c7186224cdda3efe40b",
-    "lastHarvestedAt": "2027-01-02T09:24:51.098Z",
+    "contentHash": "530d602c107b24540d5c7cb89525249407e5da2270567b052fa7e382a2bb04ae",
+    "lastHarvestedAt": "2027-01-02T10:55:51.529Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "94581ae8",
+    "sourceVersion": "5bd41444",
     "license": "Apache-2.0",
-    "contentHash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
-    "lastHarvestedAt": "2026-12-31T23:30:30.941Z",
+    "contentHash": "ccd2c526632fc69ba590cba6782eb206278e8ef79620e9872c938817bc75d9f1",
+    "lastHarvestedAt": "2027-01-02T10:55:50.411Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -15155,8 +15155,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
     "sourceVersion": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
     "license": "Open-Source",
-    "contentHash": "57eb78ebd93a5affd9801649c9448c4101849b5fb6f1b5ba0f4f9826eaa129ef",
-    "lastHarvestedAt": "2026-12-19T17:11:50.562Z",
+    "contentHash": "f30b47d2446e2bd6175af3d9296405417ac9bd03b1432200f73f0bb96f44bb7f",
+    "lastHarvestedAt": "2027-01-02T10:55:32.855Z",
     "learningId": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf"
   },
   "hf-generalreasoning-relic-y2k-20b-chat": {

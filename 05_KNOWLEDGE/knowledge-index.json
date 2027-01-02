@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T10:37:18.203Z",
+  "last_updated": "2027-01-02T10:56:30.048Z",
   "total_verified_learnings": 9476,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44226,
+  "total_items": 44230,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240849,8 +240849,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "de84cd17",
-      "content_hash": "dfec1ad290192cd2bed94a0dbea5b19055cd69fc6e541c7186224cdda3efe40b",
+      "source_version": "697e4389",
+      "content_hash": "530d602c107b24540d5c7cb89525249407e5da2270567b052fa7e382a2bb04ae",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242298,6 +242298,11 @@
           "number": 17093,
           "title": "Add ARC dataset for puzzle e50d258f",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17105,
+          "title": "Add ARC dataset for puzzle 1bfc4729",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242305,7 +242310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-02T09:24:50.556Z",
+      "verified_at": "2027-01-02T10:55:50.879Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242359,10 +242364,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "de84cd17",
-      "content_hash": "010a0cfa7e31150611dc803f1213e4d8db595a8b49442c7dad892f4dc4147548",
+      "source_version": "697e4389",
+      "content_hash": "cf8ad474eb8a99c2ecea22c837ee05c482fbfc0152c4f3e82486cf26399a97ec",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T09:24:53.169Z"
+      "persisted_at": "2027-01-02T10:55:53.273Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244143,9 +244148,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "c872939ef20cd1d807dd75a4390a211acb4d08d45417909cda4c1c59cacfa94d",
+      "content_hash": "4213551ef32b95337dc88533f65f95406b98e1130ae4d29ca31965ff9ee1ccab",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T07:27:26.850Z"
+      "persisted_at": "2027-01-02T10:56:30.048Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -244740,10 +244745,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "de84cd17",
-      "content_hash": "ce6edeb75d0a4de338e872a5d1d1deebb82d028c8a392c2adf5b3279564d4202",
+      "source_version": "697e4389",
+      "content_hash": "dbd8cdcae608d8423c5d909f81ecc61206819ec129d9113305003d5249bf53dd",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T09:24:52.214Z"
+      "persisted_at": "2027-01-02T10:55:52.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -244765,9 +244770,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "35718f717f57a43b15ac57863f183a610b4139b0978f1010443d2d6322bd404c",
+      "content_hash": "087aa02222f8877e936b4ada1f14801db917de79e18439f0f19284700f87f070",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T07:27:26.175Z"
+      "persisted_at": "2027-01-02T10:56:29.208Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -276264,8 +276269,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "94581ae8",
-      "content_hash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
+      "source_version": "5bd41444",
+      "content_hash": "ccd2c526632fc69ba590cba6782eb206278e8ef79620e9872c938817bc75d9f1",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -276443,6 +276448,11 @@
           "number": 16853,
           "title": "metadata refresh and synchronization for quoted schema names",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17104,
+          "title": "Replace ShardingSphereIdentifier with String in Pipeline required column extract",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276450,7 +276460,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T23:30:30.306Z",
+      "verified_at": "2027-01-02T10:55:49.860Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276589,9 +276599,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-shardingsphere-learnings",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8eb242134a37de1b4204bb78f1db72575e8351d70b302b16de6b00f42e97bde",
+      "content_hash": "002e7aea15128bfa45fa4cbe15d0b36aa0e796bcc9a49952dadfa335b994ea9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T23:30:41.044Z"
+      "persisted_at": "2027-01-02T10:56:26.209Z"
     },
     "learn-huggingface-liconstudio-minimax-h3-vbvr": {
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
@@ -298930,10 +298940,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-shardingsphere-technical-construction-intelligence-apache-shardingsphere-.md",
       "title": "Technical Construction Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "94581ae8",
-      "content_hash": "a81e12b1fd6d0160884c54693ffa8b76b5383e1e9dd1ef64f3de2338f6546fab",
+      "source_version": "5bd41444",
+      "content_hash": "d8bb7b18ca51f4ca5a82e927f0ab4f81be39e136a1b111994f8300297ce85769",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T23:30:31.996Z"
+      "persisted_at": "2027-01-02T10:55:51.354Z"
     },
     "rule-8907": {
       "learning_id": "rule-8907",
@@ -316160,9 +316170,9 @@
       "title": "Technical Construction Intelligence: apache-shardingsphere-learnings Core Invariants",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d54b26082a1fa95c314ac0adacb66bf566bdc3b74f0fc2b836762eb21d0140c",
+      "content_hash": "34b9a1840c429a511145e0128ea02d971b3be917c654a1e0a6396f68bd8bbef7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-31T23:30:40.578Z"
+      "persisted_at": "2027-01-02T10:56:25.755Z"
     },
     "rule-9152": {
       "learning_id": "rule-9152",
@@ -380107,10 +380117,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "de84cd17",
-      "content_hash": "93bf7e15ce688bf0102605b1b6a88350313865bdbc8b3ce918f54cd8062a68ce",
+      "source_version": "697e4389",
+      "content_hash": "4b62134ccd96a8100cf058d36ea9569bb5e15986506d7e54207bde84689a89b6",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T09:24:52.774Z"
+      "persisted_at": "2027-01-02T10:55:52.878Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -548841,7 +548851,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
       "source_version": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
-      "content_hash": "57eb78ebd93a5affd9801649c9448c4101849b5fb6f1b5ba0f4f9826eaa129ef",
+      "content_hash": "f30b47d2446e2bd6175af3d9296405417ac9bd03b1432200f73f0bb96f44bb7f",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings.md",
       "promoted_rules": [],
@@ -548850,7 +548860,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T17:11:50.198Z",
+      "verified_at": "2027-01-02T10:55:32.315Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -548867,9 +548877,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF Core Invariants",
       "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
       "source_version": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
-      "content_hash": "29462fd280ac90949d6eb03e7bc3643223daa5476a69cbb397a88e8de94594b4",
+      "content_hash": "08506064b2cc1c69d3ed921d1c9017bf9fefb1c288a5670f5336cd4387fb7a30",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T17:11:50.913Z"
+      "persisted_at": "2027-01-02T10:55:33.243Z"
     },
     "rule-15012": {
       "learning_id": "rule-15012",
@@ -548957,9 +548967,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "aabb7d7e8391e229b5b59be56cd1e12294eb850f6618b68e952ae06a53633757",
+      "content_hash": "c92561a0d949582c8fff2daaf383ffe12f2df5786d3c558933ef54dac53223c5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T17:12:39.270Z"
+      "persisted_at": "2027-01-02T10:55:56.879Z"
     },
     "candidate_directive-playback-keep-cdn-dns-failures-from-blocking-recovery": {
       "item_id": "candidate_directive-playback-keep-cdn-dns-failures-from-blocking-recovery",
@@ -551049,9 +551059,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec68de695c39a9b2b6f86cdac8417de1be0dfd03a76bf6bf4865b0346e5b3a0c",
+      "content_hash": "027e293943a99171b4e49cf2b35aadfe650eed9bf970f7e29a1ce2b970fc6201",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T07:27:26.526Z"
+      "persisted_at": "2027-01-02T10:56:29.661Z"
     },
     "learn-github-zseven-w-op-studio": {
       "learning_id": "learn-github-zseven-w-op-studio",
@@ -624883,6 +624893,58 @@
       "content_hash": "8565298ec1d42499e2e2aed6801150daa3c32c3d1a2cabf3a0a016901412c114",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T10:37:06.416Z"
+    },
+    "rule-17104": {
+      "learning_id": "rule-17104",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17104,
+      "title": "Replace ShardingSphereIdentifier with String in Pipeline required column extract",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "5bd41444",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T10:55:49.860Z"
+    },
+    "rule-17105": {
+      "learning_id": "rule-17105",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17105,
+      "title": "Add ARC dataset for puzzle 1bfc4729",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "697e4389",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T10:55:50.879Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-1bfc4729": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-1bfc4729",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3SJ2-add-arc-dataset-for-puzzle-1bfc4729.md",
+      "title": "Add ARC dataset for puzzle 1bfc4729",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0aa1cadb3467ac2c20f65f001ce2539d6d0cc2baf849d0811c94984e33e02303",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T10:56:28.718Z"
+    },
+    "candidate_directive-replace-shardingsphereidentifier-with-string-in-pipeline-required-column-extract": {
+      "item_id": "candidate_directive-replace-shardingsphereidentifier-with-string-in-pipeline-required-column-extract",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3PVD-replace-shardingsphereidentifier-with-string-in-pipeline-required-column-extract.md",
+      "title": "Replace ShardingSphereIdentifier with String in Pipeline required column extract",
+      "repository": "apache-shardingsphere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9dc2e2ae9ad718517c897f95f7168f09772b1cf7cefdb4a29cf3fe252c77bc65",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T10:56:25.274Z"
     }
   },
   "ai-builder-brain": {

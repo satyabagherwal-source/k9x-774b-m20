@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T10:36:57.115Z",
-    "lastVerified": "2027-01-02T10:36:57.115Z",
+    "lastChecked": "2027-01-02T10:55:56.158Z",
+    "lastVerified": "2027-01-02T10:55:56.158Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -343,12 +343,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T09:24:48.607Z",
-    "lastVerified": "2027-01-02T09:24:48.607Z",
+    "lastChecked": "2027-01-02T10:55:49.505Z",
+    "lastVerified": "2027-01-02T10:55:49.505Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "dfec1ad290192cd2bed94a0dbea5b19055cd69fc6e541c7186224cdda3efe40b",
+    "contentHash": "530d602c107b24540d5c7cb89525249407e5da2270567b052fa7e382a2bb04ae",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1602,9 +1602,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2027-01-01T02:55:51.922Z",
+    "lastChecked": "2027-01-02T10:55:36.712Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2027-01-01T02:55:51.922Z"
+    "lastVerified": "2027-01-02T10:55:36.712Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -2212,12 +2212,12 @@
     "revisionIdentifier": "394db87f"
   },
   "mitmproxy-mitmproxy": {
-    "name": "mitmproxy/mitmproxy",
+    "name": "mitmproxy",
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2027-01-02T02:15:51.234Z",
-    "lastVerified": "2027-01-02T02:15:51.234Z",
+    "lastChecked": "2027-01-02T10:55:39.267Z",
+    "lastVerified": "2027-01-02T10:55:39.267Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -2226,7 +2226,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6bcc80a8"
   },
   "databendlabs-databend": {
     "name": "databendlabs/databend",
@@ -5409,9 +5410,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-31T11:02:11.475Z",
+    "lastChecked": "2027-01-02T10:55:29.071Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-31T11:02:11.475Z"
+    "lastVerified": "2027-01-02T10:55:29.071Z"
   },
   "hf-aleph-alpha-kolibri-1": {
     "name": "Aleph-Alpha/Bienenelfe-1",
@@ -5504,12 +5505,12 @@
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-31T23:30:28.738Z",
-    "lastVerified": "2026-12-31T23:30:28.738Z",
+    "lastChecked": "2027-01-02T10:55:48.571Z",
+    "lastVerified": "2027-01-02T10:55:48.571Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "17ed8f6d8c380662888609389c4c283425a9694a9beb144c0ddf8adfbf2a9709",
+    "contentHash": "ccd2c526632fc69ba590cba6782eb206278e8ef79620e9872c938817bc75d9f1",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -11015,9 +11016,9 @@
   "mazzzystar-queryable": {
     "name": "Queryable",
     "officialUrl": "https://github.com/mazzzystar/Queryable",
-    "lastChecked": "2026-12-29T09:38:19.490Z",
+    "lastChecked": "2027-01-02T10:55:34.433Z",
     "revisionIdentifier": "19825faa",
-    "lastVerified": "2026-12-29T09:38:19.490Z"
+    "lastVerified": "2027-01-02T10:55:34.433Z"
   },
   "rehypejs-rehype": {
     "name": "rehypejs/rehype",
@@ -17598,6 +17599,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nemotron-labs-cascade-3-30b-a3b",
     "contentHash": "56749dd888955d8fcee7ab86fbd7234e85ad95074349816606737b9e7e918615",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-nemochonk-nano-95b-a7b-preview-gguf": {
+    "name": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T10:55:31.739Z",
+    "lastVerified": "2027-01-02T10:55:31.739Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+    "contentHash": "f30b47d2446e2bd6175af3d9296405417ac9bd03b1432200f73f0bb96f44bb7f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

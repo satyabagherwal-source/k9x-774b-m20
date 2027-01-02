@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T10:36:52.086Z",
-  "total_cycles_completed": 22106,
-  "total_learnings_persisted": 22106,
-  "total_rules_promoted": 18482,
+  "last_updated": "2027-01-02T10:55:51.536Z",
+  "total_cycles_completed": 22109,
+  "total_learnings_persisted": 22109,
+  "total_rules_promoted": 18484,
   "history": [
-    {
-      "timestamp": "2027-01-01T13:45:25.169Z",
-      "repository": "argoproj/argo-events",
-      "learningId": "learn-github-argoproj-argo-events",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T14:04:37.869Z",
-      "repository": "Agnes-AI/Agnes-3.1-Pro",
-      "learningId": "learn-huggingface-agnes-ai-agnes-3-1-pro",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T14:04:38.472Z",
-      "repository": "google/cellgemma-e4b",
-      "learningId": "learn-huggingface-google-cellgemma-e4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T14:04:45.451Z",
       "repository": "igorescodro/alkaa",
@@ -1402,6 +1381,27 @@
       "timestamp": "2027-01-02T10:36:52.086Z",
       "repository": "Louis-CFM/coucou",
       "learningId": "learn-github-louis-cfm-coucou",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T10:55:32.861Z",
+      "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "learningId": "learn-huggingface-unsloth-nemochonk-nano-95b-a7b-preview-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T10:55:50.418Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T10:55:51.536Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
