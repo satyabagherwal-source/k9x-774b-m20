@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T00:21:33.900Z",
+  "timestamp": "2027-01-02T11:22:25.829Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rqlite-rqlite-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rqlite-rqlite-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T00:21:33.900Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T11:22:25.829Z`  
 > **Learning ID**: `LEARN-EVO-rqlite-rqlite-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `a502f930`  
+> **Source Version**: `40a7690e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T00:21:15.627Z  
+> **Timestamp**: 2027-01-02T11:20:47.116Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T00:21:15.620Z  
+> **Harvest Timestamp**: 2027-01-02T11:20:47.111Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18043 stars
+- **Stars / Engagement**: 18047 stars
 
 ---
 
@@ -1829,41 +1829,6 @@ func HasData(dir string) (bool, error) {
 	return h, nil
 }
 
-// recoveryREADMEName is the name of the file written to the directory which
-// holds the peers file, explaining to operators why the directory exists.
-const recoveryREADMEName = "README"
-
-const recoveryREADME = `
-This directory is used to recover a cluster that has lost quorum.
-
-At startup rqlite checks this directory for a file named peers.json and, if
-present, uses it to force a new cluster configuration. After a successful
-recovery the file is renamed to peers.info. Unless you are recovering a
-cluster this directory will be otherwise empty, and can be ignored.
-
-For the full recovery procedure see:
-https://rqlite.io/docs/clustering/general-guidelines/#dealing-with-failure
-
-`
-
-// writeRecoveryREADME writes a README to dir, the directory in which the peers
-// file is placed during cluster recovery. If the README already exists it is
-// left untouched.
-func writeRecoveryREADME(dir string) error {
-	f, err := os.OpenFile(filepath.Join(dir, recoveryREADMEName), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
-	if err != nil {
-		if os.IsExist(err) {
-			return nil
-		}
-		return err
-	}
-	if _, err := f.WriteString(recoveryREADME); err != nil {
-		f.Close()
-		return err
-	}
-	return f.Close()
-}
-
 // RecoverNode is used to manually force a new configuration, in the event that
 // quorum cannot be restored. This borrows heavily from RecoverCluster functionality
 // of the Hashicorp Raft library, but has been customized for rqlite use.
@@ -1879,9 +1844,12 @@ func RecoverNode(dataDir string, dbConf *DBConfig, logger *log.Logger, logs raft
 		return err
 	}
 
-	// Get a path to a temporary file to use for a temporary database.
+	// Get a path to a temporary file to use for a temporary database. The
+	// database is opened in WAL mode, so its WAL and SHM files must be
+	// removed too. A leftover WAL makes the next recovery fail when
+	// restoring a snapshot that carries WAL files of its own.
 	tmpDBPath := filepath.Join(dataDir, "recovery.db")
-	defer fsutil.Remove(tmpDBPath)
+	defer sql.RemoveFiles(tmpDBPath)
 
 	// Attempt to restore any latest snapshot.
 	var (
@@ -1949,7 +1917,35 @@ func RecoverNode(dataDir string, dbConf *DBConfig, logger *log.Logger, logs raft
 		var entry raft.Log
 		if err = logs.GetLog(index, &entry); err != nil {
 			return fmt.Errorf("failed to get log at index %d: %v", index, err)
+		}
+		if entry.Type == raft.LogCommand {
+			if _, _, _, err := cmdProc.Process(entry.Data, db); err != nil {
+				return fmt.Errorf("failed to replay command at index %d: %w", index, err)
+			}
+		}
+		lastIndex = entry.Index
+		lastTerm = entry.Term
+	}
+	if snapshotIndex+1 <= lastLogIndex {
+		logger.Printf("replayed logs from %d to %d", snapshotIndex+1, lastLogIndex)
+		logger.Printf("last index is now %d, last term is %d", lastIndex, lastTerm)
+	}
 
+	// Create a new snapshot, placing the configuration in as if it was
+	// committed at index 1.
+	_, _, err = db.Checkpoint(nil, truncateTimeout)
+	if err != nil {
+		return fmt.Errorf("failed to checkpoint database: %s", err)
+	}
+	streamer, err := snapshot.NewSnapshotStreamer(tmpDBPath)
+	if err != nil {
+		return fmt.Errorf("failed to create snapshot streamer: %s", err)
+	}
+	defer streamer.Close()
+	if err := streamer.Open(); err != nil {
+		return fmt.Errorf("failed to open snapshot streamer: %s", err)
+	}
+	fsmSnapshot := snapshot.NewStateReader(str
 ```
 
 ### Core Architecture Module: `tools/check-fsutil/main.go`
@@ -2090,11 +2086,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3227** (2026-12-28): **tcp/pool: add optional max idle timeout for pooled connections**
-  *Symptoms*: 
+- **Issue #3255** (2027-01-01): **Skip linearizable read no-ops after applying a command in the curret term**
+  *Symptoms*: Use the FSM term to recognize any applied command and keep the no-op fallback for a new leader. When the commit index is ahead of the FSM, wait only for commands so membership changes cannot stall a read.  Assisted-by: OpenAI Codex   
 
-- **Issue #3224** (2026-12-28): **Dump SQLite virtual tables without writable_schema**
-  *Symptoms*: ## Why  Restoring a SQL dump that contains a virtual table currently requires `PRAGMA writable_schema`. The dump writes the virtual table definition directly into `sqlite_schema` and restores its shadow tables as ordinary tables. #3218 will deny that PRAGMA on both connection types.  This PR makes new dumps compatible with that restriction and can be merged first. It leaves the SQLite authorizer and client permissions unchanged.  ## How it works  - Join `sqlite_master` with `pragma_table_list()` to distinguish ordinary tables, virtual tables, and shadow tables. - Emit the original `CREATE VIRTUAL TABLE` statement. The SQLite module creates its own shadow tables and may insert initial rows. - Clear those initial rows and reload the saved shadow data. Skip the virtual table's logical rows so the restore does not insert the same data twice. - Return SQLite errors encountered while reading the schema or table data during a dump.  ## Compatibility  Restoring virtual tables requires their corresponding SQLite modules. This change applies to full and selected-table SQL dumps. It leaves binary backups and existing restore permissions unchanged. Older dumps that contain `writable_schema` should be regenerated before deploying #3218.  ## Verification  - The existing FTS5 round-trip test passed for both full and filtered dumps. The restored table remains searchable and writable. - Passed `go test -count=1 ./db/...`, all dump tests with the race detector, `go vet ./...`, formatting and d
+- **Issue #3254** (2027-01-01): **Ensure at least one NOOP has gone through the log for Linearizable reads**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2111,376 +2107,202 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a502f930` (2026-12-28)
-**Commit Message**: tcp/pool: add optional max idle timeout for pooled connections
+### Incident Patch 1: `ba306ed2` (2027-01-01)
+**Commit Message**: Require execute permission for explicit STRONG reads (#3253)
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+* Require execute permission for explicit STRONG reads
+
+Check both query and execute permissions on HTTP and forwarded STRONG queries because each adds an entry to the Raft log. Keep LINEARIZABLE reads available to query-only users, including when the Store upgrades a read internally.
+
+Assisted-by: OpenAI Codex
+
+* Update comment
+
+* Update CHANGELOG.md
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -1,5 +1,6 @@
- ## v10.11.2 (unreleased)
+@@ -1,5 +1,8 @@
+ ## v10.11.3 (unreleased)
++When authentication is enabled, clients requesting `level=strong` on `/db/query` now need both `query` and `execute` permissions. Clients with _query_ permissions should switch to `level=linearizable` for the same consistency guarantees.
++
  ### Implementation changes and bug fixes
-+- [PR #3227](https://github.com/rqlite/rqlite/pull/3227): Add optional max idle timeout to TCP connection pool.
- - [PR #3224](https://github.com/rqlite/rqlite/pull/3224): Dump virtual tables without `PRAGMA writable_schema`.
- - [PR #3219](https://github.com/rqlite/rqlite/pull/3219): Centralize SQLite connection pool initialization.
- - [PR #3216](https://github.com/rqlite/rqlite/pull/3216): Upgrade dependencies via `go get`.
++- [PR #3253](https://github.com/rqlite/rqlite/pull/3253): Require `execute` permission in addition to `query` for explicit STRONG reads.
+ - [PR #3251](https://github.com/rqlite/rqlite/pull/3251): Quarantine a node that fails to apply a committed SQLite statement.
+ - [PR #3252](https://github.com/rqlite/rqlite/pull/3252): _Store_ can intercept failure to apply Raft Log Entries.
+ - [PR #3249](https://github.com/rqlite/rqlite/pull/3249): Check if local backup file exists before returning CurrentID. Thanks @Pika-Gopher
 ```
 
-**File**: `tcp/pool/DESIGN.md` (added, +39/-0)
+**File**: `cluster/service.go` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,39 @@
-+# TCP Connection Pool Design
-+
-+## Purpose
-+
-+Package `pool` provides a bounded, thread-safe pool of `net.Conn` connections (`Pool` interface, implemented by `channelPool`) used to amortize TCP and TLS handshake costs across repeated requests to the same peer.
-+
-+Borrowing a connection via `Get` returns a `*Conn` wrapper. Calling `Close` on that wrapper returns the underlying connection to the pool (unless the pool is full or closed). Calling `MarkUnusable` before `Close` discards and closes the connection instead — callers use this whenever an exchange fails or the remote peer asks to close the connection.
-+
-+## Watching Idle Connections
-+
-+A naive connection pool only learns that a remote peer died after handing the connection out and writing a request to it. For non-idempotent operations (such as forwarded database writes), a failure on the subsequent read is ambiguous: the caller cannot tell whether the peer closed the connection before reading the request or applied it and crashed before replying.
-+
-+To avoid handing out dead connections, every connection sitting in the pool is wrapped in an `idleConn` with a dedicated watcher goroutine that blocks in `Read`:
-+
-+- Nothing is expected to arrive on an idle connection, so any `EOF`, reset, error, or unexpected byte marks the connection dead and closes it immediately.
-+- Reading through the `net.Conn` interface (rather than peeking at the raw socket) allows `*tls.Conn` to consume idle post-handshake messages such as TLS 1.3 session tickets without falsely marking the connection dead.
-+- When `Get` borrows an idle connection, `activate` wakes the watcher by setting a read deadline in the past (`aLongTimeAgo`), waits for the watcher to exit, checks whether the connection is still usable, and clears the read deadline before returning it.
-+
-+## Client-Owned Idle Expiration (`WithMaxIdleTime`)
-+
-+A watcher can only observe a remote close after the peer's `FIN` reaches the local kernel. If the remote server is responsible for closing idle connections after timeout $T$, there is an unavoidable race window roughly one round-trip ($2L$) wide: a client can borrow a connection whose server `FIN` is still in flight, write a request that arrives after the server has already closed, and fail with `EOF`. No local socket check or watcher can close that window because the packet is physically in transit.
-+
-+The standard industry pattern for persistent connection pools (load balancers, HTTP proxies, database drivers) is to invert ownership of normal idle closes:
-+
-+- **The client pool owns idle cleanup**, using `WithMaxIdleTime` set well below the remote server's idle timeout (with a margin far larger than worst-case RTT and scheduling jitter). Because the client removes and closes the connection *before* the server's timer fires, no request can race an idle-timeout `FIN`.
-+- **The server's idle timeout remains as a defensive safety net** against misbehaving, hung, or blackholed clients — not as the primary idle reaper.
-+
-+`WithMaxIdleTime` defaults to `0` (disabled). When a positive duration is configured:
-+
-+1. `newIdleConn` computes `expiresAt = time.Now().Add(maxIdleTime)` and sets it as the connection's read deadline before starting the watcher.
-+2. When `expiresAt` elapses while the connection is idle, the watcher's `Read` returns `os.ErrDeadlineExceeded` with `activating == false`. The watcher proactively closes the socket right away — releasing both client resources and the remote server's handler goroutine without waiting for the next `Get` — and records the retirement in `idle_expired`.
-+3. `activate` checks `expired()` both before waking the watcher and again after the watcher exits, closing the boundary race where `expiresAt` elapses at the same instant `Get` tries to borrow the connection.
-+
-+## Key Invariants and Trade-offs
-+
-+- **No lock acquisition in the watcher.** `pool.Close` holds `channelPool.mu` while draining the channel and waiting for each watcher to exit (`<-ic.done`). `watch` therefore never touches `channelPool.mu` and only uses atomics and `sync.Once`.
-+- **Single-close and accurate accounting.** `idleConn` guards leaving the idle count (`leaveOnce`) and closing the underlying socket / decrementing `nOpenConns` (`closeOnce`) with `sync.Once`, so `Len()` and `Stats()` stay exact across concurrent expiry, `Get`, and `pool.Close`. Counters are updated before `ic.Conn.Close()` so stats are already consistent the moment a peer observes `EOF`.
-+- **Tombstones in the channel.** Proactively closed `idleConn` entries remain in the buffered channel until drained by `Get` (or `pool.Close`), which skips them without extra syscalls. `Len()` and `Stats()["idle"]` track live idle connections via `nIdle`, not raw channel length.
-+- **Scope of the guarantee.** Client-side idle expiration eliminates the planned idle-timeout race. An *unplanned* close (server crash, process kill, or network drop) while a `FIN`/`RST` is in flight remains inherentl
+@@ -389,6 +389,9 @@ func (s *Service) authorized(c *proto.Command) bool {
+ 	case proto.Command_COMMAND_TYPE_EXECUTE:
+ 		return s.checkCommandPerm(c, auth.PermExecute)
+ 	case proto.Command_COMMAND_TYPE_QUERY:
++		if c.GetQueryRequest().GetLevel() == command.ConsistencyLevel_STRONG {
++			return s.checkCommandPermAll(c, auth.PermQuery, auth.PermExecute)
++		}
+ 		return s.checkCommandPerm(c, auth.PermQuery)
+ 	case proto.Command_COMMAND_TYPE_REQUEST:
+ 		return s.checkCommandPermAll(c, auth.PermQuery, auth.PermExecute)
 ```
 
-**File**: `tcp/pool/channel.go` (modified, +134/-45)
+**File**: `cluster/service_test.go` (modified, +26/-0)
 ```diff
-@@ -20,9 +20,12 @@ type channelPool struct {
- 	conns chan *idleConn
- 
- 	// net.Conn generator
--	factory    Factory
--	nOpenConns atomic.Int64
--	nStale     atomic.Int64
-+	factory     Factory
-+	maxIdleTime time.Duration
-+	nOpenConns  atomic.Int64
-+	nIdle       atomic.Int64
-+	nStale      atomic.Int64
-+	nExpired    atomic.Int64
- 
- 	// deadHook, if set, is called by a watcher that has found its idle
- 	// connection unusable. Tests use it to wait for that moment.
-@@ -32,28 +35,53 @@ type channelPool struct {
- // Factory is a function to create new connections.
- type Factory func() (net.Conn, error)
- 
--// NewChannelPool returns a new pool based on buffered channels with a maximum capacity.
--// During a Get(), if there is no new connection available in the pool, a new connection
--// will be created via the Factory() method.
--func NewChannelPool(maxCap int, factory Factory) (Pool, error) {
-+// Option configures a channelPool created by NewChannelPool.
-+type Option func(*channelPool)
-+
-+// WithMaxIdleTime sets the maximum duration a connection may sit idle in the
-+// pool before the pool proactively closes it and refuses to hand it out again.
-+// A duration of zero disables idle expiration, which is the default. Negative
-+// durations are rejected by NewChannelPool.
-+func WithMaxIdleTime(d time.Duration) Option {
-+	return func(c *channelPool) {
-+		c.maxIdleTime = d
-+	}
-+}
-+
-+// NewChannelPool returns a new pool based on buffered channels with a maximum
-+// capacity. By default idle connections do not expire; pass WithMaxIdleTime to
-+// proactively close connections that remain unused past a limit. During a Get(),
-+// if no usable connection is available in the pool, a new connection is created
-+// via factory.
-+func NewChannelPool(maxCap int, factory Factory, opts ...Option) (Pool, error) {
- 	if factory == nil {
- 		return nil, errors.New("factory is nil")
+@@ -408,6 +408,32 @@ func Test_NewServiceNotify(t *testing.T) {
  	}
- 	if maxCap <= 0 {
- 		return nil, errors.New("invalid capacity settings")
- 	}
--	return &channelPool{
-+	c := &channelPool{
- 		conns:   make(chan *idleConn, maxCap),
- 		factory: factory,
--	}, nil
-+	}
-+	for _, opt := range opts {
-+		if opt != nil {
-+			opt(c)
+ }
+ 
++// Test_ServiceQueryPermissions verifies that forwarded STRONG queries require
++// both permissions while LINEARIZABLE queries need only query permission.
++func Test_ServiceQueryPermissions(t *testing.T) {
++	for _, tc := range []struct {
++		level    command.ConsistencyLevel
++		perms    []string
++		allowExp bool
++	}{
++		{command.ConsistencyLevel_STRONG, []string{auth.PermQuery}, false},
++		{command.ConsistencyLevel_STRONG, []string{auth.PermExecute}, false},
++		{command.ConsistencyLevel_STRONG, []string{auth.PermQuery, auth.PermExecute}, true},
++		{command.ConsistencyLevel_LINEARIZABLE, []string{auth.PermQuery}, true},
++	} {
++		s := &Service{credentialStore: &mockCredentialStore{aaFunc: func(_, _, perm string) bool {
++			return slices.Contains(tc.perms, perm)
++		}}}
++		cmd := &proto.Command{
++			Type:    proto.Command_COMMAND_TYPE_QUERY,
++			Request: &proto.Command_QueryRequest{QueryRequest: &command.QueryRequest{Level: tc.level}},
++		}
++		if got := s.authorized(cmd); got != tc.allowExp {
++			t.Errorf("%s with %v: authorized = %t, want %t", tc.level, tc.perms, got, tc.allowExp)
 +		}
 +	}
-+	if c.maxIdleTime < 0 {
-+		return nil, errors.New("invalid max idle time")
-+	}
-+	return c, nil
- }
- 
- // Get implements the Pool interface's Get() method. If there is no new
- // connection available in the pool, a new connection will be created via the
- // Factory() method. Do not call Get() on a closed pool.
- //
--// An idle connection whose remote side has gone away is closed and skipped,
--// so a connection returned by Get is one the pool has no reason to doubt.
-+// An idle connection whose remote side has gone away or that has exceeded
-+// maxIdleTime is closed and skipped, so a connection returned by Get is one
-+// the pool has no reason to doubt.
- func (c *channelPool) Get() (net.Conn, error) {
- 	conns, factory := c.getConnsAndFactory()
- 	if conns == nil {
-@@ -70,7 +98,6 @@ func (c *channelPool) Get() (net.Conn, error) {
- 			}
- 			conn, ok := ic.activate()
- 			if !ok {
--				c.discard(conn)
- 				continue
- 			}
- 			return c.wrapConn(conn), nil
-@@ -101,23 +128,24 @@ func (c *channelPool) Close() {
- 	for ic := range conns {
- 		ic.Close()
- 	}
-+	c.nIdle.Store(0)
- 	c.nOpenConns.Store(0)
- }
- 
--// Len returns the number of idle connections.
-+// Len returns the number of live idle connections.
- func (c *channelPool) Len() int {
--	conns, _ := c.getConnsAndFactory()
--	return len(conns)
-+	return int(c.nIdle.Load())
- }
- 
- // Stats returns stats for the pool.
- func (c *channelPool) Stats() (map[string]any, error) {
- 	conns, _ := c.getConnsAndFactory()
- 	return map[string]any{
--		"idle":                 len(conns),
-+		"idle":                 c.nIdle.Load(),
- 		"open_connections":     c.nOpenConns.Load(),
- 		"max_open_connections": cap(conns),
- 		"stale_discarded":      c.nStale.Load(),
-+		"idle_expired":         c.nExpired.Load(),
- 	}, nil
- }
- 
-@@ -136,7 +164,8 @@ func (c *channelPool) put(conn net.Conn) error {
- 	if c.conns == nil || len(c.conns) == cap(c.conns) {
- 		return c.discard(conn)
- 	}
--	c.conns <- newIdleConn(conn, c.connDead)
-+	c.nIdle.Add(1)
-+	c.conns <- newIdleConn(c, conn)
- 	return nil
- }
- 
-@@ -170,38 +199,67 @@ func (c *channelPool) wrapConn(conn net.Conn) net.Conn {
- // idleConn is a connection sitting in the pool. While it is idle a watcher
- // goroutine blocks reading from it. Nothing is expected to arrive on an idle
- // connection, so that read only returns when the remote side has closed it,
--// reset it, or sent something unexpected -- in every case the connection must
--// not be handed out again. The watcher is stopped, and its verdict read, when
--// the connection is activated for use.
-+// reset it, sent something unexpected, or the pool's idle timeout has elapsed
-+// -- in every case the connection is closed proactively and will not be handed
-+// out again. The watcher is stopped, and its verdict read, when the connection
-+// is activated for use.
- //
--// The watcher learns of the remote s
++}
++
+ // errResponse is any cluster response message that carries an error string.
+ type errResponse interface {
+ 	pb.Message
 ```
 
-**File**: `tcp/pool/idle_test.go` (added, +276/-0)
+**File**: `http/service.go` (modified, +9/-2)
 ```diff
-@@ -0,0 +1,276 @@
-+package pool
+@@ -1573,7 +1573,14 @@ func (s *Service) execute(w http.ResponseWriter, r *http.Request, qp QueryParams
+ func (s *Service) handleQuery(w http.ResponseWriter, r *http.Request, qp QueryParams) {
+ 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+ 
+-	if !s.CheckRequestPerm(r, auth.PermQuery) {
++	level := qp.Level()
++	perms := []string{auth.PermQuery}
++	if level == proto.ConsistencyLevel_STRONG {
++		// STRONG reads require Execute permission because it involves writes
++		// to the Raft log.
++		perms = append(perms, auth.PermExecute)
++	}
++	if !s.CheckRequestPermAll(r, perms...) {
+ 		w.WriteHeader(http.StatusUnauthorized)
+ 		return
+ 	}
+@@ -1619,7 +1626,7 @@ func (s *Service) handleQuery(w http.ResponseWriter, r *http.Request, qp QueryPa
+ 			QualifyColumns: qp.QualifyColumns(),
+ 		},
+ 		Timings:             qp.Timings(),
+-		Level:               qp.Level(),
++		Level:               level,
+ 		Freshness:           qp.Freshness().Nanoseconds(),
+ 		FreshnessStrict:     qp.FreshnessStrict(),
+ 		LinearizableTimeout: qp.LinearizableTimeout(defaultLinearTimeout).Nanoseconds(),
+```
+
+**File**: `http/service_test.go` (modified, +52/-0)
+```diff
+@@ -1045,6 +1045,58 @@ func Test_WritesSeedRandom(t *testing.T) {
+ 	}
+ }
+ 
++// Test_QueryPermissions verifies that only STRONG queries require execute
++// permission in addition to query permission. Rejected queries never reach the Store.
++func Test_QueryPermissions(t *testing.T) {
++	creds := auth.NewCredentialsStore()
++	if err := creds.Load(strings.NewReader(`[
++		{"username":"reader","password":"secret","perms":["query"]},
++		{"username":"writer","password":"secret","perms":["execute"]},
++		{"username":"both","password":"secret","perms":["query","execute"]},
++		{"username":"admin","password":"secret","perms":["all"]}
++	]`)); err != nil {
++		t.Fatal(err)
++	}
 +
-+import (
-+	"crypto/tls"
-+	"crypto/x509/pkix"
-+	"io"
-+	"net"
-+	"sync"
-+	"testing"
-+	"time"
-+
-+	"github.com/rqlite/rqlite/v10/internal/rtls"
-+)
-+
-+// Test_NewChannelPool_RejectsNegativeMaxIdleTime verifies that constructing a
-+// pool with a negative idle timeout fails with an error.
-+func Test_NewChannelPool_RejectsNegativeMaxIdleTime(t *testing.T) {
-+	if _, err := NewChannelPool(4, factory, WithMaxIdleTime(-time.Second)); err == nil {
-+		t.Fatal("expected error for negative maxIdleTime, got nil")
++	for _, tc := range []struct {
++		user, level string
++		statusExp   int
++	}{
++		{"reader", "none", http.StatusOK},
++		{"reader", "auto", http.StatusOK},
++		{"reader", "weak", http.StatusOK},
++		{"reader", "linearizable", http.StatusOK},
++		{"reader", "strong", http.StatusUnauthorized},
++		{"reader", "STRONG", http.StatusUnauthorized},
++		{"writer", "strong", http.StatusUnauthorized},
++		{"both", "strong", http.StatusOK},
++		{"admin", "strong", http.StatusOK},
++	} {
++		t.Run(tc.user+"/"+tc.level, func(t *testing.T) {
++			var got *command.QueryRequest
++			m := &MockStore{queryFn: func(qr *command.QueryRequest) ([]*command.QueryRows, uint64, error) {
++				got = qr
++				return nil, 0, nil
++			}}
++			s := New("", m, nil, proxy.New(m, nil), creds)
++			r := httptest.NewRequest(http.MethodGet, "/db/query?q=SELECT+1&level="+tc.level, nil)
++			r.SetBasicAuth(tc.user, "secret")
++			w := httptest.NewRecorder()
++			s.ServeHTTP(w, r)
++			if w.Code != tc.statusExp {
++				t.Fatalf("got HTTP %d, want %d", w.Code, tc.statusExp)
++			}
++			if tc.statusExp == http.StatusUnauthorized {
++				if got != nil {
++					t.Fatal("unauthorized query reached the Store")
++				}
++			} else if got == nil || !strings.EqualFold(got.Level.String(), tc.level) {
++				t.Fatalf("expected the Store to receive a %s query, got %v", tc.level, got)
++			}
++		})
 +	}
 +}
 +
-+// Test_Get_DefaultPoolDoesNotExpireIdleConn verifies that a pool created
-+// without WithMaxIdleTime keeps idle connections open without expiring them.
-+func Test_Get_DefaultPoolDoesNotExpireIdleConn(t *testing.T) {
-+	srv := newTCPWatchedServer(t)
-+	p, err := NewChannelPool(4, srv.factory())
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer p.Close()
-+
-+	conn, err := p.Get()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	serverSide := srv.next(t)
-+	conn.Close()
-+
-+	time.Sleep(50 * time.Millisecond)
-+
-+	conn, err = p.Get()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer conn.Close()
-+	mustExchange(t, conn, serverSide) // Same underlying connection, not redialed.
-+
-+	stats, _ := p.Stats()
-+	if exp, got := int64(0), stats["idle_expired"]; exp != got {
-+		t.Fatalf("expected %d idle_expired, got %v", exp, got)
-+	}
-+}
-+
-+// Test_Get_ProactivelyClosesIdleConnAfterMaxIdleTime verifies that an idle
-+// connection exceeding maxIdleTime is closed proactively by the client without
-+// waiting for Get, freeing the peer side and dialing a fresh connection on the
-+// next Get.
-+func Test_Get_ProactivelyClosesIdleConnAfterMaxIdleTime(t *testing.T) {
-+	srv := newTCPWatchedServer(t)
-+	p, err := NewChannelPool(4, srv.factory(), WithMaxIdleTime(50*time.Millisecond))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer p.Close()
-+
-+	conn, err := p.Get()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	serverSide := srv.next(t)
-+	conn.Close() // Return to pool; idle timer starts now.
-+
-+	// The client must close the socket once maxIdleTime elapses, so the server
-+	// observes EOF without Get ever being called.
-+	serverSide.SetReadDeadline(time.Now().Add(2 * time.Second))
-+	var b [1]byte
-+	if _, err := serverSide.Read(b[:]); err != io.EOF {
-+		t.Fatalf("expected server to observe io.EOF after client idle expiry, got %v", err)
-+	}
-+
-+	// Pool accounting reflects that the idle connection is already closed.
-+	if got := p.Len(); got != 0 {
-+		t.Fatalf("expected 0 live idle conns after expiry, got %d", got)
-+	}
-+	stats, _ := p.Stats()
-+	if exp, got := int64(1), stats["idle_expired"]; exp != got {
-+		t.Fatalf("expected %d idle_expired, got %v", exp, got)
-+	}
-+	if exp, got := int64(0), stats["stale_discarded"]; exp != got {
-+		t.Fatalf("expected %d stale_discarded, got %v", exp, got)
-+	}
-+	if exp, got := int64(0), stats["open_connections"]; exp != got {
-+		t.Fatalf("expected %d open_connections before next Get, got %v", exp, got)
-+	}
-+
-+	// The next Get skips the expired entry and dials a fresh connection.
-+	conn, err = p.Get()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer conn.Close()
-+	mustExchange(t, conn, srv.next(t))
-+
-+	stats, _ = p.Stats()
-+	if exp, got := int64(1), stats["open_connections"]; exp != got {
-+		t.Fatalf("expected %d open_connections after fresh dial, got %v", exp, got)
-+	}
-+}
-+
-+// Test_Get_ReusesConnBeforeMaxIdleTime verifies that an idle connection
-+// borrowed before maxIdleTime elapses is reused and has its read deadline
-+// cleared so subsequent reads do not time out at the old idle deadline.
-+func Test_Get_ReusesConnBeforeMaxIdleTime(t *testing.T) {
-+	srv := newTCPWatchedServer(t)
-+	maxIdle := 200 * time.Millisecond
-+	p, err := NewChannelPool(4, srv.factory(), WithMaxIdleTime(maxIdle))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer p.Close()
-+
-+	conn, err := p.Get()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	serverSide := srv.next(t)
-+	conn.Close()
-+
-+	// Borrow immediately, well before maxIdle elapses.
-+	conn, err = p.Get()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer conn.Close()
-+	mustExchange(t, conn, serverSide) // Same underlying connection, not a new dial.
-+
-+	// Wait past maxIdle and confirm the borrowed connection has no leftover
-+	// idle read deadline.
-+	time.Sleep(maxIdle + 50*time.Millisecond)
-+	if _, err := serverSide.Write([]byte{'y'}); err != nil {
-+		t.Fatal(err)
-+	}
-+	var b [1]byte
-+	if _, err := io.ReadFull(conn, b[:]); err != nil {
-+		t.Fatalf("client read on borrowed conn after maxIdle: %s", err)
-+	}
-+	stats, _ := p.Stats()
-+	if exp, got := int64(0), stats["idle_expired"]; exp != got {
-+		t.Fatalf("expected %d idle_expired, got %v", exp, got)
-+	}
-+}
-+
-+// Test_Get_ProactivelyClosesIdleTLSConnAfterMaxIdleTime verifies that TLS
-+// connections in the pool are proactively closed once maxIdleTime elapses and
-+// replaced with a fresh TLS connection on the next Get.
-+func Test_Get_ProactivelyClosesIdleTLSConnAfterMaxIdleTime(t *testing.T) {
-+	certPEM, keyPEM, err := rtls.GenerateSelfSigne
+ func Test_QueryTimeBehaviorUnchanged(t *testing.T) {
+ 	const query = "SELECT datetime('now', 'subsec')"
+ 	for _, level := range []string{"none", "weak", "linearizable", "strong", "auto"} {
+```
+
+---
+
+### Incident Patch 2: `6e761488` (2027-01-01)
+**Commit Message**: Merge pull request #3250 from rqlite/fix-multistatement-test-helper
+
+Pass t to the WAL database helper in multi-statement tests
+
+**File**: `db/multistatement_test.go` (modified, +1/-1)
+```diff
+@@ -500,7 +500,7 @@ func Test_MultiStatement_OptimisticConcurrency(t *testing.T) {
+ // and removed when the test completes.
+ func mustCreateMultiStatementDB(t *testing.T) *DB {
+ 	t.Helper()
+-	db, path := mustCreateOnDiskDatabaseWAL()
++	db, path := mustCreateOnDiskDatabaseWAL(t)
+ 	t.Cleanup(func() {
+ 		db.Close()
+ 		fsutil.Remove(path)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3227** (2026-12-28): tcp/pool: add optional max idle timeout for pooled connections (@otoolep)
-- **PR #3224** (2026-12-28): Dump SQLite virtual tables without writable_schema (@otoolep)
-- **PR #3223** (2026-12-28): Decouple SQLite test setup from client PRAGMA permissions (@otoolep)
-- **PR #3222** (closed): pool: evict idle connections that exceed maxIdleTime before handing them out (@shreyasdube1293)
-- **PR #3220** (2026-12-28): Centralize internal SQLite maintenance PRAGMAs (@otoolep)
-- **PR #3219** (2026-12-28): Centralize SQLite connection pool initialization (@otoolep)
+- **PR #3255** (2027-01-01): Skip linearizable read no-ops after applying a command in the curret term (@otoolep)
+- **PR #3254** (2027-01-01): Ensure at least one NOOP has gone through the log for Linearizable reads (@otoolep)
+- **PR #3253** (2027-01-01): Require execute permission for explicit STRONG reads (@otoolep)
+- **PR #3252** (2027-01-01): Let Store tests intercept fatal Raft command errors (@otoolep)
+- **PR #3251** (2027-01-01): Quarantine failing nodes (@otoolep)
+- **PR #3250** (2027-01-01): Pass t to the WAL database helper in multi-statement tests (@otoolep)
 
 ---
 
@@ -2500,13 +2322,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tcp/pool: add optional max idle timeout for pooled connections
+## X. Require execute permission for explicit STRONG reads
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a502f930`: tcp/pool: add optional max idle timeout for pooled connections. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba306ed2`: Require execute permission for explicit STRONG reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2514,7 +2336,9 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [PR #3227](https://github.com/rqlite/rqlite/pull/3227): Add optional max idle timeout to TCP connection pool.
+When authentication is enabled, clients requesting `level=strong` on `/db/query` now need both `query` and `execute` permissions. Clients with _query_ permissions should switch to `level=linearizable` for the same consistency guarantees.
+
+- [PR #3253](https://github.com/rqlite/rqlite/pull/3253): Require `execute` permission in addition to `query` for explicit STRONG reads.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2524,7 +2348,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a502f930` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba306ed2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

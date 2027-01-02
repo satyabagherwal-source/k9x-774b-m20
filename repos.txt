@@ -6404,3 +6404,7 @@ https://huggingface.co/pewdsiepie/Ajax-9B
 # --- Automatically Discovered by AI Scout Engine [2027-01-02T06:39:51.226Z] ---
 # [AI-AGENTS] ExplosiveCoderflome/AI-Novel-Writing-Assistant (2665 score) - Biz Novel Studio · 开源 AI 小说写作助手 | Open-source AI novel writing assistant. 支持中英文长
 https://github.com/ExplosiveCoderflome/AI-Novel-Writing-Assistant
+
+# --- Automatically Discovered by AI Scout Engine [2027-01-02T11:20:25.571Z] ---
+# [MOBILE-CROSS-PLATFORM] chayanforyou/OpenScanner (748 score) - A free, open source alternative to paid scanner apps. Scan, clean up, edit and s
+https://github.com/chayanforyou/OpenScanner

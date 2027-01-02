@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source**: github ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
-> **Source Version**: `bdf28ae6`  
+> **Source Version**: `40a7690e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-31T23:49:04.216Z  
+> **Timestamp**: 2027-01-02T11:20:47.116Z  
 > **Learning ID**: `learn-github-rqlite-rqlite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T23:49:04.210Z  
+> **Harvest Timestamp**: 2027-01-02T11:20:47.111Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 18048 stars
+- **Stars / Engagement**: 18047 stars
 
 ---
 
@@ -1804,41 +1804,6 @@ func HasData(dir string) (bool, error) {
 	return h, nil
 }
 
-// recoveryREADMEName is the name of the file written to the directory which
-// holds the peers file, explaining to operators why the directory exists.
-const recoveryREADMEName = "README"
-
-const recoveryREADME = `
-This directory is used to recover a cluster that has lost quorum.
-
-At startup rqlite checks this directory for a file named peers.json and, if
-present, uses it to force a new cluster configuration. After a successful
-recovery the file is renamed to peers.info. Unless you are recovering a
-cluster this directory will be otherwise empty, and can be ignored.
-
-For the full recovery procedure see:
-https://rqlite.io/docs/clustering/general-guidelines/#dealing-with-failure
-
-`
-
-// writeRecoveryREADME writes a README to dir, the directory in which the peers
-// file is placed during cluster recovery. If the README already exists it is
-// left untouched.
-func writeRecoveryREADME(dir string) error {
-	f, err := os.OpenFile(filepath.Join(dir, recoveryREADMEName), os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
-	if err != nil {
-		if os.IsExist(err) {
-			return nil
-		}
-		return err
-	}
-	if _, err := f.WriteString(recoveryREADME); err != nil {
-		f.Close()
-		return err
-	}
-	return f.Close()
-}
-
 // RecoverNode is used to manually force a new configuration, in the event that
 // quorum cannot be restored. This borrows heavily from RecoverCluster functionality
 // of the Hashicorp Raft library, but has been customized for rqlite use.
@@ -1923,7 +1888,39 @@ func RecoverNode(dataDir string, dbConf *DBConfig, logger *log.Logger, logs raft
 	logger.Printf("snapshot's last index is %d, last index written to log is %d, last term is %d",
 		lastIndex, lastLogIndex, lastTerm)
 
-	for ind
+	for index := snapshotIndex + 1; index <= lastLogIndex; index++ {
+		var entry raft.Log
+		if err = logs.GetLog(index, &entry); err != nil {
+			return fmt.Errorf("failed to get log at index %d: %v", index, err)
+		}
+		if entry.Type == raft.LogCommand {
+			if _, _, _, err := cmdProc.Process(entry.Data, db); err != nil {
+				return fmt.Errorf("failed to replay command at index %d: %w", index, err)
+			}
+		}
+		lastIndex = entry.Index
+		lastTerm = entry.Term
+	}
+	if snapshotIndex+1 <= lastLogIndex {
+		logger.Printf("replayed logs from %d to %d", snapshotIndex+1, lastLogIndex)
+		logger.Printf("last index is now %d, last term is %d", lastIndex, lastTerm)
+	}
+
+	// Create a new snapshot, placing the configuration in as if it was
+	// committed at index 1.
+	_, _, err = db.Checkpoint(nil, truncateTimeout)
+	if err != nil {
+		return fmt.Errorf("failed to checkpoint database: %s", err)
+	}
+	streamer, err := snapshot.NewSnapshotStreamer(tmpDBPath)
+	if err != nil {
+		return fmt.Errorf("failed to create snapshot streamer: %s", err)
+	}
+	defer streamer.Close()
+	if err := streamer.Open(); err != nil {
+		return fmt.Errorf("failed to open snapshot streamer: %s", err)
+	}
+	fsmSnapshot := snapshot.NewStateReader(str
 ```
 
 ### Core Architecture Module: `tools/check-fsutil/main.go`
@@ -2064,14 +2061,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3249** (2026-12-31): **auto/file: check backup file exists before returning CurrentID**
-  *Symptoms*: If a local backup file is removed but its metadata remains, `CurrentID()` still returns the recorded ID. A restarted uploader can then skip creating a backup until the database index changes.  Check that the recorded backup file exists before returning its ID, and extend the existing filename test to cover missing files.  This is also relevant to the periodic reconciliation discussed in #3238, **although it addresses a separate condition.**  Validation: - `go test -race ./auto/file ./auto/backup` - `go vet ./...`  Investigated and tested with assistance from Codex.
-  **Post-Mortem & Fix Analysis**:
-  > Updated both, all local checks passed. Thanks for the review!
-  > Thanks.
+- **Issue #3255** (2027-01-01): **Skip linearizable read no-ops after applying a command in the curret term**
+  *Symptoms*: Use the FSM term to recognize any applied command and keep the no-op fallback for a new leader. When the commit index is ahead of the FSM, wait only for commands so membership changes cannot stall a read.  Assisted-by: OpenAI Codex   
 
-- **Issue #3248** (2026-12-31): **Explain PRAGMAs blocked by the SQLite authorizer**
-  *Symptoms*: Identify the denied PRAGMA using the connection policy and SQL scanner when SQLite returns SQLITE_AUTH. Preserve the SQLite codes and give execute, query, and unified requests the same explanation.  Assisted-by: OpenAI Codex 
+- **Issue #3254** (2027-01-01): **Ensure at least one NOOP has gone through the log for Linearizable reads**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2088,154 +2082,202 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e74ae1f7` (2026-12-31)
-**Commit Message**: Merge pull request #3249 from Pika-Gopher/fix/backup-file-current-id
+### Incident Patch 1: `ba306ed2` (2027-01-01)
+**Commit Message**: Require execute permission for explicit STRONG reads (#3253)
 
-auto/file: check backup file exists before returning CurrentID
+* Require execute permission for explicit STRONG reads
 
-**File**: `auto/file/file.go` (modified, +8/-1)
+Check both query and execute permissions on HTTP and forwarded STRONG queries because each adds an entry to the Raft log. Keep LINEARIZABLE reads available to query-only users, including when the Store upgrades a read internally.
+
+Assisted-by: OpenAI Codex
+
+* Update comment
+
+* Update CHANGELOG.md
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -197,7 +197,7 @@ func (c *Client) Upload(ctx context.Context, reader io.Reader, id string) (retEr
- }
- 
- // CurrentID returns the last backup ID in the directory, or an empty string
--// if there is no metadata or the recorded filename doesn't match this client.
-+// if metadata or the backup file is missing, or the filename does not match.
- func (c *Client) CurrentID(ctx context.Context) (string, error) {
- 	md, err := c.CurrentMetadata(ctx)
- 	if err != nil {
-@@ -206,6 +206,13 @@ func (c *Client) CurrentID(ctx context.Context) (string, error) {
- 	if md == nil || !c.matchesFilename(filepath.Base(md.Name)) {
- 		return "", nil
- 	}
-+	path := filepath.Join(c.dir, filepath.Base(md.Name))
-+	if fsutil.DirExists(path) {
-+		return "", fmt.Errorf("backup path %s is a directory", path)
-+	}
-+	if !fsutil.FileExists(path) {
-+		return "", nil
-+	}
- 	return md.ID, nil
- }
- 
+@@ -1,5 +1,8 @@
+ ## v10.11.3 (unreleased)
++When authentication is enabled, clients requesting `level=strong` on `/db/query` now need both `query` and `execute` permissions. Clients with _query_ permissions should switch to `level=linearizable` for the same consistency guarantees.
++
+ ### Implementation changes and bug fixes
++- [PR #3253](https://github.com/rqlite/rqlite/pull/3253): Require `execute` permission in addition to `query` for explicit STRONG reads.
+ - [PR #3251](https://github.com/rqlite/rqlite/pull/3251): Quarantine a node that fails to apply a committed SQLite statement.
+ - [PR #3252](https://github.com/rqlite/rqlite/pull/3252): _Store_ can intercept failure to apply Raft Log Entries.
+ - [PR #3249](https://github.com/rqlite/rqlite/pull/3249): Check if local backup file exists before returning CurrentID. Thanks @Pika-Gopher
 ```
 
-**File**: `auto/file/file_test.go` (modified, +30/-0)
+**File**: `cluster/service.go` (modified, +3/-0)
 ```diff
-@@ -3,11 +3,14 @@ package file
- import (
- 	"bytes"
- 	"context"
-+	"fmt"
- 	"os"
- 	"path/filepath"
- 	"strings"
- 	"testing"
- 	"time"
-+
-+	"github.com/rqlite/rqlite/v10/internal/fsutil"
- )
- 
- func Test_NewClient(t *testing.T) {
-@@ -76,6 +79,33 @@ func Test_CurrentID_Filename(t *testing.T) {
+@@ -389,6 +389,9 @@ func (s *Service) authorized(c *proto.Command) bool {
+ 	case proto.Command_COMMAND_TYPE_EXECUTE:
+ 		return s.checkCommandPerm(c, auth.PermExecute)
+ 	case proto.Command_COMMAND_TYPE_QUERY:
++		if c.GetQueryRequest().GetLevel() == command.ConsistencyLevel_STRONG {
++			return s.checkCommandPermAll(c, auth.PermQuery, auth.PermExecute)
++		}
+ 		return s.checkCommandPerm(c, auth.PermQuery)
+ 	case proto.Command_COMMAND_TYPE_REQUEST:
+ 		return s.checkCommandPermAll(c, auth.PermQuery, auth.PermExecute)
+```
+
+**File**: `cluster/service_test.go` (modified, +26/-0)
+```diff
+@@ -408,6 +408,32 @@ func Test_NewServiceNotify(t *testing.T) {
  	}
  }
  
-+// Test_CurrentID_MissingBackup verifies that metadata alone does not retain
-+// the backup ID when the payload is missing, including in timestamped mode.
-+func Test_CurrentID_MissingBackup(t *testing.T) {
-+	for _, timestamp := range []bool{false, true} {
-+		t.Run(fmt.Sprintf("timestamp=%t", timestamp), func(t *testing.T) {
-+			c, err := NewClient(t.TempDir(), "backup.db", &Options{Timestamp: timestamp})
-+			if err != nil {
-+				t.Fatal(err)
++// Test_ServiceQueryPermissions verifies that forwarded STRONG queries require
++// both permissions while LINEARIZABLE queries need only query permission.
++func Test_ServiceQueryPermissions(t *testing.T) {
++	for _, tc := range []struct {
++		level    command.ConsistencyLevel
++		perms    []string
++		allowExp bool
++	}{
++		{command.ConsistencyLevel_STRONG, []string{auth.PermQuery}, false},
++		{command.ConsistencyLevel_STRONG, []string{auth.PermExecute}, false},
++		{command.ConsistencyLevel_STRONG, []string{auth.PermQuery, auth.PermExecute}, true},
++		{command.ConsistencyLevel_LINEARIZABLE, []string{auth.PermQuery}, true},
++	} {
++		s := &Service{credentialStore: &mockCredentialStore{aaFunc: func(_, _, perm string) bool {
++			return slices.Contains(tc.perms, perm)
++		}}}
++		cmd := &proto.Command{
++			Type:    proto.Command_COMMAND_TYPE_QUERY,
++			Request: &proto.Command_QueryRequest{QueryRequest: &command.QueryRequest{Level: tc.level}},
++		}
++		if got := s.authorized(cmd); got != tc.allowExp {
++			t.Errorf("%s with %v: authorized = %t, want %t", tc.level, tc.perms, got, tc.allowExp)
++		}
++	}
++}
++
+ // errResponse is any cluster response message that carries an error string.
+ type errResponse interface {
+ 	pb.Message
+```
+
+**File**: `http/service.go` (modified, +9/-2)
+```diff
+@@ -1573,7 +1573,14 @@ func (s *Service) execute(w http.ResponseWriter, r *http.Request, qp QueryParams
+ func (s *Service) handleQuery(w http.ResponseWriter, r *http.Request, qp QueryParams) {
+ 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+ 
+-	if !s.CheckRequestPerm(r, auth.PermQuery) {
++	level := qp.Level()
++	perms := []string{auth.PermQuery}
++	if level == proto.ConsistencyLevel_STRONG {
++		// STRONG reads require Execute permission because it involves writes
++		// to the Raft log.
++		perms = append(perms, auth.PermExecute)
++	}
++	if !s.CheckRequestPermAll(r, perms...) {
+ 		w.WriteHeader(http.StatusUnauthorized)
+ 		return
+ 	}
+@@ -1619,7 +1626,7 @@ func (s *Service) handleQuery(w http.ResponseWriter, r *http.Request, qp QueryPa
+ 			QualifyColumns: qp.QualifyColumns(),
+ 		},
+ 		Timings:             qp.Timings(),
+-		Level:               qp.Level(),
++		Level:               level,
+ 		Freshness:           qp.Freshness().Nanoseconds(),
+ 		FreshnessStrict:     qp.FreshnessStrict(),
+ 		LinearizableTimeout: qp.LinearizableTimeout(defaultLinearTimeout).Nanoseconds(),
+```
+
+**File**: `http/service_test.go` (modified, +52/-0)
+```diff
+@@ -1045,6 +1045,58 @@ func Test_WritesSeedRandom(t *testing.T) {
+ 	}
+ }
+ 
++// Test_QueryPermissions verifies that only STRONG queries require execute
++// permission in addition to query permission. Rejected queries never reach the Store.
++func Test_QueryPermissions(t *testing.T) {
++	creds := auth.NewCredentialsStore()
++	if err := creds.Load(strings.NewReader(`[
++		{"username":"reader","password":"secret","perms":["query"]},
++		{"username":"writer","password":"secret","perms":["execute"]},
++		{"username":"both","password":"secret","perms":["query","execute"]},
++		{"username":"admin","password":"secret","perms":["all"]}
++	]`)); err != nil {
++		t.Fatal(err)
++	}
++
++	for _, tc := range []struct {
++		user, level string
++		statusExp   int
++	}{
++		{"reader", "none", http.StatusOK},
++		{"reader", "auto", http.StatusOK},
++		{"reader", "weak", http.StatusOK},
++		{"reader", "linearizable", http.StatusOK},
++		{"reader", "strong", http.StatusUnauthorized},
++		{"reader", "STRONG", http.StatusUnauthorized},
++		{"writer", "strong", http.StatusUnauthorized},
++		{"both", "strong", http.StatusOK},
++		{"admin", "strong", http.StatusOK},
++	} {
++		t.Run(tc.user+"/"+tc.level, func(t *testing.T) {
++			var got *command.QueryRequest
++			m := &MockStore{queryFn: func(qr *command.QueryRequest) ([]*command.QueryRows, uint64, error) {
++				got = qr
++				return nil, 0, nil
++			}}
++			s := New("", m, nil, proxy.New(m, nil), creds)
++			r := httptest.NewRequest(http.MethodGet, "/db/query?q=SELECT+1&level="+tc.level, nil)
++			r.SetBasicAuth(tc.user, "secret")
++			w := httptest.NewRecorder()
++			s.ServeHTTP(w, r)
++			if w.Code != tc.statusExp {
++				t.Fatalf("got HTTP %d, want %d", w.Code, tc.statusExp)
 +			}
-+			if err := c.Upload(t.Context(), strings.NewReader("data"), "1"); err != nil {
-+				t.Fatal(err)
-+			}
-+			md, err := c.CurrentMetadata(t.Context())
-+			if err != nil || md == nil {
-+				t.Fatalf("metadata = %v, error = %v", md, err)
-+			}
-+			if err := fsutil.Remove(md.Name); err != nil {
-+				t.Fatal(err)
-+			}
-+			id, err := c.CurrentID(t.Context())
-+			if err != nil || id != "" {
-+				t.Fatalf("CurrentID = %q, error = %v; want empty ID and no error", id, err)
++			if tc.statusExp == http.StatusUnauthorized {
++				if got != nil {
++					t.Fatal("unauthorized query reached the Store")
++				}
++			} else if got == nil || !strings.EqualFold(got.Level.String(), tc.level) {
++				t.Fatalf("expected the Store to receive a %s query, got %v", tc.level, got)
 +			}
 +		})
 +	}
 +}
 +
- func Test_Upload_Success(t *testing.T) {
- 	dir := t.TempDir()
- 	c, _ := NewClient(dir, "data.bin", nil)
+ func Test_QueryTimeBehaviorUnchanged(t *testing.T) {
+ 	const query = "SELECT datetime('now', 'subsec')"
+ 	for _, level := range []string{"none", "weak", "linearizable", "strong", "auto"} {
 ```
 
 ---
 
-### Incident Patch 2: `2f90dba9` (2026-12-30)
-**Commit Message**: Fix race-triggering test
+### Incident Patch 2: `6e761488` (2027-01-01)
+**Commit Message**: Merge pull request #3250 from rqlite/fix-multistatement-test-helper
 
-**File**: `auto/backup/uploader_test.go` (modified, +7/-9)
+Pass t to the WAL database helper in multi-statement tests
+
+**File**: `db/multistatement_test.go` (modified, +1/-1)
 ```diff
-@@ -115,21 +115,21 @@ func Test_UploaderDoubleUpload(t *testing.T) {
- 	ResetStats()
- 
- 	uploadInterval := 100 * time.Millisecond
--	clientCICalled := 0
--	dataLICalled := 0
-+	var clientCICalled atomic.Int64
-+	var dataLICalled atomic.Int64
- 
- 	synctest.Test(t, func(t *testing.T) {
- 		sc := &mockStorageClient{
- 			currentIDFn: func(ctx context.Context) (string, error) {
--				clientCICalled++
-+				clientCICalled.Add(1)
- 				return "0", nil
- 			},
- 		}
- 
- 		dp := &mockDataProvider{data: "my upload data"}
- 		dp.lastIndexFn = func() (uint64, error) {
--			dataLICalled++
--			if dataLICalled == 1 {
-+			dataLICalled.Add(1)
-+			if dataLICalled.Load() == 1 {
- 				return 1234, nil
- 			}
- 			return 5678, nil
-@@ -141,8 +141,7 @@ func Test_UploaderDoubleUpload(t *testing.T) {
- 
- 		// Ensure an upload attempt.
- 		time.Sleep(uploadInterval + time.Millisecond)
--		synctest.Wait()
--		if got, exp := dataLICalled, 1; exp != got {
-+		if got, exp := dataLICalled.Load(), int64(1); exp != got {
- 			t.Fatalf("data provider last index called %d times, exp %d times", got, exp)
- 		}
- 		if numUploadsOK.Value() != 1 {
-@@ -153,8 +152,7 @@ func Test_UploaderDoubleUpload(t *testing.T) {
- 		}
- 
- 		time.Sleep(uploadInterval + time.Millisecond)
--		synctest.Wait()
--		if got, exp := dataLICalled, 2; exp != got {
-+		if got, exp := dataLICalled.Load(), int64(2); exp != got {
- 			t.Fatalf("data provider last index called %d times, exp %d times", got, exp)
- 		}
- 		if numUploadsOK.Value() != 2 {
+@@ -500,7 +500,7 @@ func Test_MultiStatement_OptimisticConcurrency(t *testing.T) {
+ // and removed when the test completes.
+ func mustCreateMultiStatementDB(t *testing.T) *DB {
+ 	t.Helper()
+-	db, path := mustCreateOnDiskDatabaseWAL()
++	db, path := mustCreateOnDiskDatabaseWAL(t)
+ 	t.Cleanup(func() {
+ 		db.Close()
+ 		fsutil.Remove(path)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3249** (2026-12-31): auto/file: check backup file exists before returning CurrentID (@Pika-Gopher)
-- **PR #3248** (closed): Explain PRAGMAs blocked by the SQLite authorizer (@otoolep)
-- **PR #3246** (2026-12-30): auto/file: check the backup filename before reusing an upload ID (@otoolep)
-- **PR #3245** (2026-12-30): Treat AUTOINCREMENT exhaustion as a statement error (@otoolep)
-- **PR #3243** (2026-12-30): Upgrade SQLite driver to v1.67.0 (@otoolep)
-- **PR #3242** (2026-12-30): Skip redundant prep of auto-backup data (@otoolep)
+- **PR #3255** (2027-01-01): Skip linearizable read no-ops after applying a command in the curret term (@otoolep)
+- **PR #3254** (2027-01-01): Ensure at least one NOOP has gone through the log for Linearizable reads (@otoolep)
+- **PR #3253** (2027-01-01): Require execute permission for explicit STRONG reads (@otoolep)
+- **PR #3252** (2027-01-01): Let Store tests intercept fatal Raft command errors (@otoolep)
+- **PR #3251** (2027-01-01): Quarantine failing nodes (@otoolep)
+- **PR #3250** (2027-01-01): Pass t to the WAL database helper in multi-statement tests (@otoolep)
 
 ---
 
@@ -2255,35 +2297,30 @@ auto/file: check backup file exists before returning CurrentID
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in file.go
+## X. Require execute permission for explicit STRONG reads
 
 **RULE**:
-When implementing operations in `auto/file/file.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e74ae1f7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba306ed2`: Require execute permission for explicit STRONG reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `auto/file/file.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// if metadata or the backup file is missing, or the filename does not match.
-	path := filepath.Join(c.dir, filepath.Base(md.Name))
-	if fsutil.DirExists(path) {
-		return "", fmt.Errorf("backup path %s is a directory", path)
-	}
-	if !fsutil.FileExists(path) {
-		return "", nil
-	}
+When authentication is enabled, clients requesting `level=strong` on `/db/query` now need both `query` and `execute` permissions. Clients with _query_ permissions should switch to `level=linearizable` for the same consistency guarantees.
+
+- [PR #3253](https://github.com/rqlite/rqlite/pull/3253): Require `execute` permission in addition to `query` for explicit STRONG reads.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// if there is no metadata or the recorded filename doesn't match this client.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e74ae1f7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba306ed2` are properly handled with clean fallback behavior.

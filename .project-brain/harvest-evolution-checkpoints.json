@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T10:56:30.426Z",
+  "last_updated": "2027-01-02T11:22:27.508Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T05:10:42.231Z",
@@ -3108,7 +3108,7 @@
       "staged_for_review": 1
     },
     "rqlite-rqlite-learnings.md": {
-      "processed_at": "2026-12-29T00:21:31.681Z",
+      "processed_at": "2027-01-02T11:22:23.796Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -5103,8 +5103,8 @@
       "staged_for_review": 0
     },
     "hf-generalreasoning-relic-y2k-20b-chat-learnings.md": {
-      "processed_at": "2026-12-19T18:40:15.784Z",
-      "promoted_canonical": 1,
+      "processed_at": "2027-01-02T11:22:22.652Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "react-native-elements-react-native-elements-learnings.md": {
@@ -5631,9 +5631,14 @@
       "processed_at": "2027-01-02T09:28:01.833Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "chayanforyou-openscanner-learnings.md": {
+      "processed_at": "2027-01-02T11:22:20.096Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 15528,
+  "total_dossiers_evaluated": 15531,
   "total_canonical_promoted": 1347,
-  "total_staged_for_review": 11476
+  "total_staged_for_review": 11478
 }

@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "bdf28ae6",
+    "sourceVersion": "40a7690e",
     "license": "MIT",
-    "contentHash": "53b64eb1c8d900d8256f40814c70da9453f1f77cba67b1461b8294ec8eb67fc1",
-    "lastHarvestedAt": "2026-12-31T23:49:06.509Z",
+    "contentHash": "043ffdff72bc6fcba5a626f5ed435d51afd034aaa1e1e85757dd934a776ab866",
+    "lastHarvestedAt": "2027-01-02T11:20:49.348Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -15165,8 +15165,8 @@
     "sourceUrl": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
     "sourceVersion": "hf-generalreasoning-relic-y2k-20b-chat",
     "license": "Open-Source",
-    "contentHash": "3a76209e791046788dc358f2afa050783a8285d28faaca788d355fae21eeb48a",
-    "lastHarvestedAt": "2026-12-19T18:39:25.992Z",
+    "contentHash": "dce5cbec3753d4185c52a6d0e27332275c67577cbec03e738fd6b8034d6478fe",
+    "lastHarvestedAt": "2027-01-02T11:22:16.244Z",
     "learningId": "learn-huggingface-generalreasoning-relic-y2k-20b-chat"
   },
   "zseven-w-op-studio": {
@@ -15998,5 +15998,15 @@
     "contentHash": "1e4212a6dc9d21793d72c4ca04e3e1593093bc70e746a09bdf84d9e25a6a42e4",
     "lastHarvestedAt": "2027-01-02T06:39:57.325Z",
     "learningId": "learn-github-explosivecoderflome-ai-novel-writing-assistant"
+  },
+  "chayanforyou-openscanner": {
+    "repository": "chayanforyou/OpenScanner",
+    "platform": "github",
+    "sourceUrl": "https://github.com/chayanforyou/OpenScanner",
+    "sourceVersion": "17651159",
+    "license": "GPL-3.0",
+    "contentHash": "28c993c64a85528c3688304620d42acb0b170d1f4bbd6ce66fb49f73f2d82e59",
+    "lastHarvestedAt": "2027-01-02T11:20:37.343Z",
+    "learningId": "learn-github-chayanforyou-openscanner"
   }
 }

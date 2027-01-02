@@ -23628,3 +23628,6 @@ Every entry in this ledger must capture:
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `5bd41444` | Multi-dimensional audit evidence | 2027-01-02T10:55:50.411Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `697e4389` | Multi-dimensional audit evidence | 2027-01-02T10:55:51.529Z |
 | `learn-dom-h-86657e1a` | `project://apache-shardingsphere` | `5bd41444` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-shardingsphere-learnings.md` | 2027-01-02T10:56:24.555Z |
+| `learn-github-chayanforyou-openscanner` | `https://github.com/chayanforyou/OpenScanner` | `17651159` | Multi-dimensional audit evidence | 2027-01-02T11:20:37.343Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `40a7690e` | Multi-dimensional audit evidence | 2027-01-02T11:20:49.348Z |
+| `learn-huggingface-generalreasoning-relic-y2k-20b-chat` | `https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat` | `hf-general` | Multi-dimensional audit evidence | 2027-01-02T11:22:16.244Z |

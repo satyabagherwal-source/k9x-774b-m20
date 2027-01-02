@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T10:56:30.048Z",
-  "total_verified_learnings": 9476,
+  "last_updated": "2027-01-02T11:22:26.980Z",
+  "total_verified_learnings": 9477,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44230,
+  "total_items": 44239,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -245493,8 +245493,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "bdf28ae6",
-      "content_hash": "53b64eb1c8d900d8256f40814c70da9453f1f77cba67b1461b8294ec8eb67fc1",
+      "source_version": "40a7690e",
+      "content_hash": "043ffdff72bc6fcba5a626f5ed435d51afd034aaa1e1e85757dd934a776ab866",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -245627,6 +245627,11 @@
           "number": 16855,
           "title": "Empirical Invariant Guard in file.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17107,
+          "title": "Require execute permission for explicit STRONG reads",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245634,7 +245639,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T23:49:05.866Z",
+      "verified_at": "2027-01-02T11:20:48.724Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245676,10 +245681,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "bdf28ae6",
-      "content_hash": "42364e4974bec57d7bc3146d80229ccbc8becd331899f9408fed6e91d14cdfed",
+      "source_version": "40a7690e",
+      "content_hash": "de7008d48040a66055e8e928f9ecac0dfcbc97a129db5554e777bc24eb4b834c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T23:49:07.512Z"
+      "persisted_at": "2027-01-02T11:20:50.340Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -245688,10 +245693,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "bdf28ae6",
-      "content_hash": "6b4c83a3ca47841b1720e7ddded31ec82dc0bf64e5543a5689ad0e487d08995a",
+      "source_version": "40a7690e",
+      "content_hash": "d03ac3e16a51d89fe9daa7fe71e7dc424804d6259828cfcfdb7e9a18d0b84f41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T23:49:07.981Z"
+      "persisted_at": "2027-01-02T11:20:50.821Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -276807,9 +276812,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd23a285949f264e32f53485d6ff208bc3739ac320c4cce0e7414fa1f7c883b9",
+      "content_hash": "4dacc114669339c837e457276fbdfe58ceda62492894f55b97a1237cb3890cf2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T00:21:34.670Z"
+      "persisted_at": "2027-01-02T11:22:26.512Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -276819,9 +276824,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd77e0b37636382ea486dc393056ec6e20380dfb92ee8264a5212dad0670e9a2",
+      "content_hash": "ac70e5365ef21ea6b072f37b436ddbb882d870c0cbbb8d02a6d131b5ac2d9db9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T00:21:35.157Z"
+      "persisted_at": "2027-01-02T11:22:26.980Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -549284,7 +549289,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
       "source_version": "hf-generalreasoning-relic-y2k-20b-chat",
-      "content_hash": "3a76209e791046788dc358f2afa050783a8285d28faaca788d355fae21eeb48a",
+      "content_hash": "dce5cbec3753d4185c52a6d0e27332275c67577cbec03e738fd6b8034d6478fe",
       "dossier_path": "07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md",
       "promoted_rules": [],
@@ -549293,7 +549298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-19T18:39:25.606Z",
+      "verified_at": "2027-01-02T11:22:15.753Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -549310,9 +549315,9 @@
       "title": "Research & Knowledge Intelligence: GeneralReasoning/Relic-Y2K-20B-Chat Core Invariants",
       "repository": "GeneralReasoning/Relic-Y2K-20B-Chat",
       "source_version": "hf-generalreasoning-relic-y2k-20b-chat",
-      "content_hash": "4bb1774021651299d56cc21d4868e202d141d948a5e92959f7f974c7b7cf1da0",
+      "content_hash": "7c1938239e18ba0730f34be071f871a960851ea47b9bc856eae4590dab944dd8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T18:39:26.371Z"
+      "persisted_at": "2027-01-02T11:22:16.746Z"
     },
     "rule-15023": {
       "learning_id": "rule-15023",
@@ -549374,9 +549379,9 @@
       "title": "Research & Knowledge Intelligence: hf-generalreasoning-relic-y2k-20b-chat-learnings Core Invariants",
       "repository": "hf-generalreasoning-relic-y2k-20b-chat-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e701a04517321e11ae1e6c801fbb5ea976d7cc6112362bcf05adc5a43cba012",
+      "content_hash": "9630874119c16d9f775125c8631bba3843ec6d9dc3b725ecda725b2e9996ddb2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-19T18:40:16.363Z"
+      "persisted_at": "2027-01-02T11:22:23.243Z"
     },
     "rule-15025": {
       "learning_id": "rule-15025",
@@ -624945,6 +624950,139 @@
       "content_hash": "9dc2e2ae9ad718517c897f95f7168f09772b1cf7cefdb4a29cf3fe252c77bc65",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T10:56:25.274Z"
+    },
+    "learn-github-chayanforyou-openscanner": {
+      "learning_id": "learn-github-chayanforyou-openscanner",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "chayanforyou/OpenScanner",
+      "repository": "chayanforyou/OpenScanner",
+      "slug": "chayanforyou-openscanner",
+      "platform": "github",
+      "source_url": "https://github.com/chayanforyou/OpenScanner",
+      "source_version": "17651159",
+      "content_hash": "28c993c64a85528c3688304620d42acb0b170d1f4bbd6ce66fb49f73f2d82e59",
+      "dossier_path": "07_PROJECT_LEARNING/chayanforyou-openscanner-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/chayanforyou-openscanner-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 17106,
+          "title": "Set iOS build number to 4",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2027-01-02T11:20:36.631Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-17106": {
+      "learning_id": "rule-17106",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17106,
+      "title": "Set iOS build number to 4",
+      "source_url": "https://github.com/chayanforyou/OpenScanner",
+      "source_version": "17651159",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T11:20:36.631Z"
+    },
+    "candidate_directive-set-ios-build-number-to-4": {
+      "item_id": "candidate_directive-set-ios-build-number-to-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-12E7-set-ios-build-number-to-4.md",
+      "title": "Set iOS build number to 4",
+      "repository": "chayanforyou-openscanner-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4333f37dfad7b52f71967187d44adedcd1e2cdd767ffe17c4f38cb1b60c94934",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T11:22:21.152Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chayanforyou-openscanner-technical-construction-intelligence-chayanforyou-opensc.md",
+      "title": "Technical Construction Intelligence: chayanforyou/OpenScanner Core Invariants",
+      "repository": "chayanforyou/OpenScanner",
+      "source_version": "17651159",
+      "content_hash": "7de702603f2f3d8748007426145b80d51c15eb1e81043f404f275fd6cf6a0b90",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T11:20:38.409Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-chayanforyou-openscanner": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chayanforyou-openscanner",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/chayanforyou-openscanner-verification-protocol-empirical-defect-shield-for-chaya.md",
+      "title": "Verification Protocol: Empirical Defect Shield for chayanforyou/OpenScanner",
+      "repository": "chayanforyou/OpenScanner",
+      "source_version": "17651159",
+      "content_hash": "dc50f49e3929fd7be8777eafa38cbd0a760e183ab04e96e2adfc52eb2c8b0918",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T11:20:38.900Z"
+    },
+    "rule-17107": {
+      "learning_id": "rule-17107",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17107,
+      "title": "Require execute permission for explicit STRONG reads",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "40a7690e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T11:20:48.724Z"
+    },
+    "candidate_directive-require-execute-permission-for-explicit-strong-reads": {
+      "item_id": "candidate_directive-require-execute-permission-for-explicit-strong-reads",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-165T-require-execute-permission-for-explicit-strong-reads.md",
+      "title": "Require execute permission for explicit STRONG reads",
+      "repository": "rqlite-rqlite-learnings",
+      "source_version": "HEAD",
+      "content_hash": "be14cbc0effa49bd141aa7a5e83ffd42258230c428b12ddd7f4f1d5e8ad1dcd7",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T11:22:26.034Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-learnings-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chayanforyou-openscanner-learnings-technical-construction-intelligence-chayanfor.md",
+      "title": "Technical Construction Intelligence: chayanforyou-openscanner-learnings Core Invariants",
+      "repository": "chayanforyou-openscanner-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04814070ee478eb4d0c3e76b1b8e8d4b906de789077275e595541cc4f3269dc9",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T11:22:21.700Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-chayanforyou-openscanner-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chayanforyou-openscanner-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/chayanforyou-openscanner-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for chayanforyou-openscanner-learnings",
+      "repository": "chayanforyou-openscanner-learnings",
+      "source_version": "HEAD",
+      "content_hash": "015d6f9d1daeadacae2b2690d9d7fa1a7156b02b57266b5848037c4b80deb8bd",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T11:22:22.175Z"
     }
   },
   "ai-builder-brain": {

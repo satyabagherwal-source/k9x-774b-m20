@@ -25672,5 +25672,20 @@
     "qualityScore": 2665,
     "verifiedOrg": false,
     "discoveredAt": "2027-01-02T06:36:05.332Z"
+  },
+  {
+    "name": "OpenScanner",
+    "fullName": "chayanforyou/OpenScanner",
+    "url": "https://github.com/chayanforyou/OpenScanner",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "A free, open source alternative to paid scanner apps. Scan, clean up, edit and share documents on Android and iOS, fully offline. No account, no ads.",
+    "stars": 1050,
+    "forks": 138,
+    "openIssues": 16,
+    "language": "Kotlin",
+    "qualityScore": 748,
+    "verifiedOrg": false,
+    "discoveredAt": "2027-01-02T11:18:44.321Z"
   }
 ]

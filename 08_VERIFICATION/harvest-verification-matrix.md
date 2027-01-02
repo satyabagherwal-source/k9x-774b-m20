@@ -23595,3 +23595,6 @@
 | `CYCLE-20270102-2YYU` | `2027-01-02T10:55:50.406Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17104` | Yes (`ccd2c526...`) |
 | `CYCLE-20270102-2ZSZ` | `2027-01-02T10:55:51.491Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17105` | Yes (`530d602c...`) |
 | `CYCLE-2027-01-02-PROJ-EVOLVE` | `2027-01-02T10:56:24.555Z` | `apache-shardingsphere` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-86657E1A` [Domain H] | Yes (`0882c8b1...`) |
+| `CYCLE-20270102-YUAH` | `2027-01-02T11:20:37.337Z` | `chayanforyou/OpenScanner` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17106` | Yes (`28c993c6...`) |
+| `CYCLE-20270102-Z3JY` | `2027-01-02T11:20:49.342Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17107` | Yes (`043ffdff...`) |
+| `CYCLE-20270102-0YLP` | `2027-01-02T11:22:16.237Z` | `GeneralReasoning/Relic-Y2K-20B-Chat` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md` | Yes (`dce5cbec...`) |

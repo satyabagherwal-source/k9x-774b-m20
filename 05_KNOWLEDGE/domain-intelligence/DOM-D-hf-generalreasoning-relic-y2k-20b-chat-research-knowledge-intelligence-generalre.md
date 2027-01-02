@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat",
   "source_version": "hf-generalreasoning-relic-y2k-20b-chat",
   "license": "Open-Source",
-  "timestamp": "2026-12-19T18:39:26.371Z",
+  "timestamp": "2027-01-02T11:22:16.745Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-generalreasoning-relic-y2k-20b-chat",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [GeneralReasoning/Relic-Y2K-20B-Chat](https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat) (Revision: `hf-general`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-19T18:39:26.371Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T11:22:16.745Z`  
 > **Learning ID**: `learn-huggingface-generalreasoning-relic-y2k-20b-chat`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-generalreasoning-relic-y2k-20b-chat-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat](https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-19T18:39:25.048Z  
+> **Harvest Timestamp**: 2027-01-02T11:20:33.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1153 downloads | 213 likes
+- **Stars / Engagement**: 7078 downloads | 634 likes
 
 ---
 

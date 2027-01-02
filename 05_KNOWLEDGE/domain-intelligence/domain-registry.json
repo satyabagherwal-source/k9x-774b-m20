@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T10:56:29.208Z",
-  "total_records": 5236,
+  "last_updated": "2027-01-02T11:22:26.512Z",
+  "total_records": 5238,
   "domains": {
     "A": {
       "total": 70,
@@ -2848,7 +2848,7 @@
       ]
     },
     "H": {
-      "total": 1449,
+      "total": 1451,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4298,7 +4298,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-naklecha-caramel-2-learnings-core-invaria",
         "domain_intelligence-technical-construction-intelligence-unsloth-muse-glimmer-1-5-30b-gguf-core-invar",
         "domain_intelligence-technical-construction-intelligence-hf-unsloth-muse-glimmer-1-5-30b-gguf-learnin",
-        "DOM-H-86657E1A"
+        "DOM-H-86657E1A",
+        "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-learnings-core-inva"
       ]
     },
     "I": {
@@ -19113,8 +19115,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "42364e4974bec57d7bc3146d80229ccbc8becd331899f9408fed6e91d14cdfed",
-      "created_at": "2026-12-31T23:49:07.512Z"
+      "content_hash": "de7008d48040a66055e8e928f9ecac0dfcbc97a129db5554e777bc24eb4b834c",
+      "created_at": "2027-01-02T11:20:50.340Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -26113,8 +26115,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "dd23a285949f264e32f53485d6ff208bc3739ac320c4cce0e7414fa1f7c883b9",
-      "created_at": "2026-12-29T00:21:34.670Z"
+      "content_hash": "4dacc114669339c837e457276fbdfe58ceda62492894f55b97a1237cb3890cf2",
+      "created_at": "2027-01-02T11:22:26.512Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",
@@ -81148,8 +81150,8 @@
       "title": "Research & Knowledge Intelligence: GeneralReasoning/Relic-Y2K-20B-Chat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-generalreasoning-relic-y2k-20b-chat-research-knowledge-intelligence-generalre.md",
       "repository": "GeneralReasoning/Relic-Y2K-20B-Chat",
-      "content_hash": "4bb1774021651299d56cc21d4868e202d141d948a5e92959f7f974c7b7cf1da0",
-      "created_at": "2026-12-19T18:39:26.371Z"
+      "content_hash": "7c1938239e18ba0730f34be071f871a960851ea47b9bc856eae4590dab944dd8",
+      "created_at": "2027-01-02T11:22:16.746Z"
     },
     "DOM-D-5271DD03": {
       "record_id": "DOM-D-5271DD03",
@@ -81199,8 +81201,8 @@
       "title": "Research & Knowledge Intelligence: hf-generalreasoning-relic-y2k-20b-chat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-generalreasoning-relic-y2k-20b-chat-learnings-research-knowledge-intelligence.md",
       "repository": "hf-generalreasoning-relic-y2k-20b-chat-learnings",
-      "content_hash": "9e701a04517321e11ae1e6c801fbb5ea976d7cc6112362bcf05adc5a43cba012",
-      "created_at": "2026-12-19T18:40:16.363Z"
+      "content_hash": "9630874119c16d9f775125c8631bba3843ec6d9dc3b725ecda725b2e9996ddb2",
+      "created_at": "2027-01-02T11:22:23.243Z"
     },
     "domain_intelligence-product-intelligence-ontos-ai-knowhere-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-ontos-ai-knowhere-core-invariants",
@@ -95759,6 +95761,24 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2027-01-02T10:56:24.468Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: chayanforyou/OpenScanner Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chayanforyou-openscanner-technical-construction-intelligence-chayanforyou-opensc.md",
+      "repository": "chayanforyou/OpenScanner",
+      "content_hash": "7de702603f2f3d8748007426145b80d51c15eb1e81043f404f275fd6cf6a0b90",
+      "created_at": "2027-01-02T11:20:38.409Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-learnings-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-chayanforyou-openscanner-learnings-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: chayanforyou-openscanner-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chayanforyou-openscanner-learnings-technical-construction-intelligence-chayanfor.md",
+      "repository": "chayanforyou-openscanner-learnings",
+      "content_hash": "04814070ee478eb4d0c3e76b1b8e8d4b906de789077275e595541cc4f3269dc9",
+      "created_at": "2027-01-02T11:22:21.700Z"
     }
   }
 }
