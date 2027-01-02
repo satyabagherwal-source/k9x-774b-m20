@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T02:15:58.008Z",
+  "last_updated": "2027-01-02T02:32:19.128Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3592,14 +3592,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "14dcb34a743803273ff1ad8e26e4ecce5aaa108d9015ba689daed94e1abd9227",
-      "verified_at": "2027-01-02T00:12:01.241Z",
+      "content_hash": "1986678e823a6ca062d1c718824bdfd555aabd4637d243c4ba3393ab08a9328f",
+      "verified_at": "2027-01-02T02:32:19.127Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T00:12:01.241Z"
+      "last_updated": "2027-01-02T02:32:19.127Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -6712,14 +6712,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vi-websocat",
-      "content_hash": "8c31b3ab008a86f2ebd072ed8b0745624fc28df0f6c7fd6f00e51397fb576ce4",
-      "verified_at": "2026-12-29T02:43:31.234Z",
+      "content_hash": "cb6c8cfaa50d877cbc69b363d8ae7d142855016574d2968e558db47316cfa197",
+      "verified_at": "2027-01-02T02:32:03.600Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T02:43:31.234Z"
+      "last_updated": "2027-01-02T02:32:03.600Z"
     },
     "keybase/client": {
       "repository": "keybase/client",
@@ -13207,14 +13207,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juullabs-kable",
-      "content_hash": "bc9eeeec21ebe4f242debdf9f7f3cef3bcc1050560a946c63e1ca87a739024a6",
-      "verified_at": "2026-12-22T02:12:23.279Z",
+      "content_hash": "3a258c554d4fc2abfa43fbd3e51e178b3b323d1e54b91594d0d14646e2410f3b",
+      "verified_at": "2027-01-02T02:32:09.180Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-22T02:12:23.279Z"
+      "last_updated": "2027-01-02T02:32:09.180Z"
     },
     "tmolavi/siteprobe": {
       "repository": "tmolavi/siteprobe",
@@ -22342,14 +22342,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
-      "content_hash": "97a0f14541ad42c1cfb3c79d14df26495e15d6e11b52eff02ea0491d0309e0ca",
-      "verified_at": "2026-12-18T17:43:24.190Z",
+      "content_hash": "30274b0be6ec066a7a5b1e90f32945695499575f6f33d91830262ecdcbf5087c",
+      "verified_at": "2027-01-02T02:32:00.291Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T17:43:24.190Z"
+      "last_updated": "2027-01-02T02:32:00.291Z"
     },
     "thinkingmachines/Inkling-2-Mini-Base": {
       "repository": "thinkingmachines/Inkling-2-Mini-Base",

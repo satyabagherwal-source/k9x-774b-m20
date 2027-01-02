@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-22T02:12:37.550Z",
+  "timestamp": "2027-01-02T02:32:29.554Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-juullabs-kable-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [juullabs-kable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-22T02:12:37.550Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T02:32:29.554Z`  
 > **Learning ID**: `LEARN-EVO-juullabs-kable-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from juullabs-kable-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juullabs-kable-learnings.md`  
 > **Source**: github ([https://github.com/JuulLabs/kable](https://github.com/JuulLabs/kable))  
-> **Source Version**: `59da1766`  
+> **Source Version**: `2e086af1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-22T02:12:21.312Z  
+> **Timestamp**: 2027-01-02T02:32:06.652Z  
 > **Learning ID**: `learn-github-juullabs-kable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juullabs-kable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/JuulLabs/kable](https://github.com/JuulLabs/kable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-22T02:12:21.307Z  
+> **Harvest Timestamp**: 2027-01-02T02:32:06.646Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kotlin Asynchronous Bluetooth Low-Energy
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1212 stars
+- **Stars / Engagement**: 1215 stars
 
 ---
 
@@ -1147,29 +1147,175 @@ internal val bluetoothState = broadcastReceiverFlow(intentFilter)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59da1766` (2026-12-18)
-**Commit Message**: Update krayon to v0.25.0 (#1344)
+### Incident Patch 1: `2e086af1` (2026-12-29)
+**Commit Message**: Update Rust crate tokio to v1.55.0 (#1341)
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `kable-btleplug-ffi/Cargo.lock` (modified, +22/-16)
 ```diff
-@@ -9,7 +9,7 @@ coroutines = "1.11.0"
- jna = "5.19.1"
- jvm-toolchain = "17"
- kotlin = "2.5.0"
--krayon = "0.24.0"
-+krayon = "0.25.0"
- voyager = "2.2.21-1.10.3"
+@@ -528,7 +528,7 @@ dependencies = [
+  "simd_cesu8",
+  "thiserror",
+  "walkdir",
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
  
- [libraries]
+ [[package]]
+@@ -575,9 +575,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "libc"
+-version = "0.2.184"
++version = "0.2.192"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
++checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+ 
+ [[package]]
+ name = "libdbus-sys"
+@@ -624,9 +624,9 @@ checksum = "68354c5c6bd36d73ff3feceb05efa59b6acb7626617f4962be322a825e61f79a"
+ 
+ [[package]]
+ name = "mio"
+-version = "1.2.0"
++version = "1.2.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "50b7e5b27aa02a74bac8c3f23f448f8d87ff11f92d3aac1a6ed369ee08cc56c1"
++checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
+ dependencies = [
+  "libc",
+  "wasi 0.11.0+wasi-snapshot-preview1",
+@@ -696,7 +696,7 @@ dependencies = [
+  "libc",
+  "redox_syscall",
+  "smallvec",
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -1048,16 +1048,16 @@ dependencies = [
+ 
+ [[package]]
+ name = "tokio"
+-version = "1.54.1"
++version = "1.55.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
++checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
+ dependencies = [
+  "libc",
+  "mio",
+  "pin-project-lite",
+  "socket2",
+  "tokio-macros",
+- "windows-sys 0.61.2",
++ "windows-link 0.101.0",
+ ]
+ 
+ [[package]]
+@@ -1440,7 +1440,7 @@ checksum = "b8e83a14d34d0623b51dce9581199302a221863196a1dde71a7663a4c2be9deb"
+ dependencies = [
+  "windows-implement",
+  "windows-interface",
+- "windows-link",
++ "windows-link 0.2.1",
+  "windows-result",
+  "windows-strings",
+ ]
+@@ -1452,7 +1452,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e1d6f90251fe18a279739e78025bd6ddc52a7e22f921070ccdc67dde84c605cb"
+ dependencies = [
+  "windows-core",
+- "windows-link",
++ "windows-link 0.2.1",
+  "windows-threading",
+ ]
+ 
+@@ -1484,14 +1484,20 @@ version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+ 
++[[package]]
++name = "windows-link"
++version = "0.101.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
++
+ [[package]]
+ name = "windows-numerics"
+ version = "0.3.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6e2e40844ac143cdb44aead537bbf727de9b044e107a0f1220392177d15b0f26"
+ dependencies = [
+  "windows-core",
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -1500,7 +1506,7 @@ version = "0.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7781fa89eaf60850ac3d2da7af8e5242a5ea78d1a11c49bf2910bb5a73853eb5"
+ dependencies = [
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -1509,7 +1515,7 @@ version = "0.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7837d08f69c77cf6b07689544538e017c1bfcf57e34b4c0ff58e6c2cd3b37091"
+ dependencies = [
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -1527,7 +1533,7 @@ version = "0.61.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
+ dependencies = [
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+@@ -1552,7 +1558,7 @@ version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3949bd5b99cafdf1c7ca86b43ca564028dfe27d66958f2470940f73d86d75b37"
+ dependencies = [
+- "windows-link",
++ "windows-link 0.2.1",
+ ]
+ 
+ [[package]]
+```
+
+---
+
+### Incident Patch 2: `5602dff0` (2026-12-29)
+**Commit Message**: Update release-drafter/release-drafter action to v8 (#1346)
+
+**File**: `.github/workflows/release-drafter.yml` (modified, +1/-1)
+```diff
+@@ -13,6 +13,6 @@ jobs:
+       pull-requests: read
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: release-drafter/release-drafter@v7
++      - uses: release-drafter/release-drafter@v8
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1348** (2026-12-29): Update dependency org.jetbrains.kotlinx:kotlinx-datetime to v0.9.1 (@juul-mobile-bot)
+- **PR #1347** (2026-12-29): Update dependency androidx.activity:activity-compose to v1.13.1 (@juul-mobile-bot)
+- **PR #1346** (2026-12-29): Update release-drafter/release-drafter action to v8 (@juul-mobile-bot)
 - **PR #1344** (2026-12-18): Update krayon to v0.25.0 (@juul-mobile-bot)
 - **PR #1343** (2026-12-16): Replace `unzip` with `jar xf` in `assemble-rust` workflows (@twyatt)
-- **PR #1335** (2026-12-09): Update Rust crate serde to v1.0.230 (@juul-mobile-bot)
-- **PR #1334** (2026-12-09): Update plugin dokka to v2.3.1 (@juul-mobile-bot)
-- **PR #1333** (2026-12-08): Add CI check to validate `.sdkmanrc` (@twyatt)
-- **PR #1332** (2026-12-07): Update Rust crate serde_json to v1.0.157 (@juul-mobile-bot)
+- **PR #1341** (2026-12-29): Update Rust crate tokio to v1.55.0 (@juul-mobile-bot)
 
 ---
 
@@ -1189,31 +1335,67 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update krayon to v0.25.0
+## X. Update Rust crate tokio to v1.55.0
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kable-btleplug-ffi/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in JuulLabs/kable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59da1766`: Update krayon to v0.25.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e086af1`: Update Rust crate tokio to v1.55.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kable-btleplug-ffi/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-krayon = "0.25.0"
+ "windows-link 0.2.1",
+version = "0.2.192"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+version = "1.2.6"
+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
+ "windows-link 0.2.1",
+version = "1.55.0"
+checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
+ "windows-link 0.101.0",
+ "windows-link 0.2.1",
+ "windows-link 0.2.1",
+[[package]]
+name = "windows-link"
+version = "0.101.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f4e57b2aae53a240c62b65069a63eaf8d5fa747f5d0d8e670c5210a98847bce4"
+
+ "windows-link 0.2.1",
+ "windows-link 0.2.1",
+ "windows-link 0.2.1",
+ "windows-link 0.2.1",
+ "windows-link 0.2.1",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-krayon = "0.24.0"
+ "windows-link",
+version = "0.2.184"
+checksum = "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af"
+version = "1.2.0"
+checksum = "50b7e5b27aa02a74bac8c3f23f448f8d87ff11f92d3aac1a6ed369ee08cc56c1"
+ "windows-link",
+version = "1.54.1"
+checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+ "windows-sys 0.61.2",
+ "windows-link",
+ "windows-link",
+ "windows-link",
+ "windows-link",
+ "windows-link",
+ "windows-link",
+ "windows-link",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59da1766` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e086af1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

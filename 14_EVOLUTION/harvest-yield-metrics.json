@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T02:15:58.004Z",
-  "total_cycles_completed": 22034,
-  "total_learnings_persisted": 22034,
-  "total_rules_promoted": 18430,
+  "last_updated": "2027-01-02T02:32:19.123Z",
+  "total_cycles_completed": 22038,
+  "total_learnings_persisted": 22038,
+  "total_rules_promoted": 18433,
   "history": [
-    {
-      "timestamp": "2027-01-01T06:08:30.330Z",
-      "repository": "KRAFTON/Raon-1-mini",
-      "learningId": "learn-huggingface-krafton-raon-1-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T06:08:34.761Z",
-      "repository": "tuist/tuist",
-      "learningId": "learn-github-tuist-tuist",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T06:08:44.026Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T06:24:35.660Z",
-      "repository": "sand-ai/MAGI-2-preview",
-      "learningId": "learn-huggingface-sand-ai-magi-2-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T06:24:51.883Z",
       "repository": "duckdb/duckdb",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-02T02:15:58.004Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T02:32:00.287Z",
+      "repository": "ukisai/Swift-Qwen4-35B-A3B",
+      "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T02:32:03.596Z",
+      "repository": "vi/websocat",
+      "learningId": "learn-github-vi-websocat",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T02:32:09.176Z",
+      "repository": "JuulLabs/kable",
+      "learningId": "learn-github-juullabs-kable",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T02:32:19.123Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

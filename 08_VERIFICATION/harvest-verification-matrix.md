@@ -23511,3 +23511,7 @@
 | `CYCLE-20270102-I1PI` | `2027-01-02T02:15:41.094Z` | `ACE-Music/ACE-Music-V1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ace-music-ace-music-v1-flash-learnings.md` | Yes (`c0ddbb9c...`) |
 | `CYCLE-20270102-IBAL` | `2027-01-02T02:15:53.517Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17053` | Yes (`4ed8ae33...`) |
 | `CYCLE-20270102-IEQS` | `2027-01-02T02:15:57.988Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17054` | Yes (`1dfb217a...`) |
+| `CYCLE-20270102-318S` | `2027-01-02T02:32:00.268Z` | `ukisai/Swift-Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-learnings.md` | Yes (`30274b0b...`) |
+| `CYCLE-20270102-33SN` | `2027-01-02T02:32:03.575Z` | `vi/websocat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17055` | Yes (`cb6c8cfa...`) |
+| `CYCLE-20270102-383P` | `2027-01-02T02:32:09.157Z` | `JuulLabs/kable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17056` | Yes (`3a258c55...`) |
+| `CYCLE-20270102-3FS1` | `2027-01-02T02:32:19.105Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17057` | Yes (`1986678e...`) |

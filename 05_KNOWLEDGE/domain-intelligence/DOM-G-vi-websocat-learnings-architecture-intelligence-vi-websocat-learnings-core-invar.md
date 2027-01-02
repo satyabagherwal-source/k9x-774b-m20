@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-29T02:43:52.926Z",
+  "timestamp": "2027-01-02T02:32:24.808Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vi-websocat-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vi-websocat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-29T02:43:52.926Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T02:32:24.808Z`  
 > **Learning ID**: `LEARN-EVO-vi-websocat-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vi-websocat-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vi-websocat-learnings.md`  
 > **Source**: github ([https://github.com/vi/websocat](https://github.com/vi/websocat))  
-> **Source Version**: `1eadccc6`  
+> **Source Version**: `5e086c6e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-29T02:43:28.755Z  
+> **Timestamp**: 2027-01-02T02:32:01.050Z  
 > **Learning ID**: `learn-github-vi-websocat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vi-websocat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vi/websocat](https://github.com/vi/websocat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T02:43:28.456Z  
+> **Harvest Timestamp**: 2027-01-02T02:32:01.040Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Command-line client for WebSockets, like netcat (or curl) for ws:// with advanced socat-like functions
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 8795 stars
+- **Stars / Engagement**: 8798 stars
 
 ---
 
@@ -2098,11 +2098,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #334** (2027-01-02): **Match --server-protocol against all client-offered WebSocket protocols**
+  *Symptoms*: When `--server-protocol` is set, `ws_upgrade_peer` previously checked only the first entry of the client's `Sec-WebSocket-Protocol` list (`pp.iter().next()`). As a result, clients offering multiple subprotocols (either comma-separated or across multiple headers, as allowed by RFC 6455) were rejected with `400 Bad Request` whenever the configured `--server-protocol` was not listed first.  Check whether the configured protocol appears anywhere in the client's offered `Sec-WebSocket-Protocol` list (`pp.contains(&rp)`), and add unit tests covering comma-separated headers, repeated headers, and rejection of unoffered protocols.  Verified locally with `cargo test` (9 unit + 8 integration tests pass) and `cargo clippy`.
+
 - **Issue #331** (2026-12-28): **Escape JSON-RPC method names when formatting requests**
   *Symptoms*: The `jsonrpc:` overlay copies method names into a quoted JSON string without escaping them. A method containing a quote, backslash, or control character therefore emits malformed or altered JSON.  Escape those bytes when writing the method string, preserving normal UTF-8 and existing parameters.  The new regression fails on HEAD and passes after the fix. All 7 library tests and 7 integration tests passed. The existing `unix` and `abstract_` tests fail with Operation not permitted on both pristine HEAD and the patch. `cargo clippy --locked` and `git diff --check` passed.
-
-- **Issue #330** (2026-12-25): **Make cmd tests pass on macOS and slow machines**
-  *Symptoms*: Follow-up to #326, only the tests part. `--quiet` / `--debug` will be a separate PR.  On my Mac 5 of the 7 tests in `tests/cmd.rs` fail (`cargo test --features ioful_tests`). Now all 7 pass.  **`cmd_endpoint`, `exec_endpoint`**: they now use `/usr/bin/printf`. That alone was not enough: the macOS `printf` does not know `\x00` and prints `ABCx00DEF`. So I also changed it to the octal `\000`, which works in both GNU and macOS `printf`.  **`tricky`, `async_fd`, `async_fd_exec`**: the sleep is now 0.5 by default, and `WEBSOCAT_TEST_SLEEP` overrides it (in seconds, there is a comment next to it). It is still a plain `sleep` in the same shell script.  I also had to raise `--global-timeout-ms` of the listener from 500 to 10000. With a 0.5 s sleep the listener was already gone when the client connected. The listener still exits as soon as the exchange is done, so a passing run of `cmd.rs` takes about 0.55 s (0.77 s before, with the failures). The downside: if one of these 3 tests fails, it now takes 10 s to say so.  Checked on macOS only: - full run: 133 passed, 0 failed (128 and 5 before) - `cmd.rs` 20 times in a row: all passed - 0.5 s is still not always enough here when cargo has just rebuilt something: 2 of 17 such runs got "Connection refused". With `WEBSOCAT_TEST_SLEEP=2`, 14 of 14 passed. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2119,126 +2119,196 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1eadccc6` (2026-12-28)
-**Commit Message**: Merge pull request #331 from metraflaxtech-png/fix/jsonrpc-method-name-escaping
+### Incident Patch 1: `52f31302` (2027-01-02)
+**Commit Message**: Merge pull request #329 from basil-k-aji-dev/fix/lengthprefixed-write-length-overflow
 
-Escape JSON-RPC method names when formatting requests
+Reject packets that do not fit the length-prefix header
 
-**File**: `src/jsonrpc_peer.rs` (modified, +24/-1)
+**File**: `src/lengthprefixed_peer.rs` (modified, +48/-0)
 ```diff
-@@ -103,7 +103,22 @@ impl Read for JsonRpcWrapper {
-         let _ = bb.write_all(format!("{}", self.1).as_bytes());
-         self.1 += 1;
-         let _ = bb.write_all(b", \"method\":\"");
--        let _ = bb.write_all(&method);
-+        for c in method {
-+            match c {
-+                b'"' => {
-+                    let _ = bb.write_all(b"\\\"");
+@@ -189,6 +189,11 @@ impl Write for Packet2LengthPrefixedWrapper {
+         // Assuming `write` is retried with the same buffer when we return WouldBlock
+         loop {
+             if self.length_pos == self.length_starting_pos {
++                let header_bytes = self.length_ending_pos - self.length_starting_pos;
++                if header_bytes < 8 && (buf.len() as u64) >> (8 * header_bytes) != 0 {
++                    error!("Packet of {} bytes does not fit in {}-byte length prefix", buf.len(), header_bytes);
++                    return Err(io_other_error(simple_err("Packet length overflow".into())));
 +                }
-+                b'\\' => {
-+                    let _ = bb.write_all(b"\\\\");
-+                }
-+                0..=0x1f => {
-+                    let _ = write!(bb, "\\u{:04x}", c);
-+                }
-+                _ => {
-+                    let _ = bb.write_all(&[c]);
-+                }
-+            }
-+        }
-         let _ = bb.write_all(b"\", \"params\":");
-         let needs_brackets = params.is_empty() || params[0] != b'{' && params[0] != b'[';
-         if !params.is_empty() && params[params.len() - 1] == b'\n' {
-@@ -142,6 +157,14 @@ mod tests {
-         String::from_utf8(buf[..n].to_vec()).unwrap()
+                 if self.little_endian {
+                     self.length_buffer = (buf.len() as u64).to_le_bytes()
+                 } else {
+@@ -230,3 +235,46 @@ impl AsyncWrite for Packet2LengthPrefixedWrapper {
+         self.inner.shutdown()
      }
- 
-+    #[test]
-+    fn jsonrpc_escapes_method_name() {
-+        assert_eq!(
-+            convert(b"say\"hello\\world\x01\n"),
-+            "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"say\\\"hello\\\\world\\u0001\", \"params\":[]}\n"
-+        );
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::Packet2LengthPrefixedWrapper;
++    use std::cell::RefCell;
++    use std::io::Write;
++    use std::rc::Rc;
++
++    #[derive(Clone, Default)]
++    struct Sink(Rc<RefCell<Vec<u8>>>);
++    impl Write for Sink {
++        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
++            self.0.borrow_mut().extend_from_slice(buf);
++            Ok(buf.len())
++        }
++        fn flush(&mut self) -> std::io::Result<()> {
++            Ok(())
++        }
++    }
++    impl tokio_io::AsyncWrite for Sink {
++        fn shutdown(&mut self) -> futures::Poll<(), std::io::Error> {
++            Ok(().into())
++        }
 +    }
 +
-     #[test]
-     fn jsonrpc_crlf_line_endings() {
-         let expected = "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"ping\", \"params\":[]}\n";
++    #[test]
++    fn lengthprefixed_rejects_packet_too_long_for_header() {
++        let sink = Sink::default();
++        let mut w = Packet2LengthPrefixedWrapper {
++            inner: Box::new(sink.clone()),
++            length_buffer: [0; 8],
++            length_starting_pos: 7,
++            length_pos: 7,
++            length_ending_pos: 8,
++            little_endian: false,
++            data_written_so_far: 0,
++        };
++        assert!(w.write(&[0u8; 300]).is_err());
++        assert!(sink.0.borrow().is_empty());
++        assert_eq!(w.write(&[1, 2]).unwrap(), 2);
++        assert_eq!(&*sink.0.borrow(), &[2, 1, 2]);
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `5bbb2ab4` (2026-12-27)
-**Commit Message**: Merge pull request #328 from basil-k-aji-dev/fix/jsonrpc-crlf-method-name
+### Incident Patch 2: `5e086c6e` (2027-01-02)
+**Commit Message**: Merge pull request #334 from harmless-bot/fix-server-protocol-matching
 
-Treat CR as whitespace in the jsonrpc parser
+Match --server-protocol against all client-offered WebSocket protocols
 
-**File**: `src/jsonrpc_peer.rs` (modified, +27/-3)
+**File**: `src/ws_server_peer.rs` (modified, +88/-5)
 ```diff
-@@ -64,22 +64,22 @@ impl Read for JsonRpcWrapper {
-         for &c in b[..n].iter() {
-             match s {
-                 PS::BeforeMethodName => {
--                    if c == b' ' || c == b'\t' || c == b'\n' {
-+                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
-                         // ignore
-                     } else {
-                         method.push(c);
-                         s = PS::InsideMethodName;
-                     }
-                 }
-                 PS::InsideMethodName => {
--                    if c == b' ' || c == b'\t' || c == b'\n' {
-+                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
-                         s = PS::AfterMethodName;
-                     } else {
-                         method.push(c);
-                     }
-                 }
-                 PS::AfterMethodName => {
--                    if c == b' ' || c == b'\t' || c == b'\n' {
-+                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
-                         // ignore
-                     } else {
-                         params.push(c);
-@@ -129,3 +129,27 @@ impl Read for JsonRpcWrapper {
-     }
+@@ -145,11 +145,7 @@ pub fn ws_upgrade_peer(
+                         // Warn if not present in client protocols
+                         let mut present = false;
+                         if let Some(pp) = pp {
+-                            if let Some(pp) = pp.iter().next() {
+-                                if pp == &rp {
+-                                    present = true;
+-                                }
+-                            }
++                            present = pp.contains(&rp);
+                         }
+                         if !present {
+                             if pp.is_none() {
+@@ -255,3 +251,90 @@ pub fn ws_upgrade_peer(
+     let step4 = step3.map_err(box_up_err);
+     Box::new(step4) as BoxedNewPeerFuture
  }
- impl AsyncRead for JsonRpcWrapper {}
 +
 +#[cfg(test)]
 +mod tests {
-+    use super::JsonRpcWrapper;
-+    use std::io::Read;
++    use super::ws_upgrade_peer;
++    use crate::{L2rUser, Options, Peer};
++    use futures::{Async, Future, Poll};
++    use std::cell::RefCell;
++    use std::io::{Cursor, Write};
++    use std::rc::Rc;
++    use tokio_io::AsyncWrite;
 +
-+    fn convert(input: &'static [u8]) -> String {
-+        let mut w = JsonRpcWrapper(Box::new(std::io::Cursor::new(input)), 1, false);
-+        let mut buf = [0u8; 256];
-+        let n = w.read(&mut buf).unwrap();
-+        String::from_utf8(buf[..n].to_vec()).unwrap()
++    struct SharedWriter(Rc<RefCell<Vec<u8>>>);
++
++    impl Write for SharedWriter {
++        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
++            self.0.borrow_mut().extend_from_slice(buf);
++            Ok(buf.len())
++        }
++        fn flush(&mut self) -> std::io::Result<()> {
++            Ok(())
++        }
++    }
++
++    impl AsyncWrite for SharedWriter {
++        fn shutdown(&mut self) -> Poll<(), std::io::Error> {
++            Ok(Async::Ready(()))
++        }
++    }
++
++    fn run_upgrade(extra_headers: &str, server_protocol: Option<&str>) -> (bool, String) {
++        let req = format!(
++            "GET / HTTP/1.1\r\n\
++             Host: localhost\r\n\
++             Upgrade: websocket\r\n\
++             Connection: Upgrade\r\n\
++             Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
++             Sec-WebSocket-Version: 13\r\n\
++             {}\r\n",
++            extra_headers
++        );
++        let out = Rc::new(RefCell::new(Vec::new()));
++        let peer = Peer::new(
++            Cursor::new(req.into_bytes()),
++            SharedWriter(out.clone()),
++            None,
++        );
++        let res = ws_upgrade_peer(
++            peer,
++            Rc::new(None),
++            Rc::new(vec![]),
++            server_protocol.map(|s| s.to_string()),
++            vec![],
++            Rc::new(Options::default()),
++            L2rUser::ReadFrom(Rc::new(Default::default())),
++        )
++        .wait();
++        let response = String::from_utf8(out.borrow().clone()).unwrap();
++        (res.is_ok(), response)
 +    }
 +
 +    #[test]
-+    fn jsonrpc_crlf_line_endings() {
-+        let expected = "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"ping\", \"params\":[]}\n";
-+        assert_eq!(convert(b"ping\n"), expected);
-+        assert_eq!(convert(b"ping\r\n"), expected);
-+        assert_eq!(
-+            convert(b"add\r\n[1,2]\r\n"),
-+            "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"add\", \"params\":[1,2]}\n"
++    fn server_protocol_matches_non_first_offered_protocol() {
++        let (ok, resp) = run_upgrade("Sec-WebSocket-Protocol: foo, bar\r\n", Some("bar"));
++        assert!(ok, "expected upgrade to succeed, got response:\n{}", resp);
++        assert!(resp.starts_with("HTTP/1.1 101"));
++        assert!(resp.contains("Sec-WebSocket-Protocol: bar\r\n"));
++
++        let (ok, resp) = run_upgrade(
++            "Sec-WebSocket-Protocol: foo\r\nSec-WebSocket-Protocol: bar\r\n",
++            Some("bar"),
 +        );
++        assert!(ok, "expected upgrade to succeed, got response:\n{}", resp);
++        assert!(resp.starts_with("HTTP/1.1 101"));
++        assert!(resp.contains("Sec-WebSocket-Protocol: bar\r\n"));
++    }
++
++    #[test]
++    fn server_protocol_rejects_unoffered_protocol() {
++        let (ok, resp) = run_upgrade("Sec-WebSocket-Protocol: foo, bar\r\n", Some("baz"));
++        assert!(
++            !ok,
++            "expected upgrade to be rejected, got response:\n{}",
++            resp
++        );
++        assert!(resp.starts_with("HTTP/1.1 400"));
 +    }
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #334** (2027-01-02): Match --server-protocol against all client-offered WebSocket protocols (@harmless-bot)
 - **PR #331** (2026-12-28): Escape JSON-RPC method names when formatting requests (@metraflaxtech-png)
 - **PR #330** (2026-12-25): Make cmd tests pass on macOS and slow machines (@bardrop)
+- **PR #329** (2027-01-02): Reject packets that do not fit the length-prefix header (@basil-k-aji-dev)
 - **PR #328** (2026-12-27): Treat CR as whitespace in the jsonrpc parser (@basil-k-aji-dev)
 - **PR #327** (2026-12-27): Keep sending a long unfinished last line in line2msg at EOF (@basil-k-aji-dev)
-- **PR #326** (2026-12-20): Write logs to stderr instead of stdout (@bardrop)
-- **PR #325** (2026-12-15): Send the last line as a complete message when input ends without a newline (@bardrop)
 
 ---
 
@@ -2258,54 +2328,65 @@ Treat CR as whitespace in the jsonrpc parser
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in jsonrpc_peer.rs
+## X. Empirical Invariant Guard in lengthprefixed_peer.rs
 
 **RULE**:
-When implementing operations in `src/jsonrpc_peer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vi/websocat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/lengthprefixed_peer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vi/websocat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1eadccc6`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `52f31302`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jsonrpc_peer.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/lengthprefixed_peer.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        for c in method {
-            match c {
-                b'"' => {
-                    let _ = bb.write_all(b"\\\"");
+                let header_bytes = self.length_ending_pos - self.length_starting_pos;
+                if header_bytes < 8 && (buf.len() as u64) >> (8 * header_bytes) != 0 {
+                    error!("Packet of {} bytes does not fit in {}-byte length prefix", buf.len(), header_bytes);
+                    return Err(io_other_error(simple_err("Packet length overflow".into())));
                 }
-                b'\\' => {
-                    let _ = bb.write_all(b"\\\\");
-                }
-                0..=0x1f => {
-                    let _ = write!(bb, "\\u{:04x}", c);
-                }
-                _ => {
-                    let _ = bb.write_all(&[c]);
-                }
-            }
+
+#[cfg(test)]
+mod tests {
+    use super::Packet2LengthPrefixedWrapper;
+    use std::cell::RefCell;
+    use std::io::Write;
+    use std::rc::Rc;
+
+    #[derive(Clone, Default)]
+    struct Sink(Rc<RefCell<Vec<u8>>>);
+    impl Write for Sink {
+        fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+            self.0.borrow_mut().extend_from_slice(buf);
+            Ok(buf.len())
         }
-    #[test]
-    fn jsonrpc_escapes_method_name() {
-        assert_eq!(
-            convert(b"say\"hello\\world\x01\n"),
-            "{\"jsonrpc\":\"2.0\",\"id\":1, \"method\":\"say\\\"hello\\\\world\\u0001\", \"params\":[]}\n"
-        );
+        fn flush(&mut self) -> std::io::Result<()> {
+            Ok(())
+        }
+    }
+    impl tokio_io::AsyncWrite for Sink {
+        fn shutdown(&mut self) -> futures::Poll<(), std::io::Error> {
+            Ok(().into())
+        }
     }
 
+    #[test]
+    fn lengthprefixed_rejects_packet_too_long_for_header() {
+        let sink = Sink::default();
+        let mut w = Packet2LengthPrefixedWrapper {
+ 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let _ = bb.write_all(&method);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1eadccc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `52f31302` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

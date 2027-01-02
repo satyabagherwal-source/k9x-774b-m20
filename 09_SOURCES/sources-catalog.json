@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "657b9321",
+    "sourceVersion": "aa20a66b",
     "license": "MIT",
-    "contentHash": "14dcb34a743803273ff1ad8e26e4ecce5aaa108d9015ba689daed94e1abd9227",
-    "lastHarvestedAt": "2027-01-02T00:12:01.116Z",
+    "contentHash": "1986678e823a6ca062d1c718824bdfd555aabd4637d243c4ba3393ab08a9328f",
+    "lastHarvestedAt": "2027-01-02T02:32:19.114Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -4393,10 +4393,10 @@
     "repository": "vi/websocat",
     "platform": "github",
     "sourceUrl": "https://github.com/vi/websocat",
-    "sourceVersion": "1eadccc6",
+    "sourceVersion": "5e086c6e",
     "license": "MIT",
-    "contentHash": "8c31b3ab008a86f2ebd072ed8b0745624fc28df0f6c7fd6f00e51397fb576ce4",
-    "lastHarvestedAt": "2026-12-29T02:43:31.221Z",
+    "contentHash": "cb6c8cfaa50d877cbc69b363d8ae7d142855016574d2968e558db47316cfa197",
+    "lastHarvestedAt": "2027-01-02T02:32:03.585Z",
     "learningId": "learn-github-vi-websocat"
   },
   "keybase-client": {
@@ -8773,10 +8773,10 @@
     "repository": "JuulLabs/kable",
     "platform": "github",
     "sourceUrl": "https://github.com/JuulLabs/kable",
-    "sourceVersion": "59da1766",
+    "sourceVersion": "2e086af1",
     "license": "Apache-2.0",
-    "contentHash": "bc9eeeec21ebe4f242debdf9f7f3cef3bcc1050560a946c63e1ca87a739024a6",
-    "lastHarvestedAt": "2026-12-22T02:12:23.269Z",
+    "contentHash": "3a258c554d4fc2abfa43fbd3e51e178b3b323d1e54b91594d0d14646e2410f3b",
+    "lastHarvestedAt": "2027-01-02T02:32:09.167Z",
     "learningId": "learn-github-juullabs-kable"
   },
   "tmolavi-siteprobe": {
@@ -14755,8 +14755,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B",
     "sourceVersion": "hf-ukisai-swift-qwen4-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "97a0f14541ad42c1cfb3c79d14df26495e15d6e11b52eff02ea0491d0309e0ca",
-    "lastHarvestedAt": "2026-12-18T17:43:24.177Z",
+    "contentHash": "30274b0be6ec066a7a5b1e90f32945695499575f6f33d91830262ecdcbf5087c",
+    "lastHarvestedAt": "2027-01-02T02:32:00.277Z",
     "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b"
   },
   "hf-thinkingmachines-inkling-2-mini-base": {

@@ -23544,3 +23544,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ace-music-ace-music-v1-flash` | `https://huggingface.co/ACE-Music/ACE-Music-V1-Flash` | `hf-ace-mus` | Multi-dimensional audit evidence | 2027-01-02T02:15:41.102Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `6bcc80a8` | Multi-dimensional audit evidence | 2027-01-02T02:15:53.525Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `eb03c647` | Multi-dimensional audit evidence | 2027-01-02T02:15:57.996Z |
+| `learn-huggingface-ukisai-swift-qwen4-35b-a3b` | `https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B` | `hf-ukisai-` | Multi-dimensional audit evidence | 2027-01-02T02:32:00.277Z |
+| `learn-github-vi-websocat` | `https://github.com/vi/websocat` | `5e086c6e` | Multi-dimensional audit evidence | 2027-01-02T02:32:03.585Z |
+| `learn-github-juullabs-kable` | `https://github.com/JuulLabs/kable` | `2e086af1` | Multi-dimensional audit evidence | 2027-01-02T02:32:09.167Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `aa20a66b` | Multi-dimensional audit evidence | 2027-01-02T02:32:19.114Z |

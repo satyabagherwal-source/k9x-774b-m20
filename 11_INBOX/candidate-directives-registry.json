@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T02:16:19.742Z",
+  "last_updated": "2027-01-02T02:32:29.805Z",
   "directives": [
     {
       "id": "CD-001",
@@ -215603,6 +215603,57 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D3819A-add-arc-dataset-for-puzzle-5168d44c.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-3KD7",
+      "directive_title": "Empirical Invariant Guard in lengthprefixed_peer.rs",
+      "source_repo": "vi-websocat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3KD7-empirical-invariant-guard-in-lengthprefixed_peer-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-3O19",
+      "directive_title": "Update Rust crate tokio to v1.55.0",
+      "source_repo": "juullabs-kable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3O19-update-rust-crate-tokio-to-v1-55-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-3G5P",
+      "directive_title": "isolate and shard nightly tests and restore workspace onboarding markers",
+      "source_repo": "Bitterbot-AI/bitterbot-desktop",
+      "source_commit": "aa20a66b",
+      "staged_file": "11_INBOX/candidate-directives/CD-3G5P-isolate-and-shard-nightly-tests-and-restore-workspace-onboarding-markers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2027-01-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-B076C2",
+      "directive_title": "Empirical Invariant Guard in lengthprefixed_peer.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vi-websocat",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B076C2-empirical-invariant-guard-in-lengthprefi.md",
+      "staged_date": "2027-01-02"
+    },
+    {
+      "id": "CD-REV-09C4DA",
+      "directive_title": "Update Rust crate tokio to v1.55.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "juullabs-kable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-09C4DA-update-rust-crate-tokio-to-v1-55-0.md",
       "staged_date": "2027-01-02"
     }
   ]
