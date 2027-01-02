@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T05:10:44.710Z",
+  "last_updated": "2027-01-02T05:25:36.207Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44125,
+  "total_items": 44131,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -240824,8 +240824,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "29187700",
-      "content_hash": "95fc15b10f0298e2de3566b824428d035964863f7a3094e830b5375c8f960e0f",
+      "source_version": "cb37261e",
+      "content_hash": "37f36c10ee62c8557d1de62c960db4e4c8cacf0cea8b5ed3775990fbf881f0df",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -242253,6 +242253,11 @@
           "number": 17066,
           "title": "Add ARC dataset for puzzle 82819916",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17072,
+          "title": "Add ARC dataset for puzzle 150deff5",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242260,7 +242265,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2027-01-02T04:25:17.641Z",
+      "verified_at": "2027-01-02T05:25:26.393Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242314,10 +242319,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "29187700",
-      "content_hash": "cfb683dafb127289c5c640c2c58caec8d3c06c8caef9f4692e59513d8977ea95",
+      "source_version": "cb37261e",
+      "content_hash": "a7fab78592629cc53bff22c61966fa1bd1cd5fba676dc10104ba7a07b1e7c0f9",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T04:25:20.272Z"
+      "persisted_at": "2027-01-02T05:25:28.336Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -244695,10 +244700,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "29187700",
-      "content_hash": "f192283a673198d907b92e6630e5b74baff37fbccdbb7473b0d4fab3150aed50",
+      "source_version": "cb37261e",
+      "content_hash": "b9bc96ee423d3a3d911769316c57ef4318a5ece6d5ff2430b62da8a95724785f",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T04:25:19.298Z"
+      "persisted_at": "2027-01-02T05:25:27.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -313978,8 +313983,8 @@
       "slug": "trailbaseio-trailbase",
       "platform": "github",
       "source_url": "https://github.com/trailbaseio/trailbase",
-      "source_version": "13930959",
-      "content_hash": "7f045dc9ddc2dbdbfad65bb7bf1c9c1321f319e482b728b48b04ddf12f40128b",
+      "source_version": "a042ebf7",
+      "content_hash": "3a45f7dc49cb8cf7f2f8b0d5e77ce889ac85816953770519175ab18d2e34a7ed",
       "dossier_path": "07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md",
       "promoted_rules": [
@@ -314032,6 +314037,11 @@
           "number": 16828,
           "title": "Update JS dependencies and address security advisories.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17071,
+          "title": "Add eventsource security advisory to allow list.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -314039,7 +314049,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T18:57:40.006Z",
+      "verified_at": "2027-01-02T05:25:24.247Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -322305,10 +322315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-architecture-intelligence-trailbaseio-trailbase-core-invar.md",
       "title": "Architecture Intelligence: trailbaseio/trailbase Core Invariants",
       "repository": "trailbaseio/trailbase",
-      "source_version": "13930959",
-      "content_hash": "7a13c7bbc9b370ca3c60ecc3e2cd99a870f25f47d1378c3b69bfb02cf28d4a74",
+      "source_version": "a042ebf7",
+      "content_hash": "46157f300498e5ae6f86216a932889ae863fe1f412fee3d4388f5051a847cbb9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T18:57:41.601Z"
+      "persisted_at": "2027-01-02T05:25:25.627Z"
     },
     "candidate_directive-deny-ignore-the-unmaintained-chrono-advisory": {
       "item_id": "candidate_directive-deny-ignore-the-unmaintained-chrono-advisory",
@@ -322330,9 +322340,9 @@
       "title": "Architecture Intelligence: trailbaseio-trailbase-learnings Core Invariants",
       "repository": "trailbaseio-trailbase-learnings",
       "source_version": "HEAD",
-      "content_hash": "33f3cd94f37c6fd5665bc62a0d1a4e135390cc13850e68ec02e8fe5b0dd4386d",
+      "content_hash": "2e762d9b1ec1e159a0844a281c1341d99423f5d74f63ef52194d6f5ba749eabf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-31T18:57:48.706Z"
+      "persisted_at": "2027-01-02T05:25:35.858Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-trailbaseio-trailbase-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-trailbaseio-trailbase-learning",
@@ -322342,9 +322352,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for trailbaseio-trailbase-learnings",
       "repository": "trailbaseio-trailbase-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d0b009c2d348df6de83339ef9981dc2a39351d594209dee5ff0a27123573a5b",
+      "content_hash": "ea216559109a64c211745aff33dbf5133dbcb1172a93770d45addc33b1a072a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T18:57:49.194Z"
+      "persisted_at": "2027-01-02T05:25:36.207Z"
     },
     "learn-github-malisper-pgrust": {
       "learning_id": "learn-github-malisper-pgrust",
@@ -380027,10 +380037,10 @@
       "relative_path": "12_DECISIONS/ADR-nucleoidai-nucleoid-adr-subsystem-boundary-modular-decoupling-in-nucleoidai-nucl.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "29187700",
-      "content_hash": "dd1f0af959f8502c18f12f9a3892416df5554746dc4f5aae8e7eaa6d12e41b60",
+      "source_version": "cb37261e",
+      "content_hash": "3d73adf7ebf50b93caa84a6c537cd3d08c1750b6082a098f73476b20de8bf9aa",
       "domain_letter": "H",
-      "persisted_at": "2027-01-02T04:25:19.876Z"
+      "persisted_at": "2027-01-02T05:25:28.037Z"
     },
     "rule-10593": {
       "learning_id": "rule-10593",
@@ -518540,7 +518550,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1214-gguf",
-      "content_hash": "59a001f5524a3acdb6fda221ddafefc456003440463bd5ac5748f2d63232f663",
+      "content_hash": "2c16f592d5185cf0396c8820acf80dc09d94460706af01f7166d022608539712",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md",
       "promoted_rules": [],
@@ -518549,7 +518559,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-21T13:41:40.592Z",
+      "verified_at": "2027-01-02T05:25:08.433Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -518566,9 +518576,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1214-GGUF Core Invariants",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1214-gguf",
-      "content_hash": "409eb15762b5d146c0c5bd42c8f3f30a08c239feeca7d93af19cebf481a357f2",
+      "content_hash": "c883648ad6c57703338f05674934a41cc501928ad087ab37064dc3ce5edbca3d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T13:41:41.646Z"
+      "persisted_at": "2027-01-02T05:25:09.350Z"
     },
     "rule-14208": {
       "learning_id": "rule-14208",
@@ -518604,9 +518614,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "4086bd408b07c750874b2b3aa9e55db88dad2daa70151918f53199fad5bd5b09",
+      "content_hash": "daca69db1e2d2bc86207577871a6e5e51f6df94126aed72ab1fe64a1f2613d44",
       "domain_letter": "D",
-      "persisted_at": "2026-12-21T13:42:02.158Z"
+      "persisted_at": "2027-01-02T05:25:31.934Z"
     },
     "rule-14209": {
       "learning_id": "rule-14209",
@@ -559767,8 +559777,8 @@
       "slug": "bee-san-ciphey",
       "platform": "github",
       "source_url": "https://github.com/bee-san/Ciphey",
-      "source_version": "527edcc4",
-      "content_hash": "bbf795a45bacf5aa24c8566ad0153641009a5912b140a37b4de6b2ed8bbb4c98",
+      "source_version": "ce43ddc3",
+      "content_hash": "495d17b970442989eb492aeb5f62bf9495eacccf51917d37e0c6f835b09021cb",
       "dossier_path": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bee-san-ciphey-learnings.md",
       "promoted_rules": [
@@ -559856,6 +559866,11 @@
           "number": 16504,
           "title": "Claude directory: the icon where the portal looks for it, and a corrected guide",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17070,
+          "title": "Point the Discord links in messages to characterdictionary.tokyo/discord",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -559863,7 +559878,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-29T22:51:50.005Z",
+      "verified_at": "2027-01-02T05:25:20.644Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -559905,10 +559920,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "repository": "bee-san/Ciphey",
-      "source_version": "527edcc4",
-      "content_hash": "b81df69ee7e87b5c39d67fd7a891f19e40dd16680897ab3dea0b0cdb6058fc53",
+      "source_version": "ce43ddc3",
+      "content_hash": "78a0eafbc47ac7c48c87ccc20131e787aa875b4a322044725c6fd772359b36a3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T22:51:51.555Z"
+      "persisted_at": "2027-01-02T05:25:21.898Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey",
@@ -559917,10 +559932,10 @@
       "relative_path": "08_VERIFICATION/bee-san-ciphey-verification-protocol-empirical-defect-shield-for-bee-san-ciphey.md",
       "title": "Verification Protocol: Empirical Defect Shield for bee-san/Ciphey",
       "repository": "bee-san/Ciphey",
-      "source_version": "527edcc4",
-      "content_hash": "8aea0d78d33c4d3e83645b9b1b20ea99858afdd206abc90858f71c83faa13daf",
+      "source_version": "ce43ddc3",
+      "content_hash": "5fafadb2a4c8097a9478181c5e214f887b602c73609a7413f5935bea7886bfdc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:51:52.017Z"
+      "persisted_at": "2027-01-02T05:25:22.305Z"
     },
     "rule-15318": {
       "learning_id": "rule-15318",
@@ -559968,9 +559983,9 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "48c6b8917c318e3bb01dd69e8372b4a463166c56f2e09029fe81e02c76b48a2f",
+      "content_hash": "686dc4e111ea49a84423f08d6118e0414b0ff86b14ef19a911f11292f76ac241",
       "domain_letter": "G",
-      "persisted_at": "2026-12-29T22:52:04.168Z"
+      "persisted_at": "2027-01-02T05:25:33.914Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bee-san-ciphey-learnings",
@@ -559980,9 +559995,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bee-san-ciphey-learnings",
       "repository": "bee-san-ciphey-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e60a868cae51f782c8df538cb8d4a9857294b6791d60750cc2c2636b107b566",
+      "content_hash": "8bd673e12321b89a9573bef4853c286ded1948748a859da9e55539af4c016bf0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-29T22:52:04.630Z"
+      "persisted_at": "2027-01-02T05:25:34.263Z"
     },
     "rule-15319": {
       "learning_id": "rule-15319",
@@ -623400,6 +623415,84 @@
       "content_hash": "d00019c5bcb42068142292adc07a7adde5f81bb446616e491e646748e3007c61",
       "domain_letter": "G",
       "persisted_at": "2027-01-02T05:10:40.008Z"
+    },
+    "rule-17070": {
+      "learning_id": "rule-17070",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17070,
+      "title": "Point the Discord links in messages to characterdictionary.tokyo/discord",
+      "source_url": "https://github.com/bee-san/Ciphey",
+      "source_version": "ce43ddc3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T05:25:20.644Z"
+    },
+    "candidate_directive-point-the-discord-links-in-messages-to-characterdictionary-tokyo-discord": {
+      "item_id": "candidate_directive-point-the-discord-links-in-messages-to-characterdictionary-tokyo-discord",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A85S-point-the-discord-links-in-messages-to-characterdictionary-tokyo-discord.md",
+      "title": "Point the Discord links in messages to characterdictionary.tokyo/discord",
+      "repository": "bee-san-ciphey-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d29d06e81e5e7ec4f83c8f7e5f1c4bc9192bd53abd0d05da2229cdfc1ef5f336",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T05:25:33.521Z"
+    },
+    "rule-17071": {
+      "learning_id": "rule-17071",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17071,
+      "title": "Add eventsource security advisory to allow list.",
+      "source_url": "https://github.com/trailbaseio/trailbase",
+      "source_version": "a042ebf7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T05:25:24.247Z"
+    },
+    "candidate_directive-add-eventsource-security-advisory-to-allow-list": {
+      "item_id": "candidate_directive-add-eventsource-security-advisory-to-allow-list",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A9NR-add-eventsource-security-advisory-to-allow-list.md",
+      "title": "Add eventsource security advisory to allow list.",
+      "repository": "trailbaseio-trailbase-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd0d8a357b478b0a6a116d8ba801172bf9f4172cf9b00952b911e3219c223778",
+      "domain_letter": "G",
+      "persisted_at": "2027-01-02T05:25:35.464Z"
+    },
+    "rule-17072": {
+      "learning_id": "rule-17072",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17072,
+      "title": "Add ARC dataset for puzzle 150deff5",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "cb37261e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T05:25:26.393Z"
+    },
+    "candidate_directive-add-arc-dataset-for-puzzle-150deff5": {
+      "item_id": "candidate_directive-add-arc-dataset-for-puzzle-150deff5",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A3BQ-add-arc-dataset-for-puzzle-150deff5.md",
+      "title": "Add ARC dataset for puzzle 150deff5",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "cb37261e",
+      "content_hash": "5333f504ada177e2478f7ffd38e58c8a0b5316c533dd581038112f42f5a0273b",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T05:25:27.255Z"
     }
   },
   "ai-builder-brain": {

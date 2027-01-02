@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T05:10:43.988Z",
+  "last_updated": "2027-01-02T05:25:35.858Z",
   "total_records": 5217,
   "domains": {
     "A": {
@@ -18980,8 +18980,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f192283a673198d907b92e6630e5b74baff37fbccdbb7473b0d4fab3150aed50",
-      "created_at": "2027-01-02T04:25:19.298Z"
+      "content_hash": "b9bc96ee423d3a3d911769316c57ef4318a5ece6d5ff2430b62da8a95724785f",
+      "created_at": "2027-01-02T05:25:27.638Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -35075,8 +35075,8 @@
       "title": "Architecture Intelligence: trailbaseio/trailbase Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-architecture-intelligence-trailbaseio-trailbase-core-invar.md",
       "repository": "trailbaseio/trailbase",
-      "content_hash": "7a13c7bbc9b370ca3c60ecc3e2cd99a870f25f47d1378c3b69bfb02cf28d4a74",
-      "created_at": "2026-12-31T18:57:41.601Z"
+      "content_hash": "46157f300498e5ae6f86216a932889ae863fe1f412fee3d4388f5051a847cbb9",
+      "created_at": "2027-01-02T05:25:25.627Z"
     },
     "DOM-H-26FD692A": {
       "record_id": "DOM-H-26FD692A",
@@ -35126,8 +35126,8 @@
       "title": "Architecture Intelligence: trailbaseio-trailbase-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-learnings-architecture-intelligence-trailbaseio-trailbase-.md",
       "repository": "trailbaseio-trailbase-learnings",
-      "content_hash": "33f3cd94f37c6fd5665bc62a0d1a4e135390cc13850e68ec02e8fe5b0dd4386d",
-      "created_at": "2026-12-31T18:57:48.706Z"
+      "content_hash": "2e762d9b1ec1e159a0844a281c1341d99423f5d74f63ef52194d6f5ba749eabf",
+      "created_at": "2027-01-02T05:25:35.858Z"
     },
     "domain_intelligence-architecture-intelligence-malisper-pgrust-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-malisper-pgrust-core-invariants",
@@ -74645,8 +74645,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1214-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1214-gguf-research-knowledge-intelligence-unsloth.md",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
-      "content_hash": "409eb15762b5d146c0c5bd42c8f3f30a08c239feeca7d93af19cebf481a357f2",
-      "created_at": "2026-12-21T13:41:41.646Z"
+      "content_hash": "c883648ad6c57703338f05674934a41cc501928ad087ab37064dc3ce5edbca3d",
+      "created_at": "2027-01-02T05:25:09.350Z"
     },
     "DOM-D-C5F0289C": {
       "record_id": "DOM-D-C5F0289C",
@@ -74696,8 +74696,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1214-gguf-learnings-research-knowledge-intelligen.md",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings",
-      "content_hash": "4086bd408b07c750874b2b3aa9e55db88dad2daa70151918f53199fad5bd5b09",
-      "created_at": "2026-12-21T13:42:02.158Z"
+      "content_hash": "daca69db1e2d2bc86207577871a6e5e51f6df94126aed72ab1fe64a1f2613d44",
+      "created_at": "2027-01-02T05:25:31.934Z"
     },
     "DOM-H-7CAF8D6E": {
       "record_id": "DOM-H-7CAF8D6E",
@@ -83118,8 +83118,8 @@
       "title": "Architecture Intelligence: bee-san/Ciphey Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-architecture-intelligence-bee-san-ciphey-core-invariants.md",
       "repository": "bee-san/Ciphey",
-      "content_hash": "b81df69ee7e87b5c39d67fd7a891f19e40dd16680897ab3dea0b0cdb6058fc53",
-      "created_at": "2026-12-29T22:51:51.555Z"
+      "content_hash": "78a0eafbc47ac7c48c87ccc20131e787aa875b4a322044725c6fd772359b36a3",
+      "created_at": "2027-01-02T05:25:21.898Z"
     },
     "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bee-san-ciphey-learnings-core-invariants",
@@ -83127,8 +83127,8 @@
       "title": "Architecture Intelligence: bee-san-ciphey-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bee-san-ciphey-learnings-architecture-intelligence-bee-san-ciphey-learnings-core.md",
       "repository": "bee-san-ciphey-learnings",
-      "content_hash": "48c6b8917c318e3bb01dd69e8372b4a463166c56f2e09029fe81e02c76b48a2f",
-      "created_at": "2026-12-29T22:52:04.168Z"
+      "content_hash": "686dc4e111ea49a84423f08d6118e0414b0ff86b14ef19a911f11292f76ac241",
+      "created_at": "2027-01-02T05:25:33.914Z"
     },
     "DOM-L-969D98A4": {
       "record_id": "DOM-L-969D98A4",

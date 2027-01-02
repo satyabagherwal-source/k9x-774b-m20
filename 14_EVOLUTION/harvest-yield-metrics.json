@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T05:10:30.505Z",
-  "total_cycles_completed": 22063,
-  "total_learnings_persisted": 22063,
-  "total_rules_promoted": 18445,
+  "last_updated": "2027-01-02T05:25:26.837Z",
+  "total_cycles_completed": 22067,
+  "total_learnings_persisted": 22067,
+  "total_rules_promoted": 18448,
   "history": [
-    {
-      "timestamp": "2027-01-01T08:14:56.845Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T08:15:21.358Z",
-      "repository": "momenbasel/PureMac",
-      "learningId": "learn-github-momenbasel-puremac",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T08:38:16.175Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T08:38:28.608Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T08:42:07.500Z",
       "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
@@ -1402,6 +1374,34 @@
       "timestamp": "2027-01-02T05:10:30.505Z",
       "repository": "aome510/spotify-player",
       "learningId": "learn-github-aome510-spotify-player",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T05:25:08.910Z",
+      "repository": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T05:25:21.097Z",
+      "repository": "bee-san/Ciphey",
+      "learningId": "learn-github-bee-san-ciphey",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T05:25:24.779Z",
+      "repository": "trailbaseio/trailbase",
+      "learningId": "learn-github-trailbaseio-trailbase",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T05:25:26.837Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

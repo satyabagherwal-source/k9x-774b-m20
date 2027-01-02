@@ -23543,3 +23543,7 @@
 | `CYCLE-20270102-825G` | `2027-01-02T04:55:52.804Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17068` | Yes (`5ef07ba1...`) |
 | `CYCLE-20270102-QT16` | `2027-01-02T05:10:27.450Z` | `OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings.md` | Yes (`a7d08b42...`) |
 | `CYCLE-20270102-QVDL` | `2027-01-02T05:10:30.489Z` | `aome510/spotify-player` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17069` | Yes (`b8c8553e...`) |
+| `CYCLE-20270102-9P5Q` | `2027-01-02T05:25:08.894Z` | `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md` | Yes (`2c16f592...`) |
+| `CYCLE-20270102-9YKB` | `2027-01-02T05:25:21.083Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17070` | Yes (`495d17b9...`) |
+| `CYCLE-20270102-A1EL` | `2027-01-02T05:25:24.765Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17071` | Yes (`3a45f7dc...`) |
+| `CYCLE-20270102-A2ZQ` | `2027-01-02T05:25:26.822Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17072` | Yes (`37f36c10...`) |

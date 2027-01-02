@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T05:10:38.457Z",
-    "lastVerified": "2027-01-02T05:10:38.457Z",
+    "lastChecked": "2027-01-02T05:25:31.159Z",
+    "lastVerified": "2027-01-02T05:25:31.159Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -149,9 +149,9 @@
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
     "officialUrl": "https://github.com/bitnami/sealed-secrets",
-    "lastChecked": "2026-12-31T22:02:50.821Z",
+    "lastChecked": "2027-01-02T05:25:12.416Z",
     "revisionIdentifier": "53625dfe",
-    "lastVerified": "2026-12-31T22:02:50.821Z"
+    "lastVerified": "2027-01-02T05:25:12.416Z"
   },
   "microsoft-security-101": {
     "name": "Security-101",
@@ -342,12 +342,12 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-02T04:25:15.758Z",
-    "lastVerified": "2027-01-02T04:25:15.758Z",
+    "lastChecked": "2027-01-02T05:25:24.727Z",
+    "lastVerified": "2027-01-02T05:25:24.727Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "95fc15b10f0298e2de3566b824428d035964863f7a3094e830b5375c8f960e0f",
+    "contentHash": "37f36c10ee62c8557d1de62c960db4e4c8cacf0cea8b5ed3775990fbf881f0df",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -840,22 +840,21 @@
     "lastVerified": "2027-01-01T00:22:51.353Z"
   },
   "bee-san-ciphey": {
-    "name": "Ciphey",
+    "name": "bee-san/Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T21:27:38.719Z",
-    "lastVerified": "2027-01-01T21:27:38.719Z",
+    "lastChecked": "2027-01-02T05:25:19.062Z",
+    "lastVerified": "2027-01-02T05:25:19.062Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bee-san-ciphey",
-    "contentHash": "bbf795a45bacf5aa24c8566ad0153641009a5912b140a37b4de6b2ed8bbb4c98",
+    "contentHash": "495d17b970442989eb492aeb5f62bf9495eacccf51917d37e0c6f835b09021cb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "527edcc4"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -4422,14 +4421,14 @@
     "officialUrl": "https://github.com/trailbaseio/trailbase",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-31T18:57:38.419Z",
-    "lastVerified": "2026-12-31T18:57:38.419Z",
+    "lastChecked": "2027-01-02T05:25:22.660Z",
+    "lastVerified": "2027-01-02T05:25:22.660Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trailbaseio-trailbase",
-    "contentHash": "7f045dc9ddc2dbdbfad65bb7bf1c9c1321f319e482b728b48b04ddf12f40128b",
+    "contentHash": "3a45f7dc49cb8cf7f2f8b0d5e77ce889ac85816953770519175ab18d2e34a7ed",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4492,9 +4491,9 @@
   "sharkdp-pastel": {
     "name": "pastel",
     "officialUrl": "https://github.com/sharkdp/pastel",
-    "lastChecked": "2026-12-31T05:38:50.045Z",
+    "lastChecked": "2027-01-02T05:25:04.905Z",
     "revisionIdentifier": "01d4252a",
-    "lastVerified": "2026-12-31T05:38:50.045Z"
+    "lastVerified": "2027-01-02T05:25:04.905Z"
   },
   "hf-qwen-qwen3.8-flash-next": {
     "name": "Qwen/Qwen3.8-Flash-Next",
@@ -10616,9 +10615,9 @@
   "damascenorafael-reminders-menubar": {
     "name": "reminders-menubar",
     "officialUrl": "https://github.com/DamascenoRafael/reminders-menubar",
-    "lastChecked": "2026-12-29T04:34:01.795Z",
+    "lastChecked": "2027-01-02T05:25:10.338Z",
     "revisionIdentifier": "f5330cb5",
-    "lastVerified": "2026-12-29T04:34:01.795Z"
+    "lastVerified": "2027-01-02T05:25:10.338Z"
   },
   "scrapy-scrapy": {
     "name": "scrapy/scrapy",
@@ -17258,6 +17257,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
     "contentHash": "a7d08b422105811ae5dbd9bed30466b491b92d83b64ad10172d10416f1250711",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-deepseek-v4.1-flash-1214-gguf": {
+    "name": "unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T05:25:07.733Z",
+    "lastVerified": "2027-01-02T05:25:07.733Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf",
+    "contentHash": "2c16f592d5185cf0396c8820acf80dc09d94460706af01f7166d022608539712",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

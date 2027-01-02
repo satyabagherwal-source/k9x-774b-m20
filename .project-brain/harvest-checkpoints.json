@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T05:10:30.509Z",
+  "last_updated": "2027-01-02T05:25:26.841Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3487,14 +3487,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "95fc15b10f0298e2de3566b824428d035964863f7a3094e830b5375c8f960e0f",
-      "verified_at": "2027-01-02T04:25:18.200Z",
+      "content_hash": "37f36c10ee62c8557d1de62c960db4e4c8cacf0cea8b5ed3775990fbf881f0df",
+      "verified_at": "2027-01-02T05:25:26.840Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2027-01-02T04:25:18.200Z"
+      "last_updated": "2027-01-02T05:25:26.840Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4087,14 +4087,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bee-san-ciphey",
-      "content_hash": "bbf795a45bacf5aa24c8566ad0153641009a5912b140a37b4de6b2ed8bbb4c98",
-      "verified_at": "2026-12-29T22:51:50.571Z",
+      "content_hash": "495d17b970442989eb492aeb5f62bf9495eacccf51917d37e0c6f835b09021cb",
+      "verified_at": "2027-01-02T05:25:21.100Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-29T22:51:50.571Z"
+      "last_updated": "2027-01-02T05:25:21.100Z"
     },
     "pingcap/autoflow": {
       "repository": "pingcap/autoflow",
@@ -6157,14 +6157,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trailbaseio-trailbase",
-      "content_hash": "7f045dc9ddc2dbdbfad65bb7bf1c9c1321f319e482b728b48b04ddf12f40128b",
-      "verified_at": "2026-12-31T18:57:40.636Z",
+      "content_hash": "3a45f7dc49cb8cf7f2f8b0d5e77ce889ac85816953770519175ab18d2e34a7ed",
+      "verified_at": "2027-01-02T05:25:24.782Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-31T18:57:40.636Z"
+      "last_updated": "2027-01-02T05:25:24.782Z"
     },
     "tremorlabs/tremor-npm": {
       "repository": "tremorlabs/tremor-npm",
@@ -22597,14 +22597,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf",
-      "content_hash": "59a001f5524a3acdb6fda221ddafefc456003440463bd5ac5748f2d63232f663",
-      "verified_at": "2026-12-21T13:41:41.111Z",
+      "content_hash": "2c16f592d5185cf0396c8820acf80dc09d94460706af01f7166d022608539712",
+      "verified_at": "2027-01-02T05:25:08.913Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-21T13:41:41.111Z"
+      "last_updated": "2027-01-02T05:25:08.913Z"
     },
     "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF": {
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",

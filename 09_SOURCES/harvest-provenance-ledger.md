@@ -23576,3 +23576,7 @@ Every entry in this ledger must capture:
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `39dda39f` | Multi-dimensional audit evidence | 2027-01-02T04:55:52.811Z |
 | `learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored` | `https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2027-01-02T05:10:27.458Z |
 | `learn-github-aome510-spotify-player` | `https://github.com/aome510/spotify-player` | `865125b7` | Multi-dimensional audit evidence | 2027-01-02T05:10:30.497Z |
+| `learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2027-01-02T05:25:08.902Z |
+| `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `ce43ddc3` | Multi-dimensional audit evidence | 2027-01-02T05:25:21.090Z |
+| `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `a042ebf7` | Multi-dimensional audit evidence | 2027-01-02T05:25:24.772Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cb37261e` | Multi-dimensional audit evidence | 2027-01-02T05:25:26.829Z |

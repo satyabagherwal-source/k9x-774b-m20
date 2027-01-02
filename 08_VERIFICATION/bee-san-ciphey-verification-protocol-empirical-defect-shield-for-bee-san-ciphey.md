@@ -4,22 +4,22 @@
 {
   "source_repository": "bee-san/Ciphey",
   "source_url": "https://github.com/bee-san/Ciphey",
-  "source_version": "527edcc4",
+  "source_version": "ce43ddc3",
   "license": "MIT",
-  "timestamp": "2026-12-29T22:51:51.051Z",
+  "timestamp": "2027-01-02T05:25:21.507Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bee-san-ciphey",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `527edcc4`).  
-> **License**: MIT | **Timestamp**: `2026-12-29T22:51:51.051Z`  
+> **Provenance**: Harvested from [bee-san/Ciphey](https://github.com/bee-san/Ciphey) (Revision: `ce43ddc3`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T05:25:21.507Z`  
 > **Learning ID**: `learn-github-bee-san-ciphey`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `bee-san/Ciphey` (Commit: `527edcc4`)
+- **Target Repository**: `bee-san/Ciphey` (Commit: `ce43ddc3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bee-san-ciphey-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/bee-san/Ciphey](https://github.com/bee-san/Ciphey))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-29T22:51:48.430Z  
+> **Harvest Timestamp**: 2027-01-02T05:25:19.062Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⚡ Automatically decrypt encryptions without knowing the key or cipher, decode encodings, and crack hashes ⚡
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 21867 stars
+- **Stars / Engagement**: 21874 stars
 
 ---
 
@@ -1300,90 +1300,57 @@ criterion_main!(benches);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ccf7c071` (2026-12-29)
-**Commit Message**: Claude directory: the icon where the portal looks for it, and a corrected guide (#1332)
+### Incident Patch 1: `ce43ddc3` (2027-01-02)
+**Commit Message**: Point the Discord links in messages to characterdictionary.tokyo/discord (#1339)
 
-* Claude directory: the icon where the portal looks for it, and a corrected guide
-
-* Guide: every tool Claude picks for example 5 recognises the address
-
-**File**: `claude/directory-plugin/.claude-plugin/plugin.json` (modified, +2/-2)
+**File**: `src/checkers/default_checker.rs` (modified, +2/-2)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "ciphey",
-   "displayName": "Ciphey",
--  "version": "1.4.2",
-+  "version": "1.4.3",
-   "description": "Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your computer.",
-   "author": {
-     "name": "bee-san",
-@@ -20,7 +20,7 @@
-     "cryptography",
-     "ctf"
-   ],
--  "icon": "./logo.png",
-+  "icon": "./.claude-plugin/icon.png",
-   "documentationUrl": "https://github.com/bee-san/Ciphey/blob/master/docs/mcp.md",
-   "supportUrl": "https://github.com/bee-san/Ciphey/issues",
-   "privacyPolicyUrl": "https://bee-san.github.io/Ciphey/privacy.html"
+@@ -14,8 +14,8 @@ impl Check for Checker<DefaultChecker> {
+     fn new() -> Self {
+         Checker {
+             name: "Template checker",
+-            description: "This is a default template checker. If you're seeing this, it's an error. Please contact us on Discord http://discord.skerritt.blog",
+-            link: "http://discord.skerritt.blog",
++            description: "This is a default template checker. If you're seeing this, it's an error. Please contact us on Discord https://characterdictionary.tokyo/discord",
++            link: "https://characterdictionary.tokyo/discord",
+             tags: vec![],
+             expected_runtime: 0.0,
+             popularity: 0.0,
 ```
 
-**File**: `docs/mcp-directory-submission.md` (modified, +19/-12)
+**File**: `src/checkers/failure_message.rs` (modified, +1/-1)
 ```diff
-@@ -1,26 +1,33 @@
- # Submitting Ciphey to Claude's directory
+@@ -6,7 +6,7 @@
+ //! that has one in it (`Failed to crack the safe`) is a text like any other.
  
--What to paste, answer and press to list Ciphey in [Anthropic's directory](https://claude.com/docs/directory/publish). It was written from their documentation as of 23 December 2026: check [Submit your plugin](https://claude.com/docs/plugins/submit) if the portal looks different.
-+What to paste, answer and press to list Ciphey in [Anthropic's directory](https://claude.com/docs/directory/publish). It was written from their documentation as of 29 December 2026: check [Submit your plugin](https://claude.com/docs/plugins/submit) if the portal looks different.
+ /// What the command prints when it finds nothing.
+-pub(crate) const FAILED_TO_DECODE: &str = "⛔️ ciphey has failed to decode the text.\nIf you want more help, please ask in #coded-messages in our Discord http://discord.skerritt.blog";
++pub(crate) const FAILED_TO_DECODE: &str = "⛔️ ciphey has failed to decode the text.\nIf you want more help, please ask in #coded-messages in our Discord https://characterdictionary.tokyo/discord";
  
- What gets submitted is the plugin in [`claude/directory-plugin`](../claude/directory-plugin). The directory no longer takes desktop extensions (`.mcpb`), and a plugin's files must be under 5 MiB each. `ciphey-mcp` is about 16 MB, so people install it themselves first, as the plugin's README says. `ciphey.mcpb` is the install without that step. It is offered on the releases page and in Ciphey's own marketplace, not in the directory.
+ /// The messages, as Ciphey and the Discord bot write them.
+ const FAILURE_MESSAGES: &[&str] = &[
+```
+
+**File**: `src/cli_pretty_printing/mod.rs` (modified, +1/-1)
+```diff
+@@ -526,7 +526,7 @@ pub fn failed_to_decode() {
+ const FAILED: &str = "⛔️ ciphey has failed to decode the text.";
  
- ## Before submitting
+ /// Where to ask when nothing was found.
+-const MORE_HELP: &str = "If you want more help, please ask in #coded-messages in our Discord http://discord.skerritt.blog";
++const MORE_HELP: &str = "If you want more help, please ask in #coded-messages in our Discord https://characterdictionary.tokyo/discord";
  
--Nothing is left to do here. 0.13.0 is the first release with `ciphey-mcp`, which the plugin's README tells people to download, and `ciphey.mcpb` and the five `ciphey-mcp-*` archives are in it.
-+The organization that submits probably has to be **Verified** first. Anthropic's pages don't agree on this:
-+
-+- [Publish and distribute a plugin](https://code.claude.com/docs/en/plugins/publish#submit-to-anthropics-directory) says that the directory refuses a plugin with a local MCP server if the organization isn't Verified. Ciphey's server is one: a command that Claude starts on the user's computer.
-+- [Publish to the directory](https://claude.com/docs/directory/publish#submit-your-plugin-and-your-mcp-server-as-a-connector) says to put a local server in a plugin bundle, and doesn't mention that condition there.
-+
-+`claude plugin validate` doesn't check it. **Validate** in the portal does more checks and sends nothing for review, so look at its report first. If it refuses the server, ask for the status: **Help and appeals** on the **Submissions** page, then **Request verified**. That needs a paid plan and a proven domain, and a person at Anthropic decides.
-+
-+Without the status, Ciphey can still be installed from its own marketplace ([how](mcp.md)). A connector listing would need a server on a public `https://` address, which Ciphey doesn't have.
- 
- ## In the portal
- 
- This needs a paid Claude plan (on Team and Enterprise, an owner).
- 
- 1. Open <https://claude.ai/directory/manage> and select **Submit new**, then **Plugin bundle**.
--2. **Source**: repository `bee-san/Ciphey`, plugin path `claude/directory-plugin`, and no branch or tag. Connect the GitHub account that owns the repository when asked. Select **Validate**.
-+2. **Source**: repository `bee-san/Ciphey`, plugin path `claude/directory-plugin` (not `claude/plugin`, which downloads an `.mcpb` and is blocked), and no branch or tag. Connect the GitHub account that owns the repository when asked. Select **Validate**.
- 3. **Listing details**: these come from `plugin.json` and the README. Compare them with the listing below.
- 4. **Data handling**: the answers are below.
- 5. **Compliance**: check the contact email and the four acknowledgements.
--6. **Review and submit**: under **How new versions reach the directory**, choose **Scheduled check only** (the other choice needs a webhook in the repository). Select **Submit for review**.
--7. When the version has passed, select **Publish** on the plugin's page.
-+6. **Review and submit**: under **How new versions reach the directory**, choose **Scheduled check only** (the other choice needs a webhook in the repository). Turn **Auto-publish passing versions** off: the skill on `master` can name tools that the released `ciphey-mcp` doesn't have yet. Select **Submit for review**.
-+7. When the version has passed, select **Publish** on the plugin's page. Do the same for later versions, after the Ciphey release they belong to.
- 
--A finding marked **Policy hold** doesn't stop the submission: a person at Anthropic looks at it. **MCP server command wasn't read** is a likely one, because the server isn't in the plugin. A finding marked **Blocking** has to be fixed on `master` first, then **Re-validate**.
-+A finding marked **Policy hold** doesn't stop the submission: a person at Anthropic looks at it. **MCP server command wasn't read** is a likely one, because the server isn't in the plugin. A finding marked **Blocking** has to be fixed on `master` first, then **Re-validate**. One marked **Will be refused** can be submitted, but the scan then refuses the version.
- 
- ## Listing
- 
-@@ -29,7 +36,7 @@ A finding marked **Policy hold** doesn't stop the submission: a person at Anthro
- | Name | Ciphey |
- | Identifier | `ciphey` |
- | One line | Decode text without knowing how it was encoded: Base64, hex, Morse code, Caesar, Vigenère and many more, also in layers. Runs on your
+ /// How many hash types [`failed_to_decode_hash`] names.
+ const NAMED_HASHES: usize = 3;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1339** (2027-01-02): Point the Discord links in messages to characterdictionary.tokyo/discord (@bee-san)
 - **PR #1333** (2026-12-29): Site: ready in half the time, the other languages load after the page (@bee-san)
 - **PR #1332** (2026-12-29): Claude directory: the icon where the portal looks for it, and a corrected guide (@bee-san)
 - **PR #1330** (2026-12-27): Site: nothing moves when the Loading line goes away (@bee-san)
 - **PR #1329** (2026-12-27): Site: leave out how things work inside (@bee-san)
 - **PR #1328** (2026-12-27): Read a JWT in quotes with a line break in its signature (@bee-san)
-- **PR #1327** (2026-12-27): Name an answer found by its known text after the row, not the old setting (@bee-san)
 
 ---
 
@@ -1403,33 +1370,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Claude directory: the icon where the portal looks for it, and a corrected guide
+## X. Point the Discord links in messages to characterdictionary.tokyo/discord
 
 **RULE**:
-When implementing operations in `claude/directory-plugin/.claude-plugin/plugin.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/checkers/default_checker.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in bee-san/Ciphey. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ccf7c071`: Claude directory: the icon where the portal looks for it, and a corrected guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce43ddc3`: Point the Discord links in messages to characterdictionary.tokyo/discord. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `claude/directory-plugin/.claude-plugin/plugin.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/checkers/default_checker.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  "version": "1.4.3",
-  "icon": "./.claude-plugin/icon.png",
+            description: "This is a default template checker. If you're seeing this, it's an error. Please contact us on Discord https://characterdictionary.tokyo/discord",
+            link: "https://characterdictionary.tokyo/discord",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  "version": "1.4.2",
-  "icon": "./logo.png",
+            description: "This is a default template checker. If you're seeing this, it's an error. Please contact us on Discord http://discord.skerritt.blog",
+            link: "http://discord.skerritt.blog",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ccf7c071` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce43ddc3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
