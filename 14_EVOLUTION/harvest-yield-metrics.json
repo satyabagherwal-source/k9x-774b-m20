@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T18:03:57.976Z",
-  "total_cycles_completed": 22161,
-  "total_learnings_persisted": 22161,
-  "total_rules_promoted": 18516,
+  "last_updated": "2027-01-02T18:17:39.137Z",
+  "total_cycles_completed": 22163,
+  "total_learnings_persisted": 22163,
+  "total_rules_promoted": 18518,
   "history": [
-    {
-      "timestamp": "2027-01-01T19:30:20.766Z",
-      "repository": "ai-coustics/quail-voice-focus",
-      "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T19:30:24.975Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T19:30:38.829Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T18:03:57.976Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T18:17:31.749Z",
+      "repository": "LearningCircuit/local-deep-research",
+      "learningId": "learn-github-learningcircuit-local-deep-research",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T18:17:39.137Z",
+      "repository": "owngoal-dev/TrollFools",
+      "learningId": "learn-github-owngoal-dev-trollfools",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

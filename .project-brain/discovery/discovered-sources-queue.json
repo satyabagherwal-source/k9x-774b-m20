@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T18:04:08.458Z",
+  "updated_at": "2027-01-02T18:17:49.709Z",
   "stats": {
-    "total_discovered": 25751,
-    "approved_pending_harvest": 24495,
+    "total_discovered": 25764,
+    "approved_pending_harvest": 24508,
     "harvested_count": 0,
     "rejected_count": 1256,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24482,
+      "COMMUNITY_AND_EXPERT": 24495,
       "OFFICIAL_DOCUMENTATION": 726,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
@@ -557766,6 +557766,292 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-01C580DCFE10": {
+      "id": "SRC-01C580DCFE10",
+      "url": "https://github.com/LearningCircuit/local-deep-research",
+      "title": "https://github.com/LearningCircuit/local-deep-research",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:45.607Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/learningcircuit-local-deep-research-learnings.md",
+        "fileName": "learningcircuit-local-deep-research-learnings.md"
+      }
+    },
+    "SRC-D79B02792E16": {
+      "id": "SRC-D79B02792E16",
+      "url": "https://www.reddit.com/r/LocalDeepResearch/comments/1ytc0y5/introducing_auto_research",
+      "title": "https://www.reddit.com/r/LocalDeepResearch/comments/1ytc0y5/introducing_auto_research",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:45.817Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/learningcircuit-local-deep-research-learnings.md",
+        "fileName": "learningcircuit-local-deep-research-learnings.md"
+      }
+    },
+    "SRC-0411C9D742B6": {
+      "id": "SRC-0411C9D742B6",
+      "url": "https://github.com/mwolf-pi3g/harness-ldr",
+      "title": "https://github.com/mwolf-pi3g/harness-ldr",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:46.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/learningcircuit-local-deep-research-learnings.md",
+        "fileName": "learningcircuit-local-deep-research-learnings.md"
+      }
+    },
+    "SRC-B1098B7E5FFF": {
+      "id": "SRC-B1098B7E5FFF",
+      "url": "https://huggingface.co/datasets/local-deep-research/ldr-benchmarks",
+      "title": "https://huggingface.co/datasets/local-deep-research/ldr-benchmarks",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:46.207Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/learningcircuit-local-deep-research-learnings.md",
+        "fileName": "learningcircuit-local-deep-research-learnings.md"
+      }
+    },
+    "SRC-1F0A8D7F9458": {
+      "id": "SRC-1F0A8D7F9458",
+      "url": "https://github.com/LearningCircuit/local-deep-research/tree/main/docs",
+      "title": "https://github.com/LearningCircuit/local-deep-research/tree/main/docs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:46.407Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/learningcircuit-local-deep-research-learnings.md",
+        "fileName": "learningcircuit-local-deep-research-learnings.md"
+      }
+    },
+    "SRC-E51C6B757F54": {
+      "id": "SRC-E51C6B757F54",
+      "url": "https://github.com/LearningCircuit/local-deep-research/releases/latest",
+      "title": "https://github.com/LearningCircuit/local-deep-research/releases/latest",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:46.594Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/learningcircuit-local-deep-research-learnings.md",
+        "fileName": "learningcircuit-local-deep-research-learnings.md"
+      }
+    },
+    "SRC-F4BDCD7C8389": {
+      "id": "SRC-F4BDCD7C8389",
+      "url": "https://github.com/owngoal-dev/TrollFools",
+      "title": "https://github.com/owngoal-dev/TrollFools",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:48.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/owngoal-dev-trollfools-learnings.md",
+        "fileName": "owngoal-dev-trollfools-learnings.md"
+      }
+    },
+    "SRC-31ED0E47768D": {
+      "id": "SRC-31ED0E47768D",
+      "url": "https://havoc.app/package/trollrecorder",
+      "title": "https://havoc.app/package/trollrecorder",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:48.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/owngoal-dev-trollfools-learnings.md",
+        "fileName": "owngoal-dev-trollfools-learnings.md"
+      }
+    },
+    "SRC-26E635BBF4ED": {
+      "id": "SRC-26E635BBF4ED",
+      "url": "https://havoc.app/package/reveil",
+      "title": "https://havoc.app/package/reveil",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:48.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/owngoal-dev-trollfools-learnings.md",
+        "fileName": "owngoal-dev-trollfools-learnings.md"
+      }
+    },
+    "SRC-D2DF8CD5B6CA": {
+      "id": "SRC-D2DF8CD5B6CA",
+      "url": "https://havoc.app/package/xxtouchelitets",
+      "title": "https://havoc.app/package/xxtouchelitets",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:49.149Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/owngoal-dev-trollfools-learnings.md",
+        "fileName": "owngoal-dev-trollfools-learnings.md"
+      }
+    },
+    "SRC-80E7585EF341": {
+      "id": "SRC-80E7585EF341",
+      "url": "https://havoc.app/package/trollvnc",
+      "title": "https://havoc.app/package/trollvnc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:49.330Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/owngoal-dev-trollfools-learnings.md",
+        "fileName": "owngoal-dev-trollfools-learnings.md"
+      }
+    },
+    "SRC-9EC3525AEB39": {
+      "id": "SRC-9EC3525AEB39",
+      "url": "https://havoc.app/package/autorun",
+      "title": "https://havoc.app/package/autorun",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:49.532Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/owngoal-dev-trollfools-learnings.md",
+        "fileName": "owngoal-dev-trollfools-learnings.md"
+      }
+    },
+    "SRC-3B52B484855C": {
+      "id": "SRC-3B52B484855C",
+      "url": "https://help.apple.com/xcode",
+      "title": "https://help.apple.com/xcode",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T18:17:49.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/owngoal-dev-trollfools-learnings.md",
+        "fileName": "owngoal-dev-trollfools-learnings.md"
       }
     }
   }

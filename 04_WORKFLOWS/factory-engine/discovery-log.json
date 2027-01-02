@@ -25711,5 +25711,35 @@
     "downloads": 567579,
     "qualityScore": 4450,
     "discoveredAt": "2027-01-02T16:10:26.264Z"
+  },
+  {
+    "name": "local-deep-research",
+    "fullName": "LearningCircuit/local-deep-research",
+    "url": "https://github.com/LearningCircuit/local-deep-research",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": " ~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
+    "stars": 9936,
+    "forks": 1174,
+    "openIssues": 2950,
+    "language": "Python",
+    "qualityScore": 5770,
+    "verifiedOrg": false,
+    "discoveredAt": "2027-01-02T18:14:04.592Z"
+  },
+  {
+    "name": "TrollFools",
+    "fullName": "owngoal-dev/TrollFools",
+    "url": "https://github.com/owngoal-dev/TrollFools",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "In-place tweak injection with insert_dylib and ChOma.",
+    "stars": 3758,
+    "forks": 371,
+    "openIssues": 3,
+    "language": "Swift",
+    "qualityScore": 2146,
+    "verifiedOrg": false,
+    "discoveredAt": "2027-01-02T18:15:24.871Z"
   }
 ]

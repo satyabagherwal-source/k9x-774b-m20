@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T18:04:02.016Z",
-    "lastVerified": "2027-01-02T18:04:02.016Z",
+    "lastChecked": "2027-01-02T18:17:45.343Z",
+    "lastVerified": "2027-01-02T18:17:45.343Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -281,9 +281,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-02T17:14:33.408Z",
+    "lastChecked": "2027-01-02T18:17:45.333Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-02T17:14:33.408Z"
+    "lastVerified": "2027-01-02T18:17:45.333Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1788,8 +1788,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-02T08:23:12.821Z",
-    "lastVerified": "2027-01-02T08:23:12.821Z",
+    "lastChecked": "2027-01-02T18:17:40.584Z",
+    "lastVerified": "2027-01-02T18:17:40.584Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -3289,9 +3289,9 @@
   "kumahq-kuma": {
     "name": "kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2027-01-01T09:26:09.515Z",
+    "lastChecked": "2027-01-02T18:17:37.920Z",
     "revisionIdentifier": "2af6f363",
-    "lastVerified": "2027-01-01T09:26:09.515Z"
+    "lastVerified": "2027-01-02T18:17:37.920Z"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -6981,12 +6981,12 @@
     "lastVerified": "2027-01-02T03:20:01.437Z"
   },
   "redisearch-redisearch": {
-    "name": "RediSearch/RediSearch",
+    "name": "RediSearch",
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2027-01-01T05:53:32.711Z",
-    "lastVerified": "2027-01-01T05:53:32.711Z",
+    "lastChecked": "2027-01-02T18:17:43.049Z",
+    "lastVerified": "2027-01-02T18:17:43.049Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
@@ -6995,7 +6995,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "8267360e"
   },
   "sachaos-viddy": {
     "name": "viddy",
@@ -11488,9 +11489,9 @@
   "aheze-popovers": {
     "name": "Popovers",
     "officialUrl": "https://github.com/aheze/Popovers",
-    "lastChecked": "2026-12-29T17:17:18.069Z",
+    "lastChecked": "2027-01-02T18:17:35.446Z",
     "revisionIdentifier": "576b4d3e",
-    "lastVerified": "2026-12-29T17:17:18.069Z"
+    "lastVerified": "2027-01-02T18:17:35.446Z"
   },
   "scrapinghub-dateparser": {
     "name": "scrapinghub/dateparser",
@@ -18054,6 +18055,40 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "learningcircuit-local-deep-research": {
+    "name": "LearningCircuit/local-deep-research",
+    "officialUrl": "https://github.com/LearningCircuit/local-deep-research",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2027-01-02T18:17:29.863Z",
+    "lastVerified": "2027-01-02T18:17:29.863Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-learningcircuit-local-deep-research",
+    "contentHash": "d332b504fa9989b3ee0658bff6f2665b80cccbe7a77a4eb35aa03472cf467d29",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "owngoal-dev-trollfools": {
+    "name": "owngoal-dev/TrollFools",
+    "officialUrl": "https://github.com/owngoal-dev/TrollFools",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2027-01-02T18:17:37.893Z",
+    "lastVerified": "2027-01-02T18:17:37.893Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-owngoal-dev-trollfools",
+    "contentHash": "154ee211793368646eaa842870cd5f16868136cd033d1d756d3db4de1d5e18ad",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

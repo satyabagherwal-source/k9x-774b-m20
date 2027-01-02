@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T18:04:09.384Z",
-  "total_records": 5257,
+  "last_updated": "2027-01-02T18:17:52.867Z",
+  "total_records": 5261,
   "domains": {
     "A": {
       "total": 70,
@@ -161,7 +161,7 @@
       ]
     },
     "D": {
-      "total": 1652,
+      "total": 1654,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1814,7 +1814,9 @@
         "DOM-D-59E5464E",
         "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-1-flash-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-ggu",
-        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-"
+        "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1214-gsq-rco-",
+        "domain_intelligence-research-knowledge-intelligence-learningcircuit-local-deep-research-core-invaria",
+        "domain_intelligence-research-knowledge-intelligence-learningcircuit-local-deep-research-learnings-co"
       ]
     },
     "E": {
@@ -2860,7 +2862,7 @@
       ]
     },
     "H": {
-      "total": 1455,
+      "total": 1457,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4316,7 +4318,9 @@
         "domain_intelligence-technical-construction-intelligence-meta-models-muse-glimmer-1-5-30b-gguf-core-i",
         "domain_intelligence-technical-construction-intelligence-hf-meta-models-muse-glimmer-1-5-30b-gguf-lea",
         "domain_intelligence-technical-construction-intelligence-jesdga-mistral-5-nano-basalt-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-co"
+        "domain_intelligence-technical-construction-intelligence-hf-jesdga-mistral-5-nano-basalt-learnings-co",
+        "domain_intelligence-technical-construction-intelligence-owngoal-dev-trollfools-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-owngoal-dev-trollfools-learnings-core-invari"
       ]
     },
     "I": {
@@ -26428,8 +26432,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "ab2bb50236d98bbdfa12dca4f56fdb9e05c265a4f1fd00e16d92d835a6de5f89",
-      "created_at": "2027-01-02T12:53:27.999Z"
+      "content_hash": "81beff145e860b87eb8ba2c3566ed3f6ef6f22cad7d63e4ff28ab871ddb82b75",
+      "created_at": "2027-01-02T18:17:52.867Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -96151,6 +96155,42 @@
       "repository": "hf-ista-daslab-deepseek-v4.1-flash-1214-gsq-rco-gguf-learnings",
       "content_hash": "ffcbaabbbfb11af9b86d415ad24fae29d08d78e71e070d249493c62eeed0899d",
       "created_at": "2027-01-02T17:49:07.078Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-learningcircuit-local-deep-research-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-learningcircuit-local-deep-research-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: LearningCircuit/local-deep-research Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-learningcircuit-local-deep-research-research-knowledge-intelligence-learningcirc.md",
+      "repository": "LearningCircuit/local-deep-research",
+      "content_hash": "8f1e601eec5c74c936a7bdb308b8b2e0d86930fd5ea95027c7fe1663a21ea361",
+      "created_at": "2027-01-02T18:17:32.564Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-owngoal-dev-trollfools-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-owngoal-dev-trollfools-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: owngoal-dev/TrollFools Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-owngoal-dev-trollfools-technical-construction-intelligence-owngoal-dev-trollfool.md",
+      "repository": "owngoal-dev/TrollFools",
+      "content_hash": "e0042b6fb0ee19c34a4f9e33bda58a8e37dc51973d4bff8316957352d2c92637",
+      "created_at": "2027-01-02T18:17:39.906Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-learningcircuit-local-deep-research-learnings-co": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-learningcircuit-local-deep-research-learnings-co",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: learningcircuit-local-deep-research-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-learningcircuit-local-deep-research-learnings-research-knowledge-intelligence-le.md",
+      "repository": "learningcircuit-local-deep-research-learnings",
+      "content_hash": "89f3941068c35a7dbd4eeeae6ad07a6f26ad2a2f1cb7aa83d12e9a748dddb0c8",
+      "created_at": "2027-01-02T18:17:47.608Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-owngoal-dev-trollfools-learnings-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-owngoal-dev-trollfools-learnings-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: owngoal-dev-trollfools-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-owngoal-dev-trollfools-learnings-technical-construction-intelligence-owngoal-dev.md",
+      "repository": "owngoal-dev-trollfools-learnings",
+      "content_hash": "f9cf5f06fb3154a4187d5a62997eddaa5c7696bc04f7a31f0fab349575ec254d",
+      "created_at": "2027-01-02T18:17:50.558Z"
     }
   }
 }

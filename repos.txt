@@ -6416,3 +6416,9 @@ https://huggingface.co/ego-ai/convo-behavior-v0
 # --- Automatically Discovered by AI Scout Engine [2027-01-02T16:12:34.195Z] ---
 # [HUGGINGFACE-AI-MODELS] openbmb/MiniCPM-o-5_5-gguf (4450 score) - Verified Hugging Face Model: openbmb/MiniCPM-o-5_5-gguf (245 likes, 567579 downl
 https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf
+
+# --- Automatically Discovered by AI Scout Engine [2027-01-02T18:17:24.718Z] ---
+# [AI-AGENTS] LearningCircuit/local-deep-research (5770 score) -  ~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLM
+https://github.com/LearningCircuit/local-deep-research
+# [MOBILE-CROSS-PLATFORM] owngoal-dev/TrollFools (2146 score) - In-place tweak injection with insert_dylib and ChOma.
+https://github.com/owngoal-dev/TrollFools

@@ -23686,3 +23686,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-neuphonic-neutts-mini-1` | `https://huggingface.co/neuphonic/neutts-mini-1` | `hf-neuphon` | Multi-dimensional audit evidence | 2027-01-02T18:03:40.314Z |
 | `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `f5bb7ca6` | Multi-dimensional audit evidence | 2027-01-02T18:03:48.888Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `efd3bd86` | Multi-dimensional audit evidence | 2027-01-02T18:03:57.969Z |
+| `learn-github-learningcircuit-local-deep-research` | `https://github.com/LearningCircuit/local-deep-research` | `cbeac730` | Multi-dimensional audit evidence | 2027-01-02T18:17:31.743Z |
+| `learn-github-owngoal-dev-trollfools` | `https://github.com/owngoal-dev/TrollFools` | `1f57f619` | Multi-dimensional audit evidence | 2027-01-02T18:17:39.131Z |

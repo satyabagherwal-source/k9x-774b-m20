@@ -16028,5 +16028,25 @@
     "contentHash": "85fdf5f81c78da721afe1660aa2fdd4e1e5fde245d55bcd3342fa7e3e46a9165",
     "lastHarvestedAt": "2027-01-02T16:12:40.768Z",
     "learningId": "learn-huggingface-openbmb-minicpm-o-5_5-gguf"
+  },
+  "learningcircuit-local-deep-research": {
+    "repository": "LearningCircuit/local-deep-research",
+    "platform": "github",
+    "sourceUrl": "https://github.com/LearningCircuit/local-deep-research",
+    "sourceVersion": "cbeac730",
+    "license": "MIT",
+    "contentHash": "d332b504fa9989b3ee0658bff6f2665b80cccbe7a77a4eb35aa03472cf467d29",
+    "lastHarvestedAt": "2027-01-02T18:17:31.743Z",
+    "learningId": "learn-github-learningcircuit-local-deep-research"
+  },
+  "owngoal-dev-trollfools": {
+    "repository": "owngoal-dev/TrollFools",
+    "platform": "github",
+    "sourceUrl": "https://github.com/owngoal-dev/TrollFools",
+    "sourceVersion": "1f57f619",
+    "license": "MIT",
+    "contentHash": "154ee211793368646eaa842870cd5f16868136cd033d1d756d3db4de1d5e18ad",
+    "lastHarvestedAt": "2027-01-02T18:17:39.131Z",
+    "learningId": "learn-github-owngoal-dev-trollfools"
   }
 }

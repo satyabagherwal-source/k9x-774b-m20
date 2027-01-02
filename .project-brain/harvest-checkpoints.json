@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2027-01-02T18:03:57.980Z",
+  "last_updated": "2027-01-02T18:17:39.140Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -24240,6 +24240,36 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2027-01-02T16:12:40.779Z"
+    },
+    "LearningCircuit/local-deep-research": {
+      "repository": "LearningCircuit/local-deep-research",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-learningcircuit-local-deep-research",
+      "content_hash": "d332b504fa9989b3ee0658bff6f2665b80cccbe7a77a4eb35aa03472cf467d29",
+      "verified_at": "2027-01-02T18:17:31.751Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2027-01-02T18:17:31.751Z"
+    },
+    "owngoal-dev/TrollFools": {
+      "repository": "owngoal-dev/TrollFools",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-owngoal-dev-trollfools",
+      "content_hash": "154ee211793368646eaa842870cd5f16868136cd033d1d756d3db4de1d5e18ad",
+      "verified_at": "2027-01-02T18:17:39.140Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2027-01-02T18:17:39.140Z"
     }
   },
   "repos": {

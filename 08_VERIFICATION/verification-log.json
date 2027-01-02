@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-XK3G",
-    "timestamp": "2026-12-31T14:04:14.716Z",
-    "repository": "adventists-ai/Sophon-Realtime-v1",
-    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-    "contentHash": "eaf999be5bc02c4e3feea30328c0dec3d510a534235d072610482a76e638f2a5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-XMNU",
-    "timestamp": "2026-12-31T14:04:18.042Z",
-    "repository": "nezhahq/nezha",
-    "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "ec3864a90e1a195908a284b4f36b15fcb47928bfa6a2d27fe73269a6d7dbab3b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-EBNV",
     "timestamp": "2026-12-31T14:17:16.939Z",
     "repository": "deepseek-ai/DeepSeek-V3.2",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "3bfcb7f8441088f3eba7e45a5d552858b40267ba4c991cd96cc374acac7c9fb6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-UZIY",
+    "timestamp": "2027-01-02T18:17:31.738Z",
+    "repository": "LearningCircuit/local-deep-research",
+    "learningId": "learn-github-learningcircuit-local-deep-research",
+    "contentHash": "d332b504fa9989b3ee0658bff6f2665b80cccbe7a77a4eb35aa03472cf467d29",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-V587",
+    "timestamp": "2027-01-02T18:17:39.127Z",
+    "repository": "owngoal-dev/TrollFools",
+    "learningId": "learn-github-owngoal-dev-trollfools",
+    "contentHash": "154ee211793368646eaa842870cd5f16868136cd033d1d756d3db4de1d5e18ad",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
