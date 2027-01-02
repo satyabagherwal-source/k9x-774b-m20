@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261231-M478",
-    "timestamp": "2026-12-31T03:11:29.732Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "b4510b43965b4a2b17d92457b2643670088d3155cc7812700af2a1630ece16a6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261231-51XL",
-    "timestamp": "2026-12-31T03:26:13.257Z",
-    "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-    "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-    "contentHash": "d8b5277dd06859da882e51cf11a9b8947ca21cccd287990c768b5fe4e6184cf3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261231-53WU",
     "timestamp": "2026-12-31T03:26:15.822Z",
     "repository": "mufeedvh/code2prompt",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "37f36c10ee62c8557d1de62c960db4e4c8cacf0cea8b5ed3775990fbf881f0df",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-Q2JK",
+    "timestamp": "2027-01-02T05:37:52.736Z",
+    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf",
+    "contentHash": "97524c7cc0daa7b7e65917261624db436414358657aa631da0a2da91e2d02b61",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-Q4L2",
+    "timestamp": "2027-01-02T05:37:55.382Z",
+    "repository": "mtkennerly/ludusavi",
+    "learningId": "learn-github-mtkennerly-ludusavi",
+    "contentHash": "0dc9d624e8e1ab2e8a3a5a7aab5a34f7521703bf766f9a8d9152a57e78b1aa4a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

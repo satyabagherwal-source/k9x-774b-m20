@@ -4,24 +4,24 @@
 {
   "source_repository": "mtkennerly/ludusavi",
   "source_url": "https://github.com/mtkennerly/ludusavi",
-  "source_version": "aa81ef67",
+  "source_version": "1abcf813",
   "license": "MIT",
-  "timestamp": "2026-12-31T05:53:23.046Z",
+  "timestamp": "2027-01-02T05:37:55.789Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mtkennerly-ludusavi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `aa81ef67`).  
-> **License**: MIT | **Timestamp**: `2026-12-31T05:53:23.046Z`  
+> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `1abcf813`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T05:37:55.789Z`  
 > **Learning ID**: `learn-github-mtkennerly-ludusavi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mtkennerly/ludusavi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-31T05:53:20.427Z  
+> **Harvest Timestamp**: 2027-01-02T05:37:53.572Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Backup tool for PC game saves
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6847 stars
+- **Stars / Engagement**: 6862 stars
 
 ---
 
@@ -2095,7 +2095,7 @@ use crate::{
         ResourceFile, SaveableResourceFile,
         cache::{self, Cache},
         config::{self, Config, CustomGame, CustomGameKind, Root},
-        manifest::Manifest,
+        manifest::{Manifest, placeholder},
     },
     scan::{
         BackupId, Launchers, ScanChange, ScanKind, SteamIndex, SteamShortcuts, TitleFinder, game_filter,
@@ -2403,7 +2403,7 @@ impl App {
         }
     }
 
-    fn close_specific_modal(&mut self, kind: modal::
+    fn close_specific_modal(&mut self
 ```
 
 
@@ -2412,11 +2412,14 @@ impl App {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #733** (2026-12-31): **Age of Wonders [GOG] save directory not detected**
+  *Symptoms*: ### Ludusavi version  v0.32.2  ### Operating system  Windows  ### Installation method  Standalone  ### Description  Ludusavi detects its regedit entry and backs up a registry.reg file instead of the saved games.  The save folder is located at GOG Galaxy\Games\Age of Wonders\Save  Similar problems happen with Age of Wonders II: The Wizard's Throne and Shadow Magic.  ### Logs  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > The manifest already has this one: Age of Wonders saves are `<base>/Save` (install folder `Age of Wonders`, GOG ID 1207658883), and the AoW II and Shadow Magic entries look the same. The registry key is found without any setup, but `<base>` paths are only checked under a configured root, which would explain getting just `registry.reg`.  On first run Ludusavi only looks for GOG Galaxy roots at `C:\Program Files (x86)\GOG Galaxy\Games` and `C:\Program Files\GOG Galaxy\Games`. If your library is somewhere else, add the folder that contains `Age of Wonders` as a root on the "other" screen, with type GOG Galaxy (see [roots](https://github.com/mtkennerly/ludusavi/blob/master/docs/help/roots.md)). If you already have that root, could you share the `roots` section of your `config.yaml`? 
+  > Thank you @JROtto5 for your help! I managed to solve my problem thanks to you.  Big apologies for the mistake and wishing you guys a Happy New Year!
+
 - **Issue #724** (2026-12-30): **Expand <storeGameId> placeholder for GOG Galaxy roots**
   *Symptoms*: ## Summary  `parse_paths` expands `<storeGameId>` for `Store::Gog`, `Store::Lutris`, and `Store::Steam`, but skips `Store::GogGalaxy`. Because `Config::find_missing_roots` adds GOG Galaxy folders as `Store::GogGalaxy`, any path with `<storeGameId>` gets dropped for those roots.  This change handles `Store::Gog | Store::GogGalaxy` with `ids.gog()` and adds a `Store::GogGalaxy` case to `parse_paths_expands_store_game_id_per_store`.  ## Testing  - `cargo fmt --all -- --check`, `cargo clippy --workspace --locked -- --deny warnings`, and `cargo test --locked` pass on Linux. 
-
-- **Issue #714** (2026-12-27): **Don't panic when a restore title is no longer in the manifest**
-  *Symptoms*: Fixes #712.  With `scan.redirectWine` enabled, a restore scan panics if the backup folder holds a game whose title is no longer in the manifest (renamed upstream, as in the issue). `PrefixCandidates::scan` passes every restorable title to `Launchers::scan`, and `launchers::generic::scan` indexed the manifest with `manifest.0[name]`. `PrefixCandidates::new` right after it already uses `manifest.0.get(game)`, so only the generic launcher scan assumed the title was there.  Now a missing title just has no `installDir` entries, and the scan still looks for an install folder named after the title, the same as for a manifest game without `installDir`.  I added a unit test with the issue's names (`Old Name` backed up, only `New Name` in the manifest). On master it panics at the same place as the issue's log (`src/scan/launchers/generic.rs:75:51: no entry found for key`), and it passes with the change. With the issue's exact config and `restore --preview`, master panics with exit code 101 when `redirectWine` is `true`. With this change it exits with code 0 and prints the same summary as with `redirectWine: false`. `cargo test` and `cargo clippy --all-targets -- -D warnings` pass on Linux. I haven't tried the GUI, which runs the same scan. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2433,111 +2436,1064 @@ impl App {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `daf8da87` (2026-12-30)
-**Commit Message**: Merge pull request #724 from beallio/fix/gog-galaxy-store-game-id
+### Incident Patch 1: `1abcf813` (2026-12-31)
+**Commit Message**: #727: Refactor and update changelog
 
-Expand <storeGameId> placeholder for GOG Galaxy roots
-
-**File**: `src/scan.rs` (modified, +19/-1)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -553,7 +553,7 @@ pub fn parse_paths(
+@@ -8,6 +8,8 @@
+     (`goggame-*.info` and Linux `gameinfo`) to identify games
+     even when their install folders are renamed, shortened, or localized.
+     ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/726))
++  * GUI: In the custom games editor, you can now rewrite a path using manifest-style placeholders.
++    ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/727))
+ * Fixed:
+   * The `<storeGameId>` placeholder was not expanded for GOG Galaxy roots.
+     ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/724))
+```
+
+**File**: `src/gui/app.rs` (modified, +4/-7)
+```diff
+@@ -14,7 +14,7 @@ use crate::{
+         common::{
+             AutomaticBackupOutcome, BackupPhase, BrowseFileSubject, BrowseSubject, Flags, GameAction, GameSelection,
+             LastAutomaticBackup, LoadedManifest, Message, Operation, RestorePhase, Screen, ScrollSubject, UndoSubject,
+-            ValidatePhase, WatchEvent, WatchStatus, convert_path_to_placeholder,
++            ValidatePhase, WatchEvent, WatchStatus,
+         },
+         modal::{self, CloudModalState, Modal, ModalField, ModalInputKind},
+         notification::Notification,
+@@ -34,7 +34,7 @@ use crate::{
+         ResourceFile, SaveableResourceFile,
+         cache::{self, Cache},
+         config::{self, Config, CustomGame, CustomGameKind, Root},
+-        manifest::Manifest,
++        manifest::{Manifest, placeholder},
+     },
+     scan::{
+         BackupId, Launchers, ScanChange, ScanKind, SteamIndex, SteamShortcuts, TitleFinder, game_filter,
+@@ -2485,12 +2485,9 @@ impl App {
+                 else {
+                     return Task::none();
+                 };
+-                let Some(updated) = convert_path_to_placeholder(current) else {
++                let Some(updated) = placeholder::from_path(current) else {
+                     return Task::none();
+                 };
+-                if updated == *current {
+-                    return Task::none();
+-                }
  
-         for (p, c) in paths {
-             match root.store() {
--                Store::Gog => {
-+                Store::Gog | Store::GogGalaxy => {
-                     for id in ids.gog() {
-                         expanded.insert((p.replace(p::STORE_GAME_ID, &id.to_string()), c));
+                 let cursor_position = iced::widget::text_input::Value::new(&updated).len();
+                 self.text_histories.custom_games[game_index].files[file_index].push(&updated);
+@@ -5329,7 +5326,7 @@ mod tests {
+             .or_else(|| crate::path::CommonPath::Home.get())
+             .expect("host should have data or home directory");
+         let original = format!("{}/MyGame/save.dat", base.trim_end_matches(['/', '\\']));
+-        let expected = convert_path_to_placeholder(&original).expect("host path should convert to a placeholder");
++        let expected = placeholder::from_path(&original).expect("host path should convert to a placeholder");
+ 
+         let mut app = App::default();
+         let _ = app.update(Message::Config {
+```
+
+**File**: `src/gui/common.rs` (modified, +0/-179)
+```diff
+@@ -1109,103 +1109,6 @@ impl TreeNodeKey {
+     }
+ }
+ 
+-fn split_path_segments(path: &str) -> Vec<&str> {
+-    let mut segments = Vec::new();
+-    if path.starts_with('/') {
+-        segments.push("");
+-    }
+-    for part in path.split('/') {
+-        if !part.is_empty() {
+-            segments.push(part);
+-        }
+-    }
+-    segments
+-}
+-
+-fn convert_path_to_placeholder_with(path: &str, candidates: &[(&str, &str)], case_sensitive: bool) -> Option<String> {
+-    let trimmed = path.trim();
+-    if trimmed.is_empty() || trimmed.starts_with('<') {
+-        return None;
+-    }
+-
+-    let normalized = trimmed.replace('\\', "/");
+-    let path_segs = split_path_segments(&normalized);
+-    if path_segs.is_empty() {
+-        return None;
+-    }
+-
+-    let mut best: Option<(usize, &str)> = None;
+-    for &(prefix, placeholder) in candidates {
+-        let prefix_norm = prefix.trim().replace('\\', "/");
+-        let prefix_segs = split_path_segments(&prefix_norm);
+-        if prefix_segs.is_empty() || prefix_segs == [""] || prefix_segs.len() > path_segs.len() {
+-            continue;
+-        }
+-
+-        let matches = path_segs.iter().zip(&prefix_segs).all(|(a, b)| {
+-            if case_sensitive {
+-                a == b
+-            } else {
+-                a.to_lowercase() == b.to_lowercase()
+-            }
+-        });
+-        if matches && best.is_none_or(|(best_len, _)| prefix_segs.len() > best_len) {
+-            best = Some((prefix_segs.len(), placeholder));
+-        }
+-    }
+-
+-    let (prefix_len, placeholder) = best?;
+-    let tail = &path_segs[prefix_len..];
+-    if tail.is_empty() {
+-        Some(placeholder.to_string())
+-    } else {
+-        Some(format!("{placeholder}/{}", tail.join("/")))
+-    }
+-}
+-
+-pub fn convert_path_to_placeholder(path: &str) -> Option<String> {
+-    use crate::{
+-        path::CommonPath,
+-        resource::manifest::{Os, placeholder},
+-    };
+-
+-    fn push_common(candidates: &mut Vec<(String, &'static str)>, common: CommonPath, token: &'static str) {
+-        if let Some(raw) = common.get() {
+-            candidates.push((raw.to_string(), token));
+-        }
+-        if let Some(globbable) = common.get_globbable()
+-            && Some(globbable) != common.get()
+-        {
+-            candidates.push((globbable.to_string(), token));
+-        }
+-    }
+-
+-    let mut candidates: Vec<(String, &'static str)> = Vec::new();
+-
+-    if Os::HOST == Os::Windows {
+-        push_common(
+-            &mut candidates,
+-            CommonPath::DataLocalLow,
+-            placeholder::WIN_LOCAL_APP_DATA_LOW,
+-        );
+-        push_common(&mut candidates, CommonPath::DataLocal, placeholder::WIN_LOCAL_APP_DATA);
+-        push_common(&mut candidates, CommonPath::Data, placeholder::WIN_APP_DATA);
+-        push_common(&mut candidates, CommonPath::Document, placeholder::WIN_DOCUMENTS);
+-        push_common(&mut candidates, CommonPath::SavedGames, "<home>/Saved Games");
+-        push_common(&mut candidates, CommonPath::Public, placeholder::WIN_PUBLIC);
+-        candidates.push(("C:/ProgramData".to_string(), placeholder::WIN_PROGRAM_DATA));
+-        candidates.push(("C:/Windows".to_string(), placeholder::WIN_DIR));
+-        push_common(&mut candidates, CommonPath::Home, placeholder::HOME);
+-    } else {
+-        push_common(&mut candidates, CommonPath::Data, placeholder::XDG_DATA);
+-        push_common(&mut candidates, CommonPath::Config, placeholder::XDG_CONFIG);
+-        push_common(&mut candidates, CommonPath::Home, placeholder::HOME);
+-    }
+-
+-    let candidate_refs: Vec<(&str, &str)> = candidates.iter().map(|(p, t)| (p.as_str(), *t)).collect();
+-    convert_path_to_placeholder_with(path, &candidate_refs, Os::HOST.is_case_sensitive())
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use std::path::PathBuf;
+@@ -1680,86 +1583,4 @@ mod tests {
+             assert_eq!(subject.privacy(), Privacy::Public, "expected Public for {subject:?}");
+         }
+     }
+-
+-    #[test]
+-    fn convert_path_to_placeholder_matches_longest_prefix_and_handles_edge_cases() {
+-        let win_candidates = [
+-            ("C:/Users/Alice", "<home>"),
+-            ("C:/Users/Alice/AppData/Local", "<winLocalAppData>"),
+-            ("C:/Users/Alice/AppData/LocalLow", "<winLocalAppDataLow>"),
+-            ("C:/Users/Alice/AppData/Roaming", "<winAppData>"),
+-            ("C:/Users/Alice/Documents", "<winDocuments>"),
+-            ("D:/Saved Games", "<home>/Saved Games"),
+-        ];
+-
+-        // Longest prefix wins regardless of candidate ordering, preserving tail casing.
+-        assert_eq!(
+-            Some("<winLocalAppDataLow>/Dev/MyGame/save.dat".to_string()),
+-            convert_path_to_placeholder_with(
+-                "c:/users/alice/appdata/locallow/Dev/MyGame/save.dat",
+-                &win_candidates,
+-                false,
+-            ),
+-        );
+-        assert_eq!(
+-            Some("<winLocalAppData>/MyGame".to_string()),
+-            convert_path_to_placeholder_with("C:/Users/Alice/AppData/Local/MyGa
+```
+
+**File**: `src/gui/editor.rs` (modified, +7/-10)
+```diff
+@@ -7,10 +7,7 @@ use crate::{
+     gui::{
+         badge::Badge,
+         button,
+-        common::{
+-            BackupPhase, BrowseFileSubject, BrowseSubject, GameSelection, Message, ScrollSubject, UndoSubject,
+-            convert_path_to_placeholder,
+-        },
++        common::{BackupPhase, BrowseFileSubject, BrowseSubject, GameSelection, Message, ScrollSubject, UndoSubject},
+         icon::Icon,
+         search::CustomGamesFilter,
+         shortcuts::TextHistories,
+@@ -25,25 +22,25 @@ use crate::{
+     },
+ };
+ 
+-#[derive(Clone, Debug, PartialEq, Eq)]
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ enum PlaceholderMenuOption {
+-    Convert(String),
++    Convert,
+     Insert(&'static str),
+ }
+ 
+ impl std::fmt::Display for PlaceholderMenuOption {
+     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+         match self {
+-            Self::Convert(label) => f.write_str(label),
++            Self::Convert => f.write_str(&TRANSLATOR.use_placeholder_button()),
+             Self::Insert(placeholder) => f.write_str(placeholder),
+         }
+     }
+ }
+ 
+ fn placeholder_menu_options(path: &str) -> Vec<PlaceholderMenuOption> {
+     let mut options = Vec::with_capacity(placeholder::ALL.len() + 1);
+-    if convert_path_to_placeholder(path).is_some() {
+-        options.push(PlaceholderMenuOption::Convert(TRANSLATOR.use_placeholder_button()));
++    if placeholder::from_path(path).is_some() {
++        options.push(PlaceholderMenuOption::Convert);
+     }
+     options.extend(placeholder::ALL.iter().copied().map(PlaceholderMenuOption::Insert));
+     options
+@@ -499,7 +496,7 @@ pub fn custom_games<'a>(
+                                                         crate::gui::popup_menu::PopupMenu::new(
+                                                             placeholder_menu_options(file),
+                                                             move |option| match option {
+-                                                                PlaceholderMenuOption::Convert(_) => {
++                                                                PlaceholderMenuOption::Convert => {
+                                                                     Message::ConvertToPlaceholder {
+                                                                         subject: UndoSubject::CustomGameFile(i, ii),
+                                                                     }
+```
+
+**File**: `src/path.rs` (modified, +124/-32)
+```diff
+@@ -185,6 +185,7 @@ impl Analysis {
+ enum AnalysisMode {
+     Normal,
+     Glob,
++    Lexical,
+ }
+ 
+ /// This is a wrapper around paths to make it more obvious when we're
+@@ -321,6 +322,16 @@ impl StrictPath {
+             }};
+         }
+ 
++        fn pop_lexical_parent(analysis: &mut Analysis) {
++            if matches!(analysis.drive, Some(Drive::Root | Drive::Windows(_)))
++                || analysis.parts.last().is_some_and(|p| p != "..")
++            {
++                analysis.parts.pop();
++            } else {
++                analysis.parts.push("..".to_string());
++            }
++        }
++
+         let mut components = TypedPath::derive(self.raw.trim()).components().enumerate().peekable();
+         while let Some((i, component)) = components.next() {
+             match component {
+@@ -336,11 +347,15 @@ impl StrictPath {
+                     let mapped = match prefix.kind() {
+                         WindowsPrefix::Verbatim(id) => match mode {
+                             AnalysisMode::Normal => correct_windows_slashes!(r"\\?\", None::<&str>, id),
+-                            AnalysisMode::Glob => correct_windows_slashes!(r"\\", None::<&str>, id),
++                            AnalysisMode::Glob | AnalysisMode::Lexical => {
++                                correct_windows_slashes!(r"\\", None::<&str>, id)
++                            }
+                         },
+                         WindowsPrefix::VerbatimUNC(server, share) => match mode {
+                             AnalysisMode::Normal => correct_windows_slashes!(r"\\?\UNC\", Some(server), share),
+-                            AnalysisMode::Glob => correct_windows_slashes!(r"\\", Some(server), share),
++                            AnalysisMode::Glob | AnalysisMode::Lexical => {
++                                correct_windows_slashes!(r"\\", Some(server), share)
++                            }
+                         },
+                         WindowsPrefix::VerbatimDisk(id) => format!("{}:", id.to_ascii_uppercase()),
+                         WindowsPrefix::DeviceNS(id) => format!(r"\\.\{id}"),
+@@ -355,56 +370,76 @@ impl StrictPath {
                      }
-@@ -3176,6 +3176,24 @@ mod tests {
-             ))
-         );
+                 }
+                 Component::Unix(UComponent::CurDir) | Component::Windows(WComponent::CurDir) => {
+-                    if i == 0
++                    if mode != AnalysisMode::Lexical
++                        && i == 0
+                         && let Some(basis) = &self.basis
+                     {
+                         analysis = Self::new(basis.clone()).analyze_with_mode(mode);
+                     }
+                 }
+                 Component::Unix(UComponent::ParentDir) | Component::Windows(WComponent::ParentDir) => {
+-                    if i == 0
+-                        && let Some(basis) = &self.basis
+-                    {
+-                        analysis = Self::new(basis.clone()).analyze_with_mode(mode);
++                    if mode == AnalysisMode::Lexical {
++                        pop_lexical_parent(&mut analysis);
++                    } else {
++                        if i == 0
++                            && let Some(basis) = &self.basis
++                        {
++                            analysis = Self::new(basis.clone()).analyze_with_mode(mode);
++                        }
++                        analysis.parts.pop();
+                     }
+-                    analysis.parts.pop();
+                 }
+                 Component::Unix(UComponent::Normal(part)) | Component::Windows(WComponent::Normal(part)) => {
+-                    if i == 0 {
+-                        let mapped = match part {
+-                            "~" | placeholder::HOME => CommonPath::Home.get(),
+-                            placeholder::XDG_CONFIG => CommonPath::Config.get(),
+-                            placeholder::XDG_DATA | placeholder::WIN_APP_DATA => CommonPath::Data.get(),
+-                            placeholder::WIN_LOCAL_APP_DATA => CommonPath::DataLocal.get(),
+-                            placeholder::WIN_LOCAL_APP_DATA_LOW => CommonPath::DataLocalLow.get(),
+-                            placeholder::WIN_DOCUMENTS => CommonPath::Document.get(),
+-                            placeholder::WIN_PUBLIC => CommonPath::Public.get(),
+-                            placeholder::WIN_PROGRAM_DATA => Some("C:/ProgramData"),
+-                            placeholder::WIN_DIR => Some("C:/Windows"),
+-                            _ => None,
+-                        };
+-
+-                        if let Some(mapped) = mapped {
+-                            analysis = Self::new(mapped.to_string()).analyze_with_mode(mode);
+-                            continue;
+-                        } else if let Some(basis) = &self.basis {
+-                            analysis = Self::new(basis.clone()).analyze_with_mode(mode);
++                    if mode != AnalysisMode::Lexical {
++                        if i == 0 {
++                            let mapped = match part {
++                      
+```
+
+**File**: `src/resource/manifest.rs` (modified, +2/-40)
+```diff
+@@ -1,3 +1,5 @@
++pub mod placeholder;
++
+ use std::collections::{BTreeMap, BTreeSet, HashMap};
  
-+        assert_eq!(
-+            velcro::hash_set![
-+                (s("/gog-galaxy/100/save.dat"), false),
-+                (s("/gog-galaxy/101/save.dat"), false),
-+            ],
-+            parsed_raw(parse_paths(
-+                "<root>/<storeGameId>/save.dat",
+ use crate::{
+@@ -11,46 +13,6 @@ use crate::{
+     scan::layout::escape_folder_name,
+ };
+ 
+-pub mod placeholder {
+-    pub const ROOT: &str = "<root>";
+-    pub const GAME: &str = "<game>";
+-    pub const BASE: &str = "<base>";
+-    pub const HOME: &str = "<home>";
+-    pub const STORE_GAME_ID: &str = "<storeGameId>";
+-    pub const STORE_USER_ID: &str = "<storeUserId>";
+-    pub(crate) const STORE_USER_ID_WILDCARD_PREFIX: &str = "*<storeUserId>";
+-    pub(crate) const STORE_USER_ID_WILDCARD_SUFFIX: &str = "<storeUserId>*";
+-    pub const OS_USER_NAME: &str = "<osUserName>";
+-    pub const WIN_APP_DATA: &str = "<winAppData>";
+-    pub const WIN_LOCAL_APP_DATA: &str = "<winLocalAppData>";
+-    pub const WIN_LOCAL_APP_DATA_LOW: &str = "<winLocalAppDataLow>";
+-    pub const WIN_DOCUMENTS: &str = "<winDocuments>";
+-    pub const WIN_PUBLIC: &str = "<winPublic>";
+-    pub const WIN_PROGRAM_DATA: &str = "<winProgramData>";
+-    pub const WIN_DIR: &str = "<winDir>";
+-    pub const XDG_DATA: &str = "<xdgData>";
+-    pub const XDG_CONFIG: &str = "<xdgConfig>";
+-
+-    pub const ALL: &[&str] = &[
+-        ROOT,
+-        GAME,
+-        BASE,
+-        HOME,
+-        STORE_GAME_ID,
+-        STORE_USER_ID,
+-        OS_USER_NAME,
+-        WIN_APP_DATA,
+-        WIN_LOCAL_APP_DATA,
+-        WIN_LOCAL_APP_DATA_LOW,
+-        WIN_DOCUMENTS,
+-        WIN_PUBLIC,
+-        WIN_PROGRAM_DATA,
+-        WIN_DIR,
+-        XDG_DATA,
+-        XDG_CONFIG,
+-    ];
+-}
+-
+ #[derive(
+     Clone,
+     Copy,
+```
+
+**File**: `src/resource/manifest/placeholder.rs` (added, +435/-0)
+```diff
+@@ -0,0 +1,435 @@
++use std::sync::LazyLock;
++
++use crate::{
++    path::{CommonPath, Drive, StrictPath},
++    resource::manifest::Os,
++};
++
++pub const ROOT: &str = "<root>";
++pub const GAME: &str = "<game>";
++pub const BASE: &str = "<base>";
++pub const HOME: &str = "<home>";
++pub const STORE_GAME_ID: &str = "<storeGameId>";
++pub const STORE_USER_ID: &str = "<storeUserId>";
++pub(crate) const STORE_USER_ID_WILDCARD_PREFIX: &str = "*<storeUserId>";
++pub(crate) const STORE_USER_ID_WILDCARD_SUFFIX: &str = "<storeUserId>*";
++pub const OS_USER_NAME: &str = "<osUserName>";
++pub const WIN_APP_DATA: &str = "<winAppData>";
++pub const WIN_LOCAL_APP_DATA: &str = "<winLocalAppData>";
++pub const WIN_LOCAL_APP_DATA_LOW: &str = "<winLocalAppDataLow>";
++pub const WIN_DOCUMENTS: &str = "<winDocuments>";
++pub const WIN_PUBLIC: &str = "<winPublic>";
++pub const WIN_PROGRAM_DATA: &str = "<winProgramData>";
++pub const WIN_DIR: &str = "<winDir>";
++pub const XDG_DATA: &str = "<xdgData>";
++pub const XDG_CONFIG: &str = "<xdgConfig>";
++
++pub const ALL: &[&str] = &[
++    ROOT,
++    GAME,
++    BASE,
++    HOME,
++    STORE_GAME_ID,
++    STORE_USER_ID,
++    OS_USER_NAME,
++    WIN_APP_DATA,
++    WIN_LOCAL_APP_DATA,
++    WIN_LOCAL_APP_DATA_LOW,
++    WIN_DOCUMENTS,
++    WIN_PUBLIC,
++    WIN_PROGRAM_DATA,
++    WIN_DIR,
++    XDG_DATA,
++    XDG_CONFIG,
++];
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++struct Candidate {
++    drive: Drive,
++    parts: Vec<String>,
++    token: &'static str,
++}
++
++#[derive(Debug, Default)]
++struct Paths<'a> {
++    home: Option<&'a str>,
++    data: Option<&'a str>,
++    data_local: Option<&'a str>,
++    data_local_low: Option<&'a str>,
++    config: Option<&'a str>,
++    document: Option<&'a str>,
++    public: Option<&'a str>,
++    saved_games: Option<&'a str>,
++}
++
++fn lexical_parts_for_placeholder(path: &str) -> Option<(Drive, Vec<String>)> {
++    let (drive, parts) = StrictPath::new(path).lexical_parts();
++    match drive {
++        Some(drive @ (Drive::Root | Drive::Windows(_))) => Some((drive, parts)),
++        None | Some(Drive::WindowsRelative(_)) => None,
++    }
++}
++
++fn segments_match(a: &str, b: &str, case_sensitive: bool) -> bool {
++    if case_sensitive {
++        a == b
++    } else if a.is_ascii() && b.is_ascii() {
++        a.eq_ignore_ascii_case(b)
++    } else {
++        a.to_lowercase() == b.to_lowercase()
++    }
++}
++
++fn drives_match(a: &Drive, b: &Drive, case_sensitive: bool) -> bool {
++    match (a, b) {
++        (Drive::Root, Drive::Root) => true,
++        (Drive::Windows(a), Drive::Windows(b)) => segments_match(a, b, case_sensitive),
++        _ => false,
++    }
++}
++
++fn is_unc(drive: &Drive) -> bool {
++    matches!(drive, Drive::Windows(id) if id.starts_with(r"\\"))
++}
++
++fn push_prefix(candidates: &mut Vec<Candidate>, prefix: &str, token: &'static str) {
++    let Some((drive, raw_parts)) = lexical_parts_for_placeholder(prefix) else {
++        return;
++    };
++    if raw_parts.is_empty() && !is_unc(&drive) {
++        return;
++    }
++
++    let globetter_parts: Vec<String> = raw_parts.iter().map(|p| globetter::Pattern::escape(p)).collect();
++    let globset_parts: Vec<String> = raw_parts.iter().map(|p| globset::escape(p)).collect();
++
++    for parts in [raw_parts, globetter_parts, globset_parts] {
++        if !candidates
++            .iter()
++            .any(|existing| existing.drive == drive && existing.parts == parts)
++        {
++            candidates.push(Candidate {
++                drive: drive.clone(),
++                parts,
++                token,
++            });
++        }
++    }
++}
++
++fn build_candidates(os: Os, paths: Paths<'_>) -> Vec<Candidate> {
++    let mut candidates = Vec::new();
++
++    if os == Os::Windows {
++        if let Some(path) = paths.data_local_low {
++            push_prefix(&mut candidates, path, WIN_LOCAL_APP_DATA_LOW);
++        }
++        if let Some(path) = paths.data_local {
++            push_prefix(&mut candidates, path, WIN_LOCAL_APP_DATA);
++        }
++        if let Some(path) = paths.data {
++            push_prefix(&mut candidates, path, WIN_APP_DATA);
++        }
++        if let Some(path) = paths.document {
++            push_prefix(&mut candidates, path, WIN_DOCUMENTS);
++        }
++        if let Some(path) = paths.saved_games {
++            push_prefix(&mut candidates, path, "<home>/Saved Games");
++        }
++        if let Some(path) = paths.public {
++            push_prefix(&mut candidates, path, WIN_PUBLIC);
++        }
++        push_prefix(&mut candidates, "C:/ProgramData", WIN_PROGRAM_DATA);
++        push_prefix(&mut candidates, "C:/Windows", WIN_DIR);
++        if let Some(path) = paths.home {
++            push_prefix(&mut candidates, path, HOME);
++        }
++    } else {
++        if let Some(path) = paths.data {
++            push_prefix(&mut candidates, path, XDG_DATA);
++        }
++        if let Some(path) = paths.config {
++            push_prefix(&mut candidates, path, XDG_CONFIG);
++        }
++        if os == Os::Linux
++            && let Some(home) = path
+```
+
+**File**: `src/scan.rs` (modified, +72/-10)
+```diff
+@@ -551,16 +551,28 @@ fn parse_paths_raw(
+     }
+ 
+     if Os::HOST == Os::Windows {
+-        if let Some(saved_games_dir) = saved_games_dir {
+-            add_path!(
+-                Cow::Borrowed(path)
+-                    .replace_if_present(p::GAME, &install_dir)
+-                    .replace_if_present(p::STORE_USER_ID, "*")
+-                    .replace_if_present(p::OS_USER_NAME, &crate::prelude::OS_USERNAME)
+-                    .replace_with_if_present("<home>/Saved Games/", || format!("{saved_games_dir}/"))
+-                    .replace_with_if_present("<home>\\Saved Games\\", || format!("{saved_games_dir}/"))
+-                    .replace_if_present(p::HOME, home)
+-            );
++        if let Some(saved_games_dir) = saved_games_dir
++            && let Some(rest) = path
++                .strip_prefix(p::HOME)
++                .and_then(|rest| rest.strip_prefix(['/', '\\']))
++                .and_then(|rest| {
++                    rest.get(.."Saved Games".len())
++                        .filter(|prefix| prefix.eq_ignore_ascii_case("Saved Games"))
++                        .map(|_| &rest["Saved Games".len()..])
++                })
++                .filter(|rest| rest.is_empty() || rest.starts_with(['/', '\\']))
++        {
++            let replaced = match rest.strip_prefix(['/', '\\']) {
++                Some(sub) => {
++                    let sub = Cow::Borrowed(sub)
++                        .replace_if_present(p::GAME, &install_dir)
++                        .replace_if_present(p::STORE_USER_ID, "*")
++                        .replace_if_present(p::OS_USER_NAME, &crate::prelude::OS_USERNAME);
++                    Cow::Owned(format!("{saved_games_dir}/{sub}"))
++                }
++                None => Cow::Borrowed(saved_games_dir),
++            };
++            add_path!(replaced);
+         }
+ 
+         if !paths.is_empty() {
+@@ -3405,6 +3417,8 @@ mod tests {
+         let entry = GameFileEntry::default();
+ 
+         if let Some(saved_games) = CommonPath::SavedGames.get_globbable() {
++            let home = CommonPath::Home.get_globbable().unwrap();
++
+             let forward = parsed_raw(parse_paths(
+                 "<home>/Saved Games/MyGame/save.dat",
+                 &entry,
+@@ -3416,6 +3430,7 @@ mod tests {
+                 None,
+                 Os::Windows,
+             ));
++            assert!(forward.contains(&(format!("{home}/Saved Games/MyGame/save.dat"), false)));
+             assert!(forward.contains(&(format!("{saved_games}/MyGame/save.dat"), false)));
+ 
+             let backward = parsed_raw(parse_paths(
+@@ -3429,7 +3444,54 @@ mod tests {
+                 None,
+                 Os::Windows,
+             ));
++            assert!(backward.contains(&(format!("{home}\\Saved Games\\MyGame\\save.dat"), false)));
+             assert!(backward.contains(&(format!("{saved_games}/MyGame\\save.dat"), false)));
++
++            let lowercase = parsed_raw(parse_paths(
++                "<home>/saved games/MyGame/save.dat",
 +                &entry,
-+                &Root::new("/gog-galaxy", Store::GogGalaxy),
-+                Some("dir"),
++                &root,
++                Some("MyGame"),
 +                None,
 +                &ids,
 +                &manifest_dir,
 +                None,
 +                Os::Windows,
-+            ))
-+        );
++            ));
++            assert!(lowercase.contains(&(format!("{home}/saved games/MyGame/save.dat"), false)));
++            assert!(lowercase.contains(&(format!("{saved_games}/MyGame/save.dat"), false)));
 +
-         assert_eq!(
-             velcro::hash_set![(s("/lutris/my-lutris-slug/save.dat"), false)],
-             parsed_raw(parse_paths(
++            for (exact, expected_home) in [
++                ("<home>/Saved Games", format!("{home}/Saved Games")),
++                ("<home>\\Saved Games", format!("{home}\\Saved Games")),
++            ] {
++                let parsed = parsed_raw(parse_paths(
++                    exact,
++                    &entry,
++                    &root,
++                    Some("MyGame"),
++                    None,
++                    &ids,
++                    &manifest_dir,
++                    None,
++                    Os::Windows,
++                ));
++                assert!(parsed.contains(&(expected_home, false)));
++                assert!(parsed.contains(&(saved_games.to_string(), false)));
++            }
++
++            let sibling = parsed_raw(parse_paths(
++                "<home>/Saved Games 2/MyGame/save.dat",
++                &entry,
++                &root,
++                Some("MyGame"),
++                None,
++                &ids,
++                &manifest_dir,
++                None,
++                Os::Windows,
++            ));
++            assert!(!sibling.iter().any(|(p, _)| p.starts_with(&format!("{saved_games}/"))));
+         }
+ 
+         let data_local = CommonPath::DataLocal.get_globbable().unwrap();
 ```
 
 ---
 
-### Incident Patch 2: `05768862` (2026-12-30)
-**Commit Message**: Verify --no-default-features build
+### Incident Patch 2: `ce897c10` (2026-12-31)
+**Commit Message**: Merge pull request #727 from beallio/feat/custom-game-placeholder-conversion
 
-**File**: `.github/workflows/main.yaml` (modified, +1/-0)
+Add placeholder conversion option for custom game file paths
+
+**File**: `lang/en-US.ftl` (modified, +1/-0)
 ```diff
-@@ -99,6 +99,7 @@ jobs:
-       - if: ${{ matrix.os != 'windows-latest' }}
-         run: |
-           cd tests/root3/game5 && ln -s data data-symlink
-+      - run: cargo build --no-default-features
-       - run: cargo test
+@@ -57,6 +57,7 @@ button-sort = Sort
+ button-download = Download
+ button-upload = Upload
+ button-ignore = Ignore
++button-use-placeholder = Use placeholder
  
-   lint:
+ no-roots-are-configured = Add some roots to back up even more data.
+ 
 ```
 
-**File**: `Cargo.toml` (modified, +2/-1)
+**File**: `src/gui/app.rs` (modified, +92/-1)
 ```diff
-@@ -25,6 +25,7 @@ app = [
-     "dep:indicatif",
-     "dep:ksni",
-     "dep:notify-rust",
-+    "dep:opener",
-     "dep:rfd",
-     "dep:signal-hook",
-     "dep:tray-icon",
-@@ -52,7 +53,7 @@ intl-memoizer = "0.5.2"
- itertools = "0.13.0"
- log = "0.4.22"
- notify-rust = { version = "4.19.0", optional = true }
--opener = "0.7.2"
-+opener = { version = "0.7.2", optional = true }
- rayon = "1.10.0"
- regashii = "0.2.0"
- regex = "1.10.6"
+@@ -14,7 +14,7 @@ use crate::{
+         common::{
+             AutomaticBackupOutcome, BackupPhase, BrowseFileSubject, BrowseSubject, Flags, GameAction, GameSelection,
+             LastAutomaticBackup, LoadedManifest, Message, Operation, RestorePhase, Screen, ScrollSubject, UndoSubject,
+-            ValidatePhase, WatchEvent, WatchStatus,
++            ValidatePhase, WatchEvent, WatchStatus, convert_path_to_placeholder,
+         },
+         modal::{self, CloudModalState, Modal, ModalField, ModalInputKind},
+         notification::Notification,
+@@ -2472,6 +2472,35 @@ impl App {
+ 
+                 iced::widget::operation::move_cursor_to(subject.input_id(), cursor_position)
+             }
++            Message::ConvertToPlaceholder { subject } => {
++                let (game_index, file_index) = match &subject {
++                    UndoSubject::CustomGameFile(game_index, file_index) => (*game_index, *file_index),
++                    _ => return Task::none(),
++                };
++                let Some(current) = self
++                    .config
++                    .custom_games
++                    .get(game_index)
++                    .and_then(|game| game.files.get(file_index))
++                else {
++                    return Task::none();
++                };
++                let Some(updated) = convert_path_to_placeholder(current) else {
++                    return Task::none();
++                };
++                if updated == *current {
++                    return Task::none();
++                }
++
++                let cursor_position = iced::widget::text_input::Value::new(&updated).len();
++                self.text_histories.custom_games[game_index].files[file_index].push(&updated);
++                self.config.custom_games[game_index].files[file_index] = updated;
++                self.active_text_input = Some((subject.clone(), cursor_position));
++                self.invalidate_watch_index();
++                self.save_config();
++
++                iced::widget::operation::move_cursor_to(subject.input_id(), cursor_position)
++            }
+             Message::Config { event } => {
+                 let mut task = None;
+                 let invalidates_watch = event.invalidates_watch();
+@@ -5291,6 +5320,68 @@ mod tests {
+         assert_eq!(app.config.custom_games[0].files[0], "dir/<base>/save.dat/<game>.bak!");
+     }
+ 
++    #[test]
++    fn convert_to_placeholder_rewrites_path_supports_undo_and_ignores_invalid() {
++        use crate::gui::undoable::Action;
++
++        let base = crate::path::CommonPath::Data
++            .get()
++            .or_else(|| crate::path::CommonPath::Home.get())
++            .expect("host should have data or home directory");
++        let original = format!("{}/MyGame/save.dat", base.trim_end_matches(['/', '\\']));
++        let expected = convert_path_to_placeholder(&original).expect("host path should convert to a placeholder");
++
++        let mut app = App::default();
++        let _ = app.update(Message::Config {
++            event: config::Event::CustomGame(EditAction::Add),
++        });
++        let _ = app.update(Message::Config {
++            event: config::Event::CustomGameFile(0, EditAction::Add),
++        });
++        let _ = app.update(Message::Config {
++            event: config::Event::CustomGameFile(0, EditAction::Change(0, original.clone())),
++        });
++        app.pending_save.clear();
++        app.watch.index_dirty = false;
++
++        let subject = UndoSubject::CustomGameFile(0, 0);
++        let _ = app.update(Message::ConvertToPlaceholder {
++            subject: subject.clone(),
++        });
++        assert_eq!(app.config.custom_games[0].files[0], expected);
++        assert_eq!(app.text_histories.custom_games[0].files[0].current(), expected);
++        assert!(app.pending_save.contains_key(&SaveKind::Config));
++        assert!(app.watch.index_dirty);
++
++        // Undo restores the original absolute path.
++        let _ = app.update(Message::UndoRedo(Action::Undo, subject));
++        assert_eq!(app.config.custom_games[0].files[0], original);
++
++        // Non-matching path, non-CustomGameFile subject, and out-of-bounds indices are no-ops.
++        let _ = app.update(Message::Config {
++            event: config::Event::CustomGameFile(0, EditAction::Change(0, "/nonexistent-root/save.dat".to_string())),
++        });
++        app.pending_save.clear();
++        for msg in [
++            Message::ConvertToPlaceholder {
++                subject: UndoSubject::CustomGameFile(0, 0),
++            },
++            Message::ConvertToPlaceholder {
++                subject: UndoSubject::BackupTarget,
++            },
++            Message::ConvertToPlaceholder {
++                subject: UndoSubject::CustomGameFile(0, 5),
++            },
++            Message::ConvertToPlaceholder {
++                subject: UndoSubject::CustomGameFile(3, 0),
++            },
++        ] {
++            let _ = app.update(msg);
++        }
++        assert!(!app.pending_save.contains_key(&SaveK
 ```
 
----
-
-### Incident Patch 3: `ef0fdb84` (2026-12-30)
-**Commit Message**: Set app title on GUI startup error dialog
-
-**File**: `src/gui.rs` (modified, +1/-0)
+**File**: `src/gui/common.rs` (modified, +182/-0)
 ```diff
-@@ -75,6 +75,7 @@ pub fn run(flags: Flags, config: Config) {
-         eprintln!("Failed to initialize GUI: {e:?}");
+@@ -216,6 +216,9 @@ pub enum Message {
+         subject: UndoSubject,
+         placeholder: String,
+     },
++    ConvertToPlaceholder {
++        subject: UndoSubject,
++    },
+     Config {
+         event: config::Event,
+     },
+@@ -1106,6 +1109,103 @@ impl TreeNodeKey {
+     }
+ }
  
-         rfd::MessageDialog::new()
-+            .set_title(crate::lang::TRANSLATOR.app_name())
-             .set_level(rfd::MessageLevel::Error)
-             .set_description(e.to_string())
-             .set_buttons(rfd::MessageButtons::Ok)
++fn split_path_segments(path: &str) -> Vec<&str> {
++    let mut segments = Vec::new();
++    if path.starts_with('/') {
++        segments.push("");
++    }
++    for part in path.split('/') {
++        if !part.is_empty() {
++            segments.push(part);
++        }
++    }
++    segments
++}
++
++fn convert_path_to_placeholder_with(path: &str, candidates: &[(&str, &str)], case_sensitive: bool) -> Option<String> {
++    let trimmed = path.trim();
++    if trimmed.is_empty() || trimmed.starts_with('<') {
++        return None;
++    }
++
++    let normalized = trimmed.replace('\\', "/");
++    let path_segs = split_path_segments(&normalized);
++    if path_segs.is_empty() {
++        return None;
++    }
++
++    let mut best: Option<(usize, &str)> = None;
++    for &(prefix, placeholder) in candidates {
++        let prefix_norm = prefix.trim().replace('\\', "/");
++        let prefix_segs = split_path_segments(&prefix_norm);
++        if prefix_segs.is_empty() || prefix_segs == [""] || prefix_segs.len() > path_segs.len() {
++            continue;
++        }
++
++        let matches = path_segs.iter().zip(&prefix_segs).all(|(a, b)| {
++            if case_sensitive {
++                a == b
++            } else {
++                a.to_lowercase() == b.to_lowercase()
++            }
++        });
++        if matches && best.is_none_or(|(best_len, _)| prefix_segs.len() > best_len) {
++            best = Some((prefix_segs.len(), placeholder));
++        }
++    }
++
++    let (prefix_len, placeholder) = best?;
++    let tail = &path_segs[prefix_len..];
++    if tail.is_empty() {
++        Some(placeholder.to_string())
++    } else {
++        Some(format!("{placeholder}/{}", tail.join("/")))
++    }
++}
++
++pub fn convert_path_to_placeholder(path: &str) -> Option<String> {
++    use crate::{
++        path::CommonPath,
++        resource::manifest::{Os, placeholder},
++    };
++
++    fn push_common(candidates: &mut Vec<(String, &'static str)>, common: CommonPath, token: &'static str) {
++        if let Some(raw) = common.get() {
++            candidates.push((raw.to_string(), token));
++        }
++        if let Some(globbable) = common.get_globbable()
++            && Some(globbable) != common.get()
++        {
++            candidates.push((globbable.to_string(), token));
++        }
++    }
++
++    let mut candidates: Vec<(String, &'static str)> = Vec::new();
++
++    if Os::HOST == Os::Windows {
++        push_common(
++            &mut candidates,
++            CommonPath::DataLocalLow,
++            placeholder::WIN_LOCAL_APP_DATA_LOW,
++        );
++        push_common(&mut candidates, CommonPath::DataLocal, placeholder::WIN_LOCAL_APP_DATA);
++        push_common(&mut candidates, CommonPath::Data, placeholder::WIN_APP_DATA);
++        push_common(&mut candidates, CommonPath::Document, placeholder::WIN_DOCUMENTS);
++        push_common(&mut candidates, CommonPath::SavedGames, "<home>/Saved Games");
++        push_common(&mut candidates, CommonPath::Public, placeholder::WIN_PUBLIC);
++        candidates.push(("C:/ProgramData".to_string(), placeholder::WIN_PROGRAM_DATA));
++        candidates.push(("C:/Windows".to_string(), placeholder::WIN_DIR));
++        push_common(&mut candidates, CommonPath::Home, placeholder::HOME);
++    } else {
++        push_common(&mut candidates, CommonPath::Data, placeholder::XDG_DATA);
++        push_common(&mut candidates, CommonPath::Config, placeholder::XDG_CONFIG);
++        push_common(&mut candidates, CommonPath::Home, placeholder::HOME);
++    }
++
++    let candidate_refs: Vec<(&str, &str)> = candidates.iter().map(|(p, t)| (p.as_str(), *t)).collect();
++    convert_path_to_placeholder_with(path, &candidate_refs, Os::HOST.is_case_sensitive())
++}
++
+ #[cfg(test)]
+ mod tests {
+     use std::path::PathBuf;
+@@ -1580,4 +1680,86 @@ mod tests {
+             assert_eq!(subject.privacy(), Privacy::Public, "expected Public for {subject:?}");
+         }
+     }
++
++    #[test]
++    fn convert_path_to_placeholder_matches_longest_prefix_and_handles_edge_cases() {
++        let win_candidates = [
++            ("C:/Users/Alice", "<home>"),
++            ("C:/Users/Alice/AppData/Local", "<winLocalAppData>"),
++            ("C:/Users/Alice/AppData/LocalLow", "<winLocalAppDataLow>"),
++            ("C:/Users/Alice/AppData/Roaming", "<winAppData>"),
++            ("C:/Users/Alice/Documents", "<winDocuments>"),
++            ("D:/Saved Games", "<home>/Saved Games"),
++        ];
++
++        // Longest prefix wins regardless of candidate ordering, preserving tail casing.
++        assert_eq!(
++            Some("<winLocalAppDataLow>/Dev/MyGame/save.dat".to_string()),
++            convert_path_to_placeholder_with(
++                "c:/users/alice/appdata/locallow/Dev/MyGame/save.dat",
++                &
+```
+
+**File**: `src/gui/editor.rs` (modified, +42/-6)
+```diff
+@@ -7,7 +7,10 @@ use crate::{
+     gui::{
+         badge::Badge,
+         button,
+-        common::{BackupPhase, BrowseFileSubject, BrowseSubject, GameSelection, Message, ScrollSubject, UndoSubject},
++        common::{
++            BackupPhase, BrowseFileSubject, BrowseSubject, GameSelection, Message, ScrollSubject, UndoSubject,
++            convert_path_to_placeholder,
++        },
+         icon::Icon,
+         search::CustomGamesFilter,
+         shortcuts::TextHistories,
+@@ -22,6 +25,30 @@ use crate::{
+     },
+ };
+ 
++#[derive(Clone, Debug, PartialEq, Eq)]
++enum PlaceholderMenuOption {
++    Convert(String),
++    Insert(&'static str),
++}
++
++impl std::fmt::Display for PlaceholderMenuOption {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::Convert(label) => f.write_str(label),
++            Self::Insert(placeholder) => f.write_str(placeholder),
++        }
++    }
++}
++
++fn placeholder_menu_options(path: &str) -> Vec<PlaceholderMenuOption> {
++    let mut options = Vec::with_capacity(placeholder::ALL.len() + 1);
++    if convert_path_to_placeholder(path).is_some() {
++        options.push(PlaceholderMenuOption::Convert(TRANSLATOR.use_placeholder_button()));
++    }
++    options.extend(placeholder::ALL.iter().copied().map(PlaceholderMenuOption::Insert));
++    options
++}
++
+ pub fn root<'a>(config: &Config, histories: &TextHistories, modifiers: &keyboard::Modifiers) -> Container<'a> {
+     let mut content = Column::new().width(Length::Fill).spacing(5);
+     if config.roots.is_empty() {
+@@ -451,7 +478,7 @@ pub fn custom_games<'a>(
+                                     x.files
+                                         .iter()
+                                         .enumerate()
+-                                        .fold(Column::new().spacing(4), |column, (ii, _)| {
++                                        .fold(Column::new().spacing(4), |column, (ii, file)| {
+                                             column.push(
+                                                 Row::new()
+                                                     .align_y(Alignment::Center)
+@@ -470,10 +497,19 @@ pub fn custom_games<'a>(
+                                                     .push(histories.input(UndoSubject::CustomGameFile(i, ii)))
+                                                     .push(
+                                                         crate::gui::popup_menu::PopupMenu::new(
+-                                                            placeholder::ALL,
+-                                                            move |placeholder| Message::InsertPlaceholder {
+-                                                                subject: UndoSubject::CustomGameFile(i, ii),
+-                                                                placeholder: placeholder.to_string(),
++                                                            placeholder_menu_options(file),
++                                                            move |option| match option {
++                                                                PlaceholderMenuOption::Convert(_) => {
++                                                                    Message::ConvertToPlaceholder {
++                                                                        subject: UndoSubject::CustomGameFile(i, ii),
++                                                                    }
++                                                                }
++                                                                PlaceholderMenuOption::Insert(placeholder) => {
++                                                                    Message::InsertPlaceholder {
++                                                                        subject: UndoSubject::CustomGameFile(i, ii),
++                                                                        placeholder: placeholder.to_string(),
++                                                                    }
++                                                                }
+                                                             },
+                                                         )
+                                                         .width(70)
+```
+
+**File**: `src/lang.rs` (modified, +4/-0)
+```diff
+@@ -919,6 +919,10 @@ impl Translator {
+         translate("button-ignore")
+     }
+ 
++    pub fn use_placeholder_button(&self) -> String {
++        translate("button-use-placeholder")
++    }
++
+     pub fn no_roots_are_configured(&self) -> String {
+         translate("no-roots-are-configured")
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #727** (2026-12-31): Add placeholder conversion option for custom game file paths (@beallio)
+- **PR #726** (2026-12-31): Add GOG and GOG Galaxy launcher scanner using local game metadata (@beallio)
 - **PR #725** (2026-12-30): Auto-discover custom GOG and GOG Galaxy roots on Windows (@beallio)
 - **PR #724** (2026-12-30): Expand <storeGameId> placeholder for GOG Galaxy roots (@beallio)
 - **PR #722** (2026-12-30): Use a HashSet for relevant files in find_irrelevant_backup_files (@beallio)
 - **PR #721** (2026-12-30): Reduce repeated string and path work in full backup scans (@beallio)
-- **PR #720** (2026-12-30): Speed up single-game commands by skipping unused title lookups (@beallio)
-- **PR #719** (closed): Load the manifest cache without rereading an unchanged manifest.yaml (@beallio)
 
 ---
 
@@ -2557,49 +3513,32 @@ Expand <storeGameId> placeholder for GOG Galaxy roots
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in scan.rs
+## X. #727: Refactor and update changelog
 
 **RULE**:
-When implementing operations in `src/scan.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `daf8da87`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1abcf813`: #727: Refactor and update changelog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/scan.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                Store::Gog | Store::GogGalaxy => {
-        assert_eq!(
-            velcro::hash_set![
-                (s("/gog-galaxy/100/save.dat"), false),
-                (s("/gog-galaxy/101/save.dat"), false),
-            ],
-            parsed_raw(parse_paths(
-                "<root>/<storeGameId>/save.dat",
-                &entry,
-                &Root::new("/gog-galaxy", Store::GogGalaxy),
-                Some("dir"),
-                None,
-                &ids,
-                &manifest_dir,
-                None,
-                Os::Windows,
-            ))
-        );
-
+  * GUI: In the custom games editor, you can now rewrite a path using manifest-style placeholders.
+    ([Contributed by beallio](https://github.com/mtkennerly/ludusavi/pull/727))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                Store::Gog => {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `daf8da87` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1abcf813` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

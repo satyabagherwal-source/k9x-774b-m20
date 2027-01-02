@@ -23547,3 +23547,5 @@
 | `CYCLE-20270102-9YKB` | `2027-01-02T05:25:21.083Z` | `bee-san/Ciphey` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17070` | Yes (`495d17b9...`) |
 | `CYCLE-20270102-A1EL` | `2027-01-02T05:25:24.765Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17071` | Yes (`3a45f7dc...`) |
 | `CYCLE-20270102-A2ZQ` | `2027-01-02T05:25:26.822Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17072` | Yes (`37f36c10...`) |
+| `CYCLE-20270102-Q2JK` | `2027-01-02T05:37:52.736Z` | `AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md` | Yes (`97524c7c...`) |
+| `CYCLE-20270102-Q4L2` | `2027-01-02T05:37:55.382Z` | `mtkennerly/ludusavi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17073` | Yes (`0dc9d624...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T05:25:26.837Z",
-  "total_cycles_completed": 22067,
-  "total_learnings_persisted": 22067,
-  "total_rules_promoted": 18448,
+  "last_updated": "2027-01-02T05:37:55.393Z",
+  "total_cycles_completed": 22069,
+  "total_learnings_persisted": 22069,
+  "total_rules_promoted": 18449,
   "history": [
-    {
-      "timestamp": "2027-01-01T08:42:07.500Z",
-      "repository": "AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF",
-      "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T09:04:06.464Z",
-      "repository": "beautifulrem/tdl-next",
-      "learningId": "learn-github-beautifulrem-tdl-next",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T09:04:25.450Z",
       "repository": "vcaesar/riot",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T05:25:26.837Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T05:37:52.797Z",
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T05:37:55.393Z",
+      "repository": "mtkennerly/ludusavi",
+      "learningId": "learn-github-mtkennerly-ludusavi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

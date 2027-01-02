@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "aa81ef67",
+    "sourceVersion": "1abcf813",
     "license": "MIT",
-    "contentHash": "079a1dc9ee648e6d78d18b2405b7d9b73f6daacaaa8a52cf515a47c3cae5d137",
-    "lastHarvestedAt": "2026-12-31T05:53:22.620Z",
+    "contentHash": "0dc9d624e8e1ab2e8a3a5a7aab5a34f7521703bf766f9a8d9152a57e78b1aa4a",
+    "lastHarvestedAt": "2027-01-02T05:37:55.387Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -14935,8 +14935,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
     "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "f9e6266021567abecb9029da9d8a028a025a8c23d57a691220c58a48bae8dd5e",
-    "lastHarvestedAt": "2026-12-22T03:51:37.874Z",
+    "contentHash": "97524c7cc0daa7b7e65917261624db436414358657aa631da0a2da91e2d02b61",
+    "lastHarvestedAt": "2027-01-02T05:37:52.742Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf"
   },
   "hf-fishaudio-realtime1-mini-thinker": {

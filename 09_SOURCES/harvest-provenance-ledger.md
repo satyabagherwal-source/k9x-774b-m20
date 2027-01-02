@@ -23580,3 +23580,5 @@ Every entry in this ledger must capture:
 | `learn-github-bee-san-ciphey` | `https://github.com/bee-san/Ciphey` | `ce43ddc3` | Multi-dimensional audit evidence | 2027-01-02T05:25:21.090Z |
 | `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `a042ebf7` | Multi-dimensional audit evidence | 2027-01-02T05:25:24.772Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cb37261e` | Multi-dimensional audit evidence | 2027-01-02T05:25:26.829Z |
+| `learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2027-01-02T05:37:52.742Z |
+| `learn-github-mtkennerly-ludusavi` | `https://github.com/mtkennerly/ludusavi` | `1abcf813` | Multi-dimensional audit evidence | 2027-01-02T05:37:55.387Z |

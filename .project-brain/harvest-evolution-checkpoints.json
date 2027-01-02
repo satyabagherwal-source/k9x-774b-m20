@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T05:25:36.504Z",
+  "last_updated": "2027-01-02T05:38:10.939Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2027-01-02T05:10:42.231Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2027-01-02T04:56:02.417Z",
+      "processed_at": "2027-01-02T05:38:08.220Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4438,7 +4438,7 @@
       "staged_for_review": 0
     },
     "mtkennerly-ludusavi-learnings.md": {
-      "processed_at": "2026-12-31T05:53:39.259Z",
+      "processed_at": "2027-01-02T05:38:04.233Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,9 +4928,9 @@
       "staged_for_review": 0
     },
     "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md": {
-      "processed_at": "2026-12-22T03:53:07.488Z",
-      "promoted_canonical": 2,
-      "staged_for_review": 0
+      "processed_at": "2027-01-02T05:38:07.235Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "kubeshark-kubeshark-learnings.md": {
       "processed_at": "2026-12-29T02:24:08.692Z",
@@ -5623,7 +5623,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 15477,
+  "total_dossiers_evaluated": 15480,
   "total_canonical_promoted": 1341,
-  "total_staged_for_review": 11439
+  "total_staged_for_review": 11442
 }

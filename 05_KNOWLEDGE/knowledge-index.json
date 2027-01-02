@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T05:25:36.207Z",
+  "last_updated": "2027-01-02T05:38:10.581Z",
   "total_verified_learnings": 9474,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44131,
+  "total_items": 44133,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9da17b36459f576d35dd28afcde0d1fd3d8457e6811d2f560ce187c205a4f3fd",
+      "content_hash": "e161a83e9b4dd6fcc01cfc6ae612a6de3c40a443cf0130e87587e34d85d7a6bc",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T04:56:05.178Z"
+      "persisted_at": "2027-01-02T05:38:10.203Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a037dff8f182239cf0c85e2324397e0f6e04c9b45155bcb5fe0c79925c93aaf",
+      "content_hash": "5302ab8280f0132079b615c6caf50e56efe5c5a812ced1fa06e536eb7231977f",
       "domain_letter": "K",
-      "persisted_at": "2027-01-02T04:56:05.570Z"
+      "persisted_at": "2027-01-02T05:38:10.581Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -278665,9 +278665,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1ce9c2e74ef29542093ed55a70917a02fa778a5c86a33bcdfe0dc6dbc62806f",
+      "content_hash": "55b97bb15d07ce89d129dbc70c8b3907c9c1ac4ecf00786ae59c1121fb03a5fd",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T04:56:04.725Z"
+      "persisted_at": "2027-01-02T05:38:09.808Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -450428,10 +450428,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "aa81ef67",
-      "content_hash": "d9a8c7271f23fc04c394d47bfc8d608dfabcf713ae1392130a0bc765786c1aca",
+      "source_version": "1abcf813",
+      "content_hash": "a4d2cc8a8272ac2ffb63c3c8f6595dee57bb74c813363ee7993913aa9fc36e06",
       "domain_letter": "L",
-      "persisted_at": "2026-12-31T05:53:23.431Z"
+      "persisted_at": "2027-01-02T05:37:56.209Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -450440,10 +450440,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "aa81ef67",
-      "content_hash": "d63409d235207d8d68ac5b845ae05d00f913ec99709650ab8017f6d0ae530513",
+      "source_version": "1abcf813",
+      "content_hash": "9f189cdfa51f97aa0db583015be61b9fe82683debe8a86ca8c4e52b54b78aad4",
       "domain_letter": "L",
-      "persisted_at": "2026-12-31T05:53:23.775Z"
+      "persisted_at": "2027-01-02T05:37:56.634Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -450452,10 +450452,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "aa81ef67",
-      "content_hash": "1c521bf67614c2256c790ac38ea0baf852cdee8a884449cc6b3d376b986d13f4",
+      "source_version": "1abcf813",
+      "content_hash": "12cc3d27d6878fa57e85825082eb67bfb3c5aab6dd745d549399f563dd08dbff",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:53:24.071Z"
+      "persisted_at": "2027-01-02T05:37:56.994Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -450491,9 +450491,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bd2d8f5c13347a141d83137106d6f982c9fc2bdd05806002d9138a2ba3f14e7",
+      "content_hash": "842991f013c42d8abcf43bac35fa03136f4affe0d161afbb35ddeaad40d9ee59",
       "domain_letter": "L",
-      "persisted_at": "2026-12-31T05:53:40.263Z"
+      "persisted_at": "2027-01-02T05:38:06.071Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -450503,9 +450503,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2926efc1cabf531ff759698ef1abc4282f52093c11751deb7119fc6f0bb09e5",
+      "content_hash": "f8e8681dc6bfe3291caae75f1623771a30671bbd4a4ec0bef1f3386bc735af63",
       "domain_letter": "L",
-      "persisted_at": "2026-12-31T05:53:40.611Z"
+      "persisted_at": "2027-01-02T05:38:06.471Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -450515,9 +450515,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a12594889a62d98ec3b470217ac6f9f66e152da7a4bebdfa8211c4c5db45ad3",
+      "content_hash": "79f7fe3b8513771fda029b5229b106487b7695d30bd0801985a72b195c196b2f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-31T05:53:40.912Z"
+      "persisted_at": "2027-01-02T05:38:06.827Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -459137,8 +459137,8 @@
       "slug": "mtkennerly-ludusavi",
       "platform": "github",
       "source_url": "https://github.com/mtkennerly/ludusavi",
-      "source_version": "aa81ef67",
-      "content_hash": "079a1dc9ee648e6d78d18b2405b7d9b73f6daacaaa8a52cf515a47c3cae5d137",
+      "source_version": "1abcf813",
+      "content_hash": "0dc9d624e8e1ab2e8a3a5a7aab5a34f7521703bf766f9a8d9152a57e78b1aa4a",
       "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "promoted_rules": [
@@ -459201,6 +459201,11 @@
           "number": 16737,
           "title": "Empirical Invariant Guard in scan.rs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 17073,
+          "title": "#727: Refactor and update changelog",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -459208,7 +459213,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-31T05:53:22.142Z",
+      "verified_at": "2027-01-02T05:37:54.871Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -522868,7 +522873,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
-      "content_hash": "f9e6266021567abecb9029da9d8a028a025a8c23d57a691220c58a48bae8dd5e",
+      "content_hash": "97524c7cc0daa7b7e65917261624db436414358657aa631da0a2da91e2d02b61",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -522888,7 +522893,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-22T03:51:37.310Z",
+      "verified_at": "2027-01-02T05:37:52.255Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -522905,9 +522910,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF Core Invariants",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
       "source_version": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
-      "content_hash": "2395b1f6b5ed1eb3c12fc519cf74bd74d33c11f6f58ac97661e13096a3253104",
+      "content_hash": "3910aa998911f5dd0f30210c4b653b09610e1e92d7de91bcb00e7288e60072c0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T07:13:40.888Z"
+      "persisted_at": "2027-01-02T05:37:53.182Z"
     },
     "rule-14333": {
       "learning_id": "rule-14333",
@@ -522969,9 +522974,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "f94e4e422f93ffb9df9ba9fa633245deef1df282075c4853e9bbce1ac1c1d2fb",
+      "content_hash": "59cb6fe5fd0bda3734a842f5ce1c240e75d2e67dc2fd593cd7c887f54a52416d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T07:14:02.817Z"
+      "persisted_at": "2027-01-02T05:38:07.738Z"
     },
     "candidate_directive-deps-bump-org-jetbrains-dokka-from-2-3-0-to-2-3-1": {
       "item_id": "candidate_directive-deps-bump-org-jetbrains-dokka-from-2-3-0-to-2-3-1",
@@ -603294,13 +603299,13 @@
       "item_id": "candidate_directive-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8AYN-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QFEI-graph-clear-rebuild-stale-names-and-skip-unchanged-resolution-sweeps.md",
       "title": "graph): clear rebuild stale names and skip unchanged resolution sweeps",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8bb6c1b0e9b6c452fbc626904a2b6833d7c120795f3b69aae5b530f2d7951bf",
+      "content_hash": "b8801701b069f001f7ec3bcf81f4cf821cd1cfb1d11f8122a577426a18f996c9",
       "domain_letter": "D",
-      "persisted_at": "2027-01-02T04:56:04.224Z"
+      "persisted_at": "2027-01-02T05:38:09.403Z"
     },
     "rule-16498": {
       "learning_id": "rule-16498",
@@ -623493,6 +623498,32 @@
       "content_hash": "5333f504ada177e2478f7ffd38e58c8a0b5316c533dd581038112f42f5a0273b",
       "domain_letter": "H",
       "persisted_at": "2027-01-02T05:25:27.255Z"
+    },
+    "rule-17073": {
+      "learning_id": "rule-17073",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17073,
+      "title": "#727: Refactor and update changelog",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "1abcf813",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T05:37:54.871Z"
+    },
+    "candidate_directive-727-refactor-and-update-changelog": {
+      "item_id": "candidate_directive-727-refactor-and-update-changelog",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QCJ3-727-refactor-and-update-changelog.md",
+      "title": "#727: Refactor and update changelog",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8d0421e175475b3dea1dee07efe1e78cb6275912bb7e95c52492969e6c739865",
+      "domain_letter": "L",
+      "persisted_at": "2027-01-02T05:38:05.681Z"
     }
   },
   "ai-builder-brain": {
