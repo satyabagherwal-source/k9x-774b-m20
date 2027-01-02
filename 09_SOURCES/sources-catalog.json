@@ -4143,10 +4143,10 @@
     "repository": "ekzhang/bore",
     "platform": "github",
     "sourceUrl": "https://github.com/ekzhang/bore",
-    "sourceVersion": "00a735a8",
+    "sourceVersion": "3a41e41b",
     "license": "MIT",
-    "contentHash": "2f36d4dae5920a939fec2b606962eee0915dfe517984347cbf0396de653973e2",
-    "lastHarvestedAt": "2026-10-19T00:41:07.143Z",
+    "contentHash": "c10e9aa7d47e51b37db87d985d9d423b0b371d3c4397065cb78059b5a4cfb967",
+    "lastHarvestedAt": "2027-01-02T00:52:52.165Z",
     "learningId": "learn-github-ekzhang-bore"
   },
   "oblador-react-native-animatable": {
@@ -14565,8 +14565,8 @@
     "sourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
     "sourceVersion": "hf-ideogram-ai-ideogram-4.6-dev",
     "license": "Open-Source",
-    "contentHash": "067a05f9418f3906b70b48b57bb1e298383bd4b69ae31ba5f858e778f5816283",
-    "lastHarvestedAt": "2026-12-18T16:01:09.222Z",
+    "contentHash": "1595612536d17bc1f246fd970cd06f11ce48bc5b4d5576fc7340d1f683b77c52",
+    "lastHarvestedAt": "2027-01-02T00:52:50.278Z",
     "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev"
   },
   "hf-nanbeige-nanbeige4.3-3b": {

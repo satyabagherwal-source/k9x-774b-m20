@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2027-01-02T00:32:02.531Z",
-  "total_records": 5205,
+  "last_updated": "2027-01-02T00:53:09.381Z",
+  "total_records": 5207,
   "domains": {
     "A": {
       "total": 68,
@@ -2838,7 +2838,7 @@
       ]
     },
     "H": {
-      "total": 1435,
+      "total": 1437,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -4274,7 +4274,9 @@
         "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hindsightai-flywheel-learnings-core-invarian",
         "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-learnings-core-i"
+        "domain_intelligence-technical-construction-intelligence-michael-a-kuykendall-shimmy-learnings-core-i",
+        "domain_intelligence-technical-construction-intelligence-ekzhang-bore-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-ekzhang-bore-learnings-core-invariants"
       ]
     },
     "I": {
@@ -66909,8 +66911,8 @@
       "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-research-knowledge-intelligence-ideogram-ai-ideo.md",
       "repository": "ideogram-ai/Ideogram-4.6-dev",
-      "content_hash": "9320a7358b97437114557dfe94b3d3a215aca3807afc16e3f760647b43896bef",
-      "created_at": "2026-12-18T16:01:09.570Z"
+      "content_hash": "538ec613c52e2887be6c1e362bfbaf0d44e5ca691b72a4a95951466338be00ed",
+      "created_at": "2027-01-02T00:52:51.059Z"
     },
     "DOM-D-9BC484B8": {
       "record_id": "DOM-D-9BC484B8",
@@ -66960,8 +66962,8 @@
       "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-learnings-research-knowledge-intelligence-hf-ide.md",
       "repository": "hf-ideogram-ai-ideogram-4.6-dev-learnings",
-      "content_hash": "631025a8ac7860f18ce57f1f347e13b4c578d57a2833e113ec6a4fe225d6f13b",
-      "created_at": "2026-12-18T16:01:21.389Z"
+      "content_hash": "c4c40443c232858f4a2e8fbb6b47be6330e34561ab08009a9ffd0f9c3c00f792",
+      "created_at": "2027-01-02T00:53:06.434Z"
     },
     "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants",
@@ -86301,8 +86303,8 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-zseven-w-openpencil-learnings-quality-verification-intelligence-zseven-w-openpen.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "5d434b904c4572cf477b9e74969d4f019ef64f1c27066982bf676fd6572b4a69",
-      "created_at": "2027-01-01T22:01:08.393Z"
+      "content_hash": "c20bc4af54adc95d6fd5c0567046d5345246d76d368c5942b6f3ce70c4e79f8d",
+      "created_at": "2027-01-02T00:53:09.381Z"
     },
     "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotron-labs-dory2-0-4b-gguf-core-invar",
@@ -95151,6 +95153,24 @@
       "repository": "gitoxidelabs-gitoxide-learnings",
       "content_hash": "a4efea8758574f0f8298aeefe50e626a171febd7233c82a69a64c65e447c26ae",
       "created_at": "2027-01-02T00:12:06.968Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ekzhang-bore-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ekzhang-bore-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ekzhang/bore Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ekzhang-bore-technical-construction-intelligence-ekzhang-bore-core-invariants.md",
+      "repository": "ekzhang/bore",
+      "content_hash": "fb1228828b2e7c81f7f2bad17caab380803fd95866aa408cada3183f968bbf04",
+      "created_at": "2027-01-02T00:52:53.361Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ekzhang-bore-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ekzhang-bore-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ekzhang-bore-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ekzhang-bore-learnings-technical-construction-intelligence-ekzhang-bore-learning.md",
+      "repository": "ekzhang-bore-learnings",
+      "content_hash": "7f8c1ac42d0b61f68743fb961c09691eadcdefbcb9a12cf965844ba1f5d2102a",
+      "created_at": "2027-01-02T00:53:04.687Z"
     }
   }
 }

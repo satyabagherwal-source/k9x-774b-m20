@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261230-1DGR",
-    "timestamp": "2026-12-30T22:15:25.803Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "74bf8e049ce143de9f46f436bcbd9c3602a6212259e6a1beee52ad9f6b886703",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261230-NSK8",
-    "timestamp": "2026-12-30T22:32:51.800Z",
-    "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-    "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-    "contentHash": "7d20c23f27cf280ca81e1b828286b14328eb46e500d8927d1099c623c971dfa5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261230-O0LR",
     "timestamp": "2026-12-30T22:33:02.223Z",
     "repository": "authzed/spicedb",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "10fa7e1fd3a14303a5dc765c76f3edcb85827fbb4d51e9a9b61aa0ac330a27d1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-JI71",
+    "timestamp": "2027-01-02T00:52:50.269Z",
+    "repository": "ideogram-ai/Ideogram-4.6-dev",
+    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
+    "contentHash": "1595612536d17bc1f246fd970cd06f11ce48bc5b4d5576fc7340d1f683b77c52",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20270102-JJNG",
+    "timestamp": "2027-01-02T00:52:52.156Z",
+    "repository": "ekzhang/bore",
+    "learningId": "learn-github-ekzhang-bore",
+    "contentHash": "c10e9aa7d47e51b37db87d985d9d423b0b371d3c4397065cb78059b5a4cfb967",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

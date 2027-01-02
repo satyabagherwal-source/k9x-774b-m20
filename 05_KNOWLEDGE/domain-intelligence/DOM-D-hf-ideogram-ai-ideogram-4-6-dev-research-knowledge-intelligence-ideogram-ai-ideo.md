@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
   "source_version": "hf-ideogram-ai-ideogram-4.6-dev",
   "license": "Open-Source",
-  "timestamp": "2026-12-18T16:01:09.569Z",
+  "timestamp": "2027-01-02T00:52:51.058Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev) (Revision: `hf-ideogra`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-18T16:01:09.569Z`  
+> **License**: Open-Source | **Timestamp**: `2027-01-02T00:52:51.058Z`  
 > **Learning ID**: `learn-huggingface-ideogram-ai-ideogram-4-6-dev`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T16:01:08.245Z  
+> **Harvest Timestamp**: 2027-01-02T00:52:48.601Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 9515 downloads | 1350 likes
+- **Stars / Engagement**: 14632 downloads | 1580 likes
 
 ---
 

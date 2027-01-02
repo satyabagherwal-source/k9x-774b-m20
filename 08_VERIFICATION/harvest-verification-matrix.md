@@ -23492,3 +23492,5 @@
 | `CYCLE-20270102-S5U1` | `2027-01-02T00:31:34.537Z` | `weightspacelabs/theta-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-weightspacelabs-theta-3b-learnings.md` | Yes (`99074286...`) |
 | `CYCLE-20270102-SDYQ` | `2027-01-02T00:31:45.074Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17040` | Yes (`942ad784...`) |
 | `CYCLE-20270102-SJGD` | `2027-01-02T00:31:52.189Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17041` | Yes (`10fa7e1f...`) |
+| `CYCLE-20270102-JI71` | `2027-01-02T00:52:50.269Z` | `ideogram-ai/Ideogram-4.6-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md` | Yes (`15956125...`) |
+| `CYCLE-20270102-JJNG` | `2027-01-02T00:52:52.156Z` | `ekzhang/bore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 17042` | Yes (`c10e9aa7...`) |

@@ -97,8 +97,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2027-01-02T00:31:56.220Z",
-    "lastVerified": "2027-01-02T00:31:56.220Z",
+    "lastChecked": "2027-01-02T00:53:00.899Z",
+    "lastVerified": "2027-01-02T00:53:00.899Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -279,9 +279,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2027-01-01T23:40:44.819Z",
+    "lastChecked": "2027-01-02T00:53:00.885Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2027-01-01T23:40:44.819Z"
+    "lastVerified": "2027-01-02T00:53:00.885Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1873,12 +1873,12 @@
     "lastVerified": "2027-01-01T03:38:45.802Z"
   },
   "cilium-cilium": {
-    "name": "cilium/cilium",
+    "name": "cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2027-01-01T16:29:44.499Z",
-    "lastVerified": "2027-01-01T16:29:44.499Z",
+    "lastChecked": "2027-01-02T00:52:56.284Z",
+    "lastVerified": "2027-01-02T00:52:56.284Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
@@ -1887,7 +1887,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "434e6725"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -3362,9 +3363,9 @@
   "tensorchord-pgvecto.rs": {
     "name": "pgvecto.rs",
     "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
-    "lastChecked": "2026-12-31T14:04:23.318Z",
+    "lastChecked": "2027-01-02T00:52:58.445Z",
     "revisionIdentifier": "2b290b34",
-    "lastVerified": "2026-12-31T14:04:23.318Z"
+    "lastVerified": "2027-01-02T00:52:58.445Z"
   },
   "gitoxidelabs-gitoxide": {
     "name": "GitoxideLabs/gitoxide",
@@ -3509,11 +3510,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "ekzhang-bore": {
-    "name": "bore",
+    "name": "ekzhang/bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-31T00:45:43.291Z",
-    "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-31T00:45:43.291Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2027-01-02T00:52:49.238Z",
+    "lastVerified": "2027-01-02T00:52:49.238Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ekzhang-bore",
+    "contentHash": "c10e9aa7d47e51b37db87d985d9d423b0b371d3c4397065cb78059b5a4cfb967",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -6342,9 +6353,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-31T17:32:07.143Z",
+    "lastChecked": "2027-01-02T00:52:53.900Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-31T17:32:07.143Z"
+    "lastVerified": "2027-01-02T00:52:53.900Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -10259,9 +10270,9 @@
   "simonschubert-kai": {
     "name": "Kai",
     "officialUrl": "https://github.com/SimonSchubert/Kai",
-    "lastChecked": "2026-12-28T23:47:41.645Z",
+    "lastChecked": "2027-01-02T00:52:51.409Z",
     "revisionIdentifier": "819eeb7c",
-    "lastVerified": "2026-12-28T23:47:41.645Z"
+    "lastVerified": "2027-01-02T00:52:51.409Z"
   },
   "berkaycubuk-kitsune": {
     "name": "kitsune",
@@ -16866,6 +16877,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-weightspacelabs-theta-3b",
     "contentHash": "990742868f4702b2c51720e6164b7c4639761424883eddef9de3a40c35795e91",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ideogram-ai-ideogram-4.6-dev": {
+    "name": "ideogram-ai/Ideogram-4.6-dev",
+    "officialUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2027-01-02T00:52:48.601Z",
+    "lastVerified": "2027-01-02T00:52:48.601Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
+    "contentHash": "1595612536d17bc1f246fd970cd06f11ce48bc5b4d5576fc7340d1f683b77c52",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2027-01-02T00:32:01.296Z",
+  "updated_at": "2027-01-02T00:53:03.359Z",
   "stats": {
-    "total_discovered": 25505,
-    "approved_pending_harvest": 24254,
+    "total_discovered": 25512,
+    "approved_pending_harvest": 24261,
     "harvested_count": 0,
     "rejected_count": 1251,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 24241,
-      "OFFICIAL_DOCUMENTATION": 724,
+      "COMMUNITY_AND_EXPERT": 24247,
+      "OFFICIAL_DOCUMENTATION": 725,
       "STANDARDS_AND_SPECIFICATIONS": 282,
       "ENGINEERING_BLOGS": 16,
       "SECURITY_ADVISORIES": 218,
@@ -552389,6 +552389,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-FE90637C5AA6": {
+      "id": "SRC-FE90637C5AA6",
+      "url": "https://github.com/ekzhang/bore",
+      "title": "https://github.com/ekzhang/bore",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:53:01.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+        "fileName": "ekzhang-bore-learnings.md"
+      }
+    },
+    "SRC-8A134E115308": {
+      "id": "SRC-8A134E115308",
+      "url": "https://docs.rs/tokio-util/0.7.1/tokio_util/codec/struct.AnyDelimiterCodec.html",
+      "title": "https://docs.rs/tokio-util/0.7.1/tokio_util/codec/struct.AnyDelimiterCodec.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:53:01.797Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+        "fileName": "ekzhang-bore-learnings.md"
+      }
+    },
+    "SRC-F4F0C4380982": {
+      "id": "SRC-F4F0C4380982",
+      "url": "https://github.com/ekzhang/bore/blob/e25f021505fdc3f4e7f5f32c1a4d4b865bd84357/src/shared.rs",
+      "title": "https://github.com/ekzhang/bore/blob/e25f021505fdc3f4e7f5f32c1a4d4b865bd84357/src/shared.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:53:02.121Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+        "fileName": "ekzhang-bore-learnings.md"
+      }
+    },
+    "SRC-39211D1310B8": {
+      "id": "SRC-39211D1310B8",
+      "url": "https://github.com/ekzhang/bore/pull/33",
+      "title": "https://github.com/ekzhang/bore/pull/33",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:53:02.407Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+        "fileName": "ekzhang-bore-learnings.md"
+      }
+    },
+    "SRC-F89843B92965": {
+      "id": "SRC-F89843B92965",
+      "url": "https://i.imgur.com/vDeGsmx.gif",
+      "title": "https://i.imgur.com/vDeGsmx.gif",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:53:02.684Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+        "fileName": "ekzhang-bore-learnings.md"
+      }
+    },
+    "SRC-8699C0B967A7": {
+      "id": "SRC-8699C0B967A7",
+      "url": "https://github.com/localtunnel/localtunnel",
+      "title": "https://github.com/localtunnel/localtunnel",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:53:02.990Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+        "fileName": "ekzhang-bore-learnings.md"
+      }
+    },
+    "SRC-541431472CB0": {
+      "id": "SRC-541431472CB0",
+      "url": "https://ngrok.io/",
+      "title": "https://ngrok.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2027-01-02T00:53:03.359Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+        "fileName": "ekzhang-bore-learnings.md"
       }
     }
   }

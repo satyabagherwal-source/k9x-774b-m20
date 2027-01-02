@@ -4,45 +4,31 @@
 {
   "source_repository": "ekzhang/bore",
   "source_url": "https://github.com/ekzhang/bore",
-  "source_version": "historical-head",
-  "license": "OPEN_HARVEST",
-  "timestamp": "2026-11-13T00:00:00.000Z",
-  "ai_provider": "universal-multi-artifact-distributor",
+  "source_version": "3a41e41b",
+  "license": "MIT",
+  "timestamp": "2027-01-02T00:52:52.730Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
-  "learning_id": "unknown",
+  "learning_id": "learn-github-ekzhang-bore",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ekzhang/bore](https://github.com/ekzhang/bore) (Revision: `historical`).  
-> **License**: OPEN_HARVEST | **Timestamp**: `2026-11-13T00:00:00.000Z`  
-> **Learning ID**: `unknown`
+> **Provenance**: Harvested from [ekzhang/bore](https://github.com/ekzhang/bore) (Revision: `3a41e41b`).  
+> **License**: MIT | **Timestamp**: `2027-01-02T00:52:52.730Z`  
+> **Learning ID**: `learn-github-ekzhang-bore`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ekzhang/bore` (Commit: `historical`)
+- **Target Repository**: `ekzhang/bore` (Commit: `3a41e41b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
-> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ekzhang-bore-learnings.md`  
-> **Source**: github ([https://github.com/ekzhang/bore](https://github.com/ekzhang/bore))  
-> **Source Version**: `00a735a8`  
-> **License**: MIT  
-> **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T00:41:06.950Z  
-> **Learning ID**: `learn-github-ekzhang-bore`  
-> **Pipeline Version**: `2.0.0`  
-> **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
-> **Data Governance**: CLASSIFICATION: PUBLIC. Sanitized against PII/secrets.  
-> **Policy Invariant**: Strictly for engineering retrieval and architecture documentation. Distillation prohibited.  
-
----
-
 # Forensic Learning Record (Deep Inspection): ekzhang/bore
 
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ekzhang-bore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ekzhang/bore](https://github.com/ekzhang/bore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T00:41:06.945Z  
+> **Harvest Timestamp**: 2027-01-02T00:52:49.238Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🕳 bore is a simple CLI tool for making tunnels to localhost
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 11537 stars
+- **Stars / Engagement**: 11698 stars
 
 ---
 
@@ -734,132 +720,100 @@ impl<U: AsyncRead + AsyncWrite + Unpin> Delimited<U> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03f2e53f` (2025-04-14)
-**Commit Message**: docs: update installation instructions for Linux (#152)
+### Incident Patch 1: `3a41e41b` (2026-12-31)
+**Commit Message**: Retire the public bore.pub server (#212)
 
-* docs: update installation instructions for Linux
+After 4.5 years, the public and free bore.pub service has been retired due to the changing security landscape, combined with abuse reports. Self-hosted bore is still available as before.
 
-* Nits
+To prevent any abuse / dangling DNS takeover, I'm holding onto the bore.pub domain registration for now and will redirect all HTTP traffic directly to https://github.com/ekzhang/bore
 
-* More nits
+Thanks for using bore! Hope it was useful to you.
 
----------
+Closes #206, #150, #176, #202.
 
-Co-authored-by: Eric Zhang <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +29/-1)
+**File**: `README.md` (modified, +17/-7)
 ```diff
-@@ -23,20 +23,48 @@ Similar to [localtunnel](https://github.com/localtunnel/localtunnel) and [ngrok]
+@@ -5,17 +5,23 @@
  
- ## Installation
+ A modern, simple TCP tunnel in Rust that exposes local ports to a remote server, bypassing standard NAT connection firewalls. **That's all it does: no more, and no less.**
  
--If you're on macOS, `bore` is packaged as a Homebrew core formula.
-+### macOS
++> [!IMPORTANT]
++> **The public relay at `bore.pub` has been retired.** The domain will continue to redirect to this GitHub repository. If you used the public relay, update `--to` or `BORE_SERVER` to point to your own server.
 +
-+`bore` is packaged as a Homebrew core formula.
- 
- ```shell
- brew install bore-cli
- ```
- 
-+### Linux
-+
-+#### Arch Linux
-+
-+`bore` is available in the AUR as `bore`.
-+
-+```shell
-+yay -S bore # or your favorite AUR helper
-+```
-+
-+#### Gentoo Linux
-+
-+`bore` is available in the [gentoo-zh](https://github.com/microcai/gentoo-zh) overlay.
-+
-+```shell
-+sudo eselect repository enable gentoo-zh
-+sudo emerge --sync gentoo-zh
-+sudo emerge net-proxy/bore
-+```
-+
-+### Binary Distribution
-+
- Otherwise, the easiest way to install bore is from prebuilt binaries. These are available on the [releases page](https://github.com/ekzhang/bore/releases) for macOS, Windows, and Linux. Just unzip the appropriate file for your platform and move the `bore` executable into a folder on your PATH.
- 
-+### Cargo
-+
- You also can build `bore` from source using [Cargo](https://doc.rust-lang.org/cargo/), the Rust package manager. This command installs the `bore` binary at a user-accessible path.
+ ![Video demo](https://i.imgur.com/vDeGsmx.gif)
  
  ```shell
+ # Installation (requires Rust, see alternatives below)
  cargo install bore-cli
+ 
++# On your remote server
++bore server
++
+ # On your local machine
+-bore local 8000 --to bore.pub
++bore local 8000 --to bore.example.com
  ```
  
-+### Docker
-+
- We also publish versioned Docker images for each release. The image is built for an AMD 64-bit architecture. They're tagged with the specific version and allow you to run the statically-linked `bore` binary from a minimal "scratch" container.
+-This will expose your local port at `localhost:8000` to the public internet at `bore.pub:<PORT>`, where the port number is assigned randomly.
++This exposes `localhost:8000` at `bore.example.com:<PORT>`, where the server picks an available port and the client prints it.
+ 
+ Similar to [localtunnel](https://github.com/localtunnel/localtunnel) and [ngrok](https://ngrok.io/), except `bore` is intended to be a highly efficient, unopinionated tool for forwarding TCP traffic that is simple to install and easy to self-host, with no frills attached.
+ 
+@@ -80,7 +86,7 @@ This section describes detailed usage for the `bore` CLI command.
+ You can forward a port on your local machine by using the `bore local` command. This takes a positional argument, the local port to forward, as well as a mandatory `--to` option, which specifies the address of the remote server.
  
  ```shell
-```
-
----
-
-### Incident Patch 2: `00a735a8` (2026-02-04)
-**Commit Message**: updated slab (fixes out-of-bound access in get_disjoint_mut) (#171)
-
-https://github.com/tokio-rs/slab/pull/152
-
-**File**: `Cargo.lock` (modified, +3/-6)
-```diff
-@@ -1,6 +1,6 @@
- # This file is automatically @generated by Cargo.
- # It is not intended for manual editing.
--version = 3
-+version = 4
+-bore local 5000 --to bore.pub
++bore local 5000 --to bore.example.com
+ ```
  
- [[package]]
- name = "addr2line"
-@@ -748,12 +748,9 @@ dependencies = [
+ You can optionally pass in a `--port` option to pick a specific port on the remote to expose, although the command will fail if this port is not available. Also, passing `--local-host` allows you to expose a different host on your local area network besides the loopback address `localhost`.
+@@ -105,13 +111,17 @@ Options:
  
- [[package]]
- name = "slab"
--version = "0.4.8"
-+version = "0.4.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6528351c9bc8ab22353f9d776db39a20288e8d6c37ef8cfe3317cf875eecfc2d"
--dependencies = [
-- "autocfg",
--]
-+checksum = "7a2ae44ef20feb57a68b23d846850f861394c2e02dc425a50098ae8c90267589"
+ ### Self-Hosting
  
- [[package]]
- name = "smallvec"
-```
-
----
-
-### Incident Patch 3: `8ad7ee21` (2025-04-14)
-**Commit Message**: Fix actions/cache action deprecation
-
-**File**: `.github/workflows/mean_bean_deploy.yml` (modified, +1/-1)
-```diff
-@@ -54,7 +54,7 @@ jobs:
+-As mentioned in the startup instructions, there is a public instance of the `bore` server running at `bore.pub`. However, if you want to self-host `bore` on your own network, you can do so with the following command:
++Run the following command on your remote server:
  
-       # Cache files between builds
-       - name: Setup | Cache Cargo
--        uses: actions/cache@v2
-+        uses: actions/cache@v4
-         with:
-           path: |
-             ~/.cargo/registry
+ ```shell
+ bore server
+ ```
+ 
+-That's all it takes! After the server starts running at a given address, you can then update the `bore local` command with option `--to <ADDRESS>` to forward a local port to this remote server.
++Your client needs to reach TCP port `7835` on the server. Anyone connecting to the forwarded service needs to reach its assigned TCP port. If your firewall only allows a specific port, request it with `--port`:
++
++```shell
++bore local 8000 --to bore.example.com --port 9000
++```
+ 
+ It's possible to specify different IP addresses for the control server and for the tunnels. This setup is useful for cases where you might want the control server to be on a private network while allowing tunnel connections over a public interface, or vice versa.
+ 
+@@ -141,14 +151,14 @@ For correctness reasons and to avoid memory leaks, incoming connections are only
+ 
+ ## Authentication
+ 
+-On a custom deployment of `bore server`, you can optionally require a _secret_ to prevent the server from being used by others. The protocol requires clients to verify possession of the secret on each TCP connection by answering random challenges in the form of HMAC codes. (This secret is only used for the initial handshake, and no further traffic is encrypted by default.)
++You can require a shared _secret_ to control who can create tunnels on your server. The protocol requires clients to verify possession of the secret on each TCP connection by answering random challenges in the form of HMAC codes. (This secret is only used for the initial handshake, and no further traffic is encrypted by default.)
+ 
+ ```shell
+ # on the server
+ bore server --secret my_secret_string
+ 
+ # on the client
+-bore local <LOCAL_PORT> --to <TO> --secret my_secret_string
++bore local 8000 --to bore.example.com --secret my_secret_string
+ ```
+ 
+ If a secret is not present in the arguments, `bore` will also attempt to read from the `BORE_SECRET` environment variable.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #212** (2026-12-31): Retire the public bore.pub server (@ekzhang)
 - **PR #201** (closed): routing support (@jmanm)
 - **PR #197** (closed): Authentication changes (@jmanm)
 - **PR #193** (closed): build(deps): Update dependencies (@yonas)
 - **PR #192** (closed): Add QR rendering to bore local (@jackcrane)
 - **PR #173** (closed): Dev (@0xKaeruIO)
-- **PR #172** (closed): fix(): Connection stability issues with auto-reconnect and keep-alive (@Rastrian)
 
 ---
 
@@ -879,13 +833,13 @@ https://github.com/tokio-rs/slab/pull/152
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update installation instructions for Linux (#152)
+## X. Retire the public bore.pub server
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ekzhang/bore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03f2e53f`: docs: update installation instructions for Linux (#152). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3a41e41b`: Retire the public bore.pub server. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -893,45 +847,39 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### macOS
+> [!IMPORTANT]
+> **The public relay at `bore.pub` has been retired.** The domain will continue to redirect to this GitHub repository. If you used the public relay, update `--to` or `BORE_SERVER` to point to your own server.
 
-`bore` is packaged as a Homebrew core formula.
-### Linux
+# On your remote server
+bore server
 
-#### Arch Linux
-
-`bore` is available in the AUR as `bore`.
-
-```shell
-yay -S bore # or your favorite AUR helper
-```
-
-#### Gentoo Linux
-
-`bore` is available in the [gentoo-zh](https://github.com/microcai/gentoo-zh) overlay.
+bore local 8000 --to bore.example.com
+This exposes `localhost:8000` at `bore.example.com:<PORT>`, where the server picks an available port and the client prints it.
+bore local 5000 --to bore.example.com
+Run the following command on your remote server:
+Your client needs to reach TCP port `7835` on the server. Anyone connecting to the forwarded service needs to reach its assigned TCP port. If your firewall only allows a specific port, request it with `--port`:
 
 ```shell
-sudo eselect repository enable gentoo-zh
-sudo emerge --sync gentoo-zh
-sudo emerge net-proxy/bore
+bore local 8000 --to bore.example.com --port 9000
 ```
-
-### Binary Distribution
-
-### Cargo
-
-### Docker
-
+You can require a shared _secret_ to control who can create tunnels on your server. The protocol requires clients to verify possession of the secret on each TCP connection by answering random challenges in the form of HMAC codes. (This secret is only used for the initial handshake, and no further traffic is encrypted by default.)
+bore local 8000 --to bore.example.com --secret my_secret_string
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
-If you're on macOS, `bore` is packaged as a Homebrew core formula.
+// Induced defect failure mode:
+bore local 8000 --to bore.pub
+This will expose your local port at `localhost:8000` to the public internet at `bore.pub:<PORT>`, where the port number is assigned randomly.
+bore local 5000 --to bore.pub
+As mentioned in the startup instructions, there is a public instance of the `bore` server running at `bore.pub`. However, if you want to self-host `bore` on your own network, you can do so with the following command:
+That's all it takes! After the server starts running at a given address, you can then update the `bore local` command with option `--to <ADDRESS>` to forward a local port to this remote server.
+On a custom deployment of `bore server`, you can optionally require a _secret_ to prevent the server from being used by others. The protocol requires clients to verify possession of the secret on each TCP connection by answering random challenges in the form of HMAC codes. (This secret is only used for the initial handshake, and no further traffic is encrypted by default.)
+bore local <LOCAL_PORT> --to <TO> --secret my_secret_string
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03f2e53f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3a41e41b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

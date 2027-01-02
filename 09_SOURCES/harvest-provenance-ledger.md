@@ -23525,3 +23525,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-weightspacelabs-theta-3b` | `https://huggingface.co/weightspacelabs/theta-3B` | `hf-weights` | Multi-dimensional audit evidence | 2027-01-02T00:31:34.545Z |
 | `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/Stable-Diffusion-KMP` | `d3d68f34` | Multi-dimensional audit evidence | 2027-01-02T00:31:45.081Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e358da86` | Multi-dimensional audit evidence | 2027-01-02T00:31:52.197Z |
+| `learn-huggingface-ideogram-ai-ideogram-4-6-dev` | `https://huggingface.co/ideogram-ai/Ideogram-4.6-dev` | `hf-ideogra` | Multi-dimensional audit evidence | 2027-01-02T00:52:50.278Z |
+| `learn-github-ekzhang-bore` | `https://github.com/ekzhang/bore` | `3a41e41b` | Multi-dimensional audit evidence | 2027-01-02T00:52:52.165Z |

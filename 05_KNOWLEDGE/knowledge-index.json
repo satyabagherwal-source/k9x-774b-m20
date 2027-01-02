@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2027-01-02T00:32:02.878Z",
-  "total_verified_learnings": 9471,
+  "last_updated": "2027-01-02T00:53:09.936Z",
+  "total_verified_learnings": 9472,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 44051,
+  "total_items": 44058,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "581bf263e04038717b32cd759b2082032861adc44718a2cd0889284e2ee7791c",
+      "content_hash": "7dd030d0436122780d7d5c04eaaabccf88e16e8b38888e98f659e6c2abb52651",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T22:01:08.769Z"
+      "persisted_at": "2027-01-02T00:53:09.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -479963,7 +479963,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
       "source_version": "hf-ideogram-ai-ideogram-4.6-dev",
-      "content_hash": "067a05f9418f3906b70b48b57bb1e298383bd4b69ae31ba5f858e778f5816283",
+      "content_hash": "1595612536d17bc1f246fd970cd06f11ce48bc5b4d5576fc7340d1f683b77c52",
       "dossier_path": "07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md",
       "promoted_rules": [],
@@ -479972,7 +479972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T16:01:08.791Z",
+      "verified_at": "2027-01-02T00:52:49.543Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -480065,9 +480065,9 @@
       "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-learnings Core Invariants",
       "repository": "hf-ideogram-ai-ideogram-4.6-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "631025a8ac7860f18ce57f1f347e13b4c578d57a2833e113ec6a4fe225d6f13b",
+      "content_hash": "c4c40443c232858f4a2e8fbb6b47be6330e34561ab08009a9ffd0f9c3c00f792",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T16:01:21.389Z"
+      "persisted_at": "2027-01-02T00:53:06.434Z"
     },
     "candidate_directive-deps-bump-cross-spawn-from-7-0-5-to-7-1-2": {
       "item_id": "candidate_directive-deps-bump-cross-spawn-from-7-0-5-to-7-1-2",
@@ -574567,9 +574567,9 @@
       "title": "Quality & Verification Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d434b904c4572cf477b9e74969d4f019ef64f1c27066982bf676fd6572b4a69",
+      "content_hash": "c20bc4af54adc95d6fd5c0567046d5345246d76d368c5942b6f3ce70c4e79f8d",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T22:01:08.393Z"
+      "persisted_at": "2027-01-02T00:53:09.381Z"
     },
     "candidate_directive-dev-__rt-throttle": {
       "item_id": "candidate_directive-dev-__rt-throttle",
@@ -607233,13 +607233,13 @@
       "item_id": "candidate_directive-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N0AY-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JWJ5-desktop-move-linux-d-bus-consumers-to-patched-zbus-5-19-1.md",
       "title": "desktop): move Linux D-Bus consumers to patched zbus 5.19.1",
-      "repository": "zseven-w-op-studio-learnings",
+      "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "18625b832facd840208b6e093fa50b2fb5bba42cb61cf78cf2edbc655d7d97e9",
+      "content_hash": "e9c34598bebe4741d4df7734442798783f906ed1ace30a2075d9e15db0ed39ae",
       "domain_letter": "K",
-      "persisted_at": "2027-01-01T23:03:35.243Z"
+      "persisted_at": "2027-01-02T00:53:08.849Z"
     },
     "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-zseven-w-op-studio-learnings-core-invariants",
@@ -622269,6 +622269,113 @@
       "content_hash": "27e8ed5a1678977369d385b08435d79724e087dd1d7579529c29a33efe8ae6fe",
       "domain_letter": "I",
       "persisted_at": "2027-01-02T00:32:02.141Z"
+    },
+    "learn-github-ekzhang-bore": {
+      "learning_id": "learn-github-ekzhang-bore",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ekzhang/bore",
+      "repository": "ekzhang/bore",
+      "slug": "ekzhang-bore",
+      "platform": "github",
+      "source_url": "https://github.com/ekzhang/bore",
+      "source_version": "3a41e41b",
+      "content_hash": "c10e9aa7d47e51b37db87d985d9d423b0b371d3c4397065cb78059b5a4cfb967",
+      "dossier_path": "07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/ekzhang-bore-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 17042,
+          "title": "Retire the public bore.pub server",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2027-01-02T00:52:51.485Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-17042": {
+      "learning_id": "rule-17042",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 17042,
+      "title": "Retire the public bore.pub server",
+      "source_url": "https://github.com/ekzhang/bore",
+      "source_version": "3a41e41b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2027-01-02T00:52:51.485Z"
+    },
+    "candidate_directive-retire-the-public-bore-pub-server": {
+      "item_id": "candidate_directive-retire-the-public-bore-pub-server",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JSUG-retire-the-public-bore-pub-server.md",
+      "title": "Retire the public bore.pub server",
+      "repository": "ekzhang-bore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df2ced0ff7e103ecba36c63afffffaf750b70bd159c54cd4d5a5003ecc9d6914",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T00:53:04.076Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ekzhang-bore-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ekzhang-bore-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ekzhang-bore-technical-construction-intelligence-ekzhang-bore-core-invariants.md",
+      "title": "Technical Construction Intelligence: ekzhang/bore Core Invariants",
+      "repository": "ekzhang/bore",
+      "source_version": "3a41e41b",
+      "content_hash": "fb1228828b2e7c81f7f2bad17caab380803fd95866aa408cada3183f968bbf04",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T00:52:53.361Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ekzhang-bore": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ekzhang-bore",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ekzhang-bore-verification-protocol-empirical-defect-shield-for-ekzhang-bore.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ekzhang/bore",
+      "repository": "ekzhang/bore",
+      "source_version": "3a41e41b",
+      "content_hash": "681488bdd36010e084129d4f1d43949b0d617583e56df0ffb34e31c9723cc223",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T00:52:53.993Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ekzhang-bore-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ekzhang-bore-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ekzhang-bore-learnings-technical-construction-intelligence-ekzhang-bore-learning.md",
+      "title": "Technical Construction Intelligence: ekzhang-bore-learnings Core Invariants",
+      "repository": "ekzhang-bore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f8c1ac42d0b61f68743fb961c09691eadcdefbcb9a12cf965844ba1f5d2102a",
+      "domain_letter": "H",
+      "persisted_at": "2027-01-02T00:53:04.687Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ekzhang-bore-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ekzhang-bore-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ekzhang-bore-learnings-verification-protocol-empirical-defect-shield-for-ekzhang.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ekzhang-bore-learnings",
+      "repository": "ekzhang-bore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9570fd7914ff68d68864b6e1423a07f7e136954343bdff9c5825492058e47102",
+      "domain_letter": "K",
+      "persisted_at": "2027-01-02T00:53:05.228Z"
     }
   },
   "ai-builder-brain": {

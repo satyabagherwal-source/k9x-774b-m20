@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2027-01-02T00:31:52.204Z",
-  "total_cycles_completed": 22016,
-  "total_learnings_persisted": 22016,
-  "total_rules_promoted": 18417,
+  "last_updated": "2027-01-02T00:52:52.174Z",
+  "total_cycles_completed": 22018,
+  "total_learnings_persisted": 22018,
+  "total_rules_promoted": 18418,
   "history": [
-    {
-      "timestamp": "2027-01-01T04:27:02.033Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2027-01-01T04:27:04.509Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2027-01-01T04:27:09.095Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -1402,6 +1388,20 @@
       "timestamp": "2027-01-02T00:31:52.204Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T00:52:50.288Z",
+      "repository": "ideogram-ai/Ideogram-4.6-dev",
+      "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2027-01-02T00:52:52.174Z",
+      "repository": "ekzhang/bore",
+      "learningId": "learn-github-ekzhang-bore",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
